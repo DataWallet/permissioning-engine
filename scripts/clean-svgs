@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+
+args=`getopt A $*`
+
+if [ $? != 0 ] || [ "$#" == 0 ]
+then
+    echo 'Usage: clean-svgs [-A] file1 file2 file3'
+    echo 'Arguments: -A : find all svgs in src/svg and process these'
+    exit 2
+fi
+
+set -- $args
+
+for i
+do
+    case "$i"
+    in
+        -A)
+            all="true";
+            shift; break;;
+    esac
+done
+
+if [ $all == "true" ]
+then
+    files=$(find src/svg -name '*.svg')
+else
+    files="${@:2}"
+fi
+
+for file in $files
+do
+    node_modules/.bin/svgo $file --enable=inlineStyles  --config '{ "plugins": [ { "inlineStyles": { "onlyMatchedOnce": false } }] }' --pretty
+done

@@ -1,0 +1,62 @@
+{
+  "name": "@datawallet/permissioning-engine",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged",
+      "commit-msg": "./scripts/check-commit-msg -E HUSKY_GIT_PARAMS"
+    }
+  },
+  "lint-staged": {
+    "**/*.{js,jsx}": [
+      "eslint --fix",
+      "prettier --single-quote --write",
+      "git add"
+    ],
+    "*.css": [
+      "prettier --single-quote --write",
+      "git add"
+    ],
+    "*.json": [
+      "prettier --double-quote --write",
+      "git add"
+    ],
+    "*.svg": [
+      "scripts/clean-svgs",
+      "git add"
+    ]
+  },
+  "prettier": {
+    "singleQuote": true,
+    "trailingComma": "all",
+    "arrowParens": "avoid",
+    "bracketSpacing": false
+  },
+  "devDependencies": {
+    "@types/eslint": "*",
+    "@types/prettier": "*",
+    "@types/semantic-release": "*",
+    "@types/svgo": "*",
+    "babel-eslint": "^10.0.2",
+    "eslint": "^5.15.3",
+    "eslint-config-airbnb": "^17.1.0",
+    "eslint-config-prettier": "^6.0.0",
+    "eslint-plugin-import": "^2.18.0",
+    "eslint-plugin-jsx-a11y": "^6.2.1",
+    "eslint-plugin-react": "^7.14.2",
+    "esm": "^3.2.25",
+    "husky": "^2.4.1",
+    "lerna": "^3.15.0",
+    "lint-staged": "^8.2.1",
+    "prettier": "^1.18.2",
+    "svgo": "^1.2.2"
+  },
+  "dependencies": {
+    "chalk": "^2.4.2",
+    "conventional-commits-parser": "^3.0.1",
+    "simple-git": "^1.116.0"
+  }
+}
