@@ -31,7 +31,19 @@ module.exports = {
     [
       '@semantic-release/git',
       {
-        assets: ['CHANGELOG.md', 'package.json', 'yarn.lock'],
+        assets: [
+          'CHANGELOG.md',
+          'package.json',
+          'yarn.lock',
+          './packages/dashboard/package.json',
+          './packages/forms/package.json',
+          './packages/permissioning-app/package.json',
+          './packages/permissioning-cosmos-sdk/package.json',
+          './packages/permissioning-engine-sdk/package.json',
+          './packages/server/package.json',
+          './packages/storybook/package.json',
+          './packages/ui/package.json',
+        ],
         message:
           '[*] chore(release): ${nextRelease.version}\n\n${nextRelease.notes}',
       },
