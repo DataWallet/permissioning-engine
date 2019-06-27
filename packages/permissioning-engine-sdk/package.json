@@ -18,10 +18,27 @@
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
   "scripts": {
-    "test": "echo \"Error: run tests from root\" && exit 1"
+    "test": "echo \"Error: run tests from root\" && exit 1",
+    "clean": "rm -r dist",
+    "build:minified": "parcel build lib/index.js -o dist/permissioning-engine-sdk.min.js",
+    "build:unminified": "parcel build lib/index.js -o dist/permissioning-engine-sdk.js --no-minify",
+    "build": "yarn clean && yarn build:unminified && yarn build:minified"
   },
   "bugs": {
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
   },
-  "homepage": "https://github.com/DataWallet/permissioning-engine#readme"
+  "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
+  "browserslist": {
+    "production": [
+      "since 2017-06"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "parcel-bundler": "^1.12.3"
+  }
 }
