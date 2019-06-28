@@ -15,11 +15,48 @@
     "type": "git",
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
-  "scripts": {
-    "test": "echo \"Error: run tests from root\" && exit 1"
-  },
   "bugs": {
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
   },
-  "homepage": "https://github.com/DataWallet/permissioning-engine#readme"
+  "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
+  "jest": {
+    "transformIgnorePatterns": [
+      "/node_modules/(?!@datawallet/).*"
+    ],
+    "moduleNameMapper": {
+      "\\.(jpg|jpeg|png|gif|eot|otf|webp|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/__mocks__/fileMock.js",
+      "\\.svg$": "<rootDir>/__mocks__/svgMock.js"
+    }
+  },
+  "scripts": {
+    "storybook": "start-storybook -p 9001 -c .storybook",
+    "build": "build-storybook -c .storybook -o .build",
+    "test": "jest --no-cache",
+    "test:update-snapshots": "jest --updateSnapshot",
+    "test:watch": "jest --watch"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.4.5",
+    "@babel/plugin-proposal-class-properties": "^7.4.4",
+    "@babel/preset-env": "^7.4.5",
+    "@storybook/addon-actions": "^5.1.9",
+    "@storybook/addon-storyshots": "^5.1.9",
+    "@storybook/addon-storysource": "^5.1.9",
+    "@storybook/addon-viewport": "^5.1.9",
+    "@svgr/webpack": "^4.3.0",
+    "babel-jest": "^24.8.0",
+    "babel-loader": "^8.0.6",
+    "jest": "^24.8.0",
+    "jest-haste-map": "^24.8.1",
+    "jest-resolve": "^24.8.0"
+  },
+  "dependencies": {
+    "@datawallet/ui": "^0.0.0",
+    "@storybook/react": "^5.1.9",
+    "grommet": "^2.7.1",
+    "grommet-icons": "^4.2.0",
+    "react": "^16.8.6",
+    "react-dom": "^16.8.6",
+    "react-test-renderer": "^16.8.6"
+  }
 }
