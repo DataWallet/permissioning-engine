@@ -1,0 +1,43 @@
+{
+  "name": "@lunie/cosmos-api",
+  "version": "0.0.22-dw",
+  "description": "Wrapper around getting and sending transactions from and to applications build on top of the Cosmos SDK",
+  "main": "lib/cosmos.js",
+  "scripts": {
+    "test": "jest",
+    "lint": "eslint src/* --fix",
+    "build": "webpack",
+    "prepublishOnly": "git checkout master && npm run build",
+    "log": "simsala log",
+    "release": "git checkout develop & git pull & git push origin develop:release"
+  },
+  "keywords": [
+    "cosmos",
+    "sdk",
+    "blockchain"
+  ],
+  "author": "Lunie International Software Systems Inc. <hello@lunie.io>",
+  "licenses": [
+    {
+      "license": "Apache-2.0"
+    }
+  ],
+  "devDependencies": {
+    "@babel/core": "^7.4.4",
+    "@babel/preset-env": "^7.4.4",
+    "@babel/runtime": "^7.4.5",
+    "babel-loader": "^8.0.5",
+    "babel-polyfill": "^6.26.0",
+    "eslint-config-standard": "^12.0.0",
+    "eslint-plugin-node": "^9.1.0",
+    "eslint-plugin-promise": "^4.2.1",
+    "eslint-plugin-standard": "^4.0.0",
+    "jest": "^24.7.1",
+    "simsala": "^0.0.12",
+    "webpack": "^4.31.0",
+    "webpack-cli": "^3.3.2"
+  },
+  "dependencies": {
+    "isomorphic-fetch": "^2.2.1"
+  }
+}

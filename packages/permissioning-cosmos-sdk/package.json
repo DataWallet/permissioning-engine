@@ -25,7 +25,7 @@
   },
   "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
   "dependencies": {
-    "@lunie/cosmos-api": "^0.0.23",
+    "@lunie/cosmos-api": "0.0.22-dw",
     "@lunie/cosmos-keys": "^0.1.0"
   }
 }
