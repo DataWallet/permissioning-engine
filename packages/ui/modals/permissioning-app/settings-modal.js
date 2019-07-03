@@ -1,8 +1,8 @@
 import React from 'react';
 import {Anchor, Button as GrommetButton, Box,  Layer, Text} from 'grommet';
 import {Close, History} from 'grommet-icons';
-import Button from  '../../components/button';
 import PropTypes from 'prop-types';
+import Button from  '../../components/button';
 import PermissionItem from '../../components/permissioning-app/permission-item';
 
 const SettingsModal = ({

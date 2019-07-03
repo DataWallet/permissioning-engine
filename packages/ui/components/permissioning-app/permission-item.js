@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import {Accordion, AccordionPanel, Box, Button as GrommetButton, Collapsible, CheckBox, Text} from 'grommet';
 import styled from 'styled-components';
-import Button from '../button';
 import truncate from 'lodash/truncate';
 import {FormUp, FormDown} from 'grommet-icons';
 import PropTypes from 'prop-types';
+import Button from '../button';
 import Squircle from '../squircle';
 
 const DataButton = styled(GrommetButton)`
@@ -45,8 +45,7 @@ const PermissionItem = ({
           <Text weight="bold" size="large">
             {name}
           </Text>
-          <Box>
-          </Box>
+          <Box />
         </Box>
         <Box direction="row" align="center">
           <CheckBox checked={selected} toggle onChange={handleToggleChange} />
