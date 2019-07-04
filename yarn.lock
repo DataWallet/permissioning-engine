@@ -6432,6 +6432,7 @@ grapheme-breaker@^0.3.2:
 grommet-icons@^4.2.0:
   version "4.2.0"
   resolved "https://registry.yarnpkg.com/grommet-icons/-/grommet-icons-4.2.0.tgz#7bcf7d4b37f694516ade084e2536c72b224c6a76"
+  integrity sha512-HMPLQa2pgnCZFImUXwfq+79VizL6oyP2/AAfAzQDw57x/6qgWouoqoRrrt+2zodTjTxtKXxliBY1w/o5uC+DpA==
   dependencies:
     grommet-styles "^0.2.0"
 
@@ -6442,6 +6443,21 @@ grommet-styles@^0.2.0:
 grommet@^2.7.1:
   version "2.7.1"
   resolved "https://registry.yarnpkg.com/grommet/-/grommet-2.7.1.tgz#f05ad25f55c1b846515bab0967e156966b055d00"
+  dependencies:
+    css "^2.2.3"
+    grommet-icons "^4.2.0"
+    grommet-styles "^0.2.0"
+    hoist-non-react-statics "^3.2.0"
+    markdown-to-jsx "^6.9.1"
+    polished "^2.2.0"
+    prop-types "^15.7.2"
+    react-desc "^4.1.2"
+    recompose "^0.30.0"
+
+grommet@^2.7.2:
+  version "2.7.2"
+  resolved "https://registry.yarnpkg.com/grommet/-/grommet-2.7.2.tgz#2fad3ff8bf4f5519ca4e38254868079160646b8f"
+  integrity sha512-MpNnI0U12dB+vlsOwWklWsyj4f+3o1dRcwPhWrmo7k2iNZIlzNhukcpAEryoN6mAswlGCB0EmkGqVZd1PQFziQ==
   dependencies:
     css "^2.2.3"
     grommet-icons "^4.2.0"
@@ -12422,6 +12438,11 @@ validate-npm-package-name@^3.0.0:
   resolved "https://registry.yarnpkg.com/validate-npm-package-name/-/validate-npm-package-name-3.0.0.tgz#5fa912d81eb7d0c74afc140de7317f0ca7df437e"
   dependencies:
     builtins "^1.0.3"
+
+validator@^11.0.0:
+  version "11.0.0"
+  resolved "https://registry.yarnpkg.com/validator/-/validator-11.0.0.tgz#fb10128bfb1fd14ce4ed36b79fc94289eae70667"
+  integrity sha512-+wnGLYqaKV2++nUv60uGzUJyJQwYVOin6pn1tgEiFCeCQO60yeu3Og9/yPccbBX574kxIcEJicogkzx6s6eyag==
 
 value-equal@^0.4.0:
   version "0.4.0"
