@@ -1,0 +1,28 @@
+import React from 'react';
+import {Box, Paragraph, Form, FormField, Heading} from 'grommet';
+import Button from '../../components/button';
+
+const Confirm = () => {
+  return (
+    <Box justify="center" align="center">
+      <Heading>Confirm your identity</Heading>
+
+      <Paragraph>
+        You should receive a code by email or on your phone depending on what
+        you specified in the previous form.
+      </Paragraph>
+
+      <Paragraph>
+        Please enter this code in the field below so we can start gathering your
+        data.
+      </Paragraph>
+
+      <Form>
+        <FormField name="code" placeholder="Enter your code here" />
+        <Button>Confirm</Button>
+      </Form>
+    </Box>
+  );
+};
+
+export default Confirm;
