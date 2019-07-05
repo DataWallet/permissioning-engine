@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import {Box, TextInput, Button} from 'grommet';
 import {FormView, FormViewHide} from 'grommet-icons';
 
-const Password = ({...props}) => {
+const PasswordInput = ({...props}) => {
   const [reveal, setReveal] = useState(false);
   const Icon = reveal ? FormViewHide : FormView;
 
@@ -17,4 +17,4 @@ const Password = ({...props}) => {
   );
 };
 
-export default Password;
+export default PasswordInput;

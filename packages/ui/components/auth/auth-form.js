@@ -1,9 +1,10 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import {Form, FormField} from 'grommet';
 import {isEmail} from 'validator';
 
-import Button from '@datawallet/ui/components/button';
-import Password from './password';
+import Button from '../button';
+import PasswordInput from '../password-input';
 
 const validateEmail = email => (isEmail(email) ? null : 'Email is not valid');
 
@@ -18,12 +19,20 @@ const AuthForm = ({label, ...props}) => (
       required
       name="password"
       label="Password"
-      component={Password}
+      component={PasswordInput}
       validate={validatePassword}
     />
 
     <Button type="submit">{label}</Button>
   </Form>
 );
+
+AuthForm.propTypes = {
+  label: PropTypes.string,
+};
+
+AuthForm.defaultProps = {
+  label: 'Confirm',
+};
 
 export default AuthForm;

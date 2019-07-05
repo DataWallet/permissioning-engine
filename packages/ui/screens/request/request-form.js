@@ -2,7 +2,7 @@ import React from 'react';
 import {isEmail, isMobilePhone} from 'validator';
 import {Form, FormField} from 'grommet';
 
-import Button from '@datawallet/ui/components/button';
+import Button from '../../components/button';
 
 const validateId = fields =>
   fields.email || fields.phone
