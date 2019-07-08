@@ -1,9 +1,10 @@
 import React from 'react';
-import {Box, Collapsible} from 'grommet';
+import {Box, CheckBox, Collapsible} from 'grommet';
 import {FormUp, FormDown} from 'grommet-icons';
 import PropTypes from 'prop-types';
 import Button from '../button';
 import PermissionItem from './permission-item';
+import Squircle from '../squircle';
 
 const PermissionCategory = ({
   id,
@@ -61,6 +62,50 @@ PermissionCategory.propTypes = {
     .isRequired,
   selected: PropTypes.bool.isRequired,
   id: PropTypes.number.isRequired,
+};
+
+export const PlaceholderPermissionCategory = () => {
+  return (
+    <Box
+      background="white"
+      round="small"
+      height="xsmall"
+      align="center"
+      pad={{horizontal: 'medium'}}
+      direction="row"
+      width="large"
+      margin={{vertical: 'small'}}
+    >
+      <Box direction="row" align="center" flex={{grow: 1}}>
+        <Box width="4em">
+          <Squircle
+            round="medium"
+            justify="center"
+            align="center"
+            background="dark-5"
+            margin={{bottom: 'small'}}
+          />
+        </Box>
+        <Box
+          direction="row"
+          justify="between"
+          width="100vw"
+          pad={{bottom: 'medium'}}
+        >
+          <Box pad={{left: 'small'}}>
+            <Box
+              width="30em"
+              height="1em"
+              background="dark-5"
+              margin={{vertical: 'small'}}
+            />
+            <Box width="10em" height="1em" background="dark-5" />
+          </Box>
+          <CheckBox disabled toggle />
+        </Box>
+      </Box>
+    </Box>
+  );
 };
 
 export default PermissionCategory;

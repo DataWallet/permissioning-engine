@@ -1,6 +1,8 @@
 import React from 'react';
 import Container from '@datawallet/ui';
-import PermissionCategory from '@datawallet/ui/components/permissioning-app/permission-category';
+import PermissionCategory, {
+  PlaceholderPermissionCategory,
+} from '@datawallet/ui/components/permissioning-app/permission-category';
 import {storiesOf} from '@storybook/react';
 import {Ad} from 'grommet-icons';
 import permissionItems from '../../__mock__/permission-items';
@@ -52,5 +54,10 @@ storiesOf('Components/Permissioning App', module)
         permissionItems={permissionItems}
         selected
       />
+    </Container>
+  ))
+  .add('Permission - Loading', () => (
+    <Container boxBackground="light-1">
+      <PlaceholderPermissionCategory />
     </Container>
   ));
