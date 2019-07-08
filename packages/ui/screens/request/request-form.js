@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import {isEmail, isMobilePhone} from 'validator';
 import {Form, FormField} from 'grommet';
 
@@ -17,8 +18,8 @@ const validatePhone = (phone, fields) =>
   validateId(fields) ||
   (!phone || isMobilePhone(phone) ? null : 'Phone number is not valid');
 
-const RequestForm = ({...props}) => (
-  <Form {...props}>
+const RequestForm = ({onSubmit}) => (
+  <Form onSubmit={onSubmit}>
     <FormField name="email" label="Email" validate={validateEmail} />
     <FormField name="phone" label="Phone" type="tel" validate={validatePhone} />
     <FormField name="firstname" label="First name" required />
@@ -29,5 +30,9 @@ const RequestForm = ({...props}) => (
     <Button type="submit">Request your data</Button>
   </Form>
 );
+
+RequestForm.propTypes = {
+  onSubmit: PropTypes.func.isRequired,
+};
 
 export default RequestForm;

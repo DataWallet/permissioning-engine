@@ -1,8 +1,9 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import {Box, Paragraph, Form, FormField, Heading} from 'grommet';
 import Button from '../../components/button';
 
-const Confirm = () => {
+const Confirm = ({valid, onConfirm}) => {
   return (
     <Box justify="center" align="center">
       <Heading>Confirm your identity</Heading>
@@ -17,12 +18,22 @@ const Confirm = () => {
         data.
       </Paragraph>
 
-      <Form>
+      <Form onSubmit={e => onConfirm(e.target.elements.code.value)}>
         <FormField name="code" placeholder="Enter your code here" />
-        <Button>Confirm</Button>
+        {valid === false && (
+          <Paragraph color="status-critical">
+            The code your entered is not correct.
+          </Paragraph>
+        )}
+        <Button type="submit">Confirm</Button>
       </Form>
     </Box>
   );
+};
+
+Confirm.propTypes = {
+  valid: PropTypes.bool.isRequired,
+  onConfirm: PropTypes.func.isRequired,
 };
 
 export default Confirm;

@@ -1,23 +1,29 @@
 import React from 'react';
-import {Link} from 'react-router-dom';
+import PropTypes from 'prop-types';
 import {Box, Paragraph, Heading} from 'grommet';
+import Button from '../../components/button';
 
-const Home = () => {
+const Home = ({onAccount, onRequestForm}) => {
   return (
     <Box justify="center" align="center">
       <Heading>Welcome</Heading>
 
       <Paragraph>You can access your data in two ways:</Paragraph>
 
-      <Link to="/account">
+      <Button onClick={onAccount} mb={2}>
         Create an official GM account or use an existing one
-      </Link>
+      </Button>
 
-      <Link to="/request-form">
+      <Button onClick={onRequestForm}>
         Request your information without an account
-      </Link>
+      </Button>
     </Box>
   );
+};
+
+Home.propTypes = {
+  onAccount: PropTypes.func.isRequired,
+  onRequestForm: PropTypes.func.isRequired,
 };
 
 export default Home;
