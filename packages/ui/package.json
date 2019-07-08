@@ -11,6 +11,7 @@
   "files": [
     "components"
   ],
+  "source": true,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
