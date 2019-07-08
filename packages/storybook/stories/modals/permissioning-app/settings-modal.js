@@ -1,53 +1,51 @@
-import React from 'react';
-import {Button} from  'grommet';
+import React, {useState} from 'react';
+import {Button} from 'grommet';
 import Container from '@datawallet/ui';
 import SettingsModal from '@datawallet/ui/modals/permissioning-app/settings-modal';
 import {storiesOf} from '@storybook/react';
-import {MailOption, Location, Phone} from 'grommet-icons';
+import {Ad, Location} from 'grommet-icons';
+import permissionItems from '../../__mock__/permission-items';
 
-const permissionItems = [
+const permissionCategories = [
   {
-    name: "Email",
-    description: "Allow us to contact you via Email",
-    icon: <MailOption />,
+    categoryName: 'Marketing',
+    categoryShortDescription:
+      'these are all the ways in which GM would reach out to you to inform you about new product offerings',
+    categoryDescription:
+      'Allow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via Email,Allow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via Email',
+    categoryIcon: <Ad />,
+    data: ['Email', 'bla', 'bla2', 'bla3'],
     handleToggleChange: () => {},
+    permissionItems,
     selected: true,
   },
   {
-    name: "Location data",
-    description: "Help us improve search and property directions",
-    icon: <Location />,
+    categoryName: 'GPS',
+    categoryShortDescription:
+      'these are all the ways in which GM would reach out to you to inform you about new product offerings',
+    categoryDescription:
+      'Allow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via Email,Allow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via EmailAllow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via Email',
+    categoryIcon: <Location />,
+    data: ['Email', 'bla', 'bla2', 'bla3'],
     handleToggleChange: () => {},
-    selected: false,
+    permissionItems,
+    selected: true,
   },
-  {
-    name: "Phone",
-    description: "Allow us contact you via your phone number",
-    icon: <Phone />,
-    handleToggleChange: () => {},
-    selected: false,
-  },
-
 ];
-class SettingsModalStory extends React.Component {
-  state = {
-    visible: false
-  }
 
-  toggleModal = () => {
-    this.setState({visible: !this.state.visible});
-  }
-
-  render () {
-    return (
-      <Container boxBackground="light-1">
-        <Button label="click me!" onClick={this.toggleModal}/>
-        <SettingsModal permissionItems={permissionItems} onDismiss={this.toggleModal} visible={this.state.visible}/>
-      </Container>
-    );
-  }
-
-}
-
-storiesOf('Modals/Permissioning App', module)
-.add('Settings', () => {return <SettingsModalStory />});
+const SettingsModalStory = () => {
+  const [visible, setVisible] = useState(false);
+  return (
+    <Container boxBackground="light-1">
+      <Button label="click me!" onClick={() => setVisible(true)} />
+      <SettingsModal
+        permissionCategories={permissionCategories}
+        onDismiss={() => setVisible(false)}
+        visible={visible}
+      />
+    </Container>
+  );
+};
+storiesOf('Modals/Permissioning App', module).add('Settings', () => (
+  <SettingsModalStory />
+));
