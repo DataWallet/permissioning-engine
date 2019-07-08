@@ -1,7 +1,7 @@
 import React from 'react';
 import {BrowserRouter, Route} from 'react-router-dom';
 
-import Home from './screens/home';
+import Home from '@datawallet/ui/screens/request/home';
 
 const App = () => (
   <BrowserRouter>
