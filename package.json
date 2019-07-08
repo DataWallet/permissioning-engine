@@ -1,6 +1,9 @@
 {
   "name": "@datawallet/permissioning-engine",
   "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
   "husky": {
     "hooks": {
       "pre-commit": "lint-staged",
