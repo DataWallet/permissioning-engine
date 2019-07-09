@@ -1,5 +1,3 @@
-import http from 'http';
-import {parse} from 'url';
 import {promisify} from 'util';
 
 import bodyParser from 'body-parser';
@@ -14,6 +12,7 @@ import Cosmos from '@lunie/cosmos-api';
 
 import StorageService from './services/storage';
 import * as config from './config';
+import proxyRequest from './proxy';
 
 const app = express();
 
@@ -32,47 +31,37 @@ const corsOptions = {
 app.use(cors(corsOptions));
 
 const client = redis.createClient(config.redis);
+const getAsync = promisify(client.get).bind(client);
+const setAsync = promisify(client.set).bind(client);
 const storageImpl = {
-  get: promisify(client.get).bind(client),
-  has: promisify(client.exists).bind(client),
-  set: promisify(client.set).bind(client),
+  get: async id => {
+    const value = await getAsync(id);
+    try {
+      return JSON.parse(value);
+    } catch {
+      return value;
+    }
+  },
+  set: (id, value) =>
+    setAsync(id, typeof value === 'string' ? value : JSON.stringify(value)),
 };
 const getUserData = StorageService(storageImpl);
 const cosmos = new Cosmos(config.cosmosRestUrl, 'engine');
 
-function proxyRequest(clientReq, clientRes, url) {
-  const {hostname, port, pathname} = parse(url);
-  const options = {
-    hostname,
-    port,
-    path: pathname,
-    method: clientReq.method,
-    headers: clientReq.headers,
-  };
-  const proxy = http.request(options, proxyRes => {
-    clientRes.writeHead(proxyRes.statusCode, proxyRes.headers);
-    proxyRes.pipe(
-      clientRes,
-      {end: true},
-    );
-  });
-  clientReq.pipe(
-    proxy,
-    {end: true},
-  );
-  proxy.on('error', e => {
-    clientRes.status(500).end();
-    proxy.end();
-    console.log(e);
-  });
-}
-
 // health check
 app.get('/', (_, res) => res.status(200).send());
 
+app.post('/unsafe-add-keys', async (req, res) => {
+  const data = await storageImpl.get(req.body.id);
+  if (!data) {
+    await storageImpl.set(req.body.id, req.body.value);
+    return res.status(200).send();
+  }
+  return res.status(200).send();
+});
+
 app.use('/', async (req, res) => {
   if (req.method === 'GET') {
-    console.log('hier');
     return proxyRequest(req, res, config.cosmosRestUrl);
   }
 
@@ -80,12 +69,11 @@ app.use('/', async (req, res) => {
   const id = req.headers['x-signed-user-id'];
   const {cosmosAddress, publicKey, privateKey} = await getUserData(id);
 
-  const {included} = await cosmos.send(
+  const cosmosResult = await cosmos.send(
     cosmosAddress,
     {gas: '200000', memo: ''},
     [
       {
-        type: req.path,
         ...req.body,
       },
     ],
@@ -100,7 +88,7 @@ app.use('/', async (req, res) => {
       };
     },
   );
-  await included();
+  await cosmosResult.included();
   return res.status(200).send();
 });
 

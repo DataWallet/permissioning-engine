@@ -2,7 +2,8 @@ import {getNewWalletFromSeed, getSeed} from '@lunie/cosmos-keys';
 
 export default function storage(storageImplementation) {
   return async function get(id) {
-    const value = await storageImplementation.has(id);
+    const value = await storageImplementation.get(id);
+    console.log(value);
     if (value) {
       return value;
     }
