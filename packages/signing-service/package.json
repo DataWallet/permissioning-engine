@@ -1,5 +1,5 @@
 {
-  "name": "@datawallet/auth-service",
+  "name": "@datawallet/signing-service",
   "version": "0.2.0",
   "description": "> TODO: description",
   "author": "Alex Harley <alexbruceharley@gmail.com>",
@@ -18,28 +18,17 @@
       "esm"
     ]
   },
-  "peerDependencies": {
-    "user-api": "*"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/DataWallet/user-facing.git"
   },
   "scripts": {
-    "dev": "DEBUG=auth-service:* nodemon -r esm lib/bin/index.js",
-    "start": "DEBUG=auth-service:* node -r esm lib/bin/index.js",
-    "test": "./scripts/run-tests __tests__",
-    "watch:test": "scripts/run-tests --watch --verbose"
-  },
-  "bugs": {
-    "url": "https://github.com/DataWallet/user-facing/issues"
+    "dev": "DEBUG=signing-service:* nodemon -r esm lib/bin/index.js"
   },
   "dependencies": {
-    "@datawallet/common": "*",
-    "@datawallet/models": "*",
-    "bn.js": "^4.11.8",
+    "@lunie/cosmos-api": "0.0.22-dw",
+    "@lunie/cosmos-keys": "0.0.10-dw",
     "body-parser": "^1.18.3",
-    "connect-redis": "^3.4.1",
     "cookie-parser": "^1.4.4",
     "cors": "^2.8.5",
     "debug": "^4.1.1",
@@ -50,15 +39,6 @@
     "helmet": "^3.16.0",
     "jsonwebtoken": "^8.5.1",
     "morgan": "^1.9.1",
-    "passport": "^0.4.0",
-    "passport-facebook": "^3.0.0",
-    "passport-foursquare": "^1.0.0",
-    "passport-google-oauth2": "^0.2.0",
-    "passport-instagram": "^1.0.0",
-    "passport-pinterest": "^1.0.0",
-    "passport-spotify": "^1.0.1",
-    "passport-twitter": "^1.0.4",
-    "pg": "^7.10.0",
     "redis": "^2.8.0",
     "ua-parser-js": "^0.7.19"
   },

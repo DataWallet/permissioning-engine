@@ -47,6 +47,15 @@ dev-request-service: deps
 # -----------------------------------------------------------------------------
 # SERVER
 
+
+# -----------------------------------------------------------------------------
+# SIGNING-SERVICE
+.PHONY: dev-signing-service
+dev-signing-service:
+	docker-compose up -d
+	lerna run dev --scope=@datawallet/signing-service --stream
+
+
 # -----------------------------------------------------------------------------
 # STORYBOOK
 storybook: deps
