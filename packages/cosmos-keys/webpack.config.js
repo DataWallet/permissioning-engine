@@ -1,6 +1,8 @@
 const config = {
   devtool: 'cheap-source-map',
   entry: ['./src/index.ts'],
+  mode: 'development',
+  target: 'node',
   output: {
     path: `${__dirname}/lib`,
     filename: 'cosmos-keys.js',
