@@ -79,7 +79,7 @@ const sleep = n => new Promise(resolve => setTimeout(resolve, n));
           }),
         ),
       });
-      await sleep(1000);
+      await sleep(1500);
     }
   }
 

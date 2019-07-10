@@ -51,6 +51,7 @@ const cosmos = new Cosmos(config.cosmosRestUrl, 'engine');
 // health check
 app.get('/', (_, res) => res.status(200).send());
 
+// only add users who were initialised in the genesis here
 app.post('/unsafe-add-keys', async (req, res) => {
   const data = await storageImpl.get(req.body.id);
   if (!data) {
@@ -58,6 +59,69 @@ app.post('/unsafe-add-keys', async (req, res) => {
     return res.status(200).send();
   }
   return res.status(200).send();
+});
+
+// need to send it some coins (as an admin user)
+async function initialiseUser(userId) {
+  const [admin, user] = await Promise.all([
+    getUserData('admin'),
+    getUserData(userId),
+  ]);
+  const {included} = await cosmos.send(
+    admin.cosmosAddress,
+    {gas: '200000', memo: ''},
+    [
+      {
+        type: 'cosmos-sdk/MsgSend',
+        value: {
+          from_address: admin.cosmosAddress,
+          to_address: user.cosmosAddress,
+          amount: [
+            {
+              denom: 'dxt',
+              amount: '1',
+            },
+          ],
+        },
+      },
+    ],
+    signMsg => {
+      const signature = signWithPrivateKey(
+        signMsg,
+        Buffer.from(admin.privateKey, 'hex'),
+      );
+      return {
+        signature,
+        publicKey: Buffer.from(admin.publicKey, 'hex'),
+      };
+    },
+  );
+  await included();
+  return user;
+}
+
+app.get('/user/:user_id', async (req, res) => {
+  const exists = await storageImpl.get(req.params.user_id);
+  console.log('user exists', exists);
+
+  // doesnt exist in cosmos or redis
+  if (!exists) {
+    const {cosmosAddress} = await initialiseUser(req.params.user_id);
+    res.json({cosmosAddress}).send();
+    return;
+  }
+
+  // exists in redis but not in cosmos
+  const account = await fetch(
+    `${config.cosmosRestUrl}/auth/accounts/${exists.cosmosAddress}`,
+  ).then(x => x.json());
+  if (account.value.address.length === 0) {
+    const {cosmosAddress} = await initialiseUser(req.params.user_id);
+    res.json({cosmosAddress}).send();
+    return;
+  }
+
+  res.json({cosmosAddress: exists.cosmosAddress}).send();
 });
 
 app.use('/', async (req, res) => {
