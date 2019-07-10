@@ -1,73 +1,106 @@
-import React, { useState } from 'react';
-import {Accordion, AccordionPanel, Box, Button as GrommetButton, Collapsible, CheckBox, Text} from 'grommet';
+import React, {useState} from 'react';
+import {
+  Box,
+  Button as GrommetButton,
+  Collapsible,
+  CheckBox,
+  Text,
+} from 'grommet';
 import styled from 'styled-components';
-import truncate from 'lodash/truncate';
-import {FormUp, FormDown} from 'grommet-icons';
 import PropTypes from 'prop-types';
-import Button from '../button';
 import Squircle from '../squircle';
 
-const DataButton = styled(GrommetButton)`
-width: 100px;
-height: 30px;
-`
-
+const TextBox = styled(Box)`
+  max-width: 70%;
+`;
 
 const PermissionItem = ({
-  headline,
   name,
   description,
-  data=[],
+  shortDescription,
+  data,
   handleToggleChange,
   selected,
   icon,
 }) => {
-  const [open, setOpen] = useState(true);
   const [showMore, setShowMore] = useState(false);
   return (
     <Box
       background="white"
-      pad={{horizontal: "small", vertical: "small"}}
-      margin={{vertical: "small"}}
-      border={{side: 'bottom', color: "dark-5"}}
+      pad={{horizontal: 'small', vertical: 'small'}}
+      border={{side: 'bottom', color: 'dark-5'}}
+      overflow="scroll"
     >
-      <Box direction="row" align="center">
-        <Squircle
-          round="medium"
-          justify="center"
-          align="center"
-          background="dark-5"
-          margin={{left: "small"}}
-        >
-          {icon}
-        </Squircle>
-        <Box margin={{left: "small"}} flex={{grow: 3}}>
-          <Text weight="bold" size="large">
-            {name}
-          </Text>
-          <Box />
+      <Box direction="row" align="center" flex={{grow: 1}}>
+        <Box width="4em">
+          <Squircle
+            round="medium"
+            justify="center"
+            align="center"
+            background="dark-5"
+            margin={{bottom: 'small'}}
+          >
+            {icon}
+          </Squircle>
         </Box>
-        <Box direction="row" align="center">
+        <Box direction="row" justify="between" width="100vw">
+          <Box pad={{left: 'small'}}>
+            <Text weight="bold" size="medium">
+              {name}
+            </Text>
+            <TextBox pad={{bottom: 'small'}}>
+              <Text>{shortDescription}</Text>
+              <GrommetButton
+                plain
+                onClick={() => setShowMore(!showMore)}
+                label={
+                  <Text size="xsmall">
+                    {showMore ? 'Learn less' : 'Learn more'}
+                  </Text>
+                }
+              />
+            </TextBox>
+          </Box>
           <CheckBox checked={selected} toggle onChange={handleToggleChange} />
         </Box>
       </Box>
-      <Box margin={{top: "small"}} align="center">
-        <Button onClick={() => setOpen(!open)} icon={open ? <FormUp /> : <FormDown />} />
-      </Box>
-        <Collapsible open={open}>
-          <Box direction="row" margin={{top: "medium"}}>
-            {data.map(entry => <Box margin={{horizontal: "xsmall"}}><DataButton primary size="small" label={<Text>{entry}</Text>}/></Box>)}
+      <Box flex={{grow: 1}}>
+        <Collapsible open={showMore}>
+          <Box
+            pad={{left: '4.2em', vertical: 'small'}}
+            border={{side: 'top', color: 'dark-5'}}
+          >
+            <Text>{description}</Text>
           </Box>
         </Collapsible>
+      </Box>
+      <Box pad={{left: '3.7em'}} direction="row" flex={{grow: 1}}>
+        {data.map(entry => (
+          <Box key={entry} margin={{horizontal: 'xsmall'}}>
+            <GrommetButton
+              primary
+              size="small"
+              label={<Text size="small">{entry}</Text>}
+            />
+          </Box>
+        ))}
+      </Box>
     </Box>
   );
 };
 
+PermissionItem.defaultProps = {
+  description: '',
+  data: [],
+};
+
 PermissionItem.propTypes = {
   name: PropTypes.string.isRequired,
-  description: PropTypes.string.isRequired,
+  description: PropTypes.string,
+  shortDescription: PropTypes.string.isRequired,
   handleToggleChange: PropTypes.func.isRequired,
   selected: PropTypes.bool.isRequired,
+  data: PropTypes.arrayOf(PropTypes.string),
   icon: PropTypes.node.isRequired,
 };
 

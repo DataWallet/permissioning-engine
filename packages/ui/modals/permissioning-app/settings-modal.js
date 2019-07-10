@@ -1,53 +1,60 @@
 import React from 'react';
-import {Anchor, Button as GrommetButton, Box,  Layer, Text} from 'grommet';
-import {Close, History} from 'grommet-icons';
+import {Box, Button as GrommetButton, Layer} from 'grommet';
+import {Close} from 'grommet-icons';
 import PropTypes from 'prop-types';
-import Button from  '../../components/button';
-import PermissionItem from '../../components/permissioning-app/permission-item';
+import PermissionCategory from '../../components/permissioning-app/permission-category';
 
-const SettingsModal = ({
-  visible,
-  onDismiss,
-  permissionItems,
-}) => {
-  return (
-    <Box
-      background="white"
-      direction="row"
-    >
-      <Layer onEsc={onDismiss} onClickOutside={onDismiss}>
-        <Box round="small" background="white">
-          <Box align="end">
-            <GrommetButton onClick={onDismiss} icon={<Close size="small" />} />
-          </Box>
-          <Box height="xsmall" align="center" border={{side: "bottom", color: "dark-5"}} pad={{vertical: "medium", horizontal: "medium"}}>
-            <Text weight="bold">Set your data permissions</Text>
-          </Box>
-          <Box >
-            {permissionItems.map(({name, icon, description, handleToggleChange, selected}) =>
-               <PermissionItem
-                 key={name}
-                 name={name}
-                 icon={icon}
-                 description={description}
-                 handleToggleChange={handleToggleChange}
-                 selected
+class SettingsModal extends React.Component {
+  state = {
+    expandedCategoryId: null,
+  };
+
+  expand = ({id}) => () => {
+    const {expandedCategoryId} = this.state;
+    if (expandedCategoryId === id) {
+      this.setState({expandedCategoryId: null});
+    } else {
+      this.setState({expandedCategoryId: id});
+    }
+  };
+
+  render() {
+    const {visible, onDismiss, permissionCategories} = this.props;
+    const {expandedCategoryId} = this.state;
+    return (
+      <Box background="white" direction="row">
+        {visible && (
+          <Layer onEsc={onDismiss} onClickOutside={onDismiss}>
+            <Box round="small" background="white" overflow="scroll">
+              <Box align="end">
+                <GrommetButton
+                  onClick={onDismiss}
+                  icon={<Close size="small" />}
                 />
-            )}
-          </Box>
-          <Box align="center" pad={{vertical: "medium"}}>
-            <Button label={<Text weight="bold">Save settings</Text>} />
-            <Box margin={{top: "medium"}}>
-              <GrommetButton label={<Text color="secondary">View your data permission history</Text>} color="transparent" icon={<History size="medium" color="secondary" />}/>
+              </Box>
+              {permissionCategories.map((category, index) => (
+                <PermissionCategory
+                  key={category.categoryName}
+                  expand={this.expand}
+                  expanded={expandedCategoryId === index}
+                  id={index}
+                  {...category}
+                />
+              ))}
             </Box>
-          </Box>
-        </Box>
-      </Layer>
-    </Box>
-  );
-};
+          </Layer>
+        )}
+      </Box>
+    );
+  }
+}
 
 SettingsModal.propTypes = {
+  visible: PropTypes.bool.isRequired,
+  onDismiss: PropTypes.func.isRequired,
+  permissionCategories: PropTypes.arrayOf(
+    PropTypes.shape(PermissionCategory.propTypes),
+  ).isRequired,
 };
 
 export default SettingsModal;

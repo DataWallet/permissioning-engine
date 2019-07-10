@@ -9,10 +9,11 @@ storiesOf('Components/Permissioning App', module)
     <Container boxBackground="light-1">
       <PermissionItem
         name="Email"
-        description="Allow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via Email"
-        icon={<MailOption />}
+        shortDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin non odio commodo"
+        description="these are all the ways in which GM would reach out to you to inform you about new product offerings"
         handleToggleChange={() => {}}
         data={['Email', 'bla', 'bla2', 'bla3']}
+        icon={<MailOption />}
         selected
       />
     </Container>
@@ -22,6 +23,7 @@ storiesOf('Components/Permissioning App', module)
       <PermissionItem
         name="Email"
         description="Allow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via Email"
+        shortDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin non odio commodo"
         data={['Email', 'bla', 'bla2', 'bla3']}
         icon={<MailOption />}
         handleToggleChange={() => {}}
@@ -30,6 +32,7 @@ storiesOf('Components/Permissioning App', module)
       <PermissionItem
         name="Location data"
         description="Help us improve search and property directions"
+        shortDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin non odio commodo"
         data={['Email', 'bla', 'bla2', 'bla3']}
         icon={<Location />}
         handleToggleChange={() => {}}
@@ -38,6 +41,7 @@ storiesOf('Components/Permissioning App', module)
       <PermissionItem
         name="Phone"
         description="Allow us contact you via your phone number"
+        shortDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin non odio commodo"
         data={['Email', 'bla', 'bla2', 'bla3']}
         icon={<Phone />}
         handleToggleChange={() => {}}
