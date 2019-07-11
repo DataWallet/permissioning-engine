@@ -32,6 +32,6 @@
     "intl": "^1.2.5",
     "intl-pluralrules": "^1.0.3",
     "lodash": "^4.17.14",
-    "react-intl": "^2.9.0"
+    "react-intl": "^3.0.0-beta.17"
   }
 }
