@@ -18,10 +18,33 @@
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
   "scripts": {
-    "test": "echo \"Error: run tests from root\" && exit 1"
+    "test": "echo \"Error: run tests from root\" && exit 1",
+    "clean": "rm -r dist",
+    "build:minified": "parcel build src/index.html",
+    "build:debug": "parcel build src/index.html --no-minify",
+    "build": "yarn clean && yarn build:minified",
+    "watch": "yarn clean && parcel src/index.html"
   },
   "bugs": {
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
   },
-  "homepage": "https://github.com/DataWallet/permissioning-engine#readme"
+  "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
+  "devDependencies": {
+    "parcel-bundler": "^1.12.3"
+  },
+  "dependencies": {
+    "@datawallet/intl": "*",
+    "@datawallet/ui": "*",
+    "grommet": "^2.7.3",
+    "lodash": "^4.17.14",
+    "react": "^16.8.6",
+    "react-dom": "^16.8.6",
+    "react-helmet": "^5.2.1",
+    "react-intl": "^2.9.0",
+    "react-router": "^5.0.1",
+    "react-router-dom": "^5.0.1",
+    "sanitize.css": "^10.0.0",
+    "styled-components": "^4.3.2"
+  },
+  "source": true
 }
