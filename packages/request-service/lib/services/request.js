@@ -1,27 +1,11 @@
 import generate from 'nanoid/generate';
-import redis from '../redis';
+import {createUser} from '../helpers/user';
 
 const send = async () => {};
 const generateCode = () => generate('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', 6);
 
-async function createUser(id, code) {
-  const existing = await redis.get(`user:${id}`);
-
-  if (existing && existing.status === 'confirmed') {
-    throw new Error('A user with this ID was already confirmed');
-  }
-
-  const user = JSON.stringify({
-    code,
-    status: 'waiting',
-    date: Date.now(),
-  });
-
-  return redis.set(`user:${id}`, user);
-}
-
-async function sendConfirmationEmail(email, code) {
-  await createUser(email);
+async function sendConfirmationEmail(user, code) {
+  await createUser(user.email, code, user);
 
   const message = `
     YOUR CODE: ${code}
@@ -31,8 +15,8 @@ async function sendConfirmationEmail(email, code) {
   await send(message);
 }
 
-async function sendConfirmationPhone(phone, code) {
-  await createUser(phone, code);
+async function sendConfirmationPhone(user, code) {
+  await createUser(user.phone, code, user);
 
   const message = `
     YOUR CODE: ${code}
@@ -44,18 +28,15 @@ async function sendConfirmationPhone(phone, code) {
 
 export default async function request(req, res) {
   const user = req.body;
-
-  if (!user.email && !user.phone) {
-    res.status(400).send();
-  }
-
   const code = generateCode();
 
   try {
     if (user.email) {
-      await sendConfirmationEmail(user.email, code);
+      await sendConfirmationEmail(user, code);
     } else if (user.phone) {
-      await sendConfirmationPhone(user.phone, code);
+      await sendConfirmationPhone(user, code);
+    } else {
+      throw new Error('Not enough information to contact user back');
     }
   } catch (e) {
     res.status(500).json({error: e.message});

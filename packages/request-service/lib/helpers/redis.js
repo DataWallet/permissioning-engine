@@ -1,7 +1,7 @@
 import {promisify} from 'util';
 import redis from 'redis';
 
-import * as config from './config';
+import * as config from '../config';
 
 const client = redis.createClient(config.redis);
 
