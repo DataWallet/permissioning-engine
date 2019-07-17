@@ -8,6 +8,7 @@ const OuterBox = styled(Box)`
 `;
 
 const ContentBox = styled(Box)`
+  position: relative;
   max-width: 608px;
 `;
 
