@@ -14,7 +14,7 @@ export default function ManageDataDetails({items, title, subtitle}) {
       <Link to="/data">Go back</Link>
       <FormattedMessage id={title} tagName={Heading} />
       <FormattedMessage id={subtitle} tagName={Text} />
-      <Box gap="large">
+      <Box>
         {items.map(item => (
           <PermissionContainer
             render={() => (

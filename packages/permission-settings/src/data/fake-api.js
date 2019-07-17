@@ -21,18 +21,22 @@ const permissionItems = {
   '123': {
     name: 'gps coords',
     shortDescription: 'albert einstein made this possible',
+    data: ['Gps Data', 'Car Model'],
   },
   '456': {
     name: 'abs metrics',
     shortDescription: 'tokyo drift',
+    data: ['Tires', 'Inches'],
   },
   '789': {
     name: 'gas consumption',
     shortDescription: '1 dan / km',
+    data: ['Gas', 'Average Speed'],
   },
   '147': {
     name: 'breaks',
     shortDescription: 'gotta go fast',
+    data: ['Bathroom Usage'],
   },
 };
 

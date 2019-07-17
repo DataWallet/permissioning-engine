@@ -34,15 +34,17 @@ const PermissionItem = ({
               <Text color="dark-2" margin={{bottom: 'xsmall'}}>
                 {shortDescription}
               </Text>
-              <GrommetButton
-                plain
-                onClick={() => setShowMore(!showMore)}
-                label={
-                  <Text color="primary">
-                    {showMore ? 'Learn less' : 'Learn more'}
-                  </Text>
-                }
-              />
+              {description && (
+                <GrommetButton
+                  plain
+                  onClick={() => setShowMore(!showMore)}
+                  label={
+                    <Text color="primary">
+                      {showMore ? 'Learn less' : 'Learn more'}
+                    </Text>
+                  }
+                />
+              )}
             </TextBox>
           </Box>
           <CheckBox checked={selected} toggle onChange={handleToggleChange} />
