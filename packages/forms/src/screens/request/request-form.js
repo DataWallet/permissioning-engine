@@ -15,7 +15,7 @@ const RequestFormContainer = ({history}) => {
 
     await sendRequestForm(formData);
 
-    history.push('/confirm-identity');
+    history.push('/confirm-identity', {id: formData.email || formData.phone});
   }
 
   return <RequestForm onSubmit={handleSubmit} />;

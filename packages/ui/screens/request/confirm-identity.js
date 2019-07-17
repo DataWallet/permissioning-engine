@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import {Box, Paragraph, Form, FormField, Heading} from 'grommet';
 import Button from '../../components/button';
 
-const Confirm = ({valid, onConfirm}) => {
+const Confirm = ({code, valid, onConfirm}) => {
   return (
     <Box justify="center" align="center">
       <Heading>Confirm your identity</Heading>
@@ -19,7 +19,11 @@ const Confirm = ({valid, onConfirm}) => {
       </Paragraph>
 
       <Form onSubmit={e => onConfirm(e.target.elements.code.value)}>
-        <FormField name="code" placeholder="Enter your code here" />
+        <FormField
+          value={code}
+          name="code"
+          placeholder="Enter your code here"
+        />
         {valid === false && (
           <Paragraph color="status-critical">
             The code your entered is not correct.
@@ -32,6 +36,7 @@ const Confirm = ({valid, onConfirm}) => {
 };
 
 Confirm.propTypes = {
+  code: PropTypes.string.isRequired,
   valid: PropTypes.bool.isRequired,
   onConfirm: PropTypes.func.isRequired,
 };

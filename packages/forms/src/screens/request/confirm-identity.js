@@ -1,30 +1,30 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState} from 'react';
+import {parse} from 'qs';
 import ConfirmIdentity from '@datawallet/ui/screens/request/confirm-identity';
+import {sendConfirmationCode} from '../../services/request';
 
-const DEMO_CODE = 'QWERTY123';
-
-function useAlert(message) {
-  useEffect(() => {
-    setTimeout(() => alert(message), 1000);
-  }, []);
-}
-
-const ConfirmIdentityContainer = ({history}) => {
+const ConfirmIdentityContainer = ({history, location}) => {
   const [valid, setValid] = useState(true);
 
-  useAlert(
-    `This is an imaginary email to tell you your personal code:\n\n ${DEMO_CODE}`,
-  );
+  const params = parse(location.search.slice(1));
+  const id = location.state ? location.state.id : params.id;
 
-  function confirmIdentity(code) {
-    if (code === DEMO_CODE) {
+  async function confirmIdentity(code) {
+    try {
+      await sendConfirmationCode(id, code);
       history.push('/wait');
-    } else {
+    } catch (e) {
       setValid(false);
     }
   }
 
-  return <ConfirmIdentity valid={valid} onConfirm={confirmIdentity} />;
+  return (
+    <ConfirmIdentity
+      code={params.code}
+      valid={valid}
+      onConfirm={confirmIdentity}
+    />
+  );
 };
 
 export default ConfirmIdentityContainer;

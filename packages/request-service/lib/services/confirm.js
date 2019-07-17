@@ -21,7 +21,7 @@ export default async function confirm(req, res) {
       data: null, // clean personal information after it's sent out?
     });
 
-    log(`user "${user.id}" confirmed`);
+    log(`user "${id}" confirmed`);
 
     res.status(200).send();
   } catch (e) {

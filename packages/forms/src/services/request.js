@@ -5,6 +5,13 @@ function post(endpoint, data) {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify(data),
+  }).then(async res => {
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.error);
+    }
+
+    return res;
   });
 }
 
@@ -12,6 +19,6 @@ export function sendRequestForm(formData) {
   return post('/request', formData);
 }
 
-export function sendConfirmationCode(codeData) {
-  return post('/confirm', codeData);
+export function sendConfirmationCode(id, code) {
+  return post('/confirm', {id, code});
 }
