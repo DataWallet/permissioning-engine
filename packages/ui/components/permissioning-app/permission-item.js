@@ -27,34 +27,21 @@ const PermissionItem = ({
   return (
     <Box
       background="white"
-      pad={{horizontal: 'small', vertical: 'small'}}
-      border={{side: 'bottom', color: 'dark-5'}}
-      overflow="scroll"
+      pad={{horizontal: 'large', vertical: 'medium'}}
     >
       <Box direction="row" align="center" flex={{grow: 1}}>
-        <Box width="4em">
-          <Squircle
-            round="medium"
-            justify="center"
-            align="center"
-            background="dark-5"
-            margin={{bottom: 'small'}}
-          >
-            {icon}
-          </Squircle>
-        </Box>
         <Box direction="row" justify="between" width="100vw">
           <Box pad={{left: 'small'}}>
-            <Text weight="bold" size="medium">
+            <Text weight="bold" size="xlarge" margin={{bottom: "small"}}>
               {name}
             </Text>
-            <TextBox pad={{bottom: 'small'}}>
-              <Text>{shortDescription}</Text>
+            <TextBox pad={{bottom: 'small', top: "xsmall"}}>
+              <Text color="dark-2" margin={{bottom: "xsmall"}}>{shortDescription}</Text>
               <GrommetButton
                 plain
                 onClick={() => setShowMore(!showMore)}
                 label={
-                  <Text size="xsmall">
+                  <Text color="primary">
                     {showMore ? 'Learn less' : 'Learn more'}
                   </Text>
                 }
@@ -64,23 +51,20 @@ const PermissionItem = ({
           <CheckBox checked={selected} toggle onChange={handleToggleChange} />
         </Box>
       </Box>
-      <Box flex={{grow: 1}}>
+      <Box flex={{grow: 1}} pad={{bottom: "xlarge"}}>
         <Collapsible open={showMore}>
           <Box
-            pad={{left: '4.2em', vertical: 'small'}}
-            border={{side: 'top', color: 'dark-5'}}
+            pad={{left: "small", vertical: 'small'}}
           >
-            <Text>{description}</Text>
+            <Text color="dark-2">{description}</Text>
           </Box>
         </Collapsible>
       </Box>
-      <Box pad={{left: '3.7em'}} direction="row" flex={{grow: 1}}>
+      <Box direction="row" pad={{top: "medium", left:"medium"}} flex={{grow: 1}} border={{side: "top", color:"light-2"}}>
         {data.map(entry => (
-          <Box key={entry} margin={{horizontal: 'xsmall'}}>
+          <Box key={entry} height="2.5em" align="center" justify="center" margin={{horizontal: 'xsmall'}} background="light-2" round="medium">
             <GrommetButton
-              primary
-              size="small"
-              label={<Text size="small">{entry}</Text>}
+              label={<Text  color="dark-2">{entry}</Text>}
             />
           </Box>
         ))}
@@ -101,7 +85,6 @@ PermissionItem.propTypes = {
   handleToggleChange: PropTypes.func.isRequired,
   selected: PropTypes.bool.isRequired,
   data: PropTypes.arrayOf(PropTypes.string),
-  icon: PropTypes.node.isRequired,
 };
 
 export default PermissionItem;
