@@ -5,9 +5,9 @@ import {Switch, Route, Redirect} from 'react-router-dom';
 import {Box, Heading} from 'grommet';
 import {injectIntl} from 'react-intl';
 import Container from '@datawallet/ui';
-import ManageData from '@datawallet/ui/screens/manage-data';
 import Layout from '@datawallet/ui/components/permissioning-app/layout';
-import ManageDataDetails from '@datawallet/ui/screens/manage-data-details';
+import ManageDataContainer from './containers/manage-data';
+import ManageDataDetailsContainer from './containers/manage-data-details';
 
 function App({intl}) {
   const withLayout = Component => {
@@ -27,12 +27,16 @@ function App({intl}) {
       <Container boxBackground="light-2">
         <Switch>
           <Redirect path="/" exact to="/data" />
-          <Route path="/data" exact component={withLayout(ManageData)} />
+          <Route
+            path="/data"
+            exact
+            component={withLayout(ManageDataContainer)}
+          />
           {/* <Route path="/identity" component={null} /> */}
           {/* <Route path="/earn" component={null} /> */}
           {/* <Route path="/activity" component={null} /> */}
           {/* <Route path="/requests" component={null} /> */}
-          <Route path="/data/:id" component={ManageDataDetails} />
+          <Route path="/data/:id" component={ManageDataDetailsContainer} />
           <Route
             component={withLayout(() => (
               <Box alignContent="center" justify="center">

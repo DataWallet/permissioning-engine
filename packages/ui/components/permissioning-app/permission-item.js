@@ -8,7 +8,6 @@ import {
 } from 'grommet';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import Squircle from '../squircle';
 
 const TextBox = styled(Box)`
   max-width: 70%;
@@ -21,22 +20,20 @@ const PermissionItem = ({
   data,
   handleToggleChange,
   selected,
-  icon,
 }) => {
   const [showMore, setShowMore] = useState(false);
   return (
-    <Box
-      background="white"
-      pad={{horizontal: 'large', vertical: 'medium'}}
-    >
+    <Box background="white" pad={{horizontal: 'large', vertical: 'medium'}}>
       <Box direction="row" align="center" flex={{grow: 1}}>
         <Box direction="row" justify="between" width="100vw">
           <Box pad={{left: 'small'}}>
-            <Text weight="bold" size="xlarge" margin={{bottom: "small"}}>
+            <Text weight="bold" size="xlarge" margin={{bottom: 'small'}}>
               {name}
             </Text>
-            <TextBox pad={{bottom: 'small', top: "xsmall"}}>
-              <Text color="dark-2" margin={{bottom: "xsmall"}}>{shortDescription}</Text>
+            <TextBox pad={{bottom: 'small', top: 'xsmall'}}>
+              <Text color="dark-2" margin={{bottom: 'xsmall'}}>
+                {shortDescription}
+              </Text>
               <GrommetButton
                 plain
                 onClick={() => setShowMore(!showMore)}
@@ -51,21 +48,30 @@ const PermissionItem = ({
           <CheckBox checked={selected} toggle onChange={handleToggleChange} />
         </Box>
       </Box>
-      <Box flex={{grow: 1}} pad={{bottom: "xlarge"}}>
+      <Box flex={{grow: 1}} pad={{bottom: 'medium'}}>
         <Collapsible open={showMore}>
-          <Box
-            pad={{left: "small", vertical: 'small'}}
-          >
+          <Box pad={{left: 'small', vertical: 'small'}}>
             <Text color="dark-2">{description}</Text>
           </Box>
         </Collapsible>
       </Box>
-      <Box direction="row" pad={{top: "medium", left:"medium"}} flex={{grow: 1}} border={{side: "top", color:"light-2"}}>
+      <Box
+        direction="row"
+        pad={{top: 'medium', left: 'medium'}}
+        flex={{grow: 1}}
+        border={{side: 'top', color: 'light-2'}}
+      >
         {data.map(entry => (
-          <Box key={entry} height="2.5em" align="center" justify="center" margin={{horizontal: 'xsmall'}} background="light-2" round="medium">
-            <GrommetButton
-              label={<Text  color="dark-2">{entry}</Text>}
-            />
+          <Box
+            key={entry}
+            height="2.5em"
+            align="center"
+            justify="center"
+            margin={{horizontal: 'xsmall'}}
+            background="light-2"
+            round="medium"
+          >
+            <GrommetButton label={<Text color="dark-2">{entry}</Text>} />
           </Box>
         ))}
       </Box>

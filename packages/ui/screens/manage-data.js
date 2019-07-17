@@ -18,7 +18,8 @@ export default function ManageData() {
         defaultMessage="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
         tagName={Text}
       />
-      <Link to="/data/123">See detail</Link>
+      <Link to="/data/123">See detail - bad link</Link>
+      <Link to="/data/car">See detail - good link</Link>
     </Content>
   );
 }

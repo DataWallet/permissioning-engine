@@ -1,27 +1,39 @@
 import React from 'react';
-import {Box, Heading, Text} from 'grommet';
-import {FormUp, FormDown} from 'grommet-icons';
-import PropTypes from 'prop-types';
-import Button from '../button';
-import PermissionItem from './permission-item';
-import Squircle from '../squircle';
+import {func} from 'prop-types';
+import {Box} from 'grommet';
+import styled from 'styled-components';
 
-const PermissionContainer = ({
- render 
-}) => {
+const Shadow = styled.div`
+  position: absolute;
+  transform: translateY(25%);
+  width: 80%;
+  height: 80%;
+  border-radius: 24px;
+  background: rgba(0, 0, 0, 0.28);
+  filter: blur(21px);
+  & + div {
+    z-index: 1;
+  }
+`;
+
+const PermissionContainer = ({render}) => {
   return (
     <Box
-      background="white"
-      round="medium"
-      pad={{vertical: 'medium'}}
+      style={{position: 'relative'}}
+      margin={{bottom: 'large'}}
+      align="center"
+      flex={{shrink: 0}}
     >
+      <Shadow />
+      <Box background="white" round="medium" pad={{vertical: 'medium'}}>
         {render()}
+      </Box>
     </Box>
   );
 };
 
 PermissionContainer.propTypes = {
+  render: func.isRequired,
 };
-
 
 export default PermissionContainer;
