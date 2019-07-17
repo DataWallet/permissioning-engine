@@ -19,10 +19,11 @@
   },
   "scripts": {
     "test": "echo \"Error: run tests from root\" && exit 1",
-    "clean": "rm -r dist",
+    "clean": "rm -r dist .cache || exit 0",
     "build:minified": "parcel build src/index.html",
     "build:debug": "parcel build src/index.html --no-minify",
     "build": "yarn clean && yarn build:minified",
+    "start": "yarn watch",
     "watch": "yarn clean && parcel src/index.html"
   },
   "bugs": {
@@ -30,12 +31,16 @@
   },
   "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
   "devDependencies": {
+    "@babel/core": "^7.5.4",
+    "@babel/plugin-transform-runtime": "^7.5.0",
     "parcel-bundler": "^1.12.3"
   },
   "dependencies": {
     "@datawallet/intl": "*",
     "@datawallet/ui": "*",
+    "framer-motion": "^1.2.2",
     "grommet": "^2.7.3",
+    "jsonwebtoken": "^8.5.1",
     "lodash": "^4.17.14",
     "react": "^16.8.6",
     "react-dom": "^16.8.6",

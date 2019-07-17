@@ -11,7 +11,10 @@ dev-cosmos-api: deps
 # -----------------------------------------------------------------------------
 # DASHBOARD
 dev-dashboard: deps
-	lerna run --stream --scope=@datawallet/dashboard start
+	lerna run --stream \
+		--scope=@datawallet/dashboard \
+		--scope=@datawallet/dashboard-server \
+	start
 
 # -----------------------------------------------------------------------------
 # FORMS
