@@ -1,23 +1,22 @@
 import {generate as generateTheme} from 'grommet/themes/base';
 import {deepMerge} from 'grommet/utils';
 
-const fluoro = '#DEFF29';
+const babyBlue = '#0089F5';
 
 export const datawalletTheme = {
   global: {
     colors: {
-      'accent-1': fluoro,
-      'dark-1': '#222222',
-      'dark-2': '#333333',
-      'status-critical': '#F14B4B',
-      'dark-5': '#F2F2F2',
-      primary: fluoro,
-      secondary: '#999',
+      'accent-1': babyBlue,
+      'light-1': '#FFF',
+      'light-2': '#EFEFF4',
+      'dark-1': '#000',
+      'dark-2': '#8E8E93',
+      primary: babyBlue,
       text: {
-        dark: '#DADADA',
+        dark: '#000',
       },
       border: {
-        dark: '#4f4f4f',
+        dark: '#EFEFF4',
       },
     },
     font: {
@@ -30,26 +29,15 @@ export const datawalletTheme = {
   button: {
     border: {
       color: 'transparent',
-      radius: '8px',
+      radius: '6px',
     },
     primary: {
-      color: fluoro,
+      color: babyBlue,
     },
     extend: () => 'font-weight: 500;',
   },
   heading: {
     weight: 500,
-  },
-  checkBox: {
-    toggle: {
-      color: {light: 'secondary'},
-    },
-    color: {light: 'primary'},
-    hover: {
-      border: {
-        color: '',
-      },
-    },
   },
   layer: {
     background: 'dark-2',
