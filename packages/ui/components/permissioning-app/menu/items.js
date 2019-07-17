@@ -94,7 +94,7 @@ export default function MenuItems({
               <Heading color="white">GM</Heading>
             </Box>
           </Box>
-          <MenuLink to="/" exact>
+          <MenuLink to="/data">
             <MenuItemBox size={size}>
               <FormattedMessage
                 id="menu.manage-data"
