@@ -21,3 +21,9 @@ export const email = {
   default: 'accounts@datawallet.com',
   devs: 'dev@datawallet.com',
 };
+
+export const twilio = {
+  sid: process.env.TWILIO_SID,
+  token: process.env.TWILIO_TOKEN,
+  number: process.env.TWILIO_NUMBER,
+};

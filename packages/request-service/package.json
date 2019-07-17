@@ -22,7 +22,7 @@
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
   "scripts": {
-    "start": "DEBUG=signing-service:* nodemon --watch lib -r esm lib/bin/index.js"
+    "start": "DEBUG=request-service:* nodemon --watch lib -r esm lib/bin/index.js"
   },
   "dependencies": {
     "body-parser": "^1.18.3",
@@ -36,7 +36,8 @@
     "morgan": "^1.9.1",
     "nanoid": "^2.0.3",
     "nodemailer": "^6.3.0",
-    "redis": "^2.8.0"
+    "redis": "^2.8.0",
+    "twilio": "^3.33.1"
   },
   "devDependencies": {
     "ava": "^1.4.1",
