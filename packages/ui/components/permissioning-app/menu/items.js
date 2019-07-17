@@ -3,7 +3,7 @@ import {func, string, number} from 'prop-types';
 import styled from 'styled-components';
 import {Box, Text, Heading, Button} from 'grommet';
 import {LinkPrevious} from 'grommet-icons';
-import {Link} from 'react-router-dom';
+import {NavLink} from 'react-router-dom';
 import {FormattedMessage} from 'react-intl';
 import MenuButton from './button';
 
@@ -43,7 +43,7 @@ const Shadow = styled.div`
 `;
 
 const activeClassName = 'active';
-const MenuLink = styled(Link).attrs({
+const MenuLink = styled(NavLink).attrs({
   activeClassName,
 })`
   text-decoration: none;
@@ -53,7 +53,6 @@ const MenuLink = styled(Link).attrs({
     background: #efeff4; /*TODO*/
   }
 `;
-
 export default function MenuItems({
   size,
   onCloseMenu = null,
@@ -63,7 +62,12 @@ export default function MenuItems({
   return (
     <>
       {size === 'small' && <MenuButton onClick={onCloseMenu} isOpen />}
-      <Box background="light-1" height="100vh" pad={{horizontal: 'xlarge'}}>
+      <Box
+        background="light-1"
+        height="100vh"
+        pad={{horizontal: 'xlarge'}}
+        flex={{shrink: 0}}
+      >
         <Box
           pad={{top: '96px', bottom: '64px'}}
           margin={{horizontal: 'auto'}}
@@ -90,7 +94,7 @@ export default function MenuItems({
               <Heading color="white">GM</Heading>
             </Box>
           </Box>
-          <MenuLink to="/" className="active">
+          <MenuLink to="/" exact>
             <MenuItemBox size={size}>
               <FormattedMessage
                 id="menu.manage-data"
