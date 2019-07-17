@@ -140,7 +140,9 @@ export default function MenuItems({
                   pad={{horizontal: ifSmall(size, 'small', 'xsmall')}}
                 >
                   <Text color="light-1" size="small">
-                    <strong>{pendingRequests}</strong>
+                    <strong>
+                      {pendingRequests > 100 ? '100+' : pendingRequests}
+                    </strong>
                   </Text>
                 </Box>
               )}

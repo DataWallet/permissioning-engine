@@ -15,4 +15,14 @@ storiesOf('Components/Permissioning App/Layout', module)
     <Container boxBackground="dark-2">
       <Layout pendingRequests={2} />
     </Container>
+  ))
+  .add('With Many Pending Requests', () => (
+    <Container boxBackground="dark-2">
+      <Layout pendingRequests={99} />
+    </Container>
+  ))
+  .add('With Too Many Pending Requests', () => (
+    <Container boxBackground="dark-2">
+      <Layout pendingRequests={1822064} />
+    </Container>
   ));
