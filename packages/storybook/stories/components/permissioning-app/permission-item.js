@@ -1,23 +1,26 @@
-import React from 'react';
+import React, {useState} from 'react';
 import Container from '@datawallet/ui';
-import PermissionItem from '@datawallet/ui/components/permissioning-app/permission-item';
 import {storiesOf} from '@storybook/react';
-import {MailOption, Location, Phone} from 'grommet-icons';
+import PermissionItem from '@datawallet/ui/components/permissioning-app/permission-item';
 
-storiesOf('Components/Permissioning App', module)
-  .add('Permission - Single Item', () => (
+const ExampleContainer = () => {
+  const [toggled, setToggled] = useState(true);
+  return (
     <Container boxBackground="light-1">
       <PermissionItem
         name="Email"
         shortDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin non odio commodo"
         description="these are all the ways in which GM would reach out to you to inform you about new product offerings"
-        handleToggleChange={() => {}}
+        handleToggleChange={x => setToggled(x)}
         data={['Email', 'bla', 'bla2', 'bla3']}
-        icon={<MailOption />}
-        selected
+        selected={toggled}
       />
     </Container>
-  ))
+  );
+};
+
+storiesOf('Components/Permissioning App', module)
+  .add('Permission - Single Toggleable Item', () => <ExampleContainer />)
   .add('Permission - Mutlipe Items', () => (
     <Container boxBackground="light-1">
       <PermissionItem
@@ -25,7 +28,6 @@ storiesOf('Components/Permissioning App', module)
         description="Allow us to contact you via Email, Allow us to contact you via Email, Allow us to contact you via Email"
         shortDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin non odio commodo"
         data={['Email', 'bla', 'bla2', 'bla3']}
-        icon={<MailOption />}
         handleToggleChange={() => {}}
         selected
       />
@@ -34,7 +36,6 @@ storiesOf('Components/Permissioning App', module)
         description="Help us improve search and property directions"
         shortDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin non odio commodo"
         data={['Email', 'bla', 'bla2', 'bla3']}
-        icon={<Location />}
         handleToggleChange={() => {}}
         selected={false}
       />
@@ -43,7 +44,6 @@ storiesOf('Components/Permissioning App', module)
         description="Allow us contact you via your phone number"
         shortDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin non odio commodo"
         data={['Email', 'bla', 'bla2', 'bla3']}
-        icon={<Phone />}
         handleToggleChange={() => {}}
         selected
       />

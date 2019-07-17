@@ -1,13 +1,8 @@
 import React, {useState} from 'react';
-import {
-  Box,
-  Button as GrommetButton,
-  Collapsible,
-  CheckBox,
-  Text,
-} from 'grommet';
+import {Box, Button as GrommetButton, Collapsible, Text} from 'grommet';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
+import Toggle from '../toggle';
 
 const TextBox = styled(Box)`
   max-width: 70%;
@@ -47,7 +42,7 @@ const PermissionItem = ({
               )}
             </TextBox>
           </Box>
-          <CheckBox checked={selected} toggle onChange={handleToggleChange} />
+          <Toggle checked={selected} onChange={handleToggleChange} />
         </Box>
       </Box>
       <Box flex={{grow: 1}} pad={{bottom: 'medium'}}>
