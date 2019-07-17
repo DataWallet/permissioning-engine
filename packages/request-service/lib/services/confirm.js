@@ -1,4 +1,7 @@
+import debug from 'debug';
 import {getUser, updateUser, CONFIRMED} from '../helpers/user';
+
+const log = debug('request-service:confirm');
 
 export default async function confirm(req, res) {
   const {id, code} = req.body;
@@ -18,8 +21,11 @@ export default async function confirm(req, res) {
       data: null, // clean personal information after it's sent out?
     });
 
+    log(`user "${user.id}" confirmed`);
+
     res.status(200).send();
   } catch (e) {
+    log(`error: ${e.message}`);
     res.status(500).json({error: e.message});
   }
 }
