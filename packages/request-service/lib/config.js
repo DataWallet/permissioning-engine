@@ -1,6 +1,23 @@
+if (process.env.NODE_ENV !== 'production') {
+  require('dotenv').config(); // eslint-disable-line
+}
+
 export const redis = {
   host: process.env.REDIS_HOST || 'localhost',
   port: Number(process.env.REDIS_PORT) || 6379,
 };
 
-export const port = 5000;
+export const url = {
+  frontend: process.env.FRONTEND_URL,
+};
+
+export const port = process.env.PORT || 5000;
+
+export const email = {
+  url: process.env.AWS_SES_URL,
+  user: process.env.AWS_SES_USER,
+  password: process.env.AWS_SES_PASSWORD,
+  support: 'support@datawallet.com',
+  default: 'accounts@datawallet.com',
+  devs: 'dev@datawallet.com',
+};

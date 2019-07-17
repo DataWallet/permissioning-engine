@@ -1,5 +1,7 @@
 import generate from 'nanoid/generate';
 import {createUser} from '../helpers/user';
+import sendEmail from '../helpers/email';
+import {url} from '../config';
 
 const send = async () => {};
 const generateCode = () => generate('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', 6);
@@ -7,12 +9,17 @@ const generateCode = () => generate('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', 6);
 async function sendConfirmationEmail(user, code) {
   await createUser(user.email, code, user);
 
-  const message = `
-    YOUR CODE: ${code}
+  const to = user.email;
+  const subject = 'Confirm your identity';
+
+  const body = `
+    <p>YOUR CODE:</p>
+    <h1>${code}</h1>
+
+    <a href="${url.frontend}/confirm-identity?code=${code}">Go to this address to confirm your identity</a>
   `;
 
-  // @TODO: emails
-  await send(message);
+  await sendEmail({to, subject, body});
 }
 
 async function sendConfirmationPhone(user, code) {
