@@ -1,9 +1,10 @@
 import React from 'react';
 import RequestForm from '@datawallet/ui/screens/request/request-form';
+import {sendRequestForm} from '../../services/request';
 
 const RequestFormContainer = ({history}) => {
-  function handleSubmit(e) {
-    const data = {
+  async function handleSubmit(e) {
+    const formData = {
       email: e.target.elements.email.value,
       phone: e.target.elements.phone.value,
       firstname: e.target.elements.firstname.value,
@@ -12,7 +13,7 @@ const RequestFormContainer = ({history}) => {
       address: e.target.elements.address.value,
     };
 
-    console.log('POST /request-form:', data);
+    await sendRequestForm(formData);
 
     history.push('/confirm-identity');
   }
