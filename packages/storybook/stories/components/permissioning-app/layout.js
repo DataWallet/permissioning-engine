@@ -5,33 +5,87 @@ import {storiesOf} from '@storybook/react';
 import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import ManageData from '@datawallet/ui/screens/manage-data';
 
+const categories = [
+  {
+    name: 'Marketing and communications',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+  },
+  {
+    name: 'Emergency Services',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+  },
+  {
+    name: 'Location Services',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+  },
+  {
+    name: 'Engineering and product improvement',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+  },
+  {
+    name: 'Data sharing with our partners',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+  },
+];
+
+const dataPointGroup = [
+  {
+    heading: 'GM ID account and vehicle information',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    selected: true,
+  },
+  {
+    heading: 'GM Onstar Services information',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    selected: false,
+  },
+  {
+    heading: 'Vehicle Telemetry information',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    selected: false,
+  },
+  {
+    heading: 'Advertising Partner information',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    selected: true,
+  },
+];
 storiesOf('Components/Permissioning App/Layout', module)
   .addDecorator(StoryRouter())
   .add('Default', () => (
     <Container boxBackground="light-2">
       <Layout>
-        <ManageData />
+        <ManageData categories={categories} dataPointGroup={dataPointGroup}  />
       </Layout>
     </Container>
   ))
   .add('With Pending Requests', () => (
     <Container boxBackground="light-2">
       <Layout pendingRequests={2}>
-        <ManageData />
+        <ManageData categories={categories} dataPointGroup={dataPointGroup}  />
       </Layout>
     </Container>
   ))
   .add('With Many Pending Requests', () => (
     <Container boxBackground="light-2">
       <Layout pendingRequests={99}>
-        <ManageData />
+        <ManageData categories={categories} dataPointGroup={dataPointGroup}  />
       </Layout>
     </Container>
   ))
   .add('With Too Many Pending Requests', () => (
     <Container boxBackground="light-2">
       <Layout pendingRequests={1822064}>
-        <ManageData />
+        <ManageData categories={categories} dataPointGroup={dataPointGroup}  />
       </Layout>
     </Container>
   ));

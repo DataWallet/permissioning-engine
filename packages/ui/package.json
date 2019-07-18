@@ -33,6 +33,7 @@
     "react-intl": "^2.9.0",
     "react-router": "^5.0.1",
     "react-router-dom": "^5.0.1",
+    "react-toggle": "^4.0.2",
     "styled-components": "^4.3.2"
   },
   "devDependencies": {

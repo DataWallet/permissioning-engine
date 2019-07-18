@@ -33,6 +33,7 @@
   "dependencies": {
     "@datawallet/intl": "*",
     "@datawallet/ui": "*",
+    "@svgr/parcel-plugin-svgr": "^4.3.2",
     "grommet": "^2.7.3",
     "grommet-icons": "^4.2.0",
     "lodash": "^4.17.14",

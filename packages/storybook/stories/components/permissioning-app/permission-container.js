@@ -9,6 +9,34 @@ import PermissionRequest from '@datawallet/ui/components/permissioning-app/permi
 import PermissionItem, {
   PermissionItemPlaceholder,
 } from '@datawallet/ui/components/permissioning-app/permission-item';
+import DataPoint from '@datawallet/ui/components/permissioning-app/data-point-group';
+ 
+const dataPointGroup = [
+  {
+    heading: 'GM ID account and vehicle information',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    selected: true,
+  },
+  {
+    heading: 'GM Onstar Services information',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    selected: false,
+  },
+  {
+    heading: 'Vehicle Telemetry information',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    selected: false,
+  },
+  {
+    heading: 'Advertising Partner information',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    selected: true,
+  },
+];
 
 storiesOf('Components/Permissioning App/Container', module)
   .add('With permission categories', () => (
@@ -108,7 +136,24 @@ storiesOf('Components/Permissioning App/Container', module)
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <PermissionContainer
           render={() => {
-            return <PermissionItemPlaceholder />;
+            return (
+              <PermissionItemPlaceholder />
+            );
+          }}
+        />
+      </Box>
+    </Container>
+  ))
+  .add('With data point', () => (
+    <Container boxBackground="dark-2">
+      <Box pad={{vertical: 'small', horizontal: 'small'}}>
+        <PermissionContainer
+          render={() => {
+            return (
+              <DataPoint
+                dataPointGroup={dataPointGroup}
+              />
+            );
           }}
         />
       </Box>

@@ -1,57 +1,64 @@
 import React from 'react';
-import {Box, Heading, Text} from 'grommet';
-import {FormNext} from 'grommet-icons';
+import {Box, Text} from 'grommet';
 import PropTypes from 'prop-types';
-import Button from '../button';
-import PermissionItem from './permission-item';
-import Squircle from '../squircle';
 import styled from 'styled-components';
 
 const TextBox = styled(Box)`
-  max-width: 70%;
+  max-width: 80%;
 `;
 
 const PermissionRequest = ({
-  title, 
+  title,
   heading,
   requestedAt,
   status,
-  statusIcon
+  statusIcon,
 }) => {
   return (
-    <Box
-      background="white"
-      pad={{horizontal: 'large', vertical: 'medium'}}
-      flex={{grow: 1}}
-    >
-        <Box border={{side: "bottom", color: "light-2"}} pad={{bottom: "small"}}>
-          <Text weight="bold" size="large"> {title} </Text>
+    <Box background="white" width="100vw">
+      <Box
+        border={{side: 'bottom', color: 'light-2'}}
+        pad={{horizontal: 'large', vertical: 'small'}}
+      >
+        <Text weight="bold" size="medium">
+          {' '}
+          {title}{' '}
+        </Text>
+      </Box>
+      <Box direction="row">
+        <Box flex={{grow: 1}} pad={{vertical: 'medium', horizontal: 'large'}}>
+          <TextBox margin={{bottom: 'small'}}>
+            <Text size="xlarge">{heading}</Text>
+          </TextBox>
+          <TextBox>
+            <Text size="small" color="dark-2">
+              Requested {requestedAt}
+            </Text>
+            <Text size="small" color="dark-2">
+              {status}
+            </Text>
+          </TextBox>
         </Box>
-        <Box direction="row">
-          <Box flex={{grow: 1}}>
-            <TextBox margin={{vertical: 'small'}} pad={{bottom: "small", top: "medium"}}>
-              <Text size="xxlarge" weight="bold">{heading}</Text>
-            </TextBox>
-            <TextBox>
-              <Text margin={{vertical: "xsmall"}} color="dark-2">
-                Requested {requestedAt}
-              </Text>
-              <Text color="dark-2">
-                {status}
-              </Text>
-            </TextBox>
-          </Box>
-          <Box pad={{top: 'large'}}>
+        {statusIcon && (
+          <Box pad={{vertical: 'medium', horizontal: 'large'}}>
             {statusIcon}
           </Box>
-        </Box>
-
+        )}
+      </Box>
     </Box>
   );
 };
 
-PermissionRequest.propTypes = {
+PermissionRequest.defaultProps = {
+  statusIcon: null,
 };
 
+PermissionRequest.propTypes = {
+  title: PropTypes.string.isRequired,
+  heading: PropTypes.string.isRequired,
+  requestedAt: PropTypes.string.isRequired,
+  status: PropTypes.string.isRequired,
+  statusIcon: PropTypes.node,
+};
 
 export default PermissionRequest;

@@ -1,67 +1,91 @@
 import React from 'react';
-import {Box, Heading, Text} from 'grommet';
+import PropTypes from 'prop-types';
+import {Box, Text} from 'grommet';
 import {FormattedMessage} from 'react-intl';
-import {Link} from 'react-router-dom';
-import styled from 'styled-components';
 import PermissionContainer from '../components/permissioning-app/permission-container';
 import PermissionCategory from '../components/permissioning-app/permission-category';
-import theme from '@datawallet/ui/theme/dark';
+import PermissionRequest from '../components/permissioning-app/permission-request';
+import DataPointGroup from '../components/permissioning-app/data-point-group';
 
 import Content from '../components/permissioning-app/content';
 
-
-export default function ManageData() {
+export default function ManageData({categories, dataPointGroup, requests}) {
   return (
     <Content>
-      <Box margin={{vertical: "large"}}>
-      <Box pad={{horizontal: "medium"}} margin={{bottom: "xlarge"}}>
-        <FormattedMessage
-          id="manage-data.title"
-          defaultMessage="How we use your data"
-        >
-            j{txt => <Text margin={{bottom: "medium"}} size="2.85em" weight="bold">{txt}</Text>}
-        </FormattedMessage>
+      <Box margin={{vertical: 'large'}}>
+        <Box pad={{horizontal: 'large'}} margin={{bottom: 'xlarge'}}>
+          <FormattedMessage
+            id="manage-data.title"
+            defaultMessage="How we use your data"
+          >
+            {txt => (
+              <Text margin={{bottom: 'medium'}} size="2.85em" weight="bold">
+                {txt}
+              </Text>
+            )}
+          </FormattedMessage>
           <FormattedMessage
             id="manage-data.subtitle"
             defaultMessage="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
           >
-            
             {txt => <Text size="large">{txt}</Text>}
           </FormattedMessage>
+        </Box>
+        <PermissionContainer
+          render={() =>
+            categories.map(({name, description}) => (
+              <PermissionCategory
+                key={name}
+                name={name}
+                description={description}
+              />
+            ))
+          }
+        />
       </Box>
-      <PermissionContainer render={() => (
-        <>
-          <PermissionCategory name="Marketing and communications" description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum." />
-          <PermissionCategory name="Marketing and communications" description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum." />
-          <PermissionCategory name="Marketing and communications" description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum." />
-          <PermissionCategory name="Marketing and communications" description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum." border={{style: "hidden"}} />
-        </>
-      )}/>
-    </Box>
 
-      <Box margin={{vertical: "large"}}>
-      <Box pad={{horizontal: "medium"}} margin={{bottom: "xlarge"}}>
-        <FormattedMessage
-          id="manage-data.title"
-          defaultMessage="How we use your data"
-        >{txt => <Text margin={{bottom: "medium"}} size="2.85em" weight="bold">{txt}</Text>}</FormattedMessage>
+      <Box margin={{vertical: 'large'}}>
+        <Box pad={{horizontal: 'large'}} margin={{bottom: 'xlarge'}}>
+          <FormattedMessage
+            id="manage-data.title"
+            defaultMessage="How we use your data"
+          >
+            {txt => (
+              <Text margin={{bottom: 'medium'}} size="2.85em" weight="bold">
+                {txt}
+              </Text>
+            )}
+          </FormattedMessage>
           <FormattedMessage
             id="manage-data.subtitle"
             defaultMessage="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
           >
-            
             {txt => <Text size="large">{txt}</Text>}
           </FormattedMessage>
+        </Box>
+        <PermissionContainer
+          render={() => <DataPointGroup dataPointGroup={dataPointGroup} />}
+        />
+        {requests.map(request => {
+          return (
+            <PermissionContainer
+              key={request.heading}
+              render={() => <PermissionRequest {...request} />}
+            />
+          );
+        })}
       </Box>
-      <PermissionContainer render={() => (
-        <>
-          <PermissionCategory name="Marketing and communications" description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum." />
-          <PermissionCategory name="Marketing and communications" description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum." />
-          <PermissionCategory name="Marketing and communications" description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum." />
-          <PermissionCategory name="Marketing and communications" description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum." border={{style: "hidden"}} />
-        </>
-      )}/>
-    </Box>
     </Content>
   );
 }
+
+ManageData.defaultProps = {
+  requests: [],
+};
+
+ManageData.propTypes = {
+  categories: PropTypes.arrayOf(PropTypes.shape(PermissionCategory.propTypes))
+    .isRequired,
+  requests: PropTypes.arrayOf(PropTypes.shape(PermissionRequest.propTypes)),
+  ...DataPointGroup.proptTypes,
+};

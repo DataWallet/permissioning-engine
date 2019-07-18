@@ -36,6 +36,18 @@ export const datawalletTheme = {
     },
     extend: () => 'font-weight: 500;',
   },
+  checkBox: {
+    hover: {
+      border: {
+        color: {
+          light: 'primary',
+        },
+      },
+    },
+    color: {
+      light: 'primary',
+    },
+  },
   heading: {
     weight: 500,
   },

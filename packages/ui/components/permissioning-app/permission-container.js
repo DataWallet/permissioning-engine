@@ -25,7 +25,7 @@ const PermissionContainer = ({render}) => {
       flex={{shrink: 0}}
     >
       <Shadow />
-      <Box background="white" round="medium" pad={{vertical: 'medium'}}>
+      <Box background="white" round="medium" pad={{vertical: 'small'}}>
         {render()}
       </Box>
     </Box>
