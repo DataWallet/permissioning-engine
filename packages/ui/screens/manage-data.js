@@ -1,35 +1,31 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {Box, Text} from 'grommet';
-import {FormattedMessage} from 'react-intl';
+import {Box} from 'grommet';
 import PermissionContainer from '../components/permissioning-app/permission-container';
 import PermissionCategory from '../components/permissioning-app/permission-category';
 import PermissionRequest from '../components/permissioning-app/permission-request';
 import DataPointGroup from '../components/permissioning-app/data-point-group';
 
 import Content from '../components/permissioning-app/content';
+import FormattedText from '../components/formatted-text';
 
 export default function ManageData({categories, dataPointGroup, requests}) {
   return (
     <Content>
       <Box margin={{vertical: 'large'}}>
         <Box pad={{horizontal: 'large'}} margin={{bottom: 'xlarge'}}>
-          <FormattedMessage
+          <FormattedText
             id="manage-data.title"
             defaultMessage="How we use your data"
-          >
-            {txt => (
-              <Text margin={{bottom: 'medium'}} size="2.85em" weight="bold">
-                {txt}
-              </Text>
-            )}
-          </FormattedMessage>
-          <FormattedMessage
+            margin={{bottom: 'medium'}}
+            size="2.85em"
+            weight="bold"
+          />
+          <FormattedText
             id="manage-data.subtitle"
             defaultMessage="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
-          >
-            {txt => <Text size="large">{txt}</Text>}
-          </FormattedMessage>
+            size="large"
+          />
         </Box>
         <PermissionContainer
           render={() =>
@@ -47,22 +43,18 @@ export default function ManageData({categories, dataPointGroup, requests}) {
 
       <Box margin={{vertical: 'large'}}>
         <Box pad={{horizontal: 'large'}} margin={{bottom: 'xlarge'}}>
-          <FormattedMessage
+          <FormattedText
             id="manage-data.title"
             defaultMessage="How we use your data"
-          >
-            {txt => (
-              <Text margin={{bottom: 'medium'}} size="2.85em" weight="bold">
-                {txt}
-              </Text>
-            )}
-          </FormattedMessage>
-          <FormattedMessage
+            margin={{bottom: 'medium'}}
+            size="2.85em"
+            weight="bold"
+          />
+          <FormattedText
             id="manage-data.subtitle"
             defaultMessage="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
-          >
-            {txt => <Text size="large">{txt}</Text>}
-          </FormattedMessage>
+            size="large"
+          />
         </Box>
         <PermissionContainer
           render={() => <DataPointGroup dataPointGroup={dataPointGroup} />}

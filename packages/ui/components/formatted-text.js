@@ -4,9 +4,9 @@ import {FormattedMessage} from 'react-intl';
 
 export default function FormattedText({
   id,
-  description,
-  defaultMessage,
-  values,
+  description = null,
+  defaultMessage = null,
+  values = undefined,
   ...textProps
 }) {
   return (

@@ -1,9 +1,8 @@
 import React, {useEffect} from 'react';
 import styled from 'styled-components';
 import {arrayOf, shape, string, number} from 'prop-types';
-import {Text, Box} from 'grommet';
+import {Box} from 'grommet';
 import {LinkPrevious} from 'grommet-icons';
-import {FormattedMessage} from 'react-intl';
 import {Link} from 'react-router-dom';
 import ContentLoader from 'react-content-loader';
 
@@ -13,6 +12,7 @@ import PermissionContainer from '../components/permissioning-app/permission-cont
 import PermissionItem, {
   PermissionItemPlaceholder,
 } from '../components/permissioning-app/permission-item';
+import FormattedText from '../components/formatted-text';
 
 const BackBox = styled.div`
   position: absolute;
@@ -121,22 +121,13 @@ export default function ManageDataDetails({items, title, subtitle}) {
         </Link>
       </BackBox>
       <Box pad={{horizontal: 'large', bottom: '50px'}} gap="medium">
-        <FormattedMessage id={title}>
-          {text => (
-            <Text size="38px">
-              <strong>{text}</strong>
-            </Text>
-          )}
-        </FormattedMessage>
-        <FormattedMessage id={subtitle}>
-          {text => <Text size="21px">{text}</Text>}
-        </FormattedMessage>
+        <FormattedText id={title} size="38px" />
+        <FormattedText id={subtitle} size="21px" />
       </Box>
       <Box gap="medium">
         {items.map((item, i) => (
-          // eslint-disable-next-line react/no-array-index-key
           <PermissionContainer
-            key={i}
+            key={i} // eslint-disable-line react/no-array-index-key
             render={() => (
               <PermissionItem
                 name={item.name}

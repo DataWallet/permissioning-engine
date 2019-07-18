@@ -4,8 +4,8 @@ import styled from 'styled-components';
 import {Box, Text, Heading, Button} from 'grommet';
 import {LinkPrevious} from 'grommet-icons';
 import {NavLink} from 'react-router-dom';
-import {FormattedMessage} from 'react-intl';
 import MenuButton from './button';
+import FormattedText from '../../formatted-text';
 
 const ifSmall = (size, whenSmall, whenLarge) =>
   size === 'small' ? whenSmall : whenLarge;
@@ -13,8 +13,6 @@ const ifSmall = (size, whenSmall, whenLarge) =>
 const Separator = props => (
   <Box fill="horizontal" border={{side: 'bottom'}} {...props} />
 );
-
-const MenuText = props => <Text size="large" {...props} />;
 
 // eslint-disable-next-line react/prop-types
 const MenuItem = ({size, ...props}) => (
@@ -96,46 +94,46 @@ export default function MenuItems({
           </Box>
           <MenuLink to="/data">
             <MenuItemBox size={size}>
-              <FormattedMessage
+              <FormattedText
                 id="menu.manage-data"
                 defaultMessage="Manage your data"
-                tagName={MenuText}
+                size="large"
               />
             </MenuItemBox>
           </MenuLink>
           <MenuLink to="/identity">
             <MenuItemBox size={size}>
-              <FormattedMessage
+              <FormattedText
                 id="menu.manage-identity"
                 defaultMessage="Manage your Identity"
-                tagName={MenuText}
+                size="large"
               />
             </MenuItemBox>
           </MenuLink>
           <MenuLink to="/earn">
             <MenuItemBox size={size}>
-              <FormattedMessage
+              <FormattedText
                 id="menu.earn"
                 defaultMessage="Earn Rewards"
-                tagName={MenuText}
+                size="large"
               />
             </MenuItemBox>
           </MenuLink>
           <MenuLink to="/activity">
             <MenuItemBox size={size}>
-              <FormattedMessage
+              <FormattedText
                 id="menu.activity"
                 defaultMessage="Activity"
-                tagName={MenuText}
+                size="large"
               />
             </MenuItemBox>
           </MenuLink>
           <MenuLink to="/requests">
             <MenuItemBox size={size} direction="row" align="center" gap="small">
-              <FormattedMessage
+              <FormattedText
                 id="menu.requests"
                 defaultMessage="Requests"
-                tagName={MenuText}
+                size="large"
               />
               {pendingRequests > 0 && (
                 <Box
@@ -155,10 +153,10 @@ export default function MenuItems({
           <Separator pad={{bottom: 'medium'}} />
           <MenuLink to="/help">
             <MenuItemBox size={size}>
-              <FormattedMessage
+              <FormattedText
                 id="menu.help"
                 defaultMessage="Help"
-                tagName={MenuText}
+                size="large"
               />
             </MenuItemBox>
           </MenuLink>
@@ -169,10 +167,10 @@ export default function MenuItems({
               plain
               onClick={onCloseApp}
               label={
-                <FormattedMessage
+                <FormattedText
                   id="menu.back"
                   defaultMessage="Back to GM"
-                  tagName={MenuText}
+                  size="large"
                 />
               }
             />
