@@ -26,7 +26,7 @@ export function useFetch(url, options) {
   return {response, fetching, error};
 }
 
-export function useFetchFakeApi(path) {
+export function useFetchFakeApi(path, delay = 200) {
   const [response, setResponse] = useState(null);
   const [fetching, setFetching] = useState(true);
   const [error, setError] = useState(null);
@@ -34,7 +34,7 @@ export function useFetchFakeApi(path) {
   useEffect(() => {
     setFetching(true);
     const fetchData = () =>
-      fetchFakeApi(path)
+      fetchFakeApi(path, delay)
         .then(res => {
           setResponse(res);
           setFetching(false);

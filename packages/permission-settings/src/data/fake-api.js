@@ -6,13 +6,15 @@ const permissionSets = [
       {item_id: '147', default_value: true},
     ],
     name: 'Car stuff',
-    description: 'Does stuff with cars',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa.',
     set_id: 'car',
   },
   {
     items: [{item_id: '789', default_value: false}],
     name: 'Spendings',
-    description: 'How much your car cost you?',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa.',
     set_id: 'spendings',
   },
 ];
@@ -52,20 +54,20 @@ const permissionItems = {
   },
 };
 
-function slowResolve(value, ms = 200) {
+function slowResolve(value, ms) {
   return new Promise(resolve => {
     setTimeout(() => resolve(value), ms);
   });
 }
-function slowReject(err, ms = 200) {
+function slowReject(err, ms) {
   return new Promise((resolve, reject) => {
     setTimeout(() => reject(err), ms);
   });
 }
 
-export default function fetchFakeApi(path) {
+export default function fetchFakeApi(path, delay = 200) {
   if (path === '/permissions/sets') {
-    return slowResolve(permissionSets);
+    return slowResolve(permissionSets, delay);
   }
   if (path.startsWith('/permissions/sets/')) {
     const id = path.split('/permissions/sets/')[1];
@@ -73,6 +75,7 @@ export default function fetchFakeApi(path) {
     if (!permissionSet) {
       return slowReject(
         new Error(`404 - permissionSet with id=${id} not found`),
+        delay,
       );
     }
     const response = {
@@ -82,8 +85,8 @@ export default function fetchFakeApi(path) {
         itemId,
       })),
     };
-    return slowResolve(response);
+    return slowResolve(response, delay);
   }
 
-  return slowReject(new Error('404'));
+  return slowReject(new Error('404'), delay);
 }

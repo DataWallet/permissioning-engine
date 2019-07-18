@@ -1,6 +1,8 @@
 import React from 'react';
 import {Link} from 'react-router-dom';
-import ManageDataDetails from '@datawallet/ui/screens/manage-data-details';
+import ManageDataDetails, {
+  ManageDataDetailsPlaceholder,
+} from '@datawallet/ui/screens/manage-data-details';
 import Content from '@datawallet/ui/components/permissioning-app/content';
 import {Box, Heading} from 'grommet';
 import {useFetchFakeApi} from '../utils/hooks';
@@ -12,10 +14,11 @@ export default function ManageDataDetailsContainer({
 }) {
   const {response, fetching, error} = useFetchFakeApi(
     `/permissions/sets/${id}`,
+    1500,
   );
 
   if (fetching) {
-    return null; // todo loading?
+    return <ManageDataDetailsPlaceholder />;
   }
 
   if (error) {
