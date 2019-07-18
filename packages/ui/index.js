@@ -5,7 +5,7 @@ import theme from './theme/dark';
 
 const Container = ({children, boxBackground, minBoxHeight, boxWidth}) => {
   return (
-    <Grommet full theme={theme()}>
+    <Grommet full theme={theme()} style={{overflow: 'hidden'}}>
       <Box
         background={boxBackground}
         width={boxWidth}

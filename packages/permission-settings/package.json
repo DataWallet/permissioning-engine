@@ -36,6 +36,7 @@
     "@svgr/parcel-plugin-svgr": "^4.3.2",
     "grommet": "^2.7.3",
     "grommet-icons": "^4.2.0",
+    "immutable": "^4.0.0-rc.12",
     "lodash": "^4.17.14",
     "prop-types": "^15.7.2",
     "react": "^16.8.6",

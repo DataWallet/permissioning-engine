@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import {node} from 'prop-types';
 
 const OuterBox = styled(Box)`
-  min-height: 100vh;
+  height: 100vh;
 `;
 
 const ContentBox = styled(Box)`
@@ -14,8 +14,13 @@ const ContentBox = styled(Box)`
 
 export default function Content({children}) {
   return (
-    <OuterBox flex={{grow: 3}} align="center" pad={{top: 'xlarge'}}>
-      <ContentBox>{children}</ContentBox>
+    <OuterBox
+      flex={{grow: 3}}
+      align="center"
+      pad={{top: 'xlarge'}}
+      overflow="scroll"
+    >
+      <ContentBox flex={{shrink: 0}}>{children}</ContentBox>
     </OuterBox>
   );
 }

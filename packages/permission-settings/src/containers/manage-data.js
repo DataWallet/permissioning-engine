@@ -1,4 +1,5 @@
-import React from 'react';
+import React, {useState} from 'react';
+import {Set} from 'immutable';
 import Reload from '@datawallet/ui/svg/reload.svg';
 import ManageData from '@datawallet/ui/screens/manage-data';
 
@@ -41,24 +42,28 @@ const dataPointGroup = [
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
     selected: true,
+    id: '123',
   },
   {
     heading: 'GM Onstar Services information',
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
     selected: false,
+    id: '456',
   },
   {
     heading: 'Vehicle Telemetry information',
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
     selected: false,
+    id: '789',
   },
   {
     heading: 'Advertising Partner information',
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
     selected: true,
+    id: '147',
   },
 ];
 
@@ -80,10 +85,23 @@ const requests = [
 ];
 
 export default function ManageDataContainer() {
+  const [selectedPoints, setSelected] = useState(
+    Set(dataPointGroup.filter(x => x.selected).map(x => x.id)),
+  );
   return (
     <ManageData
       categories={categories}
-      dataPointGroup={dataPointGroup}
+      dataPointGroup={dataPointGroup.map(x => ({
+        ...x,
+        selected: selectedPoints.has(x.id),
+      }))}
+      onDataPointChange={ids => {
+        if (selectedPoints.isSuperset(ids)) {
+          setSelected(selectedPoints.subtract(ids));
+        } else {
+          setSelected(selectedPoints.union(ids));
+        }
+      }}
       requests={requests}
     />
   );

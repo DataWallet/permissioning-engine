@@ -20,7 +20,7 @@ export function PermissionItemPlaceholder() {
   const badgeGap = 4.5;
 
   return (
-    <Box background="white" pad={{vertical: 'medium'}}>
+    <Box pad={{vertical: 'medium'}}>
       <Box direction="row" align="center" flex={{grow: 1}}>
         <PlaceholderBox
           direction="row"
@@ -113,7 +113,7 @@ const PermissionItem = ({
 }) => {
   const [showMore, setShowMore] = useState(false);
   return (
-    <Box background="white" pad={{vertical: 'medium'}}>
+    <Box pad={{vertical: 'medium'}}>
       <Box direction="row" align="center" flex={{grow: 1}}>
         <Box
           direction="row"

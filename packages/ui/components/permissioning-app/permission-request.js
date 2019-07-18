@@ -15,7 +15,7 @@ const PermissionRequest = ({
   statusIcon,
 }) => {
   return (
-    <Box background="white" width="100vw">
+    <Box width="100vw">
       <Box
         border={{side: 'bottom', color: 'light-2'}}
         pad={{horizontal: 'large', vertical: 'small'}}

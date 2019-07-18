@@ -9,7 +9,12 @@ import DataPointGroup from '../components/permissioning-app/data-point-group';
 import Content from '../components/permissioning-app/content';
 import FormattedText from '../components/formatted-text';
 
-export default function ManageData({categories, dataPointGroup, requests}) {
+export default function ManageData({
+  onDataPointChange,
+  categories,
+  dataPointGroup,
+  requests,
+}) {
   return (
     <Content>
       <Box margin={{vertical: 'large'}}>
@@ -57,7 +62,12 @@ export default function ManageData({categories, dataPointGroup, requests}) {
           />
         </Box>
         <PermissionContainer
-          render={() => <DataPointGroup dataPointGroup={dataPointGroup} />}
+          render={() => (
+            <DataPointGroup
+              dataPointGroup={dataPointGroup}
+              onChange={onDataPointChange}
+            />
+          )}
         />
         {requests.map(request => {
           return (
@@ -77,6 +87,7 @@ ManageData.defaultProps = {
 };
 
 ManageData.propTypes = {
+  onDataPointChange: PropTypes.func.isRequired,
   categories: PropTypes.arrayOf(PropTypes.shape(PermissionCategory.propTypes))
     .isRequired,
   requests: PropTypes.arrayOf(PropTypes.shape(PermissionRequest.propTypes)),

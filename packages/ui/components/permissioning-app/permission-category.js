@@ -18,7 +18,6 @@ const BorderBox = styled(Box)`
 const PermissionCategory = ({name, description, id}) => {
   return (
     <BorderBox
-      background="white"
       pad={{horizontal: 'large', vertical: 'medium'}}
       flex={{grow: 1}}
       direction="row"

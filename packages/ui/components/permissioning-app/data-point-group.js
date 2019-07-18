@@ -8,9 +8,10 @@ const TextBox = styled(Box)`
   max-width: 70%;
 `;
 
-const DataPointGroup = ({dataPointGroup}) => {
+const DataPointGroup = ({dataPointGroup, onChange}) => {
+  const allSelected = dataPointGroup.every(x => x.selected);
   return (
-    <Box background="white" flex={{grow: 1}}>
+    <Box flex={{grow: 1}}>
       <Box
         border={{side: 'bottom', color: 'light-2'}}
         pad={{horizontal: 'large', vertical: 'small'}}
@@ -26,10 +27,15 @@ const DataPointGroup = ({dataPointGroup}) => {
         <Box>
           <Button
             plain
+            onClick={() => onChange(dataPointGroup.map(x => x.id))}
             label={
               <FormattedText
-                id="data-point-group.deselect"
-                defaultMessage="Deselect All"
+                id={
+                  allSelected
+                    ? 'data-point-group.deselect'
+                    : 'data-point-group.select'
+                }
+                defaultMessage={allSelected ? 'Deselect All' : 'Select All'}
                 color="primary"
               />
             }
@@ -58,7 +64,7 @@ const DataPointGroup = ({dataPointGroup}) => {
           <Box flex={{grow: 1}} pad={{top: 'large'}}>
             <CheckBox
               checked={dataPoint.selected}
-              onChange={dataPoint.handleToggleChange}
+              onChange={() => onChange([dataPoint.id])}
             />
           </Box>
         </Box>
@@ -103,8 +109,10 @@ const DataPointGroup = ({dataPointGroup}) => {
 };
 
 DataPointGroup.propTypes = {
+  onChange: PropTypes.func.isRequired,
   dataPointGroup: PropTypes.arrayOf(
     PropTypes.shape({
+      id: PropTypes.string.isRequired,
       heading: PropTypes.string.isRequired,
       description: PropTypes.string.isRequired,
       selected: PropTypes.bool.isRequired,
