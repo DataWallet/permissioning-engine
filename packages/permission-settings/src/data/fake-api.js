@@ -1,21 +1,42 @@
-const permissionSets = [
+const permissionCategoriesDetails = [
   {
     items: [
       {item_id: '123', default_value: true},
       {item_id: '456', default_value: true},
       {item_id: '147', default_value: true},
     ],
-    name: 'Car stuff',
+    name: 'Marketing and communications',
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa.',
-    set_id: 'car',
+    id: 'marketing',
   },
   {
     items: [{item_id: '789', default_value: false}],
-    name: 'Spendings',
+    name: 'Emergency Services',
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa.',
-    set_id: 'spendings',
+    id: 'emergency',
+  },
+  {
+    items: [{item_id: '789', default_value: false}],
+    name: 'Location Services',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa.',
+    id: 'location',
+  },
+  {
+    items: [{item_id: '789', default_value: false}],
+    name: 'Engineering and product improvement',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa.',
+    id: 'improvements',
+  },
+  {
+    items: [{item_id: '789', default_value: false}],
+    name: 'Data sharing with our partners',
+    description:
+      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa.',
+    id: 'partners',
   },
 ];
 
@@ -67,20 +88,22 @@ function slowReject(err, ms) {
 
 export default function fetchFakeApi(path, delay = 200) {
   if (path === '/permissions/sets') {
-    return slowResolve(permissionSets, delay);
+    return slowResolve(permissionCategoriesDetails, delay);
   }
-  if (path.startsWith('/permissions/sets/')) {
-    const id = path.split('/permissions/sets/')[1];
-    const permissionSet = permissionSets.find(set => set.set_id === id);
-    if (!permissionSet) {
+  if (path.startsWith('/permissions/categories/')) {
+    const id = path.split('/permissions/categories/')[1];
+    const permissionCategory = permissionCategoriesDetails.find(
+      set => set.id === id,
+    );
+    if (!permissionCategory) {
       return slowReject(
-        new Error(`404 - permissionSet with id=${id} not found`),
+        new Error(`404 - permissionCategory with id=${id} not found`),
         delay,
       );
     }
     const response = {
-      ...permissionSet,
-      items: permissionSet.items.map(({item_id: itemId}) => ({
+      ...permissionCategory,
+      items: permissionCategory.items.map(({item_id: itemId}) => ({
         ...permissionItems[itemId],
         itemId,
       })),

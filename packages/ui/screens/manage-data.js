@@ -33,11 +33,12 @@ export default function ManageData({categories, dataPointGroup, requests}) {
         </Box>
         <PermissionContainer
           render={() =>
-            categories.map(({name, description}) => (
+            categories.map(({id, name, description}) => (
               <PermissionCategory
-                key={name}
+                key={id}
                 name={name}
                 description={description}
+                id={id}
               />
             ))
           }
@@ -87,5 +88,5 @@ ManageData.propTypes = {
   categories: PropTypes.arrayOf(PropTypes.shape(PermissionCategory.propTypes))
     .isRequired,
   requests: PropTypes.arrayOf(PropTypes.shape(PermissionRequest.propTypes)),
-  ...DataPointGroup.proptTypes,
+  ...DataPointGroup.propTypes,
 };

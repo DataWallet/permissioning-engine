@@ -7,26 +7,31 @@ const categories = [
     name: 'Marketing and communications',
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    id: 'marketing',
   },
   {
     name: 'Emergency Services',
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    id: 'emergency',
   },
   {
     name: 'Location Services',
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    id: 'location',
   },
   {
     name: 'Engineering and product improvement',
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    id: 'improvements',
   },
   {
     name: 'Data sharing with our partners',
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    id: 'partners',
   },
 ];
 
@@ -60,7 +65,7 @@ const dataPointGroup = [
 const requests = [
   {
     title: 'Your data download progress',
-    heading: 'Prepareing your data download',
+    heading: 'Preparing your data download',
     requestedAt: '12/08/2019 :09:30',
     status:
       'Your download can take up to 7 days to proccess. Please be potient.',

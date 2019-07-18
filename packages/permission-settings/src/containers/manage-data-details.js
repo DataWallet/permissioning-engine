@@ -13,7 +13,7 @@ export default function ManageDataDetailsContainer({
   },
 }) {
   const {response, fetching, error} = useFetchFakeApi(
-    `/permissions/sets/${id}`,
+    `/permissions/categories/${id}`,
     1500,
   );
 

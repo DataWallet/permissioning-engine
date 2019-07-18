@@ -1,4 +1,5 @@
 import React from 'react';
+import {Link} from 'react-router-dom';
 import {Box, Text} from 'grommet';
 import {FormNext} from 'grommet-icons';
 import PropTypes from 'prop-types';
@@ -14,7 +15,7 @@ const BorderBox = styled(Box)`
   }
 `;
 
-const PermissionCategory = ({name, description}) => {
+const PermissionCategory = ({name, description, id}) => {
   return (
     <BorderBox
       background="white"
@@ -34,7 +35,9 @@ const PermissionCategory = ({name, description}) => {
         </TextBox>
       </Box>
       <Box pad={{top: 'small'}}>
-        <FormNext color="primary" />
+        <Link to={`/data/${id}`}>
+          <FormNext color="primary" />
+        </Link>
       </Box>
     </BorderBox>
   );
@@ -43,6 +46,7 @@ const PermissionCategory = ({name, description}) => {
 PermissionCategory.propTypes = {
   name: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
+  id: PropTypes.string.isRequired,
 };
 
 export default PermissionCategory;
