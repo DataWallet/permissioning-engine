@@ -1,7 +1,107 @@
 import React, {useState} from 'react';
+import styled from 'styled-components';
 import {Box, Button as GrommetButton, Collapsible, Text} from 'grommet';
 import PropTypes from 'prop-types';
+import ContentLoader from 'react-content-loader';
 import Toggle from '../toggle';
+
+const PlaceholderBox = styled(Box)`
+  > svg {
+    height: 100%;
+  }
+`;
+export function PermissionItemPlaceholder() {
+  const nameLineHeight = 20;
+  const shortDescLineHeight = 14;
+  const gap = 16;
+
+  const badgeWidth = 55;
+  const badgeHeight = 27;
+  const badgeGap = 4.5;
+
+  return (
+    <Box background="white" pad={{vertical: 'medium'}}>
+      <Box direction="row" align="center" flex={{grow: 1}}>
+        <PlaceholderBox
+          direction="row"
+          justify="between"
+          width="100vw"
+          height={`${nameLineHeight + gap * 2 + shortDescLineHeight * 2}px`}
+          pad={{horizontal: 'large'}}
+          margin={{bottom: 'large'}}
+        >
+          <ContentLoader
+            height={nameLineHeight + gap * 2 + shortDescLineHeight * 2}
+            width={496}
+          >
+            <rect
+              x="0"
+              y="0"
+              rx="4"
+              ry="4"
+              width="260"
+              height={nameLineHeight}
+            />
+            <rect
+              x="0"
+              y={nameLineHeight + gap}
+              rx="3"
+              ry="3"
+              width="400"
+              height={shortDescLineHeight}
+            />
+            <rect
+              x="0"
+              y={shortDescLineHeight + nameLineHeight + gap * 1.75}
+              rx="3"
+              ry="3"
+              width="380"
+              height={shortDescLineHeight}
+            />
+          </ContentLoader>
+          <Toggle checked={false} disabled />
+        </PlaceholderBox>
+      </Box>
+      <PlaceholderBox
+        direction="row"
+        pad={{top: 'medium', horizontal: 'large'}}
+        flex={{grow: 1}}
+        border={{side: 'top', color: 'light-2'}}
+        height="46px"
+      >
+        <ContentLoader
+          height={badgeHeight}
+          width={badgeWidth * 3 + badgeGap * 2}
+        >
+          <rect
+            x="0"
+            y="0"
+            rx="13"
+            ry="13"
+            width={badgeWidth}
+            height={badgeHeight}
+          />
+          <rect
+            x={badgeWidth + badgeGap}
+            y="0"
+            rx="13"
+            ry="13"
+            width={badgeWidth}
+            height={badgeHeight}
+          />
+          <rect
+            x={badgeWidth * 2 + badgeGap * 2}
+            y="0"
+            rx="13"
+            ry="13"
+            width={badgeWidth}
+            height={badgeHeight}
+          />
+        </ContentLoader>
+      </PlaceholderBox>
+    </Box>
+  );
+}
 
 const PermissionItem = ({
   name,

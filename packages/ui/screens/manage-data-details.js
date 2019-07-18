@@ -1,20 +1,92 @@
 import React from 'react';
 import styled from 'styled-components';
-import {arrayOf, shape, string} from 'prop-types';
+import {arrayOf, shape, string, number} from 'prop-types';
 import {Text, Box} from 'grommet';
 import {LinkPrevious} from 'grommet-icons';
 import {FormattedMessage} from 'react-intl';
 import {Link} from 'react-router-dom';
+import ContentLoader from 'react-content-loader';
 
 import Content from '../components/permissioning-app/content';
 import PermissionContainer from '../components/permissioning-app/permission-container';
-import PermissionItem from '../components/permissioning-app/permission-item';
+import PermissionItem, {
+  PermissionItemPlaceholder,
+} from '../components/permissioning-app/permission-item';
 
 const BackBox = styled.div`
   position: absolute;
   top: 0;
   left: -42px;
 `;
+
+export function ManageDataDetailsPlaceholder({placeholderCount}) {
+  const gap = 18;
+  const titleLineHeight = 44;
+  const subtitleLineHeight = 24;
+  const items = new Array(placeholderCount).fill(0).map((_, i) => i);
+
+  return (
+    <Content>
+      <BackBox>
+        <Link to="/data">
+          <Box
+            background="#e0e0e0"
+            round="large"
+            pad={{horizontal: 'small', vertical: 'small'}}
+          >
+            <LinkPrevious size="medium" color="disabled" />
+          </Box>
+        </Link>
+      </BackBox>
+      <Box pad={{horizontal: 'large', bottom: '50px'}} width="100vw">
+        <ContentLoader
+          height={titleLineHeight + gap * 2 + subtitleLineHeight * 2}
+          width={620}
+        >
+          <rect
+            x="0"
+            y="0"
+            rx="8"
+            ry="8"
+            width="285"
+            height={titleLineHeight}
+          />
+          <rect
+            x="0"
+            y={titleLineHeight + gap}
+            rx="4"
+            ry="4"
+            width="620"
+            height={subtitleLineHeight}
+          />
+          <rect
+            x="0"
+            y={subtitleLineHeight + titleLineHeight + gap * 1.75}
+            rx="4"
+            ry="4"
+            width="620"
+            height={subtitleLineHeight}
+          />
+        </ContentLoader>
+      </Box>
+      <Box gap="medium">
+        {items.map(i => (
+          <PermissionContainer
+            render={() => <PermissionItemPlaceholder key={i} />}
+          />
+        ))}
+      </Box>
+    </Content>
+  );
+}
+
+ManageDataDetailsPlaceholder.defaultProps = {
+  placeholderCount: 3,
+};
+
+ManageDataDetailsPlaceholder.propTypes = {
+  placeholderCount: number,
+};
 
 export default function ManageDataDetails({items, title, subtitle}) {
   return (

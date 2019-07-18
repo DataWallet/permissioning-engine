@@ -9,7 +9,15 @@ const CheckBoxLabel = styled.label`
   width: 40px;
   height: 22px;
   border-radius: 11px;
-  background: ${props => (props.checked ? '#0089F5' : '#bebebe ')};
+  background: ${props => {
+    if (props.disabled) {
+      return '#e0e0e0';
+    }
+    if (props.checked) {
+      return '#0089F5';
+    }
+    return '#bebebe';
+  }};
   cursor: pointer;
   &::after {
     position: absolute;
@@ -35,19 +43,27 @@ const CheckBox = styled.input`
   height: 22px;
 `;
 
-export default function Toggle({checked, onChange}) {
+export default function Toggle({checked, onChange, disabled}) {
   return (
-    <CheckBoxLabel checked={checked}>
+    <CheckBoxLabel checked={checked} disabled={disabled}>
       <CheckBox
         type="checkbox"
         checked={checked}
-        onChange={event => onChange(event.target.checked)}
+        disabled={disabled}
+        readOnly={!onChange}
+        onChange={event => (onChange ? onChange(event.target.checked) : null)}
       />
     </CheckBoxLabel>
   );
 }
 
+Toggle.defaultProps = {
+  disabled: false,
+  onChange: null,
+};
+
 Toggle.propTypes = {
   checked: bool.isRequired,
-  onChange: func.isRequired,
+  disabled: bool,
+  onChange: func,
 };
