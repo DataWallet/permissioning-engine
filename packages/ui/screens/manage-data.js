@@ -18,21 +18,23 @@ export default function ManageData({
   return (
     <Content>
       <Box margin={{vertical: 'large'}}>
-        <Box pad={{horizontal: 'large'}} margin={{bottom: 'xlarge'}}>
-          <FormattedText
-            id="manage-data.title"
-            defaultMessage="How we use your data"
-            margin={{bottom: 'medium'}}
-            size="2.85em"
-            weight="bold"
-          />
-          <FormattedText
-            id="manage-data.subtitle"
-            defaultMessage="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
-            size="large"
-          />
-        </Box>
         <PermissionContainer
+          headerRender={() => (
+            <Box pad={{horizontal: 'large'}}>
+              <FormattedText
+                id="manage-data.title"
+                defaultMessage="How we use your data"
+                margin={{bottom: 'medium'}}
+                size="2.85em"
+                weight="bold"
+              />
+              <FormattedText
+                id="manage-data.subtitle"
+                defaultMessage="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
+                size="large"
+              />
+            </Box>
+          )}
           render={() =>
             categories.map(({id, name, description}) => (
               <PermissionCategory
@@ -47,21 +49,23 @@ export default function ManageData({
       </Box>
 
       <Box margin={{vertical: 'large'}}>
-        <Box pad={{horizontal: 'large'}} margin={{bottom: 'xlarge'}}>
-          <FormattedText
-            id="manage-data.title"
-            defaultMessage="How we use your data"
-            margin={{bottom: 'medium'}}
-            size="2.85em"
-            weight="bold"
-          />
-          <FormattedText
-            id="manage-data.subtitle"
-            defaultMessage="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
-            size="large"
-          />
-        </Box>
         <PermissionContainer
+          headerRender={() => (
+            <Box pad={{horizontal: 'large'}} margin={{bottom: 'medium'}}>
+              <FormattedText
+                id="manage-data-point.title"
+                defaultMessage="Your data"
+                margin={{bottom: 'medium'}}
+                size="2.85em"
+                weight="bold"
+              />
+              <FormattedText
+                id="manage-data-point.subtitle"
+                defaultMessage="We use your data to improve Starbucks services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
+                size="large"
+              />
+            </Box>
+          )}
           render={() => (
             <DataPointGroup
               dataPointGroup={dataPointGroup}

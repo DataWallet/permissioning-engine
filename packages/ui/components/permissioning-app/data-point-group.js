@@ -14,16 +14,11 @@ const DataPointGroup = ({dataPointGroup, onChange}) => {
     <Box flex={{grow: 1}}>
       <Box
         border={{side: 'bottom', color: 'light-2'}}
-        pad={{horizontal: 'large', vertical: 'small'}}
+        pad={{horizontal: 'large', bottom: 'medium'}}
         direction="row"
-        justify="between"
+        justify="end"
+        background="light-1"
       >
-        <Box>
-          <Text weight="bold" size="medium">
-            {' '}
-            Your data{' '}
-          </Text>
-        </Box>
         <Box>
           <Button
             plain
@@ -70,7 +65,7 @@ const DataPointGroup = ({dataPointGroup, onChange}) => {
         </Box>
       ))}
       <Box
-        pad={{horizontal: 'large', top: 'medium', bottom: 'small'}}
+        pad={{horizontal: 'large', top: 'medium', bottom: 'medium'}}
         direction="row"
         justify="end"
       >

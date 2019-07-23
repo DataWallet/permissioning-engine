@@ -1,6 +1,5 @@
 import React, {useState} from 'react';
 import {Set} from 'immutable';
-import Reload from '@datawallet/ui/svg/reload.svg';
 import ManageData from '@datawallet/ui/screens/manage-data';
 
 const categories = [
@@ -67,22 +66,7 @@ const dataPointGroup = [
   },
 ];
 
-const requests = [
-  {
-    title: 'Your data download progress',
-    heading: 'Preparing your data download',
-    requestedAt: '12/08/2019 :09:30',
-    status:
-      'Your download can take up to 7 days to proccess. Please be potient.',
-    statusIcon: <Reload />,
-  },
-  {
-    title: 'Your data deletion progress',
-    heading: 'Waiting for download',
-    requestedAt: '12/08/2019 :09:30',
-    status: 'Currently waiting on download before completing deletion.',
-  },
-];
+const requests = [];
 
 export default function ManageDataContainer() {
   const [selectedPoints, setSelected] = useState(

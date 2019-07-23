@@ -9,6 +9,7 @@ export const datawalletTheme = {
       'accent-1': babyBlue,
       'light-1': '#FFF',
       'light-2': '#EFEFF4',
+      'light-3': '#F8F8F8',
       'dark-1': '#000',
       'dark-2': '#8E8E93',
       primary: babyBlue,

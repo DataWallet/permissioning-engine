@@ -16,7 +16,7 @@ const Shadow = styled.div`
   }
 `;
 
-const PermissionContainer = ({render}) => {
+const PermissionContainer = ({headerRender, render}) => {
   return (
     <Box
       style={{position: 'relative'}}
@@ -25,8 +25,18 @@ const PermissionContainer = ({render}) => {
       flex={{shrink: 0}}
     >
       <Shadow />
-      <Box background="white" round="22px" pad={{vertical: 'small'}}>
-        {render()}
+      <Box background="white" round="22px" pad={{top: 'large'}}>
+        {headerRender && (
+          <Box
+            pad={{bottom: 'xlarge', top: 'medium'}}
+            border={{side: 'bottom', color: 'light-1'}}
+          >
+            {headerRender()}
+          </Box>
+        )}
+        <Box background="light-3" round={{size: '22px', corner: 'bottom'}}>
+          {render()}
+        </Box>
       </Box>
     </Box>
   );
@@ -34,6 +44,7 @@ const PermissionContainer = ({render}) => {
 
 PermissionContainer.propTypes = {
   render: func.isRequired,
+  headerRender: func.isRequired,
 };
 
 export default PermissionContainer;
