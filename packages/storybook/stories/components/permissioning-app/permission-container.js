@@ -1,4 +1,5 @@
 import React from 'react';
+import StoryRouter from 'storybook-react-router';
 import Container from '@datawallet/ui';
 import {Box} from 'grommet';
 import {storiesOf} from '@storybook/react';
@@ -10,7 +11,7 @@ import PermissionItem, {
   PermissionItemPlaceholder,
 } from '@datawallet/ui/components/permissioning-app/permission-item';
 import DataPoint from '@datawallet/ui/components/permissioning-app/data-point-group';
- 
+
 const dataPointGroup = [
   {
     heading: 'GM ID account and vehicle information',
@@ -39,6 +40,7 @@ const dataPointGroup = [
 ];
 
 storiesOf('Components/Permissioning App/Container', module)
+  .addDecorator(StoryRouter())
   .add('With permission categories', () => (
     <Container boxBackground="dark-2">
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
@@ -136,9 +138,7 @@ storiesOf('Components/Permissioning App/Container', module)
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <PermissionContainer
           render={() => {
-            return (
-              <PermissionItemPlaceholder />
-            );
+            return <PermissionItemPlaceholder />;
           }}
         />
       </Box>
@@ -149,11 +149,7 @@ storiesOf('Components/Permissioning App/Container', module)
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <PermissionContainer
           render={() => {
-            return (
-              <DataPoint
-                dataPointGroup={dataPointGroup}
-              />
-            );
+            return <DataPoint dataPointGroup={dataPointGroup} />;
           }}
         />
       </Box>
