@@ -50,7 +50,7 @@ const sleep = n => new Promise(resolve => setTimeout(resolve, n));
       ...opts,
       body: JSON.stringify(
         addDataPoint({
-          namePhraseId: datapoint,
+          name: datapoint,
           sender: adminData.cosmosAddress,
         }),
       ),
@@ -58,7 +58,7 @@ const sleep = n => new Promise(resolve => setTimeout(resolve, n));
     await sleep(1000);
   }
 
-  const useCases = await fetch('http://localhost:5000').then(x =>
+  const useCases = await fetch('http://localhost:5000/permissions/usecases').then(x =>
     x.json(),
   );
 

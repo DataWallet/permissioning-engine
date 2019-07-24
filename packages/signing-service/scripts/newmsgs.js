@@ -8,10 +8,10 @@ export const addUseCase = ({namePhraseId, shortDescPhraseId, longDescPhraseId, s
     },
   });
   
-  export const addDataPoint = ({namePhraseId, sender}) => ({
+  export const addDataPoint = ({name, sender}) => ({
     type: 'permissions/AddDataPoint',
     value: {
-      namePhraseId,
+      name,
       sender,
     },
   });
