@@ -1,9 +1,9 @@
-export const addUseCase = ({namePhraseId, shortDescPhraseId, longDescPhraseId, sender}) => ({
+export const addUseCase = ({name, shortDescription, longDescription, sender}) => ({
     type: 'permissions/AddUseCase',
     value: {
-      namePhraseId,
-      shortDescPhraseId,
-      longDescPhraseId,
+      name,
+      shortDescription,
+      longDescription,
       sender,
     },
   });
@@ -12,6 +12,24 @@ export const addUseCase = ({namePhraseId, shortDescPhraseId, longDescPhraseId, s
     type: 'permissions/AddDataPoint',
     value: {
       name,
+      sender,
+    },
+  });
+
+  export const addDataPointToUseCase = ({dataPointId, useCaseId, sender}) => ({
+    type: 'permissions/AddDataPointToUseCase',
+    value: {
+      dataPointId,
+      useCaseId,
+      sender,
+    },
+  });
+
+  export const addOptedOutUseCaseToUser = ({useCaseId, user, sender}) => ({
+    type: 'permissions/AddOptedOutUseCaseToUser',
+    value: {
+      useCaseId,
+      user,
       sender,
     },
   });
