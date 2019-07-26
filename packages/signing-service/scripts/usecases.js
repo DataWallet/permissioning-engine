@@ -18,7 +18,7 @@ const opts = {
 const sleep = n => new Promise(resolve => setTimeout(resolve, n));
 
 (async function main() {
-  const usecaseNames = ['first use case', 'second use case'];
+  const usecaseNames = ['first use case', 'second use case', 'third use case', 'forth use case'];
   for (const usecase of usecaseNames) {
     console.log('adding use case', usecase);
     await fetch('http://localhost:5000', {
@@ -35,7 +35,7 @@ const sleep = n => new Promise(resolve => setTimeout(resolve, n));
     await sleep(1000);
   }
 
-  const datapointNames = ['email address', 'telephone'];
+  const datapointNames = ['email address', 'telephone', 'address', 'iban'];
   for (const datapoint of datapointNames) {
     console.log('adding data point', datapoint);
     await fetch('http://localhost:5000', {
