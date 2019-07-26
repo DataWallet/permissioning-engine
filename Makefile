@@ -1,0 +1,63 @@
+# -----------------------------------------------------------------------------
+# GENERAL
+test: deps
+	lerna run --stream test
+
+# -----------------------------------------------------------------------------
+# COSMOS_API
+dev-cosmos-api: deps
+	echo todo;
+
+# -----------------------------------------------------------------------------
+# DASHBOARD
+dev-dashboard: deps
+	echo todo;
+
+# -----------------------------------------------------------------------------
+# FORMS
+dev-forms: deps
+	echo todo;
+
+# -----------------------------------------------------------------------------
+# INTL
+test-intl: deps
+	lerna run --stream --scope=@datawallet/intl test
+
+# -----------------------------------------------------------------------------
+# PERMISSION_ENGINE
+dev-permission-engine: deps
+	lerna run --stream --scope=@datawallet/permission-engine start
+
+# -----------------------------------------------------------------------------
+# PERMISSIONING_ENGINE_SDK
+dev-permissioning-engine-sdk: deps
+	lerna run --stream --scope=@datawallet/permission-engine start
+
+# -----------------------------------------------------------------------------
+# PERMISSIONING_COSMOS_SDK
+
+# -----------------------------------------------------------------------------
+# SERVER
+
+# -----------------------------------------------------------------------------
+# STORYBOOK
+storybook: deps
+	lerna run --stream --scope=@datawallet/storybook storybook
+
+storybook-test: deps
+	lerna run --stream --scope=@datawallet/storybook test
+
+update-snapshots: deps
+	lerna run --stream --scope=@datawallet/storybook test:update-snapshots
+
+# -----------------------------------------------------------------------------
+# UTILS
+node_modules: package.json
+	touch node_modules
+
+deps: node_modules
+	lerna bootstrap
+
+clean:
+	rm -r ./node_modules
+	rm -r ./packages/*/node_modules
