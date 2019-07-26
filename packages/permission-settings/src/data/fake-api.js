@@ -86,6 +86,18 @@ function slowReject(err, ms) {
   });
 }
 
+export async function getUseCaseCategory() {
+  const useCases = await fetch('http://127.0.0.1:5000/permissions/usecases');
+  return {
+    name: 'Marketing',
+    description: 'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    useCases: useCases.map(useCase => ({
+      ...useCase.useCase,
+      dataPoints: useCase.dataPoints
+    }))
+  }
+}
+
 export default function fetchFakeApi(path, delay = 200) {
   if (path === '/permissions/sets') {
     return slowResolve(permissionCategoriesDetails, delay);

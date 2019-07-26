@@ -5,17 +5,14 @@ import ManageDataDetails, {
 } from '@datawallet/ui/screens/manage-data-details';
 import Content from '@datawallet/ui/components/permissioning-app/content';
 import {Box, Heading} from 'grommet';
-import {useFetchFakeApi} from '../utils/hooks';
+import { useGetUseCaseCategory } from '../utils/hooks';
 
 export default function ManageDataDetailsContainer({
   match: {
     params: {id},
   },
 }) {
-  const {response, fetching, error} = useFetchFakeApi(
-    `/permissions/categories/${id}`,
-    1500,
-  );
+  const {response, fetching, error} = useGetUseCaseCategory(id);
 
   if (fetching) {
     return <ManageDataDetailsPlaceholder />;
@@ -38,8 +35,8 @@ export default function ManageDataDetailsContainer({
     );
   }
 
-  const {items, name, description} = response;
+  const {useCases, name, description} = response;
   return (
-    <ManageDataDetails title={name} subtitle={description} items={items} />
+    <ManageDataDetails title={name} subtitle={description} useCases={useCases} />
   );
 }

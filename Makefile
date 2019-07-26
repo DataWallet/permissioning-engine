@@ -27,14 +27,14 @@ test-intl: deps
 	lerna run --stream --scope=@datawallet/intl test
 
 # -----------------------------------------------------------------------------
-# PERMISSION_ENGINE
+# PERMISSION_settings
 dev-permission-settings: deps
 	lerna run --stream --scope=@datawallet/permission-settings start
 
 # -----------------------------------------------------------------------------
 # PERMISSIONING_ENGINE_SDK
 dev-permissioning-engine-sdk: deps
-	lerna run --stream --scope=@datawallet/permission-engine start
+	lerna run --stream --scope=@datawallet/permission-engine-sdk start
 
 # -----------------------------------------------------------------------------
 # PERMISSIONING_COSMOS_SDK

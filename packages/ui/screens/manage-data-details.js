@@ -106,7 +106,7 @@ ManageDataDetailsPlaceholder.propTypes = {
   placeholderCount: number,
 };
 
-export default function ManageDataDetails({items, title, subtitle}) {
+export default function ManageDataDetails({useCases, title, subtitle}) {
   return (
     <Content>
       <BackBox>
@@ -125,15 +125,15 @@ export default function ManageDataDetails({items, title, subtitle}) {
         <FormattedText id={subtitle} size="21px" />
       </Box>
       <Box gap="medium">
-        {items.map((item, i) => (
+        {useCases.map((useCase, i) => (
           <RoundedBox
             key={i} // eslint-disable-line react/no-array-index-key
             render={() => (
               <PermissionItem
-                name={item.name}
-                shortDescription={item.shortDescription}
-                description={item.description}
-                data={item.data}
+                name={useCase.name}
+                shortDescription={useCase.shortDescription}
+                description={useCase.longDescription}
+                data={useCase.dataPoints}
                 selected
                 handleToggleChange={item.handleToggleChange}
               />

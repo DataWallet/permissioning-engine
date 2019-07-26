@@ -160,7 +160,7 @@ const PermissionItem = ({
       >
         {data.map(entry => (
           <Box
-            key={entry}
+            key={entry.id}
             align="center"
             justify="center"
             margin={{horizontal: 'xsmall'}}
@@ -170,7 +170,7 @@ const PermissionItem = ({
             <GrommetButton
               label={
                 <Text color="dark-2" size="12px">
-                  {entry}
+                  {entry.name}
                 </Text>
               }
             />
