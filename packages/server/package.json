@@ -1,5 +1,5 @@
 {
-  "name": "@datawallet/signing-service",
+  "name": "@datawallet/server",
   "version": "0.2.0",
   "description": "> TODO: description",
   "author": "Alex Harley <alexbruceharley@gmail.com>",
@@ -23,7 +23,7 @@
     "url": "git+https://github.com/DataWallet/user-facing.git"
   },
   "scripts": {
-    "dev": "DEBUG=signing-service:* nodemon --watch lib -r esm lib/bin/index.js"
+    "dev": "DEBUG=server:* nodemon --watch lib -r esm lib/bin/index.js"
   },
   "dependencies": {
     "@lunie/cosmos-api": "0.0.22-dw",

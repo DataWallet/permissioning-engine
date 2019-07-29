@@ -46,14 +46,10 @@ dev-request-service: deps
 
 # -----------------------------------------------------------------------------
 # SERVER
-
-
-# -----------------------------------------------------------------------------
-# SIGNING-SERVICE
-.PHONY: dev-signing-service
-dev-signing-service:
+.PHONY: dev-server
+dev-server:
 	docker-compose up -d
-	lerna run dev --scope=@datawallet/signing-service --stream
+	lerna run dev --scope=@datawallet/server --stream
 
 
 # -----------------------------------------------------------------------------

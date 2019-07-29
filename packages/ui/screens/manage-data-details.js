@@ -134,7 +134,7 @@ export default function ManageDataDetails({useCases, title, subtitle}) {
                 shortDescription={useCase.shortDescription}
                 description={useCase.longDescription}
                 dataPoints={useCase.dataPoints}
-                selected
+                optedIn={useCase.optedIn}
                 handleToggleChange={useCase.handleToggleChange}
               />
             )}

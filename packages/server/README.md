@@ -1,4 +1,4 @@
-# `auth-service`
+# `server`
 
 > TODO: description
 

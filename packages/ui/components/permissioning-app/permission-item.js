@@ -109,7 +109,7 @@ const PermissionItem = ({
   shortDescription,
   dataPoints,
   handleToggleChange,
-  selected,
+  optedIn,
 }) => {
   const [showMore, setShowMore] = useState(false);
   return (
@@ -142,7 +142,7 @@ const PermissionItem = ({
               )}
             </Box>
           </Box>
-          <Toggle checked={selected} onChange={handleToggleChange} />
+          <Toggle checked={optedIn} onChange={handleToggleChange} />
         </Box>
       </Box>
       <Box flex={{grow: 1}} pad={{bottom: 'medium', horizontal: 'large'}}>
@@ -191,7 +191,7 @@ PermissionItem.propTypes = {
   description: PropTypes.string,
   shortDescription: PropTypes.string.isRequired,
   handleToggleChange: PropTypes.func.isRequired,
-  selected: PropTypes.bool.isRequired,
+  optedIn: PropTypes.bool.isRequired,
   data: PropTypes.arrayOf(PropTypes.string),
 };
 
