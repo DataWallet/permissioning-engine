@@ -25,11 +25,11 @@ const PermissionContainer = ({headerRender, render}) => {
       flex={{shrink: 0}}
     >
       <Shadow />
-      <Box background="white" round="22px" pad={{top: 'large'}}>
+      <Box background="white" round="22px">
         {headerRender && (
           <Box
-            pad={{bottom: 'xlarge', top: 'medium'}}
             border={{side: 'bottom', color: 'light-1'}}
+            pad={{vertical: 'large'}}
           >
             {headerRender()}
           </Box>

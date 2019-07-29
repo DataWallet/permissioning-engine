@@ -6,6 +6,7 @@ import {Box, Heading} from 'grommet';
 import {injectIntl} from 'react-intl';
 import Container from '@datawallet/ui';
 import Layout from '@datawallet/ui/components/permissioning-app/layout';
+import ActivityContainer from './containers/activity';
 import ManageDataContainer from './containers/manage-data';
 import ManageDataDetailsContainer from './containers/manage-data-details';
 
@@ -34,7 +35,7 @@ function App({intl}) {
           />
           {/* <Route path="/identity" component={null} /> */}
           {/* <Route path="/earn" component={null} /> */}
-          {/* <Route path="/activity" component={null} /> */}
+          <Route path="/activity" component={withLayout(ActivityContainer)} />
           {/* <Route path="/requests" component={null} /> */}
           <Route path="/data/:id" component={ManageDataDetailsContainer} />
           <Route
