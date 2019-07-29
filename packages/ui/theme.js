@@ -32,6 +32,7 @@ export const datawalletTheme = {
       'light-1': '#FFF',
       'light-2': '#EFEFF4',
       'light-3': '#F8F8F8',
+      'light-4': '#707070',
       'dark-1': '#000',
       'dark-2': '#8E8E93',
       'dark-3': '#BEBEBE',
@@ -39,6 +40,7 @@ export const datawalletTheme = {
       primary: REPLACEMENTS.primary,
       text: {
         dark: '#000',
+        disabled: '#707070',
       },
       border: {
         dark: '#EFEFF4',

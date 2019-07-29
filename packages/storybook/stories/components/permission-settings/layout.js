@@ -62,7 +62,7 @@ const dataPointGroup = [
 ];
 
 storiesOf('Components/Permission Settings/Layout', module)
-  .addDecorator(StoryRouter())
+  .addDecorator(StoryRouter({}, {initialEntries: [{pathname: '/data'}]}))
   .add('Default', () => (
     <Container boxBackground="light-2" theme={theme}>
       <Layout>
