@@ -45,10 +45,10 @@ const MenuLink = styled(NavLink).attrs({
   activeClassName,
 })`
   text-decoration: none;
-  color: #000;
+  color: ${props => props.theme.global.colors.text.dark};
   width: 100%;
   &.${activeClassName} > ${MenuItemBox} {
-    background: #efeff4; /*TODO*/
+    background: ${props => props.theme.global.colors['light-2']};
   }
 `;
 export default function MenuItems({
@@ -89,7 +89,7 @@ export default function MenuItems({
               align="center"
               justify="center"
             >
-              <Heading color="white">GM</Heading>
+              <Heading color="white">Super Geil</Heading>
             </Box>
           </Box>
           <MenuLink to="/data">

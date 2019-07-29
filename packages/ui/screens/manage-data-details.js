@@ -39,7 +39,7 @@ export function ManageDataDetailsPlaceholder({placeholderCount}) {
       <BackBox>
         <Link to="/data">
           <Box
-            background="#e0e0e0"
+            background="dark-4"
             round="large"
             pad={{horizontal: 'small', vertical: 'small'}}
           >

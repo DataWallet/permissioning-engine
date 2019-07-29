@@ -11,12 +11,12 @@ const CheckBoxLabel = styled.label`
   border-radius: 11px;
   background: ${props => {
     if (props.disabled) {
-      return '#e0e0e0';
+      return props.theme.global.colors['dark-4'];
     }
     if (props.checked) {
-      return '#0089F5';
+      return props.theme.global.colors.primary;
     }
-    return '#bebebe';
+    return props.theme.global.colors['dark-3'];
   }};
   cursor: pointer;
   &::after {
@@ -27,7 +27,7 @@ const CheckBoxLabel = styled.label`
     border-radius: 50%;
     width: 16px;
     height: 16px;
-    background: #ffffff;
+    background: ${props => props.theme.global.colors['light-1']};
     box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.2);
     transition: 0.2s;
     margin: 3px;

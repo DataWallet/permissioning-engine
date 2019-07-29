@@ -1,11 +1,32 @@
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import {Box, Grommet} from 'grommet';
 import PropTypes from 'prop-types';
-import theme from './theme/dark';
+import makeDarkTheme from './theme/dark';
 
 const Container = ({children, boxBackground, minBoxHeight, boxWidth}) => {
+  const [theme, setTheme] = useState(null);
+  useEffect(() => {
+    function fetchTheme() {
+      setTheme(
+        makeDarkTheme({
+          primary: '#28C001',
+        }),
+      );
+    }
+
+    if (theme) {
+      return null;
+    }
+    const id = setTimeout(fetchTheme, 0);
+    return () => clearTimeout(id);
+  });
+
+  if (!theme) {
+    return null;
+  }
+
   return (
-    <Grommet full theme={theme()} style={{overflow: 'hidden'}}>
+    <Grommet full theme={theme} style={{overflow: 'hidden'}}>
       <Box
         background={boxBackground}
         width={boxWidth}
