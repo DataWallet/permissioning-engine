@@ -1,7 +1,7 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import {func, string, number} from 'prop-types';
 import styled from 'styled-components';
-import {Box, Text, Heading, Button} from 'grommet';
+import {Box, Text, Button, ThemeContext, Image} from 'grommet';
 import {LinkPrevious} from 'grommet-icons';
 import {NavLink} from 'react-router-dom';
 import MenuButton from './button';
@@ -57,6 +57,13 @@ export default function MenuItems({
   onCloseApp,
   pendingRequests,
 }) {
+  const {global: globalTheme} = useContext(ThemeContext);
+  let srcSet;
+  if (globalTheme.brandAssets.logo) {
+    srcSet = Object.keys(globalTheme.brandAssets.logo)
+      .map(srcSize => `${globalTheme.brandAssets.logo[srcSize]} ${srcSize}`)
+      .join(', ');
+  }
   return (
     <>
       {size === 'small' && <MenuButton onClick={onCloseMenu} isOpen />}
@@ -89,7 +96,7 @@ export default function MenuItems({
               align="center"
               justify="center"
             >
-              <Heading color="white">Super Geil</Heading>
+              {srcSet && <Image srcSet={srcSet} alt="Company's logo" />}
             </Box>
           </Box>
           <MenuLink to="/data">

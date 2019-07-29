@@ -11,6 +11,7 @@ import PermissionItem, {
   PermissionItemPlaceholder,
 } from '@datawallet/ui/components/permissioning-app/permission-item';
 import DataPoint from '@datawallet/ui/components/permissioning-app/data-point-group';
+import theme from '../../theme';
 
 const dataPointGroup = [
   {
@@ -42,7 +43,7 @@ const dataPointGroup = [
 storiesOf('Components/Permissioning App/Container', module)
   .addDecorator(StoryRouter())
   .add('With permission categories', () => (
-    <Container boxBackground="dark-2">
+    <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <PermissionContainer
           render={() => {
@@ -77,7 +78,7 @@ storiesOf('Components/Permissioning App/Container', module)
     </Container>
   ))
   .add('With download request', () => (
-    <Container boxBackground="dark-2">
+    <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <PermissionContainer
           render={() => {
@@ -96,7 +97,7 @@ storiesOf('Components/Permissioning App/Container', module)
     </Container>
   ))
   .add('With deletion request', () => (
-    <Container boxBackground="dark-2">
+    <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <PermissionContainer
           render={() => {
@@ -114,7 +115,7 @@ storiesOf('Components/Permissioning App/Container', module)
     </Container>
   ))
   .add('With permission item', () => (
-    <Container boxBackground="dark-2">
+    <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <PermissionContainer
           render={() => {
@@ -134,7 +135,7 @@ storiesOf('Components/Permissioning App/Container', module)
     </Container>
   ))
   .add('With loading permission item', () => (
-    <Container boxBackground="dark-2">
+    <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <PermissionContainer
           render={() => {
@@ -145,7 +146,7 @@ storiesOf('Components/Permissioning App/Container', module)
     </Container>
   ))
   .add('With data point', () => (
-    <Container boxBackground="dark-2">
+    <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <PermissionContainer
           render={() => {

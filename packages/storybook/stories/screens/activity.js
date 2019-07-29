@@ -2,6 +2,7 @@ import React from 'react';
 import Container from '@datawallet/ui';
 import {storiesOf} from '@storybook/react';
 import Activity from '@datawallet/ui/screens/activity';
+import theme from '../theme';
 
 const activities = [
   {
@@ -31,7 +32,7 @@ const activities = [
 ];
 
 storiesOf('Screens/Activity', module).add('Default', () => (
-  <Container boxBackground="dark-2">
+  <Container boxBackground="dark-2" theme={theme}>
     <Activity activities={activities} />
   </Container>
 ));

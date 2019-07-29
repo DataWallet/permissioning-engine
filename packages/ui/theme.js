@@ -10,6 +10,8 @@ const REPLACEMENTS = {
   primary: Symbol('primary'),
   accent: Symbol('accent'),
   fontFamily: Symbol('fontFamily'),
+  logo: Symbol('logo'),
+  background: Symbol('background'),
 };
 
 const defaults = {
@@ -21,6 +23,10 @@ const defaults = {
 
 export const datawalletTheme = {
   global: {
+    brandAssets: {
+      logo: REPLACEMENTS.logo,
+      background: REPLACEMENTS.background,
+    },
     colors: {
       'accent-1': REPLACEMENTS.accent,
       'light-1': '#FFF',
@@ -116,10 +122,25 @@ const wellKnownReplacer = (object, replacements) => {
   });
 };
 
-const theme = ({baseSize, primary, accent, fontFamily} = defaults) => {
+/**
+ *
+ * @typedef {{
+ * baseSize?: number
+ * primary?: string
+ * accent?: string
+ * fontFamily?: string
+ * logo?: {'1x': string, '2x': string}
+ * }} Theme
+ */
+
+/**
+ *
+ * @param {Theme} param0
+ */
+const theme = ({baseSize, primary, accent, fontFamily, logo} = defaults) => {
   const withDefaults = merge(
     defaults,
-    pickBy({baseSize, primary, accent, fontFamily}, Boolean),
+    pickBy({baseSize, primary, accent, fontFamily, logo}, Boolean),
   );
   return deepMerge(
     generateTheme(withDefaults.baseSize),

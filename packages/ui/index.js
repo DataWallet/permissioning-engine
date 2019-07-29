@@ -1,26 +1,14 @@
-import React, {useState, useEffect} from 'react';
+import React from 'react';
 import {Box, Grommet} from 'grommet';
 import PropTypes from 'prop-types';
-import makeDarkTheme from './theme/dark';
 
-const Container = ({children, boxBackground, minBoxHeight, boxWidth}) => {
-  const [theme, setTheme] = useState(null);
-  useEffect(() => {
-    function fetchTheme() {
-      setTheme(
-        makeDarkTheme({
-          primary: '#28C001',
-        }),
-      );
-    }
-
-    if (theme) {
-      return null;
-    }
-    const id = setTimeout(fetchTheme, 0);
-    return () => clearTimeout(id);
-  });
-
+const Container = ({
+  children,
+  boxBackground,
+  minBoxHeight,
+  boxWidth,
+  theme,
+}) => {
   if (!theme) {
     return null;
   }
@@ -52,6 +40,8 @@ Container.propTypes = {
   boxBackground: PropTypes.string,
   minBoxHeight: PropTypes.string,
   boxWidth: PropTypes.string,
+  // eslint-disable-next-line react/forbid-prop-types
+  theme: PropTypes.object.isRequired,
 };
 
 export default Container;
