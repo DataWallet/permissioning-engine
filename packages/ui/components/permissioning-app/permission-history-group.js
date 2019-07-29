@@ -6,7 +6,6 @@ import PermissionHistoryItem from './permission-history-item';
 const PermissionHistoryGroup = ({changeDate, history}) => {
   return (
     <Box
-      background="white"
       pad={{horizontal: 'small', bottom: 'large'}}
       justify="between"
       border={{side: 'bottom', color: 'light-2'}}

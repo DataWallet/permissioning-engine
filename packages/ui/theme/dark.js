@@ -1,27 +1,45 @@
 import {generate as generateTheme} from 'grommet/themes/base';
 import {deepMerge} from 'grommet/utils';
+import pickBy from 'lodash/pickBy';
+import merge from 'lodash/merge';
+import mapValues from 'lodash/mapValues';
 
-const fluoro = '#DEFF29';
+const babyBlue = '#0089F5';
+
+const REPLACEMENTS = {
+  primary: Symbol('primary'),
+  accent: Symbol('accent'),
+  fontFamily: Symbol('fontFamily'),
+};
+
+const defaults = {
+  primary: babyBlue,
+  accent: babyBlue,
+  fontFamily: 'GT-America-Standard, Helvetica, system-ui, Arial, sans',
+  baseSize: 18,
+};
 
 export const datawalletTheme = {
   global: {
     colors: {
-      'accent-1': fluoro,
-      'dark-1': '#222222',
-      'dark-2': '#333333',
-      'status-critical': '#F14B4B',
-      'dark-5': '#F2F2F2',
-      primary: fluoro,
-      secondary: '#999',
+      'accent-1': REPLACEMENTS.accent,
+      'light-1': '#FFF',
+      'light-2': '#EFEFF4',
+      'light-3': '#F8F8F8',
+      'dark-1': '#000',
+      'dark-2': '#8E8E93',
+      'dark-3': '#BEBEBE',
+      'dark-4': '#E0E0E0',
+      primary: REPLACEMENTS.primary,
       text: {
-        dark: '#DADADA',
+        dark: '#000',
       },
       border: {
-        dark: '#4f4f4f',
+        dark: '#EFEFF4',
       },
     },
     font: {
-      family: 'GT-America-Standard, Helvetica, system-ui, Arial, sans',
+      family: REPLACEMENTS.fontFamily,
     },
   },
   anchor: {
@@ -30,26 +48,27 @@ export const datawalletTheme = {
   button: {
     border: {
       color: 'transparent',
-      radius: '8px',
+      radius: '6px',
     },
     primary: {
-      color: fluoro,
+      color: REPLACEMENTS.primary,
     },
     extend: () => 'font-weight: 500;',
   },
-  heading: {
-    weight: 500,
-  },
   checkBox: {
-    toggle: {
-      color: {light: 'secondary'},
-    },
-    color: {light: 'primary'},
     hover: {
       border: {
-        color: '',
+        color: {
+          light: 'primary',
+        },
       },
     },
+    color: {
+      light: 'primary',
+    },
+  },
+  heading: {
+    weight: 500,
   },
   layer: {
     background: 'dark-2',
@@ -78,10 +97,34 @@ export const datawalletTheme = {
   },
 };
 
-// export default theme;
+const wellKnownReplacer = (object, replacements) => {
+  if (!object) {
+    return object;
+  }
+  if (typeof object !== 'object') {
+    return object;
+  }
+  if (Array.isArray(object)) {
+    return object;
+  }
 
-const theme = (baseSize = 18) => {
-  return deepMerge(generateTheme(baseSize), datawalletTheme);
+  return mapValues(object, value => {
+    if (typeof value === 'symbol') {
+      return replacements[value.description];
+    }
+    return wellKnownReplacer(value, replacements);
+  });
+};
+
+const theme = ({baseSize, primary, accent, fontFamily} = defaults) => {
+  const withDefaults = merge(
+    defaults,
+    pickBy({baseSize, primary, accent, fontFamily}, Boolean),
+  );
+  return deepMerge(
+    generateTheme(withDefaults.baseSize),
+    wellKnownReplacer(datawalletTheme, withDefaults),
+  );
 };
 
 export default theme;
