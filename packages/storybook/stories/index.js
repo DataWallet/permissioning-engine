@@ -1,4 +1,4 @@
 /* eslint-disable-file no-require */
-require('./components/permissioning-app/layout');
-require('./components/permissioning-app/permission-container');
+require('./components/permission-settings/layout');
+require('./components/permission-settings/permission-container');
 require('./screens/activity');

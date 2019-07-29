@@ -40,7 +40,7 @@ const dataPointGroup = [
   },
 ];
 
-storiesOf('Components/Permissioning App/Container', module)
+storiesOf('Components/Permission Settings/Container', module)
   .addDecorator(StoryRouter())
   .add('With permission categories', () => (
     <Container boxBackground="dark-2" theme={theme}>

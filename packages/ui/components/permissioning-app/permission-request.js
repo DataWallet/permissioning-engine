@@ -1,5 +1,5 @@
 import React from 'react';
-import {Box, Text} from 'grommet';
+import {Box, Text, Button} from 'grommet';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
@@ -41,7 +41,9 @@ const PermissionRequest = ({
         </Box>
         {statusIcon && (
           <Box pad={{vertical: 'medium', horizontal: 'large'}}>
-            {statusIcon}
+            <Button plain color="primary">
+              {statusIcon}
+            </Button>
           </Box>
         )}
       </Box>

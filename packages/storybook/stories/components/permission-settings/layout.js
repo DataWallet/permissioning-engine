@@ -4,7 +4,7 @@ import Container from '@datawallet/ui';
 import {storiesOf} from '@storybook/react';
 import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import ManageData from '@datawallet/ui/screens/manage-data';
-import theme from '../../theme';
+import theme, {differentTheme} from '../../theme';
 
 const categories = [
   {
@@ -60,10 +60,18 @@ const dataPointGroup = [
     selected: true,
   },
 ];
-storiesOf('Components/Permissioning App/Layout', module)
+
+storiesOf('Components/Permission Settings/Layout', module)
   .addDecorator(StoryRouter())
   .add('Default', () => (
     <Container boxBackground="light-2" theme={theme}>
+      <Layout>
+        <ManageData categories={categories} dataPointGroup={dataPointGroup} />
+      </Layout>
+    </Container>
+  ))
+  .add('with custom theme', () => (
+    <Container boxBackground="light-2" theme={differentTheme}>
       <Layout>
         <ManageData categories={categories} dataPointGroup={dataPointGroup} />
       </Layout>
