@@ -4,7 +4,7 @@ import Container from '@datawallet/ui';
 import {storiesOf} from '@storybook/react';
 import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import ManageData from '@datawallet/ui/screens/manage-data';
-import theme, {differentTheme} from '../../theme';
+import theme, {differentTheme} from '../../../utils/theme';
 
 const categories = [
   {

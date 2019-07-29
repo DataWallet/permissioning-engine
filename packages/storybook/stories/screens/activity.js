@@ -2,7 +2,7 @@ import React from 'react';
 import Container from '@datawallet/ui';
 import {storiesOf} from '@storybook/react';
 import Activity from '@datawallet/ui/screens/activity';
-import theme from '../theme';
+import theme from '../../utils/theme';
 
 const activities = [
   {

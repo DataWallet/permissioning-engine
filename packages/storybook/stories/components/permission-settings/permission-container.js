@@ -11,7 +11,7 @@ import PermissionItem, {
   PermissionItemPlaceholder,
 } from '@datawallet/ui/components/permissioning-app/permission-item';
 import DataPoint from '@datawallet/ui/components/permissioning-app/data-point-group';
-import theme from '../../theme';
+import theme from '../../../utils/theme';
 
 const dataPointGroup = [
   {
