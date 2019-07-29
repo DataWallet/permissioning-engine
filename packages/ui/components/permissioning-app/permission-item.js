@@ -107,7 +107,7 @@ const PermissionItem = ({
   name,
   description,
   shortDescription,
-  data,
+  dataPoints,
   handleToggleChange,
   selected,
 }) => {
@@ -158,7 +158,7 @@ const PermissionItem = ({
         flex={{grow: 1}}
         border={{side: 'top', color: 'light-2'}}
       >
-        {data.map(entry => (
+        {dataPoints.map(entry => (
           <Box
             key={entry.id}
             align="center"
@@ -183,7 +183,7 @@ const PermissionItem = ({
 
 PermissionItem.defaultProps = {
   description: '',
-  data: [],
+  dataPoints: [],
 };
 
 PermissionItem.propTypes = {

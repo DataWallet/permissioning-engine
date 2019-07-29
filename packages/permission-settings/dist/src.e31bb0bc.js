@@ -32559,12 +32559,12 @@ function createMemoryHistory(props) {
   };
   return history;
 }
-},{"@babel/runtime/helpers/esm/extends":"../../../node_modules/@babel/runtime/helpers/esm/extends.js","resolve-pathname":"../../../node_modules/resolve-pathname/index.js","value-equal":"../../../node_modules/value-equal/index.js","tiny-warning":"../../../node_modules/tiny-warning/dist/tiny-warning.esm.js","tiny-invariant":"../../../node_modules/tiny-invariant/dist/tiny-invariant.esm.js"}],"../../../node_modules/path-to-regexp/node_modules/isarray/index.js":[function(require,module,exports) {
+},{"@babel/runtime/helpers/esm/extends":"../../../node_modules/@babel/runtime/helpers/esm/extends.js","resolve-pathname":"../../../node_modules/resolve-pathname/index.js","value-equal":"../../../node_modules/value-equal/index.js","tiny-warning":"../../../node_modules/tiny-warning/dist/tiny-warning.esm.js","tiny-invariant":"../../../node_modules/tiny-invariant/dist/tiny-invariant.esm.js"}],"../../../node_modules/react-router/node_modules/isarray/index.js":[function(require,module,exports) {
 module.exports = Array.isArray || function (arr) {
   return Object.prototype.toString.call(arr) == '[object Array]';
 };
 
-},{}],"../../../node_modules/path-to-regexp/index.js":[function(require,module,exports) {
+},{}],"../../../node_modules/react-router/node_modules/path-to-regexp/index.js":[function(require,module,exports) {
 var isarray = require('isarray')
 
 /**
@@ -32992,7 +32992,7 @@ function pathToRegexp (path, keys, options) {
   return stringToRegexp(/** @type {string} */ (path), /** @type {!Array} */ (keys), options)
 }
 
-},{"isarray":"../../../node_modules/path-to-regexp/node_modules/isarray/index.js"}],"../../../node_modules/@babel/runtime/helpers/esm/objectWithoutPropertiesLoose.js":[function(require,module,exports) {
+},{"isarray":"../../../node_modules/react-router/node_modules/isarray/index.js"}],"../../../node_modules/@babel/runtime/helpers/esm/objectWithoutPropertiesLoose.js":[function(require,module,exports) {
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -33774,7 +33774,7 @@ if ("development" !== "production") {
     global[key] = "esm";
   }
 }
-},{"mini-create-react-context":"../../../node_modules/mini-create-react-context/dist/esm/index.js","@babel/runtime/helpers/esm/inheritsLoose":"../../../node_modules/@babel/runtime/helpers/esm/inheritsLoose.js","react":"../../../node_modules/react/index.js","prop-types":"../../../node_modules/prop-types/index.js","tiny-warning":"../../../node_modules/tiny-warning/dist/tiny-warning.esm.js","history":"../../../node_modules/history/esm/history.js","tiny-invariant":"../../../node_modules/tiny-invariant/dist/tiny-invariant.esm.js","path-to-regexp":"../../../node_modules/path-to-regexp/index.js","@babel/runtime/helpers/esm/extends":"../../../node_modules/@babel/runtime/helpers/esm/extends.js","react-is":"../../../node_modules/react-is/index.js","@babel/runtime/helpers/esm/objectWithoutPropertiesLoose":"../../../node_modules/@babel/runtime/helpers/esm/objectWithoutPropertiesLoose.js","hoist-non-react-statics":"../../../node_modules/hoist-non-react-statics/dist/hoist-non-react-statics.cjs.js"}],"../../../node_modules/react-router-dom/esm/react-router-dom.js":[function(require,module,exports) {
+},{"mini-create-react-context":"../../../node_modules/mini-create-react-context/dist/esm/index.js","@babel/runtime/helpers/esm/inheritsLoose":"../../../node_modules/@babel/runtime/helpers/esm/inheritsLoose.js","react":"../../../node_modules/react/index.js","prop-types":"../../../node_modules/prop-types/index.js","tiny-warning":"../../../node_modules/tiny-warning/dist/tiny-warning.esm.js","history":"../../../node_modules/history/esm/history.js","tiny-invariant":"../../../node_modules/tiny-invariant/dist/tiny-invariant.esm.js","path-to-regexp":"../../../node_modules/react-router/node_modules/path-to-regexp/index.js","@babel/runtime/helpers/esm/extends":"../../../node_modules/@babel/runtime/helpers/esm/extends.js","react-is":"../../../node_modules/react-is/index.js","@babel/runtime/helpers/esm/objectWithoutPropertiesLoose":"../../../node_modules/@babel/runtime/helpers/esm/objectWithoutPropertiesLoose.js","hoist-non-react-statics":"../../../node_modules/hoist-non-react-statics/dist/hoist-non-react-statics.cjs.js"}],"../../../node_modules/react-router-dom/esm/react-router-dom.js":[function(require,module,exports) {
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -155534,7 +155534,7 @@ var PermissionItem = function PermissionItem(_ref) {
   var name = _ref.name,
       description = _ref.description,
       shortDescription = _ref.shortDescription,
-      data = _ref.data,
+      dataPoints = _ref.dataPoints,
       handleToggleChange = _ref.handleToggleChange,
       selected = _ref.selected;
 
@@ -155616,7 +155616,7 @@ var PermissionItem = function PermissionItem(_ref) {
       side: 'top',
       color: 'light-2'
     }
-  }, data.map(function (entry) {
+  }, dataPoints.map(function (entry) {
     return _react.default.createElement(_grommet.Box, {
       key: entry.id,
       align: "center",
@@ -155637,7 +155637,7 @@ var PermissionItem = function PermissionItem(_ref) {
 
 PermissionItem.defaultProps = {
   description: '',
-  data: []
+  dataPoints: []
 };
 PermissionItem.propTypes = {
   name: _propTypes.default.string.isRequired,
@@ -155828,9 +155828,9 @@ function ManageDataDetails(_ref2) {
           name: useCase.name,
           shortDescription: useCase.shortDescription,
           description: useCase.longDescription,
-          data: useCase.dataPoints,
+          dataPoints: useCase.dataPoints,
           selected: true,
-          handleToggleChange: item.handleToggleChange
+          handleToggleChange: useCase.handleToggleChange
         });
       }
     });
@@ -155840,7 +155840,7 @@ function ManageDataDetails(_ref2) {
 ManageDataDetails.propTypes = {
   title: _propTypes.string.isRequired,
   subtitle: _propTypes.string.isRequired,
-  items: (0, _propTypes.arrayOf)((0, _propTypes.shape)(_permissionItem.default.propTypes)).isRequired
+  useCases: (0, _propTypes.arrayOf)((0, _propTypes.shape)(_permissionItem.default.propTypes)).isRequired
 };
 },{"react":"../../../node_modules/react/index.js","styled-components":"../../../node_modules/styled-components/dist/styled-components.browser.esm.js","prop-types":"../../../node_modules/prop-types/index.js","grommet":"../../../node_modules/grommet/es6/index.js","grommet-icons":"../../../node_modules/grommet-icons/es6/index.js","react-router-dom":"../../../node_modules/react-router-dom/esm/react-router-dom.js","react-content-loader":"../../../node_modules/react-content-loader/dist/react-content-loader.es.js","framer-motion":"../../../node_modules/framer-motion/dist/framer-motion.es.js","../components/permissioning-app/content":"../../../node_modules/@datawallet/ui/components/permissioning-app/content.js","../components/permissioning-app/permission-container":"../../../node_modules/@datawallet/ui/components/permissioning-app/permission-container.js","../components/permissioning-app/permission-item":"../../../node_modules/@datawallet/ui/components/permissioning-app/permission-item.js","../components/formatted-text":"../../../node_modules/@datawallet/ui/components/formatted-text.js"}],"../../../node_modules/@babel/runtime/node_modules/regenerator-runtime/runtime.js":[function(require,module,exports) {
 /**
@@ -156726,7 +156726,7 @@ function _getUseCaseCategory() {
   _getUseCaseCategory = (0, _asyncToGenerator2.default)(
   /*#__PURE__*/
   _regenerator.default.mark(function _callee() {
-    var useCases;
+    var response, result;
     return _regenerator.default.wrap(function _callee$(_context) {
       while (1) {
         switch (_context.prev = _context.next) {
@@ -156735,18 +156735,23 @@ function _getUseCaseCategory() {
             return fetch('http://127.0.0.1:5000/permissions/usecases');
 
           case 2:
-            useCases = _context.sent;
+            response = _context.sent;
+            _context.next = 5;
+            return response.json();
+
+          case 5:
+            result = _context.sent;
             return _context.abrupt("return", {
               name: 'Marketing',
               description: 'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-              useCases: useCases.map(function (useCase) {
+              useCases: result.useCases.map(function (useCase) {
                 return (0, _objectSpread2.default)({}, useCase.useCase, {
                   dataPoints: useCase.dataPoints
                 });
               })
             });
 
-          case 4:
+          case 7:
           case "end":
             return _context.stop();
         }
@@ -157115,7 +157120,7 @@ var parent = module.bundle.parent;
 if ((!parent || !parent.isParcelRequire) && typeof WebSocket !== 'undefined') {
   var hostname = "" || location.hostname;
   var protocol = location.protocol === 'https:' ? 'wss' : 'ws';
-  var ws = new WebSocket(protocol + '://' + hostname + ':' + "65460" + '/');
+  var ws = new WebSocket(protocol + '://' + hostname + ':' + "57054" + '/');
 
   ws.onmessage = function (event) {
     checkedAssets = {};

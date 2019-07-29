@@ -133,9 +133,9 @@ export default function ManageDataDetails({useCases, title, subtitle}) {
                 name={useCase.name}
                 shortDescription={useCase.shortDescription}
                 description={useCase.longDescription}
-                data={useCase.dataPoints}
+                dataPoints={useCase.dataPoints}
                 selected
-                handleToggleChange={item.handleToggleChange}
+                handleToggleChange={useCase.handleToggleChange}
               />
             )}
           />
@@ -148,5 +148,5 @@ export default function ManageDataDetails({useCases, title, subtitle}) {
 ManageDataDetails.propTypes = {
   title: string.isRequired,
   subtitle: string.isRequired,
-  items: arrayOf(shape(PermissionItem.propTypes)).isRequired,
+  useCases: arrayOf(shape(PermissionItem.propTypes)).isRequired,
 };

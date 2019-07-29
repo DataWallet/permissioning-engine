@@ -87,11 +87,12 @@ function slowReject(err, ms) {
 }
 
 export async function getUseCaseCategory() {
-  const useCases = await fetch('http://127.0.0.1:5000/permissions/usecases');
+  const response = await fetch('http://127.0.0.1:5000/permissions/usecases');
+  const result = await response.json();
   return {
     name: 'Marketing',
     description: 'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-    useCases: useCases.map(useCase => ({
+    useCases: result.useCases.map(useCase => ({
       ...useCase.useCase,
       dataPoints: useCase.dataPoints
     }))
