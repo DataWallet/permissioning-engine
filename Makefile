@@ -25,8 +25,8 @@ test-intl: deps
 
 # -----------------------------------------------------------------------------
 # PERMISSION_ENGINE
-dev-permission-engine: deps
-	lerna run --stream --scope=@datawallet/permission-engine start
+dev-permission-settings: deps
+	lerna run --stream --scope=@datawallet/permission-settings start
 
 # -----------------------------------------------------------------------------
 # PERMISSIONING_ENGINE_SDK
