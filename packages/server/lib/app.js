@@ -14,8 +14,12 @@ import StorageService from './services/storage';
 import * as config from './config';
 import {getNewWalletFromSeed} from '@lunie/cosmos-keys';
 
+
 import useCaseCategories from './data/fake-data';
-import { addOptedOutUseCaseToUser, removeOptedOutUseCaseFromUser } from '../scripts/newmsgs';
+import {
+  addOptedOutUseCaseToUser,
+  removeOptedOutUseCaseFromUser,
+} from '../scripts/newmsgs';
 
 const app = express();
 
@@ -112,8 +116,13 @@ app.get('/permissions/categories', async (req, res) => {
 });
 
 app.get('/users/:user/opted-out-use-cases', async (req, res) => {
-  const response = await fetch(`${config.cosmosRestUrl}/permissions/users/${req.params.user}/opted-out-use-cases`).then(cosmosRes => cosmosRes.json());
-  res.json(response).send();
+  const response = await fetch(
+    `${config.cosmosRestUrl}/permissions/users/${
+      req.params.user
+    }/opted-out-use-cases`,
+  ).then(cosmosRes => cosmosRes.json())
+        .then(json => !json ? [] : json)
+  res.json(response);
 });
 
 app.post('/users/:user/opted-out-use-cases', async (req, res) => {
@@ -145,16 +154,26 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
 });
 
 app.get('/permissions/categories/:category', async (req, res) => {
-  const useCaseCategory = useCaseCategories.find(({id}) => id == req.params.category)
-  const useCases = await Promise.all(useCaseCategory.useCases.map(async useCase => await fetch(`${config.cosmosRestUrl}/permissions/use-cases/${useCase.useCaseId}`).then(cosmosRes => cosmosRes.json())));
-  res.json({
-    name: useCaseCategory.name,
-    description: useCaseCategory.description,
-    useCases: useCases.map(useCase => ({
-      ...useCase.useCase,
-      dataPoints: useCase.dataPoints
-    }))
-  }).send();
+  const useCaseCategory = useCaseCategories.find(
+    ({id}) => id == req.params.category,
+  );
+  const useCases = await Promise.all(
+    useCaseCategory.useCases.map(
+      async useCase =>
+        await fetch(
+          `${config.cosmosRestUrl}/permissions/use-cases/${useCase.useCaseId}`,
+        ).then(cosmosRes => cosmosRes.json()),
+    ),
+  );
+  res
+    .json({
+      name: useCaseCategory.name,
+      description: useCaseCategory.description,
+      useCases: useCases.map(useCase => ({
+        ...useCase.useCase,
+        dataPoints: useCase.dataPoints,
+      })),
+    })
 });
 
 // app.get('/user/:user_id', async (req, res) => {
@@ -190,19 +209,27 @@ app.get('/permissions/categories/:category', async (req, res) => {
 // });
 
 async function sendSignedMessage(action) {
-  const { cosmosAddress, publicKey, privateKey } = await getUserData('admin');
-  const cosmosResult = await cosmos.send(cosmosAddress, { gas: '200000', memo: '' }, [
-    {
-      ...action,
+  const {cosmosAddress, publicKey, privateKey} = adminData;
+  const cosmosResult = await cosmos.send(
+    cosmosAddress,
+    {gas: '200000', memo: ''},
+    [
+      {
+        ...action,
+      },
+    ],
+    signMsg => {
+      const signature = signWithPrivateKey(
+        signMsg,
+        Buffer.from(privateKey, 'hex'),
+      );
+      return {
+        signature,
+        publicKey: Buffer.from(publicKey, 'hex'),
+      };
     },
-  ], signMsg => {
-    const signature = signWithPrivateKey(signMsg, Buffer.from(privateKey, 'hex'));
-    return {
-      signature,
-      publicKey: Buffer.from(publicKey, 'hex'),
-    };
-  });
-  await cosmosResult.included(); 
+  );
+  await cosmosResult.included();
   return;
 }
 
