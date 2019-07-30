@@ -33,3 +33,12 @@ export const addUseCase = ({name, shortDescription, longDescription, sender}) =>
       sender,
     },
   });
+
+  export const removeOptedOutUseCaseFromUser = ({useCaseId, user, sender}) => ({
+    type: 'permissions/RemoveOptedOutUseCaseFromUser',
+    value: {
+      useCaseId,
+      user,
+      sender,
+    },
+  });

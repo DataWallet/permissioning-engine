@@ -20,3 +20,11 @@ export async function getOptedOutUseCases(user) {
   const result = await response.json();
   return result;
 }
+
+export async function addOptedOutUseCaseToUser(user, useCaseId) {
+  await fetch(`http://127.0.0.1:5000/users/${user}/opted-out-use-cases`, {method:'POST', body:{useCaseId}});
+}
+
+export async function removeOptedOutUseCaseFromUser(user, useCaseId) {
+  await fetch(`http://127.0.0.1:5000/users/${user}/opted-out-use-cases/${useCaseId}`, {method:'DELETE'});
+}

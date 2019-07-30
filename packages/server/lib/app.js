@@ -12,9 +12,10 @@ import Cosmos from '@lunie/cosmos-api';
 
 import StorageService from './services/storage';
 import * as config from './config';
-import proxyRequest from './proxy';
+import {getNewWalletFromSeed} from '@lunie/cosmos-keys';
 
 import useCaseCategories from './data/fake-data';
+import { addOptedOutUseCaseToUser, removeOptedOutUseCaseFromUser } from '../scripts/newmsgs';
 
 const app = express();
 
@@ -49,6 +50,10 @@ const storageImpl = {
 };
 const getUserData = StorageService(storageImpl);
 const cosmos = new Cosmos(config.cosmosRestUrl, 'engine');
+
+const adminMnemonic =
+  'grid swing chef extend cup online cable discover pair arrange siren wire rotate leaf record poet nerve disagree cinnamon noble gas six replace forest';
+const adminData = getNewWalletFromSeed(adminMnemonic);
 
 // health check
 app.get('/', (_, res) => res.status(200).send());
@@ -111,6 +116,34 @@ app.get('/users/:user/opted-out-use-cases', async (req, res) => {
   res.json(response).send();
 });
 
+app.post('/users/:user/opted-out-use-cases', async (req, res) => {
+  const {useCaseId} = req.body;
+
+  const action = addOptedOutUseCaseToUser({
+    useCaseId,
+    user: req.params.user,
+    sender: adminData.cosmosAddress,
+  });
+
+  await sendSignedMessage(action);
+
+  res.status(200).send();
+});
+
+app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
+  const useCaseId = req.params.useCaseId;
+
+  const action = removeOptedOutUseCaseFromUser({
+    useCaseId,
+    user: req.params.user,
+    sender: adminData.cosmosAddress,
+  });
+
+  await sendSignedMessage(action);
+
+  res.status(200).send();
+});
+
 app.get('/permissions/categories/:category', async (req, res) => {
   const useCaseCategory = useCaseCategories.find(({id}) => id == req.params.category)
   const useCases = await Promise.all(useCaseCategory.useCases.map(async useCase => await fetch(`${config.cosmosRestUrl}/permissions/use-cases/${useCase.useCaseId}`).then(cosmosRes => cosmosRes.json())));
@@ -148,37 +181,30 @@ app.get('/permissions/categories/:category', async (req, res) => {
 //   res.json({cosmosAddress: exists.cosmosAddress}).send();
 // });
 
-app.use('/', async (req, res) => {
-  if (req.method === 'GET') {
-    return proxyRequest(req, res, config.cosmosRestUrl);
-  }
+// app.use('/', async (req, res) => {
+//   if (req.method === 'GET') {
+//     return proxyRequest(req, res, config.cosmosRestUrl);
+//   }
 
-  // todo: verify id
-  const id = req.headers['x-signed-user-id'];
-  const {cosmosAddress, publicKey, privateKey} = await getUserData(id);
+//   return await sendSignedMessage(req, res);
+// });
 
-  const cosmosResult = await cosmos.send(
-    cosmosAddress,
-    {gas: '200000', memo: ''},
-    [
-      {
-        ...req.body,
-      },
-    ],
-    signMsg => {
-      const signature = signWithPrivateKey(
-        signMsg,
-        Buffer.from(privateKey, 'hex'),
-      );
-      return {
-        signature,
-        publicKey: Buffer.from(publicKey, 'hex'),
-      };
+async function sendSignedMessage(action) {
+  const { cosmosAddress, publicKey, privateKey } = await getUserData('admin');
+  const cosmosResult = await cosmos.send(cosmosAddress, { gas: '200000', memo: '' }, [
+    {
+      ...action,
     },
-  );
-  await cosmosResult.included();
-  return res.status(200).send();
-});
+  ], signMsg => {
+    const signature = signWithPrivateKey(signMsg, Buffer.from(privateKey, 'hex'));
+    return {
+      signature,
+      publicKey: Buffer.from(publicKey, 'hex'),
+    };
+  });
+  await cosmosResult.included(); 
+  return;
+}
 
 // app.all(
 //   '*',
