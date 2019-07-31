@@ -19,7 +19,7 @@
   },
   "scripts": {
     "test": "echo \"Error: run tests from root\" && exit 1",
-    "clean": "rm -r dist || exit 0",
+    "clean": "rm -r dist .cache || exit 0",
     "build:minified": "parcel build src/index.html",
     "build:debug": "parcel build src/index.html --no-minify",
     "build": "yarn clean && yarn build:minified",
