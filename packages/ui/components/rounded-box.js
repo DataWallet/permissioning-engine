@@ -34,7 +34,10 @@ const RoundedBox = ({headerRender, render, withShadow = true}) => {
             {headerRender()}
           </Box>
         )}
-        <Box background="light-3" round={{size: '22px', corner: 'bottom'}}>
+        <Box
+          background="light-3"
+          round={{size: '22px', corner: headerRender ? 'bottom' : undefined}}
+        >
           {render()}
         </Box>
       </Box>
