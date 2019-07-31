@@ -6,11 +6,11 @@ import {Box, Heading} from 'grommet';
 import {injectIntl} from 'react-intl';
 import Container from '@datawallet/ui';
 import addCustomTheme from '@datawallet/ui/theme';
+import useTheme from '@datawallet/ui/use-theme';
 import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import ActivityContainer from './containers/activity';
 import ManageDataContainer from './containers/manage-data';
 import ManageDataDetailsContainer from './containers/manage-data-details';
-import useTheme from './utils/hooks/use-theme';
 
 import cashAppLogo1x from './images/cash-app-example.png';
 import cashAppLogo2x from './images/cash-app-example@2x.png';
