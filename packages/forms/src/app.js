@@ -10,26 +10,27 @@ import Account from './screens/request/account';
 import RequestForm from './screens/request/request-form';
 import ConfirmIdentity from './screens/request/confirm-identity';
 
-const App = () => (
-  <BrowserRouter>
-    <Container
-      boxBackground="light-2"
-      theme={useTheme(() =>
-        Promise.resolve(
-          addCustomTheme({
-            // CASH-APP THEME EXAMPLE
-            primary: '#28C001',
-          }),
-        ),
-      )}
-    >
-      <Route exact path="/" component={Home} />
-      <Route path="/account" component={Account} />
-      <Route path="/request-form" component={RequestForm} />
-      <Route path="/confirm-identity" component={ConfirmIdentity} />
-      <Route path="/wait" component={Wait} />
-    </Container>
-  </BrowserRouter>
-);
+const App = () => {
+  const theme = useTheme(() =>
+    Promise.resolve(
+      addCustomTheme({
+        // CASH-APP THEME EXAMPLE
+        primary: '#28C001',
+      }),
+    ),
+  );
+
+  return (
+    <BrowserRouter>
+      <Container boxBackground="light-2" theme={theme}>
+        <Route exact path="/" component={Home} />
+        <Route path="/account" component={Account} />
+        <Route path="/request-form" component={RequestForm} />
+        <Route path="/confirm-identity" component={ConfirmIdentity} />
+        <Route path="/wait" component={Wait} />
+      </Container>
+    </BrowserRouter>
+  );
+};
 
 export default App;

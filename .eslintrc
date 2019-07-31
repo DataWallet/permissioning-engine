@@ -12,5 +12,6 @@
       "import/no-cycle": 1,
       "react/prop-types": 0,
       "react/jsx-filename-extension": 0
-    }
+    },
+    "plugins": ["react-hooks"]
   }
