@@ -110,6 +110,7 @@ const PermissionItem = ({
   dataPoints,
   handleToggleChange,
   optedIn,
+  fetching,
 }) => {
   const [showMore, setShowMore] = useState(false);
   return (
@@ -142,7 +143,7 @@ const PermissionItem = ({
               )}
             </Box>
           </Box>
-          <Toggle checked={optedIn} onChange={handleToggleChange} />
+          <Toggle disabled={fetching} checked={optedIn} onChange={handleToggleChange} />
         </Box>
       </Box>
       <Box flex={{grow: 1}} pad={{bottom: 'medium', horizontal: 'large'}}>
@@ -184,6 +185,7 @@ const PermissionItem = ({
 PermissionItem.defaultProps = {
   description: '',
   dataPoints: [],
+  fetching: false,
 };
 
 PermissionItem.propTypes = {
@@ -192,7 +194,8 @@ PermissionItem.propTypes = {
   shortDescription: PropTypes.string.isRequired,
   handleToggleChange: PropTypes.func.isRequired,
   optedIn: PropTypes.bool.isRequired,
-  data: PropTypes.arrayOf(PropTypes.string),
+  dataPoints: PropTypes.arrayOf(PropTypes.string),
+  fetching: PropTypes.bool,
 };
 
 export default PermissionItem;

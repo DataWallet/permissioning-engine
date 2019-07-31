@@ -1,6 +1,6 @@
 import React, {useEffect} from 'react';
 import styled from 'styled-components';
-import {arrayOf, shape, string, number} from 'prop-types';
+import {arrayOf, shape, string, number, func} from 'prop-types';
 import {Box} from 'grommet';
 import {LinkPrevious} from 'grommet-icons';
 import {Link} from 'react-router-dom';
@@ -106,7 +106,7 @@ ManageDataDetailsPlaceholder.propTypes = {
   placeholderCount: number,
 };
 
-export default function ManageDataDetails({useCases, title, subtitle}) {
+export default function ManageDataDetails({useCases, title, subtitle, onToggle}) {
   return (
     <Content>
       <BackBox>
@@ -135,7 +135,8 @@ export default function ManageDataDetails({useCases, title, subtitle}) {
                 description={useCase.longDescription}
                 dataPoints={useCase.dataPoints}
                 optedIn={useCase.optedIn}
-                handleToggleChange={useCase.handleToggleChange}
+                fetching={useCase.fetching}
+                handleToggleChange={() => onToggle(useCase)}
               />
             )}
           />
@@ -149,4 +150,5 @@ ManageDataDetails.propTypes = {
   title: string.isRequired,
   subtitle: string.isRequired,
   useCases: arrayOf(shape(PermissionItem.propTypes)).isRequired,
+  onToggle: func.isRequired,
 };

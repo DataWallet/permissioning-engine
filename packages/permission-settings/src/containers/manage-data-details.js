@@ -6,33 +6,58 @@ import ManageDataDetails, {
 import Content from '@datawallet/ui/components/permissioning-app/content';
 import {Box, Heading} from 'grommet';
 import {createContainer} from 'unstated-next';
-import {getUseCaseCategory, addOptedOutUseCaseToUser, removeOptedOutUseCaseFromUser} from '../data/fake-api';
+import {Record, Map} from 'immutable';
+import {
+  getUseCaseCategory,
+  addOptedOutUseCaseToUser,
+  removeOptedOutUseCaseFromUser,
+} from '../data/fake-api';
 
-function useUseCaseCategory() {
-  const [category, setCategory] = useState(null);
+const DataPointRecord = Record({
+  id: null,
+  name: null,
+});
+
+const UseCaseRecord = Record({
+  dataPoints: [],
+  fetching: null,
+  icon: null,
+  id: null,
+  longDescription: null,
+  name: null,
+  optedIn: null,
+  shortDescription: null,
+});
+
+const UseCaseCategoryRecord = Record({
+  description: null,
+  name: null,
+  useCases: Map(),
+});
+
+function categoryRecordFromResponse(res) {
+  return UseCaseCategoryRecord({
+    ...res,
+    useCases: res.useCases.reduce(
+      (acc, u) =>
+        acc.set(
+          u.id,
+          UseCaseRecord({...u, dataPoints: u.dataPoints.map(DataPointRecord)}),
+        ),
+      Map(),
+    ),
+  });
+}
+
+function useFetch(fetcher, onResponse) {
   const [fetching, setFetching] = useState(false);
   const [error, setError] = useState(null);
 
-  const fetch = id => {
+  const fetch = (...args) => {
     setFetching(true);
-    getUseCaseCategory(id)
+    fetcher(...args)
       .then(res => {
-        setCategory({
-          ...res,
-          useCases: res.useCases.map(useCase => ({
-            ...useCase,
-            handleToggleChange: async () => {
-              setFetching(true);
-              if (useCase.optedIn) {
-                await addOptedOutUseCaseToUser('patricio', useCase.id)
-              }
-              else {
-                await removeOptedOutUseCaseFromUser('patricio', useCase.id)
-              }
-              fetch(id)
-            }
-          }))
-        });
+        onResponse(res);
         setFetching(false);
       })
       .catch(err => {
@@ -42,20 +67,53 @@ function useUseCaseCategory() {
   };
 
   return {
-    category,
-    fetching,
     error,
     fetch,
+    fetching,
+  };
+}
+
+function useUseCaseCategory() {
+  const [category, setCategory] = useState(null);
+  return {
+    category,
+    toggle: async useCase => {
+      setCategory(latest =>
+        latest.updateIn(['useCases', useCase.id], u =>
+          u.merge({fetching: true, optedIn: !u.optedIn}),
+        ),
+      );
+      if (useCase.optedIn) {
+        await addOptedOutUseCaseToUser('patricio', useCase.id);
+      } else {
+        await removeOptedOutUseCaseFromUser('patricio', useCase.id);
+      }
+      setCategory(latest =>
+        latest.setIn(['useCases', useCase.id, 'fetching'], false),
+      );
+    },
+    ...useFetch(
+      id => getUseCaseCategory(id),
+      res => {
+        setCategory(categoryRecordFromResponse(res));
+      },
+    ),
   };
 }
 
 const UseCaseCategory = createContainer(useUseCaseCategory);
 
 function ManageDataDetailsDisplay({categoryId}) {
-  const {category, fetching, error, fetch} = UseCaseCategory.useContainer();
+  const {
+    category,
+    fetching,
+    error,
+    fetch,
+    toggle,
+  } = UseCaseCategory.useContainer();
   useEffect(() => fetch(categoryId), [categoryId]);
 
-  if (fetching || ! category) {
+  if (fetching || !category) {
     return <ManageDataDetailsPlaceholder />;
   }
 
@@ -81,7 +139,8 @@ function ManageDataDetailsDisplay({categoryId}) {
     <ManageDataDetails
       title={name}
       subtitle={description}
-      useCases={useCases}
+      useCases={Array.from(useCases.values()).map(v => v.toJS())}
+      onToggle={toggle}
     />
   );
 }
