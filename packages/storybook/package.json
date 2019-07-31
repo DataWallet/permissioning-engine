@@ -52,6 +52,7 @@
   },
   "dependencies": {
     "@datawallet/ui": "^0.0.0",
+    "@datawallet/forms": "^0.0.0",
     "@storybook/addon-viewport": "^5.1.9",
     "@storybook/react": "^5.1.9",
     "grommet": "^2.7.1",

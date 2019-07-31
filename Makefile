@@ -16,7 +16,7 @@ dev-dashboard: deps
 # -----------------------------------------------------------------------------
 # FORMS
 dev-forms: deps
-	echo todo;
+	lerna run --stream --scope=@datawallet/forms start
 
 # -----------------------------------------------------------------------------
 # INTL
@@ -35,6 +35,11 @@ dev-permissioning-engine-sdk: deps
 
 # -----------------------------------------------------------------------------
 # PERMISSIONING_COSMOS_SDK
+
+# -----------------------------------------------------------------------------
+# REQUEST_SERVICE
+dev-request-service: deps
+	lerna run --stream --scope=@datawallet/request-service start
 
 # -----------------------------------------------------------------------------
 # SERVER
