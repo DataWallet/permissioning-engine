@@ -7,8 +7,8 @@ import {Link} from 'react-router-dom';
 import ContentLoader from 'react-content-loader';
 
 import {motion, useAnimation} from 'framer-motion';
+import RoundedBox from '../components/rounded-box';
 import Content from '../components/permissioning-app/content';
-import PermissionContainer from '../components/permissioning-app/permission-container';
 import PermissionItem, {
   PermissionItemPlaceholder,
 } from '../components/permissioning-app/permission-item';
@@ -90,7 +90,7 @@ export function ManageDataDetailsPlaceholder({placeholderCount}) {
               x: -100,
             }}
           >
-            <PermissionContainer render={() => <PermissionItemPlaceholder />} />
+            <RoundedBox render={() => <PermissionItemPlaceholder />} />
           </motion.div>
         ))}
       </Box>
@@ -126,7 +126,7 @@ export default function ManageDataDetails({items, title, subtitle}) {
       </Box>
       <Box gap="medium">
         {items.map((item, i) => (
-          <PermissionContainer
+          <RoundedBox
             key={i} // eslint-disable-line react/no-array-index-key
             render={() => (
               <PermissionItem

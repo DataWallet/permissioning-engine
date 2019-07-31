@@ -1,15 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
+import RoundedBox from '../../components/rounded-box';
 import Content from '../../components/permissioning-app/content';
 import FormattedText from '../../components/formatted-text';
-import PermissionContainer from '../../components/permissioning-app/permission-container';
 import ActivityRecord from './record';
 
 export default function Activity({activities}) {
   return (
     <Content>
-      <PermissionContainer
+      <RoundedBox
         headerRender={() => (
           <Box pad={{horizontal: 'large'}}>
             <FormattedText

@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
-import PermissionContainer from '../components/permissioning-app/permission-container';
+import RoundedBox from '../components/rounded-box';
 import PermissionCategory from '../components/permissioning-app/permission-category';
 import PermissionRequest from '../components/permissioning-app/permission-request';
 import DataPointGroup from '../components/permissioning-app/data-point-group';
@@ -18,7 +18,7 @@ export default function ManageData({
   return (
     <Content>
       <Box margin={{vertical: 'large'}}>
-        <PermissionContainer
+        <RoundedBox
           headerRender={() => (
             <Box pad={{horizontal: 'large'}}>
               <FormattedText
@@ -49,7 +49,7 @@ export default function ManageData({
       </Box>
 
       <Box margin={{vertical: 'large'}}>
-        <PermissionContainer
+        <RoundedBox
           headerRender={() => (
             <Box pad={{horizontal: 'large'}} margin={{bottom: 'medium'}}>
               <FormattedText
@@ -75,7 +75,7 @@ export default function ManageData({
         />
         {requests.map(request => {
           return (
-            <PermissionContainer
+            <RoundedBox
               key={request.heading}
               render={() => <PermissionRequest {...request} />}
             />

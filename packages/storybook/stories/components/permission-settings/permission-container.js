@@ -4,7 +4,7 @@ import Container from '@datawallet/ui';
 import {Box} from 'grommet';
 import {storiesOf} from '@storybook/react';
 import {ReactComponent as Reload} from '@datawallet/ui/svg/reload.svg';
-import PermissionContainer from '@datawallet/ui/components/permissioning-app/permission-container';
+import RoundedBox from '@datawallet/ui/components/rounded-box';
 import PermissionCategory from '@datawallet/ui/components/permissioning-app/permission-category';
 import PermissionRequest from '@datawallet/ui/components/permissioning-app/permission-request';
 import PermissionItem, {
@@ -45,7 +45,7 @@ storiesOf('Components/Permission Settings/Container', module)
   .add('With permission categories', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
-        <PermissionContainer
+        <RoundedBox
           render={() => {
             return (
               <>
@@ -80,7 +80,7 @@ storiesOf('Components/Permission Settings/Container', module)
   .add('With download request', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
-        <PermissionContainer
+        <RoundedBox
           render={() => {
             return (
               <PermissionRequest
@@ -99,7 +99,7 @@ storiesOf('Components/Permission Settings/Container', module)
   .add('With deletion request', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
-        <PermissionContainer
+        <RoundedBox
           render={() => {
             return (
               <PermissionRequest
@@ -117,7 +117,7 @@ storiesOf('Components/Permission Settings/Container', module)
   .add('With permission item', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
-        <PermissionContainer
+        <RoundedBox
           render={() => {
             return (
               <PermissionItem
@@ -137,7 +137,7 @@ storiesOf('Components/Permission Settings/Container', module)
   .add('With loading permission item', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
-        <PermissionContainer
+        <RoundedBox
           render={() => {
             return <PermissionItemPlaceholder />;
           }}
@@ -148,7 +148,7 @@ storiesOf('Components/Permission Settings/Container', module)
   .add('With data point', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
-        <PermissionContainer
+        <RoundedBox
           render={() => {
             return <DataPoint dataPointGroup={dataPointGroup} />;
           }}

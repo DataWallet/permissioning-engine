@@ -1,5 +1,5 @@
 import React from 'react';
-import {func} from 'prop-types';
+import {func, bool} from 'prop-types';
 import {Box} from 'grommet';
 import styled from 'styled-components';
 
@@ -16,7 +16,7 @@ const Shadow = styled.div`
   }
 `;
 
-const PermissionContainer = ({headerRender, render}) => {
+const RoundedBox = ({headerRender, render, withShadow = true}) => {
   return (
     <Box
       style={{position: 'relative'}}
@@ -24,7 +24,7 @@ const PermissionContainer = ({headerRender, render}) => {
       align="center"
       flex={{shrink: 0}}
     >
-      <Shadow />
+      {withShadow && <Shadow />}
       <Box background="white" round="22px">
         {headerRender && (
           <Box
@@ -42,9 +42,14 @@ const PermissionContainer = ({headerRender, render}) => {
   );
 };
 
-PermissionContainer.propTypes = {
-  render: func.isRequired,
-  headerRender: func.isRequired,
+RoundedBox.defaultProps = {
+  withShadow: true,
 };
 
-export default PermissionContainer;
+RoundedBox.propTypes = {
+  render: func.isRequired,
+  headerRender: func.isRequired,
+  withShadow: bool,
+};
+
+export default RoundedBox;
