@@ -1,0 +1,35 @@
+import {readFileSync} from 'fs';
+import {resolve, join} from 'path';
+import dotenv from 'dotenv';
+
+dotenv.config({
+  path: resolve(join(__dirname, '..', '.env')),
+});
+
+export const passport = {
+  jwt: {
+    privateKey: readFileSync(
+      join(__dirname, '..', process.env.JWT_ES512_PRIVATE_PEM_PATH),
+    ),
+    publicKey: readFileSync(
+      join(__dirname, '..', process.env.JWT_ES512_PUBLIC_PEM_PATH),
+    ),
+  },
+  atlassian: {
+    clientID: process.env.ATLASSIAN_CLIENT_ID,
+    clientSecret: process.env.ATLASSIAN_CLIENT_SECRET,
+  },
+  salesforce: {
+    clientID: process.env.SALESFORCE_CLIENT_ID,
+    clientSecret: process.env.SALESFORCE_CLIENT_SECRET,
+  },
+};
+
+export const server = {
+  port: process.env.PORT || '3000',
+  frontendURL: process.env.FRONT_END_URL,
+};
+
+export const leveldb = {
+  name: 'dashboard-server',
+};
