@@ -1,0 +1,47 @@
+import jsonwebtoken from 'jsonwebtoken';
+import {Strategy as JwtStrategy, ExtractJwt} from 'passport-jwt';
+import {passport} from '../config';
+import {findUser} from '../models/user';
+
+const {publicKey, privateKey} = passport.jwt;
+
+export const JWT_OPTIONS = {
+  secretOrKey: publicKey,
+  issuer: 'dashboard-service.datawallet.com',
+  algorithms: ['ES512'],
+};
+
+export function createJWT(userId, companyId) {
+  const jwt = jsonwebtoken.sign(
+    {
+      sub: userId,
+    },
+    privateKey,
+    {
+      issuer: JWT_OPTIONS.issuer,
+      algorithm: JWT_OPTIONS.algorithms[0],
+      audience: companyId,
+    },
+  );
+
+  return jwt;
+}
+
+export default new JwtStrategy(
+  {
+    ...JWT_OPTIONS,
+    jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+  },
+  async function verify(jwtPayload, done) {
+    try {
+      const user = await findUser({_id: jwtPayload.sub});
+      if (user.companyId !== jwtPayload.aud) {
+        throw new Error('Invalid audience');
+      }
+      // eslint-disable-next-line no-underscore-dangle
+      done(null, user._id);
+    } catch (e) {
+      done(e);
+    }
+  },
+);
