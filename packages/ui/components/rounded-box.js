@@ -1,5 +1,5 @@
 import React from 'react';
-import {func, bool} from 'prop-types';
+import {func, object} from 'prop-types';
 import {Box} from 'grommet';
 import styled from 'styled-components';
 
@@ -30,6 +30,7 @@ const RoundedBox = ({headerRender, render, withShadow = true}) => {
           <Box
             border={{side: 'bottom', color: 'light-1'}}
             pad={{vertical: 'large'}}
+            {...headerBoxProps}
           >
             {headerRender()}
           </Box>
