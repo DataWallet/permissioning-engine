@@ -37,7 +37,7 @@ Container.propTypes = {
     PropTypes.arrayOf(PropTypes.node),
     PropTypes.node,
   ]).isRequired,
-  boxBackground: PropTypes.string,
+  boxBackground: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
   minBoxHeight: PropTypes.string,
   boxWidth: PropTypes.string,
   // eslint-disable-next-line react/forbid-prop-types
