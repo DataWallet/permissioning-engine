@@ -1,6 +1,7 @@
 {
   "name": "@datawallet/ui",
   "version": "0.0.0",
+  "source": true,
   "description": "Now I’m the model of a modern major general / The venerated Virginian veteran whose men are all / Lining up, to put me up on a pedestal / Writin’ letters to relatives / Embellishin’ my elegance and eloquence / But the elephant is in the room / The truth is in ya face when ya hear the British cannons go / BOOM",
   "keywords": [],
   "author": "Nicolas Brugneaux <nicolas.brugneaux@gmail.com>",
@@ -23,13 +24,20 @@
   },
   "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
   "dependencies": {
-    "react": "^16.8.6",
-    "react-dom": "^16.8.6",
+    "framer-motion": "^1.2.4",
     "grommet": "^2.7.1",
     "grommet-icons": "^4.2.0",
     "lodash": "^4.17.11",
     "prop-types": "^15.7.2",
-    "styled-components": "^4.3.2"
+    "react": "^16.8.6",
+    "react-content-loader": "^4.2.2",
+    "react-dom": "^16.8.6",
+    "react-intl": "^2.9.0",
+    "react-router": "^5.0.1",
+    "react-router-dom": "^5.0.1",
+    "react-toggle": "^4.0.2",
+    "styled-components": "^4.3.2",
+    "validator": "^11.1.0"
   },
   "devDependencies": {
     "@types/lodash": "*",
@@ -37,5 +45,6 @@
     "@types/react": "*",
     "@types/react-dom": "*",
     "@types/styled-components": "*"
-  }
+  },
+  "source": true
 }

@@ -1,0 +1,252 @@
+import React, {useContext} from 'react';
+import {func, string, number} from 'prop-types';
+import styled from 'styled-components';
+import {Box, Text, Button, ThemeContext, Image} from 'grommet';
+import {NavLink} from 'react-router-dom';
+import MenuButton from './button';
+import FormattedText from '../../formatted-text';
+
+const ifSmall = (size, whenSmall, whenLarge) =>
+  size === 'small' ? whenSmall : whenLarge;
+
+// eslint-disable-next-line react/prop-types
+const MenuItem = ({size, ...props}) => (
+  <Box
+    pad={{
+      horizontal: ifSmall(size, 'xlarge', '24px'),
+      vertical: ifSmall(size, 'large', '24px'),
+    }}
+    border={{side: 'bottom', color: 'light-2'}}
+    {...props}
+  />
+);
+const MenuItemBox = styled(MenuItem)``;
+
+const MenuBox = styled(Box)`
+  position: relative;
+  width: 100%;
+  z-index: 2;
+`;
+const MenuBoxInner = styled(Box)`
+  border-radius: 22px;
+  @media only screen and (max-width: 576px) {
+    ${MenuItemBox} {
+      border: none;
+    }
+  }
+  > :last-child > ${MenuItemBox} {
+    border: none;
+  }
+`;
+
+const Shadow = styled.div`
+  position: absolute;
+  transform: translate3d(0, 63%, 0);
+  width: 63%;
+  height: 63%;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.28);
+  filter: blur(20px);
+  pointer-events: none;
+  align-self: center;
+  & + div {
+    z-index: 1;
+  }
+
+  @media only screen and (max-width: 576px) {
+    display: none;
+  }
+`;
+
+const activeClassName = 'active';
+const MenuLink = styled(NavLink).attrs({
+  activeClassName,
+})`
+  text-decoration: none;
+  color: ${props => props.theme.global.colors.text.disabled};
+  width: 100%;
+  &.${activeClassName} {
+    color: ${props => props.theme.global.colors.text.dark};
+  }
+  &:hover {
+    color: ${props => props.theme.global.colors.text.dark};
+  }
+`;
+export default function MenuItems({
+  size,
+  onCloseMenu = null,
+  onCloseApp,
+  pendingRequests,
+}) {
+  const {global: globalTheme} = useContext(ThemeContext);
+  let srcSet;
+  if (globalTheme.brandAssets.logo) {
+    srcSet = Object.keys(globalTheme.brandAssets.logo)
+      .map(srcSize => `${globalTheme.brandAssets.logo[srcSize]} ${srcSize}`)
+      .join(', ');
+  }
+  return (
+    <>
+      {size === 'small' && <MenuButton onClick={onCloseMenu} isOpen />}
+      <Box
+        background={size === 'small' ? 'light-1' : 'transparent'}
+        height="100vh"
+        pad={{top: '96px', bottom: 'large', horizontal: 'xlarge'}}
+        flex={{shrink: 0}}
+        justify="between"
+      >
+        <Box
+          margin={{horizontal: 'auto'}}
+          justify="start"
+          align="start"
+          fill="vertical"
+        >
+          <Box
+            style={{position: 'relative'}}
+            margin={{bottom: 'large'}}
+            align="center"
+            flex={{shrink: 0}}
+          >
+            <Shadow />
+            <Box
+              background="primary"
+              round
+              width="240px"
+              height="153px"
+              align="center"
+              justify="center"
+            >
+              {srcSet && <Image srcSet={srcSet} alt="Company's logo" />}
+            </Box>
+          </Box>
+          <MenuBox margin={{bottom: 'large'}}>
+            <Shadow />
+            <MenuBoxInner background="light-1">
+              <MenuLink to="/data">
+                <MenuItemBox size={size}>
+                  <FormattedText
+                    id="menu.manage-data"
+                    defaultMessage="Manage your data"
+                    size={size === 'small' ? 'large' : 'medium'}
+                  />
+                </MenuItemBox>
+              </MenuLink>
+              <MenuLink to="/identity">
+                <MenuItemBox size={size}>
+                  <FormattedText
+                    id="menu.identity"
+                    defaultMessage="Manage your identity"
+                    size={size === 'small' ? 'large' : 'medium'}
+                  />
+                </MenuItemBox>
+              </MenuLink>
+              <MenuLink to="/activity">
+                <MenuItemBox size={size}>
+                  <FormattedText
+                    id="menu.activity"
+                    defaultMessage="Activity"
+                    size={size === 'small' ? 'large' : 'medium'}
+                  />
+                </MenuItemBox>
+              </MenuLink>
+              <MenuLink to="/requests">
+                <MenuItemBox
+                  size={size}
+                  direction="row"
+                  align="center"
+                  gap="small"
+                  justify="between"
+                >
+                  <FormattedText
+                    id="menu.requests"
+                    defaultMessage="Requests"
+                    size={size === 'small' ? 'large' : 'medium'}
+                  />
+                  {pendingRequests > 0 && (
+                    <Box
+                      background="primary"
+                      round
+                      pad={{horizontal: '7px', vertical: '2.5px'}}
+                    >
+                      <Text color="light-1" size="small">
+                        <strong>
+                          {pendingRequests > 100 ? '100+' : pendingRequests}
+                        </strong>
+                      </Text>
+                    </Box>
+                  )}
+                </MenuItemBox>
+              </MenuLink>
+            </MenuBoxInner>
+          </MenuBox>
+          <MenuBox>
+            <Shadow />
+            <MenuBoxInner background="light-1">
+              <MenuLink to="/earn">
+                <MenuItemBox size={size}>
+                  <FormattedText
+                    id="menu.earn"
+                    defaultMessage="Rewards"
+                    size={size === 'small' ? 'large' : 'medium'}
+                  />
+                </MenuItemBox>
+              </MenuLink>
+            </MenuBoxInner>
+          </MenuBox>
+        </Box>
+        <Box
+          margin={{horizontal: size === 'small' ? 'auto' : null}}
+          direction="row"
+          align="center"
+          justify="between"
+          gap="large"
+        >
+          <Box
+            background="light-1"
+            round="10px"
+            pad={{horizontal: 'medium', vertical: 'small'}}
+          >
+            <MenuLink to="/help">
+              <Button
+                plain
+                label={
+                  <FormattedText
+                    id="menu.help"
+                    defaultMessage="Help"
+                    size={size === 'small' ? 'large' : 'medium'}
+                  />
+                }
+              />
+            </MenuLink>
+          </Box>
+          <Box pad={{horizontal: 'medium', vertical: 'small'}}>
+            <Button
+              plain
+              onClick={onCloseApp}
+              label={
+                <FormattedText
+                  id="menu.exit"
+                  defaultMessage="Back to GM"
+                  size={size === 'small' ? 'large' : 'medium'}
+                  color="light-4"
+                />
+              }
+            />
+          </Box>
+        </Box>
+      </Box>
+    </>
+  );
+}
+
+MenuItems.defaultProps = {
+  pendingRequests: 0,
+  onCloseMenu: () => {},
+};
+
+MenuItems.propTypes = {
+  size: string.isRequired,
+  onCloseMenu: func,
+  onCloseApp: func.isRequired,
+  pendingRequests: number,
+};

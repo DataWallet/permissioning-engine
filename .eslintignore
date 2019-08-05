@@ -2,3 +2,4 @@
 scripts
 **/__tests__
 packages/cosmos-api
+packages/cosmos-keys

@@ -1,0 +1,94 @@
+import React from 'react';
+import {Helmet} from 'react-helmet';
+import {Switch, Route, Redirect} from 'react-router-dom';
+
+import {Box, Heading} from 'grommet';
+import {injectIntl} from 'react-intl';
+import Container from '@datawallet/ui';
+import addCustomTheme from '@datawallet/ui/theme';
+import useTheme from '@datawallet/ui/use-theme';
+import Layout from '@datawallet/ui/components/permissioning-app/layout';
+import ActivityContainer from './containers/activity';
+import ManageDataContainer from './containers/manage-data';
+import ManageDataDetailsContainer from './containers/manage-data-details';
+
+import cashAppLogo1x from './images/cash-app-example.png';
+import cashAppLogo2x from './images/cash-app-example@2x.png';
+
+// GM THEME EXAMPLE
+// import gmLogo1x from './images/gm-example.png';
+// import gmLogo2x from './images/gm-example@2x.png';
+
+// JAMES KNOB GOBBLER THEME EXAMPLE
+// import dwLogo1x from './images/dw-logo.png';
+// import dwLogo2x from './images/dw-logo@2x.png';
+
+function App({intl}) {
+  const theme = useTheme(() =>
+    Promise.resolve(
+      addCustomTheme({
+        // CASH-APP THEME EXAMPLE
+        primary: '#28C001',
+        logo: {
+          '1x': cashAppLogo1x,
+          '2x': cashAppLogo2x,
+        },
+
+        // GM THEME EXAMPLE
+        // primary: '#0089F5',
+        // logo: {
+        //   '1x': gmLogo1x,
+        //   '2x': gmLogo2x
+        // }
+
+        // JAMES KNOB GOBBLER THEME EXAMPLE
+        // primary: 'salmon',
+        // logo: {
+        //   '1x': dwLogo1x,
+        //   '2x': dwLogo2x
+        // }
+      }),
+    ),
+  );
+
+  const withLayout = Component => {
+    return () => (
+      <Layout
+        pendingRequests={0}
+        onCloseApp={() => alert('oh noe dont close me!')}
+      >
+        <Component />
+      </Layout>
+    );
+  };
+
+  return (
+    <>
+      <Helmet title={intl.formatMessage({id: 'app.title'})} />
+      <Container boxBackground="light-2" theme={theme}>
+        <Switch>
+          <Redirect path="/" exact to="/data" />
+          <Route
+            path="/data"
+            exact
+            component={withLayout(ManageDataContainer)}
+          />
+          {/* <Route path="/identity" component={null} /> */}
+          {/* <Route path="/earn" component={null} /> */}
+          <Route path="/activity" component={withLayout(ActivityContainer)} />
+          {/* <Route path="/requests" component={null} /> */}
+          <Route path="/data/:id" component={ManageDataDetailsContainer} />
+          <Route
+            component={withLayout(() => (
+              <Box alignContent="center" justify="center">
+                <Heading textAlign="center">404 - Oh noes</Heading>
+              </Box>
+            ))}
+          />
+        </Switch>
+      </Container>
+    </>
+  );
+}
+
+export default injectIntl(App);

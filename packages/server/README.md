@@ -1,11 +1,11 @@
-# `@datawallet/server`
+# `server`
 
 > TODO: description
 
 ## Usage
 
 ```
-const server = require('@datawallet/server');
+const authService = require('auth-service');
 
 // TODO: DEMONSTRATE API
 ```

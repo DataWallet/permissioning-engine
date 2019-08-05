@@ -1,11 +1,11 @@
 {
   "name": "@datawallet/server",
-  "version": "0.0.0",
-  "description": "Now I’m the model of a modern major general / The venerated Virginian veteran whose men are all / Lining up, to put me up on a pedestal / Writin’ letters to relatives / Embellishin’ my elegance and eloquence / But the elephant is in the room / The truth is in ya face when ya hear the British cannons go / BOOM",
-  "keywords": [],
-  "author": "Nicolas Brugneaux <nicolas.brugneaux@gmail.com>",
+  "version": "0.2.0",
+  "description": "> TODO: description",
+  "author": "Alex Harley <alexbruceharley@gmail.com>",
+  "homepage": "https://github.com/DataWallet/user-facing#readme",
   "license": "ISC",
-  "main": "lib/server.js",
+  "main": "bin/start",
   "directories": {
     "lib": "lib",
     "test": "__tests__"
@@ -13,15 +13,37 @@
   "files": [
     "lib"
   ],
+  "ava": {
+    "require": [
+      "esm"
+    ]
+  },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DataWallet/permissioning-engine.git"
+    "url": "git+https://github.com/DataWallet/user-facing.git"
   },
   "scripts": {
-    "test": "echo \"Error: run tests from root\" && exit 1"
+    "dev": "DEBUG=server:* nodemon --watch lib -r esm lib/bin/index.js"
   },
-  "bugs": {
-    "url": "https://github.com/DataWallet/permissioning-engine/issues"
+  "dependencies": {
+    "@lunie/cosmos-api": "0.0.22-dw",
+    "@lunie/cosmos-keys": "0.0.10-dw",
+    "body-parser": "^1.18.3",
+    "cookie-parser": "^1.4.4",
+    "cors": "^2.8.5",
+    "debug": "^4.1.1",
+    "dotenv": "^7.0.0",
+    "ethereumjs-util": "^6.1.0",
+    "express": "^4.16.4",
+    "express-session": "^1.16.1",
+    "helmet": "^3.16.0",
+    "jsonwebtoken": "^8.5.1",
+    "morgan": "^1.9.1",
+    "redis": "^2.8.0",
+    "ua-parser-js": "^0.7.19"
   },
-  "homepage": "https://github.com/DataWallet/permissioning-engine#readme"
+  "devDependencies": {
+    "ava": "^1.4.1",
+    "nodemon": "^1.18.11"
+  }
 }

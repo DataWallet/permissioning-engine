@@ -1,11 +1,20 @@
 import React from 'react';
 import {Box, Grommet} from 'grommet';
 import PropTypes from 'prop-types';
-import theme from './theme/dark';
 
-const Container = ({children, boxBackground, minBoxHeight, boxWidth}) => {
+const Container = ({
+  children,
+  boxBackground,
+  minBoxHeight,
+  boxWidth,
+  theme,
+}) => {
+  if (!theme) {
+    return null;
+  }
+
   return (
-    <Grommet full theme={theme()}>
+    <Grommet full theme={theme} style={{overflow: 'hidden'}}>
       <Box
         background={boxBackground}
         width={boxWidth}
@@ -31,6 +40,8 @@ Container.propTypes = {
   boxBackground: PropTypes.string,
   minBoxHeight: PropTypes.string,
   boxWidth: PropTypes.string,
+  // eslint-disable-next-line react/forbid-prop-types
+  theme: PropTypes.object.isRequired,
 };
 
 export default Container;

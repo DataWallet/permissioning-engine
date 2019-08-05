@@ -1,6 +1,9 @@
 /* eslint-disable-file no-require */
-require('./components/permissioning-app/permission-category');
-require('./components/permissioning-app/permission-item');
-require('./components/permissioning-app/permission-history-group');
-require('./components/permissioning-app/permission-history-item');
-require('./modals/permissioning-app/settings-modal');
+require('./components/permission-settings/layout');
+require('./components/permission-settings/permission-container');
+require('./screens/activity');
+require('./screens/use-cases');
+require('./screens/request/home');
+require('./screens/request/request-form');
+require('./screens/request/confirm-identity');
+require('./screens/request/wait');

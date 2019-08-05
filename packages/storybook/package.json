@@ -52,12 +52,15 @@
   },
   "dependencies": {
     "@datawallet/ui": "^0.0.0",
+    "@datawallet/forms": "^0.0.0",
     "@storybook/addon-viewport": "^5.1.9",
     "@storybook/react": "^5.1.9",
     "grommet": "^2.7.1",
     "grommet-icons": "^4.2.0",
     "react": "^16.8.6",
     "react-dom": "^16.8.6",
-    "react-test-renderer": "^16.8.6"
+    "react-intl": "^2.9.0",
+    "react-test-renderer": "^16.8.6",
+    "storybook-react-router": "^1.0.5"
   }
 }

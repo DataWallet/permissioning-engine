@@ -1,9 +1,8 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import {render} from 'react-dom';
 import styled from 'styled-components';
-import {Box} from 'grommet';
+import {Box, ThemeContext} from 'grommet';
 import PropTypes from 'prop-types';
-import {datawalletTheme} from '../theme/dark';
 
 function getCssSize({size, theme}) {
   let cssSize = size;
@@ -55,7 +54,8 @@ if (typeof document !== 'undefined') {
 }
 
 function Squircle({inverted, borderWidth, size, ...additionalProps}) {
-  const innerBoxSize = parseInt(getCssSize({size, theme: datawalletTheme}), 10);
+  const theme = useContext(ThemeContext);
+  const innerBoxSize = parseInt(getCssSize({size, theme}), 10);
   return (
     <>
       {inverted ? (

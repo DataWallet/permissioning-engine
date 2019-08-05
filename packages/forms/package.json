@@ -5,7 +5,7 @@
   "keywords": [],
   "author": "Nicolas Brugneaux <nicolas.brugneaux@gmail.com>",
   "license": "ISC",
-  "main": "src/forms.js",
+  "main": "src/index.js",
   "directories": {
     "src": "src",
     "test": "__tests__"
@@ -18,10 +18,36 @@
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
   "scripts": {
-    "test": "echo \"Error: run tests from root\" && exit 1"
+    "clean": "rm -r dist .cache || exit 0",
+    "build:minified": "parcel build src/index.html",
+    "build:debug": "parcel build src/index.html --no-minify",
+    "build": "yarn clean && yarn build:minified",
+    "start": "yarn watch",
+    "watch": "yarn clean && parcel src/index.html"
   },
-  "bugs": {
-    "url": "https://github.com/DataWallet/permissioning-engine/issues"
+  "dependencies": {
+    "@datawallet/ui": "^0.0.0",
+    "grommet": "^2.7.2",
+    "grommet-icons": "^4.2.0",
+    "qs": "^6.7.0",
+    "react": "^16.8.6",
+    "react-dom": "^16.8.6",
+    "react-router-dom": "^5.0.1",
+    "styled-components": "^4.3.2"
   },
-  "homepage": "https://github.com/DataWallet/permissioning-engine#readme"
+  "devDependencies": {
+    "parcel-bundler": "^1.12.3"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
 }

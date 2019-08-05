@@ -5,6 +5,7 @@ import SettingsModal from '@datawallet/ui/modals/permissioning-app/settings-moda
 import {storiesOf} from '@storybook/react';
 import {Ad, Location} from 'grommet-icons';
 import permissionItems from '../../__mock__/permission-items';
+import theme from '../../theme';
 
 const permissionCategories = [
   {
@@ -36,7 +37,7 @@ const permissionCategories = [
 const SettingsModalStory = () => {
   const [visible, setVisible] = useState(false);
   return (
-    <Container boxBackground="light-1">
+    <Container boxBackground="light-1" theme={theme}>
       <Button label="click me!" onClick={() => setVisible(true)} />
       <SettingsModal
         permissionCategories={permissionCategories}

@@ -1,0 +1,20 @@
+[
+  {
+      "items": [
+          { "item_id": "123", "default_value": true },
+          { "item_id": "456", "default_value": true },
+          { "item_id": "147", "default_value": true }
+      ],
+      "name": "Car stuff",
+      "description": "Does stuff with cars",
+      "set_id": "car"
+  },
+  {
+      "items": [
+          { "item_id": "789", "default_value": false }
+      ],
+      "name": "Spendings",
+      "description": "How much your car cost you?",
+      "set_id": "spendings"
+  }
+]
