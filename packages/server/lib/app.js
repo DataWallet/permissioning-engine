@@ -94,17 +94,19 @@ app.get('/permissions/categories/:categoryId', async (req, res) => {
   if (category == null ) {
     res.status(404).send();
   }
-  const { name, description, useCaseIds } = category;
-  const useCases = await Promise.all(useCaseIds.map(async useCaseId => await fetch(`${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`).then(cosmosRes => cosmosRes.json())));
-  res.json({
-    id: req.params.categoryId,
-    name: name,
-    description: description,
-    useCases: useCases.map(useCase => ({
-      ...useCase.useCase,
-      dataPoints: useCase.dataPoints
-    }))
-  }).send();
+  else {
+    const { name, description, useCaseIds } = category;
+    const useCases = await Promise.all(useCaseIds.map(async useCaseId => await fetch(`${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`).then(cosmosRes => cosmosRes.json())));
+    res.json({
+      id: req.params.categoryId,
+      name: name,
+      description: description,
+      useCases: useCases.map(useCase => ({
+        ...useCase.useCase,
+        dataPoints: useCase.dataPoints
+      }))
+    }).send();
+  }
 });
 
 app.post('/permissions/categories', async (req, res) => {
@@ -135,12 +137,12 @@ app.post('/permissions/categories/:categoryId/usecases/:useCaseId', async (req, 
 
   useCaseIds = category.useCaseIds.add(req.params.useCaseId);
 
-  updatedCategory = {
+  const updatedCategory = {
     ...category,
     useCaseIds
   }
 
-  await storageImplementation.set(id, updatedCategory);
+  await storageImplementation.set(req.params.categoryId, updatedCategory);
 });
 
 app.delete('/permissions/categories/:categoryId/usecases/:useCaseId', async (req, res) => {
@@ -151,19 +153,18 @@ app.delete('/permissions/categories/:categoryId/usecases/:useCaseId', async (req
     res.status(404).send();
   }
 
-  updatedCategory = {
+  const updatedCategory = {
     ...category,
     useCaseIds: category.useCaseIds.filter(function(e) { return e !== req.params.useCaseId })
   }
 
-  await storageImplementation.set(id, updatedCategory);
+  await storageImplementation.set(req.params.categoryId, updatedCategory);
   res.status(200).send();
 });
 
 app.delete('/permissions/categories/:categoryId', async (req, res) => {
   // TODO: Validate that the category has no usecases
-  const id = req.params.categoryId;
-  await storageImplementation.del(id)
+  await storageImplementation.del(req.params.categoryId)
   res.status(200).send();
 });
 
