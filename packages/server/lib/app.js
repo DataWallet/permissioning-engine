@@ -10,7 +10,6 @@ import express from 'express';
 import helmet from 'helmet';
 import logger from 'morgan';
 import redis from 'redis';
-import useCaseCategories from './data/fake-data';
 import * as config from './config';
 
 const app = express();
@@ -32,6 +31,8 @@ app.use(cors(corsOptions));
 const client = redis.createClient(config.redis);
 const getAsync = promisify(client.get).bind(client);
 const setAsync = promisify(client.set).bind(client);
+const keysAsync = promisify(client.keys).bind(client);
+const delAsync = promisify(client.del).bind(client);
 const storageImplementation = {
   get: async id => {
     const value = await getAsync(id);
@@ -41,8 +42,14 @@ const storageImplementation = {
       return value;
     }
   },
+  keys: async () => {
+    const value = await keysAsync('*');
+    return value;
+  },
   set: (id, value) =>
     setAsync(id, typeof value === 'string' ? value : JSON.stringify(value)),
+  del: (id) =>
+    delAsync(id),
 };
 
 const cosmos = new Cosmos(config.cosmosRestUrl, 'engine');
@@ -68,7 +75,8 @@ app.get('/permissions/data-points', async (req, res) => {
 });
 
 app.get('/permissions/categories', async (req, res) => {
-  res.json(useCaseCategories).send();
+  const categories = await storageImplementation.keys();
+  res.json(categories).send();
 });
 
 app.post('/permissions/categories', async (req, res) => {
@@ -92,15 +100,43 @@ app.put('/permissions/categories/:categoryId', async (req, res) => {
 });
 
 app.post('/permissions/categories/:categoryId/usecases/:useCaseId', async (req, res) => {
-  const id = req.params.categoryId;
-  const useCaseId = request.params.useCaseId;
-  
+  const category = await storageImplementation.get(req.params.categoryId);
+  if (category == null ) {
+    res.status(404).send();
+  }
+
+  useCaseIds = category.useCaseIds.add(req.params.useCaseId);
+
+  updatedCategory = {
+    ...category,
+    useCaseIds
+  }
+
+  await storageImplementation.set(id, updatedCategory);
 });
 
 app.delete('/permissions/categories/:categoryId/usecases/:useCaseId', async (req, res) => {
-  const id = req.params.categoryId;
-  const useCaseId = req.params.useCaseId;
+  // TODO: Validate that the usedase has no opted-out users. Also another validation?
 
+  const category = await storageImplementation.get(req.params.categoryId);
+  if (category == null ) {
+    res.status(404).send();
+  }
+
+  updatedCategory = {
+    ...category,
+    useCaseIds: category.useCaseIds.filter(function(e) { return e !== req.params.useCaseId })
+  }
+
+  await storageImplementation.set(id, updatedCategory);
+  res.status(200).send();
+});
+
+app.delete('/permissions/categories/:categoryId', async (req, res) => {
+  // TODO: Validate that the category has no usecases
+  const id = req.params.categoryId;
+  await storageImplementation.del(id)
+  res.status(200).send();
 });
 
 app.get('/permissions/categories/:categoryId', async (req, res) => {
@@ -111,6 +147,7 @@ app.get('/permissions/categories/:categoryId', async (req, res) => {
   const { name, description, useCaseIds } = category;
   const useCases = await Promise.all(useCaseIds.map(async useCaseId => await fetch(`${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`).then(cosmosRes => cosmosRes.json())));
   res.json({
+    id: req.params.categoryId,
     name: name,
     description: description,
     useCases: useCases.map(useCase => ({
