@@ -85,7 +85,15 @@ app.post('/users/:user/data-point-requests', async (req, res) => {
 });
 
 app.get('/permissions/categories', async (req, res) => {
-  const categories = await storageImplementation.keys();
+  const categoryIds = await storageImplementation.keys();
+  const categories = await Promise.all(categoryIds.map(async categoryId => {
+    const {name, description} = await storageImplementation.get(categoryId);
+    return {
+      id: categoryId,
+      name,
+      description
+    };
+  }));
   res.json(categories).send();
 });
 
