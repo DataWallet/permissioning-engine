@@ -38,11 +38,6 @@
     "log": "simsala log",
     "release": "git checkout develop & git pull & git push origin develop:release"
   },
-  "husky": {
-    "hooks": {
-      "pre-push": "lint-prepush"
-    }
-  },
   "lint-prepush": {
     "base": "develop",
     "tasks": {
