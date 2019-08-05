@@ -157,34 +157,6 @@ app.get('/permissions/categories/:categoryId', async (req, res) => {
   }).send();
 });
 
-app.post('/users/:user/opted-out-use-cases', async (req, res) => {
-  const {useCaseId} = req.body;
-
-  const action = addOptedOutUseCaseToUser({
-    useCaseId,
-    user: req.params.user,
-    sender: adminData.cosmosAddress,
-  });
-
-  await sendSignedMessage(action);
-
-  res.status(200).send();
-});
-
-app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
-  const useCaseId = req.params.useCaseId;
-
-  const action = removeOptedOutUseCaseFromUser({
-    useCaseId,
-    user: req.params.user,
-    sender: adminData.cosmosAddress,
-  });
-
-  await sendSignedMessage(action);
-
-  res.status(200).send();
-});
-
 async function sendSignedMessage(action) {
   const cosmosAddress = adminData.cosmosAddress;
   const publicKey = adminData.publicKey;
@@ -204,10 +176,6 @@ async function sendSignedMessage(action) {
   await cosmosResult.included(); 
   return;
 }
-
-app.get('/permissions/categories', async (req, res) => {
-  res.json(useCaseCategories).send();
-});
 
 app.get('/users/:user/opted-out-use-cases', async (req, res) => {
   const response = await fetch(
@@ -246,54 +214,6 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
 
   res.status(200).send();
 });
-
-app.get('/permissions/categories/:category', async (req, res) => {
-  const useCaseCategory = useCaseCategories.find(
-    ({id}) => id == req.params.category,
-  );
-  const useCases = await Promise.all(
-    useCaseCategory.useCases.map(
-      async useCase =>
-        await fetch(
-          `${config.cosmosRestUrl}/permissions/use-cases/${useCase.useCaseId}`,
-        ).then(cosmosRes => cosmosRes.json()),
-    ),
-  );
-  res
-    .json({
-      name: useCaseCategory.name,
-      description: useCaseCategory.description,
-      useCases: useCases.map(useCase => ({
-        ...useCase.useCase,
-        dataPoints: useCase.dataPoints,
-      })),
-    })
-});
-
-async function sendSignedMessage(action) {
-  const {cosmosAddress, publicKey, privateKey} = adminData;
-  const cosmosResult = await cosmos.send(
-    cosmosAddress,
-    {gas: '200000', memo: ''},
-    [
-      {
-        ...action,
-      },
-    ],
-    signMsg => {
-      const signature = signWithPrivateKey(
-        signMsg,
-        Buffer.from(privateKey, 'hex'),
-      );
-      return {
-        signature,
-        publicKey: Buffer.from(publicKey, 'hex'),
-      };
-    },
-  );
-  await cosmosResult.included();
-  return;
-}
 
 // only add users who were initialised in the genesis here
 // app.post('/unsafe-add-keys', async (req, res) => {
