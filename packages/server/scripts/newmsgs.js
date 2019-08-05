@@ -42,3 +42,13 @@ export const addUseCase = ({name, shortDescription, longDescription, sender}) =>
       sender,
     },
   });
+
+  export const addDataPointRequestToUser = ({user, dataPointId, action, sender}) => ({
+    type: 'permissions/AddDataPointRequestToUser',
+    value: {
+      user,
+      dataPointId,
+      action,
+      sender,
+    },
+  });

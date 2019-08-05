@@ -1,7 +1,7 @@
 import {signWithPrivateKey} from '@lunie/cosmos-keys';
 import {getNewWalletFromSeed} from '@lunie/cosmos-keys';
 import {promisify} from 'util';
-import {addOptedOutUseCaseToUser, removeOptedOutUseCaseFromUser} from '../scripts/newmsgs';
+import {addOptedOutUseCaseToUser, removeOptedOutUseCaseFromUser, addDataPointRequestToUser} from '../scripts/newmsgs';
 import Cosmos from '@lunie/cosmos-api';
 import bodyParser from 'body-parser';
 import cookieParser from 'cookie-parser';
@@ -67,6 +67,21 @@ app.get('/permissions/data-points', async (req, res) => {
 app.get('/users/:user/data-point-requests', async (req, res) => {
   const response = await fetch(`${config.cosmosRestUrl}/permissions/users/${req.params.user}/data-point-requests`).then(cosmosRes => cosmosRes.json());
   res.json(response).send();
+});
+
+app.post('/users/:user/data-point-requests', async (req, res) => {
+  const {dataPointId, action} = req.body;
+
+  const cosmosAction = addDataPointRequestToUser({
+    user: req.params.user,
+    dataPointId,
+    action,
+    sender: adminData.cosmosAddress,
+  });
+
+  await sendSignedMessage(cosmosAction);
+
+  res.status(201).send();
 });
 
 app.get('/permissions/categories', async (req, res) => {
@@ -165,29 +180,29 @@ app.get('/users/:user/opted-out-use-cases', async (req, res) => {
 app.post('/users/:user/opted-out-use-cases', async (req, res) => {
   const {useCaseId} = req.body;
 
-  const action = addOptedOutUseCaseToUser({
+  const cosmosAction = addOptedOutUseCaseToUser({
     useCaseId,
     user: req.params.user,
     sender: adminData.cosmosAddress,
   });
 
-  await sendSignedMessage(action);
+  await sendSignedMessage(cosmosAction);
 
-  res.status(200).send();
+  res.status(201).send();
 });
 
 app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
   const useCaseId = req.params.useCaseId;
 
-  const action = removeOptedOutUseCaseFromUser({
+  const cosmosAction = removeOptedOutUseCaseFromUser({
     useCaseId,
     user: req.params.user,
     sender: adminData.cosmosAddress,
   });
 
-  await sendSignedMessage(action);
+  await sendSignedMessage(cosmosAction);
 
-  res.status(200).send();
+  res.status(201).send();
 });
 
 async function sendSignedMessage(action) {
