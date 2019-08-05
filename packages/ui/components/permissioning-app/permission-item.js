@@ -107,9 +107,10 @@ const PermissionItem = ({
   name,
   description,
   shortDescription,
-  data,
+  dataPoints,
   handleToggleChange,
-  selected,
+  optedIn,
+  fetching,
 }) => {
   const [showMore, setShowMore] = useState(false);
   return (
@@ -142,7 +143,7 @@ const PermissionItem = ({
               )}
             </Box>
           </Box>
-          <Toggle checked={selected} onChange={handleToggleChange} />
+          <Toggle disabled={fetching} checked={optedIn} onChange={handleToggleChange} />
         </Box>
       </Box>
       <Box flex={{grow: 1}} pad={{bottom: 'medium', horizontal: 'large'}}>
@@ -158,9 +159,9 @@ const PermissionItem = ({
         flex={{grow: 1}}
         border={{side: 'top', color: 'light-2'}}
       >
-        {data.map(entry => (
+        {dataPoints.map(entry => (
           <Box
-            key={entry}
+            key={entry.id}
             align="center"
             justify="center"
             margin={{horizontal: 'xsmall'}}
@@ -170,7 +171,7 @@ const PermissionItem = ({
             <GrommetButton
               label={
                 <Text color="dark-2" size="12px">
-                  {entry}
+                  {entry.name}
                 </Text>
               }
             />
@@ -183,7 +184,8 @@ const PermissionItem = ({
 
 PermissionItem.defaultProps = {
   description: '',
-  data: [],
+  dataPoints: [],
+  fetching: false,
 };
 
 PermissionItem.propTypes = {
@@ -191,8 +193,9 @@ PermissionItem.propTypes = {
   description: PropTypes.string,
   shortDescription: PropTypes.string.isRequired,
   handleToggleChange: PropTypes.func.isRequired,
-  selected: PropTypes.bool.isRequired,
-  data: PropTypes.arrayOf(PropTypes.string),
+  optedIn: PropTypes.bool.isRequired,
+  dataPoints: PropTypes.arrayOf(PropTypes.string),
+  fetching: PropTypes.bool,
 };
 
 export default PermissionItem;

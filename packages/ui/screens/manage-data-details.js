@@ -1,6 +1,6 @@
 import React, {useEffect} from 'react';
 import styled from 'styled-components';
-import {arrayOf, shape, string, number} from 'prop-types';
+import {arrayOf, shape, string, number, func} from 'prop-types';
 import {Box} from 'grommet';
 import {LinkPrevious} from 'grommet-icons';
 import {Link} from 'react-router-dom';
@@ -106,7 +106,7 @@ ManageDataDetailsPlaceholder.propTypes = {
   placeholderCount: number,
 };
 
-export default function ManageDataDetails({items, title, subtitle}) {
+export default function ManageDataDetails({useCases, title, subtitle, onToggle}) {
   return (
     <Content>
       <BackBox>
@@ -125,17 +125,18 @@ export default function ManageDataDetails({items, title, subtitle}) {
         <FormattedText id={subtitle} size="21px" />
       </Box>
       <Box gap="medium">
-        {items.map((item, i) => (
+        {useCases.map((useCase, i) => (
           <RoundedBox
             key={i} // eslint-disable-line react/no-array-index-key
             render={() => (
               <PermissionItem
-                name={item.name}
-                shortDescription={item.shortDescription}
-                description={item.description}
-                data={item.data}
-                selected
-                handleToggleChange={item.handleToggleChange}
+                name={useCase.name}
+                shortDescription={useCase.shortDescription}
+                description={useCase.longDescription}
+                dataPoints={useCase.dataPoints}
+                optedIn={useCase.optedIn}
+                fetching={useCase.fetching}
+                handleToggleChange={() => onToggle(useCase)}
               />
             )}
           />
@@ -148,5 +149,6 @@ export default function ManageDataDetails({items, title, subtitle}) {
 ManageDataDetails.propTypes = {
   title: string.isRequired,
   subtitle: string.isRequired,
-  items: arrayOf(shape(PermissionItem.propTypes)).isRequired,
+  useCases: arrayOf(shape(PermissionItem.propTypes)).isRequired,
+  onToggle: func.isRequired,
 };

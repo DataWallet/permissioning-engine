@@ -11,7 +11,7 @@ import FormattedText from '../components/formatted-text';
 
 export default function ManageData({
   onDataPointChange,
-  categories,
+  useCaseCategories,
   dataPointGroup,
   requests,
 }) {
@@ -36,7 +36,7 @@ export default function ManageData({
             </Box>
           )}
           render={() =>
-            categories.map(({id, name, description}) => (
+            useCaseCategories.map(({id, name, description}) => (
               <PermissionCategory
                 key={id}
                 name={name}
@@ -92,7 +92,7 @@ ManageData.defaultProps = {
 
 ManageData.propTypes = {
   onDataPointChange: PropTypes.func.isRequired,
-  categories: PropTypes.arrayOf(PropTypes.shape(PermissionCategory.propTypes))
+  useCaseCategories: PropTypes.arrayOf(PropTypes.shape(PermissionCategory.propTypes))
     .isRequired,
   requests: PropTypes.arrayOf(PropTypes.shape(PermissionRequest.propTypes)),
   ...DataPointGroup.propTypes,

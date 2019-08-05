@@ -86,6 +86,9 @@ export default class Cosmos {
       accountNumber,
     };
 
+    console.log('getAccount: Sequence: ', sequence);
+    console.log('getAccount: Sequence: ', JSON.stringify(this.accounts[senderAddress]));
+
     return this.accounts[senderAddress];
   }
 
@@ -106,7 +109,13 @@ export default class Cosmos {
       accountNumber,
       sequence,
     );
-    this.accounts[senderAddress].sequence += 1;
+
+    console.log('send:', {sequence});
+    console.log('send: this.accounts[senderAddress].sequence', JSON.stringify(this.accounts[senderAddress].sequence));
+
+    this.accounts[senderAddress].sequence = (parseInt(this.accounts[senderAddress].sequence) + 1).toString();
+
+    console.log('send after adding: this.accounts[senderAddress].sequence', JSON.stringify(this.accounts[senderAddress].sequence));
 
     return {
       hash,
