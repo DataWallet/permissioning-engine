@@ -59,8 +59,8 @@ const adminData = getNewWalletFromSeed(adminMnemonic);
 // health check
 app.get('/', (_, res) => res.status(200).send());
 
-app.get('/users/:user/opted-out-use-cases', async (req, res) => {
-  const response = await fetch(`${config.cosmosRestUrl}/permissions/users/${req.params.user}/opted-out-use-cases`).then(cosmosRes => cosmosRes.json());
+app.get('/permissions/data-points', async (req, res) => {
+  const response = await fetch(`${config.cosmosRestUrl}/permissions/data-points`).then(cosmosRes => cosmosRes.json());
   res.json(response).send();
 });
 
@@ -69,14 +69,27 @@ app.get('/users/:user/data-point-requests', async (req, res) => {
   res.json(response).send();
 });
 
-app.get('/permissions/data-points', async (req, res) => {
-  const response = await fetch(`${config.cosmosRestUrl}/permissions/data-points`).then(cosmosRes => cosmosRes.json());
-  res.json(response).send();
-});
-
 app.get('/permissions/categories', async (req, res) => {
   const categories = await storageImplementation.keys();
   res.json(categories).send();
+});
+
+app.get('/permissions/categories/:categoryId', async (req, res) => {
+  const category = await storageImplementation.get(req.params.categoryId);
+  if (category == null ) {
+    res.status(404).send();
+  }
+  const { name, description, useCaseIds } = category;
+  const useCases = await Promise.all(useCaseIds.map(async useCaseId => await fetch(`${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`).then(cosmosRes => cosmosRes.json())));
+  res.json({
+    id: req.params.categoryId,
+    name: name,
+    description: description,
+    useCases: useCases.map(useCase => ({
+      ...useCase.useCase,
+      dataPoints: useCase.dataPoints
+    }))
+  }).send();
 });
 
 app.post('/permissions/categories', async (req, res) => {
@@ -139,44 +152,6 @@ app.delete('/permissions/categories/:categoryId', async (req, res) => {
   res.status(200).send();
 });
 
-app.get('/permissions/categories/:categoryId', async (req, res) => {
-  const category = await storageImplementation.get(req.params.categoryId);
-  if (category == null ) {
-    res.status(404).send();
-  }
-  const { name, description, useCaseIds } = category;
-  const useCases = await Promise.all(useCaseIds.map(async useCaseId => await fetch(`${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`).then(cosmosRes => cosmosRes.json())));
-  res.json({
-    id: req.params.categoryId,
-    name: name,
-    description: description,
-    useCases: useCases.map(useCase => ({
-      ...useCase.useCase,
-      dataPoints: useCase.dataPoints
-    }))
-  }).send();
-});
-
-async function sendSignedMessage(action) {
-  const cosmosAddress = adminData.cosmosAddress;
-  const publicKey = adminData.publicKey;
-  const privateKey = adminData.privateKey;
-
-  const cosmosResult = await cosmos.send(cosmosAddress, { gas: '200000', memo: '' }, [
-    {
-      ...action,
-    },
-  ], signMsg => {
-    const signature = signWithPrivateKey(signMsg, Buffer.from(privateKey, 'hex'));
-    return {
-      signature,
-      publicKey: Buffer.from(publicKey, 'hex'),
-    };
-  });
-  await cosmosResult.included(); 
-  return;
-}
-
 app.get('/users/:user/opted-out-use-cases', async (req, res) => {
   const response = await fetch(
     `${config.cosmosRestUrl}/permissions/users/${
@@ -214,6 +189,26 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
 
   res.status(200).send();
 });
+
+async function sendSignedMessage(action) {
+  const cosmosAddress = adminData.cosmosAddress;
+  const publicKey = adminData.publicKey;
+  const privateKey = adminData.privateKey;
+
+  const cosmosResult = await cosmos.send(cosmosAddress, { gas: '200000', memo: '' }, [
+    {
+      ...action,
+    },
+  ], signMsg => {
+    const signature = signWithPrivateKey(signMsg, Buffer.from(privateKey, 'hex'));
+    return {
+      signature,
+      publicKey: Buffer.from(publicKey, 'hex'),
+    };
+  });
+  await cosmosResult.included(); 
+  return;
+}
 
 // only add users who were initialised in the genesis here
 // app.post('/unsafe-add-keys', async (req, res) => {
