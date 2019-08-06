@@ -8,6 +8,7 @@ const Container = ({
   minBoxHeight,
   boxWidth,
   theme,
+  style,
 }) => {
   if (!theme) {
     return null;
@@ -18,7 +19,7 @@ const Container = ({
       <Box
         background={boxBackground}
         width={boxWidth}
-        style={{minHeight: minBoxHeight}}
+        style={{minHeight: minBoxHeight, ...style}}
       >
         {children}
       </Box>
@@ -30,6 +31,7 @@ Container.defaultProps = {
   boxBackground: 'dark-2',
   boxWidth: '100vw',
   minBoxHeight: '100vh',
+  style: {},
 };
 
 Container.propTypes = {
@@ -42,6 +44,8 @@ Container.propTypes = {
   boxWidth: PropTypes.string,
   // eslint-disable-next-line react/forbid-prop-types
   theme: PropTypes.object.isRequired,
+  // eslint-disable-next-line react/forbid-prop-types
+  style: PropTypes.object,
 };
 
 export default Container;

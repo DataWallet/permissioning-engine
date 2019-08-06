@@ -10,7 +10,11 @@ import ChevyBG from '../../images/chevrolet-bg.png';
 const RequestContainer = ({children, ...props}) => (
   <Container
     {...props}
-    boxBackground={{image: `url(${ChevyBG})`, color: 'blue-1'}}
+    boxBackground={{
+      image: `url(${ChevyBG})`,
+      color: 'blue-1',
+    }}
+    style={{backgroundAttachment: 'fixed'}}
   >
     <Box direction="row" alignSelf="end" align="center" pad="large">
       <Text color="white" margin={{right: 'medium'}}>
