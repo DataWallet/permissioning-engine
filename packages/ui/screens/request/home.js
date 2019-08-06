@@ -24,7 +24,6 @@ const Home = ({onRequestForm, onExisting}) => {
 
       <Box width="606px">
         <RoundedBox
-          flexShrink={0}
           withShadow={false}
           render={() => (
             <Box pad="large">

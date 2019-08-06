@@ -14,7 +14,7 @@ const Container = ({
   }
 
   return (
-    <Grommet full theme={theme} style={{overflow: 'hidden'}}>
+    <Grommet full theme={theme}>
       <Box
         background={boxBackground}
         width={boxWidth}

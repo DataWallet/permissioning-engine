@@ -7,10 +7,10 @@ import Container from '../../index';
 import Button from '../button';
 import ChevyBG from '../../images/chevrolet-bg.png';
 
-const RequestContainer = ({back, children, ...props}) => (
+const RequestContainer = ({children, ...props}) => (
   <Container
     {...props}
-    boxBackground={{image: `url(${ChevyBG})`, color: 'dark-1'}}
+    boxBackground={{image: `url(${ChevyBG})`, color: 'blue-1'}}
   >
     <Box direction="row" alignSelf="end" align="center" pad="large">
       <Text color="white" margin={{right: 'medium'}}>
@@ -37,12 +37,7 @@ const RequestContainer = ({back, children, ...props}) => (
   </Container>
 );
 
-RequestContainer.defaultProps = {
-  back: null,
-};
-
 RequestContainer.propTypes = {
-  back: PropTypes.string,
   children: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.node),
     PropTypes.node,

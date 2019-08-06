@@ -1,0 +1,94 @@
+import React from 'react';
+import {Box} from 'grommet';
+import PropTypes from 'prop-types';
+
+import RoundedBox from '../rounded-box';
+import FormattedText from '../formatted-text';
+import FormField from '../form-field';
+import Add from './add';
+
+const EmailForm = ({emails, setEmails}) => {
+  const [primary, ...otherEmails] = emails;
+
+  function addEmail() {
+    setEmails([...emails, '']);
+  }
+
+  function changeEmail(i) {
+    return e => {
+      const changed = [...emails];
+      changed[i] = e.target.value;
+      setEmails(changed);
+    };
+  }
+
+  return (
+    <RoundedBox
+      withShadow={false}
+      render={() => (
+        <Box width="606px">
+          <Box pad="large">
+            <FormattedText
+              id="activity.title"
+              defaultMessage="Email Address"
+              margin={{bottom: 'small'}}
+              size="21px"
+              weight="bold"
+            />
+            <FormattedText
+              id="activity.subtitle"
+              defaultMessage="We need your email to check if we have data associated with it. You’ll need to verify each email address you send us."
+              size="14px"
+              color="dark-2"
+            />
+          </Box>
+
+          <Box
+            pad="large"
+            background="#e5b3401a"
+            border={{side: 'horizontal', color: 'dark-4', size: 'xsmall'}}
+          >
+            <FormattedText
+              id="activity.primary"
+              defaultMessage="Use your primary email to check in on the progress of your request."
+              size="14px"
+              weight="bold"
+              color="dark-1"
+              margin={{bottom: 'medium'}}
+            />
+            <FormField
+              placeholder="Primary Email"
+              value={primary}
+              onChange={changeEmail(0)}
+            />
+          </Box>
+
+          <Box pad="large">
+            {otherEmails.map((email, i) => (
+              <FormField
+                key={email}
+                placeholder={`Email address ${i + 2}`}
+                value={email}
+                onChange={changeEmail(i + 1)}
+                margin={{bottom: 'medium'}}
+              />
+            ))}
+
+            <Add
+              onClick={addEmail}
+              label="Add another email"
+              margin={{top: 'medium'}}
+            />
+          </Box>
+        </Box>
+      )}
+    />
+  );
+};
+
+EmailForm.propTypes = {
+  emails: PropTypes.arrayOf(PropTypes.string).isRequired,
+  setEmails: PropTypes.func.isRequired,
+};
+
+export default EmailForm;
