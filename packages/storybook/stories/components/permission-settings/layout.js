@@ -6,7 +6,7 @@ import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import ManageData from '@datawallet/ui/screens/manage-data';
 import theme, {differentTheme} from '../../../utils/theme';
 
-const categories = [
+const useCaseCategories = [
   {
     name: 'Marketing and communications',
     description:
@@ -61,40 +61,62 @@ const dataPointGroup = [
   },
 ];
 
+const requests = [];
+
 storiesOf('Components/Permission Settings/Layout', module)
   .addDecorator(StoryRouter({}, {initialEntries: [{pathname: '/data'}]}))
   .add('Default', () => (
     <Container boxBackground="light-2" theme={theme}>
       <Layout>
-        <ManageData categories={categories} dataPointGroup={dataPointGroup} />
+        <ManageData
+          useCaseCategories={useCaseCategories}
+          dataPointGroup={dataPointGroup}
+          requests={requests}
+        />
       </Layout>
     </Container>
   ))
   .add('with custom theme', () => (
     <Container boxBackground="light-2" theme={differentTheme}>
       <Layout>
-        <ManageData categories={categories} dataPointGroup={dataPointGroup} />
+        <ManageData
+          useCaseCategories={useCaseCategories}
+          dataPointGroup={dataPointGroup}
+          requests={requests}
+        />
       </Layout>
     </Container>
   ))
   .add('With Pending Requests', () => (
     <Container boxBackground="light-2" theme={theme}>
       <Layout pendingRequests={2}>
-        <ManageData categories={categories} dataPointGroup={dataPointGroup} />
+        <ManageData
+          useCaseCategories={useCaseCategories}
+          dataPointGroup={dataPointGroup}
+          requests={requests}
+        />
       </Layout>
     </Container>
   ))
   .add('With Many Pending Requests', () => (
     <Container boxBackground="light-2" theme={theme}>
       <Layout pendingRequests={99}>
-        <ManageData categories={categories} dataPointGroup={dataPointGroup} />
+        <ManageData
+          useCaseCategories={useCaseCategories}
+          dataPointGroup={dataPointGroup}
+          requests={requests}
+        />
       </Layout>
     </Container>
   ))
   .add('With Too Many Pending Requests', () => (
     <Container boxBackground="light-2" theme={theme}>
       <Layout pendingRequests={1822064}>
-        <ManageData categories={categories} dataPointGroup={dataPointGroup} />
+        <ManageData
+          useCaseCategories={useCaseCategories}
+          dataPointGroup={dataPointGroup}
+          requests={requests}
+        />
       </Layout>
     </Container>
   ));
