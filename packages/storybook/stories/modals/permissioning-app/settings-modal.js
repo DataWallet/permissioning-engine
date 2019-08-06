@@ -5,7 +5,7 @@ import SettingsModal from '@datawallet/ui/modals/permissioning-app/settings-moda
 import {storiesOf} from '@storybook/react';
 import {Ad, Location} from 'grommet-icons';
 import permissionItems from '../../__mock__/permission-items';
-import theme from '../../theme';
+import theme from '../../../utils/theme';
 
 const permissionCategories = [
   {

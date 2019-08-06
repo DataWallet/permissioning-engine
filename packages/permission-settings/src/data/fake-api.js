@@ -16,7 +16,8 @@ export async function getUseCaseCategory(useCaseCategoryId) {
   ]);
 
   category.useCases.forEach(useCase => {
-    useCase.optedIn = !optedOutUseCaseIds.find(id => id == useCase.id);
+    // eslint-disable-next-line no-param-reassign
+    useCase.optedIn = !optedOutUseCaseIds.find(id => id === useCase.id);
   });
 
   return category;
@@ -32,7 +33,7 @@ export async function addOptedOutUseCaseToUser(user, useCaseId) {
   await fetch(`http://127.0.0.1:5000/users/${user}/opted-out-use-cases`, {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
     },
     body: JSON.stringify({useCaseId}),
   });
