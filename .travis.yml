@@ -13,4 +13,4 @@ install:
   - yarn
   - lerna bootstrap
 script:
-  - echo "No script to run yet..." # ./node_modules/.bin/eslint ./packages
+  - make ci
