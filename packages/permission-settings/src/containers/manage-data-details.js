@@ -12,6 +12,7 @@ import {
   addOptedOutUseCaseToUser,
   removeOptedOutUseCaseFromUser,
 } from '../data/fake-api';
+import useFetch from '../utils/use-fetch';
 
 const DataPointRecord = Record({
   id: null,
@@ -47,30 +48,6 @@ function categoryRecordFromResponse(res) {
       Map(),
     ),
   });
-}
-
-function useFetch(fetcher, onResponse) {
-  const [fetching, setFetching] = useState(false);
-  const [error, setError] = useState(null);
-
-  const fetch = (...args) => {
-    setFetching(true);
-    fetcher(...args)
-      .then(res => {
-        onResponse(res);
-        setFetching(false);
-      })
-      .catch(err => {
-        setError(err);
-        setFetching(false);
-      });
-  };
-
-  return {
-    error,
-    fetch,
-    fetching,
-  };
 }
 
 function useUseCaseCategory() {
