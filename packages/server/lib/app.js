@@ -11,7 +11,7 @@ import {
   getCategory,
   setCategory,
   deleteCategory,
-} from './services/storage';
+} from './services/use-case-categories-storage';
 import {
   addOptedOutUseCaseToUser,
   removeOptedOutUseCaseFromUser,
