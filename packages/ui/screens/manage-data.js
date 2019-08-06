@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
+import omit from 'lodash/omit';
 import RoundedBox from '../components/rounded-box';
 import PermissionCategory from '../components/permissioning-app/permission-category';
 import PermissionRequest from '../components/permissioning-app/permission-request';
@@ -92,8 +93,9 @@ ManageData.defaultProps = {
 
 ManageData.propTypes = {
   onDataPointChange: PropTypes.func.isRequired,
-  useCaseCategories: PropTypes.arrayOf(PropTypes.shape(PermissionCategory.propTypes))
-    .isRequired,
+  useCaseCategories: PropTypes.arrayOf(
+    PropTypes.shape(PermissionCategory.propTypes),
+  ).isRequired,
   requests: PropTypes.arrayOf(PropTypes.shape(PermissionRequest.propTypes)),
-  ...DataPointGroup.propTypes,
+  ...omit(DataPointGroup.propTypes, 'onChange'),
 };

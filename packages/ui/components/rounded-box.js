@@ -46,12 +46,13 @@ const RoundedBox = ({headerRender, render, withShadow = true}) => {
 };
 
 RoundedBox.defaultProps = {
+  headerRender: null,
   withShadow: true,
 };
 
 RoundedBox.propTypes = {
   render: func.isRequired,
-  headerRender: func.isRequired,
+  headerRender: func,
   withShadow: bool,
 };
 

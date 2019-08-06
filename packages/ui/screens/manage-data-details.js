@@ -5,6 +5,7 @@ import {Box} from 'grommet';
 import {LinkPrevious} from 'grommet-icons';
 import {Link} from 'react-router-dom';
 import ContentLoader from 'react-content-loader';
+import omit from 'lodash/omit';
 
 import {motion, useAnimation} from 'framer-motion';
 import RoundedBox from '../components/rounded-box';
@@ -106,7 +107,12 @@ ManageDataDetailsPlaceholder.propTypes = {
   placeholderCount: number,
 };
 
-export default function ManageDataDetails({useCases, title, subtitle, onToggle}) {
+export default function ManageDataDetails({
+  useCases,
+  title,
+  subtitle,
+  onToggle,
+}) {
   return (
     <Content>
       <BackBox>
@@ -149,6 +155,7 @@ export default function ManageDataDetails({useCases, title, subtitle, onToggle})
 ManageDataDetails.propTypes = {
   title: string.isRequired,
   subtitle: string.isRequired,
-  useCases: arrayOf(shape(PermissionItem.propTypes)).isRequired,
+  useCases: arrayOf(shape(omit(PermissionItem.propTypes, 'handleToggleChange')))
+    .isRequired,
   onToggle: func.isRequired,
 };
