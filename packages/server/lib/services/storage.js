@@ -8,6 +8,8 @@ const hsetAsync = promisify(client.hset).bind(client);
 const hgetallAsync = promisify(client.hgetall).bind(client);
 const hdel = promisify(client.hdel).bind(client);
 
+const CATEGORIES_HASH_NAME = 'categories'
+
 const storageImplementation = {
   hget: async (key, field) => {
         const value = await hgetAsync(key, field);
@@ -28,7 +30,7 @@ const storageImplementation = {
 };
 
 export async function getCategories() {
-  const categories = await storageImplementation.hgetall('categories');
+  const categories = await storageImplementation.hgetall(CATEGORIES_HASH_NAME);
   if (categories == null) {
     return [];
   }
@@ -36,13 +38,13 @@ export async function getCategories() {
 }
 
 export async function getCategory(id) {
-  return await storageImplementation.hget('categories', id);
+  return await storageImplementation.hget(CATEGORIES_HASH_NAME, id);
 }
 
 export async function setCategory(id, value) {
-  return await storageImplementation.hset('categories', id, value);
+  return await storageImplementation.hset(CATEGORIES_HASH_NAME, id, value);
 }
 
 export async function deleteCategory(id) {
-  return await storageImplementation.hdel('categories', id);
+  return await storageImplementation.hdel(CATEGORIES_HASH_NAME, id);
 }
