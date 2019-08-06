@@ -1,4 +1,23 @@
-/* eslint-disable-file no-require */
+/* eslint-disable no-console, no-require */
+import React from 'react';
+import {addDecorator} from '@storybook/react';
+import {IntlProvider} from 'react-intl';
+
+const originalConsoleError = console.error;
+if (console.error === originalConsoleError) {
+  console.error = (...args) => {
+    if (args[0].indexOf('[React Intl]') === 0) {
+      return;
+    }
+    originalConsoleError.call(console, ...args);
+  };
+}
+
+const IntlProviderDecorator = storyFn => (
+  <IntlProvider locale="en">{storyFn()}</IntlProvider>
+);
+addDecorator(IntlProviderDecorator);
+
 require('./components/permission-settings/layout');
 require('./components/permission-settings/permission-container');
 require('./screens/activity');

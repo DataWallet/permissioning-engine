@@ -2,6 +2,7 @@ import bcrypt from 'bcrypt';
 import {v4} from 'uuid';
 import PouchDB from './custom-pouchdb';
 import {leveldb} from '../config';
+import logger from '../logger';
 
 /**
  * @param {string} password
@@ -68,11 +69,11 @@ export async function addProviderInfo({email}, provider, providerInfo) {
 
   if (user[provider]) {
     // already linked?
-    console.log('already linked?', JSON.stringify(user));
+    logger.debug('already linked?', JSON.stringify(user));
     return;
   }
 
-  console.log({
+  logger.debug({
     ...user,
     [provider]: providerInfo,
   });

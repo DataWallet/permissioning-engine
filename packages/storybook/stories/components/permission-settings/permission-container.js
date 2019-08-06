@@ -1,5 +1,6 @@
 import React from 'react';
 import StoryRouter from 'storybook-react-router';
+import {action} from '@storybook/addon-actions';
 import Container from '@datawallet/ui';
 import {Box} from 'grommet';
 import {storiesOf} from '@storybook/react';
@@ -13,26 +14,32 @@ import PermissionItem, {
 import DataPoint from '@datawallet/ui/components/permissioning-app/data-point-group';
 import theme from '../../../utils/theme';
 
+const onChange = action('data-point-change');
+
 const dataPointGroup = [
   {
+    id: 'id',
     heading: 'GM ID account and vehicle information',
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
     selected: true,
   },
   {
+    id: 'onstar',
     heading: 'GM Onstar Services information',
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
     selected: false,
   },
   {
+    id: 'telemetry',
     heading: 'Vehicle Telemetry information',
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
     selected: false,
   },
   {
+    id: 'ads',
     heading: 'Advertising Partner information',
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
@@ -50,22 +57,27 @@ storiesOf('Components/Permission Settings/Container', module)
             return (
               <>
                 <PermissionCategory
+                  id="marketing"
                   name="Marketing and communications"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 />
                 <PermissionCategory
+                  id="emergency"
                   name="Emergency Services"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 />
                 <PermissionCategory
+                  id="location"
                   name="Locations Services"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 />
                 <PermissionCategory
+                  id="engineering"
                   name="Engineering and product imporvement"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 />
                 <PermissionCategory
+                  id="sharing"
                   name="Data sharing with our partners"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                   border={{style: 'hidden'}}
@@ -127,6 +139,7 @@ storiesOf('Components/Permission Settings/Container', module)
                 handleToggleChange={() => {}}
                 selected
                 data={['Email address', 'Home Address', 'Names']}
+                optedIn={false}
               />
             );
           }}
@@ -134,7 +147,7 @@ storiesOf('Components/Permission Settings/Container', module)
       </Box>
     </Container>
   ))
-  .add('With loading permission item', () => (
+  .add('! With loading permission item', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <RoundedBox
@@ -150,7 +163,9 @@ storiesOf('Components/Permission Settings/Container', module)
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <RoundedBox
           render={() => {
-            return <DataPoint dataPointGroup={dataPointGroup} />;
+            return (
+              <DataPoint dataPointGroup={dataPointGroup} onChange={onChange} />
+            );
           }}
         />
       </Box>

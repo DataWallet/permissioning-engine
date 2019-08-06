@@ -35,8 +35,12 @@ const Confirm = ({code, valid, onConfirm}) => {
   );
 };
 
+Confirm.defaultProps = {
+  code: '',
+};
+
 Confirm.propTypes = {
-  code: PropTypes.string.isRequired,
+  code: PropTypes.string,
   valid: PropTypes.bool.isRequired,
   onConfirm: PropTypes.func.isRequired,
 };

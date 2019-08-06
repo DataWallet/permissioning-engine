@@ -88,6 +88,13 @@ clean:
 	rm -r ./node_modules
 	rm -r ./packages/*/node_modules
 
+.PHONY: lint
+lint:
+	yarn eslint .
+
+.PHONY: ci
+ci: lint test
+
 .PHONY: initialize-data
 initialize-data: 
 	curl -d '{"id":"marketing","name":"Marketing and communications","description":"Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa.","useCaseIds":["547deaf7-7620-4434-95b3-58675999c4b7","c00e5d67-c275-4389-aded-7d8b151cbd5b"]}' -H "Content-Type: application/json" -X POST http://localhost:5000/permissions/categories

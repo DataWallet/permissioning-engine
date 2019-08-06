@@ -18,7 +18,7 @@
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
   "scripts": {
-    "test": "echo \"Error: run tests from root\" && exit 1",
+    "test": "echo WARNING: no tests for @datawallet/permission-settings",
     "clean": "rm -r dist .cache || exit 0",
     "build:minified": "parcel build src/index.html",
     "build:debug": "parcel build src/index.html --no-minify",

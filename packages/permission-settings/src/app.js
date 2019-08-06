@@ -53,10 +53,7 @@ function App({intl}) {
 
   const withLayout = Component => {
     return () => (
-      <Layout
-        pendingRequests={0}
-        onCloseApp={() => alert('oh noe dont close me!')}
-      >
+      <Layout pendingRequests={0} onCloseApp={() => {}}>
         <Component />
       </Layout>
     );

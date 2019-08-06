@@ -35,10 +35,11 @@
     "dotenv": "^7.0.0",
     "ethereumjs-util": "^6.1.0",
     "express": "^4.16.4",
+    "express-pino-logger": "^4.0.0",
     "express-session": "^1.16.1",
     "helmet": "^3.16.0",
     "jsonwebtoken": "^8.5.1",
-    "morgan": "^1.9.1",
+    "pino": "^5.13.1",
     "redis": "^2.8.0",
     "ua-parser-js": "^0.7.19"
   },

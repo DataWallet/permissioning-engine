@@ -1,17 +1,21 @@
 // eslint-disable-next-line import/order
 import {server} from './config';
 
-import express from 'express';
-import logger from 'morgan';
-import cors from 'cors';
 import bodyParser from 'body-parser';
+import cors from 'cors';
+import express from 'express';
+import expressPino from 'express-pino-logger';
 import passport from 'passport';
 
+import logger from './logger';
 import * as strategies from './strategies';
 import * as routes from './routes';
 
+const expressLogger = expressPino({logger});
+
 const app = express();
-app.use(logger('dev'));
+
+app.use(expressLogger);
 app.use(bodyParser.json());
 app.use(passport.initialize());
 
@@ -39,5 +43,5 @@ Object.keys(routes).forEach(routeName => {
 app.set('port', server.port);
 
 app.listen(app.get('port'), () => {
-  console.info(`Server is running on port ${app.get('port')}`);
+  logger.info(`Server is running on port ${app.get('port')}`);
 });
