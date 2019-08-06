@@ -88,9 +88,6 @@ clean:
 	rm -r ./node_modules
 	rm -r ./packages/*/node_modules
 
-.PHONY: test
-	lerna run test
-
 .PHONY: lint
 lint:
 	yarn eslint .
