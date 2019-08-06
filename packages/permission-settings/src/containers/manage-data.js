@@ -4,7 +4,7 @@ import ManageData from '@datawallet/ui/screens/manage-data';
 import Content from '@datawallet/ui/components/permissioning-app/content';
 import {Link} from 'react-router-dom';
 import {Box, Heading} from 'grommet';
-import {getUseCaseCategories} from '../data/fake-api';
+import {getUseCaseCategories} from '../services/use-cases';
 
 const dataPointGroup = [
   {

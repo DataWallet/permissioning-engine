@@ -11,7 +11,7 @@ import {
   getUseCaseCategory,
   addOptedOutUseCaseToUser,
   removeOptedOutUseCaseFromUser,
-} from '../data/fake-api';
+} from '../services/use-cases';
 import useFetch from '../utils/use-fetch';
 
 const DataPointRecord = Record({
