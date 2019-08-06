@@ -1,13 +1,22 @@
 import {signWithPrivateKey, getNewWalletFromSeed} from '@lunie/cosmos-keys';
-import {addOptedOutUseCaseToUser, removeOptedOutUseCaseFromUser, addDataPointRequestToUser} from '../scripts/newmsgs';
 import Cosmos from '@lunie/cosmos-api';
 import bodyParser from 'body-parser';
-import {getCategories, getCategory, setCategory, deleteCategory} from './services/storage'
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
 import expressPino from 'express-pino-logger';
 import helmet from 'helmet';
+import {
+  getCategories,
+  getCategory,
+  setCategory,
+  deleteCategory,
+} from './services/storage';
+import {
+  addOptedOutUseCaseToUser,
+  removeOptedOutUseCaseFromUser,
+  addDataPointRequestToUser,
+} from '../scripts/newmsgs';
 import * as config from './config';
 import logger from './logger';
 
@@ -35,23 +44,30 @@ const adminMnemonic =
 const adminData = getNewWalletFromSeed(adminMnemonic);
 
 async function sendSignedMessage(action) {
-  const cosmosAddress = adminData.cosmosAddress;
-  const publicKey = adminData.publicKey;
-  const privateKey = adminData.privateKey;
+  const {cosmosAddress} = adminData;
+  const {publicKey} = adminData;
+  const {privateKey} = adminData;
 
-  const cosmosResult = await cosmos.send(cosmosAddress, { gas: '200000', memo: '' }, [
-    {
-      ...action,
+  const cosmosResult = await cosmos.send(
+    cosmosAddress,
+    {gas: '200000', memo: ''},
+    [
+      {
+        ...action,
+      },
+    ],
+    signMsg => {
+      const signature = signWithPrivateKey(
+        signMsg,
+        Buffer.from(privateKey, 'hex'),
+      );
+      return {
+        signature,
+        publicKey: Buffer.from(publicKey, 'hex'),
+      };
     },
-  ], signMsg => {
-    const signature = signWithPrivateKey(signMsg, Buffer.from(privateKey, 'hex'));
-    return {
-      signature,
-      publicKey: Buffer.from(publicKey, 'hex'),
-    };
-  });
-  await cosmosResult.included(); 
-  return;
+  );
+  await cosmosResult.included();
 }
 
 // health check
@@ -93,7 +109,7 @@ app.get('/permissions/categories', async (req, res) => {
 
 app.get('/permissions/categories/:categoryId', async (req, res) => {
   const category = await getCategory(req.params.categoryId);
-  if (category == null ) {
+  if (category == null) {
     res.status(404).send();
   } else {
     const {name, description, useCaseIds} = category;
@@ -104,16 +120,15 @@ app.get('/permissions/categories/:categoryId', async (req, res) => {
         ).then(cosmosRes => cosmosRes.json()),
       ),
     );
-    res
-      .json({
-        id: req.params.categoryId,
-        name,
-        description,
-        useCases: useCases.map(useCase => ({
-          ...useCase.useCase,
-          dataPoints: useCase.dataPoints,
-        })),
-      });
+    res.json({
+      id: req.params.categoryId,
+      name,
+      description,
+      useCases: useCases.map(useCase => ({
+        ...useCase.useCase,
+        dataPoints: useCase.dataPoints,
+      })),
+    });
   }
 });
 
@@ -137,11 +152,13 @@ app.put('/permissions/categories/:categoryId', async (req, res) => {
   res.status(200).send();
 });
 
-app.post('/permissions/categories/:categoryId/usecases/:useCaseId', async (req, res) => {
-  const category = await getCategory(req.params.categoryId);
-  if (category == null ) {
-    res.status(404).send();
-  }
+app.post(
+  '/permissions/categories/:categoryId/usecases/:useCaseId',
+  async (req, res) => {
+    const category = await getCategory(req.params.categoryId);
+    if (category == null) {
+      res.status(404).send();
+    }
 
     const useCaseIds = category.useCaseIds.add(req.params.useCaseId);
 
@@ -150,28 +167,32 @@ app.post('/permissions/categories/:categoryId/usecases/:useCaseId', async (req, 
       useCaseIds,
     };
 
-  await setCategory(req.params.categoryId, updatedCategory);
-});
+    await setCategory(req.params.categoryId, updatedCategory);
+  },
+);
 
-app.delete('/permissions/categories/:categoryId/usecases/:useCaseId', async (req, res) => {
-  // TODO: Validate that the usedase has no opted-out users. Also any other validation?
-  const category = await getCategory(req.params.categoryId);
-  if (category == null ) {
-    res.status(404).send();
-  }
+app.delete(
+  '/permissions/categories/:categoryId/usecases/:useCaseId',
+  async (req, res) => {
+    // TODO: Validate that the usedase has no opted-out users. Also any other validation?
+    const category = await getCategory(req.params.categoryId);
+    if (category == null) {
+      res.status(404).send();
+    }
 
     const updatedCategory = {
       ...category,
       useCaseIds: category.useCaseIds.filter(e => e !== req.params.useCaseId),
     };
 
-  await setCategory(req.params.categoryId, updatedCategory);
-  res.status(200).send();
-});
+    await setCategory(req.params.categoryId, updatedCategory);
+    res.status(200).send();
+  },
+);
 
 app.delete('/permissions/categories/:categoryId', async (req, res) => {
   // TODO: Validate that the category has no usecases?
-  await deleteCategory(req.params.categoryId)
+  await deleteCategory(req.params.categoryId);
   res.status(200).send();
 });
 
