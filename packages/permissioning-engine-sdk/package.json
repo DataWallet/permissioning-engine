@@ -17,7 +17,7 @@
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
   "scripts": {
-    "test": "echo \"Error: run tests from root\" && exit 1",
+    "test": "echo WARNING: no tests for @datawallet/permissioning-engine-sdk",
     "clean": "rm -r dist",
     "build:minified": "parcel build lib/index.js -o dist/permissioning-engine-sdk.min.js",
     "build:unminified": "parcel build lib/index.js -o dist/permissioning-engine-sdk.js --no-minify",

@@ -21,7 +21,7 @@
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
   "scripts": {
-    "test": "echo \"Error: run tests from root\" && exit 1",
+    "test": "echo WARNING: no tests for @datawallet/dashboard-server",
     "generate_key_pair": "sh ./scripts/generate_es512_key.sh",
     "create_user": "sh ./scripts/create_user.sh",
     "start": "DEBUG=request-service:* nodemon --watch lib -r esm lib/index.js"
