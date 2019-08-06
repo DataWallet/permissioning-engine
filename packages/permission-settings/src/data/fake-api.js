@@ -45,11 +45,3 @@ export async function removeOptedOutUseCaseFromUser(user, useCaseId) {
     {method: 'DELETE'},
   );
 }
-
-export async function getRequests(userId) {
-  const response = await fetch(
-    `http://127.0.0.1:5000/users/${userId}/data-point-requests`,
-  );
-  const result = await response.json();
-  return result;
-}

@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {createContainer} from 'unstated-next';
 
-import {getRequests} from '../data/fake-api';
+import {getRequests} from '../services/requests';
 import useFetch from '../utils/use-fetch';
 import {useUser} from './user';
 
