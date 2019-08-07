@@ -7,7 +7,7 @@ import FormattedText from '../formatted-text';
 import FormField from '../form-field';
 import Add from './add';
 
-const EmailForm = ({emails, setEmails}) => {
+const EmailForm = ({emails, errors, setEmails}) => {
   const [primary, ...otherEmails] = emails;
 
   function addEmail() {
@@ -59,6 +59,7 @@ const EmailForm = ({emails, setEmails}) => {
             <FormField
               placeholder="Primary Email"
               value={primary}
+              error={errors[0]}
               onChange={changeEmail(0)}
             />
           </Box>
@@ -69,6 +70,7 @@ const EmailForm = ({emails, setEmails}) => {
                 key={`email-${i + 2}`}
                 placeholder={`Email address ${i + 2}`}
                 value={email}
+                error={errors[i + 1]}
                 onChange={changeEmail(i + 1)}
                 margin={{bottom: 'medium'}}
               />
@@ -88,6 +90,7 @@ const EmailForm = ({emails, setEmails}) => {
 
 EmailForm.propTypes = {
   emails: PropTypes.arrayOf(PropTypes.string).isRequired,
+  errors: PropTypes.arrayOf(PropTypes.bool).isRequired,
   setEmails: PropTypes.func.isRequired,
 };
 

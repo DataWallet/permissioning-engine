@@ -23,17 +23,19 @@ const FieldGroup = styled(Box)`
   }
 `;
 
-const AddressFields = ({address, changeAddress, ...props}) => (
+const AddressFields = ({address, error, changeAddress, ...props}) => (
   <Box {...props}>
     <FieldGroup margin={{bottom: 'small'}}>
       <FormField
         placeholder="Address line 1"
         value={address.line1 || ''}
+        error={error}
         onChange={changeAddress('line1')}
       />
       <FormField
         placeholder="Address line 2"
         value={address.line2 || ''}
+        error={error}
         onChange={changeAddress('line2')}
       />
     </FieldGroup>
@@ -43,6 +45,7 @@ const AddressFields = ({address, changeAddress, ...props}) => (
         fill
         placeholder="State"
         value={address.state || ''}
+        error={error}
         onChange={changeAddress('state')}
         margin={{right: 'medium'}}
       />
@@ -50,13 +53,14 @@ const AddressFields = ({address, changeAddress, ...props}) => (
         fill
         placeholder="Zip"
         value={address.zip || ''}
+        error={error}
         onChange={changeAddress('zip')}
       />
     </Box>
   </Box>
 );
 
-const AddressForm = ({addresses, setAddresses}) => {
+const AddressForm = ({addresses, errors, setAddresses}) => {
   function addAddress() {
     setAddresses([...addresses, {}]);
   }
@@ -100,6 +104,7 @@ const AddressForm = ({addresses, setAddresses}) => {
               <AddressFields
                 key={`address-${i + 1}`}
                 address={address}
+                error={errors[i]}
                 changeAddress={changeAddress(i)}
                 margin={{bottom: 'large'}}
               />
@@ -126,11 +131,13 @@ const addressType = PropTypes.shape({
 
 AddressFields.propTypes = {
   address: addressType.isRequired,
+  error: PropTypes.bool.isRequired,
   changeAddress: PropTypes.func.isRequired,
 };
 
 AddressForm.propTypes = {
   addresses: PropTypes.arrayOf(addressType).isRequired,
+  errors: PropTypes.arrayOf(PropTypes.bool).isRequired,
   setAddresses: PropTypes.func.isRequired,
 };
 

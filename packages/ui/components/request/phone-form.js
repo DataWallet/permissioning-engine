@@ -7,7 +7,7 @@ import FormattedText from '../formatted-text';
 import FormField from '../form-field';
 import Add from './add';
 
-const PhoneForm = ({phones, setPhones}) => {
+const PhoneForm = ({phones, errors, setPhones}) => {
   function addPhone() {
     setPhones([...phones, '']);
   }
@@ -47,6 +47,7 @@ const PhoneForm = ({phones, setPhones}) => {
           >
             {phones.map((Phone, i) => (
               <FormField
+                error={errors[i]}
                 key={`phone-${i + 1}`}
                 placeholder={`Phone number ${i ? i + 1 : ''}`}
                 value={Phone}
@@ -69,6 +70,7 @@ const PhoneForm = ({phones, setPhones}) => {
 
 PhoneForm.propTypes = {
   phones: PropTypes.arrayOf(PropTypes.string).isRequired,
+  errors: PropTypes.arrayOf(PropTypes.bool).isRequired,
   setPhones: PropTypes.func.isRequired,
 };
 

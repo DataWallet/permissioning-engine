@@ -23,7 +23,7 @@ const Input = styled.input`
   padding-bottom: ${p => (p.value ? '12px' : '20px')};
   padding-left: 22px;
   padding-right: 24px;
-  border: 2px solid #efeff4;
+  border: 2px solid ${p => (p.error ? 'red !important' : '#efeff4')};
   border-radius: 10px;
   outline: none;
 
@@ -32,10 +32,10 @@ const Input = styled.input`
   }
 `;
 
-const FormField = ({placeholder, value, onChange, type, ...props}) => (
+const FormField = ({placeholder, value, onChange, type, error, ...props}) => (
   <Box style={{position: 'relative'}} {...props}>
     {placeholder && <Placeholder value={value}>{placeholder}</Placeholder>}
-    <Input type={type} value={value} onChange={onChange} />
+    <Input type={type} value={value} onChange={onChange} error={error} />
   </Box>
 );
 
@@ -43,11 +43,13 @@ FormField.propTypes = {
   type: PropTypes.string,
   placeholder: PropTypes.string,
   value: PropTypes.string.isRequired,
+  error: PropTypes.bool,
   onChange: PropTypes.func.isRequired,
 };
 
 FormField.defaultProps = {
   placeholder: null,
+  error: false,
   type: 'text',
 };
 
