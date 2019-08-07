@@ -543,7 +543,154 @@ exports[`Storyshots Components/Permission Settings/Container With download reque
 </div>
 `;
 
-exports[`Storyshots Components/Permission Settings/Container With permission categories 1`] = `
+exports[`Storyshots Components/Permission Settings/Container With use case 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+  style={
+    Object {
+      "overflow": "hidden",
+    }
+  }
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 fnENGp"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 hbQVbp"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 kaCgjj"
+        style={
+          Object {
+            "position": "relative",
+          }
+        }
+      >
+        <div
+          className="sc-htoDjs vZqTV"
+        />
+        <div
+          className="StyledBox-sc-13pk1d4-0 eHxQoX"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 dfHfOx"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 hUFfNV"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 gepJAN"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 gpPBku"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 kfRTXC"
+                      size="xlarge"
+                    >
+                      Direct Email Campaings
+                    </span>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 hWLzsy"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 gPmZCR"
+                      >
+                        Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                      </span>
+                      <button
+                        className="StyledButton-sc-323bzc-0 jMTvbD"
+                        onBlur={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 bZTCwM"
+                        >
+                          Learn more
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                  <label
+                    checked={false}
+                    className="sc-VigVT dmtcLm"
+                    disabled={false}
+                  >
+                    <input
+                      checked={false}
+                      className="sc-jTzLTM hMWgcx"
+                      disabled={false}
+                      onChange={[Function]}
+                      readOnly={false}
+                      type="checkbox"
+                    />
+                  </label>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 ifsSgy"
+              >
+                <div
+                  aria-hidden={true}
+                  className="Collapsible__AnimatedBox-sc-15kniua-0 cHrNEL StyledBox-sc-13pk1d4-0 HYOFc"
+                  open={false}
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 lmqMm"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 UPJXV"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 cWxktH"
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 iaWXBa"
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jPpHGt"
+                      size="12px"
+                    >
+                      Personal Data
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Storyshots Components/Permission Settings/Container With use case categories 1`] = `
 <div
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
   style={
@@ -819,133 +966,6 @@ exports[`Storyshots Components/Permission Settings/Container With permission cat
                   </svg>
                 </a>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`Storyshots Components/Permission Settings/Container With permission item 1`] = `
-<div
-  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
-  style={
-    Object {
-      "overflow": "hidden",
-    }
-  }
->
-  <div
-    className="StyledBox-sc-13pk1d4-0 fnENGp"
-    style={
-      Object {
-        "minHeight": "100vh",
-      }
-    }
-  >
-    <div
-      className="StyledBox-sc-13pk1d4-0 hbQVbp"
-    >
-      <div
-        className="StyledBox-sc-13pk1d4-0 kaCgjj"
-        style={
-          Object {
-            "position": "relative",
-          }
-        }
-      >
-        <div
-          className="sc-htoDjs vZqTV"
-        />
-        <div
-          className="StyledBox-sc-13pk1d4-0 eHxQoX"
-        >
-          <div
-            className="StyledBox-sc-13pk1d4-0 dfHfOx"
-          >
-            <div
-              className="StyledBox-sc-13pk1d4-0 hUFfNV"
-            >
-              <div
-                className="StyledBox-sc-13pk1d4-0 gepJAN"
-              >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 gpPBku"
-                >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 HYOFc"
-                  >
-                    <span
-                      className="StyledText-sc-1sadyjn-0 kfRTXC"
-                      size="xlarge"
-                    >
-                      Direct Email Campaings
-                    </span>
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 hWLzsy"
-                    >
-                      <span
-                        className="StyledText-sc-1sadyjn-0 gPmZCR"
-                      >
-                        Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
-                      </span>
-                      <button
-                        className="StyledButton-sc-323bzc-0 jMTvbD"
-                        onBlur={[Function]}
-                        onClick={[Function]}
-                        onFocus={[Function]}
-                        onMouseOut={[Function]}
-                        onMouseOver={[Function]}
-                        type="button"
-                      >
-                        <span
-                          className="StyledText-sc-1sadyjn-0 bZTCwM"
-                        >
-                          Learn more
-                        </span>
-                      </button>
-                    </div>
-                  </div>
-                  <label
-                    checked={false}
-                    className="sc-VigVT dmtcLm"
-                    disabled={false}
-                  >
-                    <input
-                      checked={false}
-                      className="sc-jTzLTM hMWgcx"
-                      disabled={false}
-                      onChange={[Function]}
-                      readOnly={false}
-                      type="checkbox"
-                    />
-                  </label>
-                </div>
-              </div>
-              <div
-                className="StyledBox-sc-13pk1d4-0 ifsSgy"
-              >
-                <div
-                  aria-hidden={true}
-                  className="Collapsible__AnimatedBox-sc-15kniua-0 cHrNEL StyledBox-sc-13pk1d4-0 HYOFc"
-                  open={false}
-                >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 lmqMm"
-                  >
-                    <span
-                      className="StyledText-sc-1sadyjn-0 Olwon"
-                    >
-                      Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div
-                className="StyledBox-sc-13pk1d4-0 UPJXV"
-              />
             </div>
           </div>
         </div>
@@ -5937,7 +5957,27 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
                   </div>
                   <div
                     className="StyledBox-sc-13pk1d4-0 UPJXV"
-                  />
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 cWxktH"
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 iaWXBa"
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 jPpHGt"
+                          size="12px"
+                        >
+                          Telemetry
+                        </span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -6028,7 +6068,27 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
                   </div>
                   <div
                     className="StyledBox-sc-13pk1d4-0 UPJXV"
-                  />
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 cWxktH"
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 iaWXBa"
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 jPpHGt"
+                          size="12px"
+                        >
+                          Telemetry
+                        </span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -6119,7 +6179,27 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
                   </div>
                   <div
                     className="StyledBox-sc-13pk1d4-0 UPJXV"
-                  />
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 cWxktH"
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 iaWXBa"
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 jPpHGt"
+                          size="12px"
+                        >
+                          Telemetry
+                        </span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

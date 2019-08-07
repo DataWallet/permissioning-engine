@@ -138,7 +138,13 @@ storiesOf('Components/Permission Settings/Container', module)
                 description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 handleToggleChange={() => {}}
                 selected
-                data={['Email address', 'Home Address', 'Names']}
+                dataPointGroups={[
+                  {
+                    id: 'personal',
+                    name: 'Personal Data',
+                    description: 'Personal Data',
+                  },
+                ]}
                 optedIn={false}
               />
             );
