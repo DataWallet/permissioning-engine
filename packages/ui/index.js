@@ -9,6 +9,7 @@ const Container = ({
   boxWidth,
   theme,
   style,
+  ...props
 }) => {
   if (!theme) {
     return null;
@@ -17,6 +18,7 @@ const Container = ({
   return (
     <Grommet full theme={theme}>
       <Box
+        {...props}
         background={boxBackground}
         width={boxWidth}
         style={{minHeight: minBoxHeight, ...style}}

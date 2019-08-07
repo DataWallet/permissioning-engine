@@ -12,7 +12,7 @@ const Home = ({onRequestForm, onExisting}) => {
     <Box
       fill
       direction="row"
-      pad={{top: 'large', left: 'xlarge', right: 'large', bottom: 'large'}}
+      pad={{left: 'xlarge', right: 'large'}}
       justify="around"
     >
       <Box

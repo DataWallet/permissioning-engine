@@ -14,9 +14,15 @@ const RequestContainer = ({children, ...props}) => (
       image: `url(${ChevyBG})`,
       color: 'blue-1',
     }}
-    style={{backgroundAttachment: 'fixed'}}
+    pad={{vertical: '96px'}}
+    style={{backgroundAttachment: 'fixed', position: 'relative'}}
   >
-    <Box direction="row" alignSelf="end" align="center" pad="large">
+    <Box
+      direction="row"
+      alignSelf="end"
+      align="center"
+      style={{position: 'fixed', top: 24, right: 24}}
+    >
       <Text color="white" margin={{right: 'medium'}}>
         Back to Chevrolet.com
       </Text>
@@ -34,7 +40,7 @@ const RequestContainer = ({children, ...props}) => (
       size="small"
       width={null}
       alignSelf="end"
-      style={{position: 'absolute', bottom: 36, right: 36}}
+      style={{position: 'fixed', bottom: 24, right: 24}}
     >
       Help
     </Button>

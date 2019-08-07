@@ -35,7 +35,7 @@ const Input = styled.input`
 const FormField = ({placeholder, value, onChange, type, ...props}) => (
   <Box style={{position: 'relative'}} {...props}>
     {placeholder && <Placeholder value={value}>{placeholder}</Placeholder>}
-    <Input {...props} type={type} value={value} onChange={onChange} />
+    <Input type={type} value={value} onChange={onChange} />
   </Box>
 );
 

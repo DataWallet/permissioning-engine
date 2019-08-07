@@ -10,7 +10,7 @@ const Back = ({url}) => (
       background="white"
       pad="small"
       round="50%"
-      style={{position: 'absolute', left: 36, top: 36}}
+      style={{position: 'fixed', left: 24, top: 24}}
     >
       <LinkPrevious color="black" />
     </Box>
