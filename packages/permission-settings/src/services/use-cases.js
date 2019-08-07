@@ -44,3 +44,7 @@ export async function removeOptedOutUseCaseFromUser(user, useCaseId) {
     method: 'DELETE',
   });
 }
+
+const url = 'http://127.0.0.1:5000';
+export const getActivity = userId =>
+  fetch(`${url}/users/${userId}/activity`).then(x => x.json());
