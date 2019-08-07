@@ -35,7 +35,7 @@ test-intl: deps
 # PERMISSION_settings
 .PHONY: dev-permission-settings
 dev-permission-settings: deps
-	lerna run --stream --scope=@datawallet/permission-settings start
+	lerna run --stream --scope=@datawallet/permission-settings --scope=@datawallet/server start
 
 # -----------------------------------------------------------------------------
 # PERMISSIONING_ENGINE_SDK

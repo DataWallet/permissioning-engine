@@ -15,7 +15,7 @@ const BorderBox = styled(Box)`
   }
 `;
 
-const PermissionCategory = ({name, description, id}) => {
+const UseCaseCategory = ({name, description, id}) => {
   return (
     <BorderBox
       pad={{horizontal: 'large', vertical: 'medium'}}
@@ -42,10 +42,10 @@ const PermissionCategory = ({name, description, id}) => {
   );
 };
 
-PermissionCategory.propTypes = {
+UseCaseCategory.propTypes = {
   name: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
   id: PropTypes.string.isRequired,
 };
 
-export default PermissionCategory;
+export default UseCaseCategory;

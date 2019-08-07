@@ -32,7 +32,12 @@ storiesOf('Screens/Use Cases', module)
               'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
             description:
               'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-            data: ['Gps Data', 'Car Model'],
+            dataPointGroups: [
+              {
+                id: 'telemetry',
+                name: 'Telemetry',
+              },
+            ],
             optedIn: false,
           },
           {
@@ -41,7 +46,12 @@ storiesOf('Screens/Use Cases', module)
               'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
             description:
               'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-            data: ['Tires', 'Inches'],
+            dataPointGroups: [
+              {
+                id: 'telemetry',
+                name: 'Telemetry',
+              },
+            ],
             optedIn: false,
           },
           {
@@ -50,7 +60,12 @@ storiesOf('Screens/Use Cases', module)
               'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
             description:
               'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-            data: ['Gas', 'Average Speed'],
+            dataPointGroups: [
+              {
+                id: 'telemetry',
+                name: 'Telemetry',
+              },
+            ],
             optedIn: false,
           },
         ]}

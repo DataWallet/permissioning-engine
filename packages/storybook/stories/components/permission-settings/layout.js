@@ -40,7 +40,7 @@ const useCaseCategories = [
   },
 ];
 
-const dataPointGroup = [
+const dataPointGroups = [
   {
     id: 'id',
     heading: 'GM ID account and vehicle information',
@@ -83,7 +83,7 @@ storiesOf('Components/Permission Settings/Layout', module)
       <Layout onCloseApp={onCloseApp}>
         <ManageData
           useCaseCategories={useCaseCategories}
-          dataPointGroup={dataPointGroup}
+          dataPointGroups={dataPointGroups}
           onDataPointChange={onDataPointChange}
           requests={requests}
         />
@@ -95,7 +95,7 @@ storiesOf('Components/Permission Settings/Layout', module)
       <Layout onCloseApp={onCloseApp}>
         <ManageData
           useCaseCategories={useCaseCategories}
-          dataPointGroup={dataPointGroup}
+          dataPointGroups={dataPointGroups}
           onDataPointChange={onDataPointChange}
           requests={requests}
         />
@@ -107,7 +107,7 @@ storiesOf('Components/Permission Settings/Layout', module)
       <Layout pendingRequests={2} onCloseApp={onCloseApp}>
         <ManageData
           useCaseCategories={useCaseCategories}
-          dataPointGroup={dataPointGroup}
+          dataPointGroups={dataPointGroups}
           onDataPointChange={onDataPointChange}
           requests={requests}
         />
@@ -119,7 +119,7 @@ storiesOf('Components/Permission Settings/Layout', module)
       <Layout pendingRequests={99} onCloseApp={onCloseApp}>
         <ManageData
           useCaseCategories={useCaseCategories}
-          dataPointGroup={dataPointGroup}
+          dataPointGroups={dataPointGroups}
           onDataPointChange={onDataPointChange}
           requests={requests}
         />
@@ -131,7 +131,7 @@ storiesOf('Components/Permission Settings/Layout', module)
       <Layout pendingRequests={1822064} onCloseApp={onCloseApp}>
         <ManageData
           useCaseCategories={useCaseCategories}
-          dataPointGroup={dataPointGroup}
+          dataPointGroups={dataPointGroups}
           onDataPointChange={onDataPointChange}
           requests={requests}
         />

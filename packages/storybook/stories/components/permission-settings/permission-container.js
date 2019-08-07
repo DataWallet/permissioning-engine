@@ -6,17 +6,17 @@ import {Box} from 'grommet';
 import {storiesOf} from '@storybook/react';
 import {ReactComponent as Reload} from '@datawallet/ui/svg/reload.svg';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
-import PermissionCategory from '@datawallet/ui/components/permissioning-app/permission-category';
+import UseCaseCategory from '@datawallet/ui/components/permissioning-app/use-case-category';
 import PermissionRequest from '@datawallet/ui/components/permissioning-app/permission-request';
-import PermissionItem, {
-  PermissionItemPlaceholder,
-} from '@datawallet/ui/components/permissioning-app/permission-item';
-import DataPoint from '@datawallet/ui/components/permissioning-app/data-point-group';
+import UseCase, {
+  UseCasePlaceholder,
+} from '@datawallet/ui/components/permissioning-app/use-case';
+import DataPointGroups from '@datawallet/ui/components/permissioning-app/data-point-groups';
 import theme from '../../../utils/theme';
 
 const onChange = action('data-point-change');
 
-const dataPointGroup = [
+const dataPointGroups = [
   {
     id: 'id',
     heading: 'GM ID account and vehicle information',
@@ -49,34 +49,34 @@ const dataPointGroup = [
 
 storiesOf('Components/Permission Settings/Container', module)
   .addDecorator(StoryRouter())
-  .add('With permission categories', () => (
+  .add('With use case categories', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <RoundedBox
           render={() => {
             return (
               <>
-                <PermissionCategory
+                <UseCaseCategory
                   id="marketing"
                   name="Marketing and communications"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 />
-                <PermissionCategory
+                <UseCaseCategory
                   id="emergency"
                   name="Emergency Services"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 />
-                <PermissionCategory
+                <UseCaseCategory
                   id="location"
                   name="Locations Services"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 />
-                <PermissionCategory
+                <UseCaseCategory
                   id="engineering"
                   name="Engineering and product imporvement"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 />
-                <PermissionCategory
+                <UseCaseCategory
                   id="sharing"
                   name="Data sharing with our partners"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
@@ -126,19 +126,25 @@ storiesOf('Components/Permission Settings/Container', module)
       </Box>
     </Container>
   ))
-  .add('With permission item', () => (
+  .add('With use case', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <RoundedBox
           render={() => {
             return (
-              <PermissionItem
+              <UseCase
                 name="Direct Email Campaings"
                 shortDescription="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 handleToggleChange={() => {}}
                 selected
-                data={['Email address', 'Home Address', 'Names']}
+                dataPointGroups={[
+                  {
+                    id: 'personal',
+                    name: 'Personal Data',
+                    description: 'Personal Data',
+                  },
+                ]}
                 optedIn={false}
               />
             );
@@ -147,12 +153,12 @@ storiesOf('Components/Permission Settings/Container', module)
       </Box>
     </Container>
   ))
-  .add('! With loading permission item', () => (
+  .add('! With loading use case', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <RoundedBox
           render={() => {
-            return <PermissionItemPlaceholder />;
+            return <UseCasePlaceholder />;
           }}
         />
       </Box>
@@ -164,7 +170,10 @@ storiesOf('Components/Permission Settings/Container', module)
         <RoundedBox
           render={() => {
             return (
-              <DataPoint dataPointGroup={dataPointGroup} onChange={onChange} />
+              <DataPointGroups
+                dataPointGroups={dataPointGroups}
+                onChange={onChange}
+              />
             );
           }}
         />

@@ -1,102 +1,49 @@
 import React, {useState, useEffect} from 'react';
 import {Link} from 'react-router-dom';
+import * as R from 'ramda';
 import ManageDataDetails, {
   ManageDataDetailsPlaceholder,
 } from '@datawallet/ui/screens/manage-data-details';
 import Content from '@datawallet/ui/components/permissioning-app/content';
 import {Box, Heading} from 'grommet';
 import {createContainer} from 'unstated-next';
-import {Record, Map} from 'immutable';
 import {
   getUseCaseCategory,
   addOptedOutUseCaseToUser,
   removeOptedOutUseCaseFromUser,
-} from '../data/fake-api';
-
-const DataPointRecord = Record({
-  id: null,
-  name: null,
-});
-
-const UseCaseRecord = Record({
-  dataPoints: [],
-  fetching: null,
-  icon: null,
-  id: null,
-  longDescription: null,
-  name: null,
-  optedIn: null,
-  shortDescription: null,
-});
-
-const UseCaseCategoryRecord = Record({
-  description: null,
-  name: null,
-  useCases: Map(),
-});
-
-function categoryRecordFromResponse(res) {
-  return UseCaseCategoryRecord({
-    ...res,
-    useCases: res.useCases.reduce(
-      (acc, u) =>
-        acc.set(
-          u.id,
-          UseCaseRecord({...u, dataPoints: u.dataPoints.map(DataPointRecord)}),
-        ),
-      Map(),
-    ),
-  });
-}
-
-function useFetch(fetcher, onResponse) {
-  const [fetching, setFetching] = useState(false);
-  const [error, setError] = useState(null);
-
-  const fetch = (...args) => {
-    setFetching(true);
-    fetcher(...args)
-      .then(res => {
-        onResponse(res);
-        setFetching(false);
-      })
-      .catch(err => {
-        setError(err);
-        setFetching(false);
-      });
-  };
-
-  return {
-    error,
-    fetch,
-    fetching,
-  };
-}
+} from '../services/use-cases';
+import useFetch from '../utils/use-fetch';
 
 function useUseCaseCategory() {
   const [category, setCategory] = useState(null);
   return {
     category,
     toggle: async useCase => {
-      setCategory(latest =>
-        latest.updateIn(['useCases', useCase.id], u =>
-          u.merge({fetching: true, optedIn: !u.optedIn}),
-        ),
+      setCategory(
+        R.evolve({
+          useCases: {
+            [useCase.id]: R.compose(
+              R.merge({fetching: true}),
+              R.evolve({optedIn: R.not}),
+            ),
+          },
+        }),
       );
       if (useCase.optedIn) {
         await addOptedOutUseCaseToUser('patricio', useCase.id);
       } else {
         await removeOptedOutUseCaseFromUser('patricio', useCase.id);
       }
-      setCategory(latest =>
-        latest.setIn(['useCases', useCase.id, 'fetching'], false),
-      );
+      setCategory(R.assocPath(['useCases', useCase.id, 'fetching'], false));
     },
     ...useFetch(
       id => getUseCaseCategory(id),
-      res => {
-        setCategory(categoryRecordFromResponse(res));
-      },
+      R.compose(
+        setCategory,
+        R.evolve({
+          useCases: R.reduce((acc, val) => R.assoc(val.id, val, acc), {}),
+        }),
+      ),
     ),
   };
 }
@@ -139,7 +86,7 @@ function ManageDataDetailsDisplay({categoryId}) {
     <ManageDataDetails
       title={name}
       subtitle={description}
-      useCases={Array.from(useCases.values()).map(v => v.toJS())}
+      useCases={Object.values(useCases)}
       onToggle={toggle}
     />
   );

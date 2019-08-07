@@ -3,9 +3,9 @@ import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import omit from 'lodash/omit';
 import RoundedBox from '../components/rounded-box';
-import PermissionCategory from '../components/permissioning-app/permission-category';
+import UseCaseCategory from '../components/permissioning-app/use-case-category';
 import PermissionRequest from '../components/permissioning-app/permission-request';
-import DataPointGroup from '../components/permissioning-app/data-point-group';
+import DataPointGroups from '../components/permissioning-app/data-point-groups';
 
 import Content from '../components/permissioning-app/content';
 import FormattedText from '../components/formatted-text';
@@ -13,7 +13,7 @@ import FormattedText from '../components/formatted-text';
 export default function ManageData({
   onDataPointChange,
   useCaseCategories,
-  dataPointGroup,
+  dataPointGroups,
   requests,
 }) {
   return (
@@ -38,7 +38,7 @@ export default function ManageData({
           )}
           render={() =>
             useCaseCategories.map(({id, name, description}) => (
-              <PermissionCategory
+              <UseCaseCategory
                 key={id}
                 name={name}
                 description={description}
@@ -68,8 +68,8 @@ export default function ManageData({
             </Box>
           )}
           render={() => (
-            <DataPointGroup
-              dataPointGroup={dataPointGroup}
+            <DataPointGroups
+              dataPointGroups={dataPointGroups}
               onChange={onDataPointChange}
             />
           )}
@@ -94,8 +94,8 @@ ManageData.defaultProps = {
 ManageData.propTypes = {
   onDataPointChange: PropTypes.func.isRequired,
   useCaseCategories: PropTypes.arrayOf(
-    PropTypes.shape(PermissionCategory.propTypes),
+    PropTypes.shape(UseCaseCategory.propTypes),
   ).isRequired,
   requests: PropTypes.arrayOf(PropTypes.shape(PermissionRequest.propTypes)),
-  ...omit(DataPointGroup.propTypes, 'onChange'),
+  ...omit(DataPointGroups.propTypes, 'onChange'),
 };
