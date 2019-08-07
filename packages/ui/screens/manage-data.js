@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import omit from 'lodash/omit';
 import RoundedBox from '../components/rounded-box';
-import PermissionCategory from '../components/permissioning-app/permission-category';
+import UseCaseCategory from '../components/permissioning-app/use-case-category';
 import PermissionRequest from '../components/permissioning-app/permission-request';
 import DataPointGroups from '../components/permissioning-app/data-point-groups';
 
@@ -38,7 +38,7 @@ export default function ManageData({
           )}
           render={() =>
             useCaseCategories.map(({id, name, description}) => (
-              <PermissionCategory
+              <UseCaseCategory
                 key={id}
                 name={name}
                 description={description}
@@ -94,7 +94,7 @@ ManageData.defaultProps = {
 ManageData.propTypes = {
   onDataPointChange: PropTypes.func.isRequired,
   useCaseCategories: PropTypes.arrayOf(
-    PropTypes.shape(PermissionCategory.propTypes),
+    PropTypes.shape(UseCaseCategory.propTypes),
   ).isRequired,
   requests: PropTypes.arrayOf(PropTypes.shape(PermissionRequest.propTypes)),
   ...omit(DataPointGroups.propTypes, 'onChange'),

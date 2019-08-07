@@ -6,7 +6,7 @@ import {Box} from 'grommet';
 import {storiesOf} from '@storybook/react';
 import {ReactComponent as Reload} from '@datawallet/ui/svg/reload.svg';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
-import PermissionCategory from '@datawallet/ui/components/permissioning-app/permission-category';
+import UseCaseCategory from '@datawallet/ui/components/permissioning-app/use-case-category';
 import PermissionRequest from '@datawallet/ui/components/permissioning-app/permission-request';
 import UseCase, {
   UseCasePlaceholder,
@@ -49,34 +49,34 @@ const dataPointGroups = [
 
 storiesOf('Components/Permission Settings/Container', module)
   .addDecorator(StoryRouter())
-  .add('With permission categories', () => (
+  .add('With use case categories', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <RoundedBox
           render={() => {
             return (
               <>
-                <PermissionCategory
+                <UseCaseCategory
                   id="marketing"
                   name="Marketing and communications"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 />
-                <PermissionCategory
+                <UseCaseCategory
                   id="emergency"
                   name="Emergency Services"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 />
-                <PermissionCategory
+                <UseCaseCategory
                   id="location"
                   name="Locations Services"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 />
-                <PermissionCategory
+                <UseCaseCategory
                   id="engineering"
                   name="Engineering and product imporvement"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 />
-                <PermissionCategory
+                <UseCaseCategory
                   id="sharing"
                   name="Data sharing with our partners"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."

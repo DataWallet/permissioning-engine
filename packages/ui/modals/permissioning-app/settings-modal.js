@@ -2,7 +2,7 @@ import React from 'react';
 import {Box, Button as GrommetButton, Layer} from 'grommet';
 import {Close} from 'grommet-icons';
 import PropTypes from 'prop-types';
-import PermissionCategory from '../../components/permissioning-app/permission-category';
+import UseCaseCategory from '../../components/permissioning-app/use-case-category';
 
 class SettingsModal extends React.Component {
   state = {
@@ -33,7 +33,7 @@ class SettingsModal extends React.Component {
                 />
               </Box>
               {permissionCategories.map((category, index) => (
-                <PermissionCategory
+                <UseCaseCategory
                   key={category.categoryName}
                   expand={this.expand}
                   expanded={expandedCategoryId === index}
@@ -53,7 +53,7 @@ SettingsModal.propTypes = {
   visible: PropTypes.bool.isRequired,
   onDismiss: PropTypes.func.isRequired,
   permissionCategories: PropTypes.arrayOf(
-    PropTypes.shape(PermissionCategory.propTypes),
+    PropTypes.shape(UseCaseCategory.propTypes),
   ).isRequired,
 };
 

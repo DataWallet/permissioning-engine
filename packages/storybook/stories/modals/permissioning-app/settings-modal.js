@@ -7,7 +7,7 @@ import {Ad, Location} from 'grommet-icons';
 import permissionItems from '../../__mock__/permission-items';
 import theme from '../../../utils/theme';
 
-const permissionCategories = [
+const useCaseCategories = [
   {
     categoryName: 'Marketing',
     categoryShortDescription:
@@ -40,7 +40,7 @@ const SettingsModalStory = () => {
     <Container boxBackground="light-1" theme={theme}>
       <Button label="click me!" onClick={() => setVisible(true)} />
       <SettingsModal
-        permissionCategories={permissionCategories}
+        useCaseCategories={useCaseCategories}
         onDismiss={() => setVisible(false)}
         visible={visible}
       />
