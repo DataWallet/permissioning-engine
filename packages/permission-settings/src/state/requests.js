@@ -16,7 +16,7 @@ export function useRequests() {
       () => getRequests(userId),
       R.compose(
         setRequests,
-        R.prop('dataPointRequests'),
+        R.prop('dataPointGroupRequests'),
       ),
     ),
   };

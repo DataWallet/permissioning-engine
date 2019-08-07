@@ -73,21 +73,21 @@ async function sendSignedMessage(action) {
 // health check
 app.get('/', (_, res) => res.status(200).send());
 
-app.get('/permissions/data-points', async (req, res) => {
+app.get('/permissions/data-point-groups', async (req, res) => {
   const response = await fetch(
     `${config.cosmosRestUrl}/permissions/data-points`,
   ).then(cosmosRes => cosmosRes.json());
   res.json(response);
 });
 
-app.get('/users/:user/data-point-requests', async (req, res) => {
+app.get('/users/:user/data-point-group-requests', async (req, res) => {
   const response = await fetch(
-    `${config.cosmosRestUrl}/permissions/users/${req.params.user}/data-point-requests`,
+    `${config.cosmosRestUrl}/permissions/users/${req.params.user}/data-point-group-requests`,
   ).then(cosmosRes => cosmosRes.json());
   res.json(response);
 });
 
-app.post('/users/:user/data-point-requests', async (req, res) => {
+app.post('/users/:user/data-point-group-requests', async (req, res) => {
   const {dataPointId, action} = req.body;
 
   const cosmosAction = addDataPointRequestToUser({
@@ -126,7 +126,7 @@ app.get('/permissions/categories/:categoryId', async (req, res) => {
       description,
       useCases: useCases.map(useCase => ({
         ...useCase.useCase,
-        dataPointGroups: useCase.dataPoints,
+        dataPointGroups: useCase.dataPointGroups,
       })),
     });
   }
