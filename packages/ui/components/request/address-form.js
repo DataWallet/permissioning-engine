@@ -1,0 +1,137 @@
+import React from 'react';
+import styled from 'styled-components';
+import {Box} from 'grommet';
+import PropTypes from 'prop-types';
+
+import RoundedBox from '../rounded-box';
+import FormattedText from '../formatted-text';
+import FormField from '../form-field';
+import Add from './add';
+
+const FieldGroup = styled(Box)`
+  div:nth-child(1):focus-within {
+    z-index: 1;
+  }
+
+  div:nth-child(1) input {
+    border-radius: 10px 10px 0 0;
+    margin-bottom: -2px;
+  }
+
+  div:nth-child(2) input {
+    border-radius: 0 0 10px 10px;
+  }
+`;
+
+const AddressFields = ({address, changeAddress, ...props}) => (
+  <Box {...props}>
+    <FieldGroup margin={{bottom: 'small'}}>
+      <FormField
+        placeholder="Address line 1"
+        value={address.line1 || ''}
+        onChange={changeAddress('line1')}
+      />
+      <FormField
+        placeholder="Address line 2"
+        value={address.line2 || ''}
+        onChange={changeAddress('line2')}
+      />
+    </FieldGroup>
+
+    <Box direction="row">
+      <FormField
+        fill
+        placeholder="State"
+        value={address.state || ''}
+        onChange={changeAddress('state')}
+        margin={{right: 'medium'}}
+      />
+      <FormField
+        fill
+        placeholder="Zip"
+        value={address.zip || ''}
+        onChange={changeAddress('zip')}
+      />
+    </Box>
+  </Box>
+);
+
+const AddressForm = ({addresses, setAddresses}) => {
+  function addAddress() {
+    setAddresses([...addresses, {}]);
+  }
+
+  function changeAddress(index) {
+    return key => e => {
+      const changedList = [...addresses];
+      const changedAddress = {...changedList[index]};
+      changedAddress[key] = e.target.value;
+      changedList[index] = changedAddress;
+      setAddresses(changedList);
+    };
+  }
+
+  return (
+    <RoundedBox
+      withShadow={false}
+      render={() => (
+        <Box width="606px">
+          <Box pad="large">
+            <FormattedText
+              id="address.title"
+              defaultMessage="Address"
+              margin={{bottom: 'small'}}
+              size="21px"
+              weight="bold"
+            />
+            <FormattedText
+              id="address.subtitle"
+              defaultMessage="We’ll compare your verified contact details against the addresses you provide, to verify you are eligible to access the data."
+              size="14px"
+              color="dark-2"
+            />
+          </Box>
+
+          <Box
+            pad="large"
+            border={{side: 'top', color: 'dark-4', size: 'xsmall'}}
+          >
+            {addresses.map((address, i) => (
+              <AddressFields
+                key={`address-${i + 1}`}
+                address={address}
+                changeAddress={changeAddress(i)}
+                margin={{bottom: 'large'}}
+              />
+            ))}
+
+            <Add
+              onClick={addAddress}
+              label="Add another address"
+              margin={{top: 'medium'}}
+            />
+          </Box>
+        </Box>
+      )}
+    />
+  );
+};
+
+const addressType = PropTypes.shape({
+  line1: PropTypes.string,
+  line2: PropTypes.string,
+  state: PropTypes.string,
+  zip: PropTypes.string,
+});
+
+AddressFields.propTypes = {
+  address: addressType.isRequired,
+  changeAddress: PropTypes.func.isRequired,
+};
+
+AddressForm.propTypes = {
+  addresses: PropTypes.arrayOf(addressType).isRequired,
+  setAddresses: PropTypes.func.isRequired,
+};
+
+export default AddressForm;
