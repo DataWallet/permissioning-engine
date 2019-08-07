@@ -107,7 +107,7 @@ const PermissionItem = ({
   name,
   description,
   shortDescription,
-  dataPoints,
+  dataPointGroups,
   handleToggleChange,
   optedIn,
   fetching,
@@ -143,7 +143,11 @@ const PermissionItem = ({
               )}
             </Box>
           </Box>
-          <Toggle disabled={fetching} checked={optedIn} onChange={handleToggleChange} />
+          <Toggle
+            disabled={fetching}
+            checked={optedIn}
+            onChange={handleToggleChange}
+          />
         </Box>
       </Box>
       <Box flex={{grow: 1}} pad={{bottom: 'medium', horizontal: 'large'}}>
@@ -159,7 +163,7 @@ const PermissionItem = ({
         flex={{grow: 1}}
         border={{side: 'top', color: 'light-2'}}
       >
-        {dataPoints.map(entry => (
+        {dataPointGroups.map(entry => (
           <Box
             key={entry.id}
             align="center"
@@ -184,7 +188,6 @@ const PermissionItem = ({
 
 PermissionItem.defaultProps = {
   description: '',
-  dataPoints: [],
   fetching: false,
 };
 
@@ -194,7 +197,13 @@ PermissionItem.propTypes = {
   shortDescription: PropTypes.string.isRequired,
   handleToggleChange: PropTypes.func.isRequired,
   optedIn: PropTypes.bool.isRequired,
-  dataPoints: PropTypes.arrayOf(PropTypes.string),
+  dataPointGroups: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.string,
+      name: PropTypes.string,
+      description: PropTypes.string,
+    }),
+  ).isRequired,
   fetching: PropTypes.bool,
 };
 

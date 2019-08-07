@@ -139,7 +139,7 @@ export default function ManageDataDetails({
                 name={useCase.name}
                 shortDescription={useCase.shortDescription}
                 description={useCase.longDescription}
-                dataPoints={useCase.dataPoints}
+                dataPointGroups={useCase.dataPointGroups}
                 optedIn={useCase.optedIn}
                 fetching={useCase.fetching}
                 handleToggleChange={() => onToggle(useCase)}

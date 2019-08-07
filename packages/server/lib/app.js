@@ -126,7 +126,7 @@ app.get('/permissions/categories/:categoryId', async (req, res) => {
       description,
       useCases: useCases.map(useCase => ({
         ...useCase.useCase,
-        dataPoints: useCase.dataPoints,
+        dataPointGroups: useCase.dataPoints,
       })),
     });
   }

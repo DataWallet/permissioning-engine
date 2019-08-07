@@ -8,8 +8,8 @@ const TextBox = styled(Box)`
   max-width: 70%;
 `;
 
-const DataPointGroup = ({dataPointGroup, onChange}) => {
-  const allSelected = dataPointGroup.every(x => x.selected);
+const DataPointGroups = ({dataPointGroups, onChange}) => {
+  const allSelected = dataPointGroups.every(x => x.selected);
   return (
     <Box flex={{grow: 1}}>
       <Box
@@ -22,7 +22,7 @@ const DataPointGroup = ({dataPointGroup, onChange}) => {
         <Box>
           <Button
             plain
-            onClick={() => onChange(dataPointGroup.map(x => x.id))}
+            onClick={() => onChange(dataPointGroups.map(x => x.id))}
             label={
               <FormattedText
                 id={
@@ -37,12 +37,12 @@ const DataPointGroup = ({dataPointGroup, onChange}) => {
           />
         </Box>
       </Box>
-      {dataPointGroup.map(dataPoint => (
+      {dataPointGroups.map(dataPointGroup => (
         <Box
           direction="row"
           pad={{horizontal: 'large', vertical: 'small'}}
           border={{side: 'bottom', color: 'light-2'}}
-          key={dataPoint.heading}
+          key={dataPointGroup.heading}
         >
           <Box>
             <TextBox
@@ -51,15 +51,15 @@ const DataPointGroup = ({dataPointGroup, onChange}) => {
               flex={{grow: 3}}
             >
               <Text size="xlarge" weight="bold" margin={{bottom: 'small'}}>
-                {dataPoint.heading}
+                {dataPointGroup.heading}
               </Text>
-              <Text color="dark-2">{dataPoint.description}</Text>
+              <Text color="dark-2">{dataPointGroup.description}</Text>
             </TextBox>
           </Box>
           <Box flex={{grow: 1}} pad={{top: 'large'}}>
             <CheckBox
-              checked={dataPoint.selected}
-              onChange={() => onChange([dataPoint.id])}
+              checked={dataPointGroup.selected}
+              onChange={() => onChange([dataPointGroup.id])}
             />
           </Box>
         </Box>
@@ -103,9 +103,9 @@ const DataPointGroup = ({dataPointGroup, onChange}) => {
   );
 };
 
-DataPointGroup.propTypes = {
+DataPointGroups.propTypes = {
   onChange: PropTypes.func.isRequired,
-  dataPointGroup: PropTypes.arrayOf(
+  dataPointGroups: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.string.isRequired,
       heading: PropTypes.string.isRequired,
@@ -115,4 +115,4 @@ DataPointGroup.propTypes = {
   ).isRequired,
 };
 
-export default DataPointGroup;
+export default DataPointGroups;

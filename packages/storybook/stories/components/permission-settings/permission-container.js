@@ -11,12 +11,12 @@ import PermissionRequest from '@datawallet/ui/components/permissioning-app/permi
 import PermissionItem, {
   PermissionItemPlaceholder,
 } from '@datawallet/ui/components/permissioning-app/permission-item';
-import DataPoint from '@datawallet/ui/components/permissioning-app/data-point-group';
+import DataPointGroups from '@datawallet/ui/components/permissioning-app/data-point-groups';
 import theme from '../../../utils/theme';
 
 const onChange = action('data-point-change');
 
-const dataPointGroup = [
+const dataPointGroups = [
   {
     id: 'id',
     heading: 'GM ID account and vehicle information',
@@ -164,7 +164,10 @@ storiesOf('Components/Permission Settings/Container', module)
         <RoundedBox
           render={() => {
             return (
-              <DataPoint dataPointGroup={dataPointGroup} onChange={onChange} />
+              <DataPointGroups
+                dataPointGroups={dataPointGroups}
+                onChange={onChange}
+              />
             );
           }}
         />

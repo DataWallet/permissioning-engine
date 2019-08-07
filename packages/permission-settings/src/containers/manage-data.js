@@ -65,7 +65,7 @@ function ManageDataDisplay() {
   return (
     <ManageData
       useCaseCategories={categories}
-      dataPointGroup={dataPointGroups}
+      dataPointGroups={dataPointGroups}
       onDataPointChange={onDataPointChange}
       requests={requestsToProps(requests)}
     />
