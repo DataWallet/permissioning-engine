@@ -1,16 +1,36 @@
 import React, {useEffect} from 'react';
+import * as R from 'ramda';
 import ManageData from '@datawallet/ui/screens/manage-data';
 import Content from '@datawallet/ui/components/permissioning-app/content';
 import {Link} from 'react-router-dom';
 import {Box, Heading} from 'grommet';
 import UseCaseCategories from '../state/use-case-categories';
 import DataPointGroups from '../state/data-point-groups';
+import Requests from '../state/requests';
 
-const requests = [];
+const requestsToProps = R.ifElse(
+  R.isNil,
+  R.always([]),
+  R.map(r => ({
+    heading: 'Preparing your data download',
+    requestedAt: r.DateTime,
+    status: r.Action,
+    title: 'Your data download progress',
+  })),
+);
 
 function ManageDataDisplay() {
-  const {categories, fetching, error, fetch} = UseCaseCategories.useContainer();
-  useEffect(fetch, []);
+  const {
+    categories,
+    fetching,
+    error,
+    fetch: fetchCategories,
+  } = UseCaseCategories.useContainer();
+  const {requests, fetch: fetchRequests} = Requests.useContainer();
+  useEffect(() => {
+    fetchCategories();
+    fetchRequests();
+  }, []);
 
   const {dataPointGroups, onDataPointChange} = DataPointGroups.useContainer();
 
@@ -47,7 +67,7 @@ function ManageDataDisplay() {
       useCaseCategories={categories}
       dataPointGroup={dataPointGroups}
       onDataPointChange={onDataPointChange}
-      requests={requests}
+      requests={requestsToProps(requests)}
     />
   );
 }
@@ -55,9 +75,11 @@ function ManageDataDisplay() {
 export default function ManageDataContainer() {
   return (
     <UseCaseCategories.Provider>
-      <DataPointGroups.Provider>
-        <ManageDataDisplay />
-      </DataPointGroups.Provider>
+      <Requests.Provider>
+        <DataPointGroups.Provider>
+          <ManageDataDisplay />
+        </DataPointGroups.Provider>
+      </Requests.Provider>
     </UseCaseCategories.Provider>
   );
 }

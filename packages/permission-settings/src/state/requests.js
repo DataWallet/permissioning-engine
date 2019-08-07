@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import * as R from 'ramda';
 import {createContainer} from 'unstated-next';
 
 import {getRequests} from '../services/requests';
@@ -11,7 +12,13 @@ export function useRequests() {
 
   return {
     requests,
-    ...useFetch(() => getRequests(userId), setRequests),
+    ...useFetch(
+      () => getRequests(userId),
+      R.compose(
+        setRequests,
+        R.prop('dataPointRequests'),
+      ),
+    ),
   };
 }
 
