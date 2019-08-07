@@ -7,22 +7,31 @@ import Button from '../../components/button';
 import Header from '../../components/request/header';
 import EmailForm from '../../components/request/email-form';
 import PhoneForm from '../../components/request/phone-form';
+import AddressForm from '../../components/request/address-form';
 
 const RequestForm = ({onSubmit}) => {
   const [emails, setEmails] = useState(['']);
   const [phones, setPhones] = useState(['']);
+  const [addresses, setAddresses] = useState([{}]);
 
   function submit() {
-    onSubmit({});
+    onSubmit({
+      emails,
+      phones,
+      addresses,
+    });
   }
 
   return (
     <Box width="606px" alignSelf="center">
       <Back url="/" />
+
       <Header />
       <EmailForm emails={emails} setEmails={setEmails} />
       <PhoneForm phones={phones} setPhones={setPhones} />
-      <Button onClick={submit} width={null} margin={{bottom: 'large'}}>
+      <AddressForm addresses={addresses} setAddresses={setAddresses} />
+
+      <Button onClick={submit} width={null}>
         Continue
       </Button>
     </Box>
