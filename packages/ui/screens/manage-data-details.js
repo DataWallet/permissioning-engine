@@ -10,9 +10,9 @@ import omit from 'lodash/omit';
 import {motion, useAnimation} from 'framer-motion';
 import RoundedBox from '../components/rounded-box';
 import Content from '../components/permissioning-app/content';
-import PermissionItem, {
-  PermissionItemPlaceholder,
-} from '../components/permissioning-app/permission-item';
+import UseCase, {
+  UseCasePlaceholder,
+} from '../components/permissioning-app/use-case';
 import FormattedText from '../components/formatted-text';
 
 const BackBox = styled.div`
@@ -91,7 +91,7 @@ export function ManageDataDetailsPlaceholder({placeholderCount}) {
               x: -100,
             }}
           >
-            <RoundedBox render={() => <PermissionItemPlaceholder />} />
+            <RoundedBox render={() => <UseCasePlaceholder />} />
           </motion.div>
         ))}
       </Box>
@@ -135,7 +135,7 @@ export default function ManageDataDetails({
           <RoundedBox
             key={i} // eslint-disable-line react/no-array-index-key
             render={() => (
-              <PermissionItem
+              <UseCase
                 name={useCase.name}
                 shortDescription={useCase.shortDescription}
                 description={useCase.longDescription}
@@ -155,7 +155,7 @@ export default function ManageDataDetails({
 ManageDataDetails.propTypes = {
   title: string.isRequired,
   subtitle: string.isRequired,
-  useCases: arrayOf(shape(omit(PermissionItem.propTypes, 'handleToggleChange')))
+  useCases: arrayOf(shape(omit(UseCase.propTypes, 'handleToggleChange')))
     .isRequired,
   onToggle: func.isRequired,
 };

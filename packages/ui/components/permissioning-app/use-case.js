@@ -10,7 +10,7 @@ const PlaceholderBox = styled(Box)`
     height: 100%;
   }
 `;
-export function PermissionItemPlaceholder() {
+export function UseCasePlaceholder() {
   const nameLineHeight = 20;
   const shortDescLineHeight = 14;
   const gap = 16;
@@ -103,7 +103,7 @@ export function PermissionItemPlaceholder() {
   );
 }
 
-const PermissionItem = ({
+const UseCase = ({
   name,
   description,
   shortDescription,
@@ -186,12 +186,12 @@ const PermissionItem = ({
   );
 };
 
-PermissionItem.defaultProps = {
+UseCase.defaultProps = {
   description: '',
   fetching: false,
 };
 
-PermissionItem.propTypes = {
+UseCase.propTypes = {
   name: PropTypes.string.isRequired,
   description: PropTypes.string,
   shortDescription: PropTypes.string.isRequired,
@@ -207,4 +207,4 @@ PermissionItem.propTypes = {
   fetching: PropTypes.bool,
 };
 
-export default PermissionItem;
+export default UseCase;

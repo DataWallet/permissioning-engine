@@ -8,9 +8,9 @@ import {ReactComponent as Reload} from '@datawallet/ui/svg/reload.svg';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import PermissionCategory from '@datawallet/ui/components/permissioning-app/permission-category';
 import PermissionRequest from '@datawallet/ui/components/permissioning-app/permission-request';
-import PermissionItem, {
-  PermissionItemPlaceholder,
-} from '@datawallet/ui/components/permissioning-app/permission-item';
+import UseCase, {
+  UseCasePlaceholder,
+} from '@datawallet/ui/components/permissioning-app/use-case';
 import DataPointGroups from '@datawallet/ui/components/permissioning-app/data-point-groups';
 import theme from '../../../utils/theme';
 
@@ -126,13 +126,13 @@ storiesOf('Components/Permission Settings/Container', module)
       </Box>
     </Container>
   ))
-  .add('With permission item', () => (
+  .add('With use case', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <RoundedBox
           render={() => {
             return (
-              <PermissionItem
+              <UseCase
                 name="Direct Email Campaings"
                 shortDescription="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
@@ -147,12 +147,12 @@ storiesOf('Components/Permission Settings/Container', module)
       </Box>
     </Container>
   ))
-  .add('! With loading permission item', () => (
+  .add('! With loading use case', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <RoundedBox
           render={() => {
-            return <PermissionItemPlaceholder />;
+            return <UseCasePlaceholder />;
           }}
         />
       </Box>
