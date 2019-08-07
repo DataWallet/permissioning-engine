@@ -50,7 +50,7 @@ const PhoneForm = ({phones, setPhones}) => {
                 key={`phone-${i + 1}`}
                 placeholder={`Phone number ${i ? i + 1 : ''}`}
                 value={Phone}
-                onChange={changePhone(i + 1)}
+                onChange={changePhone(i)}
                 margin={{bottom: 'medium'}}
               />
             ))}
