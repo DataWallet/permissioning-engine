@@ -29,14 +29,14 @@ const EmailForm = ({emails, setEmails}) => {
         <Box width="606px">
           <Box pad="large">
             <FormattedText
-              id="activity.title"
+              id="email.title"
               defaultMessage="Email Address"
               margin={{bottom: 'small'}}
               size="21px"
               weight="bold"
             />
             <FormattedText
-              id="activity.subtitle"
+              id="email.subtitle"
               defaultMessage="We need your email to check if we have data associated with it. You’ll need to verify each email address you send us."
               size="14px"
               color="dark-2"
@@ -49,7 +49,7 @@ const EmailForm = ({emails, setEmails}) => {
             border={{side: 'horizontal', color: 'dark-4', size: 'xsmall'}}
           >
             <FormattedText
-              id="activity.primary"
+              id="email.primary"
               defaultMessage="Use your primary email to check in on the progress of your request."
               size="14px"
               weight="bold"
@@ -66,7 +66,7 @@ const EmailForm = ({emails, setEmails}) => {
           <Box pad="large">
             {otherEmails.map((email, i) => (
               <FormField
-                key={email}
+                key={`email-${i + 2}`}
                 placeholder={`Email address ${i + 2}`}
                 value={email}
                 onChange={changeEmail(i + 1)}
