@@ -59,15 +59,9 @@ const RequestForm = ({onSubmit}) => {
     // primary email is required
     currentErrors.emails[0] = currentErrors.emails[0] || !emails[0];
 
-    if (Object.values(currentErrors).some(hasErrors)) {
-      setErrors(currentErrors);
-    } else {
-      setErrors({
-        emails: [false],
-        phones: [false],
-        addresses: [false],
-      });
+    setErrors(currentErrors);
 
+    if (!Object.values(currentErrors).some(hasErrors)) {
       onSubmit({
         emails: emails.filter(Boolean),
         phones: phones.filter(Boolean),
