@@ -14,7 +14,7 @@ export const addUseCase = ({
 });
 
 export const addDataPoint = ({name, sender}) => ({
-  type: 'permissions/AddDataPoint',
+  type: 'permissions/AddDataPointGroup',
   value: {
     name,
     sender,
@@ -22,7 +22,7 @@ export const addDataPoint = ({name, sender}) => ({
 });
 
 export const addDataPointToUseCase = ({dataPointId, useCaseId, sender}) => ({
-  type: 'permissions/AddDataPointToUseCase',
+  type: 'permissions/AddDataPointGroupToUseCase',
   value: {
     dataPointId,
     useCaseId,

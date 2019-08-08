@@ -19,17 +19,14 @@ export default {
       return value;
     }
   },
-  hgetall: async key => {
-    const value = await hgetallAsync(key);
-    return value;
-  },
+  hgetall: hgetallAsync,
   hset: (key, field, value) =>
     hsetAsync(
       key,
       field,
       typeof value === 'string' ? value : JSON.stringify(value),
     ),
-  del: (key, field) => hdel(key, field),
+  hdel,
   rpush,
   lrange,
 };
