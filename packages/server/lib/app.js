@@ -79,7 +79,7 @@ app.get('/', (_, res) => res.status(200).send());
 
 app.get('/permissions/data-point-groups', async (req, res) => {
   const response = await fetch(
-    `${config.cosmosRestUrl}/permissions/data-points`,
+    `${config.cosmosRestUrl}/permissions/data-point-groups`,
   ).then(cosmosRes => cosmosRes.json());
   res.json(response);
 });
