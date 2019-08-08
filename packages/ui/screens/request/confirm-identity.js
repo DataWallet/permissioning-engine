@@ -1,48 +1,85 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {Box, Paragraph, Form, FormField, Heading} from 'grommet';
+import {Box} from 'grommet';
+
+import RoundedBox from '../../components/rounded-box';
 import Button from '../../components/button';
+import FormattedText from '../../components/formatted-text';
 
-const Confirm = ({code, valid, onConfirm}) => {
+import {
+  EmailConfirmation,
+  PhoneConfirmation,
+} from '../../components/request/confirmation';
+
+import ChevyLogo from '../../images/chevrolet-logo.png';
+
+const ConfirmIdentity = ({emails, phones}) => {
+  const isFullyConfirmed = [
+    ...emails.map(e => e.confirmed),
+    ...phones.map(p => p.confirmed),
+  ].every(Boolean);
+
   return (
-    <Box justify="center" align="center">
-      <Heading>Confirm your identity</Heading>
+    <Box
+      fill
+      direction="row"
+      pad={{left: 'xlarge', right: 'large'}}
+      justify="around"
+    >
+      <Box
+        width="240px"
+        height="150px"
+        flexShrink={0}
+        background={`url(${ChevyLogo})`}
+      />
 
-      <Paragraph>
-        You should receive a code by email or on your phone depending on what
-        you specified in the previous form.
-      </Paragraph>
-
-      <Paragraph>
-        Please enter this code in the field below so we can start gathering your
-        data.
-      </Paragraph>
-
-      <Form onSubmit={e => onConfirm(e.target.elements.code.value)}>
-        <FormField
-          value={code}
-          name="code"
-          placeholder="Enter your code here"
+      <Box width="606px">
+        <RoundedBox
+          withShadow={false}
+          headerRender={() => (
+            <Box pad={{horizontal: 'large'}}>
+              <FormattedText
+                id="activity.title"
+                defaultMessage={
+                  isFullyConfirmed
+                    ? 'Looks good! Next we’ll start the lookup process. It can take up to 30 days.'
+                    : 'To continue your data lookup please confirm all contact details below'
+                }
+                margin={{bottom: 'medium'}}
+                size="2em"
+                weight="bold"
+              />
+              {isFullyConfirmed && <Button primary>Continue</Button>}
+            </Box>
+          )}
+          render={() => (
+            <Box>
+              {emails.map(({email, confirmed}, i) => (
+                <EmailConfirmation
+                  key={email}
+                  email={email}
+                  confirmed={confirmed}
+                  primary={i === 0}
+                />
+              ))}
+              {phones.map(({phone, confirmed}) => (
+                <PhoneConfirmation
+                  key={phone}
+                  phone={phone}
+                  confirmed={confirmed}
+                />
+              ))}
+            </Box>
+          )}
         />
-        {valid === false && (
-          <Paragraph color="status-critical">
-            The code your entered is not correct.
-          </Paragraph>
-        )}
-        <Button type="submit">Confirm</Button>
-      </Form>
+      </Box>
     </Box>
   );
 };
 
-Confirm.defaultProps = {
-  code: '',
+ConfirmIdentity.propTypes = {
+  emails: PropTypes.arrayOf(PropTypes.string).isRequired,
+  phones: PropTypes.arrayOf(PropTypes.string).isRequired,
 };
 
-Confirm.propTypes = {
-  code: PropTypes.string,
-  valid: PropTypes.bool.isRequired,
-  onConfirm: PropTypes.func.isRequired,
-};
-
-export default Confirm;
+export default ConfirmIdentity;
