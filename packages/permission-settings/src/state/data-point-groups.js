@@ -11,37 +11,6 @@ const isSuperset = R.compose(
   R.flip(R.without),
 );
 
-const DATA_POINT_GROUPS = [
-  {
-    heading: 'GM ID account and vehicle information',
-    description:
-      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-    selected: true,
-    id: '123',
-  },
-  {
-    heading: 'GM Onstar Services information',
-    description:
-      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-    selected: false,
-    id: '456',
-  },
-  {
-    heading: 'Vehicle Telemetry information',
-    description:
-      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-    selected: false,
-    id: '789',
-  },
-  {
-    heading: 'Advertising Partner information',
-    description:
-      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-    selected: true,
-    id: '147',
-  },
-];
-
 export function useDataPointGroups() {
   const {userId} = useUser();
 
