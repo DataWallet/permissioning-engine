@@ -1,6 +1,6 @@
 export default {
-  resumed: 'resumed',
-  paused: 'paused',
-  requested: 'requested',
-  complete: 'completed',
+  OPT_IN: 'resumed',
+  OPT_OUT: 'paused',
+  REQUESTED: 'requested',
+  COMPLETE: 'completed',
 };

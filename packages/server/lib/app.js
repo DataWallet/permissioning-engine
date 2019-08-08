@@ -15,7 +15,7 @@ import {
 import {
   addItem as trackActivity,
   getItems as getActivity,
-} from './services/activity-storage';
+} from './services/user-activity-storage';
 import {
   addOptedOutUseCaseToUser,
   removeOptedOutUseCaseFromUser,
@@ -245,7 +245,7 @@ app.post('/users/:user/opted-out-use-cases', async (req, res) => {
     useCase: useCase.name,
     useCaseId,
     txHash: hash,
-    status: STATUSES.paused,
+    status: STATUSES.OPT_OUT,
   });
 });
 
@@ -269,7 +269,7 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
     useCase: useCase.name,
     useCaseId,
     txHash: hash,
-    status: STATUSES.resumed,
+    status: STATUSES.OPT_IN,
   });
 });
 
