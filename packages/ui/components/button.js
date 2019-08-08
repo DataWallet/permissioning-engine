@@ -9,6 +9,7 @@ const Button = ({
   onClick,
   size,
   width,
+  border,
   ...buttonProps
 }) => {
   let pad;
@@ -45,6 +46,7 @@ const Button = ({
         round={round}
         align="center"
         width={width}
+        border={border}
       >
         {children || label}
       </Box>

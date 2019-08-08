@@ -28,3 +28,4 @@ require('./screens/request/request-form');
 require('./screens/request/confirm-identity');
 require('./screens/request/wait');
 require('./modals/permissioning-app/permission-details-modal');
+require('./screens/request/check-email');
