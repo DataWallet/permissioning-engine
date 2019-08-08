@@ -93,9 +93,9 @@ app.get('/users/:user/data-point-group-requests', async (req, res) => {
 
 app.post('/users/:user/data-point-group-requests', async (req, res) => {
   const {user} = req.params;
-  res.status(201).send();
 
   // need to rethink how this works with sequence ids
+  // eslint-disable-next-line
   for (const {dataPointGroupId, action} of req.body) {
     const cosmosAction = addDataPointRequestToUser({
       user: req.params.user,
@@ -104,8 +104,10 @@ app.post('/users/:user/data-point-group-requests', async (req, res) => {
       sender: adminData.cosmosAddress,
     });
 
+    // eslint-disable-next-line
     const hash = await sendSignedMessage(cosmosAction);
 
+    // eslint-disable-next-line
     const dataPoint = await fetch(
       `${config.cosmosRestUrl}/permissions/data-point-groups/${dataPointGroupId}`,
     ).then(x => x.json());
@@ -117,6 +119,8 @@ app.post('/users/:user/data-point-group-requests', async (req, res) => {
       status: action,
     });
   }
+
+  res.status(201).send();
 });
 
 app.get('/permissions/categories', async (req, res) => {
