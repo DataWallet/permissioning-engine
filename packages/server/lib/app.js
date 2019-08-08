@@ -244,7 +244,6 @@ app.post('/users/:user/opted-out-use-cases', async (req, res) => {
   trackActivity(user, {
     useCase: useCase.name,
     useCaseId,
-    date: Date.now(),
     txHash: hash,
     status: STATUSES.paused,
   });
@@ -269,7 +268,6 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
   trackActivity(user, {
     useCase: useCase.name,
     useCaseId,
-    date: Date.now(),
     txHash: hash,
     status: STATUSES.resumed,
   });

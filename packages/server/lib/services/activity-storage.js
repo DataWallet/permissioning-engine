@@ -3,7 +3,13 @@ import storageImplementation from './redis';
 const getKey = userId => `user_activity_${userId}`;
 
 export async function addItem(userId, value) {
-  return storageImplementation.rpush(getKey(userId), JSON.stringify(value));
+  return storageImplementation.rpush(
+    getKey(userId),
+    JSON.stringify({
+      ...value,
+      date: Date.now(),
+    }),
+  );
 }
 
 export async function getItems(userId) {
