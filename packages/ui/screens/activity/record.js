@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import FormattedText from '../../components/formatted-text';
 
-const ActivityRecord = ({date, useCase, status}) => {
+const ActivityRecord = ({date, useCase, dataPointGroup, status, txHash}) => {
   return (
     <Box
       pad={{horizontal: 'large', vertical: 'large'}}
@@ -18,11 +18,14 @@ const ActivityRecord = ({date, useCase, status}) => {
           size="large"
         />
         <Text color="primary" weight="bold" size="large">
-          {useCase}
+          {useCase || dataPointGroup}
         </Text>
       </Box>
       <Text color="dark-2" margin={{top: 'xsmall'}}>
         {date}
+      </Text>
+      <Text color="dark-2" margin={{top: 'xsmall'}}>
+        {txHash}
       </Text>
     </Box>
   );
@@ -32,6 +35,12 @@ ActivityRecord.propTypes = {
   date: PropTypes.string.isRequired,
   status: PropTypes.string.isRequired,
   useCase: PropTypes.string.isRequired,
+  dataPointGroup: PropTypes.string.isRequired,
+  txHash: PropTypes.string,
+};
+
+ActivityRecord.defaultProps = {
+  txHash: 'Not on the blockchain',
 };
 
 export default ActivityRecord;

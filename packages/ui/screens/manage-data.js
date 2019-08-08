@@ -12,6 +12,8 @@ import FormattedText from '../components/formatted-text';
 
 export default function ManageData({
   onDataPointChange,
+  onDeleteSelected,
+  onDownloadSelected,
   useCaseCategories,
   dataPointGroups,
   requests,
@@ -71,6 +73,8 @@ export default function ManageData({
             <DataPointGroups
               dataPointGroups={dataPointGroups}
               onChange={onDataPointChange}
+              onDeleteSelected={onDeleteSelected}
+              onDownloadSelected={onDownloadSelected}
             />
           )}
         />

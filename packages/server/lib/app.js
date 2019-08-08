@@ -13,12 +13,17 @@ import {
   deleteCategory,
 } from './services/use-case-categories-storage';
 import {
+  addItem as trackActivity,
+  getItems as getActivity,
+} from './services/user-activity-storage';
+import {
   addOptedOutUseCaseToUser,
   removeOptedOutUseCaseFromUser,
-  addDataPointRequestToUser,
+  addDataPointGroupRequestToUser,
 } from '../scripts/newmsgs';
 import * as config from './config';
 import logger from './logger';
+import STATUSES from './statuses';
 
 const app = express();
 
@@ -44,9 +49,7 @@ const adminMnemonic =
 const adminData = getNewWalletFromSeed(adminMnemonic);
 
 async function sendSignedMessage(action) {
-  const {cosmosAddress} = adminData;
-  const {publicKey} = adminData;
-  const {privateKey} = adminData;
+  const {cosmosAddress, publicKey, privateKey} = adminData;
 
   const cosmosResult = await cosmos.send(
     cosmosAddress,
@@ -68,6 +71,7 @@ async function sendSignedMessage(action) {
     },
   );
   await cosmosResult.included();
+  return cosmosResult.hash;
 }
 
 // health check
@@ -75,7 +79,7 @@ app.get('/', (_, res) => res.status(200).send());
 
 app.get('/permissions/data-point-groups', async (req, res) => {
   const response = await fetch(
-    `${config.cosmosRestUrl}/permissions/data-points`,
+    `${config.cosmosRestUrl}/permissions/data-point-groups`,
   ).then(cosmosRes => cosmosRes.json());
   res.json(response);
 });
@@ -88,16 +92,33 @@ app.get('/users/:user/data-point-group-requests', async (req, res) => {
 });
 
 app.post('/users/:user/data-point-group-requests', async (req, res) => {
-  const {dataPointId, action} = req.body;
+  const {user} = req.params;
 
-  const cosmosAction = addDataPointRequestToUser({
-    user: req.params.user,
-    dataPointId,
-    action,
-    sender: adminData.cosmosAddress,
-  });
+  // need to rethink how this works with sequence ids
+  // eslint-disable-next-line
+  for (const {dataPointGroupId, action} of req.body) {
+    const cosmosAction = addDataPointGroupRequestToUser({
+      user: req.params.user,
+      dataPointGroupId,
+      action,
+      sender: adminData.cosmosAddress,
+    });
 
-  await sendSignedMessage(cosmosAction);
+    // eslint-disable-next-line
+    const hash = await sendSignedMessage(cosmosAction);
+
+    // eslint-disable-next-line
+    const dataPointGroup = await fetch(
+      `${config.cosmosRestUrl}/permissions/data-point-groups/${dataPointGroupId}`,
+    ).then(x => x.json());
+
+    trackActivity(user, {
+      dataPointGroup: dataPointGroup.name,
+      dataPointGroupId,
+      txHash: hash,
+      status: action,
+    });
+  }
 
   res.status(201).send();
 });
@@ -158,6 +179,7 @@ app.post(
     const category = await getCategory(req.params.categoryId);
     if (category == null) {
       res.status(404).send();
+      return;
     }
 
     const useCaseIds = category.useCaseIds.add(req.params.useCaseId);
@@ -168,6 +190,7 @@ app.post(
     };
 
     await setCategory(req.params.categoryId, updatedCategory);
+    res.status(200).send();
   },
 );
 
@@ -207,30 +230,56 @@ app.get('/users/:user/opted-out-use-cases', async (req, res) => {
 
 app.post('/users/:user/opted-out-use-cases', async (req, res) => {
   const {useCaseId} = req.body;
+  const {user} = req.params;
 
   const cosmosAction = addOptedOutUseCaseToUser({
     useCaseId,
-    user: req.params.user,
+    user,
     sender: adminData.cosmosAddress,
   });
 
-  await sendSignedMessage(cosmosAction);
-
+  const hash = await sendSignedMessage(cosmosAction);
   res.status(201).send();
+
+  const {useCase} = await fetch(
+    `${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`,
+  ).then(x => x.json());
+
+  trackActivity(user, {
+    useCase: useCase.name,
+    useCaseId,
+    txHash: hash,
+    status: STATUSES.OPT_OUT,
+  });
 });
 
 app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
-  const {useCaseId} = req.params;
+  const {useCaseId, user} = req.params;
 
   const cosmosAction = removeOptedOutUseCaseFromUser({
     useCaseId,
-    user: req.params.user,
+    user,
     sender: adminData.cosmosAddress,
   });
 
-  await sendSignedMessage(cosmosAction);
-
+  const hash = await sendSignedMessage(cosmosAction);
   res.status(201).send();
+
+  const {useCase} = await fetch(
+    `${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`,
+  ).then(x => x.json());
+
+  trackActivity(user, {
+    useCase: useCase.name,
+    useCaseId,
+    txHash: hash,
+    status: STATUSES.OPT_IN,
+  });
+});
+
+app.get('/users/:user/activity', async (req, res) => {
+  const activity = await getActivity(req.params.user);
+  return res.json(activity);
 });
 
 export default app;
