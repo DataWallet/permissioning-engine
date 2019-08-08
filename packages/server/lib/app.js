@@ -19,7 +19,7 @@ import {
 import {
   addOptedOutUseCaseToUser,
   removeOptedOutUseCaseFromUser,
-  addDataPointRequestToUser,
+  addDataPointGroupRequestToUser,
 } from '../scripts/newmsgs';
 import * as config from './config';
 import logger from './logger';
@@ -97,7 +97,7 @@ app.post('/users/:user/data-point-group-requests', async (req, res) => {
   // need to rethink how this works with sequence ids
   // eslint-disable-next-line
   for (const {dataPointGroupId, action} of req.body) {
-    const cosmosAction = addDataPointRequestToUser({
+    const cosmosAction = addDataPointGroupRequestToUser({
       user: req.params.user,
       dataPointGroupId,
       action,
@@ -108,12 +108,12 @@ app.post('/users/:user/data-point-group-requests', async (req, res) => {
     const hash = await sendSignedMessage(cosmosAction);
 
     // eslint-disable-next-line
-    const dataPoint = await fetch(
+    const dataPointGroup = await fetch(
       `${config.cosmosRestUrl}/permissions/data-point-groups/${dataPointGroupId}`,
     ).then(x => x.json());
 
     trackActivity(user, {
-      dataPointGroup: dataPoint.name,
+      dataPointGroup: dataPointGroup.name,
       dataPointGroupId,
       txHash: hash,
       status: action,
