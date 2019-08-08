@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import {FormNextLink, StatusGood} from 'grommet-icons';
 import {Anchor, Button, Box, Image} from 'grommet';
 import Content from '../../components/permissioning-app/content';
-import PermissionContainer from '../../components/permissioning-app/permission-container';
+import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import Tag from './tag';
 
@@ -19,7 +19,7 @@ export default function Rewards({
 }) {
   return (
     <Content>
-      <PermissionContainer
+      <RoundedBox
         headerBoxProps={{pad: {vertical: 'none'}}}
         headerRender={() => <Image src={backgroundImage} />}
         render={() => (

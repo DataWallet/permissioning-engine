@@ -5787,6 +5787,685 @@ exports[`Storyshots Screens/Request Waiting room 1`] = `
 </div>
 `;
 
+exports[`Storyshots Screens/Rewards Awarded 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+  style={
+    Object {
+      "overflow": "hidden",
+    }
+  }
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 fnENGp"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="sc-bZQynM cidyY StyledBox-sc-13pk1d4-0 bpUwUJ"
+    >
+      <div
+        className="sc-gzVnrw iyIWfg StyledBox-sc-13pk1d4-0 jBXyHg"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-htoDjs vZqTV"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 eHxQoX"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 bTvRbv"
+            >
+              <img
+                className="StyledImage-ey4zx9-0 fmkmCl"
+                src="test-file-stub"
+              />
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 jxdisR"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 hXZEgL"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jnYpxO"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 kOgDfW"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 dTCDQR"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 jEvYom"
+                        >
+                          <svg
+                            aria-label="Checkmark"
+                            className="StyledIcon-ofa7kd-0 jntonk"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="2 14 9 20 22 4"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 iWBbOH"
+                          size="small"
+                        >
+                          Ready to use
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 iaWXBa"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 ksLgPK"
+                        size="small"
+                      >
+                        Print Reward
+                      </span>
+                    </button>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 gMxGnh"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cEXUiw"
+                      size="xlarge"
+                    >
+                      Boost your Debit card with $25 Cash
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hXnuok"
+                      size="medium"
+                    >
+                      Offer expires 23/08/2019
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 eEyaAA"
+                      size="medium"
+                    >
+                      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 gRnPhr"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 biLxLt"
+                    size="large"
+                  >
+                    Data sharing requirments
+                  </span>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 cqmnCk"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 kpvvdB"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jvqTUo"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kDhdRM"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 bmXiiC"
+                            size="medium"
+                          >
+                            Facebook
+                          </span>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 HYOFc"
+                        >
+                          Bla, Bla 2, Bla 3
+                        </div>
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jvqTUo"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kDhdRM"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 bmXiiC"
+                            size="medium"
+                          >
+                            Amazon
+                          </span>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 HYOFc"
+                        >
+                          Recent Purchases, Favourites
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kUrpkg"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 fqUbyX"
+                    >
+                      <a
+                        className="StyledAnchor-sc-1rp7lwl-0 kRUeHl"
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                      >
+                        Terms and Conditions
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Rewards New reward 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+  style={
+    Object {
+      "overflow": "hidden",
+    }
+  }
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 fnENGp"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="sc-bZQynM cidyY StyledBox-sc-13pk1d4-0 bpUwUJ"
+    >
+      <div
+        className="sc-gzVnrw iyIWfg StyledBox-sc-13pk1d4-0 jBXyHg"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-htoDjs vZqTV"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 eHxQoX"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 bTvRbv"
+            >
+              <img
+                className="StyledImage-ey4zx9-0 fmkmCl"
+                src="test-file-stub"
+              />
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 jxdisR"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 hXZEgL"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jnYpxO"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 isYIIg"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 dTCDQR"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 jEvYom"
+                        />
+                        <span
+                          className="StyledText-sc-1sadyjn-0 iuvxQe"
+                          size="small"
+                        >
+                          New
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 gMxGnh"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cEXUiw"
+                      size="xlarge"
+                    >
+                      Boost your Debit card with $25 Cash
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hXnuok"
+                      size="medium"
+                    >
+                      Offer expires 23/08/2019
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 eEyaAA"
+                      size="medium"
+                    >
+                      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 gRnPhr"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 biLxLt"
+                    size="large"
+                  >
+                    Data sharing requirments
+                  </span>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 cqmnCk"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 kpvvdB"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jvqTUo"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kDhdRM"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 bmXiiC"
+                            size="medium"
+                          >
+                            Facebook
+                          </span>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 HYOFc"
+                        >
+                          Bla, Bla 2, Bla 3
+                        </div>
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jvqTUo"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kDhdRM"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 bmXiiC"
+                            size="medium"
+                          >
+                            Amazon
+                          </span>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 HYOFc"
+                        >
+                          Recent Purchases, Favourites
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kUrpkg"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 fqUbyX"
+                    >
+                      <a
+                        className="StyledAnchor-sc-1rp7lwl-0 kRUeHl"
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                      >
+                        Terms and Conditions
+                      </a>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 dQJlOl"
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 iaWXBa"
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 bALjbT"
+                        >
+                          Get Reward
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Rewards Ready to use 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+  style={
+    Object {
+      "overflow": "hidden",
+    }
+  }
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 fnENGp"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="sc-bZQynM cidyY StyledBox-sc-13pk1d4-0 bpUwUJ"
+    >
+      <div
+        className="sc-gzVnrw iyIWfg StyledBox-sc-13pk1d4-0 jBXyHg"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-htoDjs vZqTV"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 eHxQoX"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 bTvRbv"
+            >
+              <img
+                className="StyledImage-ey4zx9-0 fmkmCl"
+                src="test-file-stub"
+              />
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 jxdisR"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 hXZEgL"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jnYpxO"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 kOgDfW"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 dTCDQR"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 jEvYom"
+                        >
+                          <svg
+                            aria-label="Checkmark"
+                            className="StyledIcon-ofa7kd-0 jntonk"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="2 14 9 20 22 4"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 iWBbOH"
+                          size="small"
+                        >
+                          Ready to use
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 gMxGnh"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cEXUiw"
+                      size="xlarge"
+                    >
+                      Boost your Debit card with $25 Cash
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hXnuok"
+                      size="medium"
+                    >
+                      Offer expires 23/08/2019
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 eEyaAA"
+                      size="medium"
+                    >
+                      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 gRnPhr"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 biLxLt"
+                    size="large"
+                  >
+                    Data sharing requirments
+                  </span>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 cqmnCk"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 kpvvdB"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jvqTUo"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kDhdRM"
+                        >
+                          <svg
+                            aria-label="StatusGood"
+                            className="StyledIcon-ofa7kd-0 gPzQfx"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              d="M12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 Z M7,12 L11,15 L16,8"
+                              fill="none"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kDhdRM"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 bmXiiC"
+                            size="medium"
+                          >
+                            Facebook
+                          </span>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 HYOFc"
+                        >
+                          Bla, Bla 2, Bla 3
+                        </div>
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jvqTUo"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kDhdRM"
+                        >
+                          <svg
+                            aria-label="StatusGood"
+                            className="StyledIcon-ofa7kd-0 gPzQfx"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              d="M12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 Z M7,12 L11,15 L16,8"
+                              fill="none"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kDhdRM"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 bmXiiC"
+                            size="medium"
+                          >
+                            Amazon
+                          </span>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 HYOFc"
+                        >
+                          Recent Purchases, Favourites
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kUrpkg"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 fqUbyX"
+                    >
+                      <a
+                        className="StyledAnchor-sc-1rp7lwl-0 kRUeHl"
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                      >
+                        Terms and Conditions
+                      </a>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 irSrLo"
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 iaWXBa"
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 fTgJIW"
+                        >
+                          Use reward
+                        </span>
+                      </button>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 iNsjvg"
+                      >
+                         
+                        <svg
+                          aria-label="FormNextLink"
+                          className="StyledIcon-ofa7kd-0 lfCcRH"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            d="M6,12.4 L18,12.4 M12.6,7 L18,12.4 L12.6,17.8"
+                            fill="none"
+                            stroke="#000"
+                            strokeWidth="2"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
 exports[`Storyshots Screens/Use Cases Default 1`] = `
 <div
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
