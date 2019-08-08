@@ -67,6 +67,8 @@ function ManageDataDisplay() {
       useCaseCategories={categories}
       dataPointGroups={dataPointGroups}
       onDataPointChange={onDataPointChange}
+      onDeleteSelected={onDeleteSelected}
+      onDownloadSelected={onDownloadSelected}
       requests={requestsToProps(requests)}
     />
   );

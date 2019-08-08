@@ -8,8 +8,14 @@ const TextBox = styled(Box)`
   max-width: 70%;
 `;
 
-const DataPointGroups = ({dataPointGroups, onChange}) => {
+const DataPointGroups = ({
+  dataPointGroups,
+  onChange,
+  onDeleteSelected,
+  onDownloadSelected,
+}) => {
   const allSelected = dataPointGroups.every(x => x.selected);
+  const selectedIds = dataPointGroups.filter(x => x.selected).map(x => x.id);
   return (
     <Box flex={{grow: 1}}>
       <Box
@@ -51,7 +57,7 @@ const DataPointGroups = ({dataPointGroups, onChange}) => {
               flex={{grow: 3}}
             >
               <Text size="xlarge" weight="bold" margin={{bottom: 'small'}}>
-                {dataPointGroup.heading}
+                {dataPointGroup.name}
               </Text>
               <Text color="dark-2">{dataPointGroup.description}</Text>
             </TextBox>
@@ -84,6 +90,7 @@ const DataPointGroups = ({dataPointGroups, onChange}) => {
                 color="dark-2"
               />
             }
+            onClick={() => onDeleteSelected(selectedIds)}
           />
         </Box>
         <Box background="primary" round="small" height="3em" justify="center">
@@ -96,6 +103,7 @@ const DataPointGroups = ({dataPointGroups, onChange}) => {
                 color="light-1"
               />
             }
+            onClick={() => onDownloadSelected(selectedIds)}
           />
         </Box>
       </Box>
@@ -105,6 +113,8 @@ const DataPointGroups = ({dataPointGroups, onChange}) => {
 
 DataPointGroups.propTypes = {
   onChange: PropTypes.func.isRequired,
+  onDownloadSelected: PropTypes.func.isRequired,
+  onDeleteSelected: PropTypes.func.isRequired,
   dataPointGroups: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.string.isRequired,
