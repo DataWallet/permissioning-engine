@@ -92,17 +92,31 @@ app.get('/users/:user/data-point-group-requests', async (req, res) => {
 });
 
 app.post('/users/:user/data-point-group-requests', async (req, res) => {
-  const {dataPointId, action} = req.body;
-
-  const cosmosAction = addDataPointRequestToUser({
-    user: req.params.user,
-    dataPointId,
-    action,
-    sender: adminData.cosmosAddress,
-  });
-
-  await sendSignedMessage(cosmosAction);
+  const {user} = req.params;
   res.status(201).send();
+
+  // need to rethink how this works with sequence ids
+  for (const {dataPointGroupId, action} of req.body) {
+    const cosmosAction = addDataPointRequestToUser({
+      user: req.params.user,
+      dataPointGroupId,
+      action,
+      sender: adminData.cosmosAddress,
+    });
+
+    const hash = await sendSignedMessage(cosmosAction);
+
+    const dataPoint = await fetch(
+      `${config.cosmosRestUrl}/permissions/data-point-groups/${dataPointGroupId}`,
+    ).then(x => x.json());
+
+    trackActivity(user, {
+      dataPointGroup: dataPoint.name,
+      dataPointGroupId,
+      txHash: hash,
+      status: action,
+    });
+  }
 });
 
 app.get('/permissions/categories', async (req, res) => {
