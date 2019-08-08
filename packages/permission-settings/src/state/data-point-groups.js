@@ -39,7 +39,9 @@ const DATA_POINT_GROUPS = [
 ];
 
 export function useDataPointGroups() {
-  const [dataPointGroups] = useState(DATA_POINT_GROUPS);
+  const {userId} = useUser();
+
+  const [dataPointGroups, setDataPointGroups] = useState([]);
   const [selectedDataPointGroups, setSelectedDataPointGroups] = useState(
     R.pipe(
       R.filter(R.prop('selected')),
@@ -52,6 +54,7 @@ export function useDataPointGroups() {
       ...x,
       selected: R.includes(x.id, selectedDataPointGroups),
     })),
+    ...useFetch(getDataPointGroups, setDataPointGroups),
     onDataPointChange: ids => {
       if (isSuperset(ids, selectedDataPointGroups)) {
         setSelectedDataPointGroups(R.without(ids));

@@ -27,12 +27,19 @@ function ManageDataDisplay() {
     fetch: fetchCategories,
   } = UseCaseCategories.useContainer();
   const {requests, fetch: fetchRequests} = Requests.useContainer();
+  const {
+    dataPointGroups,
+    onDataPointChange,
+    onDeleteSelected,
+    onDownloadSelected,
+    fetch: fetchDataPointGroups,
+  } = DataPointGroups.useContainer();
+
   useEffect(() => {
     fetchCategories();
     fetchRequests();
+    fetchDataPointGroups();
   }, []);
-
-  const {dataPointGroups, onDataPointChange} = DataPointGroups.useContainer();
 
   if (fetching || !categories) {
     return (
