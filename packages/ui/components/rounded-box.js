@@ -30,7 +30,7 @@ const RoundedBox = ({
       flex={{shrink: 0}}
     >
       {withShadow && <Shadow />}
-      <Box background="white" round="22px">
+      <Box background="white" round="22px" overflow="hidden">
         {headerRender && (
           <Box
             border={{side: 'bottom', color: 'light-1'}}
