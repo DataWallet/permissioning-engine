@@ -3,12 +3,11 @@ import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import {isEmail, isMobilePhone} from 'validator';
 
-import Back from '../../components/back';
 import Button from '../../components/button';
-import Header from '../../components/request/header';
-import EmailForm from '../../components/request/email-form';
-import PhoneForm from '../../components/request/phone-form';
-import AddressForm from '../../components/request/address-form';
+import Header from '../../components/data-lookup/header';
+import EmailForm from '../../components/data-lookup/email-form';
+import PhoneForm from '../../components/data-lookup/phone-form';
+import AddressForm from '../../components/data-lookup/address-form';
 
 function checkErrors(list, validate) {
   return list.map(value => !!validate(value));
@@ -38,9 +37,9 @@ function validateAddress(address) {
   return hasEverything || hasNothing ? null : 'Address is missing fields';
 }
 
-const RequestForm = ({onSubmit}) => {
-  const [emails, setEmails] = useState(['']);
-  const [phones, setPhones] = useState(['']);
+const RequestForm = ({emails, phones, onSubmit}) => {
+  const [formEmails, setEmails] = useState(emails);
+  const [formPhones, setPhones] = useState(phones);
   const [addresses, setAddresses] = useState([{}]);
 
   const [errors, setErrors] = useState({
@@ -51,20 +50,20 @@ const RequestForm = ({onSubmit}) => {
 
   function submit() {
     const currentErrors = {
-      emails: checkErrors(emails, validateEmail),
-      phones: checkErrors(phones, validatePhone),
+      emails: checkErrors(formEmails, validateEmail),
+      phones: checkErrors(formPhones, validatePhone),
       addresses: checkErrors(addresses, validateAddress),
     };
 
     // primary email is required
-    currentErrors.emails[0] = currentErrors.emails[0] || !emails[0];
+    currentErrors.emails[0] = currentErrors.emails[0] || !formEmails[0];
 
     setErrors(currentErrors);
 
     if (!Object.values(currentErrors).some(hasErrors)) {
       onSubmit({
-        emails: emails.filter(Boolean),
-        phones: phones.filter(Boolean),
+        emails: formEmails.filter(Boolean),
+        phones: formPhones.filter(Boolean),
         addresses: addresses.filter(isAddress),
       });
     }
@@ -72,11 +71,17 @@ const RequestForm = ({onSubmit}) => {
 
   return (
     <Box width="606px" alignSelf="center">
-      <Back url="/" />
-
       <Header />
-      <EmailForm emails={emails} errors={errors.emails} setEmails={setEmails} />
-      <PhoneForm phones={phones} errors={errors.phones} setPhones={setPhones} />
+      <EmailForm
+        emails={formEmails}
+        errors={errors.emails}
+        setEmails={setEmails}
+      />
+      <PhoneForm
+        phones={formPhones}
+        errors={errors.phones}
+        setPhones={setPhones}
+      />
       <AddressForm
         addresses={addresses}
         errors={errors.addresses}
@@ -91,7 +96,14 @@ const RequestForm = ({onSubmit}) => {
 };
 
 RequestForm.propTypes = {
+  emails: PropTypes.arrayOf(PropTypes.string),
+  phones: PropTypes.arrayOf(PropTypes.string),
   onSubmit: PropTypes.func.isRequired,
+};
+
+RequestForm.defaultProps = {
+  emails: [''],
+  phones: [''],
 };
 
 export default RequestForm;

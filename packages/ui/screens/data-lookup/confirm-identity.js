@@ -9,7 +9,7 @@ import FormattedText from '../../components/formatted-text';
 import {
   EmailConfirmation,
   PhoneConfirmation,
-} from '../../components/request/confirmation';
+} from '../../components/data-lookup/confirmation';
 
 import ChevyLogo from '../../images/chevrolet-logo.png';
 

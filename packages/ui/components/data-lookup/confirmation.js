@@ -25,7 +25,7 @@ export const EmailConfirmation = ({email, confirmed, primary}) => (
     direction="row"
     align="center"
     justify="between"
-    background={primary ? '#e5b3401a' : 'transparent'}
+    background={confirmed ? '#e5b3401a' : 'transparent'}
     pad={{vertical: 'medium', horizontal: 'large'}}
     border={{side: 'top', color: 'dark-4'}}
   >
@@ -75,6 +75,7 @@ export const PhoneConfirmation = ({phone, confirmed}) => (
     direction="row"
     align="center"
     justify="between"
+    background={confirmed ? '#e5b3401a' : 'transparent'}
     pad={{vertical: 'medium', horizontal: 'large'}}
     border={{side: 'top', color: 'dark-4'}}
   >

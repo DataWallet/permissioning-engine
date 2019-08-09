@@ -18,14 +18,14 @@ const IntlProviderDecorator = storyFn => (
 );
 addDecorator(IntlProviderDecorator);
 
+require('./modals/permissioning-app/permission-details-modal');
 require('./components/permission-settings/layout');
 require('./components/permission-settings/permission-container');
 require('./screens/activity');
 require('./screens/rewards');
 require('./screens/use-cases');
-require('./screens/request/home');
-require('./screens/request/request-form');
-require('./screens/request/confirm-identity');
-require('./screens/request/wait');
-require('./modals/permissioning-app/permission-details-modal');
-require('./screens/request/check-email');
+require('./screens/data-lookup/home');
+require('./screens/data-lookup/request-form');
+require('./screens/data-lookup/confirm-identity');
+require('./screens/data-lookup/wait');
+require('./screens/data-lookup/check-email');

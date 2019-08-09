@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {parse} from 'qs';
-import ConfirmIdentity from '@datawallet/ui/screens/request/confirm-identity';
-import {sendConfirmationCode} from '../../services/request';
+import ConfirmIdentity from '@datawallet/ui/screens/data-lookup/confirm-identity';
+import {sendConfirmationCode} from '../services/data-lookup';
 
 const ConfirmIdentityContainer = ({history, location}) => {
   const [valid, setValid] = useState(true);

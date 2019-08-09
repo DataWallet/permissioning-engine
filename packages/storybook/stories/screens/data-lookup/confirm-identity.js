@@ -2,7 +2,7 @@ import React from 'react';
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import Container from '@datawallet/ui';
-import ConfirmIdentity from '@datawallet/ui/screens/request/confirm-identity';
+import ConfirmIdentity from '@datawallet/ui/screens/data-lookup/confirm-identity';
 import theme from '../../../utils/theme';
 
 const emails = [
@@ -27,7 +27,7 @@ const phonesDone = [
   {phone: '0987654321', confirmed: true},
 ];
 
-storiesOf('Screens/Request', module)
+storiesOf('Screens/Data Lookup', module)
   .add('Confirm Identity', () => (
     <Container boxBackground="light-1" theme={theme}>
       <ConfirmIdentity emails={emails} phones={phones} />

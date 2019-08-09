@@ -28,7 +28,7 @@ const Input = styled.input`
   outline: none;
 
   &:focus {
-    border-color: #e5b340;
+    border-color: ${p => p.theme.global.colors.primary};
   }
 `;
 

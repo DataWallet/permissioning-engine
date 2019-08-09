@@ -1,5 +1,5 @@
 import React from 'react';
-import Home from '@datawallet/ui/screens/request/home';
+import Home from '@datawallet/ui/screens/data-lookup/home';
 
 const HomeContainer = ({history}) => (
   <Home
