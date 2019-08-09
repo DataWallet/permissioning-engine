@@ -20,14 +20,14 @@ const CheckEmail = ({email}) => {
               weight="bold"
             />
             <FormattedText
-              id="check.subtitle"
+              id="check.email"
               defaultMessage={email}
               size="large"
               color="dark"
               margin={{bottom: 'medium'}}
             />
             <FormattedText
-              id="activity.subtitle"
+              id="check.subtitle"
               defaultMessage="We’ve sent you a confirmation link to verify your identity. Please be sure to check your spam folder too."
               size="large"
               color="dark-2"

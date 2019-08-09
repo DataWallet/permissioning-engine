@@ -17,14 +17,14 @@ const PhoneCode = ({phone, onResend, onCancel, onConfirm}) => {
         headerRender={() => (
           <Box pad={{horizontal: 'large'}}>
             <FormattedText
-              id="check.title"
+              id="phonecode.title"
               defaultMessage="We’ve texted you a verification code."
               margin={{bottom: 'small'}}
               size="2em"
               weight="bold"
             />
             <FormattedText
-              id="activity.subtitle"
+              id="phonecode.subtitle"
               defaultMessage={`Please check your phone with number ending in ${phone.slice(
                 -2,
               )} for a six-digit code and enter it in the box below to log in.`}

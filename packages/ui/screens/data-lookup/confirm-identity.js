@@ -39,7 +39,7 @@ const ConfirmIdentity = ({emails, phones}) => {
           headerRender={() => (
             <Box pad={{horizontal: 'large'}}>
               <FormattedText
-                id="activity.title"
+                id="confirm.title"
                 defaultMessage={
                   isFullyConfirmed
                     ? 'Looks good! Next we’ll start the lookup process. It can take up to 30 days.'

@@ -28,21 +28,21 @@ const Home = ({onRequestForm, onExisting}) => {
           render={() => (
             <Box pad="large">
               <FormattedText
-                id="activity.title"
+                id="home.title"
                 defaultMessage="Your Data and Chevrolet"
                 margin={{bottom: 'medium'}}
                 size="2em"
                 weight="bold"
               />
               <FormattedText
-                id="activity.subtitle"
+                id="home.subtitle1"
                 defaultMessage="If you think you might have data with us, you can ask us to take a look into our systems to check. If we find something we’ll give you options to download or delete your data."
                 size="large"
                 color="dark-2"
                 margin={{bottom: 'small'}}
               />
               <FormattedText
-                id="activity.subtitle"
+                id="home.subtitle2"
                 defaultMessage="If you’ve made a previous data lookup request you can check in on its progress too."
                 size="large"
                 color="dark-2"

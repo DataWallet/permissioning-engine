@@ -28,7 +28,7 @@ const Wait = () => {
           headerRender={() => (
             <Box pad={{horizontal: 'large'}}>
               <FormattedText
-                id="check.title"
+                id="wait.title"
                 defaultMessage="That’s it! We’re looking up your data. We’ll send an you an email to let you know if we find anything."
                 margin={{bottom: 'small'}}
                 size="2em"
@@ -36,7 +36,7 @@ const Wait = () => {
               />
 
               <FormattedText
-                id="activity.subtitle"
+                id="wait.subtitle"
                 defaultMessage="A data lookup can take up to 30 days to complete. If we find data you’ll be able to choose to download a copy or request for us delete it."
                 size="large"
                 color="dark-2"
