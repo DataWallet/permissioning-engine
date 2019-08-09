@@ -5,7 +5,7 @@ import {Box} from 'grommet';
 import RoundedBox from '../../components/rounded-box';
 import Button from '../../components/button';
 import FormattedText from '../../components/formatted-text';
-import ChevyLogo from '../../components/data-lookup/chevy-logo';
+import LogoBox from '../../components/data-lookup/logo-box';
 
 import {
   EmailConfirmation,
@@ -19,58 +19,49 @@ const ConfirmIdentity = ({emails, phones}) => {
   ].every(Boolean);
 
   return (
-    <Box
-      fill
-      direction="row"
-      pad={{left: 'xlarge', right: 'large'}}
-      justify="around"
-    >
-      <ChevyLogo />
-
-      <Box width="606px">
-        <RoundedBox
-          withShadow={false}
-          headerRender={() => (
-            <Box pad={{horizontal: 'large'}}>
-              <FormattedText
-                id="confirm.title"
-                defaultMessage={
-                  isFullyConfirmed
-                    ? 'Looks good! Next we’ll start the lookup process. It can take up to 30 days.'
-                    : 'To continue your data lookup please confirm all contact details below'
-                }
-                margin={{bottom: 'medium'}}
-                size="2em"
-                weight="bold"
+    <LogoBox>
+      <RoundedBox
+        withShadow={false}
+        headerRender={() => (
+          <Box pad={{horizontal: 'large'}}>
+            <FormattedText
+              id="confirm.title"
+              defaultMessage={
+                isFullyConfirmed
+                  ? 'Looks good! Next we’ll start the lookup process. It can take up to 30 days.'
+                  : 'To continue your data lookup please confirm all contact details below'
+              }
+              margin={{bottom: 'medium'}}
+              size="2em"
+              weight="bold"
+            />
+            {isFullyConfirmed && (
+              <Button primary width="112px">
+                Continue
+              </Button>
+            )}
+          </Box>
+        )}
+        render={() => (
+          <Box>
+            {emails.map(({email, confirmed}) => (
+              <EmailConfirmation
+                key={email}
+                email={email}
+                confirmed={confirmed}
               />
-              {isFullyConfirmed && (
-                <Button primary width="112px">
-                  Continue
-                </Button>
-              )}
-            </Box>
-          )}
-          render={() => (
-            <Box>
-              {emails.map(({email, confirmed}) => (
-                <EmailConfirmation
-                  key={email}
-                  email={email}
-                  confirmed={confirmed}
-                />
-              ))}
-              {phones.map(({phone, confirmed}) => (
-                <PhoneConfirmation
-                  key={phone}
-                  phone={phone}
-                  confirmed={confirmed}
-                />
-              ))}
-            </Box>
-          )}
-        />
-      </Box>
-    </Box>
+            ))}
+            {phones.map(({phone, confirmed}) => (
+              <PhoneConfirmation
+                key={phone}
+                phone={phone}
+                confirmed={confirmed}
+              />
+            ))}
+          </Box>
+        )}
+      />
+    </LogoBox>
   );
 };
 
