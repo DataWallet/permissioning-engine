@@ -7,7 +7,7 @@ import Button from '../../components/button';
 
 const CheckEmail = ({email}) => {
   return (
-    <Box width="606px">
+    <Box width="606px" alignSelf="center">
       <RoundedBox
         withShadow={false}
         headerRender={() => (

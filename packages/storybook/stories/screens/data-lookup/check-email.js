@@ -5,7 +5,7 @@ import CheckEmail from '@datawallet/ui/screens/data-lookup/check-email';
 import theme from '../../../utils/theme';
 
 storiesOf('Screens/Data Lookup', module).add('Check email', () => (
-  <Container boxBackground="dark-1" theme={theme}>
+  <Container boxBackground="light-1" theme={theme}>
     <CheckEmail email="joe@example.com" />
   </Container>
 ));
