@@ -5,13 +5,12 @@ import {Box} from 'grommet';
 import RoundedBox from '../../components/rounded-box';
 import Button from '../../components/button';
 import FormattedText from '../../components/formatted-text';
+import ChevyLogo from '../../components/data-lookup/chevy-logo';
 
 import {
   EmailConfirmation,
   PhoneConfirmation,
 } from '../../components/data-lookup/confirmation';
-
-import ChevyLogo from '../../images/chevrolet-logo.png';
 
 const ConfirmIdentity = ({emails, phones}) => {
   const isFullyConfirmed = [
@@ -26,12 +25,7 @@ const ConfirmIdentity = ({emails, phones}) => {
       pad={{left: 'xlarge', right: 'large'}}
       justify="around"
     >
-      <Box
-        width="240px"
-        height="150px"
-        flexShrink={0}
-        background={`url(${ChevyLogo})`}
-      />
+      <ChevyLogo />
 
       <Box width="606px">
         <RoundedBox

@@ -4,8 +4,7 @@ import {Box} from 'grommet';
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
-
-import ChevyLogo from '../../images/chevrolet-logo.png';
+import ChevyLogo from '../../components/data-lookup/chevy-logo';
 
 const Home = ({onRequestForm, onExisting}) => {
   return (
@@ -15,12 +14,7 @@ const Home = ({onRequestForm, onExisting}) => {
       pad={{left: 'xlarge', right: 'large'}}
       justify="around"
     >
-      <Box
-        width="240px"
-        height="150px"
-        flex={{shrink: 0}}
-        background={`url(${ChevyLogo})`}
-      />
+      <ChevyLogo />
 
       <Box width="606px">
         <RoundedBox
