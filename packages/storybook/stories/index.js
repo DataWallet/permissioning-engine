@@ -21,6 +21,7 @@ addDecorator(IntlProviderDecorator);
 require('./components/permission-settings/layout');
 require('./components/permission-settings/permission-container');
 require('./screens/activity');
+require('./screens/rewards');
 require('./screens/use-cases');
 require('./screens/request/home');
 require('./screens/request/request-form');

@@ -1,5 +1,5 @@
 import React from 'react';
-import {func, bool} from 'prop-types';
+import {func, bool, shape, string} from 'prop-types';
 import {Box} from 'grommet';
 import styled from 'styled-components';
 
@@ -16,7 +16,12 @@ const Shadow = styled.div`
   }
 `;
 
-const RoundedBox = ({headerRender, render, withShadow = true}) => {
+const RoundedBox = ({
+  headerRender,
+  render,
+  withShadow = true,
+  headerPadding,
+}) => {
   return (
     <Box
       style={{position: 'relative'}}
@@ -29,7 +34,7 @@ const RoundedBox = ({headerRender, render, withShadow = true}) => {
         {headerRender && (
           <Box
             border={{side: 'bottom', color: 'light-1'}}
-            pad={{vertical: 'large'}}
+            pad={headerPadding || {vertical: 'large'}}
           >
             {headerRender()}
           </Box>
@@ -48,12 +53,14 @@ const RoundedBox = ({headerRender, render, withShadow = true}) => {
 RoundedBox.defaultProps = {
   headerRender: null,
   withShadow: true,
+  headerPadding: null,
 };
 
 RoundedBox.propTypes = {
   render: func.isRequired,
   headerRender: func,
   withShadow: bool,
+  headerPadding: shape({pad: string}),
 };
 
 export default RoundedBox;
