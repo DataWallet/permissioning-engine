@@ -23,7 +23,7 @@ function useUseCaseCategory() {
         R.evolve({
           useCases: {
             [useCase.id]: R.compose(
-              R.merge({fetching: true}),
+              R.assoc('fetching', true),
               R.evolve({optedIn: R.not}),
             ),
           },
