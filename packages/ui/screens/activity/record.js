@@ -1,9 +1,10 @@
 import React from 'react';
+import {Link} from 'react-router-dom';
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import FormattedText from '../../components/formatted-text';
 
-const ActivityRecord = ({date, useCase, dataPointGroup, status, txHash}) => {
+const ActivityRecord = ({date, useCase, dataPointGroup, status, txHash, href}) => {
   return (
     <Box
       pad={{horizontal: 'large', vertical: 'large'}}
@@ -17,9 +18,11 @@ const ActivityRecord = ({date, useCase, dataPointGroup, status, txHash}) => {
           weight="bold"
           size="large"
         />
-        <Text color="primary" weight="bold" size="large">
-          {useCase || dataPointGroup}
-        </Text>
+        <Link to={href}>
+          <Text color="primary" weight="bold" size="large">
+            {useCase || dataPointGroup}
+          </Text>
+        </Link>
       </Box>
       <Text color="dark-2" margin={{top: 'xsmall'}}>
         {date}
@@ -33,6 +36,7 @@ const ActivityRecord = ({date, useCase, dataPointGroup, status, txHash}) => {
 
 ActivityRecord.propTypes = {
   date: PropTypes.string.isRequired,
+  href: PropTypes.string.isRequired,
   status: PropTypes.string.isRequired,
   useCase: PropTypes.string.isRequired,
   dataPointGroup: PropTypes.string.isRequired,

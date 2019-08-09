@@ -22,10 +22,10 @@ function useUseCaseCategory() {
       setCategory(
         R.evolve({
           useCases: {
-            [useCase.id]: R.compose(
-              R.assoc('fetching', true),
-              R.evolve({optedIn: R.not}),
-            ),
+            [useCase.id]: {
+              fetching: R.T,
+              optedIn: R.not,
+            },
           },
         }),
       );
@@ -41,7 +41,10 @@ function useUseCaseCategory() {
       R.compose(
         setCategory,
         R.evolve({
-          useCases: R.reduce((acc, val) => R.assoc(val.id, val, acc), {}),
+          useCases: R.reduce(
+            (acc, val) => R.assoc(val.id, {...val, fetching: false}, acc),
+            {},
+          ),
         }),
       ),
     ),

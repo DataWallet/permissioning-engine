@@ -53,16 +53,18 @@ export const removeOptedOutUseCaseFromUser = ({useCaseId, user, sender}) => ({
 });
 
 export const addDataPointGroupRequestToUser = ({
-  user,
-  dataPointGroupId,
   action,
+  dataPointGroupId,
+  dataPointGroupRequestId,
   sender,
+  user,
 }) => ({
   type: 'permissions/AddDataPointGroupRequestToUser',
   value: {
-    user,
-    dataPointGroupId,
     action,
+    dataPointGroupId,
+    dataPointGroupRequestId,
     sender,
+    user,
   },
 });

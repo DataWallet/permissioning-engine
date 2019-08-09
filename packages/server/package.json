@@ -41,7 +41,8 @@
     "jsonwebtoken": "^8.5.1",
     "pino": "^5.13.1",
     "redis": "^2.8.0",
-    "ua-parser-js": "^0.7.19"
+    "ua-parser-js": "^0.7.19",
+    "uuid": "^3.3.2"
   },
   "devDependencies": {
     "ava": "^1.4.1",
