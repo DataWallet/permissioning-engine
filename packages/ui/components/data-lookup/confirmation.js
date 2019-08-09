@@ -20,7 +20,7 @@ Checked.propTypes = {
   checked: PropTypes.bool.isRequired,
 };
 
-export const EmailConfirmation = ({email, confirmed, primary}) => (
+export const EmailConfirmation = ({email, confirmed}) => (
   <Box
     direction="row"
     align="center"
@@ -33,7 +33,6 @@ export const EmailConfirmation = ({email, confirmed, primary}) => (
       <Checked checked={confirmed} />
       <Text margin={{left: 'medium'}}>{email}</Text>
     </Box>
-    {primary && <Text color="primary">Primary</Text>}
     {!confirmed && (
       <Box direction="row" align="center">
         <Box
@@ -67,7 +66,6 @@ export const EmailConfirmation = ({email, confirmed, primary}) => (
 EmailConfirmation.propTypes = {
   email: PropTypes.string.isRequired,
   confirmed: PropTypes.bool.isRequired,
-  primary: PropTypes.bool.isRequired,
 };
 
 export const PhoneConfirmation = ({phone, confirmed}) => (

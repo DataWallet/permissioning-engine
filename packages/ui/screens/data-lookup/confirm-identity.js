@@ -49,17 +49,20 @@ const ConfirmIdentity = ({emails, phones}) => {
                 size="2em"
                 weight="bold"
               />
-              {isFullyConfirmed && <Button primary>Continue</Button>}
+              {isFullyConfirmed && (
+                <Button primary width="112px">
+                  Continue
+                </Button>
+              )}
             </Box>
           )}
           render={() => (
             <Box>
-              {emails.map(({email, confirmed}, i) => (
+              {emails.map(({email, confirmed}) => (
                 <EmailConfirmation
                   key={email}
                   email={email}
                   confirmed={confirmed}
-                  primary={i === 0}
                 />
               ))}
               {phones.map(({phone, confirmed}) => (
