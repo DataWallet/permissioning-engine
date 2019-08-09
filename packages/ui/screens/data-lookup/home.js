@@ -18,7 +18,7 @@ const Home = ({onRequestForm, onExisting}) => {
       <Box
         width="240px"
         height="150px"
-        flexShrink={0}
+        flex={{shrink: 0}}
         background={`url(${ChevyLogo})`}
       />
 
