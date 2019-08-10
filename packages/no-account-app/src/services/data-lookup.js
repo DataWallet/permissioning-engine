@@ -1,4 +1,5 @@
 const SERVICE_URL = 'http://localhost:5000';
+const FRONTEND_URL = 'http://localhost:1234';
 
 function post(endpoint, data) {
   return fetch(SERVICE_URL + endpoint, {
@@ -16,7 +17,8 @@ function post(endpoint, data) {
 }
 
 export function sendRequestForm(formData) {
-  return post('/request', formData);
+  const callback = `${FRONTEND_URL}/confirm-identity/${formData.emails[0]}`;
+  return post(`/request?callback=${callback}`, formData);
 }
 
 export function sendConfirmationCode(id, code) {

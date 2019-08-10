@@ -1,11 +1,11 @@
 import React from 'react';
 import RequestForm from '@datawallet/ui/screens/data-lookup/request-form';
+import {sendRequestForm} from '../services/data-lookup';
 
 const RequestFormContainer = ({history}) => {
   async function handleSubmit(formData) {
-    // await sendFormData(formData)
-    const {emails, phones} = formData;
-    history.push('/confirm-identity', {emails, phones});
+    await sendRequestForm(formData);
+    history.push('/check-email', {email: formData.emails[0]});
   }
 
   return <RequestForm onSubmit={handleSubmit} />;

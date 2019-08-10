@@ -11,6 +11,7 @@ import Home from './screens/home';
 import Existing from './screens/existing';
 import CheckExisting from './screens/check-existing';
 import RequestForm from './screens/request-form';
+import CheckEmail from './screens/check-email';
 import ConfirmIdentity from './screens/confirm-identity';
 
 const App = () => {
@@ -27,10 +28,14 @@ const App = () => {
       <BrowserRouter>
         <Container theme={theme}>
           <Route exact path="/" component={Home} />
+
           <Route path="/existing" component={Existing} />
           <Route path="/check-existing" component={CheckExisting} />
+
           <Route path="/request-form" component={RequestForm} />
-          <Route path="/confirm-identity" component={ConfirmIdentity} />
+          <Route path="/check-email" component={CheckEmail} />
+
+          <Route path="/confirm-identity/:id" component={ConfirmIdentity} />
           <Route path="/wait" component={Wait} />
         </Container>
       </BrowserRouter>
