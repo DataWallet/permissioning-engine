@@ -2,7 +2,7 @@ import debug from 'debug';
 import {createUser} from '../helpers/user';
 import sendEmail from '../helpers/email';
 import {url} from '../config';
-import {primaryEmail} from '../templates/emails';
+import {confirmEmail} from '../templates/emails';
 
 const log = debug('request-service:request');
 
@@ -10,7 +10,7 @@ async function sendConfirmationEmail({id, code}, callback) {
   const to = id;
   const subject = 'Your confirmation link from GM';
   const link = `${url.backend}/confirm?id=${id}&email=${id}&code=${code}&callback=${callback}`;
-  const body = primaryEmail(link);
+  const body = confirmEmail(link);
 
   await sendEmail({to, subject, body});
 }

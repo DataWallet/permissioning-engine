@@ -9,7 +9,6 @@ function createIdentity(id) {
     id,
     code: generateCode(),
     status: PENDING,
-    date: Date.now(),
   };
 }
 
@@ -23,6 +22,7 @@ export async function createUser({emails, phones, addresses}) {
 
   const user = {
     status: PENDING,
+    date: Date.now(),
     emails: emails.map(createIdentity),
     phones: phones.map(createIdentity),
     addresses,
