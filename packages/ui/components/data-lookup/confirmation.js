@@ -11,7 +11,7 @@ const Checked = ({checked}) => (
     round="50%"
     align="center"
     justify="center"
-    border={{size: checked ? 0 : '2px', color: 'dark-4'}}
+    border={{size: checked ? '0' : '2px', color: 'dark-4'}}
   >
     {checked && <Checkmark size="small" color="white" />}
   </Box>

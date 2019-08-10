@@ -12,6 +12,17 @@ import {
   PhoneConfirmation,
 } from '../../components/data-lookup/confirmation';
 
+export const CONFIRMED = 'confirmed';
+
+function isFullyConfirmed(emails, phones) {
+  const areEmailsConfirmed =
+    emails.length > 0 && emails.every(e => e.status === CONFIRMED);
+  const arePhonesConfirmed =
+    phones.length > 0 && phones.every(p => p.status === CONFIRMED);
+
+  return areEmailsConfirmed && arePhonesConfirmed;
+}
+
 const ConfirmIdentity = ({
   emails,
   phones,
@@ -20,12 +31,8 @@ const ConfirmIdentity = ({
   onConfirm,
   onRemove,
 }) => {
-  const primaryEmail = emails[0].email;
-
-  const isFullyConfirmed = [
-    ...emails.map(e => e.confirmed),
-    ...phones.map(p => p.confirmed),
-  ].every(Boolean);
+  const primaryEmail = emails.length > 0 ? emails[0].email : null;
+  const isReady = isFullyConfirmed(emails, phones);
 
   return (
     <LogoBox>
@@ -36,7 +43,7 @@ const ConfirmIdentity = ({
             <FormattedText
               id="confirm.title"
               defaultMessage={
-                isFullyConfirmed
+                isReady
                   ? 'Looks good! Next we’ll start the lookup process. It can take up to 30 days.'
                   : 'To continue your data lookup please confirm all contact details below'
               }
@@ -44,7 +51,7 @@ const ConfirmIdentity = ({
               size="2em"
               weight="bold"
             />
-            {isFullyConfirmed && (
+            {isReady && (
               <Button primary onClick={onContinue} width="112px">
                 Continue
               </Button>
@@ -53,22 +60,22 @@ const ConfirmIdentity = ({
         )}
         render={() => (
           <Box>
-            {emails.map(({email, confirmed}) => (
+            {emails.map(({id, status}) => (
               <EmailConfirmation
-                key={email}
-                email={email}
-                confirmed={confirmed}
-                onResend={() => onResend(primaryEmail, email)}
-                onRemove={() => onRemove(primaryEmail, email)}
+                key={id}
+                email={id}
+                confirmed={status === CONFIRMED}
+                onResend={() => onResend(primaryEmail, id)}
+                onRemove={() => onRemove(primaryEmail, id)}
               />
             ))}
-            {phones.map(({phone, confirmed}) => (
+            {phones.map(({id, status}) => (
               <PhoneConfirmation
-                key={phone}
-                phone={phone}
-                confirmed={confirmed}
-                onConfirm={() => onConfirm(primaryEmail, phone)}
-                onRemove={() => onRemove(primaryEmail, phone)}
+                key={id}
+                phone={id}
+                confirmed={status === CONFIRMED}
+                onConfirm={() => onConfirm(primaryEmail, id)}
+                onRemove={() => onRemove(primaryEmail, id)}
               />
             ))}
           </Box>

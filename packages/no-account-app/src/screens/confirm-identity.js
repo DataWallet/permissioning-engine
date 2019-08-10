@@ -1,17 +1,26 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import ConfirmIdentity from '@datawallet/ui/screens/data-lookup/confirm-identity';
+import {retrieveUserData} from '../services/data-lookup';
 
 const resendEmail = () => {};
-const removeID = () => {};
+const removeIdentity = () => {};
 
-const ConfirmIdentityContainer = ({history, location}) => {
-  const [emails, setEmails] = useState(
-    location.state.emails.map(email => ({email, confirmed: false})),
-  );
+const ConfirmIdentityContainer = ({history, match}) => {
+  const {id} = match.params;
 
-  const [phones, setPhones] = useState(
-    location.state.phones.map(phone => ({phone, confirmed: false})),
-  );
+  const [emails, setEmails] = useState([]);
+  const [phones, setPhones] = useState([]);
+
+  useEffect(() => {
+    async function setUser() {
+      const user = await retrieveUserData(id);
+
+      setEmails(user.emails);
+      setPhones(user.phones);
+    }
+
+    setUser();
+  }, [id]);
 
   // go to phone code confirmation
   function onConfirm(primaryEmail, phone) {
@@ -24,8 +33,8 @@ const ConfirmIdentityContainer = ({history, location}) => {
   }
 
   // remove a specific id
-  function onRemove(primaryEmail, id) {
-    removeID(primaryEmail, id);
+  function onRemove(primaryEmail, identity) {
+    removeIdentity(primaryEmail, identity);
     setEmails(emails);
     setPhones(phones);
   }

@@ -1,5 +1,20 @@
+import {stringify} from 'querystring';
+
 const SERVICE_URL = 'http://localhost:5000';
 const FRONTEND_URL = 'http://localhost:1234';
+
+function get(endpoint, params) {
+  return fetch(`${SERVICE_URL}${endpoint}?${stringify(params)}`, {
+    method: 'GET',
+  }).then(async res => {
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.error);
+    }
+
+    return res.json();
+  });
+}
 
 function post(endpoint, data) {
   return fetch(SERVICE_URL + endpoint, {
@@ -23,4 +38,8 @@ export function sendRequestForm(formData) {
 
 export function sendConfirmationCode(id, code) {
   return post('/confirm', {id, code});
+}
+
+export function retrieveUserData(id) {
+  return get('/retrieve', {id});
 }
