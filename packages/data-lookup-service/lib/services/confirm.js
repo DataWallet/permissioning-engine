@@ -56,7 +56,11 @@ export default async function confirm(req, res) {
 
     log(`user ${id}: "${email || phone}" confirmed`);
 
-    res.redirect(callback);
+    if (callback) {
+      res.redirect(callback);
+    } else {
+      res.status(200).send();
+    }
   } catch (e) {
     log(`error: ${e.message}`);
     res.status(500).json({error: e.message});

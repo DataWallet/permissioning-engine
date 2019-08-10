@@ -1,6 +1,7 @@
 import debug from 'debug';
 import {getUser} from '../helpers/user';
 import sendEmail from '../helpers/email';
+import sendPhone from '../helpers/phone';
 import {url} from '../config';
 import {confirmEmail} from '../templates/emails';
 
@@ -15,8 +16,17 @@ async function sendConfirmationEmail(primaryID, {id, code}, callback) {
   await sendEmail({to, subject, body});
 }
 
+async function sendConfirmationPhone(primaryID, {id, code}) {
+  const to = id;
+  const body = `Your GM confirmation code is: ${code}`;
+
+  log(body);
+
+  await sendPhone({to, body});
+}
+
 export default async function verify(req, res) {
-  const {id, email} = req.body;
+  const {id, email, phone} = req.body;
 
   try {
     const user = await getUser(id);
@@ -24,6 +34,9 @@ export default async function verify(req, res) {
     if (email) {
       const emailData = user.emails.find(e => e.id === email);
       await sendConfirmationEmail(id, emailData, req.query.callback);
+    } else if (phone) {
+      const phoneData = user.phones.find(p => p.id === phone);
+      await sendConfirmationPhone(id, phoneData);
     }
 
     res.status(200).send();
