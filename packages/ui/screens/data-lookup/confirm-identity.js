@@ -17,6 +17,7 @@ export const CONFIRMED = 'confirmed';
 function isFullyConfirmed(emails, phones) {
   const areEmailsConfirmed =
     emails.length > 0 && emails.every(e => e.status === CONFIRMED);
+
   const arePhonesConfirmed =
     phones.length > 0 && phones.every(p => p.status === CONFIRMED);
 
@@ -27,11 +28,11 @@ const ConfirmIdentity = ({
   emails,
   phones,
   onContinue,
-  onResend,
-  onConfirm,
+  onConfirmEmail,
+  onConfirmPhone,
   onRemove,
 }) => {
-  const primaryEmail = emails.length > 0 ? emails[0].email : null;
+  const primaryEmail = emails.length > 0 ? emails[0].id : null;
   const isReady = isFullyConfirmed(emails, phones);
 
   return (
@@ -65,7 +66,7 @@ const ConfirmIdentity = ({
                 key={id}
                 email={id}
                 confirmed={status === CONFIRMED}
-                onResend={() => onResend(primaryEmail, id)}
+                onConfirm={() => onConfirmEmail(primaryEmail, id)}
                 onRemove={() => onRemove(primaryEmail, id)}
               />
             ))}
@@ -74,7 +75,7 @@ const ConfirmIdentity = ({
                 key={id}
                 phone={id}
                 confirmed={status === CONFIRMED}
-                onConfirm={() => onConfirm(primaryEmail, id)}
+                onConfirm={() => onConfirmPhone(primaryEmail, id)}
                 onRemove={() => onRemove(primaryEmail, id)}
               />
             ))}
@@ -88,19 +89,19 @@ const ConfirmIdentity = ({
 ConfirmIdentity.propTypes = {
   emails: PropTypes.arrayOf(
     PropTypes.shape({
-      email: PropTypes.string,
-      confirmed: PropTypes.bool,
+      id: PropTypes.string,
+      status: PropTypes.string,
     }),
   ).isRequired,
   phones: PropTypes.arrayOf(
     PropTypes.shape({
-      phone: PropTypes.string,
-      confirmed: PropTypes.bool,
+      id: PropTypes.string,
+      status: PropTypes.string,
     }),
   ).isRequired,
   onContinue: PropTypes.func.isRequired,
-  onResend: PropTypes.func.isRequired,
-  onConfirm: PropTypes.func.isRequired,
+  onConfirmEmail: PropTypes.func.isRequired,
+  onConfirmPhone: PropTypes.func.isRequired,
   onRemove: PropTypes.func.isRequired,
 };
 

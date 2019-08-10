@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import {Checkmark, Close} from 'grommet-icons';
@@ -52,8 +52,9 @@ const Remove = props => (
   </Box>
 );
 
-const SmallButton = props => (
+const ConfirmButton = ({isSent, ...props}) => (
   <Box
+    background={isSent ? 'dark-4' : 'primary'}
     width="90px"
     height="32px"
     justify="center"
@@ -62,30 +63,43 @@ const SmallButton = props => (
     margin={{right: 'small'}}
     style={{cursor: 'pointer'}}
     {...props}
-  />
+  >
+    {isSent ? 'Resend' : 'Confirm'}
+  </Box>
 );
 
-export const EmailConfirmation = ({email, confirmed, onResend, onRemove}) => (
-  <Row confirmed={confirmed}>
-    <Box direction="row" align="center" height="32px">
-      <Checked checked={confirmed} />
-      <Text margin={{left: 'medium'}}>{email}</Text>
-    </Box>
-    {!confirmed && (
-      <Box direction="row" align="center">
-        <SmallButton background="dark-4" onClick={onResend}>
-          Resend
-        </SmallButton>
-        <Remove onClick={onRemove} />
+ConfirmButton.propTypes = {
+  isSent: PropTypes.bool.isRequired,
+};
+
+export const EmailConfirmation = ({email, confirmed, onConfirm, onRemove}) => {
+  const [isSent, setIsSent] = useState(false);
+
+  function confirm() {
+    setIsSent(true);
+    onConfirm();
+  }
+
+  return (
+    <Row confirmed={confirmed}>
+      <Box direction="row" align="center" height="32px">
+        <Checked checked={confirmed} />
+        <Text margin={{left: 'medium'}}>{email}</Text>
       </Box>
-    )}
-  </Row>
-);
+      {!confirmed && (
+        <Box direction="row" align="center">
+          <ConfirmButton isSent={isSent} onClick={confirm} />
+          <Remove onClick={onRemove} />
+        </Box>
+      )}
+    </Row>
+  );
+};
 
 EmailConfirmation.propTypes = {
   email: PropTypes.string.isRequired,
   confirmed: PropTypes.bool.isRequired,
-  onResend: PropTypes.func.isRequired,
+  onConfirm: PropTypes.func.isRequired,
   onRemove: PropTypes.func.isRequired,
 };
 
@@ -97,9 +111,7 @@ export const PhoneConfirmation = ({phone, confirmed, onConfirm, onRemove}) => (
     </Box>
     {!confirmed && (
       <Box direction="row" align="center">
-        <SmallButton background="primary" onClick={onConfirm}>
-          Confirm
-        </SmallButton>
+        <ConfirmButton onClick={onConfirm} />
         <Remove onClick={onRemove} />
       </Box>
     )}

@@ -36,6 +36,11 @@ export function sendRequestForm(formData) {
   return post(`/request?callback=${callback}`, formData);
 }
 
+export function askEmailVerification(id, email) {
+  const callback = `${FRONTEND_URL}/confirm-identity/${id}`;
+  return post(`/verify?callback=${callback}`, {id, email});
+}
+
 export function sendConfirmationCode(id, code) {
   return post('/confirm', {id, code});
 }
