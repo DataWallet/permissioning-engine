@@ -12,7 +12,16 @@ import {
   PhoneConfirmation,
 } from '../../components/data-lookup/confirmation';
 
-const ConfirmIdentity = ({emails, phones}) => {
+const ConfirmIdentity = ({
+  emails,
+  phones,
+  onContinue,
+  onResend,
+  onConfirm,
+  onRemove,
+}) => {
+  const primaryEmail = emails[0].email;
+
   const isFullyConfirmed = [
     ...emails.map(e => e.confirmed),
     ...phones.map(p => p.confirmed),
@@ -36,7 +45,7 @@ const ConfirmIdentity = ({emails, phones}) => {
               weight="bold"
             />
             {isFullyConfirmed && (
-              <Button primary width="112px">
+              <Button primary onClick={onContinue} width="112px">
                 Continue
               </Button>
             )}
@@ -49,6 +58,8 @@ const ConfirmIdentity = ({emails, phones}) => {
                 key={email}
                 email={email}
                 confirmed={confirmed}
+                onResend={() => onResend(primaryEmail, email)}
+                onRemove={() => onRemove(primaryEmail, email)}
               />
             ))}
             {phones.map(({phone, confirmed}) => (
@@ -56,6 +67,8 @@ const ConfirmIdentity = ({emails, phones}) => {
                 key={phone}
                 phone={phone}
                 confirmed={confirmed}
+                onConfirm={() => onConfirm(primaryEmail, phone)}
+                onRemove={() => onRemove(primaryEmail, phone)}
               />
             ))}
           </Box>
@@ -66,8 +79,22 @@ const ConfirmIdentity = ({emails, phones}) => {
 };
 
 ConfirmIdentity.propTypes = {
-  emails: PropTypes.arrayOf(PropTypes.string).isRequired,
-  phones: PropTypes.arrayOf(PropTypes.string).isRequired,
+  emails: PropTypes.arrayOf(
+    PropTypes.shape({
+      email: PropTypes.string,
+      confirmed: PropTypes.bool,
+    }),
+  ).isRequired,
+  phones: PropTypes.arrayOf(
+    PropTypes.shape({
+      phone: PropTypes.string,
+      confirmed: PropTypes.bool,
+    }),
+  ).isRequired,
+  onContinue: PropTypes.func.isRequired,
+  onResend: PropTypes.func.isRequired,
+  onConfirm: PropTypes.func.isRequired,
+  onRemove: PropTypes.func.isRequired,
 };
 
 export default ConfirmIdentity;
