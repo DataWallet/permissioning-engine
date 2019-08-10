@@ -31,4 +31,4 @@ require('./screens/data-lookup/wait');
 require('./screens/data-lookup/check-email');
 require('./screens/data-lookup/check-existing');
 require('./screens/data-lookup/existing-request');
-require('./screens/data-lookup/phone-code');
+require('./screens/data-lookup/check-phone');

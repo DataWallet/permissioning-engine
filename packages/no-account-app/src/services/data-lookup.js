@@ -41,8 +41,13 @@ export function askEmailVerification(id, email) {
   return post(`/verify?callback=${callback}`, {id, email});
 }
 
-export function sendConfirmationCode(id, code) {
-  return post('/confirm', {id, code});
+export function askPhoneVerification(id, phone) {
+  const callback = `${FRONTEND_URL}/confirm-identity/${id}`;
+  return post(`/verify?callback=${callback}`, {id, phone});
+}
+
+export function sendConfirmationCode(id, phone, code) {
+  return post('/confirm', {id, phone, code});
 }
 
 export function retrieveUserData(id) {

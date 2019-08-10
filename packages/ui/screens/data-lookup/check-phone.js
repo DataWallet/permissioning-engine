@@ -7,7 +7,7 @@ import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 import FormField from '../../components/form-field';
 
-const PhoneCode = ({phone, onResend, onCancel, onConfirm}) => {
+const CheckPhone = ({error, phone, onResend, onCancel, onConfirm}) => {
   const [code, setCode] = useState('');
 
   return (
@@ -38,8 +38,15 @@ const PhoneCode = ({phone, onResend, onCancel, onConfirm}) => {
             <FormField
               placeholder="Enter code"
               value={code}
+              error={error}
               onChange={e => setCode(e.target.value)}
             />
+
+            {error && (
+              <Text color="red" margin={{left: 'small', top: 'small'}}>
+                The entered code is incorrect
+              </Text>
+            )}
 
             <Text
               color="primary"
@@ -72,11 +79,12 @@ const PhoneCode = ({phone, onResend, onCancel, onConfirm}) => {
   );
 };
 
-PhoneCode.propTypes = {
+CheckPhone.propTypes = {
+  error: PropTypes.bool.isRequired,
   phone: PropTypes.string.isRequired,
   onResend: PropTypes.func.isRequired,
   onCancel: PropTypes.func.isRequired,
   onConfirm: PropTypes.func.isRequired,
 };
 
-export default PhoneCode;
+export default CheckPhone;
