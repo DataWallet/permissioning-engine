@@ -8,6 +8,7 @@ import logger from 'morgan';
 import requestService from './services/request';
 import retrieveService from './services/retrieve';
 import confirmService from './services/confirm';
+import verifyService from './services/verify';
 
 const app = express();
 
@@ -33,5 +34,6 @@ app.post('/request', requestService);
 app.get('/retrieve', retrieveService);
 app.post('/confirm', confirmService);
 app.get('/confirm', confirmService);
+app.post('/verify', verifyService);
 
 export default app;

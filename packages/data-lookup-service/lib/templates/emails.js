@@ -25,4 +25,19 @@ export const primaryEmail = link => `
 <span style="display: none;">[${Date.now()}] End of message</span>
 `;
 
-export const secondaryEmail = link => `${link}`;
+export const confirmEmail = link => `<div style="${styles.container}">
+<img style="${styles.logo}" />
+
+<span style="${styles.title}">
+Your Confirmation Link
+</span>
+
+<span style="${styles.text}">
+Click the button below to confirm your email address. If your confirmation link expires, please enter your request again to receive another link.
+</span>
+
+<a href="${link}" style="${styles.button}">Confirm my email</span>
+</div>
+
+<span style="display: none;">[${Date.now()}] End of message</span>
+`;

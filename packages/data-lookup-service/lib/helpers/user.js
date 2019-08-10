@@ -1,7 +1,7 @@
 import redis from './redis';
 import generateCode from './code';
 
-export const PENDING = 'waiting';
+export const PENDING = 'pending';
 export const CONFIRMED = 'confirmed';
 
 function createIdentity(id) {
