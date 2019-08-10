@@ -6,6 +6,7 @@ import helmet from 'helmet';
 import logger from 'morgan';
 
 import requestService from './services/request';
+import retrieveService from './services/retrieve';
 import confirmService from './services/confirm';
 
 const app = express();
@@ -29,6 +30,8 @@ app.use(cors(corsOptions));
 app.get('/', (_, res) => res.status(200).send());
 
 app.post('/request', requestService);
+app.get('/retrieve', retrieveService);
 app.post('/confirm', confirmService);
+app.get('/confirm', confirmService);
 
 export default app;
