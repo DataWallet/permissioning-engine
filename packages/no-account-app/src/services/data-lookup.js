@@ -53,3 +53,7 @@ export function sendConfirmationCode(id, phone, code) {
 export function retrieveUserData(id) {
   return get('/retrieve', {id});
 }
+
+export function askDataResults(id) {
+  return post('/data', {id});
+}
