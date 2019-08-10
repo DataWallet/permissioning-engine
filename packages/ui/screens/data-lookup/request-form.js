@@ -27,7 +27,9 @@ function validateEmail(email) {
 }
 
 function validatePhone(phone) {
-  return !phone || isMobilePhone(phone) ? null : 'Phone number is not valid';
+  return !phone || (isMobilePhone(phone) && phone[0] === '+')
+    ? null
+    : 'Phone number is not valid';
 }
 
 function validateAddress(address) {
