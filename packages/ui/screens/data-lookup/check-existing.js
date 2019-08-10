@@ -1,11 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {Box} from 'grommet';
+import {Box, Text} from 'grommet';
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 
-const CheckEmail = ({email}) => {
+const CheckExisting = ({email}) => {
   return (
     <Box width="606px" alignSelf="center">
       <RoundedBox
@@ -19,13 +19,9 @@ const CheckEmail = ({email}) => {
               size="2em"
               weight="bold"
             />
-            <FormattedText
-              id="check.email"
-              defaultMessage={email}
-              size="large"
-              color="dark"
-              margin={{bottom: 'medium'}}
-            />
+            <Text size="large" color="dark" margin={{bottom: 'medium'}}>
+              {email}
+            </Text>
             <FormattedText
               id="check.subtitle"
               defaultMessage="We’ve sent you a secure link to view your data lookup. Please be sure to check your spam folder too."
@@ -60,8 +56,8 @@ const CheckEmail = ({email}) => {
   );
 };
 
-CheckEmail.propTypes = {
+CheckExisting.propTypes = {
   email: PropTypes.string.isRequired,
 };
 
-export default CheckEmail;
+export default CheckExisting;

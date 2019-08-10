@@ -29,6 +29,6 @@ require('./screens/data-lookup/request-form');
 require('./screens/data-lookup/confirm-identity');
 require('./screens/data-lookup/wait');
 require('./screens/data-lookup/check-email');
-require('./screens/data-lookup/check-lookup');
+require('./screens/data-lookup/check-existing');
 require('./screens/data-lookup/existing-request');
 require('./screens/data-lookup/phone-code');
