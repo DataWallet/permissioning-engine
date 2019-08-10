@@ -22,7 +22,7 @@ export const primaryEmail = link => `
   <a href="${link}" style="${styles.button}">Confirm my email</span>
 </div>
 
---
+<span style="display: none;">[${Date.now()}] End of message</span>
 `;
 
 export const secondaryEmail = link => `${link}`;

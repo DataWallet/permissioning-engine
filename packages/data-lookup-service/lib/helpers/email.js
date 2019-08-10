@@ -1,8 +1,7 @@
 import nodemailer from 'nodemailer';
 import {email as emailSecrets} from '../config';
 
-const FROM = 'julien@datawallet.com';
-const REPLY_TO = 'julien@datawallet.com';
+const FROM = 'noreply@datawallet.com';
 
 const transporter = nodemailer.createTransport({
   logger: true,
@@ -23,7 +22,6 @@ export default function sendEmail({to, subject, body}) {
         subject,
         html: body,
         from: FROM,
-        replyTo: REPLY_TO,
       },
       (error, info) => (error ? reject(error) : resolve(info)),
     );

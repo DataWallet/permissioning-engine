@@ -6,14 +6,10 @@ import {primaryEmail} from '../templates/emails';
 
 const log = debug('request-service:request');
 
-function generateLink(id, code, callback) {
-  return `${url.backend}/confirm?id=${id}&code=${code}&callback=${callback}`;
-}
-
 async function sendConfirmationEmail({id, code}, callback) {
   const to = id;
   const subject = 'Your confirmation link from GM';
-  const link = generateLink(id, code, callback);
+  const link = `${url.backend}/confirm?id=${id}&email=${id}&code=${code}&callback=${callback}`;
   const body = primaryEmail(link);
 
   await sendEmail({to, subject, body});
