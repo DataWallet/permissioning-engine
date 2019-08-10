@@ -8,7 +8,7 @@ import Button from '../../components/button';
 import FormField from '../../components/form-field';
 import LogoBox from '../../components/data-lookup/logo-box';
 
-const ExistingEmail = ({onCancel, onContinue}) => {
+const ExistingRequest = ({onCancel, onContinue}) => {
   const [email, setEmail] = useState('');
 
   return (
@@ -63,9 +63,9 @@ const ExistingEmail = ({onCancel, onContinue}) => {
   );
 };
 
-ExistingEmail.propTypes = {
+ExistingRequest.propTypes = {
   onCancel: PropTypes.func.isRequired,
   onContinue: PropTypes.func.isRequired,
 };
 
-export default ExistingEmail;
+export default ExistingRequest;

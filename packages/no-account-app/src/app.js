@@ -3,10 +3,13 @@ import {BrowserRouter, Route} from 'react-router-dom';
 
 import addCustomTheme from '@datawallet/ui/theme';
 import useTheme from '@datawallet/ui/use-theme';
+
 import Container from '@datawallet/ui/components/data-lookup/container';
 import Wait from '@datawallet/ui/screens/data-lookup/wait';
+
 import Home from './screens/home';
 import Existing from './screens/existing';
+import CheckExisting from './screens/check-existing';
 import RequestForm from './screens/request-form';
 import ConfirmIdentity from './screens/confirm-identity';
 
@@ -25,6 +28,7 @@ const App = () => {
         <Container theme={theme}>
           <Route exact path="/" component={Home} />
           <Route path="/existing" component={Existing} />
+          <Route path="/check-existing" component={CheckExisting} />
           <Route path="/request-form" component={RequestForm} />
           <Route path="/confirm-identity" component={ConfirmIdentity} />
           <Route path="/wait" component={Wait} />
