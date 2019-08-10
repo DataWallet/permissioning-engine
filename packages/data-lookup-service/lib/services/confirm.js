@@ -3,27 +3,60 @@ import {getUser, updateUser, CONFIRMED} from '../helpers/user';
 
 const log = debug('request-service:confirm');
 
-export default async function confirm(req, res) {
-  const {id, code} = req.body;
+function isFullyConfirmed(user) {
+  const areEmailsConfirmed = user.emails.every(e => e.status === CONFIRMED);
+  const arePhonesConfirmed = user.phones.every(p => p.status === CONFIRMED);
 
-  const user = await getUser(id);
+  return areEmailsConfirmed && arePhonesConfirmed;
+}
+
+function updateIdentity(userData, identity, code) {
+  const update = [...userData];
+  const index = userData.findIndex(e => e.id === identity);
+
+  if (index < 0) {
+    throw new Error(`${identity} was not registered for this user`);
+  }
+
+  const state = {...userData[index]};
+
+  if (state.code !== code) {
+    throw new Error(`The given code was incorrect`);
+  }
+
+  state.status = CONFIRMED;
+  state.date = Date.now();
+
+  update[index] = state;
+
+  return update;
+}
+
+export default async function confirm(req, res) {
+  const id = req.body.id || req.query.id;
+  const email = req.body.email || req.query.email;
+  const phone = req.body.phone || req.query.phone;
+  const code = req.body.code || req.query.code;
+  const callback = req.body.callback || req.query.callback;
 
   try {
-    if (user.code !== code) {
-      throw new Error('The given code was incorrect');
+    const user = await getUser(id);
+
+    if (email) {
+      user.emails = updateIdentity(user.emails, email, code);
+    } else if (phone) {
+      user.phones = updateIdentity(user.phones, phone, code);
     }
 
-    // @TODO: send the form data to someone
+    if (isFullyConfirmed(user)) {
+      user.status = CONFIRMED;
+    }
 
-    await updateUser(id, {
-      status: CONFIRMED,
-      date: Date.now(),
-      data: null, // clean personal information after it's sent out?
-    });
+    await updateUser(id, user);
 
-    log(`user "${id}" confirmed`);
+    log(`user ${id}: "${email || phone}" confirmed`);
 
-    res.status(200).send();
+    res.redirect(callback);
   } catch (e) {
     log(`error: ${e.message}`);
     res.status(500).json({error: e.message});
