@@ -1,28 +1,37 @@
 import redis from './redis';
+import generateCode from './code';
 
-export const WAITING = 'waiting';
+export const PENDING = 'waiting';
 export const CONFIRMED = 'confirmed';
+
+function createIdentity(id) {
+  return {
+    id,
+    code: generateCode(),
+    status: PENDING,
+    date: Date.now(),
+  };
+}
 
 export async function getUser(id) {
   const user = await redis.get(`user:${id}`);
   return JSON.parse(user);
 }
 
-export async function createUser(id, code, data) {
-  const existing = await getUser(id);
+export async function createUser({emails, phones, addresses}) {
+  const id = emails[0];
 
-  if (existing && existing.status === CONFIRMED) {
-    throw new Error('A user with this ID was already confirmed');
-  }
+  const user = {
+    status: PENDING,
+    emails: emails.map(createIdentity),
+    phones: phones.map(createIdentity),
+    addresses,
+  };
 
-  const user = JSON.stringify({
-    code,
-    data,
-    status: WAITING,
-    date: Date.now(),
-  });
+  await redis.set(`user:${id}`, JSON.stringify(user));
+  // @TODO EXPIRE this key in 24h
 
-  return redis.set(`user:${id}`, user);
+  return user;
 }
 
 export async function updateUser(id, update) {
@@ -33,5 +42,5 @@ export async function updateUser(id, update) {
     ...update,
   });
 
-  return redis.set(`user:${id}`, data);
+  await redis.set(`user:${id}`, data);
 }

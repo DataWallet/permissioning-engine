@@ -8,6 +8,7 @@ export const redis = {
 };
 
 export const url = {
+  backend: process.env.BACKEND_URL,
   frontend: process.env.FRONTEND_URL,
 };
 
