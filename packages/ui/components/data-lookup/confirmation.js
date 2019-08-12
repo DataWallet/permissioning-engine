@@ -69,7 +69,11 @@ const ConfirmButton = ({isSent, ...props}) => (
 );
 
 ConfirmButton.propTypes = {
-  isSent: PropTypes.bool.isRequired,
+  isSent: PropTypes.bool,
+};
+
+ConfirmButton.defaultProps = {
+  isSent: false,
 };
 
 export const EmailConfirmation = ({email, confirmed, onConfirm, onRemove}) => {

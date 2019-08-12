@@ -18,8 +18,7 @@ function isFullyConfirmed(emails, phones) {
   const areEmailsConfirmed =
     emails.length > 0 && emails.every(e => e.status === CONFIRMED);
 
-  const arePhonesConfirmed =
-    phones.length > 0 && phones.every(p => p.status === CONFIRMED);
+  const arePhonesConfirmed = phones.every(p => p.status === CONFIRMED);
 
   return areEmailsConfirmed && arePhonesConfirmed;
 }
@@ -30,7 +29,8 @@ const ConfirmIdentity = ({
   onContinue,
   onConfirmEmail,
   onConfirmPhone,
-  onRemove,
+  onRemoveEmail,
+  onRemovePhone,
 }) => {
   const primaryEmail = emails.length > 0 ? emails[0].id : null;
   const isReady = isFullyConfirmed(emails, phones);
@@ -67,7 +67,7 @@ const ConfirmIdentity = ({
                 email={id}
                 confirmed={status === CONFIRMED}
                 onConfirm={() => onConfirmEmail(primaryEmail, id)}
-                onRemove={() => onRemove(primaryEmail, id)}
+                onRemove={() => onRemoveEmail(primaryEmail, id)}
               />
             ))}
             {phones.map(({id, status}) => (
@@ -76,7 +76,7 @@ const ConfirmIdentity = ({
                 phone={id}
                 confirmed={status === CONFIRMED}
                 onConfirm={() => onConfirmPhone(primaryEmail, id)}
-                onRemove={() => onRemove(primaryEmail, id)}
+                onRemove={() => onRemovePhone(primaryEmail, id)}
               />
             ))}
           </Box>
@@ -102,7 +102,8 @@ ConfirmIdentity.propTypes = {
   onContinue: PropTypes.func.isRequired,
   onConfirmEmail: PropTypes.func.isRequired,
   onConfirmPhone: PropTypes.func.isRequired,
-  onRemove: PropTypes.func.isRequired,
+  onRemoveEmail: PropTypes.func.isRequired,
+  onRemovePhone: PropTypes.func.isRequired,
 };
 
 export default ConfirmIdentity;

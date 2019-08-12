@@ -1,8 +1,11 @@
 import React, {useState, useEffect} from 'react';
 import ConfirmIdentity from '@datawallet/ui/screens/data-lookup/confirm-identity';
-import {retrieveUserData, askEmailVerification} from '../services/data-lookup';
 
-const removeIdentity = () => {};
+import {
+  retrieveUserData,
+  askEmailVerification,
+  removeUserIdentity,
+} from '../services/data-lookup';
 
 const ConfirmIdentityContainer = ({history, match}) => {
   const {id} = match.params;
@@ -26,26 +29,27 @@ const ConfirmIdentityContainer = ({history, match}) => {
     history.push('/check-phone', {id: primaryEmail, phone});
   }
 
-  // remove a specific id
-  function onRemove(primaryEmail, identity) {
-    removeIdentity(primaryEmail, identity);
-    setEmails(emails);
-    setPhones(phones);
+  // remove a specific email address
+  function onRemoveEmail(primaryEmail, email) {
+    removeUserIdentity(primaryEmail, {email});
+    setEmails(emails.filter(e => e.id !== email));
   }
 
-  // next step
-  function onContinue() {
-    history.push('/wait');
+  // remove a specific phone number
+  function onRemovePhone(primaryEmail, phone) {
+    removeUserIdentity(primaryEmail, {phone});
+    setPhones(phones.filter(p => p.id !== phone));
   }
 
   return (
     <ConfirmIdentity
       emails={emails}
       phones={phones}
-      onContinue={onContinue}
-      onConfirmPhone={onConfirmPhone}
+      onContinue={() => history.push('/wait')}
       onConfirmEmail={askEmailVerification}
-      onRemove={onRemove}
+      onConfirmPhone={onConfirmPhone}
+      onRemoveEmail={onRemoveEmail}
+      onRemovePhone={onRemovePhone}
     />
   );
 };

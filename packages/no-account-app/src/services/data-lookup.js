@@ -57,3 +57,7 @@ export function retrieveUserData(id) {
 export function askDataResults(id) {
   return post('/data', {id});
 }
+
+export function removeUserIdentity(id, identity) {
+  return post('/remove', {id, ...identity});
+}
