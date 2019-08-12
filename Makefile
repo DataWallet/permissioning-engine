@@ -1,3 +1,5 @@
+PACKAGE_JSON_FILES = $(wildcard packages/*/package.json)
+
 # -----------------------------------------------------------------------------
 # GENERAL
 .PHONY: test
@@ -75,13 +77,12 @@ update-snapshots: deps
 
 # -----------------------------------------------------------------------------
 # UTILS
-.PHONY: node_modules
-node_modules: package.json
+node_modules: package.json $(PACKAGE_JSON_FILES)
+	lerna bootstrap
 	touch node_modules
 
 .PHONY: deps
 deps: node_modules
-	lerna bootstrap
 
 .PHONY: clean
 clean:

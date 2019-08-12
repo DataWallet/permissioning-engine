@@ -108,20 +108,29 @@ export function UseCasePlaceholder() {
 }
 
 const UseCase = ({
-  name,
-  description,
-  shortDescription,
   dataPointGroups,
-  handleToggleChange,
-  optedIn,
+  description,
   fetching,
+  handleToggleChange,
+  highlight,
+  name,
+  optedIn,
   permissionDetailsParams,
+  shortDescription,
 }) => {
   const [showMore, setShowMore] = useState(false);
   const [permissionModalVisible, setPermissionModalVisibility] = useState(false);
 
   return (
-    <Box pad={{vertical: 'medium'}}>
+    <Box
+      pad={{vertical: 'medium'}}
+      border={{
+        color: 'accent-4',
+        side: 'all',
+        style: highlight ? 'solid' : 'hidden'
+      }}
+      round="medium"
+    >
       <Box direction="row" align="center" flex={{grow: 1}}>
         <Box
           direction="row"
@@ -150,7 +159,6 @@ const UseCase = ({
               )}
             </Box>
           </Box>
-        
             <Toggle
               disabled={fetching}
               checked={optedIn}
@@ -211,7 +219,8 @@ const UseCase = ({
 UseCase.defaultProps = {
   description: '',
   fetching: false,
-  permissionDetailsParams: {}
+  permissionDetailsParams: {},
+  highlight: false,
 };
 
 UseCase.propTypes = {
@@ -229,6 +238,7 @@ UseCase.propTypes = {
   ).isRequired,
   fetching: PropTypes.bool,
   permissionDetailsParams: PropTypes.shape(PermissionDetailsModal.propTypes),
+  highlight: PropTypes.bool,
 };
 
 export default UseCase;

@@ -22,10 +22,10 @@ function useUseCaseCategory() {
       setCategory(
         R.evolve({
           useCases: {
-            [useCase.id]: R.compose(
-              R.merge({fetching: true}),
-              R.evolve({optedIn: R.not}),
-            ),
+            [useCase.id]: {
+              fetching: R.T,
+              optedIn: R.not,
+            },
           },
         }),
       );
@@ -41,7 +41,10 @@ function useUseCaseCategory() {
       R.compose(
         setCategory,
         R.evolve({
-          useCases: R.reduce((acc, val) => R.assoc(val.id, val, acc), {}),
+          useCases: R.reduce(
+            (acc, val) => R.assoc(val.id, {...val, fetching: false}, acc),
+            {},
+          ),
         }),
       ),
     ),
@@ -50,7 +53,7 @@ function useUseCaseCategory() {
 
 const UseCaseCategory = createContainer(useUseCaseCategory);
 
-function ManageDataDetailsDisplay({categoryId}) {
+function ManageDataDetailsDisplay({categoryId, useCaseId}) {
   const {
     category,
     fetching,
@@ -87,6 +90,7 @@ function ManageDataDetailsDisplay({categoryId}) {
       title={name}
       subtitle={description}
       useCases={Object.values(useCases)}
+      highlightedUseCaseId={useCaseId}
       onToggle={toggle}
     />
   );
@@ -94,12 +98,12 @@ function ManageDataDetailsDisplay({categoryId}) {
 
 export default function ManageDataDetailsContainer({
   match: {
-    params: {id},
+    params: {categoryId, useCaseId},
   },
 }) {
   return (
     <UseCaseCategory.Provider>
-      <ManageDataDetailsDisplay categoryId={id} />
+      <ManageDataDetailsDisplay categoryId={categoryId} useCaseId={useCaseId} />
     </UseCaseCategory.Provider>
   );
 }

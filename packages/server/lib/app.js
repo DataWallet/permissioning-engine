@@ -6,6 +6,7 @@ import cors from 'cors';
 import express from 'express';
 import expressPino from 'express-pino-logger';
 import helmet from 'helmet';
+import * as uuid from 'uuid'
 import {
   getCategories,
   getCategory,
@@ -93,12 +94,14 @@ app.get('/users/:user/data-point-group-requests', async (req, res) => {
 
 app.post('/users/:user/data-point-group-requests', async (req, res) => {
   const {user} = req.params;
+  const dataPointGroupRequestId = uuid.v4();
 
   // need to rethink how this works with sequence ids
   // eslint-disable-next-line
   for (const {dataPointGroupId, action} of req.body) {
     const cosmosAction = addDataPointGroupRequestToUser({
-      user: req.params.user,
+      dataPointGroupRequestId,
+      user,
       dataPointGroupId,
       action,
       sender: adminData.cosmosAddress,
@@ -113,6 +116,7 @@ app.post('/users/:user/data-point-group-requests', async (req, res) => {
     ).then(x => x.json());
 
     trackActivity(user, {
+      dataPointGroupRequestId,
       dataPointGroup: dataPointGroup.name,
       dataPointGroupId,
       txHash: hash,

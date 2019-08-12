@@ -575,7 +575,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case 1`] =
             className="StyledBox-sc-13pk1d4-0 dfHfOx"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 hUFfNV"
+              className="StyledBox-sc-13pk1d4-0 eaETKz"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gepJAN"
@@ -5356,12 +5356,18 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                   >
                     Paused
                   </span>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 kUaAoP"
-                    size="large"
+                  <a
+                    className="sc-kAzzGY knAwDu"
+                    href="/1"
+                    onClick={[Function]}
                   >
-                    Direct Email Campaigns
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 kUaAoP"
+                      size="large"
+                    >
+                      Direct Email Campaigns
+                    </span>
+                  </a>
                 </div>
                 <span
                   className="StyledText-sc-1sadyjn-0 duGyFv"
@@ -5386,12 +5392,18 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                   >
                     Requested
                   </span>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 kUaAoP"
-                    size="large"
+                  <a
+                    className="sc-kAzzGY knAwDu"
+                    href="/2"
+                    onClick={[Function]}
                   >
-                    Data Download
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 kUaAoP"
+                      size="large"
+                    >
+                      Data Download
+                    </span>
+                  </a>
                 </div>
                 <span
                   className="StyledText-sc-1sadyjn-0 duGyFv"
@@ -5416,12 +5428,18 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                   >
                     Complete
                   </span>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 kUaAoP"
-                    size="large"
+                  <a
+                    className="sc-kAzzGY knAwDu"
+                    href="/3"
+                    onClick={[Function]}
                   >
-                    Data Deletion
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 kUaAoP"
+                      size="large"
+                    >
+                      Data Deletion
+                    </span>
+                  </a>
                 </div>
                 <span
                   className="StyledText-sc-1sadyjn-0 duGyFv"
@@ -5446,12 +5464,18 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                   >
                     Paused
                   </span>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 kUaAoP"
-                    size="large"
+                  <a
+                    className="sc-kAzzGY knAwDu"
+                    href="/4"
+                    onClick={[Function]}
                   >
-                    Direct Email Campaigns
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 kUaAoP"
+                      size="large"
+                    >
+                      Direct Email Campaigns
+                    </span>
+                  </a>
                 </div>
                 <span
                   className="StyledText-sc-1sadyjn-0 duGyFv"
@@ -6575,7 +6599,7 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
         className="sc-gzVnrw iyIWfg StyledBox-sc-13pk1d4-0 jBXyHg"
       >
         <div
-          className="sc-kAzzGY eMNAor"
+          className="sc-chPdSV dToJpL"
         >
           <a
             href="/data"
@@ -6640,7 +6664,7 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
                 className="StyledBox-sc-13pk1d4-0 dfHfOx"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 hUFfNV"
+                  className="StyledBox-sc-13pk1d4-0 eaETKz"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 gepJAN"
@@ -6804,7 +6828,7 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
                 className="StyledBox-sc-13pk1d4-0 dfHfOx"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 hUFfNV"
+                  className="StyledBox-sc-13pk1d4-0 eaETKz"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 gepJAN"
@@ -6968,7 +6992,7 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
                 className="StyledBox-sc-13pk1d4-0 dfHfOx"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 hUFfNV"
+                  className="StyledBox-sc-13pk1d4-0 eaETKz"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 gepJAN"

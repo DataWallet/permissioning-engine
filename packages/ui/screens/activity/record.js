@@ -1,9 +1,15 @@
 import React from 'react';
+import {Link} from 'react-router-dom';
+import styled from 'styled-components'
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import FormattedText from '../../components/formatted-text';
 
-const ActivityRecord = ({date, useCase, dataPointGroup, status, txHash}) => {
+const PlainLink = styled(Link)`
+  text-decoration: none;
+`;
+
+const ActivityRecord = ({date, useCase, dataPointGroup, status, txHash, href}) => {
   return (
     <Box
       pad={{horizontal: 'large', vertical: 'large'}}
@@ -17,9 +23,11 @@ const ActivityRecord = ({date, useCase, dataPointGroup, status, txHash}) => {
           weight="bold"
           size="large"
         />
-        <Text color="primary" weight="bold" size="large">
-          {useCase || dataPointGroup}
-        </Text>
+        <PlainLink to={href}>
+          <Text color="primary" weight="bold" size="large">
+            {useCase || dataPointGroup}
+          </Text>
+        </PlainLink>
       </Box>
       <Text color="dark-2" margin={{top: 'xsmall'}}>
         {date}
@@ -31,11 +39,17 @@ const ActivityRecord = ({date, useCase, dataPointGroup, status, txHash}) => {
   );
 };
 
+ActivityRecord.defaultProps = {
+  dataPointGroup: '',
+  useCase: ''
+}
+
 ActivityRecord.propTypes = {
   date: PropTypes.string.isRequired,
+  href: PropTypes.string.isRequired,
   status: PropTypes.string.isRequired,
-  useCase: PropTypes.string.isRequired,
-  dataPointGroup: PropTypes.string.isRequired,
+  useCase: PropTypes.string,
+  dataPointGroup: PropTypes.string,
   txHash: PropTypes.string,
 };
 
