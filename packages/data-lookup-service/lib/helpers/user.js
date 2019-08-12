@@ -34,13 +34,6 @@ export async function createUser({emails, phones, addresses}) {
   return user;
 }
 
-export async function updateUser(id, update) {
-  const user = await getUser(id);
-
-  const data = JSON.stringify({
-    ...user,
-    ...update,
-  });
-
-  await redis.set(`user:${id}`, data);
+export async function updateUser(id, user) {
+  await redis.set(`user:${id}`, JSON.stringify(user));
 }

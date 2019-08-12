@@ -9,6 +9,7 @@ import requestService from './services/request';
 import retrieveService from './services/retrieve';
 import confirmService from './services/confirm';
 import verifyService from './services/verify';
+import removeService from './services/remove';
 import dataService from './services/data';
 
 const app = express();
@@ -36,8 +37,9 @@ app.get('/retrieve', retrieveService);
 app.post('/confirm', confirmService);
 app.get('/confirm', confirmService);
 app.post('/verify', verifyService);
+app.post('/remove', removeService);
 
-// @TODO How does this get called ???
+// @TODO When does this get called ???
 app.post('/data', dataService);
 
 export default app;
