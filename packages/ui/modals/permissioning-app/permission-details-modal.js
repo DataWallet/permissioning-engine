@@ -24,8 +24,12 @@ const DataBox = styled(Box)`
 const PermissionDetailsModal = ({blockChainId, blockChainMessage, blockNumber, date, onDismiss, transactionHash, useCaseName, useCaseId}) => {
   return (
   <Layer
+    margin={{
+      top: 'xlarge'
+    }}
     onEsc={onDismiss}
     onClickOutside={onDismiss}
+    position="top"
   >
   <Box background="light-1"  width="large" round="medium">
     <Box margin={{bottom: "medium"}} pad={{vertical: "medium", horizontal: "large"}}>
