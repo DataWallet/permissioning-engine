@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import StoryRouter from 'storybook-react-router';
 import {action} from '@storybook/addon-actions';
 import Container from '@datawallet/ui';
@@ -126,7 +126,10 @@ storiesOf('Components/Permission Settings/Container', module)
       </Box>
     </Container>
   ))
-  .add('With use case', () => (
+  .add('With use case', () => {
+    const [optedIn, setOptedIn] = useState(false);
+    const [fetching, setFetching] = useState(false);
+    return (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <RoundedBox
@@ -136,7 +139,10 @@ storiesOf('Components/Permission Settings/Container', module)
                 name="Direct Email Campaings"
                 shortDescription="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
-                handleToggleChange={() => {}}
+                handleToggleChange={() => {setFetching(true); setTimeout( () => {
+                 setOptedIn(!optedIn)
+                setFetching(false);
+                }, 1000) }}
                 selected
                 dataPointGroups={[
                   {
@@ -145,14 +151,16 @@ storiesOf('Components/Permission Settings/Container', module)
                     description: 'Personal Data',
                   },
                 ]}
-                optedIn={false}
+                optedIn={optedIn}
+                fetching={fetching}
               />
             );
           }}
         />
       </Box>
     </Container>
-  ))
+    )
+    })
   .add('! With loading use case', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>

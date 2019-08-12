@@ -1,15 +1,19 @@
 import React, {useState} from 'react';
 import styled from 'styled-components';
-import {Box, Button as GrommetButton, Collapsible, Text} from 'grommet';
+import {Box, Button, Collapsible, Text} from 'grommet';
 import PropTypes from 'prop-types';
 import ContentLoader from 'react-content-loader';
+import FormattedText from '../formatted-text';
+import PermissionDetailsModal from '../../modals/permissioning-app/permission-details-modal';
 import Toggle from '../toggle';
+import {BlockChainIcon, DatawalletIcon} from './block-chain-icon';
 
 const PlaceholderBox = styled(Box)`
   > svg {
     height: 100%;
   }
 `;
+
 export function UseCasePlaceholder() {
   const nameLineHeight = 20;
   const shortDescLineHeight = 14;
@@ -111,8 +115,11 @@ const UseCase = ({
   handleToggleChange,
   optedIn,
   fetching,
+  permissionDetailsParams,
 }) => {
   const [showMore, setShowMore] = useState(false);
+  const [permissionModalVisible, setPermissionModalVisibility] = useState(false);
+
   return (
     <Box pad={{vertical: 'medium'}}>
       <Box direction="row" align="center" flex={{grow: 1}}>
@@ -131,7 +138,7 @@ const UseCase = ({
                 {shortDescription}
               </Text>
               {description && (
-                <GrommetButton
+                <Button
                   plain
                   onClick={() => setShowMore(!showMore)}
                   label={
@@ -143,11 +150,12 @@ const UseCase = ({
               )}
             </Box>
           </Box>
-          <Toggle
-            disabled={fetching}
-            checked={optedIn}
-            onChange={handleToggleChange}
-          />
+        
+            <Toggle
+              disabled={fetching}
+              checked={optedIn}
+              onChange={handleToggleChange}
+            />
         </Box>
       </Box>
       <Box flex={{grow: 1}} pad={{bottom: 'medium', horizontal: 'large'}}>
@@ -156,6 +164,19 @@ const UseCase = ({
             <Text color="dark-2">{description}</Text>
           </Box>
         </Collapsible>
+      </Box>
+      <Box direction="row" justify="end" margin={{right: "large"}}>
+        <Button reverse plain onClick={() => setPermissionModalVisibility(!permissionModalVisible)} label={
+            <Box direction="row" justify="end" align="center">
+              <FormattedText id="use-case.status" defaultMessage={fetching ? "Adding to BlockChain…" : "Added to BlockChain"}  color="dark-2"  weight={500}/>
+            </Box>
+            } icon={
+              fetching ? (
+                <DatawalletIcon loading={fetching}  fill="primary"/>
+                  ): (
+              <BlockChainIcon fill="primary"/>
+                  )
+            }/>
       </Box>
       <Box
         direction="row"
@@ -172,7 +193,7 @@ const UseCase = ({
             background="light-2"
             round="medium"
           >
-            <GrommetButton
+            <Button
               label={
                 <Text color="dark-2" size="12px">
                   {entry.name}
@@ -182,6 +203,7 @@ const UseCase = ({
           </Box>
         ))}
       </Box>
+      {permissionModalVisible && <PermissionDetailsModal {...permissionDetailsParams} onDismiss={() => setPermissionModalVisibility(false)}/>}
     </Box>
   );
 };
@@ -189,6 +211,7 @@ const UseCase = ({
 UseCase.defaultProps = {
   description: '',
   fetching: false,
+  permissionDetailsParams: {}
 };
 
 UseCase.propTypes = {
@@ -205,6 +228,7 @@ UseCase.propTypes = {
     }),
   ).isRequired,
   fetching: PropTypes.bool,
+  permissionDetailsParams: PropTypes.shape(PermissionDetailsModal.propTypes),
 };
 
 export default UseCase;

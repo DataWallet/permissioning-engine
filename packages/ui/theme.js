@@ -78,9 +78,6 @@ export const datawalletTheme = {
   heading: {
     weight: 500,
   },
-  layer: {
-    background: 'dark-2',
-  },
   meter: {
     color: 'accent-3',
   },
