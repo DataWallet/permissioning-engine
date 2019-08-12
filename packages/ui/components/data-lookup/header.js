@@ -25,7 +25,7 @@ const Header = () => (
         />
         <FormattedText
           id="activity.subtitle"
-          defaultMessage="We’ll automatically delete and data gathered during this request within 24 hours of it being processed."
+          defaultMessage="We’ll automatically delete data gathered during this request within 24 hours of it being processed."
           size="large"
           color="dark-2"
           margin={{bottom: 'medium'}}
