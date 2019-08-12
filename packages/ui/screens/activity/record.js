@@ -1,8 +1,13 @@
 import React from 'react';
 import {Link} from 'react-router-dom';
+import styled from 'styled-components'
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import FormattedText from '../../components/formatted-text';
+
+const PlainLink = styled(Link)`
+  text-decoration: none;
+`;
 
 const ActivityRecord = ({date, useCase, dataPointGroup, status, txHash, href}) => {
   return (
@@ -18,11 +23,11 @@ const ActivityRecord = ({date, useCase, dataPointGroup, status, txHash, href}) =
           weight="bold"
           size="large"
         />
-        <Link to={href}>
+        <PlainLink to={href}>
           <Text color="primary" weight="bold" size="large">
             {useCase || dataPointGroup}
           </Text>
-        </Link>
+        </PlainLink>
       </Box>
       <Text color="dark-2" margin={{top: 'xsmall'}}>
         {date}

@@ -5357,6 +5357,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                     Paused
                   </span>
                   <a
+                    className="sc-kAzzGY knAwDu"
                     href="/1"
                     onClick={[Function]}
                   >
@@ -5392,6 +5393,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                     Requested
                   </span>
                   <a
+                    className="sc-kAzzGY knAwDu"
                     href="/2"
                     onClick={[Function]}
                   >
@@ -5427,6 +5429,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                     Complete
                   </span>
                   <a
+                    className="sc-kAzzGY knAwDu"
                     href="/3"
                     onClick={[Function]}
                   >
@@ -5462,6 +5465,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                     Paused
                   </span>
                   <a
+                    className="sc-kAzzGY knAwDu"
                     href="/4"
                     onClick={[Function]}
                   >
@@ -6595,7 +6599,7 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
         className="sc-gzVnrw iyIWfg StyledBox-sc-13pk1d4-0 jBXyHg"
       >
         <div
-          className="sc-kAzzGY eMNAor"
+          className="sc-chPdSV dToJpL"
         >
           <a
             href="/data"
