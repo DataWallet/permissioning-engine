@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import StoryRouter from 'storybook-react-router';
 import Container from '@datawallet/ui';
 import {storiesOf} from '@storybook/react';
@@ -11,6 +11,15 @@ import StoryIntl from '../../utils/story-intl';
 
 const onUseCaseToggle = action('use-case-toggle');
 
+const permissionDetailsParams = {
+          date:"10:07 24/08/2019",
+          useCaseName:"Direct Email Campaigns",
+          useCaseId:"547deaf7-7620-4434-95b3-58675999c4b7",
+          blockChainId:"cosmos1xrrz0ex7zsvqfg3twdjx9m3zjmk36fnqe4wpgu",
+          blockChainMessage:"AddOptedOutUseCaseToUser",
+          blockNumber:"5513415",
+          transactionHash:"22140E794F78B853E29C810F7FE59260B610E845D0315E82F68162DCB8DD9C81",
+}
 storiesOf('Screens/Use Cases', module)
   .addDecorator(StoryRouter())
   .addDecorator(StoryIntl())
@@ -19,12 +28,19 @@ storiesOf('Screens/Use Cases', module)
       <ManageDataDetailsPlaceholder placeholderCount={3} />
     </Container>
   ))
-  .add('Default', () => (
+  .add('Default', () => {
+
+    const [optedIn, setOptedIn] = useState(false);
+    const [fetching, setFetching] = useState(false);
+    return (
     <Container boxBackground="light-2" theme={theme}>
       <ManageDataDetails
         title="Some category title"
         subtitle="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
-        onToggle={onUseCaseToggle}
+        onToggle={() => {console.log('asdasd');setFetching(true); setTimeout( () => {
+         setOptedIn(!optedIn)
+        setFetching(false);
+        }, 1000) }}
         useCases={[
           {
             name: 'Gps Coords',
@@ -38,9 +54,15 @@ storiesOf('Screens/Use Cases', module)
                 name: 'Telemetry',
               },
             ],
-            optedIn: false,
+                optedIn:optedIn,
+        fetching:fetching,
+        permissionDetailsParams,
           },
           {
+                handleToggleChange:() => {setFetching(true); setTimeout( () => {
+                 setOptedIn(!optedIn)
+                setFetching(false);
+                }, 1000) },
             name: 'Abs Metrics',
             shortDescription:
               'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
@@ -52,9 +74,15 @@ storiesOf('Screens/Use Cases', module)
                 name: 'Telemetry',
               },
             ],
-            optedIn: false,
+                optedIn:optedIn,
+                fetching:fetching,
+                permissionDetailsParams,
           },
           {
+                handleToggleChange:() => {setFetching(true); setTimeout( () => {
+                 setOptedIn(!optedIn)
+                setFetching(false);
+                }, 1000) },
             name: 'Gas Consumption',
             shortDescription:
               'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
@@ -66,9 +94,11 @@ storiesOf('Screens/Use Cases', module)
                 name: 'Telemetry',
               },
             ],
-            optedIn: false,
+                optedIn:optedIn,
+                fetching:fetching,
+        permissionDetailsParams,
           },
         ]}
       />
     </Container>
-  ));
+  )});

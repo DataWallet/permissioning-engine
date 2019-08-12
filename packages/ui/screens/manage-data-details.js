@@ -143,6 +143,7 @@ export default function ManageDataDetails({
                 optedIn={useCase.optedIn}
                 fetching={useCase.fetching}
                 handleToggleChange={() => onToggle(useCase)}
+                permissionDetailsParams={useCase.permissionDetailsParams}
               />
             )}
           />
