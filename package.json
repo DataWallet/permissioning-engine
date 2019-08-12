@@ -7,7 +7,7 @@
   "husky": {
     "hooks": {
       "pre-commit": "lint-staged",
-      "commit-msg": "pwd && ./scripts/check-commit-msg -E HUSKY_GIT_PARAMS"
+      "commit-msg": "./scripts/check-commit-msg -E HUSKY_GIT_PARAMS"
     }
   },
   "lint-staged": {
