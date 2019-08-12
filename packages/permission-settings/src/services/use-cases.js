@@ -1,3 +1,4 @@
+import * as R from 'ramda'
 import fetch from './fetch';
 
 export async function getOptedOutUseCases(user) {
@@ -6,18 +7,31 @@ export async function getOptedOutUseCases(user) {
   return result;
 }
 
+export async function getUseCaseCategoryActivity(userId, useCaseId) {
+  const response = await fetch(`users/${userId}/activity/category/${useCaseId}`);
+  return response.json();
+}
+
 export async function getUseCaseCategory(useCaseCategoryId) {
   const user = 'patricio';
-  const [category, optedOutUseCaseIds] = await Promise.all([
+  const [category, optedOutUseCaseIds, categoryActivity] = await Promise.all([
     fetch(`permissions/categories/${useCaseCategoryId}`).then(res =>
       res.json(),
     ),
     getOptedOutUseCases(user),
+    getUseCaseCategoryActivity(user, useCaseCategoryId).then(
+      R.compose(
+        R.map(R.head),
+        R.groupBy(R.prop('useCaseId'))
+      )
+    )
   ]);
 
   category.useCases.forEach(useCase => {
     // eslint-disable-next-line no-param-reassign
     useCase.optedIn = !optedOutUseCaseIds.find(id => id === useCase.id);
+    // eslint-disable-next-line no-param-reassign
+    useCase.activity = categoryActivity[useCase.id]
   });
 
   return category;
@@ -44,7 +58,3 @@ export async function removeOptedOutUseCaseFromUser(user, useCaseId) {
     method: 'DELETE',
   });
 }
-
-const url = 'http://127.0.0.1:5000';
-export const getActivity = userId =>
-  fetch(`${url}/users/${userId}/activity`).then(x => x.json());

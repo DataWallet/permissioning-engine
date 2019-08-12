@@ -1,0 +1,52 @@
+import {useState} from 'react';
+import * as R from 'ramda';
+import {createContainer} from 'unstated-next';
+
+import {
+  getUseCaseCategory,
+  addOptedOutUseCaseToUser,
+  removeOptedOutUseCaseFromUser,
+} from '../services/use-cases';
+import useFetch from '../utils/use-fetch';
+
+
+export function useUseCaseCategory() {
+  const [category, setCategory] = useState(null);
+  return {
+    category,
+    toggle: async useCase => {
+      setCategory(
+        R.evolve({
+          useCases: {
+            [useCase.id]: {
+              fetching: R.T,
+              optedIn: R.not,
+            },
+          },
+        }),
+      );
+      if (useCase.optedIn) {
+        await addOptedOutUseCaseToUser('patricio', useCase.id);
+      } else {
+        await removeOptedOutUseCaseFromUser('patricio', useCase.id);
+      }
+      setCategory(R.assocPath(['useCases', useCase.id, 'fetching'], false));
+    },
+    ...useFetch(
+      id => getUseCaseCategory(id),
+      R.compose(
+        setCategory,
+        R.evolve({
+          useCases: R.reduce(
+            (acc, val) => R.assoc(val.id, {...val, fetching: false}, acc),
+            {},
+          ),
+        }),
+      ),
+    ),
+  };
+}
+
+const UseCaseCategory = createContainer(useUseCaseCategory);
+
+export default UseCaseCategory
