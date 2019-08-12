@@ -619,12 +619,12 @@ exports[`Storyshots Components/Permission Settings/Container With use case 1`] =
                   </div>
                   <label
                     checked={false}
-                    className="sc-VigVT dmtcLm"
+                    className="sc-jTzLTM cRVPSn"
                     disabled={false}
                   >
                     <input
                       checked={false}
-                      className="sc-jTzLTM hMWgcx"
+                      className="sc-fjdhpX gSupms"
                       disabled={false}
                       onChange={[Function]}
                       readOnly={false}
@@ -651,6 +651,59 @@ exports[`Storyshots Components/Permission Settings/Container With use case 1`] =
                     </span>
                   </div>
                 </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 eDmHJT"
+              >
+                <button
+                  className="StyledButton-sc-323bzc-0 jMTvbD"
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onMouseOut={[Function]}
+                  onMouseOver={[Function]}
+                  type="button"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 ffvqLz"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 cjCDIn"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 lhoupx"
+                      >
+                        Added to BlockChain
+                      </span>
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                    />
+                    <div
+                      className="sc-jzJRlG djjFHQ StyledBox-sc-13pk1d4-0 cbAIxl"
+                    >
+                      <svg
+                        height="24"
+                        id="baseline-link-24px"
+                        viewBox="0 0 24 24"
+                        width="24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <g
+                          data-name="Layer 2"
+                          id="Layer_1-3"
+                          transform="translate(-4.971 12) rotate(-45)"
+                        >
+                          <path
+                            d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
+                            data-name="Path 336"
+                            id="Path_336"
+                          />
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                </button>
               </div>
               <div
                 className="StyledBox-sc-13pk1d4-0 UPJXV"
@@ -5199,6 +5252,271 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
 </div>
 `;
 
+exports[`Storyshots Modals/Permission details Default 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+  style={
+    Object {
+      "overflow": "hidden",
+    }
+  }
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <button
+      className="StyledButton-sc-323bzc-0 iaWXBa"
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onMouseOut={[Function]}
+      onMouseOver={[Function]}
+      type="button"
+    >
+      click me!
+    </button>
+    <div>
+      <div
+        id="content"
+      >
+        <div
+          aria-hidden={false}
+        >
+          <div
+            className="StyledLayer-rmtehz-0 gyyfDv"
+            onKeyDown={[Function]}
+            tabIndex="-1"
+          >
+            <div
+              className="StyledLayer__StyledOverlay-rmtehz-1 jGNaND"
+              onMouseDown={[Function]}
+            />
+            <div
+              className="StyledLayer__StyledContainer-rmtehz-2 dNVgmd"
+            >
+              <a
+                aria-hidden="true"
+                className="LayerContainer__HiddenAnchor-sc-1srj14c-0 LMZHJ"
+                tabIndex="-1"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 bcheak"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 cozAcf"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jhldhD"
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 ooFkS"
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <svg
+                        aria-label="Close"
+                        className="StyledIcon-ofa7kd-0 fjELgu"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M3,3 L21,21 M3,21 L21,3"
+                          fill="none"
+                          stroke="#000"
+                          strokeWidth="2"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 dKNBnS"
+                      size="xlarge"
+                    >
+                      Permission written to Blockchain
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 iUTmYT"
+                      size="small"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 bfdaNJ"
+                        size="small"
+                      >
+                        Written
+                      </span>
+                       
+                      10:07 24/08/2019
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="sc-VigVT jMZhGQ StyledBox-sc-13pk1d4-0 iZVuLh"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      AddOptedOutUseCaseToUser
+                      ({
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hnDVFu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      useCaseId: 
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hzUTKF"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 jmNPpV"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 leRHNv"
+                        size="small"
+                      >
+                        Direct Email Campaigns
+                      </span>
+                    </div>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 fpLryI"
+                      size="small"
+                    >
+                      547deaf7-7620-4434-95b3-58675999c4b7
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hnDVFu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      address:
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hzUTKF"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 hQdDVH"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 leRHNv"
+                        size="small"
+                      >
+                        Your Blockchain ID
+                      </span>
+                    </div>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 eELSjH"
+                      size="small"
+                    >
+                      cosmos1xrrz0ex7zsvqfg3twdjx9m3zjmk36fnqe4wpgu
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      )};
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jUYzLm"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      You can find this transaction in
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kkLomF"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      Block Number:
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 duGyFv"
+                    >
+                       
+                      5513415
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kkLomF"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      With transaction Hash:
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 duGyFv"
+                    >
+                       
+                      22140E794F78B853E29C810F7FE59260B610E845D0315E82F68162DCB8DD9C81
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 ealhiy"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 gpmVXv"
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 iaWXBa"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hzOvNm"
+                        size="large"
+                      >
+                        View on Blockchain Explorer
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        data-target-tag-name="DIV"
+        id="target"
+      />
+    </div>
+  </div>
+</div>
+`;
+
 exports[`Storyshots Screens/Activity Default 1`] = `
 <div
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
@@ -6490,7 +6808,7 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
         className="sc-gzVnrw iyIWfg StyledBox-sc-13pk1d4-0 jBXyHg"
       >
         <div
-          className="sc-jzJRlG iVJeUP"
+          className="sc-kAzzGY eMNAor"
         >
           <a
             href="/data"
@@ -6585,12 +6903,12 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
                       </div>
                       <label
                         checked={false}
-                        className="sc-VigVT dmtcLm"
+                        className="sc-jTzLTM cRVPSn"
                         disabled={false}
                       >
                         <input
                           checked={false}
-                          className="sc-jTzLTM hMWgcx"
+                          className="sc-fjdhpX gSupms"
                           disabled={false}
                           onChange={[Function]}
                           readOnly={false}
@@ -6617,6 +6935,59 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
                         </span>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 eDmHJT"
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD"
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 ffvqLz"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 cjCDIn"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 lhoupx"
+                          >
+                            Added to BlockChain
+                          </span>
+                        </div>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                        />
+                        <div
+                          className="sc-jzJRlG djjFHQ StyledBox-sc-13pk1d4-0 cbAIxl"
+                        >
+                          <svg
+                            height="24"
+                            id="baseline-link-24px"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <g
+                              data-name="Layer 2"
+                              id="Layer_1-3"
+                              transform="translate(-4.971 12) rotate(-45)"
+                            >
+                              <path
+                                d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
+                                data-name="Path 336"
+                                id="Path_336"
+                              />
+                            </g>
+                          </svg>
+                        </div>
+                      </div>
+                    </button>
                   </div>
                   <div
                     className="StyledBox-sc-13pk1d4-0 UPJXV"
@@ -6696,12 +7067,12 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
                       </div>
                       <label
                         checked={false}
-                        className="sc-VigVT dmtcLm"
+                        className="sc-jTzLTM cRVPSn"
                         disabled={false}
                       >
                         <input
                           checked={false}
-                          className="sc-jTzLTM hMWgcx"
+                          className="sc-fjdhpX gSupms"
                           disabled={false}
                           onChange={[Function]}
                           readOnly={false}
@@ -6728,6 +7099,59 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
                         </span>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 eDmHJT"
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD"
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 ffvqLz"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 cjCDIn"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 lhoupx"
+                          >
+                            Added to BlockChain
+                          </span>
+                        </div>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                        />
+                        <div
+                          className="sc-jzJRlG djjFHQ StyledBox-sc-13pk1d4-0 cbAIxl"
+                        >
+                          <svg
+                            height="24"
+                            id="baseline-link-24px"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <g
+                              data-name="Layer 2"
+                              id="Layer_1-3"
+                              transform="translate(-4.971 12) rotate(-45)"
+                            >
+                              <path
+                                d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
+                                data-name="Path 336"
+                                id="Path_336"
+                              />
+                            </g>
+                          </svg>
+                        </div>
+                      </div>
+                    </button>
                   </div>
                   <div
                     className="StyledBox-sc-13pk1d4-0 UPJXV"
@@ -6807,12 +7231,12 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
                       </div>
                       <label
                         checked={false}
-                        className="sc-VigVT dmtcLm"
+                        className="sc-jTzLTM cRVPSn"
                         disabled={false}
                       >
                         <input
                           checked={false}
-                          className="sc-jTzLTM hMWgcx"
+                          className="sc-fjdhpX gSupms"
                           disabled={false}
                           onChange={[Function]}
                           readOnly={false}
@@ -6839,6 +7263,59 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
                         </span>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 eDmHJT"
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD"
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 ffvqLz"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 cjCDIn"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 lhoupx"
+                          >
+                            Added to BlockChain
+                          </span>
+                        </div>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                        />
+                        <div
+                          className="sc-jzJRlG djjFHQ StyledBox-sc-13pk1d4-0 cbAIxl"
+                        >
+                          <svg
+                            height="24"
+                            id="baseline-link-24px"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <g
+                              data-name="Layer 2"
+                              id="Layer_1-3"
+                              transform="translate(-4.971 12) rotate(-45)"
+                            >
+                              <path
+                                d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
+                                data-name="Path 336"
+                                id="Path_336"
+                              />
+                            </g>
+                          </svg>
+                        </div>
+                      </div>
+                    </button>
                   </div>
                   <div
                     className="StyledBox-sc-13pk1d4-0 UPJXV"

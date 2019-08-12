@@ -1,10 +1,9 @@
 import React from 'react';
-import {Button, Text, Box, Layer} from 'grommet';
-import {Close} from 'grommet-icons';
-import RoundedBox from '../../components/rounded-box';
 import PropTypes from 'prop-types';
-import FormattedText from '../../components/formatted-text';
+import {Button, Text, Box, Layer} from 'grommet';
 import styled from 'styled-components';
+import {Close} from 'grommet-icons';
+import FormattedText from '../../components/formatted-text';
 
 const DataBox = styled(Box)`
   display: block;

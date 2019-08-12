@@ -2,14 +2,11 @@ import React, {useState} from 'react';
 import StoryRouter from 'storybook-react-router';
 import Container from '@datawallet/ui';
 import {storiesOf} from '@storybook/react';
-import {action} from '@storybook/addon-actions';
 import ManageDataDetails, {
   ManageDataDetailsPlaceholder,
 } from '@datawallet/ui/screens/manage-data-details';
 import theme from '../../utils/theme';
 import StoryIntl from '../../utils/story-intl';
-
-const onUseCaseToggle = action('use-case-toggle');
 
 const permissionDetailsParams = {
           date:"10:07 24/08/2019",
@@ -37,7 +34,7 @@ storiesOf('Screens/Use Cases', module)
       <ManageDataDetails
         title="Some category title"
         subtitle="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
-        onToggle={() => {console.log('asdasd');setFetching(true); setTimeout( () => {
+        onToggle={() => {setFetching(true); setTimeout( () => {
          setOptedIn(!optedIn)
         setFetching(false);
         }, 1000) }}
@@ -54,8 +51,8 @@ storiesOf('Screens/Use Cases', module)
                 name: 'Telemetry',
               },
             ],
-                optedIn:optedIn,
-        fetching:fetching,
+                optedIn,
+        fetching,
         permissionDetailsParams,
           },
           {
@@ -74,8 +71,8 @@ storiesOf('Screens/Use Cases', module)
                 name: 'Telemetry',
               },
             ],
-                optedIn:optedIn,
-                fetching:fetching,
+                optedIn,
+                fetching,
                 permissionDetailsParams,
           },
           {
@@ -94,8 +91,8 @@ storiesOf('Screens/Use Cases', module)
                 name: 'Telemetry',
               },
             ],
-                optedIn:optedIn,
-                fetching:fetching,
+                optedIn,
+                fetching,
         permissionDetailsParams,
           },
         ]}

@@ -11,7 +11,7 @@ const PermissionDetailsModalStory = () => {
   return (
     <Container boxBackground="light-1" theme={theme}>
       <Button label="click me!" onClick={() => setVisible(true)} />
-      {!visible &&
+      {visible &&
         <PermissionDetailsModal
           onDismiss={() => setVisible(false)}
           date="10:07 24/08/2019"

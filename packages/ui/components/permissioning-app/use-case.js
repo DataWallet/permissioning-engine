@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import styled, {keyframes} from 'styled-components';
+import styled from 'styled-components';
 import {Box, Button, Collapsible, Text} from 'grommet';
 import PropTypes from 'prop-types';
 import ContentLoader from 'react-content-loader';
@@ -7,27 +7,6 @@ import FormattedText from '../formatted-text';
 import PermissionDetailsModal from '../../modals/permissioning-app/permission-details-modal';
 import Toggle from '../toggle';
 import {BlockChainIcon, DatawalletIcon} from './block-chain-icon';
-
-
-const BlockStatus = styled(Box)`
-    width: 100%;
-    bottom: 8px;
-    right: 0;
-    padding: 0;
-    color: #B5B5B5;
-    position: absolute;
-    display: flex;
-    text-align: right;
-    justify-content: flex-end;
-    align-items: center;
-    span{
-        color: #B5B5B5;
-        font-size: 12px;
-        display: block;
-        margin-right: 4px;
-    }
-`
-
 
 const PlaceholderBox = styled(Box)`
   > svg {
@@ -232,6 +211,7 @@ const UseCase = ({
 UseCase.defaultProps = {
   description: '',
   fetching: false,
+  permissionDetailsParams: {}
 };
 
 UseCase.propTypes = {
