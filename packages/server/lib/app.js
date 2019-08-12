@@ -6,7 +6,7 @@ import cors from 'cors';
 import express from 'express';
 import expressPino from 'express-pino-logger';
 import helmet from 'helmet';
-import * as uuid from 'uuid'
+import * as uuid from 'uuid';
 import {
   getCategories,
   getCategory,
@@ -232,6 +232,20 @@ app.get('/users/:user/opted-out-use-cases', async (req, res) => {
   res.json(response);
 });
 
+app.get('/users/:user/activity', async (req, res) => {
+  const activity = await getActivity(req.params.user);
+  return res.json(activity);
+});
+
+app.get('/users/:user/activity/category/:categoryId', async (req, res) => {
+  const activity = await getActivity(req.params.user);
+  const category = await getCategory(req.params.categoryId);
+  const filteredActivity = activity.filter(
+    x => 'useCaseId' in x && category.useCaseIds.includes(x.useCaseId),
+  );
+  res.json(filteredActivity);
+});
+
 app.post('/users/:user/opted-out-use-cases', async (req, res) => {
   const {useCaseId} = req.body;
   const {user} = req.params;
@@ -279,11 +293,6 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
     txHash: hash,
     status: STATUSES.OPT_IN,
   });
-});
-
-app.get('/users/:user/activity', async (req, res) => {
-  const activity = await getActivity(req.params.user);
-  return res.json(activity);
 });
 
 export default app;
