@@ -121,6 +121,7 @@ app.post('/users/:user/data-point-group-requests', async (req, res) => {
       dataPointGroupId,
       txHash: hash,
       status: action,
+      sender: adminData.cosmosAddress,
     });
   }
 
@@ -238,12 +239,29 @@ app.get('/users/:user/activity', async (req, res) => {
 });
 
 app.get('/users/:user/activity/category/:categoryId', async (req, res) => {
-  const activity = await getActivity(req.params.user);
+  const activityList = await getActivity(req.params.user);
   const category = await getCategory(req.params.categoryId);
-  const filteredActivity = activity.filter(
-    x => 'useCaseId' in x && category.useCaseIds.includes(x.useCaseId),
+  const categoryActivity = activityList.filter(
+    activity =>
+      'useCaseId' in activity &&
+      category.useCaseIds.includes(activity.useCaseId),
   );
-  res.json(filteredActivity);
+  const blockCategoryActivity = await Promise.all(
+    categoryActivity.map(async activity => {
+      return fetch(`${config.cosmosRestUrl}/txs/${activity.txHash}`)
+        .then(cosmosRes => cosmosRes.json())
+        .then(response => {
+          const {height} = response;
+          const msg = response.tx.value.msg[0].type;
+          return {
+            ...activity,
+            blockNumber: height,
+            msg,
+          };
+        });
+    }),
+  );
+  res.json(blockCategoryActivity);
 });
 
 app.post('/users/:user/opted-out-use-cases', async (req, res) => {
@@ -268,6 +286,7 @@ app.post('/users/:user/opted-out-use-cases', async (req, res) => {
     useCaseId,
     txHash: hash,
     status: STATUSES.OPT_OUT,
+    sender: adminData.cosmosAddress,
   });
 });
 
@@ -292,6 +311,7 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
     useCaseId,
     txHash: hash,
     status: STATUSES.OPT_IN,
+    sender: adminData.cosmosAddress,
   });
 });
 
