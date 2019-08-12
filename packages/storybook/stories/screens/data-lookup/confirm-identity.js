@@ -1,5 +1,6 @@
 import React from 'react';
 import {storiesOf} from '@storybook/react';
+import {action} from '@storybook/addon-actions';
 import Container from '@datawallet/ui';
 import ConfirmIdentity from '@datawallet/ui/screens/data-lookup/confirm-identity';
 import theme from '../../../utils/theme';
@@ -32,11 +33,27 @@ const phonesDone = [
 storiesOf('Screens/Data Lookup', module)
   .add('Confirm Identity', () => (
     <Container boxBackground="light-1" theme={theme}>
-      <ConfirmIdentity emails={emails} phones={phones} />
+      <ConfirmIdentity
+        emails={emails}
+        phones={phones}
+        onContinue={action('continue')}
+        onConfirmEmail={action('confirm email')}
+        onConfirmPhone={action('confirm phone')}
+        onRemoveEmail={action('remove email')}
+        onRemovePhone={action('remove phone')}
+      />
     </Container>
   ))
   .add('Confirm Identity - DONE', () => (
     <Container boxBackground="light-1" theme={theme}>
-      <ConfirmIdentity emails={emailsDone} phones={phonesDone} />
+      <ConfirmIdentity
+        emails={emailsDone}
+        phones={phonesDone}
+        onContinue={action('continue')}
+        onConfirmEmail={action('confirm email')}
+        onConfirmPhone={action('confirm phone')}
+        onRemoveEmail={action('remove email')}
+        onRemovePhone={action('remove phone')}
+      />
     </Container>
   ));

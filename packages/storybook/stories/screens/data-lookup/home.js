@@ -8,7 +8,7 @@ import theme from '../../../utils/theme';
 storiesOf('Screens/Data Lookup', module).add('Home', () => (
   <Container boxBackground="light-1" theme={theme}>
     <Home
-      onAccount={action('account')}
+      onExisting={action('existing')}
       onRequestForm={action('request-form')}
     />
   </Container>

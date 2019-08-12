@@ -67,7 +67,7 @@ Button.propTypes = {
   label: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
   onClick: PropTypes.func,
   size: PropTypes.oneOf(['small', 'medium', 'large']),
-  width: PropTypes.oneOf(['small', 'medium', 'large']),
+  width: PropTypes.string,
   ...GrommetButton.propTypes,
 };
 

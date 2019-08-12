@@ -74,16 +74,19 @@ const RequestForm = ({emails, phones, onSubmit}) => {
   return (
     <Box width="606px" alignSelf="center">
       <Header />
+
       <EmailForm
         emails={formEmails}
         errors={errors.emails}
         setEmails={setEmails}
       />
+
       <PhoneForm
         phones={formPhones}
         errors={errors.phones}
         setPhones={setPhones}
       />
+
       <AddressForm
         addresses={addresses}
         errors={errors.addresses}

@@ -61,6 +61,25 @@ const AddressFields = ({address, error, changeAddress, onRemove, ...props}) => (
   </Box>
 );
 
+const addressType = PropTypes.shape({
+  line1: PropTypes.string,
+  line2: PropTypes.string,
+  state: PropTypes.string,
+  zip: PropTypes.string,
+});
+
+AddressFields.propTypes = {
+  address: addressType.isRequired,
+  error: PropTypes.bool,
+  changeAddress: PropTypes.func.isRequired,
+  onRemove: PropTypes.func,
+};
+
+AddressFields.defaultProps = {
+  error: false,
+  onRemove: null,
+};
+
 const AddressForm = ({addresses, errors, setAddresses}) => {
   function addAddress() {
     setAddresses([...addresses, {}]);
@@ -102,9 +121,12 @@ const AddressForm = ({addresses, errors, setAddresses}) => {
           </Box>
 
           {addresses.map((address, i) => (
-            <Box pad="large" border={{side: 'top', color: 'dark-4'}}>
+            <Box
+              key={`address-${i + 1}`}
+              pad="large"
+              border={{side: 'top', color: 'dark-4'}}
+            >
               <AddressFields
-                key={`address-${i + 1}`}
                 address={address}
                 error={errors[i]}
                 changeAddress={changeAddress(i)}
@@ -120,20 +142,6 @@ const AddressForm = ({addresses, errors, setAddresses}) => {
       )}
     />
   );
-};
-
-const addressType = PropTypes.shape({
-  line1: PropTypes.string,
-  line2: PropTypes.string,
-  state: PropTypes.string,
-  zip: PropTypes.string,
-});
-
-AddressFields.propTypes = {
-  address: addressType.isRequired,
-  error: PropTypes.bool.isRequired,
-  changeAddress: PropTypes.func.isRequired,
-  onRemove: PropTypes.func.isRequired,
 };
 
 AddressForm.propTypes = {
