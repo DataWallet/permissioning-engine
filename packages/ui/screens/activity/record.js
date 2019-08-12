@@ -34,12 +34,17 @@ const ActivityRecord = ({date, useCase, dataPointGroup, status, txHash, href}) =
   );
 };
 
+ActivityRecord.defaultProps = {
+  dataPointGroup: '',
+  useCase: ''
+}
+
 ActivityRecord.propTypes = {
   date: PropTypes.string.isRequired,
   href: PropTypes.string.isRequired,
   status: PropTypes.string.isRequired,
-  useCase: PropTypes.string.isRequired,
-  dataPointGroup: PropTypes.string.isRequired,
+  useCase: PropTypes.string,
+  dataPointGroup: PropTypes.string,
   txHash: PropTypes.string,
 };
 

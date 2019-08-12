@@ -5356,12 +5356,17 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                   >
                     Paused
                   </span>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 kUaAoP"
-                    size="large"
+                  <a
+                    href="/1"
+                    onClick={[Function]}
                   >
-                    Direct Email Campaigns
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 kUaAoP"
+                      size="large"
+                    >
+                      Direct Email Campaigns
+                    </span>
+                  </a>
                 </div>
                 <span
                   className="StyledText-sc-1sadyjn-0 duGyFv"
@@ -5386,12 +5391,17 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                   >
                     Requested
                   </span>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 kUaAoP"
-                    size="large"
+                  <a
+                    href="/2"
+                    onClick={[Function]}
                   >
-                    Data Download
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 kUaAoP"
+                      size="large"
+                    >
+                      Data Download
+                    </span>
+                  </a>
                 </div>
                 <span
                   className="StyledText-sc-1sadyjn-0 duGyFv"
@@ -5416,12 +5426,17 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                   >
                     Complete
                   </span>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 kUaAoP"
-                    size="large"
+                  <a
+                    href="/3"
+                    onClick={[Function]}
                   >
-                    Data Deletion
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 kUaAoP"
+                      size="large"
+                    >
+                      Data Deletion
+                    </span>
+                  </a>
                 </div>
                 <span
                   className="StyledText-sc-1sadyjn-0 duGyFv"
@@ -5446,12 +5461,17 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                   >
                     Paused
                   </span>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 kUaAoP"
-                    size="large"
+                  <a
+                    href="/4"
+                    onClick={[Function]}
                   >
-                    Direct Email Campaigns
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 kUaAoP"
+                      size="large"
+                    >
+                      Direct Email Campaigns
+                    </span>
+                  </a>
                 </div>
                 <span
                   className="StyledText-sc-1sadyjn-0 duGyFv"
