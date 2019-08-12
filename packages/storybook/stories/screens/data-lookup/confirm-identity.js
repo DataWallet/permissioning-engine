@@ -1,30 +1,32 @@
 import React from 'react';
 import {storiesOf} from '@storybook/react';
-import {action} from '@storybook/addon-actions';
 import Container from '@datawallet/ui';
 import ConfirmIdentity from '@datawallet/ui/screens/data-lookup/confirm-identity';
 import theme from '../../../utils/theme';
 
+const CONFIRMED = 'confirmed';
+const PENDING = 'pending';
+
 const emails = [
-  {email: 'joe@primary.com', confirmed: true},
-  {email: 'joe@secondary.com', confirmed: false},
-  {email: 'joe@ternary.com', confirmed: true},
+  {id: 'joe@primary.com', status: CONFIRMED},
+  {id: 'joe@secondary.com', status: PENDING},
+  {id: 'joe@ternary.com', status: CONFIRMED},
 ];
 
 const phones = [
-  {phone: '1234567890', confirmed: false},
-  {phone: '0987654321', confirmed: true},
+  {id: '1234567890', status: CONFIRMED},
+  {id: '0987654321', status: PENDING},
 ];
 
 const emailsDone = [
-  {email: 'joe@primary.com', confirmed: true},
-  {email: 'joe@secondary.com', confirmed: true},
-  {email: 'joe@ternary.com', confirmed: true},
+  {id: 'joe@primary.com', status: CONFIRMED},
+  {id: 'joe@secondary.com', status: CONFIRMED},
+  {id: 'joe@ternary.com', status: CONFIRMED},
 ];
 
 const phonesDone = [
-  {phone: '1234567890', confirmed: true},
-  {phone: '0987654321', confirmed: true},
+  {id: '1234567890', status: CONFIRMED},
+  {id: '0987654321', status: CONFIRMED},
 ];
 
 storiesOf('Screens/Data Lookup', module)

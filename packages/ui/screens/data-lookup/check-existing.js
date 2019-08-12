@@ -14,7 +14,7 @@ const CheckExisting = ({email}) => {
           <Box pad={{horizontal: 'large'}}>
             <FormattedText
               id="check.title"
-              defaultMessage="Check your primary email inbox"
+              defaultMessage="Check your email inbox"
               margin={{bottom: 'small'}}
               size="2em"
               weight="bold"
