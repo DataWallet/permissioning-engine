@@ -108,10 +108,11 @@ ManageDataDetailsPlaceholder.propTypes = {
 };
 
 export default function ManageDataDetails({
-  useCases,
-  title,
-  subtitle,
+  highlightedUseCaseId,
   onToggle,
+  subtitle,
+  title,
+  useCases,
 }) {
   return (
     <Content>
@@ -131,9 +132,9 @@ export default function ManageDataDetails({
         <FormattedText id={subtitle} size="21px" />
       </Box>
       <Box gap="medium">
-        {useCases.map((useCase, i) => (
+        {useCases.map((useCase) => (
           <RoundedBox
-            key={i} // eslint-disable-line react/no-array-index-key
+            key={useCase.id} // eslint-disable-line react/no-array-index-key
             render={() => (
               <UseCase
                 name={useCase.name}
@@ -144,6 +145,7 @@ export default function ManageDataDetails({
                 fetching={useCase.fetching}
                 handleToggleChange={() => onToggle(useCase)}
                 permissionDetailsParams={useCase.permissionDetailsParams}
+                highlight={highlightedUseCaseId === useCase.id}
               />
             )}
           />
@@ -153,10 +155,15 @@ export default function ManageDataDetails({
   );
 }
 
+ManageDataDetails.defaultProps = {
+  highlightedUseCaseId: ''
+}
+
 ManageDataDetails.propTypes = {
   title: string.isRequired,
   subtitle: string.isRequired,
   useCases: arrayOf(shape(omit(UseCase.propTypes, 'handleToggleChange')))
     .isRequired,
   onToggle: func.isRequired,
+  highlightedUseCaseId: string
 };

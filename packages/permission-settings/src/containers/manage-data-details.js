@@ -53,7 +53,7 @@ function useUseCaseCategory() {
 
 const UseCaseCategory = createContainer(useUseCaseCategory);
 
-function ManageDataDetailsDisplay({categoryId}) {
+function ManageDataDetailsDisplay({categoryId, useCaseId}) {
   const {
     category,
     fetching,
@@ -90,6 +90,7 @@ function ManageDataDetailsDisplay({categoryId}) {
       title={name}
       subtitle={description}
       useCases={Object.values(useCases)}
+      highlightedUseCaseId={useCaseId}
       onToggle={toggle}
     />
   );
@@ -97,12 +98,12 @@ function ManageDataDetailsDisplay({categoryId}) {
 
 export default function ManageDataDetailsContainer({
   match: {
-    params: {id},
+    params: {categoryId, useCaseId},
   },
 }) {
   return (
     <UseCaseCategory.Provider>
-      <ManageDataDetailsDisplay categoryId={id} />
+      <ManageDataDetailsDisplay categoryId={categoryId} useCaseId={useCaseId} />
     </UseCaseCategory.Provider>
   );
 }

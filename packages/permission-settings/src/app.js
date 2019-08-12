@@ -75,7 +75,8 @@ function App({intl}) {
           {/* <Route path="/earn" component={null} /> */}
           <Route path="/activity" component={withLayout(ActivityContainer)} />
           <Route path="/requests" component={withLayout(RequestsContainer)} />
-          <Route path="/data/:id" component={ManageDataDetailsContainer} />
+          <Route path="/data/:categoryId" component={ManageDataDetailsContainer} exact/>
+          <Route path="/data/:categoryId/:useCaseId" component={ManageDataDetailsContainer} />
           <Route
             component={withLayout(() => (
               <Box alignContent="center" justify="center">
