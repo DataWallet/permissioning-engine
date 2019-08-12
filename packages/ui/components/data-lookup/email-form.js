@@ -1,6 +1,6 @@
 import React from 'react';
-import {Box} from 'grommet';
 import PropTypes from 'prop-types';
+import {Box} from 'grommet';
 
 import RoundedBox from '../rounded-box';
 import FormattedText from '../formatted-text';
@@ -12,6 +12,10 @@ const EmailForm = ({emails, errors, setEmails}) => {
 
   function addEmail() {
     setEmails([...emails, '']);
+  }
+
+  function removeEmail(index) {
+    setEmails(emails.filter((_, i) => i !== index));
   }
 
   function changeEmail(i) {
@@ -64,23 +68,24 @@ const EmailForm = ({emails, errors, setEmails}) => {
             />
           </Box>
 
-          <Box pad="large">
-            {otherEmails.map((email, i) => (
+          {otherEmails.map((email, i) => (
+            <Box
+              key={`email-${i + 2}`}
+              pad="large"
+              border={{side: 'bottom', color: 'dark-4'}}
+            >
               <FormField
-                key={`email-${i + 2}`}
                 placeholder={`Email address ${i + 2}`}
                 value={email}
                 error={errors[i + 1]}
                 onChange={changeEmail(i + 1)}
-                margin={{bottom: 'medium'}}
+                onRemove={() => removeEmail(i + 1)}
               />
-            ))}
+            </Box>
+          ))}
 
-            <Add
-              onClick={addEmail}
-              label="Add another email"
-              margin={{top: 'medium'}}
-            />
+          <Box pad="large">
+            <Add onClick={addEmail} label="Add another email" />
           </Box>
         </Box>
       )}

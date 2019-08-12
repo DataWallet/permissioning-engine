@@ -23,7 +23,7 @@ const FieldGroup = styled(Box)`
   }
 `;
 
-const AddressFields = ({address, error, changeAddress, ...props}) => (
+const AddressFields = ({address, error, changeAddress, onRemove, ...props}) => (
   <Box {...props}>
     <FieldGroup margin={{bottom: 'small'}}>
       <FormField
@@ -31,6 +31,7 @@ const AddressFields = ({address, error, changeAddress, ...props}) => (
         value={address.line1 || ''}
         error={error}
         onChange={changeAddress('line1')}
+        onRemove={onRemove}
       />
       <FormField
         placeholder="Address line 2"
@@ -65,6 +66,10 @@ const AddressForm = ({addresses, errors, setAddresses}) => {
     setAddresses([...addresses, {}]);
   }
 
+  function removeAddress(index) {
+    setAddresses(addresses.filter((_, i) => i !== index));
+  }
+
   function changeAddress(index) {
     return key => e => {
       const changedList = [...addresses];
@@ -96,25 +101,20 @@ const AddressForm = ({addresses, errors, setAddresses}) => {
             />
           </Box>
 
-          <Box
-            pad="large"
-            border={{side: 'top', color: 'dark-4', size: 'xsmall'}}
-          >
-            {addresses.map((address, i) => (
+          {addresses.map((address, i) => (
+            <Box pad="large" border={{side: 'top', color: 'dark-4'}}>
               <AddressFields
                 key={`address-${i + 1}`}
                 address={address}
                 error={errors[i]}
                 changeAddress={changeAddress(i)}
-                margin={{bottom: 'large'}}
+                onRemove={i > 0 ? () => removeAddress(i) : null}
               />
-            ))}
+            </Box>
+          ))}
 
-            <Add
-              onClick={addAddress}
-              label="Add another address"
-              margin={{top: 'medium'}}
-            />
+          <Box pad="large" border={{side: 'top', color: 'dark-4'}}>
+            <Add onClick={addAddress} label="Add another address" />
           </Box>
         </Box>
       )}
@@ -133,6 +133,7 @@ AddressFields.propTypes = {
   address: addressType.isRequired,
   error: PropTypes.bool.isRequired,
   changeAddress: PropTypes.func.isRequired,
+  onRemove: PropTypes.func.isRequired,
 };
 
 AddressForm.propTypes = {

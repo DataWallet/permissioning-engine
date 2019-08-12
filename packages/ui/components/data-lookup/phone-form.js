@@ -12,6 +12,10 @@ const PhoneForm = ({phones, errors, setPhones}) => {
     setPhones([...phones, '']);
   }
 
+  function removePhone(index) {
+    setPhones(phones.filter((_, i) => i !== index));
+  }
+
   function changePhone(i) {
     return e => {
       const changed = [...phones];
@@ -41,26 +45,27 @@ const PhoneForm = ({phones, errors, setPhones}) => {
             />
           </Box>
 
+          {phones.map((Phone, i) => (
+            <Box
+              key={`phone-${i + 1}`}
+              pad="large"
+              border={{side: 'top', color: 'dark-4', size: 'xsmall'}}
+            >
+              <FormField
+                error={errors[i]}
+                placeholder={`Phone number ${i ? i + 1 : ''}`}
+                value={Phone}
+                onChange={changePhone(i)}
+                onRemove={i > 0 ? () => removePhone(i) : null}
+              />
+            </Box>
+          ))}
+
           <Box
             pad="large"
             border={{side: 'top', color: 'dark-4', size: 'xsmall'}}
           >
-            {phones.map((Phone, i) => (
-              <FormField
-                error={errors[i]}
-                key={`phone-${i + 1}`}
-                placeholder={`Phone number ${i ? i + 1 : ''}`}
-                value={Phone}
-                onChange={changePhone(i)}
-                margin={{bottom: 'medium'}}
-              />
-            ))}
-
-            <Add
-              onClick={addPhone}
-              label="Add another phone number"
-              margin={{top: 'medium'}}
-            />
+            <Add onClick={addPhone} label="Add another phone number" />
           </Box>
         </Box>
       )}
