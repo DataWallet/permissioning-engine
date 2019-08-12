@@ -1,3 +1,5 @@
+import nanoid from 'nanoid';
+
 import redis from './redis';
 import generateCode from './code';
 
@@ -20,9 +22,10 @@ export async function getUser(id) {
 }
 
 export async function createUser({emails, phones, addresses}) {
-  const id = emails[0];
+  const id = nanoid();
 
   const user = {
+    id,
     status: PENDING,
     date: Date.now(),
     emails: emails.map(createIdentity),

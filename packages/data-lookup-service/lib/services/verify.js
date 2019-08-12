@@ -1,22 +1,23 @@
 import debug from 'debug';
-import {getUser} from '../helpers/user';
+
 import sendEmail from '../helpers/email';
 import sendPhone from '../helpers/phone';
-import {url} from '../config';
+import {getUser} from '../helpers/user';
 import {confirmEmail} from '../templates/emails';
+import {url} from '../config';
 
 const log = debug('request-service:verify');
 
-async function sendConfirmationEmail(primaryID, {id, code}, callback) {
+async function sendConfirmationEmail(userID, {id, code}, callback) {
   const to = id;
   const subject = 'Your confirmation link from GM';
-  const link = `${url.backend}/confirm?id=${primaryID}&email=${id}&code=${code}&callback=${callback}`;
+  const link = `${url.backend}/confirm?id=${userID}&email=${id}&code=${code}&callback=${callback}`;
   const body = confirmEmail(link);
 
   await sendEmail({to, subject, body});
 }
 
-async function sendConfirmationPhone(primaryID, {id, code}) {
+async function sendConfirmationPhone({id, code}) {
   const to = id;
   const body = `Your GM confirmation code is: ${code}`;
 
@@ -36,7 +37,7 @@ export default async function verify(req, res) {
       await sendConfirmationEmail(id, emailData, req.query.callback);
     } else if (phone) {
       const phoneData = user.phones.find(p => p.id === phone);
-      await sendConfirmationPhone(id, phoneData);
+      await sendConfirmationPhone(phoneData);
     }
 
     res.status(200).send();

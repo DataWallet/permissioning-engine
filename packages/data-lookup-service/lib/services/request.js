@@ -6,10 +6,10 @@ import {confirmEmail} from '../templates/emails';
 
 const log = debug('request-service:request');
 
-async function sendConfirmationEmail({id, code}, callback) {
+async function sendConfirmationEmail(userID, {id, code}, callback) {
   const to = id;
   const subject = 'Your confirmation link from GM';
-  const link = `${url.backend}/confirm?id=${id}&email=${id}&code=${code}&callback=${callback}`;
+  const link = `${url.backend}/confirm?id=${userID}&email=${id}&code=${code}&callback=${callback}`;
   const body = confirmEmail(link);
 
   await sendEmail({to, subject, body});
@@ -18,7 +18,7 @@ async function sendConfirmationEmail({id, code}, callback) {
 export default async function request(req, res) {
   try {
     const user = await createUser(req.body);
-    await sendConfirmationEmail(user.emails[0], req.query.callback);
+    await sendConfirmationEmail(user.id, user.emails[0], req.query.callback);
 
     res.status(200).send();
   } catch (e) {

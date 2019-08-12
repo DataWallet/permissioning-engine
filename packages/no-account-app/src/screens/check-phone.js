@@ -6,8 +6,9 @@ import {
   sendConfirmationCode,
 } from '../services/data-lookup';
 
-const CheckPhoneContainer = ({history, location}) => {
-  const {id, phone} = location.state;
+const CheckPhoneContainer = ({history, location, match}) => {
+  const {id} = match.params;
+  const {phone} = location.state;
   const [error, setError] = useState(false);
 
   const sendMessage = () => {

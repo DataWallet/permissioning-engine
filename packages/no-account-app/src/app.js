@@ -35,9 +35,11 @@ const App = () => {
 
           <Route path="/request-form" component={RequestForm} />
           <Route path="/check-email" component={CheckEmail} />
-          <Route path="/check-phone" component={CheckPhone} />
 
-          <Route path="/confirm-identity/:id" component={ConfirmIdentity} />
+          {/* prettier-ignore */}
+          <Route exact path="/confirm-identity/:id" component={ConfirmIdentity} />
+          <Route path="/confirm-identity/:id/phone" component={CheckPhone} />
+
           <Route path="/wait" component={Wait} />
         </Container>
       </BrowserRouter>
