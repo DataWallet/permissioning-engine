@@ -1,6 +1,8 @@
 import redis from './redis';
 import generateCode from './code';
 
+const KEY = 'no-account:';
+
 export const PENDING = 'pending';
 export const CONFIRMED = 'confirmed';
 
@@ -13,7 +15,7 @@ function createIdentity(id) {
 }
 
 export async function getUser(id) {
-  const user = await redis.get(`user:${id}`);
+  const user = await redis.get(KEY + id);
   return JSON.parse(user);
 }
 
@@ -28,12 +30,12 @@ export async function createUser({emails, phones, addresses}) {
     addresses,
   };
 
-  await redis.set(`user:${id}`, JSON.stringify(user));
+  await redis.set(KEY + id, JSON.stringify(user));
   // @TODO EXPIRE this key in 24h
 
   return user;
 }
 
 export async function updateUser(id, user) {
-  await redis.set(`user:${id}`, JSON.stringify(user));
+  await redis.set(KEY + id, JSON.stringify(user));
 }
