@@ -1,9 +1,8 @@
 import React, {useEffect} from 'react';
 import styled from 'styled-components';
 import {arrayOf, shape, string, number, func} from 'prop-types';
-import {Box} from 'grommet';
+import {Box, Button} from 'grommet';
 import {LinkPrevious} from 'grommet-icons';
-import {Link} from 'react-router-dom';
 import ContentLoader from 'react-content-loader';
 import omit from 'lodash/omit';
 
@@ -21,7 +20,7 @@ const BackBox = styled.div`
   left: 30px;
 `;
 
-export function ManageDataDetailsPlaceholder({placeholderCount}) {
+export function ManageDataDetailsPlaceholder({placeholderCount, onBackButtonClick}) {
   const gap = 18;
   const titleLineHeight = 44;
   const subtitleLineHeight = 24;
@@ -38,7 +37,7 @@ export function ManageDataDetailsPlaceholder({placeholderCount}) {
   return (
     <Content>
       <BackBox>
-        <Link to="/data">
+        <Button plain onClick={onBackButtonClick}>
           <Box
             background="dark-4"
             round="large"
@@ -46,7 +45,7 @@ export function ManageDataDetailsPlaceholder({placeholderCount}) {
           >
             <LinkPrevious size="medium" color="disabled" />
           </Box>
-        </Link>
+        </Button>
       </BackBox>
       <Box pad={{horizontal: 'large', bottom: '50px'}} width="100vw">
         <ContentLoader
@@ -104,6 +103,7 @@ ManageDataDetailsPlaceholder.defaultProps = {
 };
 
 ManageDataDetailsPlaceholder.propTypes = {
+  onBackButtonClick: func.isRequired,
   placeholderCount: number,
 };
 
@@ -113,11 +113,12 @@ export default function ManageDataDetails({
   subtitle,
   title,
   useCases,
+  onBackButtonClick,
 }) {
   return (
     <Content>
       <BackBox>
-        <Link to="/data">
+        <Button plain onClick={onBackButtonClick}>
           <Box
             background="light-1"
             round="large"
@@ -125,7 +126,7 @@ export default function ManageDataDetails({
           >
             <LinkPrevious size="medium" color="dark-1" />
           </Box>
-        </Link>
+        </Button>
       </BackBox>
       <RoundedBox
         render={() => (
@@ -186,4 +187,5 @@ ManageDataDetails.propTypes = {
     .isRequired,
   onToggle: func.isRequired,
   highlightedUseCaseId: string,
+  onBackButtonClick: func.isRequired,
 };

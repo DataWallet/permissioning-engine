@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import StoryRouter from 'storybook-react-router';
+import {action} from '@storybook/addon-actions';
 import Container from '@datawallet/ui';
 import {storiesOf} from '@storybook/react';
 import ManageDataDetails, {
@@ -33,7 +34,7 @@ storiesOf('Screens/Use Cases', module)
   .addDecorator(StoryIntl())
   .add('! Loading', () => (
     <Container boxBackground="light-2" theme={theme}>
-      <ManageDataDetailsPlaceholder placeholderCount={3} />
+      <ManageDataDetailsPlaceholder onBackButtonClick={action('go-back')} placeholderCount={3} />
     </Container>
   ))
   .add('Default use cases', () => (
@@ -42,6 +43,7 @@ storiesOf('Screens/Use Cases', module)
         title="Some category title"
         subtitle="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
         onToggle={() => {}}
+        onBackButtonClick={action('go-back')}
         useCases={[
           {
             name: 'Gps Coords',
