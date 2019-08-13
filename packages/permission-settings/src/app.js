@@ -12,6 +12,7 @@ import ActivityContainer from './containers/activity';
 import IdentityContainer from './containers/identity';
 import IdentityFormContainer from './containers/identity-form';
 import IdentityConfirmContainer from './containers/identity-confirm';
+import CheckPhoneContainer from './containers/check-phone';
 import ManageDataContainer from './containers/manage-data';
 import ManageDataDetailsContainer from './containers/manage-data-details';
 import RequestsContainer from './containers/requests';
@@ -69,6 +70,7 @@ function App({intl}) {
       <Container boxBackground="light-2" theme={theme}>
         <Switch>
           <Redirect path="/" exact to="/data" />
+
           <Route
             path="/data"
             exact
@@ -80,22 +82,26 @@ function App({intl}) {
             path="/identity"
             component={withLayout(IdentityContainer)}
           />
-
           <Route
             exact
             path="/identity/form"
             component={IdentityFormContainer}
           />
-
           <Route
             exact
             path="/identity/confirm/:id"
             component={IdentityConfirmContainer}
           />
+          <Route
+            exact
+            path="/identity/confirm/:id/phone"
+            component={CheckPhoneContainer}
+          />
 
           {/* <Route path="/earn" component={null} /> */}
           <Route path="/activity" component={withLayout(ActivityContainer)} />
           <Route path="/requests" component={withLayout(RequestsContainer)} />
+
           <Route
             path="/data/:categoryId"
             component={ManageDataDetailsContainer}

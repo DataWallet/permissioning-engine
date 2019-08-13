@@ -32,7 +32,8 @@ function post(endpoint, data) {
       throw new Error(err.error);
     }
 
-    return res.headers.get('content-type').includes('application/json')
+    const contentType = res.headers.get('content-type');
+    return contentType && contentType.includes('application/json')
       ? res.json()
       : res;
   });
