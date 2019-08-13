@@ -1,13 +1,25 @@
 import React from 'react';
 import IdentityScreen from '@datawallet/ui/screens/identity';
 
-const IdentityContainer = ({history}) => (
-  <IdentityScreen
-    name="Particio"
-    emails={['julien@datawallet.com']}
-    phones={['+4915732707208']}
-    onRequestForm={() => history.push('/identity/form')}
-  />
-);
+import User from '../state/user';
 
-export default IdentityContainer;
+const Identity = ({history}) => {
+  const user = User.useContainer();
+
+  return (
+    <IdentityScreen
+      name={user.userId}
+      emails={user.emails}
+      phones={user.phones}
+      onRequestForm={() => history.push('/identity/form')}
+    />
+  );
+};
+
+export default function IdentityContainer(props) {
+  return (
+    <User.Provider>
+      <Identity {...props} />
+    </User.Provider>
+  );
+}

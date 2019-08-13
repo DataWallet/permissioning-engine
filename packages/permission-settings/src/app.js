@@ -10,6 +10,7 @@ import useTheme from '@datawallet/ui/use-theme';
 import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import ActivityContainer from './containers/activity';
 import IdentityContainer from './containers/identity';
+import IdentityFormContainer from './containers/identity-form';
 import ManageDataContainer from './containers/manage-data';
 import ManageDataDetailsContainer from './containers/manage-data-details';
 import RequestsContainer from './containers/requests';
@@ -77,6 +78,12 @@ function App({intl}) {
             exact
             path="/identity"
             component={withLayout(IdentityContainer)}
+          />
+
+          <Route
+            exact
+            path="/identity/form"
+            component={IdentityFormContainer}
           />
 
           {/* <Route path="/earn" component={null} /> */}

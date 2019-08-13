@@ -93,7 +93,7 @@ const RequestForm = ({emails, phones, onSubmit}) => {
         setAddresses={setAddresses}
       />
 
-      <Button onClick={submit} width={null}>
+      <Button onClick={submit} width={null} margin={{bottom: 'large'}}>
         Continue
       </Button>
     </Box>

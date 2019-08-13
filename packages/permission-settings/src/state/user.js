@@ -5,6 +5,8 @@ export function useUser() {
   const [userId] = useState('patricio');
   return {
     userId,
+    emails: ['jojo@datawallet.com'],
+    phones: ['+49123456789'],
   };
 }
 
