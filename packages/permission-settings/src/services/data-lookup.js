@@ -1,11 +1,12 @@
 import {stringify} from 'querystring';
 
+// @TODO put these in the .env
 const SERVICE_URL = 'http://localhost:5001';
 const FRONTEND_URL = 'http://localhost:1234';
 
 // url the server should redirect to after confirming an identity
 // :id will be replaced by the correct ID on the server
-const CONFIRM_URL = `${FRONTEND_URL}/confirm-identity/:id`;
+const CONFIRM_URL = `${FRONTEND_URL}/identity/confirm/:id`;
 
 function get(endpoint, params) {
   return fetch(`${SERVICE_URL}${endpoint}?${stringify(params)}`, {
@@ -31,7 +32,9 @@ function post(endpoint, data) {
       throw new Error(err.error);
     }
 
-    return res && res.json && res.json();
+    return res.headers.get('content-type').includes('application/json')
+      ? res.json()
+      : res;
   });
 }
 
@@ -53,10 +56,6 @@ export function sendConfirmationCode(id, phone, code) {
 
 export function retrieveUserData(id) {
   return get('/retrieve', {id});
-}
-
-export function askDataResults(id) {
-  return post('/data', {id});
 }
 
 export function removeUserIdentity(id, identity) {
