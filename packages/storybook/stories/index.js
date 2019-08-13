@@ -24,6 +24,7 @@ require('./components/permission-settings/permission-container');
 require('./screens/activity');
 require('./screens/rewards');
 require('./screens/use-cases');
+require('./screens/identity');
 require('./screens/data-lookup/home');
 require('./screens/data-lookup/request-form');
 require('./screens/data-lookup/confirm-identity');
