@@ -6,7 +6,7 @@ import cors from 'cors';
 import express from 'express';
 import expressPino from 'express-pino-logger';
 import helmet from 'helmet';
-import * as uuid from 'uuid'
+import * as uuid from 'uuid';
 import {
   getCategories,
   getCategory,
@@ -121,6 +121,7 @@ app.post('/users/:user/data-point-group-requests', async (req, res) => {
       dataPointGroupId,
       txHash: hash,
       status: action,
+      sender: adminData.cosmosAddress,
     });
   }
 
@@ -232,6 +233,48 @@ app.get('/users/:user/opted-out-use-cases', async (req, res) => {
   res.json(response);
 });
 
+app.get('/users/:user/activity', async (req, res) => {
+  const activity = await getActivity(req.params.user);
+  return res.json(activity);
+});
+
+app.get('/users/:user/activity/category/:categoryId', async (req, res) => {
+  const activityList = await getActivity(req.params.user);
+  const category = await getCategory(req.params.categoryId);
+  const categoryActivityList = activityList.filter(
+    activity =>
+      'useCaseId' in activity &&
+      category.useCaseIds.includes(activity.useCaseId),
+  );
+  // TODO: Implement this in a better way
+  const mostRecentCategoryActivities = [];
+  categoryActivityList.forEach(categoryActivity => {
+    const isIncluded =
+      mostRecentCategoryActivities.filter(
+        e => e.useCaseId === categoryActivity.useCaseId,
+      ).length > 0;
+    if (!isIncluded) {
+      mostRecentCategoryActivities.push(categoryActivity);
+    }
+  });
+  const blockCategoryActivity = await Promise.all(
+    mostRecentCategoryActivities.map(async activity => {
+      return fetch(`${config.cosmosRestUrl}/txs/${activity.txHash}`)
+        .then(cosmosRes => cosmosRes.json())
+        .then(response => {
+          const {height} = response;
+          const msg = response.tx.value.msg[0].type;
+          return {
+            ...activity,
+            blockNumber: height,
+            msg,
+          };
+        });
+    }),
+  );
+  res.json(blockCategoryActivity);
+});
+
 app.post('/users/:user/opted-out-use-cases', async (req, res) => {
   const {useCaseId} = req.body;
   const {user} = req.params;
@@ -254,6 +297,7 @@ app.post('/users/:user/opted-out-use-cases', async (req, res) => {
     useCaseId,
     txHash: hash,
     status: STATUSES.OPT_OUT,
+    sender: adminData.cosmosAddress,
   });
 });
 
@@ -278,12 +322,8 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
     useCaseId,
     txHash: hash,
     status: STATUSES.OPT_IN,
+    sender: adminData.cosmosAddress,
   });
-});
-
-app.get('/users/:user/activity', async (req, res) => {
-  const activity = await getActivity(req.params.user);
-  return res.json(activity);
 });
 
 export default app;
