@@ -1,6 +1,7 @@
 import React from 'react';
 import Content from '@datawallet/ui/components/permissioning-app/content';
 import CheckPhoneScreen from '@datawallet/ui/screens/data-lookup/check-phone';
+import Back from '@datawallet/ui/components/back';
 
 import Phone from '../state/phone';
 
@@ -9,6 +10,8 @@ const CheckPhone = () => {
 
   return (
     <Content>
+      <Back url={`/identity/confirm/${phone.id}`} />
+
       <CheckPhoneScreen
         error={phone.error}
         phone={phone.phone}

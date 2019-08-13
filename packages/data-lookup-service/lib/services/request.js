@@ -19,12 +19,14 @@ export default async function request(req, res) {
   try {
     const user = await createUser(req.body);
 
-    // do not send the first email when triggering the request from the account flow
-    if (!req.body.account) {
+    if (req.body.account) {
+      // do not send the first email when triggering the request from the account flow
+      // instead return the unique id associated with the request so we can move to the confirm page
+      res.status(200).json({id: user.id});
+    } else {
       await sendConfirmationEmail(user.id, user.emails[0], req.query.callback);
+      res.status(200).send();
     }
-
-    res.status(200).json({id: user.id});
   } catch (e) {
     log(`error: ${e.message}`);
     res.status(500).json({error: e.message});
