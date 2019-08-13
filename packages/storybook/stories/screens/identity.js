@@ -2,7 +2,7 @@ import React from 'react';
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import Container from '@datawallet/ui';
-import Identity from '@datawallet/ui/components/permissioning-app/identity';
+import Identity from '@datawallet/ui/screens/identity';
 import theme from '../../utils/theme';
 
 const name = 'Joe Leclodo';

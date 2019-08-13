@@ -9,6 +9,7 @@ import addCustomTheme from '@datawallet/ui/theme';
 import useTheme from '@datawallet/ui/use-theme';
 import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import ActivityContainer from './containers/activity';
+import IdentityContainer from './containers/identity';
 import ManageDataContainer from './containers/manage-data';
 import ManageDataDetailsContainer from './containers/manage-data-details';
 import RequestsContainer from './containers/requests';
@@ -53,9 +54,9 @@ function App({intl}) {
   );
 
   const withLayout = Component => {
-    return () => (
+    return props => (
       <Layout pendingRequests={0} onCloseApp={() => {}}>
-        <Component />
+        <Component {...props} />
       </Layout>
     );
   };
@@ -71,12 +72,26 @@ function App({intl}) {
             exact
             component={withLayout(ManageDataContainer)}
           />
-          {/* <Route path="/identity" component={null} /> */}
+
+          <Route
+            exact
+            path="/identity"
+            component={withLayout(IdentityContainer)}
+          />
+
           {/* <Route path="/earn" component={null} /> */}
           <Route path="/activity" component={withLayout(ActivityContainer)} />
           <Route path="/requests" component={withLayout(RequestsContainer)} />
-          <Route path="/data/:categoryId" component={ManageDataDetailsContainer} exact/>
-          <Route path="/data/:categoryId/:useCaseId" component={ManageDataDetailsContainer} />
+          <Route
+            path="/data/:categoryId"
+            component={ManageDataDetailsContainer}
+            exact
+          />
+          <Route
+            path="/data/:categoryId/:useCaseId"
+            component={ManageDataDetailsContainer}
+          />
+
           <Route
             component={withLayout(() => (
               <Box alignContent="center" justify="center">
