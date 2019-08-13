@@ -20,7 +20,7 @@ export default async function request(req, res) {
     const user = await createUser(req.body);
     await sendConfirmationEmail(user.id, user.emails[0], req.query.callback);
 
-    res.status(200).send();
+    res.status(200).json({id: user.id});
   } catch (e) {
     log(`error: ${e.message}`);
     res.status(500).json({error: e.message});
