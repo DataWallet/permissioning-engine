@@ -25,8 +25,8 @@ const ConfirmIdentityContainer = ({history, match}) => {
   }, [id]);
 
   // go to phone code confirmation
-  function onConfirmPhone(primaryEmail, phone) {
-    history.push(`/confirm-identity/${id}/phone`, {id: primaryEmail, phone});
+  function onConfirmPhone(phone) {
+    history.push(`/confirm-identity/${id}/phone`, {id, phone});
   }
 
   // remove a specific email address
@@ -43,6 +43,7 @@ const ConfirmIdentityContainer = ({history, match}) => {
 
   return (
     <ConfirmIdentity
+      id={id}
       emails={emails}
       phones={phones}
       onContinue={() => history.push('/wait')}

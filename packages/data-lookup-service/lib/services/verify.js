@@ -32,6 +32,10 @@ export default async function verify(req, res) {
   try {
     const user = await getUser(id);
 
+    if (!user) {
+      throw new Error(`user ${id} does not exist`);
+    }
+
     if (email) {
       const emailData = user.emails.find(e => e.id === email);
       await sendConfirmationEmail(id, emailData, req.query.callback);

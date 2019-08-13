@@ -34,6 +34,7 @@ storiesOf('Screens/Data Lookup', module)
   .add('Confirm Identity', () => (
     <Container boxBackground="light-1" theme={theme}>
       <ConfirmIdentity
+        id="aaaaa"
         emails={emails}
         phones={phones}
         onContinue={action('continue')}
@@ -47,6 +48,7 @@ storiesOf('Screens/Data Lookup', module)
   .add('Confirm Identity - DONE', () => (
     <Container boxBackground="light-1" theme={theme}>
       <ConfirmIdentity
+        id="aaaaa"
         emails={emailsDone}
         phones={phonesDone}
         onContinue={action('continue')}

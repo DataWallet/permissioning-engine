@@ -5,7 +5,6 @@ import {Box} from 'grommet';
 import RoundedBox from '../../components/rounded-box';
 import Button from '../../components/button';
 import FormattedText from '../../components/formatted-text';
-import LogoBox from '../../components/data-lookup/logo-box';
 
 import {
   EmailConfirmation,
@@ -24,6 +23,7 @@ function isFullyConfirmed(emails, phones) {
 }
 
 const ConfirmIdentity = ({
+  id,
   emails,
   phones,
   onContinue,
@@ -32,11 +32,10 @@ const ConfirmIdentity = ({
   onRemoveEmail,
   onRemovePhone,
 }) => {
-  const primaryEmail = emails.length > 0 ? emails[0].id : null;
   const isReady = isFullyConfirmed(emails, phones);
 
   return (
-    <LogoBox>
+    <Box width="606px" alignSelf="center">
       <RoundedBox
         withShadow={false}
         headerRender={() => (
@@ -61,32 +60,33 @@ const ConfirmIdentity = ({
         )}
         render={() => (
           <Box>
-            {emails.map(({id, status}) => (
+            {emails.map(({id: email, status}) => (
               <EmailConfirmation
-                key={id}
-                email={id}
+                key={email}
+                email={email}
                 confirmed={status === CONFIRMED}
-                onConfirm={() => onConfirmEmail(primaryEmail, id)}
-                onRemove={() => onRemoveEmail(primaryEmail, id)}
+                onConfirm={() => onConfirmEmail(id, email)}
+                onRemove={() => onRemoveEmail(id, email)}
               />
             ))}
-            {phones.map(({id, status}) => (
+            {phones.map(({id: phone, status}) => (
               <PhoneConfirmation
-                key={id}
-                phone={id}
+                key={phone}
+                phone={phone}
                 confirmed={status === CONFIRMED}
-                onConfirm={() => onConfirmPhone(primaryEmail, id)}
-                onRemove={() => onRemovePhone(primaryEmail, id)}
+                onConfirm={() => onConfirmPhone(id, phone)}
+                onRemove={() => onRemovePhone(id, phone)}
               />
             ))}
           </Box>
         )}
       />
-    </LogoBox>
+    </Box>
   );
 };
 
 ConfirmIdentity.propTypes = {
+  id: PropTypes.string.isRequired,
   emails: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.string,
