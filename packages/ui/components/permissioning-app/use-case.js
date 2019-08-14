@@ -4,7 +4,7 @@ import {Box, Button, Collapsible, Text} from 'grommet';
 import PropTypes from 'prop-types';
 import ContentLoader from 'react-content-loader';
 import FormattedText from '../formatted-text';
-import PermissionDetailsModal from '../../modals/permissioning-app/permission-details-modal';
+import TxDetailsModal from '../../modals/permissioning-app/tx-details-modal';
 import Toggle from '../toggle';
 import {BlockChainIcon, DatawalletIcon} from './block-chain-icon';
 
@@ -227,7 +227,7 @@ const UseCase = ({
         ))}
       </Box>
       {permissionModalVisible && (
-        <PermissionDetailsModal
+        <TxDetailsModal
           {...txDetailsParams}
           explorerUrl={`${process.env.BLOCKCHAIN_EXPLORER_URL}/transaction/${
             txDetailsParams.transactionHash
@@ -260,7 +260,7 @@ UseCase.propTypes = {
     }),
   ).isRequired,
   fetching: PropTypes.bool,
-  txDetailsParams: PropTypes.shape(PermissionDetailsModal.propTypes),
+  txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes),
   highlight: PropTypes.bool,
 };
 

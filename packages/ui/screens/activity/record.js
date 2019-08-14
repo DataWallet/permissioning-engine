@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import {Box, Button, Text} from 'grommet';
 import FormattedText from '../../components/formatted-text';
-import PermissionDetailsModal from '../../modals/permissioning-app/permission-details-modal';
+import TxDetailsModal from '../../modals/permissioning-app/tx-details-modal';
 import {BlockChainIcon} from '../../components/permissioning-app/block-chain-icon';
 
 const PlainLink = styled(Link)`
@@ -56,7 +56,7 @@ const ActivityRecord = ({
         {date}
       </Text>
       {permissionModalVisible && (
-        <PermissionDetailsModal
+        <TxDetailsModal
           {...txDetailsParams}
           explorerUrl={`${process.env.BLOCKCHAIN_EXPLORER_URL}/transaction/${
             txDetailsParams.transactionHash
@@ -79,7 +79,7 @@ ActivityRecord.propTypes = {
   status: PropTypes.string.isRequired,
   useCase: PropTypes.string,
   dataPointGroup: PropTypes.string,
-  txDetailsParams: PropTypes.shape(PermissionDetailsModal.propTypes)
+  txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes)
     .isRequired,
 };
 

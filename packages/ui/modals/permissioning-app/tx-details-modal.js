@@ -24,7 +24,7 @@ const DataBox = styled(Box)`
   transform: none;
 `;
 
-const PermissionDetailsModal = ({
+const TxDetailsModal = ({
   blockChainMessage,
   blockChainMessageParams,
   blockNumber,
@@ -169,7 +169,7 @@ const PermissionDetailsModal = ({
   );
 };
 
-PermissionDetailsModal.propTypes = {
+TxDetailsModal.propTypes = {
   blockChainMessage: PropTypes.string.isRequired,
   blockChainMessageParams: PropTypes.arrayOf(PropTypes.shape({
     description: PropTypes.string,
@@ -183,4 +183,4 @@ PermissionDetailsModal.propTypes = {
   transactionHash: PropTypes.string.isRequired,
 };
 
-export default PermissionDetailsModal;
+export default TxDetailsModal;

@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {Button} from 'grommet';
 import Container from '@datawallet/ui';
-import PermissionDetailsModal from '@datawallet/ui/modals/permissioning-app/permission-details-modal';
+import TxDetailsModal from '@datawallet/ui/modals/permissioning-app/tx-details-modal';
 import {storiesOf} from '@storybook/react';
 import theme from '../../../utils/theme';
 
@@ -25,13 +25,13 @@ const txDetailsParams = {
     '22140E794F78B853E29C810F7FE59260B610E845D0315E82F68162DCB8DD9C81',
 };
 
-const PermissionDetailsModalStory = () => {
+const TxDetailsModalStory = () => {
   const [visible, setVisible] = useState(false);
   return (
     <Container boxBackground="light-1" theme={theme}>
       <Button label="click me!" onClick={() => setVisible(true)} />
       {visible && (
-        <PermissionDetailsModal
+        <TxDetailsModal
           explorerUrl="https://example.org"
           onDismiss={() => setVisible(false)}
           {...txDetailsParams}
@@ -40,6 +40,6 @@ const PermissionDetailsModalStory = () => {
     </Container>
   );
 };
-storiesOf('Modals/Permission details', module).add('Default', () => (
-  <PermissionDetailsModalStory />
+storiesOf('Modals/Tx Details', module).add('Default', () => (
+  <TxDetailsModalStory />
 ));
