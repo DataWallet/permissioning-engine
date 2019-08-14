@@ -119,7 +119,9 @@ const UseCase = ({
   shortDescription,
 }) => {
   const [showMore, setShowMore] = useState(false);
-  const [permissionModalVisible, setPermissionModalVisibility] = useState(false);
+  const [permissionModalVisible, setPermissionModalVisibility] = useState(
+    false,
+  );
 
   return (
     <Box
@@ -127,7 +129,7 @@ const UseCase = ({
       border={{
         color: 'accent-4',
         side: 'all',
-        style: highlight ? 'solid' : 'hidden'
+        style: highlight ? 'solid' : 'hidden',
       }}
       round="medium"
     >
@@ -159,11 +161,11 @@ const UseCase = ({
               )}
             </Box>
           </Box>
-            <Toggle
-              disabled={fetching}
-              checked={optedIn}
-              onChange={handleToggleChange}
-            />
+          <Toggle
+            disabled={fetching}
+            checked={optedIn}
+            onChange={handleToggleChange}
+          />
         </Box>
       </Box>
       <Box flex={{grow: 1}} pad={{bottom: 'medium', horizontal: 'large'}}>
@@ -173,18 +175,31 @@ const UseCase = ({
           </Box>
         </Collapsible>
       </Box>
-      <Box direction="row" justify="end" margin={{right: "large"}}>
-        <Button reverse plain onClick={() => setPermissionModalVisibility(!permissionModalVisible)} label={
+      <Box direction="row" justify="end" margin={{right: 'large'}}>
+        <Button
+          reverse
+          plain
+          onClick={() => setPermissionModalVisibility(!permissionModalVisible)}
+          label={
             <Box direction="row" justify="end" align="center">
-              <FormattedText id="use-case.status" defaultMessage={fetching ? "Adding to BlockChain…" : "Added to BlockChain"}  color="dark-2"  weight={500}/>
+              <FormattedText
+                id="use-case.status"
+                defaultMessage={
+                  fetching ? 'Adding to BlockChain…' : 'Added to BlockChain'
+                }
+                color="dark-2"
+                weight={500}
+              />
             </Box>
-            } icon={
-              fetching ? (
-                <DatawalletIcon loading={fetching}  fill="primary"/>
-                  ): (
-              <BlockChainIcon fill="primary"/>
-                  )
-            }/>
+          }
+          icon={
+            fetching ? (
+              <DatawalletIcon loading={fetching} fill="primary" />
+            ) : (
+              <BlockChainIcon fill="primary" />
+            )
+          }
+        />
       </Box>
       <Box
         direction="row"
@@ -211,7 +226,15 @@ const UseCase = ({
           </Box>
         ))}
       </Box>
-      {permissionModalVisible && <PermissionDetailsModal {...permissionDetailsParams} onDismiss={() => setPermissionModalVisibility(false)}/>}
+      {permissionModalVisible && (
+        <PermissionDetailsModal
+          {...permissionDetailsParams}
+          explorerUrl={`${process.env.BLOCKCHAIN_EXPLORER_URL}/transaction/${
+            permissionDetailsParams.transactionHash
+          }`}
+          onDismiss={() => setPermissionModalVisibility(false)}
+        />
+      )}
     </Box>
   );
 };
