@@ -35,7 +35,18 @@ function ActivityDisplay() {
     );
   }
 
-  return <ActivityScreen activities={activity} />;
+  return <ActivityScreen activities={activity.map(a => ({
+    ...a,
+    permissionDetailsParams: {
+      blockChainId: a.txDetails.sender,
+      blockChainMessage: a.txDetails.msg,
+      blockNumber: a.txDetails.blockNumber,
+      date: a.date,
+      transactionHash: a.txHash,
+      useCaseId: a.useCaseId || a.dataPointGroupId,
+      useCaseName: a.useCase || a.dataPointGroup
+    }
+  }))} />;
 }
 
 export default function ActivityContainer() {
