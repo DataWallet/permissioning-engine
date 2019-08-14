@@ -115,7 +115,7 @@ const UseCase = ({
   highlight,
   name,
   optedIn,
-  permissionDetailsParams,
+  txDetailsParams,
   shortDescription,
 }) => {
   const [showMore, setShowMore] = useState(false);
@@ -228,9 +228,9 @@ const UseCase = ({
       </Box>
       {permissionModalVisible && (
         <PermissionDetailsModal
-          {...permissionDetailsParams}
+          {...txDetailsParams}
           explorerUrl={`${process.env.BLOCKCHAIN_EXPLORER_URL}/transaction/${
-            permissionDetailsParams.transactionHash
+            txDetailsParams.transactionHash
           }`}
           onDismiss={() => setPermissionModalVisibility(false)}
         />
@@ -242,7 +242,7 @@ const UseCase = ({
 UseCase.defaultProps = {
   description: '',
   fetching: false,
-  permissionDetailsParams: {},
+  txDetailsParams: {},
   highlight: false,
 };
 
@@ -260,7 +260,7 @@ UseCase.propTypes = {
     }),
   ).isRequired,
   fetching: PropTypes.bool,
-  permissionDetailsParams: PropTypes.shape(PermissionDetailsModal.propTypes),
+  txDetailsParams: PropTypes.shape(PermissionDetailsModal.propTypes),
   highlight: PropTypes.bool,
 };
 

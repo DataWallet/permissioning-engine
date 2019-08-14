@@ -12,7 +12,7 @@ const activities = [
     useCase: 'Direct Email Campaigns',
     status: 'Paused',
     href: '1',
-    permissionDetailsParams: {
+    txDetailsParams: {
       blockChainMessage: 'message',
       blockChainMessageParams: [
         {
@@ -38,7 +38,7 @@ const activities = [
     useCase: 'Data Download',
     status: 'Requested',
     href: '2',
-    permissionDetailsParams: {
+    txDetailsParams: {
       blockChainMessage: 'message',
       blockChainMessageParams: [
         {
@@ -64,7 +64,7 @@ const activities = [
     useCase: 'Data Deletion',
     status: 'Complete',
     href: '3',
-    permissionDetailsParams: {
+    txDetailsParams: {
       blockChainMessage: 'message',
       blockChainMessageParams: [
         {
@@ -90,7 +90,7 @@ const activities = [
     useCase: 'Direct Email Campaigns',
     status: 'Paused',
     href: '4',
-    permissionDetailsParams: {
+    txDetailsParams: {
       blockChainMessage: 'message',
       blockChainMessageParams: [
         {

@@ -17,7 +17,7 @@ const ActivityRecord = ({
   dataPointGroup,
   status,
   href,
-  permissionDetailsParams,
+  txDetailsParams,
 }) => {
   const [permissionModalVisible, setPermissionModalVisibility] = useState(
     false,
@@ -57,9 +57,9 @@ const ActivityRecord = ({
       </Text>
       {permissionModalVisible && (
         <PermissionDetailsModal
-          {...permissionDetailsParams}
+          {...txDetailsParams}
           explorerUrl={`${process.env.BLOCKCHAIN_EXPLORER_URL}/transaction/${
-            permissionDetailsParams.transactionHash
+            txDetailsParams.transactionHash
           }`}
           onDismiss={() => setPermissionModalVisibility(false)}
         />
@@ -79,7 +79,7 @@ ActivityRecord.propTypes = {
   status: PropTypes.string.isRequired,
   useCase: PropTypes.string,
   dataPointGroup: PropTypes.string,
-  permissionDetailsParams: PropTypes.shape(PermissionDetailsModal.propTypes)
+  txDetailsParams: PropTypes.shape(PermissionDetailsModal.propTypes)
     .isRequired,
 };
 

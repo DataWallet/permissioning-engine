@@ -43,7 +43,7 @@ function ManageDataDetailsDisplay({categoryId, useCaseId}) {
     <ManageDataDetails
       title={name}
       subtitle={description}
-      useCases={Object.values(useCases).map(u => ({...u, permissionDetailsParams: {
+      useCases={Object.values(useCases).map(u => ({...u, txDetailsParams: {
         blockChainMessage: u.activity.msg,
         blockChainMessageParams: [
           {

@@ -59,7 +59,7 @@ function ActivityDisplay() {
 
   return <ActivityScreen activities={activity.map(a => ({
     ...a,
-    permissionDetailsParams: {
+    txDetailsParams: {
       blockChainId: a.txDetails.sender,
       blockChainMessage: a.txDetails.msg,
       blockChainMessageParams: Object.entries(a.txDetails.params).map(([name, value]) => ({
