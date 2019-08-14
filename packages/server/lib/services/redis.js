@@ -9,6 +9,8 @@ const hgetallAsync = promisify(client.hgetall).bind(client);
 const hdel = promisify(client.hdel).bind(client);
 const rpush = promisify(client.rpush).bind(client);
 const lrange = promisify(client.lrange).bind(client);
+const get = promisify(client.get).bind(client);
+const set = promisify(client.set).bind(client);
 
 export default {
   hget: async (key, field) => {
@@ -29,4 +31,6 @@ export default {
   hdel,
   rpush,
   lrange,
+  get,
+  set,
 };

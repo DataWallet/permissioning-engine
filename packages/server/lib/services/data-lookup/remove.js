@@ -1,5 +1,5 @@
 import debug from 'debug';
-import {getUser, updateUser} from '../helpers/user';
+import {getUser, updateUser} from '../../helpers/user';
 
 const log = debug('request-service:remove');
 

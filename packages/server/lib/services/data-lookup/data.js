@@ -1,8 +1,8 @@
 import debug from 'debug';
-import sendEmail from '../helpers/email';
-import {dataEmail, noDataEmail} from '../templates/emails';
-import {getUser} from '../helpers/user';
-import {url} from '../config';
+import sendEmail from '../../helpers/email';
+import {dataEmail, noDataEmail} from '../../helpers/templates';
+import {getUser} from '../../helpers/user';
+import {url} from '../../config';
 
 const log = debug('request-service:retrieve');
 
