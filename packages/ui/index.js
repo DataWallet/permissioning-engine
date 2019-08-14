@@ -8,17 +8,20 @@ const Container = ({
   minBoxHeight,
   boxWidth,
   theme,
+  style,
+  ...props
 }) => {
   if (!theme) {
     return null;
   }
 
   return (
-    <Grommet full theme={theme} style={{overflow: 'hidden'}}>
+    <Grommet full theme={theme}>
       <Box
+        {...props}
         background={boxBackground}
         width={boxWidth}
-        style={{minHeight: minBoxHeight}}
+        style={{minHeight: minBoxHeight, ...style}}
       >
         {children}
       </Box>
@@ -30,6 +33,7 @@ Container.defaultProps = {
   boxBackground: 'dark-2',
   boxWidth: '100vw',
   minBoxHeight: '100vh',
+  style: {},
 };
 
 Container.propTypes = {
@@ -37,11 +41,13 @@ Container.propTypes = {
     PropTypes.arrayOf(PropTypes.node),
     PropTypes.node,
   ]).isRequired,
-  boxBackground: PropTypes.string,
+  boxBackground: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
   minBoxHeight: PropTypes.string,
   boxWidth: PropTypes.string,
   // eslint-disable-next-line react/forbid-prop-types
   theme: PropTypes.object.isRequired,
+  // eslint-disable-next-line react/forbid-prop-types
+  style: PropTypes.object,
 };
 
 export default Container;

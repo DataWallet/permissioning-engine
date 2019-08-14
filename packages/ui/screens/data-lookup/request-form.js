@@ -1,0 +1,114 @@
+import React, {useState} from 'react';
+import PropTypes from 'prop-types';
+import {Box} from 'grommet';
+import {isEmail, isMobilePhone} from 'validator';
+
+import Button from '../../components/button';
+import Header from '../../components/data-lookup/header';
+import EmailForm from '../../components/data-lookup/email-form';
+import PhoneForm from '../../components/data-lookup/phone-form';
+import AddressForm from '../../components/data-lookup/address-form';
+
+function checkErrors(list, validate) {
+  return list.map(value => !!validate(value));
+}
+
+function hasErrors(errors) {
+  return Object.values(errors).some(Boolean);
+}
+
+function isAddress(address) {
+  const fields = Object.values(address);
+  return fields.length === 4 && fields.every(Boolean);
+}
+
+function validateEmail(email) {
+  return !email || isEmail(email) ? null : 'Email address is not valid';
+}
+
+function validatePhone(phone) {
+  return !phone || (isMobilePhone(phone) && phone[0] === '+')
+    ? null
+    : 'Phone number is not valid';
+}
+
+function validateAddress(address) {
+  const hasEverything = isAddress(address);
+  const hasNothing = Object.values(address).every(v => !v);
+
+  return hasEverything || hasNothing ? null : 'Address is missing fields';
+}
+
+const RequestForm = ({emails, phones, onSubmit}) => {
+  const [formEmails, setEmails] = useState(emails);
+  const [formPhones, setPhones] = useState(phones);
+  const [addresses, setAddresses] = useState([{}]);
+
+  const [errors, setErrors] = useState({
+    emails: [false],
+    phones: [false],
+    addresses: [false],
+  });
+
+  function submit() {
+    const currentErrors = {
+      emails: checkErrors(formEmails, validateEmail),
+      phones: checkErrors(formPhones, validatePhone),
+      addresses: checkErrors(addresses, validateAddress),
+    };
+
+    // primary email is required
+    currentErrors.emails[0] = currentErrors.emails[0] || !formEmails[0];
+
+    setErrors(currentErrors);
+
+    if (!Object.values(currentErrors).some(hasErrors)) {
+      onSubmit({
+        emails: formEmails.filter(Boolean),
+        phones: formPhones.filter(Boolean),
+        addresses: addresses.filter(isAddress),
+      });
+    }
+  }
+
+  return (
+    <Box width="606px" alignSelf="center">
+      <Header />
+
+      <EmailForm
+        emails={formEmails}
+        errors={errors.emails}
+        setEmails={setEmails}
+      />
+
+      <PhoneForm
+        phones={formPhones}
+        errors={errors.phones}
+        setPhones={setPhones}
+      />
+
+      <AddressForm
+        addresses={addresses}
+        errors={errors.addresses}
+        setAddresses={setAddresses}
+      />
+
+      <Button onClick={submit} width={null} margin={{bottom: 'large'}}>
+        Continue
+      </Button>
+    </Box>
+  );
+};
+
+RequestForm.propTypes = {
+  emails: PropTypes.arrayOf(PropTypes.string),
+  phones: PropTypes.arrayOf(PropTypes.string),
+  onSubmit: PropTypes.func.isRequired,
+};
+
+RequestForm.defaultProps = {
+  emails: [''],
+  phones: [''],
+};
+
+export default RequestForm;

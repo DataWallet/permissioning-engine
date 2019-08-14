@@ -2,7 +2,16 @@ import React from 'react';
 import {Box, Button as GrommetButton} from 'grommet';
 import * as PropTypes from 'prop-types';
 
-const Button = ({children, color, label, onClick, size, ...buttonProps}) => {
+const Button = ({
+  children,
+  color,
+  label,
+  onClick,
+  size,
+  width,
+  border,
+  ...buttonProps
+}) => {
   let pad;
   let round = 'small';
 
@@ -31,7 +40,14 @@ const Button = ({children, color, label, onClick, size, ...buttonProps}) => {
 
   return (
     <GrommetButton plain color="transparent" onClick={onClick} {...buttonProps}>
-      <Box background={color} pad={pad} round={round} align="center" width="medium">
+      <Box
+        background={color}
+        pad={pad}
+        round={round}
+        align="center"
+        width={width}
+        border={border}
+      >
         {children || label}
       </Box>
     </GrommetButton>
@@ -43,6 +59,7 @@ Button.defaultProps = {
   label: null,
   onClick: () => {},
   size: 'medium',
+  width: 'medium',
 };
 
 Button.propTypes = {
@@ -50,6 +67,7 @@ Button.propTypes = {
   label: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
   onClick: PropTypes.func,
   size: PropTypes.oneOf(['small', 'medium', 'large']),
+  width: PropTypes.string,
   ...GrommetButton.propTypes,
 };
 

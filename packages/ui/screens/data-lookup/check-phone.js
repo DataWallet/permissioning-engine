@@ -1,0 +1,90 @@
+import React, {useState} from 'react';
+import PropTypes from 'prop-types';
+import {Box, Text} from 'grommet';
+
+import RoundedBox from '../../components/rounded-box';
+import FormattedText from '../../components/formatted-text';
+import Button from '../../components/button';
+import FormField from '../../components/form-field';
+
+const CheckPhone = ({error, phone, onResend, onCancel, onConfirm}) => {
+  const [code, setCode] = useState('');
+
+  return (
+    <Box width="606px" alignSelf="center">
+      <RoundedBox
+        withShadow={false}
+        headerRender={() => (
+          <Box pad={{horizontal: 'large'}}>
+            <FormattedText
+              id="phonecode.title"
+              defaultMessage="We’ve texted you a verification code."
+              margin={{bottom: 'small'}}
+              size="2em"
+              weight="bold"
+            />
+            <FormattedText
+              id="phonecode.subtitle"
+              defaultMessage={`Please check your phone with number ending in ${phone.slice(
+                -2,
+              )} for a six-digit code and enter it in the box below to log in.`}
+              size="large"
+              color="dark-2"
+            />
+          </Box>
+        )}
+        render={() => (
+          <Box pad="large">
+            <FormField
+              placeholder="Enter code"
+              value={code}
+              error={error}
+              onChange={e => setCode(e.target.value)}
+            />
+
+            {error && (
+              <Text color="red" margin={{left: 'small', top: 'small'}}>
+                The entered code is incorrect
+              </Text>
+            )}
+
+            <Text
+              color="primary"
+              onClick={onResend}
+              margin={{left: 'small', vertical: 'medium'}}
+              style={{cursor: 'pointer'}}
+            >
+              Resend code
+            </Text>
+
+            <Box direction="row" justify="end">
+              <Button
+                onClick={onCancel}
+                color="white"
+                border
+                width={null}
+                margin={{right: 'medium'}}
+              >
+                Cancel
+              </Button>
+
+              <Button primary onClick={() => onConfirm(code)} width={null}>
+                Confirm
+              </Button>
+            </Box>
+          </Box>
+        )}
+      />
+    </Box>
+  );
+};
+
+CheckPhone.propTypes = {
+  error: PropTypes.bool.isRequired,
+  phone: PropTypes.string.isRequired,
+  onResend: PropTypes.func.isRequired,
+  onCancel: PropTypes.func.isRequired,
+  onConfirm: PropTypes.func.isRequired,
+};
+
+export default CheckPhone;
