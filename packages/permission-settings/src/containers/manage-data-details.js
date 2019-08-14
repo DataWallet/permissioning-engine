@@ -44,13 +44,22 @@ function ManageDataDetailsDisplay({categoryId, useCaseId}) {
       title={name}
       subtitle={description}
       useCases={Object.values(useCases).map(u => ({...u, permissionDetailsParams: {
-        blockChainId: u.activity.sender,
         blockChainMessage: u.activity.msg,
+        blockChainMessageParams: [
+          {
+            description: u.activity.useCase,
+            name: 'useCaseId',
+            value: u.activity.useCaseId,
+          },
+          {
+            description: 'Your Blockchain ID',
+            name: 'sender',
+            value: u.activity.sender,
+          },
+        ],
         blockNumber: u.activity.blockNumber,
         date: u.activity.date,
         transactionHash: u.activity.txHash,
-        useCaseId: u.activity.useCaseId,
-        useCaseName: u.activity.useCase,
       }}))}
       highlightedUseCaseId={useCaseId}
       onToggle={toggle}

@@ -251,8 +251,8 @@ app.get('/users/:user/activity', async (req, res) => {
           txDetails: {
             blockNumber: txData.height,
             msg: txData.tx.value.msg[0].type,
-            sender: txData.tx.value.msg[0].value.sender,
-          }
+            params: txData.tx.value.msg[0].value,
+          },
         })),
     ),
   );

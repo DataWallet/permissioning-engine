@@ -13,14 +13,23 @@ const activities = [
     status: 'Paused',
     href: '1',
     permissionDetailsParams: {
-      blockChainId: '1',
       blockChainMessage: 'message',
+      blockChainMessageParams: [
+        {
+          description: 'Marketing',
+          name: 'useCaseId',
+          value: 'marketing'
+        },
+        {
+          description: 'Your Blockchain ID',
+          name: 'sender',
+          value: 'cosmos1234'
+        }
+      ],
       blockNumber: '1',
       date: 'date',
       explorerUrl: 'https://example.org',
       transactionHash: 'hash',
-      useCaseId: 'marketing',
-      useCaseName: 'Marketing',
     }
    },
   {
@@ -30,14 +39,23 @@ const activities = [
     status: 'Requested',
     href: '2',
     permissionDetailsParams: {
-      blockChainId: '1',
       blockChainMessage: 'message',
+      blockChainMessageParams: [
+        {
+          description: 'Marketing',
+          name: 'useCaseId',
+          value: 'marketing'
+        },
+        {
+          description: 'Your Blockchain ID',
+          name: 'sender',
+          value: 'cosmos1234'
+        }
+      ],
       blockNumber: '1',
       date: 'date',
       explorerUrl: 'https://example.org',
       transactionHash: 'hash',
-      useCaseId: 'marketing',
-      useCaseName: 'Marketing',
     }
   },
   {
@@ -47,14 +65,23 @@ const activities = [
     status: 'Complete',
     href: '3',
     permissionDetailsParams: {
-      blockChainId: '1',
       blockChainMessage: 'message',
+      blockChainMessageParams: [
+        {
+          description: 'Marketing',
+          name: 'useCaseId',
+          value: 'marketing'
+        },
+        {
+          description: 'Your Blockchain ID',
+          name: 'sender',
+          value: 'cosmos1234'
+        }
+      ],
       blockNumber: '1',
       date: 'date',
       explorerUrl: 'https://example.org',
       transactionHash: 'hash',
-      useCaseId: 'marketing',
-      useCaseName: 'Marketing',
     }
   },
   {
@@ -64,14 +91,23 @@ const activities = [
     status: 'Paused',
     href: '4',
     permissionDetailsParams: {
-      blockChainId: '1',
       blockChainMessage: 'message',
+      blockChainMessageParams: [
+        {
+          description: 'Marketing',
+          name: 'useCaseId',
+          value: 'marketing'
+        },
+        {
+          description: 'Your Blockchain ID',
+          name: 'sender',
+          value: 'cosmos1234'
+        }
+      ],
       blockNumber: '1',
       date: 'date',
       explorerUrl: 'https://example.org',
       transactionHash: 'hash',
-      useCaseId: 'marketing',
-      useCaseName: 'Marketing',
     }
   },
 ];
