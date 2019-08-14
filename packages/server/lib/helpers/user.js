@@ -1,9 +1,9 @@
 import nanoid from 'nanoid';
 
-import redis from './redis';
+import redis from '../services/redis';
 import generateCode from './code';
 
-const KEY = 'no-account:';
+const KEY = 'data-lookup-user:';
 
 export const PENDING = 'pending';
 export const CONFIRMED = 'confirmed';

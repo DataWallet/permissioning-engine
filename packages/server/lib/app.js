@@ -25,6 +25,7 @@ import {
 import * as config from './config';
 import logger from './logger';
 import STATUSES from './statuses';
+import dataLookup from './services/data-lookup';
 
 const app = express();
 
@@ -325,5 +326,7 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
     sender: adminData.cosmosAddress,
   });
 });
+
+app.use('/data-lookup', dataLookup);
 
 export default app;

@@ -1,5 +1,5 @@
 import debug from 'debug';
-import {getUser, updateUser, CONFIRMED} from '../helpers/user';
+import {getUser, updateUser, CONFIRMED} from '../../helpers/user';
 
 const log = debug('request-service:confirm');
 

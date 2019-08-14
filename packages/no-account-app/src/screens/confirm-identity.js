@@ -25,19 +25,19 @@ const ConfirmIdentityContainer = ({history, match}) => {
   }, [id]);
 
   // go to phone code confirmation
-  function onConfirmPhone(phone) {
-    history.push(`/confirm-identity/${id}/phone`, {id, phone});
+  function onConfirmPhone(uid, phone) {
+    history.push(`/confirm-identity/${uid}/phone`, {id: uid, phone});
   }
 
   // remove a specific email address
-  function onRemoveEmail(primaryEmail, email) {
-    removeUserIdentity(primaryEmail, {email});
+  function onRemoveEmail(uid, email) {
+    removeUserIdentity(uid, {email});
     setEmails(emails.filter(e => e.id !== email));
   }
 
   // remove a specific phone number
-  function onRemovePhone(primaryEmail, phone) {
-    removeUserIdentity(primaryEmail, {phone});
+  function onRemovePhone(uid, phone) {
+    removeUserIdentity(uid, {phone});
     setPhones(phones.filter(p => p.id !== phone));
   }
 
