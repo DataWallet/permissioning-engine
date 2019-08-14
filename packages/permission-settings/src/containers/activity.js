@@ -5,6 +5,28 @@ import {Box, Heading} from 'grommet';
 
 import Activity from '../state/activity';
 
+function makeDescription({activity, name}) {
+  if (name === 'sender') {
+    return 'Your Blockchain ID'
+  }
+  if (name === 'useCaseId') {
+    return activity.useCase
+  }
+  if (name === 'dataPointGroupId') {
+    return activity.dataPointGroup
+  }
+  if (name === 'dataPointGroupRequestId') {
+    return 'ID of your request'
+  }
+  if (name === 'action') {
+    return 'Your selected action'
+  }
+  if (name === 'user') {
+    return 'Your user ID'
+  }
+  return null;
+}
+
 function ActivityDisplay() {
   const {error, fetch, fetching, activity} = Activity.useContainer();
   useEffect(() => fetch(), []);
@@ -35,7 +57,23 @@ function ActivityDisplay() {
     );
   }
 
-  return <ActivityScreen activities={activity} />;
+  return <ActivityScreen activities={activity.map(a => ({
+    ...a,
+    txDetailsParams: {
+      blockChainId: a.txDetails.sender,
+      blockChainMessage: a.txDetails.msg,
+      blockChainMessageParams: Object.entries(a.txDetails.params).map(([name, value]) => ({
+        description: makeDescription({name, activity: a}),
+        name,
+        value,
+      })),
+      blockNumber: a.txDetails.blockNumber,
+      date: a.date,
+      transactionHash: a.txHash,
+      useCaseId: a.useCaseId || a.dataPointGroupId,
+      useCaseName: a.useCase || a.dataPointGroup
+    }
+  }))} />;
 }
 
 export default function ActivityContainer() {

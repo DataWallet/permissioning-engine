@@ -88,7 +88,9 @@ app.get('/permissions/data-point-groups', async (req, res) => {
 
 app.get('/users/:user/data-point-group-requests', async (req, res) => {
   const response = await fetch(
-    `${config.cosmosRestUrl}/permissions/users/${req.params.user}/data-point-group-requests`,
+    `${config.cosmosRestUrl}/permissions/users/${
+      req.params.user
+    }/data-point-group-requests`,
   ).then(cosmosRes => cosmosRes.json());
   res.json(response);
 });
@@ -113,7 +115,9 @@ app.post('/users/:user/data-point-group-requests', async (req, res) => {
 
     // eslint-disable-next-line
     const dataPointGroup = await fetch(
-      `${config.cosmosRestUrl}/permissions/data-point-groups/${dataPointGroupId}`,
+      `${
+        config.cosmosRestUrl
+      }/permissions/data-point-groups/${dataPointGroupId}`,
     ).then(x => x.json());
 
     trackActivity(user, {
@@ -227,7 +231,9 @@ app.delete('/permissions/categories/:categoryId', async (req, res) => {
 
 app.get('/users/:user/opted-out-use-cases', async (req, res) => {
   const response = await fetch(
-    `${config.cosmosRestUrl}/permissions/users/${req.params.user}/opted-out-use-cases`,
+    `${config.cosmosRestUrl}/permissions/users/${
+      req.params.user
+    }/opted-out-use-cases`,
   )
     .then(cosmosRes => cosmosRes.json())
     .then(json => (!json ? [] : json));
@@ -235,8 +241,22 @@ app.get('/users/:user/opted-out-use-cases', async (req, res) => {
 });
 
 app.get('/users/:user/activity', async (req, res) => {
-  const activity = await getActivity(req.params.user);
-  return res.json(activity);
+  const activityList = await getActivity(req.params.user);
+  const activityListWithTxDetails = await Promise.all(
+    activityList.map(activity =>
+      fetch(`${config.cosmosRestUrl}/txs/${activity.txHash}`)
+        .then(r => r.json())
+        .then(txData => ({
+          ...activity,
+          txDetails: {
+            blockNumber: txData.height,
+            msg: txData.tx.value.msg[0].type,
+            params: txData.tx.value.msg[0].value,
+          },
+        })),
+    ),
+  );
+  return res.json(activityListWithTxDetails);
 });
 
 app.get('/users/:user/activity/category/:categoryId', async (req, res) => {

@@ -12,6 +12,25 @@ const activities = [
     useCase: 'Direct Email Campaigns',
     status: 'Paused',
     href: '1',
+    txDetailsParams: {
+      blockChainMessage: 'message',
+      blockChainMessageParams: [
+        {
+          description: 'Marketing',
+          name: 'useCaseId',
+          value: 'marketing'
+        },
+        {
+          description: 'Your Blockchain ID',
+          name: 'sender',
+          value: 'cosmos1234'
+        }
+      ],
+      blockNumber: '1',
+      date: 'date',
+      explorerUrl: 'https://example.org',
+      transactionHash: 'hash',
+    }
    },
   {
     id: 2,
@@ -19,6 +38,25 @@ const activities = [
     useCase: 'Data Download',
     status: 'Requested',
     href: '2',
+    txDetailsParams: {
+      blockChainMessage: 'message',
+      blockChainMessageParams: [
+        {
+          description: 'Marketing',
+          name: 'useCaseId',
+          value: 'marketing'
+        },
+        {
+          description: 'Your Blockchain ID',
+          name: 'sender',
+          value: 'cosmos1234'
+        }
+      ],
+      blockNumber: '1',
+      date: 'date',
+      explorerUrl: 'https://example.org',
+      transactionHash: 'hash',
+    }
   },
   {
     id: 3,
@@ -26,6 +64,25 @@ const activities = [
     useCase: 'Data Deletion',
     status: 'Complete',
     href: '3',
+    txDetailsParams: {
+      blockChainMessage: 'message',
+      blockChainMessageParams: [
+        {
+          description: 'Marketing',
+          name: 'useCaseId',
+          value: 'marketing'
+        },
+        {
+          description: 'Your Blockchain ID',
+          name: 'sender',
+          value: 'cosmos1234'
+        }
+      ],
+      blockNumber: '1',
+      date: 'date',
+      explorerUrl: 'https://example.org',
+      transactionHash: 'hash',
+    }
   },
   {
     id: 4,
@@ -33,6 +90,25 @@ const activities = [
     useCase: 'Direct Email Campaigns',
     status: 'Paused',
     href: '4',
+    txDetailsParams: {
+      blockChainMessage: 'message',
+      blockChainMessageParams: [
+        {
+          description: 'Marketing',
+          name: 'useCaseId',
+          value: 'marketing'
+        },
+        {
+          description: 'Your Blockchain ID',
+          name: 'sender',
+          value: 'cosmos1234'
+        }
+      ],
+      blockNumber: '1',
+      date: 'date',
+      explorerUrl: 'https://example.org',
+      transactionHash: 'hash',
+    }
   },
 ];
 

@@ -18,7 +18,7 @@ const IntlProviderDecorator = storyFn => (
 );
 addDecorator(IntlProviderDecorator);
 
-require('./modals/permissioning-app/permission-details-modal');
+require('./modals/permissioning-app/tx-details-modal');
 require('./components/permission-settings/layout');
 require('./components/permission-settings/permission-container');
 require('./screens/activity');

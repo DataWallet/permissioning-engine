@@ -8,15 +8,26 @@ import ManageDataDetails, {
 import theme from '../../utils/theme';
 import StoryIntl from '../../utils/story-intl';
 
-const permissionDetailsParams = {
-          date:"10:07 24/08/2019",
-          useCaseName:"Direct Email Campaigns",
-          useCaseId:"547deaf7-7620-4434-95b3-58675999c4b7",
-          blockChainId:"cosmos1xrrz0ex7zsvqfg3twdjx9m3zjmk36fnqe4wpgu",
-          blockChainMessage:"AddOptedOutUseCaseToUser",
-          blockNumber:"5513415",
-          transactionHash:"22140E794F78B853E29C810F7FE59260B610E845D0315E82F68162DCB8DD9C81",
-}
+const txDetailsParams = {
+  blockChainMessage: 'AddOptedOutUseCaseToUser',
+  blockChainMessageParams: [
+    {
+      description: 'Direct Email Campaigns',
+      name: 'useCaseId',
+      value: '547deaf7-7620-4434-95b3-58675999c4b7',
+    },
+    {
+      description: 'Your Blockchain ID',
+      name: 'sender',
+      value: 'cosmos1xrrz0ex7zsvqfg3twdjx9m3zjmk36fnqe4wpgu',
+    },
+  ],
+  blockNumber: '5513415',
+  date: '10:07 24/08/2019',
+  transactionHash:
+    '22140E794F78B853E29C810F7FE59260B610E845D0315E82F68162DCB8DD9C81',
+};
+
 storiesOf('Screens/Use Cases', module)
   .addDecorator(StoryRouter())
   .addDecorator(StoryIntl())
@@ -26,76 +37,85 @@ storiesOf('Screens/Use Cases', module)
     </Container>
   ))
   .add('Default', () => {
-
     const [optedIn, setOptedIn] = useState(false);
     const [fetching, setFetching] = useState(false);
     return (
-    <Container boxBackground="light-2" theme={theme}>
-      <ManageDataDetails
-        title="Some category title"
-        subtitle="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
-        onToggle={() => {setFetching(true); setTimeout( () => {
-         setOptedIn(!optedIn)
-        setFetching(false);
-        }, 1000) }}
-        useCases={[
-          {
-            name: 'Gps Coords',
-            shortDescription:
-              'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-            description:
-              'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-            dataPointGroups: [
-              {
-                id: 'telemetry',
-                name: 'Telemetry',
+      <Container boxBackground="light-2" theme={theme}>
+        <ManageDataDetails
+          title="Some category title"
+          subtitle="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
+          onToggle={() => {
+            setFetching(true);
+            setTimeout(() => {
+              setOptedIn(!optedIn);
+              setFetching(false);
+            }, 1000);
+          }}
+          useCases={[
+            {
+              name: 'Gps Coords',
+              shortDescription:
+                'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+              description:
+                'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+              dataPointGroups: [
+                {
+                  id: 'telemetry',
+                  name: 'Telemetry',
+                },
+              ],
+              optedIn,
+              fetching,
+              txDetailsParams,
+            },
+            {
+              handleToggleChange: () => {
+                setFetching(true);
+                setTimeout(() => {
+                  setOptedIn(!optedIn);
+                  setFetching(false);
+                }, 1000);
               },
-            ],
-                optedIn,
-        fetching,
-        permissionDetailsParams,
-          },
-          {
-                handleToggleChange:() => {setFetching(true); setTimeout( () => {
-                 setOptedIn(!optedIn)
-                setFetching(false);
-                }, 1000) },
-            name: 'Abs Metrics',
-            shortDescription:
-              'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-            description:
-              'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-            dataPointGroups: [
-              {
-                id: 'telemetry',
-                name: 'Telemetry',
+              name: 'Abs Metrics',
+              shortDescription:
+                'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+              description:
+                'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+              dataPointGroups: [
+                {
+                  id: 'telemetry',
+                  name: 'Telemetry',
+                },
+              ],
+              optedIn,
+              fetching,
+              txDetailsParams,
+            },
+            {
+              handleToggleChange: () => {
+                setFetching(true);
+                setTimeout(() => {
+                  setOptedIn(!optedIn);
+                  setFetching(false);
+                }, 1000);
               },
-            ],
-                optedIn,
-                fetching,
-                permissionDetailsParams,
-          },
-          {
-                handleToggleChange:() => {setFetching(true); setTimeout( () => {
-                 setOptedIn(!optedIn)
-                setFetching(false);
-                }, 1000) },
-            name: 'Gas Consumption',
-            shortDescription:
-              'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-            description:
-              'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-            dataPointGroups: [
-              {
-                id: 'telemetry',
-                name: 'Telemetry',
-              },
-            ],
-                optedIn,
-                fetching,
-        permissionDetailsParams,
-          },
-        ]}
-      />
-    </Container>
-  )});
+              name: 'Gas Consumption',
+              shortDescription:
+                'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+              description:
+                'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+              dataPointGroups: [
+                {
+                  id: 'telemetry',
+                  name: 'Telemetry',
+                },
+              ],
+              optedIn,
+              fetching,
+              txDetailsParams,
+            },
+          ]}
+        />
+      </Container>
+    );
+  });
