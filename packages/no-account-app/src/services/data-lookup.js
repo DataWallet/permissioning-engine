@@ -1,6 +1,6 @@
 import {stringify} from 'querystring';
 
-const SERVICE_URL = 'http://localhost:5000';
+const SERVICE_URL = 'http://localhost:5000/data-lookup';
 const FRONTEND_URL = 'http://localhost:1234';
 
 // url the server should redirect to after confirming an identity
