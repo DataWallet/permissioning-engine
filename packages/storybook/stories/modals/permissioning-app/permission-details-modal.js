@@ -13,14 +13,15 @@ const PermissionDetailsModalStory = () => {
       <Button label="click me!" onClick={() => setVisible(true)} />
       {visible &&
         <PermissionDetailsModal
-          onDismiss={() => setVisible(false)}
-          date="10:07 24/08/2019"
-          useCaseName="Direct Email Campaigns"
-          useCaseId="547deaf7-7620-4434-95b3-58675999c4b7"
           blockChainId="cosmos1xrrz0ex7zsvqfg3twdjx9m3zjmk36fnqe4wpgu"
           blockChainMessage="AddOptedOutUseCaseToUser"
           blockNumber="5513415"
+          date="10:07 24/08/2019"
+          explorerUrl="https://example.org"
+          onDismiss={() => setVisible(false)}
           transactionHash="22140E794F78B853E29C810F7FE59260B610E845D0315E82F68162DCB8DD9C81"
+          useCaseId="547deaf7-7620-4434-95b3-58675999c4b7"
+          useCaseName="Direct Email Campaigns"
         />
       }
     </Container>
