@@ -10,7 +10,7 @@ export async function handleLookup(req) {
 
   const status = link ? 'data_found' : 'no_data_found';
   await updateRequest(user, requestId, {
-    status: 'data_found',
+    status,
     link,
   });
 
@@ -19,8 +19,8 @@ export async function handleLookup(req) {
       action: status,
       sender: adminData.cosmosAddress,
       user,
-      // dataPointGroupId: '',
-      // dataPointGroupRequestId: '',
+      dataPointGroupId: '*',
+      dataPointGroupRequestId: requestId,
     }),
   );
 }
