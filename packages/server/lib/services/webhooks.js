@@ -1,7 +1,7 @@
 import logger from '../logger';
 
 import {updateRequest, getRequest} from './request-storage';
-import {addDataPointGroupRequestToUser} from '../../scripts/newmsgs';
+import {updateUserDataPointRequestGroup} from '../../scripts/newmsgs';
 import sendSignedMessage, {adminData} from './cosmos';
 
 export async function handleLookup(req) {
@@ -15,11 +15,11 @@ export async function handleLookup(req) {
   });
 
   await sendSignedMessage(
-    addDataPointGroupRequestToUser({
-      action: status,
+    updateUserDataPointRequestGroup({
+      status,
       sender: adminData.cosmosAddress,
       user,
-      dataPointGroupId: '*',
+      dataPointGroupId: '',
       dataPointGroupRequestId: requestId,
     }),
   );
@@ -35,8 +35,8 @@ export async function handleDownload(req) {
 
   const {dataPointGroupId} = await getRequest(user, requestId);
   return sendSignedMessage(
-    addDataPointGroupRequestToUser({
-      action: 'download-ready',
+    updateUserDataPointRequestGroup({
+      status: 'download-ready',
       sender: adminData.cosmosAddress,
       user,
       dataPointGroupId,
@@ -53,8 +53,8 @@ export async function handleDeletion(req) {
   });
   const {dataPointGroupId} = await getRequest(user, requestId);
   return sendSignedMessage(
-    addDataPointGroupRequestToUser({
-      action: 'deleted',
+    updateUserDataPointRequestGroup({
+      status: 'deleted',
       sender: adminData.cosmosAddress,
       user,
       dataPointGroupId,
