@@ -1,0 +1,72 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import {Anchor, Box, Button, Text} from 'grommet';
+import FormattedText from '../../components/formatted-text';
+
+export default function RequestData({address, downloadLink, email, phone, status, type}) {
+  const showData = (type === "look_up" || type === "download" && status !== "ready");
+  return (
+    <Box border={{side: "top", color:"light-2", style: showData || status === 'ready' ? 'solid': 'none'}} pad={{horizontal: "medium"}} width="large">
+      {(type === "look_up" || type === "download" && status !== "ready") &&  <>
+      <Box direction="row" border={{side: "bottom", color:"light-2"}} pad={{vertical: "medium", horizontal:"medium"}} >
+        <Box width="xsmall">
+          <FormattedText id="requests-data.address" defaultMessage="Address" color="dark-1" />
+        </Box>
+        <Box pad={{left: "large"}}>
+          <Text color="dark-2">
+            {address}
+          </Text>
+        </Box>
+      </Box>
+      <Box direction="row" border={{side: "bottom", color:"light-2"}} pad={{vertical: "medium", horizontal:"medium"}} >
+        <Box width="xsmall">
+          <FormattedText id="requests-data.phone" defaultMessage="Phone" color="dark-1" />
+        </Box>
+        <Box pad={{left: "large"}}>
+          <Text color="dark-2">
+            {phone}
+          </Text>
+        </Box>
+      </Box>
+      <Box direction="row" border={{side: "bottom", color:"light-2"}} pad={{vertical: "medium", horizontal:"medium"}} >
+        <Box width="xsmall">
+          <FormattedText id="requests-data.email" defaultMessage="Email" color="dark-1" />
+        </Box>
+        <Box pad={{left: "large"}}>
+          <Text color="dark-2">
+            {email}
+          </Text>
+        </Box>
+      </Box>
+  </>
+      }
+      {downloadLink &&
+        <Box pad={{vertical: "large", horizontal: "medium"}} align="end">
+          <Box background="primary" width="10em" height="3.5em" justify="center" round="small">
+            <Button
+              label={<Anchor href={downloadLink} label={<FormattedText id="requests.download" defaultMessage="Download" color="light-1"/>} />}
+            />
+          </Box>
+        </Box>
+      }
+    </Box>
+  );
+}
+
+RequestData.defaultProps = {
+  address: null,
+  downloadLink: null,
+  email: null,
+  phone: null,
+  status: null,
+  type: null,
+}
+
+RequestData.propTypes = {
+  address: PropTypes.string,
+  downloadLink: PropTypes.string,
+  email: PropTypes.string,
+  phone: PropTypes.string,
+  status: PropTypes.string,
+  type: PropTypes.string,
+}
