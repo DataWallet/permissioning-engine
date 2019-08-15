@@ -34,8 +34,3 @@ require('./screens/data-lookup/check-existing');
 require('./screens/data-lookup/existing-request');
 require('./screens/data-lookup/check-phone');
 require('./screens/user-requests');
-require('./screens/request/home');
-require('./screens/request/request-form');
-require('./screens/request/confirm-identity');
-require('./screens/request/wait');
-require('./modals/permissioning-app/permission-details-modal');

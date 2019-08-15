@@ -3,7 +3,7 @@ import Container from '@datawallet/ui';
 import {storiesOf} from '@storybook/react';
 import useTheme from '@datawallet/ui/use-theme';
 import addCustomTheme from '@datawallet/ui/theme';
-import Requests from '@datawallet/ui/screens/user_requests';
+import Requests from '@datawallet/ui/screens/user-requests';
 
 const requests = [{
   status: 'in_progress',
