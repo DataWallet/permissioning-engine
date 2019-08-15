@@ -21,6 +21,7 @@ import {
   addOptedOutUseCaseToUser,
   removeOptedOutUseCaseFromUser,
   addDataPointGroupRequestToUser,
+  addUseCase,
 } from '../scripts/newmsgs';
 import * as config from './config';
 import logger from './logger';
@@ -324,6 +325,20 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
     status: STATUSES.OPT_IN,
     sender: adminData.cosmosAddress,
   });
+});
+
+app.post('/permissions/use-cases', async (req, res) => {
+  const {name, shortDescription, longDescription} = req.body;
+
+  const cosmosAction = addUseCase({
+    name,
+    shortDescription,
+    longDescription,
+    sender: adminData.cosmosAddress,
+  });
+
+  await sendSignedMessage(cosmosAction);
+  res.status(201).send();
 });
 
 export default app;

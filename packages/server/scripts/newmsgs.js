@@ -13,10 +13,11 @@ export const addUseCase = ({
   },
 });
 
-export const addDataPointGroup = ({name, sender}) => ({
+export const addDataPointGroup = ({name, description, sender}) => ({
   type: 'permissions/AddDataPointGroup',
   value: {
     name,
+    description,
     sender,
   },
 });
