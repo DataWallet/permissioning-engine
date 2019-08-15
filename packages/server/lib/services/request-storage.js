@@ -19,6 +19,11 @@ export async function getRequests(userId) {
   return items.map(a => JSON.parse(a));
 }
 
+export async function getRequest(userId, requestId) {
+  const items = await getRequests(userId);
+  return items.find(i => i.requestId === requestId);
+}
+
 export async function updateRequest(userId, requestId, updates) {
   const items = await getRequests(userId);
   const index = items.findIndex(value => value.requestId === requestId);
