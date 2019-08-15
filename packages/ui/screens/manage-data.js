@@ -64,7 +64,7 @@ export default function ManageData({
               />
               <FormattedText
                 id="manage-data-point.subtitle"
-                defaultMessage="We use your data to improve Starbucks services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
+                defaultMessage="Select the data you'd like to download, and we'll prepare a copy for you. You can also request to have your data deleted. This process may take up to seven days."
                 size="large"
               />
             </Box>
