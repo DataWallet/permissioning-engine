@@ -1,0 +1,36 @@
+import storageImplementation from './redis';
+
+const getKey = userId => `user_requests_${userId}`;
+
+export async function createRequest(userId, action, data) {
+  return storageImplementation.lpush(
+    getKey(userId),
+    JSON.stringify({
+      ...data,
+      action,
+      requested_ts: Date.now(),
+      status: 'pending',
+    }),
+  );
+}
+
+export async function getRequests(userId) {
+  const items = await storageImplementation.lrange(getKey(userId), 0, -1);
+  return items.map(a => JSON.parse(a));
+}
+
+export async function updateRequest(userId, requestId, updates) {
+  const items = await getRequests(userId);
+  const index = items.findIndex(value => value.requestId === requestId);
+  const item = items.find(value => value.requestId === requestId);
+
+  await storageImplementation.lset(
+    getKey(userId),
+    index,
+    JSON.stringify({
+      ...item,
+      ...updates,
+      done_ts: Date.now(),
+    }),
+  );
+}

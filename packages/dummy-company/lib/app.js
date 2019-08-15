@@ -1,0 +1,88 @@
+import bodyParser from 'body-parser';
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
+import debugConfig from 'debug';
+import fetch from 'isomorphic-fetch';
+import express from 'express';
+import helmet from 'helmet';
+import logger from 'morgan';
+
+import {url} from './config';
+
+const app = express();
+const debug = debugConfig('dummy-company:app');
+
+app.use(logger('tiny'));
+app.use(helmet());
+app.set('trust proxy', true); // for nginx + cloudflare
+app.use(bodyParser.json());
+app.use(cookieParser());
+
+const corsOptions = {
+  origin: '*',
+  methods: ['GET', 'PUT', 'POST', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true,
+};
+app.use(cors(corsOptions));
+
+const post = (path, data) =>
+  fetch(url + path, {
+    method: 'post',
+    headers: {
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify(data),
+  });
+
+const handlers = {
+  download: body => {
+    const {requestId, user, dataPointGroupId} = body;
+    post('/webhooks/download-complete', {
+      requestId,
+      user,
+      dataPointGroupId,
+      link: `https://app.fake-company.com/downloads/${Math.random()
+        .toString(36)
+        .substring(7)}.zip`,
+    });
+  },
+  delete: body => {
+    const {requestId, user} = body;
+    post('/webhooks/deletion-complete', {
+      requestId,
+      user,
+    });
+  },
+  lookup: body => {
+    const {requestId, user} = body;
+    const exists = Math.random() > 0.5;
+    if (exists) {
+      post('/webhooks/lookup-complete', {
+        requestId,
+        user,
+        link: `https://app.fake-company.com/downloads/${Math.random()
+          .toString(36)
+          .substring(7)}.zip`,
+      });
+    } else {
+      post('/webhooks/lookup-complete', {
+        requestId,
+        user,
+      });
+    }
+  },
+};
+
+app.post('/requests/:action', async (req, res) => {
+  res.status(200).send();
+  const responseTime = Math.random() * 10000;
+  debug(
+    `${req.params.action} request will respond in ${responseTime /
+      1000} seconds`,
+  );
+  await new Promise(resolve => setTimeout(resolve, responseTime));
+  handlers[req.params.action](req.body);
+});
+
+export default app;

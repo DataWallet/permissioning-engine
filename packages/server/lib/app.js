@@ -17,6 +17,8 @@ import {
   addItem as trackActivity,
   getItems as getActivity,
 } from './services/user-activity-storage';
+import {createRequest, getRequests} from './services/request-storage';
+
 import {
   addOptedOutUseCaseToUser,
   removeOptedOutUseCaseFromUser,
@@ -26,12 +28,17 @@ import * as config from './config';
 import logger from './logger';
 import STATUSES from './statuses';
 import dataLookup from './services/data-lookup';
+import {
+  handleDeletion,
+  handleDownload,
+  handleLookup,
+} from './services/webhooks';
 
 const app = express();
 
 const expressLogger = expressPino({logger});
 
-app.use(expressLogger);
+// app.use(expressLogger);
 app.use(helmet());
 app.set('trust proxy', true); // for nginx + cloudflare
 app.use(bodyParser.json());
@@ -87,12 +94,15 @@ app.get('/permissions/data-point-groups', async (req, res) => {
 });
 
 app.get('/users/:user/data-point-group-requests', async (req, res) => {
-  const response = await fetch(
-    `${config.cosmosRestUrl}/permissions/users/${
-      req.params.user
-    }/data-point-group-requests`,
-  ).then(cosmosRes => cosmosRes.json());
-  res.json(response);
+  // const response = await fetch(
+  //   `${config.cosmosRestUrl}/permissions/users/${
+  //     req.params.user
+  //   }/data-point-group-requests`,
+  // ).then(cosmosRes => cosmosRes.json());
+  // res.json(response);
+
+  const requests = await getRequests(req.params.user);
+  res.json(requests);
 });
 
 app.post('/users/:user/data-point-group-requests', async (req, res) => {
@@ -115,9 +125,7 @@ app.post('/users/:user/data-point-group-requests', async (req, res) => {
 
     // eslint-disable-next-line
     const dataPointGroup = await fetch(
-      `${
-        config.cosmosRestUrl
-      }/permissions/data-point-groups/${dataPointGroupId}`,
+      `${config.cosmosRestUrl}/permissions/data-point-groups/${dataPointGroupId}`,
     ).then(x => x.json());
 
     trackActivity(user, {
@@ -127,6 +135,22 @@ app.post('/users/:user/data-point-group-requests', async (req, res) => {
       txHash: hash,
       status: action,
       sender: adminData.cosmosAddress,
+    });
+
+    createRequest(user, action, {
+      dataPointGroupId,
+      requestId: dataPointGroupRequestId,
+    });
+    fetch(`http://localhost:7777/requests/${action}`, {
+      headers: {
+        'content-type': 'application/json',
+      },
+      method: 'post',
+      body: JSON.stringify({
+        dataPointGroupRequestId,
+        dataPointGroupId,
+        user,
+      }),
     });
   }
 
@@ -231,9 +255,7 @@ app.delete('/permissions/categories/:categoryId', async (req, res) => {
 
 app.get('/users/:user/opted-out-use-cases', async (req, res) => {
   const response = await fetch(
-    `${config.cosmosRestUrl}/permissions/users/${
-      req.params.user
-    }/opted-out-use-cases`,
+    `${config.cosmosRestUrl}/permissions/users/${req.params.user}/opted-out-use-cases`,
   )
     .then(cosmosRes => cosmosRes.json())
     .then(json => (!json ? [] : json));
@@ -348,5 +370,20 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
 });
 
 app.use('/data-lookup', dataLookup);
+
+app.post('/webhooks/download-complete', (req, res) => {
+  res.status(200).send();
+  handleDownload(req);
+});
+
+app.post('/webhooks/deletion-complete', (req, res) => {
+  res.status(200).send();
+  handleDeletion(req);
+});
+
+app.post('/webhooks/lookup-complete', async (req, res) => {
+  res.status(200).send();
+  handleLookup(req);
+});
 
 export default app;
