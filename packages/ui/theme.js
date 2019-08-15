@@ -38,6 +38,7 @@ export const datawalletTheme = {
       'dark-3': '#BEBEBE',
       'dark-4': '#E0E0E0',
       'blue-1': '#183043',
+      'alert': '#ED4B3D',
       primary: REPLACEMENTS.primary,
       text: {
         dark: '#000',
@@ -53,6 +54,10 @@ export const datawalletTheme = {
   },
   anchor: {
     fontWeight: 400,
+    hover: {
+      textDecoration: 'none'
+    }
+
   },
   button: {
     border: {

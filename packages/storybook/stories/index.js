@@ -33,3 +33,4 @@ require('./screens/data-lookup/check-email');
 require('./screens/data-lookup/check-existing');
 require('./screens/data-lookup/existing-request');
 require('./screens/data-lookup/check-phone');
+require('./screens/user-requests');
