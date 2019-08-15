@@ -147,7 +147,7 @@ app.post('/users/:user/data-point-group-requests', async (req, res) => {
       },
       method: 'post',
       body: JSON.stringify({
-        dataPointGroupRequestId,
+        requestId: dataPointGroupRequestId,
         dataPointGroupId,
         user,
       }),
