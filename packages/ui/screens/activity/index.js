@@ -21,7 +21,7 @@ export default function Activity({activities}) {
             />
             <FormattedText
               id="activity.subtitle"
-              defaultMessage="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
+              defaultMessage="Includes your data use settings, data sharing, data download and deletion requests."
               size="large"
               color="dark-2"
             />
