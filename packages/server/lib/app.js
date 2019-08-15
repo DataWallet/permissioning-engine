@@ -36,7 +36,7 @@ const app = express();
 
 const expressLogger = expressPino({logger});
 
-// app.use(expressLogger);
+app.use(expressLogger);
 app.use(helmet());
 app.set('trust proxy', true); // for nginx + cloudflare
 app.use(bodyParser.json());
