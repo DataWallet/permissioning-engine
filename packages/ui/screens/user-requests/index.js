@@ -19,7 +19,7 @@ export default function Requests({
           headerRender={() => <RequestHeader {...request}/>}
           headerPadding={{vertical: "large", horizontal: "large"}}
           render={() => <RequestData {...request} />}
-          renderBackground="light-1"
+          contentBackgroundColor="light-1"
         />
       ))}
   </Content>

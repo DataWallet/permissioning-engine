@@ -2,12 +2,13 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {Anchor, Box, Button, Text} from 'grommet';
 import FormattedText from '../../components/formatted-text';
+import {READY, DOWNLOAD, LOOK_UP} from './constants';
 
 export default function RequestData({address, downloadLink, email, phone, status, type}) {
-  const showData = (type === "look_up" || type === "download" && status !== "ready");
+  const showData = (type === LOOK_UP || type === DOWNLOAD  && status !== READY);
   return (
     <Box border={{side: "top", color:"light-2", style: showData || status === 'ready' ? 'solid': 'none'}} pad={{horizontal: "medium"}} width="large">
-      {(type === "look_up" || type === "download" && status !== "ready") &&  <>
+      {(type === LOOK_UP || type === DOWNLOAD  && status !== READY) &&  <>
       <Box direction="row" border={{side: "bottom", color:"light-2"}} pad={{vertical: "medium", horizontal:"medium"}} >
         <Box width="xsmall">
           <FormattedText id="requests-data.address" defaultMessage="Address" color="dark-1" />
