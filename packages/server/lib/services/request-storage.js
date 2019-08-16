@@ -8,7 +8,7 @@ export async function createRequest(userId, action, data) {
     JSON.stringify({
       ...data,
       action,
-      requested_ts: Date.now(),
+      requestedTs: Date.now(),
       status: 'pending',
     }),
   );
@@ -35,7 +35,7 @@ export async function updateRequest(userId, requestId, updates) {
     JSON.stringify({
       ...item,
       ...updates,
-      done_ts: Date.now(),
+      doneTs: Date.now(),
     }),
   );
 }
