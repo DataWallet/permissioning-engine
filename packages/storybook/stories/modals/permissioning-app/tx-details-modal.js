@@ -25,6 +25,21 @@ const txDetailsParams = {
     '22140E794F78B853E29C810F7FE59260B610E845D0315E82F68162DCB8DD9C81',
 };
 
+const txDetailsParamsLong = {
+  ...txDetailsParams,
+  blockChainMessageParams: [
+    {
+      ...txDetailsParams.blockChainMessageParams[0],
+      description: 'A description a tiny bit longer than usual',
+    },
+    {
+      ...txDetailsParams.blockChainMessageParams[1],
+      description:
+        'A description waaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay longer than usual',
+    },
+  ],
+};
+
 const TxDetailsModalStory = () => {
   const [visible, setVisible] = useState(false);
   return (
@@ -40,6 +55,23 @@ const TxDetailsModalStory = () => {
     </Container>
   );
 };
-storiesOf('Modals/Tx Details', module).add('Default', () => (
-  <TxDetailsModalStory />
-));
+storiesOf('Modals/Tx Details', module)
+  .add('Default', () => (
+    <Container boxBackground="light-1" theme={theme}>
+      <TxDetailsModal
+        onDismiss={() => {}}
+        explorerUrl="https://example.org"
+        {...txDetailsParams}
+      />
+    </Container>
+  ))
+  .add('With Long Strings', () => (
+    <Container boxBackground="light-1" theme={theme}>
+      <TxDetailsModal
+        onDismiss={() => {}}
+        explorerUrl="https://example.org"
+        {...txDetailsParamsLong}
+      />
+    </Container>
+  ))
+  .add('Toggleable', () => <TxDetailsModalStory />);
