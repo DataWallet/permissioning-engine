@@ -1,0 +1,7 @@
+{
+  "type": "website",
+  "bucketPrefix": "permission-settings",
+  "buildDirectory": "./packages/permission-settings/dist",
+  "buildCommand": "npm run --prefix ./packages/permission-settings build",
+  "fileExclusionPatterns": [".*\\.js\\.map"]
+}
