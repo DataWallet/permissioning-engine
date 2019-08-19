@@ -10,7 +10,7 @@ export const redis = {
 export const cosmosRestUrl =
   process.env.COSMOS_REST_URL || 'http://localhost:1317';
 
-export const port = 5000;
+export const port = Number(process.env.PORT) || 5000;
 
 export const url = {
   backend: process.env.BACKEND_URL,
