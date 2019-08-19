@@ -1,7 +1,8 @@
 import {stringify} from 'querystring';
 
+// @TODO put these in the .env
 const SERVICE_URL = 'http://localhost:5000/data-lookup';
-const FRONTEND_URL = 'http://localhost:1234';
+const FRONTEND_URL = window.location.origin;
 
 // url the server should redirect to after confirming an identity
 // :id will be replaced by the correct ID on the server
