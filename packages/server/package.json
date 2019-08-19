@@ -23,7 +23,8 @@
     "url": "git+https://github.com/DataWallet/user-facing.git"
   },
   "scripts": {
-    "dev": "DEBUG=server:* nodemon --watch lib -r esm lib/bin/index.js | pino-pretty -c"
+    "dev": "DEBUG=server:* nodemon --watch lib -r esm lib/bin/index.js | pino-pretty -c",
+    "start": "yarn dev"
   },
   "dependencies": {
     "@lunie/cosmos-api": "0.0.22-dw",
