@@ -19,13 +19,13 @@ dev-dashboard: deps
 	lerna run --stream \
 		--scope=@datawallet/dashboard \
 		--scope=@datawallet/dashboard-server \
-	start
+	dev
 
 # -----------------------------------------------------------------------------
 # NO-ACCOUNT-APP
 .PHONY: no-account-app
 no-account-app: deps
-	lerna run --stream --scope=@datawallet/no-account-app start
+	lerna run --stream --scope=@datawallet/no-account-app dev
 
 # -----------------------------------------------------------------------------
 # INTL
@@ -37,13 +37,13 @@ test-intl: deps
 # PERMISSION_settings
 .PHONY: dev-permission-settings
 dev-permission-settings: deps
-	lerna run --stream --scope=@datawallet/permission-settings --scope=@datawallet/server start
+	lerna run --stream --scope=@datawallet/permission-settings --scope=@datawallet/server dev
 
 # -----------------------------------------------------------------------------
 # PERMISSIONING_ENGINE_SDK
 .PHONY: dev-permissioning-engine-sdk
 dev-permissioning-engine-sdk: deps
-	lerna run --stream --scope=@datawallet/permission-engine-sdk start
+	lerna run --stream --scope=@datawallet/permission-engine-sdk dev
 
 # -----------------------------------------------------------------------------
 # PERMISSIONING_COSMOS_SDK
@@ -51,7 +51,7 @@ dev-permissioning-engine-sdk: deps
 # -----------------------------------------------------------------------------
 # REQUEST_SERVICE
 dev-request-service: deps
-	lerna run --stream --scope=@datawallet/request-service start
+	lerna run --stream --scope=@datawallet/request-service dev
 
 # -----------------------------------------------------------------------------
 # SERVER
