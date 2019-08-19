@@ -1,0 +1,38 @@
+@font-face {
+  font-family: 'GT-America-Standard';
+  src: url('https://cdn.datawallet.com/fonts/GT-America-Standard-Regular.woff2')
+    format('woff2');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'GT-America-Standard';
+  src: url('https://cdn.datawallet.com/fonts/GT-America-Standard-Medium.woff2')
+    format('woff2');
+  font-weight: 500;
+}
+@font-face {
+  font-family: 'GT-America-Standard';
+  src: url('https://cdn.datawallet.com/fonts/GT-America-Standard-Bold.woff2')
+    format('woff2');
+  font-weight: 700;
+}
+@font-face {
+  font-family: 'GT-America-Mono';
+  src: url('https://cdn.datawallet.com/fonts/GT-America-Mono-Regular.woff2')
+    format('woff2');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'GT-America-Mono';
+  src: url('https://cdn.datawallet.com/fonts/GT-America-Mono-Bold.woff2')
+    format('woff2');
+  font-weight: 700;
+}
+
+span,
+p,
+code,
+pre {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

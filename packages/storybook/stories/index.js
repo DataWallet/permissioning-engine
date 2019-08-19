@@ -3,6 +3,8 @@ import React from 'react';
 import {addDecorator} from '@storybook/react';
 import {IntlProvider} from 'react-intl';
 
+import '@datawallet/ui/css/base.css';
+
 const originalConsoleError = console.error;
 if (console.error === originalConsoleError) {
   console.error = (...args) => {
