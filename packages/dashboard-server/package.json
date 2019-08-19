@@ -24,7 +24,8 @@
     "test": "echo WARNING: no tests for @datawallet/dashboard-server",
     "generate_key_pair": "sh ./scripts/generate_es512_key.sh",
     "create_user": "sh ./scripts/create_user.sh",
-    "dev": "DEBUG=request-service:* nodemon --watch lib -r esm lib/index.js"
+    "dev": "DEBUG=request-service:* nodemon --watch lib -r esm lib/index.js",
+    "start": "DEBUG=request-service:* node -r esm lib/index.js"
   },
   "bugs": {
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
