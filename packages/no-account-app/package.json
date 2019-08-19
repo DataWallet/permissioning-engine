@@ -23,7 +23,7 @@
     "build:minified": "parcel build src/index.html",
     "build:debug": "parcel build src/index.html --no-minify",
     "build": "yarn clean && yarn build:minified",
-    "start": "yarn watch",
+    "dev": "yarn watch",
     "watch": "yarn clean && parcel src/index.html"
   },
   "dependencies": {

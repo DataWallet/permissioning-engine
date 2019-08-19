@@ -24,7 +24,7 @@
   },
   "scripts": {
     "dev": "DEBUG=server:* nodemon --watch lib -r esm lib/bin/index.js | pino-pretty -c",
-    "start": "yarn dev"
+    "start": "DEBUG=server:* node -r esm lib/index.js"
   },
   "dependencies": {
     "@lunie/cosmos-api": "0.0.22-dw",
