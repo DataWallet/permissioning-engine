@@ -22,10 +22,10 @@ dev-dashboard: deps
 	start
 
 # -----------------------------------------------------------------------------
-# FORMS
-.PHONY: dev-forms
-dev-forms: deps
-	lerna run --stream --scope=@datawallet/forms start
+# NO-ACCOUNT-APP
+.PHONY: no-account-app
+no-account-app: deps
+	lerna run --stream --scope=@datawallet/no-account-app start
 
 # -----------------------------------------------------------------------------
 # INTL
@@ -97,6 +97,6 @@ lint:
 ci: lint test
 
 .PHONY: initialize-data
-initialize-data: 
+initialize-data:
 	curl -d '{"id":"marketing","name":"Marketing and communications","description":"Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa.","useCaseIds":["547deaf7-7620-4434-95b3-58675999c4b7","c00e5d67-c275-4389-aded-7d8b151cbd5b"]}' -H "Content-Type: application/json" -X POST http://localhost:5000/permissions/categories
 	curl -d '{"id":"emergency","name":"Emergency Services","description":"Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa.","useCaseIds":["cdf7ed27-5ad5-4028-b664-880fc7581c77"]}' -H "Content-Type: application/json" -X POST http://localhost:5000/permissions/categories
