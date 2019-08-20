@@ -10,7 +10,8 @@ export async function createRequest(userId, action, data) {
       ...data,
       action,
       requestedTs: Date.now(),
-      status: 'pending',
+      status: STATUSES.PENDING,
+      doneTs: null,
     }),
   );
 }

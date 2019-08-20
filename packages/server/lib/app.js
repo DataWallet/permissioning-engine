@@ -15,13 +15,15 @@ import {
   addItem as trackActivity,
   getItems as getActivity,
 } from './services/user-activity-storage';
-import {createRequest, getRequests} from './services/request-storage';
-import sendSignedMessage, {adminData} from './services/cosmos';
+import {
+  createRequest,
+  getRequests,
+} from './services/request-storage';
+import sendSignedMessage, {adminData} from './services/cosmos/send-signed-msg';
 import {
   addOptedOutUseCaseToUser,
   removeOptedOutUseCaseFromUser,
-  addDataPointGroupRequestToUser,
-} from '../scripts/newmsgs';
+} from './services/cosmos/msgs';
 import * as config from './config';
 import logger from './logger';
 import STATUSES from './statuses';
