@@ -16,6 +16,7 @@ const REPLACEMENTS = {
 
 const defaults = {
   primary: babyBlue,
+  background: babyBlue,
   accent: babyBlue,
   fontFamily: 'GT-America-Standard, Helvetica, system-ui, Arial, sans',
   baseSize: 18,
@@ -38,7 +39,7 @@ export const datawalletTheme = {
       'dark-3': '#BEBEBE',
       'dark-4': '#E0E0E0',
       'blue-1': '#183043',
-      'alert': '#ED4B3D',
+      alert: '#ED4B3D',
       primary: REPLACEMENTS.primary,
       text: {
         dark: '#000',
@@ -55,9 +56,8 @@ export const datawalletTheme = {
   anchor: {
     fontWeight: 400,
     hover: {
-      textDecoration: 'none'
-    }
-
+      textDecoration: 'none',
+    },
   },
   button: {
     border: {
@@ -135,6 +135,7 @@ const wellKnownReplacer = (object, replacements) => {
  * accent?: string
  * fontFamily?: string
  * logo?: {'1x': string, '2x': string}
+ * background?: string
  * }} Theme
  */
 
@@ -142,10 +143,17 @@ const wellKnownReplacer = (object, replacements) => {
  *
  * @param {Theme} param0
  */
-const theme = ({baseSize, primary, accent, fontFamily, logo} = defaults) => {
+const theme = ({
+  baseSize,
+  primary,
+  accent,
+  fontFamily,
+  logo,
+  background,
+} = defaults) => {
   const withDefaults = merge(
     defaults,
-    pickBy({baseSize, primary, accent, fontFamily, logo}, Boolean),
+    pickBy({baseSize, primary, accent, fontFamily, logo, background}, Boolean),
   );
   return deepMerge(
     generateTheme(withDefaults.baseSize),

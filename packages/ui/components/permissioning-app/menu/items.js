@@ -109,7 +109,7 @@ export default function MenuItems({
           >
             <Shadow />
             <Box
-              background="primary"
+              background={globalTheme.brandAssets.background}
               round
               width="240px"
               height="153px"

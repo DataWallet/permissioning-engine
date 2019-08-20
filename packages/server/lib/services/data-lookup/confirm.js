@@ -1,7 +1,7 @@
 import debug from 'debug';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import {getUser, updateUser, CONFIRMED} from '../../helpers/user';
 import initiateRequest from '../initiate-request';
-import {ACTIONS} from '../cosmos/constants';
 
 const log = debug('request-service:confirm');
 
