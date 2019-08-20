@@ -1,0 +1,7 @@
+{
+  "type": "service",
+  "cluster": "tf-user-facing",
+  "service": "tf-dummy-co",
+  "taskDefinition": "tf-dummy-co",
+  "dockerfile": "deployments/Dockerfile.dummy"
+}
