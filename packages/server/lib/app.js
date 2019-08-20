@@ -4,12 +4,8 @@ import cors from 'cors';
 import express from 'express';
 import expressPino from 'express-pino-logger';
 import helmet from 'helmet';
-import {
-  getCategories,
-  getCategory,
-  setCategory,
-  deleteCategory,
-} from './services/use-case-categories-storage';
+import {categoryRoutes, useCaseRoutes} from './routes';
+import {getCategory} from './services/use-case-categories-storage';
 import {
   addItem as trackActivity,
   getItems as getActivity,
@@ -52,6 +48,9 @@ app.use(cors(corsOptions));
 // health check
 app.get('/', (_, res) => res.status(200).send());
 
+app.use('/permissions/categories', categoryRoutes);
+app.use('/permissions/use-cases', useCaseRoutes);
+
 app.get('/permissions/data-point-groups', async (req, res) => {
   const response = await fetch(
     `${config.cosmosRestUrl}/permissions/data-point-groups`,
@@ -76,102 +75,6 @@ app.post('/users/:user/data-point-group-requests', async (req, res) => {
   }
 
   res.status(201).send();
-});
-
-app.get('/permissions/categories', async (req, res) => {
-  const categories = await getCategories();
-  res.json(categories);
-});
-
-app.get('/permissions/categories/:categoryId', async (req, res) => {
-  const category = await getCategory(req.params.categoryId);
-  if (category == null) {
-    res.status(404).send();
-  } else {
-    const {name, description, useCaseIds} = category;
-    const useCases = await Promise.all(
-      useCaseIds.map(async useCaseId =>
-        fetch(
-          `${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`,
-        ).then(cosmosRes => cosmosRes.json()),
-      ),
-    );
-    res.json({
-      id: req.params.categoryId,
-      name,
-      description,
-      useCases: useCases.map(useCase => ({
-        ...useCase.useCase,
-        dataPointGroups: useCase.dataPointGroups,
-      })),
-    });
-  }
-});
-
-app.post('/permissions/categories', async (req, res) => {
-  const {id, name, description, useCaseIds} = req.body;
-  await setCategory(id, {
-    name,
-    description,
-    useCaseIds,
-  });
-  res.status(201).send();
-});
-
-app.put('/permissions/categories/:categoryId', async (req, res) => {
-  const {name, description, useCaseIds} = req.body;
-  await setCategory(req.params.categoryId, {
-    name,
-    description,
-    useCaseIds,
-  });
-  res.status(200).send();
-});
-
-app.post(
-  '/permissions/categories/:categoryId/usecases/:useCaseId',
-  async (req, res) => {
-    const category = await getCategory(req.params.categoryId);
-    if (category == null) {
-      res.status(404).send();
-      return;
-    }
-
-    const useCaseIds = category.useCaseIds.add(req.params.useCaseId);
-
-    const updatedCategory = {
-      ...category,
-      useCaseIds,
-    };
-
-    await setCategory(req.params.categoryId, updatedCategory);
-    res.status(200).send();
-  },
-);
-
-app.delete(
-  '/permissions/categories/:categoryId/usecases/:useCaseId',
-  async (req, res) => {
-    // TODO: Validate that the usedase has no opted-out users. Also any other validation?
-    const category = await getCategory(req.params.categoryId);
-    if (category == null) {
-      res.status(404).send();
-    }
-
-    const updatedCategory = {
-      ...category,
-      useCaseIds: category.useCaseIds.filter(e => e !== req.params.useCaseId),
-    };
-
-    await setCategory(req.params.categoryId, updatedCategory);
-    res.status(200).send();
-  },
-);
-
-app.delete('/permissions/categories/:categoryId', async (req, res) => {
-  // TODO: Validate that the category has no usecases?
-  await deleteCategory(req.params.categoryId);
-  res.status(200).send();
 });
 
 app.get('/users/:user/opted-out-use-cases', async (req, res) => {
