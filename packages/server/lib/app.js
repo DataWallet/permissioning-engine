@@ -4,7 +4,6 @@ import cors from 'cors';
 import express from 'express';
 import expressPino from 'express-pino-logger';
 import helmet from 'helmet';
-import * as uuid from 'uuid';
 import {
   getCategories,
   getCategory,
@@ -15,10 +14,7 @@ import {
   addItem as trackActivity,
   getItems as getActivity,
 } from './services/user-activity-storage';
-import {
-  createRequest,
-  getRequests,
-} from './services/request-storage';
+import {getRequests} from './services/request-storage';
 import sendSignedMessage, {adminData} from './services/cosmos/send-signed-msg';
 import {
   addOptedOutUseCaseToUser,
@@ -33,7 +29,7 @@ import {
   handleDownload,
   handleLookup,
 } from './services/webhooks';
-import initiateRequest from './services/initiate-request'
+import initiateRequest from './services/initiate-request';
 
 const app = express();
 
