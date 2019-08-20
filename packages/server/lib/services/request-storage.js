@@ -1,4 +1,5 @@
 import storageImplementation from './redis';
+import {STATUSES} from './cosmos/constants';
 
 const getKey = userId => `user_requests_${userId}`;
 

@@ -31,6 +31,7 @@ import {
   handleDownload,
   handleLookup,
 } from './services/webhooks';
+import initiateRequest from './services/initiate-request'
 
 const app = express();
 
@@ -61,64 +62,19 @@ app.get('/permissions/data-point-groups', async (req, res) => {
 });
 
 app.get('/users/:user/data-point-group-requests', async (req, res) => {
-  // const response = await fetch(
-  //   `${config.cosmosRestUrl}/permissions/users/${
-  //     req.params.user
-  //   }/data-point-group-requests`,
-  // ).then(cosmosRes => cosmosRes.json());
-  // res.json(response);
-
   const requests = await getRequests(req.params.user);
   res.json(requests);
 });
 
 app.post('/users/:user/data-point-group-requests', async (req, res) => {
   const {user} = req.params;
-  const dataPointGroupRequestId = uuid.v4();
 
   // need to rethink how this works with sequence ids
   // eslint-disable-next-line
   for (const {dataPointGroupId, action} of req.body) {
-    const cosmosAction = addDataPointGroupRequestToUser({
-      dataPointGroupRequestId,
-      user,
-      dataPointGroupId,
-      action,
-      sender: adminData.cosmosAddress,
-    });
-
+    // todo: validate action
     // eslint-disable-next-line
-    const hash = await sendSignedMessage(cosmosAction);
-
-    // eslint-disable-next-line
-    const dataPointGroup = await fetch(
-      `${config.cosmosRestUrl}/permissions/data-point-groups/${dataPointGroupId}`,
-    ).then(x => x.json());
-
-    trackActivity(user, {
-      dataPointGroupRequestId,
-      dataPointGroup: dataPointGroup.name,
-      dataPointGroupId,
-      txHash: hash,
-      status: action,
-      sender: adminData.cosmosAddress,
-    });
-
-    createRequest(user, action, {
-      dataPointGroupId,
-      requestId: dataPointGroupRequestId,
-    });
-    fetch(`http://localhost:7777/requests/${action}`, {
-      headers: {
-        'content-type': 'application/json',
-      },
-      method: 'post',
-      body: JSON.stringify({
-        requestId: dataPointGroupRequestId,
-        dataPointGroupId,
-        user,
-      }),
-    });
+    await initiateRequest({userId: user, dataPointGroupId, action});
   }
 
   res.status(201).send();
