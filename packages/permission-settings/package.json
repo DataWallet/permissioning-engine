@@ -32,6 +32,7 @@
   },
   "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
   "dependencies": {
+    "@datawallet/constants": "^0.0.0",
     "@datawallet/intl": "*",
     "@datawallet/ui": "*",
     "@svgr/parcel-plugin-svgr": "^4.3.2",

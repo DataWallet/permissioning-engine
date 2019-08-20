@@ -27,6 +27,7 @@
     "watch": "yarn clean && parcel src/index.html"
   },
   "dependencies": {
+    "@datawallet/constants": "^0.0.0",
     "@datawallet/ui": "^0.0.0",
     "grommet": "^2.7.2",
     "grommet-icons": "^4.2.0",
