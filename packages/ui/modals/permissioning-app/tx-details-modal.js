@@ -5,8 +5,7 @@ import styled from 'styled-components';
 import {Close} from 'grommet-icons';
 import FormattedText from '../../components/formatted-text';
 
-const paramColors = [ '#22ccdd', '#99cc66'
- ];
+const paramColors = ['#22ccdd', '#99cc66'];
 
 const DataBox = styled(Box)`
   display: block;
@@ -22,6 +21,7 @@ const DataBox = styled(Box)`
   box-shadow: rgb(0, 0, 0) 0px 2px 66px 0px inset;
   will-change: transform;
   transform: none;
+  font-family: 'GT-America-Mono';
 `;
 
 const TxDetailsModal = ({
@@ -54,8 +54,8 @@ const TxDetailsModal = ({
             <FormattedText
               id="permission-detail-modal.title"
               defaultMessage="Transaction written to Blockchain"
-              size="xlarge"
-              weight="bold"
+              size="xxlarge"
+              weight="500"
               margin={{bottom: 'xsmall'}}
             />
             <Text color="dark-2" size="small">
@@ -81,20 +81,18 @@ const TxDetailsModal = ({
                 <Text color="dark-2">{param.name}: </Text>
               </Box>
               <Box margin={{left: 'medium', top: 'xsmall'}}>
-                {param.description &&
-                 <Box
-                   background={paramColors[i % paramColors.length]}
-                   width="small"
-                   round="small"
-                   justify="center"
-                   align="center"
-                   height="1.8em"
-                 >
-                   <Text size="small" weight="bold">
-                     {param.description}
-                   </Text>
-                 </Box>
-                }
+                {param.description && (
+                  <Box
+                    background={paramColors[i % paramColors.length]}
+                    width="fit-content"
+                    pad={{vertical: 'xsmall', horizontal: 'small'}}
+                    round="xsmall"
+                    justify="center"
+                    align="center"
+                  >
+                    <Text size="small">{param.description}</Text>
+                  </Box>
+                )}
                 <Text
                   color={paramColors[i % paramColors.length]}
                   size="small"
@@ -104,7 +102,7 @@ const TxDetailsModal = ({
                   {param.value}
                 </Text>
               </Box>
-              </>
+            </>
           ))}
           <Box>
             <Text color="dark-2">{')};'}</Text>
@@ -171,11 +169,13 @@ const TxDetailsModal = ({
 
 TxDetailsModal.propTypes = {
   blockChainMessage: PropTypes.string.isRequired,
-  blockChainMessageParams: PropTypes.arrayOf(PropTypes.shape({
-    description: PropTypes.string,
-    name: PropTypes.string.isRequired,
-    value: PropTypes.string.isRequired,
-  })).isRequired,
+  blockChainMessageParams: PropTypes.arrayOf(
+    PropTypes.shape({
+      description: PropTypes.string,
+      name: PropTypes.string.isRequired,
+      value: PropTypes.string.isRequired,
+    }),
+  ).isRequired,
   blockNumber: PropTypes.string.isRequired,
   date: PropTypes.string.isRequired,
   explorerUrl: PropTypes.string.isRequired,

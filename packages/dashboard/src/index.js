@@ -4,7 +4,7 @@ import {IntlProvider} from 'react-intl';
 import {BrowserRouter as Router} from 'react-router-dom';
 import {Text} from 'grommet';
 
-import 'sanitize.css';
+import '@datawallet/ui/css/base.css';
 
 import prepareTranslationsMessages from '@datawallet/intl';
 import translations from './translations';

@@ -5214,6 +5214,269 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
       }
     }
   >
+    <div>
+      <div
+        id="content"
+      >
+        <div
+          aria-hidden={false}
+        >
+          <div
+            className="StyledLayer-rmtehz-0 gyyfDv"
+            onKeyDown={[Function]}
+            tabIndex="-1"
+          >
+            <div
+              className="StyledLayer__StyledOverlay-rmtehz-1 jGNaND"
+              onMouseDown={[Function]}
+            />
+            <div
+              className="StyledLayer__StyledContainer-rmtehz-2 exqNZc"
+            >
+              <a
+                aria-hidden="true"
+                className="LayerContainer__HiddenAnchor-sc-1srj14c-0 LMZHJ"
+                tabIndex="-1"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 bcheak"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 cozAcf"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jhldhD"
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 ooFkS"
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <svg
+                        aria-label="Close"
+                        className="StyledIcon-ofa7kd-0 fjELgu"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M3,3 L21,21 M3,21 L21,3"
+                          fill="none"
+                          stroke="#000"
+                          strokeWidth="2"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 biBhiq"
+                      size="xxlarge"
+                    >
+                      Transaction written to Blockchain
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 iUTmYT"
+                      size="small"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 bfdaNJ"
+                        size="small"
+                      >
+                        Written
+                      </span>
+                       
+                      10:07 24/08/2019
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="sc-bdVaJa cnFeBx StyledBox-sc-13pk1d4-0 iZVuLh"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      AddOptedOutUseCaseToUser
+                      ({
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hnDVFu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      useCaseId
+                      : 
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hzUTKF"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 jHPSFc"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 bfdaNJ"
+                        size="small"
+                      >
+                        Direct Email Campaigns
+                      </span>
+                    </div>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 fpLryI"
+                      size="small"
+                    >
+                      547deaf7-7620-4434-95b3-58675999c4b7
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hnDVFu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      sender
+                      : 
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hzUTKF"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 bcycXX"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 bfdaNJ"
+                        size="small"
+                      >
+                        Your Blockchain ID
+                      </span>
+                    </div>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 eELSjH"
+                      size="small"
+                    >
+                      cosmos1xrrz0ex7zsvqfg3twdjx9m3zjmk36fnqe4wpgu
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      )};
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jUYzLm"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      You can find this transaction in
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kkLomF"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      Block Number:
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 duGyFv"
+                    >
+                       
+                      5513415
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kkLomF"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      With transaction Hash:
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 duGyFv"
+                    >
+                       
+                      22140E794F78B853E29C810F7FE59260B610E845D0315E82F68162DCB8DD9C81
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 ealhiy"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 gpmVXv"
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 iaWXBa"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <a
+                        href="https://example.org"
+                        rel="noopener noreferrer"
+                        style={
+                          Object {
+                            "color": "inherit",
+                            "textDecoration": "inherit",
+                          }
+                        }
+                        target="_blank"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 hzOvNm"
+                          size="large"
+                        >
+                          View in Blockchain Explorer
+                        </span>
+                      </a>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        data-target-tag-name="DIV"
+        id="target"
+      />
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Storyshots Modals/Tx Details Toggleable 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
     <button
       className="StyledButton-sc-323bzc-0 iaWXBa"
       onBlur={[Function]}
@@ -5225,6 +5488,269 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
     >
       click me!
     </button>
+  </div>
+</div>
+`;
+
+exports[`Storyshots Modals/Tx Details With Long Strings 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div>
+      <div
+        id="content"
+      >
+        <div
+          aria-hidden={false}
+        >
+          <div
+            className="StyledLayer-rmtehz-0 gyyfDv"
+            onKeyDown={[Function]}
+            tabIndex="-1"
+          >
+            <div
+              className="StyledLayer__StyledOverlay-rmtehz-1 jGNaND"
+              onMouseDown={[Function]}
+            />
+            <div
+              className="StyledLayer__StyledContainer-rmtehz-2 exqNZc"
+            >
+              <a
+                aria-hidden="true"
+                className="LayerContainer__HiddenAnchor-sc-1srj14c-0 LMZHJ"
+                tabIndex="-1"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 bcheak"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 cozAcf"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jhldhD"
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 ooFkS"
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <svg
+                        aria-label="Close"
+                        className="StyledIcon-ofa7kd-0 fjELgu"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M3,3 L21,21 M3,21 L21,3"
+                          fill="none"
+                          stroke="#000"
+                          strokeWidth="2"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 biBhiq"
+                      size="xxlarge"
+                    >
+                      Transaction written to Blockchain
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 iUTmYT"
+                      size="small"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 bfdaNJ"
+                        size="small"
+                      >
+                        Written
+                      </span>
+                       
+                      10:07 24/08/2019
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="sc-bdVaJa cnFeBx StyledBox-sc-13pk1d4-0 iZVuLh"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      AddOptedOutUseCaseToUser
+                      ({
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hnDVFu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      useCaseId
+                      : 
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hzUTKF"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 jHPSFc"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 bfdaNJ"
+                        size="small"
+                      >
+                        A description a tiny bit longer than usual
+                      </span>
+                    </div>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 fpLryI"
+                      size="small"
+                    >
+                      547deaf7-7620-4434-95b3-58675999c4b7
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hnDVFu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      sender
+                      : 
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hzUTKF"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 bcycXX"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 bfdaNJ"
+                        size="small"
+                      >
+                        A description waaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay longer than usual
+                      </span>
+                    </div>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 eELSjH"
+                      size="small"
+                    >
+                      cosmos1xrrz0ex7zsvqfg3twdjx9m3zjmk36fnqe4wpgu
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      )};
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jUYzLm"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      You can find this transaction in
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kkLomF"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      Block Number:
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 duGyFv"
+                    >
+                       
+                      5513415
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kkLomF"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      With transaction Hash:
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 duGyFv"
+                    >
+                       
+                      22140E794F78B853E29C810F7FE59260B610E845D0315E82F68162DCB8DD9C81
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 ealhiy"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 gpmVXv"
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 iaWXBa"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <a
+                        href="https://example.org"
+                        rel="noopener noreferrer"
+                        style={
+                          Object {
+                            "color": "inherit",
+                            "textDecoration": "inherit",
+                          }
+                        }
+                        target="_blank"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 hzOvNm"
+                          size="large"
+                        >
+                          View in Blockchain Explorer
+                        </span>
+                      </a>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        data-target-tag-name="DIV"
+        id="target"
+      />
+    </div>
   </div>
 </div>
 `;
