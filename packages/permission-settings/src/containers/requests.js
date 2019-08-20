@@ -1,7 +1,9 @@
 import React, {useEffect} from 'react';
+import R from 'ramda';
 import {Link} from 'react-router-dom';
-import Content from '@datawallet/ui/components/permissioning-app/content';
 import {Box, Heading} from 'grommet';
+import Content from '@datawallet/ui/components/permissioning-app/content';
+import RequestsComponent from '@datawallet/ui/screens/user-requests';
 
 import Requests from '../state/requests';
 
@@ -30,7 +32,13 @@ function RequestsDisplay({categoryId}) {
     );
   }
 
-  return <pre>{JSON.stringify(requests, null, 2)}</pre>;
+  return (
+    <Content>
+      <RequestsComponent
+        requests={R.sortBy(request => request.requestedTs, requests)}
+      />
+    </Content>
+  );
 }
 
 export default function RequestsContainer() {

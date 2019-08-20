@@ -1,73 +1,129 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {Anchor, Box, Button, Text} from 'grommet';
+import {STATUSES, ACTIONS} from '@datawallet/constants/cosmos';
 import FormattedText from '../../components/formatted-text';
-import {READY, DOWNLOAD, LOOK_UP} from './constants';
 
-export default function RequestData({address, downloadLink, email, phone, status, type}) {
-  const showData = (type === LOOK_UP || type === DOWNLOAD  && status !== READY);
+export default function RequestData({
+  address,
+  link,
+  email,
+  phone,
+  status,
+  action,
+}) {
+  const showData =
+    action === ACTIONS.LOOKUP ||
+    (action === ACTIONS.DOWNLOAD && status !== STATUSES.DOWNLOAD_READY);
+  const downloadReady = status === STATUSES.DOWNLOAD_READY;
+
   return (
-    <Box border={{side: "top", color:"light-2", style: showData || status === 'ready' ? 'solid': 'none'}} pad={{horizontal: "medium"}} width="large">
-      {(type === LOOK_UP || type === DOWNLOAD  && status !== READY) &&  <>
-      <Box direction="row" border={{side: "bottom", color:"light-2"}} pad={{vertical: "medium", horizontal:"medium"}} >
-        <Box width="xsmall">
-          <FormattedText id="requests-data.address" defaultMessage="Address" color="dark-1" />
-        </Box>
-        <Box pad={{left: "large"}}>
-          <Text color="dark-2">
-            {address}
-          </Text>
-        </Box>
-      </Box>
-      <Box direction="row" border={{side: "bottom", color:"light-2"}} pad={{vertical: "medium", horizontal:"medium"}} >
-        <Box width="xsmall">
-          <FormattedText id="requests-data.phone" defaultMessage="Phone" color="dark-1" />
-        </Box>
-        <Box pad={{left: "large"}}>
-          <Text color="dark-2">
-            {phone}
-          </Text>
-        </Box>
-      </Box>
-      <Box direction="row" border={{side: "bottom", color:"light-2"}} pad={{vertical: "medium", horizontal:"medium"}} >
-        <Box width="xsmall">
-          <FormattedText id="requests-data.email" defaultMessage="Email" color="dark-1" />
-        </Box>
-        <Box pad={{left: "large"}}>
-          <Text color="dark-2">
-            {email}
-          </Text>
-        </Box>
-      </Box>
-  </>
-      }
-      {downloadLink &&
-        <Box pad={{vertical: "large", horizontal: "medium"}} align="end">
-          <Box background="primary" width="10em" height="3.5em" justify="center" round="small">
+    <Box
+      border={{
+        side: 'top',
+        color: 'light-2',
+        style: showData || downloadReady ? 'solid' : 'none',
+      }}
+      pad={{horizontal: 'medium'}}
+      width="large"
+    >
+      {(action === ACTIONS.LOOKUP ||
+        (action === ACTIONS.DOWNLOAD && !downloadReady)) && (
+        <>
+          <Box
+            direction="row"
+            border={{side: 'bottom', color: 'light-2'}}
+            pad={{vertical: 'medium', horizontal: 'medium'}}
+          >
+            <Box width="xsmall">
+              <FormattedText
+                id="requests-data.address"
+                defaultMessage="Address"
+                color="dark-1"
+              />
+            </Box>
+            <Box pad={{left: 'large'}}>
+              <Text color="dark-2">{address}</Text>
+            </Box>
+          </Box>
+          <Box
+            direction="row"
+            border={{side: 'bottom', color: 'light-2'}}
+            pad={{vertical: 'medium', horizontal: 'medium'}}
+          >
+            <Box width="xsmall">
+              <FormattedText
+                id="requests-data.phone"
+                defaultMessage="Phone"
+                color="dark-1"
+              />
+            </Box>
+            <Box pad={{left: 'large'}}>
+              <Text color="dark-2">{phone}</Text>
+            </Box>
+          </Box>
+          <Box
+            direction="row"
+            border={{side: 'bottom', color: 'light-2'}}
+            pad={{vertical: 'medium', horizontal: 'medium'}}
+          >
+            <Box width="xsmall">
+              <FormattedText
+                id="requests-data.email"
+                defaultMessage="Email"
+                color="dark-1"
+              />
+            </Box>
+            <Box pad={{left: 'large'}}>
+              <Text color="dark-2">{email}</Text>
+            </Box>
+          </Box>
+        </>
+      )}
+      {link && (
+        <Box pad={{vertical: 'large', horizontal: 'medium'}} align="end">
+          <Box
+            background="primary"
+            width="10em"
+            height="3.5em"
+            justify="center"
+            round="small"
+          >
             <Button
-              label={<Anchor href={downloadLink} label={<FormattedText id="requests.download" defaultMessage="Download" color="light-1"/>} />}
+              label={
+                <Anchor
+                  href={link}
+                  label={
+                    <FormattedText
+                      id="requests.download"
+                      defaultMessage="Download"
+                      color="light-1"
+                    />
+                  }
+                />
+              }
             />
           </Box>
         </Box>
-      }
+      )}
     </Box>
   );
 }
 
 RequestData.defaultProps = {
   address: null,
-  downloadLink: null,
+  link: null,
   email: null,
   phone: null,
   status: null,
-  type: null,
-}
+  action: null,
+};
 
 RequestData.propTypes = {
   address: PropTypes.string,
-  downloadLink: PropTypes.string,
+  link: PropTypes.string,
   email: PropTypes.string,
   phone: PropTypes.string,
   status: PropTypes.string,
-  type: PropTypes.string,
-}
+  action: PropTypes.string,
+};
