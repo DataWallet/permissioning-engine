@@ -15,6 +15,7 @@ export const port = Number(process.env.PORT) || 5000;
 export const url = {
   backend: process.env.BACKEND_URL,
   frontend: process.env.FRONTEND_URL,
+  dummyCompany: process.env.DUMMY_COMPANY_URL,
 };
 
 export const email = {

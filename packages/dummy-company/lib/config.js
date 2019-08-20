@@ -1,2 +1,2 @@
-export const port = 7777;
-export const url = 'http://localhost:5000';
+export const port = Number(process.env.PORT) || 7777;
+export const url = process.env.SERVER_URL || 'http://localhost:5000';
