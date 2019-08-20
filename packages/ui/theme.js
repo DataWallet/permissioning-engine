@@ -1,7 +1,6 @@
 import {generate as generateTheme} from 'grommet/themes/base';
 import {deepMerge} from 'grommet/utils';
 import pickBy from 'lodash/pickBy';
-import merge from 'lodash/merge';
 import mapValues from 'lodash/mapValues';
 
 const babyBlue = '#0089F5';
@@ -151,7 +150,7 @@ const theme = ({
   logo,
   background,
 } = defaults) => {
-  const withDefaults = merge(
+  const withDefaults = deepMerge(
     defaults,
     pickBy({baseSize, primary, accent, fontFamily, logo, background}, Boolean),
   );

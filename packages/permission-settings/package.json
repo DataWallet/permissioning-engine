@@ -21,7 +21,7 @@
     "test": "echo WARNING: no tests for @datawallet/permission-settings",
     "clean": "rm -r dist .cache || exit 0",
     "build:minified": "parcel build src/index.html",
-    "build:debug": "parcel build src/index.html --no-minify",
+    "build:debug": "NODE_ENV=development parcel build src/index.html --no-minify",
     "build": "yarn clean && yarn build:minified",
     "start": "yarn watch",
     "dev": "yarn watch",
