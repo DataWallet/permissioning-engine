@@ -68,3 +68,20 @@ export const addDataPointGroupRequestToUser = ({
     user,
   },
 });
+
+export const updateUserDataPointRequestGroup = ({
+  user,
+  dataPointGroupId,
+  dataPointGroupRequestId,
+  status,
+  sender,
+}) => ({
+  type: 'permissions/UpdateUserDataPointGroupRequest',
+  value: {
+    user,
+    dataPointGroupId,
+    dataPointGroupRequestId,
+    status,
+    sender,
+  },
+});

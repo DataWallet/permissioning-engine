@@ -38,12 +38,12 @@ export function useDataPointGroups() {
     onDownloadSelected: ids =>
       addRequests(
         userId,
-        ids.map(id => ({dataPointGroupId: id, action: 'Download'})),
+        ids.map(id => ({dataPointGroupId: id, action: 'download'})),
       ),
     onDeleteSelected: ids =>
       addRequests(
         userId,
-        ids.map(id => ({dataPointGroupId: id, action: 'Delete'})),
+        ids.map(id => ({dataPointGroupId: id, action: 'delete'})),
       ),
   };
 }

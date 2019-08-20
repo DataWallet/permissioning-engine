@@ -37,7 +37,11 @@ test-intl: deps
 # PERMISSION_settings
 .PHONY: dev-permission-settings
 dev-permission-settings: deps
-	lerna run --stream --scope=@datawallet/permission-settings --scope=@datawallet/server dev
+	docker-compose up -d
+	lerna run --stream \
+		--scope=@datawallet/permission-settings \
+		--scope=dummy-company \
+		--scope=@datawallet/server dev
 
 # -----------------------------------------------------------------------------
 # PERMISSIONING_ENGINE_SDK

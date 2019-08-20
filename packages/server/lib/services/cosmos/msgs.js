@@ -1,0 +1,87 @@
+export const addUseCase = ({
+  name,
+  shortDescription,
+  longDescription,
+  sender,
+}) => ({
+  type: 'permissions/AddUseCase',
+  value: {
+    name,
+    shortDescription,
+    longDescription,
+    sender,
+  },
+});
+
+export const addDataPointGroup = ({name, sender}) => ({
+  type: 'permissions/AddDataPointGroup',
+  value: {
+    name,
+    sender,
+  },
+});
+
+export const addDataPointGroupToUseCase = ({
+  dataPointGroupId,
+  useCaseId,
+  sender,
+}) => ({
+  type: 'permissions/AddDataPointGroupToUseCase',
+  value: {
+    dataPointGroupId,
+    useCaseId,
+    sender,
+  },
+});
+
+export const addOptedOutUseCaseToUser = ({useCaseId, user, sender}) => ({
+  type: 'permissions/AddOptedOutUseCaseToUser',
+  value: {
+    useCaseId,
+    user,
+    sender,
+  },
+});
+
+export const removeOptedOutUseCaseFromUser = ({useCaseId, user, sender}) => ({
+  type: 'permissions/RemoveOptedOutUseCaseFromUser',
+  value: {
+    useCaseId,
+    user,
+    sender,
+  },
+});
+
+export const addDataPointGroupRequestToUser = ({
+  action,
+  dataPointGroupId,
+  dataPointGroupRequestId,
+  sender,
+  user,
+}) => ({
+  type: 'permissions/AddDataPointGroupRequestToUser',
+  value: {
+    action,
+    dataPointGroupId,
+    dataPointGroupRequestId,
+    sender,
+    user,
+  },
+});
+
+export const updateUserDataPointRequestGroup = ({
+  user,
+  dataPointGroupId,
+  dataPointGroupRequestId,
+  status,
+  sender,
+}) => ({
+  type: 'permissions/UpdateUserDataPointGroupRequest',
+  value: {
+    user,
+    dataPointGroupId,
+    dataPointGroupRequestId,
+    status,
+    sender,
+  },
+});

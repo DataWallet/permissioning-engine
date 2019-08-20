@@ -1,12 +1,9 @@
-import {signWithPrivateKey, getNewWalletFromSeed} from '@lunie/cosmos-keys';
-import Cosmos from '@lunie/cosmos-api';
 import bodyParser from 'body-parser';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
 import expressPino from 'express-pino-logger';
 import helmet from 'helmet';
-import * as uuid from 'uuid';
 import {
   getCategories,
   getCategory,
@@ -17,15 +14,22 @@ import {
   addItem as trackActivity,
   getItems as getActivity,
 } from './services/user-activity-storage';
+import {getRequests} from './services/request-storage';
+import sendSignedMessage, {adminData} from './services/cosmos/send-signed-msg';
 import {
   addOptedOutUseCaseToUser,
   removeOptedOutUseCaseFromUser,
-  addDataPointGroupRequestToUser,
-} from '../scripts/newmsgs';
+} from './services/cosmos/msgs';
 import * as config from './config';
 import logger from './logger';
 import STATUSES from './statuses';
 import dataLookup from './services/data-lookup';
+import {
+  handleDeletion,
+  handleDownload,
+  handleLookup,
+} from './services/webhooks';
+import initiateRequest from './services/initiate-request';
 
 const app = express();
 
@@ -45,37 +49,6 @@ const corsOptions = {
 };
 app.use(cors(corsOptions));
 
-const cosmos = new Cosmos(config.cosmosRestUrl, 'engine');
-const adminMnemonic =
-  'grid swing chef extend cup online cable discover pair arrange siren wire rotate leaf record poet nerve disagree cinnamon noble gas six replace forest';
-const adminData = getNewWalletFromSeed(adminMnemonic);
-
-async function sendSignedMessage(action) {
-  const {cosmosAddress, publicKey, privateKey} = adminData;
-
-  const cosmosResult = await cosmos.send(
-    cosmosAddress,
-    {gas: '200000', memo: ''},
-    [
-      {
-        ...action,
-      },
-    ],
-    signMsg => {
-      const signature = signWithPrivateKey(
-        signMsg,
-        Buffer.from(privateKey, 'hex'),
-      );
-      return {
-        signature,
-        publicKey: Buffer.from(publicKey, 'hex'),
-      };
-    },
-  );
-  await cosmosResult.included();
-  return cosmosResult.hash;
-}
-
 // health check
 app.get('/', (_, res) => res.status(200).send());
 
@@ -87,47 +60,19 @@ app.get('/permissions/data-point-groups', async (req, res) => {
 });
 
 app.get('/users/:user/data-point-group-requests', async (req, res) => {
-  const response = await fetch(
-    `${config.cosmosRestUrl}/permissions/users/${
-      req.params.user
-    }/data-point-group-requests`,
-  ).then(cosmosRes => cosmosRes.json());
-  res.json(response);
+  const requests = await getRequests(req.params.user);
+  res.json(requests);
 });
 
 app.post('/users/:user/data-point-group-requests', async (req, res) => {
   const {user} = req.params;
-  const dataPointGroupRequestId = uuid.v4();
 
   // need to rethink how this works with sequence ids
   // eslint-disable-next-line
   for (const {dataPointGroupId, action} of req.body) {
-    const cosmosAction = addDataPointGroupRequestToUser({
-      dataPointGroupRequestId,
-      user,
-      dataPointGroupId,
-      action,
-      sender: adminData.cosmosAddress,
-    });
-
+    // todo: validate action
     // eslint-disable-next-line
-    const hash = await sendSignedMessage(cosmosAction);
-
-    // eslint-disable-next-line
-    const dataPointGroup = await fetch(
-      `${
-        config.cosmosRestUrl
-      }/permissions/data-point-groups/${dataPointGroupId}`,
-    ).then(x => x.json());
-
-    trackActivity(user, {
-      dataPointGroupRequestId,
-      dataPointGroup: dataPointGroup.name,
-      dataPointGroupId,
-      txHash: hash,
-      status: action,
-      sender: adminData.cosmosAddress,
-    });
+    await initiateRequest({userId: user, dataPointGroupId, action});
   }
 
   res.status(201).send();
@@ -231,9 +176,7 @@ app.delete('/permissions/categories/:categoryId', async (req, res) => {
 
 app.get('/users/:user/opted-out-use-cases', async (req, res) => {
   const response = await fetch(
-    `${config.cosmosRestUrl}/permissions/users/${
-      req.params.user
-    }/opted-out-use-cases`,
+    `${config.cosmosRestUrl}/permissions/users/${req.params.user}/opted-out-use-cases`,
   )
     .then(cosmosRes => cosmosRes.json())
     .then(json => (!json ? [] : json));
@@ -348,5 +291,20 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
 });
 
 app.use('/data-lookup', dataLookup);
+
+app.post('/webhooks/download-complete', (req, res) => {
+  res.status(200).send();
+  handleDownload(req);
+});
+
+app.post('/webhooks/deletion-complete', (req, res) => {
+  res.status(200).send();
+  handleDeletion(req);
+});
+
+app.post('/webhooks/lookup-complete', async (req, res) => {
+  res.status(200).send();
+  handleLookup(req);
+});
 
 export default app;

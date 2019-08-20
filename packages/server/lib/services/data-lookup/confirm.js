@@ -1,5 +1,7 @@
 import debug from 'debug';
 import {getUser, updateUser, CONFIRMED} from '../../helpers/user';
+import initiateRequest from '../initiate-request';
+import {ACTIONS} from '../cosmos/constants';
 
 const log = debug('request-service:confirm');
 
@@ -50,6 +52,11 @@ export default async function confirm(req, res) {
 
     if (isFullyConfirmed(user)) {
       user.status = CONFIRMED;
+      await initiateRequest({
+        userId: user.id,
+        dataPointGroupId: '',
+        action: ACTIONS.LOOKUP,
+      });
     }
 
     await updateUser(id, user);
