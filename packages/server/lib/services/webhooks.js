@@ -1,9 +1,9 @@
+import {STATUSES} from '@datawallet/constants/cosmos';
 import logger from '../logger';
 
 import {updateRequest, getRequest} from './request-storage';
 import {updateUserDataPointRequestGroup} from './cosmos/msgs';
 import sendSignedMessage, {adminData} from './cosmos/send-signed-msg';
-import {STATUSES} from './cosmos/constants';
 
 export async function handleLookup(req) {
   const {requestId, user, link} = req.body;

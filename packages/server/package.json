@@ -27,6 +27,7 @@
     "start": "DEBUG=server:* node -r esm lib/bin/index.js"
   },
   "dependencies": {
+    "@datawallet/constants": "*",
     "@lunie/cosmos-api": "0.0.22-dw",
     "@lunie/cosmos-keys": "0.0.10-dw",
     "body-parser": "^1.18.3",

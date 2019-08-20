@@ -17,12 +17,12 @@ import ManageDataContainer from './containers/manage-data';
 import ManageDataDetailsContainer from './containers/manage-data-details';
 import RequestsContainer from './containers/requests';
 
-import cashAppLogo1x from './images/cash-app-example.png';
-import cashAppLogo2x from './images/cash-app-example@2x.png';
+// import cashAppLogo1x from './images/cash-app-example.png';
+// import cashAppLogo2x from './images/cash-app-example@2x.png';
 
 // GM THEME EXAMPLE
-// import gmLogo1x from './images/gm-example.png';
-// import gmLogo2x from './images/gm-example@2x.png';
+import gmLogo1x from './images/chevy.png';
+import gmLogo2x from './images/chevy@2x.png';
 
 // JAMES KNOB GOBBLER THEME EXAMPLE
 // import dwLogo1x from './images/dw-logo.png';
@@ -33,18 +33,20 @@ function App({intl}) {
     Promise.resolve(
       addCustomTheme({
         // CASH-APP THEME EXAMPLE
-        primary: '#28C001',
-        logo: {
-          '1x': cashAppLogo1x,
-          '2x': cashAppLogo2x,
-        },
+        // primary: '#28C001',
+        // logo: {
+        //   '1x': cashAppLogo1x,
+        //   '2x': cashAppLogo2x,
+        // },
 
         // GM THEME EXAMPLE
-        // primary: '#0089F5',
-        // logo: {
-        //   '1x': gmLogo1x,
-        //   '2x': gmLogo2x
-        // }
+        primary: '#e5b340',
+        accent: '#e5b340',
+        background: '#0e0e0e',
+        logo: {
+          '1x': gmLogo1x,
+          '2x': gmLogo2x,
+        },
 
         // JAMES KNOB GOBBLER THEME EXAMPLE
         // primary: 'salmon',

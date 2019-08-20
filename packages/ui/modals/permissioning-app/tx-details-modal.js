@@ -64,7 +64,7 @@ const TxDetailsModal = ({
                 defaultMessage="Written"
                 size="small"
               />{' '}
-              {date}
+              {new Date(date).toLocaleString()}
             </Text>
           </Box>
         </Box>
