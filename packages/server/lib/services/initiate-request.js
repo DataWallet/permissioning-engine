@@ -40,7 +40,7 @@ export default async function initiateRequest({
     dataPointGroupId,
     requestId: dataPointGroupRequestId,
   });
-  fetch(`http://localhost:7777/requests/${action}`, {
+  fetch(`${config.url.dummyCompany}/requests/${action}`, {
     headers: {
       'content-type': 'application/json',
     },
