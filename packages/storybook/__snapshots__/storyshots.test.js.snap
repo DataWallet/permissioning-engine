@@ -1030,7 +1030,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
               className="sc-EHOje dadoOQ"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 lhnkJs"
+              className="StyledBox-sc-13pk1d4-0 gQxMEM"
             >
               <img
                 alt="Company's logo"
@@ -1862,7 +1862,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
               className="sc-EHOje dadoOQ"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 lhnkJs"
+              className="StyledBox-sc-13pk1d4-0 gQxMEM"
             >
               <img
                 alt="Company's logo"
@@ -2709,7 +2709,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
               className="sc-EHOje dadoOQ"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 lhnkJs"
+              className="StyledBox-sc-13pk1d4-0 gQxMEM"
             >
               <img
                 alt="Company's logo"
@@ -3556,7 +3556,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
               className="sc-EHOje dadoOQ"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 lhnkJs"
+              className="StyledBox-sc-13pk1d4-0 gQxMEM"
             >
               <img
                 alt="Company's logo"
@@ -4403,7 +4403,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
               className="sc-EHOje dadoOQ"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 edYAjI"
+              className="StyledBox-sc-13pk1d4-0 gQxMEM"
             >
               <img
                 alt="Company's logo"
@@ -5290,7 +5290,7 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
                         Written
                       </span>
                        
-                      10:07 24/08/2019
+                      Invalid Date
                     </span>
                   </div>
                 </div>
@@ -5580,7 +5580,7 @@ exports[`Storyshots Modals/Tx Details With Long Strings 1`] = `
                         Written
                       </span>
                        
-                      10:07 24/08/2019
+                      Invalid Date
                     </span>
                   </div>
                 </div>
@@ -9228,11 +9228,46 @@ exports[`Storyshots Screens/User Requests No requests 1`] = `
   <div
     className="sc-htoDjs bsmgvv StyledBox-sc-13pk1d4-0 jqGCfM"
   >
-    <span
-      className="StyledText-sc-1sadyjn-0 fWSbXS"
+    <div
+      className="StyledBox-sc-13pk1d4-0 hVHuCi"
     >
-      No requests yet.
-    </span>
+      <div
+        className="StyledBox-sc-13pk1d4-0 isQqfg"
+        style={
+          Object {
+            "position": "relative",
+          }
+        }
+      >
+        <div
+          className="sc-dnqmqq cFmKSy"
+        />
+        <div
+          className="StyledBox-sc-13pk1d4-0 hBTzNF"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 evuUfO"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 eqZGMJ"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 gwxzIJ"
+                size="2.85em"
+              >
+                No requests just yet
+              </span>
+              <span
+                className="StyledText-sc-1sadyjn-0 jScuyG"
+                size="large"
+              >
+                When you request a data download, deletion or lookup you can track its progress here.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 `;
