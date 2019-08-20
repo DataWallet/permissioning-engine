@@ -1,12 +1,10 @@
 import {stringify} from 'querystring';
+import {FRONT_END_URL, BACK_END_URL} from '@datawallet/constants/urls';
 
-// @TODO put these in the .env
-const SERVICE_URL = 'http://localhost:5000/data-lookup';
-const FRONTEND_URL = window.location.origin;
-
+const SERVICE_URL = `${BACK_END_URL}/data-lookup`;
 // url the server should redirect to after confirming an identity
 // :id will be replaced by the correct ID on the server
-const CONFIRM_URL = `${FRONTEND_URL}/confirm-identity/:id`;
+const CONFIRM_URL = `${FRONT_END_URL}/confirm-identity/:id`;
 
 function get(endpoint, params) {
   return fetch(`${SERVICE_URL}${endpoint}?${stringify(params)}`, {
@@ -32,16 +30,19 @@ function post(endpoint, data) {
       throw new Error(err.error);
     }
 
-    return res;
+    const contentType = res.headers.get('content-type');
+    return contentType && contentType.includes('application/json')
+      ? res.json()
+      : res;
   });
 }
 
-export function sendRequestForm(formData) {
-  return post(`/request?callback=${CONFIRM_URL}`, formData);
+export function sendRequestForm(formData, callback = CONFIRM_URL) {
+  return post(`/request?callback=${callback}`, formData);
 }
 
-export function askEmailVerification(id, email) {
-  return post(`/verify?callback=${CONFIRM_URL}`, {id, email});
+export function askEmailVerification(id, email, callback = CONFIRM_URL) {
+  return post(`/verify?callback=${callback}`, {id, email});
 }
 
 export function askPhoneVerification(id, phone) {
