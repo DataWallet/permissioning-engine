@@ -10,6 +10,7 @@ WORKDIR /usr/src/app
 COPY package.json lerna.json ./
 COPY yarn.lock ./
 COPY ./packages/dummy-company ./packages/dummy-company
+COPY ./packages/constants ./packages/constants
 
 RUN lerna bootstrap \
   --scope=dummy-company \
