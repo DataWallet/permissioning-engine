@@ -5,6 +5,7 @@ import dotenv from 'dotenv';
 dotenv.config({
   path: resolve(join(__dirname, '..', '.env')),
 });
+const {FRONT_END_URL} = require('@datawallet/constants/urls'); // eslint-disable-line
 
 export const passport = {
   jwt: {
@@ -27,7 +28,7 @@ export const passport = {
 
 export const server = {
   port: process.env.PORT || '3000',
-  frontendURL: process.env.FRONT_END_URL,
+  frontendURL: FRONT_END_URL,
 };
 
 export const leveldb = {
