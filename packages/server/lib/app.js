@@ -2,8 +2,8 @@ import bodyParser from 'body-parser';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
-import expressPino from 'express-pino-logger';
 import helmet from 'helmet';
+import logger from 'morgan';
 import {categoryRoutes, useCaseRoutes} from './routes';
 import {getCategory} from './services/use-case-categories-storage';
 import {
@@ -17,7 +17,6 @@ import {
   removeOptedOutUseCaseFromUser,
 } from './services/cosmos/msgs';
 import * as config from './config';
-import logger from './logger';
 import STATUSES from './statuses';
 import dataLookup from './services/data-lookup';
 import {
@@ -29,9 +28,7 @@ import initiateRequest from './services/initiate-request';
 
 const app = express();
 
-const expressLogger = expressPino({logger});
-
-app.use(expressLogger);
+app.use(logger('tiny'));
 app.use(helmet());
 app.set('trust proxy', true); // for nginx + cloudflare
 app.use(bodyParser.json());

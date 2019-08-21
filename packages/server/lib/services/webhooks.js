@@ -1,13 +1,15 @@
 import {STATUSES} from '@datawallet/constants/cosmos';
-import logger from '../logger';
+import debug from 'debug';
 
 import {updateRequest, getRequest} from './request-storage';
 import {updateUserDataPointRequestGroup} from './cosmos/msgs';
 import sendSignedMessage, {adminData} from './cosmos/send-signed-msg';
 
+const log = debug('server:services:webhooks');
+
 export async function handleLookup(req) {
   const {requestId, user, link} = req.body;
-  logger.info(`handling data lookup complete webhook for ${user}`);
+  log(`handling data lookup complete webhook for ${user}`);
 
   const status = link ? STATUSES.DATA_FOUND : STATUSES.NO_DATA_FOUND;
   await updateRequest(user, requestId, {
@@ -30,7 +32,7 @@ export async function handleLookup(req) {
 
 export async function handleDownload(req) {
   const {user, requestId, link} = req.body;
-  logger.info(`handling data download complete webhook for ${user}`);
+  log(`handling data download complete webhook for ${user}`);
   await updateRequest(user, requestId, {
     status: STATUSES.DOWNLOAD_READY,
     link,
@@ -52,7 +54,7 @@ export async function handleDownload(req) {
 
 export async function handleDeletion(req) {
   const {user, requestId} = req.body;
-  logger.info(`handling data deletion complete webhook for ${user}`);
+  log(`handling data deletion complete webhook for ${user}`);
   await updateRequest(user, requestId, {
     status: STATUSES.DELETED,
   });

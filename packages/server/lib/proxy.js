@@ -1,7 +1,9 @@
 import http from 'http';
 import {parse} from 'url';
 
-import logger from './logger';
+import debug from 'debug';
+
+const log = debug('server:proxy');
 
 export default function proxyRequest(clientReq, clientRes, url) {
   const {hostname, port} = parse(url);
@@ -26,6 +28,6 @@ export default function proxyRequest(clientReq, clientRes, url) {
   proxy.on('error', e => {
     clientRes.status(500).end();
     proxy.end();
-    logger.error(e);
+    log(e);
   });
 }
