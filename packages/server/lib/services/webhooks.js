@@ -1,7 +1,7 @@
 import {STATUSES} from '@datawallet/constants/cosmos';
 import debug from 'debug';
 
-import {updateRequest, getRequest} from './request-storage';
+import {updateRequest} from './request-storage';
 import {updateUserDataPointRequestGroup} from './cosmos/msgs';
 import sendSignedMessage, {adminData} from './cosmos/send-signed-msg';
 
@@ -22,7 +22,6 @@ export async function handleLookup(req) {
       status,
       sender: adminData.cosmosAddress,
       user,
-      dataPointGroupId: '',
       dataPointGroupRequestId: requestId,
     }),
   );
@@ -38,13 +37,11 @@ export async function handleDownload(req) {
     link,
   });
 
-  const {dataPointGroupId} = await getRequest(user, requestId);
   return sendSignedMessage(
     updateUserDataPointRequestGroup({
       status: STATUSES.DOWNLOAD_READY,
       sender: adminData.cosmosAddress,
       user,
-      dataPointGroupId,
       dataPointGroupRequestId: requestId,
     }),
   );
@@ -58,13 +55,11 @@ export async function handleDeletion(req) {
   await updateRequest(user, requestId, {
     status: STATUSES.DELETED,
   });
-  const {dataPointGroupId} = await getRequest(user, requestId);
   return sendSignedMessage(
     updateUserDataPointRequestGroup({
       status: STATUSES.DELETED,
       sender: adminData.cosmosAddress,
       user,
-      dataPointGroupId,
       dataPointGroupRequestId: requestId,
     }),
   );

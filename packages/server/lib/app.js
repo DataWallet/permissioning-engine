@@ -62,15 +62,8 @@ app.get('/users/:user/data-point-group-requests', async (req, res) => {
 
 app.post('/users/:user/data-point-group-requests', async (req, res) => {
   const {user} = req.params;
-
-  // need to rethink how this works with sequence ids
-  // eslint-disable-next-line
-  for (const {dataPointGroupId, action} of req.body) {
-    // todo: validate action
-    // eslint-disable-next-line
-    await initiateRequest({userId: user, dataPointGroupId, action});
-  }
-
+  const {dataPointGroupIds, action} = req.body;
+  await initiateRequest({userId: user, dataPointGroupIds, action});
   res.status(201).send();
 });
 

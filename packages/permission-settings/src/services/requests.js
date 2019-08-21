@@ -7,12 +7,12 @@ export async function getRequests(userId) {
   return result;
 }
 
-export function addRequests(userId, requests) {
+export function addRequests(userId, action, dataPointGroupIds) {
   return fetch(`users/${userId}/data-point-group-requests`, {
     method: 'post',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(requests),
+    body: JSON.stringify({action, dataPointGroupIds}),
   });
 }

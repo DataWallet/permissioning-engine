@@ -35,16 +35,8 @@ export function useDataPointGroups() {
         setSelectedDataPointGroups(R.union(ids));
       }
     },
-    onDownloadSelected: ids =>
-      addRequests(
-        userId,
-        ids.map(id => ({dataPointGroupId: id, action: 'download'})),
-      ),
-    onDeleteSelected: ids =>
-      addRequests(
-        userId,
-        ids.map(id => ({dataPointGroupId: id, action: 'delete'})),
-      ),
+    onDownloadSelected: ids => addRequests(userId, 'download', ids),
+    onDeleteSelected: ids => addRequests(userId, 'delete', ids),
   };
 }
 
