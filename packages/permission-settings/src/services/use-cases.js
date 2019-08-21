@@ -15,7 +15,7 @@ export async function getUseCaseCategoryActivity(userId, useCaseId) {
 }
 
 export async function getUseCaseCategory(useCaseCategoryId) {
-  const user = 'patricio';
+  const user = 'jsmith';
   const [category, optedOutUseCaseIds, categoryActivity] = await Promise.all([
     fetch(`permissions/categories/${useCaseCategoryId}`).then(res =>
       res.json(),

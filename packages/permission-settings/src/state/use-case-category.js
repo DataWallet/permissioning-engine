@@ -9,7 +9,6 @@ import {
 } from '../services/use-cases';
 import useFetch from '../utils/use-fetch';
 
-
 export function useUseCaseCategory() {
   const [category, setCategory] = useState(null);
   return {
@@ -26,9 +25,9 @@ export function useUseCaseCategory() {
         }),
       );
       if (useCase.optedIn) {
-        await addOptedOutUseCaseToUser('patricio', useCase.id);
+        await addOptedOutUseCaseToUser('jsmith', useCase.id);
       } else {
-        await removeOptedOutUseCaseFromUser('patricio', useCase.id);
+        await removeOptedOutUseCaseFromUser('jsmith', useCase.id);
       }
       setCategory(R.assocPath(['useCases', useCase.id, 'fetching'], false));
     },
@@ -49,4 +48,4 @@ export function useUseCaseCategory() {
 
 const UseCaseCategory = createContainer(useUseCaseCategory);
 
-export default UseCaseCategory
+export default UseCaseCategory;
