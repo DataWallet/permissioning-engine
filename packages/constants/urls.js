@@ -15,7 +15,4 @@ export const DUMMY_COMPANY_URL = isDev
   : `https://dummy-co.${DOMAIN}.com`;
 
 export const COSMOS_REST_URL =
-  process.env.COSMOS_REST_URL ||
-  // todo: remove this shit process.env.BACKEND_URL since it's confusing
-  process.env.BACKEND_URL ||
-  'http://localhost:1317';
+  process.env.COSMOS_REST_URL || 'http://localhost:1317';
