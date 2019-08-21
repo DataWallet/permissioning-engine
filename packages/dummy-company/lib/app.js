@@ -35,6 +35,7 @@ const post = (path, data) =>
     body: JSON.stringify(data),
   });
 
+// eslint-disable-next-line no-unused-vars
 const handlers = {
   download: body => {
     const {requestId, user, dataPointGroupId} = body;
@@ -84,7 +85,7 @@ app.post('/requests/:action', async (req, res) => {
       1000} seconds`,
   );
   await new Promise(resolve => setTimeout(resolve, responseTime));
-  handlers[req.params.action](req.body);
+  // handlers[req.params.action](req.body);
 });
 
 export default app;
