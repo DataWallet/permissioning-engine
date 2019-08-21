@@ -11,3 +11,9 @@ export const ACTIONS = {
   DOWNLOAD: 'download',
   LOOKUP: 'lookup',
 };
+
+export const DUMMY_USER = {
+  id: 'jsmith',
+  email: 'jsmith@datawallet.com',
+  phone: '+4915730707207',
+};

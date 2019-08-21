@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import * as R from 'ramda';
 import {createContainer} from 'unstated-next';
+import {DUMMY_USER} from '@datawallet/constants/cosmos';
 
 import {
   getUseCaseCategory,
@@ -8,7 +9,6 @@ import {
   removeOptedOutUseCaseFromUser,
 } from '../services/use-cases';
 import useFetch from '../utils/use-fetch';
-
 
 export function useUseCaseCategory() {
   const [category, setCategory] = useState(null);
@@ -26,9 +26,9 @@ export function useUseCaseCategory() {
         }),
       );
       if (useCase.optedIn) {
-        await addOptedOutUseCaseToUser('patricio', useCase.id);
+        await addOptedOutUseCaseToUser(DUMMY_USER.id, useCase.id);
       } else {
-        await removeOptedOutUseCaseFromUser('patricio', useCase.id);
+        await removeOptedOutUseCaseFromUser(DUMMY_USER.id, useCase.id);
       }
       setCategory(R.assocPath(['useCases', useCase.id, 'fetching'], false));
     },
@@ -49,4 +49,4 @@ export function useUseCaseCategory() {
 
 const UseCaseCategory = createContainer(useUseCaseCategory);
 
-export default UseCaseCategory
+export default UseCaseCategory;
