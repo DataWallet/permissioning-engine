@@ -4,7 +4,7 @@ import {dataEmail, noDataEmail} from '../../helpers/templates';
 import {getUserByEmail} from '../../helpers/user';
 import {url} from '../../config';
 
-const log = debug('request-service:retrieve');
+const log = debug('server:retrieve');
 
 export default async function secureLink(req, res) {
   try {

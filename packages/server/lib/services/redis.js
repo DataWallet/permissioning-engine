@@ -13,6 +13,7 @@ const lrange = promisify(client.lrange).bind(client);
 const lset = promisify(client.lset).bind(client);
 const get = promisify(client.get).bind(client);
 const set = promisify(client.set).bind(client);
+const del = promisify(client.del).bind(client);
 
 export default {
   hget: async (key, field) => {
@@ -37,4 +38,5 @@ export default {
   lset,
   get,
   set,
+  del,
 };

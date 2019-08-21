@@ -25,6 +25,7 @@ import {
   handleLookup,
 } from './services/webhooks';
 import initiateRequest from './services/initiate-request';
+import * as webhooksProviders from './services/providers/webhooks';
 
 const app = express();
 
@@ -195,6 +196,11 @@ app.post('/webhooks/deletion-complete', (req, res) => {
 app.post('/webhooks/lookup-complete', async (req, res) => {
   res.status(200).send();
   handleLookup(req);
+});
+
+Object.keys(webhooksProviders).forEach(webhooksProviderName => {
+  const subRouter = webhooksProviders[webhooksProviderName];
+  app.use(`/webhooks/${webhooksProviderName}`, subRouter);
 });
 
 export default app;

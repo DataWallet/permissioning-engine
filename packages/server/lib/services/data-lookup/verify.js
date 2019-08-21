@@ -5,7 +5,7 @@ import sendPhone from '../../helpers/phone';
 import {getUser} from '../../helpers/user';
 import {confirmEmail} from '../../helpers/templates';
 
-const log = debug('request-service:verify');
+const log = debug('server:verify');
 
 async function sendConfirmationEmail(userID, {id, code}, callback) {
   const to = id;
