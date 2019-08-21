@@ -4,11 +4,11 @@ export const DOMAIN = isStaging ? 'pnyks' : 'datawallet';
 
 export const BACK_END_URL = isDev
   ? process.env.BACK_END_URL || 'http://localhost:5000'
-  : `https://permission-backend.${DOMAIN}.com`;
+  : `https://permissions-backend.${DOMAIN}.com`;
 
 export const FRONT_END_URL = isDev
   ? process.env.FRONT_END_URL || 'http://localhost:1234'
-  : `https://permissions-settings.${DOMAIN}.com`;
+  : `https://permission-settings.${DOMAIN}.com`;
 
 export const DUMMY_COMPANY_URL = isDev
   ? process.env.DUMMY_COMPANY_URL || 'http://localhost:7777'
