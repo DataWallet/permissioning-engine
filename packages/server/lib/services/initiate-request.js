@@ -13,7 +13,6 @@ export default async function initiateRequest({
   sender = adminData.cosmosAddress,
 }) {
   const dataPointGroupRequestId = v4();
-
   const cosmosAction = addDataPointGroupRequestToUser({
     action,
     dataPointGroupIds,
@@ -21,11 +20,7 @@ export default async function initiateRequest({
     sender,
     user: userId,
   });
-
   const hash = await sendSignedMessage(cosmosAction);
-
-  console.log({hash});
-
   const dataPointGroups = await Promise.all(
     dataPointGroupIds.map(dataPointGroupId =>
       fetch(
@@ -33,14 +28,11 @@ export default async function initiateRequest({
       )
         .then(r => r.json())
         .then(dataPointGroup => ({
-          ...dataPointGroupId,
+          id: dataPointGroupId,
           name: dataPointGroup.name,
         })),
     ),
   );
-
-  console.log({dataPointGroups});
-
   // TODO: Handle failure of any of these
   await trackActivity(userId, {
     dataPointGroupRequestId,
