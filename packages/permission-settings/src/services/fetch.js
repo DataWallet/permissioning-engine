@@ -1,3 +1,5 @@
+import {BACK_END_URL} from '@datawallet/constants/urls';
+
 export default function fetch(url, args) {
-  return window.fetch(`${process.env.API_URL}/${url}`, args);
+  return window.fetch(`${BACK_END_URL}/${url}`, args);
 }
