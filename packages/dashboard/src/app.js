@@ -11,6 +11,7 @@ import Navbar from '@datawallet/ui/components/dashboard/navbar';
 import Home from './containers/home';
 import Configure from './containers/configure';
 import Login from './containers/auth/login';
+import Logout from './containers/auth/logout';
 import useAuthentication from './utils/hooks/use-authentication';
 
 function App({intl}) {
@@ -19,8 +20,8 @@ function App({intl}) {
     authenticating,
     authenticationError,
     login,
-    // logout,
-    // user,
+    logout,
+    // session,
   } = useAuthentication();
 
   const theme = useTheme(() =>
@@ -57,6 +58,10 @@ function App({intl}) {
             <Navbar onNotificationIconClick={() => {}} />
             <Route exact path="/" component={Home} />
             <Route path="/configure" component={Configure} />
+            <Route
+              path="/logout"
+              component={() => <Logout onLoad={logout} />}
+            />
           </Box>
         )}
         <Route

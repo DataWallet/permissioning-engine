@@ -1,3 +1,4 @@
+import jsonwebtoken from 'jsonwebtoken';
 import AtlassianStrategy from 'passport-atlassian-oauth2';
 import {server, passport} from '../config';
 import {addProviderInfo} from '../models/user';
@@ -20,13 +21,17 @@ export default new AtlassianStrategy(
       'write:servicedesk-request',
       'read:jira-user',
     ],
+    passReqToCallback: true,
   },
-  async function verify(req, accessToken, profile, done) {
+  async function verify(req, accessToken, refreshToken, profile, done) {
     try {
-      await addProviderInfo({email: profile.email}, 'atlassian', {
+      const jwtPayload = jsonwebtoken.decode(req.session.token);
+      await addProviderInfo(jwtPayload.sub, 'atlassian', {
         accessToken,
-        profile,
+        refreshToken,
+        profile: profile._json, // eslint-disable-line no-underscore-dangle
       });
+      delete req.session.token;
       done(null, profile);
     } catch (e) {
       done(e);

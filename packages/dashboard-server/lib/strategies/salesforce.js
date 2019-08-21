@@ -1,3 +1,4 @@
+import jsonwebtoken from 'jsonwebtoken';
 import {Strategy as SalesforceStrategy} from 'passport-forcedotcom';
 import {server, passport} from '../config';
 import {addProviderInfo} from '../models/user';
@@ -23,14 +24,17 @@ export default new SalesforceStrategy(
       'refresh_token',
       'openid',
     ],
+    passReqToCallback: true,
   },
   async function verify(req, accessToken, refreshToken, profile, done) {
     try {
-      await addProviderInfo({email: profile.emails[0].value}, 'salesforce', {
+      const jwtPayload = jsonwebtoken.decode(req.session.token);
+      await addProviderInfo(jwtPayload.sub, 'salesforce', {
         accessToken,
         refreshToken,
-        profile,
+        profile: profile._json, // eslint-disable-line no-underscore-dangle
       });
+      delete req.session.token;
       done(null, profile);
     } catch (e) {
       done(e);

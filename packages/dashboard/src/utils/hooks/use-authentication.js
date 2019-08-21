@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {decode} from 'jsonwebtoken';
+import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
 
 const KEY = 'D.A.S.H.B.O.A.R.D/session';
 function readSession() {
@@ -21,7 +22,10 @@ function writeSession(session) {
   localStorage.setItem(KEY, JSON.stringify(session));
 }
 
-const DASHBOARD_SERVER_URL = 'http://localhost:3000';
+function clearSession() {
+  localStorage.removeItem(KEY);
+}
+
 export default function useAuthentication() {
   const localSession = readSession();
   const [session, setSession] = useState(localSession);
@@ -31,32 +35,42 @@ export default function useAuthentication() {
 
   function login({email, password}) {
     setAuthenticating(true);
-    fetch(`${DASHBOARD_SERVER_URL}/auth/login`, {
+    return fetch(`${DASHBOARD_BACK_END_URL}/auth/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({email, password}),
-    }).then(response => {
-      setAuthenticating(false);
+    })
+      .then(response => {
+        setAuthenticating(false);
 
-      if (response.ok) {
-        return response.json().then(newSession => {
-          writeSession(newSession);
-          setAuthenticated(true);
-          setSession(decode(newSession));
+        if (response.ok) {
+          return response.json().then(newSession => {
+            writeSession(newSession);
+            setAuthenticated(true);
+            setSession(decode(newSession));
+          });
+        }
+
+        return response.json().then(({error}) => {
+          setAuthenticationError(error);
         });
-      }
-
-      return response.json().then(({error}) => {
-        setAuthenticationError(error);
+      })
+      .catch(error => {
+        setAuthenticating(false);
+        setAuthenticationError(error.message);
       });
-    });
   }
 
   function logout() {
-    throw new Error('todo: logout');
+    setSession(null);
+    setAuthenticated(false);
+    setAuthenticationError(null);
+    setAuthenticating(false);
+    clearSession();
   }
+
   function register() {
     throw new Error('todo: register');
   }
