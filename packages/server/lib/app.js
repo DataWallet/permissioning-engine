@@ -76,17 +76,20 @@ app.get('/users/:user/activity', async (req, res) => {
     activityList.map(activity =>
       fetch(`${config.cosmosRestUrl}/txs/${activity.txHash}`)
         .then(r => r.json())
-        .then(txData => ({
-          ...activity,
-          txDetails: {
-            blockNumber: txData.height,
-            msg: txData.tx.value.msg[0].type,
-            params: txData.tx.value.msg[0].value,
-          },
-        })),
+        .then(
+          txData =>
+            txData.tx && {
+              ...activity,
+              txDetails: {
+                blockNumber: txData.height,
+                msg: txData.tx.value.msg[0].type,
+                params: txData.tx.value.msg[0].value,
+              },
+            },
+        ),
     ),
   );
-  return res.json(activityListWithTxDetails);
+  return res.json(activityListWithTxDetails.filter(Boolean));
 });
 
 app.get('/users/:user/activity/category/:categoryId', async (req, res) => {
