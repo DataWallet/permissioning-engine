@@ -74,6 +74,8 @@ const handlers = {
   },
 };
 
+app.get('/', (_, res) => res.status(200).send());
+
 app.post('/requests/:action', async (req, res) => {
   res.status(200).send();
   const responseTime = Math.random() * 10000;
