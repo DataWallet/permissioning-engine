@@ -27,7 +27,6 @@ export default async function send(
 
   // broadcast transaction with signatures included
   const body = createBroadcastBody(signedTx, `sync`);
-  console.log(body);
   const res = await fetchImplementation(`${cosmosRESTURL}/txs`, {
     method: `POST`,
     body,
@@ -71,7 +70,6 @@ export async function createSignedTransaction(
     publicKey,
   );
   const signedTx = createSignedTransactionObject(stdTx, signatureObject);
-  console.log(JSON.stringify(signedTx, null, 2));
   return signedTx;
 }
 

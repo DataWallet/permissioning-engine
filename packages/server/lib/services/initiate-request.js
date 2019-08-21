@@ -8,36 +8,41 @@ import {addDataPointGroupRequestToUser} from './cosmos/msgs';
 
 export default async function initiateRequest({
   userId,
-  dataPointGroupId,
+  dataPointGroupIds,
   action,
   sender = adminData.cosmosAddress,
 }) {
   const dataPointGroupRequestId = v4();
-
   const cosmosAction = addDataPointGroupRequestToUser({
-    dataPointGroupRequestId,
-    user: userId,
     action,
+    dataPointGroupIds,
+    dataPointGroupRequestId,
     sender,
-    dataPointGroupId,
+    user: userId,
   });
-
   const hash = await sendSignedMessage(cosmosAction);
-  const dataPointGroup = await fetch(
-    `${config.cosmosRestUrl}/permissions/data-point-groups/${dataPointGroupId}`,
-  ).then(x => x.json());
-
-  // todo: handle failure of any of these
+  const dataPointGroups = await Promise.all(
+    dataPointGroupIds.map(dataPointGroupId =>
+      fetch(
+        `${config.cosmosRestUrl}/permissions/data-point-groups/${dataPointGroupId}`,
+      )
+        .then(r => r.json())
+        .then(dataPointGroup => ({
+          id: dataPointGroupId,
+          name: dataPointGroup.name,
+        })),
+    ),
+  );
+  // TODO: Handle failure of any of these
   await trackActivity(userId, {
     dataPointGroupRequestId,
-    dataPointGroup: dataPointGroup.name,
-    dataPointGroupId,
+    dataPointGroups,
     txHash: hash,
     status: action,
     sender: adminData.cosmosAddress,
   });
   await createRequest(userId, action, {
-    dataPointGroupId,
+    dataPointGroupIds,
     requestId: dataPointGroupRequestId,
   });
   fetch(`${config.url.dummyCompany}/requests/${action}`, {
@@ -47,7 +52,7 @@ export default async function initiateRequest({
     method: 'post',
     body: JSON.stringify({
       requestId: dataPointGroupRequestId,
-      dataPointGroupId,
+      dataPointGroupIds,
       user: userId,
     }),
   });
