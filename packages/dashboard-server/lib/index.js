@@ -4,18 +4,26 @@ import {server} from './config';
 import bodyParser from 'body-parser';
 import cors from 'cors';
 import express from 'express';
-import expressPino from 'express-pino-logger';
+import logger from 'morgan';
+import debug from 'debug';
 import passport from 'passport';
 
-import logger from './logger';
 import * as strategies from './strategies';
 import * as routes from './routes';
 
-const expressLogger = expressPino({logger});
-
 const app = express();
 
-app.use(expressLogger);
+const log = debug('dashboard-server:index');
+
+logger.token('user', req => req.user || 'anonymous');
+app.use(
+  logger(
+    '[:user] :remote-addr :method :url :status :res[content-length] - :response-time ms',
+    {
+      skip: req => req.method === 'OPTIONS',
+    },
+  ),
+);
 app.use(bodyParser.json());
 app.use(passport.initialize());
 
@@ -43,5 +51,5 @@ Object.keys(routes).forEach(routeName => {
 app.set('port', server.port);
 
 app.listen(app.get('port'), () => {
-  logger.info(`Server is running on port ${app.get('port')}`);
+  log(`Server is running on port ${app.get('port')}`);
 });
