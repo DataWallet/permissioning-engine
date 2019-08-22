@@ -32,21 +32,38 @@ const CheckExisting = ({email}) => {
         )}
         render={() => (
           <Box direction="row" justify="between" pad="large">
-            <Button color="white" border width={null}>
-              Help
-            </Button>
+            <Button
+              color="white"
+              border
+              label={
+                <FormattedText id="email.btn.help" defaultMessage="Help" />
+              }
+            />
 
             <Box direction="row">
               <a href="https://outlook.live.com/" target="blank">
-                <Button primary width={null} margin={{right: 'medium'}}>
-                  Outlook
-                </Button>
+                <Button
+                  primary
+                  margin={{right: 'medium'}}
+                  label={
+                    <FormattedText
+                      id="email.btn.outlook"
+                      defaultMessage="Outlook"
+                    />
+                  }
+                />
               </a>
 
               <a href="https://mail.google.com" target="blank">
-                <Button primary width={null}>
-                  Gmail
-                </Button>
+                <Button
+                  primary
+                  label={
+                    <FormattedText
+                      id="email.btn.gmail"
+                      defaultMessage="Gmail"
+                    />
+                  }
+                />
               </a>
             </Box>
           </Box>

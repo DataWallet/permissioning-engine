@@ -37,14 +37,25 @@ const Home = ({onRequestForm, onExisting}) => {
             <Button
               primary
               onClick={onRequestForm}
-              width={null}
               margin={{bottom: 'medium'}}
-            >
-              Request a data lookup
-            </Button>
-            <Button onClick={onExisting} width={null} color="dark-4">
-              Check an existing request
-            </Button>
+              label={
+                <FormattedText
+                  id="home.btn.request"
+                  defaultMessage="Request a data lookup"
+                  color="light-1"
+                />
+              }
+            />
+            <Button
+              onClick={onExisting}
+              color="dark-4"
+              label={
+                <FormattedText
+                  id="home.btn.existing"
+                  defaultMessage="Check an existing request"
+                />
+              }
+            />
           </Box>
         )}
       />

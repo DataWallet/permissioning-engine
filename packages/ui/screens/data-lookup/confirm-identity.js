@@ -52,9 +52,17 @@ const ConfirmIdentity = ({
               weight="bold"
             />
             {isReady && (
-              <Button primary onClick={onContinue} width="112px">
-                Continue
-              </Button>
+              <Button
+                primary
+                onClick={onContinue}
+                width="112px"
+                label={
+                  <FormattedText
+                    id="confirm.btn.continue"
+                    defaultMessage="Continue"
+                  />
+                }
+              />
             )}
           </Box>
         )}

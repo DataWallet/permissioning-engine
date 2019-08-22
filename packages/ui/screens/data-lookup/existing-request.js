@@ -48,13 +48,21 @@ const ExistingRequest = ({onCancel, onContinue}) => {
                 border
                 width={null}
                 margin={{right: 'medium'}}
-              >
-                Cancel
-              </Button>
+                label={
+                  <FormattedText id="wait.btn.cancel" defaultMessage="Cancel" />
+                }
+              />
 
-              <Button primary onClick={() => onContinue(email)} width={null}>
-                Continue
-              </Button>
+              <Button
+                primary
+                onClick={() => onContinue(email)}
+                label={
+                  <FormattedText
+                    id="existing.btn.continue"
+                    defaultMessage="Continue"
+                  />
+                }
+              />
             </Box>
           </Box>
         )}

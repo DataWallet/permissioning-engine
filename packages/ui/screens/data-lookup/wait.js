@@ -32,9 +32,15 @@ const Wait = () => {
         render={() => (
           <Box alignSelf="end" pad="large">
             <a href="https://www.chevrolet.com/" target="blank">
-              <Button primary width={null}>
-                Continue to chevrolet.com
-              </Button>
+              <Button
+                primary
+                label={
+                  <FormattedText
+                    id="wait.btn.continue"
+                    defaultMessage="Continue to chevrolet.com"
+                  />
+                }
+              />
             </a>
           </Box>
         )}

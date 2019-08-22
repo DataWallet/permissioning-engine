@@ -5,6 +5,7 @@ import {Close} from 'grommet-icons';
 
 import Container from '../../index';
 import Button from '../button';
+import FormattedText from '../formatted-text';
 import ChevyBG from '../../images/chevrolet-bg.png';
 
 const RequestContainer = ({children, ...props}) => (
@@ -41,9 +42,8 @@ const RequestContainer = ({children, ...props}) => (
       width={null}
       alignSelf="end"
       style={{position: 'fixed', bottom: 24, right: 24}}
-    >
-      Help
-    </Button>
+      label={<FormattedText id="container.btn.help" defaultMessage="Help" />}
+    />
   </Container>
 );
 

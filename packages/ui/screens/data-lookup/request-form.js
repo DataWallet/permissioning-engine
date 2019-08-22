@@ -8,6 +8,7 @@ import Header from '../../components/data-lookup/header';
 import EmailForm from '../../components/data-lookup/email-form';
 import PhoneForm from '../../components/data-lookup/phone-form';
 import AddressForm from '../../components/data-lookup/address-form';
+import FormattedText from '../../components/formatted-text';
 
 function checkErrors(list, validate) {
   return list.map(value => !!validate(value));
@@ -93,9 +94,14 @@ const RequestForm = ({emails, phones, onSubmit}) => {
         setAddresses={setAddresses}
       />
 
-      <Button onClick={submit} width={null} margin={{bottom: 'large'}}>
-        Continue
-      </Button>
+      <Button
+        onClick={submit}
+        width={null}
+        margin={{bottom: 'large'}}
+        label={
+          <FormattedText id="request.btn.continue" defaultMessage="Continue" />
+        }
+      />
     </Box>
   );
 };

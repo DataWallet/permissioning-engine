@@ -61,15 +61,27 @@ const CheckPhone = ({error, phone, onResend, onCancel, onConfirm}) => {
                 onClick={onCancel}
                 color="white"
                 border
-                width={null}
                 margin={{right: 'medium'}}
+                label={
+                  <FormattedText
+                    id="phone.btn.cancel"
+                    defaultMessage="Cancel"
+                  />
+                }
               >
                 Cancel
               </Button>
 
-              <Button primary onClick={() => onConfirm(code)} width={null}>
-                Confirm
-              </Button>
+              <Button
+                primary
+                onClick={() => onConfirm(code)}
+                label={
+                  <FormattedText
+                    id="phone.btn.confirm"
+                    defaultMessage="Confirm"
+                  />
+                }
+              />
             </Box>
           </Box>
         )}
