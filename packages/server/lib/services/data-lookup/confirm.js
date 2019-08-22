@@ -1,9 +1,10 @@
 import debug from 'debug';
 import {ACTIONS} from '@datawallet/constants/cosmos';
+import * as config from '../../config';
 import {getUser, updateUser, CONFIRMED} from '../../helpers/user';
 import initiateRequest from '../initiate-request';
 
-const log = debug('request-service:confirm');
+const log = debug('server:confirm');
 
 function isFullyConfirmed(user) {
   const areEmailsConfirmed = user.emails.every(e => e.status === CONFIRMED);
@@ -52,10 +53,18 @@ export default async function confirm(req, res) {
 
     if (isFullyConfirmed(user)) {
       user.status = CONFIRMED;
+      const dataPointGroups = await fetch(
+        `${config.cosmosRestUrl}/permissions/data-point-groups`,
+      ).then(cosmosRes => cosmosRes.json());
       await initiateRequest({
         userId: user.id,
-        dataPointGroupId: '',
+        dataPointGroupIds: dataPointGroups.map(x => x.id),
         action: ACTIONS.LOOKUP,
+        lookupData: {
+          emails: user.emails.map(x => x.id),
+          phones: user.phones.map(x => x.id),
+          addresses: user.addresses,
+        },
       });
     }
 

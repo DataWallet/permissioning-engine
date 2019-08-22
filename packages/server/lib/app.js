@@ -25,6 +25,7 @@ import {
   handleLookup,
 } from './services/webhooks';
 import initiateRequest from './services/initiate-request';
+import * as webhooksProviders from './services/providers/webhooks';
 
 const app = express();
 
@@ -76,17 +77,20 @@ app.get('/users/:user/activity', async (req, res) => {
     activityList.map(activity =>
       fetch(`${config.cosmosRestUrl}/txs/${activity.txHash}`)
         .then(r => r.json())
-        .then(txData => ({
-          ...activity,
-          txDetails: {
-            blockNumber: txData.height,
-            msg: txData.tx.value.msg[0].type,
-            params: txData.tx.value.msg[0].value,
-          },
-        })),
+        .then(
+          txData =>
+            txData.tx && {
+              ...activity,
+              txDetails: {
+                blockNumber: txData.height,
+                msg: txData.tx.value.msg[0].type,
+                params: txData.tx.value.msg[0].value,
+              },
+            },
+        ),
     ),
   );
-  return res.json(activityListWithTxDetails);
+  return res.json(activityListWithTxDetails.filter(Boolean));
 });
 
 app.get('/users/:user/activity/category/:categoryId', async (req, res) => {
@@ -192,6 +196,11 @@ app.post('/webhooks/deletion-complete', (req, res) => {
 app.post('/webhooks/lookup-complete', async (req, res) => {
   res.status(200).send();
   handleLookup(req);
+});
+
+Object.keys(webhooksProviders).forEach(webhooksProviderName => {
+  const subRouter = webhooksProviders[webhooksProviderName];
+  app.use(`/webhooks/${webhooksProviderName}`, subRouter);
 });
 
 export default app;

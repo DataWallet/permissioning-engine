@@ -4,7 +4,7 @@ import {createUser} from '../../helpers/user';
 import sendEmail from '../../helpers/email';
 import {confirmEmail} from '../../helpers/templates';
 
-const log = debug('request-service:request');
+const log = debug('server:request');
 
 async function sendConfirmationEmail(userID, {id, code}, callback) {
   const to = id;
