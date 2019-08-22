@@ -2,6 +2,7 @@ import format from 'date-fns/format';
 import {addMonths} from 'date-fns';
 
 const DATE_FORMAT = 'D MMMM YYYY, HH:mm:ss Z';
+const LOGO_URL = 'https://cdn.datawallet.com/images/chevrolet-logo.png';
 
 // prettier-ignore
 const styles = {
@@ -16,7 +17,7 @@ const styles = {
 export const confirmEmail = link => `
 <div style="${styles.screen}">
   <div style="${styles.container}">
-    <img style="${styles.logo}" />
+    <img src="${LOGO_URL}" style="${styles.logo}" />
 
     <span style="${styles.title}">
     Your Confirmation Link
@@ -38,7 +39,7 @@ export const dataEmail = (link, date) => {
   return `
     <div style="${styles.screen}">
       <div style="${styles.container}">
-        <img style="${styles.logo}" />
+        <img src="${LOGO_URL}" style="${styles.logo}" />
 
         <span style="${styles.title}">
           Your data lookup
@@ -74,7 +75,7 @@ export const noDataEmail = date => {
   return `
     <div style="${styles.screen}">
       <div style="${styles.container}">
-        <img style="${styles.logo}" />
+        <img src="${LOGO_URL}" style="${styles.logo}" />
 
         <span style="${styles.title}">
           Your data lookup
