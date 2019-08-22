@@ -60,6 +60,7 @@ const ConfirmIdentity = ({
                   <FormattedText
                     id="confirm.btn.continue"
                     defaultMessage="Continue"
+                    color="light-1"
                   />
                 }
               />

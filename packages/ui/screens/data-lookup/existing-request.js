@@ -33,20 +33,23 @@ const ExistingRequest = ({onCancel, onContinue}) => {
           </Box>
         )}
         render={() => (
-          <Box pad="large">
-            <FormField
-              placeholder="Primary email"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              margin={{bottom: 'medium'}}
-            />
+          <Box>
+            <Box
+              pad="large"
+              border={{side: 'horizontal', color: 'light-2', size: '1px'}}
+            >
+              <FormField
+                placeholder="Primary email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+              />
+            </Box>
 
-            <Box direction="row" justify="end">
+            <Box direction="row" justify="end" pad="large">
               <Button
+                outline
                 onClick={onCancel}
-                color="white"
-                border
-                width={null}
+                width="100px"
                 margin={{right: 'medium'}}
                 label={
                   <FormattedText id="wait.btn.cancel" defaultMessage="Cancel" />
@@ -56,10 +59,12 @@ const ExistingRequest = ({onCancel, onContinue}) => {
               <Button
                 primary
                 onClick={() => onContinue(email)}
+                width="100px"
                 label={
                   <FormattedText
                     id="existing.btn.continue"
                     defaultMessage="Continue"
+                    color="light-1"
                   />
                 }
               />

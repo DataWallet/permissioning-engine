@@ -32,8 +32,9 @@ const Home = ({onRequestForm, onExisting}) => {
               defaultMessage="If you’ve made a previous data lookup request you can check in on its progress too."
               size="large"
               color="dark-2"
-              margin={{bottom: 'medium'}}
+              margin={{bottom: 'large'}}
             />
+
             <Button
               primary
               onClick={onRequestForm}
@@ -52,6 +53,7 @@ const Home = ({onRequestForm, onExisting}) => {
               label={
                 <FormattedText
                   id="home.btn.existing"
+                  color="dark-2"
                   defaultMessage="Check an existing request"
                 />
               }

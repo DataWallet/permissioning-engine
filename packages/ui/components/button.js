@@ -33,7 +33,16 @@ const BtnContainer = styled(Box)`
   }
 `;
 
-const Button = ({label, onClick, disabled, primary, outline, plain, icon}) => {
+const Button = ({
+  label,
+  onClick,
+  disabled,
+  primary,
+  outline,
+  plain,
+  icon,
+  ...props
+}) => {
   let backgroundColor = primary ? 'primary' : 'light-2';
   if (plain || outline) {
     backgroundColor = 'transparent';
@@ -52,8 +61,10 @@ const Button = ({label, onClick, disabled, primary, outline, plain, icon}) => {
       justify="center"
       align="center"
       disabled={disabled}
+      onClick={onClick}
+      {...props}
     >
-      <Btn plain label={label} onClick={onClick} icon={icon} />
+      <Btn plain label={label} icon={icon} />
     </BtnContainer>
   );
 };
@@ -71,7 +82,7 @@ Button.defaultProps = {
 Button.propTypes = {
   label: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
   disabled: PropTypes.bool,
-  outline: PropTypes.string,
+  outline: PropTypes.bool,
   primary: PropTypes.bool,
   plain: PropTypes.bool,
   icon: PropTypes.node,

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
-import Button from '../../components/button';
+import EmailShortcuts from '../../components/data-lookup/email-shortcuts';
 
 const CheckEmail = ({email}) => {
   return (
@@ -23,7 +23,6 @@ const CheckEmail = ({email}) => {
               id="check.email"
               defaultMessage={email}
               size="large"
-              color="dark"
               margin={{bottom: 'medium'}}
             />
             <FormattedText
@@ -34,44 +33,7 @@ const CheckEmail = ({email}) => {
             />
           </Box>
         )}
-        render={() => (
-          <Box direction="row" justify="between" pad="large">
-            <Button
-              color="white"
-              border
-              label={
-                <FormattedText id="email.btn.help" defaultMessage="Help" />
-              }
-            />
-
-            <Box direction="row">
-              <a href="https://outlook.live.com/" target="blank">
-                <Button
-                  primary
-                  margin={{right: 'medium'}}
-                  label={
-                    <FormattedText
-                      id="email.btn.outlook"
-                      defaultMessage="Outlook"
-                    />
-                  }
-                />
-              </a>
-
-              <a href="https://mail.google.com" target="blank">
-                <Button
-                  primary
-                  label={
-                    <FormattedText
-                      id="email.btn.gmail"
-                      defaultMessage="Gmail"
-                    />
-                  }
-                />
-              </a>
-            </Box>
-          </Box>
-        )}
+        render={() => <EmailShortcuts />}
       />
     </Box>
   );

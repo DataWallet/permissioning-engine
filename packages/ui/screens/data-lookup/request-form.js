@@ -95,11 +95,16 @@ const RequestForm = ({emails, phones, onSubmit}) => {
       />
 
       <Button
+        primary
         onClick={submit}
-        width={null}
         margin={{bottom: 'large'}}
+        height="4em"
         label={
-          <FormattedText id="request.btn.continue" defaultMessage="Continue" />
+          <FormattedText
+            id="request.btn.continue"
+            color="light-1"
+            defaultMessage="Continue"
+          />
         }
       />
     </Box>

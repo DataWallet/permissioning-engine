@@ -33,34 +33,39 @@ const CheckPhone = ({error, phone, onResend, onCancel, onConfirm}) => {
           </Box>
         )}
         render={() => (
-          <Box pad="large">
-            <FormField
-              placeholder="Enter code"
-              value={code}
-              error={error}
-              onChange={e => setCode(e.target.value)}
-            />
-
-            {error && (
-              <Text color="red" margin={{left: 'small', top: 'small'}}>
-                The entered code is incorrect
-              </Text>
-            )}
-
-            <Text
-              color="primary"
-              onClick={onResend}
-              margin={{left: 'small', vertical: 'medium'}}
-              style={{cursor: 'pointer'}}
+          <Box>
+            <Box
+              pad="large"
+              border={{side: 'horizontal', color: 'light-2', size: '1px'}}
             >
-              Resend code
-            </Text>
+              <FormField
+                placeholder="Enter code"
+                value={code}
+                error={error}
+                onChange={e => setCode(e.target.value)}
+              />
 
-            <Box direction="row" justify="end">
+              {error && (
+                <Text color="red" margin={{left: 'small', top: 'small'}}>
+                  The entered code is incorrect
+                </Text>
+              )}
+
+              <Text
+                color="primary"
+                onClick={onResend}
+                margin={{left: 'small', top: 'medium'}}
+                style={{cursor: 'pointer'}}
+              >
+                Resend code
+              </Text>
+            </Box>
+
+            <Box direction="row" justify="end" pad="large">
               <Button
+                outline
                 onClick={onCancel}
-                color="white"
-                border
+                width="100px"
                 margin={{right: 'medium'}}
                 label={
                   <FormattedText
@@ -75,10 +80,12 @@ const CheckPhone = ({error, phone, onResend, onCancel, onConfirm}) => {
               <Button
                 primary
                 onClick={() => onConfirm(code)}
+                width="100px"
                 label={
                   <FormattedText
                     id="phone.btn.confirm"
                     defaultMessage="Confirm"
+                    color="light-1"
                   />
                 }
               />
