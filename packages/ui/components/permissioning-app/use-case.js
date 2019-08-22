@@ -6,7 +6,7 @@ import ContentLoader from 'react-content-loader';
 import FormattedText from '../formatted-text';
 import TxDetailsModal from '../../modals/permissioning-app/tx-details-modal';
 import Toggle from '../toggle';
-import {BlockChainIcon, DatawalletIcon} from './block-chain-icon';
+import {BlockchainIcon, DatawalletIcon} from './block-chain-icon';
 
 const PlaceholderBox = styled(Box)`
   > svg {
@@ -121,6 +121,7 @@ const UseCase = ({
   const [permissionModalVisible, setPermissionModalVisibility] = useState(
     false,
   );
+  const isDefaultPermission = !txDetailsParams.transactionHash;
   const {global: globalTheme} = useContext(ThemeContext);
 
   return (
@@ -165,40 +166,44 @@ const UseCase = ({
           </Box>
         </Collapsible>
       </Box>
-      <Box
-        direction="row"
-        justify="end"
-        margin={{right: 'large', bottom: 'medium'}}
-      >
-        <Button
-          reverse
-          plain
-          onClick={() => setPermissionModalVisibility(!permissionModalVisible)}
-          label={
-            <Box direction="row" justify="end" align="center">
-              <FormattedText
-                id="use-case.status"
-                defaultMessage={
-                  fetching ? 'Adding to BlockChain…' : 'Added to BlockChain'
-                }
-                color="dark-3"
-                size="small"
-                weight={400}
-              />
-            </Box>
-          }
-          icon={
-            fetching ? (
-              <DatawalletIcon
-                loading={fetching}
-                fill={globalTheme.colors.primary}
-              />
-            ) : (
-              <BlockChainIcon fill={globalTheme.colors.primary} />
-            )
-          }
-        />
-      </Box>
+      {!isDefaultPermission && (
+        <Box
+          direction="row"
+          justify="end"
+          margin={{right: 'large', bottom: 'medium'}}
+        >
+          <Button
+            reverse
+            plain
+            onClick={() =>
+              setPermissionModalVisibility(!permissionModalVisible)
+            }
+            label={
+              <Box direction="row" justify="end" align="center">
+                <FormattedText
+                  id="use-case.status"
+                  defaultMessage={
+                    fetching ? 'Adding to Blockchain…' : 'Added to Blockchain'
+                  }
+                  color="dark-3"
+                  size="small"
+                  weight={400}
+                />
+              </Box>
+            }
+            icon={
+              fetching ? (
+                <DatawalletIcon
+                  loading={fetching}
+                  fill={globalTheme.colors.primary}
+                />
+              ) : (
+                <BlockchainIcon fill={globalTheme.colors.primary} />
+              )
+            }
+          />
+        </Box>
+      )}
       <Box
         direction="row"
         pad={{horizontal: 'medium', vertical: 'medium'}}

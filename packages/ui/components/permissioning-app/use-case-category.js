@@ -15,7 +15,7 @@ const PlainLink = styled(Link)`
 const UseCaseCategoryBox = styled(Box)`
   animation: 0.2s all;
   &:hover {
-    background-color: ${props => props.theme.global.colors['light-1']};
+    background-color: ${props => props.theme.global.colors['light-2']};
   }
   &:last-child {
     border: none;

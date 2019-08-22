@@ -5,7 +5,7 @@ import PropTypes from 'prop-types';
 import {Box, Button, Text, ThemeContext} from 'grommet';
 import FormattedText from '../../components/formatted-text';
 import TxDetailsModal from '../../modals/permissioning-app/tx-details-modal';
-import {BlockChainIcon} from '../../components/permissioning-app/block-chain-icon';
+import {BlockchainIcon} from '../../components/permissioning-app/block-chain-icon';
 
 const PlainLink = styled(Link)`
   text-decoration: none;
@@ -49,7 +49,7 @@ const ActivityRecord = ({
             onClick={() =>
               setPermissionModalVisibility(!permissionModalVisible)
             }
-            icon={<BlockChainIcon fill={globalTheme.colors.primary} />}
+            icon={<BlockchainIcon fill={globalTheme.colors.primary} />}
           />
         </Box>
       </Box>
