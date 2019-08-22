@@ -14,7 +14,7 @@ const PlainLink = styled(Link)`
 const ActivityRecord = ({
   date,
   useCase,
-  dataPointGroup,
+  dataPointGroups,
   status,
   href,
   txDetailsParams,
@@ -39,7 +39,7 @@ const ActivityRecord = ({
         />
         <PlainLink to={href}>
           <Text color="primary" weight={500} size="large">
-            {useCase || dataPointGroup}
+            {useCase || dataPointGroups.join(', ')}
           </Text>
         </PlainLink>
         <Box align="end" flex="grow">
@@ -68,7 +68,7 @@ const ActivityRecord = ({
 };
 
 ActivityRecord.defaultProps = {
-  dataPointGroup: '',
+  dataPointGroups: '',
   useCase: '',
 };
 
@@ -77,7 +77,7 @@ ActivityRecord.propTypes = {
   href: PropTypes.string.isRequired,
   status: PropTypes.string.isRequired,
   useCase: PropTypes.string,
-  dataPointGroup: PropTypes.string,
+  dataPointGroups: PropTypes.arrayOf(PropTypes.string),
   txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes).isRequired,
 };
 

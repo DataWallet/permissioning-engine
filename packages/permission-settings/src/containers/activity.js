@@ -7,22 +7,22 @@ import Activity from '../state/activity';
 
 function makeDescription({activity, name}) {
   if (name === 'sender') {
-    return 'Your Blockchain ID'
+    return 'Your Blockchain ID';
   }
   if (name === 'useCaseId') {
-    return activity.useCase
+    return activity.useCase;
   }
-  if (name === 'dataPointGroupId') {
-    return activity.dataPointGroup
+  if (name === 'dataPointGroupIds') {
+    return activity.dataPointGroups.map(x => x.name).join(', ');
   }
   if (name === 'dataPointGroupRequestId') {
-    return 'ID of your request'
+    return 'ID of your request';
   }
   if (name === 'action') {
-    return 'Your selected action'
+    return 'Your selected action';
   }
   if (name === 'user') {
-    return 'Your user ID'
+    return 'Your user ID';
   }
   return null;
 }
@@ -57,23 +57,30 @@ function ActivityDisplay() {
     );
   }
 
-  return <ActivityScreen activities={activity.map(a => ({
-    ...a,
-    txDetailsParams: {
-      blockChainId: a.txDetails.sender,
-      blockChainMessage: a.txDetails.msg,
-      blockChainMessageParams: Object.entries(a.txDetails.params).map(([name, value]) => ({
-        description: makeDescription({name, activity: a}),
-        name,
-        value,
-      })),
-      blockNumber: a.txDetails.blockNumber,
-      date: a.date,
-      transactionHash: a.txHash,
-      useCaseId: a.useCaseId || a.dataPointGroupId,
-      useCaseName: a.useCase || a.dataPointGroup
-    }
-  }))} />;
+  return (
+    <ActivityScreen
+      activities={activity.map(a => ({
+        ...a,
+        dataPointGroups: (a.dataPointGroups || []).map(x => x.name),
+        txDetailsParams: {
+          blockChainId: a.txDetails.sender,
+          blockChainMessage: a.txDetails.msg,
+          blockChainMessageParams: Object.entries(a.txDetails.params).map(
+            ([name, value]) => ({
+              description: makeDescription({name, activity: a}),
+              name,
+              value,
+            }),
+          ),
+          blockNumber: a.txDetails.blockNumber,
+          date: a.date,
+          transactionHash: a.txHash,
+          useCaseId: a.useCaseId,
+          useCaseName: a.useCase,
+        },
+      }))}
+    />
+  );
 }
 
 export default function ActivityContainer() {
