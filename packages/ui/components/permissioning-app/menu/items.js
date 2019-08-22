@@ -17,6 +17,11 @@ const HelpBox = styled(Box)`
     background: ${props => props.theme.global.colors['light-3']};
   }
 `;
+
+const PendingRequestsBadge = styled(Text)`
+  font-family: GT-America-Mono;
+`;
+
 // eslint-disable-next-line react/prop-types
 const MenuItem = ({size, ...props}) => (
   <Box
@@ -174,15 +179,17 @@ export default function MenuItems({
                   />
                   {pendingRequests > 0 && (
                     <Box
-                      background="primary"
+                      background="dark-3"
                       round
                       pad={{horizontal: '7px', top: '1.5px', bottom: '2.5px'}}
                     >
-                      <Text color="light-1" size="small">
-                        <strong>
-                          {pendingRequests > 100 ? '100+' : pendingRequests}
-                        </strong>
-                      </Text>
+                      <PendingRequestsBadge
+                        color="light-1"
+                        size="small"
+                        weight="bold"
+                      >
+                        {pendingRequests > 100 ? '100+' : pendingRequests}
+                      </PendingRequestsBadge>
                     </Box>
                   )}
                 </MenuItemBox>
