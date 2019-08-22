@@ -28,6 +28,7 @@ function ManageDataDisplay() {
   } = UseCaseCategories.useContainer();
   const {requests, fetch: fetchRequests} = Requests.useContainer();
   const {
+    fetchingDataPointGroups,
     dataPointGroups,
     onDataPointChange,
     onDeleteSelected,
@@ -77,6 +78,7 @@ function ManageDataDisplay() {
       onDeleteSelected={onDeleteSelected}
       onDownloadSelected={onDownloadSelected}
       requests={requestsToProps(requests)}
+      fetchingDataPointGroups={fetchingDataPointGroups}
     />
   );
 }

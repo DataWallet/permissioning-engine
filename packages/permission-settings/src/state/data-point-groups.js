@@ -15,6 +15,7 @@ export function useDataPointGroups() {
   const {userId} = useUser();
 
   const [dataPointGroups, setDataPointGroups] = useState([]);
+  const [fetching, setFetching] = useState(false);
   const [selectedDataPointGroups, setSelectedDataPointGroups] = useState(
     R.pipe(
       R.filter(R.prop('selected')),
@@ -23,6 +24,7 @@ export function useDataPointGroups() {
   );
 
   return {
+    fetchingDataPointGroups: fetching,
     dataPointGroups: dataPointGroups.map(x => ({
       ...x,
       selected: R.includes(x.id, selectedDataPointGroups),
@@ -35,8 +37,22 @@ export function useDataPointGroups() {
         setSelectedDataPointGroups(R.union(ids));
       }
     },
-    onDownloadSelected: ids => addRequests(userId, 'download', ids),
-    onDeleteSelected: ids => addRequests(userId, 'delete', ids),
+    onDownloadSelected: ids => {
+      setFetching(true);
+      return addRequests(userId, 'download', ids)
+        .then(() => setFetching(false))
+        .catch(() => {
+          setFetching(false);
+        });
+    },
+    onDeleteSelected: ids => {
+      setFetching(true);
+      addRequests(userId, 'delete', ids)
+        .then(() => setFetching(false))
+        .catch(() => {
+          setFetching(false);
+        });
+    },
   };
 }
 
