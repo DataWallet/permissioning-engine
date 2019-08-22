@@ -16,7 +16,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       className="StyledBox-sc-13pk1d4-0 hsipCt"
     >
       <div
-        className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+        className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
         disabled={false}
       >
         <button
@@ -40,7 +40,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="sc-bwzfXH NRHo StyledBox-sc-13pk1d4-0 dbaTRa"
+        className="sc-bwzfXH ffVXkL StyledBox-sc-13pk1d4-0 dbaTRa"
         disabled={false}
       >
         <button
@@ -64,7 +64,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="sc-bwzfXH gStaEV StyledBox-sc-13pk1d4-0 jSoqeB"
+        className="sc-bwzfXH hBgDWO StyledBox-sc-13pk1d4-0 jSoqeB"
         disabled={true}
       >
         <button
@@ -88,7 +88,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="sc-bwzfXH gStaEV StyledBox-sc-13pk1d4-0 dbaTRa"
+        className="sc-bwzfXH hBgDWO StyledBox-sc-13pk1d4-0 dbaTRa"
         disabled={true}
       >
         <button
@@ -112,7 +112,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="sc-bwzfXH iSUUSl StyledBox-sc-13pk1d4-0 kNjKIB"
+        className="sc-bwzfXH gYYKyH StyledBox-sc-13pk1d4-0 kNjKIB"
         disabled={false}
       >
         <button
@@ -136,7 +136,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="sc-bwzfXH dginlO StyledBox-sc-13pk1d4-0 gTxMM"
+        className="sc-bwzfXH iucdUS StyledBox-sc-13pk1d4-0 gTxMM"
         disabled={false}
       >
         <button
@@ -160,7 +160,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="sc-bwzfXH gStaEV StyledBox-sc-13pk1d4-0 kNjKIB"
+        className="sc-bwzfXH hBgDWO StyledBox-sc-13pk1d4-0 kNjKIB"
         disabled={true}
       >
         <button
@@ -184,7 +184,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="sc-bwzfXH gStaEV StyledBox-sc-13pk1d4-0 gTxMM"
+        className="sc-bwzfXH hBgDWO StyledBox-sc-13pk1d4-0 gTxMM"
         disabled={true}
       >
         <button
@@ -248,7 +248,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 className="StyledBox-sc-13pk1d4-0 bMYprL"
               >
                 <div
-                  className="sc-bwzfXH dginlO StyledBox-sc-13pk1d4-0 cpZpyr"
+                  className="sc-bwzfXH iucdUS StyledBox-sc-13pk1d4-0 cpZpyr"
                   disabled={false}
                 >
                   <button
@@ -489,7 +489,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 className="StyledBox-sc-13pk1d4-0 jgMUQD"
               >
                 <div
-                  className="sc-bwzfXH dginlO StyledBox-sc-13pk1d4-0 gTxMM"
+                  className="sc-bwzfXH iucdUS StyledBox-sc-13pk1d4-0 gTxMM"
                   disabled={false}
                 >
                   <button
@@ -514,7 +514,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                 />
                 <div
-                  className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                  className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                   disabled={false}
                 >
                   <button
@@ -1762,7 +1762,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                     className="StyledBox-sc-13pk1d4-0 bMYprL"
                   >
                     <div
-                      className="sc-bwzfXH dginlO StyledBox-sc-13pk1d4-0 cpZpyr"
+                      className="sc-bwzfXH iucdUS StyledBox-sc-13pk1d4-0 cpZpyr"
                       disabled={false}
                     >
                       <button
@@ -2003,7 +2003,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                     className="StyledBox-sc-13pk1d4-0 jgMUQD"
                   >
                     <div
-                      className="sc-bwzfXH dginlO StyledBox-sc-13pk1d4-0 gTxMM"
+                      className="sc-bwzfXH iucdUS StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
                     >
                       <button
@@ -2028,7 +2028,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                     />
                     <div
-                      className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                      className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                       disabled={false}
                     >
                       <button
@@ -2616,7 +2616,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     className="StyledBox-sc-13pk1d4-0 bMYprL"
                   >
                     <div
-                      className="sc-bwzfXH dginlO StyledBox-sc-13pk1d4-0 cpZpyr"
+                      className="sc-bwzfXH iucdUS StyledBox-sc-13pk1d4-0 cpZpyr"
                       disabled={false}
                     >
                       <button
@@ -2857,7 +2857,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     className="StyledBox-sc-13pk1d4-0 jgMUQD"
                   >
                     <div
-                      className="sc-bwzfXH dginlO StyledBox-sc-13pk1d4-0 gTxMM"
+                      className="sc-bwzfXH iucdUS StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
                     >
                       <button
@@ -2882,7 +2882,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                     />
                     <div
-                      className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                      className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                       disabled={false}
                     >
                       <button
@@ -3470,7 +3470,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     className="StyledBox-sc-13pk1d4-0 bMYprL"
                   >
                     <div
-                      className="sc-bwzfXH dginlO StyledBox-sc-13pk1d4-0 cpZpyr"
+                      className="sc-bwzfXH iucdUS StyledBox-sc-13pk1d4-0 cpZpyr"
                       disabled={false}
                     >
                       <button
@@ -3711,7 +3711,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     className="StyledBox-sc-13pk1d4-0 jgMUQD"
                   >
                     <div
-                      className="sc-bwzfXH dginlO StyledBox-sc-13pk1d4-0 gTxMM"
+                      className="sc-bwzfXH iucdUS StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
                     >
                       <button
@@ -3736,7 +3736,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                     />
                     <div
-                      className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                      className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                       disabled={false}
                     >
                       <button
@@ -4324,7 +4324,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     className="StyledBox-sc-13pk1d4-0 bMYprL"
                   >
                     <div
-                      className="sc-bwzfXH dginlO StyledBox-sc-13pk1d4-0 cpZpyr"
+                      className="sc-bwzfXH iucdUS StyledBox-sc-13pk1d4-0 cpZpyr"
                       disabled={false}
                     >
                       <button
@@ -4565,7 +4565,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     className="StyledBox-sc-13pk1d4-0 jgMUQD"
                   >
                     <div
-                      className="sc-bwzfXH dginlO StyledBox-sc-13pk1d4-0 gTxMM"
+                      className="sc-bwzfXH iucdUS StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
                     >
                       <button
@@ -4590,7 +4590,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                     />
                     <div
-                      className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                      className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                       disabled={false}
                     >
                       <button
@@ -5163,7 +5163,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                     className="StyledBox-sc-13pk1d4-0 bMYprL"
                   >
                     <div
-                      className="sc-bwzfXH dginlO StyledBox-sc-13pk1d4-0 cpZpyr"
+                      className="sc-bwzfXH iucdUS StyledBox-sc-13pk1d4-0 cpZpyr"
                       disabled={false}
                     >
                       <button
@@ -5404,7 +5404,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                     className="StyledBox-sc-13pk1d4-0 jgMUQD"
                   >
                     <div
-                      className="sc-bwzfXH dginlO StyledBox-sc-13pk1d4-0 gTxMM"
+                      className="sc-bwzfXH iucdUS StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
                     >
                       <button
@@ -5429,7 +5429,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                     />
                     <div
-                      className="sc-bwzfXH hCRzQO StyledBox-sc-13pk1d4-0 itJnqW"
+                      className="sc-bwzfXH dCjngJ StyledBox-sc-13pk1d4-0 itJnqW"
                       disabled={false}
                     >
                       <button
@@ -5499,7 +5499,7 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
                 tabIndex="-1"
               />
               <div
-                className="StyledBox-sc-13pk1d4-0 dPifyM"
+                className="StyledBox-sc-13pk1d4-0 kstahE"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -5532,7 +5532,7 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
                   className="sc-ifAKCX jmFoCn StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-bwzfXH dginlO StyledBox-sc-13pk1d4-0 cpZpyr"
+                    className="sc-bwzfXH iucdUS StyledBox-sc-13pk1d4-0 cpZpyr"
                     disabled={false}
                   >
                     <button
@@ -5562,7 +5562,7 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
                 </div>
               </div>
               <div
-                className="sc-htpNat ewzVYj StyledBox-sc-13pk1d4-0 giWOUI"
+                className="sc-htpNat ewzVYj StyledBox-sc-13pk1d4-0 dJdfHW"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -5674,7 +5674,7 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
                 className="StyledBox-sc-13pk1d4-0 eKRrXQ"
               >
                 <div
-                  className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                  className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                   disabled={false}
                 >
                   <button
@@ -5785,7 +5785,7 @@ exports[`Storyshots Modals/Tx Details With Long Strings 1`] = `
                 tabIndex="-1"
               />
               <div
-                className="StyledBox-sc-13pk1d4-0 dPifyM"
+                className="StyledBox-sc-13pk1d4-0 kstahE"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -5818,7 +5818,7 @@ exports[`Storyshots Modals/Tx Details With Long Strings 1`] = `
                   className="sc-ifAKCX jmFoCn StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-bwzfXH dginlO StyledBox-sc-13pk1d4-0 cpZpyr"
+                    className="sc-bwzfXH iucdUS StyledBox-sc-13pk1d4-0 cpZpyr"
                     disabled={false}
                   >
                     <button
@@ -5848,7 +5848,7 @@ exports[`Storyshots Modals/Tx Details With Long Strings 1`] = `
                 </div>
               </div>
               <div
-                className="sc-htpNat ewzVYj StyledBox-sc-13pk1d4-0 giWOUI"
+                className="sc-htpNat ewzVYj StyledBox-sc-13pk1d4-0 dJdfHW"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -5960,7 +5960,7 @@ exports[`Storyshots Modals/Tx Details With Long Strings 1`] = `
                 className="StyledBox-sc-13pk1d4-0 eKRrXQ"
               >
                 <div
-                  className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                  className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                   disabled={false}
                 >
                   <button
@@ -6402,7 +6402,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
               className="StyledBox-sc-13pk1d4-0 dXkozV"
             >
               <div
-                className="sc-bwzfXH iSUUSl StyledBox-sc-13pk1d4-0 kNjKIB"
+                className="sc-bwzfXH gYYKyH StyledBox-sc-13pk1d4-0 kNjKIB"
                 disabled={false}
               >
                 <button
@@ -6424,7 +6424,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                   target="blank"
                 >
                   <div
-                    className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                     disabled={false}
                   >
                     <button
@@ -6444,7 +6444,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                   target="blank"
                 >
                   <div
-                    className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                     disabled={false}
                   >
                     <button
@@ -6528,7 +6528,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
               className="StyledBox-sc-13pk1d4-0 dXkozV"
             >
               <div
-                className="sc-bwzfXH iSUUSl StyledBox-sc-13pk1d4-0 kNjKIB"
+                className="sc-bwzfXH gYYKyH StyledBox-sc-13pk1d4-0 kNjKIB"
                 disabled={false}
               >
                 <button
@@ -6550,7 +6550,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                   target="blank"
                 >
                   <div
-                    className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                     disabled={false}
                   >
                     <button
@@ -6570,7 +6570,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                   target="blank"
                 >
                   <div
-                    className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                     disabled={false}
                   >
                     <button
@@ -6634,7 +6634,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                 Looks good! Next we’ll start the lookup process. It can take up to 30 days.
               </span>
               <div
-                className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                 disabled={false}
               >
                 <button
@@ -7141,7 +7141,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                   className="StyledBox-sc-13pk1d4-0 fFBfW"
                 >
                   <div
-                    className="sc-bwzfXH iSUUSl StyledBox-sc-13pk1d4-0 kNjKIB"
+                    className="sc-bwzfXH gYYKyH StyledBox-sc-13pk1d4-0 kNjKIB"
                     disabled={false}
                   >
                     <button
@@ -7156,7 +7156,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                     />
                   </div>
                   <div
-                    className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                     disabled={false}
                   >
                     <button
@@ -7238,7 +7238,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                   If you’ve made a previous data lookup request you can check in on its progress too.
                 </span>
                 <div
-                  className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                  className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                   disabled={false}
                 >
                   <button
@@ -7253,7 +7253,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                   />
                 </div>
                 <div
-                  className="sc-bwzfXH iSUUSl StyledBox-sc-13pk1d4-0 kNjKIB"
+                  className="sc-bwzfXH gYYKyH StyledBox-sc-13pk1d4-0 kNjKIB"
                   disabled={false}
                 >
                   <button
@@ -7370,7 +7370,7 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                 className="StyledBox-sc-13pk1d4-0 fFBfW"
               >
                 <div
-                  className="sc-bwzfXH iSUUSl StyledBox-sc-13pk1d4-0 kNjKIB"
+                  className="sc-bwzfXH gYYKyH StyledBox-sc-13pk1d4-0 kNjKIB"
                   disabled={false}
                 >
                   <button
@@ -7385,7 +7385,7 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                   />
                 </div>
                 <div
-                  className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                  className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                   disabled={false}
                 >
                   <button
@@ -7497,7 +7497,7 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                 className="StyledBox-sc-13pk1d4-0 fFBfW"
               >
                 <div
-                  className="sc-bwzfXH iSUUSl StyledBox-sc-13pk1d4-0 kNjKIB"
+                  className="sc-bwzfXH gYYKyH StyledBox-sc-13pk1d4-0 kNjKIB"
                   disabled={false}
                 >
                   <button
@@ -7512,7 +7512,7 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                   />
                 </div>
                 <div
-                  className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                  className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                   disabled={false}
                 >
                   <button
@@ -7963,7 +7963,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
         </div>
       </div>
       <div
-        className="sc-bwzfXH iSUUSl StyledBox-sc-13pk1d4-0 kNjKIB"
+        className="sc-bwzfXH gYYKyH StyledBox-sc-13pk1d4-0 kNjKIB"
         disabled={false}
       >
         <button
@@ -8045,7 +8045,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                   target="blank"
                 >
                   <div
-                    className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                     disabled={false}
                   >
                     <button
@@ -8124,7 +8124,7 @@ exports[`Storyshots Screens/Identity Home 1`] = `
                   className="StyledBox-sc-13pk1d4-0 vMEdZ"
                 >
                   <div
-                    className="sc-bwzfXH iTlfMk StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dLnvqN StyledBox-sc-13pk1d4-0 jSoqeB"
                     disabled={false}
                   >
                     <button

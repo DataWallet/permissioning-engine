@@ -45,6 +45,7 @@ const TxDetailsModal = ({
         pad={{horizontal: 'large', top: 'large', bottom: 'medium'}}
         direction="row"
         justify="between"
+        flex={{shrink: 0}}
       >
         <Box>
           <FormattedText
@@ -71,6 +72,7 @@ const TxDetailsModal = ({
         pad={{horizontal: 'medium', vertical: 'medium'}}
         direction="column"
         background="dark-1"
+        flex={{shrink: 0}}
       >
         <Box>
           <Text color="dark-2">

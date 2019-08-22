@@ -10,6 +10,7 @@ const Btn = styled(GrommetButton)`
 `;
 const BtnContainer = styled(Box)`
   cursor: pointer;
+  opacity: ${props => (props.disabled ? 0.65 : 1)};
   &:hover {
     background-color: ${props =>
       !props.disabled &&
