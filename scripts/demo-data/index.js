@@ -8,10 +8,7 @@ const {readFile} = promises;
 const files = ['./use_case.json', 'category.json', 'data_point.json'];
 const SERVER_URL = process.env.SERVER_URL || 'http://localhost:5000';
 
-const post = (
-  url,
-  body, // Promise.resolve(console.log(url, body));
-) =>
+const post = (url, body) =>
   fetch(SERVER_URL + url, {
     method: 'post',
     headers: {
