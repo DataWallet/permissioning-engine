@@ -23,6 +23,16 @@ export function useDataPointGroups() {
     )(dataPointGroups),
   );
 
+  const statefulRequest = async (action, ids) => {
+    setFetching(true);
+    try {
+      await addRequests(userId, action, ids);
+    } catch (err) {
+      console.warn(err);
+    }
+    setFetching(false);
+  };
+
   return {
     fetchingDataPointGroups: fetching,
     dataPointGroups: dataPointGroups.map(x => ({
@@ -37,22 +47,8 @@ export function useDataPointGroups() {
         setSelectedDataPointGroups(R.union(ids));
       }
     },
-    onDownloadSelected: ids => {
-      setFetching(true);
-      return addRequests(userId, 'download', ids)
-        .then(() => setFetching(false))
-        .catch(() => {
-          setFetching(false);
-        });
-    },
-    onDeleteSelected: ids => {
-      setFetching(true);
-      addRequests(userId, 'delete', ids)
-        .then(() => setFetching(false))
-        .catch(() => {
-          setFetching(false);
-        });
-    },
+    onDownloadSelected: ids => statefulRequest('download', ids),
+    onDeleteSelected: ids => statefulRequest('delete', ids),
   };
 }
 
