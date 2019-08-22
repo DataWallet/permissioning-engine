@@ -20,6 +20,7 @@ const BtnContainer = styled(Box)`
           ? props.theme.global.colors[props.background]
           : 'transparent',
       )};
+    transition: background-color ease 0.3s 0s;
     border-color: ${props =>
       !props.disabled &&
       darken(0.1, props.theme.global.colors[props.border.color])};
