@@ -9,6 +9,12 @@ import FormattedText from '../../formatted-text';
 const ifSmall = (size, whenSmall, whenLarge) =>
   size === 'small' ? whenSmall : whenLarge;
 
+const HelpBox = styled(Box)`
+  &:hover {
+    color: ${props => props.theme.global.colors.text.dark};
+    background: ${props => props.theme.global.colors['light-3']};
+  }
+`;
 // eslint-disable-next-line react/prop-types
 const MenuItem = ({size, ...props}) => (
   <Box
@@ -28,7 +34,7 @@ const MenuBox = styled(Box)`
   z-index: 2;
 `;
 const MenuBoxInner = styled(Box)`
-  border-radius: 22px;
+  border-radius: 20px;
   @media only screen and (max-width: 576px) {
     ${MenuItemBox} {
       border: none;
@@ -65,11 +71,21 @@ const MenuLink = styled(NavLink).attrs({
   text-decoration: none;
   color: ${props => props.theme.global.colors.text.disabled};
   width: 100%;
+  height: 100%;
   &.${activeClassName} {
     color: ${props => props.theme.global.colors.text.dark};
   }
+  &:first-child {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+  }
+  &:last-child {
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+  }
   &:hover {
-    color: ${props => props.theme.global.colors.text.dark};
+    color: ${props => props.theme.global.colors['dark-2']};
+    background: ${props => props.theme.global.colors['light-2']};
   }
 `;
 export default function MenuItems({
@@ -91,7 +107,7 @@ export default function MenuItems({
       <Box
         background={size === 'small' ? 'light-1' : 'transparent'}
         height="100vh"
-        pad={{top: '96px', bottom: 'large', horizontal: 'xlarge'}}
+        pad={{top: 'xlarge', bottom: 'large', horizontal: 'xlarge'}}
         flex={{shrink: 0}}
         justify="between"
       >
@@ -201,24 +217,22 @@ export default function MenuItems({
           justify="between"
           gap="large"
         >
-          <Box
-            background="light-1"
-            round="10px"
-            pad={{horizontal: 'medium', vertical: 'small'}}
-          >
+          <HelpBox background="light-1" round="10px" width="64px" height="34px">
             <MenuLink to="/help">
               <Button
                 plain
+                margin={{top: '8px', left: '16px'}}
                 label={
                   <FormattedText
                     id="menu.help"
                     defaultMessage="Help"
                     size={size === 'small' ? 'large' : 'medium'}
+                    weight={500}
                   />
                 }
               />
             </MenuLink>
-          </Box>
+          </HelpBox>
           <Box pad={{horizontal: 'medium', vertical: 'small'}}>
             <Button
               plain
@@ -228,7 +242,7 @@ export default function MenuItems({
                   id="menu.exit"
                   defaultMessage="Back to GM"
                   size={size === 'small' ? 'large' : 'medium'}
-                  color="light-4"
+                  color="light-1"
                 />
               }
             />
