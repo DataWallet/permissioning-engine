@@ -16,7 +16,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       className="StyledBox-sc-13pk1d4-0 hsipCt"
     >
       <div
-        className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+        className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
         disabled={false}
       >
         <button
@@ -39,7 +39,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="sc-bwzfXH kQQQKG StyledBox-sc-13pk1d4-0 dbaTRa"
+        className="sc-bwzfXH jxPypC StyledBox-sc-13pk1d4-0 dbaTRa"
         disabled={false}
       >
         <button
@@ -62,7 +62,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="sc-bwzfXH dzIGB StyledBox-sc-13pk1d4-0 jSoqeB"
+        className="sc-bwzfXH bSMLBi StyledBox-sc-13pk1d4-0 jSoqeB"
         disabled={true}
       >
         <button
@@ -85,7 +85,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="sc-bwzfXH dzIGB StyledBox-sc-13pk1d4-0 dbaTRa"
+        className="sc-bwzfXH bSMLBi StyledBox-sc-13pk1d4-0 dbaTRa"
         disabled={true}
       >
         <button
@@ -108,7 +108,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="sc-bwzfXH gYowJi StyledBox-sc-13pk1d4-0 kNjKIB"
+        className="sc-bwzfXH jcjjs StyledBox-sc-13pk1d4-0 kNjKIB"
         disabled={false}
       >
         <button
@@ -131,7 +131,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="sc-bwzfXH hKqhlW StyledBox-sc-13pk1d4-0 gTxMM"
+        className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 gTxMM"
         disabled={false}
       >
         <button
@@ -154,7 +154,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="sc-bwzfXH dzIGB StyledBox-sc-13pk1d4-0 kNjKIB"
+        className="sc-bwzfXH bSMLBi StyledBox-sc-13pk1d4-0 kNjKIB"
         disabled={true}
       >
         <button
@@ -177,7 +177,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="sc-bwzfXH dzIGB StyledBox-sc-13pk1d4-0 gTxMM"
+        className="sc-bwzfXH bSMLBi StyledBox-sc-13pk1d4-0 gTxMM"
         disabled={true}
       >
         <button
@@ -240,7 +240,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 className="StyledBox-sc-13pk1d4-0 bMYprL"
               >
                 <div
-                  className="sc-bwzfXH hKqhlW StyledBox-sc-13pk1d4-0 cpZpyr"
+                  className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 cpZpyr"
                   disabled={false}
                 >
                   <button
@@ -480,7 +480,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 className="StyledBox-sc-13pk1d4-0 jgMUQD"
               >
                 <div
-                  className="sc-bwzfXH hKqhlW StyledBox-sc-13pk1d4-0 gTxMM"
+                  className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 gTxMM"
                   disabled={false}
                 >
                   <button
@@ -504,7 +504,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                 />
                 <div
-                  className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                  className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                   disabled={false}
                 >
                   <button
@@ -841,60 +841,6 @@ exports[`Storyshots Components/Permission Settings/Container With use case 1`] =
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 cuilNZ"
-              >
-                <button
-                  className="StyledButton-sc-323bzc-0 jMTvbD"
-                  onBlur={[Function]}
-                  onClick={[Function]}
-                  onFocus={[Function]}
-                  onMouseOut={[Function]}
-                  onMouseOver={[Function]}
-                  type="button"
-                >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 ffvqLz"
-                  >
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 cjCDIn"
-                    >
-                      <span
-                        className="StyledText-sc-1sadyjn-0 bvtOZD"
-                        size="small"
-                      >
-                        Added to BlockChain
-                      </span>
-                    </div>
-                    <div
-                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
-                    />
-                    <div
-                      className="sc-kpOJdX HHLMf StyledBox-sc-13pk1d4-0 cbAIxl"
-                    >
-                      <svg
-                        height="24"
-                        id="baseline-link-24px"
-                        viewBox="0 0 24 24"
-                        width="24"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <g
-                          data-name="Layer 2"
-                          id="Layer_1-3"
-                          transform="translate(-4.971 12) rotate(-45)"
-                        >
-                          <path
-                            d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
-                            data-name="Path 336"
-                            id="Path_336"
-                          />
-                        </g>
-                      </svg>
-                    </div>
-                  </div>
-                </button>
-              </div>
-              <div
                 className="StyledBox-sc-13pk1d4-0 hdrLXs"
               >
                 <div
@@ -964,7 +910,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
               onClick={[Function]}
             >
               <div
-                className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1013,7 +959,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
               onClick={[Function]}
             >
               <div
-                className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1062,7 +1008,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
               onClick={[Function]}
             >
               <div
-                className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1111,7 +1057,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
               onClick={[Function]}
             >
               <div
-                className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1160,7 +1106,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
               onClick={[Function]}
             >
               <div
-                className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1264,7 +1210,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
             >
               <a
                 aria-current="page"
-                className="sc-gZMcBi gewuJR active"
+                className="sc-gZMcBi cQpVmd active"
                 href="/data"
                 onClick={[Function]}
                 style={Object {}}
@@ -1282,7 +1228,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/identity"
                 onClick={[Function]}
               >
@@ -1299,7 +1245,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/activity"
                 onClick={[Function]}
               >
@@ -1316,7 +1262,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/requests"
                 onClick={[Function]}
               >
@@ -1344,7 +1290,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
             >
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/earn"
                 onClick={[Function]}
               >
@@ -1370,7 +1316,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
           >
             <a
               aria-current={null}
-              className="sc-gZMcBi gewuJR"
+              className="sc-gZMcBi cQpVmd"
               href="/help"
               onClick={[Function]}
             >
@@ -1465,7 +1411,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1514,7 +1460,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1563,7 +1509,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1612,7 +1558,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1661,7 +1607,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1751,7 +1697,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                     className="StyledBox-sc-13pk1d4-0 bMYprL"
                   >
                     <div
-                      className="sc-bwzfXH hKqhlW StyledBox-sc-13pk1d4-0 cpZpyr"
+                      className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 cpZpyr"
                       disabled={false}
                     >
                       <button
@@ -1991,7 +1937,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                     className="StyledBox-sc-13pk1d4-0 jgMUQD"
                   >
                     <div
-                      className="sc-bwzfXH hKqhlW StyledBox-sc-13pk1d4-0 gTxMM"
+                      className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
                     >
                       <button
@@ -2015,7 +1961,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                     />
                     <div
-                      className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                      className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                       disabled={false}
                     >
                       <button
@@ -2100,7 +2046,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
             >
               <a
                 aria-current="page"
-                className="sc-gZMcBi gewuJR active"
+                className="sc-gZMcBi cQpVmd active"
                 href="/data"
                 onClick={[Function]}
                 style={Object {}}
@@ -2118,7 +2064,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/identity"
                 onClick={[Function]}
               >
@@ -2135,7 +2081,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/activity"
                 onClick={[Function]}
               >
@@ -2152,7 +2098,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/requests"
                 onClick={[Function]}
               >
@@ -2195,7 +2141,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
             >
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/earn"
                 onClick={[Function]}
               >
@@ -2221,7 +2167,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
           >
             <a
               aria-current={null}
-              className="sc-gZMcBi gewuJR"
+              className="sc-gZMcBi cQpVmd"
               href="/help"
               onClick={[Function]}
             >
@@ -2316,7 +2262,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -2365,7 +2311,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -2414,7 +2360,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -2463,7 +2409,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -2512,7 +2458,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -2602,7 +2548,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     className="StyledBox-sc-13pk1d4-0 bMYprL"
                   >
                     <div
-                      className="sc-bwzfXH hKqhlW StyledBox-sc-13pk1d4-0 cpZpyr"
+                      className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 cpZpyr"
                       disabled={false}
                     >
                       <button
@@ -2842,7 +2788,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     className="StyledBox-sc-13pk1d4-0 jgMUQD"
                   >
                     <div
-                      className="sc-bwzfXH hKqhlW StyledBox-sc-13pk1d4-0 gTxMM"
+                      className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
                     >
                       <button
@@ -2866,7 +2812,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                     />
                     <div
-                      className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                      className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                       disabled={false}
                     >
                       <button
@@ -2951,7 +2897,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
             >
               <a
                 aria-current="page"
-                className="sc-gZMcBi gewuJR active"
+                className="sc-gZMcBi cQpVmd active"
                 href="/data"
                 onClick={[Function]}
                 style={Object {}}
@@ -2969,7 +2915,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/identity"
                 onClick={[Function]}
               >
@@ -2986,7 +2932,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/activity"
                 onClick={[Function]}
               >
@@ -3003,7 +2949,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/requests"
                 onClick={[Function]}
               >
@@ -3046,7 +2992,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
             >
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/earn"
                 onClick={[Function]}
               >
@@ -3072,7 +3018,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
           >
             <a
               aria-current={null}
-              className="sc-gZMcBi gewuJR"
+              className="sc-gZMcBi cQpVmd"
               href="/help"
               onClick={[Function]}
             >
@@ -3167,7 +3113,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -3216,7 +3162,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -3265,7 +3211,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -3314,7 +3260,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -3363,7 +3309,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -3453,7 +3399,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     className="StyledBox-sc-13pk1d4-0 bMYprL"
                   >
                     <div
-                      className="sc-bwzfXH hKqhlW StyledBox-sc-13pk1d4-0 cpZpyr"
+                      className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 cpZpyr"
                       disabled={false}
                     >
                       <button
@@ -3693,7 +3639,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     className="StyledBox-sc-13pk1d4-0 jgMUQD"
                   >
                     <div
-                      className="sc-bwzfXH hKqhlW StyledBox-sc-13pk1d4-0 gTxMM"
+                      className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
                     >
                       <button
@@ -3717,7 +3663,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                     />
                     <div
-                      className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                      className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                       disabled={false}
                     >
                       <button
@@ -3802,7 +3748,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
             >
               <a
                 aria-current="page"
-                className="sc-gZMcBi gewuJR active"
+                className="sc-gZMcBi cQpVmd active"
                 href="/data"
                 onClick={[Function]}
                 style={Object {}}
@@ -3820,7 +3766,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/identity"
                 onClick={[Function]}
               >
@@ -3837,7 +3783,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/activity"
                 onClick={[Function]}
               >
@@ -3854,7 +3800,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/requests"
                 onClick={[Function]}
               >
@@ -3897,7 +3843,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
             >
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/earn"
                 onClick={[Function]}
               >
@@ -3923,7 +3869,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
           >
             <a
               aria-current={null}
-              className="sc-gZMcBi gewuJR"
+              className="sc-gZMcBi cQpVmd"
               href="/help"
               onClick={[Function]}
             >
@@ -4018,7 +3964,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4067,7 +4013,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4116,7 +4062,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4165,7 +4111,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4214,7 +4160,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4304,7 +4250,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     className="StyledBox-sc-13pk1d4-0 bMYprL"
                   >
                     <div
-                      className="sc-bwzfXH hKqhlW StyledBox-sc-13pk1d4-0 cpZpyr"
+                      className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 cpZpyr"
                       disabled={false}
                     >
                       <button
@@ -4544,7 +4490,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     className="StyledBox-sc-13pk1d4-0 jgMUQD"
                   >
                     <div
-                      className="sc-bwzfXH hKqhlW StyledBox-sc-13pk1d4-0 gTxMM"
+                      className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
                     >
                       <button
@@ -4568,7 +4514,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                     />
                     <div
-                      className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                      className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                       disabled={false}
                     >
                       <button
@@ -4653,7 +4599,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
             >
               <a
                 aria-current="page"
-                className="sc-gZMcBi gewuJR active"
+                className="sc-gZMcBi cQpVmd active"
                 href="/data"
                 onClick={[Function]}
                 style={Object {}}
@@ -4671,7 +4617,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/identity"
                 onClick={[Function]}
               >
@@ -4688,7 +4634,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/activity"
                 onClick={[Function]}
               >
@@ -4705,7 +4651,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/requests"
                 onClick={[Function]}
               >
@@ -4733,7 +4679,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
             >
               <a
                 aria-current={null}
-                className="sc-gZMcBi gewuJR"
+                className="sc-gZMcBi cQpVmd"
                 href="/earn"
                 onClick={[Function]}
               >
@@ -4759,7 +4705,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
           >
             <a
               aria-current={null}
-              className="sc-gZMcBi gewuJR"
+              className="sc-gZMcBi cQpVmd"
               href="/help"
               onClick={[Function]}
             >
@@ -4854,7 +4800,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4903,7 +4849,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4952,7 +4898,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -5001,7 +4947,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -5050,7 +4996,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG iRNWNk StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -5140,7 +5086,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                     className="StyledBox-sc-13pk1d4-0 bMYprL"
                   >
                     <div
-                      className="sc-bwzfXH hKqhlW StyledBox-sc-13pk1d4-0 cpZpyr"
+                      className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 cpZpyr"
                       disabled={false}
                     >
                       <button
@@ -5380,7 +5326,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                     className="StyledBox-sc-13pk1d4-0 jgMUQD"
                   >
                     <div
-                      className="sc-bwzfXH hKqhlW StyledBox-sc-13pk1d4-0 gTxMM"
+                      className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
                     >
                       <button
@@ -5404,7 +5350,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                     />
                     <div
-                      className="sc-bwzfXH ldVFRE StyledBox-sc-13pk1d4-0 itJnqW"
+                      className="sc-bwzfXH ipqlOR StyledBox-sc-13pk1d4-0 itJnqW"
                       disabled={false}
                     >
                       <button
@@ -5506,7 +5452,7 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
                   className="sc-ifAKCX jmFoCn StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-bwzfXH hKqhlW StyledBox-sc-13pk1d4-0 cpZpyr"
+                    className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 cpZpyr"
                     disabled={false}
                   >
                     <button
@@ -5647,7 +5593,7 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
                 className="StyledBox-sc-13pk1d4-0 eKRrXQ"
               >
                 <div
-                  className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                  className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                   disabled={false}
                 >
                   <button
@@ -5790,7 +5736,7 @@ exports[`Storyshots Modals/Tx Details With Long Strings 1`] = `
                   className="sc-ifAKCX jmFoCn StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-bwzfXH hKqhlW StyledBox-sc-13pk1d4-0 cpZpyr"
+                    className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 cpZpyr"
                     disabled={false}
                   >
                     <button
@@ -5931,7 +5877,7 @@ exports[`Storyshots Modals/Tx Details With Long Strings 1`] = `
                 className="StyledBox-sc-13pk1d4-0 eKRrXQ"
               >
                 <div
-                  className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                  className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                   disabled={false}
                 >
                   <button
@@ -6372,7 +6318,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
               className="StyledBox-sc-13pk1d4-0 dXkozV"
             >
               <div
-                className="sc-bwzfXH gYowJi StyledBox-sc-13pk1d4-0 kNjKIB"
+                className="sc-bwzfXH jcjjs StyledBox-sc-13pk1d4-0 kNjKIB"
                 disabled={false}
               >
                 <button
@@ -6393,7 +6339,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                   target="blank"
                 >
                   <div
-                    className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                     disabled={false}
                   >
                     <button
@@ -6412,7 +6358,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                   target="blank"
                 >
                   <div
-                    className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                     disabled={false}
                   >
                     <button
@@ -6495,7 +6441,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
               className="StyledBox-sc-13pk1d4-0 dXkozV"
             >
               <div
-                className="sc-bwzfXH gYowJi StyledBox-sc-13pk1d4-0 kNjKIB"
+                className="sc-bwzfXH jcjjs StyledBox-sc-13pk1d4-0 kNjKIB"
                 disabled={false}
               >
                 <button
@@ -6516,7 +6462,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                   target="blank"
                 >
                   <div
-                    className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                     disabled={false}
                   >
                     <button
@@ -6535,7 +6481,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                   target="blank"
                 >
                   <div
-                    className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                     disabled={false}
                   >
                     <button
@@ -6598,7 +6544,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                 Looks good! Next we’ll start the lookup process. It can take up to 30 days.
               </span>
               <div
-                className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                 disabled={false}
               >
                 <button
@@ -7104,7 +7050,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                   className="StyledBox-sc-13pk1d4-0 fFBfW"
                 >
                   <div
-                    className="sc-bwzfXH gYowJi StyledBox-sc-13pk1d4-0 kNjKIB"
+                    className="sc-bwzfXH jcjjs StyledBox-sc-13pk1d4-0 kNjKIB"
                     disabled={false}
                   >
                     <button
@@ -7118,7 +7064,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                     />
                   </div>
                   <div
-                    className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                     disabled={false}
                   >
                     <button
@@ -7199,7 +7145,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                   If you’ve made a previous data lookup request you can check in on its progress too.
                 </span>
                 <div
-                  className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                  className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                   disabled={false}
                 >
                   <button
@@ -7213,7 +7159,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                   />
                 </div>
                 <div
-                  className="sc-bwzfXH gYowJi StyledBox-sc-13pk1d4-0 kNjKIB"
+                  className="sc-bwzfXH jcjjs StyledBox-sc-13pk1d4-0 kNjKIB"
                   disabled={false}
                 >
                   <button
@@ -7329,7 +7275,7 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                 className="StyledBox-sc-13pk1d4-0 fFBfW"
               >
                 <div
-                  className="sc-bwzfXH gYowJi StyledBox-sc-13pk1d4-0 kNjKIB"
+                  className="sc-bwzfXH jcjjs StyledBox-sc-13pk1d4-0 kNjKIB"
                   disabled={false}
                 >
                   <button
@@ -7343,7 +7289,7 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                   />
                 </div>
                 <div
-                  className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                  className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                   disabled={false}
                 >
                   <button
@@ -7454,7 +7400,7 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                 className="StyledBox-sc-13pk1d4-0 fFBfW"
               >
                 <div
-                  className="sc-bwzfXH gYowJi StyledBox-sc-13pk1d4-0 kNjKIB"
+                  className="sc-bwzfXH jcjjs StyledBox-sc-13pk1d4-0 kNjKIB"
                   disabled={false}
                 >
                   <button
@@ -7468,7 +7414,7 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                   />
                 </div>
                 <div
-                  className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                  className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                   disabled={false}
                 >
                   <button
@@ -7918,7 +7864,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
         </div>
       </div>
       <div
-        className="sc-bwzfXH gYowJi StyledBox-sc-13pk1d4-0 kNjKIB"
+        className="sc-bwzfXH jcjjs StyledBox-sc-13pk1d4-0 kNjKIB"
         disabled={false}
       >
         <button
@@ -7999,7 +7945,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                   target="blank"
                 >
                   <div
-                    className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                     disabled={false}
                   >
                     <button
@@ -8077,7 +8023,7 @@ exports[`Storyshots Screens/Identity Home 1`] = `
                   className="StyledBox-sc-13pk1d4-0 vMEdZ"
                 >
                   <div
-                    className="sc-bwzfXH jkATDg StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                     disabled={false}
                   >
                     <button
@@ -8877,7 +8823,316 @@ exports[`Storyshots Screens/Rewards Ready to use 1`] = `
 </div>
 `;
 
-exports[`Storyshots Screens/Use Cases Default 1`] = `
+exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="sc-gqjmRU dRnBXF StyledBox-sc-13pk1d4-0 bpUwUJ"
+    >
+      <div
+        className="sc-VigVT cjlHxc StyledBox-sc-13pk1d4-0 jBXyHg"
+      >
+        <div
+          className="sc-jKJlTe bbRhls"
+        >
+          <a
+            href="/data"
+            onClick={[Function]}
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 eiNeCo"
+            >
+              <svg
+                aria-label="LinkPrevious"
+                className="StyledIcon-ofa7kd-0 hlfyrS"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M2,12 L22,12 M13,3 L22,12 L13,21"
+                  fill="none"
+                  stroke="#000"
+                  strokeWidth="2"
+                  transform="matrix(-1 0 0 1 24 0)"
+                />
+              </svg>
+            </div>
+          </a>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-jTzLTM kDryps"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 ebZhAm"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 cAWSBk"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 ealhiy"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 biBhiq"
+                  size="xxlarge"
+                >
+                  Some category title
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 dYMUTx"
+                  size="large"
+                >
+                  We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 HYOFc"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kaCgjj"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="sc-jTzLTM kDryps"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 eVyatg"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 cAWSBk"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 iKNvxm"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 gpPBku"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 HYOFc"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 fhfAWv"
+                          size="xlarge"
+                        >
+                          Gps Coords
+                        </span>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 mczSB"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 Olwon"
+                          >
+                            Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                          </span>
+                          
+                        </div>
+                      </div>
+                      <label
+                        checked={false}
+                        className="sc-kgoBCf fXCAek"
+                        disabled={false}
+                      >
+                        <input
+                          checked={false}
+                          className="sc-kGXeez fMHgHa"
+                          disabled={false}
+                          onChange={[Function]}
+                          readOnly={false}
+                          type="checkbox"
+                        />
+                      </label>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 ifsSgy"
+                  >
+                    <div
+                      aria-hidden={true}
+                      className="Collapsible__AnimatedBox-sc-15kniua-0 cHrNEL StyledBox-sc-13pk1d4-0 HYOFc"
+                      open={false}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 lmqMm"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 Olwon"
+                        >
+                          
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hdrLXs"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 cWxktH"
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 iaWXBa"
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 dxiQWE"
+                          size="small"
+                        >
+                          Telemetry
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 kaCgjj"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="sc-jTzLTM kDryps"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 eVyatg"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 cAWSBk"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 iKNvxm"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 gpPBku"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 HYOFc"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 fhfAWv"
+                          size="xlarge"
+                        >
+                          Abs Metrics
+                        </span>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 mczSB"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 Olwon"
+                          >
+                            Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                          </span>
+                          
+                        </div>
+                      </div>
+                      <label
+                        checked={true}
+                        className="sc-kgoBCf dLdPEU"
+                        disabled={false}
+                      >
+                        <input
+                          checked={true}
+                          className="sc-kGXeez fMHgHa"
+                          disabled={false}
+                          onChange={[Function]}
+                          readOnly={false}
+                          type="checkbox"
+                        />
+                      </label>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 ifsSgy"
+                  >
+                    <div
+                      aria-hidden={true}
+                      className="Collapsible__AnimatedBox-sc-15kniua-0 cHrNEL StyledBox-sc-13pk1d4-0 HYOFc"
+                      open={false}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 lmqMm"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 Olwon"
+                        >
+                          
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hdrLXs"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 cWxktH"
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 iaWXBa"
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 dxiQWE"
+                          size="small"
+                        >
+                          Telemetry
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
 <div
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
@@ -9063,7 +9318,7 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
                             className="StyledText-sc-1sadyjn-0 bvtOZD"
                             size="small"
                           >
-                            Added to BlockChain
+                            Added to Blockchain
                           </span>
                         </div>
                         <div
@@ -9228,7 +9483,7 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
                             className="StyledText-sc-1sadyjn-0 bvtOZD"
                             size="small"
                           >
-                            Added to BlockChain
+                            Added to Blockchain
                           </span>
                         </div>
                         <div
@@ -9393,7 +9648,7 @@ exports[`Storyshots Screens/Use Cases Default 1`] = `
                             className="StyledText-sc-1sadyjn-0 bvtOZD"
                             size="small"
                           >
-                            Added to BlockChain
+                            Added to Blockchain
                           </span>
                         </div>
                         <div
