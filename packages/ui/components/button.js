@@ -6,10 +6,10 @@ import * as PropTypes from 'prop-types';
 
 const Btn = styled(GrommetButton)`
   height: 100%;
-  cursor: ${props => (!props.disabled ? 'pointer' : 'default')};
+  cursor: inherit;
 `;
 const BtnContainer = styled(Box)`
-  cursor: pointer;
+  cursor: ${props => (!props.disabled ? 'pointer' : 'default')};
   opacity: ${props => (props.disabled ? 0.65 : 1)};
   &:hover {
     background-color: ${props =>
@@ -52,13 +52,7 @@ const Button = ({label, onClick, disabled, primary, outline, plain, icon}) => {
       align="center"
       disabled={disabled}
     >
-      <Btn
-        plain
-        disabled={disabled}
-        label={label}
-        onClick={onClick}
-        icon={icon}
-      />
+      <Btn plain label={label} onClick={onClick} icon={icon} />
     </BtnContainer>
   );
 };
