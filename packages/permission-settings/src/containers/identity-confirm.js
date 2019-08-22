@@ -10,7 +10,7 @@ const IdentityConfirm = () => {
 
   return (
     <Content>
-      <Back url="/identity/form" />
+      <Back url="/accounts/form" />
 
       <ConfirmIdentity
         id={confirm.id}

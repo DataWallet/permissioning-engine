@@ -11,7 +11,7 @@ const Identity = ({history}) => {
       name={user.userId}
       emails={user.emails}
       phones={user.phones}
-      onRequestForm={() => history.push('/identity/form')}
+      onRequestForm={() => history.push('/accounts/form')}
     />
   );
 };

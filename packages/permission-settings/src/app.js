@@ -81,22 +81,22 @@ function App({intl}) {
 
           <Route
             exact
-            path="/identity"
+            path="/accounts"
             component={withLayout(IdentityContainer)}
           />
           <Route
             exact
-            path="/identity/form"
+            path="/accounts/form"
             component={IdentityFormContainer}
           />
           <Route
             exact
-            path="/identity/confirm/:id"
+            path="/accounts/confirm/:id"
             component={IdentityConfirmContainer}
           />
           <Route
             exact
-            path="/identity/confirm/:id/phone"
+            path="/accounts/confirm/:id/phone"
             component={CheckPhoneContainer}
           />
 

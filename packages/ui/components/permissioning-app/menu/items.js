@@ -2,7 +2,9 @@ import React, {useContext} from 'react';
 import {func, string, number} from 'prop-types';
 import styled from 'styled-components';
 import {Box, Text, Button, ThemeContext, Image} from 'grommet';
+import {Close} from 'grommet-icons';
 import {NavLink} from 'react-router-dom';
+import {DUMMY_USER} from '@datawallet/constants/cosmos';
 import MenuButton from './button';
 import FormattedText from '../../formatted-text';
 
@@ -93,6 +95,7 @@ export default function MenuItems({
   onCloseMenu = null,
   onCloseApp,
   pendingRequests,
+  email,
 }) {
   const {global: globalTheme} = useContext(ThemeContext);
   let srcSet;
@@ -135,7 +138,7 @@ export default function MenuItems({
               {srcSet && <Image srcSet={srcSet} alt="Company's logo" />}
             </Box>
           </Box>
-          <MenuBox margin={{bottom: 'large'}}>
+          <MenuBox margin={{bottom: 'large'}} flex={{shrink: 0}}>
             <Shadow />
             <MenuBoxInner background="light-1">
               <MenuLink to="/data">
@@ -143,15 +146,6 @@ export default function MenuItems({
                   <FormattedText
                     id="menu.manage-data"
                     defaultMessage="Manage your data"
-                    size={size === 'small' ? 'large' : 'medium'}
-                  />
-                </MenuItemBox>
-              </MenuLink>
-              <MenuLink to="/identity">
-                <MenuItemBox size={size}>
-                  <FormattedText
-                    id="menu.identity"
-                    defaultMessage="Manage your identity"
                     size={size === 'small' ? 'large' : 'medium'}
                   />
                 </MenuItemBox>
@@ -182,7 +176,7 @@ export default function MenuItems({
                     <Box
                       background="primary"
                       round
-                      pad={{horizontal: '7px', vertical: '2.5px'}}
+                      pad={{horizontal: '7px', top: '1.5px', bottom: '2.5px'}}
                     >
                       <Text color="light-1" size="small">
                         <strong>
@@ -195,7 +189,7 @@ export default function MenuItems({
               </MenuLink>
             </MenuBoxInner>
           </MenuBox>
-          <MenuBox>
+          {/* <MenuBox>
             <Shadow />
             <MenuBoxInner background="light-1">
               <MenuLink to="/earn">
@@ -208,7 +202,7 @@ export default function MenuItems({
                 </MenuItemBox>
               </MenuLink>
             </MenuBoxInner>
-          </MenuBox>
+          </MenuBox> */}
         </Box>
         <Box
           margin={{horizontal: size === 'small' ? 'auto' : null}}
@@ -217,37 +211,57 @@ export default function MenuItems({
           justify="between"
           gap="large"
         >
-          <HelpBox background="light-1" round="10px" width="64px" height="34px">
-            <MenuLink to="/help">
-              <Button
-                plain
-                margin={{top: '8px', left: '16px'}}
-                label={
+          <MenuBox>
+            <Shadow />
+            <MenuBoxInner background="light-1">
+              <MenuLink to="/accounts">
+                <MenuItemBox size={size}>
                   <FormattedText
-                    id="menu.help"
-                    defaultMessage="Help"
+                    id="menu.accounts"
+                    defaultMessage="Manage accounts"
                     size={size === 'small' ? 'large' : 'medium'}
                     weight={500}
                   />
-                }
-              />
-            </MenuLink>
-          </HelpBox>
-          <Box pad={{horizontal: 'medium', vertical: 'small'}}>
+                  <Text color="dark-2">{email}</Text>
+                </MenuItemBox>
+              </MenuLink>
+            </MenuBoxInner>
+          </MenuBox>
+        </Box>
+      </Box>
+      <Box style={{position: 'fixed', top: 24, right: 24}}>
+        <Button
+          plain
+          onClick={onCloseApp}
+          label={
+            <Box direction="row" alignSelf="end" align="center">
+              <Text color="white" margin={{right: 'medium'}}>
+                Back to Chevrolet.com
+              </Text>
+              <Box background="white" round="50%" pad="small">
+                <Close color="black" size="small" />
+              </Box>
+            </Box>
+          }
+        />
+      </Box>
+      <Box style={{position: 'fixed', bottom: 24, right: 24}}>
+        <HelpBox background="light-1" round="10px" width="64px" height="34px">
+          <MenuLink to="/help">
             <Button
               plain
-              onClick={onCloseApp}
+              margin={{top: '8px', left: '16px'}}
               label={
                 <FormattedText
-                  id="menu.exit"
-                  defaultMessage="Back to GM"
+                  id="menu.help"
+                  defaultMessage="Help"
                   size={size === 'small' ? 'large' : 'medium'}
-                  color="light-1"
+                  weight={500}
                 />
               }
             />
-          </Box>
-        </Box>
+          </MenuLink>
+        </HelpBox>
       </Box>
     </>
   );
@@ -256,6 +270,7 @@ export default function MenuItems({
 MenuItems.defaultProps = {
   pendingRequests: 0,
   onCloseMenu: () => {},
+  email: DUMMY_USER.email,
 };
 
 MenuItems.propTypes = {
@@ -263,4 +278,5 @@ MenuItems.propTypes = {
   onCloseMenu: func,
   onCloseApp: func.isRequired,
   pendingRequests: number,
+  email: string,
 };

@@ -10,7 +10,7 @@ const CheckPhone = () => {
 
   return (
     <Content>
-      <Back url={`/identity/confirm/${phone.id}`} />
+      <Back url={`/accounts/confirm/${phone.id}`} />
 
       <CheckPhoneScreen
         error={phone.error}

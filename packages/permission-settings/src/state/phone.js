@@ -20,14 +20,14 @@ function usePhone({history, location, match}) {
   async function onConfirm(code) {
     try {
       await sendConfirmationCode(id, phone, code);
-      history.push(`/identity/confirm/${id}`);
+      history.push(`/accounts/confirm/${id}`);
     } catch (e) {
       setError(true);
     }
   }
 
   const onResend = () => askPhoneVerification(id, phone);
-  const onCancel = () => history.push(`/identity/confirm/${id}`);
+  const onCancel = () => history.push(`/accounts/confirm/${id}`);
 
   return {id, phone, error, onConfirm, onResend, onCancel};
 }

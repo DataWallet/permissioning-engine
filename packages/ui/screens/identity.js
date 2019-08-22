@@ -17,7 +17,7 @@ const Identity = ({name, emails, phones, onRequestForm, verified}) => (
         <Box pad="large">
           <FormattedText
             id="identity.title"
-            defaultMessage="Manage your identity"
+            defaultMessage="Manage accounts"
             margin={{bottom: 'medium'}}
             size="xxlarge"
             weight={500}

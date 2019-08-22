@@ -1200,7 +1200,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
             </div>
           </div>
           <div
-            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 cYoXUR"
+            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 dkYwfy"
           >
             <div
               className="sc-iwsKbI eKMQW"
@@ -1223,23 +1223,6 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                     size="medium"
                   >
                     Manage your data
-                  </span>
-                </div>
-              </a>
-              <a
-                aria-current={null}
-                className="sc-gZMcBi cQpVmd"
-                href="/identity"
-                onClick={[Function]}
-              >
-                <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Manage your identity
                   </span>
                 </div>
               </a>
@@ -1279,6 +1262,10 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
               </a>
             </div>
           </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 dvyTex"
+        >
           <div
             className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 HYOFc"
           >
@@ -1291,74 +1278,26 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
               <a
                 aria-current={null}
                 className="sc-gZMcBi cQpVmd"
-                href="/earn"
+                href="/accounts"
                 onClick={[Function]}
               >
                 <div
                   className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
                 >
                   <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
                     size="medium"
                   >
-                    Rewards
+                    Manage accounts
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    jsmith@datawallet.com
                   </span>
                 </div>
               </a>
             </div>
-          </div>
-        </div>
-        <div
-          className="StyledBox-sc-13pk1d4-0 dvyTex"
-        >
-          <div
-            className="sc-bZQynM jkrkLL StyledBox-sc-13pk1d4-0 dBUirG"
-          >
-            <a
-              aria-current={null}
-              className="sc-gZMcBi cQpVmd"
-              href="/help"
-              onClick={[Function]}
-            >
-              <button
-                className="StyledButton-sc-323bzc-0 jGInVW"
-                onBlur={[Function]}
-                onFocus={[Function]}
-                onMouseOut={[Function]}
-                onMouseOver={[Function]}
-                type="button"
-              >
-                <span
-                  className="StyledText-sc-1sadyjn-0 kItbIo"
-                  size="medium"
-                >
-                  Help
-                </span>
-              </button>
-            </a>
-          </div>
-          <div
-            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
-          />
-          <div
-            className="StyledBox-sc-13pk1d4-0 eqLMEY"
-          >
-            <button
-              className="StyledButton-sc-323bzc-0 jMTvbD"
-              onBlur={[Function]}
-              onClick={[Function]}
-              onFocus={[Function]}
-              onMouseOut={[Function]}
-              onMouseOver={[Function]}
-              type="button"
-            >
-              <span
-                className="StyledText-sc-1sadyjn-0 hAoqWS"
-                size="medium"
-              >
-                Back to GM
-              </span>
-            </button>
           </div>
         </div>
       </div>
@@ -2036,7 +1975,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
             </div>
           </div>
           <div
-            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 cYoXUR"
+            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 dkYwfy"
           >
             <div
               className="sc-iwsKbI eKMQW"
@@ -2059,23 +1998,6 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     size="medium"
                   >
                     Manage your data
-                  </span>
-                </div>
-              </a>
-              <a
-                aria-current={null}
-                className="sc-gZMcBi cQpVmd"
-                href="/identity"
-                onClick={[Function]}
-              >
-                <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Manage your identity
                   </span>
                 </div>
               </a>
@@ -2115,7 +2037,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                   />
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kRDhwv"
+                    className="StyledBox-sc-13pk1d4-0 dAhbkQ"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 cXmsvD"
@@ -2130,6 +2052,10 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
               </a>
             </div>
           </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 dvyTex"
+        >
           <div
             className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 HYOFc"
           >
@@ -2142,74 +2068,26 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
               <a
                 aria-current={null}
                 className="sc-gZMcBi cQpVmd"
-                href="/earn"
+                href="/accounts"
                 onClick={[Function]}
               >
                 <div
                   className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
                 >
                   <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
                     size="medium"
                   >
-                    Rewards
+                    Manage accounts
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    jsmith@datawallet.com
                   </span>
                 </div>
               </a>
             </div>
-          </div>
-        </div>
-        <div
-          className="StyledBox-sc-13pk1d4-0 dvyTex"
-        >
-          <div
-            className="sc-bZQynM jkrkLL StyledBox-sc-13pk1d4-0 dBUirG"
-          >
-            <a
-              aria-current={null}
-              className="sc-gZMcBi cQpVmd"
-              href="/help"
-              onClick={[Function]}
-            >
-              <button
-                className="StyledButton-sc-323bzc-0 jGInVW"
-                onBlur={[Function]}
-                onFocus={[Function]}
-                onMouseOut={[Function]}
-                onMouseOver={[Function]}
-                type="button"
-              >
-                <span
-                  className="StyledText-sc-1sadyjn-0 kItbIo"
-                  size="medium"
-                >
-                  Help
-                </span>
-              </button>
-            </a>
-          </div>
-          <div
-            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
-          />
-          <div
-            className="StyledBox-sc-13pk1d4-0 eqLMEY"
-          >
-            <button
-              className="StyledButton-sc-323bzc-0 jMTvbD"
-              onBlur={[Function]}
-              onClick={[Function]}
-              onFocus={[Function]}
-              onMouseOut={[Function]}
-              onMouseOver={[Function]}
-              type="button"
-            >
-              <span
-                className="StyledText-sc-1sadyjn-0 hAoqWS"
-                size="medium"
-              >
-                Back to GM
-              </span>
-            </button>
           </div>
         </div>
       </div>
@@ -2887,7 +2765,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
             </div>
           </div>
           <div
-            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 cYoXUR"
+            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 dkYwfy"
           >
             <div
               className="sc-iwsKbI eKMQW"
@@ -2910,23 +2788,6 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     size="medium"
                   >
                     Manage your data
-                  </span>
-                </div>
-              </a>
-              <a
-                aria-current={null}
-                className="sc-gZMcBi cQpVmd"
-                href="/identity"
-                onClick={[Function]}
-              >
-                <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Manage your identity
                   </span>
                 </div>
               </a>
@@ -2966,7 +2827,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                   />
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kRDhwv"
+                    className="StyledBox-sc-13pk1d4-0 dAhbkQ"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 cXmsvD"
@@ -2981,6 +2842,10 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
               </a>
             </div>
           </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 dvyTex"
+        >
           <div
             className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 HYOFc"
           >
@@ -2993,74 +2858,26 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
               <a
                 aria-current={null}
                 className="sc-gZMcBi cQpVmd"
-                href="/earn"
+                href="/accounts"
                 onClick={[Function]}
               >
                 <div
                   className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
                 >
                   <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
                     size="medium"
                   >
-                    Rewards
+                    Manage accounts
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    jsmith@datawallet.com
                   </span>
                 </div>
               </a>
             </div>
-          </div>
-        </div>
-        <div
-          className="StyledBox-sc-13pk1d4-0 dvyTex"
-        >
-          <div
-            className="sc-bZQynM jkrkLL StyledBox-sc-13pk1d4-0 dBUirG"
-          >
-            <a
-              aria-current={null}
-              className="sc-gZMcBi cQpVmd"
-              href="/help"
-              onClick={[Function]}
-            >
-              <button
-                className="StyledButton-sc-323bzc-0 jGInVW"
-                onBlur={[Function]}
-                onFocus={[Function]}
-                onMouseOut={[Function]}
-                onMouseOver={[Function]}
-                type="button"
-              >
-                <span
-                  className="StyledText-sc-1sadyjn-0 kItbIo"
-                  size="medium"
-                >
-                  Help
-                </span>
-              </button>
-            </a>
-          </div>
-          <div
-            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
-          />
-          <div
-            className="StyledBox-sc-13pk1d4-0 eqLMEY"
-          >
-            <button
-              className="StyledButton-sc-323bzc-0 jMTvbD"
-              onBlur={[Function]}
-              onClick={[Function]}
-              onFocus={[Function]}
-              onMouseOut={[Function]}
-              onMouseOver={[Function]}
-              type="button"
-            >
-              <span
-                className="StyledText-sc-1sadyjn-0 hAoqWS"
-                size="medium"
-              >
-                Back to GM
-              </span>
-            </button>
           </div>
         </div>
       </div>
@@ -3738,7 +3555,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
             </div>
           </div>
           <div
-            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 cYoXUR"
+            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 dkYwfy"
           >
             <div
               className="sc-iwsKbI eKMQW"
@@ -3761,23 +3578,6 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     size="medium"
                   >
                     Manage your data
-                  </span>
-                </div>
-              </a>
-              <a
-                aria-current={null}
-                className="sc-gZMcBi cQpVmd"
-                href="/identity"
-                onClick={[Function]}
-              >
-                <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Manage your identity
                   </span>
                 </div>
               </a>
@@ -3817,7 +3617,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                   />
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kRDhwv"
+                    className="StyledBox-sc-13pk1d4-0 dAhbkQ"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 cXmsvD"
@@ -3832,6 +3632,10 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
               </a>
             </div>
           </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 dvyTex"
+        >
           <div
             className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 HYOFc"
           >
@@ -3844,74 +3648,26 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
               <a
                 aria-current={null}
                 className="sc-gZMcBi cQpVmd"
-                href="/earn"
+                href="/accounts"
                 onClick={[Function]}
               >
                 <div
                   className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
                 >
                   <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
                     size="medium"
                   >
-                    Rewards
+                    Manage accounts
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    jsmith@datawallet.com
                   </span>
                 </div>
               </a>
             </div>
-          </div>
-        </div>
-        <div
-          className="StyledBox-sc-13pk1d4-0 dvyTex"
-        >
-          <div
-            className="sc-bZQynM jkrkLL StyledBox-sc-13pk1d4-0 dBUirG"
-          >
-            <a
-              aria-current={null}
-              className="sc-gZMcBi cQpVmd"
-              href="/help"
-              onClick={[Function]}
-            >
-              <button
-                className="StyledButton-sc-323bzc-0 jGInVW"
-                onBlur={[Function]}
-                onFocus={[Function]}
-                onMouseOut={[Function]}
-                onMouseOver={[Function]}
-                type="button"
-              >
-                <span
-                  className="StyledText-sc-1sadyjn-0 kItbIo"
-                  size="medium"
-                >
-                  Help
-                </span>
-              </button>
-            </a>
-          </div>
-          <div
-            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
-          />
-          <div
-            className="StyledBox-sc-13pk1d4-0 eqLMEY"
-          >
-            <button
-              className="StyledButton-sc-323bzc-0 jMTvbD"
-              onBlur={[Function]}
-              onClick={[Function]}
-              onFocus={[Function]}
-              onMouseOut={[Function]}
-              onMouseOver={[Function]}
-              type="button"
-            >
-              <span
-                className="StyledText-sc-1sadyjn-0 hAoqWS"
-                size="medium"
-              >
-                Back to GM
-              </span>
-            </button>
           </div>
         </div>
       </div>
@@ -4589,7 +4345,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
             </div>
           </div>
           <div
-            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 cYoXUR"
+            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 dkYwfy"
           >
             <div
               className="sc-iwsKbI eKMQW"
@@ -4612,23 +4368,6 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                     size="medium"
                   >
                     Manage your data
-                  </span>
-                </div>
-              </a>
-              <a
-                aria-current={null}
-                className="sc-gZMcBi cQpVmd"
-                href="/identity"
-                onClick={[Function]}
-              >
-                <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Manage your identity
                   </span>
                 </div>
               </a>
@@ -4668,6 +4407,10 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
               </a>
             </div>
           </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 dvyTex"
+        >
           <div
             className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 HYOFc"
           >
@@ -4680,74 +4423,26 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
               <a
                 aria-current={null}
                 className="sc-gZMcBi cQpVmd"
-                href="/earn"
+                href="/accounts"
                 onClick={[Function]}
               >
                 <div
                   className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
                 >
                   <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
                     size="medium"
                   >
-                    Rewards
+                    Manage accounts
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    jsmith@datawallet.com
                   </span>
                 </div>
               </a>
             </div>
-          </div>
-        </div>
-        <div
-          className="StyledBox-sc-13pk1d4-0 dvyTex"
-        >
-          <div
-            className="sc-bZQynM jkrkLL StyledBox-sc-13pk1d4-0 dBUirG"
-          >
-            <a
-              aria-current={null}
-              className="sc-gZMcBi cQpVmd"
-              href="/help"
-              onClick={[Function]}
-            >
-              <button
-                className="StyledButton-sc-323bzc-0 jGInVW"
-                onBlur={[Function]}
-                onFocus={[Function]}
-                onMouseOut={[Function]}
-                onMouseOver={[Function]}
-                type="button"
-              >
-                <span
-                  className="StyledText-sc-1sadyjn-0 kItbIo"
-                  size="medium"
-                >
-                  Help
-                </span>
-              </button>
-            </a>
-          </div>
-          <div
-            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
-          />
-          <div
-            className="StyledBox-sc-13pk1d4-0 eqLMEY"
-          >
-            <button
-              className="StyledButton-sc-323bzc-0 jMTvbD"
-              onBlur={[Function]}
-              onClick={[Function]}
-              onFocus={[Function]}
-              onMouseOut={[Function]}
-              onMouseOver={[Function]}
-              type="button"
-            >
-              <span
-                className="StyledText-sc-1sadyjn-0 hAoqWS"
-                size="medium"
-              >
-                Back to GM
-              </span>
-            </button>
           </div>
         </div>
       </div>
@@ -8011,7 +7706,7 @@ exports[`Storyshots Screens/Identity Home 1`] = `
                   className="StyledText-sc-1sadyjn-0 LrAmc"
                   size="xxlarge"
                 >
-                  Manage your identity
+                  Manage accounts
                 </span>
                 <span
                   className="StyledText-sc-1sadyjn-0 byYBMa"
