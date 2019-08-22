@@ -81,7 +81,7 @@ export default function RequestData({
         </>
       )}
       {link && (
-        <Box pad={{vertical: 'large', horizontal: 'medium'}} align="end">
+        <Box pad={{vertical: 'medium', horizontal: 'medium'}} align="end">
           <Box
             background="primary"
             width="10em"
