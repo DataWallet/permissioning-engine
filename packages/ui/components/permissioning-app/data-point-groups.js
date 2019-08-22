@@ -14,6 +14,7 @@ const DataPointGroups = ({
   onChange,
   onDeleteSelected,
   onDownloadSelected,
+  fetching,
 }) => {
   const allSelected = dataPointGroups.every(x => x.selected);
   const selectedIds = dataPointGroups.filter(x => x.selected).map(x => x.id);
@@ -79,7 +80,7 @@ const DataPointGroups = ({
       >
         <Button
           outline
-          disabled={selectedIds.length === 0}
+          disabled={selectedIds.length === 0 || fetching}
           label={
             <FormattedText
               id="data-point-group.delete-btn"
@@ -92,7 +93,7 @@ const DataPointGroups = ({
         />
         <Button
           primary
-          disabled={selectedIds.length === 0}
+          disabled={selectedIds.length === 0 || fetching}
           label={
             <FormattedText
               id="data-point-group.download-btn"
@@ -112,6 +113,7 @@ DataPointGroups.propTypes = {
   onChange: PropTypes.func.isRequired,
   onDownloadSelected: PropTypes.func.isRequired,
   onDeleteSelected: PropTypes.func.isRequired,
+  fetching: PropTypes.bool.isRequired,
   dataPointGroups: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.string.isRequired,

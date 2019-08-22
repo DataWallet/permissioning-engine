@@ -15,6 +15,7 @@ export function useDataPointGroups() {
   const {userId} = useUser();
 
   const [dataPointGroups, setDataPointGroups] = useState([]);
+  const [requestingDataPointGroups, setRequesting] = useState(false);
   const [selectedDataPointGroups, setSelectedDataPointGroups] = useState(
     R.pipe(
       R.filter(R.prop('selected')),
@@ -22,12 +23,31 @@ export function useDataPointGroups() {
     )(dataPointGroups),
   );
 
+  const {error, fetch, fetching} = useFetch(
+    getDataPointGroups,
+    setDataPointGroups,
+  );
+
+  const statefulRequest = async (action, ids) => {
+    setRequesting(true);
+    try {
+      await addRequests(userId, action, ids);
+      await fetch();
+    } catch (err) {
+      // todo ?
+    }
+    setRequesting(false);
+  };
+
   return {
+    error,
+    fetch,
+    fetching,
+    requestingDataPointGroups,
     dataPointGroups: dataPointGroups.map(x => ({
       ...x,
       selected: R.includes(x.id, selectedDataPointGroups),
     })),
-    ...useFetch(getDataPointGroups, setDataPointGroups),
     onDataPointChange: ids => {
       if (isSuperset(ids, selectedDataPointGroups)) {
         setSelectedDataPointGroups(R.without(ids));
@@ -35,8 +55,8 @@ export function useDataPointGroups() {
         setSelectedDataPointGroups(R.union(ids));
       }
     },
-    onDownloadSelected: ids => addRequests(userId, 'download', ids),
-    onDeleteSelected: ids => addRequests(userId, 'delete', ids),
+    onDownloadSelected: ids => statefulRequest('download', ids),
+    onDeleteSelected: ids => statefulRequest('delete', ids),
   };
 }
 

@@ -5,7 +5,7 @@ import ManageDataDetails, {
 } from '@datawallet/ui/screens/manage-data-details';
 import Content from '@datawallet/ui/components/permissioning-app/content';
 import {Box, Heading} from 'grommet';
-import UseCaseCategory from '../state/use-case-category'
+import UseCaseCategory from '../state/use-case-category';
 
 function ManageDataDetailsDisplay({categoryId, useCaseId}) {
   const {
@@ -17,7 +17,7 @@ function ManageDataDetailsDisplay({categoryId, useCaseId}) {
   } = UseCaseCategory.useContainer();
   useEffect(() => fetch(categoryId), [categoryId]);
 
-  if (fetching || !category) {
+  if ((fetching && !category) || !category) {
     return <ManageDataDetailsPlaceholder />;
   }
 
@@ -43,26 +43,29 @@ function ManageDataDetailsDisplay({categoryId, useCaseId}) {
     <ManageDataDetails
       title={name}
       subtitle={description}
-      useCases={Object.values(useCases).map(u => ({...u, txDetailsParams: {
-        blockChainMessage: u.activity.msg,
-        blockChainMessageParams: [
-          {
-            description: u.activity.useCase,
-            name: 'useCaseId',
-            value: u.activity.useCaseId,
-          },
-          {
-            description: 'Your Blockchain ID',
-            name: 'sender',
-            value: u.activity.sender,
-          },
-        ],
-        blockNumber: u.activity.blockNumber,
-        date: u.activity.date,
-        transactionHash: u.activity.txHash,
-      }}))}
+      useCases={Object.values(useCases).map(u => ({
+        ...u,
+        txDetailsParams: {
+          blockChainMessage: u.activity.msg,
+          blockChainMessageParams: [
+            {
+              description: u.activity.useCase,
+              name: 'useCaseId',
+              value: u.activity.useCaseId,
+            },
+            {
+              description: 'Your Blockchain ID',
+              name: 'sender',
+              value: u.activity.sender,
+            },
+          ],
+          blockNumber: u.activity.blockNumber,
+          date: u.activity.date,
+          transactionHash: u.activity.txHash,
+        },
+      }))}
       highlightedUseCaseId={useCaseId}
-      onToggle={toggle}
+      onToggle={id => toggle(id).then(() => fetch(categoryId))}
     />
   );
 }
