@@ -49,7 +49,7 @@ const get = url => fetch(SERVER_URL + url).then(x => x.json());
 
   console.time('adding data point groups to use cases');
 
-  const loadedUseCases = await get('/permissions/use-cases');
+  const {useCases: loadedUseCases} = await get('/permissions/use-cases');
   const loadedDataPoints = await get('/permissions/data-point-groups');
 
   const msgs = [];

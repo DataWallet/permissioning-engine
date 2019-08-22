@@ -10,7 +10,7 @@ const router = Router();
 
 router.get('/', (_, res) =>
   fetch(`${config.cosmosRestUrl}/permissions/use-cases`).then(x =>
-    x.json().then(json => res.json(json.useCases)),
+    x.json().then(json => res.json(json)),
   ),
 );
 
