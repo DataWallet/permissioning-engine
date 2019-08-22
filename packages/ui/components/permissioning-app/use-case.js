@@ -166,7 +166,7 @@ const UseCase = ({
           </Box>
         </Collapsible>
       </Box>
-      {!isDefaultPermission && (
+      {(fetching || !isDefaultPermission) && (
         <Box
           direction="row"
           justify="end"

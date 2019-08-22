@@ -15,7 +15,7 @@ export function useDataPointGroups() {
   const {userId} = useUser();
 
   const [dataPointGroups, setDataPointGroups] = useState([]);
-  const [fetching, setFetching] = useState(false);
+  const [requestingDataPointGroups, setRequesting] = useState(false);
   const [selectedDataPointGroups, setSelectedDataPointGroups] = useState(
     R.pipe(
       R.filter(R.prop('selected')),
@@ -23,23 +23,31 @@ export function useDataPointGroups() {
     )(dataPointGroups),
   );
 
+  const {error, fetch, fetching} = useFetch(
+    getDataPointGroups,
+    setDataPointGroups,
+  );
+
   const statefulRequest = async (action, ids) => {
-    setFetching(true);
+    setRequesting(true);
     try {
       await addRequests(userId, action, ids);
+      await fetch();
     } catch (err) {
-      console.warn(err);
+      // todo ?
     }
-    setFetching(false);
+    setRequesting(false);
   };
 
   return {
-    fetchingDataPointGroups: fetching,
+    error,
+    fetch,
+    fetching,
+    requestingDataPointGroups,
     dataPointGroups: dataPointGroups.map(x => ({
       ...x,
       selected: R.includes(x.id, selectedDataPointGroups),
     })),
-    ...useFetch(getDataPointGroups, setDataPointGroups),
     onDataPointChange: ids => {
       if (isSuperset(ids, selectedDataPointGroups)) {
         setSelectedDataPointGroups(R.without(ids));

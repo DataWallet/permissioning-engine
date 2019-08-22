@@ -14,7 +14,7 @@ export default function ManageData({
   onDeleteSelected,
   onDownloadSelected,
   useCaseCategories,
-  fetchingDataPointGroups,
+  requestingDataPointGroups,
   dataPointGroups,
 }) {
   return (
@@ -73,7 +73,7 @@ export default function ManageData({
             onChange={onDataPointChange}
             onDeleteSelected={onDeleteSelected}
             onDownloadSelected={onDownloadSelected}
-            fetching={fetchingDataPointGroups}
+            fetching={requestingDataPointGroups}
           />
         )}
       />
