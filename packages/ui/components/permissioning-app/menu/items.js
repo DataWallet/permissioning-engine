@@ -12,9 +12,21 @@ const ifSmall = (size, whenSmall, whenLarge) =>
   size === 'small' ? whenSmall : whenLarge;
 
 const HelpBox = styled(Box)`
+  transition: background ease 0.3s;
   &:hover {
     color: ${props => props.theme.global.colors['dark-1']};
     background: ${props => props.theme.global.colors['light-3']};
+  }
+`;
+
+const CloseBox = styled(Box)`
+  button > div > div {
+    transition: background ease 0.3s;
+  }
+  &:hover {
+    button > div > div {
+      background: ${props => props.theme.global.colors['light-3']};
+    }
   }
 `;
 
@@ -90,6 +102,7 @@ const MenuLink = styled(NavLink).attrs({
     border-bottom-left-radius: 20px;
     border-bottom-right-radius: 20px;
   }
+  transition: background ease 0.3s;
   &:hover {
     color: ${props => props.theme.global.colors['dark-1']};
     background: ${props => props.theme.global.colors['light-2']};
@@ -222,7 +235,7 @@ export default function MenuItems({
             <Shadow />
             <MenuBoxInner background="light-1">
               <MenuLink to="/accounts">
-                <MenuItemBox size={size}>
+                <MenuItemBox pad={{horizontal: '24px', vertical: 'medium'}}>
                   <FormattedText
                     id="menu.accounts"
                     defaultMessage="Manage accounts"
@@ -236,7 +249,7 @@ export default function MenuItems({
           </MenuBox>
         </Box>
       </Box>
-      <Box style={{position: 'fixed', top: 24, right: 24}}>
+      <CloseBox style={{position: 'fixed', top: 24, right: 24}}>
         <Button
           plain
           onClick={onCloseApp}
@@ -246,12 +259,12 @@ export default function MenuItems({
                 Back to Chevrolet.com
               </Text>
               <Box background="white" round="50%" pad="small">
-                <Close color="black" size="small" />
+                <Close color="dark-1" size="small" />
               </Box>
             </Box>
           }
         />
-      </Box>
+      </CloseBox>
       <Box style={{position: 'fixed', bottom: 24, right: 24}}>
         <HelpBox background="light-1" round="10px" width="64px" height="34px">
           <MenuLink to="/help">
