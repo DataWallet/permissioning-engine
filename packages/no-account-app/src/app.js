@@ -1,5 +1,5 @@
 import React from 'react';
-import {BrowserRouter, Route} from 'react-router-dom';
+import {Route} from 'react-router-dom';
 
 import addCustomTheme from '@datawallet/ui/theme';
 import useTheme from '@datawallet/ui/use-theme';
@@ -26,23 +26,21 @@ const App = () => {
 
   return (
     theme && (
-      <BrowserRouter>
-        <Container theme={theme}>
-          <Route exact path="/" component={Home} />
+      <Container theme={theme}>
+        <Route exact path="/" component={Home} />
 
-          <Route path="/existing" component={Existing} />
-          <Route path="/check-existing" component={CheckExisting} />
+        <Route path="/existing" component={Existing} />
+        <Route path="/check-existing" component={CheckExisting} />
 
-          <Route path="/request-form" component={RequestForm} />
-          <Route path="/check-email" component={CheckEmail} />
+        <Route path="/request-form" component={RequestForm} />
+        <Route path="/check-email" component={CheckEmail} />
 
-          {/* prettier-ignore */}
-          <Route exact path="/confirm-identity/:id" component={ConfirmIdentity} />
-          <Route path="/confirm-identity/:id/phone" component={CheckPhone} />
+        {/* prettier-ignore */}
+        <Route exact path="/confirm-identity/:id" component={ConfirmIdentity} />
+        <Route path="/confirm-identity/:id/phone" component={CheckPhone} />
 
-          <Route path="/wait" component={Wait} />
-        </Container>
-      </BrowserRouter>
+        <Route path="/wait" component={Wait} />
+      </Container>
     )
   );
 };
