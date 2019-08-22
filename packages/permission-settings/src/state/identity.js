@@ -26,7 +26,7 @@ function useIdentityConfirmation({id, history}) {
 
   // go to phone code confirmation
   function onConfirmPhone(uid, phone) {
-    history.push(`/identity/confirm/${uid}/phone`, {id: uid, phone});
+    history.push(`/accounts/confirm/${uid}/phone`, {id: uid, phone});
   }
 
   // remove a specific email address

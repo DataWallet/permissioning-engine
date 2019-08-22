@@ -8,6 +8,7 @@ import Container from '@datawallet/ui';
 import addCustomTheme from '@datawallet/ui/theme';
 import useTheme from '@datawallet/ui/use-theme';
 import Layout from '@datawallet/ui/components/permissioning-app/layout';
+import {STATUSES} from '@datawallet/constants/cosmos';
 import ActivityContainer from './containers/activity';
 import IdentityContainer from './containers/identity';
 import IdentityFormContainer from './containers/identity-form';
@@ -16,6 +17,7 @@ import CheckPhoneContainer from './containers/check-phone';
 import ManageDataContainer from './containers/manage-data';
 import ManageDataDetailsContainer from './containers/manage-data-details';
 import RequestsContainer from './containers/requests';
+import Requests from './state/requests';
 
 // import cashAppLogo1x from './images/cash-app-example.png';
 // import cashAppLogo2x from './images/cash-app-example@2x.png';
@@ -59,15 +61,22 @@ function App({intl}) {
   );
 
   const withLayout = Component => {
-    return props => (
-      <Layout pendingRequests={0} onCloseApp={() => {}}>
-        <Component {...props} />
-      </Layout>
-    );
+    return props => {
+      const {requests} = Requests.useContainer();
+
+      const pendingRequests = (requests || []).filter(
+        ({status}) => status === STATUSES.PENDING,
+      );
+      return (
+        <Layout pendingRequests={pendingRequests.length} onCloseApp={() => {}}>
+          <Component {...props} />
+        </Layout>
+      );
+    };
   };
 
   return (
-    <>
+    <Requests.Provider>
       <Helmet title={intl.formatMessage({id: 'app.title'})} />
       <Container boxBackground="light-4" theme={theme}>
         <Switch>
@@ -81,22 +90,22 @@ function App({intl}) {
 
           <Route
             exact
-            path="/identity"
+            path="/accounts"
             component={withLayout(IdentityContainer)}
           />
           <Route
             exact
-            path="/identity/form"
+            path="/accounts/form"
             component={IdentityFormContainer}
           />
           <Route
             exact
-            path="/identity/confirm/:id"
+            path="/accounts/confirm/:id"
             component={IdentityConfirmContainer}
           />
           <Route
             exact
-            path="/identity/confirm/:id/phone"
+            path="/accounts/confirm/:id/phone"
             component={CheckPhoneContainer}
           />
 
@@ -123,7 +132,7 @@ function App({intl}) {
           />
         </Switch>
       </Container>
-    </>
+    </Requests.Provider>
   );
 }
 

@@ -13,13 +13,13 @@ const IdentityForm = ({history}) => {
     const request = await sendRequestForm({...formData, account: true});
 
     if (request.id) {
-      history.push(`/identity/confirm/${request.id}`);
+      history.push(`/accounts/confirm/${request.id}`);
     }
   }
 
   return (
     <Content>
-      <Back url="/identity" />
+      <Back url="/accounts" />
 
       <RequestForm
         emails={user.emails}

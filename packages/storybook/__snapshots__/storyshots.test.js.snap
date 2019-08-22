@@ -225,7 +225,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
         }
       >
         <div
-          className="sc-jTzLTM kDryps"
+          className="sc-jzJRlG hfxIwY"
         />
         <div
           className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -267,7 +267,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                    className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -327,7 +327,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                    className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -375,7 +375,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                    className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -423,7 +423,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                    className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -558,7 +558,7 @@ exports[`Storyshots Components/Permission Settings/Container With deletion reque
         }
       >
         <div
-          className="sc-jTzLTM kDryps"
+          className="sc-jzJRlG hfxIwY"
         />
         <div
           className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -588,7 +588,7 @@ exports[`Storyshots Components/Permission Settings/Container With deletion reque
                   className="StyledBox-sc-13pk1d4-0 jQNjwF"
                 >
                   <div
-                    className="sc-chPdSV fBYzib StyledBox-sc-13pk1d4-0 dYcgVl"
+                    className="sc-kGXeez cZlNeQ StyledBox-sc-13pk1d4-0 dYcgVl"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 jYGOcM"
@@ -598,7 +598,7 @@ exports[`Storyshots Components/Permission Settings/Container With deletion reque
                     </span>
                   </div>
                   <div
-                    className="sc-chPdSV fBYzib StyledBox-sc-13pk1d4-0 HYOFc"
+                    className="sc-kGXeez cZlNeQ StyledBox-sc-13pk1d4-0 HYOFc"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 iUTmYT"
@@ -649,7 +649,7 @@ exports[`Storyshots Components/Permission Settings/Container With download reque
         }
       >
         <div
-          className="sc-jTzLTM kDryps"
+          className="sc-jzJRlG hfxIwY"
         />
         <div
           className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -679,7 +679,7 @@ exports[`Storyshots Components/Permission Settings/Container With download reque
                   className="StyledBox-sc-13pk1d4-0 jQNjwF"
                 >
                   <div
-                    className="sc-chPdSV fBYzib StyledBox-sc-13pk1d4-0 dYcgVl"
+                    className="sc-kGXeez cZlNeQ StyledBox-sc-13pk1d4-0 dYcgVl"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 jYGOcM"
@@ -689,7 +689,7 @@ exports[`Storyshots Components/Permission Settings/Container With download reque
                     </span>
                   </div>
                   <div
-                    className="sc-chPdSV fBYzib StyledBox-sc-13pk1d4-0 HYOFc"
+                    className="sc-kGXeez cZlNeQ StyledBox-sc-13pk1d4-0 HYOFc"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 iUTmYT"
@@ -754,7 +754,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case 1`] =
         }
       >
         <div
-          className="sc-jTzLTM kDryps"
+          className="sc-jzJRlG hfxIwY"
         />
         <div
           className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -807,12 +807,12 @@ exports[`Storyshots Components/Permission Settings/Container With use case 1`] =
                   </div>
                   <label
                     checked={false}
-                    className="sc-kgoBCf fXCAek"
+                    className="sc-kpOJdX kiUSKb"
                     disabled={false}
                   >
                     <input
                       checked={false}
-                      className="sc-kGXeez fMHgHa"
+                      className="sc-dxgOiQ kCuDHB"
                       disabled={false}
                       onChange={[Function]}
                       readOnly={false}
@@ -896,7 +896,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
         }
       >
         <div
-          className="sc-jTzLTM kDryps"
+          className="sc-jzJRlG hfxIwY"
         />
         <div
           className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -905,18 +905,18 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
             className="StyledBox-sc-13pk1d4-0 cAWSBk"
           >
             <a
-              className="sc-jzJRlG eXJAOQ"
+              className="sc-kAzzGY knAwDu"
               href="/data/marketing"
               onClick={[Function]}
             >
               <div
-                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                    className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -926,7 +926,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
                     </span>
                   </div>
                   <div
-                    className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                    className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 Olwon"
@@ -954,18 +954,18 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
               </div>
             </a>
             <a
-              className="sc-jzJRlG eXJAOQ"
+              className="sc-kAzzGY knAwDu"
               href="/data/emergency"
               onClick={[Function]}
             >
               <div
-                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                    className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -975,7 +975,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
                     </span>
                   </div>
                   <div
-                    className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                    className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 Olwon"
@@ -1003,18 +1003,18 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
               </div>
             </a>
             <a
-              className="sc-jzJRlG eXJAOQ"
+              className="sc-kAzzGY knAwDu"
               href="/data/location"
               onClick={[Function]}
             >
               <div
-                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                    className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -1024,7 +1024,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
                     </span>
                   </div>
                   <div
-                    className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                    className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 Olwon"
@@ -1052,18 +1052,18 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
               </div>
             </a>
             <a
-              className="sc-jzJRlG eXJAOQ"
+              className="sc-kAzzGY knAwDu"
               href="/data/engineering"
               onClick={[Function]}
             >
               <div
-                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                    className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -1073,7 +1073,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
                     </span>
                   </div>
                   <div
-                    className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                    className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 Olwon"
@@ -1101,18 +1101,18 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
               </div>
             </a>
             <a
-              className="sc-jzJRlG eXJAOQ"
+              className="sc-kAzzGY knAwDu"
               href="/data/sharing"
               onClick={[Function]}
             >
               <div
-                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                    className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -1122,7 +1122,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
                     </span>
                   </div>
                   <div
-                    className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                    className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 Olwon"
@@ -1187,7 +1187,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
             }
           >
             <div
-              className="sc-iwsKbI eKMQW"
+              className="sc-gqjmRU gGndFV"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 gQxMEM"
@@ -1200,23 +1200,23 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
             </div>
           </div>
           <div
-            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 cYoXUR"
+            className="sc-iwsKbI shhCQ StyledBox-sc-13pk1d4-0 dkYwfy"
           >
             <div
-              className="sc-iwsKbI eKMQW"
+              className="sc-gqjmRU gGndFV"
             />
             <div
-              className="sc-dnqmqq kvlNaD StyledBox-sc-13pk1d4-0 bRkaUo"
+              className="sc-gZMcBi hJwlDl StyledBox-sc-13pk1d4-0 bRkaUo"
             >
               <a
                 aria-current="page"
-                className="sc-gZMcBi cQpVmd active"
+                className="sc-VigVT ifAMNk active"
                 href="/data"
                 onClick={[Function]}
                 style={Object {}}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 jnhds"
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -1228,29 +1228,12 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi cQpVmd"
-                href="/identity"
-                onClick={[Function]}
-              >
-                <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Manage your identity
-                  </span>
-                </div>
-              </a>
-              <a
-                aria-current={null}
-                className="sc-gZMcBi cQpVmd"
+                className="sc-VigVT ifAMNk"
                 href="/activity"
                 onClick={[Function]}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 jnhds"
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -1262,12 +1245,12 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi cQpVmd"
+                className="sc-VigVT ifAMNk"
                 href="/requests"
                 onClick={[Function]}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 kKyjYE"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 kKyjYE"
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -1279,94 +1262,133 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
               </a>
             </div>
           </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 dvyTex"
+        >
           <div
-            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 HYOFc"
+            className="sc-iwsKbI shhCQ StyledBox-sc-13pk1d4-0 HYOFc"
           >
             <div
-              className="sc-iwsKbI eKMQW"
+              className="sc-gqjmRU gGndFV"
             />
             <div
-              className="sc-dnqmqq kvlNaD StyledBox-sc-13pk1d4-0 bRkaUo"
+              className="sc-gZMcBi hJwlDl StyledBox-sc-13pk1d4-0 bRkaUo"
             >
               <a
                 aria-current={null}
-                className="sc-gZMcBi cQpVmd"
-                href="/earn"
+                className="sc-VigVT ifAMNk"
+                href="/accounts"
                 onClick={[Function]}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 RpvmW"
                 >
                   <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
                     size="medium"
                   >
-                    Rewards
+                    Manage accounts
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    jsmith@datawallet.com
                   </span>
                 </div>
               </a>
             </div>
           </div>
         </div>
-        <div
-          className="StyledBox-sc-13pk1d4-0 dvyTex"
+      </div>
+      <div
+        className="sc-gzVnrw cLTyLl StyledBox-sc-13pk1d4-0 HYOFc"
+        style={
+          Object {
+            "position": "fixed",
+            "right": 24,
+            "top": 24,
+          }
+        }
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD"
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
         >
           <div
-            className="sc-bZQynM jkrkLL StyledBox-sc-13pk1d4-0 dBUirG"
+            className="StyledBox-sc-13pk1d4-0 jAJRRy"
           >
-            <a
-              aria-current={null}
-              className="sc-gZMcBi cQpVmd"
-              href="/help"
-              onClick={[Function]}
+            <span
+              className="StyledText-sc-1sadyjn-0 gbswxs"
             >
-              <button
-                className="StyledButton-sc-323bzc-0 jGInVW"
-                onBlur={[Function]}
-                onFocus={[Function]}
-                onMouseOut={[Function]}
-                onMouseOver={[Function]}
-                type="button"
+              Back to Chevrolet.com
+            </span>
+            <div
+              className="StyledBox-sc-13pk1d4-0 kAfhow"
+            >
+              <svg
+                aria-label="Close"
+                className="StyledIcon-ofa7kd-0 eenjhu"
+                viewBox="0 0 24 24"
               >
-                <span
-                  className="StyledText-sc-1sadyjn-0 kItbIo"
-                  size="medium"
-                >
-                  Help
-                </span>
-              </button>
-            </a>
+                <path
+                  d="M3,3 L21,21 M3,21 L21,3"
+                  fill="none"
+                  stroke="#000"
+                  strokeWidth="2"
+                />
+              </svg>
+            </div>
           </div>
-          <div
-            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
-          />
-          <div
-            className="StyledBox-sc-13pk1d4-0 eqLMEY"
+        </button>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 HYOFc"
+        style={
+          Object {
+            "bottom": 24,
+            "position": "fixed",
+            "right": 24,
+          }
+        }
+      >
+        <div
+          className="sc-bZQynM jcLFvO StyledBox-sc-13pk1d4-0 dBUirG"
+        >
+          <a
+            aria-current={null}
+            className="sc-VigVT ifAMNk"
+            href="/help"
+            onClick={[Function]}
           >
             <button
-              className="StyledButton-sc-323bzc-0 jMTvbD"
+              className="StyledButton-sc-323bzc-0 jGInVW"
               onBlur={[Function]}
-              onClick={[Function]}
               onFocus={[Function]}
               onMouseOut={[Function]}
               onMouseOver={[Function]}
               type="button"
             >
               <span
-                className="StyledText-sc-1sadyjn-0 hAoqWS"
+                className="StyledText-sc-1sadyjn-0 kItbIo"
                 size="medium"
               >
-                Back to GM
+                Help
               </span>
             </button>
-          </div>
+          </a>
         </div>
       </div>
       <div
-        className="sc-gqjmRU dRnBXF StyledBox-sc-13pk1d4-0 bpUwUJ"
+        className="sc-jTzLTM jFFcks StyledBox-sc-13pk1d4-0 bpUwUJ"
       >
         <div
-          className="sc-VigVT cjlHxc StyledBox-sc-13pk1d4-0 jBXyHg"
+          className="sc-fjdhpX bBxLoa StyledBox-sc-13pk1d4-0 jBXyHg"
         >
           <div
             className="StyledBox-sc-13pk1d4-0 kaCgjj"
@@ -1377,7 +1399,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
             }
           >
             <div
-              className="sc-jTzLTM kDryps"
+              className="sc-jzJRlG hfxIwY"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -1406,18 +1428,18 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                 className="StyledBox-sc-13pk1d4-0 dYYVDt"
               >
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/marketing"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -1427,7 +1449,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -1455,18 +1477,18 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/emergency"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -1476,7 +1498,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -1504,18 +1526,18 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/location"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -1525,7 +1547,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -1553,18 +1575,18 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/engineering"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -1574,7 +1596,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -1602,18 +1624,18 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/sharing"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -1623,7 +1645,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -1662,7 +1684,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
             }
           >
             <div
-              className="sc-jTzLTM kDryps"
+              className="sc-jzJRlG hfxIwY"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -1724,7 +1746,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -1784,7 +1806,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -1832,7 +1854,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -1880,7 +1902,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -2023,7 +2045,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
             }
           >
             <div
-              className="sc-iwsKbI eKMQW"
+              className="sc-gqjmRU gGndFV"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 gQxMEM"
@@ -2036,23 +2058,23 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
             </div>
           </div>
           <div
-            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 cYoXUR"
+            className="sc-iwsKbI shhCQ StyledBox-sc-13pk1d4-0 dkYwfy"
           >
             <div
-              className="sc-iwsKbI eKMQW"
+              className="sc-gqjmRU gGndFV"
             />
             <div
-              className="sc-dnqmqq kvlNaD StyledBox-sc-13pk1d4-0 bRkaUo"
+              className="sc-gZMcBi hJwlDl StyledBox-sc-13pk1d4-0 bRkaUo"
             >
               <a
                 aria-current="page"
-                className="sc-gZMcBi cQpVmd active"
+                className="sc-VigVT ifAMNk active"
                 href="/data"
                 onClick={[Function]}
                 style={Object {}}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 jnhds"
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -2064,29 +2086,12 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi cQpVmd"
-                href="/identity"
-                onClick={[Function]}
-              >
-                <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Manage your identity
-                  </span>
-                </div>
-              </a>
-              <a
-                aria-current={null}
-                className="sc-gZMcBi cQpVmd"
+                className="sc-VigVT ifAMNk"
                 href="/activity"
                 onClick={[Function]}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 jnhds"
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -2098,12 +2103,12 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi cQpVmd"
+                className="sc-VigVT ifAMNk"
                 href="/requests"
                 onClick={[Function]}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 kKyjYE"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 kKyjYE"
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -2115,45 +2120,15 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                   />
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kRDhwv"
+                    className="StyledBox-sc-13pk1d4-0 Hpods"
                   >
                     <span
-                      className="StyledText-sc-1sadyjn-0 cXmsvD"
+                      className="sc-htoDjs dTWnLH StyledText-sc-1sadyjn-0 iWBbOH"
                       size="small"
                     >
-                      <strong>
-                        99
-                      </strong>
+                      99
                     </span>
                   </div>
-                </div>
-              </a>
-            </div>
-          </div>
-          <div
-            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 HYOFc"
-          >
-            <div
-              className="sc-iwsKbI eKMQW"
-            />
-            <div
-              className="sc-dnqmqq kvlNaD StyledBox-sc-13pk1d4-0 bRkaUo"
-            >
-              <a
-                aria-current={null}
-                className="sc-gZMcBi cQpVmd"
-                href="/earn"
-                onClick={[Function]}
-              >
-                <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Rewards
-                  </span>
                 </div>
               </a>
             </div>
@@ -2163,61 +2138,128 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
           className="StyledBox-sc-13pk1d4-0 dvyTex"
         >
           <div
-            className="sc-bZQynM jkrkLL StyledBox-sc-13pk1d4-0 dBUirG"
+            className="sc-iwsKbI shhCQ StyledBox-sc-13pk1d4-0 HYOFc"
           >
-            <a
-              aria-current={null}
-              className="sc-gZMcBi cQpVmd"
-              href="/help"
-              onClick={[Function]}
+            <div
+              className="sc-gqjmRU gGndFV"
+            />
+            <div
+              className="sc-gZMcBi hJwlDl StyledBox-sc-13pk1d4-0 bRkaUo"
             >
-              <button
-                className="StyledButton-sc-323bzc-0 jGInVW"
-                onBlur={[Function]}
-                onFocus={[Function]}
-                onMouseOut={[Function]}
-                onMouseOver={[Function]}
-                type="button"
+              <a
+                aria-current={null}
+                className="sc-VigVT ifAMNk"
+                href="/accounts"
+                onClick={[Function]}
               >
-                <span
-                  className="StyledText-sc-1sadyjn-0 kItbIo"
-                  size="medium"
+                <div
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 RpvmW"
                 >
-                  Help
-                </span>
-              </button>
-            </a>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                    size="medium"
+                  >
+                    Manage accounts
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    jsmith@datawallet.com
+                  </span>
+                </div>
+              </a>
+            </div>
           </div>
+        </div>
+      </div>
+      <div
+        className="sc-gzVnrw cLTyLl StyledBox-sc-13pk1d4-0 HYOFc"
+        style={
+          Object {
+            "position": "fixed",
+            "right": 24,
+            "top": 24,
+          }
+        }
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD"
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
           <div
-            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
-          />
-          <div
-            className="StyledBox-sc-13pk1d4-0 eqLMEY"
+            className="StyledBox-sc-13pk1d4-0 jAJRRy"
+          >
+            <span
+              className="StyledText-sc-1sadyjn-0 gbswxs"
+            >
+              Back to Chevrolet.com
+            </span>
+            <div
+              className="StyledBox-sc-13pk1d4-0 kAfhow"
+            >
+              <svg
+                aria-label="Close"
+                className="StyledIcon-ofa7kd-0 eenjhu"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M3,3 L21,21 M3,21 L21,3"
+                  fill="none"
+                  stroke="#000"
+                  strokeWidth="2"
+                />
+              </svg>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 HYOFc"
+        style={
+          Object {
+            "bottom": 24,
+            "position": "fixed",
+            "right": 24,
+          }
+        }
+      >
+        <div
+          className="sc-bZQynM jcLFvO StyledBox-sc-13pk1d4-0 dBUirG"
+        >
+          <a
+            aria-current={null}
+            className="sc-VigVT ifAMNk"
+            href="/help"
+            onClick={[Function]}
           >
             <button
-              className="StyledButton-sc-323bzc-0 jMTvbD"
+              className="StyledButton-sc-323bzc-0 jGInVW"
               onBlur={[Function]}
-              onClick={[Function]}
               onFocus={[Function]}
               onMouseOut={[Function]}
               onMouseOver={[Function]}
               type="button"
             >
               <span
-                className="StyledText-sc-1sadyjn-0 hAoqWS"
+                className="StyledText-sc-1sadyjn-0 kItbIo"
                 size="medium"
               >
-                Back to GM
+                Help
               </span>
             </button>
-          </div>
+          </a>
         </div>
       </div>
       <div
-        className="sc-gqjmRU dRnBXF StyledBox-sc-13pk1d4-0 bpUwUJ"
+        className="sc-jTzLTM jFFcks StyledBox-sc-13pk1d4-0 bpUwUJ"
       >
         <div
-          className="sc-VigVT cjlHxc StyledBox-sc-13pk1d4-0 jBXyHg"
+          className="sc-fjdhpX bBxLoa StyledBox-sc-13pk1d4-0 jBXyHg"
         >
           <div
             className="StyledBox-sc-13pk1d4-0 kaCgjj"
@@ -2228,7 +2270,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
             }
           >
             <div
-              className="sc-jTzLTM kDryps"
+              className="sc-jzJRlG hfxIwY"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -2257,18 +2299,18 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                 className="StyledBox-sc-13pk1d4-0 dYYVDt"
               >
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/marketing"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -2278,7 +2320,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -2306,18 +2348,18 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/emergency"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -2327,7 +2369,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -2355,18 +2397,18 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/location"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -2376,7 +2418,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -2404,18 +2446,18 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/engineering"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -2425,7 +2467,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -2453,18 +2495,18 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/sharing"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -2474,7 +2516,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -2513,7 +2555,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
             }
           >
             <div
-              className="sc-jTzLTM kDryps"
+              className="sc-jzJRlG hfxIwY"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -2575,7 +2617,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -2635,7 +2677,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -2683,7 +2725,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -2731,7 +2773,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -2874,7 +2916,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
             }
           >
             <div
-              className="sc-iwsKbI eKMQW"
+              className="sc-gqjmRU gGndFV"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 gQxMEM"
@@ -2887,23 +2929,23 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
             </div>
           </div>
           <div
-            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 cYoXUR"
+            className="sc-iwsKbI shhCQ StyledBox-sc-13pk1d4-0 dkYwfy"
           >
             <div
-              className="sc-iwsKbI eKMQW"
+              className="sc-gqjmRU gGndFV"
             />
             <div
-              className="sc-dnqmqq kvlNaD StyledBox-sc-13pk1d4-0 bRkaUo"
+              className="sc-gZMcBi hJwlDl StyledBox-sc-13pk1d4-0 bRkaUo"
             >
               <a
                 aria-current="page"
-                className="sc-gZMcBi cQpVmd active"
+                className="sc-VigVT ifAMNk active"
                 href="/data"
                 onClick={[Function]}
                 style={Object {}}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 jnhds"
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -2915,29 +2957,12 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi cQpVmd"
-                href="/identity"
-                onClick={[Function]}
-              >
-                <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Manage your identity
-                  </span>
-                </div>
-              </a>
-              <a
-                aria-current={null}
-                className="sc-gZMcBi cQpVmd"
+                className="sc-VigVT ifAMNk"
                 href="/activity"
                 onClick={[Function]}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 jnhds"
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -2949,12 +2974,12 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi cQpVmd"
+                className="sc-VigVT ifAMNk"
                 href="/requests"
                 onClick={[Function]}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 kKyjYE"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 kKyjYE"
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -2966,45 +2991,15 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                   />
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kRDhwv"
+                    className="StyledBox-sc-13pk1d4-0 Hpods"
                   >
                     <span
-                      className="StyledText-sc-1sadyjn-0 cXmsvD"
+                      className="sc-htoDjs dTWnLH StyledText-sc-1sadyjn-0 iWBbOH"
                       size="small"
                     >
-                      <strong>
-                        2
-                      </strong>
+                      2
                     </span>
                   </div>
-                </div>
-              </a>
-            </div>
-          </div>
-          <div
-            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 HYOFc"
-          >
-            <div
-              className="sc-iwsKbI eKMQW"
-            />
-            <div
-              className="sc-dnqmqq kvlNaD StyledBox-sc-13pk1d4-0 bRkaUo"
-            >
-              <a
-                aria-current={null}
-                className="sc-gZMcBi cQpVmd"
-                href="/earn"
-                onClick={[Function]}
-              >
-                <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Rewards
-                  </span>
                 </div>
               </a>
             </div>
@@ -3014,61 +3009,128 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
           className="StyledBox-sc-13pk1d4-0 dvyTex"
         >
           <div
-            className="sc-bZQynM jkrkLL StyledBox-sc-13pk1d4-0 dBUirG"
+            className="sc-iwsKbI shhCQ StyledBox-sc-13pk1d4-0 HYOFc"
           >
-            <a
-              aria-current={null}
-              className="sc-gZMcBi cQpVmd"
-              href="/help"
-              onClick={[Function]}
+            <div
+              className="sc-gqjmRU gGndFV"
+            />
+            <div
+              className="sc-gZMcBi hJwlDl StyledBox-sc-13pk1d4-0 bRkaUo"
             >
-              <button
-                className="StyledButton-sc-323bzc-0 jGInVW"
-                onBlur={[Function]}
-                onFocus={[Function]}
-                onMouseOut={[Function]}
-                onMouseOver={[Function]}
-                type="button"
+              <a
+                aria-current={null}
+                className="sc-VigVT ifAMNk"
+                href="/accounts"
+                onClick={[Function]}
               >
-                <span
-                  className="StyledText-sc-1sadyjn-0 kItbIo"
-                  size="medium"
+                <div
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 RpvmW"
                 >
-                  Help
-                </span>
-              </button>
-            </a>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                    size="medium"
+                  >
+                    Manage accounts
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    jsmith@datawallet.com
+                  </span>
+                </div>
+              </a>
+            </div>
           </div>
+        </div>
+      </div>
+      <div
+        className="sc-gzVnrw cLTyLl StyledBox-sc-13pk1d4-0 HYOFc"
+        style={
+          Object {
+            "position": "fixed",
+            "right": 24,
+            "top": 24,
+          }
+        }
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD"
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
           <div
-            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
-          />
-          <div
-            className="StyledBox-sc-13pk1d4-0 eqLMEY"
+            className="StyledBox-sc-13pk1d4-0 jAJRRy"
+          >
+            <span
+              className="StyledText-sc-1sadyjn-0 gbswxs"
+            >
+              Back to Chevrolet.com
+            </span>
+            <div
+              className="StyledBox-sc-13pk1d4-0 kAfhow"
+            >
+              <svg
+                aria-label="Close"
+                className="StyledIcon-ofa7kd-0 eenjhu"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M3,3 L21,21 M3,21 L21,3"
+                  fill="none"
+                  stroke="#000"
+                  strokeWidth="2"
+                />
+              </svg>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 HYOFc"
+        style={
+          Object {
+            "bottom": 24,
+            "position": "fixed",
+            "right": 24,
+          }
+        }
+      >
+        <div
+          className="sc-bZQynM jcLFvO StyledBox-sc-13pk1d4-0 dBUirG"
+        >
+          <a
+            aria-current={null}
+            className="sc-VigVT ifAMNk"
+            href="/help"
+            onClick={[Function]}
           >
             <button
-              className="StyledButton-sc-323bzc-0 jMTvbD"
+              className="StyledButton-sc-323bzc-0 jGInVW"
               onBlur={[Function]}
-              onClick={[Function]}
               onFocus={[Function]}
               onMouseOut={[Function]}
               onMouseOver={[Function]}
               type="button"
             >
               <span
-                className="StyledText-sc-1sadyjn-0 hAoqWS"
+                className="StyledText-sc-1sadyjn-0 kItbIo"
                 size="medium"
               >
-                Back to GM
+                Help
               </span>
             </button>
-          </div>
+          </a>
         </div>
       </div>
       <div
-        className="sc-gqjmRU dRnBXF StyledBox-sc-13pk1d4-0 bpUwUJ"
+        className="sc-jTzLTM jFFcks StyledBox-sc-13pk1d4-0 bpUwUJ"
       >
         <div
-          className="sc-VigVT cjlHxc StyledBox-sc-13pk1d4-0 jBXyHg"
+          className="sc-fjdhpX bBxLoa StyledBox-sc-13pk1d4-0 jBXyHg"
         >
           <div
             className="StyledBox-sc-13pk1d4-0 kaCgjj"
@@ -3079,7 +3141,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
             }
           >
             <div
-              className="sc-jTzLTM kDryps"
+              className="sc-jzJRlG hfxIwY"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -3108,18 +3170,18 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                 className="StyledBox-sc-13pk1d4-0 dYYVDt"
               >
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/marketing"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -3129,7 +3191,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -3157,18 +3219,18 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/emergency"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -3178,7 +3240,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -3206,18 +3268,18 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/location"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -3227,7 +3289,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -3255,18 +3317,18 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/engineering"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -3276,7 +3338,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -3304,18 +3366,18 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/sharing"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -3325,7 +3387,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -3364,7 +3426,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
             }
           >
             <div
-              className="sc-jTzLTM kDryps"
+              className="sc-jzJRlG hfxIwY"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -3426,7 +3488,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -3486,7 +3548,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -3534,7 +3596,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -3582,7 +3644,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -3725,7 +3787,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
             }
           >
             <div
-              className="sc-iwsKbI eKMQW"
+              className="sc-gqjmRU gGndFV"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 gQxMEM"
@@ -3738,23 +3800,23 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
             </div>
           </div>
           <div
-            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 cYoXUR"
+            className="sc-iwsKbI shhCQ StyledBox-sc-13pk1d4-0 dkYwfy"
           >
             <div
-              className="sc-iwsKbI eKMQW"
+              className="sc-gqjmRU gGndFV"
             />
             <div
-              className="sc-dnqmqq kvlNaD StyledBox-sc-13pk1d4-0 bRkaUo"
+              className="sc-gZMcBi hJwlDl StyledBox-sc-13pk1d4-0 bRkaUo"
             >
               <a
                 aria-current="page"
-                className="sc-gZMcBi cQpVmd active"
+                className="sc-VigVT ifAMNk active"
                 href="/data"
                 onClick={[Function]}
                 style={Object {}}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 jnhds"
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -3766,29 +3828,12 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi cQpVmd"
-                href="/identity"
-                onClick={[Function]}
-              >
-                <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Manage your identity
-                  </span>
-                </div>
-              </a>
-              <a
-                aria-current={null}
-                className="sc-gZMcBi cQpVmd"
+                className="sc-VigVT ifAMNk"
                 href="/activity"
                 onClick={[Function]}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 jnhds"
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -3800,12 +3845,12 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi cQpVmd"
+                className="sc-VigVT ifAMNk"
                 href="/requests"
                 onClick={[Function]}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 kKyjYE"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 kKyjYE"
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -3817,45 +3862,15 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                   />
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kRDhwv"
+                    className="StyledBox-sc-13pk1d4-0 Hpods"
                   >
                     <span
-                      className="StyledText-sc-1sadyjn-0 cXmsvD"
+                      className="sc-htoDjs dTWnLH StyledText-sc-1sadyjn-0 iWBbOH"
                       size="small"
                     >
-                      <strong>
-                        100+
-                      </strong>
+                      100+
                     </span>
                   </div>
-                </div>
-              </a>
-            </div>
-          </div>
-          <div
-            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 HYOFc"
-          >
-            <div
-              className="sc-iwsKbI eKMQW"
-            />
-            <div
-              className="sc-dnqmqq kvlNaD StyledBox-sc-13pk1d4-0 bRkaUo"
-            >
-              <a
-                aria-current={null}
-                className="sc-gZMcBi cQpVmd"
-                href="/earn"
-                onClick={[Function]}
-              >
-                <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Rewards
-                  </span>
                 </div>
               </a>
             </div>
@@ -3865,61 +3880,128 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
           className="StyledBox-sc-13pk1d4-0 dvyTex"
         >
           <div
-            className="sc-bZQynM jkrkLL StyledBox-sc-13pk1d4-0 dBUirG"
+            className="sc-iwsKbI shhCQ StyledBox-sc-13pk1d4-0 HYOFc"
           >
-            <a
-              aria-current={null}
-              className="sc-gZMcBi cQpVmd"
-              href="/help"
-              onClick={[Function]}
+            <div
+              className="sc-gqjmRU gGndFV"
+            />
+            <div
+              className="sc-gZMcBi hJwlDl StyledBox-sc-13pk1d4-0 bRkaUo"
             >
-              <button
-                className="StyledButton-sc-323bzc-0 jGInVW"
-                onBlur={[Function]}
-                onFocus={[Function]}
-                onMouseOut={[Function]}
-                onMouseOver={[Function]}
-                type="button"
+              <a
+                aria-current={null}
+                className="sc-VigVT ifAMNk"
+                href="/accounts"
+                onClick={[Function]}
               >
-                <span
-                  className="StyledText-sc-1sadyjn-0 kItbIo"
-                  size="medium"
+                <div
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 RpvmW"
                 >
-                  Help
-                </span>
-              </button>
-            </a>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                    size="medium"
+                  >
+                    Manage accounts
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    jsmith@datawallet.com
+                  </span>
+                </div>
+              </a>
+            </div>
           </div>
+        </div>
+      </div>
+      <div
+        className="sc-gzVnrw cLTyLl StyledBox-sc-13pk1d4-0 HYOFc"
+        style={
+          Object {
+            "position": "fixed",
+            "right": 24,
+            "top": 24,
+          }
+        }
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD"
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
           <div
-            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
-          />
-          <div
-            className="StyledBox-sc-13pk1d4-0 eqLMEY"
+            className="StyledBox-sc-13pk1d4-0 jAJRRy"
+          >
+            <span
+              className="StyledText-sc-1sadyjn-0 gbswxs"
+            >
+              Back to Chevrolet.com
+            </span>
+            <div
+              className="StyledBox-sc-13pk1d4-0 kAfhow"
+            >
+              <svg
+                aria-label="Close"
+                className="StyledIcon-ofa7kd-0 eenjhu"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M3,3 L21,21 M3,21 L21,3"
+                  fill="none"
+                  stroke="#000"
+                  strokeWidth="2"
+                />
+              </svg>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 HYOFc"
+        style={
+          Object {
+            "bottom": 24,
+            "position": "fixed",
+            "right": 24,
+          }
+        }
+      >
+        <div
+          className="sc-bZQynM jcLFvO StyledBox-sc-13pk1d4-0 dBUirG"
+        >
+          <a
+            aria-current={null}
+            className="sc-VigVT ifAMNk"
+            href="/help"
+            onClick={[Function]}
           >
             <button
-              className="StyledButton-sc-323bzc-0 jMTvbD"
+              className="StyledButton-sc-323bzc-0 jGInVW"
               onBlur={[Function]}
-              onClick={[Function]}
               onFocus={[Function]}
               onMouseOut={[Function]}
               onMouseOver={[Function]}
               type="button"
             >
               <span
-                className="StyledText-sc-1sadyjn-0 hAoqWS"
+                className="StyledText-sc-1sadyjn-0 kItbIo"
                 size="medium"
               >
-                Back to GM
+                Help
               </span>
             </button>
-          </div>
+          </a>
         </div>
       </div>
       <div
-        className="sc-gqjmRU dRnBXF StyledBox-sc-13pk1d4-0 bpUwUJ"
+        className="sc-jTzLTM jFFcks StyledBox-sc-13pk1d4-0 bpUwUJ"
       >
         <div
-          className="sc-VigVT cjlHxc StyledBox-sc-13pk1d4-0 jBXyHg"
+          className="sc-fjdhpX bBxLoa StyledBox-sc-13pk1d4-0 jBXyHg"
         >
           <div
             className="StyledBox-sc-13pk1d4-0 kaCgjj"
@@ -3930,7 +4012,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
             }
           >
             <div
-              className="sc-jTzLTM kDryps"
+              className="sc-jzJRlG hfxIwY"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -3959,18 +4041,18 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                 className="StyledBox-sc-13pk1d4-0 dYYVDt"
               >
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/marketing"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -3980,7 +4062,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -4008,18 +4090,18 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/emergency"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -4029,7 +4111,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -4057,18 +4139,18 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/location"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -4078,7 +4160,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -4106,18 +4188,18 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/engineering"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -4127,7 +4209,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -4155,18 +4237,18 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/sharing"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -4176,7 +4258,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -4215,7 +4297,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
             }
           >
             <div
-              className="sc-jTzLTM kDryps"
+              className="sc-jzJRlG hfxIwY"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -4277,7 +4359,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -4337,7 +4419,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -4385,7 +4467,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -4433,7 +4515,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -4576,7 +4658,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
             }
           >
             <div
-              className="sc-iwsKbI eKMQW"
+              className="sc-gqjmRU gGndFV"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 gQxMEM"
@@ -4589,23 +4671,23 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
             </div>
           </div>
           <div
-            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 cYoXUR"
+            className="sc-iwsKbI shhCQ StyledBox-sc-13pk1d4-0 dkYwfy"
           >
             <div
-              className="sc-iwsKbI eKMQW"
+              className="sc-gqjmRU gGndFV"
             />
             <div
-              className="sc-dnqmqq kvlNaD StyledBox-sc-13pk1d4-0 bRkaUo"
+              className="sc-gZMcBi hJwlDl StyledBox-sc-13pk1d4-0 bRkaUo"
             >
               <a
                 aria-current="page"
-                className="sc-gZMcBi cQpVmd active"
+                className="sc-VigVT ifAMNk active"
                 href="/data"
                 onClick={[Function]}
                 style={Object {}}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 jnhds"
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -4617,29 +4699,12 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi cQpVmd"
-                href="/identity"
-                onClick={[Function]}
-              >
-                <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Manage your identity
-                  </span>
-                </div>
-              </a>
-              <a
-                aria-current={null}
-                className="sc-gZMcBi cQpVmd"
+                className="sc-VigVT ifAMNk"
                 href="/activity"
                 onClick={[Function]}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 jnhds"
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -4651,12 +4716,12 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
               </a>
               <a
                 aria-current={null}
-                className="sc-gZMcBi cQpVmd"
+                className="sc-VigVT ifAMNk"
                 href="/requests"
                 onClick={[Function]}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 kKyjYE"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 kKyjYE"
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -4668,94 +4733,133 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
               </a>
             </div>
           </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 dvyTex"
+        >
           <div
-            className="sc-htoDjs fuMqte StyledBox-sc-13pk1d4-0 HYOFc"
+            className="sc-iwsKbI shhCQ StyledBox-sc-13pk1d4-0 HYOFc"
           >
             <div
-              className="sc-iwsKbI eKMQW"
+              className="sc-gqjmRU gGndFV"
             />
             <div
-              className="sc-dnqmqq kvlNaD StyledBox-sc-13pk1d4-0 bRkaUo"
+              className="sc-gZMcBi hJwlDl StyledBox-sc-13pk1d4-0 bRkaUo"
             >
               <a
                 aria-current={null}
-                className="sc-gZMcBi cQpVmd"
-                href="/earn"
+                className="sc-VigVT ifAMNk"
+                href="/accounts"
                 onClick={[Function]}
               >
                 <div
-                  className="sc-gzVnrw ibZhkv StyledBox-sc-13pk1d4-0 jnhds"
+                  className="sc-dnqmqq bDsesi StyledBox-sc-13pk1d4-0 RpvmW"
                 >
                   <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
                     size="medium"
                   >
-                    Rewards
+                    Manage accounts
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    jsmith@datawallet.com
                   </span>
                 </div>
               </a>
             </div>
           </div>
         </div>
-        <div
-          className="StyledBox-sc-13pk1d4-0 dvyTex"
+      </div>
+      <div
+        className="sc-gzVnrw cLTyLl StyledBox-sc-13pk1d4-0 HYOFc"
+        style={
+          Object {
+            "position": "fixed",
+            "right": 24,
+            "top": 24,
+          }
+        }
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD"
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
         >
           <div
-            className="sc-bZQynM jkrkLL StyledBox-sc-13pk1d4-0 dBUirG"
+            className="StyledBox-sc-13pk1d4-0 jAJRRy"
           >
-            <a
-              aria-current={null}
-              className="sc-gZMcBi cQpVmd"
-              href="/help"
-              onClick={[Function]}
+            <span
+              className="StyledText-sc-1sadyjn-0 gbswxs"
             >
-              <button
-                className="StyledButton-sc-323bzc-0 jGInVW"
-                onBlur={[Function]}
-                onFocus={[Function]}
-                onMouseOut={[Function]}
-                onMouseOver={[Function]}
-                type="button"
+              Back to Chevrolet.com
+            </span>
+            <div
+              className="StyledBox-sc-13pk1d4-0 kAfhow"
+            >
+              <svg
+                aria-label="Close"
+                className="StyledIcon-ofa7kd-0 eenjhu"
+                viewBox="0 0 24 24"
               >
-                <span
-                  className="StyledText-sc-1sadyjn-0 kItbIo"
-                  size="medium"
-                >
-                  Help
-                </span>
-              </button>
-            </a>
+                <path
+                  d="M3,3 L21,21 M3,21 L21,3"
+                  fill="none"
+                  stroke="#000"
+                  strokeWidth="2"
+                />
+              </svg>
+            </div>
           </div>
-          <div
-            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
-          />
-          <div
-            className="StyledBox-sc-13pk1d4-0 eqLMEY"
+        </button>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 HYOFc"
+        style={
+          Object {
+            "bottom": 24,
+            "position": "fixed",
+            "right": 24,
+          }
+        }
+      >
+        <div
+          className="sc-bZQynM jcLFvO StyledBox-sc-13pk1d4-0 dBUirG"
+        >
+          <a
+            aria-current={null}
+            className="sc-VigVT ifAMNk"
+            href="/help"
+            onClick={[Function]}
           >
             <button
-              className="StyledButton-sc-323bzc-0 jMTvbD"
+              className="StyledButton-sc-323bzc-0 jGInVW"
               onBlur={[Function]}
-              onClick={[Function]}
               onFocus={[Function]}
               onMouseOut={[Function]}
               onMouseOver={[Function]}
               type="button"
             >
               <span
-                className="StyledText-sc-1sadyjn-0 hAoqWS"
+                className="StyledText-sc-1sadyjn-0 kItbIo"
                 size="medium"
               >
-                Back to GM
+                Help
               </span>
             </button>
-          </div>
+          </a>
         </div>
       </div>
       <div
-        className="sc-gqjmRU dRnBXF StyledBox-sc-13pk1d4-0 bpUwUJ"
+        className="sc-jTzLTM jFFcks StyledBox-sc-13pk1d4-0 bpUwUJ"
       >
         <div
-          className="sc-VigVT cjlHxc StyledBox-sc-13pk1d4-0 jBXyHg"
+          className="sc-fjdhpX bBxLoa StyledBox-sc-13pk1d4-0 jBXyHg"
         >
           <div
             className="StyledBox-sc-13pk1d4-0 kaCgjj"
@@ -4766,7 +4870,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
             }
           >
             <div
-              className="sc-jTzLTM kDryps"
+              className="sc-jzJRlG hfxIwY"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -4795,18 +4899,18 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                 className="StyledBox-sc-13pk1d4-0 dYYVDt"
               >
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/marketing"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -4816,7 +4920,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -4844,18 +4948,18 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/emergency"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -4865,7 +4969,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -4893,18 +4997,18 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/location"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -4914,7 +5018,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -4942,18 +5046,18 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/engineering"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -4963,7 +5067,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -4991,18 +5095,18 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                   </div>
                 </a>
                 <a
-                  className="sc-jzJRlG eXJAOQ"
+                  className="sc-kAzzGY knAwDu"
                   href="/data/sharing"
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
+                    className="sc-chPdSV kYOOyw StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 bhnicy"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 bhnicy"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 cQJFrj"
@@ -5012,7 +5116,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                         </span>
                       </div>
                       <div
-                        className="sc-fjdhpX jlSWCF StyledBox-sc-13pk1d4-0 HYOFc"
+                        className="sc-cSHVUG cBIYOV StyledBox-sc-13pk1d4-0 HYOFc"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 Olwon"
@@ -5051,7 +5155,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
             }
           >
             <div
-              className="sc-jTzLTM kDryps"
+              className="sc-jzJRlG hfxIwY"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -5113,7 +5217,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -5173,7 +5277,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -5221,7 +5325,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -5269,7 +5373,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
                     >
                       <div
-                        className="sc-kAzzGY jZtRvx StyledBox-sc-13pk1d4-0 hgnwTn"
+                        className="sc-kgoBCf fCgjYA StyledBox-sc-13pk1d4-0 hgnwTn"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 ePohLr"
@@ -5936,10 +6040,10 @@ exports[`Storyshots Screens/Activity Default 1`] = `
     }
   >
     <div
-      className="sc-gqjmRU dRnBXF StyledBox-sc-13pk1d4-0 bpUwUJ"
+      className="sc-jTzLTM jFFcks StyledBox-sc-13pk1d4-0 bpUwUJ"
     >
       <div
-        className="sc-VigVT cjlHxc StyledBox-sc-13pk1d4-0 jBXyHg"
+        className="sc-fjdhpX bBxLoa StyledBox-sc-13pk1d4-0 jBXyHg"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 kaCgjj"
@@ -5950,7 +6054,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
           }
         >
           <div
-            className="sc-jTzLTM kDryps"
+            className="sc-jzJRlG hfxIwY"
           />
           <div
             className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -5991,7 +6095,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                     Paused
                   </span>
                   <a
-                    className="sc-ckVGcZ iIvNAJ"
+                    className="sc-eNQAEJ eJGBwb"
                     href="/1"
                     onClick={[Function]}
                   >
@@ -6015,7 +6119,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                       type="button"
                     >
                       <div
-                        className="sc-kpOJdX HHLMf StyledBox-sc-13pk1d4-0 cbAIxl"
+                        className="sc-ckVGcZ IXKHX StyledBox-sc-13pk1d4-0 cbAIxl"
                       >
                         <svg
                           height="24"
@@ -6059,7 +6163,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                     Requested
                   </span>
                   <a
-                    className="sc-ckVGcZ iIvNAJ"
+                    className="sc-eNQAEJ eJGBwb"
                     href="/2"
                     onClick={[Function]}
                   >
@@ -6083,7 +6187,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                       type="button"
                     >
                       <div
-                        className="sc-kpOJdX HHLMf StyledBox-sc-13pk1d4-0 cbAIxl"
+                        className="sc-ckVGcZ IXKHX StyledBox-sc-13pk1d4-0 cbAIxl"
                       >
                         <svg
                           height="24"
@@ -6127,7 +6231,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                     Complete
                   </span>
                   <a
-                    className="sc-ckVGcZ iIvNAJ"
+                    className="sc-eNQAEJ eJGBwb"
                     href="/3"
                     onClick={[Function]}
                   >
@@ -6151,7 +6255,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                       type="button"
                     >
                       <div
-                        className="sc-kpOJdX HHLMf StyledBox-sc-13pk1d4-0 cbAIxl"
+                        className="sc-ckVGcZ IXKHX StyledBox-sc-13pk1d4-0 cbAIxl"
                       >
                         <svg
                           height="24"
@@ -6195,7 +6299,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                     Paused
                   </span>
                   <a
-                    className="sc-ckVGcZ iIvNAJ"
+                    className="sc-eNQAEJ eJGBwb"
                     href="/4"
                     onClick={[Function]}
                   >
@@ -6219,7 +6323,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                       type="button"
                     >
                       <div
-                        className="sc-kpOJdX HHLMf StyledBox-sc-13pk1d4-0 cbAIxl"
+                        className="sc-ckVGcZ IXKHX StyledBox-sc-13pk1d4-0 cbAIxl"
                       >
                         <svg
                           height="24"
@@ -7034,13 +7138,13 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                   }
                 >
                   <span
-                    className="sc-eNQAEJ iQtdGZ"
+                    className="sc-kEYyzF bpGiud"
                     value=""
                   >
                     Primary email
                   </span>
                   <input
-                    className="sc-hMqMXs kJsJoA"
+                    className="sc-kkGfuU fwswTs"
                     onChange={[Function]}
                     type="text"
                     value=""
@@ -7243,13 +7347,13 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                 }
               >
                 <span
-                  className="sc-eNQAEJ iQtdGZ"
+                  className="sc-kEYyzF bpGiud"
                   value=""
                 >
                   Enter code
                 </span>
                 <input
-                  className="sc-hMqMXs fNYgDe"
+                  className="sc-kkGfuU jdbqpx"
                   onChange={[Function]}
                   type="text"
                   value=""
@@ -7373,13 +7477,13 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                 }
               >
                 <span
-                  className="sc-eNQAEJ iQtdGZ"
+                  className="sc-kEYyzF bpGiud"
                   value=""
                 >
                   Enter code
                 </span>
                 <input
-                  className="sc-hMqMXs kJsJoA"
+                  className="sc-kkGfuU fwswTs"
                   onChange={[Function]}
                   type="text"
                   value=""
@@ -7542,13 +7646,13 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                   }
                 >
                   <span
-                    className="sc-eNQAEJ iQtdGZ"
+                    className="sc-kEYyzF bpGiud"
                     value=""
                   >
                     Primary Email
                   </span>
                   <input
-                    className="sc-hMqMXs kJsJoA"
+                    className="sc-kkGfuU fwswTs"
                     onChange={[Function]}
                     type="text"
                     value=""
@@ -7639,13 +7743,13 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                   }
                 >
                   <span
-                    className="sc-eNQAEJ iQtdGZ"
+                    className="sc-kEYyzF bpGiud"
                     value=""
                   >
                     Phone number 
                   </span>
                   <input
-                    className="sc-hMqMXs kJsJoA"
+                    className="sc-kkGfuU fwswTs"
                     onChange={[Function]}
                     type="text"
                     value=""
@@ -7731,7 +7835,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-kEYyzF fcGPnM StyledBox-sc-13pk1d4-0 dYcgVl"
+                    className="sc-iAyFgw ikVFg StyledBox-sc-13pk1d4-0 dYcgVl"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -7742,13 +7846,13 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       }
                     >
                       <span
-                        className="sc-eNQAEJ iQtdGZ"
+                        className="sc-kEYyzF bpGiud"
                         value=""
                       >
                         Address line 1
                       </span>
                       <input
-                        className="sc-hMqMXs kJsJoA"
+                        className="sc-kkGfuU fwswTs"
                         onChange={[Function]}
                         type="text"
                         value=""
@@ -7763,13 +7867,13 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       }
                     >
                       <span
-                        className="sc-eNQAEJ iQtdGZ"
+                        className="sc-kEYyzF bpGiud"
                         value=""
                       >
                         Address line 2
                       </span>
                       <input
-                        className="sc-hMqMXs kJsJoA"
+                        className="sc-kkGfuU fwswTs"
                         onChange={[Function]}
                         type="text"
                         value=""
@@ -7788,13 +7892,13 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       }
                     >
                       <span
-                        className="sc-eNQAEJ iQtdGZ"
+                        className="sc-kEYyzF bpGiud"
                         value=""
                       >
                         State
                       </span>
                       <input
-                        className="sc-hMqMXs kJsJoA"
+                        className="sc-kkGfuU fwswTs"
                         onChange={[Function]}
                         type="text"
                         value=""
@@ -7809,13 +7913,13 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       }
                     >
                       <span
-                        className="sc-eNQAEJ iQtdGZ"
+                        className="sc-kEYyzF bpGiud"
                         value=""
                       >
                         Zip
                       </span>
                       <input
-                        className="sc-hMqMXs kJsJoA"
+                        className="sc-kkGfuU fwswTs"
                         onChange={[Function]}
                         type="text"
                         value=""
@@ -7982,10 +8086,10 @@ exports[`Storyshots Screens/Identity Home 1`] = `
     }
   >
     <div
-      className="sc-gqjmRU dRnBXF StyledBox-sc-13pk1d4-0 bpUwUJ"
+      className="sc-jTzLTM jFFcks StyledBox-sc-13pk1d4-0 bpUwUJ"
     >
       <div
-        className="sc-VigVT cjlHxc StyledBox-sc-13pk1d4-0 jBXyHg"
+        className="sc-fjdhpX bBxLoa StyledBox-sc-13pk1d4-0 jBXyHg"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 kaCgjj"
@@ -7996,7 +8100,7 @@ exports[`Storyshots Screens/Identity Home 1`] = `
           }
         >
           <div
-            className="sc-jTzLTM kDryps"
+            className="sc-jzJRlG hfxIwY"
           />
           <div
             className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -8011,7 +8115,7 @@ exports[`Storyshots Screens/Identity Home 1`] = `
                   className="StyledText-sc-1sadyjn-0 LrAmc"
                   size="xxlarge"
                 >
-                  Manage your identity
+                  Manage accounts
                 </span>
                 <span
                   className="StyledText-sc-1sadyjn-0 byYBMa"
@@ -8057,7 +8161,7 @@ exports[`Storyshots Screens/Identity Home 1`] = `
           }
         >
           <div
-            className="sc-jTzLTM kDryps"
+            className="sc-jzJRlG hfxIwY"
           />
           <div
             className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -8172,10 +8276,10 @@ exports[`Storyshots Screens/Rewards Awarded 1`] = `
     }
   >
     <div
-      className="sc-gqjmRU dRnBXF StyledBox-sc-13pk1d4-0 bpUwUJ"
+      className="sc-jTzLTM jFFcks StyledBox-sc-13pk1d4-0 bpUwUJ"
     >
       <div
-        className="sc-VigVT cjlHxc StyledBox-sc-13pk1d4-0 jBXyHg"
+        className="sc-fjdhpX bBxLoa StyledBox-sc-13pk1d4-0 jBXyHg"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 kaCgjj"
@@ -8186,7 +8290,7 @@ exports[`Storyshots Screens/Rewards Awarded 1`] = `
           }
         >
           <div
-            className="sc-jTzLTM kDryps"
+            className="sc-jzJRlG hfxIwY"
           />
           <div
             className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -8382,10 +8486,10 @@ exports[`Storyshots Screens/Rewards New reward 1`] = `
     }
   >
     <div
-      className="sc-gqjmRU dRnBXF StyledBox-sc-13pk1d4-0 bpUwUJ"
+      className="sc-jTzLTM jFFcks StyledBox-sc-13pk1d4-0 bpUwUJ"
     >
       <div
-        className="sc-VigVT cjlHxc StyledBox-sc-13pk1d4-0 jBXyHg"
+        className="sc-fjdhpX bBxLoa StyledBox-sc-13pk1d4-0 jBXyHg"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 kaCgjj"
@@ -8396,7 +8500,7 @@ exports[`Storyshots Screens/Rewards New reward 1`] = `
           }
         >
           <div
-            className="sc-jTzLTM kDryps"
+            className="sc-jzJRlG hfxIwY"
           />
           <div
             className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -8578,10 +8682,10 @@ exports[`Storyshots Screens/Rewards Ready to use 1`] = `
     }
   >
     <div
-      className="sc-gqjmRU dRnBXF StyledBox-sc-13pk1d4-0 bpUwUJ"
+      className="sc-jTzLTM jFFcks StyledBox-sc-13pk1d4-0 bpUwUJ"
     >
       <div
-        className="sc-VigVT cjlHxc StyledBox-sc-13pk1d4-0 jBXyHg"
+        className="sc-fjdhpX bBxLoa StyledBox-sc-13pk1d4-0 jBXyHg"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 kaCgjj"
@@ -8592,7 +8696,7 @@ exports[`Storyshots Screens/Rewards Ready to use 1`] = `
           }
         >
           <div
-            className="sc-jTzLTM kDryps"
+            className="sc-jzJRlG hfxIwY"
           />
           <div
             className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -8836,13 +8940,13 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
     }
   >
     <div
-      className="sc-gqjmRU dRnBXF StyledBox-sc-13pk1d4-0 bpUwUJ"
+      className="sc-jTzLTM jFFcks StyledBox-sc-13pk1d4-0 bpUwUJ"
     >
       <div
-        className="sc-VigVT cjlHxc StyledBox-sc-13pk1d4-0 jBXyHg"
+        className="sc-fjdhpX bBxLoa StyledBox-sc-13pk1d4-0 jBXyHg"
       >
         <div
-          className="sc-jKJlTe bbRhls"
+          className="sc-hMqMXs DLCgv"
         >
           <a
             href="/data"
@@ -8876,7 +8980,7 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
           }
         >
           <div
-            className="sc-jTzLTM kDryps"
+            className="sc-jzJRlG hfxIwY"
           />
           <div
             className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -8915,7 +9019,7 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
             }
           >
             <div
-              className="sc-jTzLTM kDryps"
+              className="sc-jzJRlG hfxIwY"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 eVyatg"
@@ -8954,12 +9058,12 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
                       </div>
                       <label
                         checked={false}
-                        className="sc-kgoBCf fXCAek"
+                        className="sc-kpOJdX kiUSKb"
                         disabled={false}
                       >
                         <input
                           checked={false}
-                          className="sc-kGXeez fMHgHa"
+                          className="sc-dxgOiQ kCuDHB"
                           disabled={false}
                           onChange={[Function]}
                           readOnly={false}
@@ -9026,7 +9130,7 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
             }
           >
             <div
-              className="sc-jTzLTM kDryps"
+              className="sc-jzJRlG hfxIwY"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 eVyatg"
@@ -9065,12 +9169,12 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
                       </div>
                       <label
                         checked={true}
-                        className="sc-kgoBCf dLdPEU"
+                        className="sc-kpOJdX jdEXzd"
                         disabled={false}
                       >
                         <input
                           checked={true}
-                          className="sc-kGXeez fMHgHa"
+                          className="sc-dxgOiQ kCuDHB"
                           disabled={false}
                           onChange={[Function]}
                           readOnly={false}
@@ -9145,13 +9249,13 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
     }
   >
     <div
-      className="sc-gqjmRU dRnBXF StyledBox-sc-13pk1d4-0 bpUwUJ"
+      className="sc-jTzLTM jFFcks StyledBox-sc-13pk1d4-0 bpUwUJ"
     >
       <div
-        className="sc-VigVT cjlHxc StyledBox-sc-13pk1d4-0 jBXyHg"
+        className="sc-fjdhpX bBxLoa StyledBox-sc-13pk1d4-0 jBXyHg"
       >
         <div
-          className="sc-jKJlTe bbRhls"
+          className="sc-hMqMXs DLCgv"
         >
           <a
             href="/data"
@@ -9185,7 +9289,7 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
           }
         >
           <div
-            className="sc-jTzLTM kDryps"
+            className="sc-jzJRlG hfxIwY"
           />
           <div
             className="StyledBox-sc-13pk1d4-0 ebZhAm"
@@ -9224,7 +9328,7 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
             }
           >
             <div
-              className="sc-jTzLTM kDryps"
+              className="sc-jzJRlG hfxIwY"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 eVyatg"
@@ -9263,12 +9367,12 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                       </div>
                       <label
                         checked={false}
-                        className="sc-kgoBCf fXCAek"
+                        className="sc-kpOJdX kiUSKb"
                         disabled={false}
                       >
                         <input
                           checked={false}
-                          className="sc-kGXeez fMHgHa"
+                          className="sc-dxgOiQ kCuDHB"
                           disabled={false}
                           onChange={[Function]}
                           readOnly={false}
@@ -9325,7 +9429,7 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                           className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                         />
                         <div
-                          className="sc-kpOJdX HHLMf StyledBox-sc-13pk1d4-0 cbAIxl"
+                          className="sc-ckVGcZ IXKHX StyledBox-sc-13pk1d4-0 cbAIxl"
                         >
                           <svg
                             height="24"
@@ -9389,7 +9493,7 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
             }
           >
             <div
-              className="sc-jTzLTM kDryps"
+              className="sc-jzJRlG hfxIwY"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 eVyatg"
@@ -9428,12 +9532,12 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                       </div>
                       <label
                         checked={false}
-                        className="sc-kgoBCf fXCAek"
+                        className="sc-kpOJdX kiUSKb"
                         disabled={false}
                       >
                         <input
                           checked={false}
-                          className="sc-kGXeez fMHgHa"
+                          className="sc-dxgOiQ kCuDHB"
                           disabled={false}
                           onChange={[Function]}
                           readOnly={false}
@@ -9490,7 +9594,7 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                           className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                         />
                         <div
-                          className="sc-kpOJdX HHLMf StyledBox-sc-13pk1d4-0 cbAIxl"
+                          className="sc-ckVGcZ IXKHX StyledBox-sc-13pk1d4-0 cbAIxl"
                         >
                           <svg
                             height="24"
@@ -9554,7 +9658,7 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
             }
           >
             <div
-              className="sc-jTzLTM kDryps"
+              className="sc-jzJRlG hfxIwY"
             />
             <div
               className="StyledBox-sc-13pk1d4-0 eVyatg"
@@ -9593,12 +9697,12 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                       </div>
                       <label
                         checked={false}
-                        className="sc-kgoBCf fXCAek"
+                        className="sc-kpOJdX kiUSKb"
                         disabled={false}
                       >
                         <input
                           checked={false}
-                          className="sc-kGXeez fMHgHa"
+                          className="sc-dxgOiQ kCuDHB"
                           disabled={false}
                           onChange={[Function]}
                           readOnly={false}
@@ -9655,7 +9759,7 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                           className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                         />
                         <div
-                          className="sc-kpOJdX HHLMf StyledBox-sc-13pk1d4-0 cbAIxl"
+                          className="sc-ckVGcZ IXKHX StyledBox-sc-13pk1d4-0 cbAIxl"
                         >
                           <svg
                             height="24"
@@ -9718,10 +9822,10 @@ exports[`Storyshots Screens/User Requests Default 1`] = `null`;
 
 exports[`Storyshots Screens/User Requests No requests 1`] = `
 <div
-  className="sc-gqjmRU dRnBXF StyledBox-sc-13pk1d4-0 laYAJp"
+  className="sc-jTzLTM jFFcks StyledBox-sc-13pk1d4-0 laYAJp"
 >
   <div
-    className="sc-VigVT cjlHxc StyledBox-sc-13pk1d4-0 jqGCfM"
+    className="sc-fjdhpX bBxLoa StyledBox-sc-13pk1d4-0 jqGCfM"
   >
     <div
       className="StyledBox-sc-13pk1d4-0 isQqfg"
@@ -9732,7 +9836,7 @@ exports[`Storyshots Screens/User Requests No requests 1`] = `
       }
     >
       <div
-        className="sc-jTzLTM kDryps"
+        className="sc-jzJRlG hfxIwY"
       />
       <div
         className="StyledBox-sc-13pk1d4-0 hBTzNF"
