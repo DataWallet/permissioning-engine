@@ -1,0 +1,101 @@
+import {promises} from 'fs';
+import {join} from 'path';
+
+import fetch from 'isomorphic-fetch';
+
+const {readFile} = promises;
+
+const files = ['./use_case.json', 'category.json', 'data_point.json'];
+const SERVER_URL = process.env.SERVER_URL || 'http://localhost:5000';
+
+const post = (
+  url,
+  body, // Promise.resolve(console.log(url, body));
+) =>
+  fetch(SERVER_URL + url, {
+    method: 'post',
+    headers: {
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  });
+
+const get = url => fetch(SERVER_URL + url).then(x => x.json());
+
+/**
+ * 1. add use cases
+ * 2. add data point groups
+ * 3. assign data point groups to use cases
+ * 4. add categories
+ */
+(async function main() {
+  const [useCases, categories, dataPointGroups] = await Promise.all(
+    files.map(file =>
+      readFile(join(__dirname, file))
+        .then(b => b.toString())
+        .then(s => JSON.parse(s)),
+    ),
+  );
+
+  const ucLog = `adding ${useCases.length} usecases`;
+  console.time(ucLog);
+  await post('/permissions/use-cases', useCases);
+  console.timeEnd(ucLog);
+
+  const dpgLog = `adding ${dataPointGroups.length} data point groups`;
+  console.time(dpgLog);
+  await post('/permissions/data-point-groups', dataPointGroups);
+  console.timeEnd(dpgLog);
+
+  console.time('adding data point groups to use cases');
+
+  const loadedUseCases = await get('/permissions/use-cases');
+  const loadedDataPoints = await get('/permissions/data-point-groups');
+
+  const msgs = [];
+  for (const useCase of useCases) {
+    const {useCase: luc} = loadedUseCases.find(
+      ({useCase: luc}) =>
+        luc.name === useCase.name &&
+        luc.shortDescription === useCase.shortDescription &&
+        luc.longDescription === useCase.longDescription,
+    );
+
+    for (const dpgId of useCase.dataPointsIds) {
+      const dpg = dataPointGroups.find(e => e.id === dpgId);
+      const {id} = loadedDataPoints.find(
+        e => e.name === dpg.name && e.description === dpg.description,
+      );
+      msgs.push({useCaseId: luc.id, dataPointGroupId: id});
+    }
+  }
+  await post('/permissions/use-cases/add-data-point-groups-to-use-cases', msgs);
+  console.timeEnd('adding data point groups to use cases');
+
+  const cLog = `adding ${categories.length} categories`;
+  console.time(cLog);
+
+  for (const category of categories) {
+    const loadedUseCaseIds = category.useCaseIds.map(id => {
+      const useCase = useCases.find(uc => uc.id === id);
+      const loadedUseCase = loadedUseCases.find(
+        ({useCase: luc}) =>
+          luc.name === useCase.name &&
+          luc.shortDescription === useCase.shortDescription &&
+          luc.longDescription === useCase.longDescription,
+      );
+      return loadedUseCase.useCase.id;
+    });
+
+    await post('/permissions/categories', {
+      id: category.name
+        .toLowerCase()
+        .split(' ')
+        .join('_'),
+      name: category.name,
+      description: category.description,
+      useCaseIds: loadedUseCaseIds,
+    });
+  }
+  console.timeEnd(cLog);
+})();

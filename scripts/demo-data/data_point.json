@@ -1,0 +1,43 @@
+[
+  {
+    "id": "00900",
+    "name": "Account information",
+    "description": "Includes contact information and preferences, GM Rewards data, and customer service records."
+  },
+
+  {
+    "id": "00901",
+    "name": "Profile information",
+    "description": "Includes demographics, what promotions and marketing campaigns you've participated in, and your usage of our websites and applications."
+  },
+
+  {
+    "id": "00902",
+    "name": "Purchase history",
+    "description": "Your purchases of vehicles, services, and other products with GM."
+  },
+
+  {
+    "id": "00903",
+    "name": "Vehicle diagnostics",
+    "description": "Data captured about your vehicles' various operating systems"
+  },
+
+  {
+    "id": "00904",
+    "name": "Vehicle location",
+    "description": "GPS data about your vehicle's location history"
+  },
+
+  {
+    "id": "00905",
+    "name": "Service history",
+    "description": "Logs of all services performed on your vehicle at GM-accociated shops."
+  },
+
+  {
+    "id": "00906",
+    "name": "Financial information",
+    "description": "Billing history, payment methods, and credit scores."
+  }
+]
