@@ -1,11 +1,11 @@
-import React, {useState} from 'react';
+import React, {useState, useContext} from 'react';
 import {Link} from 'react-router-dom';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import {Box, Button, Text} from 'grommet';
+import {Box, Button, Text, ThemeContext} from 'grommet';
 import FormattedText from '../../components/formatted-text';
 import TxDetailsModal from '../../modals/permissioning-app/tx-details-modal';
-import {BlockChainIcon} from '../../components/permissioning-app/block-chain-icon';
+import {BlockchainIcon} from '../../components/permissioning-app/block-chain-icon';
 
 const PlainLink = styled(Link)`
   text-decoration: none;
@@ -19,6 +19,7 @@ const ActivityRecord = ({
   href,
   txDetailsParams,
 }) => {
+  const {global: globalTheme} = useContext(ThemeContext);
   const [permissionModalVisible, setPermissionModalVisibility] = useState(
     false,
   );
@@ -33,11 +34,11 @@ const ActivityRecord = ({
           id="activity-record.status"
           defaultMessage={status}
           margin={{right: 'small'}}
-          weight="bold"
+          weight={500}
           size="large"
         />
         <PlainLink to={href}>
-          <Text color="primary" weight="bold" size="large">
+          <Text color="primary" weight={500} size="large">
             {useCase || dataPointGroup}
           </Text>
         </PlainLink>
@@ -48,7 +49,7 @@ const ActivityRecord = ({
             onClick={() =>
               setPermissionModalVisibility(!permissionModalVisible)
             }
-            icon={<BlockChainIcon fill="primary" />}
+            icon={<BlockchainIcon fill={globalTheme.colors.primary} />}
           />
         </Box>
       </Box>
@@ -58,9 +59,7 @@ const ActivityRecord = ({
       {permissionModalVisible && (
         <TxDetailsModal
           {...txDetailsParams}
-          explorerUrl={`${process.env.BLOCKCHAIN_EXPLORER_URL}/transaction/${
-            txDetailsParams.transactionHash
-          }`}
+          explorerUrl={`${process.env.BLOCKCHAIN_EXPLORER_URL}/transaction/${txDetailsParams.transactionHash}`}
           onDismiss={() => setPermissionModalVisibility(false)}
         />
       )}
@@ -79,8 +78,7 @@ ActivityRecord.propTypes = {
   status: PropTypes.string.isRequired,
   useCase: PropTypes.string,
   dataPointGroup: PropTypes.string,
-  txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes)
-    .isRequired,
+  txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes).isRequired,
 };
 
 export default ActivityRecord;

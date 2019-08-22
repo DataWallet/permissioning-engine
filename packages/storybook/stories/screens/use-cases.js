@@ -36,7 +36,50 @@ storiesOf('Screens/Use Cases', module)
       <ManageDataDetailsPlaceholder placeholderCount={3} />
     </Container>
   ))
-  .add('Default', () => {
+  .add('Default use cases', () => (
+    <Container boxBackground="light-2" theme={theme}>
+      <ManageDataDetails
+        title="Some category title"
+        subtitle="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
+        onToggle={() => {}}
+        useCases={[
+          {
+            name: 'Gps Coords',
+            shortDescription:
+              'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+            description:
+              'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+            dataPointGroups: [
+              {
+                id: 'telemetry',
+                name: 'Telemetry',
+              },
+            ],
+            optedIn: false,
+            fetching: false,
+            txDetailsParams: {},
+          },
+          {
+            name: 'Abs Metrics',
+            shortDescription:
+              'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+            description:
+              'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+            dataPointGroups: [
+              {
+                id: 'telemetry',
+                name: 'Telemetry',
+              },
+            ],
+            optedIn: true,
+            fetching: false,
+            txDetailsParams: {},
+          },
+        ]}
+      />
+    </Container>
+  ))
+  .add('Use cases modified by user', () => {
     const [optedIn, setOptedIn] = useState(false);
     const [fetching, setFetching] = useState(false);
     return (

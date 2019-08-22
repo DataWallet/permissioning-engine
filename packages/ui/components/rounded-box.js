@@ -20,6 +20,7 @@ const RoundedBox = ({
   headerRender,
   render,
   contentBackgroundColor,
+  containerBorder,
   withShadow,
   headerPadding,
 }) => {
@@ -31,13 +32,14 @@ const RoundedBox = ({
       flex={{shrink: 0}}
     >
       {withShadow && <Shadow />}
-      <Box background="white" round="22px" overflow="hidden">
+      <Box
+        background="white"
+        round="22px"
+        overflow="hidden"
+        {...containerBorder}
+      >
         {headerRender && (
-          <Box
-            pad={headerPadding || {vertical: 'large'}}
-          >
-            {headerRender()}
-          </Box>
+          <Box pad={headerPadding || {vertical: 'large'}}>{headerRender()}</Box>
         )}
         <Box
           background={contentBackgroundColor}
@@ -54,12 +56,14 @@ RoundedBox.defaultProps = {
   headerRender: null,
   withShadow: true,
   headerPadding: null,
-  contentBackgroundColor: 'light-3'
+  contentBackgroundColor: 'light-1',
+  containerBorder: null,
 };
 
 RoundedBox.propTypes = {
   render: func.isRequired,
   contentBackgroundColor: string,
+  containerBorder: shape({border: shape({color: string, style: string})}),
   headerRender: func,
   withShadow: bool,
   headerPadding: shape({pad: string}),

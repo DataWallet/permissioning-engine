@@ -2,97 +2,110 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import {Checkmark} from 'grommet-icons';
+import Button from '../components/button';
 
 import RoundedBox from '../components/rounded-box';
+import StatusTag from '../components/permissioning-app/status-tag';
 import FormattedText from '../components/formatted-text';
-import Button from '../components/button';
 import Content from '../components/permissioning-app/content';
 
-const Identity = ({name, emails, phones, onRequestForm}) => (
+const Identity = ({name, emails, phones, onRequestForm, verified}) => (
   <Content>
-    <Box width="606px" align="stretch">
-      <RoundedBox
-        withShadow={false}
-        render={() => (
-          <Box pad="large">
-            <FormattedText
-              id="identity.title"
-              defaultMessage="Manage your identity"
-              margin={{bottom: 'medium'}}
-              size="2em"
-              weight="bold"
-            />
-            <FormattedText
-              id="identity.subtitle"
-              defaultMessage="To keep your GM Datawallet private and secure, it’s tied to your verified identity. If you think you might have more data with us under different names or addresses, you can request a look up here."
-              size="large"
-              color="dark-2"
-              margin={{bottom: 'medium'}}
-            />
+    <RoundedBox
+      contentBackgroundColor="light-1"
+      render={() => (
+        <Box pad="large">
+          <FormattedText
+            id="identity.title"
+            defaultMessage="Manage your identity"
+            margin={{bottom: 'medium'}}
+            size="xxlarge"
+            weight={500}
+          />
+          <FormattedText
+            id="identity.subtitle"
+            defaultMessage="To keep your GM Datawallet private and secure, it’s tied to your verified identity. If you think you might have more data with us under different names or addresses, you can request a look up here."
+            size="large"
+            color="dark-2"
+            margin={{bottom: 'medium'}}
+          />
 
-            <Button onClick={onRequestForm}>Request a data lookup</Button>
+          <Box
+            background="primary"
+            width="medium"
+            height="3.5em"
+            justify="center"
+            round="small"
+          >
+            <Button
+              primary
+              onClick={onRequestForm}
+              label={
+                <FormattedText
+                  id="identity.request-btn"
+                  defaultMessage="Request a data lookup"
+                  color="light-1"
+                  weight={500}
+                  size="large"
+                />
+              }
+            />
           </Box>
-        )}
-      />
+        </Box>
+      )}
+    />
 
-      <RoundedBox
-        withShadow={false}
-        render={() => (
-          <Box width="606px" pad="large">
-            <Box
-              direction="row"
-              justify="between"
-              pad={{bottom: 'medium'}}
-              border={{side: 'bottom', size: '1px', color: 'dark-4'}}
-            >
-              <Box>
-                <Text size="16px" color="dark-1" weight="bold">
-                  {name}
-                </Text>
-                <Text color="dark-2">Primary ID</Text>
-              </Box>
-
-              <Box
-                direction="row"
-                align="center"
-                background="primary"
-                round="16px"
-                pad={{horizontal: 'medium', vertical: 'small'}}
-              >
-                <Checkmark color="white" size="small" />
-                <Text color="white" margin={{left: 'small'}}>
-                  Verified
-                </Text>
-              </Box>
+    <RoundedBox
+      contentBackgroundColor="light-1"
+      render={() => (
+        <Box width="xlarge" pad="large">
+          <Box
+            direction="row"
+            justify="between"
+            pad={{bottom: 'medium'}}
+            border={{side: 'bottom', size: '1px', color: 'dark-4'}}
+          >
+            <Box>
+              <Text size="large" weight={500}>
+                {name}
+              </Text>
+              <Text color="dark-2">Primary ID</Text>
             </Box>
 
-            {emails.map(email => (
-              <Box
-                key={email}
-                direction="row"
-                pad={{vertical: 'medium'}}
-                border={{side: 'bottom', size: '1px', color: 'dark-4'}}
-              >
-                <Text style={{width: 120}}>Email</Text>
-                <Text color="dark-2">{email}</Text>
-              </Box>
-            ))}
-
-            {phones.map(phone => (
-              <Box
-                key={phone}
-                direction="row"
-                pad={{vertical: 'medium'}}
-                border={{side: 'bottom', size: '1px', color: 'dark-4'}}
-              >
-                <Text style={{width: 120}}>Phone</Text>
-                <Text color="dark-2">{phone}</Text>
-              </Box>
-            ))}
+            <StatusTag
+              background="primary"
+              statusColor="light-1"
+              icon={<Checkmark color="light-1" size="small" />}
+              statusText={verified ? 'Verified' : 'Unverified'}
+            />
           </Box>
-        )}
-      />
-    </Box>
+
+          {emails.map(email => (
+            <Box
+              key={email}
+              direction="row"
+              pad={{vertical: 'medium'}}
+              border={{side: 'bottom', size: '1px', color: 'dark-4'}}
+            >
+              <Text style={{width: 120}}>Email</Text>
+              <Text color="dark-2">{email}</Text>
+            </Box>
+          ))}
+
+          {phones.map(phone => (
+            <Box
+              key={phone}
+              direction="row"
+              pad={{vertical: 'medium'}}
+              border={{side: 'bottom', size: '1px', color: 'dark-4'}}
+            >
+              <Text style={{width: 120}}>Phone</Text>
+              <Text color="dark-2">{phone}</Text>
+            </Box>
+          ))}
+        </Box>
+      )}
+    />
   </Content>
 );
 
@@ -101,6 +114,7 @@ Identity.propTypes = {
   emails: PropTypes.arrayOf(PropTypes.string).isRequired,
   phones: PropTypes.arrayOf(PropTypes.string).isRequired,
   onRequestForm: PropTypes.func.isRequired,
+  verified: PropTypes.string.isRequired,
 };
 
 export default Identity;

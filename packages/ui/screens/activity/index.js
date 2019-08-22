@@ -15,9 +15,9 @@ export default function Activity({activities}) {
             <FormattedText
               id="activity.title"
               defaultMessage="Your Activity"
-              margin={{bottom: 'medium'}}
-              size="2.85em"
-              weight="bold"
+              margin={{bottom: 'small'}}
+              size="xxlarge"
+              weight={500}
             />
             <FormattedText
               id="activity.subtitle"

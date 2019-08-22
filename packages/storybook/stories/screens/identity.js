@@ -10,7 +10,7 @@ const emails = ['jo@leclo.do'];
 const phones = ['+49123456789'];
 
 storiesOf('Screens/Identity', module).add('Home', () => (
-  <Container boxBackground="light-1" theme={theme}>
+  <Container boxBackground="dark-2" theme={theme}>
     <Identity
       name={name}
       emails={emails}

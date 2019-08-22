@@ -35,7 +35,7 @@ export const datawalletTheme = {
       'light-4': '#707070',
       'dark-1': '#000',
       'dark-2': '#8E8E93',
-      'dark-3': '#BEBEBE',
+      'dark-3': '#C9C9C9',
       'dark-4': '#E0E0E0',
       'blue-1': '#183043',
       alert: '#ED4B3D',
@@ -57,6 +57,9 @@ export const datawalletTheme = {
     hover: {
       textDecoration: 'none',
     },
+  },
+  layer: {
+    background: 'light-2',
   },
   button: {
     border: {

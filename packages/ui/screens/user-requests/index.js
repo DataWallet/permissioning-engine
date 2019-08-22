@@ -12,26 +12,25 @@ export default function Requests({requests}) {
   return (
     <Content>
       {!requests.length && (
-        <Box margin={{vertical: 'large'}}>
-          <RoundedBox
-            render={() => (
-              <Box pad="large" background="light-1">
-                <FormattedText
-                  id="requests.empty.title"
-                  defaultMessage="No requests just yet"
-                  margin={{bottom: 'medium'}}
-                  size="2.85em"
-                  weight="bold"
-                />
-                <FormattedText
-                  id="requests.empty.subtitle"
-                  defaultMessage="When you request a data download, deletion or lookup you can track its progress here."
-                  size="large"
-                />
-              </Box>
-            )}
-          />
-        </Box>
+        <RoundedBox
+          render={() => (
+            <Box pad="large" width="large" background="light-1">
+              <FormattedText
+                id="requests.empty.title"
+                defaultMessage="No requests just yet"
+                margin={{bottom: 'small'}}
+                size="xxlarge"
+                weight={500}
+              />
+              <FormattedText
+                id="requests.empty.subtitle"
+                defaultMessage="When you request a data download, deletion or lookup you can track its progress here."
+                size="large"
+                color="dark-2"
+              />
+            </Box>
+          )}
+        />
       )}
       {requests &&
         requests.map(request => (

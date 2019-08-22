@@ -23,6 +23,7 @@ addDecorator(IntlProviderDecorator);
 require('./modals/permissioning-app/tx-details-modal');
 require('./components/permission-settings/layout');
 require('./components/permission-settings/permission-container');
+require('./components/button');
 require('./screens/activity');
 require('./screens/rewards');
 require('./screens/use-cases');

@@ -1,12 +1,12 @@
-import React, {useState} from 'react';
+import React, {useState, useContext} from 'react';
 import styled from 'styled-components';
-import {Box, Button, Collapsible, Text} from 'grommet';
+import {Box, Button, Collapsible, Text, ThemeContext} from 'grommet';
 import PropTypes from 'prop-types';
 import ContentLoader from 'react-content-loader';
 import FormattedText from '../formatted-text';
 import TxDetailsModal from '../../modals/permissioning-app/tx-details-modal';
 import Toggle from '../toggle';
-import {BlockChainIcon, DatawalletIcon} from './block-chain-icon';
+import {BlockchainIcon, DatawalletIcon} from './block-chain-icon';
 
 const PlaceholderBox = styled(Box)`
   > svg {
@@ -112,7 +112,6 @@ const UseCase = ({
   description,
   fetching,
   handleToggleChange,
-  highlight,
   name,
   optedIn,
   txDetailsParams,
@@ -122,18 +121,12 @@ const UseCase = ({
   const [permissionModalVisible, setPermissionModalVisibility] = useState(
     false,
   );
+  const isDefaultPermission = !txDetailsParams.transactionHash;
+  const {global: globalTheme} = useContext(ThemeContext);
 
   return (
-    <Box
-      pad={{vertical: 'medium'}}
-      border={{
-        color: 'accent-4',
-        side: 'all',
-        style: highlight ? 'solid' : 'hidden',
-      }}
-      round="medium"
-    >
-      <Box direction="row" align="center" flex={{grow: 1}}>
+    <Box>
+      <Box direction="row" align="center" flex={{grow: 1}} pad={{top: 'large'}}>
         <Box
           direction="row"
           justify="between"
@@ -141,13 +134,11 @@ const UseCase = ({
           pad={{horizontal: 'large'}}
         >
           <Box>
-            <Text weight="bold" size="xlarge" margin={{bottom: 'small'}}>
+            <Text weight={500} size="xlarge" margin={{bottom: 'xsmall'}}>
               {name}
             </Text>
-            <Box pad={{bottom: 'small', top: 'xsmall'}}>
-              <Text color="dark-2" margin={{bottom: 'xsmall'}}>
-                {shortDescription}
-              </Text>
+            <Box pad={{bottom: 'small'}}>
+              <Text color="dark-2">{shortDescription}</Text>
               {description && (
                 <Button
                   plain
@@ -175,35 +166,47 @@ const UseCase = ({
           </Box>
         </Collapsible>
       </Box>
-      <Box direction="row" justify="end" margin={{right: 'large'}}>
-        <Button
-          reverse
-          plain
-          onClick={() => setPermissionModalVisibility(!permissionModalVisible)}
-          label={
-            <Box direction="row" justify="end" align="center">
-              <FormattedText
-                id="use-case.status"
-                defaultMessage={
-                  fetching ? 'Adding to BlockChain…' : 'Added to BlockChain'
-                }
-                color="dark-2"
-                weight={500}
-              />
-            </Box>
-          }
-          icon={
-            fetching ? (
-              <DatawalletIcon loading={fetching} fill="primary" />
-            ) : (
-              <BlockChainIcon fill="primary" />
-            )
-          }
-        />
-      </Box>
+      {!isDefaultPermission && (
+        <Box
+          direction="row"
+          justify="end"
+          margin={{right: 'large', bottom: 'medium'}}
+        >
+          <Button
+            reverse
+            plain
+            onClick={() =>
+              setPermissionModalVisibility(!permissionModalVisible)
+            }
+            label={
+              <Box direction="row" justify="end" align="center">
+                <FormattedText
+                  id="use-case.status"
+                  defaultMessage={
+                    fetching ? 'Adding to Blockchain…' : 'Added to Blockchain'
+                  }
+                  color="dark-3"
+                  size="small"
+                  weight={400}
+                />
+              </Box>
+            }
+            icon={
+              fetching ? (
+                <DatawalletIcon
+                  loading={fetching}
+                  fill={globalTheme.colors.primary}
+                />
+              ) : (
+                <BlockchainIcon fill={globalTheme.colors.primary} />
+              )
+            }
+          />
+        </Box>
+      )}
       <Box
         direction="row"
-        pad={{top: 'medium', horizontal: 'large'}}
+        pad={{horizontal: 'medium', vertical: 'medium'}}
         flex={{grow: 1}}
         border={{side: 'top', color: 'light-2'}}
       >
@@ -218,7 +221,7 @@ const UseCase = ({
           >
             <Button
               label={
-                <Text color="dark-2" size="12px">
+                <Text color="dark-2" size="small" weight={400}>
                   {entry.name}
                 </Text>
               }
@@ -229,9 +232,7 @@ const UseCase = ({
       {permissionModalVisible && (
         <TxDetailsModal
           {...txDetailsParams}
-          explorerUrl={`${process.env.BLOCKCHAIN_EXPLORER_URL}/transaction/${
-            txDetailsParams.transactionHash
-          }`}
+          explorerUrl={`${process.env.BLOCKCHAIN_EXPLORER_URL}/transaction/${txDetailsParams.transactionHash}`}
           onDismiss={() => setPermissionModalVisibility(false)}
         />
       )}
@@ -243,7 +244,6 @@ UseCase.defaultProps = {
   description: '',
   fetching: false,
   txDetailsParams: {},
-  highlight: false,
 };
 
 UseCase.propTypes = {
@@ -261,7 +261,6 @@ UseCase.propTypes = {
   ).isRequired,
   fetching: PropTypes.bool,
   txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes),
-  highlight: PropTypes.bool,
 };
 
 export default UseCase;

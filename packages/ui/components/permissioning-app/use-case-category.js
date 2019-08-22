@@ -9,36 +9,45 @@ const TextBox = styled(Box)`
   max-width: 70%;
 `;
 
-const BorderBox = styled(Box)`
+const PlainLink = styled(Link)`
+  text-decoration: none;
+`;
+const UseCaseCategoryBox = styled(Box)`
+  animation: 0.2s all;
+  &:hover {
+    background-color: ${props => props.theme.global.colors['light-2']};
+  }
   &:last-child {
     border: none;
   }
+  cursor: pointer;
 `;
 
 const UseCaseCategory = ({name, description, id}) => {
   return (
-    <BorderBox
-      pad={{horizontal: 'large', vertical: 'medium'}}
-      flex={{grow: 1}}
-      direction="row"
-      border={{side: 'bottom', color: 'light-2'}}
-    >
-      <Box>
-        <TextBox margin={{vertical: 'small'}}>
-          <Text size="large" weight="bold">
-            {name}
-          </Text>
-        </TextBox>
-        <TextBox>
-          <Text color="dark-2">{description}</Text>
-        </TextBox>
-      </Box>
-      <Box pad={{top: 'small'}}>
-        <Link to={`/data/${id}`}>
+    <PlainLink to={`/data/${id}`}>
+      <UseCaseCategoryBox
+        pad={{horizontal: 'large', vertical: 'medium'}}
+        flex={{grow: 1}}
+        direction="row"
+        border={{side: 'bottom', color: 'light-2'}}
+        background="light-3"
+      >
+        <Box>
+          <TextBox margin={{vertical: 'small'}}>
+            <Text size="large" weight={500}>
+              {name}
+            </Text>
+          </TextBox>
+          <TextBox>
+            <Text color="dark-2">{description}</Text>
+          </TextBox>
+        </Box>
+        <Box pad={{top: 'small'}}>
           <FormNext color="primary" />
-        </Link>
-      </Box>
-    </BorderBox>
+        </Box>
+      </UseCaseCategoryBox>
+    </PlainLink>
   );
 };
 

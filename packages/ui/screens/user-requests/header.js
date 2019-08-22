@@ -21,7 +21,7 @@ export default function RequestHeader({requestedTs, doneTs, status}) {
         <FormattedText
           id="requests-header.title"
           defaultMessage="Data lookup"
-          weight="bold"
+          weight={500}
           size="xlarge"
           margin={{bottom: 'small'}}
         />
