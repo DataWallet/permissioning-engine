@@ -84,11 +84,9 @@ function ManageDataDisplay() {
 export default function ManageDataContainer() {
   return (
     <UseCaseCategories.Provider>
-      <Requests.Provider>
-        <DataPointGroups.Provider>
-          <ManageDataDisplay />
-        </DataPointGroups.Provider>
-      </Requests.Provider>
+      <DataPointGroups.Provider>
+        <ManageDataDisplay />
+      </DataPointGroups.Provider>
     </UseCaseCategories.Provider>
   );
 }

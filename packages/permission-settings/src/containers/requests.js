@@ -40,9 +40,5 @@ function RequestsDisplay({categoryId}) {
 }
 
 export default function RequestsContainer() {
-  return (
-    <Requests.Provider>
-      <RequestsDisplay />
-    </Requests.Provider>
-  );
+  return <RequestsDisplay />;
 }
