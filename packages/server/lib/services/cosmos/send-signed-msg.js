@@ -13,12 +13,8 @@ export default async function sendSignedMessage(action) {
 
   const cosmosResult = await cosmos.send(
     cosmosAddress,
-    {gas: '200000', memo: ''},
-    [
-      {
-        ...action,
-      },
-    ],
+    {gas: '5000000', memo: ''},
+    action,
     signMsg => {
       const signature = signWithPrivateKey(
         signMsg,
