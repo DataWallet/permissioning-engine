@@ -20,7 +20,7 @@ const txDetailsParams = {
     },
   ],
   blockNumber: '5513415',
-  date: '10:07 24/08/2019',
+  date: 1566312951,
   transactionHash:
     '22140E794F78B853E29C810F7FE59260B610E845D0315E82F68162DCB8DD9C81',
 };

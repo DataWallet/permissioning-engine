@@ -17,8 +17,8 @@ import FormattedText from '../components/formatted-text';
 
 const BackBox = styled.div`
   position: absolute;
-  top: 0;
-  left: -42px;
+  top: 30px;
+  left: 30px;
 `;
 
 export function ManageDataDetailsPlaceholder({placeholderCount}) {
@@ -127,14 +127,34 @@ export default function ManageDataDetails({
           </Box>
         </Link>
       </BackBox>
-      <Box pad={{horizontal: 'large', bottom: '50px'}} gap="medium">
-        <FormattedText id={title} size="38px" />
-        <FormattedText id={subtitle} size="21px" />
-      </Box>
+      <RoundedBox
+        render={() => (
+          <Box pad={{horizontal: 'large', vertical: 'large'}}>
+            <FormattedText
+              id={title}
+              size="xxlarge"
+              weight={500}
+              margin={{bottom: 'xsmall'}}
+            />
+            <FormattedText
+              id={subtitle}
+              size="large"
+              weight={400}
+              color="dark-2"
+            />
+          </Box>
+        )}
+      />
       <Box gap="medium">
-        {useCases.map((useCase) => (
+        {useCases.map(useCase => (
           <RoundedBox
             key={useCase.id} // eslint-disable-line react/no-array-index-key
+            containerBorder={{
+              border: {
+                color: 'primary',
+                style: highlightedUseCaseId === useCase.id ? 'solid' : 'hidden',
+              },
+            }}
             render={() => (
               <UseCase
                 name={useCase.name}
@@ -156,8 +176,8 @@ export default function ManageDataDetails({
 }
 
 ManageDataDetails.defaultProps = {
-  highlightedUseCaseId: ''
-}
+  highlightedUseCaseId: '',
+};
 
 ManageDataDetails.propTypes = {
   title: string.isRequired,
@@ -165,5 +185,5 @@ ManageDataDetails.propTypes = {
   useCases: arrayOf(shape(omit(UseCase.propTypes, 'handleToggleChange')))
     .isRequired,
   onToggle: func.isRequired,
-  highlightedUseCaseId: string
+  highlightedUseCaseId: string,
 };
