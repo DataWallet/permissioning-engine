@@ -261,7 +261,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 kKppLR"
+                className="StyledBox-sc-13pk1d4-0 drhflf"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -281,7 +281,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                   </div>
                 </div>
                 <div
-                  className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                  className="StyledBox-sc-13pk1d4-0 eqtsWs"
                 >
                   <label
                     checked={true}
@@ -321,7 +321,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 kKppLR"
+                className="StyledBox-sc-13pk1d4-0 drhflf"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -341,7 +341,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                   </div>
                 </div>
                 <div
-                  className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                  className="StyledBox-sc-13pk1d4-0 eqtsWs"
                 >
                   <label
                     checked={false}
@@ -369,7 +369,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 kKppLR"
+                className="StyledBox-sc-13pk1d4-0 drhflf"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -389,7 +389,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                   </div>
                 </div>
                 <div
-                  className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                  className="StyledBox-sc-13pk1d4-0 eqtsWs"
                 >
                   <label
                     checked={false}
@@ -417,7 +417,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 kKppLR"
+                className="StyledBox-sc-13pk1d4-0 drhflf"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -437,7 +437,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                   </div>
                 </div>
                 <div
-                  className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                  className="StyledBox-sc-13pk1d4-0 eqtsWs"
                 >
                   <label
                     checked={true}
@@ -910,7 +910,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
               onClick={[Function]}
             >
               <div
-                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -936,7 +936,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
                   </div>
                 </div>
                 <div
-                  className="StyledBox-sc-13pk1d4-0 kFssxs"
+                  className="StyledBox-sc-13pk1d4-0 McLPz"
                 >
                   <svg
                     aria-label="FormNext"
@@ -959,7 +959,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
               onClick={[Function]}
             >
               <div
-                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -985,7 +985,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
                   </div>
                 </div>
                 <div
-                  className="StyledBox-sc-13pk1d4-0 kFssxs"
+                  className="StyledBox-sc-13pk1d4-0 McLPz"
                 >
                   <svg
                     aria-label="FormNext"
@@ -1008,7 +1008,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
               onClick={[Function]}
             >
               <div
-                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1034,7 +1034,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
                   </div>
                 </div>
                 <div
-                  className="StyledBox-sc-13pk1d4-0 kFssxs"
+                  className="StyledBox-sc-13pk1d4-0 McLPz"
                 >
                   <svg
                     aria-label="FormNext"
@@ -1057,7 +1057,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
               onClick={[Function]}
             >
               <div
-                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1083,7 +1083,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
                   </div>
                 </div>
                 <div
-                  className="StyledBox-sc-13pk1d4-0 kFssxs"
+                  className="StyledBox-sc-13pk1d4-0 McLPz"
                 >
                   <svg
                     aria-label="FormNext"
@@ -1106,7 +1106,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
               onClick={[Function]}
             >
               <div
-                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1132,7 +1132,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
                   </div>
                 </div>
                 <div
-                  className="StyledBox-sc-13pk1d4-0 kFssxs"
+                  className="StyledBox-sc-13pk1d4-0 McLPz"
                 >
                   <svg
                     aria-label="FormNext"
@@ -1411,7 +1411,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1437,7 +1437,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -1460,7 +1460,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1486,7 +1486,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -1509,7 +1509,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1535,7 +1535,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -1558,7 +1558,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1584,7 +1584,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -1607,7 +1607,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1633,7 +1633,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -1718,7 +1718,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1738,7 +1738,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={true}
@@ -1778,7 +1778,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1798,7 +1798,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={false}
@@ -1826,7 +1826,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1846,7 +1846,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={false}
@@ -1874,7 +1874,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -1894,7 +1894,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={true}
@@ -2262,7 +2262,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -2288,7 +2288,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -2311,7 +2311,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -2337,7 +2337,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -2360,7 +2360,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -2386,7 +2386,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -2409,7 +2409,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -2435,7 +2435,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -2458,7 +2458,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -2484,7 +2484,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -2569,7 +2569,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -2589,7 +2589,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={true}
@@ -2629,7 +2629,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -2649,7 +2649,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={false}
@@ -2677,7 +2677,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -2697,7 +2697,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={false}
@@ -2725,7 +2725,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -2745,7 +2745,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={true}
@@ -3113,7 +3113,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -3139,7 +3139,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -3162,7 +3162,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -3188,7 +3188,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -3211,7 +3211,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -3237,7 +3237,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -3260,7 +3260,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -3286,7 +3286,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -3309,7 +3309,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -3335,7 +3335,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -3420,7 +3420,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -3440,7 +3440,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={true}
@@ -3480,7 +3480,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -3500,7 +3500,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={false}
@@ -3528,7 +3528,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -3548,7 +3548,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={false}
@@ -3576,7 +3576,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -3596,7 +3596,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={true}
@@ -3964,7 +3964,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -3990,7 +3990,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -4013,7 +4013,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4039,7 +4039,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -4062,7 +4062,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4088,7 +4088,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -4111,7 +4111,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4137,7 +4137,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -4160,7 +4160,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4186,7 +4186,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -4271,7 +4271,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4291,7 +4291,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={true}
@@ -4331,7 +4331,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4351,7 +4351,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={false}
@@ -4379,7 +4379,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4399,7 +4399,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={false}
@@ -4427,7 +4427,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4447,7 +4447,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={true}
@@ -4800,7 +4800,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4826,7 +4826,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -4849,7 +4849,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4875,7 +4875,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -4898,7 +4898,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4924,7 +4924,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -4947,7 +4947,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -4973,7 +4973,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -4996,7 +4996,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                   onClick={[Function]}
                 >
                   <div
-                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 enxaCW"
+                    className="sc-cSHVUG gxgYRS StyledBox-sc-13pk1d4-0 jStSUb"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -5022,7 +5022,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 kFssxs"
+                      className="StyledBox-sc-13pk1d4-0 McLPz"
                     >
                       <svg
                         aria-label="FormNext"
@@ -5107,7 +5107,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -5127,7 +5127,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={true}
@@ -5167,7 +5167,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -5187,7 +5187,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={false}
@@ -5215,7 +5215,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -5235,7 +5235,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={false}
@@ -5263,7 +5263,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kKppLR"
+                    className="StyledBox-sc-13pk1d4-0 drhflf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -5283,7 +5283,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 iTgiqY"
+                      className="StyledBox-sc-13pk1d4-0 eqtsWs"
                     >
                       <label
                         checked={true}

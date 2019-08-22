@@ -32,6 +32,8 @@ const UseCaseCategory = ({name, description, id}) => {
         direction="row"
         border={{side: 'bottom', color: 'light-2'}}
         background="light-3"
+        justify="between"
+        align="start"
       >
         <Box>
           <TextBox margin={{vertical: 'small'}}>
@@ -43,7 +45,7 @@ const UseCaseCategory = ({name, description, id}) => {
             <Text color="dark-2">{description}</Text>
           </TextBox>
         </Box>
-        <Box pad={{top: 'small'}}>
+        <Box pad={{top: 'small'}} flex={{shrink: 0}}>
           <FormNext color="primary" />
         </Box>
       </UseCaseCategoryBox>

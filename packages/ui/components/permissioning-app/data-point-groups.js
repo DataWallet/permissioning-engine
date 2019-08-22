@@ -48,6 +48,8 @@ const DataPointGroups = ({
           pad={{horizontal: 'large', vertical: 'small'}}
           border={{side: 'bottom', color: 'light-2'}}
           key={dataPointGroup.heading}
+          justify="between"
+          align="start"
         >
           <Box>
             <TextBox
@@ -61,7 +63,7 @@ const DataPointGroups = ({
               <Text color="dark-2">{dataPointGroup.description}</Text>
             </TextBox>
           </Box>
-          <Box flex={{grow: 1}} pad={{top: 'large'}}>
+          <Box flex={{shrink: 0}} pad={{top: 'large'}}>
             <CheckBox
               checked={dataPointGroup.selected}
               onChange={() => onChange([dataPointGroup.id])}

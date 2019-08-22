@@ -4,7 +4,7 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import logger from 'morgan';
-import {categoryRoutes, useCaseRoutes} from './routes';
+import {categoryRoutes, useCaseRoutes, dataPointGroupRoutes} from './routes';
 import {getCategory} from './services/use-case-categories-storage';
 import {
   addItem as trackActivity,
@@ -47,13 +47,7 @@ app.get('/', (_, res) => res.status(200).send());
 
 app.use('/permissions/categories', categoryRoutes);
 app.use('/permissions/use-cases', useCaseRoutes);
-
-app.get('/permissions/data-point-groups', async (req, res) => {
-  const response = await fetch(
-    `${config.cosmosRestUrl}/permissions/data-point-groups`,
-  ).then(cosmosRes => cosmosRes.json());
-  res.json(response);
-});
+app.use('/permissions/data-point-groups', dataPointGroupRoutes);
 
 app.get('/users/:user/data-point-group-requests', async (req, res) => {
   const requests = await getRequests(req.params.user);
