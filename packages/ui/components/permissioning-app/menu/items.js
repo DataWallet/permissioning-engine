@@ -11,7 +11,7 @@ const ifSmall = (size, whenSmall, whenLarge) =>
 
 const HelpBox = styled(Box)`
   &:hover {
-    color: ${props => props.theme.global.colors.text.dark};
+    color: ${props => props.theme.global.colors['dark-1']};
     background: ${props => props.theme.global.colors['light-3']};
   }
 `;
@@ -84,7 +84,7 @@ const MenuLink = styled(NavLink).attrs({
     border-bottom-right-radius: 20px;
   }
   &:hover {
-    color: ${props => props.theme.global.colors['dark-2']};
+    color: ${props => props.theme.global.colors['dark-1']};
     background: ${props => props.theme.global.colors['light-2']};
   }
 `;
