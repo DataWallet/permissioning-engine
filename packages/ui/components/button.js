@@ -1,73 +1,85 @@
 import React from 'react';
 import {Box, Button as GrommetButton} from 'grommet';
+import styled from 'styled-components';
+import {darken} from 'polished';
 import * as PropTypes from 'prop-types';
 
-const Button = ({
-  children,
-  color,
-  label,
-  onClick,
-  size,
-  width,
-  border,
-  ...buttonProps
-}) => {
-  let pad;
-  let round = 'small';
+const Btn = styled(GrommetButton)`
+  height: 100%;
+  cursor: ${props => (!props.disabled ? 'pointer' : 'default')};
+`;
+const BtnContainer = styled(Box)`
+  cursor: pointer;
+  &:hover {
+    background-color: ${props =>
+      !props.disabled &&
+      darken(
+        0.1,
+        props.background !== 'transparent'
+          ? props.theme.global.colors[props.background]
+          : 'transparent',
+      )};
+    border-color: ${props =>
+      !props.disabled &&
+      darken(0.1, props.theme.global.colors[props.border.color])};
+    span {
+      color: ${props =>
+        !props.disabled &&
+        props.background === 'transparent' &&
+        darken(0.1, props.theme.global.colors[props.border.color])};
+    }
+  }
+`;
 
-  switch (size) {
-    case 'small':
-      pad = {
-        horizontal: 'medium',
-        vertical: 'small',
-      };
-      break;
-    default:
-    case 'medium':
-      pad = {
-        horizontal: 'large',
-        vertical: 'medium',
-      };
-      break;
-    case 'large':
-      pad = {
-        horizontal: 'xlarge',
-        vertical: 'large',
-      };
-      round = 'medium';
-      break;
+const Button = ({label, onClick, disabled, primary, outline, plain, icon}) => {
+  let backgroundColor = primary ? 'primary' : 'light-2';
+  if (plain || outline) {
+    backgroundColor = 'transparent';
   }
 
   return (
-    <GrommetButton plain color="transparent" onClick={onClick} {...buttonProps}>
-      <Box
-        background={color}
-        pad={pad}
-        round={round}
-        align="center"
-        width={width}
-        border={border}
-      >
-        {children || label}
-      </Box>
-    </GrommetButton>
+    <BtnContainer
+      background={backgroundColor}
+      border={{
+        color: primary ? 'primary' : 'dark-2',
+        style: outline ? 'solid' : 'none',
+      }}
+      round="small"
+      height="3.5em"
+      pad={{horizontal: 'medium'}}
+      justify="center"
+      align="center"
+      disabled={disabled}
+    >
+      <Btn
+        plain
+        disabled={disabled}
+        label={label}
+        onClick={onClick}
+        icon={icon}
+      />
+    </BtnContainer>
   );
 };
 
 Button.defaultProps = {
-  color: 'primary',
   label: null,
   onClick: () => {},
-  size: 'medium',
-  width: 'medium',
+  primary: false,
+  outline: false,
+  plain: false,
+  disabled: false,
+  icon: null,
 };
 
 Button.propTypes = {
-  color: PropTypes.string,
   label: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
+  disabled: PropTypes.bool,
+  outline: PropTypes.string,
+  primary: PropTypes.bool,
+  plain: PropTypes.bool,
+  icon: PropTypes.node,
   onClick: PropTypes.func,
-  size: PropTypes.oneOf(['small', 'medium', 'large']),
-  width: PropTypes.string,
   ...GrommetButton.propTypes,
 };
 

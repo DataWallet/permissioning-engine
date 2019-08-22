@@ -33,11 +33,9 @@ function RequestsDisplay({categoryId}) {
   }
 
   return (
-    <Content>
-      <RequestsComponent
-        requests={R.sortBy(request => request.requestedTs, requests)}
-      />
-    </Content>
+    <RequestsComponent
+      requests={R.sortBy(request => request.requestedTs, requests)}
+    />
   );
 }
 

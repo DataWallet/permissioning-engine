@@ -69,7 +69,7 @@ function App({intl}) {
   return (
     <>
       <Helmet title={intl.formatMessage({id: 'app.title'})} />
-      <Container boxBackground="light-2" theme={theme}>
+      <Container boxBackground="light-4" theme={theme}>
         <Switch>
           <Redirect path="/" exact to="/data" />
 
