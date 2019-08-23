@@ -15,13 +15,16 @@ router.get('/', (_, res) =>
 );
 
 router.post('/', async (req, res) => {
-  const actions = req.body.map(({name, shortDescription, longDescription}) =>
-    addUseCase({
-      name,
-      shortDescription,
-      longDescription,
-      sender: adminData.cosmosAddress,
-    }),
+  const actions = req.body.map(
+    ({name, shortDescription, longDescription, required, warning}) =>
+      addUseCase({
+        name,
+        shortDescription,
+        longDescription,
+        required,
+        warning,
+        sender: adminData.cosmosAddress,
+      }),
   );
 
   await sendSignedMessage(actions);
