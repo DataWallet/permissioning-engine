@@ -1,7 +1,9 @@
-import React, {useContext} from 'react';
+import React, {useContext, useState, useEffect} from 'react';
 import {Box, CheckBox, Text, ThemeContext} from 'grommet';
+import {Checkmark} from 'grommet-icons';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+import usePrevious from '../../hooks/use-previous';
 import Button from '../button';
 import FormattedText from '../formatted-text';
 import {DatawalletIcon} from './block-chain-icon';
@@ -17,9 +19,19 @@ const DataPointGroups = ({
   onDownloadSelected,
   fetching,
 }) => {
+  const previousFetching = usePrevious(fetching);
+  const [saved, setSaved] = useState(false);
+  useEffect(() => {
+    if (previousFetching && !fetching) {
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2500);
+    }
+  }, [previousFetching, fetching]);
+
   const allSelected = dataPointGroups.every(x => x.selected);
   const selectedIds = dataPointGroups.filter(x => x.selected).map(x => x.id);
   const {global: globalTheme} = useContext(ThemeContext);
+
   return (
     <Box flex={{grow: 1}}>
       <Box
@@ -80,17 +92,21 @@ const DataPointGroups = ({
         justify="end"
         gap="medium"
       >
-        <Button
-          plain
-          icon={
-            fetching && (
-              <DatawalletIcon
-                loading={fetching}
-                fill={globalTheme.colors.primary}
-              />
-            )
-          }
-        />
+        {(fetching || saved) && (
+          <Button
+            plain
+            icon={
+              fetching ? (
+                <DatawalletIcon
+                  loading={fetching}
+                  fill={globalTheme.colors.primary}
+                />
+              ) : (
+                <Checkmark color={globalTheme.colors.primary} />
+              )
+            }
+          />
+        )}
         <Button
           outline
           disabled={selectedIds.length === 0 || fetching}
