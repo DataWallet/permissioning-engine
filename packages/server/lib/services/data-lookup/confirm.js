@@ -53,12 +53,9 @@ export default async function confirm(req, res) {
 
     if (isFullyConfirmed(user)) {
       user.status = CONFIRMED;
-      const dataPointGroups = await fetch(
-        `${config.cosmosRestUrl}/permissions/data-point-groups`,
-      ).then(cosmosRes => cosmosRes.json());
       await initiateRequest({
         userId: user.id,
-        dataPointGroupIds: dataPointGroups.map(x => x.id),
+        dataPointGroupIds: ['*'],
         action: ACTIONS.LOOKUP,
         lookupData: {
           emails: user.emails.map(x => x.id),
