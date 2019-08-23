@@ -147,15 +147,13 @@ app.post('/users/:user/opted-out-use-cases', async (req, res) => {
   );
 
   const hash = await sendSignedMessage(actions);
-  res.status(201).send();
-
   await Promise.all(
     req.body.map(async useCaseId => {
       const {useCase} = await fetch(
         `${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`,
       ).then(x => x.json());
 
-      trackActivity(user, {
+      await trackActivity(user, {
         useCase: useCase.name,
         useCaseId,
         txHash: hash,
@@ -164,6 +162,7 @@ app.post('/users/:user/opted-out-use-cases', async (req, res) => {
       });
     }),
   );
+  res.status(201).send();
 });
 
 app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
@@ -176,19 +175,18 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
   });
 
   const hash = await sendSignedMessage(cosmosAction);
-  res.status(201).send();
-
   const {useCase} = await fetch(
     `${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`,
   ).then(x => x.json());
 
-  trackActivity(user, {
+  await trackActivity(user, {
     useCase: useCase.name,
     useCaseId,
     txHash: hash,
     status: STATUSES.OPT_IN,
     sender: adminData.cosmosAddress,
   });
+  res.status(201).send();
 });
 
 app.use('/data-lookup', dataLookup);
