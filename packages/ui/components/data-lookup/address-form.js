@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import {Box} from 'grommet';
+import {Box, Text} from 'grommet';
 import PropTypes from 'prop-types';
 
 import RoundedBox from '../rounded-box';
@@ -29,14 +29,14 @@ const AddressFields = ({address, error, changeAddress, onRemove, ...props}) => (
       <FormField
         placeholder="Address line 1"
         value={address.line1 || ''}
-        error={error}
+        error={Boolean(error)}
         onChange={changeAddress('line1')}
         onRemove={onRemove}
       />
       <FormField
         placeholder="Address line 2"
         value={address.line2 || ''}
-        error={error}
+        error={Boolean(error)}
         onChange={changeAddress('line2')}
       />
     </FieldGroup>
@@ -46,7 +46,7 @@ const AddressFields = ({address, error, changeAddress, onRemove, ...props}) => (
         fill
         placeholder="State"
         value={address.state || ''}
-        error={error}
+        error={Boolean(error)}
         onChange={changeAddress('state')}
         margin={{right: 'medium'}}
       />
@@ -54,10 +54,16 @@ const AddressFields = ({address, error, changeAddress, onRemove, ...props}) => (
         fill
         placeholder="Zip"
         value={address.zip || ''}
-        error={error}
+        error={Boolean(error)}
         onChange={changeAddress('zip')}
       />
     </Box>
+
+    {error && typeof error === 'string' && (
+      <Text color="red" margin={{left: 'small', top: 'small'}}>
+        {error}
+      </Text>
+    )}
   </Box>
 );
 

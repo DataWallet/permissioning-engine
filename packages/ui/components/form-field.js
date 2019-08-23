@@ -1,7 +1,7 @@
-import React from 'react';
+import React, {Fragment} from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import {Box} from 'grommet';
+import {Box, Text} from 'grommet';
 import {Close} from 'grommet-icons';
 
 const Placeholder = styled.span`
@@ -58,11 +58,19 @@ const FormField = ({
   onRemove,
   ...props
 }) => (
-  <Box style={{position: 'relative'}} {...props}>
-    {placeholder && <Placeholder value={value}>{placeholder}</Placeholder>}
-    <Input type={type} value={value} onChange={onChange} error={error} />
-    {onRemove && <Remove onClick={onRemove} />}
-  </Box>
+  <Fragment>
+    <Box style={{position: 'relative'}} {...props}>
+      {placeholder && <Placeholder value={value}>{placeholder}</Placeholder>}
+      <Input type={type} value={value} onChange={onChange} error={error} />
+      {onRemove && <Remove onClick={onRemove} />}
+    </Box>
+
+    {error && typeof error === 'string' && (
+      <Text color="red" margin={{left: 'small', top: 'small'}}>
+        {error}
+      </Text>
+    )}
+  </Fragment>
 );
 
 FormField.propTypes = {

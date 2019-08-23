@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import PropTypes from 'prop-types';
-import {Box, Text} from 'grommet';
+import {Box} from 'grommet';
 
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
@@ -44,12 +44,6 @@ const ExistingRequest = ({loading, error, onCancel, onContinue}) => {
                 value={email}
                 onChange={e => setEmail(e.target.value)}
               />
-
-              {error && (
-                <Text color="red" margin={{left: 'small', top: 'small'}}>
-                  {error}
-                </Text>
-              )}
             </Box>
 
             <Box direction="row" justify="end" pad="large">

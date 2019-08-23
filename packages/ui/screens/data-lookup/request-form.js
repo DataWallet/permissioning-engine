@@ -11,7 +11,7 @@ import AddressForm from '../../components/data-lookup/address-form';
 import FormattedText from '../../components/formatted-text';
 
 function checkErrors(list, validate) {
-  return list.map(value => !!validate(value));
+  return list.map(value => validate(value));
 }
 
 function hasErrors(errors) {
@@ -19,18 +19,21 @@ function hasErrors(errors) {
 }
 
 function isAddress(address) {
-  const fields = Object.values(address);
-  return fields.length === 4 && fields.every(Boolean);
+  return (
+    Boolean(address.line1) && Boolean(address.state) && Boolean(address.zip)
+  );
 }
 
 function validateEmail(email) {
-  return !email || isEmail(email) ? null : 'Email address is not valid';
+  return !email || isEmail(email)
+    ? null
+    : 'Email should be of the form name@example.com';
 }
 
 function validatePhone(phone) {
   return !phone || (isMobilePhone(phone) && phone[0] === '+')
     ? null
-    : 'Phone number is not valid';
+    : 'Phone number should be of the form +15005550000';
 }
 
 function validateAddress(address) {
@@ -46,9 +49,9 @@ const RequestForm = ({emails, phones, submitting, onSubmit}) => {
   const [addresses, setAddresses] = useState([{}]);
 
   const [errors, setErrors] = useState({
-    emails: [false],
-    phones: [false],
-    addresses: [false],
+    emails: [null],
+    phones: [null],
+    addresses: [null],
   });
 
   function submit() {
@@ -59,7 +62,9 @@ const RequestForm = ({emails, phones, submitting, onSubmit}) => {
     };
 
     // primary email is required
-    currentErrors.emails[0] = currentErrors.emails[0] || !formEmails[0];
+    currentErrors.emails[0] = !formEmails[0]
+      ? 'Primary email is required'
+      : currentErrors.emails[0];
 
     setErrors(currentErrors);
 

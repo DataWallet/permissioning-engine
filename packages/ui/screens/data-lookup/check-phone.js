@@ -45,12 +45,6 @@ const CheckPhone = ({error, loading, phone, onResend, onCancel, onConfirm}) => {
                 onChange={e => setCode(e.target.value)}
               />
 
-              {error && (
-                <Text color="red" margin={{left: 'small', top: 'small'}}>
-                  The entered code is incorrect
-                </Text>
-              )}
-
               <Text
                 color={loading ? 'dark-2' : 'primary'}
                 onClick={onResend}
