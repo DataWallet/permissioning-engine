@@ -24,18 +24,23 @@ export default async function initiateRequest({
     user: userId,
   });
   const hash = await sendSignedMessage(cosmosAction);
-  const dataPointGroups = await Promise.all(
-    dataPointGroupIds.map(dataPointGroupId =>
-      fetch(
-        `${config.cosmosRestUrl}/permissions/data-point-groups/${dataPointGroupId}`,
-      )
-        .then(r => r.json())
-        .then(dataPointGroup => ({
-          id: dataPointGroupId,
-          name: dataPointGroup.name,
-        })),
-    ),
-  );
+  let dataPointGroups;
+  if (dataPointGroupIds.length === 1 && dataPointGroupIds[0] === '*') {
+    dataPointGroups = [];
+  } else {
+    dataPointGroups = await Promise.all(
+      dataPointGroupIds.map(dataPointGroupId =>
+        fetch(
+          `${config.cosmosRestUrl}/permissions/data-point-groups/${dataPointGroupId}`,
+        )
+          .then(r => r.json())
+          .then(dataPointGroup => ({
+            id: dataPointGroupId,
+            name: dataPointGroup.name,
+          })),
+      ),
+    );
+  }
   // TODO: Handle failure of any of these
   await trackActivity(userId, {
     dataPointGroupRequestId,
