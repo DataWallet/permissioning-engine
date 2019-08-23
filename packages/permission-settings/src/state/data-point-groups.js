@@ -6,14 +6,22 @@ import {addRequests} from '../services/requests';
 import {useUser} from './user';
 import useFetch from '../utils/use-fetch';
 import {getDataPointGroups} from '../services/data-point-groups';
-import {addOptedOutUseCasesToUser, getAllUseCases} from '../services/use-cases';
+import {
+  addOptedOutUseCasesToUser,
+  getAllUseCases,
+  getOptedOutUseCases,
+} from '../services/use-cases';
 
 const isSuperset = R.compose(
   R.isEmpty,
   R.flip(R.without),
 );
 
-const findRelevantUseCases = R.curry((dataPointGroupIds, useCases) =>
+const findRelevantUseCaseIds = ({
+  dataPointGroupIds,
+  useCases,
+  optedOutUseCaseIds,
+}) =>
   R.pipe(
     R.filter(
       R.pipe(
@@ -23,8 +31,8 @@ const findRelevantUseCases = R.curry((dataPointGroupIds, useCases) =>
       ),
     ),
     R.map(R.path(['useCase', 'id'])),
-  )(useCases),
-);
+    R.without(optedOutUseCaseIds),
+  )(useCases);
 
 export function useDataPointGroups() {
   const {userId} = useUser();
@@ -52,10 +60,19 @@ export function useDataPointGroups() {
       // todo ?
     }
     if (action === ACTIONS.DELETE) {
-      const relevantUseCases = await getAllUseCases().then(
-        findRelevantUseCases(dataPointGroupIds),
-      );
-      await addOptedOutUseCasesToUser(DUMMY_USER.id, relevantUseCases);
+      const [useCases, optedOutUseCaseIds] = await Promise.all([
+        getAllUseCases(),
+        getOptedOutUseCases(userId),
+      ]);
+      const relevantUseCaseIds = findRelevantUseCaseIds({
+        dataPointGroupIds,
+        useCases,
+        optedOutUseCaseIds,
+      });
+
+      if (relevantUseCaseIds.length) {
+        await addOptedOutUseCasesToUser(DUMMY_USER.id, relevantUseCaseIds);
+      }
     }
     setSelectedDataPointGroups([]);
     setRequesting(false);
