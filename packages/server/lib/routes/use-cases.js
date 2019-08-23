@@ -8,11 +8,13 @@ import * as config from '../config';
 
 const router = Router();
 
-router.get('/', (_, res) =>
-  fetch(`${config.cosmosRestUrl}/permissions/use-cases`).then(x =>
-    x.json().then(json => res.json(json)),
-  ),
-);
+export function getUseCases() {
+  return fetch(`${config.cosmosRestUrl}/permissions/use-cases`).then(x =>
+    x.json(),
+  );
+}
+
+router.get('/', (_, res) => getUseCases().then(json => res.json(json)));
 
 router.post('/', async (req, res) => {
   const actions = req.body.map(({name, shortDescription, longDescription}) =>
