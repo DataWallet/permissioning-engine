@@ -24,7 +24,7 @@ const CheckExisting = ({email}) => {
             </Text>
             <FormattedText
               id="check.subtitle"
-              defaultMessage="We’ve sent you a secure link to view your data lookup. Please be sure to check your spam folder too."
+              defaultMessage="If your email is registered, you will receive a secure link to manage your data. Please be sure to check your spam folder too."
               size="large"
               color="dark-2"
             />

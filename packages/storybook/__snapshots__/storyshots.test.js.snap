@@ -6562,7 +6562,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                 className="StyledText-sc-1sadyjn-0 blZDcL"
                 size="large"
               >
-                We’ve sent you a secure link to view your data lookup. Please be sure to check your spam folder too.
+                If your email is registered, you will receive a secure link to manage your data. Please be sure to check your spam folder too.
               </span>
             </div>
           </div>
