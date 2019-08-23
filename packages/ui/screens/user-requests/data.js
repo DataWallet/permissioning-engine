@@ -27,8 +27,7 @@ export default function RequestData({
       pad={{horizontal: 'medium'}}
       width="large"
     >
-      {(action === ACTIONS.LOOKUP ||
-        (action === ACTIONS.DOWNLOAD && !downloadReady)) && (
+      {action === ACTIONS.LOOKUP && (
         <>
           <Box
             direction="row"

@@ -841,18 +841,18 @@ exports[`Storyshots Components/Permission Settings/Container With use case 1`] =
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 hdrLXs"
+                className="StyledBox-sc-13pk1d4-0 bsMoQS"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 cWxktH"
+                  className="StyledBox-sc-13pk1d4-0 gSafSI"
                 >
                   <button
-                    className="StyledButton-sc-323bzc-0 iaWXBa"
+                    className="sc-eNQAEJ eidpme StyledButton-sc-323bzc-0 iaWXBa"
                     onBlur={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
-                    type="button"
+                    type="label"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 dxiQWE"
@@ -6095,7 +6095,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                     Paused
                   </span>
                   <a
-                    className="sc-eNQAEJ eJGBwb"
+                    className="sc-hMqMXs jNtbAk"
                     href="/1"
                     onClick={[Function]}
                   >
@@ -6163,7 +6163,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                     Requested
                   </span>
                   <a
-                    className="sc-eNQAEJ eJGBwb"
+                    className="sc-hMqMXs jNtbAk"
                     href="/2"
                     onClick={[Function]}
                   >
@@ -6231,7 +6231,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                     Complete
                   </span>
                   <a
-                    className="sc-eNQAEJ eJGBwb"
+                    className="sc-hMqMXs jNtbAk"
                     href="/3"
                     onClick={[Function]}
                   >
@@ -6299,7 +6299,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                     Paused
                   </span>
                   <a
-                    className="sc-eNQAEJ eJGBwb"
+                    className="sc-hMqMXs jNtbAk"
                     href="/4"
                     onClick={[Function]}
                   >
@@ -7245,13 +7245,13 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                     }
                   >
                     <span
-                      className="sc-kEYyzF bpGiud"
+                      className="sc-kkGfuU jKdEGv"
                       value=""
                     >
                       Primary email
                     </span>
                     <input
-                      className="sc-kkGfuU fwswTs"
+                      className="sc-iAyFgw jmGdlh"
                       onChange={[Function]}
                       type="text"
                       value=""
@@ -7483,13 +7483,13 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                   }
                 >
                   <span
-                    className="sc-kEYyzF bpGiud"
+                    className="sc-kkGfuU jKdEGv"
                     value=""
                   >
                     Enter code
                   </span>
                   <input
-                    className="sc-kkGfuU jdbqpx"
+                    className="sc-iAyFgw eTGNgu"
                     onChange={[Function]}
                     type="text"
                     value=""
@@ -7630,13 +7630,13 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                   }
                 >
                   <span
-                    className="sc-kEYyzF bpGiud"
+                    className="sc-kkGfuU jKdEGv"
                     value=""
                   >
                     Enter code
                   </span>
                   <input
-                    className="sc-kkGfuU fwswTs"
+                    className="sc-iAyFgw jmGdlh"
                     onChange={[Function]}
                     type="text"
                     value=""
@@ -7813,13 +7813,13 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                   }
                 >
                   <span
-                    className="sc-kEYyzF bpGiud"
+                    className="sc-kkGfuU jKdEGv"
                     value=""
                   >
                     Primary Email
                   </span>
                   <input
-                    className="sc-kkGfuU fwswTs"
+                    className="sc-iAyFgw jmGdlh"
                     onChange={[Function]}
                     type="text"
                     value=""
@@ -7920,13 +7920,13 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                   }
                 >
                   <span
-                    className="sc-kEYyzF bpGiud"
+                    className="sc-kkGfuU jKdEGv"
                     value=""
                   >
                     Phone number 
                   </span>
                   <input
-                    className="sc-kkGfuU fwswTs"
+                    className="sc-iAyFgw jmGdlh"
                     onChange={[Function]}
                     type="text"
                     value=""
@@ -8022,7 +8022,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-iAyFgw ikVFg StyledBox-sc-13pk1d4-0 dYcgVl"
+                    className="sc-hSdWYo goQnQY StyledBox-sc-13pk1d4-0 dYcgVl"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -8033,13 +8033,13 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       }
                     >
                       <span
-                        className="sc-kEYyzF bpGiud"
+                        className="sc-kkGfuU jKdEGv"
                         value=""
                       >
                         Address line 1
                       </span>
                       <input
-                        className="sc-kkGfuU fwswTs"
+                        className="sc-iAyFgw jmGdlh"
                         onChange={[Function]}
                         type="text"
                         value=""
@@ -8054,13 +8054,13 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       }
                     >
                       <span
-                        className="sc-kEYyzF bpGiud"
+                        className="sc-kkGfuU jKdEGv"
                         value=""
                       >
                         Address line 2
                       </span>
                       <input
-                        className="sc-kkGfuU fwswTs"
+                        className="sc-iAyFgw jmGdlh"
                         onChange={[Function]}
                         type="text"
                         value=""
@@ -8079,13 +8079,13 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       }
                     >
                       <span
-                        className="sc-kEYyzF bpGiud"
+                        className="sc-kkGfuU jKdEGv"
                         value=""
                       >
                         State
                       </span>
                       <input
-                        className="sc-kkGfuU fwswTs"
+                        className="sc-iAyFgw jmGdlh"
                         onChange={[Function]}
                         type="text"
                         value=""
@@ -8100,13 +8100,13 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       }
                     >
                       <span
-                        className="sc-kEYyzF bpGiud"
+                        className="sc-kkGfuU jKdEGv"
                         value=""
                       >
                         Zip
                       </span>
                       <input
-                        className="sc-kkGfuU fwswTs"
+                        className="sc-iAyFgw jmGdlh"
                         onChange={[Function]}
                         type="text"
                         value=""
@@ -9150,7 +9150,7 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
         className="sc-fjdhpX bBxLoa StyledBox-sc-13pk1d4-0 jBXyHg"
       >
         <div
-          className="sc-hMqMXs DLCgv"
+          className="sc-kEYyzF gmqzCi"
         >
           <a
             href="/data"
@@ -9296,18 +9296,18 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 hdrLXs"
+                    className="StyledBox-sc-13pk1d4-0 bsMoQS"
                   >
                     <div
-                      className="StyledBox-sc-13pk1d4-0 cWxktH"
+                      className="StyledBox-sc-13pk1d4-0 gSafSI"
                     >
                       <button
-                        className="StyledButton-sc-323bzc-0 iaWXBa"
+                        className="sc-eNQAEJ eidpme StyledButton-sc-323bzc-0 iaWXBa"
                         onBlur={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
-                        type="button"
+                        type="label"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 dxiQWE"
@@ -9407,18 +9407,18 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
                     </div>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 hdrLXs"
+                    className="StyledBox-sc-13pk1d4-0 bsMoQS"
                   >
                     <div
-                      className="StyledBox-sc-13pk1d4-0 cWxktH"
+                      className="StyledBox-sc-13pk1d4-0 gSafSI"
                     >
                       <button
-                        className="StyledButton-sc-323bzc-0 iaWXBa"
+                        className="sc-eNQAEJ eidpme StyledButton-sc-323bzc-0 iaWXBa"
                         onBlur={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
-                        type="button"
+                        type="label"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 dxiQWE"
@@ -9459,7 +9459,7 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
         className="sc-fjdhpX bBxLoa StyledBox-sc-13pk1d4-0 jBXyHg"
       >
         <div
-          className="sc-hMqMXs DLCgv"
+          className="sc-kEYyzF gmqzCi"
         >
           <a
             href="/data"
@@ -9659,18 +9659,18 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                     </button>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 hdrLXs"
+                    className="StyledBox-sc-13pk1d4-0 bsMoQS"
                   >
                     <div
-                      className="StyledBox-sc-13pk1d4-0 cWxktH"
+                      className="StyledBox-sc-13pk1d4-0 gSafSI"
                     >
                       <button
-                        className="StyledButton-sc-323bzc-0 iaWXBa"
+                        className="sc-eNQAEJ eidpme StyledButton-sc-323bzc-0 iaWXBa"
                         onBlur={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
-                        type="button"
+                        type="label"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 dxiQWE"
@@ -9824,18 +9824,18 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                     </button>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 hdrLXs"
+                    className="StyledBox-sc-13pk1d4-0 bsMoQS"
                   >
                     <div
-                      className="StyledBox-sc-13pk1d4-0 cWxktH"
+                      className="StyledBox-sc-13pk1d4-0 gSafSI"
                     >
                       <button
-                        className="StyledButton-sc-323bzc-0 iaWXBa"
+                        className="sc-eNQAEJ eidpme StyledButton-sc-323bzc-0 iaWXBa"
                         onBlur={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
-                        type="button"
+                        type="label"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 dxiQWE"
@@ -9989,18 +9989,18 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                     </button>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 hdrLXs"
+                    className="StyledBox-sc-13pk1d4-0 bsMoQS"
                   >
                     <div
-                      className="StyledBox-sc-13pk1d4-0 cWxktH"
+                      className="StyledBox-sc-13pk1d4-0 gSafSI"
                     >
                       <button
-                        className="StyledButton-sc-323bzc-0 iaWXBa"
+                        className="sc-eNQAEJ eidpme StyledButton-sc-323bzc-0 iaWXBa"
                         onBlur={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
-                        type="button"
+                        type="label"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 dxiQWE"

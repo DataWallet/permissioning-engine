@@ -14,7 +14,7 @@ const requests = [
     address: '244 *********, B******** *** 90210 CA USA',
     phone: '555 **** ***** 555',
     email: 'j*******s@springfieldpowerplant.com',
-    type: ACTIONS.LOOKUP,
+    action: ACTIONS.LOOKUP,
     link: null,
   },
   {
@@ -24,7 +24,7 @@ const requests = [
     address: '244 *********, B******** *** 90210 CA USA',
     phone: '555 **** ***** 555',
     email: 'j*******s@springfieldpowerplant.com',
-    type: ACTIONS.LOOKUP,
+    action: ACTIONS.LOOKUP,
     link: null,
   },
   {
@@ -34,7 +34,7 @@ const requests = [
     address: '244 *********, B******** *** 90210 CA USA',
     phone: '555 **** ***** 555',
     email: 'j*******s@springfieldpowerplant.com',
-    type: ACTIONS.LOOKUP,
+    action: ACTIONS.LOOKUP,
     link: null,
   },
   {
@@ -43,7 +43,7 @@ const requests = [
     address: '244 *********, B******** *** 90210 CA USA',
     phone: '555 **** ***** 555',
     email: 'j*******s@springfieldpowerplant.com',
-    type: ACTIONS.DOWNLOAD,
+    action: ACTIONS.DOWNLOAD,
     link: null,
   },
   {
@@ -53,7 +53,7 @@ const requests = [
     address: '244 *********, B******** *** 90210 CA USA',
     phone: '555 **** ***** 555',
     email: 'j*******s@springfieldpowerplant.com',
-    type: ACTIONS.DOWNLOAD,
+    action: ACTIONS.DOWNLOAD,
     link: 'https://google.com',
   },
   {
@@ -62,7 +62,7 @@ const requests = [
     address: '244 *********, B******** *** 90210 CA USA',
     phone: '555 **** ***** 555',
     email: 'j*******s@springfieldpowerplant.com',
-    type: 'deletion',
+    action: ACTIONS.DELETE,
     link: null,
   },
   {
@@ -72,7 +72,7 @@ const requests = [
     address: '244 *********, B******** *** 90210 CA USA',
     phone: '555 **** ***** 555',
     email: 'j*******s@springfieldpowerplant.com',
-    type: ACTIONS.DELETE,
+    action: ACTIONS.DELETE,
     link: null,
   },
 ];

@@ -9,7 +9,7 @@ export const STATUS_MAP = {
     background: 'light-2',
     statusText: 'In progress',
     descriptionColor: 'dark-2',
-    statusDescription: 'Your lookup request can take up to 7 days to process.',
+    statusDescription: 'Your request can take up to 7 days to process.',
     translationId: 'in-progress',
   },
   [STATUSES.NO_DATA_FOUND]: {

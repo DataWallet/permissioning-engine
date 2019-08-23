@@ -1,11 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
+import {ACTION_NOUNS} from '@datawallet/constants/cosmos';
 import {STATUS_MAP} from './constants';
 import FormattedText from '../../components/formatted-text';
 import StatusTag from '../../components/permissioning-app/status-tag';
 
-export default function RequestHeader({requestedTs, doneTs, status}) {
+export default function RequestHeader({requestedTs, doneTs, status, action}) {
   const {
     background,
     statusColor,
@@ -20,7 +21,7 @@ export default function RequestHeader({requestedTs, doneTs, status}) {
       <Box direction="row" justify="between">
         <FormattedText
           id="requests-header.title"
-          defaultMessage="Data lookup"
+          defaultMessage={`Data ${ACTION_NOUNS[action]}`}
           weight={500}
           size="xlarge"
           margin={{bottom: 'small'}}
@@ -63,5 +64,6 @@ RequestHeader.defaultProps = {
 RequestHeader.propTypes = {
   requestedTs: PropTypes.string.isRequired,
   status: PropTypes.string.isRequired,
+  action: PropTypes.string.isRequired,
   doneTs: PropTypes.string,
 };
