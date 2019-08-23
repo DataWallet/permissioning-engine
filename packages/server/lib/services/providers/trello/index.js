@@ -211,7 +211,7 @@ webhooks.post(`/download-complete`, async (req, res) => {
       body: {
         user: userId,
         requestId,
-        link: 'todo',
+        link: `${BACK_END_URL}/downloads/${userId}-${requestId}.json`,
       },
     });
   }
@@ -251,7 +251,7 @@ webhooks.post(`/lookup-complete`, async (req, res) => {
       body: {
         user: userId,
         requestId,
-        link: 'todo',
+        link: `${BACK_END_URL}/downloads/${userId}-${requestId}.json`,
       },
     });
   }

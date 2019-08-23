@@ -1,3 +1,5 @@
+import {join} from 'path';
+
 import bodyParser from 'body-parser';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
@@ -196,6 +198,13 @@ app.post('/webhooks/deletion-complete', (req, res) => {
 app.post('/webhooks/lookup-complete', async (req, res) => {
   res.status(200).send();
   handleLookup(req);
+});
+
+app.get('/downloads/:file', (req, res) => {
+  res.download(
+    join(__dirname, '..', '..', '..', 'scripts', 'demo-data', 'mock-data.json'),
+    req.params.file,
+  );
 });
 
 Object.keys(webhooksProviders).forEach(webhooksProviderName => {
