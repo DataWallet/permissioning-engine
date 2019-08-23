@@ -12,6 +12,12 @@ export const ACTIONS = {
   LOOKUP: 'lookup',
 };
 
+export const ACTION_NOUNS = {
+  [ACTIONS.DELETE]: 'deletion',
+  [ACTIONS.DOWNLOAD]: 'download',
+  [ACTIONS.LOOKUP]: 'lookup',
+};
+
 export const DUMMY_USER = {
   id: 'jsmith',
   email: 'jsmith@datawallet.com',
