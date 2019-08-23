@@ -45,13 +45,13 @@ export async function getUseCaseCategories() {
   return result;
 }
 
-export async function addOptedOutUseCaseToUser(user, useCaseId) {
+export async function addOptedOutUseCasesToUser(user, useCaseIds) {
   await fetch(`users/${user}/opted-out-use-cases`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({useCaseId}),
+    body: JSON.stringify(useCaseIds),
   });
 }
 

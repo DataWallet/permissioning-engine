@@ -1,18 +1,29 @@
 import {useState} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
-import {DUMMY_USER} from '@datawallet/constants/cosmos';
+import {DUMMY_USER, ACTIONS} from '@datawallet/constants/cosmos';
 import {addRequests} from '../services/requests';
 import {useUser} from './user';
 import useFetch from '../utils/use-fetch';
 import {getDataPointGroups} from '../services/data-point-groups';
-import {addOptedOutUseCaseToUser, getAllUseCases} from '../services/use-cases';
+import {addOptedOutUseCasesToUser, getAllUseCases} from '../services/use-cases';
 
-const DOWNLOAD_ACTION = 'download';
-const DELETE_ACTION = 'delete';
 const isSuperset = R.compose(
   R.isEmpty,
   R.flip(R.without),
+);
+
+const findRelevantUseCases = R.curry((dataPointGroupIds, useCases) =>
+  R.pipe(
+    R.filter(
+      R.pipe(
+        R.path(['dataPointGroups']),
+        R.map(R.path(['id'])),
+        R.find(id => R.includes(id, dataPointGroupIds)),
+      ),
+    ),
+    R.map(R.path(['useCase', 'id'])),
+  )(useCases),
 );
 
 export function useDataPointGroups() {
@@ -32,24 +43,19 @@ export function useDataPointGroups() {
     setDataPointGroups,
   );
 
-  const statefulRequest = async (action, ids) => {
+  const statefulRequest = async (action, dataPointGroupIds) => {
     setRequesting(true);
     try {
-      await addRequests(userId, action, ids);
+      await addRequests(userId, action, dataPointGroupIds);
       await fetch();
     } catch (err) {
       // todo ?
     }
-    if (action === DELETE_ACTION) {
-      const useCases = await getAllUseCases();
-      const relevantUseCases = useCases.filter(({dataPoints}) =>
-        dataPoints.find(({id}) => ids.includes(id)),
+    if (action === ACTIONS.DELETE) {
+      const relevantUseCases = await getAllUseCases().then(
+        findRelevantUseCases(dataPointGroupIds),
       );
-      await Promise.all(
-        relevantUseCases.map(({useCase: {id}}) =>
-          addOptedOutUseCaseToUser(DUMMY_USER.id, id),
-        ),
-      );
+      await addOptedOutUseCasesToUser(DUMMY_USER.id, relevantUseCases);
     }
     setSelectedDataPointGroups([]);
     setRequesting(false);
@@ -71,8 +77,8 @@ export function useDataPointGroups() {
         setSelectedDataPointGroups(R.union(ids));
       }
     },
-    onDownloadSelected: ids => statefulRequest(DOWNLOAD_ACTION, ids),
-    onDeleteSelected: ids => statefulRequest(DELETE_ACTION, ids),
+    onDownloadSelected: ids => statefulRequest(ACTIONS.DOWNLOAD, ids),
+    onDeleteSelected: ids => statefulRequest(ACTIONS.DELETE, ids),
   };
 }
 
