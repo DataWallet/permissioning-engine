@@ -20,11 +20,11 @@ export const confirmEmail = link => `
     <img src="${LOGO_URL}" style="${styles.logo}" />
 
     <span style="${styles.title}">
-    Your Confirmation Link
+      Your Confirmation Link
     </span>
 
     <span style="${styles.text} margin-bottom: 32px;">
-    Click the button below to confirm your email address. If your confirmation link expires, please enter your request again to receive another link.
+      Click the button below to confirm your email address. If your confirmation link expires, please enter your request again to receive another link.
     </span>
 
     <a href="${link}" style="${styles.button}">Confirm my email</a>
@@ -62,7 +62,7 @@ export const dataEmail = (link, date) => {
         </span>
 
         <a href="${link}" style="${styles.button}">
-          View data lookup
+          Manage my data
         </a>
       </div>
     </div>

@@ -36,7 +36,7 @@ const Wait = () => {
             border={{side: 'top', color: 'light-2', size: '1px'}}
           >
             <a
-              href="https://www.gm.com/"
+              href="https://www.chevrolet.com/"
               target="blank"
               style={{textDecoration: 'none'}}
             >
@@ -46,7 +46,7 @@ const Wait = () => {
                 label={
                   <FormattedText
                     id="wait.btn.continue"
-                    defaultMessage="Continue to gm.com"
+                    defaultMessage="Continue to chevrolet.com"
                     color="light-1"
                   />
                 }

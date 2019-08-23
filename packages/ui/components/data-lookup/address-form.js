@@ -105,13 +105,23 @@ const AddressForm = ({addresses, errors, setAddresses}) => {
       render={() => (
         <Box width="606px">
           <Box pad="large">
-            <FormattedText
-              id="address.title"
-              defaultMessage="Address"
-              margin={{bottom: 'small'}}
-              size="21px"
-              weight="bold"
-            />
+            <Box direction="row" align="center" margin={{bottom: 'small'}}>
+              <FormattedText
+                id="address.title"
+                defaultMessage="Address"
+                size="21px"
+                weight="bold"
+              />
+              <FormattedText
+                id="address.optional"
+                defaultMessage="(optional)"
+                size="21px"
+                color="dark-2"
+                weight="bold"
+                margin={{left: 'small'}}
+              />
+            </Box>
+
             <FormattedText
               id="address.subtitle"
               defaultMessage="We’ll compare your verified contact details against the addresses you provide, to verify you are eligible to access the data."
