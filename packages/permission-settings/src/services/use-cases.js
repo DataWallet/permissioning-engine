@@ -60,3 +60,13 @@ export async function removeOptedOutUseCaseFromUser(user, useCaseId) {
     method: 'DELETE',
   });
 }
+
+export async function getAllUseCases() {
+  const {useCases} = await fetch(`permissions/use-cases`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  }).then(res => res.json());
+  return useCases;
+}

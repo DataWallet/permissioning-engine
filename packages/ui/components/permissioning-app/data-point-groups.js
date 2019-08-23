@@ -1,9 +1,10 @@
-import React from 'react';
-import {Box, CheckBox, Text} from 'grommet';
+import React, {useContext} from 'react';
+import {Box, CheckBox, Text, ThemeContext} from 'grommet';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import Button from '../button';
 import FormattedText from '../formatted-text';
+import {DatawalletIcon} from './block-chain-icon';
 
 const TextBox = styled(Box)`
   max-width: 70%;
@@ -18,6 +19,7 @@ const DataPointGroups = ({
 }) => {
   const allSelected = dataPointGroups.every(x => x.selected);
   const selectedIds = dataPointGroups.filter(x => x.selected).map(x => x.id);
+  const {global: globalTheme} = useContext(ThemeContext);
   return (
     <Box flex={{grow: 1}}>
       <Box
@@ -78,6 +80,17 @@ const DataPointGroups = ({
         justify="end"
         gap="medium"
       >
+        <Button
+          plain
+          icon={
+            fetching && (
+              <DatawalletIcon
+                loading={fetching}
+                fill={globalTheme.colors.primary}
+              />
+            )
+          }
+        />
         <Button
           outline
           disabled={selectedIds.length === 0 || fetching}
