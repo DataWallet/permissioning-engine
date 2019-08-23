@@ -207,10 +207,7 @@ app.post('/webhooks/lookup-complete', async (req, res) => {
 });
 
 app.get('/downloads/:file', (req, res) => {
-  res.download(
-    join(__dirname, '..', '..', '..', 'scripts', 'demo-data', 'mock-data.json'),
-    req.params.file,
-  );
+  res.download(join('lib', './mock-data.json'), req.params.file);
 });
 
 Object.keys(webhooksProviders).forEach(webhooksProviderName => {
