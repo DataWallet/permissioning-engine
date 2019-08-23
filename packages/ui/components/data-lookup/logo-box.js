@@ -9,7 +9,7 @@ const LogoBox = props => (
     pad={{left: 'xlarge', right: 'large'}}
     justify="around"
   >
-    <ChevyLogo />
+    <ChevyLogo margin={{right: 'small'}} />
     <Box width="606px" {...props} />
   </Box>
 );
