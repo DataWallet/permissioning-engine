@@ -133,29 +133,34 @@ app.get('/users/:user/activity/category/:categoryId', async (req, res) => {
 });
 
 app.post('/users/:user/opted-out-use-cases', async (req, res) => {
-  const {useCaseId} = req.body;
   const {user} = req.params;
 
-  const cosmosAction = addOptedOutUseCaseToUser({
-    useCaseId,
-    user,
-    sender: adminData.cosmosAddress,
-  });
+  const actions = req.body.map(useCaseId =>
+    addOptedOutUseCaseToUser({
+      useCaseId,
+      user,
+      sender: adminData.cosmosAddress,
+    }),
+  );
 
-  const hash = await sendSignedMessage(cosmosAction);
+  const hash = await sendSignedMessage(actions);
   res.status(201).send();
 
-  const {useCase} = await fetch(
-    `${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`,
-  ).then(x => x.json());
+  await Promise.all(
+    req.body.map(async useCaseId => {
+      const {useCase} = await fetch(
+        `${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`,
+      ).then(x => x.json());
 
-  trackActivity(user, {
-    useCase: useCase.name,
-    useCaseId,
-    txHash: hash,
-    status: STATUSES.OPT_OUT,
-    sender: adminData.cosmosAddress,
-  });
+      trackActivity(user, {
+        useCase: useCase.name,
+        useCaseId,
+        txHash: hash,
+        status: STATUSES.OPT_OUT,
+        sender: adminData.cosmosAddress,
+      });
+    }),
+  );
 });
 
 app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
