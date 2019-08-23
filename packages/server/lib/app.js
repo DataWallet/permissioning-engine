@@ -98,22 +98,25 @@ app.get('/users/:user/activity', async (req, res) => {
 app.get('/users/:user/activity/category/:categoryId', async (req, res) => {
   const activityList = await getActivity(req.params.user);
   const category = await getCategory(req.params.categoryId);
-  const categoryActivityList = activityList.filter(
-    activity =>
-      'useCaseId' in activity &&
-      category.useCaseIds.includes(activity.useCaseId),
+  const categoryActivityList = activityList
+    .filter(
+      activity =>
+        'useCaseId' in activity &&
+        category.useCaseIds.includes(activity.useCaseId),
+    )
+    .sort((a, b) => b.date - a.date);
+
+  const set = new Set();
+  const mostRecentCategoryActivities = categoryActivityList.filter(
+    ({useCaseId}) => {
+      if (set.has(useCaseId)) {
+        return false;
+      }
+      set.add(useCaseId);
+      return true;
+    },
   );
-  // TODO: Implement this in a better way
-  const mostRecentCategoryActivities = [];
-  categoryActivityList.forEach(categoryActivity => {
-    const isIncluded =
-      mostRecentCategoryActivities.filter(
-        e => e.useCaseId === categoryActivity.useCaseId,
-      ).length > 0;
-    if (!isIncluded) {
-      mostRecentCategoryActivities.push(categoryActivity);
-    }
-  });
+
   const blockCategoryActivity = await Promise.all(
     mostRecentCategoryActivities.map(async activity => {
       return fetch(`${config.cosmosRestUrl}/txs/${activity.txHash}`)
