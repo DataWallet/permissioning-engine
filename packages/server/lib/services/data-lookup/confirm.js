@@ -1,6 +1,5 @@
 import debug from 'debug';
 import {ACTIONS} from '@datawallet/constants/cosmos';
-import * as config from '../../config';
 import {getUser, updateUser, CONFIRMED} from '../../helpers/user';
 import initiateRequest from '../initiate-request';
 
