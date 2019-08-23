@@ -4,40 +4,34 @@
     "description": "We use data to contact you and send the most relevant information and promotions.",
     "useCaseIds": ["10000", "10001", "10002", "10003"]
   },
-
   {
     "name": "Emergency services",
     "description": "We use data from your car and profile and share it with OnStar to provide features such as roadside assistance and emergency services.",
     "useCaseIds": ["20000", "20001", "20002"]
   },
-
   {
     "name": "Navigation and automated driving",
     "description": "We use data from your car, including location, sensor feeds, and diagnostics to provide navigation help and automated driving features.",
-    "useCaseIds": ["30000", "30001", "30002"]
+    "useCaseIds": ["30000"]
   },
-
   {
     "name": "Engineering and product improvement",
     "description": "We use data from your car's diagnostic sensors to provide .",
     "useCaseIds": ["40000", "40001", "40002"]
   },
-
   {
     "name": "Diagnostics",
     "description": "We use data from your car's diagnostic sensors to give you information and alerts about fuel use, needed maintence, and safety checks.",
     "useCaseIds": ["50000", "50001", "50002"]
   },
-
   {
     "name": "Sharing data with partners",
     "description": "We share data with trusted partners to provide specialized services.",
-    "useCaseIds": ["60000", "60001", "70000"]
+    "useCaseIds": ["60000", "60001", "60002"]
   },
-
   {
     "name": "Contract fulfillment",
     "description": "Some of your data is required to create and fulfill contracts, such as payment information and credit scores.",
-    "useCaseIds": ["70000", "70001", "70002"]
+    "useCaseIds": ["60000", "60001", "70000", "70001"]
   }
 ]

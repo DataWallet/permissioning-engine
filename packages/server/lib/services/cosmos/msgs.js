@@ -2,6 +2,8 @@ export const addUseCase = ({
   name,
   shortDescription,
   longDescription,
+  required,
+  warning,
   sender,
 }) => ({
   type: 'permissions/AddUseCase',
@@ -9,6 +11,8 @@ export const addUseCase = ({
     name,
     shortDescription,
     longDescription,
+    required,
+    warning,
     sender,
   },
 });
