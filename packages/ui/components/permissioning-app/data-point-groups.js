@@ -36,7 +36,7 @@ const DataPointGroups = ({
     <Box flex={{grow: 1}}>
       <Box
         border={{side: 'horizontal', color: 'light-2'}}
-        pad={{horizontal: 'large', vertical: 'large'}}
+        pad={{horizontal: 'large', vertical: 'medium'}}
         direction="row"
         justify="end"
         background="light-1"
