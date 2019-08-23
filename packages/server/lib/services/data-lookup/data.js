@@ -12,7 +12,10 @@ export default async function secureLink(req, res) {
     const user = await getUserByEmail(email);
 
     if (!user) {
-      throw new Error(`No reference to user ${email} found`);
+      // dont indicate to potentially malicious person the user
+      // doesnt exist in our db
+      res.status(200).send();
+      return;
     }
 
     // @TODO how to actually check that data was found ?
