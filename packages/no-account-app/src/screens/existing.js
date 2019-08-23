@@ -1,4 +1,5 @@
-import React, {Fragment} from 'react';
+import React, {Fragment, useState} from 'react';
+import {isEmail} from 'validator';
 
 import Back from '@datawallet/ui/components/back';
 import Existing from '@datawallet/ui/screens/data-lookup/existing-request';
@@ -6,15 +7,36 @@ import Existing from '@datawallet/ui/screens/data-lookup/existing-request';
 import {askDataResults} from '../services/data-lookup';
 
 const ExistingContainer = ({history}) => {
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
+
   async function onContinue(email) {
-    await askDataResults(email);
-    history.push('/check-existing', {email});
+    if (!isEmail(email)) {
+      setError('The given email is incorrect');
+    } else {
+      try {
+        setLoading(true);
+        await askDataResults(email);
+        setLoading(false);
+        history.push('/check-existing', {email});
+      } catch (e) {
+        setError(
+          e.message || 'An error happened while processing your request',
+        );
+        setLoading(false);
+      }
+    }
   }
 
   return (
     <Fragment>
       <Back url="/" />
-      <Existing onCancel={() => history.push('/')} onContinue={onContinue} />
+      <Existing
+        error={error}
+        loading={loading}
+        onCancel={() => history.push('/')}
+        onContinue={onContinue}
+      />
     </Fragment>
   );
 };
