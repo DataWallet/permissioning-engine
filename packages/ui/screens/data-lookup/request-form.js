@@ -8,6 +8,7 @@ import Header from '../../components/data-lookup/header';
 import EmailForm from '../../components/data-lookup/email-form';
 import PhoneForm from '../../components/data-lookup/phone-form';
 import AddressForm from '../../components/data-lookup/address-form';
+import FormattedText from '../../components/formatted-text';
 
 function checkErrors(list, validate) {
   return list.map(value => !!validate(value));
@@ -39,7 +40,7 @@ function validateAddress(address) {
   return hasEverything || hasNothing ? null : 'Address is missing fields';
 }
 
-const RequestForm = ({emails, phones, onSubmit}) => {
+const RequestForm = ({emails, phones, submitting, onSubmit}) => {
   const [formEmails, setEmails] = useState(emails);
   const [formPhones, setPhones] = useState(phones);
   const [addresses, setAddresses] = useState([{}]);
@@ -93,9 +94,20 @@ const RequestForm = ({emails, phones, onSubmit}) => {
         setAddresses={setAddresses}
       />
 
-      <Button onClick={submit} width={null} margin={{bottom: 'large'}}>
-        Continue
-      </Button>
+      <Button
+        primary
+        disabled={submitting}
+        onClick={submit}
+        margin={{bottom: 'large'}}
+        height="4em"
+        label={
+          <FormattedText
+            id="request.btn.continue"
+            color="light-1"
+            defaultMessage="Continue"
+          />
+        }
+      />
     </Box>
   );
 };
@@ -103,6 +115,7 @@ const RequestForm = ({emails, phones, onSubmit}) => {
 RequestForm.propTypes = {
   emails: PropTypes.arrayOf(PropTypes.string),
   phones: PropTypes.arrayOf(PropTypes.string),
+  submitting: PropTypes.bool.isRequired,
   onSubmit: PropTypes.func.isRequired,
 };
 

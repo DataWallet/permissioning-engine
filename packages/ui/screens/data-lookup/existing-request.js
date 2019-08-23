@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import PropTypes from 'prop-types';
-import {Box} from 'grommet';
+import {Box, Text} from 'grommet';
 
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
@@ -8,7 +8,7 @@ import Button from '../../components/button';
 import FormField from '../../components/form-field';
 import LogoBox from '../../components/data-lookup/logo-box';
 
-const ExistingRequest = ({onCancel, onContinue}) => {
+const ExistingRequest = ({loading, error, onCancel, onContinue}) => {
   const [email, setEmail] = useState('');
 
   return (
@@ -33,28 +33,49 @@ const ExistingRequest = ({onCancel, onContinue}) => {
           </Box>
         )}
         render={() => (
-          <Box pad="large">
-            <FormField
-              placeholder="Primary email"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              margin={{bottom: 'medium'}}
-            />
+          <Box>
+            <Box
+              pad="large"
+              border={{side: 'horizontal', color: 'light-2', size: '1px'}}
+            >
+              <FormField
+                error={error}
+                placeholder="Primary email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+              />
 
-            <Box direction="row" justify="end">
+              {error && (
+                <Text color="red" margin={{left: 'small', top: 'small'}}>
+                  {error}
+                </Text>
+              )}
+            </Box>
+
+            <Box direction="row" justify="end" pad="large">
               <Button
+                outline
                 onClick={onCancel}
-                color="white"
-                border
-                width={null}
+                width="100px"
                 margin={{right: 'medium'}}
-              >
-                Cancel
-              </Button>
+                label={
+                  <FormattedText id="wait.btn.cancel" defaultMessage="Cancel" />
+                }
+              />
 
-              <Button primary onClick={() => onContinue(email)} width={null}>
-                Continue
-              </Button>
+              <Button
+                primary
+                disabled={loading}
+                onClick={() => onContinue(email)}
+                width="100px"
+                label={
+                  <FormattedText
+                    id="existing.btn.continue"
+                    defaultMessage="Continue"
+                    color="light-1"
+                  />
+                }
+              />
             </Box>
           </Box>
         )}
@@ -64,8 +85,14 @@ const ExistingRequest = ({onCancel, onContinue}) => {
 };
 
 ExistingRequest.propTypes = {
+  error: PropTypes.string,
+  loading: PropTypes.bool.isRequired,
   onCancel: PropTypes.func.isRequired,
   onContinue: PropTypes.func.isRequired,
+};
+
+ExistingRequest.defaultProps = {
+  error: null,
 };
 
 export default ExistingRequest;

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
-import Button from '../../components/button';
+import EmailShortcuts from '../../components/data-lookup/email-shortcuts';
 
 const CheckExisting = ({email}) => {
   return (
@@ -24,33 +24,13 @@ const CheckExisting = ({email}) => {
             </Text>
             <FormattedText
               id="check.subtitle"
-              defaultMessage="We’ve sent you a secure link to view your data lookup. Please be sure to check your spam folder too."
+              defaultMessage="If your email is registered, you will receive a secure link to manage your data. Please be sure to check your spam folder too."
               size="large"
               color="dark-2"
             />
           </Box>
         )}
-        render={() => (
-          <Box direction="row" justify="between" pad="large">
-            <Button color="white" border width={null}>
-              Help
-            </Button>
-
-            <Box direction="row">
-              <a href="https://outlook.live.com/" target="blank">
-                <Button primary width={null} margin={{right: 'medium'}}>
-                  Outlook
-                </Button>
-              </a>
-
-              <a href="https://mail.google.com" target="blank">
-                <Button primary width={null}>
-                  Gmail
-                </Button>
-              </a>
-            </Box>
-          </Box>
-        )}
+        render={() => <EmailShortcuts />}
       />
     </Box>
   );

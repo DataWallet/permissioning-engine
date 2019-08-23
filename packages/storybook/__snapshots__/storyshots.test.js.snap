@@ -18,11 +18,11 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
         disabled={false}
+        onClick={[Function]}
       >
         <button
           className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
           onBlur={[Function]}
-          onClick={[Function]}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -41,11 +41,11 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="sc-bwzfXH jxPypC StyledBox-sc-13pk1d4-0 dbaTRa"
         disabled={false}
+        onClick={[Function]}
       >
         <button
           className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
           onBlur={[Function]}
-          onClick={[Function]}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -64,11 +64,11 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="sc-bwzfXH bSMLBi StyledBox-sc-13pk1d4-0 jSoqeB"
         disabled={true}
+        onClick={[Function]}
       >
         <button
           className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
           onBlur={[Function]}
-          onClick={[Function]}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -87,11 +87,11 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="sc-bwzfXH bSMLBi StyledBox-sc-13pk1d4-0 dbaTRa"
         disabled={true}
+        onClick={[Function]}
       >
         <button
           className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
           onBlur={[Function]}
-          onClick={[Function]}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -110,11 +110,11 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="sc-bwzfXH jcjjs StyledBox-sc-13pk1d4-0 kNjKIB"
         disabled={false}
+        onClick={[Function]}
       >
         <button
           className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
           onBlur={[Function]}
-          onClick={[Function]}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -133,11 +133,11 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 gTxMM"
         disabled={false}
+        onClick={[Function]}
       >
         <button
           className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
           onBlur={[Function]}
-          onClick={[Function]}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -156,11 +156,11 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="sc-bwzfXH bSMLBi StyledBox-sc-13pk1d4-0 kNjKIB"
         disabled={true}
+        onClick={[Function]}
       >
         <button
           className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
           onBlur={[Function]}
-          onClick={[Function]}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -179,11 +179,11 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="sc-bwzfXH bSMLBi StyledBox-sc-13pk1d4-0 gTxMM"
         disabled={true}
+        onClick={[Function]}
       >
         <button
           className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
           onBlur={[Function]}
-          onClick={[Function]}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -242,11 +242,11 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 <div
                   className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 cpZpyr"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -482,11 +482,11 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 <div
                   className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 gTxMM"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -506,11 +506,11 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 <div
                   className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -1721,11 +1721,11 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                     <div
                       className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 cpZpyr"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -1961,11 +1961,11 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                     <div
                       className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -1985,11 +1985,11 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                     <div
                       className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -2592,11 +2592,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     <div
                       className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 cpZpyr"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -2832,11 +2832,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     <div
                       className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -2856,11 +2856,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     <div
                       className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -3463,11 +3463,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     <div
                       className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 cpZpyr"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -3703,11 +3703,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     <div
                       className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -3727,11 +3727,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     <div
                       className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -4334,11 +4334,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     <div
                       className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 cpZpyr"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -4574,11 +4574,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     <div
                       className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -4598,11 +4598,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     <div
                       className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -5192,11 +5192,11 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                     <div
                       className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 cpZpyr"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -5432,11 +5432,11 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                     <div
                       className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -5456,11 +5456,11 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                     <div
                       className="sc-bwzfXH ipqlOR StyledBox-sc-13pk1d4-0 itJnqW"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -5558,11 +5558,11 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
                   <div
                     className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 cpZpyr"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 ooFkS"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -5699,11 +5699,11 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
                 <div
                   className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -5842,11 +5842,11 @@ exports[`Storyshots Modals/Tx Details With Long Strings 1`] = `
                   <div
                     className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 cpZpyr"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 ooFkS"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -5983,11 +5983,11 @@ exports[`Storyshots Modals/Tx Details With Long Strings 1`] = `
                 <div
                   className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -6402,7 +6402,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                 Check your primary email inbox
               </span>
               <span
-                className="StyledText-sc-1sadyjn-0 bzCfuH"
+                className="StyledText-sc-1sadyjn-0 iMcLZZ"
                 size="large"
               >
                 joe@example.com
@@ -6419,61 +6419,89 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
             className="StyledBox-sc-13pk1d4-0 dYYVDt"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 dXkozV"
+              className="StyledBox-sc-13pk1d4-0 cjQCwS"
             >
               <div
-                className="sc-bwzfXH jcjjs StyledBox-sc-13pk1d4-0 kNjKIB"
+                className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 jiBgGV"
                 disabled={false}
+                onClick={[Function]}
               >
                 <button
                   className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                   onBlur={[Function]}
-                  onClick={[Function]}
                   onFocus={[Function]}
                   onMouseOut={[Function]}
                   onMouseOver={[Function]}
                   type="button"
-                />
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                  >
+                    Help
+                  </span>
+                </button>
               </div>
               <div
                 className="StyledBox-sc-13pk1d4-0 fkVmwz"
               >
                 <a
                   href="https://outlook.live.com/"
+                  style={
+                    Object {
+                      "textDecoration": "none",
+                    }
+                  }
                   target="blank"
                 >
                   <div
-                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 kuLjOZ"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
                       type="button"
-                    />
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hAoqWS"
+                      >
+                        Outlook
+                      </span>
+                    </button>
                   </div>
                 </a>
                 <a
                   href="https://mail.google.com"
+                  style={
+                    Object {
+                      "textDecoration": "none",
+                    }
+                  }
                   target="blank"
                 >
                   <div
-                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 htZrgw"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
                       type="button"
-                    />
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hAoqWS"
+                      >
+                        Gmail
+                      </span>
+                    </button>
                   </div>
                 </a>
               </div>
@@ -6534,7 +6562,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                 className="StyledText-sc-1sadyjn-0 blZDcL"
                 size="large"
               >
-                We’ve sent you a secure link to view your data lookup. Please be sure to check your spam folder too.
+                If your email is registered, you will receive a secure link to manage your data. Please be sure to check your spam folder too.
               </span>
             </div>
           </div>
@@ -6542,61 +6570,89 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
             className="StyledBox-sc-13pk1d4-0 dYYVDt"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 dXkozV"
+              className="StyledBox-sc-13pk1d4-0 cjQCwS"
             >
               <div
-                className="sc-bwzfXH jcjjs StyledBox-sc-13pk1d4-0 kNjKIB"
+                className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 jiBgGV"
                 disabled={false}
+                onClick={[Function]}
               >
                 <button
                   className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                   onBlur={[Function]}
-                  onClick={[Function]}
                   onFocus={[Function]}
                   onMouseOut={[Function]}
                   onMouseOver={[Function]}
                   type="button"
-                />
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                  >
+                    Help
+                  </span>
+                </button>
               </div>
               <div
                 className="StyledBox-sc-13pk1d4-0 fkVmwz"
               >
                 <a
                   href="https://outlook.live.com/"
+                  style={
+                    Object {
+                      "textDecoration": "none",
+                    }
+                  }
                   target="blank"
                 >
                   <div
-                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 kuLjOZ"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
                       type="button"
-                    />
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hAoqWS"
+                      >
+                        Outlook
+                      </span>
+                    </button>
                   </div>
                 </a>
                 <a
                   href="https://mail.google.com"
+                  style={
+                    Object {
+                      "textDecoration": "none",
+                    }
+                  }
                   target="blank"
                 >
                   <div
-                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 htZrgw"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
                       type="button"
-                    />
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hAoqWS"
+                      >
+                        Gmail
+                      </span>
+                    </button>
                   </div>
                 </a>
               </div>
@@ -6648,18 +6704,24 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                 Looks good! Next we’ll start the lookup process. It can take up to 30 days.
               </span>
               <div
-                className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
+                className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 gOPSgE"
                 disabled={false}
+                onClick={[Function]}
               >
                 <button
                   className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                   onBlur={[Function]}
-                  onClick={[Function]}
                   onFocus={[Function]}
                   onMouseOut={[Function]}
                   onMouseOver={[Function]}
                   type="button"
-                />
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 hAoqWS"
+                  >
+                    Continue
+                  </span>
+                </button>
               </div>
             </div>
           </div>
@@ -6691,11 +6753,15 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                       />
                     </svg>
                   </div>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jACBeu"
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kFtjvu"
                   >
-                    joe@primary.com
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      joe@primary.com
+                    </span>
+                  </div>
                 </div>
               </div>
               <div
@@ -6720,11 +6786,15 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                       />
                     </svg>
                   </div>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jACBeu"
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kFtjvu"
                   >
-                    joe@secondary.com
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      joe@secondary.com
+                    </span>
+                  </div>
                 </div>
               </div>
               <div
@@ -6749,11 +6819,15 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                       />
                     </svg>
                   </div>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jACBeu"
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kFtjvu"
                   >
-                    joe@ternary.com
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      joe@ternary.com
+                    </span>
+                  </div>
                 </div>
               </div>
               <div
@@ -6891,11 +6965,15 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
                       />
                     </svg>
                   </div>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jACBeu"
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kFtjvu"
                   >
-                    joe@primary.com
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      joe@primary.com
+                    </span>
+                  </div>
                 </div>
               </div>
               <div
@@ -6907,25 +6985,38 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 ewlqCe"
                   />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jACBeu"
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kFtjvu"
                   >
-                    joe@secondary.com
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      joe@secondary.com
+                    </span>
+                  </div>
                 </div>
                 <div
                   className="StyledBox-sc-13pk1d4-0 ecXqiZ"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 dcNgrw"
+                    className="sc-bwzfXH hduSMq StyledBox-sc-13pk1d4-0 znpvc"
+                    disabled={false}
                     onClick={[Function]}
-                    style={
-                      Object {
-                        "cursor": "pointer",
-                      }
-                    }
                   >
-                    Confirm
+                    <button
+                      className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hAoqWS"
+                      >
+                        Confirm
+                      </span>
+                    </button>
                   </div>
                   <div
                     className="StyledBox-sc-13pk1d4-0 gNPXuO"
@@ -6973,11 +7064,15 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
                       />
                     </svg>
                   </div>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jACBeu"
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kFtjvu"
                   >
-                    joe@ternary.com
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      joe@ternary.com
+                    </span>
+                  </div>
                 </div>
               </div>
               <div
@@ -7028,15 +7123,24 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
                   className="StyledBox-sc-13pk1d4-0 ecXqiZ"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 dcNgrw"
+                    className="sc-bwzfXH hduSMq StyledBox-sc-13pk1d4-0 znpvc"
+                    disabled={false}
                     onClick={[Function]}
-                    style={
-                      Object {
-                        "cursor": "pointer",
-                      }
-                    }
                   >
-                    Confirm
+                    <button
+                      className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hAoqWS"
+                      >
+                        Confirm
+                      </span>
+                    </button>
                   </div>
                   <div
                     className="StyledBox-sc-13pk1d4-0 gNPXuO"
@@ -7127,59 +7231,75 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
               className="StyledBox-sc-13pk1d4-0 dYYVDt"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 iYAKkG"
+                className="StyledBox-sc-13pk1d4-0 HYOFc"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 kkLomF"
-                  style={
-                    Object {
-                      "position": "relative",
-                    }
-                  }
-                >
-                  <span
-                    className="sc-kEYyzF bpGiud"
-                    value=""
-                  >
-                    Primary email
-                  </span>
-                  <input
-                    className="sc-kkGfuU fwswTs"
-                    onChange={[Function]}
-                    type="text"
-                    value=""
-                  />
-                </div>
-                <div
-                  className="StyledBox-sc-13pk1d4-0 fFBfW"
+                  className="StyledBox-sc-13pk1d4-0 dtqOxT"
                 >
                   <div
-                    className="sc-bwzfXH jcjjs StyledBox-sc-13pk1d4-0 kNjKIB"
-                    disabled={false}
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                    style={
+                      Object {
+                        "position": "relative",
+                      }
+                    }
                   >
-                    <button
-                      className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
-                      onBlur={[Function]}
-                      onClick={[Function]}
-                      onFocus={[Function]}
-                      onMouseOut={[Function]}
-                      onMouseOver={[Function]}
-                      type="button"
+                    <span
+                      className="sc-kEYyzF bpGiud"
+                      value=""
+                    >
+                      Primary email
+                    </span>
+                    <input
+                      className="sc-kkGfuU fwswTs"
+                      onChange={[Function]}
+                      type="text"
+                      value=""
                     />
                   </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 highgf"
+                >
                   <div
-                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 AjHta"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
                       type="button"
-                    />
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 jLZAWR"
+                      >
+                        Cancel
+                      </span>
+                    </button>
+                  </div>
+                  <div
+                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 htZrgw"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hAoqWS"
+                      >
+                        Continue
+                      </span>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -7243,38 +7363,51 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                   If you think you might have data with us, you can ask us to take a look into our systems to check. If we find something we’ll give you options to download or delete your data.
                 </span>
                 <span
-                  className="StyledText-sc-1sadyjn-0 byYBMa"
+                  className="StyledText-sc-1sadyjn-0 bJFdyi"
                   size="large"
                 >
                   If you’ve made a previous data lookup request you can check in on its progress too.
                 </span>
                 <div
-                  className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
+                  className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 hurRLl"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
                     type="button"
-                  />
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Request a data lookup
+                    </span>
+                  </button>
                 </div>
                 <div
                   className="sc-bwzfXH jcjjs StyledBox-sc-13pk1d4-0 kNjKIB"
+                  color="dark-4"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
                     type="button"
-                  />
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      Check an existing request
+                    </span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -7336,75 +7469,92 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
             className="StyledBox-sc-13pk1d4-0 dYYVDt"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 iYAKkG"
+              className="StyledBox-sc-13pk1d4-0 HYOFc"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 HYOFc"
-                style={
-                  Object {
-                    "position": "relative",
-                  }
-                }
-              >
-                <span
-                  className="sc-kEYyzF bpGiud"
-                  value=""
-                >
-                  Enter code
-                </span>
-                <input
-                  className="sc-kkGfuU jdbqpx"
-                  onChange={[Function]}
-                  type="text"
-                  value=""
-                />
-              </div>
-              <span
-                className="StyledText-sc-1sadyjn-0 xtuBx"
-              >
-                The entered code is incorrect
-              </span>
-              <span
-                className="StyledText-sc-1sadyjn-0 iHidIJ"
-                onClick={[Function]}
-                style={
-                  Object {
-                    "cursor": "pointer",
-                  }
-                }
-              >
-                Resend code
-              </span>
-              <div
-                className="StyledBox-sc-13pk1d4-0 fFBfW"
+                className="StyledBox-sc-13pk1d4-0 dtqOxT"
               >
                 <div
-                  className="sc-bwzfXH jcjjs StyledBox-sc-13pk1d4-0 kNjKIB"
-                  disabled={false}
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  style={
+                    Object {
+                      "position": "relative",
+                    }
+                  }
                 >
-                  <button
-                    className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
-                    onBlur={[Function]}
-                    onClick={[Function]}
-                    onFocus={[Function]}
-                    onMouseOut={[Function]}
-                    onMouseOver={[Function]}
-                    type="button"
+                  <span
+                    className="sc-kEYyzF bpGiud"
+                    value=""
+                  >
+                    Enter code
+                  </span>
+                  <input
+                    className="sc-kkGfuU jdbqpx"
+                    onChange={[Function]}
+                    type="text"
+                    value=""
                   />
                 </div>
+                <span
+                  className="StyledText-sc-1sadyjn-0 xtuBx"
+                >
+                  The entered code is incorrect
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 hXKBdb"
+                  onClick={[Function]}
+                  style={
+                    Object {
+                      "cursor": "pointer",
+                      "pointerEvents": "initial",
+                    }
+                  }
+                >
+                  Resend code
+                </span>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 highgf"
+              >
                 <div
-                  className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
+                  className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 AjHta"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
                     type="button"
-                  />
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      Cancel
+                    </span>
+                  </button>
+                </div>
+                <div
+                  className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 htZrgw"
+                  disabled={false}
+                  onClick={[Function]}
+                >
+                  <button
+                    className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Confirm
+                    </span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -7466,70 +7616,87 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
             className="StyledBox-sc-13pk1d4-0 dYYVDt"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 iYAKkG"
+              className="StyledBox-sc-13pk1d4-0 HYOFc"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 HYOFc"
-                style={
-                  Object {
-                    "position": "relative",
-                  }
-                }
-              >
-                <span
-                  className="sc-kEYyzF bpGiud"
-                  value=""
-                >
-                  Enter code
-                </span>
-                <input
-                  className="sc-kkGfuU fwswTs"
-                  onChange={[Function]}
-                  type="text"
-                  value=""
-                />
-              </div>
-              <span
-                className="StyledText-sc-1sadyjn-0 iHidIJ"
-                onClick={[Function]}
-                style={
-                  Object {
-                    "cursor": "pointer",
-                  }
-                }
-              >
-                Resend code
-              </span>
-              <div
-                className="StyledBox-sc-13pk1d4-0 fFBfW"
+                className="StyledBox-sc-13pk1d4-0 dtqOxT"
               >
                 <div
-                  className="sc-bwzfXH jcjjs StyledBox-sc-13pk1d4-0 kNjKIB"
-                  disabled={false}
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  style={
+                    Object {
+                      "position": "relative",
+                    }
+                  }
                 >
-                  <button
-                    className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
-                    onBlur={[Function]}
-                    onClick={[Function]}
-                    onFocus={[Function]}
-                    onMouseOut={[Function]}
-                    onMouseOver={[Function]}
-                    type="button"
+                  <span
+                    className="sc-kEYyzF bpGiud"
+                    value=""
+                  >
+                    Enter code
+                  </span>
+                  <input
+                    className="sc-kkGfuU fwswTs"
+                    onChange={[Function]}
+                    type="text"
+                    value=""
                   />
                 </div>
+                <span
+                  className="StyledText-sc-1sadyjn-0 hXKBdb"
+                  onClick={[Function]}
+                  style={
+                    Object {
+                      "cursor": "pointer",
+                      "pointerEvents": "initial",
+                    }
+                  }
+                >
+                  Resend code
+                </span>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 highgf"
+              >
                 <div
-                  className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
+                  className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 AjHta"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
                     type="button"
-                  />
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      Cancel
+                    </span>
+                  </button>
+                </div>
+                <div
+                  className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 htZrgw"
+                  disabled={false}
+                  onClick={[Function]}
+                >
+                  <button
+                    className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Confirm
+                    </span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -7718,12 +7885,22 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
               <div
                 className="StyledBox-sc-13pk1d4-0 iYAKkG"
               >
-                <span
-                  className="StyledText-sc-1sadyjn-0 dKhuWp"
-                  size="21px"
+                <div
+                  className="StyledBox-sc-13pk1d4-0 bVKFSc"
                 >
-                  Phone number
-                </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bDEmrL"
+                    size="21px"
+                  >
+                    Phone number
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 soHsX"
+                    size="21px"
+                  >
+                    (optional)
+                  </span>
+                </div>
                 <span
                   className="StyledText-sc-1sadyjn-0 gQRgzj"
                   size="14px"
@@ -7815,12 +7992,22 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
               <div
                 className="StyledBox-sc-13pk1d4-0 iYAKkG"
               >
-                <span
-                  className="StyledText-sc-1sadyjn-0 dKhuWp"
-                  size="21px"
+                <div
+                  className="StyledBox-sc-13pk1d4-0 bVKFSc"
                 >
-                  Address
-                </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bDEmrL"
+                    size="21px"
+                  >
+                    Address
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 soHsX"
+                    size="21px"
+                  >
+                    (optional)
+                  </span>
+                </div>
                 <span
                   className="StyledText-sc-1sadyjn-0 gQRgzj"
                   size="14px"
@@ -7968,18 +8155,24 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
         </div>
       </div>
       <div
-        className="sc-bwzfXH jcjjs StyledBox-sc-13pk1d4-0 kNjKIB"
+        className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 fdVDWf"
         disabled={false}
+        onClick={[Function]}
       >
         <button
           className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
           onBlur={[Function]}
-          onClick={[Function]}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
           type="button"
-        />
+        >
+          <span
+            className="StyledText-sc-1sadyjn-0 hAoqWS"
+          >
+            Continue
+          </span>
+        </button>
       </div>
     </div>
   </div>
@@ -8042,25 +8235,36 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
               className="StyledBox-sc-13pk1d4-0 dYYVDt"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 fzBsz"
+                className="StyledBox-sc-13pk1d4-0 cWkKuG"
               >
                 <a
                   href="https://www.chevrolet.com/"
+                  style={
+                    Object {
+                      "textDecoration": "none",
+                    }
+                  }
                   target="blank"
                 >
                   <div
-                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
+                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 fVrJHT"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
                       type="button"
-                    />
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hAoqWS"
+                      >
+                        Continue to chevrolet.com
+                      </span>
+                    </button>
                   </div>
                 </a>
               </div>
@@ -8129,11 +8333,11 @@ exports[`Storyshots Screens/Identity Home 1`] = `
                   <div
                     className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 jSoqeB"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}

@@ -14,6 +14,7 @@ const CheckPhone = () => {
 
       <CheckPhoneScreen
         error={phone.error}
+        loading={phone.loading}
         phone={phone.phone}
         onConfirm={phone.onConfirm}
         onResend={phone.onResend}

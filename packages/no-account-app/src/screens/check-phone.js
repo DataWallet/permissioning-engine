@@ -1,4 +1,6 @@
-import React, {useEffect, useState} from 'react';
+import React, {Fragment, useEffect, useState} from 'react';
+
+import Back from '@datawallet/ui/components/back';
 import CheckPhone from '@datawallet/ui/screens/data-lookup/check-phone';
 
 import {
@@ -10,30 +12,42 @@ const CheckPhoneContainer = ({history, location, match}) => {
   const {id} = match.params;
   const {phone} = location.state;
   const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const sendMessage = () => {
-    askPhoneVerification(id, phone);
-  };
+  async function sendMessage() {
+    setLoading(true);
+    await askPhoneVerification(id, phone);
+    setLoading(false);
+  }
 
-  useEffect(sendMessage, [id]);
+  useEffect(() => {
+    sendMessage();
+  }, [id]);
 
   async function onConfirm(code) {
     try {
+      setLoading(true);
       await sendConfirmationCode(id, phone, code);
+      setLoading(false);
       history.push(`/confirm-identity/${id}`);
     } catch (e) {
       setError(true);
+      setLoading(false);
     }
   }
 
   return (
-    <CheckPhone
-      error={error}
-      phone={phone}
-      onConfirm={onConfirm}
-      onResend={sendMessage}
-      onCancel={() => history.push(`/confirm-identity/${id}`)}
-    />
+    <Fragment>
+      <Back url={`/confirm-identity/${id}`} />
+      <CheckPhone
+        error={error}
+        loading={loading}
+        phone={phone}
+        onConfirm={onConfirm}
+        onResend={sendMessage}
+        onCancel={() => history.push(`/confirm-identity/${id}`)}
+      />
+    </Fragment>
   );
 };
 

@@ -30,13 +30,22 @@ const PhoneForm = ({phones, errors, setPhones}) => {
       render={() => (
         <Box width="606px">
           <Box pad="large">
-            <FormattedText
-              id="phone.title"
-              defaultMessage="Phone number"
-              margin={{bottom: 'small'}}
-              size="21px"
-              weight="bold"
-            />
+            <Box direction="row" align="center" margin={{bottom: 'small'}}>
+              <FormattedText
+                id="phone.title"
+                defaultMessage="Phone number"
+                size="21px"
+                weight="bold"
+              />
+              <FormattedText
+                id="phone.optional"
+                defaultMessage="(optional)"
+                size="21px"
+                color="dark-2"
+                weight="bold"
+                margin={{left: 'small'}}
+              />
+            </Box>
             <FormattedText
               id="phone.subtitle"
               defaultMessage="We need your phone number to check if we have data associated with it. You’ll need to verify each phone number you send us."

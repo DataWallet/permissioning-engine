@@ -3,6 +3,9 @@ import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import {Checkmark, Close} from 'grommet-icons';
 
+import Button from '../button';
+import FormattedText from '../formatted-text';
+
 const Checked = ({checked}) => (
   <Box
     background={checked ? 'primary' : 'transparent'}
@@ -53,19 +56,20 @@ const Remove = props => (
 );
 
 const ConfirmButton = ({isSent, ...props}) => (
-  <Box
+  <Button
+    {...props}
     background={isSent ? 'dark-4' : 'primary'}
     width="90px"
     height="32px"
-    justify="center"
-    align="center"
-    round="10px"
     margin={{right: 'small'}}
-    style={{cursor: 'pointer'}}
-    {...props}
-  >
-    {isSent ? 'Resend' : 'Confirm'}
-  </Box>
+    label={
+      <FormattedText
+        id="container.btn.help"
+        defaultMessage={isSent ? 'Resend' : 'Confirm'}
+        color={isSent ? 'dark-2' : 'light-1'}
+      />
+    }
+  />
 );
 
 ConfirmButton.propTypes = {
@@ -88,7 +92,12 @@ export const EmailConfirmation = ({email, confirmed, onConfirm, onRemove}) => {
     <Row confirmed={confirmed}>
       <Box direction="row" align="center" height="32px">
         <Checked checked={confirmed} />
-        <Text margin={{left: 'medium'}}>{email}</Text>
+        <Box margin={{left: 'medium'}}>
+          <Text>{email}</Text>
+          {isSent && (
+            <Text color="dark-2">Confirmation sent. Check your inbox.</Text>
+          )}
+        </Box>
       </Box>
       {!confirmed && (
         <Box direction="row" align="center">
