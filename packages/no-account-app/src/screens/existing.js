@@ -1,5 +1,8 @@
-import React from 'react';
+import React, {Fragment} from 'react';
+
+import Back from '@datawallet/ui/components/back';
 import Existing from '@datawallet/ui/screens/data-lookup/existing-request';
+
 import {askDataResults} from '../services/data-lookup';
 
 const ExistingContainer = ({history}) => {
@@ -9,7 +12,10 @@ const ExistingContainer = ({history}) => {
   }
 
   return (
-    <Existing onCancel={() => history.push('/')} onContinue={onContinue} />
+    <Fragment>
+      <Back url="/" />
+      <Existing onCancel={() => history.push('/')} onContinue={onContinue} />
+    </Fragment>
   );
 };
 

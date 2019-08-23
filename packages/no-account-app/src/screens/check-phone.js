@@ -1,4 +1,6 @@
-import React, {useEffect, useState} from 'react';
+import React, {Fragment, useEffect, useState} from 'react';
+
+import Back from '@datawallet/ui/components/back';
 import CheckPhone from '@datawallet/ui/screens/data-lookup/check-phone';
 
 import {
@@ -27,13 +29,16 @@ const CheckPhoneContainer = ({history, location, match}) => {
   }
 
   return (
-    <CheckPhone
-      error={error}
-      phone={phone}
-      onConfirm={onConfirm}
-      onResend={sendMessage}
-      onCancel={() => history.push(`/confirm-identity/${id}`)}
-    />
+    <Fragment>
+      <Back url={`/confirm-identity/${id}`} />
+      <CheckPhone
+        error={error}
+        phone={phone}
+        onConfirm={onConfirm}
+        onResend={sendMessage}
+        onCancel={() => history.push(`/confirm-identity/${id}`)}
+      />
+    </Fragment>
   );
 };
 
