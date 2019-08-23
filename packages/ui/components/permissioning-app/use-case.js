@@ -14,6 +14,17 @@ const PlaceholderBox = styled(Box)`
   }
 `;
 
+const Badge = styled(Button)`
+  cursor: unset;
+  > span {
+    /*
+      idk why it needs to be 18px to be perfectly centered
+      maybe capital letters?
+    */
+    line-height: 18px;
+  }
+`;
+
 export function UseCasePlaceholder() {
   const nameLineHeight = 20;
   const shortDescLineHeight = 14;
@@ -209,17 +220,21 @@ const UseCase = ({
         pad={{horizontal: 'medium', vertical: 'medium'}}
         flex={{grow: 1}}
         border={{side: 'top', color: 'light-2'}}
+        wrap
+        gap="small"
       >
         {dataPointGroups.map(entry => (
           <Box
             key={entry.id}
             align="center"
             justify="center"
-            margin={{horizontal: 'xsmall'}}
+            flex={{shrink: 0}}
+            margin={{bottom: 'small'}}
             background="light-2"
             round="medium"
           >
-            <Button
+            <Badge
+              type="label"
               label={
                 <Text color="dark-2" size="small" weight={400}>
                   {entry.name}
