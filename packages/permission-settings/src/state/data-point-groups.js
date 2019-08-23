@@ -1,15 +1,38 @@
 import {useState} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
+import {DUMMY_USER, ACTIONS} from '@datawallet/constants/cosmos';
 import {addRequests} from '../services/requests';
 import {useUser} from './user';
 import useFetch from '../utils/use-fetch';
 import {getDataPointGroups} from '../services/data-point-groups';
+import {
+  addOptedOutUseCasesToUser,
+  getAllUseCases,
+  getOptedOutUseCases,
+} from '../services/use-cases';
 
 const isSuperset = R.compose(
   R.isEmpty,
   R.flip(R.without),
 );
+
+const findRelevantUseCaseIds = ({
+  dataPointGroupIds,
+  useCases,
+  optedOutUseCaseIds,
+}) =>
+  R.pipe(
+    R.filter(
+      R.pipe(
+        R.path(['dataPointGroups']),
+        R.map(R.path(['id'])),
+        R.find(id => R.includes(id, dataPointGroupIds)),
+      ),
+    ),
+    R.map(R.path(['useCase', 'id'])),
+    R.without(optedOutUseCaseIds),
+  )(useCases);
 
 export function useDataPointGroups() {
   const {userId} = useUser();
@@ -28,14 +51,30 @@ export function useDataPointGroups() {
     setDataPointGroups,
   );
 
-  const statefulRequest = async (action, ids) => {
+  const statefulRequest = async (action, dataPointGroupIds) => {
     setRequesting(true);
     try {
-      await addRequests(userId, action, ids);
+      await addRequests(userId, action, dataPointGroupIds);
       await fetch();
     } catch (err) {
       // todo ?
     }
+    if (action === ACTIONS.DELETE) {
+      const [useCases, optedOutUseCaseIds] = await Promise.all([
+        getAllUseCases(),
+        getOptedOutUseCases(userId),
+      ]);
+      const relevantUseCaseIds = findRelevantUseCaseIds({
+        dataPointGroupIds,
+        useCases,
+        optedOutUseCaseIds,
+      });
+
+      if (relevantUseCaseIds.length) {
+        await addOptedOutUseCasesToUser(DUMMY_USER.id, relevantUseCaseIds);
+      }
+    }
+    setSelectedDataPointGroups([]);
     setRequesting(false);
   };
 
@@ -55,8 +94,8 @@ export function useDataPointGroups() {
         setSelectedDataPointGroups(R.union(ids));
       }
     },
-    onDownloadSelected: ids => statefulRequest('download', ids),
-    onDeleteSelected: ids => statefulRequest('delete', ids),
+    onDownloadSelected: ids => statefulRequest(ACTIONS.DOWNLOAD, ids),
+    onDeleteSelected: ids => statefulRequest(ACTIONS.DELETE, ids),
   };
 }
 

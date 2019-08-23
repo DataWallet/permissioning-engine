@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import {Box, Button, Collapsible, Text, ThemeContext} from 'grommet';
 import PropTypes from 'prop-types';
 import ContentLoader from 'react-content-loader';
+import {BLOCKCHAIN_EXPLORER_URL} from '@datawallet/constants/urls';
 import FormattedText from '../formatted-text';
 import TxDetailsModal from '../../modals/permissioning-app/tx-details-modal';
 import Toggle from '../toggle';
@@ -247,7 +248,7 @@ const UseCase = ({
       {permissionModalVisible && (
         <TxDetailsModal
           {...txDetailsParams}
-          explorerUrl={`${process.env.BLOCKCHAIN_EXPLORER_URL}/transaction/${txDetailsParams.transactionHash}`}
+          explorerUrl={`${BLOCKCHAIN_EXPLORER_URL}/transaction/${txDetailsParams.transactionHash}`}
           onDismiss={() => setPermissionModalVisibility(false)}
         />
       )}

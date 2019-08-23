@@ -3,6 +3,7 @@ import {Link} from 'react-router-dom';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import {Box, Button, Text, ThemeContext} from 'grommet';
+import {BLOCKCHAIN_EXPLORER_URL} from '@datawallet/constants/urls';
 import FormattedText from '../../components/formatted-text';
 import TxDetailsModal from '../../modals/permissioning-app/tx-details-modal';
 import {BlockchainIcon} from '../../components/permissioning-app/block-chain-icon';
@@ -59,7 +60,7 @@ const ActivityRecord = ({
       {permissionModalVisible && (
         <TxDetailsModal
           {...txDetailsParams}
-          explorerUrl={`${process.env.BLOCKCHAIN_EXPLORER_URL}/transaction/${txDetailsParams.transactionHash}`}
+          explorerUrl={`${BLOCKCHAIN_EXPLORER_URL}/transaction/${txDetailsParams.transactionHash}`}
           onDismiss={() => setPermissionModalVisibility(false)}
         />
       )}

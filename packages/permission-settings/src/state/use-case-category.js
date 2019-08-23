@@ -5,7 +5,7 @@ import {DUMMY_USER} from '@datawallet/constants/cosmos';
 
 import {
   getUseCaseCategory,
-  addOptedOutUseCaseToUser,
+  addOptedOutUseCasesToUser,
   removeOptedOutUseCaseFromUser,
 } from '../services/use-cases';
 import useFetch from '../utils/use-fetch';
@@ -26,7 +26,7 @@ export function useUseCaseCategory() {
         }),
       );
       if (useCase.optedIn) {
-        await addOptedOutUseCaseToUser(DUMMY_USER.id, useCase.id);
+        await addOptedOutUseCasesToUser(DUMMY_USER.id, [useCase.id]);
       } else {
         await removeOptedOutUseCaseFromUser(DUMMY_USER.id, useCase.id);
       }

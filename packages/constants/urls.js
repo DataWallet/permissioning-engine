@@ -16,3 +16,7 @@ export const DUMMY_COMPANY_URL = isDev
 
 export const COSMOS_REST_URL =
   process.env.COSMOS_REST_URL || 'http://localhost:1317';
+
+export const BLOCKCHAIN_EXPLORER_URL = isDev
+  ? process.env.BLOCKCHAIN_EXPLORER_URL || 'http://localhost:3000'
+  : `https://explorer.${DOMAIN}.com`;

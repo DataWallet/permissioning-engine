@@ -45,13 +45,13 @@ export async function getUseCaseCategories() {
   return result;
 }
 
-export async function addOptedOutUseCaseToUser(user, useCaseId) {
+export async function addOptedOutUseCasesToUser(user, useCaseIds) {
   await fetch(`users/${user}/opted-out-use-cases`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({useCaseId}),
+    body: JSON.stringify(useCaseIds),
   });
 }
 
@@ -59,4 +59,14 @@ export async function removeOptedOutUseCaseFromUser(user, useCaseId) {
   await fetch(`users/${user}/opted-out-use-cases/${useCaseId}`, {
     method: 'DELETE',
   });
+}
+
+export async function getAllUseCases() {
+  const {useCases} = await fetch(`permissions/use-cases`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  }).then(res => res.json());
+  return useCases;
 }
