@@ -7,7 +7,7 @@ import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 import FormField from '../../components/form-field';
 
-const CheckPhone = ({error, phone, onResend, onCancel, onConfirm}) => {
+const CheckPhone = ({error, loading, phone, onResend, onCancel, onConfirm}) => {
   const [code, setCode] = useState('');
   const phoneEnd = phone.slice(-2);
 
@@ -52,10 +52,13 @@ const CheckPhone = ({error, phone, onResend, onCancel, onConfirm}) => {
               )}
 
               <Text
-                color="primary"
+                color={loading ? 'dark-2' : 'primary'}
                 onClick={onResend}
                 margin={{left: 'small', top: 'medium'}}
-                style={{cursor: 'pointer'}}
+                style={{
+                  cursor: 'pointer',
+                  pointerEvents: loading ? 'none' : 'initial',
+                }}
               >
                 Resend code
               </Text>
@@ -79,6 +82,7 @@ const CheckPhone = ({error, phone, onResend, onCancel, onConfirm}) => {
 
               <Button
                 primary
+                disabled={loading}
                 onClick={() => onConfirm(code)}
                 width="100px"
                 label={
@@ -99,6 +103,7 @@ const CheckPhone = ({error, phone, onResend, onCancel, onConfirm}) => {
 
 CheckPhone.propTypes = {
   error: PropTypes.bool.isRequired,
+  loading: PropTypes.bool.isRequired,
   phone: PropTypes.string.isRequired,
   onResend: PropTypes.func.isRequired,
   onCancel: PropTypes.func.isRequired,

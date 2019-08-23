@@ -31,6 +31,9 @@ const BtnContainer = styled(Box)`
         darken(0.1, props.theme.global.colors[props.border.color])};
     }
   }
+  & button {
+    outline: none;
+  }
 `;
 
 const Button = ({

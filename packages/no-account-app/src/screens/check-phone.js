@@ -12,19 +12,27 @@ const CheckPhoneContainer = ({history, location, match}) => {
   const {id} = match.params;
   const {phone} = location.state;
   const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const sendMessage = () => {
-    askPhoneVerification(id, phone);
-  };
+  async function sendMessage() {
+    setLoading(true);
+    await askPhoneVerification(id, phone);
+    setLoading(false);
+  }
 
-  useEffect(sendMessage, [id]);
+  useEffect(() => {
+    sendMessage();
+  }, [id]);
 
   async function onConfirm(code) {
     try {
+      setLoading(true);
       await sendConfirmationCode(id, phone, code);
+      setLoading(false);
       history.push(`/confirm-identity/${id}`);
     } catch (e) {
       setError(true);
+      setLoading(false);
     }
   }
 
@@ -33,6 +41,7 @@ const CheckPhoneContainer = ({history, location, match}) => {
       <Back url={`/confirm-identity/${id}`} />
       <CheckPhone
         error={error}
+        loading={loading}
         phone={phone}
         onConfirm={onConfirm}
         onResend={sendMessage}
