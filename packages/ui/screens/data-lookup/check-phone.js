@@ -12,7 +12,7 @@ const CheckPhone = ({error, loading, phone, onResend, onCancel, onConfirm}) => {
   const phoneEnd = phone.slice(-2);
 
   return (
-    <Box width="606px" alignSelf="center">
+    <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
       <RoundedBox
         withShadow={false}
         headerRender={() => (
