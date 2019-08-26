@@ -1,10 +1,10 @@
 import {stringify} from 'querystring';
-import {FRONT_END_URL, BACK_END_URL} from '@datawallet/constants/urls';
+import {BACK_END_URL} from '@datawallet/constants/urls';
 
 const SERVICE_URL = `${BACK_END_URL}/data-lookup`;
 // url the server should redirect to after confirming an identity
 // :id will be replaced by the correct ID on the server
-const CONFIRM_URL = `${FRONT_END_URL}/confirm-identity/:id`;
+const CONFIRM_URL = `${window.origin}/confirm-identity/:id`;
 
 function get(endpoint, params) {
   return fetch(`${SERVICE_URL}${endpoint}?${stringify(params)}`, {
