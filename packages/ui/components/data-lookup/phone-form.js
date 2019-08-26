@@ -62,7 +62,9 @@ const PhoneForm = ({phones, errors, setPhones}) => {
             >
               <FormField
                 error={errors[i]}
-                placeholder={`Phone number ${i ? i + 1 : ''}`}
+                placeholder={
+                  Phone ? `Phone number ${i ? i + 1 : ''}` : '+1 (555) 555-1234'
+                }
                 value={Phone}
                 onChange={changePhone(i)}
                 onRemove={i > 0 ? () => removePhone(i) : null}

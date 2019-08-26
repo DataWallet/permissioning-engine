@@ -34,7 +34,7 @@ function validateEmail(email) {
 function validatePhone(phone) {
   return !phone || (isMobilePhone(phone) && phone[0] === '+')
     ? null
-    : 'Phone number should be of the form +15005550000';
+    : 'Phone number should be of the form +1 (555) 555-1234';
 }
 
 function validateAddress(address) {
