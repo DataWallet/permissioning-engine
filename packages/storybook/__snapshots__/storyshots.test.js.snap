@@ -6419,7 +6419,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
             className="StyledBox-sc-13pk1d4-0 dYYVDt"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 cjQCwS"
+              className="StyledBox-sc-13pk1d4-0 bDvWxo"
             >
               <div
                 className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 jiBgGV"
@@ -6527,7 +6527,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 LwNes"
+      className="StyledBox-sc-13pk1d4-0 iMmnHq"
     >
       <div
         className="StyledBox-sc-13pk1d4-0 kaCgjj"
@@ -6570,7 +6570,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
             className="StyledBox-sc-13pk1d4-0 dYYVDt"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 cjQCwS"
+              className="StyledBox-sc-13pk1d4-0 bDvWxo"
             >
               <div
                 className="sc-bwzfXH ljOwNy StyledBox-sc-13pk1d4-0 jiBgGV"
@@ -6678,7 +6678,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 LwNes"
+      className="StyledBox-sc-13pk1d4-0 iMmnHq"
     >
       <div
         className="StyledBox-sc-13pk1d4-0 kaCgjj"
@@ -6910,7 +6910,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 LwNes"
+      className="StyledBox-sc-13pk1d4-0 iMmnHq"
     >
       <div
         className="StyledBox-sc-13pk1d4-0 kaCgjj"
@@ -7188,10 +7188,15 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 kdCaHd"
+      className="StyledBox-sc-13pk1d4-0 JFPdp"
+      style={
+        Object {
+          "maxWidth": 1200,
+        }
+      }
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 bDHdes"
+        className="StyledBox-sc-13pk1d4-0 fGjvpV"
       />
       <div
         className="StyledBox-sc-13pk1d4-0 dzKXCZ"
@@ -7232,6 +7237,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 HYOFc"
+                onKeyDown={[Function]}
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 dtqOxT"
@@ -7282,8 +7288,8 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                     </button>
                   </div>
                   <div
-                    className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 htZrgw"
-                    disabled={false}
+                    className="sc-bwzfXH bSMLBi StyledBox-sc-13pk1d4-0 htZrgw"
+                    disabled={true}
                     onClick={[Function]}
                   >
                     <button
@@ -7325,10 +7331,15 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 kdCaHd"
+      className="StyledBox-sc-13pk1d4-0 JFPdp"
+      style={
+        Object {
+          "maxWidth": 1200,
+        }
+      }
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 bDHdes"
+        className="StyledBox-sc-13pk1d4-0 fGjvpV"
       />
       <div
         className="StyledBox-sc-13pk1d4-0 dzKXCZ"
@@ -7495,11 +7506,6 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                     value=""
                   />
                 </div>
-                <span
-                  className="StyledText-sc-1sadyjn-0 xtuBx"
-                >
-                  The entered code is incorrect
-                </span>
                 <span
                   className="StyledText-sc-1sadyjn-0 hXKBdb"
                   onClick={[Function]}
@@ -7721,7 +7727,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 LwNes"
+      className="StyledBox-sc-13pk1d4-0 iMmnHq"
     >
       <div
         className="StyledBox-sc-13pk1d4-0 kaCgjj"
@@ -7923,7 +7929,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                     className="sc-kkGfuU jKdEGv"
                     value=""
                   >
-                    Phone number 
+                    +1 (555) 555-1234
                   </span>
                   <input
                     className="sc-iAyFgw jmGdlh"
@@ -8192,10 +8198,15 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 kdCaHd"
+      className="StyledBox-sc-13pk1d4-0 JFPdp"
+      style={
+        Object {
+          "maxWidth": 1200,
+        }
+      }
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 bDHdes"
+        className="StyledBox-sc-13pk1d4-0 fGjvpV"
       />
       <div
         className="StyledBox-sc-13pk1d4-0 dzKXCZ"
