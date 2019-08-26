@@ -15,6 +15,7 @@ const RequestContainer = ({children, ...props}) => (
     }}
     pad={{vertical: '96px'}}
     justify="center"
+    align="center"
     style={{backgroundAttachment: 'fixed', position: 'relative'}}
   >
     {children}

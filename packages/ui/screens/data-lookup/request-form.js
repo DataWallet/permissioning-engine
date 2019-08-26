@@ -1,7 +1,8 @@
 import React, {useState} from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
-import {isEmail, isMobilePhone} from 'validator';
+import isMobilePhone from 'validator/lib/isMobilePhone';
+import isEmail from 'validator/lib/isEmail';
 
 import Button from '../../components/button';
 import Header from '../../components/data-lookup/header';
@@ -78,7 +79,7 @@ const RequestForm = ({emails, phones, submitting, onSubmit}) => {
   }
 
   return (
-    <Box width="606px" alignSelf="center">
+    <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
       <Header />
 
       <EmailForm

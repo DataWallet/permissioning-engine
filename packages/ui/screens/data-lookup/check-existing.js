@@ -7,7 +7,7 @@ import EmailShortcuts from '../../components/data-lookup/email-shortcuts';
 
 const CheckExisting = ({email}) => {
   return (
-    <Box width="606px" alignSelf="center">
+    <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
       <RoundedBox
         withShadow={false}
         headerRender={() => (
