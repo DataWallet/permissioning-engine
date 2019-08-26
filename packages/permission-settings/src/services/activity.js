@@ -12,8 +12,10 @@ export async function getActivity(userId) {
       R.prop('useCaseId'),
       activity => ({
         ...activity,
-        useCaseCategoryId: categories.find(c =>
-          c.useCaseIds.find(id => id === activity.useCaseId),
+        useCaseCategoryId: (
+          categories.find(c =>
+            c.useCaseIds.find(id => id === activity.useCaseId),
+          ) || {}
         ).id,
       }),
       R.identity(),
