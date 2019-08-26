@@ -9,6 +9,7 @@ import addCustomTheme from '@datawallet/ui/theme';
 import useTheme from '@datawallet/ui/use-theme';
 import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import {STATUSES} from '@datawallet/constants/cosmos';
+import ChevyBG from '@datawallet/ui/images/chevrolet-bg.png';
 import ActivityContainer from './containers/activity';
 import IdentityContainer from './containers/identity';
 import IdentityFormContainer from './containers/identity-form';
@@ -78,7 +79,13 @@ function App({intl}) {
   return (
     <Requests.Provider>
       <Helmet title={intl.formatMessage({id: 'app.title'})} />
-      <Container boxBackground="light-4" theme={theme}>
+      <Container
+        boxBackground={{
+          image: `url(${ChevyBG})`,
+          color: 'light-4',
+        }}
+        theme={theme}
+      >
         <Switch>
           <Redirect path="/" exact to="/data" />
 
