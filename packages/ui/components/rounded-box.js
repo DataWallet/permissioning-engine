@@ -26,7 +26,10 @@ const RoundedBox = ({
 }) => {
   return (
     <Box
-      style={{position: 'relative'}}
+      style={{
+        position: 'relative',
+        maxWidth: 576 /* TODO: remove this shite */,
+      }}
       margin={{bottom: 'large'}}
       align="center"
       flex={{shrink: 0}}
