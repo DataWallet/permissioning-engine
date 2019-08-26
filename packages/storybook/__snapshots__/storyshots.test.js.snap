@@ -9196,9 +9196,14 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
         <div
           className="sc-kkGfuU eoyCJJ"
         >
-          <a
-            href="/data"
+          <button
+            className="StyledButton-sc-323bzc-0 jMTvbD"
+            onBlur={[Function]}
             onClick={[Function]}
+            onFocus={[Function]}
+            onMouseOut={[Function]}
+            onMouseOver={[Function]}
+            type="button"
           >
             <div
               className="StyledBox-sc-13pk1d4-0 eiNeCo"
@@ -9217,7 +9222,7 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
                 />
               </svg>
             </div>
-          </a>
+          </button>
         </div>
         <div
           className="StyledBox-sc-13pk1d4-0 kaCgjj"
@@ -9508,9 +9513,13 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
         <div
           className="sc-kkGfuU eoyCJJ"
         >
-          <a
-            href="/data"
-            onClick={[Function]}
+          <button
+            className="StyledButton-sc-323bzc-0 jMTvbD"
+            onBlur={[Function]}
+            onFocus={[Function]}
+            onMouseOut={[Function]}
+            onMouseOver={[Function]}
+            type="button"
           >
             <div
               className="StyledBox-sc-13pk1d4-0 eiNeCo"
@@ -9529,7 +9538,7 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                 />
               </svg>
             </div>
-          </a>
+          </button>
         </div>
         <div
           className="StyledBox-sc-13pk1d4-0 kaCgjj"
