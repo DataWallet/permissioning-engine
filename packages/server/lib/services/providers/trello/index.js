@@ -19,22 +19,41 @@ const TRELLO_OAUTH_TOKEN =
 
 // todo: get these ids dynamically from db?
 const BOARDS = {
-  LOOKUP: {
-    id: 'SAcuNCF6', // https://trello.com/b/SAcuNCF6/data-lookup-request
-    initialListId: '5d5c1728c5f9130a2c7d1c03', // Incoming Lookup Request,
-    foundListId: '5d5c1745c7de8473b62dbf1a',
-    notFoundListId: '5d5c17576de2bc3fb4f9c184',
-  },
-  DELETE: {
-    id: 'EvGBEqvX', // https://trello.com/b/EvGBEqvX/data-lookup-request
-    initialListId: '5d5bb89666ddec4e543973bb', // Incoming Delete Request
-    doneListId: '5d5bb8d281b688760b0a507b',
-  },
-  DOWNLOAD: {
-    id: 'ClIKWotU', // https://trello.com/b/ClIKWotU/data-lookup-request
-    initialListId: '5d5bbe06ebee7f4dbdbb3131', // Incoming Download Request
-    doneListId: '5d5bc06779463544225a2a22',
-  },
+  LOOKUP: isDev
+    ? {
+        id: 'xHORk3aw', // https://trello.com/b/xHORk3aw/data-lookup-request
+        initialListId: '5d63f6669cfcf07c98ace2e7', // Incoming Lookup Request,
+        foundListId: '5d63f6669cfcf07c98ace2eb',
+        notFoundListId: '5d63f6669cfcf07c98ace2ec',
+      }
+    : {
+        id: 'SAcuNCF6', // https://trello.com/b/SAcuNCF6/data-lookup-request
+        initialListId: '5d5c1728c5f9130a2c7d1c03', // Incoming Lookup Request,
+        foundListId: '5d5c1745c7de8473b62dbf1a',
+        notFoundListId: '5d5c17576de2bc3fb4f9c184',
+      },
+  DELETE: isDev
+    ? {
+        id: 'bFVzzMn8', // https://trello.com/b/bFVzzMn8/data-lookup-request
+        initialListId: '5d63f695596bc4149f278d97', // Incoming Delete Request
+        doneListId: '5d63f695596bc4149f278d9c',
+      }
+    : {
+        id: 'EvGBEqvX', // https://trello.com/b/EvGBEqvX/data-lookup-request
+        initialListId: '5d5bb89666ddec4e543973bb', // Incoming Delete Request
+        doneListId: '5d5bb8d281b688760b0a507b',
+      },
+  DOWNLOAD: isDev
+    ? {
+        id: 'baxQ6tvz', // https://trello.com/b/baxQ6tvz/data-lookup-request
+        initialListId: '5d63f6d35d7d201ae75c61a7', // Incoming Download Request
+        doneListId: '5d63f6d35d7d201ae75c61ac',
+      }
+    : {
+        id: 'ClIKWotU', // https://trello.com/b/ClIKWotU/data-lookup-request
+        initialListId: '5d63f6d35d7d201ae75c61a6', // Incoming Download Request
+        doneListId: '5d63f6d35d7d201ae75c61a6',
+      },
 };
 
 function buildTrelloURL(path, params = {}) {
