@@ -76,8 +76,6 @@ export default function ManageDataDetailsContainer({
   },
 }) {
   return (
-    <UseCaseCategory.Provider>
-      <ManageDataDetailsDisplay categoryId={categoryId} useCaseId={useCaseId} />
-    </UseCaseCategory.Provider>
+    <ManageDataDetailsDisplay categoryId={categoryId} useCaseId={useCaseId} />
   );
 }

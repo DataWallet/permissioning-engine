@@ -1,4 +1,5 @@
 import React from 'react';
+import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import {Checkmark} from 'grommet-icons';
@@ -8,6 +9,11 @@ import RoundedBox from '../components/rounded-box';
 import StatusTag from '../components/permissioning-app/status-tag';
 import FormattedText from '../components/formatted-text';
 import Content from '../components/permissioning-app/content';
+
+const UserId = styled(Text)`
+  text-overflow: ellipsis;
+  overflow: hidden;
+`;
 
 const Identity = ({name, emails, phones, onRequestForm, verified}) => (
   <Content>
@@ -65,10 +71,10 @@ const Identity = ({name, emails, phones, onRequestForm, verified}) => (
             pad={{bottom: 'medium'}}
             border={{side: 'bottom', size: '1px', color: 'dark-4'}}
           >
-            <Box>
-              <Text size="large" weight={500}>
+            <Box pad={{right: 'medium'}}>
+              <UserId size="large" weight={500}>
                 {name}
-              </Text>
+              </UserId>
               <Text color="dark-2">Primary ID</Text>
             </Box>
 

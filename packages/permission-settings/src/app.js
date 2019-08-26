@@ -18,7 +18,9 @@ import CheckPhoneContainer from './containers/check-phone';
 import ManageDataContainer from './containers/manage-data';
 import ManageDataDetailsContainer from './containers/manage-data-details';
 import RequestsContainer from './containers/requests';
+import CombinedProvider from './state/combined';
 import Requests from './state/requests';
+import User from './state/user';
 
 // import cashAppLogo1x from './images/cash-app-example.png';
 // import cashAppLogo2x from './images/cash-app-example@2x.png';
@@ -64,12 +66,17 @@ function App({intl}) {
   const withLayout = Component => {
     return props => {
       const {requests} = Requests.useContainer();
+      const {emails} = User.useContainer();
 
       const pendingRequests = (requests || []).filter(
         ({status}) => status === STATUSES.PENDING,
       );
       return (
-        <Layout pendingRequests={pendingRequests.length} onCloseApp={() => {}}>
+        <Layout
+          email={emails[0]}
+          pendingRequests={pendingRequests.length}
+          onCloseApp={() => {}}
+        >
           <Component {...props} />
         </Layout>
       );
@@ -77,7 +84,7 @@ function App({intl}) {
   };
 
   return (
-    <Requests.Provider>
+    <CombinedProvider>
       <Helmet title={intl.formatMessage({id: 'app.title'})} />
       <Container
         boxBackground={{
@@ -139,7 +146,7 @@ function App({intl}) {
           />
         </Switch>
       </Container>
-    </Requests.Provider>
+    </CombinedProvider>
   );
 }
 

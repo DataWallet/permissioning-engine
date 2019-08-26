@@ -1,11 +1,11 @@
 import React, {useState} from 'react';
-import {number, func} from 'prop-types';
+import {number, func, string} from 'prop-types';
 import {Box, ResponsiveContext, Layer} from 'grommet';
 
 import MenuButton from './button';
 import MenuItems from './items';
 
-export default function Menu({pendingRequests, onCloseApp}) {
+export default function Menu({pendingRequests, onCloseApp, email}) {
   const [isOpen, setIsOpen] = useState(true);
 
   return (
@@ -38,6 +38,7 @@ export default function Menu({pendingRequests, onCloseApp}) {
             pendingRequests={pendingRequests}
             size={size}
             onCloseApp={onCloseApp}
+            email={email}
           />
         )
       }
@@ -52,4 +53,5 @@ Menu.defaultProps = {
 Menu.propTypes = {
   pendingRequests: number,
   onCloseApp: func.isRequired,
+  email: string.isRequired,
 };
