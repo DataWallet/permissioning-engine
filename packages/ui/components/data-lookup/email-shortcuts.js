@@ -8,6 +8,7 @@ const EmailShortcuts = () => (
   <ResponsiveContext.Consumer>
     {size => (
       <Box
+        direction="row"
         justify="between"
         pad="large"
         border={{side: 'top', color: 'light-3', size: '1px'}}
