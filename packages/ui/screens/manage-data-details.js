@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useRef} from 'react';
 import styled from 'styled-components';
 import {arrayOf, shape, string, number, func} from 'prop-types';
 import {Box, Button} from 'grommet';
@@ -33,6 +33,7 @@ export function ManageDataDetailsPlaceholder({placeholderCount, onBackButtonClic
       transition: {delay: i * 0.3},
     }));
   }, []);
+
 
   return (
     <Content>
@@ -115,6 +116,28 @@ export default function ManageDataDetails({
   useCases,
   onBackButtonClick,
 }) {
+  const highlightedUseCaseElement = useRef(useCases.map(() => React.createRef()));
+  useEffect(() => {
+    if (!highlightedUseCaseId) {
+      return;
+    }
+
+    const idx = useCases.findIndex((useCase) => useCase.id === highlightedUseCaseId)
+    if (idx === -1) {
+      return;
+    }
+
+    if (!highlightedUseCaseElement.current[idx].current) {
+      return;
+    }
+
+    highlightedUseCaseElement.current[idx].current.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center',
+      inline: 'nearest',
+    });
+  }, []);
+
   return (
     <Content>
       <BackBox>
@@ -147,9 +170,10 @@ export default function ManageDataDetails({
         )}
       />
       <Box gap="medium">
-        {useCases.map(useCase => (
+        {useCases.map((useCase, i) => (
           <RoundedBox
-            key={useCase.id} // eslint-disable-line react/no-array-index-key
+            key={useCase.id}
+            ref={highlightedUseCaseElement.current[i]}
             containerBorder={{
               border: {
                 color: 'primary',
