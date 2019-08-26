@@ -192,7 +192,7 @@ _${new Date().toUTCString()}_
     ).then(res => res.json());
 
     // todo: idk another way than ngrok for local testing
-    const URL = isDev ? 'https://20d648e4.eu.ngrok.io' : BACK_END_URL;
+    const URL = isDev ? 'https://1b42601f.eu.ngrok.io' : BACK_END_URL;
     await addWebhook({
       cardId,
       requestId,

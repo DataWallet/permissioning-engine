@@ -1,6 +1,8 @@
 import debug from 'debug';
+import {STATUSES} from '@datawallet/constants/cosmos';
 import sendEmail from '../../helpers/email';
 import {dataEmail, noDataEmail} from '../../helpers/templates';
+import {getRequests} from '../request-storage';
 import {getUserByEmail} from '../../helpers/user';
 import {url} from '../../config';
 
@@ -18,14 +20,19 @@ export default async function secureLink(req, res) {
       return;
     }
 
-    // @TODO how to actually check that data was found ?
-    const hasData = Boolean(user.data);
+    const requests = await getRequests(user.id);
+    const latestRequest = requests[requests.length - 1];
+    const hasData = latestRequest.status === STATUSES.DATA_FOUND;
+    // const isPending = latestRequest.status === STATUSES.PENDING;
 
     await sendEmail({
       to: email,
       subject: 'Your data lookup',
       body: hasData
-        ? dataEmail(`${url.frontend}/data/${user.id}`, user.date)
+        ? dataEmail(
+            `${url.frontend}/requests/${requests[requests.length - 1].requestId}?userId=${user.id}`,
+            user.date,
+          )
         : noDataEmail(user.date),
     });
 
