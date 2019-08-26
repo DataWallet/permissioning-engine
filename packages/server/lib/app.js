@@ -6,6 +6,7 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import logger from 'morgan';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import {categoryRoutes, useCaseRoutes, dataPointGroupRoutes} from './routes';
 import {getCategory} from './services/use-case-categories-storage';
 import {
@@ -28,6 +29,7 @@ import {
 } from './services/webhooks';
 import initiateRequest from './services/initiate-request';
 import * as webhooksProviders from './services/providers/webhooks';
+import {getUser} from './helpers/user';
 
 const app = express();
 
@@ -53,11 +55,12 @@ app.use('/permissions/use-cases', useCaseRoutes);
 app.use('/permissions/data-point-groups', dataPointGroupRoutes);
 
 app.get('/users/:user/data-point-group-requests', async (req, res) => {
-  const [requests, dataPointGroups] = await Promise.all([
+  const [requests, dataPointGroups, lookupData] = await Promise.all([
     getRequests(req.params.user),
     fetch(`${config.cosmosRestUrl}/permissions/data-point-groups`).then(
       cosmosRes => cosmosRes.json(),
     ),
+    getUser(req.params.user),
   ]);
 
   res.json(
@@ -66,6 +69,7 @@ app.get('/users/:user/data-point-group-requests', async (req, res) => {
       dataPointGroups: dataPointGroups.filter(({id}) =>
         dataPointGroupIds.includes(id),
       ),
+      ...(request.action === ACTIONS.LOOKUP && {lookupData}),
     })),
   );
 });
