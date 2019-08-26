@@ -1,7 +1,8 @@
 import React, {useState} from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
-import {isEmail, isMobilePhone} from 'validator';
+import isMobilePhone from 'validator/lib/isMobilePhone';
+import isEmail from 'validator/lib/isEmail';
 
 import Button from '../../components/button';
 import Header from '../../components/data-lookup/header';
@@ -11,7 +12,7 @@ import AddressForm from '../../components/data-lookup/address-form';
 import FormattedText from '../../components/formatted-text';
 
 function checkErrors(list, validate) {
-  return list.map(value => !!validate(value));
+  return list.map(value => validate(value));
 }
 
 function hasErrors(errors) {
@@ -19,18 +20,21 @@ function hasErrors(errors) {
 }
 
 function isAddress(address) {
-  const fields = Object.values(address);
-  return fields.length === 4 && fields.every(Boolean);
+  return (
+    Boolean(address.line1) && Boolean(address.state) && Boolean(address.zip)
+  );
 }
 
 function validateEmail(email) {
-  return !email || isEmail(email) ? null : 'Email address is not valid';
+  return !email || isEmail(email)
+    ? null
+    : 'Email should be of the form name@example.com';
 }
 
 function validatePhone(phone) {
   return !phone || (isMobilePhone(phone) && phone[0] === '+')
     ? null
-    : 'Phone number is not valid';
+    : 'Phone number should be of the form +1 (555) 555-1234';
 }
 
 function validateAddress(address) {
@@ -46,9 +50,9 @@ const RequestForm = ({emails, phones, submitting, onSubmit}) => {
   const [addresses, setAddresses] = useState([{}]);
 
   const [errors, setErrors] = useState({
-    emails: [false],
-    phones: [false],
-    addresses: [false],
+    emails: [null],
+    phones: [null],
+    addresses: [null],
   });
 
   function submit() {
@@ -59,7 +63,9 @@ const RequestForm = ({emails, phones, submitting, onSubmit}) => {
     };
 
     // primary email is required
-    currentErrors.emails[0] = currentErrors.emails[0] || !formEmails[0];
+    currentErrors.emails[0] = !formEmails[0]
+      ? 'Primary email is required'
+      : currentErrors.emails[0];
 
     setErrors(currentErrors);
 
@@ -73,7 +79,7 @@ const RequestForm = ({emails, phones, submitting, onSubmit}) => {
   }
 
   return (
-    <Box width="606px" alignSelf="center">
+    <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
       <Header />
 
       <EmailForm

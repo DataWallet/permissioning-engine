@@ -11,7 +11,7 @@ import {
 const CheckPhoneContainer = ({history, location, match}) => {
   const {id} = match.params;
   const {phone} = location.state;
-  const [error, setError] = useState(false);
+  const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
   async function sendMessage() {
@@ -31,7 +31,7 @@ const CheckPhoneContainer = ({history, location, match}) => {
       setLoading(false);
       history.push(`/confirm-identity/${id}`);
     } catch (e) {
-      setError(true);
+      setError(e.message || 'An error happened');
       setLoading(false);
     }
   }

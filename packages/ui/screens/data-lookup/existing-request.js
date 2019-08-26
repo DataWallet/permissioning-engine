@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import PropTypes from 'prop-types';
-import {Box, Text} from 'grommet';
+import {Box, Keyboard} from 'grommet';
 
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
@@ -33,51 +33,51 @@ const ExistingRequest = ({loading, error, onCancel, onContinue}) => {
           </Box>
         )}
         render={() => (
-          <Box>
-            <Box
-              pad="large"
-              border={{side: 'horizontal', color: 'light-2', size: '1px'}}
-            >
-              <FormField
-                error={error}
-                placeholder="Primary email"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-              />
+          <Keyboard onEnter={() => onContinue(email)}>
+            <Box>
+              <Box
+                pad="large"
+                border={{side: 'horizontal', color: 'light-2', size: '1px'}}
+              >
+                <FormField
+                  error={error}
+                  placeholder="Primary email"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                />
+              </Box>
 
-              {error && (
-                <Text color="red" margin={{left: 'small', top: 'small'}}>
-                  {error}
-                </Text>
-              )}
+              <Box direction="row" justify="end" pad="large">
+                <Button
+                  outline
+                  disabled={loading}
+                  onClick={onCancel}
+                  width="100px"
+                  margin={{right: 'medium'}}
+                  label={
+                    <FormattedText
+                      id="wait.btn.cancel"
+                      defaultMessage="Cancel"
+                    />
+                  }
+                />
+
+                <Button
+                  primary
+                  disabled={!email || loading}
+                  onClick={() => onContinue(email)}
+                  width="100px"
+                  label={
+                    <FormattedText
+                      id="existing.btn.continue"
+                      defaultMessage="Continue"
+                      color="light-1"
+                    />
+                  }
+                />
+              </Box>
             </Box>
-
-            <Box direction="row" justify="end" pad="large">
-              <Button
-                outline
-                onClick={onCancel}
-                width="100px"
-                margin={{right: 'medium'}}
-                label={
-                  <FormattedText id="wait.btn.cancel" defaultMessage="Cancel" />
-                }
-              />
-
-              <Button
-                primary
-                disabled={loading}
-                onClick={() => onContinue(email)}
-                width="100px"
-                label={
-                  <FormattedText
-                    id="existing.btn.continue"
-                    defaultMessage="Continue"
-                    color="light-1"
-                  />
-                }
-              />
-            </Box>
-          </Box>
+          </Keyboard>
         )}
       />
     </LogoBox>
