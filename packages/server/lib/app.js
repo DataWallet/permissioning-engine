@@ -53,8 +53,21 @@ app.use('/permissions/use-cases', useCaseRoutes);
 app.use('/permissions/data-point-groups', dataPointGroupRoutes);
 
 app.get('/users/:user/data-point-group-requests', async (req, res) => {
-  const requests = await getRequests(req.params.user);
-  res.json(requests);
+  const [requests, dataPointGroups] = await Promise.all([
+    getRequests(req.params.user),
+    fetch(`${config.cosmosRestUrl}/permissions/data-point-groups`).then(
+      cosmosRes => cosmosRes.json(),
+    ),
+  ]);
+
+  res.json(
+    requests.map(({dataPointGroupIds, ...request}) => ({
+      ...request,
+      dataPointGroups: dataPointGroups.filter(({id}) =>
+        dataPointGroupIds.includes(id),
+      ),
+    })),
+  );
 });
 
 app.post('/users/:user/data-point-group-requests', async (req, res) => {

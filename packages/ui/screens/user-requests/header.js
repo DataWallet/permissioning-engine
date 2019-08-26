@@ -1,12 +1,30 @@
-import React from 'react';
+import React, {useState} from 'react';
 import PropTypes from 'prop-types';
-import {Box, Text} from 'grommet';
+import styled from 'styled-components';
+import {Box, Text, Button} from 'grommet';
 import {ACTION_NOUNS} from '@datawallet/constants/cosmos';
 import {STATUS_MAP} from './constants';
 import FormattedText from '../../components/formatted-text';
 import StatusTag from '../../components/permissioning-app/status-tag';
 
-export default function RequestHeader({requestedTs, doneTs, status, action}) {
+const Badge = styled(Button)`
+  cursor: unset;
+  > span {
+    /*
+      idk why it needs to be 18px to be perfectly centered
+      maybe capital letters?
+    */
+    line-height: 18px;
+  }
+`;
+
+export default function RequestHeader({
+  requestedTs,
+  doneTs,
+  status,
+  action,
+  dataPointGroups,
+}) {
   const {
     background,
     statusColor,
@@ -16,6 +34,8 @@ export default function RequestHeader({requestedTs, doneTs, status, action}) {
     translationId,
     icon,
   } = STATUS_MAP[status];
+  const [showMore, setShowMore] = useState(false);
+
   return (
     <Box>
       <Box direction="row" justify="between">
@@ -53,12 +73,53 @@ export default function RequestHeader({requestedTs, doneTs, status, action}) {
           </Text>
         )}
       </Box>
+      <Box
+        direction="row"
+        pad={{top: 'medium'}}
+        flex={{grow: 1}}
+        wrap
+        gap="small"
+      >
+        {dataPointGroups.slice(0, showMore ? Infinity : 3).map(entry => (
+          <Box
+            key={entry.id}
+            align="center"
+            justify="center"
+            flex={{shrink: 0}}
+            margin={{bottom: 'small'}}
+            background="light-2"
+            round="medium"
+          >
+            <Badge
+              label={
+                <Text color="dark-2" size="small" weight={400}>
+                  {entry.name}
+                </Text>
+              }
+            />
+          </Box>
+        ))}
+        {dataPointGroups.length > 3 && (
+          <Box margin={{top: 'xsmall'}}>
+            <Badge
+              plain
+              onClick={() => setShowMore(!showMore)}
+              label={
+                <Text color="primary" size="small">
+                  {showMore ? 'Show less' : 'Show more'}
+                </Text>
+              }
+            />
+          </Box>
+        )}
+      </Box>
     </Box>
   );
 }
 
 RequestHeader.defaultProps = {
   doneTs: null,
+  dataPointGroups: [],
 };
 
 RequestHeader.propTypes = {
@@ -66,4 +127,11 @@ RequestHeader.propTypes = {
   status: PropTypes.string.isRequired,
   action: PropTypes.string.isRequired,
   doneTs: PropTypes.string,
+  dataPointGroups: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.string,
+      name: PropTypes.string,
+      description: PropTypes.string,
+    }),
+  ),
 };
