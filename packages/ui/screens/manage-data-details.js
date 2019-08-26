@@ -166,7 +166,6 @@ export default function ManageDataDetails({
                 fetching={useCase.fetching}
                 handleToggleChange={() => onToggle(useCase)}
                 txDetailsParams={useCase.txDetailsParams}
-                highlight={highlightedUseCaseId === useCase.id}
               />
             )}
           />

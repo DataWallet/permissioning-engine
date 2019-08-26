@@ -8,7 +8,7 @@ import Content from '../../components/permissioning-app/content';
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 
-export default function Requests({requests}) {
+export default function Requests({highlightedRequestId, requests}) {
   return (
     <Content>
       {!requests.length && (
@@ -35,6 +35,12 @@ export default function Requests({requests}) {
       {requests &&
         requests.map(request => (
           <RoundedBox
+            containerBorder={{
+              border: {
+                color: 'primary',
+                style: highlightedRequestId === request.requestId ? 'solid' : 'hidden',
+              },
+            }}
             key={request.requestId}
             headerRender={() => <RequestHeader {...request} />}
             headerPadding={{vertical: 'large', horizontal: 'large'}}
@@ -47,10 +53,12 @@ export default function Requests({requests}) {
 }
 
 Requests.defaultProps = {
+  highlightedRequestId: null,
   requests: [],
 };
 
 Requests.propTypes = {
+  highlightedRequestId: PropTypes.string,
   requests: PropTypes.arrayOf(
     PropTypes.shape({
       ...omit(RequestHeader.propTypes, 'status'),
