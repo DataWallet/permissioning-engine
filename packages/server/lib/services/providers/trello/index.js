@@ -266,11 +266,15 @@ webhooks.post(`/lookup-complete`, async (req, res) => {
       cardId: req.body.model.id,
     });
 
+    const {id: listId} = req.body.action.data.listAfter;
     rawWebhooks.handleLookup({
       body: {
         user: userId,
         requestId,
-        link: `${BACK_END_URL}/downloads/${userId}-${requestId}.json`,
+        link:
+          listId === BOARDS.LOOKUP.notFoundListId
+            ? null
+            : `${BACK_END_URL}/downloads/${userId}-${requestId}.json`,
       },
     });
   }
