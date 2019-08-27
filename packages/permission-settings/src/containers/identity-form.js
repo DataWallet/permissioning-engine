@@ -35,9 +35,5 @@ const IdentityForm = ({history}) => {
 };
 
 export default function IdentityFormContainer(props) {
-  return (
-    <User.Provider>
-      <IdentityForm {...props} />
-    </User.Provider>
-  );
+  return <IdentityForm {...props} />;
 }

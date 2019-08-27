@@ -4,7 +4,6 @@ import styled from 'styled-components';
 import {Box, Text, Button, ThemeContext, Image} from 'grommet';
 import {Close} from 'grommet-icons';
 import {NavLink} from 'react-router-dom';
-import {DUMMY_USER} from '@datawallet/constants/cosmos';
 import MenuButton from './button';
 import FormattedText from '../../formatted-text';
 
@@ -45,7 +44,16 @@ const MenuItem = ({size, ...props}) => (
     {...props}
   />
 );
-const MenuItemBox = styled(MenuItem)``;
+const MenuItemBox = styled(MenuItem)`
+  @media only screen and (min-width: 576px) {
+    max-width: 240px;
+  }
+`;
+
+const UserText = styled(Text)`
+  overflow: hidden;
+  text-overflow: ellipsis;
+`;
 
 const MenuBox = styled(Box)`
   position: relative;
@@ -242,7 +250,7 @@ export default function MenuItems({
                     size={size === 'small' ? 'large' : 'medium'}
                     weight={500}
                   />
-                  <Text color="dark-2">{email}</Text>
+                  <UserText color="dark-2">{email}</UserText>
                 </MenuItemBox>
               </MenuLink>
             </MenuBoxInner>
@@ -290,7 +298,7 @@ export default function MenuItems({
 MenuItems.defaultProps = {
   pendingRequests: 0,
   onCloseMenu: () => {},
-  email: DUMMY_USER.email,
+  email: '',
 };
 
 MenuItems.propTypes = {

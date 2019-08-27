@@ -1,9 +1,8 @@
+import {
+  FRONT_END_URL,
+  NO_ACCOUNT_FRONT_END_URL,
+} from '@datawallet/constants/urls';
 /* eslint-disable no-underscore-dangle */
-
-const PERMISSION_SCREEN_URL =
-  process.env.NODE_ENV === 'production'
-    ? 'https://cdn.datawallet.com/permissioning-screen/index.html'
-    : 'http://localhost:3000';
 
 const NAMESPACE = 'permissioning-sdk';
 let companyId = null;
@@ -34,13 +33,13 @@ function config(_companyId) {
 }
 
 function launch(userId, readOnly) {
-  if (typeof userId !== 'string' || !userId) {
-    throw new Error(
-      `${NAMESPACE} error: \`userId\` must be a non-empty string!`,
-    );
+  let iframeSrc;
+  if (userId) {
+    iframeSrc = `${FRONT_END_URL}?cid=${companyId}&uid=${userId}`;
+  } else {
+    iframeSrc = `${NO_ACCOUNT_FRONT_END_URL}?cid=${companyId}`;
   }
 
-  let iframeSrc = `${PERMISSION_SCREEN_URL}?cid=${companyId}&uid=${userId}`;
   if (readOnly) {
     iframeSrc += '&disabled=true';
   }

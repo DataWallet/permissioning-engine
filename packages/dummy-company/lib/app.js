@@ -1,3 +1,4 @@
+import {join} from 'path';
 import bodyParser from 'body-parser';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
@@ -74,6 +75,8 @@ const handlers = {
     }
   },
 };
+
+app.use(express.static(join(__dirname, '..', 'static')));
 
 app.get('/', (_, res) => res.status(200).send());
 

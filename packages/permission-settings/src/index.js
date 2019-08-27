@@ -11,7 +11,14 @@ import translations from './translations';
 
 import App from './app';
 
+const {searchParams} = new URL(window.location.href);
+const hidden = searchParams.get('hidden');
+
 prepareTranslationsMessages(translations).then(messages => {
+  if (hidden) {
+    return;
+  }
+
   render(
     <IntlProvider
       messages={messages[navigator.language]}

@@ -46,7 +46,7 @@ export const dataEmail = (link, date) => {
         </span>
 
         <span style="${styles.text} margin-bottom: 32px;">
-          The data lookup you requested on ${start} is ready. You can now choose to download a copy or ask us to delete your data.
+          The data lookup you requested on ${start} is ready. You can now choose to download a copy, ask us to delete your data, or set preferences for how your data is used.
         </span>
 
         <span style="${styles.text} margin-bottom: 32px;">
@@ -62,7 +62,7 @@ export const dataEmail = (link, date) => {
         </span>
 
         <a href="${link}" style="${styles.button}">
-          Manage my data
+          Manage your data
         </a>
       </div>
     </div>

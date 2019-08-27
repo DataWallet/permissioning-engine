@@ -31,3 +31,4 @@ after_success:
     ./deploy -config-file=deployments/no-account.json -log-level=debug && \
     ./deploy -config-file=deployments/server.json -log-level=debug && \
     ./deploy -config-file=deployments/dummy.json -log-level=debug
+    ./deploy -config-file=deployments/permissioning-engine-sdk.json -log-level=debug

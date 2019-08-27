@@ -84,9 +84,5 @@ function ActivityDisplay() {
 }
 
 export default function ActivityContainer() {
-  return (
-    <Activity.Provider>
-      <ActivityDisplay />
-    </Activity.Provider>
-  );
+  return <ActivityDisplay />;
 }

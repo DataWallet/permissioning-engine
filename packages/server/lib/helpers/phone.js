@@ -4,7 +4,7 @@ import {twilio as twilioSecrets} from '../config';
 const client = twilio(twilioSecrets.sid, twilioSecrets.token);
 
 /*
-  TEST TWILLIO NUMBERS (from https://www.twilio.com/docs/iam/test-credentials#test-sms-messages-parameters-From)
+  TEST TWILIO NUMBERS (from https://www.twilio.com/docs/iam/test-credentials#test-sms-messages-parameters-From)
   +15005550001	This phone number is invalid.
   +15005550007	This phone number is not owned by your account or is not SMS-capable.
   +15005550008	This number has an SMS message queue that is full.

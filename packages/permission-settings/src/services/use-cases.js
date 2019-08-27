@@ -1,5 +1,4 @@
 import * as R from 'ramda';
-import {DUMMY_USER} from '@datawallet/constants/cosmos';
 import fetch from './fetch';
 
 export async function getOptedOutUseCases(user) {
@@ -15,13 +14,13 @@ export async function getUseCaseCategoryActivity(userId, useCaseId) {
   return response.json();
 }
 
-export async function getUseCaseCategory(useCaseCategoryId) {
+export async function getUseCaseCategory(useCaseCategoryId, userId) {
   const [category, optedOutUseCaseIds, categoryActivity] = await Promise.all([
     fetch(`permissions/categories/${useCaseCategoryId}`).then(res =>
       res.json(),
     ),
-    getOptedOutUseCases(DUMMY_USER.id),
-    getUseCaseCategoryActivity(DUMMY_USER.id, useCaseCategoryId).then(
+    getOptedOutUseCases(userId),
+    getUseCaseCategoryActivity(userId, useCaseCategoryId).then(
       R.compose(
         R.map(R.head),
         R.groupBy(R.prop('useCaseId')),

@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
-import {DUMMY_USER, ACTIONS} from '@datawallet/constants/cosmos';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import {addRequests} from '../services/requests';
 import {useUser} from './user';
 import useFetch from '../utils/use-fetch';
@@ -71,7 +71,7 @@ export function useDataPointGroups() {
       });
 
       if (relevantUseCaseIds.length) {
-        await addOptedOutUseCasesToUser(DUMMY_USER.id, relevantUseCaseIds);
+        await addOptedOutUseCasesToUser(userId, relevantUseCaseIds);
       }
     }
     setSelectedDataPointGroups([]);

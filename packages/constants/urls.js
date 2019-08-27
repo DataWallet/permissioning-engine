@@ -10,6 +10,10 @@ export const FRONT_END_URL = isDev
   ? process.env.FRONT_END_URL || 'http://localhost:1234'
   : `https://permission-settings.${DOMAIN}.com`;
 
+export const NO_ACCOUNT_FRONT_END_URL = isDev
+  ? process.env.NO_ACCOUNT_FRONT_END_URL || 'http://localhost:1235'
+  : `https://no-account-permission-settings.${DOMAIN}.com`;
+
 export const DUMMY_COMPANY_URL = isDev
   ? process.env.DUMMY_COMPANY_URL || 'http://localhost:7777'
   : `https://dummy-co.${DOMAIN}.com`;

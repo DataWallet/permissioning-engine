@@ -17,9 +17,5 @@ const Identity = ({history}) => {
 };
 
 export default function IdentityContainer(props) {
-  return (
-    <User.Provider>
-      <Identity {...props} />
-    </User.Provider>
-  );
+  return <Identity {...props} />;
 }

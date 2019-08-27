@@ -35,11 +35,7 @@ const Wait = () => {
             align="end"
             border={{side: 'top', color: 'light-2', size: '1px'}}
           >
-            <a
-              href="https://www.chevrolet.com/"
-              target="blank"
-              style={{textDecoration: 'none'}}
-            >
+            <a href="/?hidden=true" style={{textDecoration: 'none'}}>
               <Button
                 primary
                 pad={{horizontal: 'large'}}
