@@ -1353,7 +1353,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
           <a
             aria-current={null}
             className="sc-jTzLTM eqdBNN"
-            href="/help"
+            href=""
             onClick={[Function]}
           >
             <button
@@ -2220,7 +2220,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
           <a
             aria-current={null}
             className="sc-jTzLTM eqdBNN"
-            href="/help"
+            href=""
             onClick={[Function]}
           >
             <button
@@ -3087,7 +3087,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
           <a
             aria-current={null}
             className="sc-jTzLTM eqdBNN"
-            href="/help"
+            href=""
             onClick={[Function]}
           >
             <button
@@ -3954,7 +3954,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
           <a
             aria-current={null}
             className="sc-jTzLTM eqdBNN"
-            href="/help"
+            href=""
             onClick={[Function]}
           >
             <button
@@ -4808,7 +4808,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
           <a
             aria-current={null}
             className="sc-jTzLTM eqdBNN"
-            href="/help"
+            href=""
             onClick={[Function]}
           >
             <button

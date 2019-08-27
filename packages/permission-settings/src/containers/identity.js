@@ -12,6 +12,7 @@ const Identity = ({history}) => {
       emails={user.emails}
       phones={user.phones}
       onRequestForm={() => history.push('/accounts/form')}
+      verified
     />
   );
 };

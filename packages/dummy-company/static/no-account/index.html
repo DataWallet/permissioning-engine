@@ -1180,8 +1180,156 @@
 <!--BEGIN iPERCEPTIONS SCRIPT-->
 
 
+<div id="modal" class="hidden">
+  <div id="modal-overlay"></div>
+  <div id="modal-card">
+    <div>
+      <h3 translate="homepage_OC_LogIn" class="bold cmsRich ng-scope white-text" ng-class="vm.homepage ? &#39;white-text&#39; : &#39;&#39;" data-cms-content-id="homepage_OC_LogIn">Log In</h3>
+    </div>
+    <form name="loginForm" ng-submit="vm.submit($event)" novalidate="" class="ng-pristine ng-valid-email ng-invalid ng-invalid-required" _lpchecked="1" onsubmit="window.location.href='/with-account'; return false">
+      <div class="form-link-right">
+        <label for="Login_Username" translate="login_username_label" class="cmsRich ng-scope white-text" data-cms-content-id="login_username_label">Username</label>
+      </div>
+      <!-- Begin Username Input -->
+      <div class="form-group ng-isolate-scope" ng-class="{&#39;has-errors&#39;: loginForm.$submitted &amp;&amp; false}" oc-track-link="Login:Username" track-delay="true" track-type="o" prop10="login:textbox:username">
+        <input id="login_username" autocomplete="off" autofocus="" badinput="false" class="form-control  ng-empty ng-valid-email ng-invalid ng-invalid-required ng-touched" name="j_username" ng-focus="userSelected = true" ng-blur="userSelected = false" ng-max-length="vm.usernameFieldAttribute.maxlength" ng-model="vm.username" ng-model-options="{allowInvalid : true}" ng-required="true" oc-auto-focus="" placeholder="Please enter your email address" tabindex="1" type="email" required="required" style="background-image: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAASCAYAAABSO15qAAAAAXNSR0IArs4c6QAAAPhJREFUOBHlU70KgzAQPlMhEvoQTg6OPoOjT+JWOnRqkUKHgqWP4OQbOPokTk6OTkVULNSLVc62oJmbIdzd95NcuGjX2/3YVI/Ts+t0WLE2ut5xsQ0O+90F6UxFjAI8qNcEGONia08e6MNONYwCS7EQAizLmtGUDEzTBNd1fxsYhjEBnHPQNG3KKTYV34F8ec/zwHEciOMYyrIE3/ehKAqIoggo9inGXKmFXwbyBkmSQJqmUNe15IRhCG3byphitm1/eUzDM4qR0TTNjEixGdAnSi3keS5vSk2UDKqqgizLqB4YzvassiKhGtZ/jDMtLOnHz7TE+yf8BaDZXA509yeBAAAAAElFTkSuQmCC&quot;); background-repeat: no-repeat; background-attachment: scroll; background-size: 16px 18px; background-position: 98% 50%;" value="jsmith">
+      </div>
+      <!-- Error Messages -->
+      <div class="loginbox-red-text" ng-show="!userSelected">
+        <!--<span class="margin-bottom-small text-small" ng-show="loginForm.$invalid && !loginForm.j_username.$error.required" translate="{{'homepage_OC_error_nameinput'}}"></span>-->
+        <!-- TODO:  Doesn't work. -->
+        <!--<span class="margin-bottom-small text-small" ng-show="loginForm.$submitted && loginForm.j_username.$error.required" translate="{{'error_required'}}"></span>-->
+      </div>
+      <!-- End Username Input -->
+      <div class="margin-bottom-medium margin-top-medium clearfix">
+        <div class="form-link-right">
+          <label for="Login_Password" translate="login_password_label" class="cmsRich ng-scope white-text" data-cms-content-id="login_password_label">Password</label>
+        </div>
+        <!-- Begin Password Input -->
+        <div class="form-group" ng-class="{&#39;has-errors&#39;: loginForm.$submitted &amp;&amp; false}">
+          <div class="input-group">
+            <div oc-track-link="Login:Password" track-delay="true" track-type="o" prop10="login:textbox:password" class="ng-isolate-scope">
+              <input id="login_password" autocomplete="off" class="form-control pwd  ng-empty ng-invalid ng-invalid-required" name="j_password" oc-input-allowed-characters="vm.passwordFieldAttributes.allowedCharacters" ng-attr-type="{{vm.showPassword ? &#39;text&#39; : &#39;password&#39;}}" ng-blur="passSelected = false" ng-focus="passSelected = true" ng-max-length="vm.passwordFieldAttributes.maxlength" ng-min-length="vm.passwordFieldAttributes.minlength" ng-model="vm.password" ng-required="true" placeholder="" tabindex="2" type="password" required="required" style="background-image: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAASCAYAAABSO15qAAAAAXNSR0IArs4c6QAAAPhJREFUOBHlU70KgzAQPlMhEvoQTg6OPoOjT+JWOnRqkUKHgqWP4OQbOPokTk6OTkVULNSLVc62oJmbIdzd95NcuGjX2/3YVI/Ts+t0WLE2ut5xsQ0O+90F6UxFjAI8qNcEGONia08e6MNONYwCS7EQAizLmtGUDEzTBNd1fxsYhjEBnHPQNG3KKTYV34F8ec/zwHEciOMYyrIE3/ehKAqIoggo9inGXKmFXwbyBkmSQJqmUNe15IRhCG3byphitm1/eUzDM4qR0TTNjEixGdAnSi3keS5vSk2UDKqqgizLqB4YzvassiKhGtZ/jDMtLOnHz7TE+yf8BaDZXA509yeBAAAAAElFTkSuQmCC&quot;); background-repeat: no-repeat; background-attachment: scroll; background-size: 16px 18px; background-position: 98% 50%;">
+            </div>
+            <span class="input-group-btn ng-isolate-scope" evar33="login:password:button:" prop10="login:password:button:" track-event="event303" oc-track-link="Login:Password" track-delay="true" track-type="o">
+              <button class="btn btn-secondary reveal vis-btn" ng-class="vm.homepage ? &#39;vis-btn&#39; : &#39;&#39;" tabindex="3" type="button" ng-click="vm.showHide()">
+                <i class="icon-ui-view"></i>
+              </button>
+            </span>
+          </div>
+        </div>
+        <!-- Error Messages -->
+        <oc-capslock-warning selected="passSelected" show-password="vm.showPassword" error="loginForm.$submitted &amp;&amp; vm.failedLogin" error-class="loginbox-red-text" class="ng-isolate-scope"><!-- ngIf: vm.capslockOn && !vm.showPassword && (vm.selected || vm.error) -->
+  </oc-capslock-warning>
+        <div class="loginbox-red-text" ng-show="!passSelected">
+          <!--<span class="margin-bottom-small text-small" ng-show="loginForm.$submitted && loginForm.j_password.$error.required" translate="{{'error_required'}}"></span>-->
+        </div>
+      </div>
+      <!-- End Password Input -->
+      <!-- Spam check-->
+      <div class="form-group ng-isolate-scope" oc-anti-spam="">
+  <div class="form-group ng-pristine ng-valid" data-ng-form="formInput">
 
+    <span style="color:red" ng-show="formInput.hpotInput.$dirty" class="ng-hide"></span>
+    <span ng-show="formInput.hpotInput.$error.hpotInput" class="ng-hide">Invalid input</span>
 
+      <input id="hpotInput" type="text" name="hpotInput" data-ng-model="honeypot.hpotCatch" class="form-control ng-hide ng-pristine ng-untouched ng-valid ng-empty" autocomplete="off" style="background-image: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAASCAYAAABSO15qAAAAAXNSR0IArs4c6QAAAPhJREFUOBHlU70KgzAQPlMhEvoQTg6OPoOjT+JWOnRqkUKHgqWP4OQbOPokTk6OTkVULNSLVc62oJmbIdzd95NcuGjX2/3YVI/Ts+t0WLE2ut5xsQ0O+90F6UxFjAI8qNcEGONia08e6MNONYwCS7EQAizLmtGUDEzTBNd1fxsYhjEBnHPQNG3KKTYV34F8ec/zwHEciOMYyrIE3/ehKAqIoggo9inGXKmFXwbyBkmSQJqmUNe15IRhCG3byphitm1/eUzDM4qR0TTNjEixGdAnSi3keS5vSk2UDKqqgizLqB4YzvassiKhGtZ/jDMtLOnHz7TE+yf8BaDZXA509yeBAAAAAElFTkSuQmCC&quot;); background-repeat: no-repeat; background-attachment: scroll; background-size: 16px 18px; background-position: 98% 50%;">
+
+  </div>
+  </div>
+      <p translate="login_body_contact" class="cmsRich ng-scope" data-cms-content-id="login_body_contact"></p>
+      <!-- Login Buttons -->
+      <div class="margin-top-md">
+        <center ng-show="vm.loading" oc-loading="" class="ng-hide">
+      <img data-translate="" data-translate-attr-src="loading_image" data-translate-attr-alt="loading_image_alt" class="img-fluid cmsRich ng-scope" role="presentation" aria-hidden="true" data-cms-content-id="" src="./index_files/preloader_chevy.gif" alt="">
+  </center>
+        <span ng-hide="vm.loading" oc-track-link="Login:Login" track-delay="true" track-type="o" track-event="event349" prop10="login:button:log in" class="ng-isolate-scope">
+          <input type="submit" id="Login_Button" class="btn btn-primary" value="Log In">
+        </span>
+      </div>
+      <!-- Error Messages -->
+      <div class="margin-top-small loginbox-red-text">
+        <span class="margin-top-small cmsRich ng-scope ng-hide" ng-show="vm.failedLogin" translate="login_error_login" data-cms-content-id="{{&#39;login_error_login&#39;}}">Hmm, we didn’t find an account with that info. You may have entered a wrong password, or your account may have expired. Please try again, if you’re still having trouble, <u><a href="https://my.chevrolet.com/forgotUsernamePassword">get help logging in</a></u> or <u><a href="https://my.chevrolet.com/signup">create a new account</a></u>.</span>
+      </div>
+      <!-- Links -->
+      <div ng-hide="vm.fromEmail" class="text-center clearfix ng-isolate-scope" oc-track-link="Login:NoAccount" track-delay="true" track-type="o" prop10="login:link:sign up now">
+        <h6 class="margin-bottom-none margin-top-md"><a class="white-text btn btn-link text-center underline cmsRich ng-scope" tabindex="5" translate="homepage_OC_forgot_username_pw" ui-sref="oc.main.auth.forgotUsernamePassword" data-cms-content-id="homepage_OC_forgot_username_pw" href="https://my.chevrolet.com/forgotUsernamePassword">Forgot username or password?</a></h6>
+        <h6 class="margin-bottom-none margin-top-md"><a class="white-text btn btn-link text-center underline cmsRich ng-scope" tabindex="6" translate="homepage_OC_createAccount" ui-sref="oc.main.signUp" data-cms-content-id="homepage_OC_createAccount" href="https://my.chevrolet.com/signup">Create Account</a></h6>
+      </div>
+      <!-- ngIf: vm.isGmSite -->
+      <!-- Hidden Inputs -->
+      <!-- ngIf: vm.nooGuid -->
+      <!-- ngIf: vm.leadId -->
+      <input type="hidden" name="ocevKey" value="" tabindex="-1" autocomplete="off">
+      <input type="hidden" id="tempPassFlag" name="temporaryPasswordUsedFlag" tabindex="-1" autocomplete="off">
+      <input type="hidden" name="actc" value="true" tabindex="-1" autocomplete="off">
+    </form>
+    <div id="modal-card-separator"></div>
+    <div id="modal-card-no-account">
+        <div ng-hide="vm.fromEmail" class="text-center clearfix ng-isolate-scope" oc-track-link="Login:NoAccount" track-delay="true" track-type="o" prop10="login:link:sign up now">
+            <!-- <h6 class="margin-bottom-none margin-top-md"><a class="white-text btn btn-link text-center underline cmsRich ng-scope" tabindex="6" translate="homepage_OC_createAccount" ui-sref="oc.main.signUp" data-cms-content-id="homepage_OC_createAccount" id="DATAWALLET-NO-ACCOUNT-LAUNCH">I want to request a data lookup without an account.</a></h6> -->
+            <a class="btn btn-primary white-text" id="DATAWALLET-NO-ACCOUNT-LAUNCH">Continue without an account</a>
+          </div>
+    </div>
+    <div oc-track-link="Login:Terms" track-delay="true" track-type="o" prop10="login:link:terms and conditions" class="margin-top-md ng-isolate-scope">
+      <span translate="homepage_OC_login_acceptTerms" ng-class="vm.homepage ? &#39;white-text&#39; : &#39;&#39;" class="cmsRich ng-scope white-text" data-cms-content-id="homepage_OC_login_acceptTerms">By logging in you are accepting</span>
+      <a tabindex="9" class="white-text normal-weight underline cmsRich ng-scope" translate="homepage_OC_login_acceptTerms_linkText" ui-sref="oc.main.legal.terms" data-cms-content-id="homepage_OC_login_acceptTerms_linkText" href="https://my.chevrolet.com/legal/terms">Owner Center Terms and Conditions.</a>
+      <span translate="login_body_acceptterms_privacy" ng-class="vm.homepage ? &#39;white-text&#39; : &#39;gray-dark-text&#39;" class="cmsRich ng-scope white-text" data-cms-content-id="login_body_acceptterms_privacy"></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  #modal.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  #modal {
+    z-index: 99999;
+    position: fixed;
+    height: 100vh;
+    width: 100vw;
+    top: 0;
+    left: 0;
+    opacity: 1;
+    will-change: opacity;
+    transition: opacity ease .3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #modal-overlay {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.7);
+    position: absolute;
+  }
+  #modal-card {
+    z-index: 1;
+    background-color: #222;
+    width: 420px;
+    transition: transform ease-out .3s .15s;
+    box-shadow: 0px 2px 4px 1px rgba(0, 0, 0, 0.25);
+  }
+  #modal.hidden #modal-card {
+    transform: translate3d(0, 150%, 0);
+  }
+   #modal-card-separator {
+     width: 100%;
+     height: 1px;
+     background-color: white;
+     margin-top: 15px;
+   }
+   #modal-card > :not(#modal-card-separator) {
+    padding: 15px 30px;
+   }
+
+   #modal-card-no-account a {
+    font-size: 18px;
+    padding: 10px 0;
+    margin-top: 13px;
+   }
+</style>
 
 
   <!-- end take out. -->
@@ -1197,7 +1345,19 @@
 
 <script>
   var btn = document.getElementById('FAKE-GM-BUTTON-ACCOUNT');
-  btn.onclick = function(){dwSDK('launch')}
+  var launchBtn = document.getElementById('DATAWALLET-NO-ACCOUNT-LAUNCH')
+  launchBtn.onclick = function(){dwSDK('launch')}
+
+  var overlay = document.getElementById('modal-overlay');
+  overlay.onclick = function() {
+    modal.classList.add('hidden');
+  };
+
+  btn.onclick = function(){
+    var modal = document.getElementById('modal');
+    modal.classList.remove('hidden');
+
+  }
 </script>
 <!-- End Datawallet Permissioning Engine -->
 </body></html>

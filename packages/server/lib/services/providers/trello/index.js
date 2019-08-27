@@ -51,8 +51,8 @@ const BOARDS = {
       }
     : {
         id: 'ClIKWotU', // https://trello.com/b/ClIKWotU/data-lookup-request
-        initialListId: '5d63f6d35d7d201ae75c61a6', // Incoming Download Request
-        doneListId: '5d63f6d35d7d201ae75c61a6',
+        initialListId: '5d63f4d9c5c5836dc32574ac', // Incoming Download Request
+        doneListId: '5d5bc06779463544225a2a22',
       },
 };
 
