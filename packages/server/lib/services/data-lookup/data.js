@@ -30,7 +30,7 @@ export default async function secureLink(req, res) {
       subject: 'Your data lookup',
       body: hasData
         ? dataEmail(
-            `${url.frontend}/requests/${requests[requests.length - 1].requestId}?userId=${user.id}`,
+            `${url.frontend}/requests/${requests[requests.length - 1].requestId}?uid=${user.id}`,
             user.date,
           )
         : noDataEmail(user.date),

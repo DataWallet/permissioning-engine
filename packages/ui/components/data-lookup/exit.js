@@ -12,7 +12,7 @@ const Exit = () => (
     <Text color="white" margin={{right: 'medium'}}>
       Back to Chevrolet.com
     </Text>
-    <a href="https://www.chevrolet.com" style={{textDecoration: 'none'}}>
+    <a href="/?hidden=true" style={{textDecoration: 'none'}}>
       <Box background="white" round="50%" pad="small">
         <Close color="black" />
       </Box>

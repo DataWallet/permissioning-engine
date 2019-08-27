@@ -75,7 +75,9 @@ function App({intl}) {
         <Layout
           email={emails[0]}
           pendingRequests={pendingRequests.length}
-          onCloseApp={() => {}}
+          onCloseApp={() => {
+            window.location.href = `${window.origin}?hidden=true`;
+          }}
         >
           <Component {...props} />
         </Layout>

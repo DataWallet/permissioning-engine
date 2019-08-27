@@ -38,7 +38,7 @@ export async function handleLookup(req) {
     subject: 'Your data lookup',
     body: hasData
       ? dataEmail(
-          `${url.frontend}/requests/${requestId}?userId=${user.id}`,
+          `${url.frontend}/requests/${requestId}?uid=${user.id}`,
           user.date,
         )
       : noDataEmail(user.date),
