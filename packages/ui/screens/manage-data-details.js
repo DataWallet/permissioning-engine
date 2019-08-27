@@ -20,7 +20,10 @@ const BackBox = styled.div`
   left: 30px;
 `;
 
-export function ManageDataDetailsPlaceholder({placeholderCount, onBackButtonClick}) {
+export function ManageDataDetailsPlaceholder({
+  placeholderCount,
+  onBackButtonClick,
+}) {
   const gap = 18;
   const titleLineHeight = 44;
   const subtitleLineHeight = 24;
@@ -33,7 +36,6 @@ export function ManageDataDetailsPlaceholder({placeholderCount, onBackButtonClic
       transition: {delay: i * 0.3},
     }));
   }, []);
-
 
   return (
     <Content>
@@ -116,27 +118,18 @@ export default function ManageDataDetails({
   useCases,
   onBackButtonClick,
 }) {
-  const highlightedUseCaseElement = useRef(useCases.map(() => React.createRef()));
+  const highlightedUseCaseElement = useRef(null);
   useEffect(() => {
-    if (!highlightedUseCaseId) {
+    if (!highlightedUseCaseElement.current) {
       return;
     }
 
-    const idx = useCases.findIndex((useCase) => useCase.id === highlightedUseCaseId)
-    if (idx === -1) {
-      return;
-    }
-
-    if (!highlightedUseCaseElement.current[idx].current) {
-      return;
-    }
-
-    highlightedUseCaseElement.current[idx].current.scrollIntoView({
+    highlightedUseCaseElement.current.scrollIntoView({
       behavior: 'smooth',
       block: 'center',
       inline: 'nearest',
     });
-  }, []);
+  }, [highlightedUseCaseElement.current]);
 
   return (
     <Content>
@@ -170,10 +163,14 @@ export default function ManageDataDetails({
         )}
       />
       <Box gap="medium">
-        {useCases.map((useCase, i) => (
+        {useCases.map(useCase => (
           <RoundedBox
             key={useCase.id}
-            ref={highlightedUseCaseElement.current[i]}
+            ref={
+              highlightedUseCaseId === useCase.id
+                ? highlightedUseCaseElement
+                : undefined
+            }
             containerBorder={{
               border: {
                 color: 'primary',

@@ -9,27 +9,18 @@ import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 
 export default function Requests({highlightedRequestId, requests}) {
-  const highlightedRequestElement = useRef(requests.map(() => React.createRef()));
+  const highlightedRequestElement = useRef(null);
   useEffect(() => {
-    if (!highlightedRequestId) {
+    if (!highlightedRequestElement.current) {
       return;
     }
 
-    const idx = requests.findIndex((r) => r.requestId === highlightedRequestId)
-    if (idx === -1) {
-      return;
-    }
-
-    if (!highlightedRequestElement.current[idx].current) {
-      return;
-    }
-
-    highlightedRequestElement.current[idx].current.scrollIntoView({
+    highlightedRequestElement.current.scrollIntoView({
       behavior: 'smooth',
       block: 'center',
       inline: 'nearest',
     });
-  }, []);
+  }, [highlightedRequestElement.current]);
 
   return (
     <Content>
@@ -55,7 +46,7 @@ export default function Requests({highlightedRequestId, requests}) {
         />
       )}
       {requests &&
-       requests.map((request, i) => (
+        requests.map(request => (
           <RoundedBox
             containerBorder={{
               border: {
@@ -71,7 +62,11 @@ export default function Requests({highlightedRequestId, requests}) {
             headerPadding={{vertical: 'large', horizontal: 'large'}}
             render={() => <RequestData {...request} />}
             contentBackgroundColor="light-1"
-            ref={highlightedRequestElement.current[i]}
+            ref={
+              highlightedRequestId === request.requestId
+                ? highlightedRequestElement
+                : undefined
+            }
           />
         ))}
     </Content>

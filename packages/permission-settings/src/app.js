@@ -127,16 +127,13 @@ function App({intl}) {
 
           {/* <Route path="/earn" component={null} /> */}
           <Route path="/activity" component={withLayout(ActivityContainer)} />
-          <Route path="/requests" exact component={withLayout(RequestsContainer)} />
-          <Route path="/requests/:requestId" component={withLayout(RequestsContainer)} />
+          <Route
+            path="/requests/:requestId?"
+            component={withLayout(RequestsContainer)}
+          />
 
           <Route
-            path="/data/:categoryId"
-            component={ManageDataDetailsContainer}
-            exact
-          />
-          <Route
-            path="/data/:categoryId/:useCaseId"
+            path="/data/:categoryId/:useCaseId?"
             component={ManageDataDetailsContainer}
           />
 
