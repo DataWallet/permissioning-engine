@@ -23,7 +23,7 @@ const RoundedBox = ({
   containerBorder,
   withShadow,
   headerPadding,
-}) => {
+}, ref) => {
   return (
     <Box
       style={{
@@ -33,6 +33,7 @@ const RoundedBox = ({
       margin={{bottom: 'large'}}
       align="center"
       flex={{shrink: 0}}
+      ref={ref}
     >
       {withShadow && <Shadow />}
       <Box
@@ -72,4 +73,4 @@ RoundedBox.propTypes = {
   headerPadding: shape({pad: string}),
 };
 
-export default RoundedBox;
+export default React.forwardRef(RoundedBox);

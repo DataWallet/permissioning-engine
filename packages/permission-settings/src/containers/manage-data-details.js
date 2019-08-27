@@ -1,13 +1,12 @@
 import React, {useEffect} from 'react';
-import {Link} from 'react-router-dom';
 import ManageDataDetails, {
   ManageDataDetailsPlaceholder,
 } from '@datawallet/ui/screens/manage-data-details';
 import Content from '@datawallet/ui/components/permissioning-app/content';
-import {Box, Heading} from 'grommet';
+import {Button, Box, Heading} from 'grommet';
 import UseCaseCategory from '../state/use-case-category';
 
-function ManageDataDetailsDisplay({categoryId, useCaseId}) {
+function ManageDataDetailsDisplay({categoryId, useCaseId, onBackButtonClick}) {
   const {
     category,
     fetching,
@@ -18,13 +17,17 @@ function ManageDataDetailsDisplay({categoryId, useCaseId}) {
   useEffect(() => fetch(categoryId), [categoryId]);
 
   if ((fetching && !category) || !category) {
-    return <ManageDataDetailsPlaceholder />;
+    return (
+      <ManageDataDetailsPlaceholder onBackButtonClick={onBackButtonClick} />
+    );
   }
 
   if (error) {
     return (
       <Content>
-        <Link to="/data">Go back</Link>
+        <Button plain onClick={onBackButtonClick}>
+          Go back
+        </Button>
         <Box alignContent="center" justify="center">
           <Heading textAlign="center">Uh oh.</Heading>
           {process.env.NODE_ENV && (
@@ -66,16 +69,22 @@ function ManageDataDetailsDisplay({categoryId, useCaseId}) {
       }))}
       highlightedUseCaseId={useCaseId}
       onToggle={id => toggle(id).then(() => fetch(categoryId))}
+      onBackButtonClick={onBackButtonClick}
     />
   );
 }
 
 export default function ManageDataDetailsContainer({
+  history,
   match: {
     params: {categoryId, useCaseId},
   },
 }) {
   return (
-    <ManageDataDetailsDisplay categoryId={categoryId} useCaseId={useCaseId} />
+      <ManageDataDetailsDisplay
+        categoryId={categoryId}
+        useCaseId={useCaseId}
+        onBackButtonClick={() => history.goBack()}
+      />
   );
 }

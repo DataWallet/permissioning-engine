@@ -7,7 +7,7 @@ import RequestsComponent from '@datawallet/ui/screens/user-requests';
 
 import Requests from '../state/requests';
 
-function RequestsDisplay({categoryId}) {
+function RequestsDisplay({highlightedRequestId, categoryId}) {
   const {error, fetch, fetching, requests} = Requests.useContainer();
   useEffect(() => fetch(), [categoryId]);
 
@@ -34,11 +34,16 @@ function RequestsDisplay({categoryId}) {
 
   return (
     <RequestsComponent
+      highlightedRequestId={highlightedRequestId}
       requests={R.sortBy(request => -request.requestedTs, requests || [])}
     />
   );
 }
 
-export default function RequestsContainer() {
-  return <RequestsDisplay />;
+export default function RequestsContainer({
+  match: {
+    params: {requestId}
+  }
+}) {
+  return <RequestsDisplay highlightedRequestId={requestId}/>;
 }
