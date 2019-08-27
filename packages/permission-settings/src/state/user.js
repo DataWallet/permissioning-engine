@@ -6,7 +6,9 @@ const {searchParams} = new URL(window.location.href);
 
 export function useUser() {
   const [userId] = useState(searchParams.get('uid') || DUMMY_USER.id);
-  const [emails, setEmails] = useState([]);
+  const [emails, setEmails] = useState(
+    searchParams.get('uid') ? [] : [DUMMY_USER.email],
+  );
   const [phones, setPhones] = useState([]);
 
   return {
