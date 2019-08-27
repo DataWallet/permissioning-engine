@@ -2,7 +2,10 @@ import {Router} from 'express';
 import fetch from 'isomorphic-fetch';
 
 import sendSignedMessage, {adminData} from '../services/cosmos/send-signed-msg';
-import {addUseCase, addDataPointGroupToUseCase} from '../services/cosmos/msgs';
+import {
+  addUseCases,
+  addDataPointGroupsToUseCases,
+} from '../services/cosmos/msgs';
 
 import * as config from '../config';
 
@@ -15,8 +18,14 @@ router.get('/', (_, res) =>
 );
 
 router.post('/', async (req, res) => {
-  const message = addUseCase({
-    useCases: req.body,
+  const message = addUseCases({
+    useCases: req.body.map(uc => ({
+      name: uc.name,
+      shortDescription: uc.shortDescription,
+      longDescription: uc.longDescription,
+      required: uc.required,
+      warning: uc.warning,
+    })),
     sender: adminData.cosmosAddress,
   });
 
@@ -31,14 +40,12 @@ router.get('/:useCaseId', (req, res) =>
 );
 
 router.post('/add-data-point-groups-to-use-cases', async (req, res) => {
-  const msgs = req.body.map(({useCaseId, dataPointGroupId}) =>
-    addDataPointGroupToUseCase({
-      dataPointGroupId,
-      useCaseId,
+  await sendSignedMessage(
+    addDataPointGroupsToUseCases({
+      requests: req.body,
       sender: adminData.cosmosAddress,
     }),
   );
-  await sendSignedMessage(msgs);
   res.status(201).send();
 });
 
