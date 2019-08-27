@@ -3,6 +3,7 @@ import redis from 'redis';
 import * as config from '../config';
 
 const client = redis.createClient(config.redis);
+const hexists = promisify(client.hexists).bind(client);
 const hgetAsync = promisify(client.hget).bind(client);
 const hsetAsync = promisify(client.hset).bind(client);
 const hgetallAsync = promisify(client.hgetall).bind(client);
@@ -16,6 +17,7 @@ const set = promisify(client.set).bind(client);
 const del = promisify(client.del).bind(client);
 
 export default {
+  hexists,
   hget: async (key, field) => {
     const value = await hgetAsync(key, field);
     try {

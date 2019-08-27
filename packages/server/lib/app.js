@@ -29,7 +29,7 @@ import {
 } from './services/webhooks';
 import initiateRequest from './services/initiate-request';
 import * as webhooksProviders from './services/providers/webhooks';
-import {getUser} from './helpers/user';
+import {getUser, createUser} from './helpers/user';
 
 const app = express();
 
@@ -203,6 +203,37 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
     status: STATUSES.OPT_IN,
     sender: adminData.cosmosAddress,
   });
+  res.status(201).send();
+});
+
+app.post('/users', async (req, res) => {
+  const {id} = req.body;
+
+  if (!id) {
+    res.status(400).send();
+    return;
+  }
+
+  await createUser(id);
+
+  // TODO register user in cosmos
+  // const hash = await sendSignedMessage(actions);
+  // await Promise.all(
+  //   req.body.map(async useCaseId => {
+  //     const {useCase} = await fetch(
+  //       `${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`,
+  //     ).then(x => x.json());
+
+  //     await trackActivity(user, {
+  //       useCase: useCase.name,
+  //       useCaseId,
+  //       txHash: hash,
+  //       status: STATUSES.OPT_OUT,
+  //       sender: adminData.cosmosAddress,
+  //     });
+  //   }),
+  // );
+
   res.status(201).send();
 });
 
