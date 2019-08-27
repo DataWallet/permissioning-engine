@@ -819,13 +819,13 @@
     <h3 translate="homepage_OC_LogIn" class="bold cmsRich ng-scope white-text" ng-class="vm.homepage ? &#39;white-text&#39; : &#39;&#39;" data-cms-content-id="homepage_OC_LogIn">Log In</h3>
     <p translate="homepage_OC_sameLogin" class="cmsRich ng-scope" data-cms-content-id="{{ &#39;homepage_OC_sameLogin&#39; }}">Your Owner Center, myChevrolet app, and My Chevrolet Rewards share the same login.</p>
   </div>
-  <form name="loginForm" ng-submit="vm.submit($event)" method="post" novalidate="" class="ng-pristine ng-valid-email ng-invalid ng-invalid-required" _lpchecked="1">
+  <form name="loginForm" ng-submit="vm.submit($event)" novalidate="" class="ng-pristine ng-valid-email ng-invalid ng-invalid-required" _lpchecked="1" onsubmit="window.location.href='/with-account'; return false">
     <div class="form-link-right">
       <label for="Login_Username" translate="login_username_label" class="cmsRich ng-scope" data-cms-content-id="login_username_label">Username</label>
     </div>
     <!-- Begin Username Input -->
     <div class="form-group ng-isolate-scope" ng-class="{&#39;has-errors&#39;: loginForm.$submitted &amp;&amp; false}" oc-track-link="Login:Username" track-delay="true" track-type="o" prop10="login:textbox:username">
-      <input id="login_username" autocomplete="off" autofocus="" badinput="false" class="form-control  ng-empty ng-valid-email ng-invalid ng-invalid-required ng-touched" name="j_username" ng-focus="userSelected = true" ng-blur="userSelected = false" ng-max-length="vm.usernameFieldAttribute.maxlength" ng-model="vm.username" ng-model-options="{allowInvalid : true}" ng-required="true" oc-auto-focus="" placeholder="Please enter your email address" tabindex="1" type="email" required="required" style="background-image: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAASCAYAAABSO15qAAAAAXNSR0IArs4c6QAAAPhJREFUOBHlU70KgzAQPlMhEvoQTg6OPoOjT+JWOnRqkUKHgqWP4OQbOPokTk6OTkVULNSLVc62oJmbIdzd95NcuGjX2/3YVI/Ts+t0WLE2ut5xsQ0O+90F6UxFjAI8qNcEGONia08e6MNONYwCS7EQAizLmtGUDEzTBNd1fxsYhjEBnHPQNG3KKTYV34F8ec/zwHEciOMYyrIE3/ehKAqIoggo9inGXKmFXwbyBkmSQJqmUNe15IRhCG3byphitm1/eUzDM4qR0TTNjEixGdAnSi3keS5vSk2UDKqqgizLqB4YzvassiKhGtZ/jDMtLOnHz7TE+yf8BaDZXA509yeBAAAAAElFTkSuQmCC&quot;); background-repeat: no-repeat; background-attachment: scroll; background-size: 16px 18px; background-position: 98% 50%;">
+      <input id="login_username" autocomplete="off" autofocus="" badinput="false" class="form-control  ng-empty ng-valid-email ng-invalid ng-invalid-required ng-touched" name="j_username" ng-focus="userSelected = true" ng-blur="userSelected = false" ng-max-length="vm.usernameFieldAttribute.maxlength" ng-model="vm.username" ng-model-options="{allowInvalid : true}" ng-required="true" oc-auto-focus="" placeholder="Please enter your email address" tabindex="1" type="email" required="required" style="background-image: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAASCAYAAABSO15qAAAAAXNSR0IArs4c6QAAAPhJREFUOBHlU70KgzAQPlMhEvoQTg6OPoOjT+JWOnRqkUKHgqWP4OQbOPokTk6OTkVULNSLVc62oJmbIdzd95NcuGjX2/3YVI/Ts+t0WLE2ut5xsQ0O+90F6UxFjAI8qNcEGONia08e6MNONYwCS7EQAizLmtGUDEzTBNd1fxsYhjEBnHPQNG3KKTYV34F8ec/zwHEciOMYyrIE3/ehKAqIoggo9inGXKmFXwbyBkmSQJqmUNe15IRhCG3byphitm1/eUzDM4qR0TTNjEixGdAnSi3keS5vSk2UDKqqgizLqB4YzvassiKhGtZ/jDMtLOnHz7TE+yf8BaDZXA509yeBAAAAAElFTkSuQmCC&quot;); background-repeat: no-repeat; background-attachment: scroll; background-size: 16px 18px; background-position: 98% 50%;" value="jsmith">
     </div>
     <!-- Error Messages -->
     <div class="loginbox-red-text" ng-show="!userSelected">
@@ -877,7 +877,7 @@
     <img data-translate="" data-translate-attr-src="loading_image" data-translate-attr-alt="loading_image_alt" class="img-fluid cmsRich ng-scope" role="presentation" aria-hidden="true" data-cms-content-id="" src="./index_files/preloader_chevy.gif" alt="">
 </center>
       <span ng-hide="vm.loading" oc-track-link="Login:Login" track-delay="true" track-type="o" track-event="event349" prop10="login:button:log in" class="ng-isolate-scope">
-        <input type="submit" id="Login_Button" class="btn btn-primary" value="Log In" ng-click="submit()" ng-disabled="vm.loading">
+        <input type="submit" id="Login_Button" class="btn btn-primary" value="Log In">
       </span>
     </div>
     <!-- Error Messages -->
