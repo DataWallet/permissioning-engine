@@ -165,27 +165,17 @@
     "longDescription": "HOW WE MAY SHARE YOUR INFORMATION\n\nWe may share your information as follows for the uses described below (and where required we will obtain additional consent or anonymize the information):\n\nGM Family of Companies:\nWithin the GM family of companies (for example, OnStar, Maven) for the above uses.\n\nEmergency Service Providers:\nWith emergency service providers, such as law enforcement, roadside assistance providers, and ambulance providers, in order to deliver related services (for example, Stolen Vehicle Assistance Services).\n\nBusiness Partners and Independent Third Parties:\nWith business partners, such as SiriusXM in connection with the satellite radio hardware installed on your vehicle and the associated products and services provided by SiriusXM, research institutes,  for research and development purposes (for example, improving highway safety);  dealers, fleet or rental companies, for service maintenance of your vehicle. We may also share data with third parties for marketing activities (with necessary consents) or where you have elected to receive a service from them and/or authorized them to request data from GM (for example, financial organizations who offer financing for the purchase or lease of GM vehicles or usage based insurance providers).\n\nService Providers:\nWith our product and service providers who work on our behalf in connection with the above uses, such as wireless service providers (e.g. AT and T), companies that administer our contests and promotions, host and/or operate our website, send communications, perform data analytics, credit card processors, or system providers necessary to process, store, or manage credit card information (we will not otherwise share your credit card information).\n\nWhere Required or Permitted by Law:\nAs required or permitted by law, such as in conjunction with a subpoena, government inquiry, litigation, dispute resolution, or similar legal process, when we believe in good faith that disclosure is necessary to protect our rights, your safety, or the safety of others, to detect, investigate and prevent fraud, or to conduct screening to ensure you are not on any government list of restricted parties.\n\nBusiness Transfers:\nWith a prospective or completed sale, transfer, or financing of a part of a GM business or its assets.",
     "dataPointsIds": ["00900", "00901", "00902", "00904", "00905"],
     "required": false,
-    "warning": "Opting out of this use case will automatically cancel your \"Data for GM Rewards\" plan."
+    "warning": "Opting out of this use case will automatically reduce the amount of points earned from \"Data for GM Rewards\".  If you opt out of all data sharing, you cannot earn any points."
   },
 
   {
     "id": "60001",
-    "name": "Sharing data with our credit scoring partners",
-    "shortDescription": "We share with credit scoring partners in order to receive your credit score.",
+    "name": "Sharing data with our car services partners",
+    "shortDescription": "We share with car services partners in order to improve research and development.",
     "longDescription": "HOW WE MAY SHARE YOUR INFORMATION\n\nWe may share your information as follows for the uses described below (and where required we will obtain additional consent or anonymize the information):\n\nGM Family of Companies:\nWithin the GM family of companies (for example, OnStar, Maven) for the above uses.\n\nEmergency Service Providers:\nWith emergency service providers, such as law enforcement, roadside assistance providers, and ambulance providers, in order to deliver related services (for example, Stolen Vehicle Assistance Services).\n\nBusiness Partners and Independent Third Parties:\nWith business partners, such as SiriusXM in connection with the satellite radio hardware installed on your vehicle and the associated products and services provided by SiriusXM, research institutes,  for research and development purposes (for example, improving highway safety);  dealers, fleet or rental companies, for service maintenance of your vehicle. We may also share data with third parties for marketing activities (with necessary consents) or where you have elected to receive a service from them and/or authorized them to request data from GM (for example, financial organizations who offer financing for the purchase or lease of GM vehicles or usage based insurance providers).\n\nService Providers:\nWith our product and service providers who work on our behalf in connection with the above uses, such as wireless service providers (e.g. AT and T), companies that administer our contests and promotions, host and/or operate our website, send communications, perform data analytics, credit card processors, or system providers necessary to process, store, or manage credit card information (we will not otherwise share your credit card information).\n\nWhere Required or Permitted by Law:\nAs required or permitted by law, such as in conjunction with a subpoena, government inquiry, litigation, dispute resolution, or similar legal process, when we believe in good faith that disclosure is necessary to protect our rights, your safety, or the safety of others, to detect, investigate and prevent fraud, or to conduct screening to ensure you are not on any government list of restricted parties.\n\nBusiness Transfers:\nWith a prospective or completed sale, transfer, or financing of a part of a GM business or its assets.",
     "dataPointsIds": ["00900", "00901", "00902", "00905"],
-    "required": true,
-    "warning": ""
-  },
-
-  {
-    "id": "60002",
-    "name": "Sharing data with payment processors",
-    "shortDescription": "We share your data with payment processors in order to execute your contracts with us.",
-    "longDescription": "HOW WE SAFEGUARD YOUR INFORMATION\n\nWe maintain reasonable and adequate technical, administrative, and physical security and confidentiality measures designed to help protect your information from unauthorized access or acquisition. We also require by contract (other than in an emergency situations) that third party services providers acting on our behalf or with whom we share your information also undertake to provide such security and confidentiality measures in accordance with industry standards.\n\n\nHOW LONG WE KEEP YOUR INFORMATION\n\nWe may keep the information we collect for as long as necessary to provide products or services to you, to operate our business, to enable us to communicate with you, for our safety, research, evaluation of use, or troubleshooting purposes, or to satisfy our legal or contractual obligations. Where required, we will anonymize or dispose of the information we collect when we no longer need it for the uses described above.",
-    "dataPointsIds": ["00900", "00902", "00906"],
-    "required": true,
-    "warning": ""
+    "required": false,
+    "warning": "Opting out of this use case will automatically reduce the amount of points earned from \"Data for GM Rewards\".  If you opt out of all data sharing, you cannot earn any points."
   },
 
   {
@@ -197,9 +187,19 @@
     "required": true,
     "warning": ""
   },
-
+  
   {
     "id": "70001",
+    "name": "Sharing data with our payment processors",
+    "shortDescription": "We share your data with payment processors in order to execute your contracts with us.",
+    "longDescription": "HOW WE SAFEGUARD YOUR INFORMATION\n\nWe maintain reasonable and adequate technical, administrative, and physical security and confidentiality measures designed to help protect your information from unauthorized access or acquisition. We also require by contract (other than in an emergency situations) that third party services providers acting on our behalf or with whom we share your information also undertake to provide such security and confidentiality measures in accordance with industry standards.\n\n\nHOW LONG WE KEEP YOUR INFORMATION\n\nWe may keep the information we collect for as long as necessary to provide products or services to you, to operate our business, to enable us to communicate with you, for our safety, research, evaluation of use, or troubleshooting purposes, or to satisfy our legal or contractual obligations. Where required, we will anonymize or dispose of the information we collect when we no longer need it for the uses described above.",
+    "dataPointsIds": ["00900", "00902", "00906"],
+    "required": true,
+    "warning": ""
+  },
+
+  {
+    "id": "70002",
     "name": "Credit score",
     "shortDescription": "We use your credit score to evaluate what interest rates, deals, and promotions you may be eligible for.",
     "longDescription": "HOW WE SAFEGUARD YOUR INFORMATION\n\nWe maintain reasonable and adequate technical, administrative, and physical security and confidentiality measures designed to help protect your information from unauthorized access or acquisition. We also require by contract (other than in an emergency situations) that third party services providers acting on our behalf or with whom we share your information also undertake to provide such security and confidentiality measures in accordance with industry standards.\n\n\nHOW LONG WE KEEP YOUR INFORMATION\n\nWe may keep the information we collect for as long as necessary to provide products or services to you, to operate our business, to enable us to communicate with you, for our safety, research, evaluation of use, or troubleshooting purposes, or to satisfy our legal or contractual obligations. Where required, we will anonymize or dispose of the information we collect when we no longer need it for the uses described above.",

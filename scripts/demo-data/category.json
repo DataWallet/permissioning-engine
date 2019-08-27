@@ -16,7 +16,7 @@
   },
   {
     "name": "Engineering and product improvement",
-    "description": "We use data from your car's diagnostic sensors to provide .",
+    "description": "We use data from your car's diagnostic sensors to inform our research and development of new and improved products/services.",
     "useCaseIds": ["40000", "40001", "40002"]
   },
   {
@@ -27,11 +27,11 @@
   {
     "name": "Sharing data with partners",
     "description": "We share data with trusted partners to provide specialized services.",
-    "useCaseIds": ["60000", "60001", "60002"]
+    "useCaseIds": ["60000", "60001"]
   },
   {
     "name": "Contract fulfillment",
     "description": "Some of your data is required to create and fulfill contracts, such as payment information and credit scores.",
-    "useCaseIds": ["60000", "60001", "70000", "70001"]
+    "useCaseIds": ["70000", "70001", "70002"]
   }
 ]
