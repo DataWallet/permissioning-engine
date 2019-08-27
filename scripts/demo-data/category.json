@@ -16,7 +16,7 @@
   },
   {
     "name": "Engineering and product improvement",
-    "description": "We use data from your car's diagnostic sensors to provide .",
+    "description": "We use data from your car's diagnostic sensors to inform our research and development of new and improved products/services.",
     "useCaseIds": ["40000", "40001", "40002"]
   },
   {
