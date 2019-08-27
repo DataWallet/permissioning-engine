@@ -27,11 +27,11 @@
   {
     "name": "Sharing data with partners",
     "description": "We share data with trusted partners to provide specialized services.",
-    "useCaseIds": ["60000", "60001", "60002"]
+    "useCaseIds": ["60000", "60001"]
   },
   {
     "name": "Contract fulfillment",
     "description": "Some of your data is required to create and fulfill contracts, such as payment information and credit scores.",
-    "useCaseIds": ["60000", "60001", "70000", "70001"]
+    "useCaseIds": ["70000", "70001", "70002"]
   }
 ]
