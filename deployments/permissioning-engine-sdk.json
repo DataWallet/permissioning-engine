@@ -1,7 +1,7 @@
 {
   "type": "website",
   "bucketPrefix": "cdn",
-  "buildDirectory": "./packages/permissioning-engine-sdk",
+  "buildDirectory": "./packages/permissioning-engine-sdk/dist",
   "buildCommand": "npm run --prefix ./packages/permissioning-engine-sdk build",
   "bucketDirectory": "permissioning-engine-sdk",
   "fileExclusionPatterns": [".*\\.js\\.map"]
