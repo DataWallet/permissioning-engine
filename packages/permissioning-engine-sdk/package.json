@@ -37,6 +37,9 @@
       "last 1 safari version"
     ]
   },
+  "dependencies": {
+    "@datawallet/constants": "*"
+  },
   "devDependencies": {
     "parcel-bundler": "^1.12.3"
   }
