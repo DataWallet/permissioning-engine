@@ -23,6 +23,7 @@ router.post('/', async (req, res) => {
       name: uc.name,
       shortDescription: uc.shortDescription,
       longDescription: uc.longDescription,
+      icon: uc.icon,
       required: uc.required,
       warning: uc.warning,
     })),
