@@ -9,7 +9,8 @@ export const STATUS_MAP = {
     background: 'light-2',
     statusText: 'In progress',
     descriptionColor: 'dark-2',
-    statusDescription: 'Your request can take up to 7 days to process.',
+    statusDescription:
+      'Your data {action} can take up to 45 days to process. Please be patient.',
     translationId: 'in-progress',
   },
   [STATUSES.NO_DATA_FOUND]: {

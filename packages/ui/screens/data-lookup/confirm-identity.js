@@ -44,7 +44,7 @@ const ConfirmIdentity = ({
               id="confirm.title"
               defaultMessage={
                 isReady
-                  ? 'Looks good! Next we’ll start the lookup process. It can take up to 30 days.'
+                  ? 'Looks good! Next we’ll start the lookup process. It can take up to 45 days.'
                   : 'To continue your data lookup please confirm all contact details below'
               }
               margin={{bottom: 'medium'}}

@@ -99,7 +99,7 @@ storiesOf('Components/Permission Settings/Container', module)
                 title="Your data download progress"
                 heading="Preparing your data download"
                 requestedAt="12/08/2019 9:30 AM"
-                status="Your download can take up to 7 days to process. Please be patient"
+                status="Your download can take up to 12 million days to process. Please be patient"
                 statusIcon={<Reload />}
               />
             );
@@ -130,37 +130,40 @@ storiesOf('Components/Permission Settings/Container', module)
     const [optedIn, setOptedIn] = useState(false);
     const [fetching, setFetching] = useState(false);
     return (
-    <Container boxBackground="dark-2" theme={theme}>
-      <Box pad={{vertical: 'small', horizontal: 'small'}}>
-        <RoundedBox
-          render={() => {
-            return (
-              <UseCase
-                name="Direct Email Campaings"
-                shortDescription="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
-                description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
-                handleToggleChange={() => {setFetching(true); setTimeout( () => {
-                 setOptedIn(!optedIn)
-                setFetching(false);
-                }, 1000) }}
-                selected
-                dataPointGroups={[
-                  {
-                    id: 'personal',
-                    name: 'Personal Data',
-                    description: 'Personal Data',
-                  },
-                ]}
-                optedIn={optedIn}
-                fetching={fetching}
-              />
-            );
-          }}
-        />
-      </Box>
-    </Container>
-    )
-    })
+      <Container boxBackground="dark-2" theme={theme}>
+        <Box pad={{vertical: 'small', horizontal: 'small'}}>
+          <RoundedBox
+            render={() => {
+              return (
+                <UseCase
+                  name="Direct Email Campaings"
+                  shortDescription="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
+                  description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
+                  handleToggleChange={() => {
+                    setFetching(true);
+                    setTimeout(() => {
+                      setOptedIn(!optedIn);
+                      setFetching(false);
+                    }, 1000);
+                  }}
+                  selected
+                  dataPointGroups={[
+                    {
+                      id: 'personal',
+                      name: 'Personal Data',
+                      description: 'Personal Data',
+                    },
+                  ]}
+                  optedIn={optedIn}
+                  fetching={fetching}
+                />
+              );
+            }}
+          />
+        </Box>
+      </Container>
+    );
+  })
   .add('! With loading use case', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
