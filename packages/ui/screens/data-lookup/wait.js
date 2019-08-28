@@ -1,10 +1,20 @@
 import React from 'react';
 import {Box} from 'grommet';
+import {DUMMY_COMPANY_URL} from '@datawallet/constants/urls';
 
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 import LogoBox from '../../components/data-lookup/logo-box';
+
+let exitLink;
+if (window.location !== window.parent.location) {
+  // The page is in an iframe
+  exitLink = '/?hidden=true';
+} else {
+  // The page is not in an iframe
+  exitLink = `${DUMMY_COMPANY_URL}/no-account`;
+}
 
 const Wait = () => {
   return (
@@ -35,7 +45,7 @@ const Wait = () => {
             align="end"
             border={{side: 'top', color: 'light-2', size: '1px'}}
           >
-            <a href="/?hidden=true" style={{textDecoration: 'none'}}>
+            <a href={exitLink} style={{textDecoration: 'none'}}>
               <Button
                 primary
                 pad={{horizontal: 'large'}}

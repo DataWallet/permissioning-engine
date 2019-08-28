@@ -10,6 +10,7 @@ import useTheme from '@datawallet/ui/use-theme';
 import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import {STATUSES} from '@datawallet/constants/cosmos';
 import ChevyBG from '@datawallet/ui/images/chevrolet-bg.png';
+import {DUMMY_COMPANY_URL} from '@datawallet/constants/urls';
 import ActivityContainer from './containers/activity';
 import IdentityContainer from './containers/identity';
 import IdentityFormContainer from './containers/identity-form';
@@ -28,6 +29,15 @@ import User from './state/user';
 // GM THEME EXAMPLE
 import gmLogo1x from './images/chevy.png';
 import gmLogo2x from './images/chevy@2x.png';
+
+let exitLink;
+if (window.location !== window.parent.location) {
+  // The page is in an iframe
+  exitLink = '/?hidden=true';
+} else {
+  // The page is not in an iframe
+  exitLink = `${DUMMY_COMPANY_URL}/with-account`;
+}
 
 // JAMES KNOB GOBBLER THEME EXAMPLE
 // import dwLogo1x from './images/dw-logo.png';
@@ -76,7 +86,7 @@ function App({intl}) {
           email={emails[0]}
           pendingRequests={pendingRequests.length}
           onCloseApp={() => {
-            window.location.href = `${window.origin}?hidden=true`;
+            window.location.href = exitLink;
           }}
         >
           <Component {...props} />
@@ -87,7 +97,12 @@ function App({intl}) {
 
   return (
     <CombinedProvider>
-      <Helmet title={intl.formatMessage({id: 'app.title'})} />
+      <Helmet
+        title={intl.formatMessage({
+          id: 'app.title',
+          defaultMessage: 'Data Dashboard',
+        })}
+      />
       <Container
         boxBackground={{
           image: `url(${ChevyBG})`,

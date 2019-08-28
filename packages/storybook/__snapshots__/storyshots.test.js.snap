@@ -8260,7 +8260,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                 className="StyledBox-sc-13pk1d4-0 cWkKuG"
               >
                 <a
-                  href="/?hidden=true"
+                  href="http://localhost:7777/no-account"
                   style={
                     Object {
                       "textDecoration": "none",
