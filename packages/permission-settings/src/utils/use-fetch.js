@@ -10,6 +10,7 @@ export default function useFetch(fetcher, onResponse) {
       .then(res => {
         onResponse(res);
         setFetching(false);
+        setError(null);
       })
       .catch(err => {
         setError(err);

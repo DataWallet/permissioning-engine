@@ -11,7 +11,7 @@ function RequestsDisplay({highlightedRequestId, categoryId}) {
   const {error, fetch, fetching, requests} = Requests.useContainer();
   useEffect(() => fetch(), [categoryId]);
 
-  if (fetching || !requests) {
+  if (fetching && !requests) {
     return <div>Loading</div>;
   }
 
@@ -42,8 +42,8 @@ function RequestsDisplay({highlightedRequestId, categoryId}) {
 
 export default function RequestsContainer({
   match: {
-    params: {requestId}
-  }
+    params: {requestId},
+  },
 }) {
-  return <RequestsDisplay highlightedRequestId={requestId}/>;
+  return <RequestsDisplay highlightedRequestId={requestId} />;
 }

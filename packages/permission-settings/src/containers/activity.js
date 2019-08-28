@@ -31,7 +31,7 @@ function ActivityDisplay() {
   const {error, fetch, fetching, activity} = Activity.useContainer();
   useEffect(() => fetch(), []);
 
-  if (fetching || !activity) {
+  if (fetching && !activity) {
     return (
       <Content>
         <Box alignContent="center" justify="center">
@@ -59,7 +59,7 @@ function ActivityDisplay() {
 
   return (
     <ActivityScreen
-      activities={activity.map(a => ({
+      activities={(activity || []).map(a => ({
         ...a,
         dataPointGroups: (a.dataPointGroups || []).map(x => x.name),
         txDetailsParams: {

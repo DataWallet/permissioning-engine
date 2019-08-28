@@ -41,7 +41,11 @@ function ManageDataDetailsDisplay({categoryId, useCaseId, onBackButtonClick}) {
     );
   }
 
-  const {useCases, name, description} = category;
+  const {useCases, name, description} = category || {
+    useCases: [],
+    description: 'placeholder',
+    name: 'placeholder',
+  };
   return (
     <ManageDataDetails
       title={name}
@@ -81,10 +85,10 @@ export default function ManageDataDetailsContainer({
   },
 }) {
   return (
-      <ManageDataDetailsDisplay
-        categoryId={categoryId}
-        useCaseId={useCaseId}
-        onBackButtonClick={() => history.goBack()}
-      />
+    <ManageDataDetailsDisplay
+      categoryId={categoryId}
+      useCaseId={useCaseId}
+      onBackButtonClick={() => history.goBack()}
+    />
   );
 }
