@@ -33,7 +33,7 @@ import gmLogo2x from './images/chevy@2x.png';
 let exitLink;
 if (window.location !== window.parent.location) {
   // The page is in an iframe
-  exitLink = '/?hidden=true';
+  exitLink = DUMMY_COMPANY_URL;
 } else {
   // The page is not in an iframe
   exitLink = `${DUMMY_COMPANY_URL}/with-account`;

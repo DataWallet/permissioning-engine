@@ -6,7 +6,7 @@ import {DUMMY_COMPANY_URL} from '@datawallet/constants/urls';
 let exitLink;
 if (window.location !== window.parent.location) {
   // The page is in an iframe
-  exitLink = '/?hidden=true';
+  exitLink = DUMMY_COMPANY_URL;
 } else {
   // The page is not in an iframe
   exitLink = `${DUMMY_COMPANY_URL}/no-account`;
