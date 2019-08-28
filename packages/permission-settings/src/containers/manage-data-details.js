@@ -1,8 +1,9 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import ManageDataDetails, {
   ManageDataDetailsPlaceholder,
 } from '@datawallet/ui/screens/manage-data-details';
 import Content from '@datawallet/ui/components/permissioning-app/content';
+import usePrevious from '@datawallet/ui/hooks/use-previous';
 import {Button, Box, Heading} from 'grommet';
 import UseCaseCategory from '../state/use-case-category';
 
@@ -14,9 +15,18 @@ function ManageDataDetailsDisplay({categoryId, useCaseId, onBackButtonClick}) {
     fetch,
     toggle,
   } = UseCaseCategory.useContainer();
-  useEffect(() => fetch(categoryId), [categoryId]);
+  const wasFetching = usePrevious(fetching);
+  const [shouldDisplay, setShouldDisplay] = useState(false);
 
-  if ((fetching && !category) || !category) {
+  useEffect(() => fetch(categoryId), [categoryId]);
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setShouldDisplay(wasFetching && !fetching);
+    }, 1000);
+    return () => clearTimeout(timeout);
+  }, [fetching]);
+
+  if (!shouldDisplay) {
     return (
       <ManageDataDetailsPlaceholder onBackButtonClick={onBackButtonClick} />
     );
@@ -41,7 +51,11 @@ function ManageDataDetailsDisplay({categoryId, useCaseId, onBackButtonClick}) {
     );
   }
 
-  const {useCases, name, description} = category;
+  const {useCases, name, description} = category || {
+    useCases: [],
+    description: 'placeholder',
+    name: 'placeholder',
+  };
   return (
     <ManageDataDetails
       title={name}
@@ -81,10 +95,10 @@ export default function ManageDataDetailsContainer({
   },
 }) {
   return (
-      <ManageDataDetailsDisplay
-        categoryId={categoryId}
-        useCaseId={useCaseId}
-        onBackButtonClick={() => history.goBack()}
-      />
+    <ManageDataDetailsDisplay
+      categoryId={categoryId}
+      useCaseId={useCaseId}
+      onBackButtonClick={() => history.goBack()}
+    />
   );
 }

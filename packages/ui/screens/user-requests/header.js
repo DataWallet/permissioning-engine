@@ -65,6 +65,7 @@ export default function RequestHeader({
         <FormattedText
           id={`requests-header.${translationId}`}
           defaultMessage={statusDescription}
+          values={{action: ACTION_NOUNS[action]}}
           color={descriptionColor || background}
         />
         {doneTs && (

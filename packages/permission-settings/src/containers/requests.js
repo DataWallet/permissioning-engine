@@ -4,14 +4,17 @@ import {Link} from 'react-router-dom';
 import {Box, Heading} from 'grommet';
 import Content from '@datawallet/ui/components/permissioning-app/content';
 import RequestsComponent from '@datawallet/ui/screens/user-requests';
+import useInterval from '@datawallet/ui/hooks/use-interval';
 
 import Requests from '../state/requests';
 
 function RequestsDisplay({highlightedRequestId, categoryId}) {
   const {error, fetch, fetching, requests} = Requests.useContainer();
   useEffect(() => fetch(), [categoryId]);
+  // TODO: remove me after the demo
+  useInterval(fetch, 5000);
 
-  if (fetching || !requests) {
+  if (fetching && !requests) {
     return <div>Loading</div>;
   }
 
@@ -42,8 +45,8 @@ function RequestsDisplay({highlightedRequestId, categoryId}) {
 
 export default function RequestsContainer({
   match: {
-    params: {requestId}
-  }
+    params: {requestId},
+  },
 }) {
-  return <RequestsDisplay highlightedRequestId={requestId}/>;
+  return <RequestsDisplay highlightedRequestId={requestId} />;
 }

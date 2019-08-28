@@ -27,16 +27,16 @@ const Badge = styled(Button)`
 `;
 
 export function UseCasePlaceholder() {
-  const nameLineHeight = 20;
-  const shortDescLineHeight = 14;
-  const gap = 16;
+  const nameLineHeight = 24;
+  const shortDescLineHeight = 16;
+  const gap = 18;
 
-  const badgeWidth = 55;
+  const badgeWidth = 110;
   const badgeHeight = 27;
-  const badgeGap = 4.5;
+  const badgeGap = 9;
 
   return (
-    <Box pad={{vertical: 'medium'}}>
+    <Box pad={{top: 'large'}}>
       <Box direction="row" align="center" flex={{grow: 1}}>
         <PlaceholderBox
           direction="row"
@@ -44,11 +44,12 @@ export function UseCasePlaceholder() {
           width="100vw"
           height={`${nameLineHeight + gap * 2 + shortDescLineHeight * 2}px`}
           pad={{horizontal: 'large'}}
-          margin={{bottom: 'large'}}
+          margin={{bottom: 'xlarge'}}
         >
           <ContentLoader
-            height={nameLineHeight + gap * 2 + shortDescLineHeight * 2}
+            height={nameLineHeight + gap * 3.75 + shortDescLineHeight * 4}
             width={496}
+            style={{width: '100%'}}
           >
             <rect
               x="0"
@@ -60,18 +61,34 @@ export function UseCasePlaceholder() {
             />
             <rect
               x="0"
-              y={nameLineHeight + gap}
+              y={nameLineHeight + gap * 1.5}
               rx="3"
               ry="3"
-              width="400"
+              width="420"
               height={shortDescLineHeight}
             />
             <rect
               x="0"
-              y={shortDescLineHeight + nameLineHeight + gap * 1.75}
+              y={shortDescLineHeight + nameLineHeight + gap * 2.25}
               rx="3"
               ry="3"
               width="380"
+              height={shortDescLineHeight}
+            />
+            <rect
+              x="0"
+              y={shortDescLineHeight * 2 + nameLineHeight + gap * 3}
+              rx="3"
+              ry="3"
+              width="380"
+              height={shortDescLineHeight}
+            />
+            <rect
+              x="0"
+              y={shortDescLineHeight * 3 + nameLineHeight + gap * 3.75}
+              rx="3"
+              ry="3"
+              width="70"
               height={shortDescLineHeight}
             />
           </ContentLoader>
@@ -80,14 +97,16 @@ export function UseCasePlaceholder() {
       </Box>
       <PlaceholderBox
         direction="row"
-        pad={{top: 'medium', horizontal: 'large'}}
+        pad={{vertical: '18px', horizontal: 'large'}}
         flex={{grow: 1}}
         border={{side: 'top', color: 'light-2'}}
-        height="46px"
+        height="74px"
+        alignContent="start"
       >
         <ContentLoader
           height={badgeHeight}
           width={badgeWidth * 3 + badgeGap * 2}
+          style={{height: badgeHeight}}
         >
           <rect
             x="0"

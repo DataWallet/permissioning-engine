@@ -61,7 +61,13 @@ export default function ManageData({
             />
             <FormattedText
               id="manage-data-point.subtitle"
-              defaultMessage="Select the data you'd like to download, and we'll prepare a copy for you. You can also request to have your data deleted. This process may take up to seven days."
+              defaultMessage="Select the data you'd like to download, and we'll prepare a copy for you. You can also request to have your data deleted."
+              size="large"
+              color="dark-2"
+            />
+            <FormattedText
+              id="manage-data-point.disclaimer"
+              defaultMessage="The process can take up to 45 days, but we usually get it done in 7."
               size="large"
               color="dark-2"
             />

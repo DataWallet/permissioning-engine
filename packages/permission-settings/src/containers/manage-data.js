@@ -42,7 +42,7 @@ function ManageDataDisplay() {
     fetchDataPointGroups();
   }, []);
 
-  if (fetching || !categories) {
+  if (fetching && !categories) {
     return (
       <Content>
         <Link to="/data">Go back</Link>
@@ -72,8 +72,8 @@ function ManageDataDisplay() {
 
   return (
     <ManageData
-      useCaseCategories={categories}
-      dataPointGroups={dataPointGroups}
+      useCaseCategories={categories || []}
+      dataPointGroups={dataPointGroups || []}
       onDataPointChange={onDataPointChange}
       onDeleteSelected={(...args) =>
         onDeleteSelected(...args).then(fetchRequests)
