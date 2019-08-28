@@ -696,7 +696,7 @@ exports[`Storyshots Components/Permission Settings/Container With download reque
                       className="StyledText-sc-1sadyjn-0 iUTmYT"
                       size="small"
                     >
-                      Your download can take up to 7 days to process. Please be patient
+                      Your download can take up to 12 million days to process. Please be patient
                     </span>
                   </div>
                 </div>
@@ -1691,7 +1691,13 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                     className="StyledText-sc-1sadyjn-0 blZDcL"
                     size="large"
                   >
-                    Select the data you'd like to download, and we'll prepare a copy for you. You can also request to have your data deleted. This process may take up to seven days.
+                    Select the data you'd like to download, and we'll prepare a copy for you. You can also request to have your data deleted.
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 blZDcL"
+                    size="large"
+                  >
+                    The process can take up to 45 days, but we usually get it done in 7.
                   </span>
                 </div>
               </div>
@@ -2558,7 +2564,13 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     className="StyledText-sc-1sadyjn-0 blZDcL"
                     size="large"
                   >
-                    Select the data you'd like to download, and we'll prepare a copy for you. You can also request to have your data deleted. This process may take up to seven days.
+                    Select the data you'd like to download, and we'll prepare a copy for you. You can also request to have your data deleted.
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 blZDcL"
+                    size="large"
+                  >
+                    The process can take up to 45 days, but we usually get it done in 7.
                   </span>
                 </div>
               </div>
@@ -3425,7 +3437,13 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     className="StyledText-sc-1sadyjn-0 blZDcL"
                     size="large"
                   >
-                    Select the data you'd like to download, and we'll prepare a copy for you. You can also request to have your data deleted. This process may take up to seven days.
+                    Select the data you'd like to download, and we'll prepare a copy for you. You can also request to have your data deleted.
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 blZDcL"
+                    size="large"
+                  >
+                    The process can take up to 45 days, but we usually get it done in 7.
                   </span>
                 </div>
               </div>
@@ -4292,7 +4310,13 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     className="StyledText-sc-1sadyjn-0 blZDcL"
                     size="large"
                   >
-                    Select the data you'd like to download, and we'll prepare a copy for you. You can also request to have your data deleted. This process may take up to seven days.
+                    Select the data you'd like to download, and we'll prepare a copy for you. You can also request to have your data deleted.
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 blZDcL"
+                    size="large"
+                  >
+                    The process can take up to 45 days, but we usually get it done in 7.
                   </span>
                 </div>
               </div>
@@ -5146,7 +5170,13 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                     className="StyledText-sc-1sadyjn-0 blZDcL"
                     size="large"
                   >
-                    Select the data you'd like to download, and we'll prepare a copy for you. You can also request to have your data deleted. This process may take up to seven days.
+                    Select the data you'd like to download, and we'll prepare a copy for you. You can also request to have your data deleted.
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 blZDcL"
+                    size="large"
+                  >
+                    The process can take up to 45 days, but we usually get it done in 7.
                   </span>
                 </div>
               </div>
@@ -6672,7 +6702,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                 className="StyledText-sc-1sadyjn-0 ljHszR"
                 size="2em"
               >
-                Looks good! Next we’ll start the lookup process. It can take up to 30 days.
+                Looks good! Next we’ll start the lookup process. It can take up to 45 days.
               </span>
               <div
                 className="sc-bwzfXH dJjhfd StyledBox-sc-13pk1d4-0 gOPSgE"
@@ -8219,7 +8249,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                   className="StyledText-sc-1sadyjn-0 blZDcL"
                   size="large"
                 >
-                  A data lookup can take up to 30 days to complete. If we find data you’ll be able to choose to download a copy or request for us delete it.
+                  A data lookup can take up to 45 days to complete. If we find data you’ll be able to choose to download a copy or request for us delete it.
                 </span>
               </div>
             </div>

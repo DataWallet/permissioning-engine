@@ -25,8 +25,8 @@ export function ManageDataDetailsPlaceholder({
   onBackButtonClick,
 }) {
   const gap = 18;
-  const titleLineHeight = 44;
-  const subtitleLineHeight = 24;
+  const titleLineHeight = 30;
+  const subtitleLineHeight = 18;
   const items = new Array(placeholderCount).fill(0).map((_, i) => i);
   const controls = useAnimation();
   useEffect(() => {
@@ -50,37 +50,49 @@ export function ManageDataDetailsPlaceholder({
           </Box>
         </Button>
       </BackBox>
-      <Box pad={{horizontal: 'large', bottom: '50px'}} width="100vw">
-        <ContentLoader
-          height={titleLineHeight + gap * 2 + subtitleLineHeight * 2}
-          width={620}
-        >
-          <rect
-            x="0"
-            y="0"
-            rx="8"
-            ry="8"
-            width="285"
-            height={titleLineHeight}
-          />
-          <rect
-            x="0"
-            y={titleLineHeight + gap}
-            rx="4"
-            ry="4"
-            width="620"
-            height={subtitleLineHeight}
-          />
-          <rect
-            x="0"
-            y={subtitleLineHeight + titleLineHeight + gap * 1.75}
-            rx="4"
-            ry="4"
-            width="620"
-            height={subtitleLineHeight}
-          />
-        </ContentLoader>
-      </Box>
+      <RoundedBox
+        render={() => (
+          <Box pad="large" width="100vw">
+            <ContentLoader
+              height={titleLineHeight + gap * 3 + subtitleLineHeight * 2}
+              width={620}
+            >
+              <rect
+                x="0"
+                y="0"
+                rx="6"
+                ry="6"
+                width="285"
+                height={titleLineHeight}
+              />
+              <rect
+                x="0"
+                y={titleLineHeight + gap}
+                rx="4"
+                ry="4"
+                width="620"
+                height={subtitleLineHeight}
+              />
+              <rect
+                x="0"
+                y={subtitleLineHeight + titleLineHeight + gap * 1.5}
+                rx="4"
+                ry="4"
+                width="600"
+                height={subtitleLineHeight}
+              />
+              <rect
+                x="0"
+                y={subtitleLineHeight * 2 + titleLineHeight + gap * 2}
+                rx="4"
+                ry="4"
+                width="150"
+                height={subtitleLineHeight}
+              />
+            </ContentLoader>
+          </Box>
+        )}
+      />
       <Box gap="medium">
         {items.map(i => (
           <motion.div
