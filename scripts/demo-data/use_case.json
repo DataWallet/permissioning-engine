@@ -10,16 +10,6 @@
   },
 
   {
-    "id": "10001",
-    "name": "Direct mail campaigns",
-    "shortDescription": "We use contact, demographic, purchase, and engagement data to send you mail with customized and timely offers.",
-    "longDescription": "Communications with you in connection with these uses may be via mail, telephone, e-mail, text message, social media and other electronic messages, through the in-vehicle OnStar system or via our websites and applications.  GM may send you text messages using an automated telephone dialing system to the mobile phone number you have provided if you have opted into receive text messages. Opting into receive text messages is not a requirement to buy products or services from GM, and message and data rates may apply.  See “Choices” below to learn how to manage your communication preferences.\n\nIf you opt out of receiving marketing communications from GM, your personal information will not be used for marketing, but may still be used for the other purposes described in this Privacy Statement (such as vehicle support and service).\n\nIf you have subscribed to a particular email newsletter or other communication (such as My GMLINK Service Reminders), you should follow the instructions in the email or on a related website to unsubscribe.\n\nIf you have opted into receiving text messages from GM, you should follow the opt-out instructions in that specific text message program if you wish to opt-out.  If you have opted into any of our text message programs and you later decide to change your phone number or cancel your phone plan you should immediately opt-out of any text message programs and re-opt in with your new phone number if you wish to continue to receive text messages from GM.  This will help us ensure we continue to honor your preferences and text the correct phone number.",
-    "dataPointsIds": ["00900", "00901", "00902"],
-    "required": false,
-    "warning": ""
-  },
-
-  {
     "id": "10002",
     "name": "Programmatic ad targeting",
     "shortDescription": "We use device, location, demographic, purchase, and engagement data to present you with the most relevant online ads.",
@@ -187,7 +177,7 @@
     "required": true,
     "warning": ""
   },
-  
+
   {
     "id": "70001",
     "name": "Sharing data with our payment processors",
