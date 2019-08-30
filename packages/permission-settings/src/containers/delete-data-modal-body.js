@@ -1,8 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {Box, Text, Collapsible} from 'grommet';
 import Button from '@datawallet/ui/components/button';
-// import {Box, Text, CheckBox, Collapsible} from 'grommet';
-// import FormattedText from '@datawallet/ui/components/formatted-text';
 import User from '../state/user';
 import {getUseCasesToBeDisabled} from '../state/data-point-groups';
 
@@ -15,11 +13,7 @@ function humanJoinArray(array) {
       });
 }
 
-export default function DeleteDataModalBody({
-  dataPointGroups,
-  // doNotShow,
-  // onDoNotShowChange,
-}) {
+export default function DeleteDataModalBody({dataPointGroups}) {
   const {userId} = User.useContainer();
   const [showMore, setShowMore] = useState(false);
   const [useCases, setUseCases] = useState([]);
@@ -66,16 +60,6 @@ export default function DeleteDataModalBody({
           </Box>
         </Collapsible>
       </Box>
-      {/* <Box direction="row" pad={{top: 'medium'}} gap="medium">
-        <CheckBox
-          checked={doNotShow}
-          onChange={() => onDoNotShowChange(!doNotShow)}
-        />
-        <FormattedText
-          id="disclaimer"
-          defaultMessage="Do not show this message anymore"
-        />
-      </Box> */}
     </Box>
   );
 }

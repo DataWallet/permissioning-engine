@@ -9,7 +9,6 @@ import FormattedText from '@datawallet/ui/components/formatted-text';
 import UseCaseCategories from '../state/use-case-categories';
 import DataPointGroups from '../state/data-point-groups';
 import Requests from '../state/requests';
-import LocalSettings from '../state/local-settings';
 import DeleteDataModalBody from './delete-data-modal-body';
 
 const requestsToProps = R.ifElse(
@@ -39,11 +38,6 @@ function ManageDataDisplay() {
     onDownloadSelected,
     fetch: fetchDataPointGroups,
   } = DataPointGroups.useContainer();
-  const {
-    ignoreDeleteWarning,
-    updateLocalSettings,
-  } = LocalSettings.useContainer();
-  const [tempIgnoreDeleteWarning, setTempIgnoreDeleteWarning] = useState(false);
   const [warningModalForIds, setWarningModalForIds] = useState(null);
 
   useEffect(() => {
@@ -86,13 +80,7 @@ function ManageDataDisplay() {
         useCaseCategories={categories || []}
         dataPointGroups={dataPointGroups || []}
         onDataPointChange={onDataPointChange}
-        onDeleteSelected={ids => {
-          if (ignoreDeleteWarning) {
-            onDeleteSelected(ids).then(fetchRequests);
-          } else {
-            setWarningModalForIds(ids);
-          }
-        }}
+        onDeleteSelected={setWarningModalForIds}
         onDownloadSelected={ids => onDownloadSelected(ids).then(fetchRequests)}
         requests={requestsToProps(requests)}
         requestingDataPointGroups={requestingDataPointGroups}
@@ -102,9 +90,6 @@ function ManageDataDisplay() {
           onDismiss={() => setWarningModalForIds(null)}
           onConfirm={() => {
             onDeleteSelected(warningModalForIds).then(fetchRequests);
-            if (tempIgnoreDeleteWarning) {
-              updateLocalSettings('ignoreDeleteWarning', true);
-            }
             setWarningModalForIds(null);
           }}
           renderHeader={() => (
@@ -121,8 +106,6 @@ function ManageDataDisplay() {
               dataPointGroups={warningModalForIds.map(id =>
                 dataPointGroups.find(x => x.id === id),
               )}
-              doNotShow={tempIgnoreDeleteWarning}
-              onDoNotShowChange={setTempIgnoreDeleteWarning}
             />
           )}
           confirmText="Delete"
