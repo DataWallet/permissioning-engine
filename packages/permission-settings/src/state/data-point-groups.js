@@ -40,6 +40,28 @@ const findRelevantUseCaseIds = ({
     R.without(optedOutUseCaseIds),
   )(useCases);
 
+export async function getUseCasesToBeDisabled({
+  dataPointGroupIds,
+  userId,
+  full = false,
+  filterOptedOut = true,
+}) {
+  const [useCases, optedOutUseCaseIds] = await Promise.all([
+    getAllUseCases(),
+    getOptedOutUseCases(userId),
+  ]);
+  const relevantUseCaseIds = findRelevantUseCaseIds({
+    dataPointGroupIds,
+    useCases,
+    optedOutUseCaseIds: filterOptedOut ? optedOutUseCaseIds : [],
+  });
+
+  if (!full) {
+    return relevantUseCaseIds;
+  }
+  return useCases.filter(x => relevantUseCaseIds.includes(x.useCase.id));
+}
+
 export function useDataPointGroups() {
   const {userId} = useUser();
 
@@ -66,14 +88,9 @@ export function useDataPointGroups() {
       // todo ?
     }
     if (action === ACTIONS.DELETE) {
-      const [useCases, optedOutUseCaseIds] = await Promise.all([
-        getAllUseCases(),
-        getOptedOutUseCases(userId),
-      ]);
-      const relevantUseCaseIds = findRelevantUseCaseIds({
+      const relevantUseCaseIds = await getUseCasesToBeDisabled({
         dataPointGroupIds,
-        useCases,
-        optedOutUseCaseIds,
+        userId,
       });
 
       if (relevantUseCaseIds.length) {
