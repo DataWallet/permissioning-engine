@@ -11,15 +11,22 @@ function ManageDataDetailsDisplay({categoryId, useCaseId, onBackButtonClick}) {
   const {
     category,
     fetching,
+    useCasesInProgress,
     error,
     fetch,
     toggle,
   } = UseCaseCategory.useContainer();
   const wasFetching = usePrevious(fetching);
-  const [shouldDisplay, setShouldDisplay] = useState(false);
+  const [shouldDisplay, setShouldDisplay] = useState(
+    category && category.id === categoryId,
+  );
 
   useEffect(() => fetch(categoryId), [categoryId]);
   useEffect(() => {
+    if (fetching && category && category.id === categoryId) {
+      setShouldDisplay(true);
+      return undefined;
+    }
     const timeout = setTimeout(() => {
       setShouldDisplay(wasFetching && !fetching);
     }, 1000);
@@ -62,6 +69,7 @@ function ManageDataDetailsDisplay({categoryId, useCaseId, onBackButtonClick}) {
       subtitle={description}
       useCases={Object.values(useCases).map(u => ({
         ...u,
+        fetching: u.fetching || useCasesInProgress.includes(u.id),
         txDetailsParams: {
           blockChainMessage: u.activity.msg,
           blockChainMessageParams: [

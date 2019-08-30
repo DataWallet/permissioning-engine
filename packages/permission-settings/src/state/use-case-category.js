@@ -13,8 +13,10 @@ import useFetch from '../utils/use-fetch';
 export function useUseCaseCategory() {
   const {userId} = useUser();
   const [category, setCategory] = useState(null);
+  const [useCasesInProgress, setUseCasesInProgress] = useState([]);
   return {
     category,
+    useCasesInProgress,
     toggle: async useCase => {
       setCategory(
         R.evolve({
@@ -26,22 +28,44 @@ export function useUseCaseCategory() {
           },
         }),
       );
+      setUseCasesInProgress(
+        R.pipe(
+          R.concat([useCase.id]),
+          R.uniq,
+        ),
+      );
       if (useCase.optedIn) {
         await addOptedOutUseCasesToUser(userId, [useCase.id]);
       } else {
         await removeOptedOutUseCaseFromUser(userId, useCase.id);
       }
       setCategory(R.assocPath(['useCases', useCase.id, 'fetching'], false));
+      setUseCasesInProgress(
+        R.filter(
+          R.pipe(
+            R.equals(useCase.id),
+            R.not,
+          ),
+        ),
+      );
     },
     ...useFetch(
       id => getUseCaseCategory(id, userId),
       R.compose(
         setCategory,
         R.evolve({
-          useCases: R.reduce(
-            (acc, val) => R.assoc(val.id, {...val, fetching: false}, acc),
-            {},
-          ),
+          useCases: R.reduce((acc, val) => {
+            const fetching = useCasesInProgress.includes(val.id);
+            return R.assoc(
+              val.id,
+              {
+                ...val,
+                fetching,
+                optedIn: fetching ? !val.optedIn : val.optedIn,
+              },
+              acc,
+            );
+          }, {}),
         }),
       ),
     ),
