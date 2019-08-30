@@ -7,6 +7,7 @@ import Requests from './requests';
 import UseCaseCategories from './use-case-categories';
 import UseCaseCategory from './use-case-category';
 import User from './user';
+import LocalSettings from './local-settings';
 
 const ALL_PROVIDERS = [
   Activity,
@@ -17,6 +18,7 @@ const ALL_PROVIDERS = [
   UseCaseCategories,
   UseCaseCategory,
   User,
+  LocalSettings,
 ];
 
 export default function CombinedProvider(props) {

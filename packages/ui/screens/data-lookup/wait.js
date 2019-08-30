@@ -25,7 +25,7 @@ const Wait = () => {
           <Box pad={{horizontal: 'large'}}>
             <FormattedText
               id="wait.title"
-              defaultMessage="That’s it! We’re looking up your data. We’ll send an you an email to let you know if we find anything."
+              defaultMessage="That’s it! We’re looking up your data. We’ll send you an email to let you know if we find anything."
               margin={{bottom: 'small'}}
               size="2em"
               weight="bold"

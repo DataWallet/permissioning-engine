@@ -80,6 +80,7 @@ const DataPointGroups = ({
           </Box>
           <Box flex={{shrink: 0}} pad={{top: 'large'}}>
             <CheckBox
+              disabled={fetching}
               checked={dataPointGroup.selected}
               onChange={() => onChange([dataPointGroup.id])}
             />

@@ -2,23 +2,39 @@ import React from 'react';
 import styled from 'styled-components';
 import {bool, func} from 'prop-types';
 
-const CheckBoxLabel = styled.label`
+function cursorStyle({readOnly, disabled}) {
+  if (readOnly) {
+    return 'not-allowed';
+  }
+  if (disabled) {
+    return 'progress';
+  }
+  return 'pointer';
+}
+
+const CheckBoxLabel = styled.label.attrs(
+  ({theme, readOnly, disabled, checked}) => ({
+    style: {
+      background: (() => {
+        if (disabled) {
+          return theme.global.colors['dark-4'];
+        }
+        if (checked) {
+          return theme.global.colors.primary;
+        }
+        return theme.global.colors['dark-3'];
+      })(),
+      cursor: cursorStyle({readOnly, disabled}),
+      opacity: readOnly ? 0.5 : 1,
+    },
+  }),
+)`
   position: relative;
   top: 0;
   left: 0;
   width: 40px;
   height: 22px;
   border-radius: 11px;
-  background: ${props => {
-    if (props.disabled) {
-      return props.theme.global.colors['dark-4'];
-    }
-    if (props.checked) {
-      return props.theme.global.colors.primary;
-    }
-    return props.theme.global.colors['dark-3'];
-  }};
-  cursor: pointer;
   &::after {
     position: absolute;
     top: 0;
@@ -34,8 +50,11 @@ const CheckBoxLabel = styled.label`
     margin-left: ${props => (props.checked ? '20px' : '3px')};
   }
 `;
-const CheckBox = styled.input`
-  cursor: pointer;
+const CheckBox = styled.input.attrs(({readOnly, disabled}) => ({
+  style: {
+    cursor: cursorStyle({readOnly, disabled}),
+  },
+}))`
   opacity: 0;
   z-index: 1;
   border-radius: 11px;
@@ -43,15 +62,15 @@ const CheckBox = styled.input`
   height: 22px;
 `;
 
-export default function Toggle({checked, onChange, disabled}) {
+export default function Toggle({checked, onChange, disabled, readOnly}) {
   return (
-    <CheckBoxLabel checked={checked} disabled={disabled}>
+    <CheckBoxLabel checked={checked} disabled={disabled} readOnly={readOnly}>
       <CheckBox
         type="checkbox"
         checked={checked}
         disabled={disabled}
-        readOnly={!onChange}
-        onChange={event => (onChange ? onChange(event.target.checked) : null)}
+        readOnly={readOnly}
+        onChange={event => (readOnly ? null : onChange(event.target.checked))}
       />
     </CheckBoxLabel>
   );
@@ -59,11 +78,12 @@ export default function Toggle({checked, onChange, disabled}) {
 
 Toggle.defaultProps = {
   disabled: false,
-  onChange: null,
+  readOnly: false,
 };
 
 Toggle.propTypes = {
   checked: bool.isRequired,
   disabled: bool,
-  onChange: func,
+  onChange: func.isRequired,
+  readOnly: bool,
 };
