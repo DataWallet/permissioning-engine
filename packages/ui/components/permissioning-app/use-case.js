@@ -1,6 +1,6 @@
 import React, {useState, useContext} from 'react';
 import styled from 'styled-components';
-import {Box, Button, Collapsible, Text, ThemeContext} from 'grommet';
+import {Box, Button, Collapsible, Text, ThemeContext, Markdown} from 'grommet';
 import PropTypes from 'prop-types';
 import ContentLoader from 'react-content-loader';
 import {BLOCKCHAIN_EXPLORER_URL} from '@datawallet/constants/urls';
@@ -193,7 +193,15 @@ const UseCase = ({
       <Box flex={{grow: 1}} pad={{bottom: 'medium', horizontal: 'large'}}>
         <Collapsible open={showMore}>
           <Box pad={{vertical: 'small'}}>
-            <Text color="dark-2">{description}</Text>
+            <Markdown
+              components={{
+                p: {
+                  props: {size: 'medium', color: 'dark-2'},
+                },
+              }}
+            >
+              {description}
+            </Markdown>
           </Box>
         </Collapsible>
       </Box>
