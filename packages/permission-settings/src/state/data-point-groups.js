@@ -24,11 +24,17 @@ const findRelevantUseCaseIds = ({
 }) =>
   R.pipe(
     R.filter(
-      R.pipe(
-        R.path(['dataPointGroups']),
-        R.map(R.path(['id'])),
-        R.find(id => R.includes(id, dataPointGroupIds)),
-      ),
+      R.allPass([
+        R.pipe(
+          R.path(['dataPointGroups']),
+          R.pluck('id'),
+          R.find(id => R.includes(id, dataPointGroupIds)),
+        ),
+        R.pathSatisfies(required => required === false, [
+          'useCase',
+          'required',
+        ]),
+      ]),
     ),
     R.map(R.path(['useCase', 'id'])),
     R.without(optedOutUseCaseIds),

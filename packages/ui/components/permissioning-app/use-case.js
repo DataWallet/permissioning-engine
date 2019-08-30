@@ -147,6 +147,7 @@ const UseCase = ({
   optedIn,
   txDetailsParams,
   shortDescription,
+  required,
 }) => {
   const [showMore, setShowMore] = useState(false);
   const [permissionModalVisible, setPermissionModalVisibility] = useState(
@@ -187,6 +188,7 @@ const UseCase = ({
             disabled={fetching}
             checked={optedIn}
             onChange={handleToggleChange}
+            readOnly={required}
           />
         </Box>
       </Box>
@@ -304,6 +306,7 @@ UseCase.propTypes = {
   ).isRequired,
   fetching: PropTypes.bool,
   txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes),
+  required: PropTypes.bool.isRequired,
 };
 
 export default UseCase;
