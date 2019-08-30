@@ -51,7 +51,9 @@ const CheckBoxLabel = styled.label.attrs(
   }
 `;
 const CheckBox = styled.input.attrs(({readOnly, disabled}) => ({
-  cursor: cursorStyle({readOnly, disabled}),
+  style: {
+    cursor: cursorStyle({readOnly, disabled}),
+  },
 }))`
   opacity: 0;
   z-index: 1;

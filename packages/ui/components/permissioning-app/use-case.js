@@ -8,6 +8,7 @@ import FormattedText from '../formatted-text';
 import TxDetailsModal from '../../modals/permissioning-app/tx-details-modal';
 import Toggle from '../toggle';
 import {BlockchainIcon, DatawalletIcon} from './block-chain-icon';
+import ConfirmModal from '../../modals/confirm';
 
 const PlaceholderBox = styled(Box)`
   > svg {
@@ -148,13 +149,26 @@ const UseCase = ({
   txDetailsParams,
   shortDescription,
   required,
+  warning,
 }) => {
   const [showMore, setShowMore] = useState(false);
   const [permissionModalVisible, setPermissionModalVisibility] = useState(
     false,
   );
+  const [onConfirmCallback, setOnConfirmCallback] = useState(null);
   const isDefaultPermission = !txDetailsParams.transactionHash;
   const {global: globalTheme} = useContext(ThemeContext);
+
+  function onToggle(toggled) {
+    if (optedIn && warning) {
+      setOnConfirmCallback(() => () => {
+        handleToggleChange(toggled);
+        setOnConfirmCallback(null);
+      });
+    } else {
+      handleToggleChange(toggled);
+    }
+  }
 
   return (
     <Box>
@@ -187,7 +201,7 @@ const UseCase = ({
           <Toggle
             disabled={fetching}
             checked={optedIn}
-            onChange={handleToggleChange}
+            onChange={onToggle}
             readOnly={required}
           />
         </Box>
@@ -281,6 +295,36 @@ const UseCase = ({
           onDismiss={() => setPermissionModalVisibility(false)}
         />
       )}
+      {onConfirmCallback && (
+        <ConfirmModal
+          onConfirm={onConfirmCallback}
+          onDismiss={() => setOnConfirmCallback(null)}
+          renderHeader={() => (
+            <FormattedText
+              size="xxlarge"
+              weight="500"
+              margin={{bottom: 'xsmall'}}
+              id="warning"
+              defaultMessage="Warning!"
+            />
+          )}
+          renderBody={() => (
+            <Box pad={{bottom: 'small'}}>
+              <Markdown
+                components={{
+                  p: {
+                    props: {size: 'medium', color: 'dark-2'},
+                  },
+                }}
+              >
+                {warning}
+              </Markdown>
+            </Box>
+          )}
+          alert
+          confirmText="Turn off"
+        />
+      )}
     </Box>
   );
 };
@@ -289,6 +333,7 @@ UseCase.defaultProps = {
   description: '',
   fetching: false,
   txDetailsParams: {},
+  warning: '',
 };
 
 UseCase.propTypes = {
@@ -307,6 +352,7 @@ UseCase.propTypes = {
   fetching: PropTypes.bool,
   txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes),
   required: PropTypes.bool.isRequired,
+  warning: PropTypes.string,
 };
 
 export default UseCase;

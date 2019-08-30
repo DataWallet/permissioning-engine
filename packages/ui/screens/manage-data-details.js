@@ -200,6 +200,7 @@ export default function ManageDataDetails({
                 handleToggleChange={() => onToggle(useCase)}
                 txDetailsParams={useCase.txDetailsParams}
                 required={useCase.required}
+                warning={useCase.warning}
               />
             )}
           />

@@ -43,7 +43,7 @@ const ConfirmModal = ({
       position="top"
     >
       <Box
-        pad={{horizontal: 'large', top: 'large', bottom: 'medium'}}
+        pad={{horizontal: 'large', top: 'large', bottom: 'small'}}
         direction="row"
         justify="between"
         flex={{shrink: 0}}
@@ -53,9 +53,7 @@ const ConfirmModal = ({
           <Button onClick={onDismiss} icon={<Close size="small" />} plain />
         </CloseBtnContainer>
       </Box>
-      <Box pad={{horizontal: 'large', top: 'medium', bottom: 'large'}}>
-        {renderBody()}
-      </Box>
+      <Box pad={{horizontal: 'large', bottom: 'small'}}>{renderBody()}</Box>
       <Box
         border={{side: 'top', color: 'light-3'}}
         pad={{horizontal: 'large', bottom: 'large'}}
