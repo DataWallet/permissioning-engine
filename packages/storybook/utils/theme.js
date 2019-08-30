@@ -13,8 +13,8 @@ export const differentTheme = theme({
 
 export default theme({
   baseSize: 18,
-  primary: 'salmon',
-  accent: 'deepskyblue',
+  primary: '#17A589',
+  accent: '#17A589',
   logo: {
     '1x': logo,
     '2x': logo2x,

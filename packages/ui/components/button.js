@@ -11,7 +11,14 @@ const Btn = styled(GrommetButton)`
 const BtnContainer = styled(Box)`
   cursor: ${props => (!props.disabled ? 'pointer' : 'default')};
   opacity: ${props => (props.disabled ? 0.65 : 1)};
+  > div {
+    padding: ${props => (props.outline ? '1px' : 0)};
+  }
   &:hover {
+    border-width: ${props => (props.outline ? '2px' : 0)};
+    > div {
+      padding: 0px;
+    }
     background-color: ${props =>
       !props.disabled &&
       darken(
@@ -51,6 +58,7 @@ const Button = ({
   return (
     <BtnContainer
       background={backgroundColor}
+      outline={outline}
       border={{
         color: primary ? 'primary' : 'dark-2',
         style: outline ? 'solid' : 'none',
@@ -64,7 +72,9 @@ const Button = ({
       onClick={onClick}
       {...props}
     >
-      <Btn plain label={label} icon={icon} />
+      <div>
+        <Btn plain label={label} icon={icon} />
+      </div>
     </BtnContainer>
   );
 };
