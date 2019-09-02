@@ -8,5 +8,18 @@ services:
     ports:
       - '6379:6379'
 
+  db_dev:
+    image: postgres:9.6
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data/
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=dw_user
+      - POSTGRES_PASSWORD=dw_pass
+      - POSTGRES_DB=permissioning_engine
+
 volumes:
   redis_data:
+  postgres_dev_data:
+  
