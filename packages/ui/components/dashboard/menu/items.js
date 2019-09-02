@@ -168,7 +168,7 @@ export default function MenuItems({
                   />
                 </MenuItemBox>
               </MenuLink>
-              <MenuLink to="/configure">
+              <MenuLink to="/integrations">
                 <MenuItemBox size={size}>
                   <FormattedText
                     id="menu.configure"
