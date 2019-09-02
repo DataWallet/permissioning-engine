@@ -22,6 +22,15 @@ db_dump_file_name := db_dump.sql
 
 # -----------------------------------------------------------------------------
 # DB
+.PHONY: db-import
+initialize-database:
+	@echo Creating DB...
+	@$(psql_dev) -d postgres -c 'DROP DATABASE IF EXISTS $(db_name)'
+	@$(psql_dev) -d postgres -c 'CREATE DATABASE $(db_name)'
+	@echo Creating Migrations table...
+	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE migrations(last_completed_migration SMALLINT)'
+	@$(psql_dev) -d $(db_name) -c 'INSERT INTO migrations (last_completed_migration) VALUES (0)'
+
 .PHONY: dumps
 dumps:
 	mkdir dumps
