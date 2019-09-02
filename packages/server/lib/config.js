@@ -42,7 +42,7 @@ export const twilio = {
   number: process.env.TWILIO_NUMBER,
 };
 
-export const postgresDev = {
+export const postgres = {
   host: process.env.PGDEV_HOST || 'localhost',
   database: process.env.PGDEV_DATABASE || 'permissioning_engine',
   user: process.env.PGDEV_USER || 'dw_user',

@@ -1,19 +1,19 @@
 import pg from 'pg';
 import {readFileSync} from 'fs';
 import {join} from 'path';
-import {postgresDev} from '../../config';
+import {postgres} from '../../config';
 
 export const connect = async () => {
-  const client = new pg.Client(postgresDev);
+  const client = new pg.Client(postgres);
   await client.connect();
+  await client.query("Select 1 + 1");
   return client;
 }
 
 export const initialMigration = async () => {
     const client = await connect();
     const script = readFileSync(join(__dirname, '..', '000_create_migrations_table'));
-    const query = client.query(script);
-    query.on('end', () => { client.end(); });
+    await client.query(script);
 }
 
 export const runAllMigrations = async () => {
