@@ -30,19 +30,18 @@
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
   },
   "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
-  "devDependencies": {
-    "@babel/core": "^7.5.4",
-    "@babel/plugin-transform-runtime": "^7.5.0",
-    "parcel-bundler": "^1.12.3"
-  },
   "dependencies": {
-    "@datawallet/constants": "*",
+    "@datawallet/constants": "^0.0.0",
     "@datawallet/intl": "*",
     "@datawallet/ui": "*",
+    "@svgr/parcel-plugin-svgr": "^4.3.2",
     "framer-motion": "^1.2.2",
     "grommet": "^2.7.3",
+    "grommet-icons": "^4.2.0",
     "jsonwebtoken": "^8.5.1",
     "lodash": "^4.17.14",
+    "prop-types": "^15.7.2",
+    "ramda": "^0.26.1",
     "react": "^16.8.6",
     "react-dom": "^16.8.6",
     "react-helmet": "^5.2.1",
@@ -50,7 +49,15 @@
     "react-router": "^5.0.1",
     "react-router-dom": "^5.0.1",
     "sanitize.css": "^10.0.0",
-    "styled-components": "^4.3.2"
+    "styled-components": "^4.3.2",
+    "unstated-next": "^1.1.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.5.5",
+    "@babel/plugin-transform-runtime": "^7.5.0",
+    "@svgr/parcel-plugin-svgr": "^4.3.2",
+    "babel-plugin-ramda": "^2.0.0",
+    "parcel-bundler": "^1.10.0"
   },
   "source": true
 }

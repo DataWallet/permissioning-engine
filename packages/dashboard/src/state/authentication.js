@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {decode} from 'jsonwebtoken';
-import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
+import {createContainer} from 'unstated-next';
+import fetch from '../services/fetch';
 
 const KEY = 'D.A.S.H.B.O.A.R.D/session';
 function readSession() {
@@ -18,7 +19,7 @@ function readSession() {
   }
 }
 
-function writeSession(session) {
+function writeToken(session) {
   localStorage.setItem(KEY, JSON.stringify(session));
 }
 
@@ -26,41 +27,38 @@ function clearSession() {
   localStorage.removeItem(KEY);
 }
 
-export default function useAuthentication() {
+export function useAuthentication() {
   const localSession = readSession();
   const [session, setSession] = useState(localSession);
   const [authenticated, setAuthenticated] = useState(Boolean(localSession));
   const [authenticating, setAuthenticating] = useState(false);
   const [authenticationError, setAuthenticationError] = useState(null);
 
-  function login({email, password}) {
+  async function login({email, password}) {
     setAuthenticating(true);
-    return fetch(`${DASHBOARD_BACK_END_URL}/auth/login`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({email, password}),
-    })
-      .then(response => {
-        setAuthenticating(false);
-
-        if (response.ok) {
-          return response.json().then(newSession => {
-            writeSession(newSession);
-            setAuthenticated(true);
-            setSession(decode(newSession));
-          });
-        }
-
-        return response.json().then(({error}) => {
-          setAuthenticationError(error);
-        });
-      })
-      .catch(error => {
-        setAuthenticating(false);
-        setAuthenticationError(error.message);
+    try {
+      const response = await fetch(`auth/login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({email, password}),
       });
+
+      if (response.ok) {
+        const token = await response.json();
+        writeToken(token);
+        setSession({token, ...decode(token)});
+        setAuthenticated(true);
+      } else {
+        const {error} = await response.json();
+        setAuthenticationError(error);
+      }
+    } catch (error) {
+      setAuthenticationError(error.message);
+    } finally {
+      setAuthenticating(false);
+    }
   }
 
   function logout() {
@@ -85,3 +83,6 @@ export default function useAuthentication() {
     register,
   };
 }
+
+const Authentication = createContainer(useAuthentication);
+export default Authentication;

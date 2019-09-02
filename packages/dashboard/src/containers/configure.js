@@ -2,7 +2,7 @@ import React from 'react';
 import {Box, Heading, Button} from 'grommet';
 import {FormattedMessage} from 'react-intl';
 import FormattedText from '@datawallet/ui/components/formatted-text';
-import useAuthentication from '../utils/hooks/use-authentication';
+import Authentication from '../state/authentication';
 
 const availableConfigurations = [
   {
@@ -23,7 +23,7 @@ const availableConfigurations = [
 ];
 
 export default function Configure() {
-  const {session} = useAuthentication();
+  const {session} = Authentication.useContainer();
   return (
     <Box pad="medium">
       <FormattedMessage id="configure.title">
