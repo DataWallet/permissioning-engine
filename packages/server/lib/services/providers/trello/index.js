@@ -56,6 +56,15 @@ const BOARDS = {
       },
 };
 
+// fetch(
+//   buildTrelloURL(`/boards/ClIKWotU/lists`, {
+//     key: TRELLO_API_KEY,
+//     token: TRELLO_OAUTH_TOKEN,
+//   }),
+// )
+//   .then(x => x.text())
+//   .then(console.log);
+
 function buildTrelloURL(path, params = {}) {
   let res = `${TRELLO_API_URL}${path}`;
   Object.keys(params).forEach((paramKey, i) => {

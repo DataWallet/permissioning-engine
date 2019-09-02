@@ -3,6 +3,7 @@ import {Box, Image, Tabs, Tab} from 'grommet';
 import styled from 'styled-components';
 import RoundedBox from '../../../rounded-box';
 import Row from '../row';
+import * as providers from './providers';
 import Button from '../../../button';
 import FormattedText from '../../../formatted-text';
 
@@ -26,8 +27,18 @@ const CustomTab = styled(Tab).attrs(({active}) => ({
   }
 `;
 
+/**
+ *
+ * @param {{apiName: keyof providers, srcSet: string[]}} param0
+ */
 export default function DataRequest({apiName, srcSet}) {
-  const [pendingChanges] = useState(null);
+  const Provider = providers[apiName];
+  const [pendingChanges] = useState({
+    download: null,
+    deletion: null,
+    lookup: null,
+  });
+
   return (
     <RoundedBox
       headerPadding={{horizontal: 'large', bottom: 'large', top: 'medium'}}
@@ -43,7 +54,7 @@ export default function DataRequest({apiName, srcSet}) {
           <Button
             size="large"
             primary
-            disabled={!pendingChanges}
+            disabled={!Object.values(pendingChanges).some(Boolean)}
             label={
               <Box pad={{horizontal: 'medium'}}>
                 <FormattedText
@@ -68,7 +79,7 @@ export default function DataRequest({apiName, srcSet}) {
                 border={{side: 'top', color: 'light-3'}}
                 pad="large"
               >
-                TODO: {apiName}
+                <Provider.DownloadRequests />
               </Box>
             </CustomTab>
             <CustomTab
@@ -80,7 +91,7 @@ export default function DataRequest({apiName, srcSet}) {
                 border={{side: 'top', color: 'light-3'}}
                 pad="large"
               >
-                TODO: {apiName}
+                <Provider.DeletionRequests />
               </Box>
             </CustomTab>
             <CustomTab
@@ -92,7 +103,7 @@ export default function DataRequest({apiName, srcSet}) {
                 border={{side: 'top', color: 'light-3'}}
                 pad="large"
               >
-                TODO: {apiName}
+                <Provider.LookupRequests />
               </Box>
             </CustomTab>
           </Tabs>
