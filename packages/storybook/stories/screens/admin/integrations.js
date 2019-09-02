@@ -19,6 +19,7 @@ const USER_PERMISSIONS_INTEGRATIONS = [
     partner: false,
     activeItems: [],
     srcSet: integrationImages.webhooks,
+    isConnected: true,
   },
   {
     name: 'MyPreferences',
@@ -28,6 +29,18 @@ const USER_PERMISSIONS_INTEGRATIONS = [
     partner: true,
     activeItems: [],
     srcSet: integrationImages.onepoint,
+    isConnected: true,
+  },
+  {
+    name: 'Salesforce',
+    apiName: 'salesforce',
+    description:
+      'Salesforce Sync your customers data use permissions directly to Salesforce.',
+    highlighted: false,
+    partner: false,
+    activeItems: [],
+    srcSet: integrationImages.salesforce,
+    isConnected: true,
   },
   {
     name: 'Oracle',
@@ -49,16 +62,6 @@ const USER_PERMISSIONS_INTEGRATIONS = [
     activeItems: [],
     srcSet: integrationImages.sap,
   },
-  {
-    name: 'Salesforce',
-    apiName: 'salesforce',
-    description:
-      'Salesforce Sync your customers data use permissions directly to Salesforce.',
-    highlighted: false,
-    partner: false,
-    activeItems: [],
-    srcSet: integrationImages.salesforce,
-  },
 ];
 const DATA_REQUESTS_INTEGRATIONS = [
   {
@@ -70,6 +73,7 @@ const DATA_REQUESTS_INTEGRATIONS = [
     partner: false,
     activeItems: [],
     srcSet: integrationImages.webhooks,
+    isConnected: true,
   },
   {
     name: 'One Point',
@@ -79,6 +83,7 @@ const DATA_REQUESTS_INTEGRATIONS = [
     partner: true,
     activeItems: ['Deletion Requests', 'Download Requests'],
     srcSet: integrationImages.onepoint,
+    isConnected: true,
   },
   {
     name: 'Trello',
@@ -89,6 +94,7 @@ const DATA_REQUESTS_INTEGRATIONS = [
     partner: false,
     activeItems: ['Lookup Requests'],
     srcSet: integrationImages.trello,
+    isConnected: true,
   },
   {
     name: 'Salesforce',
@@ -99,6 +105,7 @@ const DATA_REQUESTS_INTEGRATIONS = [
     partner: false,
     activeItems: [],
     srcSet: integrationImages.salesforce,
+    isConnected: true,
   },
   {
     name: 'Jira',
@@ -192,7 +199,7 @@ storiesOf('Screens/Admin/Integrations/Data Requests', module)
       </Container>
     );
   })
-  .add('DOWNLOAD already in use', () => {
+  .add('DOWNLOAD already in use by another', () => {
     return (
       <Container boxBackground="light-2" theme={theme}>
         TODO

@@ -10,7 +10,7 @@ import addCustomTheme from '@datawallet/ui/theme';
 import ChevyBG from '@datawallet/ui/images/chevrolet-bg.png';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Home from './containers/home';
-import Configure from './containers/configure';
+import Integrations from './containers/integrations';
 import Login from './containers/auth/login';
 import Logout from './containers/auth/logout';
 import Authentication from './state/authentication';
@@ -87,10 +87,10 @@ function App({intl}) {
             <Redirect to="/" />
           </>
         )}
-        {authenticated && (
-          <>
+        {authenticated && user && (
+          <Switch>
             <Route exact path="/" component={withLayout(Home)} />
-            <Route path="/configure" component={withLayout(Configure)} />
+            <Route path="/integrations" component={withLayout(Integrations)} />
             <Route
               path="/logout"
               component={() => <Logout onLoad={logout} />}
@@ -102,7 +102,7 @@ function App({intl}) {
                 </Box>
               ))}
             />
-          </>
+          </Switch>
         )}
       </Switch>
     </Container>
