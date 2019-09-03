@@ -1,17 +1,21 @@
-import {connect} from '../database';
+import {getClient} from '../../../bin/bootstrap/index';
+import {postgres} from '../../../config';
 
 export const getAll = async () => {
-  const client = await connect();
-  const {results} = await client.query('SELECT * FROM users');
+  const client = await getClient();
+  const {results} = await client.query(
+    'SELECT id, email, companyId, role FROM users',
+  );
   return results;
 };
 
 export const getOne = async id => {
   // TODO: Return a user
-  const client = await connect();
-  const {result} = await client.query(`SELECT * FROM users WHERE id = $1`, [
-    id,
-  ]);
+  const client = await getClient(postgres);
+  const {result} = await client.query(
+    `SELECT id, email, companyId, role FROM users WHERE id = $1`,
+    [id],
+  );
   return result;
 };
 
@@ -19,7 +23,10 @@ export const getOne = async id => {
  *
  * @typedef {{
  * id?: number
- * name?: string
+ * email?: string
+ * password?: string
+ * companyId?: number
+ * role?: string
  * }} User
  */
 
@@ -27,10 +34,13 @@ export const getOne = async id => {
  *
  * @param {User} param0
  */
-const user = ({id, name}) => {
+const user = ({id, email, password, companyId, role}) => {
   return {
     id,
-    name,
+    email,
+    password,
+    companyId,
+    role,
   };
 };
 

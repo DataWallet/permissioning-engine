@@ -1,14 +1,7 @@
-import pg from 'pg';
 import fs from 'fs';
 import {join} from 'path';
+import {getClient} from '../../bin/bootstrap/index';
 import {postgres} from '../../config';
-
-export const connect = async () => {
-  const client = new pg.Client(postgres);
-  await client.connect();
-  await client.query('SELECT 1 + 1');
-  return client;
-};
 
 const updateLastCompletedMigration = async (client, number) => {
   await client.query(`UPDATE migrations SET last_completed_migration = $1`, [
@@ -16,8 +9,8 @@ const updateLastCompletedMigration = async (client, number) => {
   ]);
 };
 
-export const migrate = async () => {
-  const client = await connect();
+const migrate = async () => {
+  const client = await getClient(postgres);
   const result = await client.query(
     'SELECT last_completed_migration FROM migrations LIMIT 1;',
   );
@@ -40,6 +33,6 @@ export const migrate = async () => {
   if (migrationId !== nextMigrationToRun) {
     await updateLastCompletedMigration(client, migrationId);
   }
-
-  client.end();
 };
+
+export default migrate;

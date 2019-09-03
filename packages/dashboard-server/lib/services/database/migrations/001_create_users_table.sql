@@ -1,3 +1,7 @@
-CREATE TABLE users(
-   id serial primary key
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    email text UNIQUE,
+    password text,
+    "companyId" text,
+    role text
 );
