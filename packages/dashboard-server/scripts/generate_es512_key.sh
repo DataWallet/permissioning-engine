@@ -1,3 +1,8 @@
+DOTENV=.env
+if ! test -f $DOTENV; then
+    cp .env-template $DOTENV;
+fi
+
 # ES512
 PRIVATE_KEY=ecdsa-p521-private.pem
 if test -f "$PRIVATE_KEY"; then
