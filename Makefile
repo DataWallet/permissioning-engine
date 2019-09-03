@@ -21,9 +21,9 @@ setup-dashboard: deps
 
 .PHONY: create-dashboard-user
 create-dashboard-user: setup-dashboard
-	lerna run --stream \
+	lerna exec \
 		--scope=@datawallet/dashboard-server \
-	create_user
+	-- yarn create_user
 
 .PHONY: dev-dashboard
 dev-dashboard: setup-dashboard
