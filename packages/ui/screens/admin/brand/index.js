@@ -27,15 +27,11 @@ function LogoSettings({logo}) {
       </Box>
       <Box>
         <Box width="170px" height="104px" margin={{bottom: 'medium'}}>
-          <Image fit="fill" src={logo} />
+          <Image fit="contain" src={logo} />
         </Box>
-        <Box
-          border={{size: 'small'}}
-          round="small"
-          height="3em"
-          justify="center"
-        >
+        <Box round="small" height="3em" justify="center">
           <Button
+            outline
             label={
               <FormattedText
                 id="admin-logo-settings.upload-btn"
@@ -106,15 +102,15 @@ function BackgroundSettings({opacity, onOpacityChange, backgroundImage}) {
       </Box>
       <Box>
         <Box width="170px" height="104px" margin={{bottom: 'medium'}}>
-          <Image fit="fill" src={backgroundImage} opacity={opacity} />
+          <Image
+            fit="contain"
+            src={backgroundImage}
+            opacity={String(opacity)}
+          />
         </Box>
-        <Box
-          border={{size: 'small'}}
-          round="small"
-          height="3em"
-          justify="center"
-        >
+        <Box round="small" height="3em" justify="center">
           <Button
+            outline
             label={
               <FormattedText
                 id="admin-logo-settings.upload-btn"
@@ -221,7 +217,11 @@ function ColorSettings({colors: {brandColor}}) {
   );
 }
 ColorSettings.propTypes = {
-  colors: PropTypes.arrayOf(PropTypes.string).isRequired,
+  colors: PropTypes.shape({
+    brandColor: PropTypes.string,
+    backgroundColor: PropTypes.string,
+    alertColor: PropTypes.string,
+  }).isRequired,
 };
 export default function Brand({
   backgroundImage,

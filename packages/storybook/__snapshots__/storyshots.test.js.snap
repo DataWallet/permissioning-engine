@@ -7072,7 +7072,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 ebZhAm"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+              className="StyledBox-sc-13pk1d4-0 XshwZ"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 jnYpxO"
@@ -7099,15 +7099,15 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                     className="StyledBox-sc-13pk1d4-0 chmQYb"
                   >
                     <img
-                      className="StyledImage-ey4zx9-0 eaCVUO"
+                      className="StyledImage-ey4zx9-0 Axri"
                       src="test-file-stub"
                     />
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kztMZS"
+                    className="StyledBox-sc-13pk1d4-0 fMGayX"
                   >
                     <div
-                      className="sc-bwzfXH etKGmy StyledBox-sc-13pk1d4-0 kNjKIB"
+                      className="sc-bwzfXH fxTPgU StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
                       onClick={[Function]}
                     >
@@ -7169,7 +7169,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 ebZhAm"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+              className="StyledBox-sc-13pk1d4-0 XshwZ"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 jnYpxO"
@@ -7233,15 +7233,15 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                     className="StyledBox-sc-13pk1d4-0 chmQYb"
                   >
                     <img
-                      className="StyledImage-ey4zx9-0 ddmelB"
+                      className="StyledImage-ey4zx9-0 eHxYAY"
                       src="test-file-stub"
                     />
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kztMZS"
+                    className="StyledBox-sc-13pk1d4-0 fMGayX"
                   >
                     <div
-                      className="sc-bwzfXH etKGmy StyledBox-sc-13pk1d4-0 kNjKIB"
+                      className="sc-bwzfXH fxTPgU StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
                       onClick={[Function]}
                     >
@@ -7303,7 +7303,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 ebZhAm"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+              className="StyledBox-sc-13pk1d4-0 dpEZSD"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 LXWct"
@@ -7403,7 +7403,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Category details 1`] = `
             className="StyledBox-sc-13pk1d4-0 ebZhAm"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+              className="StyledBox-sc-13pk1d4-0 ebixBm"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -8468,7 +8468,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 ebZhAm"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+              className="StyledBox-sc-13pk1d4-0 ebixBm"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -8716,7 +8716,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 ebZhAm"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+              className="StyledBox-sc-13pk1d4-0 ebixBm"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 HYOFc"
