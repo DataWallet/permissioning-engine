@@ -37,6 +37,7 @@
     "react-intl": "^2.9.0",
     "react-router": "^5.0.1",
     "react-router-dom": "^5.0.1",
+    "react-select": "^3.0.4",
     "react-tiny-popover": "^3.4.5",
     "react-toggle": "^4.0.2",
     "styled-components": "^4.3.2",

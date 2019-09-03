@@ -1,15 +1,20 @@
 import React, {Fragment} from 'react';
 import styled from 'styled-components';
+import {lighten} from 'polished';
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import {Close} from 'grommet-icons';
 
 const Placeholder = styled.span`
-  color: #8e8e93;
+  color: ${p =>
+    p.disabled
+      ? lighten(0.1, p.theme.global.colors['dark-3'])
+      : p.theme.global.colors['dark-3']};
   position: absolute;
   left: 25px;
   font-size: ${p => (p.value ? '13px' : '16px')};
   top: ${p => (p.value ? '13px' : '24px')};
+  transition: 0.2s all;
   pointer-events: none;
 `;
 
@@ -18,6 +23,7 @@ const Input = styled.input`
   font-size: 16px;
   color: #212121;
   height: 19px;
+  font-weight: 400;
   padding-top: 29px;
   padding-bottom: 16px;
   padding-top: ${p => (p.value ? '28px' : '20px')};
@@ -25,12 +31,19 @@ const Input = styled.input`
   padding-left: 22px;
   padding-right: 24px;
   border: 2px solid
-    ${p => (p.error ? 'red !important' : p.theme.global.colors['dark-4'])};
+    ${p =>
+      p.error
+        ? `${p.theme.global.colors.alert} !important`
+        : p.theme.global.colors['light-5']};
+    border-color: ${p =>
+      p.disabled
+        ? p.theme.global.colors['light-3']
+        : p.theme.global.colors['light-5']}
   border-radius: 10px;
   outline: none;
 
-  &:focus {
-    border-color: ${p => p.theme.global.colors.primary};
+  &:focus, &:hover {
+    border-color: ${p => !p.disabled && p.theme.global.colors.primary};
   }
 `;
 
@@ -52,16 +65,29 @@ const Remove = props => (
 const FormField = ({
   placeholder,
   value,
+  name,
   onChange,
   type,
   error,
   onRemove,
+  disabled,
   ...props
 }) => (
   <Fragment>
     <Box style={{position: 'relative'}} {...props}>
-      {placeholder && <Placeholder value={value}>{placeholder}</Placeholder>}
-      <Input type={type} value={value} onChange={onChange} error={error} />
+      {placeholder && (
+        <Placeholder disabled={disabled} value={value}>
+          {placeholder}
+        </Placeholder>
+      )}
+      <Input
+        disabled={disabled}
+        type={type}
+        name={name}
+        value={value}
+        onChange={onChange}
+        error={error}
+      />
       {onRemove && <Remove onClick={onRemove} />}
     </Box>
 
@@ -80,10 +106,14 @@ FormField.propTypes = {
   error: PropTypes.bool,
   onChange: PropTypes.func.isRequired,
   onRemove: PropTypes.func,
+  name: PropTypes.string,
+  disabled: PropTypes.bool,
 };
 
 FormField.defaultProps = {
   placeholder: null,
+  name: '',
+  disabled: false,
   error: false,
   type: 'text',
   onRemove: null,

@@ -2,9 +2,13 @@ import React, {Fragment} from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import {Box, Text, TextArea as GrommetTextArea} from 'grommet';
+import {lighten} from 'polished';
 
 const Placeholder = styled.span`
-  color: #8e8e93;
+  color: ${p =>
+    p.disabled
+      ? lighten(0.1, p.theme.global.colors['dark-3'])
+      : p.theme.global.colors['dark-3']};
   position: absolute;
   left: 25px;
   font-size: ${p => (p.value ? '13px' : '16px')};
@@ -18,7 +22,7 @@ const StyledTextArea = styled(GrommetTextArea)`
   font-size: 16px;
   color: #212121;
   height: 19px;
-  padding-top: 29px;
+  padding-top: 49px;
   padding-bottom: 16px;
   padding-top: ${p => (p.value ? '28px' : '20px')};
   padding-bottom: ${p => (p.value ? '12px' : '20px')};

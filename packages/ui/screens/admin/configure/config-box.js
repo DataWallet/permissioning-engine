@@ -36,7 +36,7 @@ export default function ConfigurationBox({
 }) {
   return (
     <Box>
-      <Box margin={{bottom: 'large'}} pad={{horizontal: 'large'}}>
+      <Box margin={{bottom: 'large'}} pad={{horizontal: 'large', top: 'large'}}>
         <Box direction="row" justify="between">
           {title}
           <EditBtn

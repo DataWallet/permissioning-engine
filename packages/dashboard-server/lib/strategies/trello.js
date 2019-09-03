@@ -28,6 +28,7 @@ class TrelloStrategy extends OAuthStrategy {
       'https://trello.com/1/members/me',
       token,
       tokenSecret,
+      // eslint-disable-next-line no-unused-vars
       (err, body, res) => {
         if (err) {
           done(err);
