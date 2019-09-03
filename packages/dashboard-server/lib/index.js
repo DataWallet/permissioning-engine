@@ -34,7 +34,7 @@ app.use(bodyParser.json());
 app.use(passport.initialize());
 app.use(
   session({
-    secret: '123',
+    secret: server.sessionSecret,
     saveUninitialized: false,
     unset: 'destroy',
   }),

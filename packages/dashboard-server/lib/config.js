@@ -35,6 +35,7 @@ export const passport = {
 
 export const server = {
   port: process.env.PORT || '5001',
+  sessionSecret: process.env.SESSION_SECRET,
   backendURL: DASHBOARD_BACK_END_URL,
   frontendURL: DASHBOARD_FRONT_END_URL,
 };
