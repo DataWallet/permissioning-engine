@@ -3,7 +3,7 @@ import {resolve, join} from 'path';
 import dotenv from 'dotenv';
 
 dotenv.config({
-  path: resolve(join('__dirname', '..', '.env')),
+  path: resolve(join(__dirname, '..', '.env')),
 });
 const {
   DASHBOARD_BACK_END_URL,
