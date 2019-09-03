@@ -14,8 +14,19 @@ dev-cosmos-api: deps
 
 # -----------------------------------------------------------------------------
 # DASHBOARD
+setup-dashboard: deps
+	lerna run --stream \
+		--scope=@datawallet/dashboard-server \
+	generate_key_pair
+
+.PHONY: create-dashboard-user
+create-dashboard-user: setup-dashboard
+	lerna run --stream \
+		--scope=@datawallet/dashboard-server \
+	create_user
+
 .PHONY: dev-dashboard
-dev-dashboard: deps
+dev-dashboard: setup-dashboard
 	lerna run --stream \
 		--scope=@datawallet/dashboard \
 		--scope=@datawallet/dashboard-server \
