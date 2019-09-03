@@ -24,27 +24,21 @@ export const migrate = async () => {
   const nextMigrationToRun = result.rows[0].last_completed_migration;
   let migrationId = nextMigrationToRun;
 
-  await fs.readdir(join(__dirname, './migrations'), async function readDir(
-    err,
-    files,
-  ) {
-    if (err) {
-      process.exit(1);
+  const files = fs.readdirSync(join(__dirname, './migrations'));
+
+  for (let i = 0; i < files.length; i += 1) {
+    const fileName = files[i];
+    migrationId = parseInt(fileName.substring(0, 3), 10);
+    if (migrationId > nextMigrationToRun) {
+      const file = join(__dirname, 'migrations', fileName);
+      const script = fs.readFileSync(file, 'utf8');
+      client.query(script);
     }
+  }
 
-    await files.forEach(async function readFile(fileName) {
-      migrationId = parseInt(fileName.substring(0, 3), 10);
-      if (migrationId > nextMigrationToRun) {
-        const file = join(__dirname, 'migrations', fileName);
-        const script = fs.readFileSync(file);
-        await client.query(script);
-      }
-    });
+  if (migrationId !== nextMigrationToRun) {
+    await updateLastCompletedMigration(client, migrationId);
+  }
 
-    if (migrationId !== nextMigrationToRun) {
-      updateLastCompletedMigration(client, migrationId);
-    }
-  });
-
-  client.close();
+  client.end();
 };
