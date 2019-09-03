@@ -7303,13 +7303,13 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 ebZhAm"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 dpEZSD"
+              className="StyledBox-sc-13pk1d4-0 jfeFcO"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 LXWct"
+                className="StyledBox-sc-13pk1d4-0 CCnOd"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 ecoTwg"
+                  className="StyledBox-sc-13pk1d4-0 jruAsp"
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 biBhiq"
@@ -7322,7 +7322,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
                 />
                 <div
-                  className="StyledBox-sc-13pk1d4-0 cKYXHv"
+                  className="StyledBox-sc-13pk1d4-0 jGuyes"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -7337,7 +7337,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       className="StyledText-sc-1sadyjn-0 mrDwV"
                       size="medium"
                     >
-                      Used for links, buttons and highlighted elements.
+                      admin-colors-settings.brand-color-description
                     </span>
                   </div>
                   <div
@@ -7347,20 +7347,81 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       className="StyledBox-sc-13pk1d4-0 bpfxRd"
                       onClick={[Function]}
                     />
+                    <div
+                      className="sc-jAaTju bXDxsp StyledBox-sc-13pk1d4-0 HYOFc"
+                      onClickOutside={[Function]}
+                    />
                   </div>
                 </div>
                 <div
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
                 />
                 <div
-                  className="StyledBox-sc-13pk1d4-0 ecoTwg"
+                  className="StyledBox-sc-13pk1d4-0 jGuyes"
                 >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 biBhiq"
-                    size="xxlarge"
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
                   >
-                    Colors
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 ckwEMJ"
+                      size="large"
+                    >
+                      Background Color
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 mrDwV"
+                      size="medium"
+                    >
+                      admin-colors-settings.background-color-description
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 bpfxRd"
+                      onClick={[Function]}
+                    />
+                    <div
+                      className="sc-jAaTju bXDxsp StyledBox-sc-13pk1d4-0 HYOFc"
+                      onClickOutside={[Function]}
+                    />
+                  </div>
+                </div>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jGuyes"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 ckwEMJ"
+                      size="large"
+                    >
+                      Alert Color
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 mrDwV"
+                      size="medium"
+                    >
+                      admin-colors-settings.alert-color-description
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 bpfxRd"
+                      onClick={[Function]}
+                    />
+                    <div
+                      className="sc-jAaTju bXDxsp StyledBox-sc-13pk1d4-0 HYOFc"
+                      onClickOutside={[Function]}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -7421,7 +7482,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Category details 1`] = `
                       Location Services
                     </span>
                     <div
-                      className="sc-jAaTju dWNQER sc-bwzfXH fxTPgU StyledBox-sc-13pk1d4-0 gTxMM"
+                      className="sc-gPEVay bSKnqw sc-bwzfXH fxTPgU StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
                       onClick={[Function]}
                     >
@@ -7449,13 +7510,13 @@ exports[`Storyshots Screens/Admin/Configure Configure - Category details 1`] = `
                   </span>
                 </div>
                 <div
-                  className="sc-gPEVay hclups StyledBox-sc-13pk1d4-0 HYOFc"
+                  className="sc-jlyJG gBkPre StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-jDwBTQ kDRDkK StyledBox-sc-13pk1d4-0 gcCqDP"
+                    className="sc-iRbamj gjNhqq StyledBox-sc-13pk1d4-0 gcCqDP"
                   />
                   <div
-                    className="sc-iRbamj jsAWOQ StyledBox-sc-13pk1d4-0 bOTamr"
+                    className="sc-gipzik dMihnU StyledBox-sc-13pk1d4-0 bOTamr"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 bZFpMb"
@@ -7750,13 +7811,13 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create category 1`] = `
                     }
                   >
                     <span
-                      className="sc-jlyJG izRnWp"
+                      className="sc-csuQGl bmjSRj"
                       value=""
                     >
                       Description
                     </span>
                     <textarea
-                      className="sc-gipzik kBIXyo StyledTextArea-sc-17i3mwp-0 hIOCeR"
+                      className="sc-Rmtcm cOfnIY StyledTextArea-sc-17i3mwp-0 hIOCeR"
                       name="description"
                       onBlur={[Function]}
                       onChange={[Function]}
@@ -7910,12 +7971,12 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
                       }
                     >
                       <span
-                        className="sc-jlyJG izRnWp"
+                        className="sc-csuQGl bmjSRj"
                       >
                         Description
                       </span>
                       <textarea
-                        className="sc-gipzik kBIXyo StyledTextArea-sc-17i3mwp-0 hIOCeR"
+                        className="sc-Rmtcm cOfnIY StyledTextArea-sc-17i3mwp-0 hIOCeR"
                         name="description"
                         onBlur={[Function]}
                         onFocus={[Function]}
@@ -8068,13 +8129,13 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                     }
                   >
                     <span
-                      className="sc-jlyJG izRnWp"
+                      className="sc-csuQGl bmjSRj"
                       value=""
                     >
                       Long Description
                     </span>
                     <textarea
-                      className="sc-gipzik kBIXyo StyledTextArea-sc-17i3mwp-0 hIOCeR"
+                      className="sc-Rmtcm cOfnIY StyledTextArea-sc-17i3mwp-0 hIOCeR"
                       name="longDescription"
                       onBlur={[Function]}
                       onChange={[Function]}
@@ -8486,7 +8547,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                       How we use your data
                     </span>
                     <div
-                      className="sc-jAaTju dWNQER sc-bwzfXH fxTPgU StyledBox-sc-13pk1d4-0 gTxMM"
+                      className="sc-gPEVay bSKnqw sc-bwzfXH fxTPgU StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
                       onClick={[Function]}
                     >
@@ -8514,13 +8575,13 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                   </span>
                 </div>
                 <div
-                  className="sc-gPEVay hclups StyledBox-sc-13pk1d4-0 HYOFc"
+                  className="sc-jlyJG gBkPre StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-jDwBTQ kDRDkK StyledBox-sc-13pk1d4-0 gcCqDP"
+                    className="sc-iRbamj gjNhqq StyledBox-sc-13pk1d4-0 gcCqDP"
                   />
                   <div
-                    className="sc-iRbamj jsAWOQ StyledBox-sc-13pk1d4-0 bOTamr"
+                    className="sc-gipzik dMihnU StyledBox-sc-13pk1d4-0 bOTamr"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 bZFpMb"
@@ -8734,7 +8795,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                       Your data
                     </span>
                     <div
-                      className="sc-jAaTju dWNQER sc-bwzfXH fxTPgU StyledBox-sc-13pk1d4-0 gTxMM"
+                      className="sc-gPEVay bSKnqw sc-bwzfXH fxTPgU StyledBox-sc-13pk1d4-0 gTxMM"
                       disabled={false}
                       onClick={[Function]}
                     >
@@ -8762,13 +8823,13 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                   </span>
                 </div>
                 <div
-                  className="sc-gPEVay hclups StyledBox-sc-13pk1d4-0 HYOFc"
+                  className="sc-jlyJG gBkPre StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="sc-jDwBTQ kDRDkK StyledBox-sc-13pk1d4-0 gcCqDP"
+                    className="sc-iRbamj gjNhqq StyledBox-sc-13pk1d4-0 gcCqDP"
                   />
                   <div
-                    className="sc-iRbamj jsAWOQ StyledBox-sc-13pk1d4-0 bOTamr"
+                    className="sc-gipzik dMihnU StyledBox-sc-13pk1d4-0 bOTamr"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 bZFpMb"
@@ -9116,13 +9177,13 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit category 1`] = `
                     }
                   >
                     <span
-                      className="sc-jlyJG cQoXoq"
+                      className="sc-csuQGl hkdHSm"
                       value="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum"
                     >
                       Description
                     </span>
                     <textarea
-                      className="sc-gipzik brSSVi StyledTextArea-sc-17i3mwp-0 hIOCeR"
+                      className="sc-Rmtcm jrpVyl StyledTextArea-sc-17i3mwp-0 hIOCeR"
                       name="description"
                       onBlur={[Function]}
                       onFocus={[Function]}
@@ -9277,13 +9338,13 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
                       }
                     >
                       <span
-                        className="sc-jlyJG cQoXoq"
+                        className="sc-csuQGl hkdHSm"
                         value="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum"
                       >
                         Description
                       </span>
                       <textarea
-                        className="sc-gipzik brSSVi StyledTextArea-sc-17i3mwp-0 hIOCeR"
+                        className="sc-Rmtcm jrpVyl StyledTextArea-sc-17i3mwp-0 hIOCeR"
                         name="description"
                         onBlur={[Function]}
                         onFocus={[Function]}
@@ -9385,13 +9446,13 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit section description
                       }
                     >
                       <span
-                        className="sc-jlyJG cQoXoq"
+                        className="sc-csuQGl hkdHSm"
                         value="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum"
                       >
                         Description
                       </span>
                       <textarea
-                        className="sc-gipzik brSSVi StyledTextArea-sc-17i3mwp-0 hIOCeR"
+                        className="sc-Rmtcm jrpVyl StyledTextArea-sc-17i3mwp-0 hIOCeR"
                         name="description"
                         onBlur={[Function]}
                         onChange={[Function]}
@@ -9579,7 +9640,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests DOWNLOAD Requests 1
                 <button
                   aria-expanded={true}
                   aria-selected={true}
-                  className="sc-jhAzac gLwurw StyledButton-sc-323bzc-0 lmKLHy"
+                  className="sc-fMiknA chemOT StyledButton-sc-323bzc-0 lmKLHy"
                   onBlur={[Function]}
                   onClick={[Function]}
                   onFocus={[Function]}
@@ -9601,7 +9662,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests DOWNLOAD Requests 1
                 <button
                   aria-expanded={false}
                   aria-selected={false}
-                  className="sc-jhAzac bcHwIV StyledButton-sc-323bzc-0 fKfDhT"
+                  className="sc-fMiknA hYwtH StyledButton-sc-323bzc-0 fKfDhT"
                   onBlur={[Function]}
                   onClick={[Function]}
                   onFocus={[Function]}
@@ -9623,7 +9684,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests DOWNLOAD Requests 1
                 <button
                   aria-expanded={false}
                   aria-selected={false}
-                  className="sc-jhAzac bcHwIV StyledButton-sc-323bzc-0 fKfDhT"
+                  className="sc-fMiknA hYwtH StyledButton-sc-323bzc-0 fKfDhT"
                   onBlur={[Function]}
                   onClick={[Function]}
                   onFocus={[Function]}
@@ -9734,7 +9795,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                 className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
               />
               <a
-                className="sc-hzDkRC iwJLwd"
+                className="sc-fBuWsC dPTysw"
                 href="#"
               >
                 Data Requests
@@ -9751,10 +9812,10 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="sc-Rmtcm cYxmXX StyledBox-sc-13pk1d4-0 dgOFIr"
+              className="sc-hzDkRC ljbaXE StyledBox-sc-13pk1d4-0 dgOFIr"
             >
               <div
-                className="sc-csuQGl hEdeLd StyledBox-sc-13pk1d4-0 gcCqDP"
+                className="sc-bRBYWo drXcmo StyledBox-sc-13pk1d4-0 gcCqDP"
               />
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -9798,7 +9859,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="sc-Rmtcm cYxmXX StyledBox-sc-13pk1d4-0 dgOFIr"
+              className="sc-hzDkRC ljbaXE StyledBox-sc-13pk1d4-0 dgOFIr"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dCzaMn"
@@ -9847,7 +9908,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 iLMAPM"
                 >
                   <button
-                    className="sc-bRBYWo dcFjbC StyledButton-sc-323bzc-0 epjVxA"
+                    className="sc-jhAzac gFuLBk StyledButton-sc-323bzc-0 epjVxA"
                     onBlur={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
@@ -9888,7 +9949,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 iLMAPM"
                 >
                   <button
-                    className="sc-bRBYWo dcFjbC StyledButton-sc-323bzc-0 epjVxA"
+                    className="sc-jhAzac gFuLBk StyledButton-sc-323bzc-0 epjVxA"
                     onBlur={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
@@ -9930,7 +9991,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="sc-Rmtcm cYxmXX StyledBox-sc-13pk1d4-0 dgOFIr"
+              className="sc-hzDkRC ljbaXE StyledBox-sc-13pk1d4-0 dgOFIr"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dCzaMn"
@@ -9974,7 +10035,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 iLMAPM"
                 >
                   <button
-                    className="sc-bRBYWo dcFjbC StyledButton-sc-323bzc-0 epjVxA"
+                    className="sc-jhAzac gFuLBk StyledButton-sc-323bzc-0 epjVxA"
                     onBlur={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
@@ -10016,7 +10077,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="sc-Rmtcm cYxmXX StyledBox-sc-13pk1d4-0 dgOFIr"
+              className="sc-hzDkRC ljbaXE StyledBox-sc-13pk1d4-0 dgOFIr"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10060,7 +10121,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="sc-Rmtcm cYxmXX StyledBox-sc-13pk1d4-0 dgOFIr"
+              className="sc-hzDkRC ljbaXE StyledBox-sc-13pk1d4-0 dgOFIr"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10104,7 +10165,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="sc-Rmtcm cYxmXX StyledBox-sc-13pk1d4-0 dgOFIr"
+              className="sc-hzDkRC ljbaXE StyledBox-sc-13pk1d4-0 dgOFIr"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10148,7 +10209,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="sc-Rmtcm cYxmXX StyledBox-sc-13pk1d4-0 dgOFIr"
+              className="sc-hzDkRC ljbaXE StyledBox-sc-13pk1d4-0 dgOFIr"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10192,7 +10253,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="sc-Rmtcm cYxmXX StyledBox-sc-13pk1d4-0 dgOFIr"
+              className="sc-hzDkRC ljbaXE StyledBox-sc-13pk1d4-0 dgOFIr"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10290,7 +10351,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
                 className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
               />
               <a
-                className="sc-hzDkRC iwJLwd"
+                className="sc-fBuWsC dPTysw"
                 href="#"
               >
                 User Permissions
@@ -10307,10 +10368,10 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="sc-Rmtcm cYxmXX StyledBox-sc-13pk1d4-0 dgOFIr"
+              className="sc-hzDkRC ljbaXE StyledBox-sc-13pk1d4-0 dgOFIr"
             >
               <div
-                className="sc-csuQGl hEdeLd StyledBox-sc-13pk1d4-0 gcCqDP"
+                className="sc-bRBYWo drXcmo StyledBox-sc-13pk1d4-0 gcCqDP"
               />
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10354,7 +10415,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="sc-Rmtcm cYxmXX StyledBox-sc-13pk1d4-0 dgOFIr"
+              className="sc-hzDkRC ljbaXE StyledBox-sc-13pk1d4-0 dgOFIr"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10403,7 +10464,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="sc-Rmtcm cYxmXX StyledBox-sc-13pk1d4-0 dgOFIr"
+              className="sc-hzDkRC ljbaXE StyledBox-sc-13pk1d4-0 dgOFIr"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10447,7 +10508,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="sc-Rmtcm cYxmXX StyledBox-sc-13pk1d4-0 dgOFIr"
+              className="sc-hzDkRC ljbaXE StyledBox-sc-13pk1d4-0 dgOFIr"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10491,7 +10552,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="sc-Rmtcm cYxmXX StyledBox-sc-13pk1d4-0 dgOFIr"
+              className="sc-hzDkRC ljbaXE StyledBox-sc-13pk1d4-0 dgOFIr"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"

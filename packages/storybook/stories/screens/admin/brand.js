@@ -1,23 +1,58 @@
-import React, {useState} from 'react';
+import React from 'react';
 import Container from '@datawallet/ui';
 import {storiesOf} from '@storybook/react';
+import {List} from 'immutable';
 import Brand from '@datawallet/ui/screens/admin/brand';
 import ChevyLogoImage from '@datawallet/ui/images/chevrolet-logo.png';
 import theme from '../../../utils/theme';
 
-function BrandStory() {
-  const [opacity, setOpcity] = useState(1);
-  return (
-    <Container boxBackground="light-2" theme={theme}>
-      <Brand
-        logo={ChevyLogoImage}
-        backgroundImage={ChevyLogoImage}
-        opacity={opacity}
-        onOpacityChange={evt => setOpcity(evt.target.value)}
-        colors={{brandColor: '#000', backgroundColor: '#c8c8c8', alert: 'red'}}
-      />
-    </Container>
-  );
+class BrandStory extends React.Component {
+  state = {
+    opacity: 1,
+    colors: List([
+      {
+        selectedColor: '#000',
+        title: 'Brand Color',
+        translationId: 'brand-color',
+      },
+      {
+        selectedColor: '#000',
+        title: 'Background Color',
+        translationId: 'background-color',
+      },
+      {
+        selectedColor: '#000',
+        title: 'Alert Color',
+        translationId: 'alert-color',
+      },
+    ]),
+  };
+
+  setOpacity = opacity => this.setState({opacity});
+
+  setColor = (color, idx) => {
+    const {colors} = this.state;
+    this.setState({
+      colors: colors.update(idx, c => ({...c, selectedColor: color.hex})),
+    });
+  };
+
+  render() {
+    const {colors, opacity} = this.state;
+
+    return (
+      <Container boxBackground="light-2" theme={theme}>
+        <Brand
+          logo={ChevyLogoImage}
+          backgroundImage={ChevyLogoImage}
+          opacity={opacity}
+          onOpacityChange={evt => this.setOpacity(evt.target.value)}
+          onColorChange={idx => color => this.setColor(color, idx)}
+          colors={colors}
+        />
+      </Container>
+    );
+  }
 }
 
 storiesOf('Screens/Admin', module).add('Brand - Default', () => {

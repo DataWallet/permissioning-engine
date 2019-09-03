@@ -58,6 +58,7 @@
     "@storybook/react": "^5.1.9",
     "grommet": "^2.7.1",
     "grommet-icons": "^4.2.0",
+    "immutable": "^4.0.0-rc.12",
     "react": "^16.8.6",
     "react-dom": "^16.8.6",
     "react-intl": "^2.9.0",
