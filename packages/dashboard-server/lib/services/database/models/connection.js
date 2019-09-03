@@ -1,19 +1,13 @@
-import {getClient} from '../../../bin/bootstrap/index';
-import {postgres} from '../../../config';
+import query from '../query';
 
 export const getAll = async () => {
-  const client = await getClient();
-  const {results} = await client.query('SELECT * FROM connections');
+  const {results} = await query('SELECT * FROM connections');
   return results;
 };
 
 export const getOne = async id => {
   // TODO: Return a connection
-  const client = await getClient(postgres);
-  const {result} = await client.query(
-    `SELECT * FROM connections WHERE id = $1`,
-    [id],
-  );
+  const {result} = await query(`SELECT * FROM connections WHERE id = $1`, [id]);
   return result;
 };
 

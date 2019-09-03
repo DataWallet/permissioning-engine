@@ -1,17 +1,13 @@
 import fs from 'fs';
 import {join} from 'path';
-import {getClient} from '../../bin/bootstrap/index';
-import {postgres} from '../../config';
+import query from './query';
 
-const updateLastCompletedMigration = async (client, number) => {
-  await client.query(`UPDATE migrations SET last_completed_migration = $1`, [
-    number,
-  ]);
+const updateLastCompletedMigration = async number => {
+  await query(`UPDATE migrations SET last_completed_migration = $1`, [number]);
 };
 
 const migrate = async () => {
-  const client = await getClient(postgres);
-  const result = await client.query(
+  const result = await query(
     'SELECT last_completed_migration FROM migrations LIMIT 1;',
   );
   const nextMigrationToRun = result.rows[0].last_completed_migration;
@@ -26,12 +22,12 @@ const migrate = async () => {
     if (migrationId > nextMigrationToRun) {
       const file = join(__dirname, 'migrations', fileName);
       const script = fs.readFileSync(file, 'utf8');
-      await client.query(script);
+      await query(script);
     }
   }
 
   if (migrationId !== nextMigrationToRun) {
-    await updateLastCompletedMigration(client, migrationId);
+    await updateLastCompletedMigration(migrationId);
   }
 };
 

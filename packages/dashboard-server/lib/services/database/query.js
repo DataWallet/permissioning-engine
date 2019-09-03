@@ -1,0 +1,14 @@
+import {Pool} from 'pg';
+import {postgres} from '../../config';
+
+const pool = new Pool(postgres);
+
+export default async function query(queryString, values = []) {
+  const client = await pool.connect();
+  try {
+    const res = await client.query(queryString, values);
+    return res;
+  } finally {
+    client.release();
+  }
+}
