@@ -48,6 +48,7 @@ const Button = ({
   outline,
   plain,
   icon,
+  reverseIcon,
   ...props
 }) => {
   let backgroundColor = primary ? 'primary' : 'light-2';
@@ -72,9 +73,7 @@ const Button = ({
       onClick={onClick}
       {...props}
     >
-      <div>
-        <Btn plain label={label} icon={icon} />
-      </div>
+      <Btn plain label={label} icon={icon} reverse={reverseIcon} />
     </BtnContainer>
   );
 };

@@ -16,14 +16,17 @@ const Shadow = styled.div`
   }
 `;
 
-const RoundedBox = ({
-  headerRender,
-  render,
-  contentBackgroundColor,
-  containerBorder,
-  withShadow,
-  headerPadding,
-}, ref) => {
+const RoundedBox = (
+  {
+    headerRender,
+    render,
+    contentBackgroundColor,
+    containerBorder,
+    withShadow,
+    headerPadding,
+  },
+  ref,
+) => {
   return (
     <Box
       style={{

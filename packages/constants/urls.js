@@ -24,3 +24,9 @@ export const COSMOS_REST_URL =
 export const BLOCKCHAIN_EXPLORER_URL = isDev
   ? process.env.BLOCKCHAIN_EXPLORER_URL || 'http://localhost:3000'
   : `https://explorer.${DOMAIN}.com`;
+
+export const DASHBOARD_BACK_END_URL =
+  process.env.DASHBOARD_BACK_END_URL || 'http://localhost:5001';
+
+export const DASHBOARD_FRONT_END_URL =
+  process.env.DASHBOARD_FRONT_END_URL || 'http://localhost:1235';

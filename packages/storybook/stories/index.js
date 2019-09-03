@@ -38,3 +38,6 @@ require('./screens/data-lookup/check-existing');
 require('./screens/data-lookup/existing-request');
 require('./screens/data-lookup/check-phone');
 require('./screens/user-requests');
+require('./screens/admin/brand');
+require('./screens/admin/configure');
+require('./screens/admin/integrations');

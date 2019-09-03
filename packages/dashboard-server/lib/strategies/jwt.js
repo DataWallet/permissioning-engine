@@ -1,13 +1,16 @@
 import jsonwebtoken from 'jsonwebtoken';
 import {Strategy as JwtStrategy, ExtractJwt} from 'passport-jwt';
-import {passport} from '../config';
+import debug from 'debug';
+import {passport, server} from '../config';
 import {findUser} from '../models/user';
+
+const log = debug('dashboard-server:strategies:jwt');
 
 const {publicKey, privateKey} = passport.jwt;
 
 export const JWT_OPTIONS = {
   secretOrKey: publicKey,
-  issuer: 'dashboard-service.datawallet.com',
+  issuer: server.backendURL,
   algorithms: ['ES512'],
 };
 
@@ -25,6 +28,20 @@ export function createJWT(userId, companyId) {
   );
 
   return jwt;
+}
+
+export function isValidJWT(jwt) {
+  try {
+    const decoded = jsonwebtoken.verify(
+      jwt,
+      JWT_OPTIONS.secretOrKey,
+      JWT_OPTIONS,
+    );
+    return Boolean(decoded);
+  } catch (e) {
+    log(e);
+    return false;
+  }
 }
 
 export default new JwtStrategy(

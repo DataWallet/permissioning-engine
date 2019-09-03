@@ -33,6 +33,7 @@ export const datawalletTheme = {
       'light-2': '#EFEFF4',
       'light-3': '#F8F8F8',
       'light-4': '#707070',
+      'light-5': '#E3E3E8',
       'dark-1': '#000',
       'dark-2': '#8E8E93',
       'dark-3': '#C9C9C9',
@@ -50,6 +51,14 @@ export const datawalletTheme = {
     },
     font: {
       family: REPLACEMENTS.fontFamily,
+    },
+    focus: {
+      border: {
+        color: 'transparent',
+      },
+    },
+    input: {
+      weight: 400,
     },
   },
   anchor: {
@@ -106,6 +115,18 @@ export const datawalletTheme = {
     },
     small: {
       size: '25px',
+    },
+  },
+  rangeInput: {
+    thumb: {
+      color: 'light-1',
+      extend: () =>
+        'border: 1px solid #E3E3E8; width: 26px; height: 26px; box-shadow: 0px 1px 3px #000000; margin-top: -5px;',
+    },
+    track: {
+      height: '16px',
+      color: 'light-5',
+      extend: () => 'border-radius: 8px',
     },
   },
 };

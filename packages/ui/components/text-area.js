@@ -1,0 +1,73 @@
+import React, {Fragment} from 'react';
+import styled from 'styled-components';
+import PropTypes from 'prop-types';
+import {Box, Text, TextArea as GrommetTextArea} from 'grommet';
+import {lighten} from 'polished';
+
+const Placeholder = styled.span`
+  color: ${p =>
+    p.disabled
+      ? lighten(0.1, p.theme.global.colors['dark-3'])
+      : p.theme.global.colors['dark-3']};
+  position: absolute;
+  left: 25px;
+  font-size: ${p => (p.value ? '13px' : '16px')};
+  top: ${p => (p.value ? '13px' : '24px')};
+  transition: 0.2s all;
+  pointer-events: none;
+`;
+
+const StyledTextArea = styled(GrommetTextArea)`
+  flex: 1;
+  font-size: 16px;
+  color: #212121;
+  height: 19px;
+  padding-top: 49px;
+  padding-bottom: 16px;
+  padding-top: ${p => (p.value ? '28px' : '20px')};
+  padding-bottom: ${p => (p.value ? '12px' : '20px')};
+  padding-left: 22px;
+  padding-right: 24px;
+  border: 2px solid
+    ${p => (p.error ? 'red !important' : p.theme.global.colors['dark-4'])};
+  border-radius: 10px;
+  outline: none;
+
+  &:focus {
+    border-color: ${p => p.theme.global.colors.primary};
+  }
+`;
+
+const TextArea = ({placeholder, value, name, onChange, error}) => (
+  <Fragment>
+    <Box style={{position: 'relative'}}>
+      {placeholder && <Placeholder value={value}>{placeholder}</Placeholder>}
+      <StyledTextArea
+        name={name}
+        value={value}
+        onChange={onChange}
+        resize={false}
+      />
+      {error && typeof error === 'string' && (
+        <Text color="red" margin={{left: 'small', top: 'small'}}>
+          {error}
+        </Text>
+      )}
+    </Box>
+  </Fragment>
+);
+
+TextArea.propTypes = {
+  placeholder: PropTypes.string,
+  value: PropTypes.string.isRequired,
+  error: PropTypes.bool,
+  name: PropTypes.string.isRequired,
+  onChange: PropTypes.func.isRequired,
+};
+
+TextArea.defaultProps = {
+  placeholder: null,
+  error: false,
+};
+
+export default TextArea;

@@ -2,7 +2,7 @@ import {Router} from 'express';
 import passport from 'passport';
 
 import * as strategies from '../strategies';
-import {createJWT} from '../strategies/jwt';
+import {createJWT, isValidJWT} from '../strategies/jwt';
 import {server} from '../config';
 import {createUser, findUser, verifyPassword} from '../models/user';
 
@@ -13,7 +13,19 @@ Object.keys(strategies)
   .forEach(strategyName => {
     router.get(
       `/${strategyName}`,
-      passport.authenticate(strategyName, {session: false}),
+      async (req, res, next) => {
+        if (!req.query.token) {
+          next(new Error('Unauthorized'));
+          return;
+        }
+        if (!(await isValidJWT(req.query.token))) {
+          next(new Error('Unauthorized'));
+          return;
+        }
+        req.session.token = req.query.token;
+        next();
+      },
+      passport.authenticate(strategyName, {session: true}),
       // eslint-disable-next-line no-unused-vars
       (req, res) => {
         // The request will be redirected to the Atlassian app for authentication, so this
@@ -24,11 +36,11 @@ Object.keys(strategies)
     router.get(
       `/${strategyName}/callback`,
       passport.authenticate(strategyName, {
-        session: false,
+        session: true,
         failureRedirect: server.frontendURL,
       }),
       (req, res) => {
-        res.redirect(`${server.frontendURL}/configure`);
+        res.redirect(`${server.frontendURL}/integrations/${strategyName}`);
       },
     );
   });

@@ -5,7 +5,10 @@ import dotenv from 'dotenv';
 dotenv.config({
   path: resolve(join(__dirname, '..', '.env')),
 });
-const {FRONT_END_URL} = require('@datawallet/constants/urls'); // eslint-disable-line
+const {
+  DASHBOARD_BACK_END_URL,
+  DASHBOARD_FRONT_END_URL,
+} = require('@datawallet/constants/urls'); // eslint-disable-line
 
 export const passport = {
   jwt: {
@@ -24,11 +27,16 @@ export const passport = {
     clientID: process.env.SALESFORCE_CLIENT_ID,
     clientSecret: process.env.SALESFORCE_CLIENT_SECRET,
   },
+  trello: {
+    clientID: process.env.TRELLO_CLIENT_ID,
+    clientSecret: process.env.TRELLO_CLIENT_SECRET,
+  },
 };
 
 export const server = {
-  port: process.env.PORT || '3000',
-  frontendURL: FRONT_END_URL,
+  port: process.env.PORT || '5001',
+  backendURL: DASHBOARD_BACK_END_URL,
+  frontendURL: DASHBOARD_FRONT_END_URL,
 };
 
 export const leveldb = {

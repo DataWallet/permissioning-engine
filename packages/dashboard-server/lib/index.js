@@ -2,11 +2,13 @@
 import {server} from './config';
 
 import bodyParser from 'body-parser';
+import jsonwebtoken from 'jsonwebtoken';
 import cors from 'cors';
 import express from 'express';
 import logger from 'morgan';
 import debug from 'debug';
 import passport from 'passport';
+import session from 'express-session';
 
 import * as strategies from './strategies';
 import * as routes from './routes';
@@ -15,7 +17,11 @@ const app = express();
 
 const log = debug('dashboard-server:index');
 
-logger.token('user', req => req.user || 'anonymous');
+logger.token('user', req =>
+  typeof req.user === 'string'
+    ? req.user
+    : (jsonwebtoken.decode(req.session.token) || {}).sub || 'anonymous',
+);
 app.use(
   logger(
     '[:user] :remote-addr :method :url :status :res[content-length] - :response-time ms',
@@ -26,6 +32,13 @@ app.use(
 );
 app.use(bodyParser.json());
 app.use(passport.initialize());
+app.use(
+  session({
+    secret: '123',
+    saveUninitialized: false,
+    unset: 'destroy',
+  }),
+);
 
 passport.serializeUser((user, done) => done(null, user));
 passport.deserializeUser((user, done) => done(null, user));

@@ -2,6 +2,7 @@ import React from 'react';
 import {Box, Heading, Button} from 'grommet';
 import {FormattedMessage} from 'react-intl';
 import FormattedText from '@datawallet/ui/components/formatted-text';
+import Authentication from '../state/authentication';
 
 const availableConfigurations = [
   {
@@ -14,9 +15,15 @@ const availableConfigurations = [
     name: 'Salesforce Tickets',
     redirectURL: 'http://localhost:3000/auth/salesforce',
   },
+  {
+    id: 'trello',
+    name: 'Trello Board',
+    redirectURL: 'http://localhost:3000/auth/trello',
+  },
 ];
 
 export default function Configure() {
+  const {session} = Authentication.useContainer();
   return (
     <Box pad="medium">
       <FormattedMessage id="configure.title">
@@ -51,7 +58,7 @@ export default function Configure() {
         <Box pad={{top: 'large'}} gap="small">
           {availableConfigurations.map(({id, name, redirectURL}) => (
             <Box id={id}>
-              <a href={redirectURL}>
+              <a href={`${redirectURL}?token=${session.token}`}>
                 <Button
                   primary
                   label={
