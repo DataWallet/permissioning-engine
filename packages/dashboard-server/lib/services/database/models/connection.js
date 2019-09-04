@@ -1,4 +1,4 @@
-import query from '../query';
+import {query} from '../query';
 
 export const getAll = async () => {
   const {results} = await query('SELECT * FROM connections');
