@@ -73,6 +73,22 @@ export function useAuthentication() {
     throw new Error('todo: register');
   }
 
+  function authenticatedFetch(url, options = {}) {
+    if (!session || !session.token) {
+      return new Response();
+    }
+
+    const {headers, ...rest} = options;
+    return fetch(url, {
+      headers: {
+        ...(headers || {}),
+        Authorization: `Bearer ${session.token}`,
+        'Content-Type': 'application/json',
+      },
+      ...rest,
+    });
+  }
+
   return {
     session,
     authenticated,
@@ -81,6 +97,7 @@ export function useAuthentication() {
     login,
     logout,
     register,
+    fetch: authenticatedFetch,
   };
 }
 

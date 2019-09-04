@@ -4,24 +4,25 @@ import IntegrationContainer from '@datawallet/ui/components/dashboard/integratio
 import Content from '@datawallet/ui/components/dashboard/content';
 import Connect from '@datawallet/ui/components/dashboard/integrations/connect';
 import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
-import DataRequest from '@datawallet/ui/components/dashboard/integrations/data-request';
 import {DATA_REQUESTS_INTEGRATIONS} from '../utils/integrations';
 import User from '../state/user';
 import Authentication from '../state/authentication';
+import * as providers from './providers';
 
+/**
+ * @type {{
+ * name: string
+ * apiName: keyof DATA_REQUESTS_INTEGRATIONS
+ * description: string
+ * highlighted: boolean
+ * partner: boolean
+ * srcSet: string[]
+ * }[]}
+ */
 const availableConfigurations = [
-  {
-    ...DATA_REQUESTS_INTEGRATIONS.atlassian,
-    redirectURL: `${DASHBOARD_BACK_END_URL}/auth/atlassian`,
-  },
-  {
-    ...DATA_REQUESTS_INTEGRATIONS.salesforce,
-    redirectURL: `${DASHBOARD_BACK_END_URL}/auth/salesforce`,
-  },
-  {
-    ...DATA_REQUESTS_INTEGRATIONS.trello,
-    redirectURL: `${DASHBOARD_BACK_END_URL}/auth/trello`,
-  },
+  DATA_REQUESTS_INTEGRATIONS.atlassian,
+  DATA_REQUESTS_INTEGRATIONS.salesforce,
+  DATA_REQUESTS_INTEGRATIONS.trello,
 ];
 
 export default function Integrations() {
@@ -74,12 +75,18 @@ export default function Integrations() {
               <Connect
                 {...config}
                 onConnect={() => {
-                  window.location.href = `${config.redirectURL}?token=${session.token}`;
+                  const redirectUrl = `${DASHBOARD_BACK_END_URL}/auth/${config.apiName}`;
+                  window.location.href = `${redirectUrl}?token=${session.token}`;
                 }}
               />
             );
           }
-          return <DataRequest {...config} />;
+          const Container = providers[config.apiName];
+          if (!Container) {
+            throw new Error(`No container for provider ${config.apiName} yet`);
+          }
+
+          return <Container />;
         }}
       />
     </Content>
