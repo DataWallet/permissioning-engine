@@ -33,8 +33,7 @@ initialize-database:
 
 .PHONY: migrate-database
 migrate-database:
-	@echo Starting migration...
-	# TODO: Migrate
+	node -r esm packages/dashboard-server/scripts/migrate.js
 
 .PHONY: dumps
 dumps:
