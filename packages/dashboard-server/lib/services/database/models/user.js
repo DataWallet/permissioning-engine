@@ -1,27 +1,36 @@
 import {query} from '../query';
 
+const transform = row => {
+  return {
+    id: row.id,
+    name: row.name,
+    email: row.email,
+    companyId: row.companyId,
+    role: row.role,
+  };
+};
+
 export const getAll = async () => {
-  const {results} = await query('SELECT id, email, companyId, role FROM users');
-  return results;
+  const result = await query('SELECT * FROM users');
+  return result.rows.map(transform);
 };
 
 export const getOne = async id => {
-  // TODO: Return a user
-  const {result} = await query(
-    `SELECT id, email, companyId, role FROM users WHERE id = $1`,
-    [id],
-  );
-  return result;
+  const result = await query(`SELECT * FROM users WHERE id = $1`, [id]);
+  return transform(result.rows[0]);
 };
 
 /**
  *
  * @typedef {{
- * id?: number
- * email?: string
- * password?: string
- * companyId?: number
- * role?: string
+ * id: uuid
+ * name: string
+ * email: string
+ * password: string
+ * companyId: uuid
+ * role?: enum
+ * resetPwdToken?: string
+ * resetPwdExp?: date
  * }} User
  */
 
@@ -29,13 +38,25 @@ export const getOne = async id => {
  *
  * @param {User} param0
  */
-const user = ({id, email, password, companyId, role}) => {
+const user = ({
+  id,
+  name,
+  email,
+  password,
+  companyId,
+  role,
+  resetPwdToken,
+  resetPwdExp,
+}) => {
   return {
     id,
+    name,
     email,
     password,
     companyId,
     role,
+    resetPwdToken,
+    resetPwdExp,
   };
 };
 

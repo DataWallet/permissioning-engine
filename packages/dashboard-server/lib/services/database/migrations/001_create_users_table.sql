@@ -1,7 +1,10 @@
 CREATE TABLE users (
-    id SERIAL PRIMARY KEY,
-    email text UNIQUE,
-    password text,
-    "companyId" text,
-    role text
+    id uuid PRIMARY KEY UNIQUE,
+    name text NOT NULL UNIQUE,
+    email text NOT NULL UNIQUE,
+    password text NOT NULL,
+    "companyId" uuid NOT NULL,
+    role integer,
+    reset_pwd_token text,
+    reset_pwd_exp text
 );
