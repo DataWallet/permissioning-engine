@@ -1,12 +1,11 @@
-import React, {useState} from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 import {Box, Text, Image, RangeInput} from 'grommet';
-import {BlockPicker} from 'react-color';
-import Popover from 'react-tiny-popover';
 import Content from '../../../components/permissioning-app/content';
 import RoundedBox from '../../../components/rounded-box';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
+import ColorSettings from './colors';
 
 function LogoSettings({logo}) {
   return (
@@ -27,15 +26,11 @@ function LogoSettings({logo}) {
       </Box>
       <Box>
         <Box width="170px" height="104px" margin={{bottom: 'medium'}}>
-          <Image fit="fill" src={logo} />
+          <Image fit="contain" src={logo} />
         </Box>
-        <Box
-          border={{size: 'small'}}
-          round="small"
-          height="3em"
-          justify="center"
-        >
+        <Box round="small" height="3em" justify="center">
           <Button
+            outline
             label={
               <FormattedText
                 id="admin-logo-settings.upload-btn"
@@ -106,15 +101,15 @@ function BackgroundSettings({opacity, onOpacityChange, backgroundImage}) {
       </Box>
       <Box>
         <Box width="170px" height="104px" margin={{bottom: 'medium'}}>
-          <Image fit="fill" src={backgroundImage} opacity={opacity} />
+          <Image
+            fit="contain"
+            src={backgroundImage}
+            opacity={String(opacity)}
+          />
         </Box>
-        <Box
-          border={{size: 'small'}}
-          round="small"
-          height="3em"
-          justify="center"
-        >
+        <Box round="small" height="3em" justify="center">
           <Button
+            outline
             label={
               <FormattedText
                 id="admin-logo-settings.upload-btn"
@@ -147,88 +142,13 @@ BackgroundSettings.propTypes = {
   opacity: PropTypes.number.isRequired,
   onOpacityChange: PropTypes.func.isRequired,
 };
-function ColorSettings({colors: {brandColor}}) {
-  const [isPickingBrandColor, setIsPickingBrandColor] = useState(false);
-
-  return (
-    <Box justify="between" gap="medium">
-      <Box
-        border={{side: 'bottom', color: 'light-2'}}
-        pad={{horizontal: 'large'}}
-      >
-        <FormattedText
-          id="admin-colors-settings.title"
-          defaultMessage="Colors"
-          weight={500}
-          size="xxlarge"
-          margin={{bottom: 'xsmall'}}
-        />
-      </Box>
-      <Box
-        border={{side: 'bottom', color: 'light-2'}}
-        pad={{horizontal: 'large'}}
-        direction="row"
-        justify="between"
-      >
-        <Box>
-          <FormattedText
-            id="admin-colors-settings.brand-color-title"
-            defaultMessage="Brand Color"
-            weight={500}
-            size="large"
-            margin={{bottom: 'xsmall'}}
-          />
-          <FormattedText
-            id="admin-colors-settings.brand-color-description"
-            defaultMessage="Used for links, buttons and highlighted elements."
-            weight={400}
-            size="medium"
-            color="dark-2"
-            margin={{bottom: 'xsmall'}}
-          />
-        </Box>
-        <Box>
-          <Popover
-            padding={10}
-            onClickOutside={() => setIsPickingBrandColor(false)}
-            position="bottom"
-            isOpen={isPickingBrandColor}
-            content={<BlockPicker />}
-          >
-            <Box
-              round="small"
-              background={brandColor}
-              width="35px"
-              onClick={() => setIsPickingBrandColor(true)}
-              height="35px"
-            />
-          </Popover>
-        </Box>
-      </Box>
-      <Box
-        border={{side: 'bottom', color: 'light-2'}}
-        pad={{horizontal: 'large'}}
-      >
-        <FormattedText
-          id="admin-colors-settings.title"
-          defaultMessage="Colors"
-          weight={500}
-          size="xxlarge"
-          margin={{bottom: 'xsmall'}}
-        />
-      </Box>
-    </Box>
-  );
-}
-ColorSettings.propTypes = {
-  colors: PropTypes.arrayOf(PropTypes.string).isRequired,
-};
 export default function Brand({
   backgroundImage,
   colors,
   logo,
   opacity,
   onOpacityChange,
+  onColorChange,
 }) {
   return (
     <Content>
@@ -253,8 +173,12 @@ export default function Brand({
         }}
       />
       <RoundedBox
-        render={() => <ColorSettings colors={colors} />}
-        contentBoxStyle={{width: 'large', pad: {vertical: 'large'}}}
+        render={() => (
+          <ColorSettings onColorChange={onColorChange} colors={colors} />
+        )}
+        contentBoxStyle={{
+          width: 'large',
+        }}
       />
     </Content>
   );

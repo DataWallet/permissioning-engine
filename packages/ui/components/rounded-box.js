@@ -21,6 +21,7 @@ const RoundedBox = (
     headerRender,
     render,
     contentBackgroundColor,
+    contentBoxStyle,
     containerBorder,
     withShadow,
     headerPadding,
@@ -51,6 +52,7 @@ const RoundedBox = (
         <Box
           background={contentBackgroundColor}
           round={{size: '22px', corner: headerRender ? 'bottom' : undefined}}
+          {...contentBoxStyle}
         >
           {render()}
         </Box>
@@ -65,12 +67,14 @@ RoundedBox.defaultProps = {
   headerPadding: null,
   contentBackgroundColor: 'light-1',
   containerBorder: null,
+  contentBoxStyle: null,
 };
 
 RoundedBox.propTypes = {
   render: func.isRequired,
   contentBackgroundColor: string,
   containerBorder: shape({border: shape({color: string, style: string})}),
+  contentBoxStyle: Box.propTypes,
   headerRender: func,
   withShadow: bool,
   headerPadding: shape({pad: string}),
