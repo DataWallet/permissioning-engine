@@ -27,7 +27,6 @@
     "framer-motion": "^1.2.4",
     "grommet": "^2.7.1",
     "grommet-icons": "^4.2.0",
-    "immutable": "^4.0.0-rc.12",
     "lodash": "^4.17.11",
     "polished": "^3.4.1",
     "prop-types": "^15.7.2",

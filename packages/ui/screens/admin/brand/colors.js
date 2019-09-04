@@ -20,7 +20,7 @@ const Cover = styled(Box)`
 `;
 
 export default function ColorSettings({colors, onColorChange}) {
-  const [openIndex, setOpenIndex] = useState(-1);
+  const [openedIndex, setOpenedIndex] = useState(-1);
 
   return (
     <Box
@@ -66,20 +66,20 @@ export default function ColorSettings({colors, onColorChange}) {
               background={color.selectedColor}
               width="35px"
               disableReposition
-              onClick={() => setOpenIndex(idx)}
+              onClick={() => setOpenedIndex(idx)}
               height="35px"
             />
             <Popover
               padding={10}
               contentDestination={<Box />}
-              onClickOutside={() => setOpenIndex(-1)}
+              onClickOutside={() => setOpenedIndex(-1)}
               position="bottom"
-              isOpen={idx === openIndex}
+              isOpen={idx === openedIndex}
             >
-              {openIndex === idx && (
-                <Cover plain onClick={() => setOpenIndex(-1)} />
+              {openedIndex === idx && (
+                <Cover plain onClick={() => setOpenedIndex(-1)} />
               )}
-              {openIndex === idx && (
+              {openedIndex === idx && (
                 <BlockPicker
                   onChangeComplete={onColorChange(idx)}
                   color={color.selectedColor}

@@ -1,15 +1,15 @@
 import React from 'react';
 import Container from '@datawallet/ui';
 import {storiesOf} from '@storybook/react';
-import {List} from 'immutable';
 import Brand from '@datawallet/ui/screens/admin/brand';
 import ChevyLogoImage from '@datawallet/ui/images/chevrolet-logo.png';
+import * as R from 'ramda';
 import theme from '../../../utils/theme';
 
 class BrandStory extends React.Component {
   state = {
     opacity: 1,
-    colors: List([
+    colors: [
       {
         selectedColor: '#000',
         title: 'Brand Color',
@@ -25,16 +25,19 @@ class BrandStory extends React.Component {
         title: 'Alert Color',
         translationId: 'alert-color',
       },
-    ]),
+    ],
   };
 
   setOpacity = opacity => this.setState({opacity});
 
   setColor = (color, idx) => {
     const {colors} = this.state;
-    this.setState({
-      colors: colors.update(idx, c => ({...c, selectedColor: color.hex})),
-    });
+    const newColors = R.update(
+      idx,
+      {...colors[idx], selectedColor: color.hex},
+      colors,
+    );
+    this.setState({colors: newColors});
   };
 
   render() {
