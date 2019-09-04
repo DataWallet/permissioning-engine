@@ -14,8 +14,5 @@
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
   },
   "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
-  "source": true,
-  "dependencies": {
-    "react-awesome-popover": "^4.1.0"
-  }
+  "source": true
 }

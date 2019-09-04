@@ -13,16 +13,19 @@ class BrandStory extends React.Component {
       {
         selectedColor: '#000',
         title: 'Brand Color',
+        description: 'Used for links, buttons and highlighted elements.',
         translationId: 'brand-color',
       },
       {
         selectedColor: '#000',
         title: 'Background Color',
+        description: 'Try different combinations with a background image.',
         translationId: 'background-color',
       },
       {
         selectedColor: '#000',
         title: 'Alert Color',
+        description: 'Used for warning and alert messages.',
         translationId: 'alert-color',
       },
     ],

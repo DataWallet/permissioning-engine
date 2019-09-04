@@ -7337,7 +7337,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       className="StyledText-sc-1sadyjn-0 mrDwV"
                       size="medium"
                     >
-                      admin-colors-settings.brand-color-description
+                      Used for links, buttons and highlighted elements.
                     </span>
                   </div>
                   <div
@@ -7372,7 +7372,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       className="StyledText-sc-1sadyjn-0 mrDwV"
                       size="medium"
                     >
-                      admin-colors-settings.background-color-description
+                      Try different combinations with a background image.
                     </span>
                   </div>
                   <div
@@ -7407,7 +7407,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       className="StyledText-sc-1sadyjn-0 mrDwV"
                       size="medium"
                     >
-                      admin-colors-settings.alert-color-description
+                      Used for warning and alert messages.
                     </span>
                   </div>
                   <div
