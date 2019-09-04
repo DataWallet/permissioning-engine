@@ -65,6 +65,7 @@ export default function Row({
               .join(', ')}
             height={80}
             width={180}
+            style={{objectFit: 'scale-down'}}
           />
           <Box gap="small">
             <Text weight={500}>

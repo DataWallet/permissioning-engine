@@ -1,9 +1,9 @@
-import React, {useState} from 'react';
+import React from 'react';
 import {Box, Image, Tabs, Tab} from 'grommet';
 import styled from 'styled-components';
+import {node, func} from 'prop-types';
 import RoundedBox from '../../../rounded-box';
 import Row from '../row';
-import * as providers from './providers';
 import Button from '../../../button';
 import FormattedText from '../../../formatted-text';
 
@@ -27,18 +27,13 @@ const CustomTab = styled(Tab).attrs(({active}) => ({
   }
 `;
 
-/**
- *
- * @param {{apiName: keyof providers, srcSet: string[]}} param0
- */
-export default function DataRequest({apiName, srcSet}) {
-  const Provider = providers[apiName];
-  const [pendingChanges] = useState({
-    download: null,
-    deletion: null,
-    lookup: null,
-  });
-
+export default function DataRequest({
+  DownloadRequests,
+  DeletionRequests,
+  LookupRequests,
+  onSave,
+  srcSet,
+}) {
   return (
     <RoundedBox
       headerPadding={{horizontal: 'large', bottom: 'large', top: 'medium'}}
@@ -54,7 +49,8 @@ export default function DataRequest({apiName, srcSet}) {
           <Button
             size="large"
             primary
-            disabled={!Object.values(pendingChanges).some(Boolean)}
+            onClick={onSave}
+            disabled={!onSave}
             label={
               <Box pad={{horizontal: 'medium'}}>
                 <FormattedText
@@ -68,42 +64,30 @@ export default function DataRequest({apiName, srcSet}) {
         </Box>
       )}
       render={() => (
-        <Box border={{side: 'horizontal', color: 'light-3'}}>
+        <Box border={{side: 'top', color: 'light-3'}}>
           <Tabs justify="start">
             <CustomTab
               plain
               title={<Box pad={{top: 'medium'}}>Download requests</Box>}
             >
-              <Box
-                height="125px"
-                border={{side: 'top', color: 'light-3'}}
-                pad="large"
-              >
-                <Provider.DownloadRequests />
+              <Box border={{side: 'top', color: 'light-3'}}>
+                <DownloadRequests />
               </Box>
             </CustomTab>
             <CustomTab
               plain
               title={<Box pad={{top: 'medium'}}>Deletion requests</Box>}
             >
-              <Box
-                height="125px"
-                border={{side: 'top', color: 'light-3'}}
-                pad="large"
-              >
-                <Provider.DeletionRequests />
+              <Box border={{side: 'top', color: 'light-3'}}>
+                <DeletionRequests />
               </Box>
             </CustomTab>
             <CustomTab
               plain
               title={<Box pad={{top: 'medium'}}>Lookup requests</Box>}
             >
-              <Box
-                height="125px"
-                border={{side: 'top', color: 'light-3'}}
-                pad="large"
-              >
-                <Provider.LookupRequests />
+              <Box border={{side: 'top', color: 'light-3'}}>
+                <LookupRequests />
               </Box>
             </CustomTab>
           </Tabs>
@@ -115,4 +99,8 @@ export default function DataRequest({apiName, srcSet}) {
 
 DataRequest.propTypes = {
   ...Row.propTypes,
+  onSave: func.isRequired,
+  DownloadRequests: node.isRequired,
+  DeletionRequests: node.isRequired,
+  LookupRequests: node.isRequired,
 };

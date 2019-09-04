@@ -2,6 +2,13 @@ import React, {useContext} from 'react';
 import Select from 'react-select';
 import {ThemeContext} from 'grommet';
 
+/**
+ *
+ * @typedef {import('react-select/src/Select').Props} SelectProps
+ * @typedef {import('react-select/src/types').CommonProps} CommonProps
+ *
+ * @param {CommonProps & SelectProps} props
+ */
 export default function AutoComplete(props) {
   const {global: globalTheme} = useContext(ThemeContext);
   const customStyles = {
@@ -34,5 +41,5 @@ export default function AutoComplete(props) {
     }),
   };
 
-  return <Select styles={customStyles} {...props} />;
+  return <Select styles={customStyles} {...props} menuPlacement="auto" />;
 }

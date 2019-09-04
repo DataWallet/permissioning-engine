@@ -43,7 +43,7 @@ const RoundedBox = (
       <Box
         background="white"
         round="22px"
-        overflow="hidden"
+        overflow="visible"
         {...containerBorder}
       >
         {headerRender && (

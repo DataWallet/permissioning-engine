@@ -9,6 +9,9 @@ const OuterBox = styled(Box)`
 
 const ContentBox = styled(Box)`
   max-width: 608px;
+  @media only screen and (max-width: 576px) {
+    max-width: 100%;
+  }
 `;
 
 export default function Content({children}) {
@@ -16,7 +19,7 @@ export default function Content({children}) {
     <OuterBox
       flex={{grow: 3}}
       align="center"
-      pad={{top: 'xlarge'}}
+      pad={{top: 'xlarge', horizontal: 'xlarge'}}
       overflow="scroll"
     >
       <ContentBox flex={{shrink: 0}}>{children}</ContentBox>

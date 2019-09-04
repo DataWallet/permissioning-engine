@@ -41,3 +41,4 @@ require('./screens/user-requests');
 require('./screens/admin/brand');
 require('./screens/admin/configure');
 require('./screens/admin/integrations');
+require('./screens/admin/integrations-providers');
