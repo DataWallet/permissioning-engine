@@ -23,12 +23,28 @@ const company = row => {
   };
 };
 
-export const getAll = async () => {
-  const result = await query('SELECT * FROM companies');
-  return result.rows.map(company);
-};
-
-export const getOne = async id => {
-  const result = await query(`SELECT * FROM companies WHERE id = $1`, [id]);
+export async function findById(id) {
+  const result = await query(
+    `
+    SELECT * FROM companies WHERE id = $1
+    LIMIT 1
+  `,
+    [id],
+  );
   return company(result.rows[0]);
-};
+}
+
+export async function findByUserId(userId) {
+  const result = await query(
+    `
+    SELECT * FROM companies
+    INNER JOIN users
+    ON users.company_id = companies.id
+    WHERE users.id = $1
+    LIMIT 1
+  `,
+    [userId],
+  );
+
+  return company(result.rows[0]);
+}

@@ -1,23 +1,23 @@
-/* eslint-disable no-unused-vars */
-
-// TODO: refactor this file post https://github.com/DataWallet/permissioning-engine/pull/66/files
-// TODO: remove the eslint disable
-
 import fetch from 'node-fetch';
 import {ACTIONS} from '@datawallet/constants/cosmos';
-import {findUser} from '../models/user';
 import strategy from '../strategies/trello';
 import {passport} from '../config';
+import {findByUserIdAndServiceName as findCreds} from '../models/third-party-credentials';
+import {
+  getAllByUserIdAndServiceName as getAllSettings,
+  saveSettings as saveSettingsToDb,
+} from '../models/third-party-integrations';
+import {findUser} from '../models/user';
 
 async function getCredentials({userId}) {
-  const user = await findUser({_id: userId});
-  if (!user.trello) {
+  const credentials = await findCreds(userId, 'trello');
+  if (!credentials) {
     throw new Error(`Trello is not connected for user ${userId}`);
   }
 
-  const {token, tokenSecret} = user.trello;
+  const {accessToken, tokenSecret} = credentials;
   const trelloId = await new Promise((resolve, reject) => {
-    strategy.userProfile(token, tokenSecret, {}, (err, profile) => {
+    strategy.userProfile(accessToken, tokenSecret, {}, (err, profile) => {
       if (err) {
         reject(err);
       } else {
@@ -26,7 +26,7 @@ async function getCredentials({userId}) {
     });
   });
 
-  return {token, tokenSecret, trelloId};
+  return {accessToken, tokenSecret, trelloId};
 }
 
 const TRELLO_API_URL = 'https://api.trello.com/1';
@@ -41,11 +41,11 @@ function buildURL(path, params = {}) {
   return res;
 }
 
-function fetchTrello({path, token, params = {}, fetchOptions = {}}) {
+function fetchTrello({path, accessToken, params = {}, fetchOptions = {}}) {
   return fetch(
     buildURL(path, {
       key: passport.trello.clientID,
-      token,
+      token: accessToken,
       ...params,
     }),
     fetchOptions,
@@ -60,36 +60,30 @@ function fetchTrello({path, token, params = {}, fetchOptions = {}}) {
 }
 
 export async function getBoards({userId}) {
-  const {token, trelloId} = await getCredentials({userId});
+  const {accessToken, trelloId} = await getCredentials({userId});
   const boards = await fetchTrello({
     path: `/members/${trelloId}/boards`,
     params: {
       fields: 'id,name,shortUrl',
     },
-    token,
+    accessToken,
   });
 
   return boards;
 }
 
 export async function getLists({userId, boardId}) {
-  const {token} = await getCredentials({userId});
+  const {accessToken} = await getCredentials({userId});
   const lists = await fetchTrello({
     path: `/boards/${boardId}/lists`,
     params: {
       // fields: 'lists',
     },
-    token,
+    accessToken,
   });
 
   return lists;
 }
-
-const fakeDB = {
-  [ACTIONS.DOWNLOAD]: {},
-  [ACTIONS.DELETE]: {},
-  [ACTIONS.LOOKUP]: {},
-};
 
 export async function saveSettings({
   userId,
@@ -100,17 +94,25 @@ export async function saveSettings({
   selectedSuccessList,
   selectedFailureList,
 }) {
-  const user = await findUser({_id: userId});
-
-  fakeDB[requestType] = {
-    selectedBoard,
-    selectedInitialList,
-    selectedFinalList,
-    selectedSuccessList,
-    selectedFailureList,
-  };
+  if (!Object.values(ACTIONS).includes(requestType)) {
+    throw new Error(`Invalid action ${requestType}`);
+  }
+  const user = await findUser({id: userId});
+  return saveSettingsToDb({
+    companyId: user.companyId,
+    action: requestType,
+    serviceName: 'trello',
+    settings: {
+      selectedBoard,
+      selectedInitialList,
+      selectedFinalList,
+      selectedSuccessList,
+      selectedFailureList,
+    },
+  });
 }
 
 export async function getSettings({userId}) {
-  return fakeDB;
+  const settings = await getAllSettings(userId, 'trello');
+  return settings;
 }

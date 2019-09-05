@@ -4,7 +4,7 @@ import {query} from '../services/database/query';
  *
  * @typedef {{
  * id: number
- * log: jsonb
+ * log: {[x: string]: any}
  * }} AuditLog
  * @returns {AuditLog}
  * */

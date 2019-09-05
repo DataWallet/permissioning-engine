@@ -5,6 +5,7 @@ import {query} from '../services/database/query';
  * @typedef {{
  * accessToken: string
  * refreshToken: string
+ * tokenSecret: string
  * expiredAt?: Date
  * companyId: string
  * serviceName: string
@@ -19,24 +20,40 @@ const thirdPartyCredential = row => {
   return {
     accessToken: row.access_token,
     refreshToken: row.refresh_token,
+    tokenSecret: row.token_secret,
     expiredAt: row.expired_at,
     companyId: row.company_id,
     serviceName: row.service_name,
   };
 };
 
-export const getAll = async () => {
+export async function getAll() {
   const result = await query('SELECT * FROM third_party_credentials');
   return result.rows.map(thirdPartyCredential);
-};
+}
 
-export const getAllByCompany = async companyId => {
+export async function getAllByCompany(companyId) {
   const result = await query(
     `SELECT * FROM third_party_credentials WHERE company_id = $1`,
     [companyId],
   );
+  return result.rows.map(thirdPartyCredential);
+}
+
+export async function findByUserIdAndServiceName(userId, serviceName) {
+  const result = await query(
+    `
+    SELECT * FROM third_party_credentials
+    INNER JOIN users
+    ON users.company_id = third_party_credentials.company_id
+    WHERE users.id = $1
+    AND third_party_credentials.service_name = $2
+    LIMIT 1
+  `,
+    [userId, serviceName],
+  );
   return thirdPartyCredential(result.rows[0]);
-};
+}
 
 export async function saveCredentials({
   companyId,
