@@ -7,6 +7,7 @@ import fetch from 'node-fetch';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import {findUser} from '../models/user';
 import strategy from '../strategies/trello';
+import {passport} from '../config';
 
 async function getCredentials({userId}) {
   const user = await findUser({_id: userId});
@@ -40,14 +41,14 @@ function buildURL(path, params = {}) {
   return res;
 }
 
-function fetchTrello({path, token, params = {}}) {
+function fetchTrello({path, token, params = {}, fetchOptions = {}}) {
   return fetch(
     buildURL(path, {
-      // eslint-disable-next-line no-underscore-dangle
-      key: strategy._oauth._consumerKey,
+      key: passport.trello.clientID,
       token,
       ...params,
     }),
+    fetchOptions,
   ).then(response => {
     if (response.ok) {
       return response.json();
