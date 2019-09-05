@@ -34,7 +34,7 @@ export default function Integrations() {
       <Route
         exact
         path="/integrations"
-        component={() => (
+        render={() => (
           <>
             <IntegrationContainer
               baseURL="/integrations"
@@ -59,10 +59,11 @@ export default function Integrations() {
           </>
         )}
       />
-      <Route
-        exact
-        path="/integrations/:integration"
-        component={({match}) => {
+      <Route path="/integrations/:integration/:requestType?">
+        {({match}) => {
+          if (!match) {
+            return null;
+          }
           const {integration} = match.params;
           const config = availableConfigurations.find(
             x => integration === x.apiName,
@@ -88,7 +89,7 @@ export default function Integrations() {
 
           return <Container />;
         }}
-      />
+      </Route>
     </Content>
   );
 }

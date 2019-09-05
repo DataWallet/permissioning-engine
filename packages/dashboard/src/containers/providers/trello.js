@@ -1,4 +1,6 @@
 import React, {useState, useEffect} from 'react';
+import {Route, Redirect} from 'react-router';
+import {withRouter} from 'react-router-dom';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import * as R from 'ramda';
 import DataRequest from '@datawallet/ui/components/dashboard/integrations/data-request';
@@ -11,7 +13,8 @@ import User from '../../state/user';
 import Trello from '../../state/providers/trello';
 import {DATA_REQUESTS_INTEGRATIONS} from '../../utils/integrations';
 
-export default function TrelloProvider() {
+function TrelloProvider({match: {params}}) {
+  const {requestType} = params;
   const {user} = User.useContainer();
   const {
     saving,
@@ -27,7 +30,6 @@ export default function TrelloProvider() {
     return null;
   }
 
-  const [currentRequestType, setRequestType] = useState(ACTIONS.DOWNLOAD);
   const [selectedBoard, setSelectedBoard] = useState(null);
   const [selectedInitialList, setSelectedInitialList] = useState(null);
   const [selectedFinalList, setSelectedFinalList] = useState(null);
@@ -35,20 +37,19 @@ export default function TrelloProvider() {
   const [selectedFailureList, setSelectedFailureList] = useState(null);
 
   const shouldSaveBoard =
-    selectedBoard &&
-    selectedBoard !== apiLists[currentRequestType].selectedBoard;
+    selectedBoard && selectedBoard !== apiLists[requestType].selectedBoard;
   const shouldSaveInitialList =
     selectedInitialList &&
-    selectedInitialList !== apiLists[currentRequestType].selectedInitialList;
+    selectedInitialList !== apiLists[requestType].selectedInitialList;
   const shouldSaveFinalList =
     selectedFinalList &&
-    selectedFinalList !== apiLists[currentRequestType].selectedFinalList;
+    selectedFinalList !== apiLists[requestType].selectedFinalList;
   const shouldSaveSuccessList =
     selectedSuccessList &&
-    selectedSuccessList !== apiLists[currentRequestType].selectedSuccessList;
+    selectedSuccessList !== apiLists[requestType].selectedSuccessList;
   const shouldSaveFailureList =
     selectedFailureList &&
-    selectedFailureList !== apiLists[currentRequestType].selectedFailureList;
+    selectedFailureList !== apiLists[requestType].selectedFailureList;
 
   const canSave =
     !saving &&
@@ -67,7 +68,7 @@ export default function TrelloProvider() {
   }, [selectedBoard]);
 
   useEffect(() => {
-    if (!apiLists || !apiLists[currentRequestType]) {
+    if (!apiLists || !apiLists[requestType]) {
       setSelectedBoard(null);
       setSelectedInitialList(null);
       setSelectedFinalList(null);
@@ -75,15 +76,15 @@ export default function TrelloProvider() {
       setSelectedFailureList(null);
       return;
     }
-    setSelectedBoard(apiLists[currentRequestType].selectedBoard);
-    if (apiLists[currentRequestType].selectedBoard) {
-      fetchLists(apiLists[currentRequestType].selectedBoard);
+    setSelectedBoard(apiLists[requestType].selectedBoard);
+    if (apiLists[requestType].selectedBoard) {
+      fetchLists(apiLists[requestType].selectedBoard);
     }
-    setSelectedInitialList(apiLists[currentRequestType].selectedInitialList);
-    setSelectedFinalList(apiLists[currentRequestType].selectedFinalList);
-    setSelectedSuccessList(apiLists[currentRequestType].selectedSuccessList);
-    setSelectedFailureList(apiLists[currentRequestType].selectedFailureList);
-  }, [apiLists, currentRequestType]);
+    setSelectedInitialList(apiLists[requestType].selectedInitialList);
+    setSelectedFinalList(apiLists[requestType].selectedFinalList);
+    setSelectedSuccessList(apiLists[requestType].selectedSuccessList);
+    setSelectedFailureList(apiLists[requestType].selectedFailureList);
+  }, [apiLists, requestType]);
 
   function onChangeBoard(board) {
     setSelectedBoard(board);
@@ -93,7 +94,7 @@ export default function TrelloProvider() {
 
   function onSave() {
     saveChanges({
-      requestType: currentRequestType,
+      requestType,
       selectedBoard,
       selectedInitialList,
       selectedFinalList,
@@ -102,79 +103,74 @@ export default function TrelloProvider() {
     });
   }
 
-  function onChange(requestType) {
-    return type => {
-      setRequestType(requestType);
-      switch (type) {
-        case 'board':
-          return R.pipe(
-            R.path(['value']),
-            onChangeBoard,
-          );
-        case 'initial':
-          return R.pipe(
-            R.path(['value']),
-            setSelectedInitialList,
-          );
-        case 'final':
-          return R.pipe(
-            R.path(['value']),
-            setSelectedFinalList,
-          );
-        case 'success':
-          return R.pipe(
-            R.path(['value']),
-            setSelectedSuccessList,
-          );
-        case 'failure':
-          return R.pipe(
-            R.path(['value']),
-            setSelectedFailureList,
-          );
-        default:
-          throw Error(`no action defined for type ${type}`);
-      }
-    };
+  function onChange(type) {
+    switch (type) {
+      case 'board':
+        return R.pipe(
+          R.path(['value']),
+          onChangeBoard,
+        );
+      case 'initial':
+        return R.pipe(
+          R.path(['value']),
+          setSelectedInitialList,
+        );
+      case 'final':
+        return R.pipe(
+          R.path(['value']),
+          setSelectedFinalList,
+        );
+      case 'success':
+        return R.pipe(
+          R.path(['value']),
+          setSelectedSuccessList,
+        );
+      case 'failure':
+        return R.pipe(
+          R.path(['value']),
+          setSelectedFailureList,
+        );
+      default:
+        throw Error(`no action defined for type ${type}`);
+    }
   }
+
+  const Components = {
+    [ACTIONS.DOWNLOAD]: DownloadRequests,
+    [ACTIONS.DELETE]: DeletionRequests,
+    [ACTIONS.LOOKUP]: LookupRequests,
+  };
 
   return (
     <DataRequest
       {...DATA_REQUESTS_INTEGRATIONS.trello}
       onSave={!canSave ? null : onSave}
-      DownloadRequests={() => (
-        <DownloadRequests
-          onChange={onChange(ACTIONS.DOWNLOAD)}
-          boards={boards}
-          lists={lists}
-          selectedBoard={selectedBoard}
-          selectedFinalList={selectedFinalList}
-          selectedInitialList={selectedInitialList}
-          disabled={saving}
-        />
-      )}
-      DeletionRequests={() => (
-        <DeletionRequests
-          onChange={onChange(ACTIONS.DELETE)}
-          boards={boards}
-          lists={lists}
-          selectedBoard={selectedBoard}
-          selectedFinalList={selectedFinalList}
-          selectedInitialList={selectedInitialList}
-          disabled={saving}
-        />
-      )}
-      LookupRequests={() => (
-        <LookupRequests
-          onChange={onChange(ACTIONS.LOOKUP)}
-          boards={boards}
-          lists={lists}
-          selectedBoard={selectedBoard}
-          selectedInitialList={selectedInitialList}
-          selectedSuccessList={selectedSuccessList}
-          selectedFailureList={selectedFailureList}
-          disabled={saving}
-        />
-      )}
-    />
+      requestType
+    >
+      <Route
+        path="/integrations/trello/:requestType?"
+        render={({match}) => {
+          const Component = Components[match.params.requestType];
+          if (!Component) {
+            return <Redirect to={`/integrations/trello/${ACTIONS.DOWNLOAD}`} />;
+          }
+          return (
+            <Component
+              onChange={onChange}
+              boards={boards}
+              lists={lists}
+              selectedBoard={selectedBoard}
+              selectedFinalList={selectedFinalList}
+              selectedInitialList={selectedInitialList}
+              selectedSuccessList={selectedSuccessList}
+              selectedFailureList={selectedFailureList}
+              disabled={saving}
+            />
+          );
+        }}
+      />
+    </DataRequest>
   );
 }
+
+export default withRouter(TrelloProvider);

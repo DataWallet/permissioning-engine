@@ -1,4 +1,7 @@
 import React, {useState, useEffect} from 'react';
+import {MemoryRouter} from 'react-router-dom';
+import {Switch, Redirect, Route} from 'react-router';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import DataRequest from '@datawallet/ui/components/dashboard/integrations/data-request';
 import * as Providers from '@datawallet/ui/components/dashboard/integrations/data-request/providers';
 import Container from '@datawallet/ui';
@@ -22,13 +25,11 @@ function StoryContainer(props) {
   );
 }
 
-function StoryTrello() {
+function StoryTrello({match}) {
   const boards = Array(10)
     .fill(0)
     .map((x, i) => ({label: `board${i + 1}`, value: `${i + 1}`}));
   const [lists, setLists] = useState(null);
-
-  const [currentRequestType, setRequestType] = useState('download');
   const [state, setState] = useState({});
 
   useEffect(() => {
@@ -47,65 +48,65 @@ function StoryTrello() {
 
   useEffect(() => {
     setState({});
-  }, [currentRequestType]);
+  }, [match.params.requestType]);
 
-  function onChange(requestType) {
-    setRequestType(requestType);
-    return type => {
-      if (type === 'board') {
-        return ({value}) => setState(s => ({...s, selectedBoard: value}));
-      }
-      if (type === 'initial') {
-        return ({value}) => setState(s => ({...s, selectedInitialList: value}));
-      }
-      if (type === 'final') {
-        return ({value}) => setState(s => ({...s, selectedFinalList: value}));
-      }
-      if (type === 'final') {
-        return ({value}) => setState(s => ({...s, selectedSuccessList: value}));
-      }
-      if (type === 'final') {
-        return ({value}) => setState(s => ({...s, selectedFailureList: value}));
-      }
-      return null;
-    };
+  function onChange(type) {
+    if (type === 'board') {
+      return ({value}) => setState(s => ({...s, selectedBoard: value}));
+    }
+    if (type === 'initial') {
+      return ({value}) => setState(s => ({...s, selectedInitialList: value}));
+    }
+    if (type === 'final') {
+      return ({value}) => setState(s => ({...s, selectedFinalList: value}));
+    }
+    if (type === 'final') {
+      return ({value}) => setState(s => ({...s, selectedSuccessList: value}));
+    }
+    if (type === 'final') {
+      return ({value}) => setState(s => ({...s, selectedFailureList: value}));
+    }
+    return null;
   }
+
+  const Components = {
+    [ACTIONS.DOWNLOAD]: Providers.trello.DownloadRequests,
+    [ACTIONS.DELETE]: Providers.trello.DeletionRequests,
+    [ACTIONS.LOOKUP]: Providers.trello.LookupRequests,
+  };
+  const Component = Components[match.params.requestType];
+
   return (
     <DataRequest
+      apiName="trello"
       srcSet={integrationImages.trello}
       onSave={action('save')}
-      DownloadRequests={() => (
-        <Providers.trello.DownloadRequests
-          {...state}
-          boards={boards}
-          lists={lists}
-          onChange={onChange('download')}
-        />
-      )}
-      DeletionRequests={() => (
-        <Providers.trello.DeletionRequests
-          {...state}
-          boards={boards}
-          lists={lists}
-          onChange={onChange('delete')}
-        />
-      )}
-      LookupRequests={() => (
-        <Providers.trello.LookupRequests
-          {...state}
-          boards={boards}
-          lists={lists}
-          onChange={onChange('lookup')}
-        />
-      )}
-    />
+    >
+      <Component
+        onChange={onChange}
+        boards={boards}
+        lists={lists}
+        disabled={false}
+        {...state}
+      />
+    </DataRequest>
   );
 }
 
 export default () => {
   return (
     <StoryContainer>
-      <StoryTrello />
+      <MemoryRouter>
+        <Switch>
+          <Route
+            path="/integrations/trello/:requestType?"
+            component={StoryTrello}
+          />
+          <Route
+            render={() => <Redirect to="/integrations/trello/download" />}
+          />
+        </Switch>
+      </MemoryRouter>
     </StoryContainer>
   );
 };
