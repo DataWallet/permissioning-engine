@@ -4,36 +4,37 @@ import IntegrationContainer from '@datawallet/ui/components/dashboard/integratio
 import Content from '@datawallet/ui/components/dashboard/content';
 import Connect from '@datawallet/ui/components/dashboard/integrations/connect';
 import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
-import DataRequest from '@datawallet/ui/components/dashboard/integrations/data-request';
 import {DATA_REQUESTS_INTEGRATIONS} from '../utils/integrations';
-import User from '../state/user';
+import Company from '../state/company';
 import Authentication from '../state/authentication';
+import * as providers from './providers';
 
+/**
+ * @type {{
+ * name: string
+ * apiName: keyof DATA_REQUESTS_INTEGRATIONS
+ * description: string
+ * highlighted: boolean
+ * partner: boolean
+ * srcSet: string[]
+ * }[]}
+ */
 const availableConfigurations = [
-  {
-    ...DATA_REQUESTS_INTEGRATIONS.atlassian,
-    redirectURL: `${DASHBOARD_BACK_END_URL}/auth/atlassian`,
-  },
-  {
-    ...DATA_REQUESTS_INTEGRATIONS.salesforce,
-    redirectURL: `${DASHBOARD_BACK_END_URL}/auth/salesforce`,
-  },
-  {
-    ...DATA_REQUESTS_INTEGRATIONS.trello,
-    redirectURL: `${DASHBOARD_BACK_END_URL}/auth/trello`,
-  },
+  DATA_REQUESTS_INTEGRATIONS.atlassian,
+  DATA_REQUESTS_INTEGRATIONS.salesforce,
+  DATA_REQUESTS_INTEGRATIONS.trello,
 ];
 
 export default function Integrations() {
   const {session} = Authentication.useContainer();
-  const {user} = User.useContainer();
+  const {company} = Company.useContainer();
 
   return (
     <Content>
       <Route
         exact
         path="/integrations"
-        component={() => (
+        render={() => (
           <>
             <IntegrationContainer
               baseURL="/integrations"
@@ -51,37 +52,53 @@ export default function Integrations() {
                 .map(config => ({
                   ...config,
                   activeItems: [],
-                  isConnected: Boolean(user[config.apiName]),
+                  isConnected:
+                    company &&
+                    company.activeThirdPartyAccounts.includes(config.apiName),
                 }))
                 .sort((a, b) => Number(b.isConnected) - Number(a.isConnected))}
             />
           </>
         )}
       />
-      <Route
-        exact
-        path="/integrations/:integration"
-        component={({match}) => {
-          const {integration} = match.params;
+      <Route path="/integrations/:integration/:requestType?">
+        {({match}) => {
+          if (!company || !match) {
+            return null;
+          }
+          const {integration, requestType} = match.params;
           const config = availableConfigurations.find(
             x => integration === x.apiName,
           );
           if (!config) {
             return <Redirect to="/integrations" />;
           }
-          if (!user[integration]) {
+          const CONNECT_PATH = 'connect';
+          if (requestType === CONNECT_PATH) {
             return (
               <Connect
                 {...config}
                 onConnect={() => {
-                  window.location.href = `${config.redirectURL}?token=${session.token}`;
+                  const redirectUrl = `${DASHBOARD_BACK_END_URL}/auth/${config.apiName}`;
+                  window.location.href = `${redirectUrl}?token=${session.token}`;
                 }}
               />
             );
           }
-          return <DataRequest {...config} />;
+          if (!company.activeThirdPartyAccounts.includes(integration)) {
+            return (
+              <Redirect to={`/integrations/${integration}/${CONNECT_PATH}`} />
+            );
+          }
+
+          const Container = providers[config.apiName];
+          if (!Container) {
+            throw new Error(`No container for provider ${config.apiName} yet`);
+          }
+
+          return <Container />;
         }}
-      />
+      </Route>
     </Content>
   );
 }

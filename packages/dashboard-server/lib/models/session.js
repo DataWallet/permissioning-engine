@@ -5,8 +5,8 @@ import {query} from '../services/database/query';
  * @typedef {{
  * userId: string
  * tokenId: string
- * issAt: date
- * expIn: date
+ * issAt: Date
+ * expIn: Date
  * }} Session
  * @returns {Session}
  * */

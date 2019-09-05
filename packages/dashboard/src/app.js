@@ -35,10 +35,13 @@ function App({intl}) {
     if (authenticated) {
       fetchUser();
     }
+  }, [authenticating]);
+
+  useEffect(() => {
     if (user) {
       fetchCompany();
     }
-  }, [authenticating, user]);
+  }, [user]);
 
   const theme = useTheme(() =>
     Promise.resolve(
@@ -84,7 +87,7 @@ function App({intl}) {
             <Route
               exact
               path="/"
-              component={() => (
+              render={() => (
                 <Login
                   onLogin={login}
                   isAuthenticating={authenticating}
@@ -97,14 +100,14 @@ function App({intl}) {
         )}
         {authenticated && user && (
           <Switch>
-            <Route exact path="/" component={withLayout(Home)} />
-            <Route path="/integrations" component={withLayout(Integrations)} />
+            <Route exact path="/" render={withLayout(Home)} />
+            <Route path="/integrations" render={withLayout(Integrations)} />
             <Route
               path="/logout"
               component={() => <Logout onLoad={logout} />}
             />
             <Route
-              component={withLayout(() => (
+              render={withLayout(() => (
                 <Box alignContent="center" justify="center">
                   <Heading textAlign="center">404 - Oh noes</Heading>
                 </Box>

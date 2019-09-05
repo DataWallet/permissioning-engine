@@ -34,13 +34,7 @@ class BrandStory extends React.Component {
   setOpacity = opacity => this.setState({opacity});
 
   setColor = (color, idx) => {
-    const {colors} = this.state;
-    const newColors = R.update(
-      idx,
-      {...colors[idx], selectedColor: color.hex},
-      colors,
-    );
-    this.setState({colors: newColors});
+    this.setState(R.assocPath(['colors', idx, 'selectedColor'], color.hex));
   };
 
   render() {

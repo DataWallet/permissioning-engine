@@ -2,11 +2,12 @@ import React from 'react';
 import Authentication from './authentication';
 import User from './user';
 import Company from './company';
+import Trello from './providers/trello';
 
-const ALL_PROVIDERS = [Company, User, Authentication];
+const ALL_PROVIDERS = [Authentication, User, Company, Trello];
 
 export default function CombinedProvider(props) {
-  return ALL_PROVIDERS.reduce(
+  return ALL_PROVIDERS.reduceRight(
     (children, Container) => (
       <Container.Provider>{children}</Container.Provider>
     ),

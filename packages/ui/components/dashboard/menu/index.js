@@ -6,7 +6,7 @@ import MenuButton from './button';
 import MenuItems from './items';
 
 export default function Menu({email, companyName}) {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <ResponsiveContext.Consumer>
