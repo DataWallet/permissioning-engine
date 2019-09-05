@@ -5,7 +5,7 @@ const transform = row => {
     id: row.id,
     name: row.name,
     email: row.email,
-    companyId: row.companyId,
+    companyId: row.company_id,
     role: row.role,
   };
 };

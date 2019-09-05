@@ -1,7 +1,7 @@
 import fs from 'fs';
 import {join} from 'path';
 import chalk from 'chalk';
-import {query, forceClose} from './query';
+import {query} from './query';
 
 const updateLastMigrationAndClose = async (
   migrationId,
@@ -26,13 +26,6 @@ const updateLastMigrationAndClose = async (
       `${chalk.whiteBright(`${appliedMigrations} migrations were applied`)}\n`,
     );
   }
-
-  forceClose().then(() =>
-    process.exit(0).catch(err => {
-      console.error(err);
-      process.exit(1);
-    }),
-  );
 };
 
 const migrate = async () => {
@@ -52,7 +45,7 @@ const migrate = async () => {
 
   let appliedMigrations = 0;
 
-  const files = fs.readdirSync(join(__dirname, './migrations'));
+  const files = fs.readdirSync(join(__dirname, './migrations')).sort();
 
   /* eslint-disable no-await-in-loop */
   for (let i = 0; i < files.length; i += 1) {
@@ -71,6 +64,7 @@ const migrate = async () => {
           nextMigrationToRun,
           appliedMigrations,
         );
+        return;
       }
       console.log(`Applying ${fileName}... ${chalk.green('OK')}\n`);
       appliedMigrations += 1;

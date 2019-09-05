@@ -16,8 +16,8 @@ export const getOne = async id => {
  * @typedef {{
  * id: uuid
  * name: string
- * settings: jsonb
- * personalization: jsonb
+ * settings: {[x: string]: any}
+ * personalization: {[x: string]: any}
  * }} Company
  */
 
