@@ -1,5 +1,16 @@
 import {query} from '../query';
 
+/**
+ *
+ * @typedef {{
+ * accessToken: string
+ * refreshToken: string
+ * expiredAt?: date
+ * companyId: uuid
+ * serviceName: string
+ * }} ThirdPartyCredential
+ * @returns {ThirdPartyCredential}
+ * */
 const thirdPartyCredential = row => {
   return {
     accessToken: row.access_token,
@@ -22,14 +33,3 @@ export const getAllByCompany = async companyId => {
   );
   return thirdPartyCredential(result.rows[0]);
 };
-
-/**
- *
- * @typedef {{
- * accessToken: string
- * refreshToken: string
- * expiredAt?: date
- * companyId: uuid
- * serviceName: string
- * }} ThirdPartyCredential
- */

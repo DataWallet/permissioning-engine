@@ -1,5 +1,15 @@
 import {query} from '../query';
 
+/**
+ *
+ * @typedef {{
+ * userId: uuid
+ * tokenId: string
+ * issAt: date
+ * expIn: date
+ * }} Session
+ * @returns {Session}
+ * */
 const session = row => {
   return {
     userId: row.user_id,
@@ -20,13 +30,3 @@ export const getAllByUser = async userId => {
   ]);
   return session(result.rows[0]);
 };
-
-/**
- *
- * @typedef {{
- * userId: uuid
- * tokenId: string
- * issAt: date
- * expIn: date
- * }} Session
- */

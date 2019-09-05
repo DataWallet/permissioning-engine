@@ -1,5 +1,15 @@
 import {query} from '../query';
 
+/**
+ *
+ * @typedef {{
+ * id: uuid
+ * name: string
+ * settings: {[x: string]: any}
+ * personalization: {[x: string]: any}
+ * }} Company
+ * @returns {Company}
+ * */
 const company = row => {
   return {
     id: row.id,
@@ -18,13 +28,3 @@ export const getAllByCompany = async id => {
   const result = await query(`SELECT * FROM companies WHERE id = $1`, [id]);
   return company(result.rows[0]);
 };
-
-/**
- *
- * @typedef {{
- * id: uuid
- * name: string
- * settings: {[x: string]: any}
- * personalization: {[x: string]: any}
- * }} Company
- */
