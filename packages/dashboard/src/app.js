@@ -15,6 +15,7 @@ import Login from './containers/auth/login';
 import Logout from './containers/auth/logout';
 import Authentication from './state/authentication';
 import User from './state/user';
+import Company from './state/company';
 
 // GM THEME EXAMPLE
 import gmLogo1x from './images/chevy.png';
@@ -29,11 +30,15 @@ function App({intl}) {
     logout,
   } = Authentication.useContainer();
   const {user, fetchUser} = User.useContainer();
+  const {company, fetchCompany} = Company.useContainer();
   useEffect(() => {
     if (authenticated) {
       fetchUser();
     }
-  }, [authenticating]);
+    if (user) {
+      fetchCompany();
+    }
+  }, [authenticating, user]);
 
   const theme = useTheme(() =>
     Promise.resolve(
@@ -53,7 +58,10 @@ function App({intl}) {
   const withLayout = Component => {
     return props => {
       return (
-        <Layout email={user && user.email} companyName={user && user.companyId}>
+        <Layout
+          email={user && user.email}
+          companyName={company && company.name}
+        >
           <Component {...props} />
         </Layout>
       );

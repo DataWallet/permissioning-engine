@@ -20,10 +20,11 @@ export default function Connect({name, srcSet, onConnect}) {
             width={180}
           />
           <Button
+            onClick={onConnect}
             size="large"
             primary
             label={
-              <Box as="a" pad={{horizontal: 'medium'}} onClick={onConnect}>
+              <Box pad={{horizontal: 'medium'}}>
                 <FormattedText
                   id="integrations.data-request.connect"
                   defaultMessage="Connect"
