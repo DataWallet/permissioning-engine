@@ -23,7 +23,7 @@ function TrelloProvider({match: {params}}) {
     fetchLists,
     boards,
     lists,
-    apiLists,
+    apiSettings,
   } = Trello.useContainer();
 
   if (!user) {
@@ -37,19 +37,19 @@ function TrelloProvider({match: {params}}) {
   const [selectedFailureList, setSelectedFailureList] = useState(null);
 
   const shouldSaveBoard =
-    selectedBoard && selectedBoard !== apiLists[requestType].selectedBoard;
+    selectedBoard && selectedBoard !== apiSettings[requestType].selectedBoard;
   const shouldSaveInitialList =
     selectedInitialList &&
-    selectedInitialList !== apiLists[requestType].selectedInitialList;
+    selectedInitialList !== apiSettings[requestType].selectedInitialList;
   const shouldSaveFinalList =
     selectedFinalList &&
-    selectedFinalList !== apiLists[requestType].selectedFinalList;
+    selectedFinalList !== apiSettings[requestType].selectedFinalList;
   const shouldSaveSuccessList =
     selectedSuccessList &&
-    selectedSuccessList !== apiLists[requestType].selectedSuccessList;
+    selectedSuccessList !== apiSettings[requestType].selectedSuccessList;
   const shouldSaveFailureList =
     selectedFailureList &&
-    selectedFailureList !== apiLists[requestType].selectedFailureList;
+    selectedFailureList !== apiSettings[requestType].selectedFailureList;
 
   const canSave =
     !saving &&
@@ -68,7 +68,7 @@ function TrelloProvider({match: {params}}) {
   }, [selectedBoard]);
 
   useEffect(() => {
-    if (!apiLists || !apiLists[requestType]) {
+    if (!apiSettings || !apiSettings[requestType]) {
       setSelectedBoard(null);
       setSelectedInitialList(null);
       setSelectedFinalList(null);
@@ -76,15 +76,15 @@ function TrelloProvider({match: {params}}) {
       setSelectedFailureList(null);
       return;
     }
-    setSelectedBoard(apiLists[requestType].selectedBoard);
-    if (apiLists[requestType].selectedBoard) {
-      fetchLists(apiLists[requestType].selectedBoard);
+    setSelectedBoard(apiSettings[requestType].selectedBoard);
+    if (apiSettings[requestType].selectedBoard) {
+      fetchLists(apiSettings[requestType].selectedBoard);
     }
-    setSelectedInitialList(apiLists[requestType].selectedInitialList);
-    setSelectedFinalList(apiLists[requestType].selectedFinalList);
-    setSelectedSuccessList(apiLists[requestType].selectedSuccessList);
-    setSelectedFailureList(apiLists[requestType].selectedFailureList);
-  }, [apiLists, requestType]);
+    setSelectedInitialList(apiSettings[requestType].selectedInitialList);
+    setSelectedFinalList(apiSettings[requestType].selectedFinalList);
+    setSelectedSuccessList(apiSettings[requestType].selectedSuccessList);
+    setSelectedFailureList(apiSettings[requestType].selectedFailureList);
+  }, [apiSettings, requestType]);
 
   function onChangeBoard(board) {
     setSelectedBoard(board);

@@ -5,7 +5,7 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import Connect from '@datawallet/ui/components/dashboard/integrations/connect';
 import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
 import {DATA_REQUESTS_INTEGRATIONS} from '../utils/integrations';
-import User from '../state/user';
+import Company from '../state/company';
 import Authentication from '../state/authentication';
 import * as providers from './providers';
 
@@ -27,7 +27,7 @@ const availableConfigurations = [
 
 export default function Integrations() {
   const {session} = Authentication.useContainer();
-  const {user} = User.useContainer();
+  const {company} = Company.useContainer();
 
   return (
     <Content>
@@ -52,7 +52,9 @@ export default function Integrations() {
                 .map(config => ({
                   ...config,
                   activeItems: [],
-                  isConnected: Boolean(user[config.apiName]),
+                  isConnected:
+                    company &&
+                    company.activeThirdPartyAccounts.includes(config.apiName),
                 }))
                 .sort((a, b) => Number(b.isConnected) - Number(a.isConnected))}
             />
@@ -61,17 +63,18 @@ export default function Integrations() {
       />
       <Route path="/integrations/:integration/:requestType?">
         {({match}) => {
-          if (!match) {
+          if (!company || !match) {
             return null;
           }
-          const {integration} = match.params;
+          const {integration, requestType} = match.params;
           const config = availableConfigurations.find(
             x => integration === x.apiName,
           );
           if (!config) {
             return <Redirect to="/integrations" />;
           }
-          if (!user[integration]) {
+          const CONNECT_PATH = 'connect';
+          if (requestType === CONNECT_PATH) {
             return (
               <Connect
                 {...config}
@@ -82,6 +85,12 @@ export default function Integrations() {
               />
             );
           }
+          if (!company.activeThirdPartyAccounts.includes(integration)) {
+            return (
+              <Redirect to={`/integrations/${integration}/${CONNECT_PATH}`} />
+            );
+          }
+
           const Container = providers[config.apiName];
           if (!Container) {
             throw new Error(`No container for provider ${config.apiName} yet`);

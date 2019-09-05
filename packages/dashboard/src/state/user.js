@@ -3,7 +3,7 @@ import {createContainer} from 'unstated-next';
 import Authentication from './authentication';
 
 export function useUser() {
-  const {fetch, logout} = Authentication.useContainer();
+  const {fetch} = Authentication.useContainer();
   const [user, setUser] = useState(null);
   const [fetching, setFetching] = useState(false);
 
@@ -18,8 +18,6 @@ export function useUser() {
         const errResponse = await response.json();
         throw new Error(errResponse.error);
       }
-    } catch (err) {
-      logout();
     } finally {
       setFetching(false);
     }

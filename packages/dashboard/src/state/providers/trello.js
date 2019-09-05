@@ -10,7 +10,7 @@ export function useTrello() {
   const [boards, setBoards] = useState(null);
   const [lists, setLists] = useState(null);
   const [saving, setSaving] = useState(false);
-  const [apiLists, setApiLists] = useState({
+  const [apiSettings, setApiSettings] = useState({
     [ACTIONS.DOWNLOAD]: {},
     [ACTIONS.DELETE]: {},
     [ACTIONS.LOOKUP]: {},
@@ -18,7 +18,16 @@ export function useTrello() {
 
   async function fetchApiSavedLists() {
     const response = await fetch('/integrations/trello');
-    setApiLists(await response.json());
+    const json = await response.json();
+    setApiSettings(state =>
+      json.reduce(
+        (acc, row) => ({
+          ...acc,
+          [row.action]: row.settings,
+        }),
+        state,
+      ),
+    );
   }
 
   async function saveChanges({
@@ -83,7 +92,7 @@ export function useTrello() {
     fetchLists,
     boards,
     lists,
-    apiLists,
+    apiSettings,
     saving,
   };
 }

@@ -35,10 +35,13 @@ function App({intl}) {
     if (authenticated) {
       fetchUser();
     }
+  }, [authenticating]);
+
+  useEffect(() => {
     if (user) {
       fetchCompany();
     }
-  }, [authenticating, user]);
+  }, [user]);
 
   const theme = useTheme(() =>
     Promise.resolve(
