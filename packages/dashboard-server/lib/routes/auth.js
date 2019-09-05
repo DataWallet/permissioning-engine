@@ -1,10 +1,13 @@
 import {Router} from 'express';
 import passport from 'passport';
+import debugConfig from 'debug';
 
 import * as strategies from '../strategies';
 import {createJWT, isValidJWT} from '../strategies/jwt';
 import {server} from '../config';
 import {createUser, findUser, verifyPassword} from '../models/user';
+
+const debug = debugConfig('dashboard-server:routes:auth');
 
 const router = Router();
 
@@ -46,11 +49,11 @@ Object.keys(strategies)
   });
 
 router.post('/register', async (req, res) => {
-  const {email, password, companyId} = req.body;
   try {
-    await createUser({email, password, companyId});
+    await createUser(req.body);
     res.status(204).send();
   } catch (err) {
+    debug(err);
     res.status(500).json({code: 500, error: err.message});
   }
 });
@@ -70,7 +73,7 @@ router.post('/login', async (req, res) => {
   }
 
   // eslint-disable-next-line no-underscore-dangle
-  res.status(201).json(createJWT(user._id, user.companyId));
+  res.status(201).json(createJWT(user.id, user.companyId));
 });
 
 export default router;

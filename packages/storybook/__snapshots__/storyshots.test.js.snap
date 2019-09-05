@@ -9523,16 +9523,15 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Connection missing 
                 onMouseOver={[Function]}
                 type="button"
               >
-                <a
+                <div
                   className="StyledBox-sc-13pk1d4-0 iOpryy"
-                  onClick={[Function]}
                 >
                   <span
                     className="StyledText-sc-1sadyjn-0 koqYsm"
                   >
                     Connect
                   </span>
-                </a>
+                </div>
               </button>
             </div>
           </div>

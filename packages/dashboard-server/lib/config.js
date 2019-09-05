@@ -43,3 +43,11 @@ export const server = {
 export const leveldb = {
   name: 'dashboard-server',
 };
+
+export const postgres = {
+  host: process.env.PGDEV_HOST || 'localhost',
+  database: process.env.PGDEV_DATABASE || 'permissioning_engine',
+  user: process.env.PGDEV_USER || 'dw_user',
+  password: process.env.PGDEV_PASSWORD || 'dw_pass',
+  port: +process.env.PGDEV_PORT || 5432,
+};

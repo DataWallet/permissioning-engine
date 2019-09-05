@@ -29,10 +29,11 @@ export default new SalesforceStrategy(
   async function verify(req, accessToken, refreshToken, profile, done) {
     try {
       const jwtPayload = jsonwebtoken.decode(req.session.token);
-      await addProviderInfo(jwtPayload.sub, 'salesforce', {
+      await addProviderInfo({
+        id: jwtPayload.sub,
+        provider: 'salesforce',
         accessToken,
         refreshToken,
-        profile: profile._json, // eslint-disable-line no-underscore-dangle
       });
       delete req.session.token;
       done(null, profile);

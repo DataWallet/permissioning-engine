@@ -1,5 +1,62 @@
 PACKAGE_JSON_FILES = $(wildcard packages/*/package.json)
 
+# TODO: Add commands to run initial migration, run all migrations,
+# drop database, load a dump, etc.
+# Is there a way to load the connection params from the config?
+# Also: pass the env variables to the server?
+
+colon := :
+
+db_host := localhost
+db_port_dev := 5432
+db_user := dw_user
+db_pass := dw_pass
+db_name := permissioning_engine
+
+pg_args := -h$(db_host) -U$(db_user)
+pg_env := PGPASSWORD=$(db_pass)
+psql_dev := $(pg_env) docker-compose exec -T db_dev psql $(pg_args)
+pg_dump := $(pg_env) pg_dump $(pg_args)
+
+db_dump_file_name := db_dump.sql
+
+# -----------------------------------------------------------------------------
+# DB
+.PHONY: initialize-database
+initialize-database:
+	docker-compose up -d db_dev
+	@$(psql_dev) -d postgres -c 'DROP DATABASE IF EXISTS $(db_name)'
+	@echo Creating DB...
+	@$(psql_dev) -d postgres -c 'CREATE DATABASE $(db_name)'
+	@echo Creating citext extension...
+	@$(psql_dev) -d $(db_name) -c 'CREATE EXTENSION IF NOT EXISTS citext WITH SCHEMA public'
+	@echo Creating pgcrypto extension...
+	@$(psql_dev) -d $(db_name) -c 'CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA public'
+	@echo Creating Migrations table...
+	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE migrations(last_completed_migration SMALLINT)'
+	@$(psql_dev) -d $(db_name) -c 'INSERT INTO migrations (last_completed_migration) VALUES (0)'
+
+.PHONY: migrate-database
+migrate-database:
+	docker-compose up -d db_dev
+	node -r esm packages/dashboard-server/scripts/migrate.js
+
+.PHONY: dumps
+dumps:
+	mkdir dumps
+	touch dumps
+
+.PHONY: db-dump
+db-dump: dumps
+	$(pg_dump) $(db_name) > dumps/$(db_dump_file_name)
+
+.PHONY: db-import
+db-import: dumps
+	@$(psql_dev) -d postgres -c 'DROP DATABASE IF EXISTS $(db_name)'
+	@$(psql_dev) -d postgres -c 'CREATE DATABASE $(db_name)'
+	@echo Importing DB...
+	$(psql_dev) $(db_name) < dumps/$(db_dump_file_name) > /dev/null
+
 # -----------------------------------------------------------------------------
 # GENERAL
 .PHONY: test
@@ -27,6 +84,7 @@ create-dashboard-user: setup-dashboard
 
 .PHONY: dev-dashboard
 dev-dashboard: setup-dashboard
+	docker-compose up -d db_dev
 	lerna run --stream \
 		--scope=@datawallet/dashboard \
 		--scope=@datawallet/dashboard-server \
@@ -114,3 +172,7 @@ ci: lint test
 .PHONY: initialize-data
 initialize-data: deps
 	node -r esm scripts/demo-data
+
+.PHONY: check-ports
+check-ports:
+	lsof -Pi $(colon)$(db_port_dev) -sTCP$(colon)LISTEN +c10 | grep -v com.docker | grep $(db_port_dev) && { echo 'Port $(db_port_dev) is already in use'; exit 1; } || exit 0

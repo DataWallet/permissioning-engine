@@ -26,10 +26,11 @@ export default new AtlassianStrategy(
   async function verify(req, accessToken, refreshToken, profile, done) {
     try {
       const jwtPayload = jsonwebtoken.decode(req.session.token);
-      await addProviderInfo(jwtPayload.sub, 'atlassian', {
+      await addProviderInfo({
+        id: jwtPayload.sub,
+        provider: 'atlassian',
         accessToken,
         refreshToken,
-        profile: profile._json, // eslint-disable-line no-underscore-dangle
       });
       delete req.session.token;
       done(null, profile);
