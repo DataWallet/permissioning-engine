@@ -1,23 +1,25 @@
 import {query} from '../query';
 
-const transform = row => {
+const user = row => {
   return {
     id: row.id,
     name: row.name,
     email: row.email,
     companyId: row.company_id,
     role: row.role,
+    resetPwdToken: row.reset_pwd_token,
+    resetPwdExp: row.reset_pwd_exp,
   };
 };
 
 export const getAll = async () => {
   const result = await query('SELECT * FROM users');
-  return result.rows.map(transform);
+  return result.rows.map(user);
 };
 
 export const getOne = async id => {
   const result = await query(`SELECT * FROM users WHERE id = $1`, [id]);
-  return transform(result.rows[0]);
+  return user(result.rows[0]);
 };
 
 /**
@@ -33,31 +35,3 @@ export const getOne = async id => {
  * resetPwdExp?: date
  * }} User
  */
-
-/**
- *
- * @param {User} param0
- */
-const user = ({
-  id,
-  name,
-  email,
-  password,
-  companyId,
-  role,
-  resetPwdToken,
-  resetPwdExp,
-}) => {
-  return {
-    id,
-    name,
-    email,
-    password,
-    companyId,
-    role,
-    resetPwdToken,
-    resetPwdExp,
-  };
-};
-
-export default user;

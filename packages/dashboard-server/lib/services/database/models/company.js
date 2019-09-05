@@ -1,14 +1,22 @@
 import {query} from '../query';
 
-export const getAll = async () => {
-  const {results} = await query('SELECT * FROM companies');
-  return results;
+const company = row => {
+  return {
+    id: row.id,
+    name: row.name,
+    settings: row.settings,
+    personalization: row.personalization,
+  };
 };
 
-export const getOne = async id => {
-  // TODO: Return a company
-  const {result} = await query(`SELECT * FROM companies WHERE id = $1`, [id]);
-  return result;
+export const getAll = async () => {
+  const result = await query('SELECT * FROM companies');
+  return result.rows.map(company);
+};
+
+export const getAllByCompany = async id => {
+  const result = await query(`SELECT * FROM companies WHERE id = $1`, [id]);
+  return company(result.rows[0]);
 };
 
 /**
@@ -20,18 +28,3 @@ export const getOne = async id => {
  * personalization: {[x: string]: any}
  * }} Company
  */
-
-/**
- *
- * @param {Company} param0
- */
-const company = ({id, name, settings, personalization}) => {
-  return {
-    id,
-    name,
-    settings,
-    personalization,
-  };
-};
-
-export default company;

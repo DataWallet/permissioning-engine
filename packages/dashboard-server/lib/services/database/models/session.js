@@ -1,14 +1,24 @@
 import {query} from '../query';
 
-export const getAll = async () => {
-  const {results} = await query('SELECT * FROM sessions');
-  return results;
+const session = row => {
+  return {
+    userId: row.user_id,
+    tokenId: row.token_id,
+    issAt: row.iss_at,
+    expIn: row.exp_in,
+  };
 };
 
-export const getOne = async id => {
-  // TODO: Return a session
-  const {result} = await query(`SELECT * FROM sessions WHERE id = $1`, [id]);
-  return result;
+export const getAll = async () => {
+  const result = await query('SELECT * FROM sessions');
+  return result.rows.map(session);
+};
+
+export const getAllByUser = async userId => {
+  const result = await query(`SELECT * FROM sessions WHERE user_id = $1`, [
+    userId,
+  ]);
+  return session(result.rows[0]);
 };
 
 /**
@@ -20,18 +30,3 @@ export const getOne = async id => {
  * expIn: date
  * }} Session
  */
-
-/**
- *
- * @param {Session} param0
- */
-const session = ({userId, tokenId, issAt, expIn}) => {
-  return {
-    userId,
-    tokenId,
-    issAt,
-    expIn,
-  };
-};
-
-export default session;

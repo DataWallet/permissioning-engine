@@ -1,17 +1,26 @@
 import {query} from '../query';
 
-export const getAll = async () => {
-  const {results} = await query('SELECT * FROM third_party_credentials');
-  return results;
+const thirdPartyCredential = row => {
+  return {
+    accessToken: row.access_token,
+    refreshToken: row.refresh_token,
+    expiredAt: row.expired_at,
+    companyId: row.company_id,
+    serviceName: row.service_name,
+  };
 };
 
-export const getOne = async id => {
-  // TODO: Return a third-party-credential
-  const {result} = await query(
-    `SELECT * FROM third_party_credentials WHERE id = $1`,
-    [id],
+export const getAll = async () => {
+  const result = await query('SELECT * FROM third_party_credentials');
+  return result.rows.map(thirdPartyCredential);
+};
+
+export const getAllByCompany = async companyId => {
+  const result = await query(
+    `SELECT * FROM third_party_credentials WHERE company_id = $1`,
+    [companyId],
   );
-  return result;
+  return thirdPartyCredential(result.rows[0]);
 };
 
 /**
@@ -24,25 +33,3 @@ export const getOne = async id => {
  * serviceName: string
  * }} ThirdPartyCredential
  */
-
-/**
- *
- * @param {ThirdPartyCredential} param0
- */
-const thirdPartyCredential = ({
-  accessToken,
-  refreshToken,
-  expiredAt,
-  companyId,
-  serviceName,
-}) => {
-  return {
-    accessToken,
-    refreshToken,
-    expiredAt,
-    companyId,
-    serviceName,
-  };
-};
-
-export default thirdPartyCredential;

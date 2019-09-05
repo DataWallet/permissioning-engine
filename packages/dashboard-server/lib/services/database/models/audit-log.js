@@ -1,14 +1,20 @@
 import {query} from '../query';
 
+const auditLog = row => {
+  return {
+    id: row.id,
+    log: row.log,
+  };
+};
+
 export const getAll = async () => {
-  const {results} = await query('SELECT * FROM audit_logs');
-  return results;
+  const result = await query('SELECT * FROM audit_log');
+  return result.rows.map(auditLog);
 };
 
 export const getOne = async id => {
-  // TODO: Return an audit-log
-  const {result} = await query(`SELECT * FROM audit_logs WHERE id = $1`, [id]);
-  return result;
+  const result = await query(`SELECT * FROM audit_log WHERE id = $1`, [id]);
+  return auditLog(result.rows[0]);
 };
 
 /**
@@ -18,16 +24,3 @@ export const getOne = async id => {
  * log: jsonb
  * }} AuditLog
  */
-
-/**
- *
- * @param {AuditLog} param0
- */
-const auditLog = ({id, log}) => {
-  return {
-    id,
-    log,
-  };
-};
-
-export default auditLog;
