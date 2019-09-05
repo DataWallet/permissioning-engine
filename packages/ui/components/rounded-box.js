@@ -40,12 +40,7 @@ const RoundedBox = (
       ref={ref}
     >
       {withShadow && <Shadow />}
-      <Box
-        background="white"
-        round="22px"
-        overflow="visible"
-        {...containerBorder}
-      >
+      <Box background="white" round="22px" {...containerBorder}>
         {headerRender && (
           <Box pad={headerPadding || {vertical: 'large'}}>{headerRender()}</Box>
         )}
