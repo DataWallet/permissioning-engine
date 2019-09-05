@@ -20,7 +20,8 @@ const log = debug('dashboard-server:index');
 logger.token('user', req =>
   typeof req.user === 'string'
     ? req.user
-    : (jsonwebtoken.decode(req.session.token) || {}).sub || 'anonymous',
+    : ((req.session && jsonwebtoken.decode(req.session.token)) || {}).sub ||
+      'anonymous',
 );
 app.use(
   logger(

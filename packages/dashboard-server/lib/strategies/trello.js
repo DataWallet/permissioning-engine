@@ -91,11 +91,11 @@ export default new TrelloStrategy(
   async function verify(req, token, tokenSecret, profile, done) {
     try {
       const jwtPayload = jsonwebtoken.decode(req.session.token);
-      await addProviderInfo(jwtPayload.sub, 'trello', {
-        token,
+      await addProviderInfo({
+        id: jwtPayload.sub,
+        provider: 'trello',
+        accessToken: token,
         tokenSecret,
-        // eslint-disable-next-line no-underscore-dangle
-        profile: profile._json,
       });
       delete req.session.token;
       done(null, profile);

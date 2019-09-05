@@ -1,4 +1,4 @@
-import {query} from '../query';
+import {query} from '../services/database/query';
 
 /**
  *
@@ -9,6 +9,10 @@ import {query} from '../query';
  * @returns {AuditLog}
  * */
 const auditLog = row => {
+  if (!row) {
+    return null;
+  }
+
   return {
     id: row.id,
     log: row.log,

@@ -1,9 +1,9 @@
-import {query} from '../query';
+import {query} from '../services/database/query';
 
 /**
  *
  * @typedef {{
- * id: uuid
+ * id: string
  * name: string
  * settings: {[x: string]: any}
  * personalization: {[x: string]: any}
@@ -11,6 +11,10 @@ import {query} from '../query';
  * @returns {Company}
  * */
 const company = row => {
+  if (!row) {
+    return null;
+  }
+
   return {
     id: row.id,
     name: row.name,
@@ -24,7 +28,7 @@ export const getAll = async () => {
   return result.rows.map(company);
 };
 
-export const getAllByCompany = async id => {
+export const getOne = async id => {
   const result = await query(`SELECT * FROM companies WHERE id = $1`, [id]);
   return company(result.rows[0]);
 };

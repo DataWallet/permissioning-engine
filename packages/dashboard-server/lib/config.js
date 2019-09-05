@@ -49,5 +49,5 @@ export const postgres = {
   database: process.env.PGDEV_DATABASE || 'permissioning_engine',
   user: process.env.PGDEV_USER || 'dw_user',
   password: process.env.PGDEV_PASSWORD || 'dw_pass',
-  port: process.env.PGDEV_PORT || '5432',
+  port: +process.env.PGDEV_PORT || 5432,
 };

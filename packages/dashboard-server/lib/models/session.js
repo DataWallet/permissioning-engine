@@ -1,9 +1,9 @@
-import {query} from '../query';
+import {query} from '../services/database/query';
 
 /**
  *
  * @typedef {{
- * userId: uuid
+ * userId: string
  * tokenId: string
  * issAt: date
  * expIn: date
@@ -11,6 +11,10 @@ import {query} from '../query';
  * @returns {Session}
  * */
 const session = row => {
+  if (!row) {
+    return null;
+  }
+
   return {
     userId: row.user_id,
     tokenId: row.token_id,

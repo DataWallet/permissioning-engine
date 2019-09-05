@@ -1,5 +1,5 @@
 import auth from './auth';
 import user from './user';
-import users from './users';
+import companies from './companies';
 
-export {auth, user, users};
+export {auth, user, companies};

@@ -51,12 +51,12 @@ export default new JwtStrategy(
   },
   async function verify(jwtPayload, done) {
     try {
-      const user = await findUser({_id: jwtPayload.sub});
+      const user = await findUser({id: jwtPayload.sub});
       if (user.companyId !== jwtPayload.aud) {
         throw new Error('Invalid audience');
       }
       // eslint-disable-next-line no-underscore-dangle
-      done(null, user._id);
+      done(null, user.id);
     } catch (e) {
       done(e);
     }

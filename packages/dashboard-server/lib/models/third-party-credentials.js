@@ -1,17 +1,21 @@
-import {query} from '../query';
+import {query} from '../services/database/query';
 
 /**
  *
  * @typedef {{
  * accessToken: string
  * refreshToken: string
- * expiredAt?: date
- * companyId: uuid
+ * expiredAt?: Date
+ * companyId: string
  * serviceName: string
  * }} ThirdPartyCredential
  * @returns {ThirdPartyCredential}
  * */
 const thirdPartyCredential = row => {
+  if (!row) {
+    return null;
+  }
+
   return {
     accessToken: row.access_token,
     refreshToken: row.refresh_token,
@@ -33,3 +37,20 @@ export const getAllByCompany = async companyId => {
   );
   return thirdPartyCredential(result.rows[0]);
 };
+
+export async function saveCredentials({
+  companyId,
+  accessToken,
+  refreshToken,
+  tokenSecret,
+  serviceName,
+}) {
+  await query(
+    `
+    INSERT INTO third_party_credentials
+    (service_name, company_id, access_token, refresh_token, token_secret)
+    VALUES ($1, $2, $3, $4, $5)
+  `,
+    [serviceName, companyId, accessToken, refreshToken, tokenSecret],
+  );
+}
