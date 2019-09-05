@@ -24,17 +24,21 @@ db_dump_file_name := db_dump.sql
 # DB
 .PHONY: initialize-database
 initialize-database:
+	docker-compose up -d db_dev
 	@$(psql_dev) -d postgres -c 'DROP DATABASE IF EXISTS $(db_name)'
 	@echo Creating DB...
 	@$(psql_dev) -d postgres -c 'CREATE DATABASE $(db_name)'
 	@echo Creating citext extension...
 	@$(psql_dev) -d $(db_name) -c 'CREATE EXTENSION IF NOT EXISTS citext WITH SCHEMA public'
+	@echo Creating pgcrypto extension...
+	@$(psql_dev) -d $(db_name) -c 'CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA public'
 	@echo Creating Migrations table...
 	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE migrations(last_completed_migration SMALLINT)'
 	@$(psql_dev) -d $(db_name) -c 'INSERT INTO migrations (last_completed_migration) VALUES (0)'
 
 .PHONY: migrate-database
 migrate-database:
+	docker-compose up -d db_dev
 	node -r esm packages/dashboard-server/scripts/migrate.js
 
 .PHONY: dumps
@@ -80,6 +84,7 @@ create-dashboard-user: setup-dashboard
 
 .PHONY: dev-dashboard
 dev-dashboard: setup-dashboard
+	docker-compose up -d db_dev
 	lerna run --stream \
 		--scope=@datawallet/dashboard \
 		--scope=@datawallet/dashboard-server \
