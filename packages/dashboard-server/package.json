@@ -51,12 +51,7 @@
     "passport-forcedotcom": "^0.1.4",
     "passport-jwt": "^4.0.0",
     "passport-oauth1": "^1.1.0",
-    "pg": "^7.12.1",
-    "pouchdb-adapter-leveldb": "7.0.*",
-    "pouchdb-core": "7.0.*",
-    "pouchdb-find": "7.0.*",
-    "pouchdb-mapreduce": "7.0.*",
-    "uuid": "^3.3.2"
+    "pg": "^7.12.1"
   },
   "devDependencies": {
     "nodemon": "^1.19.1"

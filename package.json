@@ -21,7 +21,7 @@
       "git add"
     ],
     "*.json": [
-      "prettier --double-quote --write",
+      "prettier --write",
       "git add"
     ],
     "*.svg": [
