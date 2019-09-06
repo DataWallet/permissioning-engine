@@ -33,6 +33,7 @@
   "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
   "dependencies": {
     "@datawallet/constants": "^0.0.0",
+    "aws-sdk": "^2.524.0",
     "bcrypt": "^3.0.6",
     "body-parser": "^1.19.0",
     "chalk": "^2.4.2",
@@ -51,7 +52,8 @@
     "passport-forcedotcom": "^0.1.4",
     "passport-jwt": "^4.0.0",
     "passport-oauth1": "^1.1.0",
-    "pg": "^7.12.1"
+    "pg": "^7.12.1",
+    "uuid": "^3.3.3"
   },
   "devDependencies": {
     "nodemon": "^1.19.1"
