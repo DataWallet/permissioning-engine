@@ -107,12 +107,7 @@ export default function MenuItems({
   companyName,
 }) {
   const {global: globalTheme} = useContext(ThemeContext);
-  let srcSet;
-  if (globalTheme.brandAssets.logo) {
-    srcSet = Object.keys(globalTheme.brandAssets.logo)
-      .map(srcSize => `${globalTheme.brandAssets.logo[srcSize]} ${srcSize}`)
-      .join(', ');
-  }
+  const img = globalTheme.brandSettings.logo.image;
   return (
     <>
       {size === 'small' && <MenuButton onClick={onCloseMenu} isOpen />}
@@ -137,14 +132,16 @@ export default function MenuItems({
           >
             <Shadow />
             <Box
-              background={globalTheme.brandAssets.background}
+              background={
+                img ? null : globalTheme.brandSettings.logo.background
+              }
               round
               width="240px"
               height="153px"
               align="center"
               justify="center"
             >
-              {srcSet && <Image srcSet={srcSet} alt="Company's logo" />}
+              {img && <Image src={img} alt="Company's logo" />}
             </Box>
           </Box>
           <MenuBox margin={{bottom: 'large'}} flex={{shrink: 0}}>

@@ -5,21 +5,17 @@ import {Switch, Route, Redirect} from 'react-router-dom';
 import {Box, Heading} from 'grommet';
 import {injectIntl} from 'react-intl';
 import Container from '@datawallet/ui';
-import useTheme from '@datawallet/ui/use-theme';
-import addCustomTheme from '@datawallet/ui/theme';
-import ChevyBG from '@datawallet/ui/images/chevrolet-bg.png';
 import Layout from '@datawallet/ui/components/dashboard/layout';
-import Home from './containers/home';
 import Integrations from './containers/integrations';
 import Login from './containers/auth/login';
 import Logout from './containers/auth/logout';
 import Authentication from './state/authentication';
 import User from './state/user';
+import Theme from './state/theme';
 import Company from './state/company';
 
 // GM THEME EXAMPLE
-import gmLogo1x from './images/chevy.png';
-import gmLogo2x from './images/chevy@2x.png';
+import Branding from './containers/branding';
 
 function App({intl}) {
   const {
@@ -31,6 +27,9 @@ function App({intl}) {
   } = Authentication.useContainer();
   const {user, fetchUser} = User.useContainer();
   const {company, fetchCompany} = Company.useContainer();
+  const {theme} = Theme.useContainer();
+  const {brandSettings} = theme.global;
+
   useEffect(() => {
     if (authenticated) {
       fetchUser();
@@ -42,21 +41,6 @@ function App({intl}) {
       fetchCompany();
     }
   }, [user]);
-
-  const theme = useTheme(() =>
-    Promise.resolve(
-      addCustomTheme({
-        // GM THEME EXAMPLE
-        primary: '#e5b340',
-        accent: '#e5b340',
-        background: '#0e0e0e',
-        logo: {
-          '1x': gmLogo1x,
-          '2x': gmLogo2x,
-        },
-      }),
-    ),
-  );
 
   const withLayout = Component => {
     return props => {
@@ -75,8 +59,9 @@ function App({intl}) {
     <Container
       theme={theme}
       boxBackground={{
-        image: `url(${ChevyBG})`,
-        color: 'blue-1',
+        image: `url(${brandSettings.background.image})`,
+        color: brandSettings.background.color,
+        opacity: brandSettings.background.opacity,
       }}
       minBoxHeight="100vh"
     >
@@ -100,7 +85,7 @@ function App({intl}) {
         )}
         {authenticated && user && (
           <Switch>
-            <Route exact path="/" render={withLayout(Home)} />
+            <Route exact path="/brand" render={withLayout(Branding)} />
             <Route path="/integrations" render={withLayout(Integrations)} />
             <Route
               path="/logout"

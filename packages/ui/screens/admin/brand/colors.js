@@ -2,13 +2,17 @@ import React, {useState} from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import styled from 'styled-components';
-import {BlockPicker} from 'react-color';
+import {TwitterPicker} from 'react-color';
 import FormattedText from '../../../components/formatted-text';
 
-const Popover = styled(Box)`
+const Popover = styled(Box).attrs(({isOpen}) => ({
+  style: {
+    visibility: isOpen ? 'visible' : 'hidden',
+  },
+}))`
   position: absolute;
-  margin-top: 3.5rem;
-  margin-left: -4.4rem;
+  margin-top: -6.5rem;
+  margin-left: -15.2rem;
 `;
 
 const Cover = styled(Box)`
@@ -80,9 +84,10 @@ export default function ColorSettings({colors, onColorChange}) {
                 <Cover plain onClick={() => setOpenedIndex(-1)} />
               )}
               {openedIndex === idx && (
-                <BlockPicker
+                <TwitterPicker
                   onChangeComplete={onColorChange(idx)}
                   color={color.selectedColor}
+                  triangle="hide"
                 />
               )}
             </Popover>
