@@ -25,19 +25,23 @@ const Container = ({
     ({color, image, opacity} = boxBackground);
   }
 
+  if (typeof opacity === 'string') {
+    opacity = +opacity;
+  }
+
   return (
     <Grommet full theme={theme}>
       <Box
         {...props}
-        background={{image}}
         width={boxWidth}
         style={{minHeight: minBoxHeight, ...style}}
       >
         {children}
       </Box>{' '}
       <Box
-        background={{color, opacity: `${(opacity || 1) * 100}%`}}
+        background={{color, image}}
         style={{
+          opacity,
           position: 'fixed',
           top: 0,
           left: 0,
