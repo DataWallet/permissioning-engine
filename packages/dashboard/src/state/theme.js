@@ -56,19 +56,19 @@ export function useSyncedTheme() {
     const oldTheme = readLocalTheme();
     const fns = [];
 
-    if (typeof primary === 'string') {
+    if (typeof primary !== 'undefined') {
       fns.push(R.assoc('primary', primary));
     }
-    if (typeof backgroundColor === 'string') {
+    if (typeof backgroundColor !== 'undefined') {
       fns.push(R.assocPath(['background', 'color'], backgroundColor));
     }
-    if (typeof backgroundOpacity === 'number') {
+    if (typeof backgroundOpacity !== 'undefined') {
       fns.push(R.assocPath(['background', 'opacity'], backgroundOpacity));
     }
-    if (typeof backgroundImage === 'string') {
+    if (typeof backgroundImage !== 'undefined') {
       fns.push(R.assocPath(['background', 'image'], backgroundImage));
     }
-    if (typeof logoImage === 'string') {
+    if (typeof logoImage !== 'undefined') {
       fns.push(R.assocPath(['logo', 'image'], logoImage));
     }
 
@@ -81,7 +81,11 @@ export function useSyncedTheme() {
   }
 
   async function saveImage(type, file) {
-    setUploadingImages(R.assoc(type, file));
+    if (!file) {
+      saveTheme({[type]: null});
+    } else {
+      setUploadingImages(R.assoc(type, file));
+    }
   }
 
   useEffect(() => {

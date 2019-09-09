@@ -1,22 +1,95 @@
-import React, {useCallback} from 'react';
+import React, {useCallback, useState} from 'react';
 import PropTypes from 'prop-types';
 import {Box, Text, Image, RangeInput} from 'grommet';
 import {useDropzone} from 'react-dropzone';
+import Confirm from '../../../modals/confirm';
 import Content from '../../../components/permissioning-app/content';
 import RoundedBox from '../../../components/rounded-box';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import ColorSettings from './colors';
 
-function LogoSettings({logo, onLogoChange}) {
+function ImageChanger({image, onImageChange}) {
   const onDrop = useCallback(async acceptedFiles => {
     const file = acceptedFiles[0];
-    onLogoChange(file);
+    onImageChange(file);
   }, []);
+
   const {getRootProps, getInputProps} = useDropzone({
     onDrop,
   });
+  const [showRemoveModal, setShowRemoveModal] = useState(false);
 
+  return (
+    <>
+      <Box {...getRootProps()}>
+        <input {...getInputProps()} />
+        <Box width="170px" height="104px" margin={{bottom: 'medium'}}>
+          <Image fit="contain" src={image} />
+        </Box>
+        <Box round="small" height="3em" justify="center">
+          <Button
+            outline
+            label={
+              <FormattedText
+                id="admin-logo-settings.upload-btn"
+                defaultMessage="Upload an image"
+                weight={300}
+              />
+            }
+          />
+        </Box>
+      </Box>
+      <Box align="center" pad={{top: 'small'}}>
+        <Button
+          onClick={() => setShowRemoveModal(true)}
+          label={
+            <FormattedText
+              id="admin-logo-settings.remove-btn"
+              defaultMessage="Remove image"
+              weight={300}
+              color="primary"
+            />
+          }
+          plain
+        />
+      </Box>
+      {showRemoveModal && (
+        <Confirm
+          alert
+          onConfirm={() => {
+            onImageChange(null);
+            setShowRemoveModal(false);
+          }}
+          onDismiss={() => setShowRemoveModal(false)}
+          renderHeader={() => (
+            <Box margin={{bottom: 'xsmall'}}>
+              <FormattedText
+                id="admin-logo-settings.confirm-remove-title"
+                defaultMessage="Are you sure?"
+                size="xxlarge"
+                weight={500}
+              />
+            </Box>
+          )}
+          renderBody={() => (
+            <FormattedText
+              id="admin-logo-settings.confirm-remove-body"
+              defaultMessage="This will delete your image from our servers and you will need to upload a new one."
+            />
+          )}
+        />
+      )}
+    </>
+  );
+}
+
+ImageChanger.propTypes = {
+  image: PropTypes.node.isRequired,
+  onImageChange: PropTypes.func.isRequired,
+};
+
+function LogoSettings({logo, onLogoChange}) {
   return (
     <Box direction="row" justify="between">
       <Box>
@@ -34,37 +107,7 @@ function LogoSettings({logo, onLogoChange}) {
         />
       </Box>
       <Box>
-        <Box {...getRootProps()}>
-          <input {...getInputProps()} />
-          <Box width="170px" height="104px" margin={{bottom: 'medium'}}>
-            <Image fit="contain" src={logo} />
-          </Box>
-          <Box round="small" height="3em" justify="center">
-            <Button
-              outline
-              label={
-                <FormattedText
-                  id="admin-logo-settings.upload-btn"
-                  defaultMessage="Upload an image"
-                  weight={300}
-                />
-              }
-            />
-          </Box>
-        </Box>
-        <Box align="center" pad={{top: 'small'}}>
-          <Button
-            label={
-              <FormattedText
-                id="admin-logo-settings.remove-btn"
-                defaultMessage="Remove image"
-                weight={300}
-                color="primary"
-              />
-            }
-            plain
-          />
-        </Box>
+        <ImageChanger image={logo} onImageChange={onLogoChange} />
       </Box>
     </Box>
   );
@@ -81,12 +124,6 @@ function BackgroundSettings({
   backgroundImage,
   onBackgroundImageChange,
 }) {
-  const onDrop = useCallback(acceptedFiles => {
-    onBackgroundImageChange(acceptedFiles[0]);
-  }, []);
-  const {getRootProps, getInputProps} = useDropzone({
-    onDrop,
-  });
   return (
     <Box direction="row" justify="between">
       <Box>
@@ -123,42 +160,12 @@ function BackgroundSettings({
           />
         </Box>
       </Box>
+
       <Box>
-        <Box {...getRootProps()}>
-          <input {...getInputProps()} />
-          <Box width="170px" height="104px" margin={{bottom: 'medium'}}>
-            <Image
-              fit="contain"
-              src={backgroundImage}
-              opacity={String(opacity)}
-            />
-          </Box>
-          <Box round="small" height="3em" justify="center">
-            <Button
-              outline
-              label={
-                <FormattedText
-                  id="admin-logo-settings.upload-btn"
-                  defaultMessage="Upload an image"
-                  weight={300}
-                />
-              }
-            />
-          </Box>
-        </Box>
-        <Box align="center" pad={{top: 'small'}}>
-          <Button
-            label={
-              <FormattedText
-                id="admin-logo-settings.remove-btn"
-                defaultMessage="Remove image"
-                weight={300}
-                color="primary"
-              />
-            }
-            plain
-          />
-        </Box>
+        <ImageChanger
+          image={backgroundImage}
+          onImageChange={onBackgroundImageChange}
+        />
       </Box>
     </Box>
   );
