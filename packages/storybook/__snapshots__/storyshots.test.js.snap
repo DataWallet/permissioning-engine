@@ -5,7 +5,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -198,6 +198,22 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -206,7 +222,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 fnENGp"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -529,6 +545,22 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jDTsYr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -537,7 +569,7 @@ exports[`Storyshots Components/Permission Settings/Container With deletion reque
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 fnENGp"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -618,6 +650,22 @@ exports[`Storyshots Components/Permission Settings/Container With deletion reque
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jDTsYr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -626,7 +674,7 @@ exports[`Storyshots Components/Permission Settings/Container With download reque
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 fnENGp"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -721,6 +769,22 @@ exports[`Storyshots Components/Permission Settings/Container With download reque
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jDTsYr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -729,7 +793,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case 1`] =
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 fnENGp"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -872,6 +936,22 @@ exports[`Storyshots Components/Permission Settings/Container With use case 1`] =
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jDTsYr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -880,7 +960,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 fnENGp"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -1155,6 +1235,22 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jDTsYr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -1163,7 +1259,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -1191,12 +1287,12 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
               className="sc-fjdhpX hmQCAC"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 gQxMEM"
+              className="StyledBox-sc-13pk1d4-0 awCTk"
             >
               <img
                 alt="Company's logo"
                 className="StyledImage-ey4zx9-0 fmkmCl"
-                srcSet="test-file-stub 1x, test-file-stub 2x"
+                src="test-file-stub"
               />
             </div>
           </div>
@@ -2015,6 +2111,22 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -2023,7 +2135,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -2051,12 +2163,12 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
               className="sc-fjdhpX hmQCAC"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 gQxMEM"
+              className="StyledBox-sc-13pk1d4-0 awCTk"
             >
               <img
                 alt="Company's logo"
                 className="StyledImage-ey4zx9-0 fmkmCl"
-                srcSet="test-file-stub 1x, test-file-stub 2x"
+                src="test-file-stub"
               />
             </div>
           </div>
@@ -2888,6 +3000,22 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -2896,7 +3024,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -2924,12 +3052,12 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
               className="sc-fjdhpX hmQCAC"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 gQxMEM"
+              className="StyledBox-sc-13pk1d4-0 awCTk"
             >
               <img
                 alt="Company's logo"
                 className="StyledImage-ey4zx9-0 fmkmCl"
-                srcSet="test-file-stub 1x, test-file-stub 2x"
+                src="test-file-stub"
               />
             </div>
           </div>
@@ -3761,6 +3889,22 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -3769,7 +3913,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -3797,12 +3941,12 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
               className="sc-fjdhpX hmQCAC"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 gQxMEM"
+              className="StyledBox-sc-13pk1d4-0 awCTk"
             >
               <img
                 alt="Company's logo"
                 className="StyledImage-ey4zx9-0 fmkmCl"
-                srcSet="test-file-stub 1x, test-file-stub 2x"
+                src="test-file-stub"
               />
             </div>
           </div>
@@ -4634,6 +4778,22 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -4642,7 +4802,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -4670,12 +4830,12 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
               className="sc-fjdhpX hmQCAC"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 gQxMEM"
+              className="StyledBox-sc-13pk1d4-0 edYAjI"
             >
               <img
                 alt="Company's logo"
                 className="StyledImage-ey4zx9-0 fmkmCl"
-                srcSet="test-file-stub 1x, test-file-stub 2x"
+                src="test-file-stub"
               />
             </div>
           </div>
@@ -5494,6 +5654,22 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -5502,7 +5678,7 @@ exports[`Storyshots Modals/Confirm Alert 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -5653,6 +5829,22 @@ exports[`Storyshots Modals/Confirm Alert 1`] = `
       />
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -5661,7 +5853,7 @@ exports[`Storyshots Modals/Confirm Custom buttons 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -5811,6 +6003,22 @@ exports[`Storyshots Modals/Confirm Custom buttons 1`] = `
       />
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -5819,7 +6027,7 @@ exports[`Storyshots Modals/Confirm Default 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -5969,6 +6177,22 @@ exports[`Storyshots Modals/Confirm Default 1`] = `
       />
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -5977,7 +6201,7 @@ exports[`Storyshots Modals/Confirm Double Confirm 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -6163,6 +6387,22 @@ exports[`Storyshots Modals/Confirm Double Confirm 1`] = `
       />
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -6171,7 +6411,7 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -6420,6 +6660,22 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
       />
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -6428,7 +6684,7 @@ exports[`Storyshots Modals/Tx Details Toggleable 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -6447,6 +6703,22 @@ exports[`Storyshots Modals/Tx Details Toggleable 1`] = `
       click me!
     </button>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -6455,7 +6727,7 @@ exports[`Storyshots Modals/Tx Details With Long Strings 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -6704,6 +6976,22 @@ exports[`Storyshots Modals/Tx Details With Long Strings 1`] = `
       />
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -6712,7 +7000,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 fnENGp"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -7038,6 +7326,22 @@ exports[`Storyshots Screens/Activity Default 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jDTsYr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -7046,7 +7350,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -7096,35 +7400,61 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 chmQYb"
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                    onBlur={[Function]}
+                    onClick={[Function]}
+                    onDragEnter={[Function]}
+                    onDragLeave={[Function]}
+                    onDragOver={[Function]}
+                    onDrop={[Function]}
+                    onFocus={[Function]}
+                    onKeyDown={[Function]}
+                    tabIndex={0}
                   >
-                    <img
-                      className="StyledImage-ey4zx9-0 Axri"
-                      src="test-file-stub"
-                    />
-                  </div>
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 fMGayX"
-                  >
-                    <div
-                      className="sc-bwzfXH fxTPgU StyledBox-sc-13pk1d4-0 gTxMM"
-                      disabled={false}
+                    <input
+                      autoComplete="off"
+                      multiple={true}
+                      onChange={[Function]}
                       onClick={[Function]}
+                      style={
+                        Object {
+                          "display": "none",
+                        }
+                      }
+                      tabIndex={-1}
+                      type="file"
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 chmQYb"
                     >
-                      <button
-                        className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
-                        onBlur={[Function]}
-                        onFocus={[Function]}
-                        onMouseOut={[Function]}
-                        onMouseOver={[Function]}
-                        type="button"
+                      <img
+                        className="StyledImage-ey4zx9-0 Axri"
+                        src="test-file-stub"
+                      />
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 fMGayX"
+                    >
+                      <div
+                        className="sc-bwzfXH fxTPgU StyledBox-sc-13pk1d4-0 gTxMM"
+                        disabled={false}
+                        onClick={[Function]}
                       >
-                        <span
-                          className="StyledText-sc-1sadyjn-0 PJmIH"
+                        <button
+                          className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
+                          onBlur={[Function]}
+                          onFocus={[Function]}
+                          onMouseOut={[Function]}
+                          onMouseOver={[Function]}
+                          type="button"
                         >
-                          Upload an image
-                        </span>
-                      </button>
+                          <span
+                            className="StyledText-sc-1sadyjn-0 PJmIH"
+                          >
+                            Upload an image
+                          </span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                   <div
@@ -7230,35 +7560,61 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 chmQYb"
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                    onBlur={[Function]}
+                    onClick={[Function]}
+                    onDragEnter={[Function]}
+                    onDragLeave={[Function]}
+                    onDragOver={[Function]}
+                    onDrop={[Function]}
+                    onFocus={[Function]}
+                    onKeyDown={[Function]}
+                    tabIndex={0}
                   >
-                    <img
-                      className="StyledImage-ey4zx9-0 eHxYAY"
-                      src="test-file-stub"
-                    />
-                  </div>
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 fMGayX"
-                  >
-                    <div
-                      className="sc-bwzfXH fxTPgU StyledBox-sc-13pk1d4-0 gTxMM"
-                      disabled={false}
+                    <input
+                      autoComplete="off"
+                      multiple={true}
+                      onChange={[Function]}
                       onClick={[Function]}
+                      style={
+                        Object {
+                          "display": "none",
+                        }
+                      }
+                      tabIndex={-1}
+                      type="file"
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 chmQYb"
                     >
-                      <button
-                        className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
-                        onBlur={[Function]}
-                        onFocus={[Function]}
-                        onMouseOut={[Function]}
-                        onMouseOver={[Function]}
-                        type="button"
+                      <img
+                        className="StyledImage-ey4zx9-0 Axri"
+                        src="test-file-stub"
+                      />
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 fMGayX"
+                    >
+                      <div
+                        className="sc-bwzfXH fxTPgU StyledBox-sc-13pk1d4-0 gTxMM"
+                        disabled={false}
+                        onClick={[Function]}
                       >
-                        <span
-                          className="StyledText-sc-1sadyjn-0 PJmIH"
+                        <button
+                          className="sc-bdVaJa kmMYJA StyledButton-sc-323bzc-0 jMTvbD"
+                          onBlur={[Function]}
+                          onFocus={[Function]}
+                          onMouseOut={[Function]}
+                          onMouseOver={[Function]}
+                          type="button"
                         >
-                          Upload an image
-                        </span>
-                      </button>
+                          <span
+                            className="StyledText-sc-1sadyjn-0 PJmIH"
+                          >
+                            Upload an image
+                          </span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                   <div
@@ -7348,8 +7704,13 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       onClick={[Function]}
                     />
                     <div
-                      className="sc-jAaTju bXDxsp StyledBox-sc-13pk1d4-0 HYOFc"
+                      className="sc-jAaTju cgMfOR StyledBox-sc-13pk1d4-0 HYOFc"
                       onClickOutside={[Function]}
+                      style={
+                        Object {
+                          "visibility": "hidden",
+                        }
+                      }
                     />
                   </div>
                 </div>
@@ -7383,8 +7744,13 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       onClick={[Function]}
                     />
                     <div
-                      className="sc-jAaTju bXDxsp StyledBox-sc-13pk1d4-0 HYOFc"
+                      className="sc-jAaTju cgMfOR StyledBox-sc-13pk1d4-0 HYOFc"
                       onClickOutside={[Function]}
+                      style={
+                        Object {
+                          "visibility": "hidden",
+                        }
+                      }
                     />
                   </div>
                 </div>
@@ -7418,8 +7784,13 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       onClick={[Function]}
                     />
                     <div
-                      className="sc-jAaTju bXDxsp StyledBox-sc-13pk1d4-0 HYOFc"
+                      className="sc-jAaTju cgMfOR StyledBox-sc-13pk1d4-0 HYOFc"
                       onClickOutside={[Function]}
+                      style={
+                        Object {
+                          "visibility": "hidden",
+                        }
+                      }
                     />
                   </div>
                 </div>
@@ -7430,6 +7801,22 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -7438,7 +7825,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Category details 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -7702,6 +8089,22 @@ exports[`Storyshots Screens/Admin/Configure Configure - Category details 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -7710,7 +8113,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create category 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -7834,6 +8237,22 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create category 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -7842,7 +8261,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -7992,6 +8411,22 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -8000,7 +8435,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -8495,6 +8930,22 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -8503,7 +8954,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -9069,6 +9520,22 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -9077,7 +9544,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit category 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -9199,6 +9666,22 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit category 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -9207,7 +9690,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -9361,6 +9844,22 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -9369,7 +9868,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit section description
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -9470,6 +9969,22 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit section description
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -9478,7 +9993,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Connection missing 
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jjMhRt"
+    className="StyledBox-sc-13pk1d4-0 bdSqBW"
     style={
       Object {
         "minHeight": "100vh",
@@ -9557,6 +10072,22 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Connection missing 
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -9565,7 +10096,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jjMhRt"
+    className="StyledBox-sc-13pk1d4-0 bdSqBW"
     style={
       Object {
         "minHeight": "100vh",
@@ -10153,6 +10684,22 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -10161,7 +10708,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jjMhRt"
+    className="StyledBox-sc-13pk1d4-0 bdSqBW"
     style={
       Object {
         "minHeight": "100vh",
@@ -10688,6 +11235,22 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -10696,7 +11259,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jjMhRt"
+    className="StyledBox-sc-13pk1d4-0 bdSqBW"
     style={
       Object {
         "minHeight": "100vh",
@@ -11012,6 +11575,22 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -11020,7 +11599,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions/Providers My Pre
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jjMhRt"
+    className="StyledBox-sc-13pk1d4-0 bdSqBW"
     style={
       Object {
         "minHeight": "100vh",
@@ -11029,6 +11608,22 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions/Providers My Pre
   >
     TODO
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -11037,7 +11632,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -11181,6 +11776,22 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -11189,7 +11800,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -11333,6 +11944,22 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -11341,7 +11968,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -11566,6 +12193,22 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -11574,7 +12217,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -11845,6 +12488,22 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -11853,7 +12512,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -11992,6 +12651,22 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -12000,7 +12675,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -12105,6 +12780,22 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -12113,7 +12804,7 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -12251,6 +12942,22 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -12259,7 +12966,7 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -12397,6 +13104,22 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -12405,7 +13128,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -12890,6 +13613,22 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -12898,7 +13637,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 bJuIrg"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -12993,6 +13732,22 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -13001,7 +13756,7 @@ exports[`Storyshots Screens/Identity Home 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 fnENGp"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -13179,6 +13934,22 @@ exports[`Storyshots Screens/Identity Home 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jDTsYr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -13187,7 +13958,7 @@ exports[`Storyshots Screens/Rewards Awarded 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 fnENGp"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -13387,6 +14158,22 @@ exports[`Storyshots Screens/Rewards Awarded 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jDTsYr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -13395,7 +14182,7 @@ exports[`Storyshots Screens/Rewards New reward 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 fnENGp"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -13581,6 +14368,22 @@ exports[`Storyshots Screens/Rewards New reward 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jDTsYr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -13589,7 +14392,7 @@ exports[`Storyshots Screens/Rewards Ready to use 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 fnENGp"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -13837,6 +14640,22 @@ exports[`Storyshots Screens/Rewards Ready to use 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jDTsYr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -13845,7 +14664,7 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -14163,6 +14982,22 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
@@ -14171,7 +15006,7 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
   <div
-    className="StyledBox-sc-13pk1d4-0 jHwLXX"
+    className="StyledBox-sc-13pk1d4-0 btatLU"
     style={
       Object {
         "minHeight": "100vh",
@@ -14768,6 +15603,22 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
       </div>
     </div>
   </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "opacity": 1,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  />
 </div>
 `;
 
