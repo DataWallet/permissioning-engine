@@ -1,6 +1,7 @@
 import {useState, useEffect} from 'react';
 import {createContainer} from 'unstated-next';
 import makeTheme from '@datawallet/ui/theme';
+import debounce from 'lodash/debounce';
 import * as R from 'ramda';
 import Authentication from './authentication';
 import Company from './company';
@@ -20,6 +21,15 @@ function writeLocalTheme(theme) {
   localStorage.setItem(KEY, JSON.stringify(theme));
 }
 
+const debouncedUploadTheme = debounce(
+  (authenticatedFetch, companyId, newTheme) =>
+    authenticatedFetch(`/companies/${companyId}/personalization`, {
+      method: 'PUT',
+      body: JSON.stringify(newTheme),
+    }),
+  1000,
+);
+
 export function useSyncedTheme() {
   const {fetch: authenticatedFetch} = Authentication.useContainer();
   const {company} = Company.useContainer();
@@ -33,10 +43,7 @@ export function useSyncedTheme() {
   async function updateTheme(newTheme) {
     setTheme(makeTheme(newTheme));
     requestAnimationFrame(() => writeLocalTheme(newTheme));
-    await authenticatedFetch(`/companies/${company.id}/personalization`, {
-      method: 'PUT',
-      body: JSON.stringify(newTheme),
-    });
+    await debouncedUploadTheme(authenticatedFetch, company.id, newTheme);
   }
 
   async function saveTheme({
