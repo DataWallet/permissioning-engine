@@ -15,20 +15,18 @@ const Container = ({
     return null;
   }
 
-  const {image, color, opacity} = boxBackground || {};
+  let image;
+  let color;
+  let opacity;
+  if (typeof boxBackground === 'string') {
+    color = boxBackground;
+    opacity = 1;
+  } else if (boxBackground) {
+    ({color, image, opacity} = boxBackground);
+  }
+
   return (
     <Grommet full theme={theme}>
-      <Box
-        background={{color, opacity: `${opacity * 100}%`}}
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          width: '100vw',
-          height: '100vh',
-          pointerEvents: 'none',
-        }}
-      />
       <Box
         {...props}
         background={{image}}
@@ -36,7 +34,19 @@ const Container = ({
         style={{minHeight: minBoxHeight, ...style}}
       >
         {children}
-      </Box>
+      </Box>{' '}
+      <Box
+        background={{color, opacity: `${(opacity || 1) * 100}%`}}
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
+          pointerEvents: 'none',
+          zIndex: -1,
+        }}
+      />
     </Grommet>
   );
 };

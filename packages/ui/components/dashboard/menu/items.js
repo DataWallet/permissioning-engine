@@ -107,7 +107,7 @@ export default function MenuItems({
   companyName,
 }) {
   const {global: globalTheme} = useContext(ThemeContext);
-  const img = globalTheme.brandSettings.logo.image;
+  const img = globalTheme.brandSettings && globalTheme.brandSettings.logo.image;
   return (
     <>
       {size === 'small' && <MenuButton onClick={onCloseMenu} isOpen />}
@@ -133,7 +133,8 @@ export default function MenuItems({
             <Shadow />
             <Box
               background={
-                img ? null : globalTheme.brandSettings.logo.background
+                globalTheme.brandSettings &&
+                globalTheme.brandSettings.logo.background
               }
               round
               width="240px"

@@ -22,7 +22,7 @@ const REPLACEMENTS = {
  * accent?: string
  * alert?: string
  * fontFamily?: string
- * logo?: {image?: string, background: string}
+ * logo?: {image?: string, background?: string}
  * background?: {color?: string, image?: string, opacity?: number},
  * }} Theme
  *
@@ -33,7 +33,7 @@ const defaults = {
   background: {color: babyBlue, opacity: 0.2},
   accent: babyBlue,
   alert: '#ED4B3D',
-  logo: {background: 'white'},
+  logo: {},
   fontFamily: 'GT-America-Standard, Helvetica, system-ui, Arial, sans',
   baseSize: 18,
 };
