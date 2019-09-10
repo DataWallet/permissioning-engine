@@ -82,7 +82,7 @@ function App({intl}) {
         )}
         {authenticated && user && (
           <Switch>
-            <Route exact path="/brand" render={withLayout(Branding)} />
+            <Route exact path="/branding" render={withLayout(Branding)} />
             <Route path="/integrations" render={withLayout(Integrations)} />
             <Route
               path="/logout"
