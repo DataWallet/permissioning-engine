@@ -1,0 +1,58 @@
+import {useState} from 'react';
+import {createContainer} from 'unstated-next';
+import * as R from 'ramda';
+import Authentication from './authentication';
+
+export function useDataPointsGroup() {
+  const {fetch} = Authentication.useContainer();
+  const [dataPoints, setDataPoints] = useState([]);
+  const [fetching, setFetching] = useState(false);
+
+  async function fetchDataPointsGroup() {
+    const response = await fetch(`/data_points_group`);
+    if (response.ok) {
+      setDataPoints(await response.json());
+    } else {
+      const errResponse = await response.json();
+      throw new Error(errResponse.error);
+    }
+  }
+
+  async function createDataPointsGroup({title, description}) {
+    setFetching(true);
+    const response = await fetch(`/data_points_group`, {
+      method: 'POST',
+      body: JSON.stringify({title, description}),
+    });
+    const dataPoint = await response.json();
+    setFetching(false);
+    setDataPoints([...dataPoints, dataPoint]);
+  }
+
+  async function editDataPointsGroup({id, title, description}) {
+    setFetching(true);
+    const response = await fetch(`/data_points_group${id}`, {
+      method: 'PUT',
+      body: JSON.stringify({title, description}),
+    });
+    const result = await response.json();
+    setFetching(false);
+    const index = R.findIndex(cat => cat.id === result.id, dataPoints);
+    const editAndSetDataPoints = R.pipe(
+      R.update(index, result),
+      setDataPoints,
+    );
+    editAndSetDataPoints(dataPoints);
+  }
+
+  return {
+    dataPoints,
+    fetching,
+    fetchDataPointsGroup,
+    createDataPointsGroup,
+    editDataPointsGroup,
+  };
+}
+
+const DataPointsGroup = createContainer(useDataPointsGroup);
+export default DataPointsGroup;

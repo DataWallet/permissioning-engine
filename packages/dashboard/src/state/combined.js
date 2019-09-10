@@ -5,15 +5,19 @@ import Company from './company';
 import Theme from './theme';
 import Webhooks from './providers/webhooks';
 import Trello from './providers/trello';
+import UseCaseCategories from './use-case-categories';
+import DataPointsGroup from './data-points-group';
 
-const INTEGRATION_PROVIDERS = [Webhooks, Trello];
 
 const ALL_PROVIDERS = [
   Authentication,
   User,
   Company,
-  Theme,
   ...INTEGRATION_PROVIDERS,
+  Trello,
+  Theme,
+  UseCaseCategories,
+  DataPointsGroup,
 ];
 
 export default function CombinedProvider(props) {
