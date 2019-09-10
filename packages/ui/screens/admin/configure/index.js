@@ -1,117 +1,84 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Content from '../../../components/permissioning-app/content';
 import RoundedBox from '../../../components/rounded-box';
 import FormattedText from '../../../components/formatted-text';
 import ConfigurationBox from './config-box';
 
 export default function Configure({
-  categorySectionDescription,
-  dataPointsGroupSectionDescription,
-  useCaseCategories,
-  dataPointsGroup,
+  handleDataEdit,
+  data,
+  resetForm,
+  sectionTitle,
+  sectionDescription,
+  translationId,
+  modalContent,
+  addBtnConfig,
+  tipText,
 }) {
   return (
-    <Content>
-      <RoundedBox
-        contentBoxStyle={{width: 'large', pad: {top: 'large'}}}
-        render={() => (
-          <ConfigurationBox
-            data={useCaseCategories}
-            sectionEditOnClick={() => {}}
-            addBtnConfig={{
-              label: (
-                <FormattedText
-                  id="admin-configure-category.addBtn"
-                  defaultMessage="New category"
-                  color="light-1"
-                  weight={500}
-                  size="large"
-                />
-              ),
-              onClick: () => {},
-            }}
-            tipText={
+    <RoundedBox
+      contentBoxStyle={{width: 'large', pad: {top: 'large'}}}
+      render={() => (
+        <ConfigurationBox
+          data={data}
+          reset={resetForm}
+          onEditClick={handleDataEdit}
+          modalContent={modalContent}
+          addBtnConfig={{
+            label: (
               <FormattedText
-                id="admin-configure-category.tip-text"
-                defaultMessage="Categories help organise your data permissions into recognisable groups for your users."
-                color="dark-2"
-                weight={400}
-              />
-            }
-            title={
-              <FormattedText
-                id="admin-configure-category.title"
-                defaultMessage="How we use your data"
+                id={`admin-configure-{translationId}.addBtn`}
+                defaultMessage={addBtnConfig.title}
+                color="light-1"
                 weight={500}
-                size="xxlarge"
-                margin={{bottom: 'small'}}
+                size="large"
               />
-            }
-            description={categorySectionDescription}
-          />
-        )}
-      />
-      <RoundedBox
-        contentBoxStyle={{width: 'large', pad: {top: 'large'}}}
-        render={() => (
-          <ConfigurationBox
-            sectionEditOnClick={() => {}}
-            data={dataPointsGroup}
-            addBtnConfig={{
-              label: (
-                <FormattedText
-                  id="admin-configure-category.addBtn"
-                  defaultMessage="New data object"
-                  color="light-1"
-                  weight={500}
-                  size="large"
-                />
-              ),
-              onClick: () => {},
-            }}
-            tipText={
-              <FormattedText
-                id="admin-configure-category.tip-text"
-                defaultMessage="Data objects are something maybe but you would put a database in a fish bowl."
-                color="dark-2"
-                weight={400}
-              />
-            }
-            title={
-              <FormattedText
-                id="admin-configure-category.title"
-                defaultMessage="Your data"
-                weight={500}
-                size="xxlarge"
-                margin={{bottom: 'small'}}
-              />
-            }
-            description={dataPointsGroupSectionDescription}
-          />
-        )}
-      />
-    </Content>
+            ),
+          }}
+          tipText={
+            <FormattedText
+              id={`admin-configure-${translationId}.tip-text`}
+              defaultMessage={tipText}
+              color="dark-2"
+              weight={400}
+            />
+          }
+          title={
+            <FormattedText
+              id={`admin-configure-${translationId}.title`}
+              defaultMessage={sectionTitle}
+              weight={500}
+              size="xxlarge"
+              margin={{bottom: 'small'}}
+            />
+          }
+          description={sectionDescription}
+        />
+      )}
+    />
   );
 }
 Configure.defaultProps = {
-  dataPointsGroup: null,
-  useCaseCategories: null,
+  modalContent: null,
+  data: null,
+  addBtnConfig: null,
 };
 
 Configure.propTypes = {
-  categorySectionDescription: PropTypes.string.isRequired,
-  dataPointsGroupSectionDescription: PropTypes.string.isRequired,
-  useCaseCategories: PropTypes.arrayOf(
+  handleDataEdit: PropTypes.func.isRequired,
+  data: PropTypes.arrayOf(
     PropTypes.shape({
       name: PropTypes.string.isRequired,
       description: PropTypes.string.isRequired,
     }),
   ),
-  dataPointsGroup: PropTypes.arrayOf(
-    PropTypes.shape({
-      name: PropTypes.string.isRequired,
-      description: PropTypes.string.isRequired,
-    }),
-  ),
+  resetForm: PropTypes.func.isRequired,
+  sectionTitle: PropTypes.string.isRequired,
+  sectionDescription: PropTypes.string.isRequired,
+  translationId: PropTypes.string.isRequired,
+  modalContent: PropTypes.node,
+  addBtnConfig: PropTypes.shape({
+    title: PropTypes.string.isRequired,
+  }),
+  tipText: PropTypes.string.isRequired,
 };

@@ -9,6 +9,7 @@ import Layout from '@datawallet/ui/components/dashboard/layout';
 import Integrations from './containers/integrations';
 import Login from './containers/auth/login';
 import Logout from './containers/auth/logout';
+import Configuration from './containers/configuration';
 import Authentication from './state/authentication';
 import User from './state/user';
 import Theme from './state/theme';
@@ -84,6 +85,11 @@ function App({intl}) {
           <Switch>
             <Route exact path="/branding" render={withLayout(Branding)} />
             <Route path="/integrations" render={withLayout(Integrations)} />
+            <Route path="/data" render={withLayout(Configuration)} />
+            <Route
+              path="/data/edit-category"
+              render={withLayout(Configuration)}
+            />
             <Route
               path="/logout"
               component={() => <Logout onLoad={logout} />}

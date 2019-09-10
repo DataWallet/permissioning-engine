@@ -1,11 +1,12 @@
-import React from 'react';
+import React, {useState} from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import {AddCircle} from 'grommet-icons';
-import {Box, Text} from 'grommet';
+import {Box, Text, Layer} from 'grommet';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import DataBox from './data-box';
+import RoundedBox from '../../../components/rounded-box';
 
 const EditBtn = styled(Button)`
   position: absolute;
@@ -14,34 +15,60 @@ const EditBtn = styled(Button)`
   height: 32px;
 `;
 
+const StyledLayer = styled(Layer)`
+  border-radius: 18px;
+  position: relative;
+  width: ${p => p.theme.global.size.large};
+  height: 400px;
+  background: white;
+`;
+
 const BgBox = styled(Box)`
   position: absolute;
   opacity: 0.1;
-  z-index: 50;
+`;
+const ButtonContainer = styled(Box)`
+  z-index: 9;
 `;
 const BgContainerBox = styled(Box)`
   position: relative;
-`;
-const TextBox = styled(Box)`
-  z-index: 100;
 `;
 
 export default function ConfigurationBox({
   addBtnConfig,
   data,
   description,
-  sectionEditOnClick,
+  modalContent,
   title,
   tipText,
+  onEditClick,
+  onDeleteClick,
+  reset,
 }) {
+  const [modalVisible, setModalVisibility] = useState(false);
+  const onModalDismiss = () => {
+    setModalVisibility(false);
+    reset();
+  };
+  const clonedModalContent =
+    modalContent &&
+    React.cloneElement(modalContent, {onDismiss: onModalDismiss});
+
+  const handleEdit = dataItem => {
+    if (modalContent) {
+      setModalVisibility(true);
+    }
+    onEditClick({...dataItem});
+  };
+
   return (
     <Box>
-      <Box margin={{bottom: 'large'}} pad={{horizontal: 'large', top: 'large'}}>
+      <Box margin={{bottom: 'large'}} pad={{horizontal: 'large', top: 'small'}}>
         <Box direction="row" justify="between">
           {title}
           <EditBtn
             outline
-            onClick={sectionEditOnClick}
+            onClick={() => setModalVisibility(true)}
             label={
               <FormattedText
                 id="admin-configure.edit"
@@ -57,7 +84,7 @@ export default function ConfigurationBox({
       </Box>
       <BgContainerBox>
         <BgBox background="primary" fill />
-        <TextBox
+        <Box
           pad={{horizontal: 'large', vertical: 'medium'}}
           direction="row"
           justify="between"
@@ -81,40 +108,59 @@ export default function ConfigurationBox({
             </Box>
             <Box>{tipText}</Box>
           </Box>
-          <Box width="15em">
+          <ButtonContainer width="15em">
             <Button
               primary
-              onClick={addBtnConfig.onClick}
+              onClick={() => setModalVisibility(true)}
               icon={<AddCircle color="light-1" />}
               reverseIcon
               label={addBtnConfig.label}
             />
-          </Box>
-        </TextBox>
+          </ButtonContainer>
+        </Box>
       </BgContainerBox>
       {data &&
-        data.map(({name, description: desc}) => (
-          <DataBox name={name} description={desc} />
+        data.map(({id, title: heading, description: desc}) => (
+          <DataBox
+            id={id}
+            title={heading}
+            description={desc}
+            onEditClick={() => handleEdit({id, heading, description: desc})}
+            onDeleteClick={onDeleteClick}
+          />
         ))}
+      {modalVisible && (
+        <StyledLayer onClickOutside={onModalDismiss}>
+          <RoundedBox
+            modal
+            onDismiss={onModalDismiss}
+            render={() => <Box>{clonedModalContent}</Box>}
+          />
+        </StyledLayer>
+      )}
     </Box>
   );
 }
 ConfigurationBox.defaultProps = {
   data: null,
+  modalContent: null,
 };
 ConfigurationBox.propTypes = {
+  modalContent: PropTypes.node,
   addBtnConfig: PropTypes.shape({
     onClick: PropTypes.func.isRequired,
     label: PropTypes.node.isRequired,
   }).isRequired,
   data: PropTypes.arrayOf(
     PropTypes.shape({
-      name: PropTypes.string.isRequired,
+      title: PropTypes.string.isRequired,
       description: PropTypes.string.isRequired,
     }),
   ),
   description: PropTypes.string.isRequired,
-  sectionEditOnClick: PropTypes.func.isRequired,
   title: PropTypes.string.isRequired,
   tipText: PropTypes.string.isRequired,
+  onEditClick: PropTypes.func.isRequired,
+  onDeleteClick: PropTypes.func.isRequired,
+  reset: PropTypes.func.isRequired,
 };
