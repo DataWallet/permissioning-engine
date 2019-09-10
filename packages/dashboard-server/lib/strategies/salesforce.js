@@ -26,9 +26,12 @@ export default new SalesforceStrategy(
     ],
     passReqToCallback: true,
   },
-  async function verify(req, accessToken, refreshToken, profile, done) {
+  async function verify(req, payload, refreshToken, profile, done) {
     try {
       const jwtPayload = jsonwebtoken.decode(req.session.token);
+      // NOTE: do we need to keep the idToken ?
+      // const idToken = payload.params.id_token
+      const accessToken = payload.params.access_token;
       await addProviderInfo({
         id: jwtPayload.sub,
         provider: 'salesforce',

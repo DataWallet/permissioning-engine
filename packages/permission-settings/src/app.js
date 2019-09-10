@@ -11,6 +11,7 @@ import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import {STATUSES} from '@datawallet/constants/cosmos';
 import ChevyBG from '@datawallet/ui/images/chevrolet-bg.png';
 import {DUMMY_COMPANY_URL} from '@datawallet/constants/urls';
+import ChevyLogoImage from '@datawallet/ui/images/chevrolet-logo.png';
 import ActivityContainer from './containers/activity';
 import IdentityContainer from './containers/identity';
 import IdentityFormContainer from './containers/identity-form';
@@ -27,8 +28,6 @@ import User from './state/user';
 // import cashAppLogo2x from './images/cash-app-example@2x.png';
 
 // GM THEME EXAMPLE
-import gmLogo1x from './images/chevy.png';
-import gmLogo2x from './images/chevy@2x.png';
 
 let exitLink;
 if (window.location !== window.parent.location) {
@@ -57,10 +56,12 @@ function App({intl}) {
         // GM THEME EXAMPLE
         primary: '#e5b340',
         accent: '#e5b340',
-        background: '#0e0e0e',
+        background: {
+          color: '#0e0e0e',
+        },
         logo: {
-          '1x': gmLogo1x,
-          '2x': gmLogo2x,
+          image: ChevyLogoImage,
+          background: 'transparent',
         },
 
         // JAMES KNOB GOBBLER THEME EXAMPLE

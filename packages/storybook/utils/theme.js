@@ -1,13 +1,15 @@
 import theme from '@datawallet/ui/theme';
-import logo from './dw-logo.png';
 import logo2x from './dw-logo@2x.png';
 
 export const differentTheme = theme({
   primary: 'turquoise',
   accent: 'coral',
+  background: {
+    color: 'light-2',
+  },
   logo: {
-    '1x': logo,
-    '2x': logo2x,
+    image: logo2x,
+    background: 'turquoise',
   },
 });
 
@@ -16,7 +18,10 @@ export default theme({
   primary: '#17A589',
   accent: '#17A589',
   logo: {
-    '1x': logo,
-    '2x': logo2x,
+    image: logo2x,
+    background: '#17A589',
+  },
+  background: {
+    color: 'light-2',
   },
 });

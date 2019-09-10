@@ -51,3 +51,8 @@ export const postgres = {
   password: process.env.PGDEV_PASSWORD || 'dw_pass',
   port: +process.env.PGDEV_PORT || 5432,
 };
+
+export const aws = {
+  accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+  secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+};

@@ -7,25 +7,46 @@ const babyBlue = '#0089F5';
 
 const REPLACEMENTS = {
   primary: Symbol('primary'),
+  alert: Symbol('alert'),
   accent: Symbol('accent'),
   fontFamily: Symbol('fontFamily'),
   logo: Symbol('logo'),
   background: Symbol('background'),
 };
 
+/**
+ *
+ * @typedef {{
+ * baseSize?: number
+ * primary?: string
+ * accent?: string
+ * alert?: string
+ * fontFamily?: string
+ * logo?: {image?: string, background?: string}
+ * background?: {color?: string, image?: string, opacity?: number},
+ * }} Theme
+ *
+ * @type {Theme} defaults
+ */
 const defaults = {
   primary: babyBlue,
-  background: babyBlue,
+  background: {color: babyBlue, opacity: 0.2},
   accent: babyBlue,
+  alert: '#ED4B3D',
+  logo: {},
   fontFamily: 'GT-America-Standard, Helvetica, system-ui, Arial, sans',
   baseSize: 18,
 };
 
 export const datawalletTheme = {
   global: {
-    brandAssets: {
+    brandSettings: {
       logo: REPLACEMENTS.logo,
       background: REPLACEMENTS.background,
+      family: REPLACEMENTS.fontFamily,
+      'accent-1': REPLACEMENTS.accent,
+      primary: REPLACEMENTS.primary,
+      alert: REPLACEMENTS.alert,
     },
     colors: {
       'accent-1': REPLACEMENTS.accent,
@@ -39,7 +60,7 @@ export const datawalletTheme = {
       'dark-3': '#C9C9C9',
       'dark-4': '#E0E0E0',
       'blue-1': '#183043',
-      alert: '#ED4B3D',
+      alert: REPLACEMENTS.alert,
       primary: REPLACEMENTS.primary,
       text: {
         dark: '#000',
@@ -152,32 +173,14 @@ const wellKnownReplacer = (object, replacements) => {
 
 /**
  *
- * @typedef {{
- * baseSize?: number
- * primary?: string
- * accent?: string
- * fontFamily?: string
- * logo?: {'1x': string, '2x': string}
- * background?: string
- * }} Theme
+ * @param {Theme?} customTheme
  */
-
-/**
- *
- * @param {Theme} param0
- */
-const theme = ({
-  baseSize,
-  primary,
-  accent,
-  fontFamily,
-  logo,
-  background,
-} = defaults) => {
+const theme = (customTheme = null) => {
   const withDefaults = deepMerge(
     defaults,
-    pickBy({baseSize, primary, accent, fontFamily, logo, background}, Boolean),
+    pickBy(customTheme || {}, x => x != null),
   );
+
   return deepMerge(
     generateTheme(withDefaults.baseSize),
     wellKnownReplacer(datawalletTheme, withDefaults),
