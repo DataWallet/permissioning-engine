@@ -7,6 +7,7 @@ import {query} from '../services/database/query';
  * name: string
  * settings: {[x: string]: any}
  * personalization: {[x: string]: any}
+ * data_section_personalization: {[x: string]: any}
  * }} Company
  * @returns {Company}
  * */
@@ -20,6 +21,7 @@ const company = row => {
     name: row.name,
     settings: row.settings,
     personalization: row.personalization,
+    dataSectionPersonalization: row.data_section_personalization,
   };
 };
 

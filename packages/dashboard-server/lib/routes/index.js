@@ -1,6 +1,17 @@
+/* eslint-disable camelcase */
+
 import auth from './auth';
 import user from './user';
 import integrations from './integrations';
 import companies from './companies';
+import UseCaseCategory from './use-case-categories';
+import DataPointsGroup from './data-points-group';
 
-export {auth, user, companies, integrations};
+export {
+  auth,
+  user,
+  companies,
+  integrations,
+  UseCaseCategory as use_case_categories,
+  DataPointsGroup as data_points_group,
+};
