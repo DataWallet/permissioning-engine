@@ -51,7 +51,7 @@ router.put(
 );
 
 router.post(
-  '/:companyId/upload_asset',
+  '/:companyId/upload-asset',
   passport.authenticate('jwt', {session: false}),
   companySafeGuard(req => req.params.companyId),
   async (req, res) => {

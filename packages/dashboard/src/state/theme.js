@@ -54,26 +54,26 @@ export function useSyncedTheme() {
     logoImage,
   }) {
     const oldTheme = readLocalTheme();
-    const fns = [];
+    const potentialUpdates = [
+      [['primary'], primary],
+      [['background', 'color'], backgroundColor],
+      [['background', 'opacity'], backgroundOpacity],
+      [['background', 'image'], backgroundImage],
+      [['logo', 'image'], logoImage],
+    ];
 
-    if (typeof primary !== 'undefined') {
-      fns.push(R.assoc('primary', primary));
-    }
-    if (typeof backgroundColor !== 'undefined') {
-      fns.push(R.assocPath(['background', 'color'], backgroundColor));
-    }
-    if (typeof backgroundOpacity !== 'undefined') {
-      fns.push(R.assocPath(['background', 'opacity'], backgroundOpacity));
-    }
-    if (typeof backgroundImage !== 'undefined') {
-      fns.push(R.assocPath(['background', 'image'], backgroundImage));
-    }
-    if (typeof logoImage !== 'undefined') {
-      fns.push(R.assocPath(['logo', 'image'], logoImage));
-    }
+    const updates = R.pipe(
+      R.reject(
+        R.pipe(
+          R.last,
+          R.isNil,
+        ),
+      ),
+      R.map(R.apply(R.assocPath)),
+    )(potentialUpdates);
 
-    if (fns.length) {
-      const newTheme = R.pipe(...fns)(oldTheme);
+    if (updates.length) {
+      const newTheme = R.pipe(...updates)(oldTheme);
       if (R.not(R.equals(newTheme, oldTheme))) {
         updateTheme(newTheme);
       }
@@ -110,7 +110,7 @@ export function useSyncedTheme() {
           }
         }
         const response = await authenticatedFetch(
-          `/companies/${company.id}/upload_asset`,
+          `/companies/${company.id}/upload-asset`,
           {
             method: 'POST',
             body: JSON.stringify({
