@@ -1292,7 +1292,14 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
               <img
                 alt="Company's logo"
                 className="StyledImage-ey4zx9-0 fmkmCl"
+                height="153px"
                 src="test-file-stub"
+                style={
+                  Object {
+                    "borderRadius": "18px",
+                  }
+                }
+                width="240px"
               />
             </div>
           </div>
@@ -1420,11 +1427,6 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
           <div
             className="StyledBox-sc-13pk1d4-0 jAJRRy"
           >
-            <span
-              className="StyledText-sc-1sadyjn-0 gbswxs"
-            >
-              Back to Chevrolet.com
-            </span>
             <div
               className="StyledBox-sc-13pk1d4-0 kAfhow"
             >
@@ -1515,7 +1517,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                     className="StyledText-sc-1sadyjn-0 blZDcL"
                     size="large"
                   >
-                    We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
+                    We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
                   </span>
                 </div>
               </div>
@@ -2168,7 +2170,14 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
               <img
                 alt="Company's logo"
                 className="StyledImage-ey4zx9-0 fmkmCl"
+                height="153px"
                 src="test-file-stub"
+                style={
+                  Object {
+                    "borderRadius": "18px",
+                  }
+                }
+                width="240px"
               />
             </div>
           </div>
@@ -2309,11 +2318,6 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
           <div
             className="StyledBox-sc-13pk1d4-0 jAJRRy"
           >
-            <span
-              className="StyledText-sc-1sadyjn-0 gbswxs"
-            >
-              Back to Chevrolet.com
-            </span>
             <div
               className="StyledBox-sc-13pk1d4-0 kAfhow"
             >
@@ -2404,7 +2408,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     className="StyledText-sc-1sadyjn-0 blZDcL"
                     size="large"
                   >
-                    We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
+                    We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
                   </span>
                 </div>
               </div>
@@ -3057,7 +3061,14 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
               <img
                 alt="Company's logo"
                 className="StyledImage-ey4zx9-0 fmkmCl"
+                height="153px"
                 src="test-file-stub"
+                style={
+                  Object {
+                    "borderRadius": "18px",
+                  }
+                }
+                width="240px"
               />
             </div>
           </div>
@@ -3198,11 +3209,6 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
           <div
             className="StyledBox-sc-13pk1d4-0 jAJRRy"
           >
-            <span
-              className="StyledText-sc-1sadyjn-0 gbswxs"
-            >
-              Back to Chevrolet.com
-            </span>
             <div
               className="StyledBox-sc-13pk1d4-0 kAfhow"
             >
@@ -3293,7 +3299,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     className="StyledText-sc-1sadyjn-0 blZDcL"
                     size="large"
                   >
-                    We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
+                    We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
                   </span>
                 </div>
               </div>
@@ -3946,7 +3952,14 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
               <img
                 alt="Company's logo"
                 className="StyledImage-ey4zx9-0 fmkmCl"
+                height="153px"
                 src="test-file-stub"
+                style={
+                  Object {
+                    "borderRadius": "18px",
+                  }
+                }
+                width="240px"
               />
             </div>
           </div>
@@ -4087,11 +4100,6 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
           <div
             className="StyledBox-sc-13pk1d4-0 jAJRRy"
           >
-            <span
-              className="StyledText-sc-1sadyjn-0 gbswxs"
-            >
-              Back to Chevrolet.com
-            </span>
             <div
               className="StyledBox-sc-13pk1d4-0 kAfhow"
             >
@@ -4182,7 +4190,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     className="StyledText-sc-1sadyjn-0 blZDcL"
                     size="large"
                   >
-                    We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
+                    We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
                   </span>
                 </div>
               </div>
@@ -4835,7 +4843,14 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
               <img
                 alt="Company's logo"
                 className="StyledImage-ey4zx9-0 fmkmCl"
+                height="153px"
                 src="test-file-stub"
+                style={
+                  Object {
+                    "borderRadius": "18px",
+                  }
+                }
+                width="240px"
               />
             </div>
           </div>
@@ -4963,11 +4978,6 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
           <div
             className="StyledBox-sc-13pk1d4-0 jAJRRy"
           >
-            <span
-              className="StyledText-sc-1sadyjn-0 gbswxs"
-            >
-              Back to Chevrolet.com
-            </span>
             <div
               className="StyledBox-sc-13pk1d4-0 kAfhow"
             >
@@ -5058,7 +5068,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                     className="StyledText-sc-1sadyjn-0 blZDcL"
                     size="large"
                   >
-                    We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
+                    We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
                   </span>
                 </div>
               </div>
@@ -9022,7 +9032,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                     className="StyledText-sc-1sadyjn-0 gytByv"
                     size="large"
                   >
-                    We use your data to improve GM services and occasionally share data with our partners. Choose how we can use your data with the settings below.
+                    We use your data to improve ACME services and occasionally share data with our partners. Choose how we can use your data with the settings below.
                   </span>
                 </div>
                 <div
@@ -9270,7 +9280,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                     className="StyledText-sc-1sadyjn-0 gytByv"
                     size="large"
                   >
-                    We use your data to improve GM services and occasionally share data with our partners. Choose how we can use your data with the settings below.
+                    We use your data to improve ACME services and occasionally share data with our partners. Choose how we can use your data with the settings below.
                   </span>
                 </div>
                 <div
@@ -13797,7 +13807,7 @@ exports[`Storyshots Screens/Identity Home 1`] = `
                   className="StyledText-sc-1sadyjn-0 byYBMa"
                   size="large"
                 >
-                  To keep your GM Datawallet private and secure, it’s tied to your verified identity. If you think you might have more data with us under different names or addresses, you can request a look up here.
+                  To keep your ACME Datawallet private and secure, it’s tied to your verified identity. If you think you might have more data with us under different names or addresses, you can request a look up here.
                 </span>
                 <div
                   className="StyledBox-sc-13pk1d4-0 euVueF"
@@ -14736,7 +14746,7 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
                   className="StyledText-sc-1sadyjn-0 dYMUTx"
                   size="large"
                 >
-                  We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
+                  We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
                 </span>
               </div>
             </div>
@@ -15077,7 +15087,7 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                   className="StyledText-sc-1sadyjn-0 dYMUTx"
                   size="large"
                 >
-                  We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
+                  We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
                 </span>
               </div>
             </div>
