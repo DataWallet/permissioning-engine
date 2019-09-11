@@ -15,6 +15,7 @@ const LogoBox = props => (
       >
         <AcmeLogo
           margin={size === 'small' ? {bottom: 'large'} : {right: 'small'}}
+          round="18px"
         />
         <Box width={size === 'small' ? '100%' : '606px'} {...props} />
       </Box>
