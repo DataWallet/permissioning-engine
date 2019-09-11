@@ -32,9 +32,10 @@ router.get(
 
     res.json({
       ...company,
-      activeThirdPartyAccounts: savedCredentials
-        .filter(x => !x.expiredAt)
-        .map(x => x.serviceName),
+      activeThirdPartyAccounts: [
+        'webhooks',
+        ...savedCredentials.filter(x => !x.expiredAt).map(x => x.serviceName),
+      ],
     });
   },
 );

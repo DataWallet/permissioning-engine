@@ -3,10 +3,7 @@ import {ACTIONS} from '@datawallet/constants/cosmos';
 import strategy from '../strategies/trello';
 import {passport} from '../config';
 import {findByUserIdAndServiceName as findCreds} from '../models/third-party-credentials';
-import {
-  getAllByUserIdAndServiceName as getAllSettings,
-  saveSettings as saveSettingsToDb,
-} from '../models/third-party-integrations';
+import {saveSettings as saveSettingsToDb} from '../models/third-party-integrations';
 import {findUser} from '../models/user';
 
 async function getCredentials({userId}) {
@@ -110,9 +107,4 @@ export async function saveSettings({
       selectedFailureList,
     },
   });
-}
-
-export async function getSettings({userId}) {
-  const settings = await getAllSettings(userId, 'trello');
-  return settings;
 }

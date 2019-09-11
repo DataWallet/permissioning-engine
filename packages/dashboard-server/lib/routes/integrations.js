@@ -1,59 +1,25 @@
 import passport from 'passport';
 import {Router} from 'express';
-import * as trello from '../providers/trello';
+import {getAllByUserIdAndServiceName} from '../models/third-party-integrations';
+import * as providers from './providers';
 
 const router = Router();
 
 router.get(
-  '/trello/boards',
+  '/:providerName',
   passport.authenticate('jwt', {session: false}),
   async (req, res) => {
-    res.json(await trello.getBoards({userId: req.user}));
-  },
-);
-router.get(
-  '/trello/boards/:boardId/lists',
-  passport.authenticate('jwt', {session: false}),
-  async (req, res) => {
-    res.json(
-      await trello.getLists({boardId: req.params.boardId, userId: req.user}),
+    const settings = await getAllByUserIdAndServiceName(
+      req.user,
+      req.params.providerName,
     );
+    res.json(settings);
   },
 );
 
-router.get(
-  '/trello',
-  passport.authenticate('jwt', {session: false}),
-  async (req, res) => {
-    res.json(await trello.getSettings({userId: req.user}));
-  },
-);
-
-router.put(
-  '/trello',
-  passport.authenticate('jwt', {session: false}),
-  async (req, res) => {
-    const {
-      requestType,
-      selectedBoard,
-      selectedInitialList,
-      selectedFinalList,
-      selectedSuccessList,
-      selectedFailureList,
-    } = req.body;
-    // todo body check
-
-    await trello.saveSettings({
-      userId: req.user,
-      requestType,
-      selectedBoard,
-      selectedInitialList,
-      selectedFinalList,
-      selectedSuccessList,
-      selectedFailureList,
-    });
-    res.status(204).send();
-  },
-);
+Object.keys(providers).forEach(providerName => {
+  const subRouter = providers[providerName];
+  router.use(`/${providerName}`, subRouter);
+});
 
 export default router;
