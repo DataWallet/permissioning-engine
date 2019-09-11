@@ -15,7 +15,7 @@ const Home = ({onRequestForm, onExisting}) => {
           <Box pad="large">
             <FormattedText
               id="home.title"
-              defaultMessage="Your Data and Chevrolet"
+              defaultMessage="Your Data and ACME"
               margin={{bottom: 'medium'}}
               size="2em"
               weight="bold"

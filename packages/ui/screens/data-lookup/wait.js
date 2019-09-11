@@ -52,7 +52,7 @@ const Wait = () => {
                 label={
                   <FormattedText
                     id="wait.btn.continue"
-                    defaultMessage="Continue to chevrolet.com"
+                    defaultMessage="Continue to ACME"
                     color="light-1"
                   />
                 }

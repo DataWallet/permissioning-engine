@@ -12728,7 +12728,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                   className="StyledText-sc-1sadyjn-0 ljHszR"
                   size="2em"
                 >
-                  Your Data and Chevrolet
+                  Your Data and ACME
                 </span>
                 <span
                   className="StyledText-sc-1sadyjn-0 gytByv"
@@ -13730,7 +13730,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                       <span
                         className="StyledText-sc-1sadyjn-0 hAoqWS"
                       >
-                        Continue to chevrolet.com
+                        Continue to ACME
                       </span>
                     </button>
                   </div>
@@ -15657,7 +15657,7 @@ exports[`Storyshots Screens/User Requests No requests 1`] = `
           className="StyledBox-sc-13pk1d4-0 dIMunJ"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 kcumwH"
+            className="StyledBox-sc-13pk1d4-0 hBRCVj"
           >
             <span
               className="StyledText-sc-1sadyjn-0 fTpAmu"
