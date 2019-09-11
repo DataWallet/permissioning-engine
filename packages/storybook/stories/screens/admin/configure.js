@@ -129,8 +129,8 @@ storiesOf('Screens/Admin/Configure', module)
     return (
       <Container boxBackground="light-2" theme={theme}>
         <Configure
-          dataPointsGroupSectionDescription="We use your data to improve GM services and occasionally share data with our partners. Choose how we can use your data with the settings below."
-          categorySectionDescription="We use your data to improve GM services and occasionally share data with our partners. Choose how we can use your data with the settings below."
+          dataPointsGroupSectionDescription="We use your data to improve ACME services and occasionally share data with our partners. Choose how we can use your data with the settings below."
+          categorySectionDescription="We use your data to improve ACME services and occasionally share data with our partners. Choose how we can use your data with the settings below."
           useCaseCategories={useCaseCategories}
           dataPointsGroup={dataPointsGroup}
         />

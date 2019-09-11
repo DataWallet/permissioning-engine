@@ -43,14 +43,14 @@ const useCaseCategories = [
 const dataPointGroups = [
   {
     id: 'id',
-    heading: 'GM ID account and vehicle information',
+    heading: 'ACME ID account and vehicle information',
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
     selected: true,
   },
   {
     id: 'onstar',
-    heading: 'GM Onstar Services information',
+    heading: 'ACME Services information',
     description:
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
     selected: false,

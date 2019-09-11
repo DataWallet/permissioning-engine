@@ -47,7 +47,7 @@
     ],
     "service_purchases": [
       {
-        "service": "OnStar",
+        "service": "ACME",
         "features": [
           "emergency_services",
           "roadside_assistance",

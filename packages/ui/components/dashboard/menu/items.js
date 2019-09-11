@@ -142,7 +142,15 @@ export default function MenuItems({
               align="center"
               justify="center"
             >
-              {img && <Image src={img} alt="Company's logo" />}
+              {img && (
+                <Image
+                  src={img}
+                  alt="Company's logo"
+                  width="240px"
+                  height="153px"
+                  style={{borderRadius: '18px'}}
+                />
+              )}
             </Box>
           </Box>
           <MenuBox margin={{bottom: 'large'}} flex={{shrink: 0}}>

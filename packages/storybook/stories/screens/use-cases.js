@@ -34,14 +34,17 @@ storiesOf('Screens/Use Cases', module)
   .addDecorator(StoryIntl())
   .add('! Loading', () => (
     <Container boxBackground="light-2" theme={theme}>
-      <ManageDataDetailsPlaceholder onBackButtonClick={action('go-back')} placeholderCount={3} />
+      <ManageDataDetailsPlaceholder
+        onBackButtonClick={action('go-back')}
+        placeholderCount={3}
+      />
     </Container>
   ))
   .add('Default use cases', () => (
     <Container boxBackground="light-2" theme={theme}>
       <ManageDataDetails
         title="Some category title"
-        subtitle="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
+        subtitle="We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
         onToggle={() => {}}
         onBackButtonClick={action('go-back')}
         useCases={[
@@ -88,7 +91,7 @@ storiesOf('Screens/Use Cases', module)
       <Container boxBackground="light-2" theme={theme}>
         <ManageDataDetails
           title="Some category title"
-          subtitle="We use your data to improve GM services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
+          subtitle="We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
           onToggle={() => {
             setFetching(true);
             setTimeout(() => {

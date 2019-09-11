@@ -1,6 +1,6 @@
 import React from 'react';
 import {Box, ResponsiveContext} from 'grommet';
-import ChevyLogo from './chevy-logo';
+import AcmeLogo from './acme-logo';
 
 const LogoBox = props => (
   <ResponsiveContext.Consumer>
@@ -13,7 +13,7 @@ const LogoBox = props => (
         justify="around"
         style={{maxWidth: 1200}}
       >
-        <ChevyLogo
+        <AcmeLogo
           margin={size === 'small' ? {bottom: 'large'} : {right: 'small'}}
         />
         <Box width={size === 'small' ? '100%' : '606px'} {...props} />

@@ -11,7 +11,7 @@ import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import {STATUSES} from '@datawallet/constants/cosmos';
 import ChevyBG from '@datawallet/ui/images/chevrolet-bg.png';
 import {DUMMY_COMPANY_URL} from '@datawallet/constants/urls';
-import ChevyLogoImage from '@datawallet/ui/images/chevrolet-logo.png';
+import AcmeLogoImage from '@datawallet/ui/images/acme-logo.png';
 import ActivityContainer from './containers/activity';
 import IdentityContainer from './containers/identity';
 import IdentityFormContainer from './containers/identity-form';
@@ -24,11 +24,6 @@ import CombinedProvider from './state/combined';
 import Requests from './state/requests';
 import User from './state/user';
 
-// import cashAppLogo1x from './images/cash-app-example.png';
-// import cashAppLogo2x from './images/cash-app-example@2x.png';
-
-// GM THEME EXAMPLE
-
 let exitLink;
 if (window.location !== window.parent.location) {
   // The page is in an iframe
@@ -38,38 +33,19 @@ if (window.location !== window.parent.location) {
   exitLink = `${DUMMY_COMPANY_URL}/with-account`;
 }
 
-// JAMES KNOB GOBBLER THEME EXAMPLE
-// import dwLogo1x from './images/dw-logo.png';
-// import dwLogo2x from './images/dw-logo@2x.png';
-
 function App({intl}) {
   const theme = useTheme(() =>
     Promise.resolve(
       addCustomTheme({
-        // CASH-APP THEME EXAMPLE
-        // primary: '#28C001',
-        // logo: {
-        //   '1x': cashAppLogo1x,
-        //   '2x': cashAppLogo2x,
-        // },
-
-        // GM THEME EXAMPLE
         primary: '#e5b340',
         accent: '#e5b340',
         background: {
           color: '#0e0e0e',
         },
         logo: {
-          image: ChevyLogoImage,
+          image: AcmeLogoImage,
           background: 'transparent',
         },
-
-        // JAMES KNOB GOBBLER THEME EXAMPLE
-        // primary: 'salmon',
-        // logo: {
-        //   '1x': dwLogo1x,
-        //   '2x': dwLogo2x
-        // }
       }),
     ),
   );

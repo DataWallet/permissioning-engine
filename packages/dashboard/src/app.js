@@ -14,7 +14,6 @@ import User from './state/user';
 import Theme from './state/theme';
 import Company from './state/company';
 
-// GM THEME EXAMPLE
 import Branding from './containers/branding';
 
 function App({intl}) {
