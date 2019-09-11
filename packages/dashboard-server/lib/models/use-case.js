@@ -1,4 +1,5 @@
 import {query} from '../services/database/query';
+import {dataPointsGroup as dataPointsGroupModel} from './data-points-group';
 
 /**
  *
@@ -29,12 +30,23 @@ const useCase = row => {
     warningMessage: row.warning_message,
     requiredMessage: row.required_message,
     useCaseCategoryId: row.use_case_category_id,
+    dataPointsGroup: (row.data_points_group || []).map(dataPointsGroupModel),
   };
 };
 
+export async function get(id) {
+  const result = await query(
+    `select u.*, (select json_agg(groups) from ( select * from data_points_group where use_case_id=u.id) groups) as data_points_group
+	from use_case as u WHERE id=$1`,
+    [id],
+  );
+  return useCase(result.rows[0]);
+}
+
 export async function getAllByCategory(useCaseCategoryId) {
   const result = await query(
-    `SELECT * FROM use_case WHERE use_case_category_id=$1`,
+    `select u.*, (select json_agg(groups) from ( select * from data_points_group where use_case_id=u.id) groups) as data_points_group
+	from use_case as u WHERE use_case_category_id=$1`,
     [useCaseCategoryId],
   );
   return result.rows.map(useCase);
@@ -48,9 +60,18 @@ export async function create({
   warningMessage,
   requiredMessage,
   useCaseCategoryId,
+  dataPointsGroup,
 }) {
-  const result = query(
-    `INSERT INTO use_case_categories (title, shortDescription, longDescription, defaultSetting, warningMessage, requiredMessage, useCaseCategoryId) VALUES ($1, $2)`,
+  // todo:
+  // create use case
+  // check if data points exist if not create the ones that doesnt exist
+  // edit datapoints to reference the create use case
+  const result = await query(
+    `INSERT INTO use_case
+    (title, short_description, long_description, default_setting, warning_message, required_messsage, use_case_category_id)
+    VALUES ($1, $2, $3, $4, $5, $6, $7)
+    RETURNING *
+    `,
     [
       title,
       shortDescription,
@@ -61,5 +82,29 @@ export async function create({
       useCaseCategoryId,
     ],
   );
-  return result;
+  const useCaseRow = useCase(result.rows[0]);
+  dataPointsGroup.map(async dp => {
+    const {id} = dp;
+    if (id) {
+      await query(
+        `UPDATE data_points_group
+                  SET use_case_id=$1
+                  WHERE id=$2`,
+        [useCaseRow.id, id],
+      );
+    }
+  });
+  const dataPointsResult = await query(
+    `SELECT * FROM data_points_group WHERE use_case_id=$1`,
+    [useCaseRow.id],
+  );
+
+  return {
+    ...useCaseRow,
+    dataPointsGroup: dataPointsResult.map(dataPointsGroupModel),
+  };
+}
+
+export async function edit() {
+  return {};
 }

@@ -10,7 +10,7 @@ import {query} from '../services/database/query';
  *
  * @returns {DataPointsGroup}
  */
-const dataPointsGroup = row => {
+export const dataPointsGroup = row => {
   if (!row) {
     return null;
   }
