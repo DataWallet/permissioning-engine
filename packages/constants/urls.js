@@ -16,7 +16,7 @@ export const NO_ACCOUNT_FRONT_END_URL = isDev
 
 export const DUMMY_COMPANY_URL = isDev
   ? process.env.DUMMY_COMPANY_URL || 'http://localhost:7777'
-  : `https://dummy-co.${DOMAIN}.com`;
+  : `https://acme-autos.${DOMAIN}.com`;
 
 export const COSMOS_REST_URL =
   process.env.COSMOS_REST_URL || 'http://localhost:1317';
