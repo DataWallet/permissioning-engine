@@ -1,6 +1,6 @@
 import React from 'react';
 import {storiesOf} from '@storybook/react';
-import Container from '@datawallet/ui';
+import Container from '@datawallet/ui/components/container';
 import CheckEmail from '@datawallet/ui/screens/data-lookup/check-email';
 import theme from '../../../utils/theme';
 

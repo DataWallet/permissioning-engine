@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import StoryRouter from 'storybook-react-router';
 import {action} from '@storybook/addon-actions';
-import Container from '@datawallet/ui';
+import Container from '@datawallet/ui/components/container';
 import {storiesOf} from '@storybook/react';
 import ManageDataDetails, {
   ManageDataDetailsPlaceholder,

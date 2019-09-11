@@ -5,7 +5,7 @@
 ## Usage
 
 ```
-const ui = require('@datawallet/ui');
+const ui = require('@datawallet/ui/components/container');
 
 // TODO: DEMONSTRATE API
 ```

@@ -4,7 +4,7 @@ import {Switch, Route, Redirect} from 'react-router-dom';
 
 import {Box, Heading} from 'grommet';
 import {injectIntl} from 'react-intl';
-import Container from '@datawallet/ui';
+import Container from '@datawallet/ui/components/container';
 import addCustomTheme from '@datawallet/ui/theme';
 import useTheme from '@datawallet/ui/use-theme';
 import Layout from '@datawallet/ui/components/permissioning-app/layout';

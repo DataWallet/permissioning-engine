@@ -1,5 +1,5 @@
 import React from 'react';
-import Container from '@datawallet/ui';
+import Container from '@datawallet/ui/components/container';
 import ConfirmModal from '@datawallet/ui/modals/confirm';
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';

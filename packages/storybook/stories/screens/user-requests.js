@@ -1,6 +1,6 @@
 import React from 'react';
 import {STATUSES, ACTIONS} from '@datawallet/constants/cosmos';
-import Container from '@datawallet/ui';
+import Container from '@datawallet/ui/components/container';
 import {storiesOf} from '@storybook/react';
 import useTheme from '@datawallet/ui/use-theme';
 import addCustomTheme from '@datawallet/ui/theme';

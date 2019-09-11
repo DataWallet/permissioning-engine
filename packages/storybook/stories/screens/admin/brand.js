@@ -1,5 +1,5 @@
 import React from 'react';
-import Container from '@datawallet/ui';
+import Container from '@datawallet/ui/components/container';
 import {storiesOf} from '@storybook/react';
 import Brand from '@datawallet/ui/screens/admin/brand';
 import AcmeLogoImage from '@datawallet/ui/images/acme-logo.png';

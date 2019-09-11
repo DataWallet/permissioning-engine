@@ -2,7 +2,7 @@ import React from 'react';
 import StoryRouter from 'storybook-react-router';
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
-import Container from '@datawallet/ui';
+import Container from '@datawallet/ui/components/container';
 import * as integrationImages from '@datawallet/ui/images/integrations';
 import IntegrationContainer from '@datawallet/ui/components/dashboard/integrations/container';
 import Connect from '@datawallet/ui/components/dashboard/integrations/connect';
