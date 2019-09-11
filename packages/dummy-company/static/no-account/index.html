@@ -1349,12 +1349,11 @@
             <div class="home-page ng-scope">
               <style type="text/css" class="ng-binding">
                 .home-page .hero {
-                  /* background: #fff url(./homepage_OC_hero_desk_chevrolet.jpg) no-repeat center center; */
                   background: #fff;
                   position: relative;
                 }
 
-                #super-car-div {
+                #super-car {
                   position: absolute;
                   top: 0;
                   left: 0;
@@ -1362,17 +1361,22 @@
                   height: 100%;
                 }
 
-                #super-car-div iframe {
+                #super-car img {
                   width: 100%;
                   height: 100%;
+                  object-fit: cover;
                 }
 
               </style>
 
               <header class="hero" style="height: calc(100vh - 600px);">
-                <div id="super-car-div">
-                  <iframe src="/pixel-art-car"></iframe>
-                </div>
+                <picture id="super-car">
+                  <img sizes="(max-width: 2800px) 100vw, 2800px" srcset="
+                    ./splash-car/w_200.jpg 200w,
+                    ./splash-car/w_1729.jpg 1729w,
+                    ./splash-car/w_2495.jpg 2495w,
+                    ./splash-car/w_2800.jpg 2800w" src="./splash-car/w_2800.jpg" alt="">
+                </picture>
                 <div class="container">
                   <div class="row">
                     <div class="col-12 d-lg-none margin-top-xl">
