@@ -165,7 +165,7 @@ export default function MenuItems({
                   />
                 </MenuItemBox>
               </MenuLink>
-              <MenuLink to="/data">
+              <MenuLink to="/data/use-case-categories">
                 <MenuItemBox size={size}>
                   <FormattedText
                     id="menu.data"

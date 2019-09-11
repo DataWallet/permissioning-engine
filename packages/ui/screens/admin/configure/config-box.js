@@ -1,26 +1,17 @@
-import React, {useState} from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import {AddCircle} from 'grommet-icons';
-import {Box, Text, Layer} from 'grommet';
+import {Box, Text} from 'grommet';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import DataBox from './data-box';
-import RoundedBox from '../../../components/rounded-box';
 
 const EditBtn = styled(Button)`
   position: absolute;
   top: 20px;
   right: 35px;
   height: 32px;
-`;
-
-const StyledLayer = styled(Layer)`
-  border-radius: 18px;
-  position: relative;
-  width: ${p => p.theme.global.size.large};
-  height: 400px;
-  background: white;
 `;
 
 const BgBox = styled(Box)`
@@ -38,27 +29,18 @@ export default function ConfigurationBox({
   addBtnConfig,
   data,
   description,
-  modalContent,
   title,
   tipText,
-  onEditClick,
+  onDataEditClick,
   onDeleteClick,
-  reset,
+  onSectionEditClick,
 }) {
-  const [modalVisible, setModalVisibility] = useState(false);
-  const onModalDismiss = () => {
-    setModalVisibility(false);
-    reset();
+  const handleDataEdit = dataItem => {
+    return onDataEditClick({...dataItem});
   };
-  const clonedModalContent =
-    modalContent &&
-    React.cloneElement(modalContent, {onDismiss: onModalDismiss});
 
-  const handleEdit = dataItem => {
-    if (modalContent) {
-      setModalVisibility(true);
-    }
-    onEditClick({...dataItem});
+  const handleAddBtnClick = () => {
+    return addBtnConfig.onClick();
   };
 
   return (
@@ -68,7 +50,7 @@ export default function ConfigurationBox({
           {title}
           <EditBtn
             outline
-            onClick={() => setModalVisibility(true)}
+            onClick={onSectionEditClick}
             label={
               <FormattedText
                 id="admin-configure.edit"
@@ -111,7 +93,7 @@ export default function ConfigurationBox({
           <ButtonContainer width="15em">
             <Button
               primary
-              onClick={() => setModalVisibility(true)}
+              onClick={handleAddBtnClick}
               icon={<AddCircle color="light-1" />}
               reverseIcon
               label={addBtnConfig.label}
@@ -125,28 +107,18 @@ export default function ConfigurationBox({
             id={id}
             title={heading}
             description={desc}
-            onEditClick={() => handleEdit({id, heading, description: desc})}
+            onEditClick={() => handleDataEdit({id, heading, description: desc})}
             onDeleteClick={onDeleteClick}
           />
         ))}
-      {modalVisible && (
-        <StyledLayer onClickOutside={onModalDismiss}>
-          <RoundedBox
-            modal
-            onDismiss={onModalDismiss}
-            render={() => <Box>{clonedModalContent}</Box>}
-          />
-        </StyledLayer>
-      )}
     </Box>
   );
 }
 ConfigurationBox.defaultProps = {
   data: null,
-  modalContent: null,
 };
 ConfigurationBox.propTypes = {
-  modalContent: PropTypes.node,
+  onSectionEditClick: PropTypes.func.isRequired,
   addBtnConfig: PropTypes.shape({
     onClick: PropTypes.func.isRequired,
     label: PropTypes.node.isRequired,
@@ -160,7 +132,6 @@ ConfigurationBox.propTypes = {
   description: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
   tipText: PropTypes.string.isRequired,
-  onEditClick: PropTypes.func.isRequired,
+  onDataEditClick: PropTypes.func.isRequired,
   onDeleteClick: PropTypes.func.isRequired,
-  reset: PropTypes.func.isRequired,
 };

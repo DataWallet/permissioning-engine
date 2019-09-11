@@ -5,15 +5,16 @@ import FormattedText from '../../../components/formatted-text';
 import ConfigurationBox from './config-box';
 
 export default function Configure({
-  handleDataEdit,
+  onDataEditClick,
   data,
   resetForm,
   sectionTitle,
   sectionDescription,
   translationId,
   modalContent,
-  addBtnConfig,
   tipText,
+  addBtnConfig,
+  onSectionEditClick,
 }) {
   return (
     <RoundedBox
@@ -22,7 +23,8 @@ export default function Configure({
         <ConfigurationBox
           data={data}
           reset={resetForm}
-          onEditClick={handleDataEdit}
+          onDataEditClick={onDataEditClick}
+          onSectionEditClick={onSectionEditClick}
           modalContent={modalContent}
           addBtnConfig={{
             label: (
@@ -34,6 +36,7 @@ export default function Configure({
                 size="large"
               />
             ),
+            ...addBtnConfig,
           }}
           tipText={
             <FormattedText
@@ -65,7 +68,8 @@ Configure.defaultProps = {
 };
 
 Configure.propTypes = {
-  handleDataEdit: PropTypes.func.isRequired,
+  onDataEditClick: PropTypes.func.isRequired,
+  onSectionEditClick: PropTypes.func.isRequired,
   data: PropTypes.arrayOf(
     PropTypes.shape({
       name: PropTypes.string.isRequired,

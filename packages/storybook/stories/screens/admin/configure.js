@@ -94,7 +94,7 @@ const UseCaseFormStory = () => {
       name={name}
       shortDescription={shortDescription}
       longDescription={longDescription}
-      dataObjects={dataPointsGroup}
+      dataPointsGroup={dataPointsGroup}
       onToggleChange={value => setDefaultOpt(value)}
       onSelectChange={values =>
         setDataPointsGroup([

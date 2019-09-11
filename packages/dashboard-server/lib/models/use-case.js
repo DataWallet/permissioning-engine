@@ -101,7 +101,7 @@ export async function create({
 
   return {
     ...useCaseRow,
-    dataPointsGroup: dataPointsResult.map(dataPointsGroupModel),
+    dataPointsGroup: dataPointsResult.rows.map(dataPointsGroupModel),
   };
 }
 
