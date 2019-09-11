@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import {Box} from 'grommet';
+import {Box, Markdown} from 'grommet';
 import {func, arrayOf, shape, string, bool} from 'prop-types';
 import AutoComplete from '../../../../select';
 import FormattedText from '../../../../formatted-text';
@@ -10,6 +10,10 @@ const Section = styled(Box).attrs(() => ({
   border: {side: 'bottom', color: 'light-3'},
   overflow: 'visible',
 }))`
+  > :first-child strong {
+    text-decoration: underline;
+    font-weight: 500;
+  }
   &:last-child {
     border: none;
   }
@@ -32,7 +36,8 @@ export function DownloadRequests({
           size="medium"
           weight={500}
           id={`${DownloadBaseId}.select-board-title`}
-          defaultMessage="Send download requests to board"
+          defaultMessage="Send __download requests__ to board"
+          as={Markdown}
         />
         <FormattedText
           size="medium"
@@ -59,7 +64,8 @@ export function DownloadRequests({
           size="medium"
           weight={500}
           id={`${DownloadBaseId}.select-initial-column-title`}
-          defaultMessage="Choose a start column"
+          defaultMessage="Choose a __start__ column"
+          as={Markdown}
         />
         <FormattedText
           size="medium"
@@ -86,7 +92,8 @@ export function DownloadRequests({
           size="medium"
           weight={500}
           id={`${DownloadBaseId}.select-final-column-title`}
-          defaultMessage="Choose a data ready to download column"
+          defaultMessage="Choose a __data ready__ to download column"
+          as={Markdown}
         />
         <FormattedText
           size="medium"
@@ -147,7 +154,8 @@ export function DeletionRequests({
           size="medium"
           weight={500}
           id={`${DeletionBaseId}.select-board-title`}
-          defaultMessage="Send deletion requests to board"
+          defaultMessage="Send __deletion requests__ to board"
+          as={Markdown}
         />
         <FormattedText
           size="medium"
@@ -174,7 +182,8 @@ export function DeletionRequests({
           size="medium"
           weight={500}
           id={`${DeletionBaseId}.select-initial-column-title`}
-          defaultMessage="Choose a start column"
+          defaultMessage="Choose a __start__ column"
+          as={Markdown}
         />
         <FormattedText
           size="medium"
@@ -201,7 +210,8 @@ export function DeletionRequests({
           size="medium"
           weight={500}
           id={`${DeletionBaseId}.select-final-column-title`}
-          defaultMessage="Choose a data deleted column"
+          defaultMessage="Choose a __data deleted__ column"
+          as={Markdown}
         />
         <FormattedText
           size="medium"
@@ -247,7 +257,8 @@ export function LookupRequests({
           size="medium"
           weight={500}
           id={`${LookupBaseId}.select-board-title`}
-          defaultMessage="Send lookup requests to board"
+          defaultMessage="Send __lookup requests__ to board"
+          as={Markdown}
         />
         <FormattedText
           size="medium"
@@ -274,7 +285,8 @@ export function LookupRequests({
           size="medium"
           weight={500}
           id={`${LookupBaseId}.select-initial-column-title`}
-          defaultMessage="Choose a start column"
+          defaultMessage="Choose a __start__ column"
+          as={Markdown}
         />
         <FormattedText
           size="medium"
@@ -301,7 +313,8 @@ export function LookupRequests({
           size="medium"
           weight={500}
           id={`${LookupBaseId}.select-success-column-title`}
-          defaultMessage="TODO: data found title"
+          defaultMessage="TODO: __data found__ title"
+          as={Markdown}
         />
         <FormattedText
           size="medium"
@@ -328,7 +341,8 @@ export function LookupRequests({
           size="medium"
           weight={500}
           id={`${LookupBaseId}.select-failure-column-title`}
-          defaultMessage="TODO: data not found title"
+          defaultMessage="TODO: __data not found__ title"
+          as={Markdown}
         />
         <FormattedText
           size="medium"
