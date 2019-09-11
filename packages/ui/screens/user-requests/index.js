@@ -27,7 +27,7 @@ export default function Requests({highlightedRequestId, requests}) {
       {!requests.length && (
         <RoundedBox
           render={() => (
-            <Box pad="large" width="large" background="light-1">
+            <Box pad="large" width="large">
               <FormattedText
                 id="requests.empty.title"
                 defaultMessage="No requests just yet"
