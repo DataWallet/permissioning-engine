@@ -2,7 +2,7 @@
   {
     "id": "00900",
     "name": "Account information",
-    "description": "Includes contact information and preferences, GM Rewards data, and customer service records."
+    "description": "Includes contact information and preferences, ACME Rewards data, and customer service records."
   },
 
   {
@@ -14,7 +14,7 @@
   {
     "id": "00902",
     "name": "Purchase history",
-    "description": "Your purchases of vehicles, services, and other products with GM."
+    "description": "Your purchases of vehicles, services, and other products with ACME."
   },
 
   {
@@ -32,7 +32,7 @@
   {
     "id": "00905",
     "name": "Service history",
-    "description": "Logs of all services performed on your vehicle at GM-accociated shops."
+    "description": "Logs of all services performed on your vehicle at ACME-accociated shops."
   },
 
   {

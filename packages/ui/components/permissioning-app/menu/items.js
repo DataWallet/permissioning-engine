@@ -159,7 +159,15 @@ export default function MenuItems({
               align="center"
               justify="center"
             >
-              {img && <Image src={img} alt="Company's logo" />}
+              {img && (
+                <Image
+                  src={img}
+                  alt="Company's logo"
+                  width="240px"
+                  height="153px"
+                  style={{borderRadius: '18px'}}
+                />
+              )}
             </Box>
           </Box>
           <MenuBox margin={{bottom: 'large'}} flex={{shrink: 0}}>
@@ -261,9 +269,6 @@ export default function MenuItems({
           onClick={onCloseApp}
           label={
             <Box direction="row" alignSelf="end" align="center">
-              <Text color="white" margin={{right: 'medium'}}>
-                Back to Chevrolet.com
-              </Text>
               <Box background="white" round="50%" pad="small">
                 <Close color="dark-1" size="small" />
               </Box>

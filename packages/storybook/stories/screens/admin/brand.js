@@ -2,7 +2,7 @@ import React from 'react';
 import Container from '@datawallet/ui';
 import {storiesOf} from '@storybook/react';
 import Brand from '@datawallet/ui/screens/admin/brand';
-import ChevyLogoImage from '@datawallet/ui/images/chevrolet-logo.png';
+import AcmeLogoImage from '@datawallet/ui/images/acme-logo.png';
 import * as R from 'ramda';
 import theme from '../../../utils/theme';
 
@@ -43,8 +43,8 @@ class BrandStory extends React.Component {
     return (
       <Container boxBackground="light-2" theme={theme}>
         <Brand
-          logo={ChevyLogoImage}
-          backgroundImage={ChevyLogoImage}
+          logo={AcmeLogoImage}
+          backgroundImage={AcmeLogoImage}
           opacity={opacity}
           onOpacityChange={evt => this.setOpacity(evt.target.value)}
           onColorChange={idx => color => this.setColor(color, idx)}

@@ -6,7 +6,7 @@
   },
   {
     "name": "Emergency services",
-    "description": "We use data from your car and profile and share it with OnStar to provide features such as roadside assistance and emergency services.",
+    "description": "We use data from your car and profile and share it with ACME to provide features such as roadside assistance and emergency services.",
     "useCaseIds": ["20000", "20001", "20002", "20003", "20004"]
   },
   {

@@ -30,7 +30,7 @@ const Identity = ({name, emails, phones, onRequestForm, verified}) => (
           />
           <FormattedText
             id="identity.subtitle"
-            defaultMessage="To keep your GM Datawallet private and secure, it’s tied to your verified identity. If you think you might have more data with us under different names or addresses, you can request a look up here."
+            defaultMessage="To keep your ACME Datawallet private and secure, it’s tied to your verified identity. If you think you might have more data with us under different names or addresses, you can request a look up here."
             size="large"
             color="dark-2"
             margin={{bottom: 'medium'}}
