@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import Container from '../../index';
+import Container from '../container';
 import Button from '../button';
 import FormattedText from '../formatted-text';
 import ChevyBG from '../../images/chevrolet-bg.png';
@@ -10,7 +10,7 @@ const RequestContainer = ({children, ...props}) => (
   <Container
     {...props}
     boxBackground={{
-      image: `url(${ChevyBG})`,
+      image: ChevyBG,
       color: 'blue-1',
     }}
     pad={{vertical: '96px'}}

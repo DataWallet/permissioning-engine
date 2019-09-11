@@ -28,7 +28,11 @@ function ImageChanger({image, onImageChange}) {
       <Box {...getRootProps()}>
         <input {...getInputProps()} />
         <Box width="170px" height="104px" margin={{bottom: 'medium'}}>
-          <Image fit="contain" src={image} />
+          <Image
+            fit="cover"
+            src={image}
+            style={{border: `1px solid #e3e3e8`, borderRadius: '5px'}}
+          />
         </Box>
         <Box round="small" height="3em" justify="center">
           <Button

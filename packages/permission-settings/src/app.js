@@ -82,7 +82,7 @@ function App({intl}) {
       />
       <Container
         boxBackground={{
-          image: `url(${ChevyBG})`,
+          image: ChevyBG,
           color: 'blue-1',
         }}
         theme={theme}

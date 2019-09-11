@@ -1,5 +1,5 @@
 import React from 'react';
-import {Box, Grommet} from 'grommet';
+import {Box, Grommet, Image} from 'grommet';
 import PropTypes from 'prop-types';
 
 const Container = ({
@@ -39,9 +39,7 @@ const Container = ({
         {children}
       </Box>{' '}
       <Box
-        background={{color, image}}
         style={{
-          opacity,
           position: 'fixed',
           top: 0,
           left: 0,
@@ -50,7 +48,14 @@ const Container = ({
           pointerEvents: 'none',
           zIndex: -1,
         }}
-      />
+        background={{color}}
+      >
+        <Image
+          src={image}
+          style={{opacity, height: '100vh', width: '100vw'}}
+          fit="cover"
+        />
+      </Box>
     </Grommet>
   );
 };

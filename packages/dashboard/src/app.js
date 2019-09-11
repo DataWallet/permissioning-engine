@@ -56,7 +56,7 @@ function App({intl}) {
     <Container
       theme={theme}
       boxBackground={{
-        image: `url(${brandSettings.background.image})`,
+        image: brandSettings.background.image,
         color: brandSettings.background.color,
         opacity: brandSettings.background.opacity,
       }}
