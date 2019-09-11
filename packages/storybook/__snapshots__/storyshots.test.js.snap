@@ -245,7 +245,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
           className="StyledBox-sc-13pk1d4-0 eHxQoX"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+            className="StyledBox-sc-13pk1d4-0 ledvzc"
           >
             <div
               className="StyledBox-sc-13pk1d4-0 eHyOUQ"
@@ -592,7 +592,7 @@ exports[`Storyshots Components/Permission Settings/Container With deletion reque
           className="StyledBox-sc-13pk1d4-0 eHxQoX"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+            className="StyledBox-sc-13pk1d4-0 ledvzc"
           >
             <div
               className="StyledBox-sc-13pk1d4-0 btatLU"
@@ -697,7 +697,7 @@ exports[`Storyshots Components/Permission Settings/Container With download reque
           className="StyledBox-sc-13pk1d4-0 eHxQoX"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+            className="StyledBox-sc-13pk1d4-0 ledvzc"
           >
             <div
               className="StyledBox-sc-13pk1d4-0 btatLU"
@@ -816,7 +816,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case 1`] =
           className="StyledBox-sc-13pk1d4-0 eHxQoX"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+            className="StyledBox-sc-13pk1d4-0 ledvzc"
           >
             <div
               className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -983,7 +983,7 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
           className="StyledBox-sc-13pk1d4-0 eHxQoX"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+            className="StyledBox-sc-13pk1d4-0 ledvzc"
           >
             <a
               className="sc-kGXeez jmcKEu"
@@ -1522,7 +1522,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 cqBKOi"
+                className="StyledBox-sc-13pk1d4-0 icLvik"
               >
                 <a
                   className="sc-kGXeez jmcKEu"
@@ -1811,7 +1811,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 cqBKOi"
+                className="StyledBox-sc-13pk1d4-0 icLvik"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 eHyOUQ"
@@ -2413,7 +2413,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 cqBKOi"
+                className="StyledBox-sc-13pk1d4-0 icLvik"
               >
                 <a
                   className="sc-kGXeez jmcKEu"
@@ -2702,7 +2702,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 cqBKOi"
+                className="StyledBox-sc-13pk1d4-0 icLvik"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 eHyOUQ"
@@ -3304,7 +3304,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 cqBKOi"
+                className="StyledBox-sc-13pk1d4-0 icLvik"
               >
                 <a
                   className="sc-kGXeez jmcKEu"
@@ -3593,7 +3593,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 cqBKOi"
+                className="StyledBox-sc-13pk1d4-0 icLvik"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 eHyOUQ"
@@ -4195,7 +4195,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 cqBKOi"
+                className="StyledBox-sc-13pk1d4-0 icLvik"
               >
                 <a
                   className="sc-kGXeez jmcKEu"
@@ -4484,7 +4484,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 cqBKOi"
+                className="StyledBox-sc-13pk1d4-0 icLvik"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 eHyOUQ"
@@ -5073,7 +5073,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 cqBKOi"
+                className="StyledBox-sc-13pk1d4-0 icLvik"
               >
                 <a
                   className="sc-kGXeez jmcKEu"
@@ -5362,7 +5362,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 cqBKOi"
+                className="StyledBox-sc-13pk1d4-0 icLvik"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 eHyOUQ"
@@ -7056,7 +7056,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
               </div>
             </div>
             <div
-              className="StyledBox-sc-13pk1d4-0 cqBKOi"
+              className="StyledBox-sc-13pk1d4-0 icLvik"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 hwiLYL"
@@ -7386,7 +7386,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 XshwZ"
+              className="StyledBox-sc-13pk1d4-0 hMIFnG"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 jnYpxO"
@@ -7509,7 +7509,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 XshwZ"
+              className="StyledBox-sc-13pk1d4-0 hMIFnG"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 jnYpxO"
@@ -7669,7 +7669,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 jfeFcO"
+              className="StyledBox-sc-13pk1d4-0 dDlnrV"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 CCnOd"
@@ -7861,7 +7861,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Category details 1`] = `
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 ebixBm"
+              className="StyledBox-sc-13pk1d4-0 BVAJu"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -8149,7 +8149,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create category 1`] = `
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+              className="StyledBox-sc-13pk1d4-0 ledvzc"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 kQjLSW"
@@ -8297,7 +8297,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+              className="StyledBox-sc-13pk1d4-0 ledvzc"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 kQjLSW"
@@ -8471,7 +8471,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+              className="StyledBox-sc-13pk1d4-0 ledvzc"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 kQjLSW"
@@ -8990,7 +8990,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 ebixBm"
+              className="StyledBox-sc-13pk1d4-0 BVAJu"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -9238,7 +9238,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 ebixBm"
+              className="StyledBox-sc-13pk1d4-0 BVAJu"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -9580,7 +9580,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit category 1`] = `
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+              className="StyledBox-sc-13pk1d4-0 ledvzc"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 kQjLSW"
@@ -9726,7 +9726,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+              className="StyledBox-sc-13pk1d4-0 ledvzc"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 kQjLSW"
@@ -9904,7 +9904,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit section description
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+              className="StyledBox-sc-13pk1d4-0 ledvzc"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 kQjLSW"
@@ -10062,7 +10062,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Connection missing 
           </div>
         </div>
         <div
-          className="StyledBox-sc-13pk1d4-0 cqBKOi"
+          className="StyledBox-sc-13pk1d4-0 icLvik"
         >
           <div
             className="StyledBox-sc-13pk1d4-0 hYepgu"
@@ -10163,7 +10163,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
           </div>
         </div>
         <div
-          className="StyledBox-sc-13pk1d4-0 cqBKOi"
+          className="StyledBox-sc-13pk1d4-0 icLvik"
         >
           <a
             href="/webhooks"
@@ -10777,7 +10777,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
           </div>
         </div>
         <div
-          className="StyledBox-sc-13pk1d4-0 cqBKOi"
+          className="StyledBox-sc-13pk1d4-0 icLvik"
         >
           <div
             className="StyledBox-sc-13pk1d4-0 dgOFIr"
@@ -11326,7 +11326,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
           </div>
         </div>
         <div
-          className="StyledBox-sc-13pk1d4-0 cqBKOi"
+          className="StyledBox-sc-13pk1d4-0 icLvik"
         >
           <a
             href="/webhooks"
@@ -11691,7 +11691,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
             </div>
           </div>
           <div
-            className="StyledBox-sc-13pk1d4-0 cqBKOi"
+            className="StyledBox-sc-13pk1d4-0 icLvik"
           >
             <div
               className="StyledBox-sc-13pk1d4-0 cjQCwS"
@@ -11859,7 +11859,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
             </div>
           </div>
           <div
-            className="StyledBox-sc-13pk1d4-0 cqBKOi"
+            className="StyledBox-sc-13pk1d4-0 icLvik"
           >
             <div
               className="StyledBox-sc-13pk1d4-0 cjQCwS"
@@ -12035,7 +12035,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
             </div>
           </div>
           <div
-            className="StyledBox-sc-13pk1d4-0 cqBKOi"
+            className="StyledBox-sc-13pk1d4-0 icLvik"
           >
             <div
               className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -12264,7 +12264,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
             </div>
           </div>
           <div
-            className="StyledBox-sc-13pk1d4-0 cqBKOi"
+            className="StyledBox-sc-13pk1d4-0 icLvik"
           >
             <div
               className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -12576,7 +12576,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
               </div>
             </div>
             <div
-              className="StyledBox-sc-13pk1d4-0 cqBKOi"
+              className="StyledBox-sc-13pk1d4-0 icLvik"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -12719,7 +12719,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+              className="StyledBox-sc-13pk1d4-0 ledvzc"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 iYAKkG"
@@ -12857,7 +12857,7 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
             </div>
           </div>
           <div
-            className="StyledBox-sc-13pk1d4-0 cqBKOi"
+            className="StyledBox-sc-13pk1d4-0 icLvik"
           >
             <div
               className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -13019,7 +13019,7 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
             </div>
           </div>
           <div
-            className="StyledBox-sc-13pk1d4-0 cqBKOi"
+            className="StyledBox-sc-13pk1d4-0 icLvik"
           >
             <div
               className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -13161,7 +13161,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
           className="StyledBox-sc-13pk1d4-0 eHxQoX"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+            className="StyledBox-sc-13pk1d4-0 ledvzc"
           >
             <div
               className="StyledBox-sc-13pk1d4-0 iYAKkG"
@@ -13201,7 +13201,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
           className="StyledBox-sc-13pk1d4-0 eHxQoX"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+            className="StyledBox-sc-13pk1d4-0 ledvzc"
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dzKXCZ"
@@ -13308,7 +13308,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
           className="StyledBox-sc-13pk1d4-0 eHxQoX"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+            className="StyledBox-sc-13pk1d4-0 ledvzc"
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dzKXCZ"
@@ -13419,7 +13419,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
           className="StyledBox-sc-13pk1d4-0 eHxQoX"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+            className="StyledBox-sc-13pk1d4-0 ledvzc"
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dzKXCZ"
@@ -13701,7 +13701,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
               </div>
             </div>
             <div
-              className="StyledBox-sc-13pk1d4-0 cqBKOi"
+              className="StyledBox-sc-13pk1d4-0 icLvik"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 cWkKuG"
@@ -13792,7 +13792,7 @@ exports[`Storyshots Screens/Identity Home 1`] = `
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 cAWSBk"
+              className="StyledBox-sc-13pk1d4-0 qbuAr"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 iYAKkG"
@@ -13851,7 +13851,7 @@ exports[`Storyshots Screens/Identity Home 1`] = `
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 cAWSBk"
+              className="StyledBox-sc-13pk1d4-0 qbuAr"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fMSPCV"
@@ -14002,7 +14002,7 @@ exports[`Storyshots Screens/Rewards Awarded 1`] = `
               />
             </div>
             <div
-              className="StyledBox-sc-13pk1d4-0 cqBKOi"
+              className="StyledBox-sc-13pk1d4-0 icLvik"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 hXZEgL"
@@ -14226,7 +14226,7 @@ exports[`Storyshots Screens/Rewards New reward 1`] = `
               />
             </div>
             <div
-              className="StyledBox-sc-13pk1d4-0 cqBKOi"
+              className="StyledBox-sc-13pk1d4-0 icLvik"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 hXZEgL"
@@ -14436,7 +14436,7 @@ exports[`Storyshots Screens/Rewards Ready to use 1`] = `
               />
             </div>
             <div
-              className="StyledBox-sc-13pk1d4-0 cqBKOi"
+              className="StyledBox-sc-13pk1d4-0 icLvik"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 hXZEgL"
@@ -14731,7 +14731,7 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+              className="StyledBox-sc-13pk1d4-0 ledvzc"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 ealhiy"
@@ -14768,7 +14768,7 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
               className="StyledBox-sc-13pk1d4-0 faoQok"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+                className="StyledBox-sc-13pk1d4-0 ledvzc"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -14886,7 +14886,7 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
               className="StyledBox-sc-13pk1d4-0 faoQok"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+                className="StyledBox-sc-13pk1d4-0 ledvzc"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -15072,7 +15072,7 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+              className="StyledBox-sc-13pk1d4-0 ledvzc"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 ealhiy"
@@ -15109,7 +15109,7 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
               className="StyledBox-sc-13pk1d4-0 faoQok"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+                className="StyledBox-sc-13pk1d4-0 ledvzc"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -15281,7 +15281,7 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
               className="StyledBox-sc-13pk1d4-0 faoQok"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+                className="StyledBox-sc-13pk1d4-0 ledvzc"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -15453,7 +15453,7 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
               className="StyledBox-sc-13pk1d4-0 faoQok"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 fFgQcZ"
+                className="StyledBox-sc-13pk1d4-0 ledvzc"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -15654,7 +15654,7 @@ exports[`Storyshots Screens/User Requests No requests 1`] = `
         className="StyledBox-sc-13pk1d4-0 fFDNeV"
       >
         <div
-          className="StyledBox-sc-13pk1d4-0 dIMunJ"
+          className="StyledBox-sc-13pk1d4-0 jqrBKo"
         >
           <div
             className="StyledBox-sc-13pk1d4-0 hBRCVj"
