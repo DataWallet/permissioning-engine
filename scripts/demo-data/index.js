@@ -36,7 +36,7 @@ const get = url => fetch(SERVER_URL + url).then(x => x.json());
 
   const ucLog = `adding ${useCases.length} usecases`;
   console.time(ucLog);
-  await post('/permissions/use-cases', useCases);
+  await post('/permissions/use-cases', useCases.map(uc => ({...uc, icon: ''})));
   console.timeEnd(ucLog);
 
   const dpgLog = `adding ${dataPointGroups.length} data point groups`;
