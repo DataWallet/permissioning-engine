@@ -5,7 +5,7 @@ import Authentication from './authentication';
 
 export function useDataPointsGroup() {
   const {fetch} = Authentication.useContainer();
-  const [dataPoints, setDataPoints] = useState([]);
+  const [dataPoints, setDataPoints] = useState(null);
   const [fetching, setFetching] = useState(false);
 
   async function fetchDataPointsGroup() {
@@ -31,7 +31,7 @@ export function useDataPointsGroup() {
 
   async function editDataPointsGroup({id, title, description}) {
     setFetching(true);
-    const response = await fetch(`/data_points_group${id}`, {
+    const response = await fetch(`/data_points_group/${id}`, {
       method: 'PUT',
       body: JSON.stringify({title, description}),
     });

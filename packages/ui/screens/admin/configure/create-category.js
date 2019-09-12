@@ -13,12 +13,7 @@ export default function CategoryForm({
   description,
   onInputChange,
   onSubmit,
-  onDismiss,
 }) {
-  const handleSubmit = () => {
-    onSubmit({id, title, description});
-    onDismiss();
-  };
   return (
     <Box width="large">
       <Box
@@ -34,7 +29,7 @@ export default function CategoryForm({
           weight={500}
         />
       </Box>
-      <Keyboard onEnter={handleSubmit}>
+      <Keyboard onEnter={onSubmit}>
         <>
           <Box
             margin={{bottom: 'medium'}}
@@ -62,7 +57,7 @@ export default function CategoryForm({
           <Box align="end" pad={{vertical: 'medium', horizontal: 'large'}}>
             <Box width="small">
               <Button
-                onClick={handleSubmit}
+                onClick={onSubmit}
                 primary
                 label={
                   <FormattedText
@@ -82,7 +77,6 @@ export default function CategoryForm({
 
 CategoryForm.defaultProps = {
   id: null,
-  onDismiss: null,
 };
 
 CategoryForm.propTypes = {
@@ -91,5 +85,4 @@ CategoryForm.propTypes = {
   description: PropTypes.string.isRequired,
   onInputChange: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
-  onDismiss: PropTypes.func,
 };

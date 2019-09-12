@@ -8,6 +8,10 @@ export function useUseCase() {
   const [useCase, setUseCase] = useState(null);
   const [fetching, setFetching] = useState(false);
 
+  function resetUseCases() {
+    setUseCases(null);
+  }
+
   async function fetchUseCase({id}) {
     const response = await fetch(`/use_case/${id}`);
     if (response.ok) {
@@ -53,6 +57,7 @@ export function useUseCase() {
     createUseCase,
     fetchUseCase,
     editUseCase,
+    resetUseCases,
   };
 }
 

@@ -6,7 +6,12 @@ import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
 import UseCaseCategories from '../state/use-case-categories';
 
-function UseCaseCategory({match, history: {push: redirect}}) {
+function UseCaseCategory({
+  match: {
+    params: {useCaseCategoryId},
+  },
+  history: {push: redirect},
+}) {
   const {
     categories,
     createCategory,
@@ -20,7 +25,6 @@ function UseCaseCategory({match, history: {push: redirect}}) {
   };
 
   useEffect(() => {
-    const {useCaseCategoryId} = match.params;
     if (categories && !form.id && useCaseCategoryId) {
       const selectedCategory = categories.find(
         cat => cat.id === useCaseCategoryId,
@@ -46,7 +50,7 @@ function UseCaseCategory({match, history: {push: redirect}}) {
 
   return (
     <Content>
-      <Back url="/data/use-case-categories" />
+      <Back url={`/data/use-case-categories/${useCaseCategoryId}/use-cases`} />
       <RoundedBox
         render={() => (
           <CategoryForm

@@ -9,9 +9,8 @@ import TextArea from '../../../components/text-area';
 import Toggle from '../../../components/toggle';
 import RoundedBox from '../../../components/rounded-box';
 
-const EDIT = 'edit';
-
 export default function UseCaseForm({
+  id,
   title,
   shortDescription,
   longDescription,
@@ -24,7 +23,6 @@ export default function UseCaseForm({
   selectedDataPointsGroup,
   warningMessage,
   requiredMessage,
-  mode,
 }) {
   const [warningMessageSelected, setWarningMessage] = useState(false);
   const [requiredMessageSelected, setRequiredMessage] = useState(false);
@@ -40,8 +38,8 @@ export default function UseCaseForm({
             pad={{horizontal: 'large', top: 'large', bottom: 'medium'}}
           >
             <FormattedText
-              id={`data-object-form.title-${mode === EDIT ? 'edit' : 'create'}`}
-              defaultMessage={mode === EDIT ? 'Edit Use Case' : 'New Use Case'}
+              id={`data-object-form.title-${id ? 'edit' : 'create'}`}
+              defaultMessage={id ? 'Edit Use Case' : 'New Use Case'}
               size="xxlarge"
               weight={500}
             />
@@ -50,10 +48,8 @@ export default function UseCaseForm({
               primary
               label={
                 <FormattedText
-                  id={`category-form.submitBtn-${
-                    mode === EDIT ? 'edit' : 'create'
-                  }`}
-                  defaultMessage={mode === EDIT ? 'Save' : 'Create'}
+                  id={`category-form.submitBtn-${id ? 'edit' : 'create'}`}
+                  defaultMessage={id ? 'Save' : 'Create'}
                   color="light-1"
                 />
               }
@@ -218,7 +214,6 @@ export default function UseCaseForm({
                 </Box>
               </Box>
               <Box
-                border={{side: 'bottom', color: 'light-2'}}
                 pad={{horizontal: 'large', vertical: 'large'}}
                 justify="between"
               >
@@ -262,7 +257,7 @@ UseCaseForm.defaultProps = {
   longDescription: '',
   defaultSetting: true,
   dataPointsGroup: [],
-  mode: '',
+  id: null,
   warningMessage: '',
   requiredMessage: '',
   selectedDataPointsGroup: [],
@@ -284,7 +279,7 @@ UseCaseForm.propTypes = {
   defaultSetting: PropTypes.bool,
   selectedDataPointsGroup: dataPointsGroupPropTypes,
   dataPointsGroup: PropTypes.arrayOf(PropTypes.shape(dataPointsGroupPropTypes)),
-  mode: PropTypes.string,
+  id: PropTypes.string,
   warningMessage: PropTypes.string,
   requiredMessage: PropTypes.string,
 };

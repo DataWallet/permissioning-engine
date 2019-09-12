@@ -1,8 +1,13 @@
+/* eslint-disable import/no-unresolved */
 import React, {useState} from 'react';
 import styled from 'styled-components';
 import {Box, Button, Collapsible, Text, Markdown} from 'grommet';
 import PropTypes from 'prop-types';
 import {BLOCKCHAIN_EXPLORER_URL} from '@datawallet/constants/urls';
+import RequiredActive from '../../svg/required-color';
+import WarningActive from '../../svg/warning-color';
+import Required from '../../svg/required';
+import Warning from '../../svg/warning';
 import FormattedText from '../formatted-text';
 import TxDetailsModal from '../../modals/permissioning-app/tx-details-modal';
 import Toggle from '../toggle';
@@ -32,8 +37,8 @@ const UseCase = ({
   optedIn,
   txDetailsParams,
   shortDescription,
-  required,
-  warning,
+  requiredMessage,
+  warningMessage,
 }) => {
   const [showMore, setShowMore] = useState(false);
   const [permissionModalVisible, setPermissionModalVisibility] = useState(
@@ -43,7 +48,7 @@ const UseCase = ({
   const isDefaultPermission = !txDetailsParams.transactionHash;
 
   function onToggle(toggled) {
-    if (optedIn && warning) {
+    if (optedIn && warningMessage) {
       setOnConfirmCallback(() => () => {
         handleToggleChange(toggled);
         setOnConfirmCallback(null);
@@ -67,6 +72,10 @@ const UseCase = ({
               <Text weight={500} size="xlarge" margin={{bottom: 'xsmall'}}>
                 {title}
               </Text>
+              <Box direction="row" gap="small">
+                {requiredMessage ? <RequiredActive /> : <Required />}
+                {warningMessage ? <WarningActive /> : <Warning />}
+              </Box>
             </Box>
             <Box pad={{bottom: 'small'}}>
               <Text color="dark-2">{shortDescription}</Text>
@@ -84,12 +93,14 @@ const UseCase = ({
             </Box>
           </Box>
           <Box gap="small" direction="row">
-            <Toggle
-              disabled={fetching}
-              checked={optedIn}
-              onChange={onToggle}
-              readOnly={required}
-            />
+            <Box pad={{top: 'xsmall'}}>
+              <Toggle
+                disabled={fetching}
+                checked={optedIn}
+                onChange={onToggle}
+                readOnly={requiredMessage}
+              />
+            </Box>
             <PopoverMenu
               onDeleteClick={onDeleteClick}
               onEditClick={() => onEditClick({useCaseId: id})}
@@ -198,7 +209,7 @@ const UseCase = ({
                   },
                 }}
               >
-                {warning}
+                {warningMessage}
               </Markdown>
             </Box>
           )}
@@ -214,7 +225,8 @@ UseCase.defaultProps = {
   longDescription: '',
   fetching: false,
   txDetailsParams: {},
-  warning: '',
+  warningMessage: '',
+  requiredMessage: '',
   id: null,
 };
 
@@ -236,8 +248,8 @@ UseCase.propTypes = {
   ).isRequired,
   fetching: PropTypes.bool,
   txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes),
-  required: PropTypes.bool.isRequired,
-  warning: PropTypes.string,
+  requiredMessage: PropTypes.string,
+  warningMessage: PropTypes.string,
 };
 
 export default UseCase;

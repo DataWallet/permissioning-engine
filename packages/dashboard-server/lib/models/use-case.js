@@ -28,7 +28,7 @@ const useCase = row => {
     longDescription: row.long_description,
     defaultSetting: row.default_setting,
     warningMessage: row.warning_message,
-    requiredMessage: row.required_message,
+    requiredMessage: row.required_messsage,
     useCaseCategoryId: row.use_case_category_id,
     dataPointsGroup: (row.data_points_group || []).map(dataPointsGroupModel),
   };

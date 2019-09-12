@@ -6,15 +6,12 @@ import FormattedText from '../../../components/formatted-text';
 import FormField from '../../../components/form-field';
 import TextArea from '../../../components/text-area';
 
-const EDIT = 'EDIT';
-
 export default function DataObjectForm({
+  id,
   title,
   description,
-  dataObjectId,
   onInputChange,
   onSubmit,
-  mode,
 }) {
   return (
     <Box width="large">
@@ -25,10 +22,8 @@ export default function DataObjectForm({
         pad={{horizontal: 'large', top: 'large', bottom: 'medium'}}
       >
         <FormattedText
-          id={`data-object-form.title-${mode === EDIT ? 'edit' : 'create'}`}
-          defaultMessage={
-            mode === EDIT ? 'Edit Data Object' : 'New Data Object'
-          }
+          id={`data-object-form.title-${id ? 'edit' : 'create'}`}
+          defaultMessage={id ? 'Edit Data Object' : 'New Data Object'}
           size="xxlarge"
           weight={500}
         />
@@ -37,10 +32,8 @@ export default function DataObjectForm({
           primary
           label={
             <FormattedText
-              id={`category-form.submitBtn-${
-                mode === EDIT ? 'edit' : 'create'
-              }`}
-              defaultMessage={mode === EDIT ? 'Save' : 'Create'}
+              id={`category-form.submitBtn-${id ? 'edit' : 'create'}`}
+              defaultMessage={id ? 'Save' : 'Create'}
               color="light-1"
             />
           }
@@ -60,17 +53,6 @@ export default function DataObjectForm({
               onChange={onInputChange}
             />
           </Box>
-          <Box
-            margin={{bottom: 'medium'}}
-            border={{side: 'bottom', color: 'light-2'}}
-            pad={{horizontal: 'large', vertical: 'medium'}}
-          >
-            <FormField
-              placeholder="Data Object ID"
-              disabled
-              value={dataObjectId}
-            />
-          </Box>
           <Box pad={{horizontal: 'large', vertical: 'medium'}}>
             <TextArea
               placeholder="Description"
@@ -85,14 +67,10 @@ export default function DataObjectForm({
   );
 }
 
-DataObjectForm.defaultProps = {
-  dataObjectId: '',
-};
 DataObjectForm.propTypes = {
+  id: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
-  dataObjectId: PropTypes.string,
   onInputChange: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
-  mode: PropTypes.string.isRequired,
 };
