@@ -21,7 +21,7 @@ function ManageDataDetailsDisplay({categoryId, useCaseId, onBackButtonClick}) {
     category && category.id === categoryId,
   );
 
-  useEffect(() => fetch(categoryId), [categoryId]);
+  useEffect(() => fetch(categoryId), [categoryId, fetch]);
   useEffect(() => {
     if (fetching && category && category.id === categoryId) {
       setShouldDisplay(true);
@@ -31,7 +31,7 @@ function ManageDataDetailsDisplay({categoryId, useCaseId, onBackButtonClick}) {
       setShouldDisplay(wasFetching && !fetching);
     }, 1000);
     return () => clearTimeout(timeout);
-  }, [fetching]);
+  }, [category, categoryId, fetching, wasFetching]);
 
   if (!shouldDisplay) {
     return (

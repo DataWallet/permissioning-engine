@@ -10,10 +10,13 @@ import FormattedText from '../../../components/formatted-text';
 import ColorSettings from './colors';
 
 function ImageChanger({image, onImageChange}) {
-  const onDrop = useCallback(async acceptedFiles => {
-    const file = acceptedFiles[0];
-    onImageChange(file);
-  }, []);
+  const onDrop = useCallback(
+    async acceptedFiles => {
+      const file = acceptedFiles[0];
+      onImageChange(file);
+    },
+    [onImageChange],
+  );
 
   const {getRootProps, getInputProps} = useDropzone({
     onDrop,

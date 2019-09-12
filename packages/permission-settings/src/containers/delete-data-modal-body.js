@@ -30,7 +30,7 @@ export default function DeleteDataModalBody({dataPointGroups}) {
       );
     }
     fetchUseCases();
-  }, [...dataPointGroups.map(x => x.id)]);
+  }, [dataPointGroups, userId]);
 
   return (
     <Box>

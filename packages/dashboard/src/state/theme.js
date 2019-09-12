@@ -1,4 +1,4 @@
-import {useState, useEffect} from 'react';
+import {useState, useEffect, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import makeTheme from '@datawallet/ui/theme';
 import debounce from 'lodash/debounce';
@@ -33,6 +33,7 @@ const debouncedUploadTheme = debounce(
 export function useSyncedTheme() {
   const {fetch: authenticatedFetch} = Authentication.useContainer();
   const {company} = Company.useContainer();
+  const companyId = R.prop('id', company);
 
   const [uploadingImages, setUploadingImages] = useState({
     logoImage: false,
@@ -40,45 +41,51 @@ export function useSyncedTheme() {
   });
   const [theme, setTheme] = useState(makeTheme(readLocalTheme()));
 
-  async function updateTheme(newTheme) {
-    setTheme(makeTheme(newTheme));
-    requestAnimationFrame(() => writeLocalTheme(newTheme));
-    await debouncedUploadTheme(authenticatedFetch, company.id, newTheme);
-  }
+  const updateTheme = useCallback(
+    async newTheme => {
+      setTheme(makeTheme(newTheme));
+      requestAnimationFrame(() => writeLocalTheme(newTheme));
+      await debouncedUploadTheme(authenticatedFetch, companyId, newTheme);
+    },
+    [companyId, authenticatedFetch],
+  );
 
-  async function saveTheme({
-    backgroundOpacity,
-    primary,
-    backgroundColor,
-    backgroundImage,
-    logoImage,
-  }) {
-    const oldTheme = readLocalTheme();
-    const potentialUpdates = [
-      [['primary'], primary],
-      [['background', 'color'], backgroundColor],
-      [['background', 'opacity'], backgroundOpacity],
-      [['background', 'image'], backgroundImage],
-      [['logo', 'image'], logoImage],
-    ];
+  const saveTheme = useCallback(
+    async ({
+      backgroundOpacity,
+      primary,
+      backgroundColor,
+      backgroundImage,
+      logoImage,
+    }) => {
+      const oldTheme = readLocalTheme();
+      const potentialUpdates = [
+        [['primary'], primary],
+        [['background', 'color'], backgroundColor],
+        [['background', 'opacity'], backgroundOpacity],
+        [['background', 'image'], backgroundImage],
+        [['logo', 'image'], logoImage],
+      ];
 
-    const updates = R.pipe(
-      R.reject(
-        R.pipe(
-          R.last,
-          R.isNil,
+      const updates = R.pipe(
+        R.reject(
+          R.pipe(
+            R.last,
+            R.isNil,
+          ),
         ),
-      ),
-      R.map(R.apply(R.assocPath)),
-    )(potentialUpdates);
+        R.map(R.apply(R.assocPath)),
+      )(potentialUpdates);
 
-    if (updates.length) {
-      const newTheme = R.pipe(...updates)(oldTheme);
-      if (R.not(R.equals(newTheme, oldTheme))) {
-        updateTheme(newTheme);
+      if (updates.length) {
+        const newTheme = R.pipe(...updates)(oldTheme);
+        if (R.not(R.equals(newTheme, oldTheme))) {
+          updateTheme(newTheme);
+        }
       }
-    }
-  }
+    },
+    [updateTheme],
+  );
 
   async function saveImage(type, file) {
     if (!file) {
@@ -95,7 +102,7 @@ export function useSyncedTheme() {
         updateTheme(company.personalization);
       }
     }
-  }, [company]);
+  }, [company, updateTheme]);
 
   useEffect(() => {
     Object.keys(uploadingImages).forEach(async type => {
@@ -110,7 +117,7 @@ export function useSyncedTheme() {
           }
         }
         const response = await authenticatedFetch(
-          `/companies/${company.id}/upload-asset`,
+          `/companies/${companyId}/upload-asset`,
           {
             method: 'POST',
             body: JSON.stringify({
@@ -143,7 +150,13 @@ export function useSyncedTheme() {
         }
       }
     });
-  }, [uploadingImages]);
+  }, [
+    authenticatedFetch,
+    companyId,
+    saveTheme,
+    theme.global.brandSettings,
+    uploadingImages,
+  ]);
 
   return {
     theme,

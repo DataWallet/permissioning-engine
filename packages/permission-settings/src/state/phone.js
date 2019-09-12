@@ -20,7 +20,7 @@ function usePhone({history, location, match}) {
 
   useEffect(() => {
     sendMessage();
-  }, [id]);
+  }, [id, sendMessage]);
 
   async function onConfirm(code) {
     try {

@@ -35,7 +35,7 @@ export function ManageDataDetailsPlaceholder({
       x: 0,
       transition: {delay: i * 0.3},
     }));
-  }, []);
+  }, [controls]);
 
   return (
     <Content>
@@ -141,7 +141,7 @@ export default function ManageDataDetails({
       block: 'center',
       inline: 'nearest',
     });
-  }, [highlightedUseCaseElement.current]);
+  }, []);
 
   return (
     <Content>

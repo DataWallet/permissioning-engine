@@ -1,4 +1,4 @@
-import React, {Fragment, useEffect, useState} from 'react';
+import React, {Fragment, useEffect, useState, useCallback} from 'react';
 
 import Back from '@datawallet/ui/components/back';
 import CheckPhone from '@datawallet/ui/screens/data-lookup/check-phone';
@@ -14,15 +14,15 @@ const CheckPhoneContainer = ({history, location, match}) => {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  async function sendMessage() {
+  const sendMessage = useCallback(async () => {
     setLoading(true);
     await askPhoneVerification(id, phone);
     setLoading(false);
-  }
+  }, [id, phone]);
 
   useEffect(() => {
     sendMessage();
-  }, [id]);
+  }, [sendMessage]);
 
   async function onConfirm(code) {
     try {

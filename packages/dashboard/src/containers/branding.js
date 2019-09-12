@@ -43,7 +43,13 @@ export default function Branding() {
       changes.backgroundColor = state.backgroundColor;
     }
     saveTheme(changes);
-  }, [state]);
+  }, [
+    saveTheme,
+    state,
+    theme.global.brandSettings.background.color,
+    theme.global.brandSettings.background.opacity,
+    theme.global.colors.primary,
+  ]);
 
   return (
     <Brand

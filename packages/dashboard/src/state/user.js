@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useState, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import Authentication from './authentication';
 
@@ -7,7 +7,7 @@ export function useUser() {
   const [user, setUser] = useState(null);
   const [fetching, setFetching] = useState(false);
 
-  async function fetchUser() {
+  const fetchUser = useCallback(async () => {
     setFetching(true);
     try {
       const response = await fetch(`user`);
@@ -21,7 +21,7 @@ export function useUser() {
     } finally {
       setFetching(false);
     }
-  }
+  }, [fetch]);
 
   return {
     user,
