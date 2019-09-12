@@ -2,7 +2,7 @@ import {Router} from 'express';
 import fetch from 'isomorphic-fetch';
 
 import sendSignedMessage, {adminData} from '../services/cosmos/send-signed-msg';
-import {addDataPointGroups} from '../services/cosmos/msgs';
+import {addDataPointGroup} from '../services/cosmos/msgs';
 
 import * as config from '../config';
 
@@ -16,15 +16,14 @@ router.get('/', async (req, res) => {
 });
 
 router.post('/', async (req, res) => {
-  await sendSignedMessage(
-    addDataPointGroups({
-      dataPointGroups: req.body.map(dpg => ({
-        name: dpg.name,
-        description: dpg.description,
-      })),
+  const msgs = req.body.map(({name, description}) =>
+    addDataPointGroup({
+      name,
+      description,
       sender: adminData.cosmosAddress,
     }),
   );
+  await sendSignedMessage(msgs);
   res.status(201).send();
 });
 

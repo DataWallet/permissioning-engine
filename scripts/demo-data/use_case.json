@@ -6,8 +6,7 @@
     "longDescription": "Communications with you in connection with these uses may be via mail, telephone, e-mail, text message, social media and other electronic messages, through the in-vehicle ACME system or via our websites and applications.  ACME may send you text messages using an automated telephone dialing system to the mobile phone number you have provided if you have opted into receive text messages. Opting into receive text messages is not a requirement to buy products or services from ACME, and message and data rates may apply.  See “Choices” below to learn how to manage your communication preferences.\n\nIf you opt out of receiving marketing communications from ACME, your personal information will not be used for marketing, but may still be used for the other purposes described in this Privacy Statement (such as vehicle support and service).\n\nIf you have subscribed to a particular email newsletter or other communication (such as My ACMELINK Service Reminders), you should follow the instructions in the email or on a related website to unsubscribe.\n\nIf you have opted into receiving text messages from ACME, you should follow the opt-out instructions in that specific text message program if you wish to opt-out.  If you have opted into any of our text message programs and you later decide to change your phone number or cancel your phone plan you should immediately opt-out of any text message programs and re-opt in with your new phone number if you wish to continue to receive text messages from ACME.  This will help us ensure we continue to honor your preferences and text the correct phone number.",
     "dataPointsIds": ["00900", "00901", "00902"],
     "required": false,
-    "warning": "",
-    "optInByDefault": false
+    "warning": ""
   },
 
   {
@@ -17,8 +16,7 @@
     "longDescription": "Communications with you in connection with these uses may be via mail, telephone, e-mail, text message, social media and other electronic messages, through the in-vehicle ACME system or via our websites and applications.  ACME may send you text messages using an automated telephone dialing system to the mobile phone number you have provided if you have opted into receive text messages. Opting into receive text messages is not a requirement to buy products or services from ACME, and message and data rates may apply.  See “Choices” below to learn how to manage your communication preferences.\n\nIf you opt out of receiving marketing communications from ACME, your personal information will not be used for marketing, but may still be used for the other purposes described in this Privacy Statement (such as vehicle support and service).\n\nIf you have subscribed to a particular email newsletter or other communication (such as My ACMELINK Service Reminders), you should follow the instructions in the email or on a related website to unsubscribe.\n\nIf you have opted into receiving text messages from ACME, you should follow the opt-out instructions in that specific text message program if you wish to opt-out.  If you have opted into any of our text message programs and you later decide to change your phone number or cancel your phone plan you should immediately opt-out of any text message programs and re-opt in with your new phone number if you wish to continue to receive text messages from ACME.  This will help us ensure we continue to honor your preferences and text the correct phone number.",
     "dataPointsIds": ["00900", "00901", "00902"],
     "required": false,
-    "warning": "",
-    "optInByDefault": false
+    "warning": ""
   },
 
   {
@@ -28,8 +26,7 @@
     "longDescription": "Communications with you in connection with these uses may be via mail, telephone, e-mail, text message, social media and other electronic messages, through the in-vehicle ACME system or via our websites and applications.  ACME may send you text messages using an automated telephone dialing system to the mobile phone number you have provided if you have opted into receive text messages. Opting into receive text messages is not a requirement to buy products or services from ACME, and message and data rates may apply.  See “Choices” below to learn how to manage your communication preferences.\n\nIf you opt out of receiving marketing communications from ACME, your personal information will not be used for marketing, but may still be used for the other purposes described in this Privacy Statement (such as vehicle support and service).\n\nIf you have subscribed to a particular email newsletter or other communication (such as My ACMELINK Service Reminders), you should follow the instructions in the email or on a related website to unsubscribe.\n\nIf you have opted into receiving text messages from ACME, you should follow the opt-out instructions in that specific text message program if you wish to opt-out.  If you have opted into any of our text message programs and you later decide to change your phone number or cancel your phone plan you should immediately opt-out of any text message programs and re-opt in with your new phone number if you wish to continue to receive text messages from ACME.  This will help us ensure we continue to honor your preferences and text the correct phone number.",
     "dataPointsIds": ["00900"],
     "required": false,
-    "warning": "If you opt out of this use-case, you will official receive mail from us to your listed address.",
-    "optInByDefault": false
+    "warning": "If you opt out of this use-case, you will official receive mail from us to your listed address."
   },
 
   {
@@ -39,8 +36,7 @@
     "longDescription": "Where required, we will anonymize your information in a way that it can't reasonably be associated with you or your vehicle. We may use anonymized information or share it with third parties for any legitimate business purpose.\n\nCommunications with you in connection with these uses may be via mail, telephone, e-mail, text message and other electronic messages, through the in-vehicle ACME system or via our websites and applications.  See “Choices” below to learn how to manage your communication preferences.",
     "dataPointsIds": ["00900", "00903", "00904"],
     "required": false,
-    "warning": "If you opt out of this use-case, ACME's Automatic Crash Response will not work, but you will still be billed for it.  If you'd like to cancel this service, please go to https://my.acme.com/login/.",
-    "optInByDefault": false
+    "warning": "If you opt out of this use-case, ACME's Automatic Crash Response will not work, but you will still be billed for it.  If you'd like to cancel this service, please go to https://my.acme.com/login/."
   },
 
   {
@@ -50,8 +46,7 @@
     "longDescription": "Where required, we will anonymize your information in a way that it can't reasonably be associated with you or your vehicle. We may use anonymized information or share it with third parties for any legitimate business purpose.\n\nCommunications with you in connection with these uses may be via mail, telephone, e-mail, text message and other electronic messages, through the in-vehicle ACME system or via our websites and applications.  See “Choices” below to learn how to manage your communication preferences.",
     "dataPointsIds": ["00900", "00903", "00904"],
     "required": false,
-    "warning": "If you opt out of this use-case, ACME's Emergency Services will not work, but you will still be billed for it.  If you'd like to cancel this service, please go to https://my.acme.com/login/.",
-    "optInByDefault": false
+    "warning": "If you opt out of this use-case, ACME's Emergency Services will not work, but you will still be billed for it.  If you'd like to cancel this service, please go to https://my.acme.com/login/."
   },
   {
     "id": "20002",
@@ -60,8 +55,7 @@
     "longDescription": "Where required, we will anonymize your information in a way that it can't reasonably be associated with you or your vehicle. We may use anonymized information or share it with third parties for any legitimate business purpose.\n\nCommunications with you in connection with these uses may be via mail, telephone, e-mail, text message and other electronic messages, through the in-vehicle ACME system or via our websites and applications.  See “Choices” below to learn how to manage your communication preferences.",
     "dataPointsIds": ["00900", "00903", "00904"],
     "required": false,
-    "warning": "If you opt out of this use-case, ACME's Roadside Assistance will not work, but you will still be billed for it.  If you'd like to cancel this service, please go to https://my.acme.com/login/.",
-    "optInByDefault": false
+    "warning": "If you opt out of this use-case, ACME's Roadside Assistance will not work, but you will still be billed for it.  If you'd like to cancel this service, please go to https://my.acme.com/login/."
   },
 
   {
@@ -71,8 +65,7 @@
     "longDescription": "Where required, we will anonymize your information in a way that it can't reasonably be associated with you or your vehicle. We may use anonymized information or share it with third parties for any legitimate business purpose.\n\nCommunications with you in connection with these uses may be via mail, telephone, e-mail, text message and other electronic messages, through the in-vehicle ACME system or via our websites and applications.  See “Choices” below to learn how to manage your communication preferences.",
     "dataPointsIds": ["00904"],
     "required": false,
-    "warning": "If you opt out of this use-case, ACME's Crisis Assist will not work, but you will still be billed for it.  If you'd like to cancel this service, please go to https://my.acme.com/login/.",
-    "optInByDefault": false
+    "warning": "If you opt out of this use-case, ACME's Crisis Assist will not work, but you will still be billed for it.  If you'd like to cancel this service, please go to https://my.acme.com/login/."
   },
 
   {
@@ -82,8 +75,7 @@
     "longDescription": "Where required, we will anonymize your information in a way that it can't reasonably be associated with you or your vehicle. We may use anonymized information or share it with third parties for any legitimate business purpose.\n\nCommunications with you in connection with these uses may be via mail, telephone, e-mail, text message and other electronic messages, through the in-vehicle ACME system or via our websites and applications.  See “Choices” below to learn how to manage your communication preferences.",
     "dataPointsIds": ["00903", "00904"],
     "required": false,
-    "warning": "If you opt out of this use-case, ACME's Stolen Vehicle Assistance will not work, but you will still be billed for it.  If you'd like to cancel this service, please go to https://my.acme.com/login/.",
-    "optInByDefault": false
+    "warning": "If you opt out of this use-case, ACME's Stolen Vehicle Assistance will not work, but you will still be billed for it.  If you'd like to cancel this service, please go to https://my.acme.com/login/."
   },
 
   {
@@ -93,8 +85,7 @@
     "longDescription": "HOW WE SAFEGUARD YOUR INFORMATION\n\nWe maintain reasonable and adequate technical, administrative, and physical security and confidentiality measures designed to help protect your information from unauthorized access or acquisition. We also require by contract (other than in an emergency situations) that third party services providers acting on our behalf or with whom we share your information also undertake to provide such security and confidentiality measures in accordance with industry standards.\n\n\nHOW LONG WE KEEP YOUR INFORMATION\n\nWe may keep the information we collect for as long as necessary to provide products or services to you, to operate our business, to enable us to communicate with you, for our safety, research, evaluation of use, or troubleshooting purposes, or to satisfy our legal or contractual obligations. Where required, we will anonymize or dispose of the information we collect when we no longer need it for the uses described above.",
     "dataPointsIds": ["00904"],
     "required": false,
-    "warning": "If you opt out of this use-case, ACME's ACME Turn-by-Turn Navigation will not work, but you will still be billed for it.  If you'd like to cancel this service, please go to https://my.acme.com/login/.",
-    "optInByDefault": false
+    "warning": "If you opt out of this use-case, ACME's ACME Turn-by-Turn Navigation will not work, but you will still be billed for it.  If you'd like to cancel this service, please go to https://my.acme.com/login/."
   },
 
   {
@@ -104,8 +95,7 @@
     "longDescription": "HOW WE SAFEGUARD YOUR INFORMATION\n\nWe maintain reasonable and adequate technical, administrative, and physical security and confidentiality measures designed to help protect your information from unauthorized access or acquisition. We also require by contract (other than in an emergency situations) that third party services providers acting on our behalf or with whom we share your information also undertake to provide such security and confidentiality measures in accordance with industry standards.\n\n\nHOW LONG WE KEEP YOUR INFORMATION\n\nWe may keep the information we collect for as long as necessary to provide products or services to you, to operate our business, to enable us to communicate with you, for our safety, research, evaluation of use, or troubleshooting purposes, or to satisfy our legal or contractual obligations. Where required, we will anonymize or dispose of the information we collect when we no longer need it for the uses described above.",
     "dataPointsIds": ["00903", "00904", "00905"],
     "required": false,
-    "warning": "Opting out of this use case hinders ACME's ability to create better products in the future.",
-    "optInByDefault": false
+    "warning": "Opting out of this use case hinders ACME's ability to create better products in the future."
   },
 
   {
@@ -115,8 +105,7 @@
     "longDescription": "HOW WE SAFEGUARD YOUR INFORMATION\n\nWe maintain reasonable and adequate technical, administrative, and physical security and confidentiality measures designed to help protect your information from unauthorized access or acquisition. We also require by contract (other than in an emergency situations) that third party services providers acting on our behalf or with whom we share your information also undertake to provide such security and confidentiality measures in accordance with industry standards.\n\n\nHOW LONG WE KEEP YOUR INFORMATION\n\nWe may keep the information we collect for as long as necessary to provide products or services to you, to operate our business, to enable us to communicate with you, for our safety, research, evaluation of use, or troubleshooting purposes, or to satisfy our legal or contractual obligations. Where required, we will anonymize or dispose of the information we collect when we no longer need it for the uses described above.",
     "dataPointsIds": ["00903", "00905"],
     "required": false,
-    "warning": "Opting out of this use case hinders ACME's ability to create better products in the future.",
-    "optInByDefault": false
+    "warning": "Opting out of this use case hinders ACME's ability to create better products in the future."
   },
 
   {
@@ -126,8 +115,7 @@
     "longDescription": "HOW WE SAFEGUARD YOUR INFORMATION\n\nWe maintain reasonable and adequate technical, administrative, and physical security and confidentiality measures designed to help protect your information from unauthorized access or acquisition. We also require by contract (other than in an emergency situations) that third party services providers acting on our behalf or with whom we share your information also undertake to provide such security and confidentiality measures in accordance with industry standards.\n\n\nHOW LONG WE KEEP YOUR INFORMATION\n\nWe may keep the information we collect for as long as necessary to provide products or services to you, to operate our business, to enable us to communicate with you, for our safety, research, evaluation of use, or troubleshooting purposes, or to satisfy our legal or contractual obligations. Where required, we will anonymize or dispose of the information we collect when we no longer need it for the uses described above.",
     "dataPointsIds": ["00903", "00905"],
     "required": false,
-    "warning": "Opting out of this use case hinders ACME's ability to create better products in the future.",
-    "optInByDefault": false
+    "warning": "Opting out of this use case hinders ACME's ability to create better products in the future."
   },
 
   {
@@ -137,8 +125,7 @@
     "longDescription": "HOW WE SAFEGUARD YOUR INFORMATION\n\nWe maintain reasonable and adequate technical, administrative, and physical security and confidentiality measures designed to help protect your information from unauthorized access or acquisition. We also require by contract (other than in an emergency situations) that third party services providers acting on our behalf or with whom we share your information also undertake to provide such security and confidentiality measures in accordance with industry standards.\n\n\nHOW LONG WE KEEP YOUR INFORMATION\n\nWe may keep the information we collect for as long as necessary to provide products or services to you, to operate our business, to enable us to communicate with you, for our safety, research, evaluation of use, or troubleshooting purposes, or to satisfy our legal or contractual obligations. Where required, we will anonymize or dispose of the information we collect when we no longer need it for the uses described above.",
     "dataPointsIds": ["00903"],
     "required": true,
-    "warning": "",
-    "optInByDefault": false
+    "warning": ""
   },
 
   {
@@ -158,8 +145,7 @@
     "longDescription": "HOW WE SAFEGUARD YOUR INFORMATION\n\nWe maintain reasonable and adequate technical, administrative, and physical security and confidentiality measures designed to help protect your information from unauthorized access or acquisition. We also require by contract (other than in an emergency situations) that third party services providers acting on our behalf or with whom we share your information also undertake to provide such security and confidentiality measures in accordance with industry standards.\n\n\nHOW LONG WE KEEP YOUR INFORMATION\n\nWe may keep the information we collect for as long as necessary to provide products or services to you, to operate our business, to enable us to communicate with you, for our safety, research, evaluation of use, or troubleshooting purposes, or to satisfy our legal or contractual obligations. Where required, we will anonymize or dispose of the information we collect when we no longer need it for the uses described above.",
     "dataPointsIds": ["00903"],
     "required": true,
-    "warning": "",
-    "optInByDefault": false
+    "warning": ""
   },
 
   {
@@ -169,8 +155,7 @@
     "longDescription": "HOW WE MAY SHARE YOUR INFORMATION\n\nWe may share your information as follows for the uses described below (and where required we will obtain additional consent or anonymize the information):\n\nACME Family of Companies:\nWithin the ACME family of companies (for example, ACME, Maven) for the above uses.\n\nEmergency Service Providers:\nWith emergency service providers, such as law enforcement, roadside assistance providers, and ambulance providers, in order to deliver related services (for example, Stolen Vehicle Assistance Services).\n\nBusiness Partners and Independent Third Parties:\nWith business partners, such as SiriusXM in connection with the satellite radio hardware installed on your vehicle and the associated products and services provided by SiriusXM, research institutes,  for research and development purposes (for example, improving highway safety);  dealers, fleet or rental companies, for service maintenance of your vehicle. We may also share data with third parties for marketing activities (with necessary consents) or where you have elected to receive a service from them and/or authorized them to request data from ACME (for example, financial organizations who offer financing for the purchase or lease of ACME vehicles or usage based insurance providers).\n\nService Providers:\nWith our product and service providers who work on our behalf in connection with the above uses, such as wireless service providers (e.g. AT and T), companies that administer our contests and promotions, host and/or operate our website, send communications, perform data analytics, credit card processors, or system providers necessary to process, store, or manage credit card information (we will not otherwise share your credit card information).\n\nWhere Required or Permitted by Law:\nAs required or permitted by law, such as in conjunction with a subpoena, government inquiry, litigation, dispute resolution, or similar legal process, when we believe in good faith that disclosure is necessary to protect our rights, your safety, or the safety of others, to detect, investigate and prevent fraud, or to conduct screening to ensure you are not on any government list of restricted parties.\n\nBusiness Transfers:\nWith a prospective or completed sale, transfer, or financing of a part of a ACME business or its assets.",
     "dataPointsIds": ["00900", "00901", "00902", "00904", "00905"],
     "required": false,
-    "warning": "Opting out of this use case will automatically reduce the amount of points earned from \"Data for ACME Rewards\".  If you opt out of all data sharing, you cannot earn any points.",
-    "optInByDefault": false
+    "warning": "Opting out of this use case will automatically reduce the amount of points earned from \"Data for ACME Rewards\".  If you opt out of all data sharing, you cannot earn any points."
   },
 
   {
@@ -180,8 +165,7 @@
     "longDescription": "HOW WE MAY SHARE YOUR INFORMATION\n\nWe may share your information as follows for the uses described below (and where required we will obtain additional consent or anonymize the information):\n\nACME Family of Companies:\nWithin the ACME family of companies (for example, ACME, Maven) for the above uses.\n\nEmergency Service Providers:\nWith emergency service providers, such as law enforcement, roadside assistance providers, and ambulance providers, in order to deliver related services (for example, Stolen Vehicle Assistance Services).\n\nBusiness Partners and Independent Third Parties:\nWith business partners, such as SiriusXM in connection with the satellite radio hardware installed on your vehicle and the associated products and services provided by SiriusXM, research institutes,  for research and development purposes (for example, improving highway safety);  dealers, fleet or rental companies, for service maintenance of your vehicle. We may also share data with third parties for marketing activities (with necessary consents) or where you have elected to receive a service from them and/or authorized them to request data from ACME (for example, financial organizations who offer financing for the purchase or lease of ACME vehicles or usage based insurance providers).\n\nService Providers:\nWith our product and service providers who work on our behalf in connection with the above uses, such as wireless service providers (e.g. AT and T), companies that administer our contests and promotions, host and/or operate our website, send communications, perform data analytics, credit card processors, or system providers necessary to process, store, or manage credit card information (we will not otherwise share your credit card information).\n\nWhere Required or Permitted by Law:\nAs required or permitted by law, such as in conjunction with a subpoena, government inquiry, litigation, dispute resolution, or similar legal process, when we believe in good faith that disclosure is necessary to protect our rights, your safety, or the safety of others, to detect, investigate and prevent fraud, or to conduct screening to ensure you are not on any government list of restricted parties.\n\nBusiness Transfers:\nWith a prospective or completed sale, transfer, or financing of a part of a ACME business or its assets.",
     "dataPointsIds": ["00900", "00901", "00902", "00905"],
     "required": false,
-    "warning": "Opting out of this use case will automatically reduce the amount of points earned from \"Data for ACME Rewards\".  If you opt out of all data sharing, you cannot earn any points.",
-    "optInByDefault": false
+    "warning": "Opting out of this use case will automatically reduce the amount of points earned from \"Data for ACME Rewards\".  If you opt out of all data sharing, you cannot earn any points."
   },
 
   {
@@ -191,8 +175,7 @@
     "longDescription": "HOW WE SAFEGUARD YOUR INFORMATION\n\nWe maintain reasonable and adequate technical, administrative, and physical security and confidentiality measures designed to help protect your information from unauthorized access or acquisition. We also require by contract (other than in an emergency situations) that third party services providers acting on our behalf or with whom we share your information also undertake to provide such security and confidentiality measures in accordance with industry standards.\n\n\nHOW LONG WE KEEP YOUR INFORMATION\n\nWe may keep the information we collect for as long as necessary to provide products or services to you, to operate our business, to enable us to communicate with you, for our safety, research, evaluation of use, or troubleshooting purposes, or to satisfy our legal or contractual obligations. Where required, we will anonymize or dispose of the information we collect when we no longer need it for the uses described above.",
     "dataPointsIds": ["00900", "00902", "00906"],
     "required": true,
-    "warning": "",
-    "optInByDefault": false
+    "warning": ""
   },
 
   {
@@ -202,8 +185,7 @@
     "longDescription": "HOW WE SAFEGUARD YOUR INFORMATION\n\nWe maintain reasonable and adequate technical, administrative, and physical security and confidentiality measures designed to help protect your information from unauthorized access or acquisition. We also require by contract (other than in an emergency situations) that third party services providers acting on our behalf or with whom we share your information also undertake to provide such security and confidentiality measures in accordance with industry standards.\n\n\nHOW LONG WE KEEP YOUR INFORMATION\n\nWe may keep the information we collect for as long as necessary to provide products or services to you, to operate our business, to enable us to communicate with you, for our safety, research, evaluation of use, or troubleshooting purposes, or to satisfy our legal or contractual obligations. Where required, we will anonymize or dispose of the information we collect when we no longer need it for the uses described above.",
     "dataPointsIds": ["00900", "00902", "00906"],
     "required": true,
-    "warning": "",
-    "optInByDefault": false
+    "warning": ""
   },
 
   {
@@ -213,7 +195,6 @@
     "longDescription": "HOW WE SAFEGUARD YOUR INFORMATION\n\nWe maintain reasonable and adequate technical, administrative, and physical security and confidentiality measures designed to help protect your information from unauthorized access or acquisition. We also require by contract (other than in an emergency situations) that third party services providers acting on our behalf or with whom we share your information also undertake to provide such security and confidentiality measures in accordance with industry standards.\n\n\nHOW LONG WE KEEP YOUR INFORMATION\n\nWe may keep the information we collect for as long as necessary to provide products or services to you, to operate our business, to enable us to communicate with you, for our safety, research, evaluation of use, or troubleshooting purposes, or to satisfy our legal or contractual obligations. Where required, we will anonymize or dispose of the information we collect when we no longer need it for the uses described above.",
     "dataPointsIds": ["00900", "00906"],
     "required": true,
-    "warning": "",
-    "optInByDefault": false
+    "warning": ""
   }
 ]

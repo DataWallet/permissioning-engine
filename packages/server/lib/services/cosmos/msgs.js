@@ -1,23 +1,40 @@
-export const addUseCases = ({useCases, sender}) => ({
-  type: 'permissions/AddUseCases',
+export const addUseCase = ({
+  name,
+  shortDescription,
+  longDescription,
+  required,
+  warning,
+  sender,
+}) => ({
+  type: 'permissions/AddUseCase',
   value: {
-    useCases,
+    name,
+    shortDescription,
+    longDescription,
+    required,
+    warning,
     sender,
   },
 });
 
-export const addDataPointGroups = ({dataPointGroups, sender}) => ({
-  type: 'permissions/AddDataPointGroups',
+export const addDataPointGroup = ({name, description, sender}) => ({
+  type: 'permissions/AddDataPointGroup',
   value: {
-    dataPointGroups,
+    name,
+    description,
     sender,
   },
 });
 
-export const addDataPointGroupsToUseCases = ({requests, sender}) => ({
-  type: 'permissions/AddDataPointGroupsToUseCases',
+export const addDataPointGroupToUseCase = ({
+  dataPointGroupId,
+  useCaseId,
+  sender,
+}) => ({
+  type: 'permissions/AddDataPointGroupToUseCase',
   value: {
-    requests,
+    dataPointGroupId,
+    useCaseId,
     sender,
   },
 });
