@@ -7,6 +7,8 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import UseCaseCategories from '../state/use-case-categories';
 import UseCaseCategoryUseCases from './use-case-category-use-cases';
 import DataPointsGroup from '../state/data-points-group';
+import User from '../state/user';
+import Company from '../state/company';
 import UseCaseContainer from './use-case';
 import DataPointsGroupContainer from './data-points-group';
 import UseCaseCategoryContainer from './use-case-category';
@@ -14,6 +16,8 @@ import UseCaseCategoryContainer from './use-case-category';
 function Configuration({history: {push: redirect}}) {
   const {categories, fetchCategories} = UseCaseCategories.useContainer();
   const {dataPoints, fetchDataPointsGroup} = DataPointsGroup.useContainer();
+  const {user} = User.useContainer();
+  const {company} = Company.useContainer();
 
   useEffect(() => {
     fetchCategories();
@@ -26,7 +30,10 @@ function Configuration({history: {push: redirect}}) {
         exact
         path="/data/use-case-categories"
         render={() => (
-          <Layout>
+          <Layout
+            email={user && user.email}
+            companyName={company && company.name}
+          >
             <Content>
               <Configure
                 data={categories}
