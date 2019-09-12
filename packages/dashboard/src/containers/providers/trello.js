@@ -61,10 +61,13 @@ function TrelloProvider({match: {params}}) {
     if (!boards) {
       fetchBoards();
     }
+  }, [boards, fetchBoards]);
+
+  useEffect(() => {
     if (selectedBoard && selectedBoard !== prevSelectedBoard) {
       fetchLists(selectedBoard);
     }
-  }, [boards, fetchBoards, fetchLists, selectedBoard, prevSelectedBoard]);
+  }, [selectedBoard, prevSelectedBoard, fetchLists]);
 
   useEffect(() => {
     if (!apiSettings || !apiSettings[requestType]) {

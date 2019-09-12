@@ -3,35 +3,29 @@ import ManageDataDetails, {
   ManageDataDetailsPlaceholder,
 } from '@datawallet/ui/screens/manage-data-details';
 import Content from '@datawallet/ui/components/permissioning-app/content';
-import usePrevious from '@datawallet/ui/hooks/use-previous';
+import useDeferredValue from '@datawallet/ui/hooks/use-deferred-value';
 import {Button, Box, Heading} from 'grommet';
 import UseCaseCategory from '../state/use-case-category';
 
 function ManageDataDetailsDisplay({categoryId, useCaseId, onBackButtonClick}) {
   const {
     category,
-    fetching,
     useCasesInProgress,
     error,
     fetch,
     toggle,
   } = UseCaseCategory.useContainer();
-  const wasFetching = usePrevious(fetching);
   const [shouldDisplay, setShouldDisplay] = useState(
     category && category.id === categoryId,
   );
+  const hasAnimated = useDeferredValue(false, true, 1000);
 
   useEffect(() => fetch(categoryId), [categoryId, fetch]);
   useEffect(() => {
-    if (fetching && category && category.id === categoryId) {
+    if (!shouldDisplay && hasAnimated) {
       setShouldDisplay(true);
-      return undefined;
     }
-    const timeout = setTimeout(() => {
-      setShouldDisplay(wasFetching && !fetching);
-    }, 1000);
-    return () => clearTimeout(timeout);
-  }, [category, categoryId, fetching, wasFetching]);
+  }, [shouldDisplay, hasAnimated]);
 
   if (!shouldDisplay) {
     return (

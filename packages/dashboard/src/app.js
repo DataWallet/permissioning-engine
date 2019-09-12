@@ -33,7 +33,7 @@ function App({intl}) {
     if (authenticated) {
       fetchUser();
     }
-  }, [authenticated, authenticating, fetchUser]);
+  }, [authenticated, fetchUser]);
 
   useEffect(() => {
     fetchCompany();

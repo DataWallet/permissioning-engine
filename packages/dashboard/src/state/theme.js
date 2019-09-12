@@ -33,7 +33,6 @@ const debouncedUploadTheme = debounce(
 export function useSyncedTheme() {
   const {fetch: authenticatedFetch} = Authentication.useContainer();
   const {company} = Company.useContainer();
-  const companyId = R.prop('id', company);
 
   const [uploadingImages, setUploadingImages] = useState({
     logoImage: false,
@@ -41,6 +40,7 @@ export function useSyncedTheme() {
   });
   const [theme, setTheme] = useState(makeTheme(readLocalTheme()));
 
+  const companyId = R.prop('id', company);
   const updateTheme = useCallback(
     async newTheme => {
       setTheme(makeTheme(newTheme));
@@ -95,15 +95,17 @@ export function useSyncedTheme() {
     }
   }
 
+  const companyPersonalization = R.prop('personalization', company);
   useEffect(() => {
-    if (company && R.not(R.isEmpty(company.personalization))) {
+    if (R.not(R.isEmpty(companyPersonalization))) {
       const localTheme = readLocalTheme();
-      if (R.not(R.equals(company.personalization, localTheme))) {
-        updateTheme(company.personalization);
+      if (R.not(R.equals(companyPersonalization, localTheme))) {
+        updateTheme(companyPersonalization);
       }
     }
-  }, [company, updateTheme]);
+  }, [companyPersonalization, updateTheme]);
 
+  // NOTE: refactor me
   useEffect(() => {
     Object.keys(uploadingImages).forEach(async type => {
       const file = uploadingImages[type];

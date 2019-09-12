@@ -44,7 +44,7 @@ function ManageDataDisplay() {
     fetchCategories();
     fetchRequests();
     fetchDataPointGroups();
-  }, [fetchCategories, fetchDataPointGroups, fetchRequests]);
+  }, [fetchCategories, fetchRequests, fetchDataPointGroups]);
 
   if (fetching && !categories) {
     return (

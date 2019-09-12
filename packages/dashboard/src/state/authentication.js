@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useState, useCallback} from 'react';
 import {decode} from 'jsonwebtoken';
 import {createContainer} from 'unstated-next';
 import fetch from '../services/fetch';
@@ -34,6 +34,14 @@ export function useAuthentication() {
   const [authenticating, setAuthenticating] = useState(false);
   const [authenticationError, setAuthenticationError] = useState(null);
 
+  const logout = useCallback(() => {
+    setSession(null);
+    setAuthenticated(false);
+    setAuthenticationError(null);
+    setAuthenticating(false);
+    clearSession();
+  }, []);
+
   async function login({email, password}) {
     setAuthenticating(true);
     try {
@@ -59,14 +67,6 @@ export function useAuthentication() {
     } finally {
       setAuthenticating(false);
     }
-  }
-
-  function logout() {
-    setSession(null);
-    setAuthenticated(false);
-    setAuthenticationError(null);
-    setAuthenticating(false);
-    clearSession();
   }
 
   function register() {
