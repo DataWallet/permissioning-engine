@@ -12,15 +12,14 @@ function usePhone({history, location, match}) {
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  async function sendMessage() {
-    setLoading(true);
-    await askPhoneVerification(id, phone);
-    setLoading(false);
-  }
-
   useEffect(() => {
+    async function sendMessage() {
+      setLoading(true);
+      await askPhoneVerification(id, phone);
+      setLoading(false);
+    }
     sendMessage();
-  }, [id]);
+  }, [id, phone]);
 
   async function onConfirm(code) {
     try {

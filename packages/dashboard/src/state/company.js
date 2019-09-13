@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useState, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import Authentication from './authentication';
 import User from './user';
@@ -9,11 +9,11 @@ export function useCompany() {
   const [company, setCompany] = useState(null);
   const [fetching, setFetching] = useState(false);
 
-  async function fetchCompany() {
-    setFetching(true);
-    if (!user || fetching) {
+  const fetchCompany = useCallback(async () => {
+    if (!user || fetching || company) {
       return;
     }
+    setFetching(true);
 
     try {
       const response = await fetch(`companies/${user.companyId}`);
@@ -26,7 +26,7 @@ export function useCompany() {
     } finally {
       setFetching(false);
     }
-  }
+  }, [fetch, fetching, user, company]);
 
   return {
     company,

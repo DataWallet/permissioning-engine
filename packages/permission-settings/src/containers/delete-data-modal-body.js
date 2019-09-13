@@ -18,10 +18,11 @@ export default function DeleteDataModalBody({dataPointGroups}) {
   const [showMore, setShowMore] = useState(false);
   const [useCases, setUseCases] = useState([]);
 
+  const dataPointGroupIds = dataPointGroups.map(x => x.id);
   useEffect(() => {
     function fetchUseCases() {
       return getUseCasesToBeDisabled({
-        dataPointGroupIds: dataPointGroups.map(x => x.id),
+        dataPointGroupIds,
         userId,
         full: true,
         filterOptedOut: false,
@@ -30,7 +31,7 @@ export default function DeleteDataModalBody({dataPointGroups}) {
       );
     }
     fetchUseCases();
-  }, [...dataPointGroups.map(x => x.id)]);
+  }, [].concat(dataPointGroupIds, userId)); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <Box>

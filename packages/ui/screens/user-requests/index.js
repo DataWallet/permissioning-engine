@@ -20,7 +20,7 @@ export default function Requests({highlightedRequestId, requests}) {
       block: 'center',
       inline: 'nearest',
     });
-  }, [highlightedRequestElement.current]);
+  }, []);
 
   return (
     <Content>

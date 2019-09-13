@@ -33,13 +33,11 @@ function App({intl}) {
     if (authenticated) {
       fetchUser();
     }
-  }, [authenticating]);
+  }, [authenticated, fetchUser]);
 
   useEffect(() => {
-    if (user) {
-      fetchCompany();
-    }
-  }, [user]);
+    fetchCompany();
+  }, [fetchCompany]);
 
   const withLayout = Component => {
     return props => {

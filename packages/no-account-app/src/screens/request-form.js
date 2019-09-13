@@ -1,4 +1,4 @@
-import React, {Fragment, useState} from 'react';
+import React, {useState} from 'react';
 
 import RequestForm from '@datawallet/ui/screens/data-lookup/request-form';
 import Back from '@datawallet/ui/components/back';
@@ -16,10 +16,10 @@ const RequestFormContainer = ({history}) => {
   }
 
   return (
-    <Fragment>
+    <>
       <Back url="/" />
       <RequestForm submitting={submitting} onSubmit={handleSubmit} />
-    </Fragment>
+    </>
   );
 };
 

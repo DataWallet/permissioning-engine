@@ -29,7 +29,7 @@ function makeDescription({activity, name}) {
 
 function ActivityDisplay() {
   const {error, fetch, fetching, activity} = Activity.useContainer();
-  useEffect(() => fetch(), []);
+  useEffect(() => fetch(), [fetch]);
 
   if (fetching && !activity) {
     return (

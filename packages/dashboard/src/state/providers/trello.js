@@ -1,11 +1,11 @@
-import {useState, useEffect} from 'react';
+import {useState, useEffect, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import Authentication from '../authentication';
 
 export function useTrello() {
-  const {fetch, session} = Authentication.useContainer();
+  const {fetch} = Authentication.useContainer();
 
   const [boards, setBoards] = useState(null);
   const [lists, setLists] = useState(null);
@@ -16,7 +16,7 @@ export function useTrello() {
     [ACTIONS.LOOKUP]: {},
   });
 
-  async function fetchApiSavedLists() {
+  const fetchApiSavedLists = useCallback(async () => {
     const response = await fetch('/integrations/trello');
     const json = await response.json();
     setApiSettings(state =>
@@ -28,7 +28,11 @@ export function useTrello() {
         state,
       ),
     );
-  }
+  }, [fetch]);
+
+  useEffect(() => {
+    fetchApiSavedLists();
+  }, [fetchApiSavedLists]);
 
   async function saveChanges({
     requestType,
@@ -67,24 +71,21 @@ export function useTrello() {
     );
   }
 
-  async function fetchLists(boardId) {
-    setLists(null);
-    const response = await fetch(
-      `/integrations/trello/boards/${boardId}/lists`,
-    );
-    await response.json().then(
-      R.pipe(
-        R.map(({id, name}) => ({value: id, label: name})),
-        setLists,
-      ),
-    );
-  }
-
-  useEffect(() => {
-    if (session) {
-      fetchApiSavedLists();
-    }
-  }, [session]);
+  const fetchLists = useCallback(
+    async boardId => {
+      setLists(null);
+      const response = await fetch(
+        `/integrations/trello/boards/${boardId}/lists`,
+      );
+      await response.json().then(
+        R.pipe(
+          R.map(({id, name}) => ({value: id, label: name})),
+          setLists,
+        ),
+      );
+    },
+    [fetch],
+  );
 
   return {
     saveChanges,

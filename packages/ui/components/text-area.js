@@ -1,4 +1,4 @@
-import React, {Fragment} from 'react';
+import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import {Box, Text, TextArea as GrommetTextArea} from 'grommet';
@@ -39,7 +39,7 @@ const StyledTextArea = styled(GrommetTextArea)`
 `;
 
 const TextArea = ({placeholder, value, name, onChange, error}) => (
-  <Fragment>
+  <>
     <Box style={{position: 'relative'}}>
       {placeholder && <Placeholder value={value}>{placeholder}</Placeholder>}
       <StyledTextArea
@@ -54,7 +54,7 @@ const TextArea = ({placeholder, value, name, onChange, error}) => (
         </Text>
       )}
     </Box>
-  </Fragment>
+  </>
 );
 
 TextArea.propTypes = {

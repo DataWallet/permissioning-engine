@@ -9,6 +9,7 @@ import {
   LookupRequests,
   DownloadRequests,
 } from '@datawallet/ui/components/dashboard/integrations/data-request/providers/trello';
+import usePrevious from '@datawallet/ui/hooks/use-previous';
 import User from '../../state/user';
 import Trello from '../../state/providers/trello';
 import {DATA_REQUESTS_INTEGRATIONS} from '../../utils/integrations';
@@ -26,11 +27,8 @@ function TrelloProvider({match: {params}}) {
     apiSettings,
   } = Trello.useContainer();
 
-  if (!user) {
-    return null;
-  }
-
   const [selectedBoard, setSelectedBoard] = useState(null);
+  const prevSelectedBoard = usePrevious(selectedBoard);
   const [selectedInitialList, setSelectedInitialList] = useState(null);
   const [selectedFinalList, setSelectedFinalList] = useState(null);
   const [selectedSuccessList, setSelectedSuccessList] = useState(null);
@@ -62,10 +60,14 @@ function TrelloProvider({match: {params}}) {
   useEffect(() => {
     if (!boards) {
       fetchBoards();
-    } else if (selectedBoard) {
+    }
+  }, [boards, fetchBoards]);
+
+  useEffect(() => {
+    if (selectedBoard && selectedBoard !== prevSelectedBoard) {
       fetchLists(selectedBoard);
     }
-  }, [selectedBoard]);
+  }, [selectedBoard, prevSelectedBoard, fetchLists]);
 
   useEffect(() => {
     if (!apiSettings || !apiSettings[requestType]) {
@@ -77,14 +79,15 @@ function TrelloProvider({match: {params}}) {
       return;
     }
     setSelectedBoard(apiSettings[requestType].selectedBoard);
-    if (apiSettings[requestType].selectedBoard) {
-      fetchLists(apiSettings[requestType].selectedBoard);
-    }
     setSelectedInitialList(apiSettings[requestType].selectedInitialList);
     setSelectedFinalList(apiSettings[requestType].selectedFinalList);
     setSelectedSuccessList(apiSettings[requestType].selectedSuccessList);
     setSelectedFailureList(apiSettings[requestType].selectedFailureList);
   }, [apiSettings, requestType]);
+
+  if (!user) {
+    return null;
+  }
 
   function onChangeBoard(board) {
     setSelectedBoard(board);

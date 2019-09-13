@@ -10,7 +10,7 @@ import Requests from '../state/requests';
 
 function RequestsDisplay({highlightedRequestId, categoryId}) {
   const {error, fetch, fetching, requests} = Requests.useContainer();
-  useEffect(() => fetch(), [categoryId]);
+  useEffect(() => fetch(), [categoryId, fetch]);
   // TODO: remove me after the demo
   useInterval(fetch, 5000);
 
