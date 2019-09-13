@@ -1,4 +1,4 @@
-import React, {Fragment, useState} from 'react';
+import React, {useState} from 'react';
 import {isEmail} from 'validator';
 
 import Back from '@datawallet/ui/components/back';
@@ -29,7 +29,7 @@ const ExistingContainer = ({history}) => {
   }
 
   return (
-    <Fragment>
+    <>
       <Back url="/" />
       <Existing
         error={error}
@@ -37,7 +37,7 @@ const ExistingContainer = ({history}) => {
         onCancel={() => history.push('/')}
         onContinue={onContinue}
       />
-    </Fragment>
+    </>
   );
 };
 

@@ -1,4 +1,4 @@
-import React, {Fragment} from 'react';
+import React from 'react';
 import styled from 'styled-components';
 import {lighten} from 'polished';
 import PropTypes from 'prop-types';
@@ -73,7 +73,7 @@ const FormField = ({
   disabled,
   ...props
 }) => (
-  <Fragment>
+  <>
     <Box style={{position: 'relative'}} {...props}>
       {placeholder && (
         <Placeholder disabled={disabled} value={value}>
@@ -96,7 +96,7 @@ const FormField = ({
         {error}
       </Text>
     )}
-  </Fragment>
+  </>
 );
 
 FormField.propTypes = {

@@ -1,4 +1,4 @@
-/* eslint-disable no-console, no-require */
+/* eslint-disable no-console */
 import React from 'react';
 import {addDecorator} from '@storybook/react';
 import {IntlProvider} from 'react-intl';
