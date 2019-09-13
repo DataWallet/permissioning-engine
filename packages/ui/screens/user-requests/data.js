@@ -12,13 +12,11 @@ export default function RequestData({
   status,
   action,
 }) {
-  const showData =
-    action === ACTIONS.LOOKUP ||
-    (action === ACTIONS.DOWNLOAD && status !== STATUSES.DOWNLOAD_READY);
+  const showData = action === ACTIONS.LOOKUP;
   const downloadReady = status === STATUSES.DOWNLOAD_READY;
 
-  if (action !== ACTIONS.LOOKUP) {
-    return null;
+  if (!downloadReady && !showData) {
+    return <Box width="large" />;
   }
 
   return (
@@ -31,55 +29,59 @@ export default function RequestData({
       pad={{horizontal: 'medium'}}
       width="large"
     >
-      <Box
-        direction="row"
-        border={{side: 'bottom', color: 'light-2'}}
-        pad={{vertical: 'medium', horizontal: 'medium'}}
-      >
-        <Box width="xsmall">
-          <FormattedText
-            id="requests-data.address"
-            defaultMessage="Address"
-            color="dark-1"
-          />
-        </Box>
-        <Box pad={{left: 'large'}}>
-          <Text color="dark-2">{address}</Text>
-        </Box>
-      </Box>
-      <Box
-        direction="row"
-        border={{side: 'bottom', color: 'light-2'}}
-        pad={{vertical: 'medium', horizontal: 'medium'}}
-      >
-        <Box width="xsmall">
-          <FormattedText
-            id="requests-data.phone"
-            defaultMessage="Phone"
-            color="dark-1"
-          />
-        </Box>
-        <Box pad={{left: 'large'}}>
-          <Text color="dark-2">{phone}</Text>
-        </Box>
-      </Box>
-      <Box
-        direction="row"
-        border={{side: 'bottom', color: 'light-2'}}
-        pad={{vertical: 'medium', horizontal: 'medium'}}
-      >
-        <Box width="xsmall">
-          <FormattedText
-            id="requests-data.email"
-            defaultMessage="Email"
-            color="dark-1"
-          />
-        </Box>
-        <Box pad={{left: 'large'}}>
-          <Text color="dark-2">{email}</Text>
-        </Box>
-      </Box>
-      {link && (
+      {showData && (
+        <>
+          <Box
+            direction="row"
+            border={{side: 'bottom', color: 'light-2'}}
+            pad={{vertical: 'medium', horizontal: 'medium'}}
+          >
+            <Box width="xsmall">
+              <FormattedText
+                id="requests-data.address"
+                defaultMessage="Address"
+                color="dark-1"
+              />
+            </Box>
+            <Box pad={{left: 'large'}}>
+              <Text color="dark-2">{address}</Text>
+            </Box>
+          </Box>
+          <Box
+            direction="row"
+            border={{side: 'bottom', color: 'light-2'}}
+            pad={{vertical: 'medium', horizontal: 'medium'}}
+          >
+            <Box width="xsmall">
+              <FormattedText
+                id="requests-data.phone"
+                defaultMessage="Phone"
+                color="dark-1"
+              />
+            </Box>
+            <Box pad={{left: 'large'}}>
+              <Text color="dark-2">{phone}</Text>
+            </Box>
+          </Box>
+          <Box
+            direction="row"
+            border={{side: 'bottom', color: 'light-2'}}
+            pad={{vertical: 'medium', horizontal: 'medium'}}
+          >
+            <Box width="xsmall">
+              <FormattedText
+                id="requests-data.email"
+                defaultMessage="Email"
+                color="dark-1"
+              />
+            </Box>
+            <Box pad={{left: 'large'}}>
+              <Text color="dark-2">{email}</Text>
+            </Box>
+          </Box>
+        </>
+      )}
+      {downloadReady && (
         <Box pad={{vertical: 'medium', horizontal: 'medium'}} align="end">
           <Box
             background="primary"
