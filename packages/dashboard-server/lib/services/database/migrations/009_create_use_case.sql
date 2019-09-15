@@ -5,6 +5,6 @@ CREATE TABLE use_case(
     long_description text,
     default_setting boolean NOT NULL,
     warning_message text,
-    required_messsage text,
+    required_message text,
     use_case_category_id serial REFERENCES use_case_categories(id)
 );
