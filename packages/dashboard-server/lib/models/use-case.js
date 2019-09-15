@@ -6,12 +6,13 @@ import {dataPointsGroup as dataPointsGroupModel} from './data-points-group';
  * @typedef {{
  * id: serial
  * title: string
- * shortDescription
- * longDescription
- * defaultSetting
- * warningMessage
- * requiredMessage
- * useCaseCategoryId
+ * shortDescription: string
+ * longDescription: string
+ * defaultSetting: string
+ * warningMessage: string
+ * requiredMessage: string
+ * useCaseCategoryId: string
+ * dataPointsGroup:  [dataPointsGroupModel]
  * }} UseCase
  *
  * @returns {UseCase}
@@ -101,24 +102,97 @@ export async function create({
     const {id} = dp;
     if (id) {
       await query(
-        `UPDATE data_points_group
-                  SET use_case_id=$1
-                  WHERE id=$2`,
+        `INSERT INTO use_case_data_points_group
+        (use_case_id, data_points_group_id)
+        VALUES ($1, $2)
+       `,
         [useCaseRow.id, id],
       );
     }
   });
-  const dataPointsResult = await query(
-    `SELECT * FROM data_points_group WHERE use_case_id=$1`,
+  const resp = await query(
+    `
+      SELECT u.*,
+      (
+        SELECT json_agg(dpg.*)
+        FROM data_points_group dpg
+        JOIN use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
+        where u.id=udp.use_case_id
+      ) as data_points_group
+      FROM use_case u
+      WHERE id=$1
+    `,
     [useCaseRow.id],
   );
-
-  return {
-    ...useCaseRow,
-    dataPointsGroup: dataPointsResult.rows.map(dataPointsGroupModel),
-  };
+  return useCase(resp.rows[0]);
 }
 
-export async function edit() {
-  return {};
+export async function edit({
+  id,
+  title,
+  shortDescription,
+  longDescription,
+  defaultSetting,
+  warningMessage,
+  requiredMessage,
+  dataPointsGroup,
+}) {
+  const result = await query(
+    `
+    UPDATE use_case
+    SET title=$2, short_description=$3, long_description=$4, default_setting=$5, warning_message=$6, required_message=$7
+    WHERE id=$1
+    RETURNING *
+    `,
+    [
+      id,
+      title,
+      shortDescription,
+      longDescription,
+      defaultSetting,
+      warningMessage,
+      requiredMessage,
+    ],
+  );
+
+  await query(
+    `
+    DELETE
+    FROM use_case_data_points_group
+    WHERE use_case_id=$1;
+   `,
+    [id],
+  );
+
+  dataPointsGroup.map(async dpg => {
+    await query(
+      `
+       INSERT INTO use_case_data_points_group
+        (use_case_id, data_points_group_id)
+        VALUES ($1, $2)
+       `,
+      [id, dpg.id],
+    );
+  });
+  return useCase(result.rows[0]);
+}
+
+export async function deleteUseCase({id}) {
+  await query(
+    `
+    DELETE
+    FROM use_case_data_points_group
+    WHERE use_case_id=$1;
+   `,
+    [id],
+  );
+  await query(
+    `
+    DELETE
+    FROM use_case
+    WHERE id=$1
+   `,
+    [id],
+  );
+  return {id};
 }

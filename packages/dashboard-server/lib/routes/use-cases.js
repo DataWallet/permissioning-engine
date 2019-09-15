@@ -1,6 +1,12 @@
 import passport from 'passport';
 import {Router} from 'express';
-import {get, getAllByCategory, create, edit} from '../models/use-case';
+import {
+  get,
+  getAllByCategory,
+  create,
+  edit,
+  deleteUseCase,
+} from '../models/use-case';
 
 const router = Router();
 router
@@ -25,6 +31,13 @@ router
     passport.authenticate('jwt', {session: false}),
     async (req, res) => {
       res.json(await create({...req.body}));
+    },
+  )
+  .delete(
+    '/:id',
+    passport.authenticate('jwt', {session: false}),
+    async (req, res) => {
+      res.json(await deleteUseCase({id: req.params.id}));
     },
   )
   .put(

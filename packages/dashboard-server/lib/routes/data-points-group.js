@@ -1,6 +1,11 @@
 import passport from 'passport';
 import {Router} from 'express';
-import {getAll, create, edit} from '../models/data-points-group';
+import {
+  getAll,
+  create,
+  edit,
+  deleteDataPoints,
+} from '../models/data-points-group';
 
 const router = Router();
 router
@@ -16,6 +21,13 @@ router
     passport.authenticate('jwt', {session: false}),
     async (req, res) => {
       res.json(await create({...req.body}));
+    },
+  )
+  .delete(
+    '/:id',
+    passport.authenticate('jwt', {session: false}),
+    async (req, res) => {
+      res.json(await deleteDataPoints({id: req.params.id}));
     },
   )
   .put(

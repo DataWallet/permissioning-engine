@@ -48,3 +48,23 @@ export async function edit({id, title, description}) {
   );
   return dataPointsGroup(result.rows[0]);
 }
+
+export async function deleteDataPoints({id}) {
+  await query(
+    `
+    DELETE
+    FROM use_case_data_points_group
+    WHERE data_points_group_id=$1;
+   `,
+    [id],
+  );
+  await query(
+    `
+    DELETE
+    FROM data_points_group
+    WHERE id=$1
+   `,
+    [id],
+  );
+  return {id};
+}

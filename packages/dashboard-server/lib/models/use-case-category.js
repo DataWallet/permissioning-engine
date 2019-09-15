@@ -47,3 +47,44 @@ export async function edit({id, title, description}) {
   );
   return category(result.rows[0]);
 }
+
+export async function deleteCategory({id}) {
+  const useCases = await query(
+    `
+    SELECT id
+    FROM use_case
+    WHERE use_case_category_id=$1
+   `,
+    [id],
+  );
+
+  useCases.rows.map(async ({id: useCaseId}) => {
+    await query(
+      `
+      DELETE
+      FROM use_case_data_points_group
+      WHERE use_case_id=$1;
+     `,
+      [useCaseId],
+    );
+
+    await query(
+      `
+      DELETE
+      FROM use_case
+      WHERE id=$1
+     `,
+      [useCaseId],
+    );
+  });
+
+  await query(
+    `
+      DELETE
+      FROM use_case_categories
+      WHERE id=$1
+    `,
+    [id],
+  );
+  return {id};
+}
