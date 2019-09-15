@@ -32,7 +32,7 @@ export default function ConfigurationBox({
   title,
   tipText,
   onDataEditClick,
-  onDeleteClick,
+  onDataDeleteClick,
   onSectionEditClick,
 }) {
   const handleDataEdit = dataItem => {
@@ -108,7 +108,7 @@ export default function ConfigurationBox({
             title={heading}
             description={desc}
             onEditClick={() => handleDataEdit({id, heading, description: desc})}
-            onDeleteClick={onDeleteClick}
+            onDeleteClick={() => onDataDeleteClick({id})}
           />
         ))}
     </Box>
@@ -133,5 +133,5 @@ ConfigurationBox.propTypes = {
   title: PropTypes.string.isRequired,
   tipText: PropTypes.string.isRequired,
   onDataEditClick: PropTypes.func.isRequired,
-  onDeleteClick: PropTypes.func.isRequired,
+  onDataDeleteClick: PropTypes.func.isRequired,
 };

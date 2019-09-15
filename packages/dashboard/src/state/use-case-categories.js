@@ -45,12 +45,23 @@ export function useUseCaseCategory() {
     editAndSetCategory(categories);
   }
 
+  async function deleteCategory({id}) {
+    setFetching(true);
+    await fetch(`/use_case_categories/${id}`, {
+      method: 'DELETE',
+    });
+    // const result = await response.json();
+    setFetching(false);
+    setCategories(categories.filter(cat => cat.id !== id));
+  }
+
   return {
     categories,
     fetching,
     fetchCategories,
     createCategory,
     editCategory,
+    deleteCategory,
   };
 }
 

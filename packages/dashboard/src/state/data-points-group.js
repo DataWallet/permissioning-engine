@@ -45,12 +45,23 @@ export function useDataPointsGroup() {
     editAndSetDataPoints(dataPoints);
   }
 
+  async function deleteDataPointsGroup({id}) {
+    setFetching(true);
+    await fetch(`/data_points_group/${id}`, {
+      method: 'DELETE',
+    });
+    // const result = await response.json();
+    setDataPoints(dataPoints.filter(dpg => dpg.id !== id));
+    setFetching(false);
+  }
+
   return {
     dataPoints,
     fetching,
     fetchDataPointsGroup,
     createDataPointsGroup,
     editDataPointsGroup,
+    deleteDataPointsGroup,
   };
 }
 

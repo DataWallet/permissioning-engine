@@ -6,6 +6,7 @@ import ConfigurationBox from './config-box';
 
 export default function Configure({
   onDataEditClick,
+  onDataDeleteClick,
   data,
   resetForm,
   sectionTitle,
@@ -24,6 +25,7 @@ export default function Configure({
           data={data}
           reset={resetForm}
           onDataEditClick={onDataEditClick}
+          onDataDeleteClick={onDataDeleteClick}
           onSectionEditClick={onSectionEditClick}
           modalContent={modalContent}
           addBtnConfig={{
@@ -69,6 +71,7 @@ Configure.defaultProps = {
 
 Configure.propTypes = {
   onDataEditClick: PropTypes.func.isRequired,
+  onDataDeleteClick: PropTypes.func.isRequired,
   onSectionEditClick: PropTypes.func.isRequired,
   data: PropTypes.arrayOf(
     PropTypes.shape({

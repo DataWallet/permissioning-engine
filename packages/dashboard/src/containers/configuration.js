@@ -14,8 +14,16 @@ import DataPointsGroupContainer from './data-points-group';
 import UseCaseCategoryContainer from './use-case-category';
 
 function Configuration({history: {push: redirect}}) {
-  const {categories, fetchCategories} = UseCaseCategories.useContainer();
-  const {dataPoints, fetchDataPointsGroup} = DataPointsGroup.useContainer();
+  const {
+    categories,
+    fetchCategories,
+    deleteCategory,
+  } = UseCaseCategories.useContainer();
+  const {
+    dataPoints,
+    fetchDataPointsGroup,
+    deleteDataPointsGroup,
+  } = DataPointsGroup.useContainer();
   const {user} = User.useContainer();
   const {company} = Company.useContainer();
 
@@ -41,6 +49,7 @@ function Configuration({history: {push: redirect}}) {
                 onDataEditClick={({id}) =>
                   redirect(`/data/use-case-categories/${id}/use-cases`)
                 }
+                onDataDeleteClick={({id}) => deleteCategory({id})}
                 sectionTitle="How we use your data"
                 sectionDescription="We use your data to improve GM services and occasionally share data with our partners. Choose how we can use your data with the settings below."
                 translationId="use-case-category"
@@ -58,6 +67,7 @@ function Configuration({history: {push: redirect}}) {
                     `/data/use-case-categories/data-points-group/${id}/edit`,
                   )
                 }
+                onDataDeleteClick={({id}) => deleteDataPointsGroup({id})}
                 sectionTitle="Your data"
                 sectionDescription="Select the data you’d like to download, and we’ll prepare a copy for you. You can also request to have your data deleted. This process may take up to seven days."
                 translationId="use-case-category"

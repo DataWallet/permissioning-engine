@@ -30,11 +30,11 @@ const UseCase = ({
   dataPointsGroup,
   longDescription,
   fetching,
-  handleToggleChange,
+  onToggleChange,
   onEditClick,
   onDeleteClick,
   title,
-  optedIn,
+  defaultSetting,
   txDetailsParams,
   shortDescription,
   requiredMessage,
@@ -46,17 +46,6 @@ const UseCase = ({
   );
   const [onConfirmCallback, setOnConfirmCallback] = useState(null);
   const isDefaultPermission = !txDetailsParams.transactionHash;
-
-  function onToggle(toggled) {
-    if (optedIn && warningMessage) {
-      setOnConfirmCallback(() => () => {
-        handleToggleChange(toggled);
-        setOnConfirmCallback(null);
-      });
-    } else {
-      handleToggleChange(toggled);
-    }
-  }
 
   return (
     <Box>
@@ -95,14 +84,24 @@ const UseCase = ({
           <Box gap="small" direction="row">
             <Box pad={{top: 'xsmall'}}>
               <Toggle
-                disabled={fetching}
-                checked={optedIn}
-                onChange={onToggle}
+                checked={defaultSetting}
+                onChange={checked =>
+                  onToggleChange({
+                    checked,
+                    useCaseId: id,
+                    title,
+                    longDescription,
+                    shortDescription,
+                    requiredMessage,
+                    warningMessage,
+                    dataPointsGroup,
+                  })
+                }
                 readOnly={requiredMessage}
               />
             </Box>
             <PopoverMenu
-              onDeleteClick={onDeleteClick}
+              onDeleteClick={() => onDeleteClick({id})}
               onEditClick={() => onEditClick({useCaseId: id})}
             />
           </Box>
@@ -159,26 +158,27 @@ const UseCase = ({
         wrap
         gap="small"
       >
-        {dataPointsGroup.map(entry => (
-          <Box
-            key={entry.id}
-            align="center"
-            justify="center"
-            flex={{shrink: 0}}
-            margin={{bottom: 'small'}}
-            background="light-2"
-            round="medium"
-          >
-            <Badge
-              type="label"
-              label={
-                <Text color="dark-2" size="small" weight={400}>
-                  {entry.title}
-                </Text>
-              }
-            />
-          </Box>
-        ))}
+        {dataPointsGroup &&
+          dataPointsGroup.map(entry => (
+            <Box
+              key={entry.id}
+              align="center"
+              justify="center"
+              flex={{shrink: 0}}
+              margin={{bottom: 'small'}}
+              background="light-2"
+              round="medium"
+            >
+              <Badge
+                type="label"
+                label={
+                  <Text color="dark-2" size="small" weight={400}>
+                    {entry.title}
+                  </Text>
+                }
+              />
+            </Box>
+          ))}
       </Box>
       {permissionModalVisible && (
         <TxDetailsModal
@@ -237,8 +237,8 @@ UseCase.propTypes = {
   title: PropTypes.string.isRequired,
   longDescription: PropTypes.string,
   shortDescription: PropTypes.string.isRequired,
-  handleToggleChange: PropTypes.func.isRequired,
-  optedIn: PropTypes.bool.isRequired,
+  onToggleChange: PropTypes.func.isRequired,
+  defaultSetting: PropTypes.bool.isRequired,
   dataPointsGroup: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.string,

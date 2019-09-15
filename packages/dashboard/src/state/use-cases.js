@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {createContainer} from 'unstated-next';
+import * as R from 'ramda';
 import Authentication from './authentication';
 
 export function useUseCase() {
@@ -13,13 +14,16 @@ export function useUseCase() {
   }
 
   async function fetchUseCase({id}) {
+    setFetching(true);
     const response = await fetch(`/use_case/${id}`);
+    const result = await response.json();
     if (response.ok) {
-      setUseCase(await response.json());
-    } else {
-      const errResponse = await response.json();
-      throw new Error(errResponse.error);
+      setFetching(false);
+      setUseCase(result);
+      return result;
     }
+    setFetching(false);
+    throw new Error(result.error);
   }
 
   async function fetchUseCases({useCaseCategoryId}) {
@@ -45,8 +49,35 @@ export function useUseCase() {
     setUseCases([...useCases, jsonResponse]);
   }
 
-  async function editUseCase() {
-    return undefined;
+  async function editUseCase(form) {
+    setFetching(true);
+    const {id} = form;
+    const response = await fetch(`/use_case/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(form),
+    });
+    const result = await response.json();
+    setFetching(false);
+    const index = R.findIndex(uc => uc.id === result.id, useCases);
+    const editAndSetUseCases = R.pipe(
+      R.update(index, result),
+      setUseCases,
+    );
+    editAndSetUseCases(useCases);
+  }
+
+  async function deleteUseCase({id}) {
+    setFetching(true);
+    await fetch(`/use_case/${id}`, {
+      method: 'DELETE',
+    });
+    // const result = await response.json();
+    setUseCases(useCases.filter(uc => uc.id !== id));
+    setFetching(false);
+  }
+
+  function resetUseCase() {
+    setUseCase(null);
   }
 
   return {
@@ -57,7 +88,9 @@ export function useUseCase() {
     createUseCase,
     fetchUseCase,
     editUseCase,
+    deleteUseCase,
     resetUseCases,
+    resetUseCase,
   };
 }
 

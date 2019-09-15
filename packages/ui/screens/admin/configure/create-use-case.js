@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import PropTypes from 'prop-types';
 import {Box, CheckBox, Keyboard} from 'grommet';
 import Button from '../../../components/button';
@@ -26,6 +26,12 @@ export default function UseCaseForm({
 }) {
   const [warningMessageSelected, setWarningMessage] = useState(false);
   const [requiredMessageSelected, setRequiredMessage] = useState(false);
+
+  useEffect(() => {
+    setWarningMessage(Boolean(warningMessage));
+    setRequiredMessage(Boolean(requiredMessage));
+  }, [warningMessage, requiredMessage]);
+
   return (
     <RoundedBox
       contentBoxStyle={{width: 'large', pad: {top: 'large'}}}
@@ -55,17 +61,7 @@ export default function UseCaseForm({
               }
             />
           </Box>
-          <Keyboard
-            onClick={() =>
-              onSubmit({
-                title,
-                longDescription,
-                shortDescription,
-                dataPointsGroup,
-                defaultSetting,
-              })
-            }
-          >
+          <Keyboard onClick={onSubmit}>
             <>
               <Box
                 margin={{bottom: 'medium'}}
@@ -174,10 +170,13 @@ export default function UseCaseForm({
                     name="dataPointsGroup"
                     onChange={onSelectChange}
                     value={selectedDataPointsGroup}
-                    options={dataPointsGroup.map(d => ({
-                      value: d.id,
-                      label: d.title,
-                    }))}
+                    options={
+                      dataPointsGroup &&
+                      dataPointsGroup.map(d => ({
+                        value: d.id,
+                        label: d.title,
+                      }))
+                    }
                   />
                 </Box>
               </Box>
@@ -256,7 +255,7 @@ UseCaseForm.defaultProps = {
   shortDescription: '',
   longDescription: '',
   defaultSetting: true,
-  dataPointsGroup: [],
+  dataPointsGroup: null,
   id: null,
   warningMessage: '',
   requiredMessage: '',

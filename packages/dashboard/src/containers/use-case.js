@@ -13,12 +13,12 @@ function UseCase({
   history: {push: redirect},
 }) {
   const {
-    useCase,
     fetchUseCase,
     createUseCase,
+    editUseCase,
   } = UseCaseContainer.useContainer();
 
-  const {dataPoints, fetchDataPointsGroup} = DataPointsGroup.useContainer();
+  const {dataPoints} = DataPointsGroup.useContainer();
 
   const [form, setForm] = useState({
     id: null,
@@ -32,54 +32,60 @@ function UseCase({
   });
 
   useEffect(() => {
-    fetchDataPointsGroup();
-  }, []);
-
-  useEffect(() => {
-    if (!useCase && useCaseId) {
-      console.log(useCaseId);
-      fetchUseCase({id: useCaseId});
-    }
-    if (!form.id && useCase) {
+    const getUseCase = async () => {
+      const result = await fetchUseCase({id: useCaseId});
       setForm({
-        ...useCase,
-        selectedDataPointsGroup: useCase.dataPointsGroup.map(dp => ({
+        ...result,
+        selectedDataPointsGroup: result.dataPointsGroup.map(dp => ({
           value: dp.id,
           label: dp.title,
         })),
       });
-    }
-  });
+    };
+    getUseCase();
+  }, []);
 
   const handleInputChange = evt => {
     setForm({...form, [evt.target.name]: evt.target.value});
   };
 
   const handleToggleChange = value => {
-    setForm({...form, defaultOpt: value});
+    setForm({...form, defaultSetting: value});
   };
 
   const handleSelectChange = values => {
     setForm({...form, selectedDataPointsGroup: values});
   };
   const handleSubmit = () => {
+    const {selectedDataPointsGroup} = form;
+    const dpg = selectedDataPointsGroup
+      ? selectedDataPointsGroup.map(d => ({id: d.value}))
+      : [];
+
+    if (form.id) {
+      editUseCase({...form, dataPointsGroup: dpg});
+      return redirect(
+        `/data/use-case-categories/${useCaseCategoryId}/use-cases`,
+      );
+    }
     createUseCase({
       ...form,
       useCaseCategoryId,
-      dataPointsGroup: form.selectedDataPointsGroup.map(d => ({id: d.value})),
+      dataPointsGroup: dpg,
     });
-    redirect(`/data/use-case-categories/${useCaseCategoryId}/use-cases`);
+    return redirect(`/data/use-case-categories/${useCaseCategoryId}/use-cases`);
   };
   return (
     <Content>
       <Back url={`/data/use-case-categories/${useCaseCategoryId}/use-cases`} />
+
       <UseCaseForm
+        {...form}
         dataPointsGroup={dataPoints}
         onToggleChange={handleToggleChange}
         onSelectChange={handleSelectChange}
         onInputChange={handleInputChange}
         onSubmit={handleSubmit}
-        {...form}
       />
     </Content>
   );

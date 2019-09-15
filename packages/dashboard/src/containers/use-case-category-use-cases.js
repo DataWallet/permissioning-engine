@@ -16,7 +16,13 @@ function UseCaseCategory({
 }) {
   const {categories} = UseCaseCategories.useContainer();
 
-  const {useCases, fetchUseCases, resetUseCases} = UseCaseState.useContainer();
+  const {
+    useCases,
+    fetchUseCases,
+    resetUseCases,
+    editUseCase,
+    deleteUseCase,
+  } = UseCaseState.useContainer();
   const [selectedCategory, setSelectedCategory] = useState(null);
 
   const selectCategory = () => {
@@ -41,6 +47,10 @@ function UseCaseCategory({
     if (selectedCategory && !useCases)
       fetchUseCases({useCaseCategoryId: selectedCategory.id});
   });
+
+  const handleUseCaseToggleChange = ({useCaseId, checked, ...useCase}) => {
+    editUseCase({id: useCaseId, defaultSetting: checked, ...useCase});
+  };
 
   return (
     <Content>
@@ -67,6 +77,8 @@ function UseCaseCategory({
           <RoundedBox
             render={() => (
               <UseCase
+                onDeleteClick={({id}) => deleteUseCase({id})}
+                onToggleChange={uc => handleUseCaseToggleChange(uc)}
                 onEditClick={({useCaseId}) =>
                   redirect(
                     `/data/use-case-categories/${selectedCategory &&
