@@ -33,8 +33,6 @@ const get = url => fetch(SERVER_URL + url).then(x => x.json());
  * 6. add categories
  */
 (async function main() {
-  console.log('Hola');
-
   const [roles, useCases, categories, dataPointGroups] = await Promise.all(
     files.map(file =>
       readFile(join(__dirname, file))

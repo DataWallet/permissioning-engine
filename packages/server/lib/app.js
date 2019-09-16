@@ -210,8 +210,6 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
 
 app.post('/rbac/roles', async (req, res) => {
   const {name, description} = req.body;
-  console.log({name});
-  console.log({description});
   const action = createRole({
     name,
     description,
