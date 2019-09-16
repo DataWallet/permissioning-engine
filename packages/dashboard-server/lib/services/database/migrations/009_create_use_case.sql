@@ -6,5 +6,5 @@ CREATE TABLE use_case(
     default_setting boolean NOT NULL,
     warning_message text,
     required_message text,
-    use_case_category_id serial REFERENCES use_case_categories(id)
+    use_case_category_id serial REFERENCES use_case_categories(id) ON DELETE CASCADE
 );

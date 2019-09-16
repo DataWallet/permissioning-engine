@@ -12,7 +12,7 @@ import {dataPointsGroup as dataPointsGroupModel} from './data-points-group';
  * warningMessage: string
  * requiredMessage: string
  * useCaseCategoryId: string
- * dataPointsGroup:  [dataPointsGroupModel]
+ * dataPointsGroup:  dataPointsGroupModel[]
  * }} UseCase
  *
  * @returns {UseCase}
@@ -98,18 +98,20 @@ export async function create({
     ],
   );
   const useCaseRow = useCase(result.rows[0]);
-  dataPointsGroup.map(async dp => {
-    const {id} = dp;
-    if (id) {
-      await query(
-        `INSERT INTO use_case_data_points_group
+  await Promise.all(
+    dataPointsGroup.map(async dp => {
+      const {id} = dp;
+      if (id) {
+        await query(
+          `INSERT INTO use_case_data_points_group
         (use_case_id, data_points_group_id)
         VALUES ($1, $2)
        `,
-        [useCaseRow.id, id],
-      );
-    }
-  });
+          [useCaseRow.id, id],
+        );
+      }
+    }),
+  );
   const resp = await query(
     `
       SELECT u.*,
@@ -159,33 +161,27 @@ export async function edit({
     `
     DELETE
     FROM use_case_data_points_group
-    WHERE use_case_id=$1;
+    WHERE use_case_id=$1
    `,
     [id],
   );
 
-  dataPointsGroup.map(async dpg => {
-    await query(
-      `
+  await Promise.all(
+    dataPointsGroup.map(dpg =>
+      query(
+        `
        INSERT INTO use_case_data_points_group
         (use_case_id, data_points_group_id)
         VALUES ($1, $2)
        `,
-      [id, dpg.id],
-    );
-  });
+        [id, dpg.id],
+      ),
+    ),
+  );
   return useCase(result.rows[0]);
 }
 
 export async function deleteUseCase({id}) {
-  await query(
-    `
-    DELETE
-    FROM use_case_data_points_group
-    WHERE use_case_id=$1;
-   `,
-    [id],
-  );
   await query(
     `
     DELETE
