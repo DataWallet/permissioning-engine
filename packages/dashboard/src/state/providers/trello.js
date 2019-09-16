@@ -1,38 +1,20 @@
-import {useState, useEffect, useCallback} from 'react';
+import {useState, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
-import {ACTIONS} from '@datawallet/constants/cosmos';
 import Authentication from '../authentication';
+import Company from '../company';
 
 export function useTrello() {
   const {fetch} = Authentication.useContainer();
+  const {
+    apiSettings,
+    fetchApiSettings,
+    saveApiSettings,
+    savingApiSettings,
+  } = Company.useContainer();
 
   const [boards, setBoards] = useState(null);
   const [lists, setLists] = useState(null);
-  const [saving, setSaving] = useState(false);
-  const [apiSettings, setApiSettings] = useState({
-    [ACTIONS.DOWNLOAD]: {},
-    [ACTIONS.DELETE]: {},
-    [ACTIONS.LOOKUP]: {},
-  });
-
-  const fetchApiSavedLists = useCallback(async () => {
-    const response = await fetch('/integrations/trello');
-    const json = await response.json();
-    setApiSettings(state =>
-      json.reduce(
-        (acc, row) => ({
-          ...acc,
-          [row.action]: row.settings,
-        }),
-        state,
-      ),
-    );
-  }, [fetch]);
-
-  useEffect(() => {
-    fetchApiSavedLists();
-  }, [fetchApiSavedLists]);
 
   async function saveChanges({
     requestType,
@@ -42,23 +24,14 @@ export function useTrello() {
     selectedSuccessList,
     selectedFailureList,
   }) {
-    try {
-      setSaving(true);
-      await fetch('/integrations/trello', {
-        method: 'PUT',
-        body: JSON.stringify({
-          requestType,
-          selectedBoard,
-          selectedInitialList,
-          selectedFinalList,
-          selectedSuccessList,
-          selectedFailureList,
-        }),
-      });
-      await fetchApiSavedLists();
-    } finally {
-      setSaving(false);
-    }
+    await saveApiSettings('trello', {
+      requestType,
+      selectedBoard,
+      selectedInitialList,
+      selectedFinalList,
+      selectedSuccessList,
+      selectedFailureList,
+    });
   }
 
   async function fetchBoards() {
@@ -88,13 +61,16 @@ export function useTrello() {
   );
 
   return {
+    fetchApiSettings: useCallback(() => fetchApiSettings('trello'), [
+      fetchApiSettings,
+    ]),
     saveChanges,
     fetchBoards,
     fetchLists,
     boards,
     lists,
-    apiSettings,
-    saving,
+    apiSettings: apiSettings.trello || apiSettings.default,
+    saving: savingApiSettings,
   };
 }
 

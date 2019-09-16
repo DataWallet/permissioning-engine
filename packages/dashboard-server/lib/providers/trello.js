@@ -6,8 +6,10 @@ import {findByUserIdAndServiceName as findCreds} from '../models/third-party-cre
 import {saveSettings as saveSettingsToDb} from '../models/third-party-integrations';
 import {findUser} from '../models/user';
 
+export const PROVIDER_NAME = 'trello';
+
 async function getCredentials({userId}) {
-  const credentials = await findCreds(userId, 'trello');
+  const credentials = await findCreds(userId, PROVIDER_NAME);
   if (!credentials) {
     throw new Error(`Trello is not connected for user ${userId}`);
   }
@@ -98,7 +100,7 @@ export async function saveSettings({
   return saveSettingsToDb({
     companyId: user.companyId,
     action: requestType,
-    serviceName: 'trello',
+    serviceName: PROVIDER_NAME,
     settings: {
       selectedBoard,
       selectedInitialList,

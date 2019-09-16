@@ -25,6 +25,7 @@ function TrelloProvider({match: {params}}) {
     boards,
     lists,
     apiSettings,
+    fetchApiSettings,
   } = Trello.useContainer();
 
   const [selectedBoard, setSelectedBoard] = useState(null);
@@ -56,6 +57,10 @@ function TrelloProvider({match: {params}}) {
       shouldSaveFinalList ||
       shouldSaveSuccessList ||
       shouldSaveFailureList);
+
+  useEffect(() => {
+    fetchApiSettings();
+  }, [fetchApiSettings]);
 
   useEffect(() => {
     if (!boards) {

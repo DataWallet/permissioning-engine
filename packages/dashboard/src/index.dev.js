@@ -6,6 +6,7 @@ import {Text} from 'grommet';
 import * as ReactErrorOverlay from 'react-error-overlay';
 
 import '@datawallet/ui/css/base.css';
+import '@datawallet/ui/css/dashboard.css';
 
 import prepareTranslationsMessages from '@datawallet/intl';
 import translations from './translations';

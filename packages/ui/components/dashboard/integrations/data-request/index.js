@@ -30,6 +30,17 @@ const CustomTab = styled(Tab).attrs(({active}) => ({
   }
 `;
 
+const BgBox = styled(Box)`
+  position: absolute;
+  opacity: 0.1;
+  z-index: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  right: 0;
+`;
+
 // eslint-disable-next-line react/prop-types
 function Body({children, history, apiName, match}) {
   const tabs = [
@@ -70,12 +81,26 @@ function Body({children, history, apiName, match}) {
 }
 const RoutedBody = withRouter(Body);
 
-export default function DataRequest({onSave, srcSet, apiName, children}) {
+export default function DataRequest({
+  onSave,
+  srcSet,
+  apiName,
+  highlighted,
+  children,
+}) {
   return (
     <RoundedBox
-      headerPadding={{horizontal: 'large', bottom: 'large', top: 'medium'}}
+      headerPadding="0px"
       headerRender={() => (
-        <Box direction="row" align="center" justify="between" width="600px">
+        <Box
+          direction="row"
+          align="center"
+          justify="between"
+          width="600px"
+          pad={{horizontal: 'large', bottom: 'large', top: 'medium'}}
+          style={{position: 'relative'}}
+        >
+          {highlighted && <BgBox background="primary" fill />}
           <Image
             srcSet={srcSet
               .map((url, index) => `${url} ${index + 1}x`)

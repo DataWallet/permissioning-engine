@@ -51,7 +51,8 @@
     "react-router-dom": "^5.0.1",
     "sanitize.css": "^10.0.0",
     "styled-components": "^4.3.2",
-    "unstated-next": "^1.1.0"
+    "unstated-next": "^1.1.0",
+    "validator": "^11.1.0"
   },
   "devDependencies": {
     "@babel/core": "^7.5.5",
