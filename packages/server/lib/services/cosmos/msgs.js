@@ -73,3 +73,21 @@ export const updateUserDataPointRequestGroup = ({
     sender,
   },
 });
+
+export const createRole = ({name, description, sender}) => ({
+  type: 'rbac/CreateRole',
+  value: {
+    name,
+    description,
+    sender,
+  },
+});
+
+export const addAccountToRole = ({role, account, sender}) => ({
+  type: 'rbac/AddAccountToRole',
+  value: {
+    role,
+    account,
+    sender,
+  },
+});

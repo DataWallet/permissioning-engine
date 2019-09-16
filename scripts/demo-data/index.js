@@ -5,7 +5,12 @@ import fetch from 'isomorphic-fetch';
 
 const {readFile} = promises;
 
-const files = ['./use_case.json', 'category.json', 'data_point.json'];
+const files = [
+  'roles.json',
+  './use_case.json',
+  'category.json',
+  'data_point.json',
+];
 const SERVER_URL = process.env.SERVER_URL || 'http://localhost:5000';
 
 const post = (url, body) =>
@@ -20,19 +25,37 @@ const post = (url, body) =>
 const get = url => fetch(SERVER_URL + url).then(x => x.json());
 
 /**
- * 1. add use cases
- * 2. add data point groups
- * 3. assign data point groups to use cases
- * 4. add categories
+ * 1. add roles
+ * 2. add users to roles
+ * 3. add use cases
+ * 4. add data point groups
+ * 5. assign data point groups to use cases
+ * 6. add categories
  */
 (async function main() {
-  const [useCases, categories, dataPointGroups] = await Promise.all(
+  console.log('Hola');
+
+  const [roles, useCases, categories, dataPointGroups] = await Promise.all(
     files.map(file =>
       readFile(join(__dirname, file))
         .then(b => b.toString())
         .then(s => JSON.parse(s)),
     ),
   );
+
+  for (const role of roles) {
+    const rLog = `adding ${role.name} role`;
+    console.time(rLog);
+    await post('/rbac/roles', {name: role.name, description: role.description});
+    console.timeEnd(rLog);
+
+    for (const account of role.accounts) {
+      const uLog = `adding ${account} to ${role.name}`;
+      console.time(uLog);
+      await post(`/rbac/roles/${role.name}/accounts/${account}`);
+      console.timeEnd(uLog);
+    }
+  }
 
   const ucLog = `adding ${useCases.length} usecases`;
   console.time(ucLog);

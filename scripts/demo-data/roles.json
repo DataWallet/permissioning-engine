@@ -1,0 +1,15 @@
+[
+  {
+    "id": "100",
+    "name": "admin",
+    "description": "Admin Role",
+    "accounts": ["cosmos1xrrz0ex7zsvqfg3twdjx9m3zjmk36fnqe4wpgu"]
+  },
+
+  {
+    "id": "101",
+    "name": "support",
+    "description": "Support Role",
+    "accounts": []
+  }
+]
