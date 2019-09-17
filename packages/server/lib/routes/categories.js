@@ -24,9 +24,9 @@ router.get('/:categoryId', async (req, res) => {
     const {name, description, useCaseIds} = category;
     const useCases = await Promise.all(
       useCaseIds.map(async useCaseId =>
-        fetch(
-          `${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`,
-        ).then(cosmosRes => cosmosRes.json()),
+        fetch(`${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`)
+          .then(cosmosRes => cosmosRes.json())
+          .then(cosmosResJson => cosmosResJson.result),
       ),
     );
     res.json({

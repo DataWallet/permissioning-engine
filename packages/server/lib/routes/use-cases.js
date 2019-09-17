@@ -38,7 +38,12 @@ router.post('/', async (req, res) => {
 router.get('/:useCaseId', (req, res) =>
   fetch(
     `${config.cosmosRestUrl}/permissions/use-cases/${req.params.useCaseId}`,
-  ).then(x => x.json().then(json => res.json(json))),
+  ).then(x =>
+    x
+      .json()
+      .then(j => j.result)
+      .then(json => res.json(json)),
+  ),
 );
 
 router.post('/add-data-point-groups-to-use-cases', async (req, res) => {
@@ -56,6 +61,7 @@ router.get('/:useCaseId/opted-out-users', (req, res) => {
     `${config.cosmosRestUrl}/permissions/use-cases/${req.params.useCaseId}/opted-out-users`,
   )
     .then(cosmosRes => cosmosRes.json())
+    .then(cosmosResJson => cosmosResJson.result)
     .then(json => res.json(json));
 });
 
