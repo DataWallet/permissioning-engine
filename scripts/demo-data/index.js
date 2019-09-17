@@ -1,7 +1,35 @@
 import {promises} from 'fs';
 import {join} from 'path';
 
-import fetch from 'isomorphic-fetch';
+import isomorphicFetch from 'isomorphic-fetch';
+
+async function fetch(...args) {
+  const response = await isomorphicFetch(...args);
+  const text = await response.text();
+  try {
+    let json;
+    if ([201, 204].includes(response.status)) {
+      json = null;
+    } else {
+      try {
+        json = JSON.parse(text);
+      } catch (_) {
+        throw new Error('Couldnt parse JSON response: ' + text);
+      }
+    }
+
+    if (!response.ok) {
+      const {error, status} = json;
+      throw new Error(
+        `Error while fetching: status=${status}, message=${error}`,
+      );
+    }
+    return json;
+  } catch (e) {
+    console.error(e);
+    process.exit(1);
+  }
+}
 
 const {readFile} = promises;
 
