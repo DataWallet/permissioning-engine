@@ -10,7 +10,6 @@ export const adminData = getNewWalletFromSeed(adminMnemonic);
 
 export default async function sendSignedMessage(action) {
   const {cosmosAddress, publicKey, privateKey} = adminData;
-
   const cosmosResult = await cosmos.send(
     cosmosAddress,
     {gas: '5000000', memo: ''},

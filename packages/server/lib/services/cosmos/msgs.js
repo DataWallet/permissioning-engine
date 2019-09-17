@@ -1,40 +1,23 @@
-export const addUseCase = ({
-  name,
-  shortDescription,
-  longDescription,
-  required,
-  warning,
-  sender,
-}) => ({
-  type: 'permissions/AddUseCase',
+export const addUseCases = ({useCases, sender}) => ({
+  type: 'permissions/AddUseCases',
   value: {
-    name,
-    shortDescription,
-    longDescription,
-    required,
-    warning,
+    useCases,
     sender,
   },
 });
 
-export const addDataPointGroup = ({name, description, sender}) => ({
-  type: 'permissions/AddDataPointGroup',
+export const addDataPointGroups = ({dataPointGroups, sender}) => ({
+  type: 'permissions/AddDataPointGroups',
   value: {
-    name,
-    description,
+    dataPointGroups,
     sender,
   },
 });
 
-export const addDataPointGroupToUseCase = ({
-  dataPointGroupId,
-  useCaseId,
-  sender,
-}) => ({
-  type: 'permissions/AddDataPointGroupToUseCase',
+export const addDataPointGroupsToUseCases = ({requests, sender}) => ({
+  type: 'permissions/AddDataPointGroupsToUseCases',
   value: {
-    dataPointGroupId,
-    useCaseId,
+    requests,
     sender,
   },
 });
@@ -53,6 +36,16 @@ export const removeOptedOutUseCaseFromUser = ({useCaseId, user, sender}) => ({
   value: {
     useCaseId,
     user,
+    sender,
+  },
+});
+
+export const setUserIdentity = ({user, address, disabled, sender}) => ({
+  type: 'identity/SetUserIdentity',
+  value: {
+    user,
+    address,
+    disabled,
     sender,
   },
 });
@@ -87,6 +80,24 @@ export const updateUserDataPointRequestGroup = ({
     dataPointGroupId,
     dataPointGroupRequestId,
     status,
+    sender,
+  },
+});
+
+export const createRole = ({name, description, sender}) => ({
+  type: 'rbac/CreateRole',
+  value: {
+    name,
+    description,
+    sender,
+  },
+});
+
+export const addAccountToRole = ({role, account, sender}) => ({
+  type: 'rbac/AddAccountToRole',
+  value: {
+    role,
+    account,
     sender,
   },
 });
