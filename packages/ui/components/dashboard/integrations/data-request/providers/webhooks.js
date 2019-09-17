@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import {Box, Markdown} from 'grommet';
 import {string, func} from 'prop-types';
+import CodeSnippet from '../../../../code-snippet';
 import ClipboardField from '../../../../clipboard';
 import FormField from '../../../../form-field';
 import FormattedText from '../../../../formatted-text';
@@ -67,8 +68,7 @@ export function DownloadRequests({
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          {/* eslint-disable-next-line */}
-          <Markdown children={payloadExample} />
+          <CodeSnippet code={payloadExample} />
         </Box>
       </Section>
       <Section>
@@ -151,8 +151,7 @@ export function DeletionRequests({
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          {/* eslint-disable-next-line */}
-          <Markdown children={payloadExample} />
+          <CodeSnippet code={payloadExample} />
         </Box>
       </Section>
       <Section>
@@ -228,8 +227,7 @@ export function LookupRequests({
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          {/* eslint-disable-next-line */}
-          <Markdown children={payloadExample} />
+          <CodeSnippet code={payloadExample} />
         </Box>
       </Section>
       <Section>
