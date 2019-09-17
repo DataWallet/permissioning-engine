@@ -52,12 +52,14 @@ export async function findByUserId(userId) {
 }
 
 export async function updatePersonalization(companyId, json) {
-  await query(
+  const result = await query(
     `
     UPDATE companies
     SET personalization = $2
     WHERE id = $1
+    RETURNING *
   `,
     [companyId, json],
   );
+  return company(result.rows[0]);
 }

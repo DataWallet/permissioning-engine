@@ -6,6 +6,7 @@ import {query} from '../services/database/query';
  * id: serial
  * title: string
  * description: string
+ * dataObjectId: string
  * }} DataPointsGroup
  *
  * @returns {DataPointsGroup}
@@ -18,6 +19,7 @@ export const dataPointsGroup = row => {
   return {
     id: String(row.id),
     title: row.title,
+    dataObjectId: row.data_object_id,
     description: row.description,
   };
 };
@@ -27,13 +29,13 @@ export async function getAll() {
   return result.rows.map(dataPointsGroup);
 }
 
-export async function create({title, description}) {
+export async function create({title, description, dataObjectId}) {
   const result = await query(
     `INSERT INTO data_points_group
-                             (title, description)
-                             VALUES ($1, $2)
+                             (title, description, data_object_id)
+                             VALUES ($1, $2, $3)
                              RETURNING *`,
-    [title, description],
+    [title, description, dataObjectId],
   );
   return dataPointsGroup(result.rows[0]);
 }

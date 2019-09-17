@@ -139,12 +139,11 @@ export async function edit({
   requiredMessage,
   dataPointsGroup,
 }) {
-  const result = await query(
+  await query(
     `
     UPDATE use_case
     SET title=$2, short_description=$3, long_description=$4, default_setting=$5, warning_message=$6, required_message=$7
     WHERE id=$1
-    RETURNING *
     `,
     [
       id,
@@ -177,6 +176,20 @@ export async function edit({
         [id, dpg.id],
       ),
     ),
+  );
+  const result = await query(
+    `
+    SELECT u.*,
+    (
+      SELECT json_agg(dpg.*)
+      FROM data_points_group dpg
+      JOIN use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
+      where u.id=udp.use_case_id
+    ) as data_points_group
+    FROM use_case u
+    WHERE id=$1
+    `,
+    [id],
   );
   return useCase(result.rows[0]);
 }
