@@ -183,7 +183,7 @@ export default function MenuItems({
                   />
                 </MenuItemBox>
               </MenuLink>
-              <MenuLink to="/brand">
+              <MenuLink to="/branding">
                 <MenuItemBox size={size}>
                   <FormattedText
                     id="menu.brand"

@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {Button} from 'grommet';
-import Container from '@datawallet/ui';
+import Container from '@datawallet/ui/components/container';
 import TxDetailsModal from '@datawallet/ui/modals/permissioning-app/tx-details-modal';
 import {storiesOf} from '@storybook/react';
 import theme from '../../../utils/theme';

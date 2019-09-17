@@ -20,11 +20,11 @@
   "scripts": {
     "test": "echo WARNING: no tests for @datawallet/dashboard",
     "clean": "rm -r dist .cache || exit 0",
-    "build:minified": "parcel build src/index.html",
-    "build:debug": "parcel build src/index.html --no-minify",
+    "build:minified": "parcel build src/index.prod.html",
+    "build:debug": "parcel build src/index.prod.html --no-minify",
     "build": "yarn clean && yarn build:minified",
     "dev": "yarn watch",
-    "watch": "yarn clean && PORT=1235 parcel src/index.html"
+    "watch": "yarn clean && PORT=1235 parcel src/index.dev.html"
   },
   "bugs": {
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
@@ -44,13 +44,15 @@
     "ramda": "^0.26.1",
     "react": "^16.8.6",
     "react-dom": "^16.8.6",
+    "react-error-overlay": "^6.0.1",
     "react-helmet": "^5.2.1",
     "react-intl": "^2.9.0",
     "react-router": "^5.0.1",
     "react-router-dom": "^5.0.1",
     "sanitize.css": "^10.0.0",
     "styled-components": "^4.3.2",
-    "unstated-next": "^1.1.0"
+    "unstated-next": "^1.1.0",
+    "validator": "^11.1.0"
   },
   "devDependencies": {
     "@babel/core": "^7.5.5",

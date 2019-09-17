@@ -4,7 +4,7 @@ import {Switch, Redirect, Route} from 'react-router';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import DataRequest from '@datawallet/ui/components/dashboard/integrations/data-request';
 import * as Providers from '@datawallet/ui/components/dashboard/integrations/data-request/providers';
-import Container from '@datawallet/ui';
+import Container from '@datawallet/ui/components/container';
 import {action} from '@storybook/addon-actions';
 import * as integrationImages from '@datawallet/ui/images/integrations';
 import theme from '../../../../utils/theme';

@@ -1,4 +1,4 @@
 import trello from './trello';
+import webhooks from './webhooks';
 
-// eslint-disable-next-line import/prefer-default-export
-export {trello};
+export {trello, webhooks};

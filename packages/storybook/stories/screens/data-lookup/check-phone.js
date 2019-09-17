@@ -1,7 +1,7 @@
 import React from 'react';
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
-import Container from '@datawallet/ui';
+import Container from '@datawallet/ui/components/container';
 import CheckPhone from '@datawallet/ui/screens/data-lookup/check-phone';
 import theme from '../../../utils/theme';
 

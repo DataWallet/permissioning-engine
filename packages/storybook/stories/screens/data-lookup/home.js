@@ -1,6 +1,6 @@
 import React from 'react';
 import {storiesOf} from '@storybook/react';
-import Container from '@datawallet/ui';
+import Container from '@datawallet/ui/components/container';
 import {action} from '@storybook/addon-actions';
 import Home from '@datawallet/ui/screens/data-lookup/home';
 import theme from '../../../utils/theme';

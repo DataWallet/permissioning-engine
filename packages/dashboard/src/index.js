@@ -1,19 +1,15 @@
 import React from 'react';
-import {render} from 'react-dom';
 import {IntlProvider} from 'react-intl';
 import {BrowserRouter as Router} from 'react-router-dom';
 import {Text} from 'grommet';
 
 import '@datawallet/ui/css/base.css';
 
-import prepareTranslationsMessages from '@datawallet/intl';
-import translations from './translations';
-
 import CombinedProvider from './state/combined';
 import App from './app';
 
-prepareTranslationsMessages(translations).then(messages => {
-  render(
+export default function Root({messages}) {
+  return (
     <Router>
       <IntlProvider
         messages={messages[navigator.language]}
@@ -24,7 +20,6 @@ prepareTranslationsMessages(translations).then(messages => {
           <App />
         </CombinedProvider>
       </IntlProvider>
-    </Router>,
-    document.getElementById('root'),
+    </Router>
   );
-});
+}

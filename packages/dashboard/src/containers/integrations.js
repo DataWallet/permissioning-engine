@@ -20,6 +20,7 @@ import * as providers from './providers';
  * }[]}
  */
 const availableConfigurations = [
+  DATA_REQUESTS_INTEGRATIONS.webhooks,
   DATA_REQUESTS_INTEGRATIONS.atlassian,
   DATA_REQUESTS_INTEGRATIONS.salesforce,
   DATA_REQUESTS_INTEGRATIONS.trello,

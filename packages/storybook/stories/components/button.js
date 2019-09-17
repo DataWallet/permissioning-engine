@@ -1,7 +1,7 @@
 import React from 'react';
 import {Box, Text} from 'grommet';
 import {action} from '@storybook/addon-actions';
-import Container from '@datawallet/ui';
+import Container from '@datawallet/ui/components/container';
 import Button from '@datawallet/ui/components/button';
 import {storiesOf} from '@storybook/react';
 import theme from '../../utils/theme';

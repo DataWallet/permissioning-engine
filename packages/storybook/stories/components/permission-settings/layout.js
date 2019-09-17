@@ -1,6 +1,6 @@
 import React from 'react';
 import StoryRouter from 'storybook-react-router';
-import Container from '@datawallet/ui';
+import Container from '@datawallet/ui/components/container';
 import {storiesOf} from '@storybook/react';
 import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import ManageData from '@datawallet/ui/screens/manage-data';

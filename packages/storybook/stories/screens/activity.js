@@ -1,6 +1,6 @@
 import React from 'react';
 import StoryRouter from 'storybook-react-router';
-import Container from '@datawallet/ui';
+import Container from '@datawallet/ui/components/container';
 import {storiesOf} from '@storybook/react';
 import Activity from '@datawallet/ui/screens/activity';
 import theme from '../../utils/theme';
@@ -18,20 +18,20 @@ const activities = [
         {
           description: 'Marketing',
           name: 'useCaseId',
-          value: 'marketing'
+          value: 'marketing',
         },
         {
           description: 'Your Blockchain ID',
           name: 'sender',
-          value: 'cosmos1234'
-        }
+          value: 'cosmos1234',
+        },
       ],
       blockNumber: '1',
       date: 'date',
       explorerUrl: 'https://example.org',
       transactionHash: 'hash',
-    }
-   },
+    },
+  },
   {
     id: 2,
     date: '23/08/2019 13:17',
@@ -44,19 +44,19 @@ const activities = [
         {
           description: 'Marketing',
           name: 'useCaseId',
-          value: 'marketing'
+          value: 'marketing',
         },
         {
           description: 'Your Blockchain ID',
           name: 'sender',
-          value: 'cosmos1234'
-        }
+          value: 'cosmos1234',
+        },
       ],
       blockNumber: '1',
       date: 'date',
       explorerUrl: 'https://example.org',
       transactionHash: 'hash',
-    }
+    },
   },
   {
     id: 3,
@@ -70,19 +70,19 @@ const activities = [
         {
           description: 'Marketing',
           name: 'useCaseId',
-          value: 'marketing'
+          value: 'marketing',
         },
         {
           description: 'Your Blockchain ID',
           name: 'sender',
-          value: 'cosmos1234'
-        }
+          value: 'cosmos1234',
+        },
       ],
       blockNumber: '1',
       date: 'date',
       explorerUrl: 'https://example.org',
       transactionHash: 'hash',
-    }
+    },
   },
   {
     id: 4,
@@ -96,19 +96,19 @@ const activities = [
         {
           description: 'Marketing',
           name: 'useCaseId',
-          value: 'marketing'
+          value: 'marketing',
         },
         {
           description: 'Your Blockchain ID',
           name: 'sender',
-          value: 'cosmos1234'
-        }
+          value: 'cosmos1234',
+        },
       ],
       blockNumber: '1',
       date: 'date',
       explorerUrl: 'https://example.org',
       transactionHash: 'hash',
-    }
+    },
   },
 ];
 

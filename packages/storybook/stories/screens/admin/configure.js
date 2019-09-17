@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import Container from '@datawallet/ui';
+import Container from '@datawallet/ui/components/container';
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import Configure from '@datawallet/ui/screens/admin/configure';
