@@ -1,17 +1,13 @@
 import {Router} from 'express';
-import fetch from 'isomorphic-fetch';
+import cosmosFetch from '../helpers/cosmos';
 
 import sendSignedMessage, {adminData} from '../services/cosmos/send-signed-msg';
 import {addDataPointGroups} from '../services/cosmos/msgs';
 
-import * as config from '../config';
-
 const router = Router();
 
 router.get('/', async (req, res) => {
-  const response = await fetch(
-    `${config.cosmosRestUrl}/permissions/data-point-groups`,
-  ).then(cosmosRes => cosmosRes.json());
+  const response = await cosmosFetch(`permissions/data-point-groups`);
   res.json(response);
 });
 

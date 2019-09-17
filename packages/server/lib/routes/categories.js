@@ -1,7 +1,6 @@
 import {Router} from 'express';
-import fetch from 'isomorphic-fetch';
+import cosmosFetch from '../helpers/cosmos';
 
-import * as config from '../config';
 import {
   deleteCategory,
   getCategories,
@@ -24,9 +23,7 @@ router.get('/:categoryId', async (req, res) => {
     const {name, description, useCaseIds} = category;
     const useCases = await Promise.all(
       useCaseIds.map(async useCaseId =>
-        fetch(
-          `${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`,
-        ).then(cosmosRes => cosmosRes.json()),
+        cosmosFetch(`permissions/use-cases/${useCaseId}`),
       ),
     );
     res.json({

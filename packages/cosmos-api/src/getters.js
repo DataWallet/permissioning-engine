@@ -35,7 +35,7 @@ export default function Getters(cosmosRESTURL) {
     account(address) {
       const emptyAccount = {
         coins: [],
-        sequence: `0`,
+        sequence: `1`,
         account_number: `0`,
       };
       return get(`/auth/accounts/${address}`)

@@ -33,6 +33,7 @@ import {
 import initiateRequest from './services/initiate-request';
 import * as webhooksProviders from './services/providers/webhooks';
 import {getUser} from './helpers/user';
+import cosmosFetch from './helpers/cosmos';
 
 const app = express();
 
@@ -60,9 +61,7 @@ app.use('/permissions/data-point-groups', dataPointGroupRoutes);
 app.get('/users/:user/data-point-group-requests', async (req, res) => {
   const [requests, dataPointGroups, lookupData] = await Promise.all([
     getRequests(req.params.user),
-    fetch(`${config.cosmosRestUrl}/permissions/data-point-groups`).then(
-      cosmosRes => cosmosRes.json(),
-    ),
+    cosmosFetch(`permissions/data-point-groups`),
     getUser(req.params.user),
   ]);
 
@@ -85,11 +84,9 @@ app.post('/users/:user/data-point-group-requests', async (req, res) => {
 });
 
 app.get('/users/:user/opted-out-use-cases', async (req, res) => {
-  const response = await fetch(
-    `${config.cosmosRestUrl}/permissions/users/${req.params.user}/opted-out-use-cases`,
-  )
-    .then(cosmosRes => cosmosRes.json())
-    .then(json => (!json ? [] : json));
+  const response = await cosmosFetch(
+    `permissions/users/${req.params.user}/opted-out-use-cases`,
+  ).then(json => (!json ? [] : json));
   res.json(response);
 });
 
@@ -142,6 +139,9 @@ app.get('/users/:user/activity/category/:categoryId', async (req, res) => {
       return fetch(`${config.cosmosRestUrl}/txs/${activity.txHash}`)
         .then(cosmosRes => cosmosRes.json())
         .then(response => {
+          if (response.error) {
+            return {};
+          }
           const {height} = response;
           const msg = response.tx.value.msg[0].type;
           return {
@@ -169,10 +169,7 @@ app.post('/users/:user/opted-out-use-cases', async (req, res) => {
   const hash = await sendSignedMessage(actions);
   await Promise.all(
     req.body.map(async useCaseId => {
-      const {useCase} = await fetch(
-        `${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`,
-      ).then(x => x.json());
-
+      const {useCase} = await cosmosFetch(`permissions/use-cases/${useCaseId}`);
       await trackActivity(user, {
         useCase: useCase.name,
         useCaseId,
@@ -195,10 +192,7 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
   });
 
   const hash = await sendSignedMessage(cosmosAction);
-  const {useCase} = await fetch(
-    `${config.cosmosRestUrl}/permissions/use-cases/${useCaseId}`,
-  ).then(x => x.json());
-
+  const {useCase} = await cosmosFetch(`permissions/use-cases/${useCaseId}`);
   await trackActivity(user, {
     useCase: useCase.name,
     useCaseId,
