@@ -53,4 +53,10 @@ router.get('/:useCaseId/opted-out-users', (req, res) => {
   ).then(json => res.json(json));
 });
 
+router.get('/:useCaseId/opted-in-users', (req, res) => {
+  cosmosFetch(
+    `permissions/use-cases/${req.params.useCaseId}/opted-in-users`,
+  ).then(json => res.json(json));
+});
+
 export default router;
