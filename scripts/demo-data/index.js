@@ -27,10 +27,11 @@ const get = url => fetch(SERVER_URL + url).then(x => x.json());
 /**
  * 1. add roles
  * 2. add users to roles
- * 3. add use cases
- * 4. add data point groups
- * 5. assign data point groups to use cases
- * 6. add categories
+ * 3. set user identity
+ * 4. add use cases
+ * 5. add data point groups
+ * 6. assign data point groups to use cases
+ * 7. add categories
  */
 (async function main() {
   const [roles, useCases, categories, dataPointGroups] = await Promise.all(
@@ -48,10 +49,19 @@ const get = url => fetch(SERVER_URL + url).then(x => x.json());
     console.timeEnd(rLog);
 
     for (const account of role.accounts) {
-      const uLog = `adding ${account} to ${role.name}`;
+      const uLog = `adding ${account.address} to ${role.name}`;
       console.time(uLog);
-      await post(`/rbac/roles/${role.name}/accounts/${account}`);
+      await post(`/rbac/roles/${role.name}/accounts/${account.address}`);
       console.timeEnd(uLog);
+
+      const iLog = `setting identity for ${account.address}`;
+      console.time(iLog);
+      await post('/identity', {
+        user: account.username,
+        address: account.address,
+        disabled: false,
+      });
+      console.timeEnd(iLog);
     }
   }
 

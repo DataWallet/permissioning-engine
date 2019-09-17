@@ -40,6 +40,16 @@ export const removeOptedOutUseCaseFromUser = ({useCaseId, user, sender}) => ({
   },
 });
 
+export const setUserIdentity = ({user, address, disabled, sender}) => ({
+  type: 'identity/SetUserIdentity',
+  value: {
+    user,
+    address,
+    disabled,
+    sender,
+  },
+});
+
 export const addDataPointGroupRequestToUser = ({
   action,
   dataPointGroupIds,

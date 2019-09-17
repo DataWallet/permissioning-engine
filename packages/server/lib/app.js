@@ -18,6 +18,7 @@ import sendSignedMessage, {adminData} from './services/cosmos/send-signed-msg';
 import {
   addOptedOutUseCaseToUser,
   removeOptedOutUseCaseFromUser,
+  setUserIdentity,
   createRole,
   addAccountToRole,
 } from './services/cosmos/msgs';
@@ -205,6 +206,18 @@ app.delete('/users/:user/opted-out-use-cases/:useCaseId', async (req, res) => {
     status: STATUSES.OPT_IN,
     sender: adminData.cosmosAddress,
   });
+  res.status(201).send();
+});
+
+app.post('/identity', async (req, res) => {
+  const {user, address, disabled} = req.body;
+  const action = setUserIdentity({
+    user,
+    address,
+    disabled,
+    sender: adminData.cosmosAddress,
+  });
+  await sendSignedMessage(action);
   res.status(201).send();
 });
 
