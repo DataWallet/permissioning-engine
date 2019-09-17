@@ -10,6 +10,7 @@ export default function DataObjectForm({
   id,
   title,
   description,
+  dataObjectId,
   onInputChange,
   onSubmit,
 }) {
@@ -28,7 +29,7 @@ export default function DataObjectForm({
           weight={500}
         />
         <Button
-          onClick={() => onSubmit({title, description})}
+          onClick={onSubmit}
           primary
           label={
             <FormattedText
@@ -39,7 +40,7 @@ export default function DataObjectForm({
           }
         />
       </Box>
-      <Keyboard onClick={() => onSubmit({title, description})}>
+      <Keyboard onEnter={onSubmit}>
         <Box>
           <Box
             margin={{bottom: 'medium'}}
@@ -50,6 +51,19 @@ export default function DataObjectForm({
               placeholder="Title"
               value={title}
               name="title"
+              onChange={onInputChange}
+            />
+          </Box>
+          <Box
+            margin={{bottom: 'medium'}}
+            border={{side: 'bottom', color: 'light-2'}}
+            pad={{horizontal: 'large', vertical: 'medium'}}
+          >
+            <FormField
+              disabled={id}
+              placeholder="Data Object ID"
+              value={dataObjectId}
+              name="dataObjectId"
               onChange={onInputChange}
             />
           </Box>
@@ -71,6 +85,7 @@ DataObjectForm.propTypes = {
   id: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
+  dataObjectId: PropTypes.string.isRequired,
   onInputChange: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
 };

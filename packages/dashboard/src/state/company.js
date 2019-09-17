@@ -70,6 +70,27 @@ export function useCompany() {
     }
   }, [fetch, fetching, user, company]);
 
+  const editPersonalization = useCallback(
+    async ({id, personalizations}) => {
+      setFetching(true);
+      try {
+        const response = await fetch(`/companies/${id}/personalization`, {
+          method: 'PUT',
+          body: JSON.stringify(personalizations),
+        });
+        const result = await response.json();
+        if (response.ok) {
+          setCompany(result);
+        } else {
+          throw new Error(result);
+        }
+      } finally {
+        setFetching(false);
+      }
+    },
+    [fetch],
+  );
+
   return {
     company,
     fetching,
@@ -78,6 +99,7 @@ export function useCompany() {
     fetchApiSettings,
     saveApiSettings,
     savingApiSettings,
+    editPersonalization,
   };
 }
 

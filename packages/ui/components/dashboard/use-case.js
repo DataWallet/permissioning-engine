@@ -3,16 +3,12 @@ import React, {useState} from 'react';
 import styled from 'styled-components';
 import {Box, Button, Collapsible, Text, Markdown} from 'grommet';
 import PropTypes from 'prop-types';
-import {BLOCKCHAIN_EXPLORER_URL} from '@datawallet/constants/urls';
 import RequiredActive from '../../svg/required-color';
 import WarningActive from '../../svg/warning-color';
 import Required from '../../svg/required';
 import Warning from '../../svg/warning';
-import FormattedText from '../formatted-text';
-import TxDetailsModal from '../../modals/permissioning-app/tx-details-modal';
 import Toggle from '../toggle';
 import PopoverMenu from '../popover-menu';
-import ConfirmModal from '../../modals/confirm';
 
 const Badge = styled(Button)`
   cursor: unset;
@@ -29,23 +25,16 @@ const UseCase = ({
   id,
   dataPointsGroup,
   longDescription,
-  fetching,
   onToggleChange,
   onEditClick,
   onDeleteClick,
   title,
   defaultSetting,
-  txDetailsParams,
   shortDescription,
   requiredMessage,
   warningMessage,
 }) => {
   const [showMore, setShowMore] = useState(false);
-  const [permissionModalVisible, setPermissionModalVisibility] = useState(
-    false,
-  );
-  const [onConfirmCallback, setOnConfirmCallback] = useState(null);
-  const isDefaultPermission = !txDetailsParams.transactionHash;
 
   return (
     <Box>
@@ -97,7 +86,6 @@ const UseCase = ({
                     dataPointsGroup,
                   })
                 }
-                readOnly={requiredMessage}
               />
             </Box>
             <PopoverMenu
@@ -122,34 +110,6 @@ const UseCase = ({
           </Box>
         </Collapsible>
       </Box>
-      {(fetching || !isDefaultPermission) && (
-        <Box
-          direction="row"
-          justify="end"
-          margin={{right: 'large', bottom: 'medium'}}
-        >
-          <Button
-            reverse
-            plain
-            onClick={() =>
-              setPermissionModalVisibility(!permissionModalVisible)
-            }
-            label={
-              <Box direction="row" justify="end" align="center">
-                <FormattedText
-                  id="use-case.status"
-                  defaultMessage={
-                    fetching ? 'Adding to Blockchain…' : 'Added to Blockchain'
-                  }
-                  color="dark-3"
-                  size="small"
-                  weight={400}
-                />
-              </Box>
-            }
-          />
-        </Box>
-      )}
       <Box
         direction="row"
         pad={{horizontal: 'medium', vertical: 'medium'}}
@@ -180,51 +140,12 @@ const UseCase = ({
             </Box>
           ))}
       </Box>
-      {permissionModalVisible && (
-        <TxDetailsModal
-          {...txDetailsParams}
-          explorerUrl={`${BLOCKCHAIN_EXPLORER_URL}/transaction/${txDetailsParams.transactionHash}`}
-          onDismiss={() => setPermissionModalVisibility(false)}
-        />
-      )}
-      {onConfirmCallback && (
-        <ConfirmModal
-          onConfirm={onConfirmCallback}
-          onDismiss={() => setOnConfirmCallback(null)}
-          renderHeader={() => (
-            <FormattedText
-              size="xxlarge"
-              weight="500"
-              margin={{bottom: 'xsmall'}}
-              id="warning"
-              defaultMessage="Warning!"
-            />
-          )}
-          renderBody={() => (
-            <Box pad={{bottom: 'small'}}>
-              <Markdown
-                components={{
-                  p: {
-                    props: {size: 'medium', color: 'dark-2'},
-                  },
-                }}
-              >
-                {warningMessage}
-              </Markdown>
-            </Box>
-          )}
-          alert
-          confirmText="Turn off"
-        />
-      )}
     </Box>
   );
 };
 
 UseCase.defaultProps = {
   longDescription: '',
-  fetching: false,
-  txDetailsParams: {},
   warningMessage: '',
   requiredMessage: '',
   id: null,
@@ -246,8 +167,6 @@ UseCase.propTypes = {
       description: PropTypes.string,
     }),
   ).isRequired,
-  fetching: PropTypes.bool,
-  txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes),
   requiredMessage: PropTypes.string,
   warningMessage: PropTypes.string,
 };

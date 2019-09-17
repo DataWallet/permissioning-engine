@@ -85,7 +85,7 @@ function App({intl}) {
           <Switch>
             <Route exact path="/branding" render={withLayout(Branding)} />
             <Route path="/integrations" render={withLayout(Integrations)} />
-            <Route path="/data/use-case-categories" render={Configuration} />
+            <Route path="/data" render={Configuration} />
             <Route
               path="/logout"
               component={() => <Logout onLoad={logout} />}

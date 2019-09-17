@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useState, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import Authentication from './authentication';
@@ -9,34 +9,36 @@ export function useUseCase() {
   const [useCase, setUseCase] = useState(null);
   const [fetching, setFetching] = useState(false);
 
-  function resetUseCases() {
-    setUseCases(null);
-  }
-
-  async function fetchUseCase({id}) {
-    setFetching(true);
-    const response = await fetch(`/use_case/${id}`);
-    const result = await response.json();
-    if (response.ok) {
+  const fetchUseCase = useCallback(
+    async ({id}) => {
+      setFetching(true);
+      const response = await fetch(`/use_case/${id}`);
+      const result = await response.json();
+      if (response.ok) {
+        setFetching(false);
+        setUseCase(result);
+        return result;
+      }
       setFetching(false);
-      setUseCase(result);
-      return result;
-    }
-    setFetching(false);
-    throw new Error(result.error);
-  }
+      throw new Error(result.error);
+    },
+    [fetch],
+  );
 
-  async function fetchUseCases({useCaseCategoryId}) {
-    const response = await fetch(
-      `/use_case?useCaseCategoryId=${useCaseCategoryId}`,
-    );
-    if (response.ok) {
-      setUseCases(await response.json());
-    } else {
-      const errResponse = await response.json();
-      throw new Error(errResponse.error);
-    }
-  }
+  const fetchUseCases = useCallback(
+    async ({useCaseCategoryId}) => {
+      const response = await fetch(
+        `/use_case?useCaseCategoryId=${useCaseCategoryId}`,
+      );
+      if (response.ok) {
+        setUseCases(await response.json());
+      } else {
+        const errResponse = await response.json();
+        throw new Error(errResponse.error);
+      }
+    },
+    [fetch],
+  );
 
   async function createUseCase(form) {
     setFetching(true);
@@ -76,10 +78,6 @@ export function useUseCase() {
     setFetching(false);
   }
 
-  function resetUseCase() {
-    setUseCase(null);
-  }
-
   return {
     useCases,
     useCase,
@@ -89,8 +87,6 @@ export function useUseCase() {
     fetchUseCase,
     editUseCase,
     deleteUseCase,
-    resetUseCases,
-    resetUseCase,
   };
 }
 

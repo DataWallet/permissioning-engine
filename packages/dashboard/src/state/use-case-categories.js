@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useState, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import Authentication from './authentication';
@@ -8,7 +8,7 @@ export function useUseCaseCategory() {
   const [categories, setCategories] = useState(null);
   const [fetching, setFetching] = useState(false);
 
-  async function fetchCategories() {
+  const fetchCategories = useCallback(async () => {
     const response = await fetch(`/use_case_categories`);
     if (response.ok) {
       setCategories(await response.json());
@@ -16,7 +16,7 @@ export function useUseCaseCategory() {
       const errResponse = await response.json();
       throw new Error(errResponse.error);
     }
-  }
+  }, [fetch]);
 
   async function createCategory({title, description}) {
     setFetching(true);

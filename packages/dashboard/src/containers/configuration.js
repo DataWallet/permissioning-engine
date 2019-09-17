@@ -9,9 +9,10 @@ import UseCaseCategoryUseCases from './use-case-category-use-cases';
 import DataPointsGroup from '../state/data-points-group';
 import User from '../state/user';
 import Company from '../state/company';
-import UseCaseContainer from './use-case';
+import UseCaseFormContainer from './use-case-form';
 import DataPointsGroupContainer from './data-points-group';
-import UseCaseCategoryContainer from './use-case-category';
+import UseCaseCategoryFormContainer from './use-case-category-form';
+import SectionFormContainer from './section-form';
 
 function Configuration({history: {push: redirect}}) {
   const {
@@ -30,13 +31,13 @@ function Configuration({history: {push: redirect}}) {
   useEffect(() => {
     fetchCategories();
     fetchDataPointsGroup();
-  }, []);
+  }, [fetchCategories, fetchDataPointsGroup]);
 
   return (
     <>
       <Route
         exact
-        path="/data/use-case-categories"
+        path="/data"
         render={() => (
           <Layout
             email={user && user.email}
@@ -45,17 +46,19 @@ function Configuration({history: {push: redirect}}) {
             <Content>
               <Configure
                 data={categories}
-                onSectionEditClick={() => {}}
+                onSectionEditClick={() => redirect(`/data/section/0`)}
                 onDataEditClick={({id}) =>
                   redirect(`/data/use-case-categories/${id}/use-cases`)
                 }
                 onDataDeleteClick={({id}) => deleteCategory({id})}
                 sectionTitle="How we use your data"
-                sectionDescription="We use your data to improve GM services and occasionally share data with our partners. Choose how we can use your data with the settings below."
+                sectionDescription={
+                  company && company.personalization.sections[0]
+                }
                 translationId="use-case-category"
                 addBtnConfig={{
                   title: 'New category',
-                  onClick: () => redirect(`/data/use-case-categories/create`),
+                  onClick: () => redirect(`/data/use-case-categories`),
                 }}
                 tipText="Categories help organise your data permissions into recognisable groups for your users."
               />
@@ -63,20 +66,18 @@ function Configuration({history: {push: redirect}}) {
                 data={dataPoints}
                 handleSectionEdit={() => {}}
                 onDataEditClick={({id}) =>
-                  redirect(
-                    `/data/use-case-categories/data-points-group/${id}/edit`,
-                  )
+                  redirect(`/data/data-points-group/${id}`)
                 }
                 onDataDeleteClick={({id}) => deleteDataPointsGroup({id})}
                 sectionTitle="Your data"
-                sectionDescription="Select the data you’d like to download, and we’ll prepare a copy for you. You can also request to have your data deleted. This process may take up to seven days."
+                onSectionEditClick={() => redirect(`/data/section/1`)}
+                sectionDescription={
+                  company && company.personalization.sections[1]
+                }
                 translationId="use-case-category"
                 addBtnConfig={{
                   title: 'New data object',
-                  onClick: () =>
-                    redirect(
-                      `/data/use-case-categories/data-points-group/create`,
-                    ),
+                  onClick: () => redirect(`/data/data-points-group`),
                 }}
                 tipText="Data objects are something maybe but you would put a database in a fish bowl."
               />
@@ -86,23 +87,13 @@ function Configuration({history: {push: redirect}}) {
       />
       <Route
         exact
-        path="/data/use-case-categories/:useCaseCategoryId/use-cases/create/:useCaseId"
-        render={UseCaseContainer}
+        path="/data/use-case-categories"
+        render={UseCaseCategoryFormContainer}
       />
       <Route
         exact
-        path="/data/use-case-categories/:useCaseCategoryId/use-cases/create"
-        render={UseCaseContainer}
-      />
-      <Route
-        exact
-        path="/data/use-case-categories/create"
-        render={UseCaseCategoryContainer}
-      />
-      <Route
-        exact
-        path="/data/use-case-categories/:useCaseCategoryId/edit"
-        render={UseCaseCategoryContainer}
+        path="/data/use-case-categories/:useCaseCategoryId"
+        render={UseCaseCategoryFormContainer}
       />
       <Route
         exact
@@ -111,13 +102,28 @@ function Configuration({history: {push: redirect}}) {
       />
       <Route
         exact
-        path="/data/use-case-categories/data-points-group/:dataPointsGroupId/edit"
+        path="/data/use-case-categories/:useCaseCategoryId/use-cases/new"
+        render={UseCaseFormContainer}
+      />
+      <Route
+        exact
+        path="/data/use-case-categories/:useCaseCategoryId/use-cases/:useCaseId"
+        render={UseCaseFormContainer}
+      />
+      <Route
+        exact
+        path="/data/data-points-group"
         render={DataPointsGroupContainer}
       />
       <Route
         exact
-        path="/data/use-case-categories/data-points-group/create"
+        path="/data/data-points-group/:dataPointsGroupId"
         render={DataPointsGroupContainer}
+      />
+      <Route
+        exact
+        path="/data/section/:sectionId"
+        render={SectionFormContainer}
       />
     </>
   );

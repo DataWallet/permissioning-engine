@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useState, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import Authentication from './authentication';
@@ -8,7 +8,7 @@ export function useDataPointsGroup() {
   const [dataPoints, setDataPoints] = useState(null);
   const [fetching, setFetching] = useState(false);
 
-  async function fetchDataPointsGroup() {
+  const fetchDataPointsGroup = useCallback(async () => {
     const response = await fetch(`/data_points_group`);
     if (response.ok) {
       setDataPoints(await response.json());
@@ -16,13 +16,13 @@ export function useDataPointsGroup() {
       const errResponse = await response.json();
       throw new Error(errResponse.error);
     }
-  }
+  }, [fetch]);
 
-  async function createDataPointsGroup({title, description}) {
+  async function createDataPointsGroup(dataPointGroup) {
     setFetching(true);
     const response = await fetch(`/data_points_group`, {
       method: 'POST',
-      body: JSON.stringify({title, description}),
+      body: JSON.stringify(dataPointGroup),
     });
     const dataPoint = await response.json();
     setFetching(false);

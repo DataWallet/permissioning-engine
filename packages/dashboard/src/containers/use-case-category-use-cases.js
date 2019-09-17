@@ -19,34 +19,22 @@ function UseCaseCategory({
   const {
     useCases,
     fetchUseCases,
-    resetUseCases,
     editUseCase,
     deleteUseCase,
   } = UseCaseState.useContainer();
   const [selectedCategory, setSelectedCategory] = useState(null);
 
-  const selectCategory = () => {
+  useEffect(() => {
     setSelectedCategory(
       categories ? categories.find(cat => cat.id === useCaseCategoryId) : {},
     );
-  };
+  }, [categories, useCaseCategoryId]);
 
   useEffect(() => {
-    if (categories && !selectedCategory) {
-      selectCategory();
-      resetUseCases();
-    }
-  });
-  useEffect(() => {
-    if (selectedCategory && selectedCategory.id !== useCaseCategoryId) {
-      selectCategory();
-      resetUseCases();
-    }
-  });
-  useEffect(() => {
-    if (selectedCategory && !useCases)
+    if (selectedCategory) {
       fetchUseCases({useCaseCategoryId: selectedCategory.id});
-  });
+    }
+  }, [selectedCategory, fetchUseCases]);
 
   const handleUseCaseToggleChange = ({useCaseId, checked, ...useCase}) => {
     editUseCase({id: useCaseId, defaultSetting: checked, ...useCase});
@@ -54,12 +42,12 @@ function UseCaseCategory({
 
   return (
     <Content>
-      <Back url="/data/use-case-categories" />
+      <Back url="/data" />
       <Configure
         sectionTitle={selectedCategory && selectedCategory.title}
         sectionDescription={selectedCategory && selectedCategory.description}
         onSectionEditClick={() =>
-          redirect(`/data/use-case-categories/${selectedCategory.id}/edit`)
+          redirect(`/data/use-case-categories/${selectedCategory.id}`)
         }
         translationId="use-case"
         addBtnConfig={{
@@ -67,7 +55,7 @@ function UseCaseCategory({
           onClick: () =>
             redirect({
               pathname: `/data/use-case-categories/${selectedCategory &&
-                selectedCategory.id}/use-cases/create`,
+                selectedCategory.id}/use-cases/new`,
             }),
         }}
         tipText="Add use cases to give your users fine grained control over their data within your organisation."
@@ -82,7 +70,7 @@ function UseCaseCategory({
                 onEditClick={({useCaseId}) =>
                   redirect(
                     `/data/use-case-categories/${selectedCategory &&
-                      selectedCategory.id}/use-cases/create/${useCaseId}`,
+                      selectedCategory.id}/use-cases/${useCaseId}`,
                   )
                 }
                 {...useCase}

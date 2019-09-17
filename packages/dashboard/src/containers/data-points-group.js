@@ -6,6 +6,8 @@ import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
 import DataPointsGroupState from '../state/data-points-group';
 
+const defaultForm = {id: null, title: '', description: '', dataObjectId: ''};
+
 function DataPointsGroup({
   match: {
     params: {dataPointsGroupId},
@@ -17,20 +19,20 @@ function DataPointsGroup({
     createDataPointsGroup,
     editDataPointsGroup,
   } = DataPointsGroupState.useContainer();
-  const [form, setForm] = useState({id: null, title: '', description: ''});
+
+  const [form, setForm] = useState(defaultForm);
 
   const resetForm = () => {
-    setForm({id: null, title: '', description: ''});
+    setForm(defaultForm);
   };
 
+  const selectedDataPointsGroup = (dataPoints || []).find(
+    dp => dp.id === dataPointsGroupId,
+  );
+
   useEffect(() => {
-    if (dataPoints && !form.id && dataPointsGroupId) {
-      const selectedDataPointsGroup = dataPoints.find(
-        dp => dp.id === dataPointsGroupId,
-      );
-      setForm(selectedDataPointsGroup);
-    }
-  });
+    setForm(selectedDataPointsGroup || defaultForm);
+  }, [selectedDataPointsGroup]);
 
   const onSubmitDataPointsGroup = () => {
     const {id} = form;
@@ -40,7 +42,7 @@ function DataPointsGroup({
       createDataPointsGroup(form);
     }
     resetForm();
-    redirect('/data/use-case-categories');
+    redirect('/data');
   };
 
   const handleInputChange = evt => {
@@ -49,7 +51,7 @@ function DataPointsGroup({
 
   return (
     <Content>
-      <Back url="/data/use-case-categories" />
+      <Back url="/data" />
       <RoundedBox
         render={() => (
           <DataObjectForm
