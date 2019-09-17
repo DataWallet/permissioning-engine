@@ -100,7 +100,6 @@ app.get('/users/:user/activity', async (req, res) => {
     activityList.map(activity =>
       fetch(`${config.cosmosRestUrl}/txs/${activity.txHash}`)
         .then(r => r.json())
-        .then(j => j.result)
         .then(
           txData =>
             txData.tx && {
