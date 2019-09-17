@@ -11,11 +11,12 @@ import * as config from '../config';
 
 const router = Router();
 
-router.get('/', (_, res) =>
-  fetch(`${config.cosmosRestUrl}/permissions/use-cases`).then(x =>
-    x.json().then(json => res.json(json)),
-  ),
-);
+router.get('/', async (req, res) => {
+  const response = await fetch(
+    `${config.cosmosRestUrl}/permissions/use-cases`,
+  ).then(cosmosRes => cosmosRes.json());
+  res.json(response.result);
+});
 
 router.post('/', async (req, res) => {
   const message = addUseCases({

@@ -12,7 +12,7 @@ router.get('/', async (req, res) => {
   const response = await fetch(
     `${config.cosmosRestUrl}/permissions/data-point-groups`,
   ).then(cosmosRes => cosmosRes.json());
-  res.json(response);
+  res.json(response.result);
 });
 
 router.post('/', async (req, res) => {
