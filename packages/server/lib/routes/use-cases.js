@@ -1,4 +1,5 @@
 import {Router} from 'express';
+import omit from 'lodash/omit';
 import cosmosFetch from '../helpers/cosmos';
 
 import sendSignedMessage, {adminData} from '../services/cosmos/send-signed-msg';
@@ -22,14 +23,7 @@ router.post(
   '/',
   wrapRoute(async (req, res) => {
     const message = addUseCases({
-      useCases: req.body.map(uc => ({
-        name: uc.name,
-        shortDescription: uc.shortDescription,
-        longDescription: uc.longDescription,
-        icon: uc.icon,
-        required: uc.required,
-        warning: uc.warning,
-      })),
+      useCases: req.body.map(uc => omit(uc, ['id', 'dataPointsIds'])),
       sender: adminData.cosmosAddress,
     });
 

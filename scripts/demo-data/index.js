@@ -50,7 +50,7 @@ const post = (url, body) =>
     body: JSON.stringify(body),
   });
 
-const get = url => fetch(SERVER_URL + url).then(x => x.json());
+const get = url => fetch(SERVER_URL + url);
 
 /**
  * 1. add roles
@@ -95,7 +95,7 @@ const get = url => fetch(SERVER_URL + url).then(x => x.json());
 
   const ucLog = `adding ${useCases.length} usecases`;
   console.time(ucLog);
-  await post('/permissions/use-cases', useCases.map(uc => ({...uc, icon: ''})));
+  await post('/permissions/use-cases', useCases);
   console.timeEnd(ucLog);
 
   const dpgLog = `adding ${dataPointGroups.length} data point groups`;
