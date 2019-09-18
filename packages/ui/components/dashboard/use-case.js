@@ -1,7 +1,7 @@
 /* eslint-disable import/no-unresolved */
 import React, {useState} from 'react';
 import styled from 'styled-components';
-import {Box, Button, Collapsible, Text, Markdown} from 'grommet';
+import {Box, Button, Collapsible, Text} from 'grommet';
 import PropTypes from 'prop-types';
 import RequiredActive from '../../svg/required-color';
 import WarningActive from '../../svg/warning-color';
@@ -97,16 +97,8 @@ const UseCase = ({
       </Box>
       <Box flex={{grow: 1}} pad={{bottom: 'medium', horizontal: 'large'}}>
         <Collapsible open={showMore}>
-          <Box pad={{vertical: 'small'}}>
-            <Markdown
-              components={{
-                p: {
-                  props: {size: 'medium', color: 'dark-2'},
-                },
-              }}
-            >
-              {longDescription}
-            </Markdown>
+          <Box pad={{vertical: 'small'}} width="large">
+            <Text wordBreak="break-all">{longDescription}</Text>
           </Box>
         </Collapsible>
       </Box>
