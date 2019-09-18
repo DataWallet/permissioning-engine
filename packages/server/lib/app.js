@@ -176,49 +176,61 @@ app.get(
 );
 
 app.post(
-  '/users/:user/opt-out-from-use-case/:useCaseId',
+  '/users/:user/opt-out-from-use-cases',
   wrapRoute(async (req, res) => {
-    const {useCaseId, user} = req.params;
-
-    const cosmosAction = optOutFromUseCase({
-      user,
-      useCaseId,
-      sender: adminData.cosmosAddress,
-    });
-
-    const hash = await sendSignedMessage(cosmosAction);
-    const {useCase} = await cosmosFetch(`permissions/use-cases/${useCaseId}`);
-    await trackActivity(user, {
-      useCase: useCase.name,
-      useCaseId,
-      txHash: hash,
-      status: STATUSES.OPT_OUT,
-      sender: adminData.cosmosAddress,
-    });
+    const {user} = req.params;
+    const actions = req.body.map(useCaseId =>
+      optOutFromUseCase({
+        user,
+        useCaseId,
+        sender: adminData.cosmosAddress,
+      }),
+    );
+    const hash = await sendSignedMessage(actions);
+    await Promise.all(
+      req.body.map(async useCaseId => {
+        const {useCase} = await cosmosFetch(
+          `permissions/use-cases/${useCaseId}`,
+        );
+        await trackActivity(user, {
+          useCase: useCase.name,
+          useCaseId,
+          txHash: hash,
+          status: STATUSES.OPT_OUT,
+          sender: adminData.cosmosAddress,
+        });
+      }),
+    );
     res.status(201).send();
   }),
 );
 
 app.post(
-  '/users/:user/opt-in-to-use-case/:useCaseId',
+  '/users/:user/opt-in-to-use-cases',
   wrapRoute(async (req, res) => {
-    const {useCaseId, user} = req.params;
-
-    const cosmosAction = optInToUseCase({
-      user,
-      useCaseId,
-      sender: adminData.cosmosAddress,
-    });
-
-    const hash = await sendSignedMessage(cosmosAction);
-    const {useCase} = await cosmosFetch(`permissions/use-cases/${useCaseId}`);
-    await trackActivity(user, {
-      useCase: useCase.name,
-      useCaseId,
-      txHash: hash,
-      status: STATUSES.OPT_IN,
-      sender: adminData.cosmosAddress,
-    });
+    const {user} = req.params;
+    const actions = req.body.map(useCaseId =>
+      optInToUseCase({
+        user,
+        useCaseId,
+        sender: adminData.cosmosAddress,
+      }),
+    );
+    const hash = await sendSignedMessage(actions);
+    await Promise.all(
+      req.body.map(async useCaseId => {
+        const {useCase} = await cosmosFetch(
+          `permissions/use-cases/${useCaseId}`,
+        );
+        await trackActivity(user, {
+          useCase: useCase.name,
+          useCaseId,
+          txHash: hash,
+          status: STATUSES.OPT_IN,
+          sender: adminData.cosmosAddress,
+        });
+      }),
+    );
     res.status(201).send();
   }),
 );
