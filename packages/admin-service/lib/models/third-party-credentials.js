@@ -87,3 +87,14 @@ export async function saveCredentials({
     [serviceName, companyId, accessToken, refreshToken, tokenSecret],
   );
 }
+
+export async function updateToken({accessToken, companyId, serviceName}) {
+  await query(
+    `
+    UPDATE third_party_credentials
+    SET access_token=$1
+    WHERE service_name=$2 AND company_id=$3
+  `,
+    [accessToken, serviceName, companyId],
+  );
+}
