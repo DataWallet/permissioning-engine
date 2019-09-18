@@ -1,8 +1,8 @@
 import * as R from 'ramda';
 import fetch from './fetch';
 
-export async function getOptedOutUseCases(user) {
-  const response = await fetch(`users/${user}/opted-out-use-cases`);
+export async function getUserChoices(user) {
+  const response = await fetch(`users/${user}/choices`);
   const result = await response.json();
   return result;
 }
@@ -14,28 +14,36 @@ export async function getUseCaseCategoryActivity(userId, useCaseId) {
   return response.json();
 }
 
+const findByUseCaseId = id => R.find(R.propEq('useCaseId', id));
 export async function getUseCaseCategory(useCaseCategoryId, userId) {
-  const [category, optedOutUseCaseIds, categoryActivity] = await Promise.all([
+  const [
+    {useCases, ...category},
+    choices,
+    categoryActivity,
+  ] = await Promise.all([
     fetch(`permissions/categories/${useCaseCategoryId}`).then(res =>
       res.json(),
     ),
-    getOptedOutUseCases(userId),
-    getUseCaseCategoryActivity(userId, useCaseCategoryId).then(
-      R.compose(
-        R.map(R.head),
-        R.groupBy(R.prop('useCaseId')),
-      ),
-    ),
+    getUserChoices(userId),
+    getUseCaseCategoryActivity(userId, useCaseCategoryId),
   ]);
 
-  category.useCases.forEach(useCase => {
-    // eslint-disable-next-line no-param-reassign
-    useCase.optedIn = !optedOutUseCaseIds.find(id => id === useCase.id);
-    // eslint-disable-next-line no-param-reassign
-    useCase.activity = categoryActivity[useCase.id] || {};
+  const enhancedCategory = R.merge(category, {
+    useCases: useCases.map(useCase =>
+      R.mergeRight(useCase, {
+        optedIn: R.pipe(
+          findByUseCaseId(useCase.id),
+          R.prop('optedIn'),
+          R.defaultTo(useCase.optInByDefault),
+        )(choices),
+        activity: R.defaultTo(
+          {},
+          findByUseCaseId(useCase.id)(categoryActivity),
+        ),
+      }),
+    ),
   });
-
-  return category;
+  return enhancedCategory;
 }
 
 export async function getUseCaseCategories() {
@@ -44,8 +52,8 @@ export async function getUseCaseCategories() {
   return result;
 }
 
-export async function addOptedOutUseCasesToUser(user, useCaseIds) {
-  await fetch(`users/${user}/opted-out-use-cases`, {
+export async function optOutFromUseCase(user, useCaseIds) {
+  await fetch(`users/${user}/opt-out-from-use-cases`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -54,9 +62,13 @@ export async function addOptedOutUseCasesToUser(user, useCaseIds) {
   });
 }
 
-export async function removeOptedOutUseCaseFromUser(user, useCaseId) {
-  await fetch(`users/${user}/opted-out-use-cases/${useCaseId}`, {
-    method: 'DELETE',
+export async function optInToUseCases(user, useCaseIds) {
+  await fetch(`users/${user}/opt-in-to-use-cases`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(useCaseIds),
   });
 }
 

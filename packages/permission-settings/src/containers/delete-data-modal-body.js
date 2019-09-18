@@ -25,7 +25,6 @@ export default function DeleteDataModalBody({dataPointGroups}) {
         dataPointGroupIds,
         userId,
         full: true,
-        filterOptedOut: false,
       }).then(useCasesWithGroups =>
         setUseCases(useCasesWithGroups.map(({useCase}) => useCase)),
       );

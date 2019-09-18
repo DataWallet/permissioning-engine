@@ -7,7 +7,7 @@
     "dataPointsIds": ["00900", "00901", "00902"],
     "required": "",
     "warning": "",
-    "optInByDefault": false
+    "optInByDefault": true
   },
 
   {
@@ -138,7 +138,7 @@
     "dataPointsIds": ["00903"],
     "required": "TODO: required error message",
     "warning": "",
-    "optInByDefault": false
+    "optInByDefault": true
   },
 
   {
@@ -160,7 +160,7 @@
     "dataPointsIds": ["00903"],
     "required": "TODO: required error message",
     "warning": "",
-    "optInByDefault": false
+    "optInByDefault": true
   },
 
   {
@@ -193,7 +193,7 @@
     "dataPointsIds": ["00900", "00902", "00906"],
     "required": "TODO: required error message",
     "warning": "",
-    "optInByDefault": false
+    "optInByDefault": true
   },
 
   {
@@ -204,7 +204,7 @@
     "dataPointsIds": ["00900", "00902", "00906"],
     "required": "TODO: required error message",
     "warning": "",
-    "optInByDefault": false
+    "optInByDefault": true
   },
 
   {
@@ -215,6 +215,6 @@
     "dataPointsIds": ["00900", "00906"],
     "required": "TODO: required error message",
     "warning": "",
-    "optInByDefault": false
+    "optInByDefault": true
   }
 ]

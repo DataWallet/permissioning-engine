@@ -7,9 +7,9 @@ import {useUser} from './user';
 import useFetch from '../utils/use-fetch';
 import {getDataPointGroups} from '../services/data-point-groups';
 import {
-  addOptedOutUseCasesToUser,
+  optOutFromUseCase,
   getAllUseCases,
-  getOptedOutUseCases,
+  getUserChoices,
 } from '../services/use-cases';
 
 const isSuperset = R.compose(
@@ -20,40 +20,75 @@ const isSuperset = R.compose(
 const findRelevantUseCaseIds = ({
   dataPointGroupIds,
   useCases,
-  optedOutUseCaseIds,
-}) =>
-  R.pipe(
+  choices,
+  keepOptedOut,
+}) => {
+  // only pick the explicitely opted-in usecases
+  const explicitelyOptedInIds = R.pipe(
+    R.filter(R.propEq('optedIn', true)),
+    R.pluck('useCaseId'),
+  )(choices);
+
+  // only pick the explicitely opted-out usecases
+  const explicitelyOptedOutIds = R.pipe(
+    R.filter(R.propEq('optedIn', false)),
+    R.pluck('useCaseId'),
+  )(choices);
+
+  const potentiallyRelevantUseCases = R.filter(
+    R.allPass([
+      // only pick non-required use-cases
+      R.pathSatisfies(R.isEmpty, ['useCase', 'required']),
+      // only pick use-cases using these dataPointGroupIds
+      R.pipe(
+        R.path(['dataPointGroups']),
+        R.pluck('id'),
+        R.find(id => R.includes(id, dataPointGroupIds)),
+      ),
+    ]),
+    useCases,
+  );
+
+  // only usecases that default to true
+  const defaultOptInUseCaseIds = R.pipe(
+    R.filter(R.pathSatisfies(R.equals(true), ['useCase', 'optInByDefault'])),
+    R.map(R.path(['useCase', 'id'])),
+  )(potentiallyRelevantUseCases);
+
+  const relevantUseCases = R.pipe(
+    R.map(R.path(['useCase', 'id'])),
     R.filter(
-      R.allPass([
-        R.pipe(
-          R.path(['dataPointGroups']),
-          R.pluck('id'),
-          R.find(id => R.includes(id, dataPointGroupIds)),
-        ),
-        R.pathSatisfies(required => required === false, [
-          'useCase',
-          'required',
-        ]),
+      R.anyPass([
+        keepOptedOut
+          ? R.T
+          : // only usecases that are not opted-out and defaults to opted-in
+            id =>
+              R.includes(id, defaultOptInUseCaseIds) &&
+              !R.includes(id, explicitelyOptedOutIds),
+        // only usecases that are opted-in
+        id => R.includes(id, explicitelyOptedInIds),
       ]),
     ),
-    R.map(R.path(['useCase', 'id'])),
-    R.without(optedOutUseCaseIds),
-  )(useCases);
+  )(potentiallyRelevantUseCases);
+
+  return relevantUseCases;
+};
 
 export async function getUseCasesToBeDisabled({
   dataPointGroupIds,
   userId,
   full = false,
-  filterOptedOut = true,
+  keepOptedOut = true,
 }) {
-  const [useCases, optedOutUseCaseIds] = await Promise.all([
+  const [useCases, choices] = await Promise.all([
     getAllUseCases(),
-    getOptedOutUseCases(userId),
+    getUserChoices(userId),
   ]);
   const relevantUseCaseIds = findRelevantUseCaseIds({
     dataPointGroupIds,
     useCases,
-    optedOutUseCaseIds: filterOptedOut ? optedOutUseCaseIds : [],
+    choices,
+    keepOptedOut,
   });
 
   if (!full) {
@@ -91,10 +126,11 @@ export function useDataPointGroups() {
       const relevantUseCaseIds = await getUseCasesToBeDisabled({
         dataPointGroupIds,
         userId,
+        keepOptedOut: false,
       });
 
       if (relevantUseCaseIds.length) {
-        await addOptedOutUseCasesToUser(userId, relevantUseCaseIds);
+        await optOutFromUseCase(userId, relevantUseCaseIds);
       }
     }
     setSelectedDataPointGroups([]);
