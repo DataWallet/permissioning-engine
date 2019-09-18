@@ -1,5 +1,5 @@
 /* eslint-disable no-console */
-import Cosmos from '@lunie/cosmos-api';
+import Cosmos from '@lunie/cosmos-api/src';
 import {getNewWalletFromSeed, signWithPrivateKey} from '@lunie/cosmos-keys';
 
 const url = 'http://localhost:5000';

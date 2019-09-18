@@ -1,5 +1,5 @@
 import {signWithPrivateKey, getNewWalletFromSeed} from '@lunie/cosmos-keys';
-import Cosmos from '@lunie/cosmos-api';
+import Cosmos from '@lunie/cosmos-api/src';
 
 import * as config from '../config';
 
