@@ -35,28 +35,28 @@ export default function Getters(cosmosRESTURL) {
     account(address) {
       const emptyAccount = {
         coins: [],
-        sequence: `1`,
+        sequence: `0`,
         account_number: `0`,
       };
       return get(`/auth/accounts/${address}`)
         .then(res => {
           // HACK, hope for: https://github.com/cosmos/cosmos-sdk/issues/3885
-          let account = res.value || emptyAccount;
-          if (res.type === `auth/DelayedVestingAccount`) {
-            if (!account.BaseVestingAccount) {
-              console.error(
-                `SDK format of vesting accounts responses has changed`,
-              );
-              return emptyAccount;
-            }
-            account = Object.assign(
-              {},
-              account.BaseVestingAccount.BaseAccount,
-              account.BaseVestingAccount,
-            );
-            delete account.BaseAccount;
-            delete account.BaseVestingAccount;
-          }
+          let account = (res.result && res.result.value) || emptyAccount;
+          // if (account.type === `auth/DelayedVestingAccount`) {
+          //   if (!account.BaseVestingAccount) {
+          //     console.error(
+          //       `SDK format of vesting accounts responses has changed`,
+          //     );
+          //     return emptyAccount;
+          //   }
+          //   account = Object.assign(
+          //     {},
+          //     account.BaseVestingAccount.BaseAccount,
+          //     account.BaseVestingAccount,
+          //   );
+          //   delete account.BaseAccount;
+          //   delete account.BaseVestingAccount;
+          // }
           return account;
         })
         .catch(err => {
