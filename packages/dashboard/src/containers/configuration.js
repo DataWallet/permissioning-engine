@@ -64,7 +64,6 @@ function Configuration({history: {push: redirect}}) {
               />
               <Configure
                 data={dataPoints}
-                handleSectionEdit={() => {}}
                 onDataEditClick={({id}) =>
                   redirect(`/data/data-points-group/${id}`)
                 }

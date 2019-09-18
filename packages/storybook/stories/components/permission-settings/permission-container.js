@@ -47,6 +47,45 @@ const dataPointGroups = [
   },
 ];
 
+const ContainerWithUseCase = () => {
+  const [optedIn, setOptedIn] = useState(false);
+  const [fetching, setFetching] = useState(false);
+  return (
+    <Container boxBackground="dark-2" theme={theme}>
+      <Box pad={{vertical: 'small', horizontal: 'small'}}>
+        <RoundedBox
+          render={() => {
+            return (
+              <UseCase
+                name="Direct Email Campaings"
+                shortDescription="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
+                description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
+                handleToggleChange={() => {
+                  setFetching(true);
+                  setTimeout(() => {
+                    setOptedIn(!optedIn);
+                    setFetching(false);
+                  }, 1000);
+                }}
+                selected
+                dataPointGroups={[
+                  {
+                    id: 'personal',
+                    name: 'Personal Data',
+                    description: 'Personal Data',
+                  },
+                ]}
+                optedIn={optedIn}
+                fetching={fetching}
+              />
+            );
+          }}
+        />
+      </Box>
+    </Container>
+  );
+};
+
 storiesOf('Components/Permission Settings/Container', module)
   .addDecorator(StoryRouter())
   .add('With use case categories', () => (
@@ -126,44 +165,7 @@ storiesOf('Components/Permission Settings/Container', module)
       </Box>
     </Container>
   ))
-  .add('With use case', () => {
-    const [optedIn, setOptedIn] = useState(false);
-    const [fetching, setFetching] = useState(false);
-    return (
-      <Container boxBackground="dark-2" theme={theme}>
-        <Box pad={{vertical: 'small', horizontal: 'small'}}>
-          <RoundedBox
-            render={() => {
-              return (
-                <UseCase
-                  name="Direct Email Campaings"
-                  shortDescription="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
-                  description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
-                  handleToggleChange={() => {
-                    setFetching(true);
-                    setTimeout(() => {
-                      setOptedIn(!optedIn);
-                      setFetching(false);
-                    }, 1000);
-                  }}
-                  selected
-                  dataPointGroups={[
-                    {
-                      id: 'personal',
-                      name: 'Personal Data',
-                      description: 'Personal Data',
-                    },
-                  ]}
-                  optedIn={optedIn}
-                  fetching={fetching}
-                />
-              );
-            }}
-          />
-        </Box>
-      </Container>
-    );
-  })
+  .add('With use case', () => ContainerWithUseCase)
   .add('! With loading use case', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>

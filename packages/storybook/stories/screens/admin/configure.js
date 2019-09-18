@@ -22,18 +22,7 @@ const useCases = [
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
   },
 ];
-const useCaseCategories = [
-  {
-    name: 'Marketing and communications',
-    description:
-      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-  },
-  {
-    name: 'Marketing and communications',
-    description:
-      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-  },
-];
+
 const dataPointsGroup = [
   {
     id: '1',
@@ -129,10 +118,17 @@ storiesOf('Screens/Admin/Configure', module)
     return (
       <Container boxBackground="light-2" theme={theme}>
         <Configure
-          dataPointsGroupSectionDescription="We use your data to improve ACME services and occasionally share data with our partners. Choose how we can use your data with the settings below."
-          categorySectionDescription="We use your data to improve ACME services and occasionally share data with our partners. Choose how we can use your data with the settings below."
-          useCaseCategories={useCaseCategories}
-          dataPointsGroup={dataPointsGroup}
+          data={dataPointsGroup}
+          onSectionEditClick={() => {}}
+          onDataEditClick={() => {}}
+          onDataDeleteClick={() => {}}
+          sectionTitle="Your data"
+          sectionDescription="We use your data to improve ACME services and occasionally share data with our partners. Choose how we can use your data with the settings below."
+          translationId="use-case-category"
+          addBtnConfig={{
+            title: 'New data object',
+            onClick: () => {},
+          }}
         />
       </Container>
     );

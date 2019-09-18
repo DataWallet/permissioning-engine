@@ -9,17 +9,17 @@ import UseCaseCategories from './use-case-categories';
 import UseCase from './use-cases';
 import DataPointsGroup from './data-points-group';
 
+const INTEGRATION_PROVIDERS = [Webhooks, Trello];
 
 const ALL_PROVIDERS = [
   Authentication,
   User,
   Company,
-  ...INTEGRATION_PROVIDERS,
-  Trello,
   Theme,
   UseCaseCategories,
   UseCase,
   DataPointsGroup,
+  ...INTEGRATION_PROVIDERS,
 ];
 
 export default function CombinedProvider(props) {
