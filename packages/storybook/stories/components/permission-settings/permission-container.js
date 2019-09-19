@@ -46,7 +46,6 @@ const dataPointGroups = [
     selected: true,
   },
 ];
-
 const ContainerWithUseCase = () => {
   const [optedIn, setOptedIn] = useState(false);
   const [fetching, setFetching] = useState(false);

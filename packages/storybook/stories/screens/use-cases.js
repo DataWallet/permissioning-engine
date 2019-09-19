@@ -29,7 +29,7 @@ const txDetailsParams = {
     '22140E794F78B853E29C810F7FE59260B610E845D0315E82F68162DCB8DD9C81',
 };
 
-const UseCaseModifiedByUser = () => {
+const ModifiedByUserUseCase = () => {
   const [optedIn, setOptedIn] = useState(false);
   const [fetching, setFetching] = useState(false);
   return (
@@ -167,4 +167,4 @@ storiesOf('Screens/Use Cases', module)
       />
     </Container>
   ))
-  .add('Use cases modified by user', () => UseCaseModifiedByUser);
+  .add('Use cases modified by user', () => <ModifiedByUserUseCase />);

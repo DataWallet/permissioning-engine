@@ -122,13 +122,14 @@ storiesOf('Screens/Admin/Configure', module)
           onSectionEditClick={() => {}}
           onDataEditClick={() => {}}
           onDataDeleteClick={() => {}}
-          sectionTitle="Your data"
+          sectionTitle="How we use your data"
           sectionDescription="We use your data to improve ACME services and occasionally share data with our partners. Choose how we can use your data with the settings below."
           translationId="use-case-category"
           addBtnConfig={{
-            title: 'New data object',
+            title: 'New category',
             onClick: () => {},
           }}
+          tipText="Categories help organise your data permissions into recognisable groups for your users."
         />
       </Container>
     );
