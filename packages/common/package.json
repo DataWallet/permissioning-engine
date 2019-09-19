@@ -5,7 +5,6 @@
   "keywords": [],
   "author": "Nicolas Brugneaux <nicolas.brugneaux@gmail.com>",
   "license": "ISC",
-  "main": "lib/server-common.js",
   "directories": {
     "browser": "browser",
     "node": "node"

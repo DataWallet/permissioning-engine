@@ -10,6 +10,7 @@ WORKDIR /usr/src/app
 COPY package.json lerna.json ./
 COPY yarn.lock ./
 COPY ./packages/server ./packages/server
+COPY ./packages/common ./packages/common
 COPY ./packages/constants ./packages/constants
 COPY ./packages/cosmos-api ./packages/cosmos-api
 COPY ./packages/cosmos-keys ./packages/cosmos-keys
