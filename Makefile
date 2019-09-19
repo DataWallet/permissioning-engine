@@ -133,7 +133,6 @@ dev-server:
 	docker-compose up -d
 	lerna run dev --scope=@datawallet/server --stream
 
-
 # -----------------------------------------------------------------------------
 # STORYBOOK
 .PHONY: storybook
@@ -176,3 +175,10 @@ initialize-data: deps
 .PHONY: check-ports
 check-ports:
 	lsof -Pi $(colon)$(db_port_dev) -sTCP$(colon)LISTEN +c10 | grep -v com.docker | grep $(db_port_dev) && { echo 'Port $(db_port_dev) is already in use'; exit 1; } || exit 0
+
+.PHONY: test-cosmos
+test-cosmos: deps
+	cd packages/cosmos-blockchain && $(MAKE) docker-detach
+	docker-compose up -d
+	node -r esm scripts/demo-data
+	node -r esm scripts/test-cosmos
