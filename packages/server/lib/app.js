@@ -9,6 +9,7 @@ import helmet from 'helmet';
 import logger from 'morgan';
 import {isProduction} from '@datawallet/constants/environment';
 import {ACTIONS} from '@datawallet/constants/cosmos';
+import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {categoryRoutes, useCaseRoutes, dataPointGroupRoutes} from './routes';
 import {getCategory} from './services/use-case-categories-storage';
 import {
@@ -36,7 +37,6 @@ import initiateRequest from './services/initiate-request';
 import * as webhooksProviders from './services/providers/webhooks';
 import {getUser} from './helpers/user';
 import cosmosFetch from './helpers/cosmos';
-import wrapRoute from './helpers/wrap-route';
 
 const debug = debugConfig('server:app');
 

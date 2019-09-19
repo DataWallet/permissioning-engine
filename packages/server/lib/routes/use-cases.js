@@ -1,5 +1,6 @@
 import {Router} from 'express';
 import omit from 'lodash/omit';
+import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import cosmosFetch from '../helpers/cosmos';
 
 import sendSignedMessage, {adminData} from '../services/cosmos/send-signed-msg';
@@ -7,7 +8,6 @@ import {
   addUseCases,
   addDataPointGroupsToUseCases,
 } from '../services/cosmos/msgs';
-import wrapRoute from '../helpers/wrap-route';
 
 const router = Router();
 

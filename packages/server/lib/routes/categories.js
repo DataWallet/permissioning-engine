@@ -1,4 +1,5 @@
 import {Router} from 'express';
+import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import cosmosFetch from '../helpers/cosmos';
 
 import {
@@ -7,7 +8,6 @@ import {
   getCategory,
   setCategory,
 } from '../services/use-case-categories-storage';
-import wrapRoute from '../helpers/wrap-route';
 
 const router = Router();
 
