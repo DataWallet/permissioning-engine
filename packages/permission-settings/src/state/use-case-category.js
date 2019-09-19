@@ -4,8 +4,8 @@ import {createContainer} from 'unstated-next';
 
 import {
   getUseCaseCategory,
-  addOptedOutUseCasesToUser,
-  removeOptedOutUseCaseFromUser,
+  optOutFromUseCases,
+  optInToUseCases,
 } from '../services/use-cases';
 import {useUser} from './user';
 import useFetch from '../utils/use-fetch';
@@ -33,9 +33,9 @@ export function useUseCaseCategory() {
       ),
     );
     if (useCase.optedIn) {
-      await addOptedOutUseCasesToUser(userId, [useCase.id]);
+      await optOutFromUseCases(userId, [useCase.id]);
     } else {
-      await removeOptedOutUseCaseFromUser(userId, useCase.id);
+      await optInToUseCases(userId, [useCase.id]);
     }
     setCategory(R.assocPath(['useCases', useCase.id, 'fetching'], false));
     setUseCasesInProgress(

@@ -1,7 +1,35 @@
 import {promises} from 'fs';
 import {join} from 'path';
 
-import fetch from 'isomorphic-fetch';
+import isomorphicFetch from 'isomorphic-fetch';
+
+async function fetch(...args) {
+  const response = await isomorphicFetch(...args);
+  const text = await response.text();
+  try {
+    let json;
+    if ([201, 204].includes(response.status)) {
+      json = null;
+    } else {
+      try {
+        json = JSON.parse(text);
+      } catch (_) {
+        throw new Error('Couldnt parse JSON response: ' + text);
+      }
+    }
+
+    if (!response.ok) {
+      const {error, status} = json;
+      throw new Error(
+        `Error while fetching: status=${status}, message=${error}`,
+      );
+    }
+    return json;
+  } catch (e) {
+    console.error(e);
+    process.exit(1);
+  }
+}
 
 const {readFile} = promises;
 
@@ -22,7 +50,7 @@ const post = (url, body) =>
     body: JSON.stringify(body),
   });
 
-const get = url => fetch(SERVER_URL + url).then(x => x.json());
+const get = url => fetch(SERVER_URL + url);
 
 /**
  * 1. add roles
@@ -67,7 +95,7 @@ const get = url => fetch(SERVER_URL + url).then(x => x.json());
 
   const ucLog = `adding ${useCases.length} usecases`;
   console.time(ucLog);
-  await post('/permissions/use-cases', useCases.map(uc => ({...uc, icon: ''})));
+  await post('/permissions/use-cases', useCases);
   console.timeEnd(ucLog);
 
   const dpgLog = `adding ${dataPointGroups.length} data point groups`;

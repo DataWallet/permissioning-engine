@@ -22,20 +22,20 @@ export const addDataPointGroupsToUseCases = ({requests, sender}) => ({
   },
 });
 
-export const addOptedOutUseCaseToUser = ({useCaseId, user, sender}) => ({
-  type: 'permissions/AddOptedOutUseCaseToUser',
+export const optInToUseCase = ({user, useCaseId, sender}) => ({
+  type: 'permissions/OptInToUseCase',
   value: {
-    useCaseId,
     user,
+    useCaseId,
     sender,
   },
 });
 
-export const removeOptedOutUseCaseFromUser = ({useCaseId, user, sender}) => ({
-  type: 'permissions/RemoveOptedOutUseCaseFromUser',
+export const optOutFromUseCase = ({user, useCaseId, sender}) => ({
+  type: 'permissions/OptOutFromUseCase',
   value: {
-    useCaseId,
     user,
+    useCaseId,
     sender,
   },
 });

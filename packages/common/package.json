@@ -1,0 +1,26 @@
+{
+  "name": "@datawallet/common",
+  "version": "0.0.0",
+  "description": "Now I’m the model of a modern major general / The venerated Virginian veteran whose men are all / Lining up, to put me up on a pedestal / Writin’ letters to relatives / Embellishin’ my elegance and eloquence / But the elephant is in the room / The truth is in ya face when ya hear the British cannons go / BOOM",
+  "keywords": [],
+  "author": "Nicolas Brugneaux <nicolas.brugneaux@gmail.com>",
+  "license": "ISC",
+  "main": "lib/server-common.js",
+  "directories": {
+    "browser": "browser",
+    "node": "node"
+  },
+  "files": [
+    "browser",
+    "node"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DataWallet/permissioning-engine.git"
+  },
+  "scripts": {},
+  "bugs": {
+    "url": "https://github.com/DataWallet/permissioning-engine/issues"
+  },
+  "homepage": "https://github.com/DataWallet/permissioning-engine#readme"
+}
