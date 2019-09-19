@@ -1,5 +1,6 @@
 import {query} from '../services/database/query';
 import {dataPointsGroup as dataPointsGroupModel} from './data-points-group';
+import {expand, flatten} from '../utils/helpers';
 
 /**
  *
@@ -98,19 +99,17 @@ export async function create({
     ],
   );
   const useCaseRow = useCase(result.rows[0]);
-  await Promise.all(
-    dataPointsGroup.map(async dp => {
-      const {id} = dp;
-      if (id) {
-        await query(
-          `INSERT INTO use_case_data_points_group
-        (use_case_id, data_points_group_id)
-        VALUES ($1, $2)
-       `,
-          [useCaseRow.id, id],
-        );
-      }
-    }),
+  const dataPointsGroupRows = dataPointsGroup.map(dpg => [
+    useCaseRow.id,
+    dpg.id,
+  ]);
+  await query(
+    `
+     INSERT INTO use_case_data_points_group
+      (use_case_id, data_points_group_id)
+      VALUES ${expand(dataPointsGroupRows)}
+     `,
+    flatten(dataPointsGroupRows),
   );
   const resp = await query(
     `
@@ -165,17 +164,14 @@ export async function edit({
     [id],
   );
 
-  await Promise.all(
-    dataPointsGroup.map(dpg =>
-      query(
-        `
-       INSERT INTO use_case_data_points_group
-        (use_case_id, data_points_group_id)
-        VALUES ($1, $2)
-       `,
-        [id, dpg.id],
-      ),
-    ),
+  const dataPointsGroupRows = dataPointsGroup.map(dpg => [id, dpg.id]);
+  await query(
+    `
+     INSERT INTO use_case_data_points_group
+      (use_case_id, data_points_group_id)
+      VALUES ${expand(dataPointsGroupRows)}
+     `,
+    flatten(dataPointsGroupRows),
   );
   const result = await query(
     `

@@ -48,7 +48,7 @@ export function useUseCase() {
     });
     const jsonResponse = await response.json();
     setFetching(false);
-    setUseCases([...useCases, jsonResponse]);
+    setUseCases(R.append(jsonResponse, useCases));
   }
 
   async function editUseCase(form) {

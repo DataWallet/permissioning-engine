@@ -6,7 +6,7 @@ import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
 import DataPointsGroupState from '../state/data-points-group';
 
-const defaultForm = {id: null, title: '', description: '', dataObjectId: ''};
+const DEFAULT_FORM = {id: null, title: '', description: '', dataObjectId: ''};
 
 function DataPointsGroup({
   match: {
@@ -20,10 +20,10 @@ function DataPointsGroup({
     editDataPointsGroup,
   } = DataPointsGroupState.useContainer();
 
-  const [form, setForm] = useState(defaultForm);
+  const [form, setForm] = useState(DEFAULT_FORM);
 
   const resetForm = () => {
-    setForm(defaultForm);
+    setForm(DEFAULT_FORM);
   };
 
   const selectedDataPointsGroup = (dataPoints || []).find(
@@ -31,7 +31,7 @@ function DataPointsGroup({
   );
 
   useEffect(() => {
-    setForm(selectedDataPointsGroup || defaultForm);
+    setForm(selectedDataPointsGroup || DEFAULT_FORM);
   }, [selectedDataPointsGroup]);
 
   const onSubmitDataPointsGroup = () => {

@@ -20,7 +20,7 @@ router
     '/',
     passport.authenticate('jwt', {session: false}),
     async (req, res) => {
-      res.json(await create({...req.body}));
+      res.json(await create(req.body));
     },
   )
   .delete(

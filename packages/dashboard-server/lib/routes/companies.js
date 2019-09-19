@@ -47,7 +47,7 @@ router.put(
   async (req, res) => {
     // todo: some sanity checks on req.body
     const company = await updatePersonalization(req.params.companyId, req.body);
-    res.status(204).json(company);
+    res.status(200).json(company);
   },
 );
 

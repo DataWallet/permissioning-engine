@@ -1,5 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {withRouter} from 'react-router';
+import * as R from 'ramda';
 import Content from '@datawallet/ui/components/dashboard/content';
 import SectionForm from '@datawallet/ui/screens/admin/configure/section-form';
 import Back from '@datawallet/ui/components/back';
@@ -25,8 +26,11 @@ function SectionFormContainer({
   };
 
   const onSubmit = () => {
-    const personalizations = {...company.personalization};
-    personalizations.sections[sectionId] = sectionForm.description;
+    const personalizations = R.assocPath(
+      ['sections', sectionId],
+      sectionForm.description,
+      company.personalization,
+    );
 
     editPersonalization({id: company.id, personalizations});
     redirect('/data');
