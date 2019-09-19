@@ -1,5 +1,14 @@
 /* eslint-disable */
 
+const {readdirSync} = require('fs');
+const {join} = require('path');
+
+const packageJsons = readdirSync(join(__dirname, 'packages'))
+  .filter(x => x.toLowerCase() !== '.ds_store')
+  .map(directory => {
+    return join('.', 'packages', directory, 'package.json');
+  });
+
 module.exports = {
   plugins: [
     [
@@ -31,21 +40,9 @@ module.exports = {
     [
       '@semantic-release/git',
       {
-        assets: [
-          'CHANGELOG.md',
-          'package.json',
-          'yarn.lock',
-          './packages/cosmos-api/package.json',
-          './packages/dashboard/package.json',
-          './packages/forms/package.json',
-          './packages/intl/package.json',
-          './packages/permission-settings/package.json',
-          './packages/permissioning-cosmos-sdk/package.json',
-          './packages/permissioning-engine-sdk/package.json',
-          './packages/server/package.json',
-          './packages/storybook/package.json',
-          './packages/ui/package.json',
-        ],
+        assets: ['CHANGELOG.md', 'package.json', 'yarn.lock'].concat(
+          packageJsons,
+        ),
         message:
           '[*] chore(release): ${nextRelease.version}\n\n${nextRelease.notes}',
       },
