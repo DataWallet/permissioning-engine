@@ -52,7 +52,7 @@ export async function getUseCaseCategories() {
   return result;
 }
 
-export async function optOutFromUseCase(user, useCaseIds) {
+export async function optOutFromUseCases(user, useCaseIds) {
   await fetch(`users/${user}/opt-out-from-use-cases`, {
     method: 'POST',
     headers: {

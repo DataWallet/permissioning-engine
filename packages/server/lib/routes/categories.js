@@ -95,7 +95,7 @@ router.post(
 router.delete(
   '/:categoryId/usecases/:useCaseId',
   wrapRoute(async (req, res) => {
-    // TODO: Validate that the usedase has no opted-out users. Also any other validation?
+    // TODO: Validate that the usecase has no opted-out users. Also any other validation?
     const category = await getCategory(req.params.categoryId);
     if (category == null) {
       res.status(404).send();

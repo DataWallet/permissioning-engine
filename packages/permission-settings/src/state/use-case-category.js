@@ -4,7 +4,7 @@ import {createContainer} from 'unstated-next';
 
 import {
   getUseCaseCategory,
-  optOutFromUseCase,
+  optOutFromUseCases,
   optInToUseCases,
 } from '../services/use-cases';
 import {useUser} from './user';
@@ -33,7 +33,7 @@ export function useUseCaseCategory() {
       ),
     );
     if (useCase.optedIn) {
-      await optOutFromUseCase(userId, [useCase.id]);
+      await optOutFromUseCases(userId, [useCase.id]);
     } else {
       await optInToUseCases(userId, [useCase.id]);
     }

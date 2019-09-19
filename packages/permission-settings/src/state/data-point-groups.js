@@ -7,7 +7,7 @@ import {useUser} from './user';
 import useFetch from '../utils/use-fetch';
 import {getDataPointGroups} from '../services/data-point-groups';
 import {
-  optOutFromUseCase,
+  optOutFromUseCases,
   getAllUseCases,
   getUserChoices,
 } from '../services/use-cases';
@@ -23,19 +23,19 @@ const findRelevantUseCaseIds = ({
   choices,
   keepOptedOut,
 }) => {
-  // only pick the explicitely opted-in usecases
-  const explicitelyOptedInIds = R.pipe(
+  // only pick the usecases explicitly opted-in by the user
+  const userOptedInIds = R.pipe(
     R.filter(R.propEq('optedIn', true)),
     R.pluck('useCaseId'),
   )(choices);
 
-  // only pick the explicitely opted-out usecases
-  const explicitelyOptedOutIds = R.pipe(
+  // only pick the usecases explicitly opted-out by the user
+  const userOptedOutIds = R.pipe(
     R.filter(R.propEq('optedIn', false)),
     R.pluck('useCaseId'),
   )(choices);
 
-  const potentiallyRelevantUseCases = R.filter(
+  const useCasesWithRelevantDataPointsGroup = R.filter(
     R.allPass([
       // only pick non-required use-cases
       R.pathSatisfies(R.isEmpty, ['useCase', 'required']),
@@ -53,7 +53,7 @@ const findRelevantUseCaseIds = ({
   const defaultOptInUseCaseIds = R.pipe(
     R.filter(R.pathSatisfies(R.equals(true), ['useCase', 'optInByDefault'])),
     R.map(R.path(['useCase', 'id'])),
-  )(potentiallyRelevantUseCases);
+  )(useCasesWithRelevantDataPointsGroup);
 
   const relevantUseCases = R.pipe(
     R.map(R.path(['useCase', 'id'])),
@@ -64,12 +64,12 @@ const findRelevantUseCaseIds = ({
           : // only usecases that are not opted-out and defaults to opted-in
             id =>
               R.includes(id, defaultOptInUseCaseIds) &&
-              !R.includes(id, explicitelyOptedOutIds),
+              !R.includes(id, userOptedOutIds),
         // only usecases that are opted-in
-        id => R.includes(id, explicitelyOptedInIds),
+        id => R.includes(id, userOptedInIds),
       ]),
     ),
-  )(potentiallyRelevantUseCases);
+  )(useCasesWithRelevantDataPointsGroup);
 
   return relevantUseCases;
 };
@@ -130,7 +130,7 @@ export function useDataPointGroups() {
       });
 
       if (relevantUseCaseIds.length) {
-        await optOutFromUseCase(userId, relevantUseCaseIds);
+        await optOutFromUseCases(userId, relevantUseCaseIds);
       }
     }
     setSelectedDataPointGroups([]);
