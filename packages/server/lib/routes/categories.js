@@ -99,6 +99,7 @@ router.delete(
     const category = await getCategory(req.params.categoryId);
     if (category == null) {
       res.status(404).send();
+      return;
     }
 
     const updatedCategory = {
