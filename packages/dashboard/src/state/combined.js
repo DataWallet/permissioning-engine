@@ -5,6 +5,9 @@ import Company from './company';
 import Theme from './theme';
 import Webhooks from './providers/webhooks';
 import Trello from './providers/trello';
+import UseCaseCategories from './use-case-categories';
+import UseCase from './use-cases';
+import DataPointsGroup from './data-points-group';
 
 const INTEGRATION_PROVIDERS = [Webhooks, Trello];
 
@@ -13,6 +16,9 @@ const ALL_PROVIDERS = [
   User,
   Company,
   Theme,
+  UseCaseCategories,
+  UseCase,
+  DataPointsGroup,
   ...INTEGRATION_PROVIDERS,
 ];
 

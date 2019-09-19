@@ -22,18 +22,7 @@ const useCases = [
       'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
   },
 ];
-const useCaseCategories = [
-  {
-    name: 'Marketing and communications',
-    description:
-      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-  },
-  {
-    name: 'Marketing and communications',
-    description:
-      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-  },
-];
+
 const dataPointsGroup = [
   {
     id: '1',
@@ -94,7 +83,7 @@ const UseCaseFormStory = () => {
       name={name}
       shortDescription={shortDescription}
       longDescription={longDescription}
-      dataObjects={dataPointsGroup}
+      dataPointsGroup={dataPointsGroup}
       onToggleChange={value => setDefaultOpt(value)}
       onSelectChange={values =>
         setDataPointsGroup([
@@ -129,10 +118,18 @@ storiesOf('Screens/Admin/Configure', module)
     return (
       <Container boxBackground="light-2" theme={theme}>
         <Configure
-          dataPointsGroupSectionDescription="We use your data to improve ACME services and occasionally share data with our partners. Choose how we can use your data with the settings below."
-          categorySectionDescription="We use your data to improve ACME services and occasionally share data with our partners. Choose how we can use your data with the settings below."
-          useCaseCategories={useCaseCategories}
-          dataPointsGroup={dataPointsGroup}
+          data={dataPointsGroup}
+          onSectionEditClick={() => {}}
+          onDataEditClick={() => {}}
+          onDataDeleteClick={() => {}}
+          sectionTitle="How we use your data"
+          sectionDescription="We use your data to improve ACME services and occasionally share data with our partners. Choose how we can use your data with the settings below."
+          translationId="use-case-category"
+          addBtnConfig={{
+            title: 'New category',
+            onClick: () => {},
+          }}
+          tipText="Categories help organise your data permissions into recognisable groups for your users."
         />
       </Container>
     );

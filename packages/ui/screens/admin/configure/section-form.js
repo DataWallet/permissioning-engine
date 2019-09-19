@@ -28,7 +28,7 @@ export default function SectionForm({
                 {name}
               </Text>
               <Button
-                onClick={() => onSubmit({name, description})}
+                onClick={onSubmit}
                 primary
                 label={
                   <FormattedText
@@ -39,7 +39,7 @@ export default function SectionForm({
                 }
               />
             </Box>
-            <Keyboard onClick={() => onSubmit({description})}>
+            <Keyboard onEnter={onSubmit}>
               <Box>
                 <Box
                   border={{side: 'bottom', color: 'light-2'}}

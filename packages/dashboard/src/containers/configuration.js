@@ -1,0 +1,131 @@
+import React, {useEffect} from 'react';
+import {Route} from 'react-router-dom';
+import {withRouter} from 'react-router';
+import Layout from '@datawallet/ui/components/dashboard/layout';
+import Configure from '@datawallet/ui/screens/admin/configure';
+import Content from '@datawallet/ui/components/dashboard/content';
+import UseCaseCategories from '../state/use-case-categories';
+import UseCaseCategoryUseCases from './use-case-category-use-cases';
+import DataPointsGroup from '../state/data-points-group';
+import User from '../state/user';
+import Company from '../state/company';
+import UseCaseFormContainer from './use-case-form';
+import DataPointsGroupContainer from './data-points-group';
+import UseCaseCategoryFormContainer from './use-case-category-form';
+import SectionFormContainer from './section-form';
+
+function Configuration({history: {push: redirect}}) {
+  const {
+    categories,
+    fetchCategories,
+    deleteCategory,
+  } = UseCaseCategories.useContainer();
+  const {
+    dataPoints,
+    fetchDataPointsGroup,
+    deleteDataPointsGroup,
+  } = DataPointsGroup.useContainer();
+  const {user} = User.useContainer();
+  const {company} = Company.useContainer();
+
+  useEffect(() => {
+    fetchCategories();
+    fetchDataPointsGroup();
+  }, [fetchCategories, fetchDataPointsGroup]);
+
+  return (
+    <>
+      <Route
+        exact
+        path="/data"
+        render={() => (
+          <Layout
+            email={user && user.email}
+            companyName={company && company.name}
+          >
+            <Content>
+              <Configure
+                data={categories}
+                onSectionEditClick={() => redirect(`/data/section/0`)}
+                onDataEditClick={({id}) =>
+                  redirect(`/data/use-case-categories/${id}/use-cases`)
+                }
+                onDataDeleteClick={({id}) => deleteCategory({id})}
+                sectionTitle="How we use your data"
+                sectionDescription={
+                  company && company.personalization.sections[0]
+                }
+                translationId="use-case-category"
+                addBtnConfig={{
+                  title: 'New category',
+                  onClick: () => redirect(`/data/use-case-categories`),
+                }}
+                tipText="Categories help organise your data permissions into recognisable groups for your users."
+              />
+              <Configure
+                data={dataPoints}
+                onDataEditClick={({id}) =>
+                  redirect(`/data/data-points-group/${id}`)
+                }
+                onDataDeleteClick={({id}) => deleteDataPointsGroup({id})}
+                sectionTitle="Your data"
+                onSectionEditClick={() => redirect(`/data/section/1`)}
+                sectionDescription={
+                  company && company.personalization.sections[1]
+                }
+                translationId="use-case-category"
+                addBtnConfig={{
+                  title: 'New data object',
+                  onClick: () => redirect(`/data/data-points-group`),
+                }}
+                tipText="Data objects are something maybe but you would put a database in a fish bowl."
+              />
+            </Content>
+          </Layout>
+        )}
+      />
+      <Route
+        exact
+        path="/data/use-case-categories"
+        render={UseCaseCategoryFormContainer}
+      />
+      <Route
+        exact
+        path="/data/use-case-categories/:useCaseCategoryId"
+        render={UseCaseCategoryFormContainer}
+      />
+      <Route
+        exact
+        path="/data/use-case-categories/:useCaseCategoryId/use-cases"
+        render={UseCaseCategoryUseCases}
+      />
+      <Route
+        exact
+        path="/data/use-case-categories/:useCaseCategoryId/use-cases/new"
+        render={UseCaseFormContainer}
+      />
+      <Route
+        exact
+        path="/data/use-case-categories/:useCaseCategoryId/use-cases/:useCaseId"
+        render={UseCaseFormContainer}
+      />
+      <Route
+        exact
+        path="/data/data-points-group"
+        render={DataPointsGroupContainer}
+      />
+      <Route
+        exact
+        path="/data/data-points-group/:dataPointsGroupId"
+        render={DataPointsGroupContainer}
+      />
+      <Route
+        exact
+        path="/data/section/:sectionId"
+        render={SectionFormContainer}
+      />
+    </>
+  );
+}
+
+export default withRouter(Configuration);

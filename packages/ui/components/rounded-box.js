@@ -1,7 +1,9 @@
 import React from 'react';
 import {func, bool, shape, string} from 'prop-types';
+import {Close} from 'grommet-icons';
 import {Box} from 'grommet';
 import styled from 'styled-components';
+import Button from './button';
 
 const Shadow = styled.div`
   position: absolute;
@@ -16,6 +18,12 @@ const Shadow = styled.div`
   }
 `;
 
+const CloseBtnContainer = styled(Box)`
+  position: absolute;
+  top: 0px;
+  right: 10px;
+`;
+
 const RoundedBox = (
   {
     headerRender,
@@ -25,6 +33,8 @@ const RoundedBox = (
     containerBorder,
     withShadow,
     headerPadding,
+    modal,
+    onDismiss,
   },
   ref,
 ) => {
@@ -41,6 +51,12 @@ const RoundedBox = (
     >
       {withShadow && <Shadow />}
       <Box background="white" round="22px" {...containerBorder}>
+        {modal && (
+          <CloseBtnContainer>
+            <Button onClick={onDismiss} icon={<Close size="small" />} plain />
+          </CloseBtnContainer>
+        )}
+
         {headerRender && (
           <Box pad={headerPadding || {vertical: 'large'}}>{headerRender()}</Box>
         )}
@@ -64,6 +80,8 @@ RoundedBox.defaultProps = {
   contentBackgroundColor: 'light-1',
   containerBorder: null,
   contentBoxStyle: null,
+  modal: false,
+  onDismiss: null,
 };
 
 RoundedBox.propTypes = {
@@ -74,6 +92,8 @@ RoundedBox.propTypes = {
   headerRender: func,
   withShadow: bool,
   headerPadding: shape({pad: string}),
+  modal: bool,
+  onDismiss: func,
 };
 
 export default React.forwardRef(RoundedBox);

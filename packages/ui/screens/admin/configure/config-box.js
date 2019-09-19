@@ -17,31 +17,40 @@ const EditBtn = styled(Button)`
 const BgBox = styled(Box)`
   position: absolute;
   opacity: 0.1;
-  z-index: 50;
+`;
+const ButtonContainer = styled(Box)`
+  z-index: 9;
 `;
 const BgContainerBox = styled(Box)`
   position: relative;
-`;
-const TextBox = styled(Box)`
-  z-index: 100;
 `;
 
 export default function ConfigurationBox({
   addBtnConfig,
   data,
   description,
-  sectionEditOnClick,
   title,
   tipText,
+  onDataEditClick,
+  onDataDeleteClick,
+  onSectionEditClick,
 }) {
+  const handleDataEdit = dataItem => {
+    return onDataEditClick({...dataItem});
+  };
+
+  const handleAddBtnClick = () => {
+    return addBtnConfig.onClick();
+  };
+
   return (
     <Box>
-      <Box margin={{bottom: 'large'}} pad={{horizontal: 'large', top: 'large'}}>
+      <Box margin={{bottom: 'large'}} pad={{horizontal: 'large', top: 'small'}}>
         <Box direction="row" justify="between">
           {title}
           <EditBtn
             outline
-            onClick={sectionEditOnClick}
+            onClick={onSectionEditClick}
             label={
               <FormattedText
                 id="admin-configure.edit"
@@ -57,7 +66,7 @@ export default function ConfigurationBox({
       </Box>
       <BgContainerBox>
         <BgBox background="primary" fill />
-        <TextBox
+        <Box
           pad={{horizontal: 'large', vertical: 'medium'}}
           direction="row"
           justify="between"
@@ -81,20 +90,26 @@ export default function ConfigurationBox({
             </Box>
             <Box>{tipText}</Box>
           </Box>
-          <Box width="15em">
+          <ButtonContainer width="15em">
             <Button
               primary
-              onClick={addBtnConfig.onClick}
+              onClick={handleAddBtnClick}
               icon={<AddCircle color="light-1" />}
               reverseIcon
               label={addBtnConfig.label}
             />
-          </Box>
-        </TextBox>
+          </ButtonContainer>
+        </Box>
       </BgContainerBox>
       {data &&
-        data.map(({name, description: desc}) => (
-          <DataBox name={name} description={desc} />
+        data.map(({id, title: heading, description: desc}) => (
+          <DataBox
+            id={id}
+            title={heading}
+            description={desc}
+            onEditClick={() => handleDataEdit({id, heading, description: desc})}
+            onDeleteClick={() => onDataDeleteClick({id})}
+          />
         ))}
     </Box>
   );
@@ -103,18 +118,20 @@ ConfigurationBox.defaultProps = {
   data: null,
 };
 ConfigurationBox.propTypes = {
+  onSectionEditClick: PropTypes.func.isRequired,
   addBtnConfig: PropTypes.shape({
     onClick: PropTypes.func.isRequired,
     label: PropTypes.node.isRequired,
   }).isRequired,
   data: PropTypes.arrayOf(
     PropTypes.shape({
-      name: PropTypes.string.isRequired,
+      title: PropTypes.string.isRequired,
       description: PropTypes.string.isRequired,
     }),
   ),
   description: PropTypes.string.isRequired,
-  sectionEditOnClick: PropTypes.func.isRequired,
   title: PropTypes.string.isRequired,
   tipText: PropTypes.string.isRequired,
+  onDataEditClick: PropTypes.func.isRequired,
+  onDataDeleteClick: PropTypes.func.isRequired,
 };

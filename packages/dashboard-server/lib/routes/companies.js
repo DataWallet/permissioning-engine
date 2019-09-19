@@ -46,8 +46,8 @@ router.put(
   companySafeGuard(req => req.params.companyId),
   async (req, res) => {
     // todo: some sanity checks on req.body
-    await updatePersonalization(req.params.companyId, req.body);
-    res.status(204).send();
+    const company = await updatePersonalization(req.params.companyId, req.body);
+    res.status(200).json(company);
   },
 );
 

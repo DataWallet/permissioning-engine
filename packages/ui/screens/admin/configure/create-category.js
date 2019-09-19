@@ -1,95 +1,88 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {Box, Keyboard} from 'grommet';
+
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import FormField from '../../../components/form-field';
 import TextArea from '../../../components/text-area';
-import RoundedBox from '../../../components/rounded-box';
-import Content from '../../../components/permissioning-app/content';
-
-const EDIT = 'EDIT';
 
 export default function CategoryForm({
-  name,
+  id,
+  title,
   description,
   onInputChange,
   onSubmit,
-  mode,
 }) {
   return (
-    <Content>
-      <RoundedBox
-        render={() => (
-          <Box width="large">
-            <Box
-              direction="row"
-              justify="between"
-              border={{side: 'bottom', color: 'light-2'}}
-              pad={{horizontal: 'large', top: 'large', bottom: 'medium'}}
-            >
-              <FormattedText
-                id={`data-object-form.title-${
-                  mode === EDIT ? 'edit' : 'create'
-                }`}
-                defaultMessage={
-                  mode === EDIT ? 'Edit Category' : 'New Category'
-                }
-                size="xxlarge"
-                weight={500}
-              />
+    <Box width="large">
+      <Box
+        direction="row"
+        justify="between"
+        border={{side: 'bottom', color: 'light-2'}}
+        pad={{horizontal: 'large', top: 'large', bottom: 'medium'}}
+      >
+        <FormattedText
+          id={`data-object-form.title-${id ? 'edit' : 'create'}`}
+          defaultMessage={id ? 'Edit Category' : 'New Category'}
+          size="xxlarge"
+          weight={500}
+        />
+      </Box>
+      <Keyboard onEnter={onSubmit}>
+        <>
+          <Box
+            margin={{bottom: 'medium'}}
+            border={{side: 'bottom', color: 'light-2'}}
+            pad={{horizontal: 'large', vertical: 'medium'}}
+          >
+            <FormField
+              placeholder="Title"
+              value={title}
+              name="title"
+              onChange={onInputChange}
+            />
+          </Box>
+          <Box
+            border={{side: 'bottom', color: 'light-2'}}
+            pad={{horizontal: 'large', vertical: 'medium'}}
+          >
+            <TextArea
+              placeholder="Description"
+              value={description}
+              name="description"
+              onChange={onInputChange}
+            />
+          </Box>
+          <Box align="end" pad={{vertical: 'medium', horizontal: 'large'}}>
+            <Box width="small">
               <Button
-                onClick={() => onSubmit({name, description})}
+                onClick={onSubmit}
                 primary
                 label={
                   <FormattedText
-                    id={`category-form.submitBtn-${
-                      mode === EDIT ? 'edit' : 'create'
-                    }`}
-                    defaultMessage={mode === EDIT ? 'Save' : 'Create'}
+                    id={`category-form.submitBtn-${id ? 'edit' : 'create'}`}
+                    defaultMessage={id ? 'Save' : 'Create'}
                     color="light-1"
                   />
                 }
               />
             </Box>
-            <Keyboard onClick={() => onSubmit({name, description})}>
-              <>
-                <Box
-                  margin={{bottom: 'medium'}}
-                  border={{side: 'bottom', color: 'light-2'}}
-                  pad={{horizontal: 'large', vertical: 'medium'}}
-                >
-                  <FormField
-                    placeholder="Title"
-                    value={name}
-                    name="name"
-                    onChange={onInputChange}
-                  />
-                </Box>
-                <Box
-                  border={{side: 'bottom', color: 'light-2'}}
-                  pad={{horizontal: 'large', vertical: 'medium'}}
-                >
-                  <TextArea
-                    placeholder="Description"
-                    value={description}
-                    name="description"
-                    onChange={onInputChange}
-                  />
-                </Box>
-              </>
-            </Keyboard>
           </Box>
-        )}
-      />
-    </Content>
+        </>
+      </Keyboard>
+    </Box>
   );
 }
 
+CategoryForm.defaultProps = {
+  id: null,
+};
+
 CategoryForm.propTypes = {
-  name: PropTypes.string.isRequired,
+  id: PropTypes.string,
+  title: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
   onInputChange: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
-  mode: PropTypes.string.isRequired,
 };

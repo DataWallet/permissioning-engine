@@ -29,6 +29,89 @@ const txDetailsParams = {
     '22140E794F78B853E29C810F7FE59260B610E845D0315E82F68162DCB8DD9C81',
 };
 
+const ModifiedByUserUseCase = () => {
+  const [optedIn, setOptedIn] = useState(false);
+  const [fetching, setFetching] = useState(false);
+  return (
+    <Container boxBackground="light-2" theme={theme}>
+      <ManageDataDetails
+        title="Some category title"
+        subtitle="We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
+        onToggle={() => {
+          setFetching(true);
+          setTimeout(() => {
+            setOptedIn(!optedIn);
+            setFetching(false);
+          }, 1000);
+        }}
+        useCases={[
+          {
+            name: 'Gps Coords',
+            shortDescription:
+              'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+            description:
+              'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+            dataPointGroups: [
+              {
+                id: 'telemetry',
+                name: 'Telemetry',
+              },
+            ],
+            optedIn,
+            fetching,
+            txDetailsParams,
+          },
+          {
+            handleToggleChange: () => {
+              setFetching(true);
+              setTimeout(() => {
+                setOptedIn(!optedIn);
+                setFetching(false);
+              }, 1000);
+            },
+            name: 'Abs Metrics',
+            shortDescription:
+              'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+            description:
+              'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+            dataPointGroups: [
+              {
+                id: 'telemetry',
+                name: 'Telemetry',
+              },
+            ],
+            optedIn,
+            fetching,
+            txDetailsParams,
+          },
+          {
+            handleToggleChange: () => {
+              setFetching(true);
+              setTimeout(() => {
+                setOptedIn(!optedIn);
+                setFetching(false);
+              }, 1000);
+            },
+            name: 'Gas Consumption',
+            shortDescription:
+              'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+            description:
+              'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+            dataPointGroups: [
+              {
+                id: 'telemetry',
+                name: 'Telemetry',
+              },
+            ],
+            optedIn,
+            fetching,
+            txDetailsParams,
+          },
+        ]}
+      />
+    </Container>
+  );
+};
 storiesOf('Screens/Use Cases', module)
   .addDecorator(StoryRouter())
   .addDecorator(StoryIntl())
@@ -84,86 +167,4 @@ storiesOf('Screens/Use Cases', module)
       />
     </Container>
   ))
-  .add('Use cases modified by user', () => {
-    const [optedIn, setOptedIn] = useState(false);
-    const [fetching, setFetching] = useState(false);
-    return (
-      <Container boxBackground="light-2" theme={theme}>
-        <ManageDataDetails
-          title="Some category title"
-          subtitle="We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
-          onToggle={() => {
-            setFetching(true);
-            setTimeout(() => {
-              setOptedIn(!optedIn);
-              setFetching(false);
-            }, 1000);
-          }}
-          useCases={[
-            {
-              name: 'Gps Coords',
-              shortDescription:
-                'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-              description:
-                'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-              dataPointGroups: [
-                {
-                  id: 'telemetry',
-                  name: 'Telemetry',
-                },
-              ],
-              optedIn,
-              fetching,
-              txDetailsParams,
-            },
-            {
-              handleToggleChange: () => {
-                setFetching(true);
-                setTimeout(() => {
-                  setOptedIn(!optedIn);
-                  setFetching(false);
-                }, 1000);
-              },
-              name: 'Abs Metrics',
-              shortDescription:
-                'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-              description:
-                'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-              dataPointGroups: [
-                {
-                  id: 'telemetry',
-                  name: 'Telemetry',
-                },
-              ],
-              optedIn,
-              fetching,
-              txDetailsParams,
-            },
-            {
-              handleToggleChange: () => {
-                setFetching(true);
-                setTimeout(() => {
-                  setOptedIn(!optedIn);
-                  setFetching(false);
-                }, 1000);
-              },
-              name: 'Gas Consumption',
-              shortDescription:
-                'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-              description:
-                'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum. Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-              dataPointGroups: [
-                {
-                  id: 'telemetry',
-                  name: 'Telemetry',
-                },
-              ],
-              optedIn,
-              fetching,
-              txDetailsParams,
-            },
-          ]}
-        />
-      </Container>
-    );
-  });
+  .add('Use cases modified by user', () => <ModifiedByUserUseCase />);

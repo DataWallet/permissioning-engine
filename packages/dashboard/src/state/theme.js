@@ -22,17 +22,14 @@ function writeLocalTheme(theme) {
 }
 
 const debouncedUploadTheme = debounce(
-  (authenticatedFetch, companyId, newTheme) =>
-    authenticatedFetch(`/companies/${companyId}/personalization`, {
-      method: 'PUT',
-      body: JSON.stringify(newTheme),
-    }),
+  (editPersonalization, companyId, newTheme) =>
+    editPersonalization(companyId, newTheme),
   1000,
 );
 
 export function useSyncedTheme() {
   const {fetch: authenticatedFetch} = Authentication.useContainer();
-  const {company} = Company.useContainer();
+  const {company, editPersonalization} = Company.useContainer();
 
   const [uploadingImages, setUploadingImages] = useState({
     logoImage: false,
@@ -45,9 +42,9 @@ export function useSyncedTheme() {
     async newTheme => {
       setTheme(makeTheme(newTheme));
       requestAnimationFrame(() => writeLocalTheme(newTheme));
-      await debouncedUploadTheme(authenticatedFetch, companyId, newTheme);
+      await debouncedUploadTheme(editPersonalization, companyId, newTheme);
     },
-    [companyId, authenticatedFetch],
+    [companyId, editPersonalization],
   );
 
   const saveTheme = useCallback(
@@ -97,13 +94,13 @@ export function useSyncedTheme() {
 
   const companyPersonalization = R.prop('personalization', company);
   useEffect(() => {
-    if (R.not(R.isEmpty(companyPersonalization))) {
+    if (company && R.not(R.isEmpty(companyPersonalization))) {
       const localTheme = readLocalTheme();
       if (R.not(R.equals(companyPersonalization, localTheme))) {
         updateTheme(companyPersonalization);
       }
     }
-  }, [companyPersonalization, updateTheme]);
+  }, [company, companyPersonalization, updateTheme]);
 
   // NOTE: refactor me
   useEffect(() => {

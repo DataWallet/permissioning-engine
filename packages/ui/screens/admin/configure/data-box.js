@@ -1,22 +1,21 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {FormNext} from 'grommet-icons';
 import {Box, Text} from 'grommet';
-import Button from '../../../components/button';
+import PopoverMenu from '../../../components/popover-menu';
 
-export default function DataBox({name, description}) {
+export default function DataBox({
+  title,
+  description,
+  onEditClick,
+  onDeleteClick,
+}) {
   return (
-    <Box
-      pad={{horizontal: 'large', vertical: 'medium', top: 'large'}}
-      border={{side: 'bottom', color: 'light-2'}}
-    >
+    <Box pad={{horizontal: 'large', vertical: 'medium', top: 'large'}}>
       <Box direction="row" justify="between">
         <Text margin={{bottom: 'small'}} size="large" weight={500}>
-          {name}
+          {title}
         </Text>
-        <Box height="30px" width="51px">
-          <Button plain icon={<FormNext color="dark-2" />} />
-        </Box>
+        <PopoverMenu onEditClick={onEditClick} onDeleteClick={onDeleteClick} />
       </Box>
       <Box width="80%">
         <Text color="dark-2" weight={400} margin={{bottom: 'small'}}>
@@ -28,6 +27,8 @@ export default function DataBox({name, description}) {
 }
 
 DataBox.propTypes = {
-  name: PropTypes.string.isRequired,
+  title: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
+  onEditClick: PropTypes.func.isRequired,
+  onDeleteClick: PropTypes.func.isRequired,
 };
