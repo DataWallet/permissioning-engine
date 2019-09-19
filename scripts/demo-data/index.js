@@ -1,5 +1,6 @@
 import {promises} from 'fs';
 import {join} from 'path';
+import chalk from 'chalk';
 import {
   createRole,
   setUserIdentity,
@@ -35,6 +36,8 @@ const files = [
  * 7. add categories
  */
 async function main() {
+  console.log(`\n${chalk.whiteBright('Initializing data...')}\n`);
+
   const [roles, useCases, categories, dataPointGroups] = await Promise.all(
     files.map(file =>
       readFile(join(__dirname, file))
@@ -44,35 +47,42 @@ async function main() {
   );
 
   for (const role of roles) {
-    const rLog = `adding ${role.name} role`;
+    const rLog = `adding ${role.name} role... ${chalk.green('OK')}`;
     console.time(rLog);
     await createRole(role.name, role.description);
     console.timeEnd(rLog);
 
     for (const account of role.accounts) {
-      const uLog = `adding ${account.address} to ${role.name}`;
+      const uLog = `adding ${account.address} to ${role.name}... ${chalk.green(
+        'OK',
+      )}`;
       console.time(uLog);
       await addAccountToRole(role.name, account.address);
       console.timeEnd(uLog);
 
-      const iLog = `setting identity for ${account.address}`;
+      const iLog = `setting identity for ${account.address}... ${chalk.green(
+        'OK',
+      )}`;
       console.time(iLog);
       await setUserIdentity(account.username, account.address, false);
       console.timeEnd(iLog);
     }
   }
 
-  const ucLog = `adding ${useCases.length} usecases`;
+  const ucLog = `adding ${useCases.length} usecases... ${chalk.green('OK')}`;
   console.time(ucLog);
   await addUseCases(useCases);
   console.timeEnd(ucLog);
 
-  const dpgLog = `adding ${dataPointGroups.length} data point groups`;
+  const dpgLog = `adding ${
+    dataPointGroups.length
+  } data point groups... ${chalk.green('OK')}`;
   console.time(dpgLog);
   await addDataPointGroups(dataPointGroups);
   console.timeEnd(dpgLog);
 
-  console.time('adding data point groups to use cases');
+  const dgLog = `adding data point groups to use cases... ${chalk.green('OK')}`;
+  console.time(dgLog);
 
   const {useCases: loadedUseCases} = await getUseCases();
   const loadedDataPoints = await getDataPointGroups();
@@ -95,9 +105,9 @@ async function main() {
     }
   }
   await addDataPointGroupsToUseCases(msgs);
-  console.timeEnd('adding data point groups to use cases');
+  console.timeEnd(dgLog);
 
-  const cLog = `adding ${categories.length} categories`;
+  const cLog = `adding ${categories.length} categories... ${chalk.green('OK')}`;
   console.time(cLog);
 
   for (const category of categories) {
