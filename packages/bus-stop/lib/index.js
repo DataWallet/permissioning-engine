@@ -1,6 +1,6 @@
 import container from 'rhea';
 
-const {ReceiverEvents, SenderEvents} = container;
+const {ReceiverEvents, SenderEvents, ConnectionEvents} = container;
 
 export const QUEUES = {
   // testing
@@ -8,62 +8,104 @@ export const QUEUES = {
   // end testing
 };
 
-let connection = null;
-let connected = false;
+export default class QueueConnection {
+  container = null;
 
-const receivers = {};
-function registerHandler(name, handler) {
-  if (!QUEUES[name]) {
-    return Promise.reject(
-      new Error(
-        'Invalid queue specified. No one is broadcasting on this queue.',
+  connection = null;
+
+  config = null;
+
+  handlers = null;
+
+  receivers = {};
+
+  constructor(config, handlers = {}) {
+    this.config = config;
+    this.handlers = handlers;
+    this.container = container.create_container();
+  }
+
+  registerHandler(queue, handler) {
+    if (!QUEUES[queue]) {
+      return Promise.reject(
+        new Error(
+          'Invalid queue specified. No one is broadcasting on this queue.',
+        ),
+      );
+    }
+
+    return new Promise(resolve => {
+      const receiver = this.connection.open_receiver(queue, {
+        autoaccept: false,
+      });
+      receiver.on(ReceiverEvents.receiverOpen, () => {
+        receiver.on('message', ({message, delivery}) =>
+          handler(message.body, delivery.accept.bind(delivery)),
+        );
+        this.receivers[queue] = receiver;
+        resolve();
+      });
+    });
+  }
+
+  send(queue, data) {
+    if (!QUEUES[queue]) {
+      return Promise.reject(
+        new Error(
+          'Invalid queue specified. No one is listening on this queue.',
+        ),
+      );
+    }
+
+    if (this.connection.is_closed()) {
+      return Promise.reject(
+        new Error(
+          'Connection not open. Likely close() has been called or it was never opened.',
+        ),
+      );
+    }
+
+    return new Promise(resolve => {
+      const sender = this.connection.open_sender(queue);
+      sender.on('sendable', () => {
+        sender.send({body: data});
+        sender.close();
+        sender.on(SenderEvents.senderClose, resolve);
+      });
+    });
+  }
+
+  async connect() {
+    if (this.connection) {
+      throw new Error(
+        'illegal operation. Only allow connecting and registering handlers once',
+      );
+    }
+
+    this.connection = this.container.connect(this.config);
+    await new Promise(resolve =>
+      this.connection.on(ConnectionEvents.connectionOpen, resolve),
+    );
+
+    await Promise.all(
+      Object.keys(this.handlers).map(queue =>
+        this.registerHandler(queue, this.handlers[queue]),
       ),
     );
   }
 
-  return new Promise(resolve => {
-    const receiver = connection.open_receiver(name);
-    receiver.on(ReceiverEvents.receiverOpen, () => {
-      receiver.on('message', ({message}) => handler(message));
-      receivers[name] = receiver;
-      resolve();
-    });
-  });
-}
-
-export function send(queue, data) {
-  if (!QUEUES[queue]) {
-    return Promise.reject(
-      new Error('Invalid queue specified. No one is listening on this queue.'),
+  async close() {
+    await Promise.all(
+      Object.keys(this.receivers).map(queue => {
+        return new Promise(resolve => {
+          this.receivers[queue].on(ReceiverEvents.receiverClose, resolve);
+          this.receivers[queue].close();
+        });
+      }),
     );
-  }
-
-  return new Promise(resolve => {
-    const sender = connection.open_sender(queue);
-    sender.on('sendable', () => {
-      sender.send({body: data});
-      sender.close();
-      sender.on(SenderEvents.senderClose, resolve);
+    await new Promise(resolve => {
+      this.connection.on(ConnectionEvents.connectionClose, resolve);
+      this.connection.close();
     });
-  });
-}
-
-export async function connect(config, handlers) {
-  if (connected) {
-    throw new Error(
-      'illegal operation. Only allow connecting and registering handlers once',
-    );
   }
-
-  connection = container.connect(config);
-  await new Promise(resolve => {
-    connection.on('connection_open', () => {
-      connected = true;
-      resolve();
-    });
-  });
-
-  await Promise.all(
-    handlers.map(({queue, handler}) => registerHandler(queue, handler)),
-  );
 }
