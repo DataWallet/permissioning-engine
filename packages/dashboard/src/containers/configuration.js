@@ -1,6 +1,7 @@
 import React, {useEffect} from 'react';
 import {Route} from 'react-router-dom';
 import {withRouter} from 'react-router';
+import * as R from 'ramda';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Configure from '@datawallet/ui/screens/admin/configure';
 import Content from '@datawallet/ui/components/dashboard/content';
@@ -52,9 +53,10 @@ function Configuration({history: {push: redirect}}) {
                 }
                 onDataDeleteClick={({id}) => deleteCategory({id})}
                 sectionTitle="How we use your data"
-                sectionDescription={
-                  company && company.personalization.sections[0]
-                }
+                sectionDescription={R.path(
+                  ['personalization', 'sections', 0],
+                  company,
+                )}
                 translationId="use-case-category"
                 addBtnConfig={{
                   title: 'New category',
@@ -70,9 +72,10 @@ function Configuration({history: {push: redirect}}) {
                 onDataDeleteClick={({id}) => deleteDataPointsGroup({id})}
                 sectionTitle="Your data"
                 onSectionEditClick={() => redirect(`/data/section/1`)}
-                sectionDescription={
-                  company && company.personalization.sections[1]
-                }
+                sectionDescription={R.path(
+                  ['personalization', 'sections', 1],
+                  company,
+                )}
                 translationId="use-case-category"
                 addBtnConfig={{
                   title: 'New data object',

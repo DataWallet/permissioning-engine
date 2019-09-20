@@ -17,7 +17,7 @@ function SectionFormContainer({
 
   useEffect(() => {
     setSectionForm({
-      description: company && company.personalization.sections[sectionId],
+      description: R.path(['personalization', 'sections', sectionId], company),
     });
   }, [company, sectionId]);
 

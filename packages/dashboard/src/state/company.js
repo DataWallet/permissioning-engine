@@ -76,7 +76,9 @@ export function useCompany() {
       try {
         const response = await fetch(`/companies/${id}/personalization`, {
           method: 'PUT',
-          body: JSON.stringify(personalizations),
+          body: JSON.stringify(
+            R.mergeDeepRight(company.personalizations, personalizations),
+          ),
         });
         const result = await response.json();
         if (response.ok) {
@@ -88,7 +90,7 @@ export function useCompany() {
         setFetching(false);
       }
     },
-    [fetch],
+    [fetch, company],
   );
 
   return {

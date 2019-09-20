@@ -23,7 +23,7 @@ function writeLocalTheme(theme) {
 
 const debouncedUploadTheme = debounce(
   (editPersonalization, companyId, newTheme) =>
-    editPersonalization(companyId, newTheme),
+    editPersonalization({id: companyId, personalizations: newTheme}),
   1000,
 );
 
