@@ -97,9 +97,10 @@ function Configuration({history: {push: redirect}}) {
                 onDataEditClick={() => {}}
                 onDataDeleteClick={({id}) => deleteDataSource({id})}
                 sectionTitle="Data sources"
-                sectionDescription={
-                  company && company.personalization.sections[2]
-                }
+                sectionDescription={R.path(
+                  ['personalization', 'sections', 2],
+                  company,
+                )}
                 translationId="data-sources"
                 addBtnConfig={{
                   title: 'New data source',
