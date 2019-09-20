@@ -29,6 +29,8 @@ after_success:
   - |
     ./deploy -config-file=deployments/account.json -log-level=debug && \
     ./deploy -config-file=deployments/no-account.json -log-level=debug && \
+    ./deploy -config-file=deployments/admin-dashboard.json -log-level=debug && \
     ./deploy -config-file=deployments/server.json -log-level=debug && \
+    ./deploy -config-file=deployments/admin-backend.json -log-level=debug && \
     ./deploy -config-file=deployments/dummy.json -log-level=debug
     ./deploy -config-file=deployments/permissioning-engine-sdk.json -log-level=debug

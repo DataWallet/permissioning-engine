@@ -45,11 +45,11 @@ export const leveldb = {
 };
 
 export const postgres = {
-  host: process.env.PGDEV_HOST || 'localhost',
-  database: process.env.PGDEV_DATABASE || 'permissioning_engine',
-  user: process.env.PGDEV_USER || 'dw_user',
-  password: process.env.PGDEV_PASSWORD || 'dw_pass',
-  port: +process.env.PGDEV_PORT || 5432,
+  host: process.env.PGHOST || 'localhost',
+  database: process.env.PGDATABASE || 'permissioning_engine',
+  user: process.env.PGUSER || 'dw_user',
+  password: process.env.PGPASSWORD || 'dw_pass',
+  port: +process.env.PGPORT || 5432,
 };
 
 export const aws = {
