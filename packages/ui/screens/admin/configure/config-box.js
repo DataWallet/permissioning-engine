@@ -102,10 +102,10 @@ export default function ConfigurationBox({
         </Box>
       </BgContainerBox>
       {data &&
-        data.map(({id, title: heading, description: desc}) => (
+        data.map(({id, name, title: heading, description: desc}) => (
           <DataBox
             id={id}
-            title={heading}
+            title={heading || name}
             description={desc}
             onEditClick={() => handleDataEdit({id, heading, description: desc})}
             onDeleteClick={() => onDataDeleteClick({id})}

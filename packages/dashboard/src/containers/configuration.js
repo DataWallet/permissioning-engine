@@ -8,10 +8,12 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import UseCaseCategories from '../state/use-case-categories';
 import UseCaseCategoryUseCases from './use-case-category-use-cases';
 import DataPointsGroup from '../state/data-points-group';
+import DataSources from '../state/data-sources';
 import User from '../state/user';
 import Company from '../state/company';
 import UseCaseFormContainer from './use-case-form';
 import DataPointsGroupContainer from './data-points-group';
+import DataSourceFormContainer from './data-source-form';
 import UseCaseCategoryFormContainer from './use-case-category-form';
 import SectionFormContainer from './section-form';
 
@@ -26,13 +28,19 @@ function Configuration({history: {push: redirect}}) {
     fetchDataPointsGroup,
     deleteDataPointsGroup,
   } = DataPointsGroup.useContainer();
+  const {
+    dataSources,
+    fetchDataSources,
+    deleteDataSource,
+  } = DataSources.useContainer();
   const {user} = User.useContainer();
   const {company} = Company.useContainer();
 
   useEffect(() => {
     fetchCategories();
     fetchDataPointsGroup();
-  }, [fetchCategories, fetchDataPointsGroup]);
+    fetchDataSources();
+  }, [fetchCategories, fetchDataPointsGroup, fetchDataSources]);
 
   return (
     <>
@@ -76,12 +84,28 @@ function Configuration({history: {push: redirect}}) {
                   ['personalization', 'sections', 1],
                   company,
                 )}
-                translationId="use-case-category"
+                translationId="data-points-group"
                 addBtnConfig={{
                   title: 'New data object',
                   onClick: () => redirect(`/data/data-points-group`),
                 }}
                 tipText="Data objects are something maybe but you would put a database in a fish bowl."
+              />
+              <Configure
+                data={dataSources}
+                onSectionEditClick={() => {}}
+                onDataEditClick={() => {}}
+                onDataDeleteClick={({id}) => deleteDataSource({id})}
+                sectionTitle="Data sources"
+                sectionDescription={
+                  company && company.personalization.sections[2]
+                }
+                translationId="data-sources"
+                addBtnConfig={{
+                  title: 'New data source',
+                  onClick: () => redirect(`/data/data-sources`),
+                }}
+                tipText="Where do we get your data"
               />
             </Content>
           </Layout>
@@ -127,6 +151,7 @@ function Configuration({history: {push: redirect}}) {
         path="/data/section/:sectionId"
         render={SectionFormContainer}
       />
+      <Route exact path="/data/data-sources" render={DataSourceFormContainer} />
     </>
   );
 }

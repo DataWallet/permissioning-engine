@@ -8,6 +8,7 @@ import Trello from './providers/trello';
 import UseCaseCategories from './use-case-categories';
 import UseCase from './use-cases';
 import DataPointsGroup from './data-points-group';
+import DataSources from './data-sources';
 
 const INTEGRATION_PROVIDERS = [Webhooks, Trello];
 
@@ -19,6 +20,7 @@ const ALL_PROVIDERS = [
   UseCaseCategories,
   UseCase,
   DataPointsGroup,
+  DataSources,
   ...INTEGRATION_PROVIDERS,
 ];
 
