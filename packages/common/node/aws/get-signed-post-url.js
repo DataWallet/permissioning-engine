@@ -1,16 +1,22 @@
 import {S3} from 'aws-sdk';
-import {isLive} from '@datawallet/constants/environment';
-import {aws} from '../config';
 
-const additionalOptions = isLive
-  ? {}
-  : {
-      accessKeyId: aws.accessKeyId,
-      secretAccessKey: aws.secretAccessKey,
-    };
-
-// eslint-disable-next-line import/prefer-default-export
-export const getSignedPost = function getSignedPost({
+/**
+ *
+ * @param {{
+ * awsCredentials?: {
+ *   accessKeyId: string
+ *   secretAccessKey: string
+ * }
+ * Bucket: string
+ * ContentLength: number
+ * ContentType: string
+ * Expires: number
+ * Key: string
+ * acl: 'private'|'public-read'
+ * }} param0
+ */
+export default function getSignedPost({
+  awsCredentials,
   Bucket,
   ContentLength,
   ContentType,
@@ -35,7 +41,7 @@ export const getSignedPost = function getSignedPost({
     params: {Bucket},
     sslEnabled: true,
     computeChecksums: true,
-    ...additionalOptions,
+    ...(awsCredentials || {}),
   });
 
   return new Promise((resolve, reject) => {
@@ -47,4 +53,4 @@ export const getSignedPost = function getSignedPost({
       resolve(data);
     });
   });
-};
+}

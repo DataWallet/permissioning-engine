@@ -1,10 +1,19 @@
 import passport from 'passport';
 import {Router} from 'express';
 import {v4} from 'uuid';
+import {isLive} from '@datawallet/constants/environment';
+import {getSignedPost} from '@datawallet/common/node/aws';
 import {findById, updatePersonalization} from '../models/company';
 import {findUser} from '../models/user';
-import {getSignedPost} from '../services/aws';
 import {getAllByCompany} from '../models/third-party-credentials';
+import {aws} from '../config';
+
+const awsCredentials = isLive
+  ? {}
+  : {
+      accessKeyId: aws.accessKeyId,
+      secretAccessKey: aws.secretAccessKey,
+    };
 
 function companySafeGuard(extractCompanyId) {
   return async (req, res, next) => {
@@ -61,6 +70,7 @@ router.post(
     const {/* assetType, */ ContentLength, ContentType} = req.body;
 
     const signedPost = await getSignedPost({
+      awsCredentials,
       Bucket,
       ContentLength,
       ContentType,
