@@ -2,33 +2,70 @@ import {isStaging, isDev} from './environment';
 
 export const DOMAIN = isStaging ? 'pnyks' : 'datawallet';
 
-export const BACK_END_URL = isDev
-  ? process.env.BACK_END_URL || 'http://localhost:5000'
-  : `https://permissions-backend.${DOMAIN}.com`;
+/**
+ *
+ * @param {string} varName
+ * @param {number} devPort
+ * @param {string} prodSubDomain
+ */
+const buildWellKnownURL = (varName, devPort, prodSubDomain) =>
+  isDev
+    ? process.env[varName] || `http://localhost:${devPort}`
+    : `https://${prodSubDomain}.${DOMAIN}.com`;
 
-export const FRONT_END_URL = isDev
-  ? process.env.FRONT_END_URL || 'http://localhost:1234'
-  : `https://permission-settings.${DOMAIN}.com`;
+export const BACK_END_URL = buildWellKnownURL(
+  'BACK_END_URL',
+  5000,
+  'permissions-backend',
+);
 
-export const NO_ACCOUNT_FRONT_END_URL = isDev
-  ? process.env.NO_ACCOUNT_FRONT_END_URL || 'http://localhost:1235'
-  : `https://no-account-permission-settings.${DOMAIN}.com`;
+export const FRONT_END_URL = buildWellKnownURL(
+  'FRONT_END_URL',
+  1234,
+  'permission-settings',
+);
 
-export const DUMMY_COMPANY_URL = isDev
-  ? process.env.DUMMY_COMPANY_URL || 'http://localhost:7777'
-  : `https://acme-autos.${DOMAIN}.com`;
+export const NO_ACCOUNT_FRONT_END_URL = buildWellKnownURL(
+  'NO_ACCOUNT_FRONT_END_URL',
+  1235,
+  'no-account-permission-settings',
+);
+
+export const DUMMY_COMPANY_URL = buildWellKnownURL(
+  'DUMMY_COMPANY_URL',
+  7777,
+  'acme-autos',
+);
 
 export const COSMOS_REST_URL =
   process.env.COSMOS_REST_URL || 'http://localhost:1317';
 
-export const BLOCKCHAIN_EXPLORER_URL = isDev
-  ? process.env.BLOCKCHAIN_EXPLORER_URL || 'http://localhost:3000'
-  : `https://explorer.${DOMAIN}.com`;
+export const BLOCKCHAIN_EXPLORER_URL = buildWellKnownURL(
+  'BLOCKCHAIN_EXPLORER_URL',
+  3000,
+  'explorer',
+);
 
-export const DASHBOARD_BACK_END_URL = isDev
-  ? process.env.DASHBOARD_BACK_END_URL || 'http://localhost:5001'
-  : `https://admin-backend.${DOMAIN}.com`;
+export const DASHBOARD_BACK_END_URL = buildWellKnownURL(
+  'DASHBOARD_BACK_END_URL',
+  5001,
+  'admin-backend',
+);
 
-export const DASHBOARD_FRONT_END_URL = isDev
-  ? process.env.DASHBOARD_FRONT_END_URL || 'http://localhost:1235'
-  : `https://dashboard.${DOMAIN}.com`;
+export const DASHBOARD_FRONT_END_URL = buildWellKnownURL(
+  'DASHBOARD_FRONT_END_URL',
+  1235,
+  'dashboard',
+);
+
+export const DATA_UPLOAD_BACK_END_URL = buildWellKnownURL(
+  'DATA_UPLOAD_BACK_END_URL',
+  5002,
+  'data-upload-backend',
+);
+
+export const DATA_UPLOAD_FRONT_END_URL = buildWellKnownURL(
+  'DATA_UPLOAD_FRONT_END_URL',
+  1236,
+  'data-upload',
+);
