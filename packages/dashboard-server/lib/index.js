@@ -47,6 +47,7 @@ passport.deserializeUser((user, done) => done(null, user));
 Object.keys(strategies).forEach(strategyName => {
   passport.use(strategyName, strategies[strategyName]);
 });
+app.get('/', (req, res) => res.status(200).send());
 
 app.use(
   cors({

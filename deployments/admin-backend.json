@@ -1,0 +1,7 @@
+{
+  "type": "service",
+  "cluster": "tf-user-facing",
+  "service": "tf-admin-backend",
+  "taskDefinition": "tf-admin-backend",
+  "dockerfile": "deployments/Dockerfile.admin"
+}
