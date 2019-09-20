@@ -55,6 +55,7 @@ export default function Integrations() {
                   activeItems: [],
                   isConnected:
                     company &&
+                    company.activeThirdPartyAccounts &&
                     company.activeThirdPartyAccounts.includes(config.apiName),
                 }))
                 .sort((a, b) => Number(b.isConnected) - Number(a.isConnected))}
@@ -86,7 +87,11 @@ export default function Integrations() {
               />
             );
           }
-          if (!company.activeThirdPartyAccounts.includes(integration)) {
+          if (
+            company &&
+            company.activeThirdPartyAccounts &&
+            !company.activeThirdPartyAccounts.includes(integration)
+          ) {
             return (
               <Redirect to={`/integrations/${integration}/${CONNECT_PATH}`} />
             );
