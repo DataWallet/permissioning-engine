@@ -1,0 +1,57 @@
+{
+  "type": "monorepo",
+  "sites": [
+    {
+      "type": "website",
+      "bucketPrefix": "permission-settings",
+      "buildDirectory": "./packages/permission-settings/dist",
+      "buildCommand": "npm run --prefix ./packages/permission-settings build",
+      "fileExclusionPatterns": [".*\\.js\\.map"]
+    },
+    {
+      "type": "website",
+      "bucketPrefix": "admin-dashboard",
+      "buildDirectory": "./packages/dashboard/dist",
+      "buildCommand": "npm run --prefix ./packages/dashboard build",
+      "fileExclusionPatterns": [".*\\.js\\.map"]
+    },
+    {
+      "type": "website",
+      "bucketPrefix": "no-account-permission-settings",
+      "buildDirectory": "./packages/no-account-app/dist",
+      "buildCommand": "npm run --prefix ./packages/no-account-app build",
+      "fileExclusionPatterns": [".*\\.js\\.map"]
+    },
+    {
+      "type": "website",
+      "bucketPrefix": "cdn",
+      "buildDirectory": "./packages/permissioning-engine-sdk/dist",
+      "buildCommand": "npm run --prefix ./packages/permissioning-engine-sdk build",
+      "bucketDirectory": "permissioning-engine-sdk",
+      "fileExclusionPatterns": [".*\\.js\\.map"]
+    }
+  ],
+  "services": [
+    {
+      "type": "service",
+      "cluster": "tf-user-facing",
+      "service": "tf-admin-backend",
+      "taskDefinition": "tf-admin-backend",
+      "dockerfile": "deployments/Dockerfile.admin"
+    },
+    {
+      "type": "service",
+      "cluster": "tf-user-facing",
+      "service": "tf-dummy-co",
+      "taskDefinition": "tf-dummy-co",
+      "dockerfile": "deployments/Dockerfile.dummy"
+    },
+    {
+      "type": "service",
+      "cluster": "tf-user-facing",
+      "service": "tf-permission-backend",
+      "taskDefinition": "tf-permission-backend",
+      "dockerfile": "deployments/Dockerfile.server"
+    }
+  ]
+}

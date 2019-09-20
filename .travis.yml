@@ -18,19 +18,12 @@ before_install:
   - openssl aes-256-cbc -K $encrypted_9956d7f8cc64_key -iv $encrypted_9956d7f8cc64_iv -in travis.enc -out /home/travis/.aws/credentials -d
   - pip install --user awscli
   - export PATH=$PATH:$HOME/.local/bin
-  - AWS_PROFILE=production aws s3 cp s3://deployments.datawallet.com/deploy .
-  - chmod +x ./deploy
+  - AWS_PROFILE=production aws s3 cp s3://deployments.datawallet.com/monorepo .
+  - chmod +x ./monorepo
 install:
   - yarn
   - lerna bootstrap
 script:
   - make ci
 after_success:
-  - |
-    ./deploy -config-file=deployments/account.json -log-level=debug && \
-    ./deploy -config-file=deployments/no-account.json -log-level=debug && \
-    ./deploy -config-file=deployments/admin-dashboard.json -log-level=debug && \
-    ./deploy -config-file=deployments/server.json -log-level=debug && \
-    ./deploy -config-file=deployments/admin-backend.json -log-level=debug && \
-    ./deploy -config-file=deployments/dummy.json -log-level=debug
-    ./deploy -config-file=deployments/permissioning-engine-sdk.json -log-level=debug
+  - ./monorepo --config=deployments/monorepo.json --log-level=debug
