@@ -25,8 +25,10 @@ export const BLOCKCHAIN_EXPLORER_URL = isDev
   ? process.env.BLOCKCHAIN_EXPLORER_URL || 'http://localhost:3000'
   : `https://explorer.${DOMAIN}.com`;
 
-export const DASHBOARD_BACK_END_URL =
-  process.env.DASHBOARD_BACK_END_URL || 'http://localhost:5001';
+export const DASHBOARD_BACK_END_URL = isDev
+  ? process.env.DASHBOARD_BACK_END_URL || 'http://localhost:5001'
+  : `https://admin-backend.${DOMAIN}.com`;
 
-export const DASHBOARD_FRONT_END_URL =
-  process.env.DASHBOARD_FRONT_END_URL || 'http://localhost:1235';
+export const DASHBOARD_FRONT_END_URL = isDev
+  ? process.env.DASHBOARD_FRONT_END_URL || 'http://localhost:1235'
+  : `https://dashboard.${DOMAIN}.com`;
