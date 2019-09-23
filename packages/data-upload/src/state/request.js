@@ -34,6 +34,7 @@ function useRequest() {
           ContentType: file.type,
           ContentLength: file.size,
           sha512: await getSHA512(file),
+          lastModifiedAt: file.lastModified,
         }),
       });
       const {signedPost} = await response.json();

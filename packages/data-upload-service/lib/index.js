@@ -71,6 +71,7 @@ app.get(
       contentType: info.ContentType,
       uploadedAt: info.LastModified,
       sha512: info.Metadata.sha512,
+      lastModifiedAt: info.Metadata.lastmodifiedat, // AWS doesnt keep capital letters in metadata fields?
     });
   }),
 );
@@ -86,7 +87,7 @@ app.post(
       });
     }
     const SIGNED_URL_EXPIRY = 600; // 10 minutes
-    const {ContentLength, ContentType, sha512} = req.body;
+    const {ContentLength, ContentType, sha512, lastModifiedAt} = req.body;
 
     const signedPost = await getSignedPost({
       awsCredentials,
@@ -98,6 +99,7 @@ app.post(
       acl: 'private',
       metadata: {
         'x-amz-meta-sha512': sha512,
+        'x-amz-meta-lastModifiedAt': new Date(lastModifiedAt).toISOString(),
       },
     });
 

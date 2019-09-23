@@ -170,7 +170,9 @@ export default function UploadFile({requestId, isUploading, onUpload, error}) {
                 showFileConfirm.name
               }** for the ticket ${requestId} (${humanReadableByteCount(
                 showFileConfirm.size,
-              )} – Last Modified: ${showFileConfirm.lastModifiedDate.toLocaleDateString()}).`}
+              )} – Last Modified: ${new Date(
+                showFileConfirm.lastModified,
+              ).toLocaleDateString()}).`}
               as={Markdown}
             />
           )}
