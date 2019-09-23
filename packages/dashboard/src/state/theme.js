@@ -3,9 +3,9 @@ import {createContainer} from 'unstated-next';
 import makeTheme from '@datawallet/ui/theme';
 import debounce from 'lodash/debounce';
 import * as R from 'ramda';
+import {identicalImages} from '@datawallet/common/browser/file-utils';
 import Authentication from './authentication';
 import Company from './company';
-import {identicalImages} from '../utils/file';
 
 const KEY = 'D.A.S.H.B.O.A.R.D/theme';
 function readLocalTheme() {
