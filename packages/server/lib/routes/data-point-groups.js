@@ -3,7 +3,7 @@ import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import cosmosFetch from '../helpers/cosmos';
 
 import sendSignedMessage, {adminData} from '../services/cosmos/send-signed-msg';
-import {addDataPointGroups as actAddDataPointGroups} from '../services/cosmos/msgs';
+import {addDataPointGroups as MsgAddDataPointGroups} from '../services/cosmos/msgs';
 
 const router = Router();
 
@@ -22,7 +22,7 @@ router.get(
 
 export async function addDataPointGroups(dataPointGroups) {
   await sendSignedMessage(
-    actAddDataPointGroups({
+    MsgAddDataPointGroups({
       dataPointGroups: dataPointGroups.map(dpg => ({
         name: dpg.name,
         description: dpg.description,

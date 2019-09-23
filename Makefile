@@ -182,3 +182,5 @@ test-cosmos: deps
 	docker-compose up -d
 	node -r esm scripts/demo-data
 	node -r esm scripts/test-cosmos
+	docker-compose down -v
+	cd packages/cosmos-blockchain && docker-compose down -v

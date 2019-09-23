@@ -7,7 +7,8 @@ import chalk from 'chalk';
 async function main() {
   console.log(`\n${chalk.whiteBright('Running tests...')}\n`);
   const {useCases: loadedUseCases} = await getUseCases();
-  console.log(`Tottal use cases: ${loadedUseCases.length}`);
+  console.log(`Total use cases: ${loadedUseCases.length}`);
+  console.log(`\n${chalk.whiteBright('Tests finished.')}\n`);
 }
 
 main()

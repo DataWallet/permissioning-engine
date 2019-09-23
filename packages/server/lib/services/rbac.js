@@ -1,12 +1,12 @@
 import {
-  setUserIdentity as actSetUserIdentity,
-  createRole as actCreateRole,
-  addAccountToRole as actAddAccountToRole,
+  setUserIdentity as MsgSetUserIdentity,
+  createRole as MsgCreateRole,
+  addAccountToRole as MsgAddAccountToRole,
 } from './cosmos/msgs';
 import sendSignedMessage, {adminData} from './cosmos/send-signed-msg';
 
 export async function setUserIdentity(user, address, disabled) {
-  const action = actSetUserIdentity({
+  const action = MsgSetUserIdentity({
     user,
     address,
     disabled,
@@ -16,7 +16,7 @@ export async function setUserIdentity(user, address, disabled) {
 }
 
 export async function createRole(name, description) {
-  const action = actCreateRole({
+  const action = MsgCreateRole({
     name,
     description,
     sender: adminData.cosmosAddress,
@@ -25,7 +25,7 @@ export async function createRole(name, description) {
 }
 
 export async function addAccountToRole(role, account) {
-  const action = actAddAccountToRole({
+  const action = MsgAddAccountToRole({
     role,
     account,
     sender: adminData.cosmosAddress,

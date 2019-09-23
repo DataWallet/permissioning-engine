@@ -11,6 +11,7 @@ import {isProduction} from '@datawallet/constants/environment';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {categoryRoutes, useCaseRoutes, dataPointGroupRoutes} from './routes';
+import {getDataPointGroups} from './routes/data-point-groups';
 import {getCategory} from './services/use-case-categories-storage';
 import {
   addItem as trackActivity,
@@ -63,7 +64,7 @@ app.get(
   wrapRoute(async (req, res) => {
     const [requests, dataPointGroups, lookupData] = await Promise.all([
       getRequests(req.params.user),
-      cosmosFetch(`permissions/data-point-groups`),
+      getDataPointGroups(),
       getUser(req.params.user),
     ]);
 

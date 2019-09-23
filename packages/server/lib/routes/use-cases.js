@@ -6,7 +6,7 @@ import cosmosFetch from '../helpers/cosmos';
 import sendSignedMessage, {adminData} from '../services/cosmos/send-signed-msg';
 import {
   addUseCases as actAddUseCases,
-  addDataPointGroupsToUseCases as actAddDataPointGroupsToUseCases,
+  addDataPointGroupsToUseCases as MsgAddDataPointGroupsToUseCases,
 } from '../services/cosmos/msgs';
 
 const router = Router();
@@ -48,7 +48,7 @@ router.get('/:useCaseId', (req, res) =>
 
 export async function addDataPointGroupsToUseCases(requests) {
   await sendSignedMessage(
-    actAddDataPointGroupsToUseCases({
+    MsgAddDataPointGroupsToUseCases({
       requests,
       sender: adminData.cosmosAddress,
     }),
