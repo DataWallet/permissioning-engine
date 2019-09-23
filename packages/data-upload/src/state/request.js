@@ -1,0 +1,72 @@
+import {createContainer} from 'unstated-next';
+import {useState, useCallback} from 'react';
+import {DATA_UPLOAD_BACK_END_URL} from '@datawallet/constants/urls';
+import {getSHA512} from '@datawallet/common/browser/file-utils';
+
+function useRequest() {
+  const [request, setRequest] = useState(null);
+  const [fetching, setFetching] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const fetchRequest = useCallback(async requestId => {
+    setFetching(true);
+    try {
+      const response = await fetch(
+        `${DATA_UPLOAD_BACK_END_URL}/${requestId}`,
+      ).then(x => x.json());
+      setRequest(response);
+    } catch (err) {
+      setError(err);
+    }
+    setFetching(false);
+  }, []);
+
+  const uploadFile = useCallback(async (requestId, file) => {
+    setUploading(true);
+    if (file instanceof File) {
+      const response = await fetch(`${DATA_UPLOAD_BACK_END_URL}/${requestId}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          ContentType: file.type,
+          ContentLength: file.size,
+          sha512: await getSHA512(file),
+        }),
+      });
+      const {signedPost} = await response.json();
+      const {fields, url} = signedPost;
+      try {
+        const data = new FormData();
+        Object.keys(fields).forEach(field => {
+          data.append(field, fields[field]);
+        });
+        data.append('file', file);
+
+        await fetch(url, {
+          method: 'POST',
+          body: data,
+          mode: 'no-cors',
+        });
+      } catch (e) {
+        setError(e);
+      } finally {
+        setUploading(false);
+      }
+    }
+  }, []);
+
+  return {
+    request,
+    uploading,
+    fetching,
+    fetchRequest,
+    uploadFile,
+    error,
+  };
+}
+
+const Request = createContainer(useRequest);
+export default Request;

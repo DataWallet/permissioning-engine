@@ -113,6 +113,16 @@ dev-dashboard: setup-dashboard
 	dev
 
 # -----------------------------------------------------------------------------
+# DATA-UPLOAD
+.PHONY: dev-data-upload
+dev-data-upload: deps
+	docker-compose up -d db_dev
+	lerna run --stream \
+		--scope=@datawallet/data-upload \
+		--scope=@datawallet/data-upload-service \
+	dev
+
+# -----------------------------------------------------------------------------
 # NO-ACCOUNT-APP
 .PHONY: no-account-app
 no-account-app: deps
