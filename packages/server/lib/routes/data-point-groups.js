@@ -7,9 +7,8 @@ import {addDataPointGroups as MsgAddDataPointGroups} from '../services/cosmos/ms
 
 const router = Router();
 
-export async function getDataPointGroups() {
-  const response = await cosmosFetch(`permissions/data-point-groups`);
-  return response;
+export function getDataPointGroups() {
+  return cosmosFetch(`permissions/data-point-groups`);
 }
 
 router.get(

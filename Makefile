@@ -176,11 +176,16 @@ initialize-data: deps
 check-ports:
 	lsof -Pi $(colon)$(db_port_dev) -sTCP$(colon)LISTEN +c10 | grep -v com.docker | grep $(db_port_dev) && { echo 'Port $(db_port_dev) is already in use'; exit 1; } || exit 0
 
+.PHONY: clean-containers
+clean-containers:
+	cd packages/cosmos-blockchain && docker-compose down -v
+	docker-compose down -v
+
 .PHONY: test-cosmos
-test-cosmos: deps
+test-cosmos: deps clean-containers
 	cd packages/cosmos-blockchain && $(MAKE) docker-detach
+	sleep 9 # We wait so that the correct sequence number is returned for the cosmos address
 	docker-compose up -d
 	node -r esm scripts/demo-data
 	node -r esm scripts/test-cosmos
-	docker-compose down -v
-	cd packages/cosmos-blockchain && docker-compose down -v
+	$(MAKE) clean-containers

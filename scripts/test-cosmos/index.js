@@ -1,13 +1,14 @@
 import {getUseCases} from '../../packages/server/lib/routes/use-cases';
 import chalk from 'chalk';
+var assert = require('assert');
 
-/**
- * 1. get use cases
- */
 async function main() {
   console.log(`\n${chalk.whiteBright('Running tests...')}\n`);
+
   const {useCases: loadedUseCases} = await getUseCases();
-  console.log(`Total use cases: ${loadedUseCases.length}`);
+  assert.equal(20, loadedUseCases.length);
+  console.log(`There should be 20 usecases ${chalk.green('OK')}`);
+
   console.log(`\n${chalk.whiteBright('Tests finished.')}\n`);
 }
 

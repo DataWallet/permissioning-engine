@@ -36,7 +36,7 @@ const files = [
  * 7. add categories
  */
 async function main() {
-  console.log(`\n${chalk.whiteBright('Initializing data...')}\n`);
+  console.log(`\n${chalk.whiteBright('Creating demo data in Cosmos...')}\n`);
 
   const [roles, useCases, categories, dataPointGroups] = await Promise.all(
     files.map(file =>

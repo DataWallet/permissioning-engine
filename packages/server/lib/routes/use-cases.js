@@ -11,9 +11,8 @@ import {
 
 const router = Router();
 
-export async function getUseCases() {
-  const response = await cosmosFetch(`permissions/use-cases`);
-  return response;
+export function getUseCases() {
+  return cosmosFetch(`permissions/use-cases`);
 }
 
 router.get(
