@@ -11,6 +11,7 @@ import {isProduction} from '@datawallet/constants/environment';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {categoryRoutes, useCaseRoutes, dataPointGroupRoutes} from './routes';
+import {getDataPointGroups} from './routes/data-point-groups';
 import {getCategory} from './services/use-case-categories-storage';
 import {
   addItem as trackActivity,
@@ -18,13 +19,8 @@ import {
 } from './services/user-activity-storage';
 import {getRequests} from './services/request-storage';
 import sendSignedMessage, {adminData} from './services/cosmos/send-signed-msg';
-import {
-  optInToUseCase,
-  optOutFromUseCase,
-  setUserIdentity,
-  createRole,
-  addAccountToRole,
-} from './services/cosmos/msgs';
+import {optInToUseCase, optOutFromUseCase} from './services/cosmos/msgs';
+import {setUserIdentity, createRole, addAccountToRole} from './services/rbac';
 import * as config from './config';
 import STATUSES from './statuses';
 import dataLookup from './services/data-lookup';
@@ -68,7 +64,7 @@ app.get(
   wrapRoute(async (req, res) => {
     const [requests, dataPointGroups, lookupData] = await Promise.all([
       getRequests(req.params.user),
-      cosmosFetch(`permissions/data-point-groups`),
+      getDataPointGroups(),
       getUser(req.params.user),
     ]);
 
@@ -247,13 +243,7 @@ app.post(
   '/identity',
   wrapRoute(async (req, res) => {
     const {user, address, disabled} = req.body;
-    const action = setUserIdentity({
-      user,
-      address,
-      disabled,
-      sender: adminData.cosmosAddress,
-    });
-    await sendSignedMessage(action);
+    await setUserIdentity(user, address, disabled);
     res.status(201).send();
   }),
 );
@@ -262,12 +252,7 @@ app.post(
   '/rbac/roles',
   wrapRoute(async (req, res) => {
     const {name, description} = req.body;
-    const action = createRole({
-      name,
-      description,
-      sender: adminData.cosmosAddress,
-    });
-    await sendSignedMessage(action);
+    await createRole(name, description);
     res.status(201).send();
   }),
 );
@@ -276,12 +261,7 @@ app.post(
   '/rbac/roles/:role/accounts/:account',
   wrapRoute(async (req, res) => {
     const {role, account} = req.params;
-    const action = addAccountToRole({
-      role,
-      account,
-      sender: adminData.cosmosAddress,
-    });
-    await sendSignedMessage(action);
+    await addAccountToRole(role, account);
     res.status(201).send();
   }),
 );

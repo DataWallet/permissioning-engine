@@ -5,29 +5,36 @@ import cosmosFetch from '../helpers/cosmos';
 
 import sendSignedMessage, {adminData} from '../services/cosmos/send-signed-msg';
 import {
-  addUseCases,
-  addDataPointGroupsToUseCases,
+  addUseCases as MsgAddUseCases,
+  addDataPointGroupsToUseCases as MsgAddDataPointGroupsToUseCases,
 } from '../services/cosmos/msgs';
 
 const router = Router();
 
+export function getUseCases() {
+  return cosmosFetch(`permissions/use-cases`);
+}
+
 router.get(
   '/',
   wrapRoute(async (req, res) => {
-    const response = await cosmosFetch(`permissions/use-cases`);
+    const response = await getUseCases();
     res.json(response);
   }),
 );
 
+export async function addUseCases(useCases) {
+  const message = MsgAddUseCases({
+    useCases: useCases.map(uc => omit(uc, ['id', 'dataPointsIds'])),
+    sender: adminData.cosmosAddress,
+  });
+  await sendSignedMessage(message);
+}
+
 router.post(
   '/',
   wrapRoute(async (req, res) => {
-    const message = addUseCases({
-      useCases: req.body.map(uc => omit(uc, ['id', 'dataPointsIds'])),
-      sender: adminData.cosmosAddress,
-    });
-
-    await sendSignedMessage(message);
+    await addUseCases(req.body);
     res.status(201).send();
   }),
 );
@@ -38,15 +45,19 @@ router.get('/:useCaseId', (req, res) =>
   ),
 );
 
+export async function addDataPointGroupsToUseCases(requests) {
+  await sendSignedMessage(
+    MsgAddDataPointGroupsToUseCases({
+      requests,
+      sender: adminData.cosmosAddress,
+    }),
+  );
+}
+
 router.post(
   '/add-data-point-groups-to-use-cases',
   wrapRoute(async (req, res) => {
-    await sendSignedMessage(
-      addDataPointGroupsToUseCases({
-        requests: req.body,
-        sender: adminData.cosmosAddress,
-      }),
-    );
+    await addDataPointGroupsToUseCases(req.body);
     res.status(201).send();
   }),
 );

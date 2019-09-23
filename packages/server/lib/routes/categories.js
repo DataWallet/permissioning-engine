@@ -49,11 +49,7 @@ router.post(
   '/',
   wrapRoute(async (req, res) => {
     const {id, name, description, useCaseIds} = req.body;
-    await setCategory(id, {
-      name,
-      description,
-      useCaseIds,
-    });
+    await setCategory(id, {name, description, useCaseIds});
     res.status(201).send();
   }),
 );

@@ -1,0 +1,3 @@
+[submodule "packages/cosmos-blockchain"]
+	path = packages/cosmos-blockchain
+	url = git@github.com:DataWallet/permissioning-engine-blockchain.git

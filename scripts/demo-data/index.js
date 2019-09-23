@@ -1,35 +1,21 @@
 import {promises} from 'fs';
 import {join} from 'path';
-
-import isomorphicFetch from 'isomorphic-fetch';
-
-async function fetch(...args) {
-  const response = await isomorphicFetch(...args);
-  const text = await response.text();
-  try {
-    let json;
-    if ([201, 204].includes(response.status)) {
-      json = null;
-    } else {
-      try {
-        json = JSON.parse(text);
-      } catch (_) {
-        throw new Error('Couldnt parse JSON response: ' + text);
-      }
-    }
-
-    if (!response.ok) {
-      const {error, status} = json;
-      throw new Error(
-        `Error while fetching: status=${status}, message=${error}`,
-      );
-    }
-    return json;
-  } catch (e) {
-    console.error(e);
-    process.exit(1);
-  }
-}
+import chalk from 'chalk';
+import {
+  createRole,
+  setUserIdentity,
+  addAccountToRole,
+} from '../../packages/server/lib/services/rbac';
+import {
+  getUseCases,
+  addUseCases,
+  addDataPointGroupsToUseCases,
+} from '../../packages/server/lib/routes/use-cases';
+import {
+  getDataPointGroups,
+  addDataPointGroups,
+} from '../../packages/server/lib/routes/data-point-groups';
+import {setCategory} from '../../packages/server/lib/services/use-case-categories-storage';
 
 const {readFile} = promises;
 
@@ -39,18 +25,6 @@ const files = [
   'category.json',
   'data_point.json',
 ];
-const SERVER_URL = process.env.SERVER_URL || 'http://localhost:5000';
-
-const post = (url, body) =>
-  fetch(SERVER_URL + url, {
-    method: 'post',
-    headers: {
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify(body),
-  });
-
-const get = url => fetch(SERVER_URL + url);
 
 /**
  * 1. add roles
@@ -61,7 +35,9 @@ const get = url => fetch(SERVER_URL + url);
  * 6. assign data point groups to use cases
  * 7. add categories
  */
-(async function main() {
+async function main() {
+  console.log(`\n${chalk.whiteBright('Creating demo data in Cosmos...')}\n`);
+
   const [roles, useCases, categories, dataPointGroups] = await Promise.all(
     files.map(file =>
       readFile(join(__dirname, file))
@@ -71,42 +47,45 @@ const get = url => fetch(SERVER_URL + url);
   );
 
   for (const role of roles) {
-    const rLog = `adding ${role.name} role`;
+    const rLog = `adding ${role.name} role... ${chalk.green('OK')}`;
     console.time(rLog);
-    await post('/rbac/roles', {name: role.name, description: role.description});
+    await createRole(role.name, role.description);
     console.timeEnd(rLog);
 
     for (const account of role.accounts) {
-      const uLog = `adding ${account.address} to ${role.name}`;
+      const uLog = `adding ${account.address} to ${role.name}... ${chalk.green(
+        'OK',
+      )}`;
       console.time(uLog);
-      await post(`/rbac/roles/${role.name}/accounts/${account.address}`);
+      await addAccountToRole(role.name, account.address);
       console.timeEnd(uLog);
 
-      const iLog = `setting identity for ${account.address}`;
+      const iLog = `setting identity for ${account.address}... ${chalk.green(
+        'OK',
+      )}`;
       console.time(iLog);
-      await post('/identity', {
-        user: account.username,
-        address: account.address,
-        disabled: false,
-      });
+      await setUserIdentity(account.username, account.address, false);
       console.timeEnd(iLog);
     }
   }
 
-  const ucLog = `adding ${useCases.length} usecases`;
+  const ucLog = `adding ${useCases.length} usecases... ${chalk.green('OK')}`;
   console.time(ucLog);
-  await post('/permissions/use-cases', useCases);
+  await addUseCases(useCases);
   console.timeEnd(ucLog);
 
-  const dpgLog = `adding ${dataPointGroups.length} data point groups`;
+  const dpgLog = `adding ${
+    dataPointGroups.length
+  } data point groups... ${chalk.green('OK')}`;
   console.time(dpgLog);
-  await post('/permissions/data-point-groups', dataPointGroups);
+  await addDataPointGroups(dataPointGroups);
   console.timeEnd(dpgLog);
 
-  console.time('adding data point groups to use cases');
+  const dgLog = `adding data point groups to use cases... ${chalk.green('OK')}`;
+  console.time(dgLog);
 
-  const {useCases: loadedUseCases} = await get('/permissions/use-cases');
-  const loadedDataPoints = await get('/permissions/data-point-groups');
+  const {useCases: loadedUseCases} = await getUseCases();
+  const loadedDataPoints = await getDataPointGroups();
 
   const msgs = [];
   for (const useCase of useCases) {
@@ -125,10 +104,10 @@ const get = url => fetch(SERVER_URL + url);
       msgs.push({useCaseId: luc.id, dataPointGroupId: id});
     }
   }
-  await post('/permissions/use-cases/add-data-point-groups-to-use-cases', msgs);
-  console.timeEnd('adding data point groups to use cases');
+  await addDataPointGroupsToUseCases(msgs);
+  console.timeEnd(dgLog);
 
-  const cLog = `adding ${categories.length} categories`;
+  const cLog = `adding ${categories.length} categories... ${chalk.green('OK')}`;
   console.time(cLog);
 
   for (const category of categories) {
@@ -143,7 +122,7 @@ const get = url => fetch(SERVER_URL + url);
       return loadedUseCase.useCase.id;
     });
 
-    await post('/permissions/categories', {
+    const cat = {
       id: category.name
         .toLowerCase()
         .split(' ')
@@ -151,7 +130,15 @@ const get = url => fetch(SERVER_URL + url);
       name: category.name,
       description: category.description,
       useCaseIds: loadedUseCaseIds,
-    });
+    };
+    await setCategory(cat.id, cat);
   }
   console.timeEnd(cLog);
-})();
+}
+
+main()
+  .then(() => process.exit(0))
+  .catch(error => {
+    console.error(error);
+    process.exit(1);
+  });
