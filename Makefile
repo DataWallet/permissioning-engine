@@ -178,8 +178,6 @@ check-ports:
 
 .PHONY: clean-containers
 clean-containers:
-	docker-compose --version
-	cd packages/cosmos-blockchain && docker-compose --version
 	cd packages/cosmos-blockchain && docker-compose down -v
 	docker-compose down -v
 
@@ -187,7 +185,7 @@ clean-containers:
 test-cosmos: deps clean-containers
 	cd packages/cosmos-blockchain && $(MAKE) docker-detach
 	sleep 9 # We wait so that the correct sequence number is returned for the cosmos address
-	docker-compose up -d
+	docker-compose up -d redis
 	node -r esm scripts/demo-data
 	node -r esm scripts/test-cosmos
 	$(MAKE) clean-containers

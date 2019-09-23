@@ -1,5 +1,5 @@
 env:
-  - DOCKER_COMPOSE_VERSION=1.4.2
+  - DOCKER_COMPOSE_VERSION=1.24.1
 sudo: required
 dist: trusty
 language: node_js
