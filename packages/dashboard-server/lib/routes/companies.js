@@ -2,7 +2,11 @@ import passport from 'passport';
 import {Router} from 'express';
 import {isLive} from '@datawallet/constants/environment';
 import {getSignedPost} from '@datawallet/common/node/aws';
-import {BRAND_S3_BUCKET} from '@datawallet/constants/urls';
+import {
+  BRAND_S3_BUCKET,
+  WELL_KNOWN_COMPANY_URLS,
+} from '@datawallet/constants/urls';
+import uploadJSON from '@datawallet/common/node/aws/upload-json';
 import {findById, updatePersonalization} from '../models/company';
 import {findUser} from '../models/user';
 import {getAllByCompany} from '../models/third-party-credentials';
@@ -56,7 +60,14 @@ router.put(
   async (req, res) => {
     // todo: some sanity checks on req.body
     const company = await updatePersonalization(req.params.companyId, req.body);
-    res.status(200).json(company);
+    // todo: only do this on draft publication
+    await uploadJSON({
+      awsCredentials,
+      Bucket: BRAND_S3_BUCKET,
+      Key: WELL_KNOWN_COMPANY_URLS.personalization(req.params.companyId),
+      json: company.personalization,
+    });
+    await res.status(200).json(company);
   },
 );
 
@@ -66,7 +77,7 @@ router.post(
   companySafeGuard(req => req.params.companyId),
   async (req, res) => {
     const SIGNED_URL_EXPIRY = 600; // 10 minutes
-    const {/* assetType, */ ContentLength, ContentType} = req.body;
+    const {assetType, ContentLength, ContentType} = req.body;
 
     const signedPost = await getSignedPost({
       awsCredentials,
@@ -74,7 +85,10 @@ router.post(
       ContentLength,
       ContentType,
       Expires: SIGNED_URL_EXPIRY,
-      Key: req.params.companyId,
+      Key: WELL_KNOWN_COMPANY_URLS.image(
+        req.params.companyId,
+        `${assetType}-${new Date().getTime()}`,
+      ),
       acl: 'public-read',
     });
 

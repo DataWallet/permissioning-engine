@@ -21,7 +21,6 @@ const RotatingUpdate = styled(Update)`
 `;
 
 export default function UploadFile({requestId, isUploading, onUpload, error}) {
-  const [showRemoveModal, setShowRemoveModal] = useState(false);
   const [showFileConfirm, setShowFileConfirm] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -116,33 +115,6 @@ export default function UploadFile({requestId, isUploading, onUpload, error}) {
           )}
         />
       </Box>
-      {showRemoveModal && (
-        <Confirm
-          alert
-          onConfirm={() => {
-            setShowRemoveModal(false);
-            // todo
-          }}
-          onDismiss={() => setShowRemoveModal(false)}
-          renderHeader={() => (
-            <Box margin={{bottom: 'xsmall'}}>
-              <FormattedText
-                id="upload-form.confirm-remove-title"
-                defaultMessage="Are you sure?"
-                size="xxlarge"
-                weight={500}
-              />
-            </Box>
-          )}
-          renderBody={() => (
-            <FormattedText
-              id="upload-form.confirm-remove-body"
-              defaultMessage="This will delete the previously upload document or zip from our servers and you will need to upload a new one **immediately**."
-              as={Markdown}
-            />
-          )}
-        />
-      )}
       {showFileConfirm && (
         <Confirm
           onConfirm={() => {

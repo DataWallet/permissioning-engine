@@ -2,7 +2,7 @@ import React from 'react';
 import Theme from './theme';
 import Request from './request';
 
-const ALL_PROVIDERS = [Theme, Request];
+const ALL_PROVIDERS = [Request, Theme];
 
 export default function CombinedProvider(props) {
   return ALL_PROVIDERS.reduceRight(

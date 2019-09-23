@@ -67,12 +67,21 @@ function useRequest() {
     [fetchRequest],
   );
 
+  const removeFile = useCallback(
+    async requestId => {
+      // todo
+      await fetchRequest(requestId);
+    },
+    [fetchRequest],
+  );
+
   return {
     request,
     uploading,
     fetching,
     fetchRequest,
     uploadFile,
+    removeFile,
     error,
   };
 }

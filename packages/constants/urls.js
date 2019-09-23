@@ -71,4 +71,12 @@ export const DATA_UPLOAD_FRONT_END_URL = buildWellKnownURL(
 );
 
 export const BRAND_S3_BUCKET = `brand.${DOMAIN}.com`;
+export const WELL_KNOWN_COMPANY_URLS = {
+  image(companyId, imageName) {
+    return `${companyId}/${imageName}`;
+  },
+  personalization(companyId) {
+    return `${companyId}/personalization.json`;
+  },
+};
 export const DATA_UPLOAD_BUCKET = `requests-data-uploads.${DOMAIN}.com`;

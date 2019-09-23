@@ -2,7 +2,7 @@ import React, {useEffect} from 'react';
 import Content from '@datawallet/ui/components/dashboard/content';
 
 import UploadFile from '@datawallet/ui/components/data-upload/upload-file';
-import CodeSnippet from '@datawallet/ui/components/code-snippet';
+import FileUploaded from '@datawallet/ui/components/data-upload/file-uploaded';
 import Request from '../state/request';
 
 export default function Index({
@@ -15,6 +15,7 @@ export default function Index({
     fetchRequest,
     request,
     uploadFile,
+    removeFile,
     uploading,
     fetching,
   } = Request.useContainer();
@@ -23,17 +24,19 @@ export default function Index({
     fetchRequest(requestId);
   }, [requestId, fetchRequest]);
 
-  if (fetching) {
+  if (!request || fetching) {
     return null; // todo loading
   }
 
   return (
     <Content>
-      {request ? (
-        <div>
-          TODO: file exists{' '}
-          <CodeSnippet code={JSON.stringify(request, null, 4)} />
-        </div>
+      {request.sha512 ? (
+        <FileUploaded
+          onRemove={() => removeFile(requestId)}
+          error={error}
+          requestId={requestId}
+          request={request}
+        />
       ) : (
         <UploadFile
           isUploading={uploading}

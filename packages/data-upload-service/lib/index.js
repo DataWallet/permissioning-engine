@@ -61,22 +61,30 @@ app.get(
       });
     }
 
+    // here get the companyId that matches the requestId from the db
+    const companyId = await Promise.resolve(
+      'fbf4cf34-b76b-45bb-b4bf-864ace4adc23',
+    );
+
     const info = await getS3FileInfo({
       awsCredentials,
       Bucket: DATA_UPLOAD_BUCKET,
       Key: requestId,
     });
 
-    res.json(
-      info
-        ? {
-            contentType: info.ContentType,
-            uploadedAt: info.LastModified,
-            sha512: info.Metadata.sha512,
-            lastModifiedAt: info.Metadata.lastmodifiedat, // AWS doesnt keep capital letters in metadata fields?
-          }
-        : null,
-    );
+    const publicFileInfo = info
+      ? {
+          contentType: info.ContentType,
+          uploadedAt: info.LastModified,
+          sha512: info.Metadata.sha512,
+          lastModifiedAt: info.Metadata.lastmodifiedat, // AWS doesnt keep capital letters in metadata fields?
+        }
+      : {};
+
+    res.json({
+      companyId,
+      ...publicFileInfo,
+    });
   }),
 );
 
