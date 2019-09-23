@@ -178,6 +178,8 @@ check-ports:
 
 .PHONY: clean-containers
 clean-containers:
+	docker-compose --version
+	cd packages/cosmos-blockchain && docker-compose --version
 	cd packages/cosmos-blockchain && docker-compose down -v
 	docker-compose down -v
 
