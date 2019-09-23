@@ -1,6 +1,6 @@
 import test from 'ava';
 
-import QueueClient, {QUEUES} from '../lib/index';
+import QueueClient from '../lib/index';
 
 const queueConfig = {
   host: 'localhost',
@@ -9,53 +9,10 @@ const queueConfig = {
   password: 'admin',
 };
 
-const oneSecond = () => new Promise(resolve => setTimeout(resolve, 1000));
+const sleep = (n = 1) => new Promise(resolve => setTimeout(resolve, n * 1000));
 
 // these tests are marked as serial because we have limited testing topics
 // and they will interfere with eachother otherwise
-
-test.serial('basic communication between nodes', async t => {
-  const sender = new QueueClient(queueConfig);
-  await sender.connect();
-
-  let received = false;
-  await new QueueClient(queueConfig, {
-    [QUEUES.ECHO]: (message, ack) => {
-      received = true;
-      ack();
-    },
-  }).connect();
-
-  await sender.send(QUEUES.ECHO, 'test');
-  t.is(received, true);
-});
-
-test.serial('multiple clients receiving on the same queue', async t => {
-  const sender = new QueueClient(queueConfig);
-  await sender.connect();
-
-  let clientOneReceived = false;
-  let clientTwoReceived = false;
-  await new QueueClient(queueConfig, {
-    [QUEUES.ECHO]: (message, ack) => {
-      clientOneReceived = true;
-      ack();
-    },
-  }).connect();
-  await new QueueClient(queueConfig, {
-    [QUEUES.ECHO]: (message, ack) => {
-      clientOneReceived = true;
-      ack();
-    },
-  }).connect();
-  await oneSecond();
-
-  await sender.send(QUEUES.ECHO, 'test');
-  await oneSecond();
-
-  t.is(clientOneReceived, true);
-  t.is(clientTwoReceived, true);
-});
 
 test.serial('trying to call connect twice throws', async t => {
   const client = new QueueClient(queueConfig);
@@ -66,31 +23,90 @@ test.serial('trying to call connect twice throws', async t => {
   );
 });
 
+test.serial('basic communication between nodes', async t => {
+  const TOPIC = 'topic://basic';
+
+  const sender = new QueueClient(queueConfig);
+  await sender.connect();
+
+  let received = false;
+  await new QueueClient(queueConfig, {
+    [TOPIC]: (message, ack) => {
+      received = true;
+      ack();
+    },
+  }).connect();
+
+  await sender.send(TOPIC, 'test');
+  t.is(received, true);
+});
+
+test.serial('multiple clients receiving on the same topic', async t => {
+  const TOPIC = 'topic://multi-client';
+
+  const sender = new QueueClient(queueConfig);
+  await sender.connect();
+
+  let clientOneReceived = false;
+  let clientTwoReceived = false;
+  await new QueueClient(queueConfig, {
+    [TOPIC]: (message, ack) => {
+      clientOneReceived = true;
+      ack();
+    },
+  }).connect();
+  await new QueueClient(queueConfig, {
+    [TOPIC]: (message, ack) => {
+      clientTwoReceived = true;
+      ack();
+    },
+  }).connect();
+
+  await sender.send(TOPIC, 'test');
+  await sleep();
+
+  t.is(clientOneReceived, true);
+  t.is(clientTwoReceived, true);
+});
+
 test.serial(
-  'messages that are not acknowledged by one client are picked up by another',
+  'when a consumer comes _back_ online it picks up old messages',
   async t => {
-    let messageReceivedCount = 0;
+    const TOPIC = 'topic://offline_online_msg';
+
     const sender = new QueueClient(queueConfig);
-    const receiver1 = new QueueClient(queueConfig, {
-      [QUEUES.ECHO]: () => messageReceivedCount++,
-    });
-
     await sender.connect();
-    await receiver1.connect();
 
-    await sender.send(QUEUES.ECHO, 'test');
-    t.is(messageReceivedCount, 1);
+    let receiveCount = 0;
+    let consumer = await new QueueClient(
+      {...queueConfig, container_id: 'steve'},
+      {
+        [TOPIC]: (message, ack) => {
+          receiveCount++;
+          ack();
+        },
+      },
+    ).connect();
 
-    await receiver1.close();
+    await sender.send(TOPIC, 'test1');
+    await sleep();
+    t.is(receiveCount, 1);
+    await consumer.close();
 
-    await sender.send(QUEUES.ECHO, 'test');
-    t.is(messageReceivedCount, 1);
+    await sender.send(TOPIC, 'test2');
+    await sender.send(TOPIC, 'test3');
+    await sleep();
 
-    const receiver2 = new QueueClient(queueConfig, {
-      [QUEUES.ECHO]: () => messageReceivedCount++,
-    });
-    await receiver2.connect();
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    t.is(messageReceivedCount, 2);
+    consumer = await new QueueClient(
+      {...queueConfig, container_id: 'steve'},
+      {
+        [TOPIC]: (message, ack) => {
+          receiveCount++;
+          ack();
+        },
+      },
+    ).connect();
+    await sleep(2);
+    t.is(receiveCount, 3);
   },
 );

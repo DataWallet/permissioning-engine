@@ -35,6 +35,9 @@
     "compileEnhancements": true,
     "require": [
       "esm"
-    ]
+    ],
+    "environmentVariables": {
+      "TEST": "true"
+    }
   }
 }
