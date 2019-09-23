@@ -2,11 +2,24 @@ import container from 'rhea';
 
 const {ReceiverEvents, SenderEvents, ConnectionEvents} = container;
 
-export const QUEUES = {
-  // testing
-  ECHO: 'ECHO',
-  // end testing
+export const TOPICS = {
+  ECHO: 'topic://ECHO',
 };
+const reverseTopics = Object.keys(TOPICS).reduce((acc, k) => {
+  acc[TOPICS[k]] = k;
+  return acc;
+}, {});
+function validateTopic(topic) {
+  if (process.env.TEST) {
+    return;
+  }
+
+  if (!reverseTopics[topic]) {
+    throw new Error(
+      'Invalid queue specified. No one is broadcasting or listening on this topic.',
+    );
+  }
+}
 
 export default class QueueConnection {
   container = null;
@@ -25,37 +38,32 @@ export default class QueueConnection {
     this.container = container.create_container();
   }
 
-  registerHandler(queue, handler) {
-    if (!QUEUES[queue]) {
-      return Promise.reject(
-        new Error(
-          'Invalid queue specified. No one is broadcasting on this queue.',
-        ),
-      );
-    }
+  registerHandler(topic, handler) {
+    validateTopic(topic);
 
     return new Promise(resolve => {
-      const receiver = this.connection.open_receiver(queue, {
+      const receiver = this.connection.open_receiver({
+        name: 'name',
+        source: {
+          address: topic,
+          durable: 2,
+          expiry_policy: 'never',
+        },
         autoaccept: false,
+        // capabilities: ['topic']
       });
       receiver.on(ReceiverEvents.receiverOpen, () => {
         receiver.on('message', ({message, delivery}) =>
           handler(message.body, delivery.accept.bind(delivery)),
         );
-        this.receivers[queue] = receiver;
+        this.receivers[topic] = receiver;
         resolve();
       });
     });
   }
 
-  send(queue, data) {
-    if (!QUEUES[queue]) {
-      return Promise.reject(
-        new Error(
-          'Invalid queue specified. No one is listening on this queue.',
-        ),
-      );
-    }
+  send(topic, data) {
+    validateTopic(topic);
 
     if (this.connection.is_closed()) {
       return Promise.reject(
@@ -66,7 +74,9 @@ export default class QueueConnection {
     }
 
     return new Promise(resolve => {
-      const sender = this.connection.open_sender(queue);
+      const sender = this.connection.open_sender(topic, {
+        durable: true,
+      });
       sender.on('sendable', () => {
         sender.send({body: data});
         sender.close();
@@ -92,14 +102,17 @@ export default class QueueConnection {
         this.registerHandler(queue, this.handlers[queue]),
       ),
     );
+
+    return this;
   }
 
   async close() {
     await Promise.all(
       Object.keys(this.receivers).map(queue => {
         return new Promise(resolve => {
-          this.receivers[queue].on(ReceiverEvents.receiverClose, resolve);
-          this.receivers[queue].close();
+          // this.receivers[queue].on(ReceiverEvents.re, resolve);
+          this.receivers[queue].detach();
+          resolve();
         });
       }),
     );
