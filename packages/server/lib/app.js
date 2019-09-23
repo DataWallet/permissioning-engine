@@ -6,7 +6,7 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import logger from 'morgan';
-import {isProduction} from '@datawallet/constants/environment';
+import errorHandler from '@datawallet/common/node/express-middleware/error-handler';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import passport from 'passport';
 import {
@@ -93,21 +93,6 @@ app.use('*', (req, res, next) => {
   });
 });
 
-// NOTE: This function does not use `next` but it's mandatory in express
-// error-handling functions have four arguments instead of three: (err, req, res, next).
-// See https://expressjs.com/en/guide/error-handling.html#writing-error-handlers
-// for more information
-// eslint-disable-next-line no-unused-vars
-function errorHandler(err, req, res, next) {
-  const code = err.code || 500;
-  const msg = {error: 'Internal Server Error', status: code};
-  if (!isProduction) {
-    msg.error = err.message;
-  }
-
-  debug(err);
-  return res.status(code).json(msg);
-}
-app.use(errorHandler);
+app.use(errorHandler(debug));
 
 export default app;
