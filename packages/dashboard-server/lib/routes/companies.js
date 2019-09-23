@@ -1,8 +1,8 @@
 import passport from 'passport';
 import {Router} from 'express';
-import {v4} from 'uuid';
 import {isLive} from '@datawallet/constants/environment';
 import {getSignedPost} from '@datawallet/common/node/aws';
+import {BRAND_S3_BUCKET} from '@datawallet/constants/urls';
 import {findById, updatePersonalization} from '../models/company';
 import {findUser} from '../models/user';
 import {getAllByCompany} from '../models/third-party-credentials';
@@ -66,16 +66,15 @@ router.post(
   companySafeGuard(req => req.params.companyId),
   async (req, res) => {
     const SIGNED_URL_EXPIRY = 600; // 10 minutes
-    const Bucket = 'test.pnyks.com'; // TODO: ask @alex for a bucket
     const {/* assetType, */ ContentLength, ContentType} = req.body;
 
     const signedPost = await getSignedPost({
       awsCredentials,
-      Bucket,
+      Bucket: BRAND_S3_BUCKET,
       ContentLength,
       ContentType,
       Expires: SIGNED_URL_EXPIRY,
-      Key: v4(),
+      Key: req.params.companyId,
       acl: 'public-read',
     });
 

@@ -1,6 +1,6 @@
 import {isStaging, isDev} from './environment';
 
-export const DOMAIN = isStaging ? 'pnyks' : 'datawallet';
+export const DOMAIN = isStaging || isDev ? 'pnyks' : 'datawallet';
 
 /**
  *
@@ -69,3 +69,6 @@ export const DATA_UPLOAD_FRONT_END_URL = buildWellKnownURL(
   1236,
   'data-upload',
 );
+
+export const BRAND_S3_BUCKET = `brand.${DOMAIN}.com`;
+export const DATA_UPLOAD_BUCKET = `requests-data-uploads.${DOMAIN}.com`;
