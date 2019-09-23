@@ -22,42 +22,50 @@ function useRequest() {
     setFetching(false);
   }, []);
 
-  const uploadFile = useCallback(async (requestId, file) => {
-    setUploading(true);
-    if (file instanceof File) {
-      const response = await fetch(`${DATA_UPLOAD_BACK_END_URL}/${requestId}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          ContentType: file.type,
-          ContentLength: file.size,
-          sha512: await getSHA512(file),
-          lastModifiedAt: file.lastModified,
-        }),
-      });
-      const {signedPost} = await response.json();
-      const {fields, url} = signedPost;
-      try {
-        const data = new FormData();
-        Object.keys(fields).forEach(field => {
-          data.append(field, fields[field]);
-        });
-        data.append('file', file);
+  const uploadFile = useCallback(
+    async (requestId, file) => {
+      setUploading(true);
+      if (file instanceof File) {
+        const response = await fetch(
+          `${DATA_UPLOAD_BACK_END_URL}/${requestId}`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              ContentType: file.type,
+              ContentLength: file.size,
+              sha512: await getSHA512(file),
+              lastModifiedAt: file.lastModified,
+            }),
+          },
+        );
+        const {signedPost} = await response.json();
+        const {fields, url} = signedPost;
+        try {
+          const data = new FormData();
+          Object.keys(fields).forEach(field => {
+            data.append(field, fields[field]);
+          });
+          data.append('file', file);
 
-        await fetch(url, {
-          method: 'POST',
-          body: data,
-          mode: 'no-cors',
-        });
-      } catch (e) {
-        setError(e);
-      } finally {
-        setUploading(false);
+          await fetch(url, {
+            method: 'POST',
+            body: data,
+            mode: 'no-cors',
+          });
+        } catch (e) {
+          setError(e);
+        } finally {
+          setUploading(false);
+        }
+
+        await fetchRequest(requestId);
       }
-    }
-  }, []);
+    },
+    [fetchRequest],
+  );
 
   return {
     request,

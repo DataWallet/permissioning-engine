@@ -67,12 +67,16 @@ app.get(
       Key: requestId,
     });
 
-    res.json({
-      contentType: info.ContentType,
-      uploadedAt: info.LastModified,
-      sha512: info.Metadata.sha512,
-      lastModifiedAt: info.Metadata.lastmodifiedat, // AWS doesnt keep capital letters in metadata fields?
-    });
+    res.json(
+      info
+        ? {
+            contentType: info.ContentType,
+            uploadedAt: info.LastModified,
+            sha512: info.Metadata.sha512,
+            lastModifiedAt: info.Metadata.lastmodifiedat, // AWS doesnt keep capital letters in metadata fields?
+          }
+        : null,
+    );
   }),
 );
 
