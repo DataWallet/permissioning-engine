@@ -13,6 +13,7 @@ import {S3} from 'aws-sdk';
  * Expires: number
  * Key: string
  * acl: 'private'|'public-read'
+ * metadata: {[x: string]: string}
  * }} param0
  */
 export default function getSignedPost({
@@ -23,6 +24,7 @@ export default function getSignedPost({
   Expires,
   Key,
   acl = 'private',
+  metadata = {},
 }) {
   const params = {
     Bucket,
@@ -31,6 +33,7 @@ export default function getSignedPost({
       key: Key,
       acl,
       'content-type': ContentType,
+      ...metadata,
     },
     // weird (and only) way to make a content-length equality in amz
     Conditions: [['content-length-range', ContentLength, ContentLength]],

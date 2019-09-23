@@ -1,4 +1,4 @@
 import getSignedPost from './get-signed-post-url';
+import getS3FileInfo from './get-s3-file-info';
 
-// eslint-disable-next-line import/prefer-default-export
-export {getSignedPost};
+export {getSignedPost, getS3FileInfo};
