@@ -171,3 +171,70 @@ export async function getSettings({userId}) {
   const settings = await getAllSettings(userId, 'salesforce');
   return settings;
 }
+
+/*
+
+HOW TO MAKE A "WEBHOOK" WITH SALESFORCE
+=======================================
+
+1. Create an Outbound Message (OBM)
+
+This is the way to send messages to external servers with salesforce.
+Unfortunately, this request is following the SOAP protocol so it'll require some more work on our side to decrypt.
+
+- method = POST
+- endpoint = https://eu25.salesforce.com/services/data/v46.0/tooling/sobjects/WorkflowOutboundMessage
+- body example =
+```JSON
+{
+  "fullName": "Task.message_name",
+  "metadata": {
+    "apiVersion": 46.0,
+    "integrationUser": "email@company.com",
+    "name": "message_name",
+    "endpointUrl": "https://www.example.com"
+  }
+}
+```
+
+2. Create a Workflow Rule
+
+Salesforce can react to events with a workflow rule.
+This rule will then trigger the action of our choice, in our case, sending the Outbound Message.
+
+
+- method = POST
+- endpoint = https://eu25.salesforce.com/services/data/v46.0/tooling/sobjects/WorkflowRule
+- body example =
+```JSON
+{
+	"FullName": "Task.rule_name",
+  "Metadata": {
+    "actions": [
+      {
+        "name": "message_name",
+        "type": "OutboundMessage"
+      }
+    ],
+    "criteriaItems": [
+      {
+          "field": "Task.Status",
+          "operation": "notEqual",
+          "value": "Not Started",
+          "valueField": null
+      }
+    ],
+    "active": true,
+    "triggerType": "onCreateOrTriggeringUpdate"
+  }
+}
+```
+
+3. Implement the OBM listener
+
+Create an endpoint on the API to react to salesforce OBM.
+The request being sent in SOAP, we must deal with it in a special way.
+
+Here's an example: https://github.com/jeffdonthemic/salesforce-obm-catcher/blob/master/routes/obm.js
+
+*/
