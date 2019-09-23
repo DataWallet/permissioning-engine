@@ -69,7 +69,7 @@ export function useTrello() {
     fetchLists,
     boards,
     lists,
-    apiSettings: apiSettings.trello || apiSettings.default,
+    apiSettings: R.mergeRight(apiSettings.default, apiSettings.trello),
     saving: savingApiSettings,
   };
 }
