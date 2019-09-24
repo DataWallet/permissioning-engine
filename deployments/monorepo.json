@@ -29,6 +29,12 @@
       "buildCommand": "npm run --prefix ./packages/permissioning-engine-sdk build",
       "bucketDirectory": "permissioning-engine-sdk",
       "fileExclusionPatterns": [".*\\.js\\.map"]
+    },
+    {
+      "type": "website",
+      "bucketPrefix": "samba-tv",
+      "buildDirectory": "./packages/samba-tv",
+      "buildCommand": "echo 'No build necessary'"
     }
   ],
   "services": [
