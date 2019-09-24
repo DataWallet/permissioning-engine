@@ -4,8 +4,24 @@ import Content from '@datawallet/ui/components/permissioning-app/content';
 import {Box, Heading} from 'grommet';
 
 import Activity from '../state/activity';
+import DataPointGroups from '../state/data-point-groups';
 
-function makeDescription({activity, name}) {
+/**
+ *
+ * @param {{id: string, name: string}[]} dataPointGroups
+ * @returns {(string) => string}
+ */
+function findDataPointGroupName(dataPointGroups) {
+  return ({id}) => {
+    const group = (dataPointGroups || []).find(x => x.id === id);
+    if (!group) {
+      return null;
+    }
+    return group.name;
+  };
+}
+
+function makeDescription({activity, name, dataPointGroups}) {
   if (name === 'sender') {
     return 'Your Blockchain ID';
   }
@@ -13,7 +29,9 @@ function makeDescription({activity, name}) {
     return activity.useCase;
   }
   if (name === 'dataPointGroupIds') {
-    return activity.dataPointGroups.map(x => x.name).join(', ');
+    return activity.dataPointGroups
+      .map(findDataPointGroupName(dataPointGroups))
+      .join(', ');
   }
   if (name === 'dataPointGroupRequestId') {
     return 'ID of your request';
@@ -28,8 +46,15 @@ function makeDescription({activity, name}) {
 }
 
 function ActivityDisplay() {
+  const {
+    fetch: fetchDataPointGroups,
+    dataPointGroups,
+  } = DataPointGroups.useContainer();
   const {error, fetch, fetching, activity} = Activity.useContainer();
-  useEffect(() => fetch(), [fetch]);
+  useEffect(() => {
+    fetch();
+    fetchDataPointGroups();
+  }, [fetch, fetchDataPointGroups]);
 
   if (fetching && !activity) {
     return (
@@ -61,13 +86,19 @@ function ActivityDisplay() {
     <ActivityScreen
       activities={(activity || []).map(a => ({
         ...a,
-        dataPointGroups: (a.dataPointGroups || []).map(x => x.name),
+        dataPointGroups: (a.dataPointGroups || []).map(
+          findDataPointGroupName(dataPointGroups),
+        ),
         txDetailsParams: {
           blockChainId: a.txDetails.sender,
           blockChainMessage: a.txDetails.msg,
           blockChainMessageParams: Object.entries(a.txDetails.params).map(
             ([name, value]) => ({
-              description: makeDescription({name, activity: a}),
+              description: makeDescription({
+                name,
+                activity: a,
+                dataPointGroups,
+              }),
               name,
               value,
             }),
