@@ -86,10 +86,11 @@ integration-test: deps
 	docker-compose down -v
 
 # -----------------------------------------------------------------------------
-# COSMOS_API
-.PHONY: dev-cosmos-api
-dev-cosmos-api: deps
-	echo todo;
+# COSMOS
+.PHONY: dev-cosmos
+dev-cosmos: deps
+	cd packages/cosmos-blockchain && $(MAKE) docker-detach
+	sleep 9 # We wait so that the correct sequence number is returned for the cosmos address
 
 # -----------------------------------------------------------------------------
 # DASHBOARD
@@ -137,7 +138,7 @@ test-intl: deps
 # -----------------------------------------------------------------------------
 # PERMISSION_settings
 .PHONY: dev-permission-settings
-dev-permission-settings: deps
+dev-permission-settings: dev-cosmos
 	docker-compose up -d
 	lerna run --stream \
 		--scope=@datawallet/permission-settings \
