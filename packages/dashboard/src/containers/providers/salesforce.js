@@ -34,7 +34,7 @@ function SalesforceProvider({match: {params}}) {
   const [selectedFinalList, setSelectedFinalList] = useState(null);
   const [selectedSuccessList, setSelectedSuccessList] = useState(null);
   const [selectedFailureList, setSelectedFailureList] = useState(null);
-  debugger;
+
   const shouldSaveBoard =
     selectedBoard && selectedBoard !== apiSettings[requestType].selectedBoard;
   const shouldSaveInitialList =

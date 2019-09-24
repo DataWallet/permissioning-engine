@@ -2,6 +2,7 @@
 import {server, postgresSchema} from './config';
 import {resolve, join} from 'path';
 import session from 'express-session';
+import xmlParser from 'express-xml-bodyparser';
 import pgSession from 'connect-pg-simple';
 import debug from 'debug';
 
@@ -51,6 +52,8 @@ createExpressApp({
   },
 })
   .then(app => {
+    app.use(xmlParser());
+
     const PGSessionStore = pgSession(session);
     app.use(
       session({

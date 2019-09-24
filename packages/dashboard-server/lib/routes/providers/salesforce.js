@@ -1,7 +1,11 @@
 import {Router} from 'express';
 import passport from 'passport';
+import debug from 'debug';
 
 import {salesforce} from '../../providers';
+import {unwrapOBM, writeACK} from '../../providers/salesforce/soap';
+
+const log = debug('dashboard-server:salesforce');
 
 const router = Router();
 
@@ -23,14 +27,6 @@ router.get(
         userId: req.user,
       }),
     );
-  },
-);
-
-router.get(
-  '/',
-  passport.authenticate('jwt', {session: false}),
-  async (req, res) => {
-    res.json(await salesforce.getSettings({userId: req.user}));
   },
 );
 
@@ -60,5 +56,21 @@ router.put(
     res.status(204).send();
   },
 );
+
+router.post('/soap', (req, res) => {
+  // get the obm as an object
+  const task = unwrapOBM(req.body);
+
+  if (task) {
+    // @TODO do something related to the task
+    log(task);
+
+    // confirm the transaction by sending Ack=true
+    res.send(writeACK(true));
+  } else {
+    // ask for a new transaction by sending Ack=false
+    res.send(writeACK(false));
+  }
+});
 
 export default router;
