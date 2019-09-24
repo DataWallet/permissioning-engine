@@ -1,7 +1,0 @@
-{
-  "type": "website",
-  "bucketPrefix": "no-account-permission-settings",
-  "buildDirectory": "./packages/no-account-app/dist",
-  "buildCommand": "npm run --prefix ./packages/no-account-app build",
-  "fileExclusionPatterns": [".*\\.js\\.map"]
-}
