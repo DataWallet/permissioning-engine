@@ -1,7 +1,0 @@
-{
-  "type": "website",
-  "bucketPrefix": "admin-dashboard",
-  "buildDirectory": "./packages/dashboard/dist",
-  "buildCommand": "npm run --prefix ./packages/dashboard build",
-  "fileExclusionPatterns": [".*\\.js\\.map"]
-}

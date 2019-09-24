@@ -1,7 +1,0 @@
-{
-  "type": "service",
-  "cluster": "tf-user-facing",
-  "service": "tf-permission-backend",
-  "taskDefinition": "tf-permission-backend",
-  "dockerfile": "deployments/Dockerfile.server"
-}
