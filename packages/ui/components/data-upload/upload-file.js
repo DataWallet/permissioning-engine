@@ -77,7 +77,7 @@ export default function UploadFile({requestId, isUploading, onUpload, error}) {
               </Box>
               <Box style={{opacity: showOverlay ? 0.1 : 1}}>
                 <FormattedText
-                  id="uplod-form.title"
+                  id="upload-form.title"
                   defaultMessage="Ticket#{requestId} – Data upload"
                   values={{requestId}}
                   weight={500}
@@ -88,7 +88,7 @@ export default function UploadFile({requestId, isUploading, onUpload, error}) {
                   <Box width="55%">
                     <Box pad={{vertical: 'medium'}}>
                       <FormattedText
-                        id="uplod-form.subtitle"
+                        id="upload-form.subtitle"
                         defaultMessage="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
                         as={Markdown}
                         color="dark-2"

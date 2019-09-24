@@ -1,10 +1,12 @@
 import React, {useState, useContext} from 'react';
-import {string, func} from 'prop-types';
-import {Box, Markdown, ThemeContext} from 'grommet';
+import {string, func, shape} from 'prop-types';
+import {Box, Markdown, ThemeContext, Text} from 'grommet';
 import styled, {keyframes} from 'styled-components';
 import ConfirmModal from '../../modals/confirm';
 import FormattedText from '../formatted-text';
 import RoundedBox from '../rounded-box';
+import Button from '../button';
+import CodeSnippet from '../code-snippet';
 
 const checkmarkKeyframes = keyframes`
   0% {
@@ -75,9 +77,9 @@ const SuccessCheckmark = () => {
   );
 };
 
-// eslint-disable-next-line
 export default function FileUploaded({requestId, request, onRemove, error}) {
   const [showRemoveModal, setShowRemoveModal] = useState(false);
+  const {contentType, lastModifiedAt, uploadedAt, sha512} = request;
   return (
     <>
       <RoundedBox
@@ -91,8 +93,76 @@ export default function FileUploaded({requestId, request, onRemove, error}) {
           },
         }}
         render={() => (
-          <Box align="center" width="100%" justify="center">
-            <SuccessCheckmark />
+          <Box>
+            <FormattedText
+              id="file-uploaded.title"
+              defaultMessage="Ticket#{requestId} – Data upload"
+              values={{requestId}}
+              weight={500}
+              size="xxlarge"
+              margin={{bottom: 'xsmall'}}
+            />
+            <Box direction="row" align="start" justify="between">
+              <Box width="55%" gap="medium" pad={{vertical: 'medium'}}>
+                <FormattedText
+                  id="file-uploaded.subtitle"
+                  defaultMessage="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+                  as={Markdown}
+                  color="dark-2"
+                />
+              </Box>
+              <Box width="40%">
+                <Box round="small" justify="center" align="center">
+                  <SuccessCheckmark />
+                  <Box margin={{top: 'medium'}}>
+                    <Button
+                      onClick={() => setShowRemoveModal(true)}
+                      label={
+                        <FormattedText
+                          id="admin-logo-settings.remove-btn"
+                          defaultMessage="Remove previous file"
+                          weight={300}
+                          color="dark-2"
+                        />
+                      }
+                      plain
+                    />
+                  </Box>
+                </Box>
+              </Box>
+            </Box>
+            <Box gap="medium">
+              <FormattedText
+                id="file-uploaded.summary"
+                defaultMessage="Previously uploaded file details"
+                weight={500}
+                size="large"
+              />
+              <Box gap="medium">
+                <Text>
+                  &bull; Last Modified{' '}
+                  <CodeSnippet
+                    code={new Date(lastModifiedAt).toLocaleString()}
+                  />
+                </Text>
+                <Text>
+                  &bull; Uploaded At{' '}
+                  <CodeSnippet code={new Date(uploadedAt).toLocaleString()} />
+                </Text>
+                <Text>
+                  &bull; Content Type <CodeSnippet code={contentType} />
+                </Text>
+                <Text>
+                  &bull; SHA512{' '}
+                  <CodeSnippet
+                    code={sha512}
+                    style={{wordBreak: 'break-all', lineHeight: '1.8rem'}}
+                  />
+                </Text>
+
+                {/* <ClipboardField value={sha512} overflow="hidden" /> */}
+              </Box>
+            </Box>
           </Box>
         )}
       />
@@ -118,22 +188,30 @@ export default function FileUploaded({requestId, request, onRemove, error}) {
           renderBody={() => (
             <FormattedText
               id="upload-form.confirm-remove-body"
-              defaultMessage="This will delete the previously upload document or zip from our servers and you will need to upload a new one **immediately**."
+              defaultMessage="This will delete the previously uploaded document or zip from our servers and you will need to upload a new one."
               as={Markdown}
             />
           )}
         />
       )}
+      {error && <Box>TODO: {error}</Box>}
     </>
   );
 }
 
 FileUploaded.defaultProps = {
   error: null,
+  request: {},
 };
 
 FileUploaded.propTypes = {
   requestId: string.isRequired,
   onRemove: func.isRequired,
   error: string,
+  request: shape({
+    contentType: string,
+    lastModifiedAt: string,
+    uploadedAt: string,
+    sha512: string,
+  }),
 };

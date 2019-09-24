@@ -69,10 +69,21 @@ function useRequest() {
 
   const removeFile = useCallback(
     async requestId => {
-      // todo
+      setUploading(true);
+      try {
+        await fetch(`${DATA_UPLOAD_BACK_END_URL}/${requestId}`, {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-dw-sha512': request.sha512,
+          },
+        });
+      } finally {
+        setUploading(false);
+      }
       await fetchRequest(requestId);
     },
-    [fetchRequest],
+    [fetchRequest, request],
   );
 
   return {

@@ -8,7 +8,11 @@ import logger from 'morgan';
 import debug from 'debug';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import errorHandler from '@datawallet/common/node/express-middleware/error-handler';
-import {getSignedPost, getS3FileInfo} from '@datawallet/common/node/aws';
+import {
+  getSignedPost,
+  getS3FileInfo,
+  deleteFile,
+} from '@datawallet/common/node/aws';
 import {isLive} from '@datawallet/constants/environment';
 import {DATA_UPLOAD_BUCKET} from '@datawallet/constants/urls';
 
@@ -59,6 +63,7 @@ app.get(
         code: 404,
         message: 'Notfound',
       });
+      return;
     }
 
     // here get the companyId that matches the requestId from the db
@@ -97,6 +102,7 @@ app.post(
         code: 404,
         message: 'Notfound',
       });
+      return;
     }
     const SIGNED_URL_EXPIRY = 600; // 10 minutes
     const {ContentLength, ContentType, sha512, lastModifiedAt} = req.body;
@@ -117,6 +123,42 @@ app.post(
 
     // TODO: save Key in db for 10 SIGNED_URL_EXPIRY seconds
     res.json({signedPost});
+  }),
+);
+
+app.delete(
+  '/:requestId',
+  wrapRoute(async (req, res, next) => {
+    const {requestId} = req.params;
+    const sha512 = req.headers['x-dw-sha512'];
+    if (!requestId) {
+      next({
+        code: 404,
+        message: 'Notfound',
+      });
+      return;
+    }
+    const info = await getS3FileInfo({
+      awsCredentials,
+      Bucket: DATA_UPLOAD_BUCKET,
+      Key: requestId,
+    });
+
+    if (!info || !sha512 || info.Metadata.sha512 !== sha512) {
+      next({
+        code: 403,
+        message: 'Forbidden',
+      });
+      return;
+    }
+
+    await deleteFile({
+      awsCredentials,
+      Bucket: DATA_UPLOAD_BUCKET,
+      Key: requestId,
+    });
+
+    res.status(204).send();
   }),
 );
 
