@@ -29,7 +29,7 @@ export default async function initiateRequest({
   try {
     hash = await sendSignedMessage(cosmosAction);
   } catch (e) {
-    // most likely no account exists yet!
+    // Most likely there is no identity associating this username to a cosmos address
     const wallet = await getNewWallet();
     await setUserIdentity(userId, wallet.cosmosAddress, false);
     hash = await sendSignedMessage(cosmosAction);
