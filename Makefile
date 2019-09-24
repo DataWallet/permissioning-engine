@@ -166,7 +166,7 @@ lint:
 	yarn eslint .
 
 .PHONY: ci
-ci: lint test
+ci: lint test test-cosmos
 
 .PHONY: initialize-data
 initialize-data: deps
@@ -188,4 +188,3 @@ test-cosmos: deps clean-containers
 	docker-compose up -d redis
 	node -r esm scripts/demo-data
 	node -r esm scripts/test-cosmos
-	$(MAKE) clean-containers

@@ -36,6 +36,5 @@ install:
   - lerna bootstrap
 script:
   - make ci
-  - make test-cosmos
 after_success:
   - ./monorepo --config=deployments/monorepo.json --log-level=debug
