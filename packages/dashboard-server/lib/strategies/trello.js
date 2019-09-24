@@ -1,6 +1,7 @@
 import jsonwebtoken from 'jsonwebtoken';
 import OAuthStrategy from 'passport-oauth1';
-import {server, passport} from '../config';
+import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
+import {passport} from '../config';
 import {addProviderInfo} from '../models/user';
 
 const {clientID, clientSecret} = passport.trello;
@@ -71,10 +72,7 @@ class TrelloStrategy extends OAuthStrategy {
   }
 }
 
-const baseURL =
-  process.env.NODE_ENV !== 'production'
-    ? `http://localhost:${server.port}/auth/trello`
-    : 'TODO';
+const baseURL = `${DASHBOARD_BACK_END_URL}/auth/trello`;
 
 export default new TrelloStrategy(
   {

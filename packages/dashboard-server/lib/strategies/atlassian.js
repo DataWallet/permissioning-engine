@@ -1,14 +1,12 @@
 import jsonwebtoken from 'jsonwebtoken';
 import AtlassianStrategy from 'passport-atlassian-oauth2';
-import {server, passport} from '../config';
+import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
+import {passport} from '../config';
 import {addProviderInfo} from '../models/user';
 
 const {clientID, clientSecret} = passport.atlassian;
 
-const baseURL =
-  process.env.NODE_ENV !== 'production'
-    ? `http://localhost:${server.port}/auth/atlassian`
-    : 'TODO';
+const baseURL = `${DASHBOARD_BACK_END_URL}/auth/atlassian`;
 
 export default new AtlassianStrategy(
   {

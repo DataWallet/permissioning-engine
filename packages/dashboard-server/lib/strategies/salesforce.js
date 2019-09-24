@@ -1,14 +1,12 @@
 import jsonwebtoken from 'jsonwebtoken';
 import {Strategy as SalesforceStrategy} from 'passport-forcedotcom';
-import {server, passport} from '../config';
+import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
+import {passport} from '../config';
 import {addProviderInfo} from '../models/user';
 
 const {clientID, clientSecret} = passport.salesforce;
 
-const baseURL =
-  process.env.NODE_ENV !== 'production'
-    ? `http://localhost:${server.port}/auth/salesforce`
-    : 'TODO';
+const baseURL = `${DASHBOARD_BACK_END_URL}/auth/salesforce`;
 
 export default new SalesforceStrategy(
   {
