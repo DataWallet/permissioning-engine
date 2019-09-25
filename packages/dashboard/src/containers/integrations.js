@@ -4,7 +4,10 @@ import IntegrationContainer from '@datawallet/ui/components/dashboard/integratio
 import Content from '@datawallet/ui/components/dashboard/content';
 import Connect from '@datawallet/ui/components/dashboard/integrations/connect';
 import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
-import {DATA_REQUESTS_INTEGRATIONS} from '../utils/integrations';
+import {
+  DATA_REQUESTS_INTEGRATIONS,
+  USER_PERMISSIONS_INTEGRATIONS,
+} from '../utils/integrations';
 import Company from '../state/company';
 import Authentication from '../state/authentication';
 import * as providers from './providers';
@@ -21,9 +24,16 @@ import * as providers from './providers';
  */
 const availableConfigurations = [
   DATA_REQUESTS_INTEGRATIONS.webhooks,
+  DATA_REQUESTS_INTEGRATIONS.zendesk,
   DATA_REQUESTS_INTEGRATIONS.atlassian,
   DATA_REQUESTS_INTEGRATIONS.salesforce,
   DATA_REQUESTS_INTEGRATIONS.trello,
+  DATA_REQUESTS_INTEGRATIONS.slack,
+];
+const availablePermissionsConfigurations = [
+  USER_PERMISSIONS_INTEGRATIONS.webhooks,
+  USER_PERMISSIONS_INTEGRATIONS.hubspot,
+  USER_PERMISSIONS_INTEGRATIONS.salesforce,
 ];
 
 export default function Integrations() {
@@ -42,7 +52,16 @@ export default function Integrations() {
               title="User Permissions"
               subtitle="Get up to date user permissions for data uses."
               docLink="https://example.com/todo"
-              rows={[]}
+              rows={availablePermissionsConfigurations.map(config => ({
+                ...config,
+                activeItems: [],
+                isConnected:
+                  config.apiName === 'hubspot' ||
+                  config.apiName === 'webhooks' ||
+                  (company &&
+                    company.activeThirdPartyAccounts &&
+                    company.activeThirdPartyAccounts.includes(config.apiName)),
+              }))}
             />
             <IntegrationContainer
               baseURL="/integrations"
@@ -54,9 +73,13 @@ export default function Integrations() {
                   ...config,
                   activeItems: [],
                   isConnected:
-                    company &&
-                    company.activeThirdPartyAccounts &&
-                    company.activeThirdPartyAccounts.includes(config.apiName),
+                    config.apiName === 'zendesk' ||
+                    config.apiName === 'webhooks' ||
+                    (company &&
+                      company.activeThirdPartyAccounts &&
+                      company.activeThirdPartyAccounts.includes(
+                        config.apiName,
+                      )),
                 }))
                 .sort((a, b) => Number(b.isConnected) - Number(a.isConnected))}
             />
