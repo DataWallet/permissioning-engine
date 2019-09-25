@@ -12446,7 +12446,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
       }
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 IzThr"
+        className="StyledBox-sc-13pk1d4-0 kSWvep"
       />
       <div
         className="StyledBox-sc-13pk1d4-0 dzKXCZ"
@@ -12619,7 +12619,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
       }
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 IzThr"
+        className="StyledBox-sc-13pk1d4-0 kSWvep"
       />
       <div
         className="StyledBox-sc-13pk1d4-0 dzKXCZ"
@@ -13621,7 +13621,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
       }
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 IzThr"
+        className="StyledBox-sc-13pk1d4-0 kSWvep"
       />
       <div
         className="StyledBox-sc-13pk1d4-0 dzKXCZ"
