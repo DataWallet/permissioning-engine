@@ -18,6 +18,8 @@ import zapier1x from './zapier.png';
 import zapier2x from './zapier@2x.png';
 import zendesk1x from './zendesk.png';
 import zendesk2x from './zendesk@2x.png';
+import hubspot1x from './hubspot.png';
+import hubspot2x from './hubspot@2x.png';
 
 export const jira = [jira1x, jira2x];
 export const onepoint = [onepoint1x, onepoint2x];
@@ -29,3 +31,4 @@ export const trello = [trello1x, trello2x];
 export const webhooks = [webhooks1x, webhooks2x];
 export const zapier = [zapier1x, zapier2x];
 export const zendesk = [zendesk1x, zendesk2x];
+export const hubspot = [hubspot1x, hubspot2x];

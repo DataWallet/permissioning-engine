@@ -21,8 +21,7 @@ export const USER_PERMISSIONS_INTEGRATIONS = {
   oracle: {
     name: 'Oracle',
     apiName: 'oracle',
-    description:
-      'Oracle Sync your customers data use permissions directly to Oracle.',
+    description: 'Sync your customers data use permissions directly to Oracle.',
     highlighted: false,
     partner: false,
     srcSet: integrationImages.oracle,
@@ -30,8 +29,7 @@ export const USER_PERMISSIONS_INTEGRATIONS = {
   sap: {
     name: 'SAP',
     apiName: 'sap',
-    description:
-      'SAP Sync your customers data use permissions directly to SAP.',
+    description: 'Sync your customers data use permissions directly to SAP.',
     highlighted: false,
     partner: false,
     srcSet: integrationImages.sap,
@@ -40,10 +38,19 @@ export const USER_PERMISSIONS_INTEGRATIONS = {
     name: 'Salesforce',
     apiName: 'salesforce',
     description:
-      'Salesforce Sync your customers data use permissions directly to Salesforce.',
+      'Sync your customers data use permissions directly to Salesforce.',
     highlighted: false,
     partner: false,
     srcSet: integrationImages.salesforce,
+  },
+  hubspot: {
+    name: 'Hubspot',
+    apiName: 'hubspot',
+    description:
+      'Sync your customers data use permissions directly to Hubspot.',
+    highlighted: false,
+    partner: false,
+    srcSet: integrationImages.hubspot,
   },
 };
 export const DATA_REQUESTS_INTEGRATIONS = {

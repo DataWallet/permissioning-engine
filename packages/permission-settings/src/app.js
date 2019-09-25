@@ -9,9 +9,7 @@ import addCustomTheme from '@datawallet/ui/theme';
 import useTheme from '@datawallet/ui/use-theme';
 import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import {STATUSES} from '@datawallet/constants/cosmos';
-import ChevyBG from '@datawallet/ui/images/chevrolet-bg.png';
 import {DUMMY_COMPANY_URL} from '@datawallet/constants/urls';
-import AcmeLogoImage from '@datawallet/ui/images/acme-logo.png';
 import ActivityContainer from './containers/activity';
 import IdentityContainer from './containers/identity';
 import IdentityFormContainer from './containers/identity-form';
@@ -37,13 +35,17 @@ function App({intl}) {
   const theme = useTheme(() =>
     Promise.resolve(
       addCustomTheme({
-        primary: '#e5b340',
-        accent: '#e5b340',
+        primary: '#eb3e51',
+        accent: '#4B4D8C',
         background: {
-          color: '#0e0e0e',
+          color: '#30387B',
+          opacity: 0.8,
+          image:
+            'ttps://s3.eu-central-1.amazonaws.com/test.pnyks.com/6175fdc3-4102-433e-93af-f5b4566960f2',
         },
         logo: {
-          image: AcmeLogoImage,
+          image:
+            'https://s3.eu-central-1.amazonaws.com/test.pnyks.com/420fef79-1d0f-429c-83d2-92e9550c9032',
           background: 'transparent',
         },
       }),
@@ -82,8 +84,10 @@ function App({intl}) {
       />
       <Container
         boxBackground={{
-          image: ChevyBG,
-          color: 'blue-1',
+          color: '#30387B',
+          opacity: 0.8,
+          image:
+            'https://s3.eu-central-1.amazonaws.com/test.pnyks.com/6175fdc3-4102-433e-93af-f5b4566960f2',
         }}
         theme={theme}
       >

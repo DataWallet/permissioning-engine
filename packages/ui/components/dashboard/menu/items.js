@@ -80,12 +80,10 @@ const MenuLink = styled(NavLink).attrs({
   activeClassName,
 })`
   text-decoration: none;
-  color: ${props => props.theme.global.colors.text.disabled};
+  color: ${props => props.theme.global.colors.text.dark};
   width: 100%;
   height: 100%;
-  &.${activeClassName} {
-    color: ${props => props.theme.global.colors.text.dark};
-  }
+
   &:first-child {
     border-top-left-radius: 20px;
     border-top-right-radius: 20px;
@@ -156,15 +154,6 @@ export default function MenuItems({
           <MenuBox margin={{bottom: 'large'}} flex={{shrink: 0}}>
             <Shadow />
             <MenuBoxInner background="light-1">
-              <MenuLink to="/dashboard">
-                <MenuItemBox size={size}>
-                  <FormattedText
-                    id="menu.dashboard"
-                    defaultMessage="Dashboard"
-                    size={size === 'small' ? 'large' : 'medium'}
-                  />
-                </MenuItemBox>
-              </MenuLink>
               <MenuLink to="/data">
                 <MenuItemBox size={size}>
                   <FormattedText
@@ -188,6 +177,20 @@ export default function MenuItems({
                   <FormattedText
                     id="menu.brand"
                     defaultMessage="Brand"
+                    size={size === 'small' ? 'large' : 'medium'}
+                  />
+                </MenuItemBox>
+              </MenuLink>
+            </MenuBoxInner>
+          </MenuBox>
+          <MenuBox margin={{bottom: 'large'}} flex={{shrink: 0}}>
+            <Shadow />
+            <MenuBoxInner background="light-1">
+              <MenuLink>
+                <MenuItemBox size={size}>
+                  <FormattedText
+                    id="menu.deploy"
+                    defaultMessage="Deploy"
                     size={size === 'small' ? 'large' : 'medium'}
                   />
                 </MenuItemBox>
