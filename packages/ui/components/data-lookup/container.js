@@ -4,14 +4,15 @@ import PropTypes from 'prop-types';
 import Container from '../container';
 import Button from '../button';
 import FormattedText from '../formatted-text';
-import ChevyBG from '../../images/chevrolet-bg.png';
 
 const RequestContainer = ({children, ...props}) => (
   <Container
     {...props}
     boxBackground={{
-      image: ChevyBG,
-      color: 'blue-1',
+      color: '#30387B',
+      opacity: 0.8,
+      image:
+        'https://s3.eu-central-1.amazonaws.com/test.pnyks.com/6175fdc3-4102-433e-93af-f5b4566960f2',
     }}
     pad={{vertical: '96px'}}
     justify="center"
