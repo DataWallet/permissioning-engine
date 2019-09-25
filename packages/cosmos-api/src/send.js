@@ -157,15 +157,23 @@ function assertOk(res) {
 
   // Sometimes we get back failed transactions, which shows only by them having a `code` property
   if (res.code) {
-    const messages = JSON.parse(res.raw_log).map(
-      ({log}) => JSON.parse(log).message,
-    );
-    throw new Error(messages);
+    const raw_log = JSON.parse(res.raw_log);
+    if (Array.isArray(raw_log)) {
+      const messages = raw_log.map(({log}) => JSON.parse(log).message);
+      throw new Error(messages);
+    } else {
+      throw new Error(raw_log.message);
+    }
   }
 
   if (!res.txhash) {
-    const logs = JSON.parse(res.raw_log).map(({log}) => log);
-    throw new Error(logs);
+    const raw_log = JSON.parse(res.raw_log);
+    if (Array.isArray(raw_log)) {
+      const messages = raw_log.map(({log}) => log);
+      throw new Error(messages);
+    } else {
+      throw new Error(raw_log.message);
+    }
   }
 
   return res;
