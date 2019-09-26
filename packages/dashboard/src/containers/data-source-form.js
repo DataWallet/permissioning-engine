@@ -26,13 +26,9 @@ function DataSourceFormContainer({
     setForm(DEFAULT_FORM);
   };
 
-  const selectedDataSource = (dataSources || []).find(
-    ds => ds.id === dataSourceId,
-  );
-
   useEffect(() => {
-    setForm(selectedDataSource || DEFAULT_FORM);
-  }, [selectedDataSource]);
+    setForm(dataSources[dataSourceId] || DEFAULT_FORM);
+  }, [dataSources, dataSourceId]);
 
   const onSubmitDataSource = () => {
     const {id} = form;

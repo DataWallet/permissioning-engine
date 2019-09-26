@@ -2,16 +2,28 @@ import {useState, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import Authentication from './authentication';
+import DataDisplayOrder from './data-display-order';
+import Company from './company';
 
 export function useDataSources() {
   const {fetch} = Authentication.useContainer();
-  const [dataSources, setDataSources] = useState(null);
+  const {
+    dataDisplayOrder,
+    editDataDisplayOrder,
+    createDataDisplayOrder,
+  } = DataDisplayOrder.useContainer();
+  const {company} = Company.useContainer();
+  const [dataSources, setDataSources] = useState({});
   const [fetching, setFetching] = useState(false);
 
   const fetchDataSources = useCallback(async () => {
     const response = await fetch(`/data_sources`);
     if (response.ok) {
-      setDataSources(await response.json());
+      const result = await response.json();
+
+      const objResult = R.mergeAll(result.map(ds => ({[ds.id]: ds})));
+
+      setDataSources(objResult);
     } else {
       const errResponse = await response.json();
       throw new Error(errResponse.error);
@@ -27,27 +39,26 @@ export function useDataSources() {
     const result = await response.json();
     setFetching(false);
     if (response.ok) {
-      setDataSources(R.append(result, dataSources));
+      setDataSources(R.merge({[result.id]: result}, dataSources));
+      await editDataDisplayOrder({
+        companyId: company.id,
+        dataSource: result.id,
+      });
     } else {
       throw new Error(result.error);
     }
   }
 
-  async function editDataSource({id, name, description}) {
+  async function editDataSource({id, ...dataSourceForm}) {
     setFetching(true);
     const response = await fetch(`/data_sources/${id}`, {
       method: 'PUT',
-      body: JSON.stringify({name, description}),
+      body: JSON.stringify(dataSourceForm),
     });
     const dataSource = await response.json();
     setFetching(false);
     if (response.ok) {
-      const index = R.findIndex(ds => ds.id === id, dataSources);
-      const editAndSetDataSources = R.pipe(
-        R.update(index, dataSource),
-        setDataSources,
-      );
-      editAndSetDataSources(dataSources);
+      setDataSources({...dataSources, [id]: dataSource});
     } else {
       throw new Error(dataSource.error);
     }
@@ -61,7 +72,12 @@ export function useDataSources() {
     const result = await response.json();
     setFetching(false);
     if (response.ok) {
-      setDataSources(dataSources.filter(ds => ds.id !== result));
+      await createDataDisplayOrder({
+        companyId: company.id,
+        dataKey: 'dataSources',
+        list: dataDisplayOrder.dataSources.filter(ds => ds !== id),
+      });
+      setDataSources(R.omit([id], dataSources));
     } else {
       throw new Error(result.error);
     }

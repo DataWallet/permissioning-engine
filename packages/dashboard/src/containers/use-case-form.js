@@ -18,7 +18,7 @@ function UseCase({
     editUseCase,
   } = UseCaseContainer.useContainer();
 
-  const {dataPoints} = DataPointsGroup.useContainer();
+  const {allDataPoints} = DataPointsGroup.useContainer();
 
   const [form, setForm] = useState({
     id: null,
@@ -33,7 +33,7 @@ function UseCase({
 
   useEffect(() => {
     const getUseCase = async () => {
-      const result = await fetchUseCase({id: useCaseId});
+      const result = await fetchUseCase({id: useCaseId, useCaseCategoryId});
       setForm({
         ...result,
         selectedDataPointsGroup: result.dataPointsGroup.map(dp => ({
@@ -43,7 +43,7 @@ function UseCase({
       });
     };
     getUseCase();
-  }, [fetchUseCase, useCaseId]);
+  }, [fetchUseCase, useCaseId, useCaseCategoryId]);
 
   const handleInputChange = evt => {
     setForm({...form, [evt.target.name]: evt.target.value});
@@ -75,13 +75,14 @@ function UseCase({
     });
     return redirect(`/data/use-case-categories/${useCaseCategoryId}/use-cases`);
   };
+
   return (
     <Content>
       <Back url={`/data/use-case-categories/${useCaseCategoryId}/use-cases`} />
 
       <UseCaseForm
         {...form}
-        dataPointsGroup={dataPoints}
+        dataPointsGroup={allDataPoints}
         onToggleChange={handleToggleChange}
         onSelectChange={handleSelectChange}
         onInputChange={handleInputChange}

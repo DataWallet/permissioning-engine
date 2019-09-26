@@ -1,17 +1,29 @@
 import {useState, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
+import DataDisplayOrder from './data-display-order';
+import Company from './company';
 import Authentication from './authentication';
 
 export function useUseCaseCategory() {
   const {fetch} = Authentication.useContainer();
-  const [categories, setCategories] = useState(null);
+  const {
+    dataDisplayOrder,
+    editDataDisplayOrder,
+    createDataDisplayOrder,
+  } = DataDisplayOrder.useContainer();
+  const {company} = Company.useContainer();
+  const [categories, setCategories] = useState({});
   const [fetching, setFetching] = useState(false);
 
   const fetchCategories = useCallback(async () => {
     const response = await fetch(`/use_case_categories`);
     if (response.ok) {
-      setCategories(await response.json());
+      const result = await response.json();
+
+      const objResult = R.mergeAll(result.map(ucg => ({[ucg.id]: ucg})));
+
+      setCategories(objResult);
     } else {
       const errResponse = await response.json();
       throw new Error(errResponse.error);
@@ -24,9 +36,17 @@ export function useUseCaseCategory() {
       method: 'POST',
       body: JSON.stringify({title, description}),
     });
-    const category = await response.json();
+    const result = await response.json();
     setFetching(false);
-    setCategories([...categories, category]);
+    if (response.ok) {
+      setCategories(R.merge({[result.id]: result}, categories));
+      await editDataDisplayOrder({
+        companyId: company.id,
+        useCaseCategories: result.id,
+      });
+    } else {
+      throw new Error(result.error);
+    }
   }
 
   async function editCategory({id, title, description}) {
@@ -37,22 +57,50 @@ export function useUseCaseCategory() {
     });
     const result = await response.json();
     setFetching(false);
-    const index = R.findIndex(cat => cat.id === result.id, categories);
-    const editAndSetCategory = R.pipe(
-      R.update(index, result),
-      setCategories,
+    if (response.ok) {
+      setCategories({...categories, [id]: result});
+    } else {
+      throw new Error(result.error);
+    }
+  }
+  async function editUseCasesDisplayOrder({id, useCasesDisplayOrder}) {
+    setFetching(true);
+    const response = await fetch(
+      `/use_case_categories/use_case_display_order/${id}`,
+      {
+        method: 'PUT',
+        body: JSON.stringify({
+          id,
+          useCasesDisplayOrder: JSON.stringify(useCasesDisplayOrder),
+        }),
+      },
     );
-    editAndSetCategory(categories);
+    const result = await response.json();
+    setFetching(false);
+    if (response.ok) {
+      setCategories({...categories, [id]: result});
+    } else {
+      throw new Error(result.error);
+    }
   }
 
   async function deleteCategory({id}) {
     setFetching(true);
-    await fetch(`/use_case_categories/${id}`, {
+    const response = await fetch(`/use_case_categories/${id}`, {
       method: 'DELETE',
     });
-    // const result = await response.json();
+    const result = await response.json();
     setFetching(false);
-    setCategories(categories.filter(cat => cat.id !== id));
+    if (response.ok) {
+      await createDataDisplayOrder({
+        companyId: company.id,
+        dataKey: 'useCaseCategories',
+        list: dataDisplayOrder.useCaseCategories.filter(ucg => ucg !== id),
+      });
+      setCategories(R.omit([id], categories));
+    } else {
+      throw new Error(result.error);
+    }
   }
 
   return {
@@ -61,6 +109,7 @@ export function useUseCaseCategory() {
     fetchCategories,
     createCategory,
     editCategory,
+    editUseCasesDisplayOrder,
     deleteCategory,
   };
 }

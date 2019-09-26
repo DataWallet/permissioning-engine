@@ -6,6 +6,8 @@ import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
 import UseCaseCategories from '../state/use-case-categories';
 
+const DEFAULT_FORM = {id: null, title: '', description: ''};
+
 function UseCaseCategoryFormContainer({
   match: {
     params: {useCaseCategoryId},
@@ -18,15 +20,10 @@ function UseCaseCategoryFormContainer({
     editCategory,
   } = UseCaseCategories.useContainer();
 
-  const [form, setForm] = useState({id: null, title: '', description: ''});
+  const [form, setForm] = useState(DEFAULT_FORM);
 
   useEffect(() => {
-    if (categories) {
-      const selectedCategory = categories.find(
-        cat => cat.id === useCaseCategoryId,
-      );
-      setForm(selectedCategory);
-    }
+    setForm(categories[useCaseCategoryId] || DEFAULT_FORM);
   }, [categories, useCaseCategoryId]);
 
   const onSubmitUseCaseCategory = () => {
