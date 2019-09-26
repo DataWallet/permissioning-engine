@@ -40,8 +40,8 @@ router.post(
 );
 
 router.get('/:useCaseId', (req, res) =>
-  cosmosFetch(`permissions/use-cases/${req.params.useCaseId}`).then(x =>
-    x.then(json => res.json(json)),
+  cosmosFetch(`permissions/use-cases/${req.params.useCaseId}`).then(json =>
+    res.json(json),
   ),
 );
 
