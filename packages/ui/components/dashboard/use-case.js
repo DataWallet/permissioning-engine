@@ -38,6 +38,8 @@ const UseCase = ({
 }) => {
   const [showMore, setShowMore] = useState(false);
 
+  if (!id) return <></>; // need this because react-beautiful-dnd crashes if id is not set
+
   return (
     <Draggable draggableId={id} index={index}>
       {provided => (
