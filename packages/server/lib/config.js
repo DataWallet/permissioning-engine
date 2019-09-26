@@ -41,3 +41,11 @@ export const twilio = {
   token: process.env.TWILIO_TOKEN,
   number: process.env.TWILIO_NUMBER,
 };
+
+export const postgres = {
+  host: process.env.PGHOST || 'localhost',
+  database: process.env.PGDATABASE || 'permissioning_engine',
+  user: process.env.PGUSER || 'dw_user',
+  password: process.env.PGPASSWORD || 'dw_pass',
+  port: +process.env.PGPORT || 5432,
+};

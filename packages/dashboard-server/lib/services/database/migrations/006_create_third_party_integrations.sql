@@ -1,4 +1,4 @@
-CREATE TABLE third_party_integrations (
+CREATE TABLE dashboard.third_party_integrations (
     company_id uuid NOT NULL REFERENCES companies(id),
     service_name text NOT NULL,
     action integer NOT NULL,

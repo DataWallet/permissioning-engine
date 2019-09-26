@@ -1,4 +1,4 @@
-CREATE TABLE third_party_credentials (
+CREATE TABLE dashboard.third_party_credentials (
     access_token text NOT NULL,
     refresh_token text,
     token_secret text,

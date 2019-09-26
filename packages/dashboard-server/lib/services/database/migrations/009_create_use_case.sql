@@ -1,4 +1,4 @@
-CREATE TABLE use_case(
+CREATE TABLE dashboard.use_case(
     id serial PRIMARY KEY UNIQUE,
     title text NOT NULL,
     short_description text NOT NULL,

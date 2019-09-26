@@ -4,6 +4,8 @@ import {join} from 'path';
 import chalk from 'chalk';
 import {query} from './query';
 
+// TODO: Extract this to a common package
+
 const updateLastMigrationAndClose = async (
   migrationId,
   nextMigrationToRun,
@@ -13,9 +15,10 @@ const updateLastMigrationAndClose = async (
     console.log(
       `${chalk.whiteBright('Storing last migrated file in database...')}\n`,
     );
-    await query(`UPDATE migrations SET last_completed_migration = $1`, [
-      migrationId,
-    ]);
+    await query(
+      `UPDATE dashboard.migrations SET last_completed_migration = $1`,
+      [migrationId],
+    );
   }
 
   if (appliedMigrations === 0) {
@@ -33,7 +36,7 @@ const migrate = async () => {
   console.log(`${chalk.cyan('Running migrations:')}\n`);
 
   const result = await query(
-    'SELECT last_completed_migration FROM migrations LIMIT 1;',
+    'SELECT last_completed_migration FROM dashboard.migrations LIMIT 1;',
   );
   const nextMigrationToRun = result.rows[0].last_completed_migration;
   let migrationId = nextMigrationToRun;

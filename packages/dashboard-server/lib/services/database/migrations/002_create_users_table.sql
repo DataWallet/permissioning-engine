@@ -1,4 +1,4 @@
-CREATE TABLE users (
+CREATE TABLE dashboard.users (
     id uuid PRIMARY KEY UNIQUE DEFAULT gen_random_uuid(),
     name text NOT NULL,
     email citext NOT NULL UNIQUE,

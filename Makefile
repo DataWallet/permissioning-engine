@@ -1,10 +1,5 @@
 PACKAGE_JSON_FILES = $(wildcard packages/*/package.json)
 
-# TODO: Add commands to run initial migration, run all migrations,
-# drop database, load a dump, etc.
-# Is there a way to load the connection params from the config?
-# Also: pass the env variables to the server?
-
 colon := :
 
 db_host := localhost
@@ -32,14 +27,26 @@ initialize-database:
 	@$(psql_dev) -d $(db_name) -c 'CREATE EXTENSION IF NOT EXISTS citext WITH SCHEMA public'
 	@echo Creating pgcrypto extension...
 	@$(psql_dev) -d $(db_name) -c 'CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA public'
-	@echo Creating Migrations table...
-	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE migrations(last_completed_migration SMALLINT)'
-	@$(psql_dev) -d $(db_name) -c 'INSERT INTO migrations (last_completed_migration) VALUES (0)'
+	@echo Creating dashboard schema...
+	@$(psql_dev) -d $(db_name) -c 'CREATE SCHEMA dashboard'
+	@echo Creating dashboard.migrations table...
+	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE dashboard.migrations(last_completed_migration SMALLINT)'
+	@$(psql_dev) -d $(db_name) -c 'INSERT INTO dashboard.migrations (last_completed_migration) VALUES (0)'
+	@echo Creating server schema...
+	@$(psql_dev) -d $(db_name) -c 'CREATE SCHEMA server'
+	@echo Creating server.migrations table...
+	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE server.migrations(last_completed_migration SMALLINT)'
+	@$(psql_dev) -d $(db_name) -c 'INSERT INTO server.migrations (last_completed_migration) VALUES (0)'
 
-.PHONY: migrate-database
-migrate-database:
+.PHONY: migrate-dashboard-database
+migrate-dashboard-database:
 	docker-compose up -d db_dev
 	node -r esm packages/dashboard-server/scripts/migrate.js
+
+.PHONY: migrate-server-database
+migrate-server-database:
+	docker-compose up -d db_dev
+	node -r esm packages/server/scripts/migrate.js
 
 .PHONY: dumps
 dumps:
