@@ -16,7 +16,7 @@ const dataSource = row => {
   }
 
   return {
-    id: row.id,
+    id: String(row.id),
     name: row.name,
     description: row.description,
   };
@@ -53,6 +53,7 @@ export async function create({name, description}) {
     `,
     [name, description],
   );
+
   return dataSource(result.rows[0]);
 }
 
@@ -62,6 +63,7 @@ export async function edit({id, name, description}) {
     UPDATE data_sources
     SET name=$2, description=$3
     WHERE id=$1
+    RETURNING *
     `,
     [id, name, description],
   );

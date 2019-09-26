@@ -6,6 +6,7 @@ import {query} from '../services/database/query';
  * id: serial
  * title: string
  * description: string
+ * useCasesDisplayOrder:  [x: string]
  * }} Category
  *
  * @returns {Category}
@@ -19,6 +20,7 @@ const category = row => {
     id: String(row.id),
     title: row.title,
     description: row.description,
+    useCasesDisplayOrder: row.use_cases_display_order,
   };
 };
 
@@ -44,6 +46,17 @@ export async function edit({id, title, description}) {
               WHERE id=$3
               RETURNING *`,
     [title, description, id],
+  );
+  return category(result.rows[0]);
+}
+
+export async function editUseCasesDisplayOrder({id, useCasesDisplayOrder}) {
+  const result = await query(
+    `UPDATE use_case_categories
+              SET use_cases_display_order=$2
+              WHERE id=$1
+              RETURNING *`,
+    [id, useCasesDisplayOrder],
   );
   return category(result.rows[0]);
 }
