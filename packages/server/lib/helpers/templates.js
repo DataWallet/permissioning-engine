@@ -2,7 +2,7 @@ import format from 'date-fns/format';
 import {addMonths} from 'date-fns';
 
 const DATE_FORMAT = 'D MMMM YYYY, HH:mm:ss Z';
-const LOGO_URL = 'https://cdn.datawallet.com/images/acme-logo.png';
+const LOGO_URL = 'https://cdn.datawallet.com/images/samba-logo.jpeg';
 
 // prettier-ignore
 const styles = {
@@ -58,7 +58,7 @@ export const dataEmail = (link, date) => {
         </span>
 
         <span style="${styles.text} margin-bottom: 32px;">
-          ACME Support
+          Samba TV Support
         </span>
 
         <a href="${link}" style="${styles.button}">
@@ -90,7 +90,7 @@ export const noDataEmail = date => {
         </span>
 
         <span style="${styles.text} margin-bottom: 32px;">
-          ACME Support
+          Samba TV Support
         </span>
       </div>
     </div>

@@ -6,7 +6,7 @@ const AcmeLogo = props => (
     width="240px"
     height="150px"
     flex={{shrink: 0}}
-    background="url(https://s3.eu-central-1.amazonaws.com/test.pnyks.com/420fef79-1d0f-429c-83d2-92e9550c9032)"
+    background="url(https://cdn.datawallet.com/images/samba-logo.jpeg)"
     {...props}
   />
 );

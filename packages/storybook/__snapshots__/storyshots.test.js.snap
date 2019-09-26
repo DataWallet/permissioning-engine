@@ -1402,7 +1402,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                     className="StyledText-sc-1sadyjn-0 blZDcL"
                     size="large"
                   >
-                    We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
+                    We use your data to improve Samba TV services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
                   </span>
                 </div>
               </div>
@@ -2303,7 +2303,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     className="StyledText-sc-1sadyjn-0 blZDcL"
                     size="large"
                   >
-                    We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
+                    We use your data to improve Samba TV services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
                   </span>
                 </div>
               </div>
@@ -3204,7 +3204,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     className="StyledText-sc-1sadyjn-0 blZDcL"
                     size="large"
                   >
-                    We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
+                    We use your data to improve Samba TV services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
                   </span>
                 </div>
               </div>
@@ -4105,7 +4105,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     className="StyledText-sc-1sadyjn-0 blZDcL"
                     size="large"
                   >
-                    We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
+                    We use your data to improve Samba TV services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
                   </span>
                 </div>
               </div>
@@ -4993,7 +4993,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                     className="StyledText-sc-1sadyjn-0 blZDcL"
                     size="large"
                   >
-                    We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
+                    We use your data to improve Samba TV services and occasionally share some data with our partners. Choose how we can use your data with the settings below.
                   </span>
                 </div>
               </div>
@@ -12446,7 +12446,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
       }
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 kSWvep"
+        className="StyledBox-sc-13pk1d4-0 kNUhyL"
       />
       <div
         className="StyledBox-sc-13pk1d4-0 dzKXCZ"
@@ -12619,7 +12619,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
       }
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 kSWvep"
+        className="StyledBox-sc-13pk1d4-0 kNUhyL"
       />
       <div
         className="StyledBox-sc-13pk1d4-0 dzKXCZ"
@@ -12646,7 +12646,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                   className="StyledText-sc-1sadyjn-0 ljHszR"
                   size="2em"
                 >
-                  Your Data and ACME
+                  Your Data and Samba TV
                 </span>
                 <span
                   className="StyledText-sc-1sadyjn-0 gytByv"
@@ -13621,7 +13621,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
       }
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 kSWvep"
+        className="StyledBox-sc-13pk1d4-0 kNUhyL"
       />
       <div
         className="StyledBox-sc-13pk1d4-0 dzKXCZ"
@@ -13688,7 +13688,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                       <span
                         className="StyledText-sc-1sadyjn-0 hAoqWS"
                       >
-                        Continue to ACME
+                        Continue to Samba TV
                       </span>
                     </button>
                   </div>
@@ -13775,7 +13775,7 @@ exports[`Storyshots Screens/Identity Home 1`] = `
                   className="StyledText-sc-1sadyjn-0 byYBMa"
                   size="large"
                 >
-                  To keep your ACME Datawallet private and secure, it’s tied to your verified identity. If you think you might have more data with us under different names or addresses, you can request a look up here.
+                  To keep your Samba TV Datawallet private and secure, it’s tied to your verified identity. If you think you might have more data with us under different names or addresses, you can request a look up here.
                 </span>
                 <div
                   className="StyledBox-sc-13pk1d4-0 euVueF"

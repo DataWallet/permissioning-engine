@@ -5,24 +5,14 @@
     "useCaseIds": ["10000", "10002", "10003"]
   },
   {
-    "name": "Emergency services",
-    "description": "We use data from your car and profile and share it with ACME to provide features such as roadside assistance and emergency services.",
-    "useCaseIds": ["20000", "20001", "20002", "20003", "20004"]
+    "name": "Quality control and product improvement",
+    "description": "We use data from your activity and your devices to inform our research and development of new and improved products/services.",
+    "useCaseIds": ["40000", "40001"]
   },
   {
-    "name": "Navigation and automated driving",
-    "description": "We use data from your car, including location, sensor feeds, and diagnostics to provide navigation help and automated driving features.",
-    "useCaseIds": ["30000"]
-  },
-  {
-    "name": "Engineering and product improvement",
-    "description": "We use data from your car's diagnostic sensors to inform our research and development of new and improved products/services.",
-    "useCaseIds": ["40000", "40001", "40002"]
-  },
-  {
-    "name": "Diagnostics",
-    "description": "We use data from your car's diagnostic sensors to give you information and alerts about fuel use, needed maintence, and safety checks.",
-    "useCaseIds": ["50000", "50001", "50002"]
+    "name": "Personalized services",
+    "description": "We use data about you and your viewing habits to create personalized recomendations and other custom benefits.",
+    "useCaseIds": ["50000", "50001"]
   },
   {
     "name": "Sharing data with partners",
@@ -30,8 +20,8 @@
     "useCaseIds": ["60000", "60001"]
   },
   {
-    "name": "Contract fulfillment",
-    "description": "Some of your data is required to create and fulfill contracts, such as payment information and credit scores.",
-    "useCaseIds": ["70000", "70001", "70002"]
+    "name": "Service fulfillment",
+    "description": "Some of your data is required to create and fulfill contracts, such as device and payment information.",
+    "useCaseIds": ["70000", "70001"]
   }
 ]

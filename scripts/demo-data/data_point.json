@@ -2,42 +2,30 @@
   {
     "id": "00900",
     "name": "Account information",
-    "description": "Includes contact information and preferences, ACME Rewards data, and customer service records."
+    "description": "Includes contact information and preferences, devices used, customer service records."
   },
 
   {
     "id": "00901",
-    "name": "Profile information",
-    "description": "Includes demographics, what promotions and marketing campaigns you've participated in, and your usage of our websites and applications."
+    "name": "Profile and Engagement",
+    "description": "Includes demographics, promotions and marketing campaigns you've participated in, and info related to your usage of our websites and applications."
   },
 
   {
     "id": "00902",
-    "name": "Purchase history",
-    "description": "Your purchases of vehicles, services, and other products with ACME."
+    "name": "Product history",
+    "description": "Your purchases and downloads of Samba TV goods and services."
   },
 
   {
     "id": "00903",
-    "name": "Vehicle diagnostics",
-    "description": "Data captured about your vehicles' various operating systems"
+    "name": "Content Viewing History",
+    "description": "Data related to your Samba applications streaming history, including advertisements"
   },
 
   {
     "id": "00904",
-    "name": "Vehicle location",
-    "description": "GPS data about your vehicle's location history"
-  },
-
-  {
-    "id": "00905",
-    "name": "Service history",
-    "description": "Logs of all services performed on your vehicle at ACME-accociated shops."
-  },
-
-  {
-    "id": "00906",
     "name": "Financial information",
-    "description": "Billing history, payment methods, and credit scores."
+    "description": "Billing history and payment methods."
   }
 ]

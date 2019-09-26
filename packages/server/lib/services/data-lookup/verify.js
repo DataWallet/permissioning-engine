@@ -9,7 +9,7 @@ const log = debug('server:verify');
 
 async function sendConfirmationEmail(userID, {id, code}, callback) {
   const to = id;
-  const subject = 'Your confirmation link from ACME';
+  const subject = 'Your confirmation link from Samba TV';
   const link = `${url.backend}/data-lookup/confirm?id=${userID}&email=${id}&code=${code}&callback=${callback}`;
   const body = confirmEmail(link);
 
@@ -18,7 +18,7 @@ async function sendConfirmationEmail(userID, {id, code}, callback) {
 
 async function sendConfirmationPhone({id, code}) {
   const to = id;
-  const body = `Your ACME confirmation code is: ${code}`;
+  const body = `Your Samba TV confirmation code is: ${code}`;
 
   log(body);
 

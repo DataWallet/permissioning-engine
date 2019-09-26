@@ -52,7 +52,7 @@ const Wait = () => {
                 label={
                   <FormattedText
                     id="wait.btn.continue"
-                    defaultMessage="Continue to ACME"
+                    defaultMessage="Continue to Samba TV"
                     color="light-1"
                   />
                 }

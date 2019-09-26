@@ -31,7 +31,7 @@ export default function ManageData({
             />
             <FormattedText
               id="manage-data.subtitle"
-              defaultMessage="We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
+              defaultMessage="We use your data to improve Samba TV services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
               size="large"
               color="dark-2"
             />

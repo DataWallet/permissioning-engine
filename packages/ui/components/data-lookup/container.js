@@ -11,8 +11,7 @@ const RequestContainer = ({children, ...props}) => (
     boxBackground={{
       color: '#30387B',
       opacity: 0.8,
-      image:
-        'https://s3.eu-central-1.amazonaws.com/test.pnyks.com/6175fdc3-4102-433e-93af-f5b4566960f2',
+      image: 'https://cdn.datawallet.com/images/samba-bg.png',
     }}
     pad={{vertical: '96px'}}
     justify="center"

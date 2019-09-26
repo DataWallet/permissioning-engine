@@ -8,16 +8,16 @@ async function main() {
   console.log(`\n${chalk.whiteBright('Running tests...')}\n`);
 
   const {useCases: loadedUseCases} = await getUseCases();
-  assert.equal(20, loadedUseCases.length);
-  console.log(`There should be 20 usecases ${chalk.green('OK')}`);
+  assert.equal(11, loadedUseCases.length);
+  console.log(`There should be 11 usecases ${chalk.green('OK')}`);
 
   const loadedDataPoints = await getDataPointGroups();
-  assert.equal(7, loadedDataPoints.length);
-  console.log(`There should be 7 data point groups ${chalk.green('OK')}`);
+  assert.equal(5, loadedDataPoints.length);
+  console.log(`There should be 5 data point groups ${chalk.green('OK')}`);
 
   const categories = await getCategories();
-  assert.equal(7, categories.length);
-  console.log(`There should be 7 categories ${chalk.green('OK')}`);
+  assert.equal(5, categories.length);
+  console.log(`There should be 5 categories ${chalk.green('OK')}`);
 
   console.log(`\n${chalk.whiteBright('Tests finished.')}\n`);
 }

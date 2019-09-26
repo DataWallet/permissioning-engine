@@ -24,12 +24,10 @@ const App = () => {
         background: {
           color: '#30387B',
           opacity: 0.8,
-          image:
-            'https://s3.eu-central-1.amazonaws.com/test.pnyks.com/6175fdc3-4102-433e-93af-f5b4566960f2',
+          image: 'https://cdn.datawallet.com/images/samba-bg.png',
         },
         logo: {
-          image:
-            'https://s3.eu-central-1.amazonaws.com/test.pnyks.com/420fef79-1d0f-429c-83d2-92e9550c9032',
+          image: 'https://cdn.datawallet.com/images/samba-logo.jpeg',
           background: 'transparent',
         },
       }),

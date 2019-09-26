@@ -15,7 +15,7 @@ const Home = ({onRequestForm, onExisting}) => {
           <Box pad="large">
             <FormattedText
               id="home.title"
-              defaultMessage="Your Data and ACME"
+              defaultMessage="Your Data and Samba TV"
               margin={{bottom: 'medium'}}
               size="2em"
               weight="bold"
