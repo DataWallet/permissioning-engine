@@ -26,6 +26,14 @@ const files = [
   'data_point.json',
 ];
 
+async function run(msg, cb) {
+  process.stdout.write('\n' + msg);
+  const now = Date.now();
+  if (typeof cb === 'function') await cb();
+  else await cb;
+  process.stdout.write(`${chalk.green('OK')} ${Date.now() - now}ms`);
+}
+
 /**
  * 1. add roles
  * 2. add users to roles
@@ -36,7 +44,7 @@ const files = [
  * 7. add categories
  */
 async function main() {
-  console.log(`\n${chalk.whiteBright('Creating demo data in Cosmos...')}\n`);
+  console.log(`\n${chalk.whiteBright('Creating demo data in Cosmos...')}`);
 
   const [roles, useCases, categories, dataPointGroups] = await Promise.all(
     files.map(file =>
@@ -46,43 +54,33 @@ async function main() {
     ),
   );
 
+  // create roles
   for (const role of roles) {
-    const rLog = `adding ${role.name} role... ${chalk.green('OK')}`;
-    console.time(rLog);
-    await createRole(role.name, role.description);
-    console.timeEnd(rLog);
+    const rLog = `adding ${role.name} role... `;
+    await run(rLog, createRole(role.name, role.description));
+  }
 
+  // add users to roles
+  for (const role of roles) {
     for (const account of role.accounts) {
-      const uLog = `adding ${account.address} to ${role.name}... ${chalk.green(
-        'OK',
-      )}`;
-      console.time(uLog);
-      await addAccountToRole(role.name, account.address);
-      console.timeEnd(uLog);
+      const uLog = `adding ${account.address} to ${role.name}...`;
+      await run(uLog, addAccountToRole(role.name, account.address));
 
-      const iLog = `setting identity for ${account.address}... ${chalk.green(
-        'OK',
-      )}`;
-      console.time(iLog);
-      await setUserIdentity(account.username, account.address, false);
-      console.timeEnd(iLog);
+      const iLog = `setting identity for ${account.address}...`;
+      await run(
+        iLog,
+        setUserIdentity(account.username, account.address, false),
+      );
     }
   }
 
-  const ucLog = `adding ${useCases.length} usecases... ${chalk.green('OK')}`;
-  console.time(ucLog);
-  await addUseCases(useCases);
-  console.timeEnd(ucLog);
+  const ucLog = `adding ${useCases.length} usecases...`;
+  await run(ucLog, addUseCases(useCases));
 
-  const dpgLog = `adding ${
-    dataPointGroups.length
-  } data point groups... ${chalk.green('OK')}`;
-  console.time(dpgLog);
-  await addDataPointGroups(dataPointGroups);
-  console.timeEnd(dpgLog);
+  const dpgLog = `adding ${dataPointGroups.length} data point groups...`;
+  await run(dpgLog, addDataPointGroups(dataPointGroups));
 
-  const dgLog = `adding data point groups to use cases... ${chalk.green('OK')}`;
-  console.time(dgLog);
+  const dgLog = `adding data point groups to use cases...`;
 
   const {useCases: loadedUseCases} = await getUseCases();
   const loadedDataPoints = await getDataPointGroups();
@@ -104,36 +102,35 @@ async function main() {
       msgs.push({useCaseId: luc.id, dataPointGroupId: id});
     }
   }
-  await addDataPointGroupsToUseCases(msgs);
-  console.timeEnd(dgLog);
+  await run(dgLog, addDataPointGroupsToUseCases(msgs));
 
-  const cLog = `adding ${categories.length} categories... ${chalk.green('OK')}`;
-  console.time(cLog);
+  const cLog = `adding ${categories.length} categories...`;
 
-  for (const category of categories) {
-    const loadedUseCaseIds = category.useCaseIds.map(id => {
-      const useCase = useCases.find(uc => uc.id === id);
-      const loadedUseCase = loadedUseCases.find(
-        ({useCase: luc}) =>
-          luc.name === useCase.name &&
-          luc.shortDescription === useCase.shortDescription &&
-          luc.longDescription === useCase.longDescription,
-      );
-      return loadedUseCase.useCase.id;
-    });
+  await run(cLog, async () => {
+    for (const category of categories) {
+      const loadedUseCaseIds = category.useCaseIds.map(id => {
+        const useCase = useCases.find(uc => uc.id === id);
+        const loadedUseCase = loadedUseCases.find(
+          ({useCase: luc}) =>
+            luc.name === useCase.name &&
+            luc.shortDescription === useCase.shortDescription &&
+            luc.longDescription === useCase.longDescription,
+        );
+        return loadedUseCase.useCase.id;
+      });
 
-    const cat = {
-      id: category.name
-        .toLowerCase()
-        .split(' ')
-        .join('_'),
-      name: category.name,
-      description: category.description,
-      useCaseIds: loadedUseCaseIds,
-    };
-    await setCategory(cat.id, cat);
-  }
-  console.timeEnd(cLog);
+      const cat = {
+        id: category.name
+          .toLowerCase()
+          .split(' ')
+          .join('_'),
+        name: category.name,
+        description: category.description,
+        useCaseIds: loadedUseCaseIds,
+      };
+      await setCategory(cat.id, cat);
+    }
+  });
 }
 
 main()
