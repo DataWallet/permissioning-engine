@@ -1,11 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+import {DragDropContext, Droppable} from 'react-beautiful-dnd';
 import {AddCircle} from 'grommet-icons';
 import {Box, Text} from 'grommet';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
-import DataBox from './data-box';
 
 const EditBtn = styled(Button)`
   position: absolute;
@@ -26,14 +26,19 @@ const BgContainerBox = styled(Box)`
 `;
 
 export default function ConfigurationBox({
+  id,
   addBtnConfig,
   data,
   description,
   title,
   tipText,
+  dataKey,
+  dataComponent,
   onDataEditClick,
   onDataDeleteClick,
+  dataDisplayOrder,
   onSectionEditClick,
+  onDataDragEnd,
 }) {
   const handleDataEdit = dataItem => {
     return onDataEditClick({...dataItem});
@@ -41,6 +46,26 @@ export default function ConfigurationBox({
 
   const handleAddBtnClick = () => {
     return addBtnConfig.onClick();
+  };
+
+  const onDragEnd = result => {
+    const {draggableId, destination, source} = result;
+
+    if (!destination) {
+      return;
+    }
+
+    if (
+      destination.droppableId === source.droppableId &&
+      destination.index === source.index
+    ) {
+      return;
+    }
+
+    dataDisplayOrder.splice(source.index, 1);
+    dataDisplayOrder.splice(destination.index, 0, draggableId);
+
+    onDataDragEnd({list: dataDisplayOrder, dataKey});
   };
 
   return (
@@ -101,16 +126,24 @@ export default function ConfigurationBox({
           </ButtonContainer>
         </Box>
       </BgContainerBox>
-      {data &&
-        data.map(({id, name, title: heading, description: desc}) => (
-          <DataBox
-            id={id}
-            title={heading || name}
-            description={desc}
-            onEditClick={() => handleDataEdit({id, heading, description: desc})}
-            onDeleteClick={() => onDataDeleteClick({id})}
-          />
-        ))}
+      <DragDropContext onDragEnd={onDragEnd}>
+        <Droppable droppableId={id}>
+          {provided => (
+            <Box ref={provided.innerRef} {...provided.droppableProps}>
+              {(dataDisplayOrder || []).map((dataId, index) =>
+                dataComponent({
+                  dataId,
+                  index,
+                  onEditClick: () => handleDataEdit(data[dataId]),
+                  onDeleteClick: () => onDataDeleteClick({dataId}),
+                  ...data[dataId],
+                }),
+              )}
+              {provided.placeholder}
+            </Box>
+          )}
+        </Droppable>
+      </DragDropContext>
     </Box>
   );
 }
@@ -118,6 +151,11 @@ ConfigurationBox.defaultProps = {
   data: null,
 };
 ConfigurationBox.propTypes = {
+  id: PropTypes.number.isRequired,
+  dataKey: PropTypes.string.isRequired,
+  dataComponent: PropTypes.node.isRequired,
+  dataDisplayOrder: PropTypes.arrayOf(PropTypes.string).isRequired,
+  onDataDragEnd: PropTypes.func.isRequired,
   onSectionEditClick: PropTypes.func.isRequired,
   addBtnConfig: PropTypes.shape({
     onClick: PropTypes.func.isRequired,

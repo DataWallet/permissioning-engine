@@ -5,9 +5,14 @@ import FormattedText from '../../../components/formatted-text';
 import ConfigurationBox from './config-box';
 
 export default function Configure({
+  configBoxId,
   onDataEditClick,
   onDataDeleteClick,
+  onDataDragEnd,
+  dataKey,
+  dataDisplayOrder,
   data,
+  dataComponent,
   resetForm,
   sectionTitle,
   sectionDescription,
@@ -22,10 +27,15 @@ export default function Configure({
       contentBoxStyle={{width: 'large', pad: {top: 'large'}}}
       render={() => (
         <ConfigurationBox
+          id={configBoxId}
           data={data}
           reset={resetForm}
           onDataEditClick={onDataEditClick}
           onDataDeleteClick={onDataDeleteClick}
+          onDataDragEnd={onDataDragEnd}
+          dataKey={dataKey}
+          dataComponent={dataComponent}
+          dataDisplayOrder={dataDisplayOrder}
           onSectionEditClick={onSectionEditClick}
           modalContent={modalContent}
           addBtnConfig={{
@@ -71,6 +81,11 @@ Configure.defaultProps = {
 
 Configure.propTypes = {
   onDataEditClick: PropTypes.func.isRequired,
+  configBoxId: PropTypes.number.isRequired,
+  onDataDragEnd: PropTypes.func.isRequired,
+  dataKey: PropTypes.string.isRequired,
+  dataDisplayOrder: PropTypes.arrayOf(PropTypes.string).isRequired,
+  dataComponent: PropTypes.node.isRequired,
   onDataDeleteClick: PropTypes.func.isRequired,
   onSectionEditClick: PropTypes.func.isRequired,
   data: PropTypes.arrayOf(
