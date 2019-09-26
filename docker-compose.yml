@@ -19,6 +19,13 @@ services:
       - POSTGRES_PASSWORD=dw_pass
       - POSTGRES_DB=permissioning_engine
 
+  routing_queue:
+    image: s12v/elasticmq:latest
+    volumes:
+      - ./elasticmq:/etc/elasticmq
+    ports:
+      - '9324:9324'
+
 volumes:
   redis_data:
   postgres_dev_data:

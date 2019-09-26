@@ -1,0 +1,26 @@
+{
+  "name": "@datawallet/queue",
+  "version": "0.0.0",
+  "description": "> TODO: description",
+  "author": "Alex Harley <alexbruceharley@gmail.com>",
+  "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
+  "license": "ISC",
+  "main": "lib/queue.js",
+  "directories": {
+    "lib": "lib",
+    "test": "__tests__"
+  },
+  "files": [
+    "lib"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DataWallet/permissioning-engine.git"
+  },
+  "scripts": {
+    "test": "echo \"Error: run tests from root\" && exit 1"
+  },
+  "bugs": {
+    "url": "https://github.com/DataWallet/permissioning-engine/issues"
+  }
+}
