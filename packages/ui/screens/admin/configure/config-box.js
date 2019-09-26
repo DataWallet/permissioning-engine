@@ -135,7 +135,7 @@ export default function ConfigurationBox({
                   dataId,
                   index,
                   onEditClick: () => handleDataEdit(data[dataId]),
-                  onDeleteClick: () => onDataDeleteClick({dataId}),
+                  onDeleteClick: () => onDataDeleteClick({id: dataId}),
                   ...data[dataId],
                 }),
               )}
