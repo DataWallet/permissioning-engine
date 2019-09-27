@@ -32,5 +32,9 @@
     "environmentVariables": {
       "TEST": "true"
     }
+  },
+  "dependencies": {
+    "@datawallet/constants": "*",
+    "aws-sdk": "^2.537.0"
   }
 }
