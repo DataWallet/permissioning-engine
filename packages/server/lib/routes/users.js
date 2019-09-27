@@ -145,13 +145,13 @@ router.get(
 router.post(
   '/:user/opt-out-from-use-cases',
   wrapRoute(async (req, res) => {
-    const wallet = getOrCreateWallet(req.userId);
     const {user} = req.params;
+    const wallet = await getOrCreateWallet(user); // TODO: Change to req.userId when it is available
     const actions = req.body.map(useCaseId =>
       optOutFromUseCase({
         user,
         useCaseId,
-        sender: adminData.cosmosAddress,
+        sender: wallet.cosmosAddress,
       }),
     );
     const hash = await sendSignedMessage(actions, wallet);

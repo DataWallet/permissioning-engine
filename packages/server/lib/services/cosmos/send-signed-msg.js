@@ -9,6 +9,7 @@ const adminMnemonic =
 export const adminData = getNewWalletFromSeed(adminMnemonic);
 
 export default async function sendSignedMessage(action, wallet = adminData) {
+  // TODO: Remove the default for the wallet parameter
   const {cosmosAddress, publicKey, privateKey} = wallet;
   const cosmosResult = await cosmos.send(
     cosmosAddress,

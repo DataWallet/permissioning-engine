@@ -24,24 +24,25 @@ const wallet = row => {
   };
 };
 
+export const getOne = async userId => {
+  const result = await query(
+    `SELECT * FROM server.wallets WHERE user_id = $1`,
+    [userId],
+  );
+  return wallet(result.rows[0]);
+};
+
 export const getAll = async () => {
   const result = await query('SELECT * FROM server.wallets');
   return result.rows.map(wallet);
 };
 
-export const getOne = async id => {
-  const result = await query(`SELECT * FROM server.wallets WHERE id = $1`, [
-    id,
-  ]);
-  return wallet(result.rows[0]);
-};
-
-export async function createWallet({
+export async function createWallet(
   userId,
   cosmosAddress,
   publicKey,
   privateKey,
-}) {
+) {
   if (!userId) {
     throw new Error('`userId` is mandatory');
   }
@@ -57,7 +58,7 @@ export async function createWallet({
 
   await query(
     `INSERT INTO server.wallets
-      (user_id, cosmosAddress, publicKey, privateKey)
+      (user_id, cosmos_address, public_key, private_key)
       VALUES (
         $1,
         $2,
