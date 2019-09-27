@@ -10,15 +10,15 @@ import config from '@datawallet/queue/config';
 // }
 const interestedParties = {};
 
-async function handleMessage(message, sqs, fetch, parties) {
-  if (!message.Messages) {
+async function handleSqsMessage(sqsMessage, sqs, fetch, parties) {
+  if (!sqsMessage.Messages) {
     return new Promise(resolve =>
       setTimeout(resolve, config.emptyPollInterval),
     );
   }
 
   await Promise.all(
-    message.Messages.map(m => {
+    sqsMessage.Messages.map(m => {
       const {topic} = JSON.parse(m.Body);
       return Promise.all(
         parties[topic].map(path =>
@@ -34,7 +34,11 @@ async function handleMessage(message, sqs, fetch, parties) {
     }),
   );
 
-  return sqs.deleteMessage({ReceiptHandle: message.Messages[0].ReceiptHandle});
+  return Promise.all(
+    sqsMessage.Messages.map(m =>
+      sqs.deleteMessage({ReceiptHandle: m.ReceiptHandle}).promise(),
+    ),
+  );
 }
 
 /* eslint-disable */
@@ -50,7 +54,7 @@ export default async function router(
       })
       .promise()
       .catch(e => console.log('eeee', e));
-    await handleMessage(msg, sqs, fetch, parties).catch(e =>
+    await handleSqsMessage(msg, sqs, fetch, parties).catch(e =>
       console.log('unable to handle message', e),
     );
   }
