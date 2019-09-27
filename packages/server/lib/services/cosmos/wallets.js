@@ -1,22 +1,25 @@
-import {getNewWallet} from '@lunie/cosmos-keys';
-import {getOne as getUser, createUser} from '../../models/user';
+import {getNewWallet as generateNewWallet} from '@lunie/cosmos-keys';
+import {
+  getOne as getWalletFromDb,
+  createWallet as storeWalletInDb,
+} from '../../models/wallet';
 import omit from 'lodash/omit';
 
-export default async function getWallet(userId) {
-  const user = getUser(userId);
-  let wallet;
+// TODO: Do the same in a nicer way
 
-  if (!user) {
-    wallet = getNewWallet();
-    await createUser(
+export default async function getOrCreateWallet(userId) {
+  let wallet = getWalletFromDb(userId);
+
+  if (!wallet) {
+    wallet = generateNewWallet();
+    await storeWalletInDb(
       userId,
       wallet.cosmosAddress,
       wallet.publicKey,
       wallet.privateKey,
     );
-  } else {
-    wallet = omit(user, ['id']);
+    return wallet;
   }
 
-  return wallet;
+  return omit(wallet, ['id']);
 }
