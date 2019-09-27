@@ -25,13 +25,13 @@ const category = row => {
 };
 
 export async function getAll() {
-  const result = await query('SELECT * FROM use_case_categories');
+  const result = await query('SELECT * FROM dashboard.use_case_categories');
   return result.rows.map(category);
 }
 
 export async function create({title, description, companyId}) {
   const result = await query(
-    `INSERT INTO use_case_categories (title, description)
+    `INSERT INTO dashboard.use_case_categories (title, description)
                              VALUES ($1, $2)
                              RETURNING *`,
     [title, description],
@@ -49,7 +49,7 @@ export async function create({title, description, companyId}) {
 
 export async function edit({id, title, description}) {
   const result = await query(
-    `UPDATE use_case_categories
+    `UPDATE dashboard.use_case_categories
               SET title=$1, description=$2
               WHERE id=$3
               RETURNING *`,
@@ -73,7 +73,7 @@ export async function deleteCategory({id}) {
   await query(
     `
       DELETE
-      FROM use_case_categories
+      FROM dashboard.use_case_categories
       WHERE id=$1
     `,
     [id],

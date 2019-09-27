@@ -28,7 +28,7 @@ const thirdPartyIntegration = row => {
 export async function getAllByCompanyId(companyId) {
   const result = await query(
     `
-    SELECT * FROM third_party_integrations WHERE company_id = $1
+    SELECT * FROM dashboard.third_party_integrations WHERE company_id = $1
   `,
     [companyId],
   );
@@ -38,11 +38,11 @@ export async function getAllByCompanyId(companyId) {
 export async function getAllByUserIdAndServiceName(userId, serviceName) {
   const result = await query(
     `
-    SELECT * FROM third_party_integrations
-    INNER JOIN users
-    ON users.company_id = third_party_integrations.company_id
-    WHERE users.id = $1
-    AND third_party_integrations.service_name = $2
+    SELECT * FROM dashboard.third_party_integrations t
+    INNER JOIN users u
+    ON u.company_id = t.company_id
+    WHERE u.id = $1
+    AND t.service_name = $2
   `,
     [userId, serviceName],
   );
@@ -52,7 +52,7 @@ export async function getAllByUserIdAndServiceName(userId, serviceName) {
 export async function saveSettings({companyId, serviceName, action, settings}) {
   await query(
     `
-    INSERT INTO third_party_integrations
+    INSERT INTO dashboard.third_party_integrations
     (company_id, service_name, action, settings)
     VALUES ($1, $2, $3, $4)
     ON CONFLICT(company_id, service_name, action) DO UPDATE

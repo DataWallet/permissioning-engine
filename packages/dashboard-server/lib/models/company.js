@@ -26,7 +26,7 @@ const company = row => {
 export async function findById(id) {
   const result = await query(
     `
-    SELECT * FROM companies WHERE id = $1
+    SELECT * FROM dashboard.companies WHERE id = $1
     LIMIT 1
   `,
     [id],
@@ -37,10 +37,10 @@ export async function findById(id) {
 export async function findByUserId(userId) {
   const result = await query(
     `
-    SELECT companies.* FROM companies
-    INNER JOIN users
-    ON users.company_id = companies.id
-    WHERE users.id = $1
+    SELECT c.* FROM dashboard.companies c
+    INNER JOIN dashboard.users u
+    ON u.company_id = c.id
+    WHERE u.id = $1
     LIMIT 1
   `,
     [userId],
@@ -52,7 +52,7 @@ export async function findByUserId(userId) {
 export async function updatePersonalization(companyId, json) {
   const result = await query(
     `
-    UPDATE companies
+    UPDATE dashboard.companies
     SET personalization = $2
     WHERE id = $1
     RETURNING *

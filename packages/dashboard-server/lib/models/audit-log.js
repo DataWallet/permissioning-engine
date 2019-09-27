@@ -20,11 +20,14 @@ const auditLog = row => {
 };
 
 export const getAll = async () => {
-  const result = await query('SELECT * FROM audit_log');
+  const result = await query('SELECT * FROM dashboard.audit_log');
   return result.rows.map(auditLog);
 };
 
 export const getOne = async id => {
-  const result = await query(`SELECT * FROM audit_log WHERE id = $1`, [id]);
+  const result = await query(
+    `SELECT * FROM dashboard.audit_log WHERE id = $1`,
+    [id],
+  );
   return auditLog(result.rows[0]);
 };

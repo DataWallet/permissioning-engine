@@ -75,12 +75,14 @@ export function verifyPassword(derivedKey, potentialPassword) {
 }
 
 export const getAll = async () => {
-  const result = await query('SELECT * FROM users');
+  const result = await query('SELECT * FROM dashboard.users');
   return result.rows.map(user);
 };
 
 export const getOne = async id => {
-  const result = await query(`SELECT * FROM users WHERE id = $1`, [id]);
+  const result = await query(`SELECT * FROM dashboard.users WHERE id = $1`, [
+    id,
+  ]);
   return user(result.rows[0]);
 };
 
@@ -93,9 +95,10 @@ export async function findUser(selector) {
     return getOne(selector.id);
   }
   if (selector.email) {
-    const result = await query(`SELECT * FROM users WHERE email = $1`, [
-      selector.email,
-    ]);
+    const result = await query(
+      `SELECT * FROM dashboard.users WHERE email = $1`,
+      [selector.email],
+    );
     return user(result.rows[0]);
   }
 
@@ -132,7 +135,7 @@ export async function createUser({name, email, password, companyName}) {
   }
 
   await query(
-    `INSERT INTO users
+    `INSERT INTO dashboard.users
       (name, email, password, company_id, role)
       VALUES (
         $1,

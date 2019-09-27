@@ -16,7 +16,7 @@ import * as config from '../config';
 import STATUSES from '../statuses';
 import initiateRequest from '../services/initiate-request';
 import {getUser} from '../helpers/user';
-import getOrCreateWallet from '../services/cosmos/keys';
+import getWallet from '../services/cosmos/wallets';
 
 const debug = debugConfig('server:app');
 
@@ -145,8 +145,7 @@ router.get(
 router.post(
   '/:user/opt-out-from-use-cases',
   wrapRoute(async (req, res) => {
-    const wallet = getOrCreateWallet(req.userId);
-
+    const wallet = getWallet(req.userId);
     const {user} = req.params;
     const actions = req.body.map(useCaseId =>
       optOutFromUseCase({

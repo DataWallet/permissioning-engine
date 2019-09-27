@@ -24,13 +24,14 @@ const session = row => {
 };
 
 export const getAll = async () => {
-  const result = await query('SELECT * FROM sessions');
+  const result = await query('SELECT * FROM dashboard.sessions');
   return result.rows.map(session);
 };
 
 export const getAllByUser = async userId => {
-  const result = await query(`SELECT * FROM sessions WHERE user_id = $1`, [
-    userId,
-  ]);
+  const result = await query(
+    `SELECT * FROM dashboard.sessions WHERE user_id = $1`,
+    [userId],
+  );
   return session(result.rows[0]);
 };
