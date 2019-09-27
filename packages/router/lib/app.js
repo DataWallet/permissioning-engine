@@ -23,6 +23,7 @@ async function handleMessage(message, sqs, fetch, parties) {
       return Promise.all(
         parties[topic].map(path =>
           fetch(`${config.loadBalancerUrl}/${path}/handle`, {
+            method: 'post',
             headers: {
               'Content-Type': 'application/json',
             },
