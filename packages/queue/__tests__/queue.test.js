@@ -1,7 +1,10 @@
-'use strict';
+import test from 'ava'
 
-const queue = require('..');
+import publish from '@datawallet/queue'
 
-describe('queue', () => {
-    it('needs tests');
-});
+test('trying to publish on an invalid topic throws', t =>
+  t.throwsAsync(
+    publish('invalid-topic', 'blah'),
+    'Invalid topic specified. No one is broadcasting or listening on this topic.'
+  )
+)

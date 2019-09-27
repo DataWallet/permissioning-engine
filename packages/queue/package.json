@@ -18,9 +18,19 @@
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
   "scripts": {
-    "test": "echo \"Error: run tests from root\" && exit 1"
+    "test": "ava"
   },
   "bugs": {
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
+  },
+  "ava": {
+    "babel": false,
+    "compileEnhancements": true,
+    "require": [
+      "esm"
+    ],
+    "environmentVariables": {
+      "TEST": "true"
+    }
   }
 }

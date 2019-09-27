@@ -62,6 +62,7 @@ db-import: dumps
 .PHONY: test
 test: deps
 	lerna run --stream test
+	docker-compose down -v
 
 # -----------------------------------------------------------------------------
 # COSMOS_API
@@ -155,6 +156,7 @@ node_modules: package.json $(PACKAGE_JSON_FILES)
 
 .PHONY: deps
 deps: node_modules
+	docker-compose up -d routing_queue && sleep 3
 
 .PHONY: clean
 clean:

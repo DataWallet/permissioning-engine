@@ -17,9 +17,10 @@ const sqsConfig = isLive
 export default {
   sqs: {
     ...sqsConfig,
-    QueueName: queueName
+    queueName: queueName
   },
 
+  queueUrl: sqsConfig.endpoint + '/queue/' + queueName,
   loadBalancerUrl: process.env.INTERNAL_LOAD_BALANCER || 'http://localhost',
-  emptyPollInterval: Number(process.env.EMPTY_POLL_INTERVAL) || 1000
+  emptyPollInterval: Number(process.env.EMPTY_POLL_INTERVAL) || 500
 }
