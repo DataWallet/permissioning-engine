@@ -32,6 +32,17 @@ export default class QueueConnection {
 
   receivers = {};
 
+  /**
+   * The queue connection class encompasses logic for registering handlers as well
+   * as sending messages to the bus.
+   *
+   * @typedef {(message: any, ack: () => void) => Promise<void>} MessageHandler invoked with
+   * the message content as well as a function to register receipt of the message
+   *
+   * @param {string} serviceName the name of the service you want to register
+   * @param {{[x: string]: any}} config the AMQP (rhea) configuration
+   * @param {{[x: string]: MessageHandler}} handlers the message handlers
+   */
   constructor(serviceName, config, handlers = {}) {
     this.serviceName = serviceName;
     this.config = config;
@@ -67,6 +78,11 @@ export default class QueueConnection {
     });
   }
 
+  /**
+   *
+   * @param {String} topic the topic to broadcast a message on
+   * @param {any} data the message to send
+   */
   send(topic, data) {
     validateTopic(topic);
 
@@ -93,10 +109,15 @@ export default class QueueConnection {
     });
   }
 
+  /**
+   * Connects the client to the message bus
+   *
+   * @returns {Promise<QueueConnection>}
+   */
   async connect() {
     if (this.connection) {
       throw new Error(
-        'illegal operation. Only allow connecting and registering handlers once',
+        'Illegal operation. Only allow connecting and registering handlers once',
       );
     }
 
@@ -114,6 +135,11 @@ export default class QueueConnection {
     return this;
   }
 
+  /**
+   * Closes the message bus connection
+   *
+   * @returns {Promise<void>}
+   */
   async close() {
     await Promise.all(
       Object.keys(this.receivers).map(queue => {

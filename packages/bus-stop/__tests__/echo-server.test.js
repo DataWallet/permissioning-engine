@@ -16,7 +16,7 @@ test('trying to call connect twice throws', async t => {
   await client.connect();
   await t.throwsAsync(
     () => client.connect(),
-    'illegal operation. Only allow connecting and registering handlers once',
+    'Illegal operation. Only allow connecting and registering handlers once',
   );
 });
 
