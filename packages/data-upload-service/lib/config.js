@@ -11,7 +11,6 @@ const {
 
 export const server = {
   port: process.env.PORT || '5002',
-  sessionSecret: process.env.SESSION_SECRET,
   backendURL: DATA_UPLOAD_BACK_END_URL,
   frontendURL: DATA_UPLOAD_FRONT_END_URL,
 };

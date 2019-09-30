@@ -66,7 +66,7 @@ app.get(
       return;
     }
 
-    // here get the companyId that matches the requestId from the db
+    // TODO get the companyId that matches the requestId from the db
     const companyId = await Promise.resolve(
       'fbf4cf34-b76b-45bb-b4bf-864ace4adc23',
     );
