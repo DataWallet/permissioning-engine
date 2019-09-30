@@ -3,7 +3,7 @@ import container from 'rhea';
 const {ReceiverEvents, SenderEvents, ConnectionEvents} = container;
 
 export const TOPICS = {
-  ECHO: 'topic://ECHO',
+  ECHO: 'ECHO',
 };
 const reverseTopics = Object.keys(TOPICS).reduce((acc, k) => {
   acc[TOPICS[k]] = k;
@@ -32,7 +32,8 @@ export default class QueueConnection {
 
   receivers = {};
 
-  constructor(config, handlers = {}) {
+  constructor(serviceName, config, handlers = {}) {
+    this.serviceName = serviceName;
     this.config = config;
     this.handlers = handlers;
     this.container = container.create_container();
@@ -45,12 +46,16 @@ export default class QueueConnection {
       const receiver = this.connection.open_receiver({
         name: 'name',
         source: {
-          address: topic,
+          address: `queue://Consumer.${this.serviceName}.VirtualTopic.${topic}`,
           durable: 2,
           expiry_policy: 'never',
         },
         autoaccept: false,
-        // capabilities: ['topic']
+        target: {
+          address: `receiver-${this.serviceName}-${Math.random()
+            .toString()
+            .substring(2)}-link`,
+        },
       });
       receiver.on(ReceiverEvents.receiverOpen, () => {
         receiver.on('message', ({message, delivery}) =>
@@ -74,9 +79,12 @@ export default class QueueConnection {
     }
 
     return new Promise(resolve => {
-      const sender = this.connection.open_sender(topic, {
-        durable: true,
-      });
+      const sender = this.connection.open_sender(
+        `topic://VirtualTopic.${topic}`,
+        {
+          durable: true,
+        },
+      );
       sender.on('sendable', () => {
         sender.send({body: data});
         sender.close();
@@ -110,9 +118,8 @@ export default class QueueConnection {
     await Promise.all(
       Object.keys(this.receivers).map(queue => {
         return new Promise(resolve => {
-          // this.receivers[queue].on(ReceiverEvents.re, resolve);
+          this.receivers[queue].on(ReceiverEvents.receiverClose, resolve);
           this.receivers[queue].detach();
-          resolve();
         });
       }),
     );
