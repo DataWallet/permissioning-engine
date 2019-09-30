@@ -13,66 +13,47 @@ export function useSalesforce() {
     savingApiSettings,
   } = Company.useContainer();
 
-  const [boards, setBoards] = useState(null);
-  const [lists, setLists] = useState(null);
+  const [statuses, setStatuses] = useState(null);
 
   async function saveChanges({
     requestType,
-    selectedBoard,
-    selectedInitialList,
-    selectedFinalList,
-    selectedSuccessList,
-    selectedFailureList,
+    taskPrefix,
+    selectedInitialStatus,
+    selectedFinalStatus,
+    selectedSuccessStatus,
+    selectedFailureStatus,
   }) {
     await saveApiSettings('salesforce', {
       requestType,
-      selectedBoard,
-      selectedInitialList,
-      selectedFinalList,
-      selectedSuccessList,
-      selectedFailureList,
+      taskPrefix,
+      selectedInitialStatus,
+      selectedFinalStatus,
+      selectedSuccessStatus,
+      selectedFailureStatus,
     });
   }
 
-  async function fetchBoards() {
-    const response = await fetch('/integrations/salesforce/boards');
+  const fetchStatuses = useCallback(async () => {
+    setStatuses(null);
+    const response = await fetch(`/integrations/salesforce/statuses`);
     await response.json().then(
       R.pipe(
         R.map(({id, name}) => ({value: id, label: name})),
-        setBoards,
+        setStatuses,
       ),
     );
-  }
-
-  const fetchLists = useCallback(
-    async boardId => {
-      setLists(null);
-      const response = await fetch(
-        `/integrations/salesforce/boards/${boardId}/lists`,
-      );
-      await response.json().then(
-        R.pipe(
-          R.map(({id, name}) => ({value: id, label: name})),
-          setLists,
-        ),
-      );
-    },
-    [fetch],
-  );
+  }, [fetch]);
 
   return {
     fetchApiSettings: useCallback(() => fetchApiSettings('salesforce'), [
       fetchApiSettings,
     ]),
     saveChanges,
-    fetchBoards,
-    fetchLists,
-    boards,
-    lists,
+    fetchStatuses,
+    statuses,
     apiSettings: R.mergeRight(apiSettings.default, apiSettings.salesforce),
     saving: savingApiSettings,
   };
 }
 
-const Salesforce = createContainer(useSalesforce);
-export default Salesforce;
+export default createContainer(useSalesforce);

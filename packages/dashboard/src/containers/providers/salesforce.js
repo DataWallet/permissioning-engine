@@ -19,124 +19,116 @@ function SalesforceProvider({match: {params}}) {
   const {user} = User.useContainer();
   const {
     saving,
-    saveChanges,
-    fetchBoards,
-    fetchLists,
-    boards,
-    lists,
+    statuses,
     apiSettings,
+    saveChanges,
+    fetchStatuses,
     fetchApiSettings,
   } = Salesforce.useContainer();
 
-  const [selectedBoard, setSelectedBoard] = useState(null);
-  const prevSelectedBoard = usePrevious(selectedBoard);
-  const [selectedInitialList, setSelectedInitialList] = useState(null);
-  const [selectedFinalList, setSelectedFinalList] = useState(null);
-  const [selectedSuccessList, setSelectedSuccessList] = useState(null);
-  const [selectedFailureList, setSelectedFailureList] = useState(null);
+  const [taskPrefix, setTaskPrefix] = useState(null);
+  const prevTaskPrefix = usePrevious(taskPrefix);
+  const [selectedInitialStatus, setSelectedInitialStatus] = useState(null);
+  const [selectedFinalStatus, setSelectedFinalStatus] = useState(null);
+  const [selectedSuccessStatus, setSelectedSuccessStatus] = useState(null);
+  const [selectedFailureStatus, setSelectedFailureStatus] = useState(null);
 
-  const shouldSaveBoard =
-    selectedBoard && selectedBoard !== apiSettings[requestType].selectedBoard;
-  const shouldSaveInitialList =
-    selectedInitialList &&
-    selectedInitialList !== apiSettings[requestType].selectedInitialList;
-  const shouldSaveFinalList =
-    selectedFinalList &&
-    selectedFinalList !== apiSettings[requestType].selectedFinalList;
-  const shouldSaveSuccessList =
-    selectedSuccessList &&
-    selectedSuccessList !== apiSettings[requestType].selectedSuccessList;
-  const shouldSaveFailureList =
-    selectedFailureList &&
-    selectedFailureList !== apiSettings[requestType].selectedFailureList;
+  const shouldSaveTaskPrefix =
+    taskPrefix && taskPrefix !== apiSettings[requestType].taskPrefix;
+  const shouldSaveInitialStatus =
+    selectedInitialStatus &&
+    selectedInitialStatus !== apiSettings[requestType].selectedInitialStatus;
+  const shouldSaveFinalStatus =
+    selectedFinalStatus &&
+    selectedFinalStatus !== apiSettings[requestType].selectedFinalStatus;
+  const shouldSaveSuccessStatus =
+    selectedSuccessStatus &&
+    selectedSuccessStatus !== apiSettings[requestType].selectedSuccessStatus;
+  const shouldSaveFailureStatus =
+    selectedFailureStatus &&
+    selectedFailureStatus !== apiSettings[requestType].selectedFailureStatus;
 
   const canSave =
     !saving &&
-    (shouldSaveBoard ||
-      shouldSaveInitialList ||
-      shouldSaveFinalList ||
-      shouldSaveSuccessList ||
-      shouldSaveFailureList);
+    (shouldSaveTaskPrefix ||
+      shouldSaveInitialStatus ||
+      shouldSaveFinalStatus ||
+      shouldSaveSuccessStatus ||
+      shouldSaveFailureStatus);
 
   useEffect(() => {
     fetchApiSettings();
   }, [fetchApiSettings]);
 
   useEffect(() => {
-    if (!boards) {
-      fetchBoards();
+    if (taskPrefix && taskPrefix !== prevTaskPrefix) {
+      fetchStatuses(taskPrefix);
     }
-  }, [boards, fetchBoards]);
-
-  useEffect(() => {
-    if (selectedBoard && selectedBoard !== prevSelectedBoard) {
-      fetchLists(selectedBoard);
-    }
-  }, [selectedBoard, prevSelectedBoard, fetchLists]);
+  }, [taskPrefix, prevTaskPrefix, fetchStatuses]);
 
   useEffect(() => {
     if (!apiSettings || !apiSettings[requestType]) {
-      setSelectedBoard(null);
-      setSelectedInitialList(null);
-      setSelectedFinalList(null);
-      setSelectedSuccessList(null);
-      setSelectedFailureList(null);
+      setTaskPrefix(null);
+      setSelectedInitialStatus(null);
+      setSelectedFinalStatus(null);
+      setSelectedSuccessStatus(null);
+      setSelectedFailureStatus(null);
       return;
     }
-    setSelectedBoard(apiSettings[requestType].selectedBoard);
-    setSelectedInitialList(apiSettings[requestType].selectedInitialList);
-    setSelectedFinalList(apiSettings[requestType].selectedFinalList);
-    setSelectedSuccessList(apiSettings[requestType].selectedSuccessList);
-    setSelectedFailureList(apiSettings[requestType].selectedFailureList);
+    setTaskPrefix(apiSettings[requestType].taskPrefix);
+    setSelectedInitialStatus(apiSettings[requestType].selectedInitialStatus);
+    setSelectedFinalStatus(apiSettings[requestType].selectedFinalStatus);
+    setSelectedSuccessStatus(apiSettings[requestType].selectedSuccessStatus);
+    setSelectedFailureStatus(apiSettings[requestType].selectedFailureStatus);
   }, [apiSettings, requestType]);
 
   if (!user) {
     return null;
   }
 
-  function onChangeBoard(board) {
-    setSelectedBoard(board);
-    setSelectedInitialList(null);
-    setSelectedFinalList(null);
+  function onChangeTaskPrefix(prefix) {
+    setTaskPrefix(prefix);
+    setSelectedInitialStatus(null);
+    setSelectedFinalStatus(null);
   }
 
   function onSave() {
     saveChanges({
       requestType,
-      selectedBoard,
-      selectedInitialList,
-      selectedFinalList,
-      selectedSuccessList,
-      selectedFailureList,
+      taskPrefix,
+      selectedInitialStatus,
+      selectedFinalStatus,
+      selectedSuccessStatus,
+      selectedFailureStatus,
     });
   }
 
   function onChange(type) {
     switch (type) {
-      case 'board':
+      case 'prefix':
         return R.pipe(
           R.path(['value']),
-          onChangeBoard,
+          onChangeTaskPrefix,
         );
       case 'initial':
         return R.pipe(
           R.path(['value']),
-          setSelectedInitialList,
+          setSelectedInitialStatus,
         );
       case 'final':
         return R.pipe(
           R.path(['value']),
-          setSelectedFinalList,
+          setSelectedFinalStatus,
         );
       case 'success':
         return R.pipe(
           R.path(['value']),
-          setSelectedSuccessList,
+          setSelectedSuccessStatus,
         );
       case 'failure':
         return R.pipe(
           R.path(['value']),
-          setSelectedFailureList,
+          setSelectedFailureStatus,
         );
       default:
         throw Error(`no action defined for type ${type}`);
@@ -167,13 +159,12 @@ function SalesforceProvider({match: {params}}) {
           return (
             <Component
               onChange={onChange}
-              boards={boards}
-              lists={lists}
-              selectedBoard={selectedBoard}
-              selectedFinalList={selectedFinalList}
-              selectedInitialList={selectedInitialList}
-              selectedSuccessList={selectedSuccessList}
-              selectedFailureList={selectedFailureList}
+              statuses={statuses}
+              taskPrefix={taskPrefix}
+              selectedFinalStatus={selectedFinalStatus}
+              selectedInitialStatus={selectedInitialStatus}
+              selectedSuccessStatus={selectedSuccessStatus}
+              selectedFailureStatus={selectedFailureStatus}
               disabled={saving}
             />
           );
