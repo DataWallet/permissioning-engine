@@ -43,7 +43,7 @@ export function useCompany() {
           method: 'PUT',
           body: JSON.stringify(payload),
         });
-        await fetchApiSettings('trello');
+        await fetchApiSettings(provider);
       } finally {
         setSavingApiSettings(false);
       }

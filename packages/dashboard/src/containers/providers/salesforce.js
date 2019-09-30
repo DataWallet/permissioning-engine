@@ -9,7 +9,6 @@ import {
   LookupRequests,
   DownloadRequests,
 } from '@datawallet/ui/components/dashboard/integrations/data-request/providers/salesforce';
-import usePrevious from '@datawallet/ui/hooks/use-previous';
 import User from '../../state/user';
 import Salesforce from '../../state/providers/salesforce';
 import {DATA_REQUESTS_INTEGRATIONS} from '../../utils/integrations';
@@ -26,27 +25,22 @@ function SalesforceProvider({match: {params}}) {
     fetchApiSettings,
   } = Salesforce.useContainer();
 
-  const [taskPrefix, setTaskPrefix] = useState(null);
-  const prevTaskPrefix = usePrevious(taskPrefix);
-  const [selectedInitialStatus, setSelectedInitialStatus] = useState(null);
-  const [selectedFinalStatus, setSelectedFinalStatus] = useState(null);
-  const [selectedSuccessStatus, setSelectedSuccessStatus] = useState(null);
-  const [selectedFailureStatus, setSelectedFailureStatus] = useState(null);
+  const [taskPrefix, setTaskPrefix] = useState('');
+  const [initialStatus, setInitialStatus] = useState('');
+  const [finalStatus, setFinalStatus] = useState('');
+  const [successStatus, setSuccessStatus] = useState('');
+  const [failureStatus, setFailureStatus] = useState('');
 
   const shouldSaveTaskPrefix =
     taskPrefix && taskPrefix !== apiSettings[requestType].taskPrefix;
   const shouldSaveInitialStatus =
-    selectedInitialStatus &&
-    selectedInitialStatus !== apiSettings[requestType].selectedInitialStatus;
+    initialStatus && initialStatus !== apiSettings[requestType].initialStatus;
   const shouldSaveFinalStatus =
-    selectedFinalStatus &&
-    selectedFinalStatus !== apiSettings[requestType].selectedFinalStatus;
+    finalStatus && finalStatus !== apiSettings[requestType].finalStatus;
   const shouldSaveSuccessStatus =
-    selectedSuccessStatus &&
-    selectedSuccessStatus !== apiSettings[requestType].selectedSuccessStatus;
+    successStatus && successStatus !== apiSettings[requestType].successStatus;
   const shouldSaveFailureStatus =
-    selectedFailureStatus &&
-    selectedFailureStatus !== apiSettings[requestType].selectedFailureStatus;
+    failureStatus && failureStatus !== apiSettings[requestType].failureStatus;
 
   const canSave =
     !saving &&
@@ -61,45 +55,44 @@ function SalesforceProvider({match: {params}}) {
   }, [fetchApiSettings]);
 
   useEffect(() => {
-    if (taskPrefix && taskPrefix !== prevTaskPrefix) {
-      fetchStatuses(taskPrefix);
-    }
-  }, [taskPrefix, prevTaskPrefix, fetchStatuses]);
+    fetchStatuses();
+  }, [fetchStatuses]);
 
   useEffect(() => {
     if (!apiSettings || !apiSettings[requestType]) {
-      setTaskPrefix(null);
-      setSelectedInitialStatus(null);
-      setSelectedFinalStatus(null);
-      setSelectedSuccessStatus(null);
-      setSelectedFailureStatus(null);
+      setTaskPrefix('');
+      setInitialStatus('');
+      setFinalStatus('');
+      setSuccessStatus('');
+      setFailureStatus('');
       return;
     }
-    setTaskPrefix(apiSettings[requestType].taskPrefix);
-    setSelectedInitialStatus(apiSettings[requestType].selectedInitialStatus);
-    setSelectedFinalStatus(apiSettings[requestType].selectedFinalStatus);
-    setSelectedSuccessStatus(apiSettings[requestType].selectedSuccessStatus);
-    setSelectedFailureStatus(apiSettings[requestType].selectedFailureStatus);
+
+    setTaskPrefix(apiSettings[requestType].taskPrefix || '');
+    setInitialStatus(apiSettings[requestType].initialStatus || '');
+    setFinalStatus(apiSettings[requestType].finalStatus || '');
+    setSuccessStatus(apiSettings[requestType].successStatus || '');
+    setFailureStatus(apiSettings[requestType].failureStatus || '');
   }, [apiSettings, requestType]);
 
   if (!user) {
     return null;
   }
 
-  function onChangeTaskPrefix(prefix) {
+  function onChangeTaskPrefix(prefix = '') {
     setTaskPrefix(prefix);
-    setSelectedInitialStatus(null);
-    setSelectedFinalStatus(null);
+    setInitialStatus('');
+    setFinalStatus('');
   }
 
   function onSave() {
     saveChanges({
       requestType,
       taskPrefix,
-      selectedInitialStatus,
-      selectedFinalStatus,
-      selectedSuccessStatus,
-      selectedFailureStatus,
+      initialStatus,
+      finalStatus,
+      successStatus,
+      failureStatus,
     });
   }
 
@@ -107,28 +100,28 @@ function SalesforceProvider({match: {params}}) {
     switch (type) {
       case 'prefix':
         return R.pipe(
-          R.path(['value']),
+          R.path(['target', 'value']),
           onChangeTaskPrefix,
         );
       case 'initial':
         return R.pipe(
           R.path(['value']),
-          setSelectedInitialStatus,
+          setInitialStatus,
         );
       case 'final':
         return R.pipe(
           R.path(['value']),
-          setSelectedFinalStatus,
+          setFinalStatus,
         );
       case 'success':
         return R.pipe(
           R.path(['value']),
-          setSelectedSuccessStatus,
+          setSuccessStatus,
         );
       case 'failure':
         return R.pipe(
           R.path(['value']),
-          setSelectedFailureStatus,
+          setFailureStatus,
         );
       default:
         throw Error(`no action defined for type ${type}`);
@@ -161,10 +154,10 @@ function SalesforceProvider({match: {params}}) {
               onChange={onChange}
               statuses={statuses}
               taskPrefix={taskPrefix}
-              selectedFinalStatus={selectedFinalStatus}
-              selectedInitialStatus={selectedInitialStatus}
-              selectedSuccessStatus={selectedSuccessStatus}
-              selectedFailureStatus={selectedFailureStatus}
+              finalStatus={finalStatus}
+              initialStatus={initialStatus}
+              successStatus={successStatus}
+              failureStatus={failureStatus}
               disabled={saving}
             />
           );

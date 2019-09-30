@@ -18,18 +18,18 @@ export function useSalesforce() {
   async function saveChanges({
     requestType,
     taskPrefix,
-    selectedInitialStatus,
-    selectedFinalStatus,
-    selectedSuccessStatus,
-    selectedFailureStatus,
+    initialStatus,
+    finalStatus,
+    successStatus,
+    failureStatus,
   }) {
     await saveApiSettings('salesforce', {
       requestType,
       taskPrefix,
-      selectedInitialStatus,
-      selectedFinalStatus,
-      selectedSuccessStatus,
-      selectedFailureStatus,
+      initialStatus,
+      finalStatus,
+      successStatus,
+      failureStatus,
     });
   }
 
@@ -38,7 +38,7 @@ export function useSalesforce() {
     const response = await fetch(`/integrations/salesforce/statuses`);
     await response.json().then(
       R.pipe(
-        R.map(({id, name}) => ({value: id, label: name})),
+        R.map(({name}) => ({value: name, label: name})),
         setStatuses,
       ),
     );
