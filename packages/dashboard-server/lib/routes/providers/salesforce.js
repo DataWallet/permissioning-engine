@@ -28,10 +28,10 @@ router.put(
     const {
       requestType,
       taskPrefix,
-      selectedInitialStatus,
-      selectedFinalStatus,
-      selectedSuccessStatus,
-      selectedFailureStatus,
+      initialStatus,
+      finalStatus,
+      successStatus,
+      failureStatus,
     } = req.body;
     // todo body check
 
@@ -39,10 +39,10 @@ router.put(
       userId: req.user,
       requestType,
       taskPrefix,
-      selectedInitialStatus,
-      selectedFinalStatus,
-      selectedSuccessStatus,
-      selectedFailureStatus,
+      initialStatus,
+      finalStatus,
+      successStatus,
+      failureStatus,
     });
     res.status(204).send();
   },

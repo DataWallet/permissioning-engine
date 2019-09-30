@@ -27,10 +27,10 @@ export async function saveSettings({
   userId,
   requestType,
   taskPrefix,
-  selectedInitialStatus,
-  selectedFinalStatus,
-  selectedSuccessStatus,
-  selectedFailureStatus,
+  initialStatus,
+  finalStatus,
+  successStatus,
+  failureStatus,
 }) {
   if (!Object.values(ACTIONS).includes(requestType)) {
     throw new Error(`Invalid action ${requestType}`);
@@ -44,10 +44,10 @@ export async function saveSettings({
     serviceName: PROVIDER_NAME,
     settings: {
       taskPrefix,
-      selectedInitialStatus,
-      selectedFinalStatus,
-      selectedSuccessStatus,
-      selectedFailureStatus,
+      initialStatus,
+      finalStatus,
+      successStatus,
+      failureStatus,
     },
   });
 }

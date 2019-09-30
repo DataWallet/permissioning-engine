@@ -15,7 +15,7 @@ The trick will be to create only one WR and one OBM per company that will call o
 The process will be the following:
 1. On our dashboard, when a user connects their salesforce account:
   - create and OBM for Task objects with the url it should send the data to
-  - create a WR that triggers when the given criteria is met and sends the OBM
+  - create a WR that triggers when the given criteria is met, and sends the OBM
 
 2. On Salesforce, when a user changes a Task and it meets the WR criteria:
   - the OBM is sent to our server endpoint following the SOAP protocol
@@ -28,10 +28,9 @@ import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
 import fetchSalesforce from './fetch';
 import getCredentials from './credentials';
 
-const TASK_PREFIX = '[Datawallet]'; // @TODO make this customisable in the dashboard ?
+const TASK_PREFIX = '[Datawallet]';
 const OBM_NAME = 'datawallet_message';
 const RULE_NAME = 'datawallet_rule';
-const LISTENER_PATH = '/integrations/salesforce/soap';
 
 async function findOBM({accessToken, tokenInfo}) {
   const obm = await fetchSalesforce({
@@ -57,7 +56,7 @@ function createOBM({accessToken, tokenInfo}) {
       description:
         'A message sent to Datawallet servers to notify about changes in relevant tasks',
       fields: ['Id', 'Subject', 'Status'],
-      endpointUrl: DASHBOARD_BACK_END_URL + LISTENER_PATH,
+      endpointUrl: `${DASHBOARD_BACK_END_URL}/integrations/salesforce/soap`,
     },
   };
 
