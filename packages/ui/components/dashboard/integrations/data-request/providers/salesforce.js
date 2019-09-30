@@ -4,6 +4,7 @@ import {Box, Markdown} from 'grommet';
 import {func, arrayOf, shape, string, bool} from 'prop-types';
 import AutoComplete from '../../../../select';
 import FormattedText from '../../../../formatted-text';
+import FormField from '../../../../form-field';
 
 const Section = styled(Box).attrs(() => ({
   pad: 'large',
@@ -22,11 +23,10 @@ const Section = styled(Box).attrs(() => ({
 const DownloadBaseId = `integrations.providers.salesforce.download`;
 export function DownloadRequests({
   disabled,
-  boards,
-  lists,
-  selectedBoard,
-  selectedInitialList,
-  selectedFinalList,
+  statuses,
+  taskPrefix,
+  initialStatus,
+  finalStatus,
   onChange,
 }) {
   return (
@@ -43,19 +43,14 @@ export function DownloadRequests({
           size="medium"
           color="dark-2"
           id={`${DownloadBaseId}.select-board-description`}
-          defaultMessage="Choose which salesforce board you’d like to send Download Requests to."
+          defaultMessage="Choose how the generated tasks name will be prefixed so you can easily filter them in Salesforce."
         />
         <Box pad={{top: 'medium'}}>
-          <AutoComplete
-            isDisabled={disabled}
-            isMulti={false}
-            isLoading={!boards}
-            options={boards || []}
-            onChange={onChange('board')}
-            value={
-              selectedBoard &&
-              (boards || []).find(x => x.value === selectedBoard)
-            }
+          <FormField
+            disabled={disabled}
+            value={taskPrefix}
+            placeholder="Task name prefix"
+            onChange={onChange('prefix')}
           />
         </Box>
       </Section>
@@ -71,17 +66,17 @@ export function DownloadRequests({
           size="medium"
           color="dark-2"
           id={`${DownloadBaseId}.select-initial-column-description`}
-          defaultMessage="Your download request tickets will be sent directly to this column. (ie backlog)."
+          defaultMessage="Your download request tasks will be created with this status"
         />
         <Box pad={{top: 'medium'}}>
           <AutoComplete
             isMulti={false}
-            isDisabled={disabled || !selectedBoard}
-            isLoading={selectedBoard && !lists}
-            options={lists || []}
+            isDisabled={disabled}
+            isLoading={!statuses}
+            options={statuses || []}
             value={
-              selectedInitialList &&
-              (lists || []).find(x => x.value === selectedInitialList)
+              initialStatus &&
+              (statuses || []).find(x => x.value === initialStatus)
             }
             onChange={onChange('initial')}
           />
@@ -99,17 +94,16 @@ export function DownloadRequests({
           size="medium"
           color="dark-2"
           id={`${DownloadBaseId}.select-final-column-description`}
-          defaultMessage="Use this column to place tickets when data is ready to download. Place their data file on the ticket as an attachment. Datawallet will automatically notify the user and provide them with a link to their data file."
+          defaultMessage="Give this status to the task when data is ready to download. Place their data file on the task as an attachment. Datawallet will automatically notify the user and provide them with a link to their data file."
         />
         <Box pad={{top: 'medium'}}>
           <AutoComplete
             isMulti={false}
-            isDisabled={disabled || !selectedBoard}
-            isLoading={selectedBoard && !lists}
-            options={lists || []}
+            isDisabled={disabled}
+            isLoading={taskPrefix && !statuses}
+            options={statuses || []}
             value={
-              selectedFinalList &&
-              (lists || []).find(x => x.value === selectedFinalList)
+              finalStatus && (statuses || []).find(x => x.value === finalStatus)
             }
             onChange={onChange('final')}
           />
@@ -120,19 +114,17 @@ export function DownloadRequests({
 }
 
 DownloadRequests.defaultProps = {
-  boards: null,
-  lists: null,
-  selectedBoard: null,
-  selectedInitialList: null,
-  selectedFinalList: null,
+  statuses: null,
+  taskPrefix: null,
+  initialStatus: null,
+  finalStatus: null,
 };
 
 DownloadRequests.propTypes = {
-  boards: arrayOf(shape({label: string, value: string})),
-  lists: arrayOf(shape({label: string, value: string})),
-  selectedBoard: string,
-  selectedInitialList: string,
-  selectedFinalList: string,
+  statuses: arrayOf(shape({label: string, value: string})),
+  taskPrefix: string,
+  initialStatus: string,
+  finalStatus: string,
   onChange: func.isRequired,
   disabled: bool.isRequired,
 };
@@ -140,11 +132,10 @@ DownloadRequests.propTypes = {
 const DeletionBaseId = `integrations.providers.salesforce.deletion`;
 export function DeletionRequests({
   disabled,
-  boards,
-  lists,
-  selectedBoard,
-  selectedInitialList,
-  selectedFinalList,
+  statuses,
+  taskPrefix,
+  initialStatus,
+  finalStatus,
   onChange,
 }) {
   return (
@@ -161,19 +152,14 @@ export function DeletionRequests({
           size="medium"
           color="dark-2"
           id={`${DeletionBaseId}.select-board-description`}
-          defaultMessage="Choose which salesforce board you’d like to send Deletion Requests to."
+          defaultMessage="Choose how the generated tasks name will be prefixed so you can easily filter them in Salesforce."
         />
         <Box pad={{top: 'medium'}}>
-          <AutoComplete
-            isDisabled={disabled}
-            isMulti={false}
-            isLoading={!boards}
-            options={boards || []}
-            onChange={onChange('board')}
-            value={
-              selectedBoard &&
-              (boards || []).find(x => x.value === selectedBoard)
-            }
+          <FormField
+            disabled={disabled}
+            value={taskPrefix}
+            placeholder="Task name prefix"
+            onChange={onChange('prefix')}
           />
         </Box>
       </Section>
@@ -189,17 +175,17 @@ export function DeletionRequests({
           size="medium"
           color="dark-2"
           id={`${DeletionBaseId}.select-initial-column-description`}
-          defaultMessage="Your deletion request tickets will be sent directly to this column. (ie backlog)."
+          defaultMessage="Your deletion request tasks will be created with this status"
         />
         <Box pad={{top: 'medium'}}>
           <AutoComplete
             isMulti={false}
-            isDisabled={disabled || !selectedBoard}
-            isLoading={selectedBoard && !lists}
-            options={lists || []}
+            isDisabled={disabled}
+            isLoading={!statuses}
+            options={statuses || []}
             value={
-              selectedInitialList &&
-              (lists || []).find(x => x.value === selectedInitialList)
+              initialStatus &&
+              (statuses || []).find(x => x.value === initialStatus)
             }
             onChange={onChange('initial')}
           />
@@ -217,17 +203,16 @@ export function DeletionRequests({
           size="medium"
           color="dark-2"
           id={`${DeletionBaseId}.select-final-column-description`}
-          defaultMessage="Use this column to place tickets when data has been deleted."
+          defaultMessage="Give this status to the task when data has been deleted."
         />
         <Box pad={{top: 'medium'}}>
           <AutoComplete
             isMulti={false}
-            isDisabled={disabled || !selectedBoard}
-            isLoading={selectedBoard && !lists}
-            options={lists || []}
+            isDisabled={disabled}
+            isLoading={!statuses}
+            options={statuses || []}
             value={
-              selectedFinalList &&
-              (lists || []).find(x => x.value === selectedFinalList)
+              finalStatus && (statuses || []).find(x => x.value === finalStatus)
             }
             onChange={onChange('final')}
           />
@@ -242,12 +227,11 @@ DeletionRequests.propTypes = DownloadRequests.propTypes;
 const LookupBaseId = `integrations.providers.salesforce.lookup`;
 export function LookupRequests({
   disabled,
-  boards,
-  lists,
-  selectedBoard,
-  selectedInitialList,
-  selectedSuccessList,
-  selectedFailureList,
+  statuses,
+  taskPrefix,
+  initialStatus,
+  successStatus,
+  failureStatus,
   onChange,
 }) {
   return (
@@ -264,19 +248,14 @@ export function LookupRequests({
           size="medium"
           color="dark-2"
           id={`${LookupBaseId}.select-board-description`}
-          defaultMessage="Choose which salesforce board you’d like to send Lookup Requests to."
+          defaultMessage="Choose how the generated tasks name will be prefixed so you can easily filter them in Salesforce."
         />
         <Box pad={{top: 'medium'}}>
-          <AutoComplete
-            isDisabled={disabled}
-            isMulti={false}
-            isLoading={!boards}
-            options={boards || []}
-            onChange={onChange('board')}
-            value={
-              selectedBoard &&
-              (boards || []).find(x => x.value === selectedBoard)
-            }
+          <FormField
+            disabled={disabled}
+            value={taskPrefix}
+            placeholder="Task name prefix"
+            onChange={onChange('prefix')}
           />
         </Box>
       </Section>
@@ -292,17 +271,17 @@ export function LookupRequests({
           size="medium"
           color="dark-2"
           id={`${LookupBaseId}.select-initial-column-description`}
-          defaultMessage="Your lookup request tickets will be sent directly to this column. (ie backlog)."
+          defaultMessage="Your lookup request tasks will be created with this status"
         />
         <Box pad={{top: 'medium'}}>
           <AutoComplete
             isMulti={false}
-            isDisabled={disabled || !selectedBoard}
-            isLoading={selectedBoard && !lists}
-            options={lists || []}
+            isDisabled={disabled}
+            isLoading={!statuses}
+            options={statuses || []}
             value={
-              selectedInitialList &&
-              (lists || []).find(x => x.value === selectedInitialList)
+              initialStatus &&
+              (statuses || []).find(x => x.value === initialStatus)
             }
             onChange={onChange('initial')}
           />
@@ -325,12 +304,12 @@ export function LookupRequests({
         <Box pad={{top: 'medium'}}>
           <AutoComplete
             isMulti={false}
-            isDisabled={disabled || !selectedBoard}
-            isLoading={selectedBoard && !lists}
-            options={lists || []}
+            isDisabled={disabled}
+            isLoading={!statuses}
+            options={statuses || []}
             value={
-              selectedSuccessList &&
-              (lists || []).find(x => x.value === selectedSuccessList)
+              successStatus &&
+              (statuses || []).find(x => x.value === successStatus)
             }
             onChange={onChange('success')}
           />
@@ -353,12 +332,12 @@ export function LookupRequests({
         <Box pad={{top: 'medium'}}>
           <AutoComplete
             isMulti={false}
-            isDisabled={disabled || !selectedBoard}
-            isLoading={selectedBoard && !lists}
-            options={lists || []}
+            isDisabled={disabled}
+            isLoading={!statuses}
+            options={statuses || []}
             value={
-              selectedFailureList &&
-              (lists || []).find(x => x.value === selectedFailureList)
+              failureStatus &&
+              (statuses || []).find(x => x.value === failureStatus)
             }
             onChange={onChange('failure')}
           />
@@ -369,21 +348,19 @@ export function LookupRequests({
 }
 
 LookupRequests.defaultProps = {
-  boards: null,
-  lists: null,
-  selectedBoard: null,
-  selectedInitialList: null,
-  selectedSuccessList: null,
-  selectedFailureList: null,
+  statuses: null,
+  taskPrefix: null,
+  initialStatus: null,
+  successStatus: null,
+  failureStatus: null,
 };
 
 LookupRequests.propTypes = {
-  boards: arrayOf(shape({label: string, value: string})),
-  lists: arrayOf(shape({label: string, value: string})),
-  selectedBoard: string,
-  selectedInitialList: string,
-  selectedSuccessList: string,
-  selectedFailureList: string,
+  statuses: arrayOf(shape({label: string, value: string})),
+  taskPrefix: string,
+  initialStatus: string,
+  successStatus: string,
+  failureStatus: string,
   onChange: func.isRequired,
   disabled: bool.isRequired,
 };
