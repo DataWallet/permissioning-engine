@@ -67,10 +67,10 @@ export const DATA_UPLOAD_BACK_END_URL = buildWellKnownURL(
 export const DATA_UPLOAD_FRONT_END_URL = buildWellKnownURL(
   'DATA_UPLOAD_FRONT_END_URL',
   1236,
-  'data-upload',
+  'up',
 );
 
-export const BRAND_S3_BUCKET = `brand.${DOMAIN}.com`;
+export const BRAND_S3_BUCKET = `branding.${DOMAIN}.com`;
 export const WELL_KNOWN_COMPANY_URLS = {
   image(companyId, imageName) {
     return `${companyId}/${imageName}`;

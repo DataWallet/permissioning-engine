@@ -41,9 +41,8 @@ export function useSyncedTheme() {
 
   const fetchTheme = useCallback(async () => {
     if (request) {
-      // todo use domain and not s3 directly
       const json = await fetch(
-        `https://s3.eu-central-1.amazonaws.com/${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.personalization(
+        `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.personalization(
           request.companyId,
         )}`,
       ).then(x => x.json());

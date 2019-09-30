@@ -4,7 +4,7 @@ import debugConfig from 'debug';
 
 import * as strategies from '../strategies';
 import {createJWT, isValidJWT} from '../strategies/jwt';
-import {server} from '../config';
+import {server, passport as passportConfig} from '../config';
 import {createUser, findUser, verifyPassword} from '../models/user';
 
 const debug = debugConfig('dashboard-server:routes:auth');
@@ -74,6 +74,13 @@ router.post('/login', async (req, res) => {
 
   // eslint-disable-next-line no-underscore-dangle
   res.status(201).json(createJWT(user.id, user.companyId));
+});
+
+router.get('/certs', async (req, res) => {
+  res.status(200).json({
+    pub: passportConfig.jwt.publicKey.toString(),
+    alg: 'ES512',
+  });
 });
 
 export default router;
