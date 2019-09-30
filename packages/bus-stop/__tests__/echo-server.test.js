@@ -103,7 +103,7 @@ test('messages being load balanced between multiple instances of the same servic
 test('when a consumer comes _back_ online it picks up un acknowledged messages', async t => {
   const TOPIC = 'offline';
 
-  const sender = new QueueClient(queueConfig);
+  const sender = new QueueClient('sender', queueConfig);
   await sender.connect();
 
   let receiveCount = 0;
