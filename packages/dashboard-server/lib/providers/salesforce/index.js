@@ -6,21 +6,7 @@ import fetchSalesforce from './fetch';
 
 export const PROVIDER_NAME = 'salesforce';
 
-export async function getBoards({userId}) {
-  const {accessToken, tokenInfo} = await getCredentials({userId});
-
-  const boards = await fetchSalesforce({
-    path: `${tokenInfo.urls.sobjects}Task/listviews`,
-    accessToken,
-  });
-
-  return boards.listviews.map(board => ({
-    id: board.id,
-    name: board.label,
-  }));
-}
-
-export async function getLists({userId}) {
+export async function getStatuses({userId}) {
   const {accessToken, tokenInfo} = await getCredentials({userId});
 
   const lists = await fetchSalesforce({
@@ -40,11 +26,11 @@ export async function getLists({userId}) {
 export async function saveSettings({
   userId,
   requestType,
-  selectedBoard,
-  selectedInitialList,
-  selectedFinalList,
-  selectedSuccessList,
-  selectedFailureList,
+  taskPrefix,
+  selectedInitialStatus,
+  selectedFinalStatus,
+  selectedSuccessStatus,
+  selectedFailureStatus,
 }) {
   if (!Object.values(ACTIONS).includes(requestType)) {
     throw new Error(`Invalid action ${requestType}`);
@@ -57,11 +43,11 @@ export async function saveSettings({
     action: requestType,
     serviceName: PROVIDER_NAME,
     settings: {
-      selectedBoard,
-      selectedInitialList,
-      selectedFinalList,
-      selectedSuccessList,
-      selectedFailureList,
+      taskPrefix,
+      selectedInitialStatus,
+      selectedFinalStatus,
+      selectedSuccessStatus,
+      selectedFailureStatus,
     },
   });
 }

@@ -10,20 +10,11 @@ const log = debug('dashboard-server:salesforce');
 const router = Router();
 
 router.get(
-  '/boards',
-  passport.authenticate('jwt', {session: false}),
-  async (req, res) => {
-    const boards = await salesforce.getBoards({userId: req.user});
-    res.json(boards);
-  },
-);
-router.get(
-  '/boards/:boardId/lists',
+  '/statuses',
   passport.authenticate('jwt', {session: false}),
   async (req, res) => {
     res.json(
-      await salesforce.getLists({
-        boardId: req.params.boardId,
+      await salesforce.getStatuses({
         userId: req.user,
       }),
     );
@@ -36,38 +27,41 @@ router.put(
   async (req, res) => {
     const {
       requestType,
-      selectedBoard,
-      selectedInitialList,
-      selectedFinalList,
-      selectedSuccessList,
-      selectedFailureList,
+      taskPrefix,
+      selectedInitialStatus,
+      selectedFinalStatus,
+      selectedSuccessStatus,
+      selectedFailureStatus,
     } = req.body;
     // todo body check
 
     await salesforce.saveSettings({
       userId: req.user,
       requestType,
-      selectedBoard,
-      selectedInitialList,
-      selectedFinalList,
-      selectedSuccessList,
-      selectedFailureList,
+      taskPrefix,
+      selectedInitialStatus,
+      selectedFinalStatus,
+      selectedSuccessStatus,
+      selectedFailureStatus,
     });
     res.status(204).send();
   },
 );
 
 router.post('/soap', (req, res) => {
-  // get the obm as an object
-  const task = unwrapOBM(req.body);
+  try {
+    const task = unwrapOBM(req.body);
 
-  if (task) {
+    if (!task) {
+      throw new Error('Could not read Task object');
+    }
+
     // @TODO do something related to the task
     log(task);
 
     // confirm the transaction by sending Ack=true
     res.send(writeACK(true));
-  } else {
+  } catch (e) {
     // ask for a new transaction by sending Ack=false
     res.send(writeACK(false));
   }
