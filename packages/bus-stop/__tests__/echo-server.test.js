@@ -11,11 +11,8 @@ const queueConfig = {
 
 const sleep = (n = 1) => new Promise(resolve => setTimeout(resolve, n * 1000));
 
-// these tests are marked as serial because we have limited testing topics
-// and they will interfere with eachother otherwise
-
-test.serial('trying to call connect twice throws', async t => {
-  const client = new QueueClient(queueConfig);
+test('trying to call connect twice throws', async t => {
+  const client = new QueueClient('test-client', queueConfig);
   await client.connect();
   await t.throwsAsync(
     () => client.connect(),
@@ -23,14 +20,14 @@ test.serial('trying to call connect twice throws', async t => {
   );
 });
 
-test.serial('basic communication between nodes', async t => {
-  const TOPIC = 'topic://basic';
+test('basic communication between nodes', async t => {
+  const TOPIC = 'basic';
 
-  const sender = new QueueClient(queueConfig);
+  const sender = new QueueClient('sender', queueConfig);
   await sender.connect();
 
   let received = false;
-  await new QueueClient(queueConfig, {
+  await new QueueClient('receiver', queueConfig, {
     [TOPIC]: (message, ack) => {
       received = true;
       ack();
@@ -41,72 +38,94 @@ test.serial('basic communication between nodes', async t => {
   t.is(received, true);
 });
 
-test.serial('multiple clients receiving on the same topic', async t => {
-  const TOPIC = 'topic://multi-client';
+test('multiple services receiving on the same topic', async t => {
+  const TOPIC = 'multi-service';
 
-  const sender = new QueueClient(queueConfig);
+  const sender = new QueueClient('sender', queueConfig);
   await sender.connect();
 
   let clientOneReceived = false;
   let clientTwoReceived = false;
-  await new QueueClient(queueConfig, {
+  let totalMessages = 0;
+  await new QueueClient('service-one', queueConfig, {
     [TOPIC]: (message, ack) => {
       clientOneReceived = true;
+      totalMessages++;
       ack();
     },
   }).connect();
-  await new QueueClient(queueConfig, {
+  await new QueueClient('service-two', queueConfig, {
     [TOPIC]: (message, ack) => {
       clientTwoReceived = true;
+      totalMessages++;
       ack();
     },
   }).connect();
 
   await sender.send(TOPIC, 'test');
-  await sleep();
 
   t.is(clientOneReceived, true);
   t.is(clientTwoReceived, true);
+  t.is(totalMessages, 2);
 });
 
-test.serial(
-  'when a consumer comes _back_ online it picks up old messages',
-  async t => {
-    const TOPIC = 'topic://offline_online_msg';
+test('messages being load balanced between multiple instances of the same service', async t => {
+  const TOPIC = 'multi-service-load-balanced';
 
-    const sender = new QueueClient(queueConfig);
-    await sender.connect();
+  const sender = new QueueClient('sender', queueConfig);
+  await sender.connect();
 
-    let receiveCount = 0;
-    let consumer = await new QueueClient(
-      {...queueConfig, container_id: 'steve'},
-      {
-        [TOPIC]: (message, ack) => {
-          receiveCount++;
-          ack();
-        },
-      },
-    ).connect();
+  let clientOneReceives = 0;
+  let clientTwoReceives = 0;
+  await new QueueClient('service-one', queueConfig, {
+    [TOPIC]: (message, ack) => {
+      clientOneReceives++;
+      ack();
+    },
+  }).connect();
+  await new QueueClient('service-one', queueConfig, {
+    [TOPIC]: (message, ack) => {
+      clientTwoReceives++;
+      ack();
+    },
+  }).connect();
 
-    await sender.send(TOPIC, 'test1');
-    await sleep();
-    t.is(receiveCount, 1);
-    await consumer.close();
+  await sender.send(TOPIC, 'test');
+  t.is(clientOneReceives, 1);
+  t.is(clientTwoReceives, 0);
 
-    await sender.send(TOPIC, 'test2');
-    await sender.send(TOPIC, 'test3');
-    await sleep();
+  await sender.send(TOPIC, 'test');
 
-    consumer = await new QueueClient(
-      {...queueConfig, container_id: 'steve'},
-      {
-        [TOPIC]: (message, ack) => {
-          receiveCount++;
-          ack();
-        },
-      },
-    ).connect();
-    await sleep(2);
-    t.is(receiveCount, 3);
-  },
-);
+  t.is(clientOneReceives, 1);
+  t.is(clientTwoReceives, 1);
+});
+
+test('when a consumer comes _back_ online it picks up un acknowledged messages', async t => {
+  const TOPIC = 'offline';
+
+  const sender = new QueueClient(queueConfig);
+  await sender.connect();
+
+  let receiveCount = 0;
+  const consumer = await new QueueClient('offline-consumer', queueConfig, {
+    [TOPIC]: (message, ack) => {
+      receiveCount++;
+    },
+  }).connect();
+
+  await sender.send(TOPIC, 'test1');
+
+  t.is(receiveCount, 1);
+  await consumer.close();
+
+  await sender.send(TOPIC, 'test2');
+
+  new QueueClient('offline-consumer', queueConfig, {
+    [TOPIC]: (message, ack) => {
+      receiveCount++;
+      ack();
+    },
+  }).connect();
+  await sleep();
+  t.is(receiveCount, 3);
+});
