@@ -36,7 +36,7 @@ export default class QueueConnection {
    * The queue connection class encompasses logic for registering handlers as well
    * as sending messages to the bus.
    *
-   * @typedef {(message: any, ack: () => void) => Promise<void>} MessageHandler invoked with
+   * @typedef {(message: any, ack: () => void) => void} MessageHandler invoked with
    * the message content as well as a function to register receipt of the message
    *
    * @param {string} serviceName the name of the service you want to register
