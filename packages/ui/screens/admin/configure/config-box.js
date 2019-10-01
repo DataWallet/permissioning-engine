@@ -1,8 +1,8 @@
-import React from 'react';
+import React, {Fragment} from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import {DragDropContext, Droppable} from 'react-beautiful-dnd';
-import {AddCircle} from 'grommet-icons';
+import {AddCircle, More} from 'grommet-icons';
 import {Box, Text} from 'grommet';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
@@ -29,6 +29,7 @@ export default function ConfigurationBox({
   id,
   addBtnConfig,
   data,
+  fetching,
   description,
   title,
   tipText,
@@ -126,24 +127,32 @@ export default function ConfigurationBox({
           </ButtonContainer>
         </Box>
       </BgContainerBox>
-      <DragDropContext onDragEnd={onDragEnd}>
-        <Droppable droppableId={id}>
-          {provided => (
-            <Box ref={provided.innerRef} {...provided.droppableProps}>
-              {(dataDisplayOrder || []).map((dataId, index) =>
-                dataComponent({
-                  dataId,
-                  index,
-                  onEditClick: () => handleDataEdit(data[dataId]),
-                  onDeleteClick: () => onDataDeleteClick({id: dataId}),
-                  ...data[dataId],
-                }),
-              )}
-              {provided.placeholder}
-            </Box>
-          )}
-        </Droppable>
-      </DragDropContext>
+      {fetching ? (
+        <Box align="center" justify="center" pad="medium">
+          <More color="dark-3" size="medium" />
+        </Box>
+      ) : (
+        <DragDropContext onDragEnd={onDragEnd}>
+          <Droppable droppableId={id}>
+            {provided => (
+              <Box ref={provided.innerRef} {...provided.droppableProps}>
+                {(dataDisplayOrder || []).map((dataId, index) => (
+                  <Fragment key={dataId}>
+                    {dataComponent({
+                      dataId,
+                      index,
+                      onEditClick: () => handleDataEdit(data[dataId]),
+                      onDeleteClick: () => onDataDeleteClick({id: dataId}),
+                      ...data[dataId],
+                    })}
+                  </Fragment>
+                ))}
+                {provided.placeholder}
+              </Box>
+            )}
+          </Droppable>
+        </DragDropContext>
+      )}
     </Box>
   );
 }
@@ -167,6 +176,7 @@ ConfigurationBox.propTypes = {
       description: PropTypes.string.isRequired,
     }),
   ),
+  fetching: PropTypes.bool.isRequired,
   description: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
   tipText: PropTypes.string.isRequired,

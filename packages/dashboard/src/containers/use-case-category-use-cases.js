@@ -23,6 +23,7 @@ function UseCaseCategory({
     fetchUseCases,
     editUseCase,
     deleteUseCase,
+    fetching,
   } = UseCaseState.useContainer();
 
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -56,6 +57,7 @@ function UseCaseCategory({
         sectionTitle={selectedCategory && selectedCategory.title}
         sectionDescription={selectedCategory && selectedCategory.description}
         data={useCases}
+        fetching={fetching}
         dataKey="useCases"
         onDataDragEnd={onDataDragEnd}
         dataComponent={props => (

@@ -15,14 +15,15 @@ export default function DataBox({
 }) {
   if (!id) return <></>; // need this because react-beautiful-dnd crashes if id is not set
   return (
-    <Draggable draggableId={id} index={index}>
-      {provided => (
+    <Draggable key={id} draggableId={id} index={index}>
+      {(provided, {isDragging}) => (
         <Box
           pad={{horizontal: 'large', vertical: 'medium', top: 'large'}}
           ref={provided.innerRef}
           {...provided.draggableProps}
           {...provided.dragHandleProps}
           background="light-1"
+          elevation={isDragging ? 'small' : 'none'}
           round="22px"
         >
           <Box direction="row" justify="between">

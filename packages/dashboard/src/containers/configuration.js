@@ -73,6 +73,10 @@ function Configuration({history: {push: redirect}}) {
               <Configure
                 configBoxId={1}
                 data={categories}
+                fetching={
+                  !dataDisplayOrder ||
+                  !dataDisplayOrder.useCaseCategories.length
+                }
                 dataDisplayOrder={
                   dataDisplayOrder ? dataDisplayOrder.useCaseCategories : []
                 }
@@ -99,6 +103,9 @@ function Configuration({history: {push: redirect}}) {
               <Configure
                 configBoxId={2}
                 data={dataPoints}
+                fetching={
+                  !dataDisplayOrder || !dataDisplayOrder.dataPointsGroup.length
+                }
                 dataComponent={props => <DataBox {...props} />}
                 dataDisplayOrder={
                   dataDisplayOrder ? dataDisplayOrder.dataPointsGroup : []
@@ -125,6 +132,9 @@ function Configuration({history: {push: redirect}}) {
               <Configure
                 configBoxId={3}
                 data={dataSources}
+                fetching={
+                  !dataDisplayOrder || !dataDisplayOrder.dataSources.length
+                }
                 dataComponent={props => <DataBox {...props} />}
                 dataDisplayOrder={
                   dataDisplayOrder ? dataDisplayOrder.dataSources : []

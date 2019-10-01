@@ -12,6 +12,7 @@ export default function Configure({
   dataKey,
   dataDisplayOrder,
   data,
+  fetching,
   dataComponent,
   resetForm,
   sectionTitle,
@@ -29,6 +30,7 @@ export default function Configure({
         <ConfigurationBox
           id={configBoxId}
           data={data}
+          fetching={fetching}
           reset={resetForm}
           onDataEditClick={onDataEditClick}
           onDataDeleteClick={onDataDeleteClick}
@@ -94,6 +96,7 @@ Configure.propTypes = {
       description: PropTypes.string.isRequired,
     }),
   ),
+  fetching: PropTypes.bool.isRequired,
   resetForm: PropTypes.func.isRequired,
   sectionTitle: PropTypes.string.isRequired,
   sectionDescription: PropTypes.string.isRequired,

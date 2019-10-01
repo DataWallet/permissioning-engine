@@ -41,11 +41,12 @@ const UseCase = ({
   if (!id) return <></>; // need this because react-beautiful-dnd crashes if id is not set
 
   return (
-    <Draggable draggableId={id} index={index}>
-      {provided => (
+    <Draggable key={id} draggableId={id} index={index}>
+      {(provided, {isDragging}) => (
         <Box
           background="light-1"
-          round={{corner: 'bottom', size: '22px'}}
+          elevation={isDragging ? 'medium' : 'none'}
+          round={{size: '22px'}}
           ref={provided.innerRef}
           {...provided.draggableProps}
           {...provided.dragHandleProps}
@@ -127,7 +128,7 @@ const UseCase = ({
                 dataPointsGroup && dataPointsGroup.length
                   ? 'horizontal'
                   : 'bottom',
-              color: 'light-2',
+              color: isDragging ? 'transparent' : 'light-2',
             }}
             flex={{grow: 1}}
             wrap

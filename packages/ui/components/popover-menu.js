@@ -2,15 +2,9 @@ import React, {useState} from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import {Box} from 'grommet';
+import {More} from 'grommet-icons';
 import Button from './button';
 import FormattedText from './formatted-text';
-
-const Circle = styled(Box)`
-  width: 4px;
-  height: 4px;
-  border-radius: 100%;
-  background: ${p => p.theme.global.colors['dark-2']};
-`;
 
 const Popover = styled(Box)`
   position: absolute;
@@ -59,9 +53,7 @@ const PopoverMenu = ({onEditClick, onDeleteClick}) => {
             height="30px"
             round="small"
           >
-            <Circle />
-            <Circle />
-            <Circle />
+            <More color="dark-2" />
           </Box>
         }
       />
