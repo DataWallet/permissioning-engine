@@ -19,7 +19,7 @@ services:
       - POSTGRES_PASSWORD=dw_pass
       - POSTGRES_DB=permissioning_engine
 
-  queue_dev:
+  party_bus:
     image: rmohr/activemq:5.15.9-alpine # same version we're running in AWS
     ports:
       - '5672:5672'
