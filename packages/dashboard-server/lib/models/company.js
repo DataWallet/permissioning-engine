@@ -1,4 +1,5 @@
-import {query} from '../services/database/query';
+import {query} from '../../../common/postgres/query';
+import {postgresSchema} from '../config';
 
 /**
  *
@@ -26,7 +27,7 @@ const company = row => {
 export async function findById(id) {
   const result = await query(
     `
-    SELECT * FROM dashboard.companies WHERE id = $1
+    SELECT * FROM ${postgresSchema}companies WHERE id = $1
     LIMIT 1
   `,
     [id],
@@ -37,8 +38,8 @@ export async function findById(id) {
 export async function findByUserId(userId) {
   const result = await query(
     `
-    SELECT c.* FROM dashboard.companies c
-    INNER JOIN dashboard.users u
+    SELECT c.* FROM ${postgresSchema}companies c
+    INNER JOIN ${postgresSchema}users u
     ON u.company_id = c.id
     WHERE u.id = $1
     LIMIT 1
@@ -52,7 +53,7 @@ export async function findByUserId(userId) {
 export async function updatePersonalization(companyId, json) {
   const result = await query(
     `
-    UPDATE dashboard.companies
+    UPDATE ${postgresSchema}companies
     SET personalization = $2
     WHERE id = $1
     RETURNING *

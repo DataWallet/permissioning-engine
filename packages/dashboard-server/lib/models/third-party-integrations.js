@@ -1,5 +1,6 @@
 import {ACTIONS} from '@datawallet/constants/cosmos';
-import {query} from '../services/database/query';
+import {query} from '../../../common/postgres/query';
+import {postgresSchema} from '../config';
 
 export const ACTION_ENUM = [ACTIONS.DOWNLOAD, ACTIONS.DELETE, ACTIONS.LOOKUP];
 /**
@@ -28,7 +29,7 @@ const thirdPartyIntegration = row => {
 export async function getAllByCompanyId(companyId) {
   const result = await query(
     `
-    SELECT * FROM dashboard.third_party_integrations WHERE company_id = $1
+    SELECT * FROM ${postgresSchema}third_party_integrations WHERE company_id = $1
   `,
     [companyId],
   );
@@ -38,8 +39,8 @@ export async function getAllByCompanyId(companyId) {
 export async function getAllByUserIdAndServiceName(userId, serviceName) {
   const result = await query(
     `
-    SELECT * FROM dashboard.third_party_integrations t
-    INNER JOIN users u
+    SELECT * FROM ${postgresSchema}third_party_integrations t
+    INNER JOIN ${postgresSchema}users u
     ON u.company_id = t.company_id
     WHERE u.id = $1
     AND t.service_name = $2
@@ -52,7 +53,7 @@ export async function getAllByUserIdAndServiceName(userId, serviceName) {
 export async function saveSettings({companyId, serviceName, action, settings}) {
   await query(
     `
-    INSERT INTO dashboard.third_party_integrations
+    INSERT INTO ${postgresSchema}third_party_integrations
     (company_id, service_name, action, settings)
     VALUES ($1, $2, $3, $4)
     ON CONFLICT(company_id, service_name, action) DO UPDATE

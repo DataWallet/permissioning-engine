@@ -33,10 +33,10 @@ initialize-database:
 	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE dashboard.migrations(last_completed_migration SMALLINT)'
 	@$(psql_dev) -d $(db_name) -c 'INSERT INTO dashboard.migrations (last_completed_migration) VALUES (0)'
 	@echo Creating server schema...
-	@$(psql_dev) -d $(db_name) -c 'CREATE SCHEMA server'
-	@echo Creating server.migrations table...
-	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE server.migrations(last_completed_migration SMALLINT)'
-	@$(psql_dev) -d $(db_name) -c 'INSERT INTO server.migrations (last_completed_migration) VALUES (0)'
+	@$(psql_dev) -d $(db_name) -c 'CREATE SCHEMA cosmos'
+	@echo Creating cosmos.migrations table...
+	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE cosmos.migrations(last_completed_migration SMALLINT)'
+	@$(psql_dev) -d $(db_name) -c 'INSERT INTO cosmos.migrations (last_completed_migration) VALUES (0)'
 
 .PHONY: migrate-dashboard-database
 migrate-dashboard-database:
@@ -44,7 +44,7 @@ migrate-dashboard-database:
 	node -r esm packages/dashboard-server/scripts/migrate.js
 
 .PHONY: migrate-server-database
-migrate-server-database:
+migrate-cosmos-database:
 	docker-compose up -d db_dev
 	node -r esm packages/server/scripts/migrate.js
 

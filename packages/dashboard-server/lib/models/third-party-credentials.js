@@ -1,4 +1,5 @@
-import {query} from '../services/database/query';
+import {query} from '../../../common/postgres/query';
+import {postgresSchema} from '../config';
 
 /**
  *
@@ -28,13 +29,15 @@ const thirdPartyCredential = row => {
 };
 
 export async function getAll() {
-  const result = await query('SELECT * FROM dashboard.third_party_credentials');
+  const result = await query(
+    `SELECT * FROM ${postgresSchema}third_party_credentials`,
+  );
   return result.rows.map(thirdPartyCredential);
 }
 
 export async function getAllByCompany(companyId) {
   const result = await query(
-    `SELECT * FROM dashboard.third_party_credentials WHERE company_id = $1`,
+    `SELECT * FROM ${postgresSchema}third_party_credentials WHERE company_id = $1`,
     [companyId],
   );
   return result.rows.map(thirdPartyCredential);
@@ -43,8 +46,8 @@ export async function getAllByCompany(companyId) {
 export async function findByUserIdAndServiceName(userId, serviceName) {
   const result = await query(
     `
-    SELECT * FROM dashboard.third_party_credentials t
-    INNER JOIN dashboard.users u
+    SELECT * FROM ${postgresSchema}third_party_credentials t
+    INNER JOIN ${postgresSchema}users u
     ON u.company_id = t.company_id
     WHERE u.id = $1
     AND t.service_name = $2
@@ -64,7 +67,7 @@ export async function saveCredentials({
 }) {
   await query(
     `
-    INSERT INTO dashboard.third_party_credentials
+    INSERT INTO ${postgresSchema}third_party_credentials
     (service_name, company_id, access_token, refresh_token, token_secret)
     VALUES ($1, $2, $3, $4, $5)
   `,

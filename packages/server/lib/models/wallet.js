@@ -1,4 +1,5 @@
-import {query} from '../services/database/query';
+import {query} from '../../../common/postgres/query';
+import {postgresSchema} from '../config';
 
 /**
  *
@@ -26,14 +27,14 @@ const wallet = row => {
 
 export const getOne = async userId => {
   const result = await query(
-    `SELECT * FROM server.wallets WHERE user_id = $1`,
+    `SELECT * FROM ${postgresSchema}wallets WHERE user_id = $1`,
     [userId],
   );
   return wallet(result.rows[0]);
 };
 
 export const getAll = async () => {
-  const result = await query('SELECT * FROM server.wallets');
+  const result = await query(`SELECT * FROM ${postgresSchema}wallets`);
   return result.rows.map(wallet);
 };
 
@@ -57,7 +58,7 @@ export async function createWallet(
   }
 
   await query(
-    `INSERT INTO server.wallets
+    `INSERT INTO ${postgresSchema}wallets
       (user_id, cosmos_address, public_key, private_key)
       VALUES (
         $1,

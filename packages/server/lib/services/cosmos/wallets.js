@@ -1,4 +1,4 @@
-import {getNewWallet as generateNewWallet} from '@lunie/cosmos-keys';
+import {getNewWallet} from '@lunie/cosmos-keys';
 import omit from 'lodash/omit';
 import {
   getOne as getWalletFromDb,
@@ -6,13 +6,11 @@ import {
 } from '../../models/wallet';
 import {setUserIdentity} from '../rbac';
 
-// TODO: Do the same in a nicer way
-
 export default async function getOrCreateWallet(userId) {
   let wallet = await getWalletFromDb(userId);
 
   if (!wallet) {
-    wallet = await generateNewWallet();
+    wallet = getNewWallet();
     await storeWalletInDb(
       userId,
       wallet.cosmosAddress,

@@ -1,4 +1,5 @@
-import {query} from '../services/database/query';
+import {query} from '../../../common/postgres/query';
+import {postgresSchema} from '../config';
 
 /**
  *
@@ -24,13 +25,13 @@ const session = row => {
 };
 
 export const getAll = async () => {
-  const result = await query('SELECT * FROM dashboard.sessions');
+  const result = await query(`SELECT * FROM ${postgresSchema}sessions`);
   return result.rows.map(session);
 };
 
 export const getAllByUser = async userId => {
   const result = await query(
-    `SELECT * FROM dashboard.sessions WHERE user_id = $1`,
+    `SELECT * FROM ${postgresSchema}sessions WHERE user_id = $1`,
     [userId],
   );
   return session(result.rows[0]);

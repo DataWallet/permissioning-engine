@@ -1,5 +1,5 @@
-CREATE TABLE dashboard.third_party_integrations (
-    company_id uuid NOT NULL REFERENCES dashboard.companies(id),
+CREATE TABLE ${schema}third_party_integrations (
+    company_id uuid NOT NULL REFERENCES ${schema}companies(id),
     service_name text NOT NULL,
     action integer NOT NULL,
     settings jsonb,

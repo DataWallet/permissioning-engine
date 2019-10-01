@@ -1,7 +1,7 @@
-CREATE TABLE dashboard.companies (
+CREATE TABLE ${schema}companies (
     id uuid PRIMARY KEY UNIQUE DEFAULT gen_random_uuid(),
     name text NOT NULL UNIQUE,
     settings jsonb DEFAULT '{}',
     personalization jsonb DEFAULT '{}'
 );
-INSERT INTO dashboard.companies (name) VALUES ('Datawallet');
+INSERT INTO ${schema}companies (name) VALUES ('Datawallet');

@@ -1,4 +1,5 @@
-import {query} from '../services/database/query';
+import {query} from '../../../common/postgres/query';
+import {postgresSchema} from '../config';
 
 /**
  *
@@ -20,13 +21,13 @@ const auditLog = row => {
 };
 
 export const getAll = async () => {
-  const result = await query('SELECT * FROM dashboard.audit_log');
+  const result = await query(`SELECT * FROM ${postgresSchema}audit_log`);
   return result.rows.map(auditLog);
 };
 
 export const getOne = async id => {
   const result = await query(
-    `SELECT * FROM dashboard.audit_log WHERE id = $1`,
+    `SELECT * FROM ${postgresSchema}audit_log WHERE id = $1`,
     [id],
   );
   return auditLog(result.rows[0]);
