@@ -5,7 +5,7 @@ import defaultConfig from './config';
 const {ReceiverEvents, SenderEvents, ConnectionEvents} = Container;
 
 export const TOPICS = {
-  ECHO: 'whatever',
+  ECHO: 'echo',
 };
 const reverseTopics = Object.keys(TOPICS).reduce((acc, k) => {
   acc[TOPICS[k]] = k;
@@ -31,10 +31,8 @@ function validateTopic(topic) {
 export async function getConnection(config = defaultConfig) {
   const container = Container.create_container();
   const connection = container.connect(config);
-  await new Promise(resolve => {
-    connection.on(ConnectionEvents.connectionError, e =>
-      console.log(e.error.message),
-    );
+  await new Promise((resolve, reject) => {
+    connection.on(ConnectionEvents.connectionError, e => reject(e.error));
     connection.on(ConnectionEvents.connectionOpen, resolve);
   });
   return connection;
@@ -63,7 +61,6 @@ export async function receiver({
 }) {
   if (!connection) {
     globalConnection = await getConnection(config);
-    connection = globalConnection;
   }
 
   const receivers = {};
@@ -71,7 +68,7 @@ export async function receiver({
     validateTopic(topic);
 
     return new Promise(resolve => {
-      const receiver = connection.open_receiver({
+      const recv = connection.open_receiver({
         source: {
           address: `queue://Consumer.${serviceName}.VirtualTopic.${topic}`,
           durable: 2,
@@ -79,8 +76,8 @@ export async function receiver({
         },
         autoaccept: false,
       });
-      receiver.on(ReceiverEvents.receiverOpen, () => {
-        receiver.on('message', ({message, delivery}) =>
+      recv.on(ReceiverEvents.receiverOpen, () => {
+        recv.on('message', ({message, delivery}) =>
           handler(message, {
             accept: delivery.accept.bind(delivery),
             release: delivery.release.bind(delivery),
@@ -89,9 +86,8 @@ export async function receiver({
             modified: delivery.modified.bind(delivery),
           }),
         );
-        receiver.on('error', e => console.log(e));
-        receivers[topic] = receiver;
-        resolve(receiver);
+        receivers[topic] = recv;
+        resolve(recv);
       });
     });
   }
@@ -130,8 +126,8 @@ export async function send({
 }) {
   if (!connection) {
     globalConnection = await getConnection(config);
-    connection = globalConnection;
   }
+
   return new Promise(resolve => {
     const sender = connection.open_sender(`topic://VirtualTopic.${topic}`, {
       durable: true,
