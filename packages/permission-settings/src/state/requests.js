@@ -6,7 +6,7 @@ import useFetch from '../utils/use-fetch';
 import User from './user';
 
 export function useRequests() {
-  const {userId, setEmails} = User.useContainer();
+  const {userId, setEmails, fetch} = User.useContainer();
   const [requests, setRequests] = useState(null);
 
   const onFetch = useCallback(
@@ -40,7 +40,10 @@ export function useRequests() {
     [setEmails, userId],
   );
 
-  const fetcher = useCallback(() => getRequests(userId), [userId]);
+  const fetcher = useCallback(() => getRequests(userId, fetch), [
+    userId,
+    fetch,
+  ]);
 
   return {
     requests,

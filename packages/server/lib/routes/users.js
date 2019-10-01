@@ -16,7 +16,7 @@ import * as config from '../config';
 import STATUSES from '../statuses';
 import initiateRequest from '../services/initiate-request';
 import {getUser} from '../helpers/user';
-import getOrCreateWallet from '../services/cosmos/wallets';
+import {getOrCreateWallet} from '../services/cosmos/wallets';
 
 const debug = debugConfig('server:app');
 

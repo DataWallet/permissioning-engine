@@ -38,6 +38,7 @@
     "@svgr/parcel-plugin-svgr": "^4.3.2",
     "grommet": "2.7.2",
     "grommet-icons": "^4.2.0",
+    "jsonwebtoken": "^8.5.1",
     "lodash": "^4.17.14",
     "prop-types": "^15.7.2",
     "ramda": "^0.26.1",

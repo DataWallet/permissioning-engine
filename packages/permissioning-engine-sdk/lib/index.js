@@ -32,16 +32,13 @@ function config(_companyId) {
   companyId = _companyId;
 }
 
-function launch(userId, readOnly) {
+function launch(idToken) {
   let iframeSrc;
-  if (userId) {
-    iframeSrc = `${FRONT_END_URL}?cid=${companyId}&uid=${userId}`;
+  if (idToken) {
+    iframeSrc = `${FRONT_END_URL}?id_token=${idToken}`;
   } else {
+    // TODO: Nico needs to figure out how to pass the companyId
     iframeSrc = `${NO_ACCOUNT_FRONT_END_URL}?cid=${companyId}`;
-  }
-
-  if (readOnly) {
-    iframeSrc += '&disabled=true';
   }
 
   const iframe = createIframe(iframeSrc);

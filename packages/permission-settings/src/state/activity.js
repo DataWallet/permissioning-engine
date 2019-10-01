@@ -36,10 +36,13 @@ const parseActivity = R.compose(
 );
 
 export function useActivity() {
-  const {userId} = useUser();
+  const {userId, fetch} = useUser();
   const [activity, setActivity] = useState(null);
 
-  const fetcher = useCallback(() => getActivity(userId), [userId]);
+  const fetcher = useCallback(() => getActivity(userId, fetch), [
+    userId,
+    fetch,
+  ]);
   const onFetch = useCallback(
     R.compose(
       setActivity,

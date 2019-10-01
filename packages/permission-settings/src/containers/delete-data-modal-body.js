@@ -14,7 +14,7 @@ function humanJoinArray(array) {
 }
 
 export default function DeleteDataModalBody({dataPointGroups}) {
-  const {userId} = User.useContainer();
+  const {userId, fetch} = User.useContainer();
   const [showMore, setShowMore] = useState(false);
   const [useCases, setUseCases] = useState([]);
 
@@ -25,6 +25,7 @@ export default function DeleteDataModalBody({dataPointGroups}) {
         dataPointGroupIds,
         userId,
         full: true,
+        fetch,
       }).then(useCasesWithGroups =>
         setUseCases(useCasesWithGroups.map(({useCase}) => useCase)),
       );

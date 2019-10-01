@@ -1,13 +1,12 @@
 import * as R from 'ramda';
-import fetch from './fetch';
 
-export async function getUserChoices(user) {
+export async function getUserChoices(user, fetch) {
   const response = await fetch(`users/${user}/choices`);
   const result = await response.json();
   return result;
 }
 
-export async function getUseCaseCategoryActivity(userId, useCaseId) {
+export async function getUseCaseCategoryActivity(userId, useCaseId, fetch) {
   const response = await fetch(
     `users/${userId}/activity/category/${useCaseId}`,
   );
@@ -15,7 +14,7 @@ export async function getUseCaseCategoryActivity(userId, useCaseId) {
 }
 
 const findByUseCaseId = id => R.find(R.propEq('useCaseId', id));
-export async function getUseCaseCategory(useCaseCategoryId, userId) {
+export async function getUseCaseCategory(useCaseCategoryId, userId, fetch) {
   const [
     {useCases, ...category},
     choices,
@@ -46,38 +45,29 @@ export async function getUseCaseCategory(useCaseCategoryId, userId) {
   return enhancedCategory;
 }
 
-export async function getUseCaseCategories() {
+export async function getUseCaseCategories(fetch) {
   const response = await fetch('permissions/categories');
   const result = await response.json();
   return result;
 }
 
-export async function optOutFromUseCases(user, useCaseIds) {
+export async function optOutFromUseCases(user, useCaseIds, fetch) {
   await fetch(`users/${user}/opt-out-from-use-cases`, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
     body: JSON.stringify(useCaseIds),
   });
 }
 
-export async function optInToUseCases(user, useCaseIds) {
+export async function optInToUseCases(user, useCaseIds, fetch) {
   await fetch(`users/${user}/opt-in-to-use-cases`, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
     body: JSON.stringify(useCaseIds),
   });
 }
 
-export async function getAllUseCases() {
+export async function getAllUseCases(fetch) {
   const {useCases} = await fetch(`permissions/use-cases`, {
     method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-    },
   }).then(res => res.json());
   return useCases;
 }
