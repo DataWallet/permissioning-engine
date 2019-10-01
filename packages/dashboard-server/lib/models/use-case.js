@@ -5,7 +5,7 @@ import {expand, flatten} from '../utils/helpers';
 /**
  *
  * @typedef {{
- * id: serial
+ * id: number
  * title: string
  * shortDescription: string
  * longDescription: string

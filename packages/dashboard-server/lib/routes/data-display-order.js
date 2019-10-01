@@ -1,6 +1,7 @@
 import passport from 'passport';
 import {Router} from 'express';
-import {getAll, edit, create} from '../models/data-display-order';
+import {getAllByCompanyId, edit} from '../models/data-display-order';
+import {findByUserId} from '../models/company';
 
 const router = Router();
 router
@@ -8,21 +9,21 @@ router
     '/',
     passport.authenticate('jwt', {session: false}),
     async (req, res) => {
-      res.json(await getAll());
+      const company = await findByUserId(req.user);
+      res.json(await getAllByCompanyId(company.id));
     },
   )
   .put(
     '/',
     passport.authenticate('jwt', {session: false}),
     async (req, res) => {
-      res.json(await edit(req.body));
-    },
-  )
-  .post(
-    '/',
-    passport.authenticate('jwt', {session: false}),
-    async (req, res) => {
-      res.json(await create(req.body));
+      const company = await findByUserId(req.user);
+      res.json(
+        await edit({
+          ...req.body,
+          companyId: company.id,
+        }),
+      );
     },
   );
 

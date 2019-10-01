@@ -3,7 +3,7 @@ import {query} from '../services/database/query';
 /**
  *
  * @typedef {{
- * id: serial
+ * id: number
  * name: string
  * description: string
  * }} DataSource
@@ -44,7 +44,7 @@ export async function getAll() {
   return result.rows.map(dataSource);
 }
 
-export async function create({name, description}) {
+export async function create({name, description, companyId}) {
   const result = await query(
     `INSERT INTO data_sources
     (name, description)
@@ -53,8 +53,14 @@ export async function create({name, description}) {
     `,
     [name, description],
   );
-
-  return dataSource(result.rows[0]);
+  const ds = dataSource(result.rows[0]);
+  await query(
+    `UPDATE data_display_orders
+      SET data_sources = array_append(data_sources, $2)
+      WHERE company_id = $1`,
+    [companyId, ds.id],
+  );
+  return ds;
 }
 
 export async function edit({id, name, description}) {

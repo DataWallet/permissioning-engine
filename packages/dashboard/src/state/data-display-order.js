@@ -17,34 +17,11 @@ export function useDataDisplayOrder() {
     }
   }, [fetch]);
 
-  async function editDataDisplayOrder({
-    companyId,
-    dataSource,
-    dataPointsGroup,
-    useCaseCategories,
-    useCases,
-  }) {
+  async function editDataDisplayOrder({companyId, dataKey, list}) {
     setFetching(true);
     const response = await fetch(`/data_display_order`, {
       method: 'PUT',
-      body: JSON.stringify({
-        companyId,
-        dataSources: dataSource,
-        dataPointsGroup,
-        useCaseCategories,
-        useCases,
-      }),
-    });
-    const result = await response.json();
-    setFetching(false);
-    setDataDisplayOrder(result);
-  }
-
-  async function createDataDisplayOrder({companyId, dataKey, list}) {
-    setFetching(true);
-    const response = await fetch(`/data_display_order`, {
-      method: 'POST',
-      body: JSON.stringify({companyId, [dataKey]: JSON.stringify(list)}),
+      body: JSON.stringify({companyId, [dataKey]: list.map(Number)}),
     });
     const result = await response.json();
     setFetching(false);
@@ -54,7 +31,6 @@ export function useDataDisplayOrder() {
   return {
     dataDisplayOrder,
     editDataDisplayOrder,
-    createDataDisplayOrder,
     fetchDataDisplayOrder,
     fetching,
   };

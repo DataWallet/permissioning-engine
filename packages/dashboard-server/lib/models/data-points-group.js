@@ -3,7 +3,7 @@ import {query} from '../services/database/query';
 /**
  *
  * @typedef {{
- * id: serial
+ * id: number
  * title: string
  * description: string
  * dataObjectId: string
@@ -29,7 +29,7 @@ export async function getAll() {
   return result.rows.map(dataPointsGroup);
 }
 
-export async function create({title, description, dataObjectId}) {
+export async function create({title, description, dataObjectId, companyId}) {
   const result = await query(
     `INSERT INTO data_points_group
                              (title, description, data_object_id)
@@ -37,7 +37,15 @@ export async function create({title, description, dataObjectId}) {
                              RETURNING *`,
     [title, description, dataObjectId],
   );
-  return dataPointsGroup(result.rows[0]);
+
+  const dpg = dataPointsGroup(result.rows[0]);
+  await query(
+    `UPDATE data_display_orders
+      SET data_points_group = array_append(data_points_group, $2)
+      WHERE company_id = $1`,
+    [companyId, dpg.id],
+  );
+  return dpg;
 }
 
 export async function edit({id, title, description}) {
