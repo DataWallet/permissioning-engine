@@ -2,16 +2,17 @@
 import keys from 'lodash/keys';
 import values from 'lodash/values';
 import {query} from '../services/database/query';
+import {expand} from '../utils/helpers';
 
 /**
  *
  * @typedef {{
  * id: string
  * companyId: string
- * useCases: [x: number]
- * useCaseCategories: [x: string]
- * dataSources: [x: string]
- * dataPointsGroup: [x: string]
+ * useCases: number[]
+ * useCaseCategories: string[]
+ * dataSources: string[]
+ * dataPointsGroup: string[]
  * }} DataDisplayOrder
  * @returns {DataDisplayOrder}
  * */
@@ -22,6 +23,7 @@ const dataDisplayOrder = row => {
 
   return {
     id: String(row.id),
+    companyId: row.company_id,
     dataSources: row.data_sources,
     dataPointsGroup: row.data_points_group,
     useCaseCategories: row.use_case_categories,
@@ -36,16 +38,22 @@ const TABLE_NAMES_MAP = {
   useCases: 'use_cases',
 };
 
-export async function getAll() {
+export async function create({companyId, ...data}) {
+  const columns = keys(data);
   const result = await query(
     `
-    SELECT * FROM data_display_orders
-  `,
+    INSERT INTO data_display_orders
+    (company_id, ${columns.map(x => TABLE_NAMES_MAP[x]).join(', ')})
+    VALUES ${expand([[companyId].concat(columns)])}
+    ON CONFLICT(company_id) DO NOTHING
+    RETURNING *
+    `,
+    [companyId, ...columns.map(x => data[x])],
   );
   return dataDisplayOrder(result.rows[0]);
 }
 
-export async function create({companyId, ...data}) {
+export async function edit({companyId, ...data}) {
   let index = 1;
   const columnMap = keys(data)
     .map(d => `${TABLE_NAMES_MAP[d]} = $${(index += 1)}`)
@@ -62,25 +70,24 @@ export async function create({companyId, ...data}) {
   return dataDisplayOrder(result.rows[0]);
 }
 
-export async function edit({companyId, ...data}) {
-  let index = 1;
-  const columnMap = keys(data)
-    .map(
-      d =>
-        `${TABLE_NAMES_MAP[d]} = ${
-          TABLE_NAMES_MAP[d]
-        } || $${(index += 1)}::jsonB`,
-    )
-    .join(', ');
-
+export async function getAllByCompanyId(companyId) {
   const result = await query(
     `
-    UPDATE data_display_orders
-    SET ${columnMap}
+    SELECT * FROM data_display_orders
     WHERE company_id = $1
-    RETURNING *
-    `,
-    [companyId, ...values(data)],
+    LIMIT 1
+  `,
+    [companyId],
   );
+  const found = Boolean(result.rows[0]);
+  if (!found) {
+    return create({
+      companyId,
+      dataSources: [],
+      dataPointsGroup: [],
+      useCaseCategories: [],
+      useCases: [],
+    });
+  }
   return dataDisplayOrder(result.rows[0]);
 }

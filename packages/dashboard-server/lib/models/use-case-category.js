@@ -3,10 +3,10 @@ import {query} from '../services/database/query';
 /**
  *
  * @typedef {{
- * id: serial
+ * id: number
  * title: string
  * description: string
- * useCasesDisplayOrder:  [x: string]
+ * useCasesDisplayOrder: number[]
  * }} Category
  *
  * @returns {Category}
@@ -29,14 +29,22 @@ export async function getAll() {
   return result.rows.map(category);
 }
 
-export async function create({title, description}) {
+export async function create({title, description, companyId}) {
   const result = await query(
     `INSERT INTO use_case_categories (title, description)
                              VALUES ($1, $2)
                              RETURNING *`,
     [title, description],
   );
-  return category(result.rows[0]);
+
+  const cat = category(result.rows[0]);
+  await query(
+    `UPDATE data_display_orders
+      SET use_case_categories = array_append(use_case_categories, $2)
+      WHERE company_id = $1`,
+    [companyId, cat.id],
+  );
+  return cat;
 }
 
 export async function edit({id, title, description}) {

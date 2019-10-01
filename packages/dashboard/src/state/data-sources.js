@@ -10,11 +10,11 @@ export function useDataSources() {
   const {
     dataDisplayOrder,
     editDataDisplayOrder,
-    createDataDisplayOrder,
   } = DataDisplayOrder.useContainer();
   const {company} = Company.useContainer();
   const [dataSources, setDataSources] = useState({});
   const [fetching, setFetching] = useState(false);
+  const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
 
   const fetchDataSources = useCallback(async () => {
     const response = await fetch(`/data_sources`);
@@ -39,11 +39,8 @@ export function useDataSources() {
     const result = await response.json();
     setFetching(false);
     if (response.ok) {
+      await fetchDataDisplayOrder();
       setDataSources(R.merge({[result.id]: result}, dataSources));
-      await editDataDisplayOrder({
-        companyId: company.id,
-        dataSource: result.id,
-      });
     } else {
       throw new Error(result.error);
     }
@@ -72,7 +69,7 @@ export function useDataSources() {
     const result = await response.json();
     setFetching(false);
     if (response.ok) {
-      await createDataDisplayOrder({
+      await editDataDisplayOrder({
         companyId: company.id,
         dataKey: 'dataSources',
         list: dataDisplayOrder.dataSources.filter(ds => ds !== id),

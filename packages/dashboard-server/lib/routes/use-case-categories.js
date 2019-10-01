@@ -14,6 +14,7 @@ import {
   edit as editUseCase,
   deleteUseCase,
 } from '../models/use-case';
+import {findByUserId} from '../models/company';
 
 const router = Router();
 router
@@ -28,7 +29,13 @@ router
     '/',
     passport.authenticate('jwt', {session: false}),
     async (req, res) => {
-      res.json(await create(req.body));
+      const company = await findByUserId(req.user);
+      res.json(
+        await create({
+          ...req.body,
+          companyId: company.id,
+        }),
+      );
     },
   )
   .delete(

@@ -1,5 +1,6 @@
 import passport from 'passport';
 import {Router} from 'express';
+import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {
   get,
   getAll,
@@ -7,7 +8,7 @@ import {
   edit,
   deleteDataSource,
 } from '../models/data-sources';
-import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
+import {findByUserId} from '../models/company';
 
 const router = Router();
 router
@@ -29,7 +30,13 @@ router
     '/',
     passport.authenticate('jwt', {session: false}),
     wrapRoute(async (req, res) => {
-      res.json(await create(req.body));
+      const company = await findByUserId(req.user);
+      res.json(
+        await create({
+          ...req.body,
+          companyId: company.id,
+        }),
+      );
     }),
   )
   .delete(

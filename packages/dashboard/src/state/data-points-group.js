@@ -12,10 +12,10 @@ export function useDataPointsGroup() {
   const {
     dataDisplayOrder,
     editDataDisplayOrder,
-    createDataDisplayOrder,
   } = DataDisplayOrder.useContainer();
   const [fetching, setFetching] = useState(false);
   const {company} = Company.useContainer();
+  const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
 
   const fetchDataPointsGroup = useCallback(async () => {
     const response = await fetch(`/data_points_group`);
@@ -41,11 +41,8 @@ export function useDataPointsGroup() {
     const result = await response.json();
     setFetching(false);
     if (response.ok) {
+      await fetchDataDisplayOrder();
       setDataPoints(R.merge({[result.id]: result}, dataPoints));
-      await editDataDisplayOrder({
-        companyId: company.id,
-        dataPointsGroup: result.id,
-      });
     } else {
       throw new Error(result.error);
     }
@@ -74,7 +71,7 @@ export function useDataPointsGroup() {
     const result = await response.json();
     setFetching(false);
     if (response.ok) {
-      await createDataDisplayOrder({
+      await editDataDisplayOrder({
         companyId: company.id,
         list: dataDisplayOrder.dataPointsGroup.filter(dpg => dpg !== id),
         dataKey: 'dataPointsGroup',

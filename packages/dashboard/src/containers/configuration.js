@@ -39,7 +39,7 @@ function Configuration({history: {push: redirect}}) {
   } = DataSources.useContainer();
   const {
     dataDisplayOrder,
-    createDataDisplayOrder,
+    editDataDisplayOrder,
     fetchDataDisplayOrder,
   } = DataDisplayOrder.useContainer();
 
@@ -56,7 +56,7 @@ function Configuration({history: {push: redirect}}) {
   ]);
 
   const onDataDragEnd = ({dataKey, list}) => {
-    createDataDisplayOrder({companyId: company.id, list, dataKey});
+    editDataDisplayOrder({companyId: company.id, list, dataKey});
   };
 
   return (

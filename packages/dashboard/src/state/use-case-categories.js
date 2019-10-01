@@ -10,11 +10,11 @@ export function useUseCaseCategory() {
   const {
     dataDisplayOrder,
     editDataDisplayOrder,
-    createDataDisplayOrder,
   } = DataDisplayOrder.useContainer();
   const {company} = Company.useContainer();
   const [categories, setCategories] = useState({});
   const [fetching, setFetching] = useState(false);
+  const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
 
   const fetchCategories = useCallback(async () => {
     const response = await fetch(`/use_case_categories`);
@@ -39,11 +39,8 @@ export function useUseCaseCategory() {
     const result = await response.json();
     setFetching(false);
     if (response.ok) {
+      await fetchDataDisplayOrder();
       setCategories(R.merge({[result.id]: result}, categories));
-      await editDataDisplayOrder({
-        companyId: company.id,
-        useCaseCategories: result.id,
-      });
     } else {
       throw new Error(result.error);
     }
@@ -92,7 +89,7 @@ export function useUseCaseCategory() {
     const result = await response.json();
     setFetching(false);
     if (response.ok) {
-      await createDataDisplayOrder({
+      await editDataDisplayOrder({
         companyId: company.id,
         dataKey: 'useCaseCategories',
         list: dataDisplayOrder.useCaseCategories.filter(ucg => ucg !== id),
