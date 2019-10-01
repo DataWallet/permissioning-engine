@@ -1,5 +1,7 @@
 import Container from 'rhea';
 
+import defaultConfig from './config';
+
 const {ReceiverEvents, SenderEvents, ConnectionEvents} = Container;
 
 export const TOPICS = {
@@ -21,15 +23,21 @@ function validateTopic(topic) {
   }
 }
 
-export async function getConnection(config) {
-  console.log('getConnection', config)
+/**
+ * @param {Container.ConnectionDetails} config
+ *
+ * @returns {Promise<Container.Connection>}
+ */
+export async function getConnection(config = defaultConfig) {
   const container = Container.create_container();
   const connection = container.connect(config);
   await new Promise(resolve => {
-    connection.on(ConnectionEvents.connectionError, e => console.log(e.error.message))
-    connection.on(ConnectionEvents.connectionOpen, resolve)
+    connection.on(ConnectionEvents.connectionError, e =>
+      console.log(e.error.message),
+    );
+    connection.on(ConnectionEvents.connectionOpen, resolve);
   });
-  return connection
+  return connection;
 }
 
 let globalConnection = null;
@@ -38,25 +46,31 @@ let globalConnection = null;
  * The queue connection class encompasses logic for registering handlers as well
  * as sending messages to the bus.
  *
- * @typedef {(message: any, ack: () => void) => void} MessageHandler invoked with
+ * @typedef {(message: any, deliveryOptions: Container.Delivery) => void} MessageHandler invoked with
  * the message content as well as a function to register receipt of the message
  *
- * @param {string} serviceName the name of the service you want to register
- * @param {{[x: string]: any}} config the AMQP (rhea) configuration
- * @param {{[x: string]: MessageHandler}} handlers the message handlers
+ * @param {object} options the options object we use to configure the receiver
+ * @param {string}                        options.serviceName the name of the service you want to register
+ * @param {{[x: string]: MessageHandler}} options.handlers the message handlers
+ * @param {Container.ConnectionDetails}   options.config the optional AMQP (rhea) configuration
+ * @param {Container.Connection}          options.connection the optional connection object to use to send
  */
-export default async function Receiver(serviceName, config, handlers, connection = null) {
-  if (!connection && !globalConnection) {
-    globalConnection = await getConnection(config)
-    connection = globalConnection
+export async function receiver({
+  serviceName,
+  config = defaultConfig,
+  handlers,
+  connection = globalConnection,
+}) {
+  if (!connection) {
+    globalConnection = await getConnection(config);
+    connection = globalConnection;
   }
 
-  const receivers = {}
+  const receivers = {};
   async function registerHandler(topic, handler) {
     validateTopic(topic);
 
     return new Promise(resolve => {
-      console.log('opening receiver', `queue://Consumer.${serviceName}.VirtualTopic.${topic}`)
       const receiver = connection.open_receiver({
         source: {
           address: `queue://Consumer.${serviceName}.VirtualTopic.${topic}`,
@@ -67,18 +81,22 @@ export default async function Receiver(serviceName, config, handlers, connection
       });
       receiver.on(ReceiverEvents.receiverOpen, () => {
         receiver.on('message', ({message, delivery}) =>
-          handler(message.body, delivery.accept.bind(delivery)),
+          handler(message, {
+            accept: delivery.accept.bind(delivery),
+            release: delivery.release.bind(delivery),
+            reject: delivery.reject.bind(delivery),
+            update: delivery.update.bind(delivery),
+            modified: delivery.modified.bind(delivery),
+          }),
         );
-        receiver.on('error', e => console.log(e))
+        receiver.on('error', e => console.log(e));
         receivers[topic] = receiver;
         resolve(receiver);
       });
     });
   }
   await Promise.all(
-    Object.keys(handlers).map(queue =>
-      registerHandler(queue, handlers[queue]),
-    ),
+    Object.keys(handlers).map(queue => registerHandler(queue, handlers[queue])),
   );
 
   return async function close() {
@@ -94,35 +112,34 @@ export default async function Receiver(serviceName, config, handlers, connection
       connection.on(ConnectionEvents.connectionClose, resolve);
       connection.close();
     });
-  }
+  };
 }
 
-export async function getSender(config, connection = null) {
-  if (!connection && !globalConnection) {
-    globalConnection = await getConnection(config)
-    connection = globalConnection
+/**
+ * @param {object} options the options object we use to configure our connection
+ * @param {string}               options.topic the topic to broadcast a message on
+ * @param {any}                  options.data the message to send
+ * @param {{[x: string]: any}}   options.config the optional AMQP (rhea) configuration
+ * @param {Container.Connection} options.connection the optional connection object to use to send
+ */
+export async function send({
+  topic,
+  data,
+  config = defaultConfig,
+  connection = globalConnection,
+}) {
+  if (!connection) {
+    globalConnection = await getConnection(config);
+    connection = globalConnection;
   }
-
-  /**
-   *
-   * @param {String} topic the topic to broadcast a message on
-   * @param {any} data the message to send
-   */
-  return async function send(topic, data) {
-    return new Promise(resolve => {
-      console.log('send', `topic://VirtualTopic.${topic}`)
-      const sender = connection.open_sender(
-        `topic://VirtualTopic.${topic}`,
-        {
-          durable: true,
-        },
-      );
-      sender.on('sendable', () => {
-        console.log('sendable')
-        sender.send({body: data});
-        sender.close();
-        sender.on(SenderEvents.senderClose, resolve);
-      });
+  return new Promise(resolve => {
+    const sender = connection.open_sender(`topic://VirtualTopic.${topic}`, {
+      durable: true,
     });
-  }
+    sender.on('sendable', () => {
+      sender.send({body: data});
+      sender.close();
+      sender.on(SenderEvents.senderClose, resolve);
+    });
+  });
 }

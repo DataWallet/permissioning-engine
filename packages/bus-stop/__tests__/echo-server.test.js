@@ -1,122 +1,146 @@
 import test from 'ava';
 
-import Receiver, {getSender, getConnection} from '../lib/index';
-
-const queueConfig = {
-  host: 'localhost',
-  port: 5672,
-  username: 'admin',
-  password: 'admin',
-};
+import {receiver, send, getConnection} from '../lib/index';
 
 const sleep = (n = 1) => new Promise(resolve => setTimeout(resolve, n * 1000));
 
-test.only('basic communication between nodes', async t => {
-  const TOPIC = 'basic';
+test('basic communication between nodes', async t => {
+  const topic = 'basic';
 
-  let received = false
-  const receiverConnection = await getConnection(queueConfig)
-  const receiver = await Receiver('receiver-one', queueConfig, {
-    [TOPIC]: (message, ack) => {
-      received = true;
-      ack();
-    }
-  }, receiverConnection);
+  let received = false;
+  const receiverConnection = await getConnection();
+  await receiver({
+    serviceName: 'receiver-one',
+    handlers: {
+      [topic]: (message, {accept}) => {
+        received = true;
+        accept();
+      },
+    },
+    connection: receiverConnection,
+  });
 
-  const senderConnection = await getConnection(queueConfig)
-  const send = await getSender(null, senderConnection)
-  await send(TOPIC, 'test').catch(e => console.log(e));
+  const senderConnection = await getConnection();
+  await send({topic, data: 'test', connection: senderConnection});
   t.is(received, true);
 });
 
-// test('multiple services receiving on the same topic', async t => {
-//   const TOPIC = 'multi-service';
+test('multiple services receiving on the same topic', async t => {
+  const topic = 'multi-service';
 
-//   const sender = new QueueClient('sender', queueConfig);
-//   await sender.connect();
+  let clientOneReceived = false;
+  let clientTwoReceived = false;
+  let totalMessages = 0;
 
-//   let clientOneReceived = false;
-//   let clientTwoReceived = false;
-//   let totalMessages = 0;
-//   await new QueueClient('service-one', queueConfig, {
-//     [TOPIC]: (message, ack) => {1
-//       clientOneReceived = true;
-//       totalMessages++;
-//       ack();
-//     },
-//   }).connect();
-//   await new QueueClient('service-two', queueConfig, {
-//     [TOPIC]: (message, ack) => {
-//       clientTwoReceived = true;
-//       totalMessages++;
-//       ack();
-//     },
-//   }).connect();
+  const serviceOneConnection = await getConnection();
+  await receiver({
+    serviceName: 'service-one',
+    handlers: {
+      [topic]: (message, {accept}) => {
+        clientOneReceived = true;
+        totalMessages++;
+        accept();
+      },
+    },
+    connection: serviceOneConnection,
+  });
 
-//   await sender.send(TOPIC, 'test');
+  const serviceTwoConnection = await getConnection();
+  await receiver({
+    serviceName: 'service-two',
+    handlers: {
+      [topic]: (message, {accept}) => {
+        clientTwoReceived = true;
+        totalMessages++;
+        accept();
+      },
+    },
+    connection: serviceTwoConnection,
+  });
 
-//   t.is(clientOneReceived, true);
-//   t.is(clientTwoReceived, true);
-//   t.is(totalMessages, 2);
-// });
+  const senderConnection = await getConnection();
+  await send({topic, data: 'test', connection: senderConnection});
 
-// test('messages being load balanced between multiple instances of the same service', async t => {
-//   const TOPIC = 'multi-service-load-balanced';
+  t.is(clientOneReceived, true);
+  t.is(clientTwoReceived, true);
+  t.is(totalMessages, 2);
+});
 
-//   const sender = new QueueClient('sender', queueConfig);
-//   await sender.connect();
+// todo: this test is flaky
+test('messages being load balanced between multiple instances of the same service', async t => {
+  const topic = 'multi-service-load-balanced';
 
-//   let clientOneReceives = 0;
-//   let clientTwoReceives = 0;
-//   await new QueueClient('service-one', queueConfig, {
-//     [TOPIC]: (message, ack) => {
-//       clientOneReceives++;
-//       ack();
-//     },
-//   }).connect();
-//   await new QueueClient('service-one', queueConfig, {
-//     [TOPIC]: (message, ack) => {
-//       clientTwoReceives++;
-//       ack();
-//     },
-//   }).connect();
+  let clientOneReceives = 0;
+  let clientTwoReceives = 0;
+  const receiverOneConnection = await getConnection();
+  await receiver({
+    serviceName: 'service-one',
+    handlers: {
+      [topic]: (message, {accept}) => {
+        clientOneReceives++;
+        accept();
+      },
+    },
+    connection: receiverOneConnection,
+  });
 
-//   await sender.send(TOPIC, 'test');
-//   t.is(clientOneReceives, 1);
-//   t.is(clientTwoReceives, 0);
+  const receiverTwoConnection = await getConnection();
+  await receiver({
+    serviceName: 'service-one',
+    handlers: {
+      [topic]: (message, {accept}) => {
+        clientTwoReceives++;
+        accept();
+      },
+    },
+    connection: receiverTwoConnection,
+  });
 
-//   await sender.send(TOPIC, 'test');
+  const senderConnection = await getConnection();
 
-//   t.is(clientOneReceives, 1);
-//   t.is(clientTwoReceives, 1);
-// });
+  await send({topic, data: 'test', connection: senderConnection});
+  t.is(clientOneReceives, 1);
+  t.is(clientTwoReceives, 0);
 
-// test('when a consumer comes _back_ online it picks up un acknowledged messages', async t => {
-//   const TOPIC = 'offline';
+  await send({topic, data: 'test', connection: senderConnection});
+  t.is(clientOneReceives, 1);
+  t.is(clientTwoReceives, 1);
+});
 
-//   const sender = new QueueClient('sender', queueConfig);
-//   await sender.connect();
+test('when a consumer comes _back_ online it picks up un acknowledged messages', async t => {
+  const topic = 'offline';
 
-//   let receiveCount = 0;
-//   const consumer = await new QueueClient('offline-consumer', queueConfig, {
-//     [TOPIC]: (message, ack) => {
-//       receiveCount++;
-//     },
-//   }).connect();
+  let receiveCount = 0;
+  const receiverConnection = await getConnection();
+  const closeReceiver = await receiver({
+    serviceName: 'offline-consumer',
+    handlers: {
+      [topic]: (message, {accept}) => {
+        receiveCount++;
+      },
+    },
+    connection: receiverConnection,
+  });
 
-//   await sender.send(TOPIC, 'test1');
+  const senderConnection = await getConnection();
+  await send({topic, data: 'test', connection: senderConnection});
 
-//   t.is(receiveCount, 1);
-//   await consumer.close();
+  t.is(receiveCount, 1);
+  await closeReceiver();
 
-//   await sender.send(TOPIC, 'test2');
+  await send({topic, data: 'test', connection: senderConnection});
 
-//   new QueueClient('offline-consumer', queueConfig, {
-//     [TOPIC]: (message, ack) => {
-//       receiveCount++;
-//       ack();
-//     },
-//   }).connect();
-//   await sleep();
-//   t.is(receiveCount, 3);
-// });
+  const newReceiverConnection = await getConnection();
+  await receiver({
+    serviceName: 'offline-consumer',
+    handlers: {
+      [topic]: (message, {accept}) => {
+        receiveCount++;
+        accept();
+      },
+    },
+    connection: newReceiverConnection,
+  });
+  await sleep(2);
+  t.is(receiveCount, 3);
+});
