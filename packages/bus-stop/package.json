@@ -25,7 +25,8 @@
   },
   "dependencies": {
     "aws-sdk": "^2.531.0",
-    "rhea": "^1.0.10"
+    "rhea": "^1.0.10",
+    "uuid": "^3.3.3"
   },
   "devDependencies": {
     "ava": "^2.4.0"
