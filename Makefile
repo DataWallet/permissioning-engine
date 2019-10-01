@@ -63,6 +63,11 @@ db-import: dumps
 test: deps
 	lerna run --stream test
 
+integration-test: deps
+	docker-compose up -d party_bus
+	lerna run --stream integration-test
+	docker-compose down -v
+
 # -----------------------------------------------------------------------------
 # COSMOS_API
 .PHONY: dev-cosmos-api
@@ -166,7 +171,7 @@ lint:
 	yarn eslint .
 
 .PHONY: ci
-ci: lint test test-cosmos
+ci: lint test test-cosmos integration-test
 
 .PHONY: initialize-data
 initialize-data: deps
@@ -188,3 +193,4 @@ test-cosmos: deps clean-containers
 	docker-compose up -d redis
 	node -r esm scripts/demo-data
 	node -r esm scripts/test-cosmos
+	docker-compose down -v
