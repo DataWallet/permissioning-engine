@@ -4,6 +4,7 @@ import debug from 'debug';
 
 import {salesforce} from '../../providers';
 import {unwrapOBM, writeACK} from '../../providers/salesforce/soap';
+import {handleWebhook} from '../../providers/salesforce/webhook';
 
 const log = debug('dashboard-server:salesforce');
 
@@ -48,7 +49,7 @@ router.put(
   },
 );
 
-router.post('/soap', (req, res) => {
+router.post('/soap', async (req, res) => {
   try {
     const task = unwrapOBM(req.body);
 
@@ -58,6 +59,8 @@ router.post('/soap', (req, res) => {
 
     // @TODO do something related to the task
     log(task);
+
+    await handleWebhook(task);
 
     // confirm the transaction by sending Ack=true
     res.send(writeACK(true));

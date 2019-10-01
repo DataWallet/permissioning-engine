@@ -23,12 +23,15 @@ The process will be the following:
   - our server sends an ACK to salesforce server to finalize the transaction
 */
 
-import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
+import {DASHBOARD_BACK_END_URL, BACK_END_URL} from '@datawallet/constants/urls';
+import * as rawWebhooks from '@datawallet/server/lib/services/webhooks';
 
 import fetchSalesforce from './fetch';
 import getCredentials from './credentials';
+import {getAllByUserIdAndServiceName} from '../../models/third-party-integrations';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 
-export const TASK_PREFIX = '[Datawallet]';
+export const TASK_SUFFIX = '[Datawallet]';
 
 const OBM_NAME = 'datawallet_message';
 const RULE_NAME = 'datawallet_rule';
@@ -56,7 +59,7 @@ function createOBM({accessToken, tokenInfo}) {
       name: OBM_NAME,
       description:
         'A message sent to Datawallet servers to notify about changes in relevant tasks',
-      fields: ['Id', 'Subject', 'Status'],
+      fields: ['Id', 'Subject', 'Status', 'Description'],
       endpointUrl: `${DASHBOARD_BACK_END_URL}/integrations/salesforce/soap`,
     },
   };
@@ -107,7 +110,7 @@ async function createRule({accessToken, tokenInfo}) {
         {
           field: 'Task.Subject',
           operation: 'contains',
-          value: TASK_PREFIX,
+          value: TASK_SUFFIX,
           valueField: null,
         },
       ],
@@ -127,7 +130,7 @@ async function createRule({accessToken, tokenInfo}) {
   });
 }
 
-export default async function setupWebhook(userId) {
+export async function setupWebhook(userId) {
   const credentials = await getCredentials({userId});
 
   let obm = await findOBM(credentials);
@@ -137,4 +140,29 @@ export default async function setupWebhook(userId) {
   if (!rule) rule = await createRule(credentials);
 
   return {obm, rule};
+}
+
+// @TODO fetch this instead of hardcoding
+const USER_ID = 'c65ec897-7586-478a-bfd5-819b34fe0d2f';
+
+export async function handleWebhook(task) {
+  // @TODO deal with the other actions
+  const action = ACTIONS.LOOKUP;
+
+  const settings = await getAllByUserIdAndServiceName(USER_ID, 'salesforce');
+  const actionSetings = settings.find(s => s.action === action);
+
+  // parse task description to find ids :(
+  const ids = task.description.split('---').pop();
+  const [userId, requestId] = ids.split('\n').filter(Boolean);
+
+  if (task.status === actionSetings.settings.successStatus) {
+    rawWebhooks.handleLookup({
+      body: {
+        user: userId,
+        requestId,
+        link: `${BACK_END_URL}/downloads/${userId}-${requestId}.json`,
+      },
+    });
+  }
 }

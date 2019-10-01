@@ -12,6 +12,7 @@ export function unwrapOBM(body) {
       id: result['sf:id'][0],
       subject: result['sf:subject'][0],
       status: result['sf:status'][0],
+      description: result['sf:description'][0],
     };
   } catch (e) {
     log('Could not parse OBM XML', e);

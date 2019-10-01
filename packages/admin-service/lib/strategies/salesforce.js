@@ -3,7 +3,7 @@ import {Strategy as SalesforceStrategy} from 'passport-forcedotcom';
 import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
 import {passport} from '../config';
 import {addProviderInfo} from '../models/user';
-import setupWebhook from '../providers/salesforce/webhook';
+import {setupWebhook} from '../providers/salesforce/webhook';
 
 const {clientID, clientSecret} = passport.salesforce;
 
