@@ -1,16 +1,17 @@
-import {getNewWallet} from '@lunie/cosmos-keys';
 import omit from 'lodash/omit';
 import {
   getOne as getWalletFromDb,
   createWallet as storeWalletInDb,
 } from '../../models/wallet';
 import {setUserIdentity} from '../rbac';
+import {generateWallet} from './lunie';
 
-export default async function getOrCreateWallet(userId) {
+/* eslint-disable import/prefer-default-export */
+export async function getOrCreateWallet(userId) {
   let wallet = await getWalletFromDb(userId);
 
   if (!wallet) {
-    wallet = getNewWallet();
+    wallet = generateWallet();
     await storeWalletInDb(
       userId,
       wallet.cosmosAddress,

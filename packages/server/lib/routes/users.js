@@ -10,7 +10,7 @@ import {
   getItems as getActivity,
 } from '../services/user-activity-storage';
 import {getRequests} from '../services/request-storage';
-import sendSignedMessage, {adminData} from '../services/cosmos/send-signed-msg';
+import sendSignedMessage from '../services/cosmos/send-signed-msg';
 import {optInToUseCase, optOutFromUseCase} from '../services/cosmos/msgs';
 import * as config from '../config';
 import STATUSES from '../statuses';
@@ -165,7 +165,7 @@ router.post(
           useCaseId,
           txHash: hash,
           status: STATUSES.OPT_OUT,
-          sender: adminData.cosmosAddress,
+          sender: wallet.cosmosAddress,
         });
       }),
     );
@@ -177,14 +177,15 @@ router.post(
   '/:user/opt-in-to-use-cases',
   wrapRoute(async (req, res) => {
     const {user} = req.params;
+    const wallet = await getOrCreateWallet(user); // TODO: Change to req.userId when it is available
     const actions = req.body.map(useCaseId =>
       optInToUseCase({
         user,
         useCaseId,
-        sender: adminData.cosmosAddress,
+        sender: wallet.cosmosAddress,
       }),
     );
-    const hash = await sendSignedMessage(actions);
+    const hash = await sendSignedMessage(actions, wallet);
     await Promise.all(
       req.body.map(async useCaseId => {
         const {useCase} = await cosmosFetch(
@@ -195,7 +196,7 @@ router.post(
           useCaseId,
           txHash: hash,
           status: STATUSES.OPT_IN,
-          sender: adminData.cosmosAddress,
+          sender: wallet.cosmosAddress,
         });
       }),
     );
