@@ -1,5 +1,7 @@
 import Container from 'rhea';
 
+import {isLive} from '@datawallet/constants/environment';
+
 import defaultConfig from './config';
 
 const {ReceiverEvents, SenderEvents, ConnectionEvents} = Container;
@@ -23,22 +25,31 @@ function validateTopic(topic) {
   }
 }
 
+let globalConnection = null;
+let isConnectedLive = false; // safety check for isLive env
+
 /**
  * @param {Container.ConnectionDetails} config
  *
  * @returns {Promise<Container.Connection>}
  */
 export async function getConnection(config = defaultConfig) {
+  if (isLive && isConnectedLive) {
+    return Promise.reject(
+      new Error(
+        'Illegal operation. Only allow one connection in a live environment.',
+      ),
+    );
+  }
   const container = Container.create_container();
   const connection = container.connect(config);
   await new Promise((resolve, reject) => {
     connection.on(ConnectionEvents.connectionError, e => reject(e.error));
     connection.on(ConnectionEvents.connectionOpen, resolve);
   });
+  isConnectedLive = true;
   return connection;
 }
-
-let globalConnection = null;
 
 /**
  * The queue connection class encompasses logic for registering handlers as well

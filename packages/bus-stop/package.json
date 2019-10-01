@@ -24,9 +24,8 @@
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
   },
   "dependencies": {
-    "aws-sdk": "^2.531.0",
-    "rhea": "^1.0.10",
-    "uuid": "^3.3.3"
+    "@datawallet/constants": "*",
+    "rhea": "^1.0.10"
   },
   "devDependencies": {
     "ava": "^2.4.0"
