@@ -124,7 +124,7 @@ export async function receiver({
 /**
  * @param {object} options the options object we use to configure our connection
  * @param {string}               options.topic the topic to broadcast a message on
- * @param {any}                  options.data the message to send
+ * @param {any}                  options.body the message to send
  * @param {{[x: string]: any}}   options.config the optional AMQP (rhea) configuration
  * @param {Container.Connection} options.connection the optional connection object to use to send
  */
