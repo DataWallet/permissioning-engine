@@ -34,12 +34,15 @@ let isConnectedLive = false; // safety check for isLive env
  * @returns {Promise<Container.Connection>}
  */
 export async function getConnection(config = defaultConfig) {
-  if (isLive && isConnectedLive) {
-    return Promise.reject(
-      new Error(
-        'Illegal operation. Only allow one connection in a live environment.',
-      ),
-    );
+  if (isLive) {
+    if (isConnectedLive) {
+      return Promise.reject(
+        new Error(
+          'Illegal operation. Only allow one connection in a live environment.',
+        ),
+      );
+    }
+    isConnectedLive = true;
   }
   const container = Container.create_container();
   const connection = container.connect(config);
@@ -47,14 +50,10 @@ export async function getConnection(config = defaultConfig) {
     connection.on(ConnectionEvents.connectionError, e => reject(e.error));
     connection.on(ConnectionEvents.connectionOpen, resolve);
   });
-  isConnectedLive = true;
   return connection;
 }
 
 /**
- * The queue connection class encompasses logic for registering handlers as well
- * as sending messages to the bus.
- *
  * @typedef {(message: any, deliveryOptions: Container.Delivery) => void} MessageHandler invoked with
  * the message content as well as a function to register receipt of the message
  *
@@ -131,7 +130,7 @@ export async function receiver({
  */
 export async function send({
   topic,
-  data,
+  body,
   config = defaultConfig,
   connection = globalConnection,
 }) {
@@ -140,11 +139,14 @@ export async function send({
   }
 
   return new Promise(resolve => {
-    const sender = connection.open_sender(`topic://VirtualTopic.${topic}`, {
-      durable: true,
+    const sender = connection.open_sender({
+      target: {
+        address: `topic://VirtualTopic.${topic}`,
+        durable: true,
+      },
     });
     sender.on('sendable', () => {
-      sender.send({body: data});
+      sender.send({body});
       sender.close();
       sender.on(SenderEvents.senderClose, resolve);
     });
