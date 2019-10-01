@@ -1,17 +1,31 @@
 import {useState, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
+import DataDisplayOrder from './data-display-order';
+import Company from './company';
 import Authentication from './authentication';
 
 export function useDataPointsGroup() {
   const {fetch} = Authentication.useContainer();
-  const [dataPoints, setDataPoints] = useState(null);
+  const [dataPoints, setDataPoints] = useState({});
+  const [allDataPoints, setAllDataPoints] = useState(null);
+  const {
+    dataDisplayOrder,
+    editDataDisplayOrder,
+  } = DataDisplayOrder.useContainer();
   const [fetching, setFetching] = useState(false);
+  const {company} = Company.useContainer();
+  const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
 
   const fetchDataPointsGroup = useCallback(async () => {
     const response = await fetch(`/data_points_group`);
     if (response.ok) {
-      setDataPoints(await response.json());
+      const result = await response.json();
+
+      const objResult = R.mergeAll(result.map(dpg => ({[dpg.id]: dpg})));
+
+      setAllDataPoints(result);
+      setDataPoints(objResult);
     } else {
       const errResponse = await response.json();
       throw new Error(errResponse.error);
@@ -24,9 +38,14 @@ export function useDataPointsGroup() {
       method: 'POST',
       body: JSON.stringify(dataPointGroup),
     });
-    const dataPoint = await response.json();
+    const result = await response.json();
     setFetching(false);
-    setDataPoints([...dataPoints, dataPoint]);
+    if (response.ok) {
+      await fetchDataDisplayOrder();
+      setDataPoints(R.merge({[result.id]: result}, dataPoints));
+    } else {
+      throw new Error(result.error);
+    }
   }
 
   async function editDataPointsGroup({id, title, description}) {
@@ -37,26 +56,35 @@ export function useDataPointsGroup() {
     });
     const result = await response.json();
     setFetching(false);
-    const index = R.findIndex(cat => cat.id === result.id, dataPoints);
-    const editAndSetDataPoints = R.pipe(
-      R.update(index, result),
-      setDataPoints,
-    );
-    editAndSetDataPoints(dataPoints);
+    if (response.ok) {
+      setDataPoints({...dataPoints, [id]: result});
+    } else {
+      throw new Error(result.error);
+    }
   }
 
   async function deleteDataPointsGroup({id}) {
     setFetching(true);
-    await fetch(`/data_points_group/${id}`, {
+    const response = await fetch(`/data_points_group/${id}`, {
       method: 'DELETE',
     });
-    // const result = await response.json();
-    setDataPoints(dataPoints.filter(dpg => dpg.id !== id));
+    const result = await response.json();
     setFetching(false);
+    if (response.ok) {
+      await editDataDisplayOrder({
+        companyId: company.id,
+        list: dataDisplayOrder.dataPointsGroup.filter(dpg => dpg !== id),
+        dataKey: 'dataPointsGroup',
+      });
+      setDataPoints(R.omit([id], dataPoints));
+    } else {
+      throw new Error(result.error);
+    }
   }
 
   return {
     dataPoints,
+    allDataPoints,
     fetching,
     fetchDataPointsGroup,
     createDataPointsGroup,

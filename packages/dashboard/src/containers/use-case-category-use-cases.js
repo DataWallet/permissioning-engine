@@ -3,7 +3,6 @@ import {withRouter} from 'react-router';
 import Configure from '@datawallet/ui/screens/admin/configure';
 import Content from '@datawallet/ui/components/dashboard/content';
 import UseCase from '@datawallet/ui/components/dashboard/use-case';
-import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
 import UseCaseCategories from '../state/use-case-categories';
 import UseCaseState from '../state/use-cases';
@@ -14,20 +13,23 @@ function UseCaseCategory({
   },
   history: {push: redirect},
 }) {
-  const {categories} = UseCaseCategories.useContainer();
+  const {
+    categories,
+    editUseCasesDisplayOrder,
+  } = UseCaseCategories.useContainer();
 
   const {
     useCases,
     fetchUseCases,
     editUseCase,
     deleteUseCase,
+    fetching,
   } = UseCaseState.useContainer();
+
   const [selectedCategory, setSelectedCategory] = useState(null);
 
   useEffect(() => {
-    setSelectedCategory(
-      categories ? categories.find(cat => cat.id === useCaseCategoryId) : {},
-    );
+    setSelectedCategory(categories[useCaseCategoryId]);
   }, [categories, useCaseCategoryId]);
 
   useEffect(() => {
@@ -40,12 +42,40 @@ function UseCaseCategory({
     editUseCase({id: useCaseId, defaultSetting: checked, ...useCase});
   };
 
+  const onDataDragEnd = ({list}) => {
+    editUseCasesDisplayOrder({
+      id: useCaseCategoryId,
+      useCasesDisplayOrder: list,
+    });
+  };
+
   return (
     <Content>
       <Back url="/data" />
       <Configure
+        configBoxId={4}
         sectionTitle={selectedCategory && selectedCategory.title}
         sectionDescription={selectedCategory && selectedCategory.description}
+        data={useCases}
+        fetching={fetching}
+        dataKey="useCases"
+        onDataDragEnd={onDataDragEnd}
+        dataComponent={props => (
+          <UseCase
+            onToggleChange={uc => handleUseCaseToggleChange(uc)}
+            {...props}
+          />
+        )}
+        onDataEditClick={({id}) =>
+          redirect(
+            `/data/use-case-categories/${selectedCategory &&
+              selectedCategory.id}/use-cases/${id}`,
+          )
+        }
+        onDataDeleteClick={({id}) => deleteUseCase({id, useCaseCategoryId})}
+        dataDisplayOrder={
+          selectedCategory ? selectedCategory.useCasesDisplayOrder : []
+        }
         onSectionEditClick={() =>
           redirect(`/data/use-case-categories/${selectedCategory.id}`)
         }
@@ -60,24 +90,6 @@ function UseCaseCategory({
         }}
         tipText="Add use cases to give your users fine grained control over their data within your organisation."
       />
-      {useCases &&
-        useCases.map(useCase => (
-          <RoundedBox
-            render={() => (
-              <UseCase
-                onDeleteClick={({id}) => deleteUseCase({id})}
-                onToggleChange={uc => handleUseCaseToggleChange(uc)}
-                onEditClick={({useCaseId}) =>
-                  redirect(
-                    `/data/use-case-categories/${selectedCategory &&
-                      selectedCategory.id}/use-cases/${useCaseId}`,
-                  )
-                }
-                {...useCase}
-              />
-            )}
-          />
-        ))}
     </Content>
   );
 }

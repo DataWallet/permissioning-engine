@@ -5,7 +5,7 @@ import {expand, flatten} from '../utils/helpers';
 /**
  *
  * @typedef {{
- * id: serial
+ * id: number
  * title: string
  * shortDescription: string
  * longDescription: string
@@ -99,18 +99,20 @@ export async function create({
     ],
   );
   const useCaseRow = useCase(result.rows[0]);
-  const dataPointsGroupRows = dataPointsGroup.map(dpg => [
-    useCaseRow.id,
-    dpg.id,
-  ]);
-  await query(
-    `
-     INSERT INTO use_case_data_points_group
-      (use_case_id, data_points_group_id)
-      VALUES ${expand(dataPointsGroupRows)}
-     `,
-    flatten(dataPointsGroupRows),
-  );
+  if (dataPointsGroup.length) {
+    const dataPointsGroupRows = dataPointsGroup.map(dpg => [
+      Number(useCaseRow.id),
+      Number(dpg.id),
+    ]);
+    await query(
+      `
+       INSERT INTO use_case_data_points_group
+        (use_case_id, data_points_group_id)
+        VALUES ${expand(dataPointsGroupRows)}
+       `,
+      flatten(dataPointsGroupRows),
+    );
+  }
   const resp = await query(
     `
       SELECT u.*,
@@ -164,15 +166,17 @@ export async function edit({
     [id],
   );
 
-  const dataPointsGroupRows = dataPointsGroup.map(dpg => [id, dpg.id]);
-  await query(
-    `
-     INSERT INTO use_case_data_points_group
-      (use_case_id, data_points_group_id)
-      VALUES ${expand(dataPointsGroupRows)}
-     `,
-    flatten(dataPointsGroupRows),
-  );
+  if (dataPointsGroup.length) {
+    const dataPointsGroupRows = dataPointsGroup.map(dpg => [id, dpg.id]);
+    await query(
+      `
+       INSERT INTO use_case_data_points_group
+        (use_case_id, data_points_group_id)
+        VALUES ${expand(dataPointsGroupRows)}
+       `,
+      flatten(dataPointsGroupRows),
+    );
+  }
   const result = await query(
     `
     SELECT u.*,

@@ -3,9 +3,10 @@ import {query} from '../services/database/query';
 /**
  *
  * @typedef {{
- * id: serial
+ * id: number
  * title: string
  * description: string
+ * useCasesDisplayOrder: number[]
  * }} Category
  *
  * @returns {Category}
@@ -19,6 +20,7 @@ const category = row => {
     id: String(row.id),
     title: row.title,
     description: row.description,
+    useCasesDisplayOrder: row.use_cases_display_order,
   };
 };
 
@@ -27,14 +29,22 @@ export async function getAll() {
   return result.rows.map(category);
 }
 
-export async function create({title, description}) {
+export async function create({title, description, companyId}) {
   const result = await query(
     `INSERT INTO use_case_categories (title, description)
                              VALUES ($1, $2)
                              RETURNING *`,
     [title, description],
   );
-  return category(result.rows[0]);
+
+  const cat = category(result.rows[0]);
+  await query(
+    `UPDATE data_display_orders
+      SET use_case_categories = array_append(use_case_categories, $2)
+      WHERE company_id = $1`,
+    [companyId, cat.id],
+  );
+  return cat;
 }
 
 export async function edit({id, title, description}) {
@@ -44,6 +54,17 @@ export async function edit({id, title, description}) {
               WHERE id=$3
               RETURNING *`,
     [title, description, id],
+  );
+  return category(result.rows[0]);
+}
+
+export async function editUseCasesDisplayOrder({id, useCasesDisplayOrder}) {
+  const result = await query(
+    `UPDATE use_case_categories
+              SET use_cases_display_order=$2
+              WHERE id=$1
+              RETURNING *`,
+    [id, useCasesDisplayOrder],
   );
   return category(result.rows[0]);
 }

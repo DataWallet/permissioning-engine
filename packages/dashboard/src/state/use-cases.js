@@ -1,18 +1,25 @@
 import {useState, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
+import UseCaseCategories from './use-case-categories';
 import Authentication from './authentication';
 
 export function useUseCase() {
+  const {
+    categories,
+    editUseCasesDisplayOrder,
+  } = UseCaseCategories.useContainer();
   const {fetch} = Authentication.useContainer();
-  const [useCases, setUseCases] = useState(null);
+  const [useCases, setUseCases] = useState({});
   const [useCase, setUseCase] = useState(null);
   const [fetching, setFetching] = useState(false);
 
   const fetchUseCase = useCallback(
-    async ({id}) => {
+    async ({id, useCaseCategoryId}) => {
       setFetching(true);
-      const response = await fetch(`/use_case/${id}`);
+      const response = await fetch(
+        `/use_case_categories/${useCaseCategoryId}/use_cases/${id}`,
+      );
       const result = await response.json();
       if (response.ok) {
         setFetching(false);
@@ -28,13 +35,16 @@ export function useUseCase() {
   const fetchUseCases = useCallback(
     async ({useCaseCategoryId}) => {
       const response = await fetch(
-        `/use_case?useCaseCategoryId=${useCaseCategoryId}`,
+        `/use_case_categories/${useCaseCategoryId}/use_cases`,
       );
+      const result = await response.json();
+      setFetching(false);
       if (response.ok) {
-        setUseCases(await response.json());
+        const objResult = R.mergeAll(result.map(uc => ({[uc.id]: uc})));
+
+        setUseCases(objResult);
       } else {
-        const errResponse = await response.json();
-        throw new Error(errResponse.error);
+        throw new Error(result.error);
       }
     },
     [fetch],
@@ -42,40 +52,69 @@ export function useUseCase() {
 
   async function createUseCase(form) {
     setFetching(true);
-    const response = await fetch(`/use_case`, {
-      method: 'POST',
-      body: JSON.stringify(form),
-    });
-    const jsonResponse = await response.json();
+    const response = await fetch(
+      `/use_case_categories/${form.useCaseCategoryId}/use_cases`,
+      {
+        method: 'POST',
+        body: JSON.stringify(form),
+      },
+    );
+    const result = await response.json();
     setFetching(false);
-    setUseCases(R.append(jsonResponse, useCases));
+    if (response.ok) {
+      setUseCases(R.merge({[result.id]: result}, useCases));
+      await editUseCasesDisplayOrder({
+        id: form.useCaseCategoryId,
+        useCasesDisplayOrder: [
+          ...categories[form.useCaseCategoryId].useCasesDisplayOrder,
+          result.id,
+        ],
+      });
+    } else {
+      throw new Error(result.error);
+    }
   }
 
   async function editUseCase(form) {
     setFetching(true);
     const {id} = form;
-    const response = await fetch(`/use_case/${id}`, {
-      method: 'PUT',
-      body: JSON.stringify(form),
-    });
+    const response = await fetch(
+      `/use_case_categories/${form.useCaseCategoryId}/use_cases/${id}`,
+      {
+        method: 'PUT',
+        body: JSON.stringify(form),
+      },
+    );
     const result = await response.json();
     setFetching(false);
-    const index = R.findIndex(uc => uc.id === result.id, useCases);
-    const editAndSetUseCases = R.pipe(
-      R.update(index, result),
-      setUseCases,
-    );
-    editAndSetUseCases(useCases);
+    if (response.ok) {
+      setUseCases({...useCases, [id]: result});
+    } else {
+      throw new Error(result.error);
+    }
   }
 
-  async function deleteUseCase({id}) {
+  async function deleteUseCase({id, useCaseCategoryId}) {
     setFetching(true);
-    await fetch(`/use_case/${id}`, {
-      method: 'DELETE',
-    });
-    // const result = await response.json();
-    setUseCases(useCases.filter(uc => uc.id !== id));
+    const response = await fetch(
+      `/use_case_categories/${useCaseCategoryId}/use_cases/${id}`,
+      {
+        method: 'DELETE',
+      },
+    );
+    const result = await response.json();
     setFetching(false);
+    if (response.ok) {
+      setUseCases(R.omit([id], useCases));
+      await editUseCasesDisplayOrder({
+        id: useCaseCategoryId,
+        useCasesDisplayOrder: categories[
+          useCaseCategoryId
+        ].useCasesDisplayOrder.filter(ucId => ucId !== id),
+      });
+    } else {
+      throw new Error(result.error);
+    }
   }
 
   return {

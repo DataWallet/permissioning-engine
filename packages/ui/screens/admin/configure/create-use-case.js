@@ -133,7 +133,7 @@ export default function UseCaseForm({
                     id="create-use-case.default-opt"
                     defaultMessage="Default set to {defaultSetting}"
                     values={{
-                      defaultSetting: defaultSetting ? 'Opt out' : 'Opt in',
+                      defaultSetting: defaultSetting ? 'Opt in' : 'Opt out',
                     }}
                     color="primary"
                   />

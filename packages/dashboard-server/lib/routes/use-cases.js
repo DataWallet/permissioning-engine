@@ -7,14 +7,15 @@ import {
   edit,
   deleteUseCase,
 } from '../models/use-case';
+import {findByUserId} from '../models/company';
 
 const router = Router();
 router
   .get(
-    '/',
+    '/use_case_categories/:useCaseCategoryId/use_cases',
     passport.authenticate('jwt', {session: false}),
     async (req, res) => {
-      const {useCaseCategoryId} = req.query;
+      const {useCaseCategoryId} = req.params;
       res.json(await getAllByCategory(useCaseCategoryId));
     },
   )
@@ -30,7 +31,13 @@ router
     '/',
     passport.authenticate('jwt', {session: false}),
     async (req, res) => {
-      res.json(await create(req.body));
+      const company = await findByUserId(req.user);
+      res.json(
+        await create({
+          ...req.body,
+          companyId: company.id,
+        }),
+      );
     },
   )
   .delete(

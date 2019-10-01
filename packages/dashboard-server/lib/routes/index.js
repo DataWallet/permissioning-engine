@@ -6,7 +6,8 @@ import integrations from './integrations';
 import companies from './companies';
 import UseCaseCategory from './use-case-categories';
 import DataPointsGroup from './data-points-group';
-import UseCase from './use-cases';
+import DataSources from './data-sources';
+import DataDisplayOrder from './data-display-order';
 
 export {
   auth,
@@ -15,5 +16,6 @@ export {
   integrations,
   UseCaseCategory as use_case_categories,
   DataPointsGroup as data_points_group,
-  UseCase as use_case,
+  DataSources as data_sources,
+  DataDisplayOrder as data_display_order,
 };

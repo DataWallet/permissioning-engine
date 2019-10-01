@@ -26,13 +26,9 @@ function DataPointsGroup({
     setForm(DEFAULT_FORM);
   };
 
-  const selectedDataPointsGroup = (dataPoints || []).find(
-    dp => dp.id === dataPointsGroupId,
-  );
-
   useEffect(() => {
-    setForm(selectedDataPointsGroup || DEFAULT_FORM);
-  }, [selectedDataPointsGroup]);
+    setForm(dataPoints[dataPointsGroupId] || DEFAULT_FORM);
+  }, [dataPoints, dataPointsGroupId]);
 
   const onSubmitDataPointsGroup = () => {
     const {id} = form;
