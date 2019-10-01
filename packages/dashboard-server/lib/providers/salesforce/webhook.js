@@ -28,7 +28,8 @@ import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
 import fetchSalesforce from './fetch';
 import getCredentials from './credentials';
 
-const TASK_PREFIX = '[Datawallet]';
+export const TASK_PREFIX = '[Datawallet]';
+
 const OBM_NAME = 'datawallet_message';
 const RULE_NAME = 'datawallet_rule';
 
