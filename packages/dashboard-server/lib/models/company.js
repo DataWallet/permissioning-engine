@@ -37,7 +37,7 @@ export async function findById(id) {
 export async function findByUserId(userId) {
   const result = await query(
     `
-    SELECT * FROM companies
+    SELECT companies.* FROM companies
     INNER JOIN users
     ON users.company_id = companies.id
     WHERE users.id = $1
