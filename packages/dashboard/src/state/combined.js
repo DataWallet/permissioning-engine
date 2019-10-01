@@ -15,10 +15,10 @@ const INTEGRATION_PROVIDERS = [Webhooks, Trello];
 
 const ALL_PROVIDERS = [
   Authentication,
-  DataDisplayOrder,
   User,
   Company,
   Theme,
+  DataDisplayOrder,
   UseCaseCategories,
   UseCase,
   DataPointsGroup,
