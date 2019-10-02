@@ -28,7 +28,7 @@ test('basic communication between nodes', async t => {
   t.deepEqual(msg.body, 'test');
 });
 
-test.only('multiple services receiving on the same topic', async t => {
+test('multiple services receiving on the same topic', async t => {
   const topic = 'multi-service';
 
   let clientOneReceived = false;
@@ -69,8 +69,7 @@ test.only('multiple services receiving on the same topic', async t => {
   t.is(totalMessages, 2);
 });
 
-// todo: this test is flaky
-test.only('messages being load balanced between multiple instances of the same service', async t => {
+test('messages being load balanced between multiple instances of the same service', async t => {
   const topic = 'multi-service-load-balanced';
 
   let clientOneReceives = 0;
