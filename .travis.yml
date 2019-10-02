@@ -27,7 +27,7 @@ before_install:
   - export PATH=$HOME/.yarn/bin:$PATH
   - mkdir ~/.aws
   - openssl aes-256-cbc -K $encrypted_9956d7f8cc64_key -iv $encrypted_9956d7f8cc64_iv -in travis.enc -out /home/travis/.aws/credentials -d
-  - pip3 install --user awscli
+  - pip3 install --user awscli --quiet
   - export PATH=$PATH:$HOME/.local/bin
   - AWS_PROFILE=production aws s3 cp s3://deployments.datawallet.com/monorepo .
   - chmod +x ./monorepo

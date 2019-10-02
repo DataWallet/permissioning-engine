@@ -8,12 +8,14 @@ test('basic communication between nodes', async t => {
   const topic = 'basic';
 
   let received = false;
+  let msg = null;
   const receiverConnection = await getConnection();
   await receiver({
     serviceName: 'receiver-one',
     handlers: {
       [topic]: (message, {accept}) => {
         received = true;
+        msg = message;
         accept();
       },
     },
@@ -21,8 +23,9 @@ test('basic communication between nodes', async t => {
   });
 
   const senderConnection = await getConnection();
-  await send({topic, data: 'test', connection: senderConnection});
+  await send({topic, body: 'test', connection: senderConnection});
   t.is(received, true);
+  t.deepEqual(msg.body, 'test');
 });
 
 test('multiple services receiving on the same topic', async t => {
@@ -59,14 +62,13 @@ test('multiple services receiving on the same topic', async t => {
   });
 
   const senderConnection = await getConnection();
-  await send({topic, data: 'test', connection: senderConnection});
+  await send({topic, body: 'test', connection: senderConnection});
 
   t.is(clientOneReceived, true);
   t.is(clientTwoReceived, true);
   t.is(totalMessages, 2);
 });
 
-// todo: this test is flaky
 test('messages being load balanced between multiple instances of the same service', async t => {
   const topic = 'multi-service-load-balanced';
 
@@ -97,14 +99,16 @@ test('messages being load balanced between multiple instances of the same servic
   });
 
   const senderConnection = await getConnection();
+  await Promise.all(
+    new Array(10)
+      .fill('x')
+      .map(i => send({topic, body: i, connection: senderConnection})),
+  );
+  await sleep(2);
 
-  await send({topic, data: 'test', connection: senderConnection});
-  t.is(clientOneReceives, 1);
-  t.is(clientTwoReceives, 0);
-
-  await send({topic, data: 'test', connection: senderConnection});
-  t.is(clientOneReceives, 1);
-  t.is(clientTwoReceives, 1);
+  t.is(clientOneReceives + clientTwoReceives, 10);
+  t.true(clientOneReceives > 0);
+  t.true(clientTwoReceives > 0);
 });
 
 test('when a consumer comes _back_ online it picks up un acknowledged messages', async t => {
@@ -123,12 +127,12 @@ test('when a consumer comes _back_ online it picks up un acknowledged messages',
   });
 
   const senderConnection = await getConnection();
-  await send({topic, data: 'test', connection: senderConnection});
+  await send({topic, body: 'test', connection: senderConnection});
 
   t.is(receiveCount, 1);
   await closeReceiver();
 
-  await send({topic, data: 'test', connection: senderConnection});
+  await send({topic, body: 'test', connection: senderConnection});
 
   const newReceiverConnection = await getConnection();
   await receiver({
