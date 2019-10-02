@@ -35,6 +35,9 @@ install:
   - yarn
   - lerna bootstrap
 script:
+  # https://github.com/travis-ci/travis-ci/issues/4704
+  - python -c 'import os,sys,fcntl; flags = fcntl.fcntl(sys.stdout, fcntl.F_GETFL); fcntl.fcntl(sys.stdout, fcntl.F_SETFL, flags&~os.O_NONBLOCK);'
+  - python -c 'import os,sys,fcntl; flags = fcntl.fcntl(sys.stdout, fcntl.F_GETFL); print(flags&os.O_NONBLOCK);' # this should print 0
   - make ci
 after_success:
   - ./monorepo --config=deployments/monorepo.json --log-level=debug
