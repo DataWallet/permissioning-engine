@@ -1,4 +1,4 @@
-import {query} from '../../../common/postgres/query';
+import {query} from '@datawallet/common/node/postgres/query';
 import {dataPointsGroup as dataPointsGroupModel} from './data-points-group';
 import {expand, flatten} from '../utils/helpers';
 import {postgresSchema} from '../config';

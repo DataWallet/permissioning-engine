@@ -4,8 +4,6 @@ import {join} from 'path';
 import chalk from 'chalk';
 import {query} from './query';
 
-// TODO: Extract this to a common package
-
 const updateLastMigrationAndClose = async (
   migrationId,
   nextMigrationToRun,

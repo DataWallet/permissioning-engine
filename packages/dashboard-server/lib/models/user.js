@@ -1,6 +1,6 @@
 import bcrypt from 'bcrypt';
 import omit from 'lodash/omit';
-import {query} from '../../../common/postgres/query';
+import {query} from '@datawallet/common/node/postgres/query';
 import {saveCredentials} from './third-party-credentials';
 import {postgresSchema} from '../config';
 

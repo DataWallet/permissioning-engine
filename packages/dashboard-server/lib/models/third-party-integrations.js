@@ -1,5 +1,5 @@
 import {ACTIONS} from '@datawallet/constants/cosmos';
-import {query} from '../../../common/postgres/query';
+import {query} from '@datawallet/common/node/postgres/query';
 import {postgresSchema} from '../config';
 
 export const ACTION_ENUM = [ACTIONS.DOWNLOAD, ACTIONS.DELETE, ACTIONS.LOOKUP];

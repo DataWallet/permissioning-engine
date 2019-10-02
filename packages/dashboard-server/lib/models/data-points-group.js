@@ -1,4 +1,4 @@
-import {query} from '../../../common/postgres/query';
+import {query} from '@datawallet/common/node/postgres/query';
 import {postgresSchema} from '../config';
 
 /**
