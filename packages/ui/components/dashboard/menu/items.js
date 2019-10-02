@@ -195,7 +195,7 @@ export default function MenuItems({
           <MenuBox margin={{bottom: 'large'}} flex={{shrink: 0}}>
             <Shadow />
             <MenuBoxInner background="light-1">
-              <MenuLink>
+              <MenuLink to="deploy">
                 <MenuItemBox size={size}>
                   <FormattedText
                     id="menu.deploy"
