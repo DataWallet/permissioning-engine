@@ -119,7 +119,7 @@ export function useDataPointGroups() {
   const statefulRequest = async (action, dataPointGroupIds) => {
     setRequesting(true);
     try {
-      await addRequests(userId, action, dataPointGroupIds);
+      await addRequests(userId, action, dataPointGroupIds, fetch);
       await fetchDataPointGroups();
     } catch (err) {
       // todo ?

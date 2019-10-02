@@ -2,6 +2,7 @@ import {Router} from 'express';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import debugConfig from 'debug';
+import passport from 'passport';
 import cosmosFetch from '../helpers/cosmos';
 import {getDataPointGroups} from './data-point-groups';
 import {getCategory} from '../services/use-case-categories-storage';
@@ -16,7 +17,7 @@ import * as config from '../config';
 import STATUSES from '../statuses';
 import initiateRequest from '../services/initiate-request';
 import {getUser} from '../helpers/user';
-import {getOrCreateWallet} from '../services/cosmos/wallets';
+import requireWallet from '../middlewares/require-wallet';
 
 const debug = debugConfig('server:app');
 
@@ -24,11 +25,13 @@ const router = Router();
 
 router.get(
   '/:user/data-point-group-requests',
+  passport.authenticate('jwt', {session: false}),
   wrapRoute(async (req, res) => {
+    const {userId} = req.user;
     const [requests, dataPointGroups, lookupData] = await Promise.all([
-      getRequests(req.params.user),
+      getRequests(userId),
       getDataPointGroups(),
-      getUser(req.params.user),
+      getUser(userId),
     ]);
 
     res.json(
@@ -144,9 +147,11 @@ router.get(
 
 router.post(
   '/:user/opt-out-from-use-cases',
+  passport.authenticate('jwt', {session: false}),
+  requireWallet,
   wrapRoute(async (req, res) => {
     const {user} = req.params;
-    const wallet = await getOrCreateWallet(user); // TODO: Change to req.userId when it is available
+    const {wallet} = req.user;
     const actions = req.body.map(useCaseId =>
       optOutFromUseCase({
         user,
@@ -175,9 +180,11 @@ router.post(
 
 router.post(
   '/:user/opt-in-to-use-cases',
+  passport.authenticate('jwt', {session: false}),
+  requireWallet,
   wrapRoute(async (req, res) => {
     const {user} = req.params;
-    const wallet = await getOrCreateWallet(user); // TODO: Change to req.userId when it is available
+    const {wallet} = req.user;
     const actions = req.body.map(useCaseId =>
       optInToUseCase({
         user,

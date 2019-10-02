@@ -1,7 +1,7 @@
 /* eslint-disable no-return-assign */
 import keys from 'lodash/keys';
 import values from 'lodash/values';
-import {query} from '../services/database/query';
+import {query} from '../../../common/postgres/query';
 import {expand} from '../utils/helpers';
 import {postgresSchema} from '../config';
 

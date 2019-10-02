@@ -1,8 +1,7 @@
 import test from 'ava';
 import sinon from 'sinon';
-import {getOrCreateWallet} from '../lib/services/cosmos/wallets';
+import {getOrGenerateWallet} from '../lib/services/cosmos/wallets';
 import * as wallet from '../lib/models/wallet';
-import * as rbac from '../lib/services/rbac';
 import * as lunie from '../lib/services/cosmos/lunie';
 
 const mockGeneratedWallet = {
@@ -13,24 +12,20 @@ const mockGeneratedWallet = {
 };
 
 test.serial('should generate a new wallet for new users', async t => {
-  sinon.stub(wallet, 'createWallet').returns({});
-  sinon.stub(rbac, 'setUserIdentity').returns({});
-  sinon.stub(lunie, 'generateWallet').returns(mockGeneratedWallet);
   sinon.stub(wallet, 'getOne').returns(null);
+  sinon.stub(lunie, 'generateWallet').returns(mockGeneratedWallet);
 
-  const result = await getOrCreateWallet('new-user');
+  const result = await getOrGenerateWallet('new-user');
 
   t.true(wallet.getOne.calledOnce);
-  t.true(rbac.setUserIdentity.calledOnce);
-  t.true(wallet.createWallet.calledOnce);
   t.true(lunie.generateWallet.calledOnce);
 
-  t.deepEqual(result, mockGeneratedWallet);
+  t.deepEqual(result, {...mockGeneratedWallet, notPersisted: true});
 
   sinon.restore();
 });
 
-test.serial('should return existing wallet for existing users', async t => {
+test.serial('should return an existing wallet for existing users', async t => {
   const mockExistingWallet = {
     cosmosAddress: 'cosmos1lrhcl7w3j0mdzsnmsxxjywcjvqshpjfecpz7dv',
     publicKey:
@@ -39,16 +34,12 @@ test.serial('should return existing wallet for existing users', async t => {
       '15d0d4225709aa87a03af47db8255ff8b301649167e8a831272ce21bda1240fd',
   };
 
-  sinon.stub(wallet, 'createWallet').returns({});
-  sinon.stub(rbac, 'setUserIdentity').returns({});
-  sinon.stub(lunie, 'generateWallet').returns(mockGeneratedWallet);
   sinon.stub(wallet, 'getOne').returns(mockExistingWallet);
+  sinon.stub(lunie, 'generateWallet').returns({});
 
-  const result = await getOrCreateWallet('existing-user');
+  const result = await getOrGenerateWallet('existing-user');
 
   t.true(wallet.getOne.calledOnce);
-  t.true(rbac.setUserIdentity.notCalled);
-  t.true(wallet.createWallet.notCalled);
   t.true(lunie.generateWallet.notCalled);
 
   t.deepEqual(result, mockExistingWallet);

@@ -8,6 +8,7 @@ import helmet from 'helmet';
 import logger from 'morgan';
 import {isProduction} from '@datawallet/constants/environment';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
+import passport from 'passport';
 import {
   categoryRoutes,
   useCaseRoutes,
@@ -22,6 +23,7 @@ import {
   handleLookup,
 } from './services/webhooks';
 import * as webhooksProviders from './services/providers/webhooks';
+import * as strategies from './strategies';
 
 const debug = debugConfig('server:app');
 const app = express();
@@ -31,6 +33,14 @@ app.use(helmet());
 app.set('trust proxy', true); // for nginx + cloudflare
 app.use(bodyParser.json());
 app.use(cookieParser());
+app.use(passport.initialize());
+
+passport.serializeUser((user, done) => done(null, user));
+passport.deserializeUser((user, done) => done(null, user));
+
+Object.keys(strategies).forEach(strategyName => {
+  passport.use(strategyName, strategies[strategyName]);
+});
 
 const corsOptions = {
   origin: '*',

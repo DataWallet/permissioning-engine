@@ -23,8 +23,8 @@ export async function getUseCaseCategory(useCaseCategoryId, userId, fetch) {
     fetch(`permissions/categories/${useCaseCategoryId}`).then(res =>
       res.json(),
     ),
-    getUserChoices(userId),
-    getUseCaseCategoryActivity(userId, useCaseCategoryId),
+    getUserChoices(userId, fetch),
+    getUseCaseCategoryActivity(userId, useCaseCategoryId, fetch),
   ]);
 
   const enhancedCategory = R.merge(category, {

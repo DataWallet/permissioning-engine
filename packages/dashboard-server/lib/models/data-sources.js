@@ -1,4 +1,4 @@
-import {query} from '../services/database/query';
+import {query} from '../../../common/postgres/query';
 import {postgresSchema} from '../config';
 
 /**

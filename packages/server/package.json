@@ -49,6 +49,8 @@
     "morgan": "^1.9.1",
     "nanoid": "^2.0.3",
     "nodemailer": "^6.3.0",
+    "passport": "^0.4.0",
+    "passport-jwt": "^4.0.0",
     "pg": "^7.12.1",
     "redis": "^2.8.0",
     "twilio": "^3.33.3",
