@@ -1,10 +1,9 @@
 import * as R from 'ramda';
-import fetch from './fetch';
 import {getUseCaseCategories} from './use-cases';
 
 // eslint-disable-next-line import/prefer-default-export
-export async function getActivity(userId) {
-  const categories = await getUseCaseCategories();
+export async function getActivity(userId, fetch) {
+  const categories = await getUseCaseCategories(fetch);
   const response = await fetch(`users/${userId}/activity`);
   const result = await response.json();
   return R.map(

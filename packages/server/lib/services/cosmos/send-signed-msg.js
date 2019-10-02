@@ -8,8 +8,9 @@ const adminMnemonic =
   'grid swing chef extend cup online cable discover pair arrange siren wire rotate leaf record poet nerve disagree cinnamon noble gas six replace forest';
 export const adminData = getNewWalletFromSeed(adminMnemonic);
 
-export default async function sendSignedMessage(action) {
-  const {cosmosAddress, publicKey, privateKey} = adminData;
+// TODO: Remove the default for the wallet parameter
+export default async function sendSignedMessage(action, wallet = adminData) {
+  const {cosmosAddress, publicKey, privateKey} = wallet;
   const cosmosResult = await cosmos.send(
     cosmosAddress,
     {gas: '5000000', memo: ''},

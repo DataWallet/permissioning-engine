@@ -1,8 +1,9 @@
 /* eslint-disable no-return-assign */
 import keys from 'lodash/keys';
 import values from 'lodash/values';
-import {query} from '../services/database/query';
+import {query} from '@datawallet/common/node/postgres/query';
 import {expand} from '../utils/helpers';
+import {postgresSchema} from '../config';
 
 /**
  *
@@ -42,7 +43,7 @@ export async function create({companyId, ...data}) {
   const columns = keys(data);
   const result = await query(
     `
-    INSERT INTO data_display_orders
+    INSERT INTO ${postgresSchema}data_display_orders
     (company_id, ${columns.map(x => TABLE_NAMES_MAP[x]).join(', ')})
     VALUES ${expand([[companyId].concat(columns)])}
     ON CONFLICT(company_id) DO NOTHING
@@ -60,7 +61,7 @@ export async function edit({companyId, ...data}) {
     .join(', ');
   const result = await query(
     `
-    UPDATE data_display_orders
+    UPDATE ${postgresSchema}data_display_orders
     SET ${columnMap}
     WHERE company_id = $1
     RETURNING *
@@ -73,7 +74,7 @@ export async function edit({companyId, ...data}) {
 export async function getAllByCompanyId(companyId) {
   const result = await query(
     `
-    SELECT * FROM data_display_orders
+    SELECT * FROM ${postgresSchema}data_display_orders
     WHERE company_id = $1
     LIMIT 1
   `,

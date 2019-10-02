@@ -1,8 +1,8 @@
 import {Pool} from 'pg';
 import debugConfig from 'debug';
-import {postgres} from '../../config';
+import postgres from './pg_config';
 
-const debug = debugConfig('dashboard-server:services:database:query');
+const debug = debugConfig(`services:database:query`);
 const pool = new Pool(postgres);
 
 /**

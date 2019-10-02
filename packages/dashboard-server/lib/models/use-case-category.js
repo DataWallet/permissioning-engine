@@ -1,4 +1,5 @@
-import {query} from '../services/database/query';
+import {query} from '@datawallet/common/node/postgres/query';
+import {postgresSchema} from '../config';
 
 /**
  *
@@ -25,13 +26,15 @@ const category = row => {
 };
 
 export async function getAll() {
-  const result = await query('SELECT * FROM use_case_categories');
+  const result = await query(
+    `SELECT * FROM ${postgresSchema}use_case_categories`,
+  );
   return result.rows.map(category);
 }
 
 export async function create({title, description, companyId}) {
   const result = await query(
-    `INSERT INTO use_case_categories (title, description)
+    `INSERT INTO ${postgresSchema}use_case_categories (title, description)
                              VALUES ($1, $2)
                              RETURNING *`,
     [title, description],
@@ -39,7 +42,7 @@ export async function create({title, description, companyId}) {
 
   const cat = category(result.rows[0]);
   await query(
-    `UPDATE data_display_orders
+    `UPDATE ${postgresSchema}data_display_orders
       SET use_case_categories = array_append(use_case_categories, $2)
       WHERE company_id = $1`,
     [companyId, cat.id],
@@ -49,7 +52,7 @@ export async function create({title, description, companyId}) {
 
 export async function edit({id, title, description}) {
   const result = await query(
-    `UPDATE use_case_categories
+    `UPDATE ${postgresSchema}use_case_categories
               SET title=$1, description=$2
               WHERE id=$3
               RETURNING *`,
@@ -60,7 +63,7 @@ export async function edit({id, title, description}) {
 
 export async function editUseCasesDisplayOrder({id, useCasesDisplayOrder}) {
   const result = await query(
-    `UPDATE use_case_categories
+    `UPDATE ${postgresSchema}use_case_categories
               SET use_cases_display_order=$2
               WHERE id=$1
               RETURNING *`,
@@ -73,7 +76,7 @@ export async function deleteCategory({id}) {
   await query(
     `
       DELETE
-      FROM use_case_categories
+      FROM ${postgresSchema}use_case_categories
       WHERE id=$1
     `,
     [id],

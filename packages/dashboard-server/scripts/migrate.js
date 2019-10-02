@@ -1,4 +1,4 @@
-import migrate from '../lib/services/database/index';
-import {forceClose} from '../lib/services/database/query';
+import migrateDatabase from '../lib/services/database/index';
+import {forceClose} from '@datawallet/common/node/postgres/query';
 
-migrate().then(forceClose);
+migrateDatabase().then(forceClose);

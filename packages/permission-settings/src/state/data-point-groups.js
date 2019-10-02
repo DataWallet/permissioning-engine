@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useState, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import {ACTIONS} from '@datawallet/constants/cosmos';
@@ -79,10 +79,11 @@ export async function getUseCasesToBeDisabled({
   userId,
   full = false,
   keepOptedOut = true,
+  fetch,
 }) {
   const [useCases, choices] = await Promise.all([
-    getAllUseCases(),
-    getUserChoices(userId),
+    getAllUseCases(fetch),
+    getUserChoices(userId, fetch),
   ]);
   const relevantUseCaseIds = findRelevantUseCaseIds({
     dataPointGroupIds,
@@ -98,7 +99,7 @@ export async function getUseCasesToBeDisabled({
 }
 
 export function useDataPointGroups() {
-  const {userId} = useUser();
+  const {userId, fetch} = useUser();
 
   const [dataPointGroups, setDataPointGroups] = useState([]);
   const [requestingDataPointGroups, setRequesting] = useState(false);
@@ -109,16 +110,17 @@ export function useDataPointGroups() {
     )(dataPointGroups),
   );
 
-  const {error, fetch, fetching} = useFetch(
-    getDataPointGroups,
+  const fetcher = useCallback(() => getDataPointGroups(fetch), [fetch]);
+  const {error, fetch: fetchDataPointGroups, fetching} = useFetch(
+    fetcher,
     setDataPointGroups,
   );
 
   const statefulRequest = async (action, dataPointGroupIds) => {
     setRequesting(true);
     try {
-      await addRequests(userId, action, dataPointGroupIds);
-      await fetch();
+      await addRequests(userId, action, dataPointGroupIds, fetch);
+      await fetchDataPointGroups();
     } catch (err) {
       // todo ?
     }
@@ -127,10 +129,11 @@ export function useDataPointGroups() {
         dataPointGroupIds,
         userId,
         keepOptedOut: false,
+        fetch,
       });
 
       if (relevantUseCaseIds.length) {
-        await optOutFromUseCases(userId, relevantUseCaseIds);
+        await optOutFromUseCases(userId, relevantUseCaseIds, fetch);
       }
     }
     setSelectedDataPointGroups([]);
@@ -139,7 +142,7 @@ export function useDataPointGroups() {
 
   return {
     error,
-    fetch,
+    fetch: fetchDataPointGroups,
     fetching,
     requestingDataPointGroups,
     dataPointGroups: dataPointGroups.map(x => ({

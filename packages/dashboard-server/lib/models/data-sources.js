@@ -1,4 +1,5 @@
-import {query} from '../services/database/query';
+import {query} from '@datawallet/common/node/postgres/query';
+import {postgresSchema} from '../config';
 
 /**
  *
@@ -26,7 +27,7 @@ export async function get(id) {
   const result = await query(
     `
     SELECT *
-    FROM data_sources
+    FROM ${postgresSchema}data_sources
     WHERE id=$1
     `,
     [id],
@@ -38,7 +39,7 @@ export async function getAll() {
   const result = await query(
     `
     SELECT *
-    FROM data_sources
+    FROM ${postgresSchema}data_sources
     `,
   );
   return result.rows.map(dataSource);
@@ -46,7 +47,7 @@ export async function getAll() {
 
 export async function create({name, description, companyId}) {
   const result = await query(
-    `INSERT INTO data_sources
+    `INSERT INTO ${postgresSchema}data_sources
     (name, description)
     VALUES ($1, $2)
     RETURNING *
@@ -55,7 +56,7 @@ export async function create({name, description, companyId}) {
   );
   const ds = dataSource(result.rows[0]);
   await query(
-    `UPDATE data_display_orders
+    `UPDATE ${postgresSchema}data_display_orders
       SET data_sources = array_append(data_sources, $2)
       WHERE company_id = $1`,
     [companyId, ds.id],
@@ -66,7 +67,7 @@ export async function create({name, description, companyId}) {
 export async function edit({id, name, description}) {
   const result = await query(
     `
-    UPDATE data_sources
+    UPDATE ${postgresSchema}data_sources
     SET name=$2, description=$3
     WHERE id=$1
     RETURNING *
@@ -80,7 +81,7 @@ export async function deleteDataSource({id}) {
   await query(
     `
     DELETE
-    FROM data_sources
+    FROM ${postgresSchema}data_sources
     WHERE id=$1
    `,
     [id],

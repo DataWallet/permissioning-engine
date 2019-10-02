@@ -1,4 +1,4 @@
-CREATE TABLE use_case(
+CREATE TABLE ${schema}use_case(
     id serial PRIMARY KEY UNIQUE,
     title text NOT NULL,
     short_description text NOT NULL,
@@ -6,5 +6,5 @@ CREATE TABLE use_case(
     default_setting boolean NOT NULL,
     warning_message text,
     required_message text,
-    use_case_category_id serial REFERENCES use_case_categories(id) ON DELETE CASCADE
+    use_case_category_id serial REFERENCES ${schema}use_case_categories(id) ON DELETE CASCADE
 );

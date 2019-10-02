@@ -1,4 +1,4 @@
-CREATE TABLE data_points_group(
+CREATE TABLE ${schema}data_points_group(
     id serial PRIMARY KEY UNIQUE,
     title text NOT NULL,
     description text NOT NULL,

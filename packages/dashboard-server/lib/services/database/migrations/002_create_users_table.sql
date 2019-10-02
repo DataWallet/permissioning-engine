@@ -1,9 +1,9 @@
-CREATE TABLE users (
+CREATE TABLE ${schema}users (
     id uuid PRIMARY KEY UNIQUE DEFAULT gen_random_uuid(),
     name text NOT NULL,
     email citext NOT NULL UNIQUE,
     password text,
-    company_id uuid NOT NULL REFERENCES companies(id),
+    company_id uuid NOT NULL REFERENCES ${schema}companies(id),
     role integer,
     reset_pwd_token text,
     reset_pwd_exp date,

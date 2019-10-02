@@ -41,3 +41,5 @@ export const twilio = {
   token: process.env.TWILIO_TOKEN,
   number: process.env.TWILIO_NUMBER,
 };
+
+export const postgresSchema = process.env.PGSCHEMA || 'cosmos.';

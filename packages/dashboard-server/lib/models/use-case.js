@@ -1,6 +1,7 @@
-import {query} from '../services/database/query';
+import {query} from '@datawallet/common/node/postgres/query';
 import {dataPointsGroup as dataPointsGroupModel} from './data-points-group';
 import {expand, flatten} from '../utils/helpers';
+import {postgresSchema} from '../config';
 
 /**
  *
@@ -42,11 +43,11 @@ export async function get(id) {
     SELECT u.*,
     (
       SELECT json_agg(dpg.*)
-      FROM data_points_group dpg
-      JOIN use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
+      FROM ${postgresSchema}data_points_group dpg
+      JOIN ${postgresSchema}use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
       where u.id=udp.use_case_id
     ) as data_points_group
-    FROM use_case u
+    FROM ${postgresSchema}use_case u
     WHERE id=$1
     `,
     [id],
@@ -60,11 +61,11 @@ export async function getAllByCategory(useCaseCategoryId) {
     SELECT u.*,
     (
       SELECT json_agg(dpg.*)
-      FROM data_points_group dpg
-      JOIN use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
+      FROM ${postgresSchema}data_points_group dpg
+      JOIN ${postgresSchema}use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
       where u.id=udp.use_case_id
     ) as data_points_group
-    FROM use_case u
+    FROM ${postgresSchema}use_case u
     WHERE use_case_category_id=$1
     `,
     [useCaseCategoryId],
@@ -83,7 +84,7 @@ export async function create({
   dataPointsGroup,
 }) {
   const result = await query(
-    `INSERT INTO use_case
+    `INSERT INTO ${postgresSchema}use_case
     (title, short_description, long_description, default_setting, warning_message, required_message, use_case_category_id)
     VALUES ($1, $2, $3, $4, $5, $6, $7)
     RETURNING *
@@ -106,7 +107,7 @@ export async function create({
     ]);
     await query(
       `
-       INSERT INTO use_case_data_points_group
+       INSERT INTO ${postgresSchema}use_case_data_points_group
         (use_case_id, data_points_group_id)
         VALUES ${expand(dataPointsGroupRows)}
        `,
@@ -118,11 +119,11 @@ export async function create({
       SELECT u.*,
       (
         SELECT json_agg(dpg.*)
-        FROM data_points_group dpg
-        JOIN use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
+        FROM ${postgresSchema}data_points_group dpg
+        JOIN ${postgresSchema}use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
         where u.id=udp.use_case_id
       ) as data_points_group
-      FROM use_case u
+      FROM ${postgresSchema}use_case u
       WHERE id=$1
     `,
     [useCaseRow.id],
@@ -142,7 +143,7 @@ export async function edit({
 }) {
   await query(
     `
-    UPDATE use_case
+    UPDATE ${postgresSchema}use_case
     SET title=$2, short_description=$3, long_description=$4, default_setting=$5, warning_message=$6, required_message=$7
     WHERE id=$1
     `,
@@ -160,7 +161,7 @@ export async function edit({
   await query(
     `
     DELETE
-    FROM use_case_data_points_group
+    FROM ${postgresSchema}use_case_data_points_group
     WHERE use_case_id=$1
    `,
     [id],
@@ -170,7 +171,7 @@ export async function edit({
     const dataPointsGroupRows = dataPointsGroup.map(dpg => [id, dpg.id]);
     await query(
       `
-       INSERT INTO use_case_data_points_group
+       INSERT INTO ${postgresSchema}use_case_data_points_group
         (use_case_id, data_points_group_id)
         VALUES ${expand(dataPointsGroupRows)}
        `,
@@ -182,11 +183,11 @@ export async function edit({
     SELECT u.*,
     (
       SELECT json_agg(dpg.*)
-      FROM data_points_group dpg
-      JOIN use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
+      FROM ${postgresSchema}data_points_group dpg
+      JOIN ${postgresSchema}use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
       where u.id=udp.use_case_id
     ) as data_points_group
-    FROM use_case u
+    FROM ${postgresSchema}use_case u
     WHERE id=$1
     `,
     [id],
@@ -198,7 +199,7 @@ export async function deleteUseCase({id}) {
   await query(
     `
     DELETE
-    FROM use_case
+    FROM ${postgresSchema}use_case
     WHERE id=$1
    `,
     [id],

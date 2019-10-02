@@ -1,8 +1,8 @@
 import bcrypt from 'bcrypt';
 import omit from 'lodash/omit';
-import {query} from '../services/database/query';
-
+import {query} from '@datawallet/common/node/postgres/query';
 import {saveCredentials} from './third-party-credentials';
+import {postgresSchema} from '../config';
 
 export const ROLE_ENUM = ['default', 'admin'];
 /**
@@ -75,12 +75,15 @@ export function verifyPassword(derivedKey, potentialPassword) {
 }
 
 export const getAll = async () => {
-  const result = await query('SELECT * FROM users');
+  const result = await query(`SELECT * FROM ${postgresSchema}users`);
   return result.rows.map(user);
 };
 
 export const getOne = async id => {
-  const result = await query(`SELECT * FROM users WHERE id = $1`, [id]);
+  const result = await query(
+    `SELECT * FROM ${postgresSchema}users WHERE id = $1`,
+    [id],
+  );
   return user(result.rows[0]);
 };
 
@@ -93,9 +96,10 @@ export async function findUser(selector) {
     return getOne(selector.id);
   }
   if (selector.email) {
-    const result = await query(`SELECT * FROM users WHERE email = $1`, [
-      selector.email,
-    ]);
+    const result = await query(
+      `SELECT * FROM ${postgresSchema}users WHERE email = $1`,
+      [selector.email],
+    );
     return user(result.rows[0]);
   }
 
@@ -132,13 +136,13 @@ export async function createUser({name, email, password, companyName}) {
   }
 
   await query(
-    `INSERT INTO users
+    `INSERT INTO ${postgresSchema}users
       (name, email, password, company_id, role)
       VALUES (
         $1,
         $2,
         $3,
-        (SELECT id from companies WHERE name = $4),
+        (SELECT id from ${postgresSchema}companies WHERE name = $4),
         $5
       )`,
     [name, email, await saltPassword(password), companyName, 0],
