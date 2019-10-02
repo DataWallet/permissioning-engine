@@ -26,10 +26,10 @@ The process will be the following:
 import {DASHBOARD_BACK_END_URL, BACK_END_URL} from '@datawallet/constants/urls';
 import * as rawWebhooks from '@datawallet/server/lib/services/webhooks';
 
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import fetchSalesforce from './fetch';
 import getCredentials from './credentials';
 import {getAllByUserIdAndServiceName} from '../../models/third-party-integrations';
-import {ACTIONS} from '@datawallet/constants/cosmos';
 
 export const TASK_SUFFIX = '[Datawallet]';
 
@@ -154,7 +154,10 @@ export async function handleWebhook(task) {
 
   // parse task description to find ids :(
   const ids = task.description.split('---').pop();
-  const [userId, requestId] = ids.split('\n').filter(Boolean);
+  const [userId, requestId] = ids
+    .split(/(\s|\n)+/g)
+    .map(x => x.trim())
+    .filter(Boolean);
 
   if (task.status === actionSetings.settings.successStatus) {
     rawWebhooks.handleLookup({
