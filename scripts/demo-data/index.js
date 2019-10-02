@@ -27,11 +27,11 @@ const files = [
 ];
 
 async function run(msg, cb) {
-  console.log(msg);
+  process.stdout.write('\n' + msg);
   const now = Date.now();
   if (typeof cb === 'function') await cb();
   else await cb;
-  console.log(`${chalk.green('OK')} ${Date.now() - now}ms`);
+  process.stdout.write(`${chalk.green('OK')} ${Date.now() - now}ms`);
 }
 
 /**
