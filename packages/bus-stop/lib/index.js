@@ -123,10 +123,10 @@ export async function receiver({
 
 /**
  * @param {object} options the options object we use to configure our connection
- * @param {string}               options.topic the topic to broadcast a message on
- * @param {any}                  options.body the message to send
- * @param {{[x: string]: any}}   options.config the optional AMQP (rhea) configuration
- * @param {Container.Connection} options.connection the optional connection object to use to send
+ * @param {string}                      options.topic the topic to broadcast a message on
+ * @param {any}                         options.body the message to send
+ * @param {Container.ConnectionDetails} options.config the optional AMQP (rhea) configuration
+ * @param {Container.Connection}        options.connection the optional connection object to use to send
  */
 export async function send({
   topic,
@@ -142,7 +142,7 @@ export async function send({
     const sender = connection.open_sender({
       target: {
         address: `topic://VirtualTopic.${topic}`,
-        durable: true,
+        durable: 2,
       },
     });
     sender.on('sendable', () => {
