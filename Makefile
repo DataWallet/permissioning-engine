@@ -20,43 +20,48 @@ db_dump_file_name := db_dump.sql
 .PHONY: initialize-database
 initialize-database:
 	docker-compose up -d db_dev
-	@$(psql_dev) -d postgres -c 'DROP DATABASE IF EXISTS $(db_name)'
 	@echo Creating DB...
-	@$(psql_dev) -d postgres -c 'CREATE DATABASE $(db_name)'
+	@$(psql_dev) -d postgres -c 'CREATE DATABASE $(db_name)' || echo "Database exists, skipping...";
 	@echo Creating citext extension...
 	@$(psql_dev) -d $(db_name) -c 'CREATE EXTENSION IF NOT EXISTS citext WITH SCHEMA public'
 	@echo Creating pgcrypto extension...
 	@$(psql_dev) -d $(db_name) -c 'CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA public'
-	@echo Creating dashboard schema...
-	@$(psql_dev) -d $(db_name) -c 'CREATE SCHEMA dashboard'
-	@echo Creating dashboard.migrations table...
-	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE dashboard.migrations(last_completed_migration SMALLINT)'
-	@$(psql_dev) -d $(db_name) -c 'INSERT INTO dashboard.migrations (last_completed_migration) VALUES (0)'
-	@echo Creating server schema...
-	@$(psql_dev) -d $(db_name) -c 'CREATE SCHEMA cosmos'
-	@echo Creating cosmos.migrations table...
-	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE cosmos.migrations(last_completed_migration SMALLINT)'
-	@$(psql_dev) -d $(db_name) -c 'INSERT INTO cosmos.migrations (last_completed_migration) VALUES (0)'
-	@echo Creating signing_service schema...
-	@$(psql_dev) -d $(db_name) -c 'CREATE SCHEMA signing_service'
-	@echo Creating signing_service.migrations table...
-	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE signing_service.migrations(last_completed_migration SMALLINT)'
-	@$(psql_dev) -d $(db_name) -c 'INSERT INTO signing_service.migrations (last_completed_migration) VALUES (0)'
 
 .PHONY: migrate-dashboard-database
 migrate-dashboard-database:
 	docker-compose up -d db_dev
+	@echo Creating dashboard schema...
+	@$(psql_dev) -d $(db_name) -c 'CREATE SCHEMA IF NOT EXISTS dashboard'
+	@echo Creating dashboard.migrations table...
+	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE IF NOT EXISTS dashboard.migrations(last_completed_migration SMALLINT)'
 	node -r esm packages/dashboard-server/scripts/migrate.js
 
 .PHONY: migrate-server-database
 migrate-cosmos-database:
 	docker-compose up -d db_dev
+	@echo Creating server schema...
+	@$(psql_dev) -d $(db_name) -c 'CREATE SCHEMA IF NOT EXISTS cosmos'
+	@echo Creating cosmos.migrations table...
+	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE IF NOT EXISTS cosmos.migrations(last_completed_migration SMALLINT)'
 	node -r esm packages/server/scripts/migrate.js
 
 .PHONY: migrate-signing-service-database
 migrate-signing-service-database:
 	docker-compose up -d db_dev
+	@echo Creating signing_service schema...
+	@$(psql_dev) -d $(db_name) -c 'CREATE SCHEMA IF NOT EXISTS signing_service'
+	@echo Creating signing_service.migrations table...
+	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE IF NOT EXISTS signing_service.migrations(last_completed_migration SMALLINT)'
 	node -r esm packages/signing-service/scripts/migrate.js
+
+.PHONY: migrate-data-upload-service-database
+migrate-data-upload-service-database:
+	docker-compose up -d db_dev
+	@echo Creating data_upload_service schema...
+	@$(psql_dev) -d $(db_name) -c 'CREATE SCHEMA IF NOT EXISTS data_upload_service'
+	@echo Creating data_upload_service.migrations table...
+	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE IF NOT EXISTS data_upload_service.migrations(last_completed_migration SMALLINT)'
+	node -r esm packages/data-upload-service/scripts/migrate.js
 
 .PHONY: dumps
 dumps:

@@ -34,10 +34,18 @@ const updateLastMigrationAndClose = async (
 const migrate = async (schema, migrationsFolder) => {
   console.log(`${chalk.cyan('Running migrations:')}\n`);
 
-  const result = await query(
+  let result = await query(
     `SELECT last_completed_migration FROM ${schema}migrations LIMIT 1;`,
   );
-  const nextMigrationToRun = result.rows[0].last_completed_migration;
+  if (!result.rows.length) {
+    result = await query(
+      `INSERT INTO ${schema}migrations (last_completed_migration) VALUES (0)
+      RETURNING *`,
+    );
+  }
+  const nextMigrationToRun = result.rows[0]
+    ? result.rows[0].last_completed_migration
+    : 0;
   let migrationId = nextMigrationToRun;
 
   console.log(
