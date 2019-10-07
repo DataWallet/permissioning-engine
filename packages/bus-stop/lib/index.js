@@ -3,12 +3,10 @@ import Container from 'rhea';
 import {isLive} from '@datawallet/constants/environment';
 
 import defaultConfig from './config';
+import TOPICS from './topics';
 
 const {ReceiverEvents, SenderEvents, ConnectionEvents} = Container;
 
-export const TOPICS = {
-  ECHO: 'echo',
-};
 const reverseTopics = Object.keys(TOPICS).reduce((acc, k) => {
   acc[TOPICS[k]] = k;
   return acc;

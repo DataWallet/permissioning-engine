@@ -122,7 +122,7 @@ dev-dashboard: setup-dashboard
 # DATA-UPLOAD
 .PHONY: dev-data-upload
 dev-data-upload: deps
-	docker-compose up -d db_dev
+	docker-compose up -d db_dev party_bus
 	lerna run --stream \
 		--scope=@datawallet/data-upload \
 		--scope=@datawallet/data-upload-service \

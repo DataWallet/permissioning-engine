@@ -1,0 +1,25 @@
+FROM node:10-alpine
+
+RUN apk --no-cache add --virtual .gyp --virtual native-deps \
+  git g++ gcc libgcc libstdc++ linux-headers make python curl && \
+  npm install --quiet node-gyp lerna -g && \
+  curl -sfL https://install.goreleaser.com/github.com/tj/node-prune.sh | sh -s -- -b /bin/
+
+WORKDIR /usr/src/app
+
+COPY package.json lerna.json ./
+COPY yarn.lock ./
+COPY ./packages/data-upload-service ./packages/data-upload-service
+COPY ./packages/common ./packages/common
+COPY ./packages/constants ./packages/constants
+COPY ./packages/bus-stop ./packages/bus-stop
+
+RUN lerna bootstrap \
+  --scope=@datawallet/data-upload-service \
+  --scope=@datawallet/constants \
+  --scope=@datawallet/common \
+  --scope=@datawallet/bus-stop \
+  --scope=cosmos-api \
+  && /bin/node-prune
+
+CMD ["npm", "--prefix", "packages/data-upload-service", "start"]

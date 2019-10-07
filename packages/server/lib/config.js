@@ -42,5 +42,4 @@ export const twilio = {
   number: process.env.TWILIO_NUMBER,
 };
 
-export const postgresSchema =
-  process.env.PGSCHEMA === undefined ? 'cosmos.' : process.env.PGSCHEMA;
+export const postgresSchema = 'cosmos.';
