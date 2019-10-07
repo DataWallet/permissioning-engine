@@ -23,8 +23,8 @@
     "url": "git+https://github.com/DataWallet/user-facing.git"
   },
   "scripts": {
-    "dev": "DEBUG=request-service:* nodemon --watch lib -r esm lib/index.js",
-    "start": "DEBUG=request-service:* node -r esm lib/index.js",
+    "dev": "DEBUG=request-service:* nodemon --watch lib -r esm lib/bin/index.js",
+    "start": "DEBUG=request-service:* node -r esm lib/bin/index.js",
     "test": "ava"
   },
   "dependencies": {
