@@ -7,6 +7,7 @@ import helmet from 'helmet';
 import logger from 'morgan';
 import {isProduction} from '@datawallet/constants/environment';
 import activityRoutes from './services/activity/routes';
+import choicesRoutes from './services/choices/routes';
 import dataPointGroupsRoutes from './services/data-point-groups/routes';
 import useCaseCategoriesRoutes from './services/use-case-categories/routes';
 import useCaseRoutes from './services/use-cases/routes';
@@ -37,6 +38,7 @@ app.use('/permissions/use-cases', useCaseRoutes);
 
 // TODO don't mount these under /users
 app.use('/users', activityRoutes);
+app.use('/users', choicesRoutes);
 
 app.use('*', (req, res, next) => {
   next({
