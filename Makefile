@@ -37,6 +37,11 @@ initialize-database:
 	@echo Creating cosmos.migrations table...
 	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE cosmos.migrations(last_completed_migration SMALLINT)'
 	@$(psql_dev) -d $(db_name) -c 'INSERT INTO cosmos.migrations (last_completed_migration) VALUES (0)'
+	@echo Creating signing_service schema...
+	@$(psql_dev) -d $(db_name) -c 'CREATE SCHEMA signing_service'
+	@echo Creating signing_service.migrations table...
+	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE signing_service.migrations(last_completed_migration SMALLINT)'
+	@$(psql_dev) -d $(db_name) -c 'INSERT INTO signing_service.migrations (last_completed_migration) VALUES (0)'
 
 .PHONY: migrate-dashboard-database
 migrate-dashboard-database:
@@ -47,6 +52,11 @@ migrate-dashboard-database:
 migrate-cosmos-database:
 	docker-compose up -d db_dev
 	node -r esm packages/server/scripts/migrate.js
+
+.PHONY: migrate-signing-service-database
+migrate-signing-service-database:
+	docker-compose up -d db_dev
+	node -r esm packages/signing-service/scripts/migrate.js
 
 .PHONY: dumps
 dumps:
@@ -144,6 +154,13 @@ dev-request-service: deps
 dev-server:
 	docker-compose up -d
 	lerna run dev --scope=@datawallet/server --stream
+
+# -----------------------------------------------------------------------------
+# SIGNING-SERVICE
+.PHONY: dev-signing-service
+dev-signing-service:
+	docker-compose up -d
+	lerna run dev --scope=@datawallet/signing-service --stream
 
 # -----------------------------------------------------------------------------
 # STORYBOOK

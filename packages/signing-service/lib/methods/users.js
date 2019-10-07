@@ -1,0 +1,79 @@
+import cosmosFetch from '../services/cosmos/cosmos-fetch';
+import debugConfig from 'debug';
+import {v4} from 'uuid';
+
+import sendSignedMessage, {
+  adminData,
+} from '../services/cosmos/send-signed-message';
+
+import {
+  MsgOptInToUseCase,
+  MsgOptOutFromUseCase,
+} from '../services/cosmos/messages';
+
+import {getOrGenerateWallet, persistWallet} from '../services/cosmos/wallets';
+
+const debug = debugConfig('signing-service:app');
+
+export default async function addDataPointGroupRequestToUser({
+  user,
+  dataPointGroupIds,
+  action,
+}) {
+  const wallet = await getOrGenerateWallet(user);
+  if (wallet.notPersisted) {
+    await persistWallet(user, wallet);
+  }
+  const dataPointGroupRequestId = v4();
+  const cosmosAction = addDataPointGroupRequestToUser({
+    action,
+    dataPointGroupIds,
+    dataPointGroupRequestId,
+    sender: adminData.cosmosAddress, // TODO: Receive a senderId and look for this Cosmos address in the DB
+    user,
+  });
+  return sendSignedMessage(cosmosAction);
+}
+
+export async function getUserChoices(userId) {
+  let choices = [];
+  try {
+    const response = await cosmosFetch(`permissions/users/${userId}/choices`);
+    if (response.choices) {
+      choices = response.choices;
+    }
+  } catch (e) {
+    debug(e);
+  }
+  return choices;
+}
+
+export async function optOutFromUseCase(user, useCaseIds) {
+  const wallet = await getOrGenerateWallet(user);
+  if (wallet.notPersisted) {
+    await persistWallet(user, wallet);
+  }
+  const actions = useCaseIds.map(useCaseId =>
+    MsgOptOutFromUseCase({
+      user,
+      useCaseId,
+      sender: wallet.cosmosAddress,
+    }),
+  );
+  return sendSignedMessage(actions, wallet);
+}
+
+export async function optInToUseCase(user, useCaseIds) {
+  const wallet = await getOrGenerateWallet(user);
+  if (wallet.notPersisted) {
+    await persistWallet(user, wallet);
+  }
+  const actions = useCaseIds.map(useCaseId =>
+    MsgOptInToUseCase({
+      user,
+      useCaseId,
+      sender: wallet.cosmosAddress,
+    }),
+  );
+  return sendSignedMessage(actions, wallet);
+}
