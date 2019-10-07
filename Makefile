@@ -132,7 +132,7 @@ dev-data-upload: deps
 # NO-ACCOUNT-APP
 .PHONY: no-account-app
 no-account-app: deps
-	docker-compose up -d redis
+	docker-compose up -d
 	lerna run --stream \
 		--scope=@datawallet/no-account-app \
 		--scope=@datawallet/request-service \
