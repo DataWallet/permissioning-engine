@@ -37,11 +37,11 @@ initialize-database:
 	@echo Creating cosmos.migrations table...
 	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE cosmos.migrations(last_completed_migration SMALLINT)'
 	@$(psql_dev) -d $(db_name) -c 'INSERT INTO cosmos.migrations (last_completed_migration) VALUES (0)'
-	@echo Creating signing-service schema...
-	@$(psql_dev) -d $(db_name) -c 'CREATE SCHEMA signing-service'
-	@echo Creating signing-service.migrations table...
-	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE signing-service.migrations(last_completed_migration SMALLINT)'
-	@$(psql_dev) -d $(db_name) -c 'INSERT INTO signing-service.migrations (last_completed_migration) VALUES (0)'
+	@echo Creating signing_service schema...
+	@$(psql_dev) -d $(db_name) -c 'CREATE SCHEMA signing_service'
+	@echo Creating signing_service.migrations table...
+	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE signing_service.migrations(last_completed_migration SMALLINT)'
+	@$(psql_dev) -d $(db_name) -c 'INSERT INTO signing_service.migrations (last_completed_migration) VALUES (0)'
 
 .PHONY: migrate-dashboard-database
 migrate-dashboard-database:
