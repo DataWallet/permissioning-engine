@@ -1,0 +1,58 @@
+{
+  "name": "@datawallet/signing-service",
+  "version": "0.2.0",
+  "description": "> TODO: description",
+  "author": "Patricio Mosse <patricio.mosse@gmail.com>",
+  "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
+  "license": "ISC",
+  "main": "bin/start",
+  "directories": {
+    "lib": "lib",
+    "test": "__tests__"
+  },
+  "files": [
+    "lib"
+  ],
+  "ava": {
+    "require": [
+      "esm"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DataWallet/permissioning-engine.git"
+  },
+  "scripts": {
+    "dev": "DEBUG=server:* nodemon --watch lib -r esm lib/bin/index.js",
+    "start": "DEBUG=server:* node -r esm lib/bin/index.js",
+    "test": "ava"
+  },
+  "dependencies": {
+    "@datawallet/common": "*",
+    "@datawallet/constants": "*",
+    "@lunie/cosmos-api": "0.0.22-dw",
+    "@lunie/cosmos-keys": "0.0.10-dw",
+    "body-parser": "^1.18.3",
+    "chalk": "^2.4.2",
+    "cookie-parser": "^1.4.4",
+    "cors": "^2.8.5",
+    "debug": "^4.1.1",
+    "dotenv": "^7.0.0",
+    "ethereumjs-util": "^6.1.0",
+    "express": "^4.16.4",
+    "express-session": "^1.16.1",
+    "helmet": "^3.16.0",
+    "isomorphic-fetch": "^2.2.1",
+    "lodash": "^4.17.15",
+    "morgan": "^1.9.1",
+    "nanoid": "^2.0.3",
+    "pg": "^7.12.1",
+    "uuid": "^3.3.2"
+  },
+  "devDependencies": {
+    "ava": "^1.4.1",
+    "esm": "^3.2.25",
+    "nodemon": "^1.18.11",
+    "sinon": "^7.5.0"
+  }
+}
