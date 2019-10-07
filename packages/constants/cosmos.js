@@ -6,6 +6,9 @@ export const STATUSES = {
   DELETED: 'deleted',
 };
 
+/**
+ * @typedef {'download'|'delete'|'lookup'} Action
+ */
 export const ACTIONS = {
   DELETE: 'delete',
   DOWNLOAD: 'download',

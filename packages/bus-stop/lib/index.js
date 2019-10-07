@@ -3,12 +3,10 @@ import Container from 'rhea';
 import {isLive} from '@datawallet/constants/environment';
 
 import defaultConfig from './config';
+import TOPICS from './topics';
 
 const {ReceiverEvents, SenderEvents, ConnectionEvents} = Container;
 
-export const TOPICS = {
-  ECHO: 'echo',
-};
 const reverseTopics = Object.keys(TOPICS).reduce((acc, k) => {
   acc[TOPICS[k]] = k;
   return acc;
@@ -60,8 +58,8 @@ export async function getConnection(config = defaultConfig) {
  * @param {object} options the options object we use to configure the receiver
  * @param {string}                        options.serviceName the name of the service you want to register
  * @param {{[x: string]: MessageHandler}} options.handlers the message handlers
- * @param {Container.ConnectionDetails}   options.config the optional AMQP (rhea) configuration
- * @param {Container.Connection}          options.connection the optional connection object to use to send
+ * @param {Container.ConnectionDetails=}   options.config the optional AMQP (rhea) configuration
+ * @param {Container.Connection=}          options.connection the optional connection object to use to send
  */
 export async function receiver({
   serviceName,
@@ -71,6 +69,7 @@ export async function receiver({
 }) {
   if (!connection) {
     globalConnection = await getConnection(config);
+    connection = globalConnection; // eslint-disable-line no-param-reassign
   }
 
   const receivers = {};
@@ -125,8 +124,8 @@ export async function receiver({
  * @param {object} options the options object we use to configure our connection
  * @param {string}                      options.topic the topic to broadcast a message on
  * @param {any}                         options.body the message to send
- * @param {Container.ConnectionDetails} options.config the optional AMQP (rhea) configuration
- * @param {Container.Connection}        options.connection the optional connection object to use to send
+ * @param {Container.ConnectionDetails=} options.config the optional AMQP (rhea) configuration
+ * @param {Container.Connection=}        options.connection the optional connection object to use to send
  */
 export async function send({
   topic,
@@ -136,6 +135,7 @@ export async function send({
 }) {
   if (!connection) {
     globalConnection = await getConnection(config);
+    connection = globalConnection; // eslint-disable-line no-param-reassign
   }
 
   return new Promise(resolve => {

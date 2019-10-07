@@ -3,9 +3,10 @@ import {createContainer} from 'unstated-next';
 import makeTheme from '@datawallet/ui/theme';
 import debounce from 'lodash/debounce';
 import * as R from 'ramda';
+import {identicalImages} from '@datawallet/common/browser/file-utils';
+import {BRAND_S3_BUCKET} from '@datawallet/constants/urls';
 import Authentication from './authentication';
 import Company from './company';
-import {identicalImages} from '../utils/file';
 
 const KEY = 'D.A.S.H.B.O.A.R.D/theme';
 function readLocalTheme() {
@@ -115,17 +116,14 @@ export function useSyncedTheme() {
             return;
           }
         }
-        const response = await authenticatedFetch(
-          `/companies/${companyId}/upload-asset`,
-          {
-            method: 'POST',
-            body: JSON.stringify({
-              ContentType: file.type,
-              ContentLength: file.size,
-              assetType: type,
-            }),
-          },
-        );
+        const response = await authenticatedFetch(`/companies/upload-asset`, {
+          method: 'POST',
+          body: JSON.stringify({
+            ContentType: file.type,
+            ContentLength: file.size,
+            assetType: type,
+          }),
+        });
         const {signedPost} = await response.json();
         setUploadingImages(R.assoc(type, true));
         const {fields, url} = signedPost;
@@ -141,7 +139,9 @@ export function useSyncedTheme() {
             body: data,
             mode: 'no-cors',
           });
-          saveTheme({[type]: `${url}/${fields.key}`});
+          const CDN_RE = new RegExp(`^https://.*?(${BRAND_S3_BUCKET})`);
+          const cdnURL = url.replace(CDN_RE, 'https://$1');
+          saveTheme({[type]: `${cdnURL}/${fields.key}`});
         } catch (e) {
           // TODO: retry?
         } finally {

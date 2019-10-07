@@ -68,7 +68,7 @@ export function useUseCaseCategory() {
         method: 'PUT',
         body: JSON.stringify({
           id,
-          useCasesDisplayOrder: JSON.stringify(useCasesDisplayOrder),
+          useCasesDisplayOrder,
         }),
       },
     );

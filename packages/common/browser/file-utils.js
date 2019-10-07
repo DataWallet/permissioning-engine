@@ -1,3 +1,5 @@
+import {SHA512, enc} from 'crypto-js';
+
 const MB = 1024 * 1024;
 const CHUNK_SIZE = 32 * MB;
 
@@ -6,7 +8,6 @@ const CHUNK_SIZE = 32 * MB;
  * @param {string} imageUrl
  * @param {File} localFile
  */
-// eslint-disable-next-line import/prefer-default-export
 export async function identicalImages(imageUrl, localFile) {
   const fromUrl = await fetch(imageUrl).then(x => x.blob());
 
@@ -29,4 +30,20 @@ export async function identicalImages(imageUrl, localFile) {
   }
 
   return true;
+}
+
+/**
+ *
+ * @param {File} file
+ */
+export async function getSHA512(file) {
+  const reader = new FileReader();
+  const ab = await new Promise(resolve => {
+    reader.onloadend = () => {
+      resolve(reader.result);
+    };
+    reader.readAsArrayBuffer(file);
+  });
+
+  return SHA512(ab).toString(enc.Hex);
 }

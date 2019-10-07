@@ -28,8 +28,8 @@ const Code = styled(Markdown)`
   }
 `;
 
-export default function CodeSnippet({code}) {
-  return <Code>{code}</Code>;
+export default function CodeSnippet({code, ...props}) {
+  return <Code {...props}>{code}</Code>;
 }
 
 CodeSnippet.propTypes = {

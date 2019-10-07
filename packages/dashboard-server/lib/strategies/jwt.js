@@ -56,7 +56,7 @@ export default new JwtStrategy(
         throw new Error('Invalid audience');
       }
       // eslint-disable-next-line no-underscore-dangle
-      done(null, user.id);
+      done(null, user);
     } catch (e) {
       done(e);
     }

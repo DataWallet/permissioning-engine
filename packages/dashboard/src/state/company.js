@@ -58,7 +58,7 @@ export function useCompany() {
     setFetching(true);
 
     try {
-      const response = await fetch(`companies/${user.companyId}`);
+      const response = await fetch(`companies`);
       if (response.ok) {
         setCompany(await response.json());
       } else {
@@ -71,10 +71,10 @@ export function useCompany() {
   }, [fetch, fetching, user, company]);
 
   const editPersonalization = useCallback(
-    async ({id, personalizations}) => {
+    async ({personalizations}) => {
       setFetching(true);
       try {
-        const response = await fetch(`/companies/${id}/personalization`, {
+        const response = await fetch(`/companies/personalization`, {
           method: 'PUT',
           body: JSON.stringify(
             R.mergeDeepRight(company.personalizations, personalizations),

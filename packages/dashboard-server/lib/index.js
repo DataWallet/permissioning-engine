@@ -18,8 +18,8 @@ const app = express();
 const log = debug('dashboard-server:index');
 
 logger.token('user', req =>
-  typeof req.user === 'string'
-    ? req.user
+  typeof req.user === 'object' && req.user
+    ? req.user.id
     : ((req.session && jsonwebtoken.decode(req.session.token)) || {}).sub ||
       'anonymous',
 );

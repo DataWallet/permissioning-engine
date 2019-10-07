@@ -21,6 +21,9 @@ const Wrapper = styled(Box)`
 
   > span {
     font-family: 'GT-America-Mono', monospace;
+    text-overflow: ellipsis;
+    overflow-x: hidden;
+    min-height: 18px;
   }
   button {
     position: absolute;

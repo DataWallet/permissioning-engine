@@ -1,22 +1,30 @@
 import {S3} from 'aws-sdk';
-import {isLive} from '@datawallet/constants/environment';
-import {aws} from '../config';
 
-const additionalOptions = isLive
-  ? {}
-  : {
-      accessKeyId: aws.accessKeyId,
-      secretAccessKey: aws.secretAccessKey,
-    };
-
-// eslint-disable-next-line import/prefer-default-export
-export const getSignedPost = function getSignedPost({
+/**
+ *
+ * @param {{
+ * awsCredentials?: {
+ *   accessKeyId: string
+ *   secretAccessKey: string
+ * }
+ * Bucket: string
+ * ContentLength: number
+ * ContentType: string
+ * Expires: number
+ * Key: string
+ * acl: 'private'|'public-read'
+ * metadata: {[x: string]: string}
+ * }} param0
+ */
+export default function getSignedPost({
+  awsCredentials,
   Bucket,
   ContentLength,
   ContentType,
   Expires,
   Key,
   acl = 'private',
+  metadata = {},
 }) {
   const params = {
     Bucket,
@@ -25,6 +33,7 @@ export const getSignedPost = function getSignedPost({
       key: Key,
       acl,
       'content-type': ContentType,
+      ...metadata,
     },
     // weird (and only) way to make a content-length equality in amz
     Conditions: [['content-length-range', ContentLength, ContentLength]],
@@ -35,7 +44,7 @@ export const getSignedPost = function getSignedPost({
     params: {Bucket},
     sslEnabled: true,
     computeChecksums: true,
-    ...additionalOptions,
+    ...(awsCredentials || {}),
   });
 
   return new Promise((resolve, reject) => {
@@ -47,4 +56,4 @@ export const getSignedPost = function getSignedPost({
       resolve(data);
     });
   });
-};
+}

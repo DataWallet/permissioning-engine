@@ -1,0 +1,40 @@
+import React from 'react';
+import {Helmet} from 'react-helmet';
+import {Switch, Route} from 'react-router-dom';
+
+import {Box, Heading} from 'grommet';
+import {injectIntl} from 'react-intl';
+import Container from '@datawallet/ui/components/container';
+import Index from './containers';
+import Theme from './state/theme';
+
+function App({intl}) {
+  const {theme} = Theme.useContainer();
+  const {brandSettings} = theme.global;
+
+  return (
+    <Container
+      theme={theme}
+      boxBackground={{
+        image: brandSettings.background.image,
+        color: brandSettings.background.color,
+        opacity: brandSettings.background.opacity,
+      }}
+      minBoxHeight="100vh"
+    >
+      <Helmet title={intl.formatMessage({id: 'app.title'})} />
+      <Switch>
+        <Route exact path="/:requestId" component={Index} />
+        <Route
+          render={() => (
+            <Box alignContent="center" justify="center">
+              <Heading textAlign="center">404 - Oh noes</Heading>
+            </Box>
+          )}
+        />
+      </Switch>
+    </Container>
+  );
+}
+
+export default injectIntl(App);

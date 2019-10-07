@@ -1,0 +1,12 @@
+{
+  "app": {
+    "title": "CCPA Compliance Dashboard",
+    "action": "Click me!"
+  },
+  "configure": {
+    "title": "Configure your Dashboard",
+    "configurations-available": "Available configurations",
+    "configurations-enabled": "Enabled configurations",
+    "connect-button": "Connect {name}"
+  }
+}

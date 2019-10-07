@@ -35,6 +35,13 @@
       "bucketPrefix": "samba-tv",
       "buildDirectory": "./packages/samba-tv",
       "buildCommand": "echo 'No build necessary'"
+    },
+    {
+      "type": "website",
+      "bucketPrefix": "up",
+      "buildDirectory": "./packages/data-upload",
+      "buildCommand": "npm run --prefix ./packages/data-upload build",
+      "fileExclusionPatterns": [".*\\.js\\.map"]
     }
   ],
   "services": [
