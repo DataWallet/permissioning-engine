@@ -23,4 +23,24 @@ export async function query(queryString, values = []) {
   }
 }
 
+/**
+ *
+ * @param {object} options the stuff to insert into the db
+ * @param {string} options.schema the schema to insert into
+ * @param {string} options.table the table to insert into
+ * @param {{[x: string]: any}} options.data a key value pair object of data items to insert
+ */
+export async function insert({schema, table, data}) {
+  const keys = Object.keys(data);
+  return query(
+    `INSERT INTO ${schema}${table}
+      (${keys.map(k => `${k}, `)})
+      VALUES (
+        ${Array.from({length: keys.length}).map(i => `$${i + 1}`)}
+      )
+    `,
+    keys.map(k => data[k]),
+  );
+}
+
 export const forceClose = () => pool.end();
