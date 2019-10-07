@@ -1,10 +1,10 @@
 import debug from 'debug';
 import {STATUSES} from '@datawallet/constants/cosmos';
-import sendEmail from './helpers/email';
-import {dataEmail, noDataEmail} from './helpers/templates';
-import {getRequests} from './request-storage';
-import {getUserByEmail} from './helpers/user';
-import {url} from './config';
+import sendEmail from '../helpers/email';
+import {dataEmail, noDataEmail} from '../helpers/templates';
+import {getRequests} from '../request-storage';
+import {getUserByEmail} from '../helpers/user';
+import {url} from '../config';
 
 const log = debug('server:retrieve');
 

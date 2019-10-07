@@ -8,12 +8,12 @@ import logger from 'morgan';
 
 import {isProduction} from '@datawallet/constants/environment';
 
-import requestService from './request';
-import retrieveService from './retrieve';
-import confirmService from './confirm';
-import verifyService from './verify';
-import removeService from './remove';
-import dataService from './data';
+import requestService from './services/request';
+import retrieveService from './services/retrieve';
+import confirmService from './services/confirm';
+import verifyService from './services/verify';
+import removeService from './services/remove';
+import dataService from './services/data';
 
 const debug = debugConfig('server:app');
 const app = express();

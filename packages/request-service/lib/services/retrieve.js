@@ -1,5 +1,5 @@
 import debug from 'debug';
-import {getUser} from './helpers/user';
+import {getUser} from '../helpers/user';
 
 const log = debug('server:retrieve');
 

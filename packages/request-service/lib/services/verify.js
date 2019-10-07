@@ -1,9 +1,9 @@
 import debug from 'debug';
-import {url} from './config';
-import sendEmail from './helpers/email';
-import sendPhone from './helpers/phone';
-import {getUser} from './helpers/user';
-import {confirmEmail} from './helpers/templates';
+import {url} from '../config';
+import sendEmail from '../helpers/email';
+import sendPhone from '../helpers/phone';
+import {getUser} from '../helpers/user';
+import {confirmEmail} from '../helpers/templates';
 
 const log = debug('server:verify');
 
