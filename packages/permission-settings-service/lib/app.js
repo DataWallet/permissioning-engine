@@ -6,6 +6,7 @@ import express from 'express';
 import helmet from 'helmet';
 import logger from 'morgan';
 import {isProduction} from '@datawallet/constants/environment';
+import dataPointGroupsRoutes from './services/data-point-groups/routes';
 import useCaseCategoriesRoutes from './services/use-case-categories/routes';
 import useCaseRoutes from './services/use-cases/routes';
 
@@ -30,6 +31,7 @@ app.use(cors(corsOptions));
 app.get('/', (_, res) => res.status(200).send());
 
 app.use('/permissions/categories', useCaseCategoriesRoutes);
+app.use('/permissions/data-point-groups', dataPointGroupsRoutes);
 app.use('/permissions/use-cases', useCaseRoutes);
 
 app.use('*', (req, res, next) => {
