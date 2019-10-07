@@ -151,6 +151,14 @@ dev-permission-settings: dev-cosmos
 		--scope=@datawallet/server dev
 
 # -----------------------------------------------------------------------------
+# PERMISSION_SETTINGS_SERVICE
+.PHONY: dev-permission-settings-service
+dev-permission-settings-service: deps
+	docker-compose up -d
+	lerna run --stream \
+		--scope=@datawallet/permission-settings-service dev
+
+# -----------------------------------------------------------------------------
 # PERMISSIONING_ENGINE_SDK
 .PHONY: dev-permissioning-engine-sdk
 dev-permissioning-engine-sdk: deps

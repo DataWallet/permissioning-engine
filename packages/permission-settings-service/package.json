@@ -1,0 +1,53 @@
+{
+  "name": "@datawallet/permission-settings-service",
+  "version": "0.2.0",
+  "description": "> TODO: description",
+  "author": "Alex Harley <alexbruceharley@gmail.com>",
+  "homepage": "https://github.com/DataWallet/user-facing#readme",
+  "license": "ISC",
+  "main": "bin/start",
+  "directories": {
+    "lib": "lib",
+    "test": "__tests__"
+  },
+  "files": [
+    "lib"
+  ],
+  "ava": {
+    "require": [
+      "esm"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DataWallet/user-facing.git"
+  },
+  "scripts": {
+    "dev": "DEBUG=request-service:* nodemon --watch lib -r esm lib/bin/index.js",
+    "start": "DEBUG=request-service:* node -r esm lib/bin/index.js",
+    "test": "ava || exit 0"
+  },
+  "dependencies": {
+    "@datawallet/common": "^0.0.0",
+    "@datawallet/constants": "^0.0.0",
+    "@lunie/cosmos-api": "^0.0.22-dw",
+    "@lunie/cosmos-keys": "^0.0.10-dw",
+    "body-parser": "^1.19.0",
+    "cookie-parser": "^1.4.4",
+    "cors": "^2.8.5",
+    "debug": "^4.1.1",
+    "dotenv": "^8.1.0",
+    "express": "^4.17.1",
+    "helmet": "^3.21.1",
+    "lodash": "^4.17.15",
+    "morgan": "^1.9.1",
+    "passport": "^0.4.0",
+    "redis": "^2.8.0"
+  },
+  "devDependencies": {
+    "ava": "^1.4.1",
+    "esm": "^3.2.25",
+    "nodemon": "^1.18.11",
+    "sinon": "^7.5.0"
+  }
+}
