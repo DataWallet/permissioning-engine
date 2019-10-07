@@ -44,7 +44,8 @@ export const leveldb = {
   name: 'dashboard-server',
 };
 
-export const postgresSchema = process.env.PGSCHEMA || 'dashboard.';
+export const postgresSchema =
+  process.env.PGSCHEMA === undefined ? 'dashboard.' : process.env.PGSCHEMA;
 
 export const aws = {
   accessKeyId: process.env.AWS_ACCESS_KEY_ID,
