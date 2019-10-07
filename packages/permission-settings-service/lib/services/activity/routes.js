@@ -78,3 +78,5 @@ router.get(
     res.json(blockCategoryActivity);
   }),
 );
+
+export default router;
