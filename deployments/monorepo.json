@@ -6,21 +6,21 @@
       "bucketPrefix": "permission-settings",
       "buildDirectory": "./packages/permission-settings/dist",
       "buildCommand": "npm run --prefix ./packages/permission-settings build",
-      "fileExclusionPatterns": [".*\\.js\\.map"]
+      "fileExclusionPatterns": [".*\\.js\\.map", ".cache/.*"]
     },
     {
       "type": "website",
       "bucketPrefix": "admin-dashboard",
       "buildDirectory": "./packages/dashboard/dist",
       "buildCommand": "npm run --prefix ./packages/dashboard build",
-      "fileExclusionPatterns": [".*\\.js\\.map"]
+      "fileExclusionPatterns": [".*\\.js\\.map", ".cache/.*"]
     },
     {
       "type": "website",
       "bucketPrefix": "no-account-permission-settings",
       "buildDirectory": "./packages/no-account-app/dist",
       "buildCommand": "npm run --prefix ./packages/no-account-app build",
-      "fileExclusionPatterns": [".*\\.js\\.map"]
+      "fileExclusionPatterns": [".*\\.js\\.map", ".cache/.*"]
     },
     {
       "type": "website",
@@ -28,7 +28,7 @@
       "buildDirectory": "./packages/permissioning-engine-sdk/dist",
       "buildCommand": "npm run --prefix ./packages/permissioning-engine-sdk build",
       "bucketDirectory": "permissioning-engine-sdk",
-      "fileExclusionPatterns": [".*\\.js\\.map"]
+      "fileExclusionPatterns": [".*\\.js\\.map", ".cache/.*"]
     },
     {
       "type": "website",
@@ -41,7 +41,7 @@
       "bucketPrefix": "up",
       "buildDirectory": "./packages/data-upload",
       "buildCommand": "npm run --prefix ./packages/data-upload build",
-      "fileExclusionPatterns": [".*\\.js\\.map"]
+      "fileExclusionPatterns": [".*\\.js\\.map", ".cache/.*"]
     }
   ],
   "services": [
