@@ -1,4 +1,4 @@
-import express from 'express';
+import express, {Router} from 'express';
 import bodyParser from 'body-parser';
 import debugConfig from 'debug';
 import cookieParser from 'cookie-parser';
@@ -32,15 +32,18 @@ const corsOptions = {
 };
 app.use(cors(corsOptions));
 
-app.post('/request', requestService);
-app.get('/retrieve', retrieveService);
-app.post('/confirm', confirmService);
-app.get('/confirm', confirmService);
-app.post('/verify', verifyService);
-app.post('/remove', removeService);
+const router = Router();
 
+router.post('/request', requestService);
+router.get('/retrieve', retrieveService);
+router.post('/confirm', confirmService);
+router.get('/confirm', confirmService);
+router.post('/verify', verifyService);
+router.post('/remove', removeService);
 // @TODO When does this get called ???
-app.post('/data', dataService);
+router.post('/data', dataService);
+
+app.use('/data-lookup', router);
 
 // health check
 app.get('/', (_, res) => res.status(200).send());
