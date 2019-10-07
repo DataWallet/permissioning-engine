@@ -1,18 +1,18 @@
 import * as R from 'ramda';
 
-export async function getUserChoices(user, fetch) {
+export async function getUserChoices(fetch) {
   const response = await fetch(`users/choices`);
   const result = await response.json();
   return result;
 }
 
-export async function getUseCaseCategoryActivity(userId, useCaseId, fetch) {
+export async function getUseCaseCategoryActivity(useCaseId, fetch) {
   const response = await fetch(`users/activity/category/${useCaseId}`);
   return response.json();
 }
 
 const findByUseCaseId = id => R.find(R.propEq('useCaseId', id));
-export async function getUseCaseCategory(useCaseCategoryId, userId, fetch) {
+export async function getUseCaseCategory(useCaseCategoryId, fetch) {
   const [
     {useCases, ...category},
     choices,
@@ -21,8 +21,8 @@ export async function getUseCaseCategory(useCaseCategoryId, userId, fetch) {
     fetch(`permissions/categories/${useCaseCategoryId}`).then(res =>
       res.json(),
     ),
-    getUserChoices(userId, fetch),
-    getUseCaseCategoryActivity(userId, useCaseCategoryId, fetch),
+    getUserChoices(fetch),
+    getUseCaseCategoryActivity(useCaseCategoryId, fetch),
   ]);
 
   const enhancedCategory = R.merge(category, {
@@ -49,14 +49,14 @@ export async function getUseCaseCategories(fetch) {
   return result;
 }
 
-export async function optOutFromUseCases(user, useCaseIds, fetch) {
+export async function optOutFromUseCases(useCaseIds, fetch) {
   await fetch(`users/opt-out-from-use-cases`, {
     method: 'POST',
     body: JSON.stringify(useCaseIds),
   });
 }
 
-export async function optInToUseCases(user, useCaseIds, fetch) {
+export async function optInToUseCases(useCaseIds, fetch) {
   await fetch(`users/opt-in-to-use-cases`, {
     method: 'POST',
     body: JSON.stringify(useCaseIds),

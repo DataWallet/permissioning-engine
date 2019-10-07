@@ -40,10 +40,7 @@ export function useRequests() {
     [setEmails, userId],
   );
 
-  const fetcher = useCallback(() => getRequests(userId, fetch), [
-    userId,
-    fetch,
-  ]);
+  const fetcher = useCallback(() => getRequests(fetch), [fetch]);
 
   return {
     requests,

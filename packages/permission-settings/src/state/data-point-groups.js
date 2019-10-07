@@ -76,14 +76,13 @@ const findRelevantUseCaseIds = ({
 
 export async function getUseCasesToBeDisabled({
   dataPointGroupIds,
-  userId,
   full = false,
   keepOptedOut = true,
   fetch,
 }) {
   const [useCases, choices] = await Promise.all([
     getAllUseCases(fetch),
-    getUserChoices(userId, fetch),
+    getUserChoices(fetch),
   ]);
   const relevantUseCaseIds = findRelevantUseCaseIds({
     dataPointGroupIds,
@@ -99,7 +98,7 @@ export async function getUseCasesToBeDisabled({
 }
 
 export function useDataPointGroups() {
-  const {userId, fetch} = useUser();
+  const {fetch} = useUser();
 
   const [dataPointGroups, setDataPointGroups] = useState([]);
   const [requestingDataPointGroups, setRequesting] = useState(false);
@@ -119,7 +118,7 @@ export function useDataPointGroups() {
   const statefulRequest = async (action, dataPointGroupIds) => {
     setRequesting(true);
     try {
-      await addRequests(userId, action, dataPointGroupIds, fetch);
+      await addRequests(action, dataPointGroupIds, fetch);
       await fetchDataPointGroups();
     } catch (err) {
       // todo ?
@@ -127,13 +126,12 @@ export function useDataPointGroups() {
     if (action === ACTIONS.DELETE) {
       const relevantUseCaseIds = await getUseCasesToBeDisabled({
         dataPointGroupIds,
-        userId,
         keepOptedOut: false,
         fetch,
       });
 
       if (relevantUseCaseIds.length) {
-        await optOutFromUseCases(userId, relevantUseCaseIds, fetch);
+        await optOutFromUseCases(relevantUseCaseIds, fetch);
       }
     }
     setSelectedDataPointGroups([]);

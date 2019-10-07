@@ -11,7 +11,7 @@ import {useUser} from './user';
 import useFetch from '../utils/use-fetch';
 
 export function useUseCaseCategory() {
-  const {userId, fetch} = useUser();
+  const {fetch} = useUser();
   const [category, setCategory] = useState(null);
   const [useCasesInProgress, setUseCasesInProgress] = useState([]);
 
@@ -33,9 +33,9 @@ export function useUseCaseCategory() {
       ),
     );
     if (useCase.optedIn) {
-      await optOutFromUseCases(userId, [useCase.id], fetch);
+      await optOutFromUseCases([useCase.id], fetch);
     } else {
-      await optInToUseCases(userId, [useCase.id], fetch);
+      await optInToUseCases([useCase.id], fetch);
     }
     setCategory(R.assocPath(['useCases', useCase.id, 'fetching'], false));
     setUseCasesInProgress(
@@ -48,10 +48,7 @@ export function useUseCaseCategory() {
     );
   }
 
-  const fetcher = useCallback(id => getUseCaseCategory(id, userId, fetch), [
-    userId,
-    fetch,
-  ]);
+  const fetcher = useCallback(id => getUseCaseCategory(id, fetch), [fetch]);
   const onFetch = useCallback(
     R.compose(
       setCategory,
