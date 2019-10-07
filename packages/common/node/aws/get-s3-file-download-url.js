@@ -42,7 +42,6 @@ export default async function getS3FileDownloadURL({
       Expires: 60 * 60 * 24, // 1 day TODO: is this ok?
     });
   } catch (e) {
-    console.log(e);
     throw new Error('File not found');
   }
 }

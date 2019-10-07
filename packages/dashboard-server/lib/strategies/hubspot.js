@@ -18,7 +18,6 @@ export default new HubspotStrategy(
   },
   async function verify(req, accessToken, refreshToken, profile, done) {
     try {
-      console.log(req.session);
       const jwtPayload = jsonwebtoken.decode(req.session.token);
       await addProviderInfo({
         id: jwtPayload.sub,
