@@ -1,8 +1,9 @@
 import {promisify} from 'util';
 import redis from 'redis';
-import {redis as redisConfig} from '../config';
+import config from './config';
 
-const client = redis.createClient(redisConfig);
+const client = redis.createClient(config);
+
 const hgetAsync = promisify(client.hget).bind(client);
 const hsetAsync = promisify(client.hset).bind(client);
 const hgetallAsync = promisify(client.hgetall).bind(client);
