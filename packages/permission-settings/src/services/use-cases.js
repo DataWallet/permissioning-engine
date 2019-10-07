@@ -1,15 +1,13 @@
 import * as R from 'ramda';
 
 export async function getUserChoices(user, fetch) {
-  const response = await fetch(`users/${user}/choices`);
+  const response = await fetch(`users/choices`);
   const result = await response.json();
   return result;
 }
 
 export async function getUseCaseCategoryActivity(userId, useCaseId, fetch) {
-  const response = await fetch(
-    `users/${userId}/activity/category/${useCaseId}`,
-  );
+  const response = await fetch(`users/activity/category/${useCaseId}`);
   return response.json();
 }
 
@@ -52,14 +50,14 @@ export async function getUseCaseCategories(fetch) {
 }
 
 export async function optOutFromUseCases(user, useCaseIds, fetch) {
-  await fetch(`users/${user}/opt-out-from-use-cases`, {
+  await fetch(`users/opt-out-from-use-cases`, {
     method: 'POST',
     body: JSON.stringify(useCaseIds),
   });
 }
 
 export async function optInToUseCases(user, useCaseIds, fetch) {
-  await fetch(`users/${user}/opt-in-to-use-cases`, {
+  await fetch(`users/opt-in-to-use-cases`, {
     method: 'POST',
     body: JSON.stringify(useCaseIds),
   });

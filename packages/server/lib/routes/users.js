@@ -24,7 +24,7 @@ const debug = debugConfig('server:app');
 const router = Router();
 
 router.get(
-  '/:user/data-point-group-requests',
+  '/data-point-group-requests',
   passport.authenticate('jwt', {session: false}),
   wrapRoute(async (req, res) => {
     const {userId} = req.user;
@@ -47,23 +47,24 @@ router.get(
 );
 
 router.post(
-  '/:user/data-point-group-requests',
+  '/data-point-group-requests',
+  passport.authenticate('jwt', {session: false}),
   wrapRoute(async (req, res) => {
-    const {user} = req.params;
+    const {userId} = req.user;
     const {dataPointGroupIds, action} = req.body;
-    await initiateRequest({userId: user, dataPointGroupIds, action});
+    await initiateRequest({userId, dataPointGroupIds, action});
     res.status(201).send();
   }),
 );
 
 router.get(
-  '/:user/choices',
+  '/choices',
+  passport.authenticate('jwt', {session: false}),
   wrapRoute(async (req, res) => {
+    const {userId} = req.user;
     let choices = [];
     try {
-      const response = await cosmosFetch(
-        `permissions/users/${req.params.user}/choices`,
-      );
+      const response = await cosmosFetch(`permissions/users/${userId}/choices`);
       if (response.choices) {
         choices = response.choices;
       }
@@ -75,9 +76,11 @@ router.get(
 );
 
 router.get(
-  '/:user/activity',
+  '/activity',
+  passport.authenticate('jwt', {session: false}),
   wrapRoute(async (req, res) => {
-    const activityList = await getActivity(req.params.user);
+    const {userId} = req.user;
+    const activityList = await getActivity(userId);
     const activityListWithTxDetails = await Promise.all(
       activityList.map(activity =>
         fetch(`${config.cosmosRestUrl}/txs/${activity.txHash}`)
@@ -100,9 +103,11 @@ router.get(
 );
 
 router.get(
-  '/:user/activity/category/:categoryId',
+  '/activity/category/:categoryId',
+  passport.authenticate('jwt', {session: false}),
   wrapRoute(async (req, res) => {
-    const activityList = await getActivity(req.params.user);
+    const {userId} = req.user;
+    const activityList = await getActivity(userId);
     const category = await getCategory(req.params.categoryId);
     const categoryActivityList = activityList
       .filter(
@@ -146,15 +151,14 @@ router.get(
 );
 
 router.post(
-  '/:user/opt-out-from-use-cases',
+  '/opt-out-from-use-cases',
   passport.authenticate('jwt', {session: false}),
   requireWallet,
   wrapRoute(async (req, res) => {
-    const {user} = req.params;
-    const {wallet} = req.user;
+    const {userId, wallet} = req.user;
     const actions = req.body.map(useCaseId =>
       optOutFromUseCase({
-        user,
+        user: userId,
         useCaseId,
         sender: wallet.cosmosAddress,
       }),
@@ -165,7 +169,7 @@ router.post(
         const {useCase} = await cosmosFetch(
           `permissions/use-cases/${useCaseId}`,
         );
-        await trackActivity(user, {
+        await trackActivity(userId, {
           useCase: useCase.name,
           useCaseId,
           txHash: hash,
@@ -179,15 +183,14 @@ router.post(
 );
 
 router.post(
-  '/:user/opt-in-to-use-cases',
+  '/opt-in-to-use-cases',
   passport.authenticate('jwt', {session: false}),
   requireWallet,
   wrapRoute(async (req, res) => {
-    const {user} = req.params;
-    const {wallet} = req.user;
+    const {userId, wallet} = req.user;
     const actions = req.body.map(useCaseId =>
       optInToUseCase({
-        user,
+        user: userId,
         useCaseId,
         sender: wallet.cosmosAddress,
       }),
@@ -198,7 +201,7 @@ router.post(
         const {useCase} = await cosmosFetch(
           `permissions/use-cases/${useCaseId}`,
         );
-        await trackActivity(user, {
+        await trackActivity(userId, {
           useCase: useCase.name,
           useCaseId,
           txHash: hash,
