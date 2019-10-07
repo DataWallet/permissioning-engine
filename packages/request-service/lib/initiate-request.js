@@ -7,7 +7,6 @@ import {addItem as trackActivity} from './user-activity-storage';
 import * as config from './config';
 import {addDataPointGroupRequestToUser} from './cosmos/msgs';
 
-import {openTicket} from './providers/trello';
 import {setUserIdentity} from './rbac';
 
 export default async function initiateRequest({
@@ -15,7 +14,7 @@ export default async function initiateRequest({
   dataPointGroupIds,
   action,
   sender = adminData.cosmosAddress,
-  lookupData = {},
+  lookupData = {}, // eslint-disable-line no-unused-vars
 }) {
   const dataPointGroupRequestId = v4();
   const cosmosAction = addDataPointGroupRequestToUser({
@@ -76,12 +75,12 @@ export default async function initiateRequest({
     }),
   });
 
-  // todo: only ping trello if the company account has trello setup
-  await openTicket({
-    action,
-    userId,
-    requestId: dataPointGroupRequestId,
-    dataPoints: dataPointGroups,
-    lookupData,
-  });
+  // todo: put a message on the bus
+  // await openTicket({
+  //   action,
+  //   userId,
+  //   requestId: dataPointGroupRequestId,
+  //   dataPoints: dataPointGroups,
+  //   lookupData,
+  // });
 }
