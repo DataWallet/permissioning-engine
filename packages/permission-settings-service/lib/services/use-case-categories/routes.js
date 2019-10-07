@@ -1,6 +1,6 @@
 import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
-import cosmosFetch from '../../helpers/cosmos-fetch';
+import {cosmosFetch} from '../cosmos';
 
 import {
   deleteCategory,

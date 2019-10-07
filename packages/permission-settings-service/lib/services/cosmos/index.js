@@ -30,3 +30,10 @@ export async function sendSignedMessage(action, wallet = adminData) {
   await cosmosResult.included();
   return cosmosResult.hash;
 }
+
+export async function cosmosFetch(url) {
+  const response = await fetch(`${config.url}/${url}`)
+    .then(cosmosRes => cosmosRes.json())
+    .then(json => json.result);
+  return response;
+}

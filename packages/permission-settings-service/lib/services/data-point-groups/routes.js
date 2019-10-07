@@ -1,8 +1,7 @@
 import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
-import cosmosFetch from '../../helpers/cosmos-fetch';
 
-import {sendSignedMessage, adminData} from '../cosmos';
+import {cosmosFetch, sendSignedMessage, adminData} from '../cosmos';
 import {addDataPointGroups as MsgAddDataPointGroups} from './messages';
 
 const router = Router();
