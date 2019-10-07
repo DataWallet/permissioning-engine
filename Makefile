@@ -63,6 +63,15 @@ migrate-data-upload-service-database:
 	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE IF NOT EXISTS data_upload_service.migrations(last_completed_migration SMALLINT)'
 	node -r esm packages/data-upload-service/scripts/migrate.js
 
+.PHONY: migrate-request-service-database
+migrate-request-service-database:
+	docker-compose up -d db_dev
+	@echo Creating request_service schema
+	@$(psql_dev) -d $(db_name) -c 'CREATE SCHEMA IF NOT EXISTS request_service'
+	@echo Creating request_service.migrations table...
+	@$(psql_dev) -d $(db_name) -c 'CREATE TABLE IF NOT EXISTS request_service.migrations(last_completed_migration SMALLINT)'
+	node -r esm packages/data-upload-service/scripts/migrate.js
+
 .PHONY: dumps
 dumps:
 	mkdir dumps
