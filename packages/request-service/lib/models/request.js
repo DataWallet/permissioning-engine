@@ -75,11 +75,11 @@ export async function getRequests(userId) {
   return result.rows.map(request);
 }
 
-export async function getRequest(userId, requestId) {
+export async function getRequest(requestId) {
   const result = await query(
     `SELECT * FROM ${postgresSchema}requests
-      WHERE user_id = $1 AND id = $2`,
-    [userId, requestId],
+      WHERE id = $1`,
+    [requestId],
   );
   return result.rows.map(request);
 }
