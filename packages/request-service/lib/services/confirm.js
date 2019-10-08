@@ -1,7 +1,10 @@
 import debug from 'debug';
-import {ACTIONS} from '@datawallet/constants/cosmos'; // eslint-disable-line
+
+import {send} from '@datawallet/bus-stop';
+import newRequest from '@datawallet/bus-stop/lib/messages/request';
+import {ACTIONS} from '@datawallet/constants/cosmos';
+
 import {getUser, CONFIRMED, updateUserColumn} from '../models/user';
-// import initiateRequest from '../initiate-request';
 
 const log = debug('request-service:confirm');
 
@@ -60,16 +63,21 @@ export default async function confirm(req, res) {
 
     if (isFullyConfirmed(user)) {
       user = await updateUserColumn(id, 'status', CONFIRMED);
-      // await initiateRequest({
-      //   userId: user.id,
-      //   dataPointGroupIds: ['*'],
-      //   action: ACTIONS.LOOKUP,
-      //   lookupData: {
-      //     emails: user.emails.map(x => x.id),
-      //     phones: user.phones.map(x => x.id),
-      //     addresses: user.addresses,
-      //   },
-      // });
+      await send(
+        newRequest({
+          type: ACTIONS.LOOKUP,
+          requestId: user.id, // todo: maybe change user table to pending_requests or just requests
+          companyId: user.companyId,
+          payload: {
+            dataPointGroupIds: ['*'],
+            lookupData: {
+              emails: user.emails.map(x => x.id),
+              phones: user.phones.map(x => x.id),
+              addresses: user.addresses,
+            },
+          },
+        }),
+      );
     }
 
     log(`user ${id}: "${email || phone}" confirmed`);

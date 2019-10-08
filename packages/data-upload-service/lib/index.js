@@ -56,12 +56,12 @@ receiver({
   serviceName: 'data-upload-service',
   handlers: {
     [TOPICS.NEW_REQUEST]: async (message, {accept, reject}) => {
-      const {requestId, companyId} = message.body;
+      const {requestId, companyId, userId} = message.body;
       try {
-        await requests.insertOne({requestId, companyId});
+        await requests.insertOne({requestId, companyId, userId});
         await accept();
       } catch (e) {
-        await reject(e);
+        await reject(e); // todo: figure out how to drop messages when rejected
       }
     },
   },

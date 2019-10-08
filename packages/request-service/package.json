@@ -26,6 +26,7 @@
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
   },
   "dependencies": {
+    "@datawallet/bus-stop": "*",
     "@datawallet/common": "*",
     "@datawallet/constants": "*",
     "@lunie/cosmos-api": "0.0.22-dw",
