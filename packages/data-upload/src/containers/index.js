@@ -1,4 +1,5 @@
 import React, {useEffect} from 'react';
+import {Redirect} from 'react-router';
 import Content from '@datawallet/ui/components/dashboard/content';
 
 import UploadFile from '@datawallet/ui/components/data-upload/upload-file';
@@ -24,8 +25,12 @@ export default function Index({
     fetchRequest(requestId);
   }, [requestId, fetchRequest]);
 
-  if (!request || fetching) {
+  if ((!error && !request) || fetching) {
     return null; // todo loading
+  }
+
+  if (error) {
+    return <Redirect to="/" />;
   }
 
   return (

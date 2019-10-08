@@ -12,14 +12,17 @@ function useRequest() {
   const fetchRequest = useCallback(async requestId => {
     setFetching(true);
     try {
-      const response = await fetch(
-        `${DATA_UPLOAD_BACK_END_URL}/${requestId}`,
-      ).then(x => x.json());
-      setRequest(response);
+      const response = await fetch(`${DATA_UPLOAD_BACK_END_URL}/${requestId}`);
+      const json = await response.json();
+      if (!response.ok) {
+        throw new Error(json.error);
+      }
+      setRequest(json);
     } catch (err) {
       setError(err);
+    } finally {
+      setFetching(false);
     }
-    setFetching(false);
   }, []);
 
   const uploadFile = useCallback(

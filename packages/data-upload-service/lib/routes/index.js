@@ -31,7 +31,13 @@ router.get(
       return;
     }
 
-    const request = await getOne(requestId);
+    let request;
+    try {
+      request = await getOne(requestId);
+    } catch (e) {
+      // noop, it's just a malformed uuid
+    }
+
     if (!request) {
       next({
         code: 404,
