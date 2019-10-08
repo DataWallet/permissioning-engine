@@ -1,7 +1,7 @@
 import debug from 'debug';
-import {getUser, updateUser} from '../helpers/user';
+import {getUser, updateUser} from '../models/user';
 
-const log = debug('server:remove');
+const log = debug('request-service:remove');
 
 export default async function remove(req, res) {
   try {

@@ -1,15 +1,22 @@
 import {v4} from 'uuid';
 
 import {STATUSES} from '@datawallet/constants/cosmos';
-import {query, insert} from '@datawallet/common/node/postgres/query';
+import {query} from '@datawallet/common/node/postgres/query';
 
 import {postgresSchema} from '../config';
 
 /**
- * @typedef {{
- *
- * }}
  * @param {*} row
+ * @typedef {{
+ *  id: string
+ *  action: string
+ *  status: string
+ *  requestedTs: number
+ *  doneTs: number
+ *  emails: [import('./user').Identity]
+ *  phones: [import('./user').Identity]
+ *  addresses: [string]
+ * }}
  */
 const request = row => {
   if (!row) {
@@ -20,8 +27,8 @@ const request = row => {
     id: row.id,
     action: row.action,
     status: row.status,
-    requestedTs: row.requestedTs,
-    doneTs: row.doneTs || null,
+    requestedTs: row.requested_ts,
+    doneTs: row.done_ts || null,
     emails: row.emails,
     phones: row.phones,
     addresses: row.addresses,
@@ -29,18 +36,40 @@ const request = row => {
 };
 
 export async function createRequest(userId, action, data) {
-  const req = {
-    ...data,
-    id: v4(),
-    user_id: userId,
-    action,
-    requestedTs: Date.now(),
-    status: STATUSES.PENDING,
-    doneTs: null,
-  };
+  const result = await query(
+    `INSERT INTO ${postgresSchema}requests
+      (
+        id,
+        user_id,
+        action,
+        requested_ts,
+        status,
+        emails,
+        phones,
+        addresses
+      ) VALUES (
+        $1,
+        $2,
+        $3,
+        $4,
+        $5,
+        $6,
+        $7,
+        $8
+      ) RETURNING *`,
+    [
+      v4(),
+      userId,
+      action,
+      Date.now(),
+      STATUSES.PENDING,
+      data.emails,
+      data.phones,
+      data.addresses,
+    ],
+  );
 
-  await insert({schema: postgresSchema, table: 'requests', data: req});
-  return req;
+  return request(result.rows[0]);
 }
 
 export async function getRequests(userId) {
@@ -60,26 +89,30 @@ export async function getRequest(userId, requestId) {
   return result.rows.map(request);
 }
 
+/**
+ *
+ * @param {string} userId
+ * @param {string} requestId
+ * @param {{[x: string]: any}} updates
+ */
 export async function updateRequest(userId, requestId, updates) {
-  const escapedStrings = [];
-  const values = [];
-
-  const update = {
-    ...updates,
-    user_id: userId,
-    requested_ts: updates.requestedTs,
-    done_ts: Date.now(),
-  };
-
-  Object.entries(update).forEach(([key, value]) => {
-    escapedStrings.push(`$${values.length + 1} = $${values.length + 2}`);
-    values.push(key, value);
-  });
-
   return query(
-    `UPDATE ${postgresSchema}users
-      SET (${escapedStrings.join(', ')})
-      WHERE id = ${requestId}`,
-    values,
+    `UPDATE ${postgresSchema}requests
+      SET (
+        done_ts = $1,
+        phones = $2,
+        addresses = $3,
+        emails = $4
+      )
+      WHERE id = $5
+        AND user_id = $6`,
+    [
+      Date.now(),
+      updates.phones,
+      updates.addresses,
+      updates.emails,
+      requestId,
+      userId,
+    ],
   );
 }

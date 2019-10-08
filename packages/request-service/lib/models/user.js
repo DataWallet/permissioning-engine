@@ -1,6 +1,6 @@
 import {createHash} from 'crypto';
 
-import {query, insert} from '@datawallet/common/node/postgres/query';
+import {query} from '@datawallet/common/node/postgres/query';
 
 import {postgresSchema} from '../config';
 import generateCode from '../helpers/code';
@@ -41,7 +41,7 @@ function createIdentity(id) {
  *  date: number
  *  emails: [Identity]
  *  phones: [Identity]
- *  addresses: string
+ *  addresses: [string]
  * }} User
  *
  * @returns {User}
@@ -66,7 +66,11 @@ export const getAll = async () => {
   return result.rows.map(userDto);
 };
 
-export const getOne = async userId => {
+/**
+ * @param {string} userId
+ * @returns {Promise<User>}
+ */
+export const getUser = async userId => {
   const result = await query(
     `SELECT * FROM ${postgresSchema}users WHERE id = $1`,
     [userId],
@@ -78,7 +82,7 @@ export const getOne = async userId => {
  * @param {string} email
  * @returns {Promise<User>}
  */
-export const getByEmail = async email => {
+export const getUserByEmail = async email => {
   const result = await query(
     `SELECT * FROM ${postgresSchema}users WHERE id = $1`,
     [generateId(email)],
@@ -92,23 +96,34 @@ export const getByEmail = async email => {
 export async function createUser({emails, phones, addresses}) {
   const id = generateId(emails[0]);
 
-  const user = {
-    id,
-    status: PENDING,
-    date: Date.now(),
-    emails: emails.map(createIdentity),
-    phones: phones.map(createIdentity),
-    addresses,
-  };
+  const result = await query(
+    `INSERT INTO ${postgresSchema}users
+      (
+        id,
+        status,
+        date,
+        emails,
+        phones,
+        addresses
+      ) VALUES (
+        $1,
+        $2,
+        $3,
+        $4,
+        $5,
+        $6
+      ) RETURNING *`,
+    [
+      id,
+      PENDING,
+      new Date(),
+      emails.map(createIdentity),
+      phones.map(createIdentity),
+      addresses,
+    ],
+  );
 
-  // @TODO EXPIRE this key in 24h ?
-  await insert({
-    schema: postgresSchema,
-    table: 'users',
-    data: user,
-  });
-
-  return userDto(user);
+  return userDto(result.rows[0]);
 }
 
 export async function updateUser(id, user) {

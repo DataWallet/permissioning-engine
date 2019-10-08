@@ -1,10 +1,10 @@
 import debug from 'debug';
 import {url} from '../config';
-import {createUser} from '../helpers/user';
+import {createUser} from '../models/user';
 import sendEmail from '../helpers/email';
 import {confirmEmail} from '../helpers/templates';
 
-const log = debug('server:request');
+const log = debug('request-service:request');
 
 async function sendConfirmationEmail(userID, {id, code}, callback) {
   const to = id;

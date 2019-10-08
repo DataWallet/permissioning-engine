@@ -2,11 +2,11 @@ import debug from 'debug';
 import {STATUSES} from '@datawallet/constants/cosmos';
 import sendEmail from '../helpers/email';
 import {dataEmail, noDataEmail} from '../helpers/templates';
-import {getRequests} from '../request-storage';
-import {getUserByEmail} from '../helpers/user';
+import {getRequests} from '../models/request';
+import {getUserByEmail} from '../models/user';
 import {url} from '../config';
 
-const log = debug('server:retrieve');
+const log = debug('request-service:retrieve');
 
 export default async function secureLink(req, res) {
   try {
@@ -21,6 +21,11 @@ export default async function secureLink(req, res) {
     }
 
     const requests = await getRequests(user.id);
+    if (requests.length === 0) {
+      res.status(200).send();
+      return;
+    }
+
     const latestRequest = requests[requests.length - 1];
     const hasData = latestRequest.status === STATUSES.DATA_FOUND;
     // const isPending = latestRequest.status === STATUSES.PENDING;

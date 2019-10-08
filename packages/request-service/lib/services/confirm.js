@@ -1,9 +1,9 @@
 import debug from 'debug';
 import {ACTIONS} from '@datawallet/constants/cosmos';
-import {getUser, updateUser, CONFIRMED} from '../helpers/user';
+import {getUser, updateUser, CONFIRMED} from '../models/user';
 import initiateRequest from '../initiate-request';
 
-const log = debug('server:confirm');
+const log = debug('request-service:confirm');
 
 function isFullyConfirmed(user) {
   const areEmailsConfirmed = user.emails.every(e => e.status === CONFIRMED);

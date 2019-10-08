@@ -1,7 +1,7 @@
 import debug from 'debug';
-import {getUser} from '../helpers/user';
+import {getUser} from '../models/user';
 
-const log = debug('server:retrieve');
+const log = debug('request-service:retrieve');
 
 export default async function retrieve(req, res) {
   try {
