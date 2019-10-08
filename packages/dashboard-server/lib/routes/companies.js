@@ -23,7 +23,7 @@ router
   .use(jwtAuthenticate)
 
   .get('/', async (req, res) => {
-    const company = await findById(req.user.companyId);
+    const company = await findById(req.user.id);
     const savedCredentials = await getAllByCompany(company.id);
 
     res.json({

@@ -8,7 +8,6 @@ import {
   edit,
   deleteDataSource,
 } from '../models/data-sources';
-import {findByUserId} from '../models/company';
 
 const router = Router();
 router
@@ -30,11 +29,10 @@ router
     '/',
     passport.authenticate('jwt', {session: false}),
     wrapRoute(async (req, res) => {
-      const company = await findByUserId(req.user);
       res.json(
         await create({
           ...req.body,
-          companyId: company.id,
+          companyId: req.user.companyId,
         }),
       );
     }),
