@@ -1,5 +1,5 @@
 import debug from 'debug';
-import {getUser, updateUser} from '../models/user';
+import {getUser, updateUserColumn} from '../models/user';
 
 const log = debug('request-service:remove');
 
@@ -13,12 +13,18 @@ export default async function remove(req, res) {
     }
 
     if (email) {
-      user.emails = user.emails.filter(e => e.id !== email);
+      await updateUserColumn(
+        id,
+        'emails',
+        user.emails.filter(e => e.id !== email),
+      );
     } else if (phone) {
-      user.phones = user.phones.filter(p => p.id !== phone);
+      await updateUserColumn(
+        id,
+        'phones',
+        user.phones.filter(e => e.id !== phone),
+      );
     }
-
-    await updateUser(id, user);
 
     res.status(200).send();
   } catch (e) {

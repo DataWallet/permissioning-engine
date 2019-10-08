@@ -1,5 +1,3 @@
-import {v4} from 'uuid';
-
 import {STATUSES} from '@datawallet/constants/cosmos';
 import {query} from '@datawallet/common/node/postgres/query';
 
@@ -39,7 +37,6 @@ export async function createRequest(userId, action, data) {
   const result = await query(
     `INSERT INTO ${postgresSchema}requests
       (
-        id,
         user_id,
         action,
         requested_ts,
@@ -54,14 +51,12 @@ export async function createRequest(userId, action, data) {
         $4,
         $5,
         $6,
-        $7,
-        $8
+        $7
       ) RETURNING *`,
     [
-      v4(),
       userId,
       action,
-      Date.now(),
+      new Date(),
       STATUSES.PENDING,
       data.emails,
       data.phones,
@@ -107,7 +102,7 @@ export async function updateRequest(userId, requestId, updates) {
       WHERE id = $5
         AND user_id = $6`,
     [
-      Date.now(),
+      new Date(),
       updates.phones,
       updates.addresses,
       updates.emails,

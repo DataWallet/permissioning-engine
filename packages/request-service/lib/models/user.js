@@ -84,7 +84,7 @@ export const getUser = async userId => {
  */
 export const getUserByEmail = async email => {
   const result = await query(
-    `SELECT * FROM ${postgresSchema}users WHERE id = $1`,
+    `SELECT * FROM ${postgresSchema}users WHERE emails[1]->>'id' = $1`,
     [generateId(email)],
   );
   return userDto(result.rows[0]);
@@ -94,12 +94,9 @@ export const getUserByEmail = async email => {
  * @returns {Promise<User>}
  */
 export async function createUser({emails, phones, addresses}) {
-  const id = generateId(emails[0]);
-
   const result = await query(
     `INSERT INTO ${postgresSchema}users
       (
-        id,
         status,
         date,
         emails,
@@ -110,11 +107,9 @@ export async function createUser({emails, phones, addresses}) {
         $2,
         $3,
         $4,
-        $5,
-        $6
+        $5
       ) RETURNING *`,
     [
-      id,
       PENDING,
       new Date(),
       emails.map(createIdentity),
@@ -126,18 +121,13 @@ export async function createUser({emails, phones, addresses}) {
   return userDto(result.rows[0]);
 }
 
-export async function updateUser(id, user) {
-  const escapedStrings = [];
-  const values = [];
-  Object.entries(user).forEach(([key, value]) => {
-    escapedStrings.push(`$${values.length + 1} = $${values.length + 2}`);
-    values.push(key, value);
-  });
-
-  return query(
+export async function updateUserColumn(id, columnName, value) {
+  const result = await query(
     `UPDATE ${postgresSchema}users
-      SET (${escapedStrings.join(', ')})
-      WHERE id = ${id}`,
-    values,
+      SET ${columnName} = $1
+      WHERE id = $2
+      RETURNING *`,
+    [value, id],
   );
+  return userDto(result.rows[0]);
 }

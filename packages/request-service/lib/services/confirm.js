@@ -1,7 +1,7 @@
 import debug from 'debug';
-import {ACTIONS} from '@datawallet/constants/cosmos';
-import {getUser, updateUser, CONFIRMED} from '../models/user';
-import initiateRequest from '../initiate-request';
+import {ACTIONS} from '@datawallet/constants/cosmos'; // eslint-disable-line
+import {getUser, CONFIRMED, updateUserColumn} from '../models/user';
+// import initiateRequest from '../initiate-request';
 
 const log = debug('request-service:confirm');
 
@@ -42,29 +42,35 @@ export default async function confirm(req, res) {
   const callback = req.body.callback || req.query.callback;
 
   try {
-    const user = await getUser(id);
+    let user = await getUser(id);
 
     if (email) {
-      user.emails = updateIdentity(user.emails, email, code);
+      user = await updateUserColumn(
+        id,
+        'emails',
+        updateIdentity(user.emails, email, code),
+      );
     } else if (phone) {
-      user.phones = updateIdentity(user.phones, phone, code);
+      user = await updateUserColumn(
+        id,
+        'phones',
+        updateIdentity(user.phones, phone, code),
+      );
     }
 
     if (isFullyConfirmed(user)) {
-      user.status = CONFIRMED;
-      await initiateRequest({
-        userId: user.id,
-        dataPointGroupIds: ['*'],
-        action: ACTIONS.LOOKUP,
-        lookupData: {
-          emails: user.emails.map(x => x.id),
-          phones: user.phones.map(x => x.id),
-          addresses: user.addresses,
-        },
-      });
+      user = await updateUserColumn(id, 'status', CONFIRMED);
+      // await initiateRequest({
+      //   userId: user.id,
+      //   dataPointGroupIds: ['*'],
+      //   action: ACTIONS.LOOKUP,
+      //   lookupData: {
+      //     emails: user.emails.map(x => x.id),
+      //     phones: user.phones.map(x => x.id),
+      //     addresses: user.addresses,
+      //   },
+      // });
     }
-
-    await updateUser(id, user);
 
     log(`user ${id}: "${email || phone}" confirmed`);
 
