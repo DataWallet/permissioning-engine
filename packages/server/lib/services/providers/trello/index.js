@@ -3,6 +3,7 @@ import {Router} from 'express';
 import {isDev} from '@datawallet/constants/environment';
 import {BACK_END_URL} from '@datawallet/constants/urls';
 import {ACTIONS} from '@datawallet/constants/cosmos';
+import addDays from 'date-fns/add_days';
 import debug from 'debug';
 
 import redis from '../../redis';
@@ -11,6 +12,7 @@ import {getDataPointGroups} from '../../../routes/data-point-groups';
 
 const log = debug('server:services:providers:trello');
 
+const DUE_DAYS = 45;
 const TRELLO_API_KEY = '08607a9594b698eb51daaa8022b877da';
 const TRELLO_API_URL = 'https://api.trello.com/1';
 
@@ -203,6 +205,7 @@ _${new Date().toUTCString()}_
         idList,
         name: ticketName,
         desc: ticketDescription,
+        due: addDays(Date.now(), DUE_DAYS),
       }),
       {
         method: 'POST',
