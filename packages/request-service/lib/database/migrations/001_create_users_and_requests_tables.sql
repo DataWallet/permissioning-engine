@@ -9,11 +9,11 @@ CREATE TABLE ${schema}users (
 
 CREATE TABLE ${schema}requests (
     id uuid PRIMARY KEY,
-    user_id text NOT NULL FOREIGN KEY REFERENCES ${schema}users(id),
+    user_id text NOT NULL REFERENCES ${schema}users (id),
     action text NOT NULL,
     requested_ts date NOT NULL,
     done_ts date,
     emails text[],
     phones text[],
-    addresses text[],
+    addresses text[]
 );
