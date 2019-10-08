@@ -23,6 +23,12 @@ export const email = {
   devs: 'dev@datawallet.com',
 };
 
+export const twilio = {
+  sid: process.env.TWILIO_SID,
+  token: process.env.TWILIO_TOKEN,
+  number: process.env.TWILIO_NUMBER,
+};
+
 export const postgresSchema =
   process.env.PGSCHEMA === undefined
     ? 'request_service.'
