@@ -4,4 +4,4 @@ CREATE TABLE ${schema}companies (
     settings jsonb DEFAULT '{}',
     personalization jsonb DEFAULT '{}'
 );
-INSERT INTO ${schema}companies (name) VALUES ('Datawallet');
+INSERT INTO ${schema}companies (id, name) VALUES ('00000000-0000-0000-0000-000000000000', 'Datawallet');

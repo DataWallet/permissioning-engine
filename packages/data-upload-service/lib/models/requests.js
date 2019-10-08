@@ -6,6 +6,7 @@ import {postgresSchema} from '../config';
  * @typedef {{
  * requestId: string
  * companyId: string
+ * userId: string
  * }} Request
  *
  * @returns {Request}
@@ -18,6 +19,7 @@ const request = row => {
   return {
     requestId: row.request_id,
     companyId: row.company_id,
+    userId: row.user_id,
   };
 };
 
@@ -29,14 +31,14 @@ export const getOne = async requestId => {
   return request(result.rows[0]);
 };
 
-export const insertOne = async ({requestId, companyId}) => {
+export const insertOne = async ({requestId, companyId, userId}) => {
   await query(
     `
     INSERT INTO ${postgresSchema}requests
-    (request_id, company_id)
-    VALUES ($1, $2)
+    (request_id, company_id, user_id)
+    VALUES ($1, $2, $3)
     ON CONFLICT DO NOTHING
   `,
-    [requestId, companyId],
+    [requestId, companyId, userId],
   );
 };

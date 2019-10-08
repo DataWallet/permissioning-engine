@@ -37,6 +37,7 @@ function createIdentity(id) {
  *
  * @typedef {{
  *  id: string
+ *  companyId: string
  *  status: string
  *  date: number
  *  emails: [Identity]
@@ -53,6 +54,7 @@ const userDto = row => {
 
   return {
     id: row.id,
+    companyId: row.company_id,
     status: row.status,
     date: row.date,
     emails: row.emails,
@@ -93,10 +95,11 @@ export const getUserByEmail = async email => {
 /**
  * @returns {Promise<User>}
  */
-export async function createUser({emails, phones, addresses}) {
+export async function createUser({companyId, emails, phones, addresses}) {
   const result = await query(
     `INSERT INTO ${postgresSchema}users
       (
+        company_id,
         status,
         date,
         emails,
@@ -107,9 +110,11 @@ export async function createUser({emails, phones, addresses}) {
         $2,
         $3,
         $4,
-        $5
+        $5,
+        $6
       ) RETURNING *`,
     [
+      companyId,
       PENDING,
       new Date(),
       emails.map(createIdentity),

@@ -1,10 +1,19 @@
 import {stringify} from 'querystring';
 import {BACK_END_URL} from '@datawallet/constants/urls';
+import {isDev} from '@datawallet/constants/environment';
 
 const SERVICE_URL = `${BACK_END_URL}/data-lookup`;
 // url the server should redirect to after confirming an identity
 // :id will be replaced by the correct ID on the server
 const CONFIRM_URL = `${window.origin}/confirm-identity/:id`;
+
+const {searchParams} = new URL(window.location.href);
+
+let companyId = searchParams.get('cid');
+if (isDev && !companyId) {
+  companyId = '00000000-0000-0000-0000-000000000000';
+  console.warn('missing cid in url, using', companyId);
+}
 
 function get(endpoint, params) {
   return fetch(`${SERVICE_URL}${endpoint}?${stringify(params)}`, {
@@ -38,6 +47,7 @@ function post(endpoint, data) {
 }
 
 export function sendRequestForm(formData, callback = CONFIRM_URL) {
+  formData.companyId = companyId; // eslint-disable-line
   return post(`/request?callback=${callback}`, formData);
 }
 
