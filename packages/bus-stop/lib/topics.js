@@ -1,9 +1,18 @@
 const TOPICS = {
   ECHO: 'echo',
+
+  // requests
   NEW_REQUEST: 'NEW_REQUEST',
   UPDATE_REQUEST_STATUS: 'UPDATE_REQUEST_STATUS',
 
+  // companies
   NEW_COMPANY: 'NEW_COMPANY',
+
+  // users
+  OPT_OUT_FROM_USECASES: 'OPT_OUT_FROM_USECASES',
+
+  // misc
+  TRANSACTION_MINED: 'TRANSACTION_MINED',
 };
 
 export default TOPICS;

@@ -28,6 +28,7 @@
     "test": "ava || exit 0"
   },
   "dependencies": {
+    "@datawallet/bus-stop": "^0.0.0",
     "@datawallet/common": "*",
     "@datawallet/constants": "*",
     "@lunie/cosmos-api": "0.0.22-dw",

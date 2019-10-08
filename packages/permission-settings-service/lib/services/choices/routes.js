@@ -4,8 +4,11 @@ import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {cosmosFetch, sendSignedMessage} from '../cosmos';
 import {addItem as trackActivity} from '../activity/storage';
-import {optInToUseCase, optOutFromUseCase} from './messages';
+import {optInToUseCase} from './messages';
 import requireWallet from './require-wallet';
+import {send} from '@datawallet/bus-stop';
+import TOPICS from '@datawallet/bus-stop/lib/topics';
+import newOptOutFromUseCases from '@datawallet/bus-stop/lib/messages/opt-out-from-usecase';
 
 const debug = debugFactory('server:choices');
 
@@ -41,29 +44,35 @@ router.post(
   requireWallet,
   wrapRoute(async (req, res) => {
     const {user} = req.params;
-    const {wallet} = req.user;
-    const actions = req.body.map(useCaseId =>
-      optOutFromUseCase({
-        user,
-        useCaseId,
-        sender: wallet.cosmosAddress,
-      }),
-    );
-    const hash = await sendSignedMessage(actions, wallet);
-    await Promise.all(
-      req.body.map(async useCaseId => {
-        const {useCase} = await cosmosFetch(
-          `permissions/use-cases/${useCaseId}`,
-        );
-        await trackActivity(user, {
-          useCase: useCase.name,
-          useCaseId,
-          txHash: hash,
-          status: STATUSES.OPT_OUT,
-          sender: wallet.cosmosAddress,
-        });
-      }),
-    );
+    const body = newOptOutFromUseCases(user, req.body);
+    await send(TOPICS.OPT_OUT_FROM_USECASES, body);
+
+    // TODO: Implement the tracking of the activity in the activityService
+
+    // const {wallet} = req.user;
+    // const actions = req.body.map(useCaseId =>
+    //   optOutFromUseCase({
+    //     user,
+    //     useCaseId,
+    //     sender: wallet.cosmosAddress,
+    //   }),
+    // );
+    // const hash = await sendSignedMessage(actions, wallet);
+    // await Promise.all(
+    //   req.body.map(async useCaseId => {
+    //     const {useCase} = await cosmosFetch(
+    //       `permissions/use-cases/${useCaseId}`,
+    //     );
+    //     await trackActivity(user, {
+    //       useCase: useCase.name,
+    //       useCaseId,
+    //       txHash: hash,
+    //       status: STATUSES.OPT_OUT,
+    //       sender: wallet.cosmosAddress,
+    //     });
+    //   }),
+    // );
+
     res.status(201).send();
   }),
 );

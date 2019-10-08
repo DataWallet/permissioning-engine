@@ -6,6 +6,11 @@ import express from 'express';
 import helmet from 'helmet';
 import logger from 'morgan';
 import {isProduction} from '@datawallet/constants/environment';
+import {receiver, send} from '@datawallet/bus-stop';
+import TOPICS from '@datawallet/bus-stop/lib/topics';
+import newTransactionMined from '@datawallet/bus-stop/lib/messages/transaction-mined';
+import {optOutFromUseCases} from './methods/users';
+import {TRANSACTION_STATUS} from '@datawallet/constants/cosmos';
 
 const debug = debugConfig('server:app');
 const app = express();
@@ -26,6 +31,28 @@ app.use(cors(corsOptions));
 
 // health check
 app.get('/', (_, res) => res.status(200).send());
+
+receiver({
+  serviceName: 'signing-service',
+  handlers: {
+    [TOPICS.OPT_OUT_FROM_USECASES]: async (message, {accept, reject}) => {
+      const {userId, useCaseIds} = message.body;
+      try {
+        const transactionHash = await optOutFromUseCases(userId, useCaseIds);
+
+        const body = newTransactionMined(
+          transactionHash,
+          TRANSACTION_STATUS.MINED,
+        );
+        await send(TOPICS.TRANSACTION_MINED, body);
+
+        await accept();
+      } catch (e) {
+        await reject(e);
+      }
+    },
+  },
+});
 
 app.use('*', (req, res, next) => {
   next({

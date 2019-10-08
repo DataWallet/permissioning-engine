@@ -48,7 +48,7 @@ export async function getUserChoices(userId) {
   return choices;
 }
 
-export async function optOutFromUseCase(user, useCaseIds) {
+export async function optOutFromUseCases(user, useCaseIds) {
   const wallet = await getOrGenerateWallet(user);
   if (wallet.notPersisted) {
     await persistWallet(user, wallet);
@@ -63,7 +63,7 @@ export async function optOutFromUseCase(user, useCaseIds) {
   return sendSignedMessage(actions, wallet);
 }
 
-export async function optInToUseCase(user, useCaseIds) {
+export async function optInToUseCases(user, useCaseIds) {
   const wallet = await getOrGenerateWallet(user);
   if (wallet.notPersisted) {
     await persistWallet(user, wallet);
