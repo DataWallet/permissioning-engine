@@ -5,26 +5,13 @@ dotenv.config({
   path: resolve(join(__dirname, '..', '.env')),
 });
 
-const {
-  BACK_END_URL,
-  FRONT_END_URL,
-  DUMMY_COMPANY_URL,
-  COSMOS_REST_URL,
-} = require('@datawallet/constants/urls'); // eslint-disable-line
-
-export const redis = {
-  host: process.env.REDIS_HOST || 'localhost',
-  port: Number(process.env.REDIS_PORT) || 6379,
-};
-
-export const cosmosRestUrl = COSMOS_REST_URL;
+const {BACK_END_URL, FRONT_END_URL} = require('@datawallet/constants/urls'); // eslint-disable-line
 
 export const port = Number(process.env.PORT) || 5000;
 
 export const url = {
   backend: BACK_END_URL,
   frontend: FRONT_END_URL,
-  dummyCompany: DUMMY_COMPANY_URL,
 };
 
 export const email = {
@@ -34,12 +21,6 @@ export const email = {
   support: 'support@datawallet.com',
   default: 'accounts@datawallet.com',
   devs: 'dev@datawallet.com',
-};
-
-export const twilio = {
-  sid: process.env.TWILIO_SID,
-  token: process.env.TWILIO_TOKEN,
-  number: process.env.TWILIO_NUMBER,
 };
 
 export const postgresSchema =
