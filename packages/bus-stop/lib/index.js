@@ -46,7 +46,10 @@ export async function getConnection(config = defaultConfig) {
   const connection = container.connect(config);
   await new Promise((resolve, reject) => {
     connection.on(ConnectionEvents.connectionError, e => reject(e.error));
-    connection.on(ConnectionEvents.connectionOpen, resolve);
+    connection.on(
+      ConnectionEvents.connectionOpen,
+      () => console.log('connectionOpen') || resolve(),
+    );
   });
   return connection;
 }
