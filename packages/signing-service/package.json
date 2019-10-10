@@ -23,8 +23,8 @@
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
   "scripts": {
-    "dev": "DEBUG=server:* nodemon --watch lib -r esm lib/bin/index.js",
-    "start": "DEBUG=server:* node -r esm lib/bin/index.js",
+    "dev": "DEBUG=signing-service:* nodemon --watch lib -r esm lib/index.js",
+    "start": "DEBUG=signing-service:* node -r esm lib/index.js",
     "test": "ava || exit 0"
   },
   "dependencies": {
