@@ -2,18 +2,26 @@ import {stringify} from 'querystring';
 import {BACK_END_URL} from '@datawallet/constants/urls';
 import {isDev} from '@datawallet/constants/environment';
 
+const {searchParams} = new URL(window.location.href);
+
+const DEFAULT_UUID = '00000000-0000-0000-0000-000000000000';
+const companyId = (() => {
+  const res = searchParams.get('cid');
+  if (isDev && !companyId) {
+    console.warn('missing cid in url, using', DEFAULT_UUID); // eslint-disable-line no-console
+    return DEFAULT_UUID;
+  }
+  return res;
+})();
+
+// TODO: handle when companyId is not present, show maybe a fallback screen?
+
+export {companyId};
+
 const SERVICE_URL = `${BACK_END_URL}/data-lookup`;
 // url the server should redirect to after confirming an identity
 // :id will be replaced by the correct ID on the server
-const CONFIRM_URL = `${window.origin}/confirm-identity/:id`;
-
-const {searchParams} = new URL(window.location.href);
-
-let companyId = searchParams.get('cid');
-if (isDev && !companyId) {
-  companyId = '00000000-0000-0000-0000-000000000000';
-  console.warn('missing cid in url, using', companyId);
-}
+const CONFIRM_URL = `${window.origin}/confirm-identity/:id?cid=${companyId}`;
 
 function get(endpoint, params) {
   return fetch(`${SERVICE_URL}${endpoint}?${stringify(params)}`, {
@@ -48,11 +56,11 @@ function post(endpoint, data) {
 
 export function sendRequestForm(formData, callback = CONFIRM_URL) {
   formData.companyId = companyId; // eslint-disable-line
-  return post(`/request?callback=${callback}`, formData);
+  return post(`/request?callback=${encodeURIComponent(callback)}`, formData);
 }
 
 export function askEmailVerification(id, email, callback = CONFIRM_URL) {
-  return post(`/verify?callback=${callback}`, {id, email});
+  return post(`/verify?callback=${encodeURIComponent(callback)}`, {id, email});
 }
 
 export function askPhoneVerification(id, phone) {

@@ -1,7 +1,7 @@
 import debug from 'debug';
 
 import {send} from '@datawallet/bus-stop';
-import newRequest from '@datawallet/bus-stop/lib/messages/request';
+import {newRequest} from '@datawallet/bus-stop/lib/messages/request';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 
 import {getUser, CONFIRMED, updateUserColumn} from '../models/user';

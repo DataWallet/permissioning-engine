@@ -6,7 +6,7 @@ import {
   WELL_KNOWN_COMPANY_URLS,
 } from '@datawallet/constants/urls';
 import uploadJSON from '@datawallet/common/node/aws/upload-json';
-import {findById, updatePersonalization} from '../models/company';
+import {findByUserId, updatePersonalization} from '../models/company';
 import {getAllByCompany} from '../models/third-party-credentials';
 import {aws} from '../config';
 import jwtAuthenticate from '../utils/jwt-authenticate';
@@ -23,7 +23,7 @@ router
   .use(jwtAuthenticate)
 
   .get('/', async (req, res) => {
-    const company = await findById(req.user.id);
+    const company = await findByUserId(req.user.id);
     const savedCredentials = await getAllByCompany(company.id);
 
     res.json({

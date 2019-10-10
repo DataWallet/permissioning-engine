@@ -1,8 +1,21 @@
 import format from 'date-fns/format';
 import {addMonths} from 'date-fns';
+import {
+  WELL_KNOWN_COMPANY_URLS,
+  BRAND_S3_BUCKET,
+} from '@datawallet/constants/urls';
+import fetch from 'isomorphic-fetch';
 
 const DATE_FORMAT = 'D MMMM YYYY, HH:mm:ss Z';
-const LOGO_URL = 'https://cdn.datawallet.com/images/samba-logo.jpeg';
+
+const logoUrl = companyId =>
+  fetch(
+    `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.personalization(
+      companyId,
+    )}`,
+  )
+    .then(x => x.json())
+    .then(x => x.logo && x.logo.image);
 
 // prettier-ignore
 const styles = {
@@ -14,10 +27,10 @@ const styles = {
   button: `background-color: #E5B340; color: #FFFFFF; text-decoration: none; cursor: pointer; font-size: 16px; border-radius: 10px; padding: 14px 20px;`
 };
 
-export const confirmEmail = link => `
+export const confirmEmail = async (link, companyId) => `
 <div style="${styles.screen}">
   <div style="${styles.container}">
-    <img src="${LOGO_URL}" style="${styles.logo}" />
+    <img src="${await logoUrl(companyId)}" style="${styles.logo}" />
 
     <span style="${styles.title}">
       Your Confirmation Link
@@ -32,14 +45,14 @@ export const confirmEmail = link => `
 </div>
 `;
 
-export const dataEmail = (link, date) => {
+export const dataEmail = async (link, date, companyId) => {
   const start = format(date, DATE_FORMAT);
   const end = format(addMonths(date, 1), DATE_FORMAT);
 
   return `
     <div style="${styles.screen}">
       <div style="${styles.container}">
-        <img src="${LOGO_URL}" style="${styles.logo}" />
+        <img src="${await logoUrl(companyId)}" style="${styles.logo}" />
 
         <span style="${styles.title}">
           Your data lookup
@@ -69,13 +82,13 @@ export const dataEmail = (link, date) => {
   `;
 };
 
-export const noDataEmail = date => {
+export const noDataEmail = async (date, companyId) => {
   const start = format(date, DATE_FORMAT);
 
   return `
     <div style="${styles.screen}">
       <div style="${styles.container}">
-        <img src="${LOGO_URL}" style="${styles.logo}" />
+        <img src="${await logoUrl(companyId)}" style="${styles.logo}" />
 
         <span style="${styles.title}">
           Your data lookup

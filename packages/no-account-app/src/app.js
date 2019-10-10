@@ -1,9 +1,6 @@
 import React from 'react';
 import {Route} from 'react-router-dom';
 
-import addCustomTheme from '@datawallet/ui/theme';
-import useTheme from '@datawallet/ui/use-theme';
-
 import Container from '@datawallet/ui/components/data-lookup/container';
 import Wait from '@datawallet/ui/screens/data-lookup/wait';
 
@@ -14,44 +11,36 @@ import RequestForm from './screens/request-form';
 import CheckEmail from './screens/check-email';
 import CheckPhone from './screens/check-phone';
 import ConfirmIdentity from './screens/confirm-identity';
+import Theme from './state/theme';
 
 const App = () => {
-  const theme = useTheme(() =>
-    Promise.resolve(
-      addCustomTheme({
-        primary: '#eb3e51',
-        accent: '#4B4D8C',
-        background: {
-          color: '#30387B',
-          opacity: 0.8,
-          image: 'https://cdn.datawallet.com/images/samba-bg.png',
-        },
-        logo: {
-          image: 'https://cdn.datawallet.com/images/samba-logo.jpeg',
-          background: 'transparent',
-        },
-      }),
-    ),
-  );
+  const {theme} = Theme.useContainer();
+  const {brandSettings} = theme.global;
 
   return (
-    theme && (
-      <Container theme={theme}>
-        <Route exact path="/" component={Home} />
+    <Container
+      theme={theme}
+      boxBackground={{
+        image: brandSettings.background.image,
+        color: brandSettings.background.color,
+        opacity: brandSettings.background.opacity,
+      }}
+      minBoxHeight="100vh"
+    >
+      <Route exact path="/" component={Home} />
 
-        <Route path="/existing" component={Existing} />
-        <Route path="/check-existing" component={CheckExisting} />
+      <Route path="/existing" component={Existing} />
+      <Route path="/check-existing" component={CheckExisting} />
 
-        <Route path="/request-form" component={RequestForm} />
-        <Route path="/check-email" component={CheckEmail} />
+      <Route path="/request-form" component={RequestForm} />
+      <Route path="/check-email" component={CheckEmail} />
 
-        {/* prettier-ignore */}
-        <Route exact path="/confirm-identity/:id" component={ConfirmIdentity} />
-        <Route path="/confirm-identity/:id/phone" component={CheckPhone} />
+      {/* prettier-ignore */}
+      <Route exact path="/confirm-identity/:id" component={ConfirmIdentity} />
+      <Route path="/confirm-identity/:id/phone" component={CheckPhone} />
 
-        <Route path="/wait" component={Wait} />
-      </Container>
-    )
+      <Route path="/wait" component={Wait} />
+    </Container>
   );
 };
 

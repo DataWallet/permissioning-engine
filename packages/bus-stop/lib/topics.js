@@ -1,6 +1,7 @@
 const TOPICS = {
   ECHO: 'echo',
   NEW_REQUEST: 'NEW_REQUEST',
+  UPDATE_REQUEST_STATUS: 'UPDATE_REQUEST_STATUS',
 };
 
 export default TOPICS;

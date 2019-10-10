@@ -5,5 +5,5 @@ CREATE TABLE ${schema}users (
     status text NOT NULL,
     emails jsonb[],
     phones jsonb[],
-    addresses text[]
+    addresses jsonb[]
 );
