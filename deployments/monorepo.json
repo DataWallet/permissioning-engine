@@ -39,7 +39,7 @@
     {
       "type": "website",
       "bucketPrefix": "up",
-      "buildDirectory": "./packages/data-upload",
+      "buildDirectory": "./packages/data-upload/dist",
       "buildCommand": "npm run --prefix ./packages/data-upload build",
       "fileExclusionPatterns": [".*\\.js\\.map", ".cache/.*"]
     }
