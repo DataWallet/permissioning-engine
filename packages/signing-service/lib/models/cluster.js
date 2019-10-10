@@ -43,7 +43,7 @@ export async function createCluster({companyId, cosmosRestUrl}) {
   }
 
   await query(
-    `INSERT INTO ${postgresSchema}wallets
+    `INSERT INTO ${postgresSchema}clusters
       (company_id, cosmos_rest_url)
       VALUES (
         $1,
