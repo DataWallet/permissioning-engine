@@ -36,6 +36,18 @@ export async function getAllByCompanyId(companyId) {
   return result.rows.map(thirdPartyIntegration);
 }
 
+export async function getAllByCompanyIdAndServiceName(companyId, serviceName) {
+  const result = await query(
+    `
+    SELECT * FROM ${postgresSchema}third_party_integrations
+    WHERE company_id = $1
+    AND service_name = $2
+  `,
+    [companyId, serviceName],
+  );
+  return result.rows.map(thirdPartyIntegration);
+}
+
 export async function getAllByUserIdAndServiceName(userId, serviceName) {
   const result = await query(
     `

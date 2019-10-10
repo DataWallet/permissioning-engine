@@ -1,3 +1,7 @@
+/**
+ * @typedef {'pending'|'no-data-found'|'data-found'|'download-ready'|'delete'} Status
+ * @type {{[x: string]: Status}} STATUSES
+ */
 export const STATUSES = {
   PENDING: 'pending',
   NO_DATA_FOUND: 'no-data-found',
@@ -8,6 +12,7 @@ export const STATUSES = {
 
 /**
  * @typedef {'download'|'delete'|'lookup'} Action
+ * @type {{[x: string]: Action}} ACTIONS
  */
 export const ACTIONS = {
   DELETE: 'delete',

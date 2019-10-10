@@ -1,15 +1,36 @@
 import fetch from 'node-fetch';
-import {ACTIONS} from '@datawallet/constants/cosmos';
+import {isDev} from '@datawallet/constants/environment';
+import {ACTIONS, ACTION_NOUNS} from '@datawallet/constants/cosmos';
+import {
+  DATA_UPLOAD_FRONT_END_URL,
+  DASHBOARD_BACK_END_URL,
+} from '@datawallet/constants/urls';
+import addDays from 'date-fns/add_days';
 import strategy from '../strategies/trello';
 import {passport} from '../config';
-import {findByUserIdAndServiceName as findCreds} from '../models/third-party-credentials';
-import {saveSettings as saveSettingsToDb} from '../models/third-party-integrations';
+import {
+  findByUserIdAndServiceName,
+  findByCompanyIdAndServiceName,
+} from '../models/third-party-credentials';
+import {
+  saveSettings as saveSettingsToDb,
+  getAllByCompanyIdAndServiceName as getSettings,
+} from '../models/third-party-integrations';
 import {findUser} from '../models/user';
+import {
+  createOrUpdateWebhook,
+  findAllByCompanyIdAndServiceName,
+} from '../models/webhooks';
+import renderTemplate from './templates/render';
 
 export const PROVIDER_NAME = 'trello';
+export const TICKET_PREFIX = 'Datawallet-ticket#';
+const DUE_DAYS = 45;
 
-async function getCredentials({userId}) {
-  const credentials = await findCreds(userId, PROVIDER_NAME);
+async function getCredentials({userId = null, companyId = null}) {
+  const credentials = companyId
+    ? await findByCompanyIdAndServiceName(companyId, PROVIDER_NAME)
+    : await findByUserIdAndServiceName(userId, PROVIDER_NAME);
   if (!credentials) {
     throw new Error(`Trello is not connected for user ${userId}`);
   }
@@ -84,6 +105,89 @@ export async function getLists({userId, boardId}) {
   return lists;
 }
 
+async function setupWebhook({
+  boardId,
+  companyId,
+  action,
+  callbackURL,
+  accessToken,
+}) {
+  const existingWebhook = (await findAllByCompanyIdAndServiceName(
+    companyId,
+    PROVIDER_NAME,
+  )).find(x => x.action === action);
+  let webhookId;
+  const params = {
+    idModel: boardId,
+    active: true,
+    callbackURL: `${callbackURL}/${companyId}`,
+    description: `Auto-generated for ticket ${boardId} corresponding to company ${companyId} and action ${action}`,
+  };
+
+  try {
+    if (!existingWebhook) {
+      ({id: webhookId} = await fetchTrello({
+        path: '/webhooks',
+        fetchOptions: {
+          method: 'POST',
+        },
+        params,
+        accessToken,
+      }));
+      await createOrUpdateWebhook(companyId, PROVIDER_NAME, action, webhookId);
+    }
+    await fetchTrello({
+      path: `/webhooks/${existingWebhook.thirdPartyId}`,
+      fetchOptions: {
+        method: 'PUT',
+      },
+      params,
+      accessToken,
+    });
+  } catch (e) {
+    if (e !== 'A webhook with that callback, model, and token already exists') {
+      throw e;
+    }
+  }
+}
+
+const DATAWALLET_LABEL = 'datawallet:file-missing';
+export async function labelCard({cardId, companyId}) {
+  const {accessToken} = await getCredentials({companyId});
+
+  await fetchTrello({
+    path: `/cards/${cardId}/labels`,
+    accessToken,
+    fetchOptions: {
+      method: 'POST',
+    },
+    params: {
+      color: 'red',
+      name: DATAWALLET_LABEL,
+    },
+  }).catch(e => {
+    if (e === 'that label is already on the card') {
+      return;
+    }
+    throw e;
+  });
+}
+
+export async function moveCard({cardId, to, companyId}) {
+  const {accessToken} = await getCredentials({companyId});
+
+  await fetchTrello({
+    path: `/cards/${cardId}`,
+    accessToken,
+    fetchOptions: {
+      method: 'PUT',
+    },
+    params: {
+      idList: to,
+    },
+  });
+}
+
 export async function saveSettings({
   userId,
   requestType,
@@ -96,7 +200,20 @@ export async function saveSettings({
   if (!Object.values(ACTIONS).includes(requestType)) {
     throw new Error(`Invalid action ${requestType}`);
   }
+  const {accessToken} = await getCredentials({userId});
   const user = await findUser({id: userId});
+  const noun = ACTION_NOUNS[requestType];
+
+  // todo: idk another way than ngrok for local testing
+  const URL = isDev ? 'https://36224d3f.eu.ngrok.io' : DASHBOARD_BACK_END_URL;
+  await setupWebhook({
+    boardId: selectedBoard,
+    callbackURL: `${URL}/webhooks/trello/${noun}-complete`,
+    accessToken,
+    action: requestType,
+    companyId: user.companyId,
+  });
+
   return saveSettingsToDb({
     companyId: user.companyId,
     action: requestType,
@@ -108,5 +225,87 @@ export async function saveSettings({
       selectedSuccessList,
       selectedFailureList,
     },
+  });
+}
+
+function createCard({accessToken, idList, name, desc, due}) {
+  return fetchTrello({
+    path: '/cards',
+    accessToken,
+    fetchOptions: {
+      method: 'POST',
+    },
+    params: {
+      idList,
+      name,
+      desc,
+      due,
+    },
+  });
+}
+
+/**
+ *
+ * @param {{
+ * action: 'lookup'|'delete'|'download'
+ * requestId: string
+ * companyId: string
+ * userId: string
+ * dataPoints: any[]
+ * lookupData?: {emails: string[], phones:[], addresses: any[]}
+ * }} param0
+ */
+export async function openTicket({
+  action,
+  requestId,
+  companyId,
+  userId,
+  dataPoints,
+  lookupData,
+}) {
+  if (!Object.values(ACTIONS).includes(action)) {
+    throw new Error(`Invalid action ${action}`);
+  }
+
+  const [credentials, allSettings] = await Promise.all([
+    getCredentials({companyId}),
+    getSettings(companyId, PROVIDER_NAME),
+  ]);
+
+  const actionSettings = allSettings.find(x => x.action === action);
+  if (!actionSettings) {
+    // todo what do we do?
+    throw new Error('TODO: no settings found');
+  }
+
+  // todo
+  // const allDataPointGroups = await getDataPointGroups();
+  const dataPointNames = dataPoints.map(({id}) =>
+    // todo
+    // allDataPointGroups.find(x => x.id === id),
+    ({id, name: 'TODO: fetch name'}),
+  );
+
+  const noun = ACTION_NOUNS[action];
+  const ticketName = `${TICKET_PREFIX}${requestId}`;
+  const ticketDescription = await renderTemplate(`trello-card-${noun}`, {
+    userId,
+    lookupData:
+      lookupData && Object.keys(lookupData).length
+        ? JSON.stringify(lookupData, null, 2)
+        : '',
+    uploadLink: `${DATA_UPLOAD_FRONT_END_URL}/${requestId}`,
+    dataPointNames: dataPointNames
+      .map(({name, id}) => `- **${name}** (\`${id}\`)`)
+      .join('\n'),
+    now: new Date().toUTCString(),
+  });
+
+  await createCard({
+    ...credentials,
+    idList: actionSettings.settings.selectedInitialList,
+    name: ticketName,
+    desc: ticketDescription,
+    due: addDays(Date.now(), DUE_DAYS),
   });
 }

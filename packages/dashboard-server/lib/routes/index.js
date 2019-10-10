@@ -8,6 +8,7 @@ import UseCaseCategory from './use-case-categories';
 import DataPointsGroup from './data-points-group';
 import DataSources from './data-sources';
 import DataDisplayOrder from './data-display-order';
+import webhooks from './webhooks';
 
 export {
   auth,
@@ -18,4 +19,5 @@ export {
   DataPointsGroup as data_points_group,
   DataSources as data_sources,
   DataDisplayOrder as data_display_order,
+  webhooks,
 };

@@ -1,0 +1,212 @@
+// import fetch from 'isomorphic-fetch';
+import {Router} from 'express';
+import {createHmac, timingSafeEqual} from 'crypto';
+
+import {isLive, isDev} from '@datawallet/constants/environment';
+import {
+  DASHBOARD_BACK_END_URL,
+  DATA_UPLOAD_BUCKET,
+} from '@datawallet/constants/urls';
+import {ACTIONS} from '@datawallet/constants/cosmos';
+import {send} from '@datawallet/bus-stop';
+import getS3FileDownloadURL from '@datawallet/common/node/aws/get-s3-file-download-url';
+import {updateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
+
+import {aws, passport} from '../../config';
+import {getAllByCompanyIdAndServiceName as getSettings} from '../../models/third-party-integrations';
+import {
+  PROVIDER_NAME,
+  TICKET_PREFIX,
+  labelCard,
+  moveCard,
+} from '../../providers/trello';
+
+const awsCredentials = isLive
+  ? {}
+  : {
+      accessKeyId: aws.accessKeyId,
+      secretAccessKey: aws.secretAccessKey,
+    };
+
+function isActionableRequest(body, listIds) {
+  if (body && body.action) {
+    const {listBefore, listAfter, card} = body.action.data;
+    if (!card || !card.name || !card.name.startsWith(TICKET_PREFIX)) {
+      return false;
+    }
+
+    return (
+      listAfter &&
+      listBefore.id !== listAfter.id &&
+      listIds.some(listId => listAfter.id === listId)
+    );
+  }
+  return false;
+}
+
+const webhooks = Router();
+
+function verifyRequestAuthenticity(req, res, next) {
+  if (isDev) {
+    next();
+    return;
+  }
+  const content = `${JSON.stringify(req.body)}${DASHBOARD_BACK_END_URL}${
+    req.originalUrl
+  }`;
+  const digest = createHmac('sha1', passport.trello.clientSecret)
+    .update(content)
+    .digest('base64');
+  const headerHash = req.headers['x-trello-webhook'];
+  try {
+    const eq = timingSafeEqual(Buffer.from(digest), Buffer.from(headerHash));
+    if (!eq) {
+      throw new Error();
+    }
+    next();
+  } catch (e) {
+    res.status(400);
+  }
+}
+
+webhooks.use(verifyRequestAuthenticity);
+
+webhooks.head(`/download-complete/:companyId`, (req, res) =>
+  res.status(200).send(),
+);
+webhooks.post(`/download-complete/:companyId`, async (req, res) => {
+  const end = () => res.status(204).send();
+
+  const {companyId} = req.params;
+  const companySettings = await getSettings(companyId, PROVIDER_NAME);
+  const lookupSettings = companySettings.find(
+    x => x.action === ACTIONS.DOWNLOAD,
+  );
+
+  if (!lookupSettings || !lookupSettings.settings) {
+    // todo could something be fucked if this scenario happens?
+    return end();
+  }
+
+  const {settings} = lookupSettings;
+  if (!isActionableRequest(req.body, [settings.selectedFinalList])) {
+    return end();
+  }
+  const {data} = req.body.action;
+  const {card} = data;
+  const requestId = card.name.split(TICKET_PREFIX)[1];
+
+  await send(
+    updateRequestStatus({
+      requestId,
+      companyId,
+      status: 'download-ready',
+      downloadURL: await getS3FileDownloadURL({
+        Bucket: DATA_UPLOAD_BUCKET,
+        Key: requestId,
+        awsCredentials,
+      }),
+    }),
+  );
+
+  return end();
+});
+
+webhooks.head(`/deletion-complete/:companyId`, (req, res) =>
+  res.status(200).send(),
+);
+webhooks.post(`/deletion-complete/:companyId`, async (req, res) => {
+  const end = () => res.status(204).send();
+
+  const {companyId} = req.params;
+  const companySettings = await getSettings(companyId, PROVIDER_NAME);
+  const lookupSettings = companySettings.find(x => x.action === ACTIONS.DELETE);
+
+  if (!lookupSettings || !lookupSettings.settings) {
+    // todo could something be fucked if this scenario happens?
+    return end();
+  }
+
+  const {settings} = lookupSettings;
+  if (!isActionableRequest(req.body, [settings.selectedFinalList])) {
+    return end();
+  }
+  const {data} = req.body.action;
+  const {card} = data;
+  const requestId = card.name.split(TICKET_PREFIX)[1];
+
+  await send(
+    updateRequestStatus({
+      requestId,
+      companyId,
+      status: 'delete',
+    }),
+  );
+  return end();
+});
+
+webhooks.head(`/lookup-complete/:companyId`, (req, res) =>
+  res.status(200).send(),
+);
+webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
+  const end = () => res.status(204).send();
+
+  const {companyId} = req.params;
+  const companySettings = await getSettings(companyId, PROVIDER_NAME);
+  const lookupSettings = companySettings.find(x => x.action === ACTIONS.LOOKUP);
+
+  if (!lookupSettings || !lookupSettings.settings) {
+    // todo could something be fucked if this scenario happens?
+    return end();
+  }
+
+  const {settings} = lookupSettings;
+  if (
+    !isActionableRequest(req.body, [
+      settings.selectedSuccessList,
+      settings.selectedFailureList,
+    ])
+  ) {
+    return end();
+  }
+
+  const {data} = req.body.action;
+  const {id: listId} = data.listAfter;
+  const {card} = data;
+  const requestId = card.name.split(TICKET_PREFIX)[1];
+
+  let downloadURL;
+  try {
+    downloadURL =
+      listId === settings.selectedSuccessList
+        ? await getS3FileDownloadURL({
+            Bucket: DATA_UPLOAD_BUCKET,
+            Key: requestId,
+            awsCredentials,
+          })
+        : null;
+  } catch (e) {
+    if (e.message === 'File not found') {
+      await labelCard({cardId: card.id, companyId});
+      await moveCard({cardId: card.id, to: data.listBefore.id, companyId});
+    }
+
+    return end();
+  }
+
+  await send(
+    updateRequestStatus({
+      requestId,
+      companyId,
+      status:
+        listId === settings.selectedSuccessList
+          ? 'download-ready'
+          : 'no-data-found',
+      downloadURL,
+    }),
+  );
+
+  return end();
+});
+
+export default webhooks;

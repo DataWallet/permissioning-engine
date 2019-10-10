@@ -10,6 +10,10 @@ import debug from 'debug';
 import passport from 'passport';
 import session from 'express-session';
 
+import {receiver} from '@datawallet/bus-stop';
+import TOPICS from '@datawallet/bus-stop/lib/topics';
+import {openTicket} from './providers/trello';
+
 import * as strategies from './strategies';
 import * as routes from './routes';
 
@@ -64,6 +68,29 @@ Object.keys(routes).forEach(routeName => {
   app.use(`/${routeName}`, routes[routeName]);
 });
 app.set('port', server.port);
+
+receiver({
+  serviceName: 'admin-service',
+  handlers: {
+    [TOPICS.NEW_REQUEST]: async (message, {accept, reject}) => {
+      const {requestId, userId, companyId, type, payload} = message.body;
+      try {
+        await openTicket({
+          action: type,
+          requestId,
+          userId,
+          companyId,
+          dataPoints: payload && payload.dataPointGroupIds, // todo names instead,
+          lookupData: payload && payload.lookupData,
+        });
+        accept();
+      } catch (e) {
+        log(e);
+        reject();
+      }
+    },
+  },
+});
 
 app.listen(app.get('port'), () => {
   log(`Server is running on port ${app.get('port')}`);
