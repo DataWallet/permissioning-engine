@@ -43,15 +43,13 @@ export async function getConnection(config = defaultConfig) {
     isConnectedLive = true;
   }
   const container = Container.create_container();
-  const connection = container.connect(config);
-  await new Promise((resolve, reject) => {
-    connection.on(ConnectionEvents.connectionError, e => reject(e.error));
-    connection.on(
-      ConnectionEvents.connectionOpen,
-      () => console.log('connectionOpen') || resolve(),
-    );
+  const connection = container.create_connection(config);
+
+  return new Promise((resolve, reject) => {
+    connection.on(ConnectionEvents.connectionOpen, () => resolve(connection));
+    connection.on(ConnectionEvents.connectionError, e => reject(e));
+    connection.connect();
   });
-  return connection;
 }
 
 /**
