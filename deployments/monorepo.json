@@ -39,7 +39,7 @@
     {
       "type": "website",
       "bucketPrefix": "up",
-      "buildDirectory": "./packages/data-upload",
+      "buildDirectory": "./packages/data-upload/dist",
       "buildCommand": "npm run --prefix ./packages/data-upload build",
       "fileExclusionPatterns": [".*\\.js\\.map", ".cache/.*"]
     }
@@ -64,7 +64,28 @@
       "cluster": "tf-user-facing",
       "service": "tf-permission-backend",
       "taskDefinition": "tf-permission-backend",
-      "dockerfile": "deployments/Dockerfile.server"
+      "dockerfile": "deployments/Dockerfile.permissions-backend"
+    },
+    {
+      "type": "service",
+      "cluster": "tf-user-facing",
+      "service": "tf-data-upload-service",
+      "taskDefinition": "tf-data-upload-service",
+      "dockerfile": "deployments/Dockerfile.data-upload-service"
+    },
+    {
+      "type": "service",
+      "cluster": "tf-user-facing",
+      "service": "tf-request-service",
+      "taskDefinition": "tf-request-service",
+      "dockerfile": "deployments/Dockerfile.request-service"
+    },
+    {
+      "type": "service",
+      "cluster": "tf-user-facing",
+      "service": "tf-signing-service",
+      "taskDefinition": "tf-signing-service",
+      "dockerfile": "deployments/Dockerfile.signing-service"
     }
   ]
 }

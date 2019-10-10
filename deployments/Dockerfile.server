@@ -17,6 +17,8 @@ COPY ./packages/cosmos-keys ./packages/cosmos-keys
 
 RUN lerna bootstrap \
   --scope=@datawallet/server \
+  --scope=@datawallet/common \
+  --scope=@datawallet/constants \
   --scope=cosmos-api \
   --scope=cosmos-keys \
   && /bin/node-prune

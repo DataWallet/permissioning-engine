@@ -19,7 +19,6 @@ RUN lerna bootstrap \
   --scope=@datawallet/constants \
   --scope=@datawallet/common \
   --scope=@datawallet/bus-stop \
-  --scope=cosmos-api \
   && /bin/node-prune
 
 CMD ["npm", "--prefix", "packages/data-upload-service", "start"]
