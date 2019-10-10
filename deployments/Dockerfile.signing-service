@@ -13,6 +13,8 @@ COPY ./packages/signing-service ./packages/signing-service
 COPY ./packages/common ./packages/common
 COPY ./packages/constants ./packages/constants
 COPY ./packages/bus-stop ./packages/bus-stop
+COPY ./packages/cosmos-api ./packages/cosmos-api
+COPY ./packages/cosmos-keys ./packages/cosmos-keys
 
 RUN lerna bootstrap \
   --scope=@datawallet/signing-service \
@@ -20,6 +22,7 @@ RUN lerna bootstrap \
   --scope=@datawallet/common \
   --scope=@datawallet/bus-stop \
   --scope=cosmos-api \
+  --scope=cosmos-keys \
   && /bin/node-prune
 
 CMD ["npm", "--prefix", "packages/signing-service", "start"]
