@@ -2,6 +2,6 @@
 
 const dashboardServer = require('..');
 
-describe('@datawallet/dashboard-server', () => {
+describe('@datawallet/admin-service', () => {
   it('needs tests');
 });

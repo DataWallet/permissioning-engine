@@ -7,7 +7,7 @@ import {createJWT, isValidJWT} from '../strategies/jwt';
 import {server, passport as passportConfig} from '../config';
 import {createUser, findUser, verifyPassword} from '../models/user';
 
-const debug = debugConfig('dashboard-server:routes:auth');
+const debug = debugConfig('admin-service:routes:auth');
 
 const router = Router();
 

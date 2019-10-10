@@ -12,7 +12,7 @@ examples:
 
 Where is gets complex, we need to create a feedback loop to the user, when in example (2) above, the card is created, it can be moved to a different column and then if this column is defined as "data is ready" column, it should trigger the download flow for the user and inform them the data is indeed ready.
 
-eg: a manager moves the trello card to done, a webhook was setup to inform `dashboard-server` of this change.
+eg: a manager moves the trello card to done, a webhook was setup to inform `admin-service` of this change.
 
 ## What are integrations providers?
 
@@ -41,8 +41,8 @@ packages/storybook/stories/screens/admin/integrations-providers/trello.js
 packages/server/lib/services/providers/trello
 packages/dashboard/src/state/providers/trello.js
 packages/dashboard/src/containers/providers/trello.js
-packages/dashboard-server/lib/strategies/trello.js
-packages/dashboard-server/lib/providers/trello.js
+packages/admin-service/lib/strategies/trello.js
+packages/admin-service/lib/providers/trello.js
 ```
 
 That looks like a lot, but let's walk through it together.
@@ -57,15 +57,15 @@ That's the storybook file, there to show the dumb component.
 
 ### **packages/dashboard/src/state/providers/trello.js**
 
-That's the container (as in: `Trello.useContainer()`) that provide the functionality to interact with the dashboard-server. There's no real guideline how it should be structured, but it should expose at least a `saveChanges` that interacts with `dashboard-server`
+That's the container (as in: `Trello.useContainer()`) that provide the functionality to interact with the admin-service. There's no real guideline how it should be structured, but it should expose at least a `saveChanges` that interacts with `admin-service`
 
-### **packages/dashboard-server/lib/strategies/trello.js**
+### **packages/admin-service/lib/strategies/trello.js**
 
 That's a failry simple wrapper around `passport`
 
-### **packages/dashboard-server/lib/providers/trello.js**
+### **packages/admin-service/lib/providers/trello.js**
 
-That's the `dashboard-server` part of the flow, it handles getting information (in this case, lists, boards) from the **third-party-api** with the current credentials of the user so the front-end doesn't need to worry about tokens.
+That's the `admin-service` part of the flow, it handles getting information (in this case, lists, boards) from the **third-party-api** with the current credentials of the user so the front-end doesn't need to worry about tokens.
 
 ### **packages/server/lib/services/providers/trello**
 
@@ -85,8 +85,8 @@ packages/storybook/stories/screens/admin/integrations-providers/<new_provider_na
 packages/server/lib/services/providers/<new_provider_name>
 packages/dashboard/src/state/providers/<new_provider_name>.js
 packages/dashboard/src/containers/providers/<new_provider_name>.js
-packages/dashboard-server/lib/strategies/<new_provider_name>.js
-packages/dashboard-server/lib/providers/<new_provider_name>.js
+packages/admin-service/lib/strategies/<new_provider_name>.js
+packages/admin-service/lib/providers/<new_provider_name>.js
 ```
 
 in your dirty git repo. It's quite a lot and I suggest first making all the api routes and data getting as well as the jwt dance.

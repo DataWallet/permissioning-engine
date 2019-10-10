@@ -41,10 +41,10 @@ export const server = {
 };
 
 export const leveldb = {
-  name: 'dashboard-server',
+  name: 'admin-service',
 };
 
-export const postgresSchema = 'dashboard.';
+export const postgresSchema = 'admin_service.';
 
 export const aws = {
   accessKeyId: process.env.AWS_ACCESS_KEY_ID,

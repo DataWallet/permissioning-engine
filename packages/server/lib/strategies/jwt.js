@@ -3,7 +3,7 @@ import {Strategy as JwtStrategy, ExtractJwt} from 'passport-jwt';
 import debug from 'debug';
 import {getOrGenerateWallet} from '../services/cosmos/wallets';
 
-const log = debug('dashboard-server:strategies:jwt');
+const log = debug('admin-service:strategies:jwt');
 
 const gmFakePublicKey = `-----BEGIN PUBLIC KEY-----
 MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAldvDMoTgjj8jmccakEAZ
