@@ -11,6 +11,7 @@ import TOPICS from '@datawallet/bus-stop/lib/topics';
 import newTransactionMined from '@datawallet/bus-stop/lib/messages/transaction-mined';
 import {optOutFromUseCases} from './methods/users';
 import {TRANSACTION_STATUS} from '@datawallet/constants/cosmos';
+import {createCluster, getOne as getCluster} from './models/cluster';
 
 const debug = debugConfig('server:app');
 const app = express();
@@ -36,20 +37,30 @@ receiver({
   serviceName: 'signing-service',
   handlers: {
     [TOPICS.OPT_OUT_FROM_USECASES]: async (message, {accept, reject}) => {
-      const {userId, useCaseIds} = message.body;
+      const {userId, companyId, useCaseIds} = message.body;
       try {
-        const transactionHash = await optOutFromUseCases(userId, useCaseIds);
+        const {cosmosRestUrl} = await getCluster(companyId);
+        const transactionHash = await optOutFromUseCases(userId, useCaseIds, {
+          cosmosRestUrl,
+        });
 
         const body = newTransactionMined(
           transactionHash,
           TRANSACTION_STATUS.MINED,
         );
         await send(TOPICS.TRANSACTION_MINED, body);
-
         await accept();
       } catch (e) {
         await reject(e);
       }
+    },
+    [TOPICS.NEW_COMPANY]: async (message, {accept}) => {
+      const {companyId, cosmosRestUrl} = message.body;
+      await createCluster({
+        companyId,
+        cosmosRestUrl,
+      });
+      accept();
     },
   },
 });
