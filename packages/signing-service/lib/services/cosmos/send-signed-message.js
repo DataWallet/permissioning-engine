@@ -15,14 +15,12 @@ export default async function sendSignedMessage(
   wallet = adminData,
   cosmosRestUrl,
 ) {
-  let cosmos = cosmosInstances[cosmosRestUrl];
-  if (!cosmos) {
+  if (!cosmosInstances[cosmosRestUrl]) {
     cosmosInstances[cosmosRestUrl] = new Cosmos(config.cosmosRestUrl, 'engine');
-    cosmos = cosmosInstances[cosmosRestUrl];
   }
 
   const {cosmosAddress, publicKey, privateKey} = wallet;
-  const cosmosResult = await cosmos.send(
+  const cosmosResult = await cosmosInstances[cosmosRestUrl].send(
     cosmosAddress,
     {gas: '5000000', memo: ''},
     action,
