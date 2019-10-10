@@ -109,7 +109,7 @@ dev-cosmos: deps
 
 # -----------------------------------------------------------------------------
 # DASHBOARD
-setup-dashboard: deps
+setup-dashboard: deps migrate-dashboard-database
 	lerna run --stream \
 		--scope=@datawallet/dashboard-server \
 	generate_key_pair

@@ -10,4 +10,4 @@ export const port = Number(process.env.PORT) || 5005;
 const {COSMOS_REST_URL} = require('@datawallet/constants/urls'); // eslint-disable-line
 
 export const cosmosRestUrl = COSMOS_REST_URL;
-export const postgresSchema = process.env.PGSCHEMA || 'signing_service.';
+export const postgresSchema = 'signing_service.';
