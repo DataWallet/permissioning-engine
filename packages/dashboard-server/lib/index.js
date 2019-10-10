@@ -73,8 +73,8 @@ receiver({
   serviceName: 'admin-service',
   handlers: {
     [TOPICS.NEW_REQUEST]: async (message, {accept, reject}) => {
-      const {requestId, userId, companyId, type, payload} = message.body;
       try {
+        const {requestId, userId, companyId, type, payload} = message.body;
         await openTicket({
           action: type,
           requestId,
