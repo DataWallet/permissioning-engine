@@ -12,6 +12,9 @@ function getConfiguration() {
     };
   }
 
+  // need to provide a `connection_details` property that just has `host`,
+  // `port` and `transport` for it to work with AmazonMQ.
+  // https://github.com/amqp/rhea/issues/182
   return {
     connection_details: () => {
       const endpoints = process.env.ACTIVE_MQ_FAILOVER_URLS.split(',');
