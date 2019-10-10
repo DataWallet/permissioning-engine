@@ -2,7 +2,6 @@ import TOPICS from '../topics';
 
 const {NEW_COMPANY} = TOPICS;
 /**
- * @typedef {import('@datawallet/constants/cosmos').Action} Action
  * @typedef {{ id: string, cosmosRestUrl: string }} NewCompany
  *
  * @param { NewCompany } param0
