@@ -48,7 +48,7 @@ export async function getUserChoices(userId) {
   return choices;
 }
 
-export async function optOutFromUseCases(user, useCaseIds) {
+export async function optOutFromUseCases(user, useCaseIds, opts) {
   const wallet = await getOrGenerateWallet(user);
   if (wallet.notPersisted) {
     await persistWallet(user, wallet);
@@ -60,7 +60,7 @@ export async function optOutFromUseCases(user, useCaseIds) {
       sender: wallet.cosmosAddress,
     }),
   );
-  return sendSignedMessage(actions, wallet);
+  return sendSignedMessage(actions, wallet, opts.cosmoRestUrl);
 }
 
 export async function optInToUseCases(user, useCaseIds) {

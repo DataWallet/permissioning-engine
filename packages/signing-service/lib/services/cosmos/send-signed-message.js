@@ -3,13 +3,24 @@ import Cosmos from '@lunie/cosmos-api/src';
 
 import * as config from '../../config';
 
-const cosmos = new Cosmos(config.cosmosRestUrl, 'engine');
 const adminMnemonic =
   'grid swing chef extend cup online cable discover pair arrange siren wire rotate leaf record poet nerve disagree cinnamon noble gas six replace forest';
 export const adminData = getNewWalletFromSeed(adminMnemonic);
 
-// TODO: Remove the default for the wallet parameter
-export default async function sendSignedMessage(action, wallet = adminData) {
+const cosmosInstances = {};
+
+// todo: pass wallet and rethink how we build messages with Sender
+export default async function sendSignedMessage(
+  action,
+  wallet = adminData,
+  cosmosRestUrl,
+) {
+  let cosmos = cosmosInstances[cosmosRestUrl];
+  if (!cosmos) {
+    cosmosInstances[cosmosRestUrl] = new Cosmos(config.cosmosRestUrl, 'engine');
+    cosmos = cosmosInstances[cosmosRestUrl];
+  }
+
   const {cosmosAddress, publicKey, privateKey} = wallet;
   const cosmosResult = await cosmos.send(
     cosmosAddress,
