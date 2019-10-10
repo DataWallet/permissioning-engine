@@ -1,10 +1,6 @@
 import {send} from '@datawallet/bus-stop';
 import {newCompany} from '@datawallet/bus-stop/lib/messages/company';
-import {
-  findByUserId,
-  updatePersonalization,
-  createCompany,
-} from '../lib/models/company';
+import {createCompany} from '../lib/models/company';
 
 const companyName = process.argv[2];
 const cosmosRestUrl = process.argv[3];
