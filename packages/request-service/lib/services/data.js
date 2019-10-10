@@ -34,11 +34,12 @@ export default async function secureLink(req, res) {
       to: email,
       subject: 'Your data lookup',
       body: hasData
-        ? dataEmail(
+        ? await dataEmail(
             `${url.frontend}/requests/${requests[requests.length - 1].requestId}?uid=${user.id}`,
             user.date,
+            user.companyId,
           )
-        : noDataEmail(user.date),
+        : await noDataEmail(user.date, user.companyId),
     });
 
     res.status(200).send();

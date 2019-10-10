@@ -1,13 +1,13 @@
 import {Router} from 'express';
-import {getAllByUserIdAndServiceName} from '../models/third-party-integrations';
+import {getAllByCompanyIdAndServiceName} from '../models/third-party-integrations';
 import * as providers from './providers';
 import jwtAuthenticate from '../utils/jwt-authenticate';
 
 const router = Router();
 
 router.get('/:providerName', jwtAuthenticate, async (req, res) => {
-  const settings = await getAllByUserIdAndServiceName(
-    req.user.id,
+  const settings = await getAllByCompanyIdAndServiceName(
+    req.user.companyId,
     req.params.providerName,
   );
   res.json(settings);

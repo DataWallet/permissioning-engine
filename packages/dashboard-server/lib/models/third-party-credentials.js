@@ -43,6 +43,19 @@ export async function getAllByCompany(companyId) {
   return result.rows.map(thirdPartyCredential);
 }
 
+export async function findByCompanyIdAndServiceName(companyId, serviceName) {
+  const result = await query(
+    `
+    SELECT * FROM ${postgresSchema}third_party_credentials t
+    WHERE t.company_id = $1
+    AND t.service_name = $2
+    LIMIT 1
+  `,
+    [companyId, serviceName],
+  );
+  return thirdPartyCredential(result.rows[0]);
+}
+
 export async function findByUserIdAndServiceName(userId, serviceName) {
   const result = await query(
     `

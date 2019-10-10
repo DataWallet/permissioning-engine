@@ -8,11 +8,6 @@ import FormattedText from '../formatted-text';
 const RequestContainer = ({children, ...props}) => (
   <Container
     {...props}
-    boxBackground={{
-      color: '#30387B',
-      opacity: 0.8,
-      image: 'https://cdn.datawallet.com/images/samba-bg.png',
-    }}
     pad={{vertical: '96px'}}
     justify="center"
     align="center"

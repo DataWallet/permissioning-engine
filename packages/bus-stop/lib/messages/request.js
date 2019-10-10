@@ -1,32 +1,56 @@
-import {ACTIONS} from '@datawallet/constants/cosmos';
+import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
 import TOPICS from '../topics';
 
+const {NEW_REQUEST, UPDATE_REQUEST_STATUS} = TOPICS;
 /**
  * @typedef {import('@datawallet/constants/cosmos').Action} Action
- * @typedef {{ userId: string, requestId: string, companyId: string, type: Action, payload: {[x: string]: any}}} Body
+ * @typedef {{ userId: string, requestId: string, companyId: string, type: Action, payload: {[x: string]: any}}} NewRequest
  *
- * @param { Body } param0
+ * @param { NewRequest } param0
  *
- * @returns {{ topic: NEW_REQUEST, body: Body}}
+ * @returns {{ topic: string, body: NewRequest}}
  */
-export default function newRequest({
-  type,
-  userId,
-  companyId,
-  requestId,
-  payload,
-}) {
+export function newRequest({type, userId, companyId, requestId, payload}) {
   if (!Object.values(ACTIONS).includes(type)) {
-    throw new Error(`Invalid action ${type}`);
+    throw new Error(`Invalid action ${type} for request ${requestId}`);
   }
   return {
-    topic: TOPICS.NEW_REQUEST,
+    topic: NEW_REQUEST,
     body: {
       requestId,
       userId,
       companyId,
       type,
       payload,
+    },
+  };
+}
+
+/**
+ * @typedef {import('@datawallet/constants/cosmos').Status} Status
+ * @typedef {{ requestId: string, companyId: string, status: Status, downloadURL?: string}} UpdateRequestStatus
+ *
+ * @param { UpdateRequestStatus } param0
+ *
+ * @returns {{ topic: string, body: UpdateRequestStatus}}
+ */
+export function updateRequestStatus({
+  requestId,
+  companyId,
+  status,
+  downloadURL,
+}) {
+  if (!Object.values(STATUSES).includes(status)) {
+    throw new Error(`Invalid status ${status} for request ${requestId}`);
+  }
+
+  return {
+    topic: UPDATE_REQUEST_STATUS,
+    body: {
+      requestId,
+      companyId,
+      status,
+      downloadURL,
     },
   };
 }

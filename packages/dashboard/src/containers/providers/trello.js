@@ -36,19 +36,24 @@ function TrelloProvider({match: {params}}) {
   const [selectedFailureList, setSelectedFailureList] = useState(null);
 
   const shouldSaveBoard =
-    selectedBoard && selectedBoard !== apiSettings[requestType].selectedBoard;
+    selectedBoard &&
+    selectedBoard !== R.path([requestType, 'selectedBoard'], apiSettings);
   const shouldSaveInitialList =
     selectedInitialList &&
-    selectedInitialList !== apiSettings[requestType].selectedInitialList;
+    selectedInitialList !==
+      R.path([requestType, 'selectedInitialList'], apiSettings);
   const shouldSaveFinalList =
     selectedFinalList &&
-    selectedFinalList !== apiSettings[requestType].selectedFinalList;
+    selectedFinalList !==
+      R.path([requestType, 'selectedFinalList'], apiSettings);
   const shouldSaveSuccessList =
     selectedSuccessList &&
-    selectedSuccessList !== apiSettings[requestType].selectedSuccessList;
+    selectedSuccessList !==
+      R.path([requestType, 'selectedSuccessList'], apiSettings);
   const shouldSaveFailureList =
     selectedFailureList &&
-    selectedFailureList !== apiSettings[requestType].selectedFailureList;
+    selectedFailureList !==
+      R.path([requestType, 'selectedFailureList'], apiSettings);
 
   const canSave =
     !saving &&

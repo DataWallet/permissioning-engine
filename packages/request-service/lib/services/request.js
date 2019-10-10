@@ -6,11 +6,12 @@ import {confirmEmail} from '../helpers/templates';
 
 const log = debug('request-service:request');
 
-async function sendConfirmationEmail(userID, {id, code}, callback) {
+async function sendConfirmationEmail(user, {id, code}, callback) {
+  const {id: userID, companyId} = user;
   const to = id;
   const subject = 'Your confirmation link from Samba TV';
   const link = `${url.backend}/data-lookup/confirm?id=${userID}&email=${id}&code=${code}&callback=${callback}`;
-  const body = confirmEmail(link);
+  const body = await confirmEmail(link, companyId);
 
   await sendEmail({to, subject, body});
 }
@@ -24,7 +25,7 @@ export default async function request(req, res) {
       // instead return the unique id associated with the request so we can move to the confirm page
       res.status(200).json({id: user.id});
     } else {
-      await sendConfirmationEmail(user.id, user.emails[0], req.query.callback);
+      await sendConfirmationEmail(user, user.emails[0], req.query.callback);
       res.status(200).send();
     }
   } catch (e) {

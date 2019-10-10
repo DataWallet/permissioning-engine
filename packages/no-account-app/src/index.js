@@ -9,6 +9,7 @@ import prepareTranslationsMessages from '@datawallet/intl';
 import translations from './translations';
 
 import App from './app';
+import Theme from './state/theme';
 
 const {searchParams} = new URL(window.location.href);
 const hidden = searchParams.get('hidden');
@@ -25,7 +26,9 @@ prepareTranslationsMessages(translations).then(messages => {
         locale={navigator.language}
         textComponent={Text}
       >
-        <App />
+        <Theme.Provider>
+          <App />
+        </Theme.Provider>
       </IntlProvider>
     </BrowserRouter>,
     document.getElementById('root'),

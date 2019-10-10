@@ -1,5 +1,6 @@
 import {S3} from 'aws-sdk';
 
+const DAY = 60 * 60 * 24;
 /**
  *
  * @param {{
@@ -36,10 +37,11 @@ export default async function getS3FileDownloadURL({
       throw new Error('File not found');
     }
 
-    return s3.getSignedUrlPromise('getObject', {
+    return s3.getSignedUrl('getObject', {
       Bucket,
       Key,
-      Expires: 60 * 60 * 24, // 1 day TODO: is this ok?
+      // Presigning does not support expiry time greater than a week with SigV4 signing.
+      Expires: 7 * DAY, // TODO: is this ok?
     });
   } catch (e) {
     throw new Error('File not found');

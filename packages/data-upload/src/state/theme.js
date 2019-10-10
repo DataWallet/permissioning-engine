@@ -1,5 +1,4 @@
 import {useState, useEffect, useCallback} from 'react';
-// import {useState, useEffect} from 'react';
 import {createContainer} from 'unstated-next';
 import makeTheme from '@datawallet/ui/theme';
 import {
@@ -8,7 +7,6 @@ import {
 } from '@datawallet/constants/urls';
 import * as R from 'ramda';
 import Request from './request';
-// import debounce from 'lodash/debounce';
 
 const KEY = 'D.A.S.H.B.O.A.R.D/theme';
 function readLocalTheme() {
@@ -23,12 +21,6 @@ function readLocalTheme() {
 function writeLocalTheme(theme) {
   localStorage.setItem(KEY, JSON.stringify(theme));
 }
-
-// const debouncedUploadTheme = debounce(
-//   (editPersonalization, companyId, newTheme) =>
-//     editPersonalization(companyId, newTheme),
-//   1000,
-// );
 
 export function useSyncedTheme() {
   const {request} = Request.useContainer();

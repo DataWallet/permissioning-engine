@@ -11,7 +11,7 @@ async function sendConfirmationEmail(userID, {id, code}, callback) {
   const to = id;
   const subject = 'Your confirmation link from Samba TV';
   const link = `${url.backend}/data-lookup/confirm?id=${userID}&email=${id}&code=${code}&callback=${callback}`;
-  const body = confirmEmail(link);
+  const body = await confirmEmail(link);
 
   await sendEmail({to, subject, body});
 }
@@ -37,7 +37,7 @@ export default async function verify(req, res) {
 
     if (email) {
       const emailData = user.emails.find(e => e.id === email);
-      await sendConfirmationEmail(id, emailData, req.query.callback);
+      await sendConfirmationEmail(user, emailData, req.query.callback);
     } else if (phone) {
       const phoneData = user.phones.find(p => p.id === phone);
       await sendConfirmationPhone(phoneData);
