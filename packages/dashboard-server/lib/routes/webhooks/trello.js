@@ -7,7 +7,7 @@ import {
   DASHBOARD_BACK_END_URL,
   DATA_UPLOAD_BUCKET,
 } from '@datawallet/constants/urls';
-import {ACTIONS} from '@datawallet/constants/cosmos';
+import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
 import {send} from '@datawallet/bus-stop';
 import getS3FileDownloadURL from '@datawallet/common/node/aws/get-s3-file-download-url';
 import {updateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
@@ -100,7 +100,7 @@ webhooks.post(`/download-complete/:companyId`, async (req, res) => {
     updateRequestStatus({
       requestId,
       companyId,
-      status: 'download-ready',
+      status: STATUSES.DOWNLOAD_READY,
       downloadURL: await getS3FileDownloadURL({
         Bucket: DATA_UPLOAD_BUCKET,
         Key: requestId,
@@ -139,7 +139,7 @@ webhooks.post(`/deletion-complete/:companyId`, async (req, res) => {
     updateRequestStatus({
       requestId,
       companyId,
-      status: 'delete',
+      status: STATUSES.DELETED,
     }),
   );
   return end();
@@ -200,8 +200,8 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
       companyId,
       status:
         listId === settings.selectedSuccessList
-          ? 'download-ready'
-          : 'no-data-found',
+          ? STATUSES.DOWNLOAD_READY
+          : STATUSES.NO_DATA_FOUND,
       downloadURL,
     }),
   );

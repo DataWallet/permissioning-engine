@@ -247,7 +247,7 @@ function createCard({accessToken, idList, name, desc, due}) {
 /**
  *
  * @param {{
- * action: 'lookup'|'delete'|'download'
+ * action: import('@datawallet/constants/cosmos').Action
  * requestId: string
  * companyId: string
  * userId: string
