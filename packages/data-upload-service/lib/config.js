@@ -10,7 +10,7 @@ const {
 } = require('@datawallet/constants/urls'); // eslint-disable-line
 
 export const server = {
-  port: process.env.PORT || '5002',
+  port: +process.env.PORT || 5002,
   backendURL: DATA_UPLOAD_BACK_END_URL,
   frontendURL: DATA_UPLOAD_FRONT_END_URL,
 };

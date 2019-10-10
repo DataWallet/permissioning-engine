@@ -58,7 +58,7 @@ export async function getConnection(config = defaultConfig) {
  *
  * @param {object} options the options object we use to configure the receiver
  * @param {string}                        options.serviceName the name of the service you want to register
- * @param {{[x: string]: MessageHandler}} options.handlers the message handlers
+ * @param {{[x in TOPICS]: MessageHandler}} options.handlers the message handlers
  * @param {Container.ConnectionDetails=}   options.config the optional AMQP (rhea) configuration
  * @param {Container.Connection=}          options.connection the optional connection object to use to send
  */

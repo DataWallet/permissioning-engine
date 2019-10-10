@@ -1,60 +1,26 @@
 // eslint-disable-next-line import/order
-import {server} from './config';
+import {server, postgresSchema} from './config';
 
-import bodyParser from 'body-parser';
-import cors from 'cors';
-import express from 'express';
-import logger from 'morgan';
+import {resolve, join} from 'path';
 import debug from 'debug';
-import errorHandler from '@datawallet/common/node/express-middleware/error-handler';
-import {receiver} from '@datawallet/bus-stop';
+import createExpressApp from '@datawallet/common/node/service-base';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 import routes from './routes';
 import * as requests from './models/requests';
 
-const app = express();
+const serviceName = 'data-upload-service';
+const log = debug(`${serviceName}:index`);
 
-const log = debug('data-upload-service:index');
-
-app.use(
-  logger(
-    ':remote-addr :method :url :status :res[content-length] - :response-time ms',
-    {
-      skip: req => req.method === 'OPTIONS',
-    },
-  ),
-);
-app.use(bodyParser.json());
-
-app.use(
-  cors({
-    origin: server.frontendURL,
-  }),
-);
-
-app.options(
-  '*',
-  cors({
-    origin: server.frontendURL,
-  }),
-);
-// health check
-app.get('/', (_, res) => res.status(200).send());
-app.use('/', routes);
-app.use('*', (req, res, next) => {
-  next({
-    code: 404,
-    message: 'Not found',
-  });
-});
-
-app.use(errorHandler(log));
-
-app.set('port', server.port);
-
-receiver({
-  serviceName: 'data-upload-service',
-  handlers: {
+createExpressApp({
+  serviceName,
+  port: server.port,
+  postgres: {
+    migrationsDir: resolve(
+      join(__dirname, 'services', 'database', 'migrations'),
+    ),
+    schemaName: postgresSchema,
+  },
+  busMessagesHandlers: {
     [TOPICS.NEW_REQUEST]: async (message, {accept, reject}) => {
       try {
         const {requestId, companyId, userId} = message.body;
@@ -66,8 +32,11 @@ receiver({
       }
     },
   },
-});
-
-app.listen(app.get('port'), () => {
-  log(`Server is running on port ${app.get('port')}`);
-});
+})
+  .then(app => {
+    app.use('/', routes);
+  })
+  .catch(err => {
+    log(err.message);
+    process.exit(1);
+  });
