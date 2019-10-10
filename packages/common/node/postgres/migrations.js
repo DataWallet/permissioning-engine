@@ -4,14 +4,15 @@ import {join} from 'path';
 import chalk from 'chalk';
 import {query} from './query';
 
-const updateLastMigrationAndClose = async (
+const updateLastMigrationAndClose = async ({
   migrationId,
   nextMigrationToRun,
   appliedMigrations,
   schema,
-) => {
+  logger,
+}) => {
   if (migrationId !== nextMigrationToRun) {
-    console.log(
+    logger(
       `${chalk.whiteBright('Storing last migrated file in database...')}\n`,
     );
     await query(
@@ -21,18 +22,25 @@ const updateLastMigrationAndClose = async (
   }
 
   if (appliedMigrations === 0) {
-    console.log(`${chalk.whiteBright('No migrations were applied')}\n`);
+    logger(`${chalk.whiteBright('No migrations were applied')}\n`);
   } else if (appliedMigrations === 1) {
-    console.log(`${chalk.whiteBright('1 migration was applied')}\n`);
+    logger(`${chalk.whiteBright('1 migration was applied')}\n`);
   } else {
-    console.log(
+    logger(
       `${chalk.whiteBright(`${appliedMigrations} migrations were applied`)}\n`,
     );
   }
 };
 
-const migrate = async (schema, migrationsFolder) => {
-  console.log(`${chalk.cyan('Running migrations:')}\n`);
+const migrate = async (schema, migrationsFolder, logger = console.log) => {
+  logger(`${chalk.cyan('Running migrations:')}\n`);
+
+  await query('CREATE EXTENSION IF NOT EXISTS citext WITH SCHEMA public');
+  await query('CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA public');
+  await query(`CREATE SCHEMA IF NOT EXISTS ${schema.split('.')[0]}`);
+  await query(
+    `CREATE TABLE IF NOT EXISTS ${schema}migrations(last_completed_migration SMALLINT)`,
+  );
 
   let result = await query(
     `SELECT last_completed_migration FROM ${schema}migrations LIMIT 1;`,
@@ -48,7 +56,7 @@ const migrate = async (schema, migrationsFolder) => {
     : 0;
   let migrationId = nextMigrationToRun;
 
-  console.log(
+  logger(
     `${chalk.whiteBright(
       `Last applied migration was: ${nextMigrationToRun}`,
     )}\n`,
@@ -68,20 +76,21 @@ const migrate = async (schema, migrationsFolder) => {
       try {
         await query(script.replace(/\$\{schema\}/g, schema));
       } catch (error) {
-        console.log(`Applying ${fileName}... ${chalk.red('ERROR')}\n`);
-        console.log(`${chalk.red(error)}\n`);
-        await updateLastMigrationAndClose(
-          migrationId - 1,
+        logger(`Applying ${fileName}... ${chalk.red('ERROR')}\n`);
+        logger(`${chalk.red(error)}\n`);
+        await updateLastMigrationAndClose({
+          migrationId: migrationId - 1,
           nextMigrationToRun,
           appliedMigrations,
           schema,
-        );
+          logger,
+        });
         return;
       }
-      console.log(`Applying ${fileName}... ${chalk.green('OK')}\n`);
+      logger(`Applying ${fileName}... ${chalk.green('OK')}\n`);
       appliedMigrations += 1;
     } else {
-      console.log(
+      logger(
         `${chalk.yellow(
           `Skipping ${fileName} as it was already applied...`,
         )}\n`,
@@ -89,12 +98,13 @@ const migrate = async (schema, migrationsFolder) => {
     }
   }
 
-  await updateLastMigrationAndClose(
+  await updateLastMigrationAndClose({
     migrationId,
     nextMigrationToRun,
     appliedMigrations,
     schema,
-  );
+    logger,
+  });
 };
 
 export default migrate;
