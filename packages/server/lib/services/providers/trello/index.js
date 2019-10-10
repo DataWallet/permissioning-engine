@@ -3,7 +3,7 @@ import {Router} from 'express';
 import {isDev} from '@datawallet/constants/environment';
 import {BACK_END_URL} from '@datawallet/constants/urls';
 import {ACTIONS} from '@datawallet/constants/cosmos';
-import addDays from 'date-fns/add_days';
+import addDays from 'date-fns/addDays';
 import debug from 'debug';
 
 import redis from '../../redis';

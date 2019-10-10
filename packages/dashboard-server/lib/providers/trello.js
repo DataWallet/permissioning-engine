@@ -5,7 +5,7 @@ import {
   DATA_UPLOAD_FRONT_END_URL,
   DASHBOARD_BACK_END_URL,
 } from '@datawallet/constants/urls';
-import addDays from 'date-fns/add_days';
+import addDays from 'date-fns/addDays';
 import strategy from '../strategies/trello';
 import {passport} from '../config';
 import {
