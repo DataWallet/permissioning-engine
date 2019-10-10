@@ -34,8 +34,8 @@ const requestLogger = logger(
  * serviceName: string
  * port: number
  * frontendURL?: string
- * passportStrategies: {[x: string]: any}
- * busMessagesHandlers: {[x: string]: import('@datawallet/bus-stop').MessageHandler}
+ * passportStrategies?: {[x: string]: any}
+ * busMessagesHandlers?: {[x: string]: import('@datawallet/bus-stop').MessageHandler}
  * postgres?: PostgresBootstrapOptions
  * }} param0
  */
@@ -68,7 +68,7 @@ export default async function createExpressApp({
 
   let closeBusConnection;
   if (usesBus) {
-    closeBusConnection = receiver({
+    closeBusConnection = await receiver({
       serviceName,
       handlers: busMessagesHandlers,
     });

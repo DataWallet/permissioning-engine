@@ -33,11 +33,18 @@ const updateLastMigrationAndClose = async ({
 };
 
 const migrate = async (schema, migrationsFolder, logger = console.log) => {
+  if (schema.charAt(schema.length - 1) !== '.') {
+    throw new Error(
+      `Error before applying any migration: schema should end with a dot, received \`${schema}\``,
+    );
+  }
+
   logger(`${chalk.cyan('Running migrations:')}\n`);
+  const trimmedSchema = schema.split('.')[0];
 
   await query('CREATE EXTENSION IF NOT EXISTS citext WITH SCHEMA public');
   await query('CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA public');
-  await query(`CREATE SCHEMA IF NOT EXISTS ${schema.split('.')[0]}`);
+  await query(`CREATE SCHEMA IF NOT EXISTS ${trimmedSchema}`);
   await query(
     `CREATE TABLE IF NOT EXISTS ${schema}migrations(last_completed_migration SMALLINT)`,
   );

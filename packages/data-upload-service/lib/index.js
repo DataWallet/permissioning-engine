@@ -20,7 +20,7 @@ createExpressApp({
     ),
     schemaName: postgresSchema,
   },
-  messageBusHandlers: {
+  busMessagesHandlers: {
     [TOPICS.NEW_REQUEST]: async (message, {accept, reject}) => {
       try {
         const {requestId, companyId, userId} = message.body;
