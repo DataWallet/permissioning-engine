@@ -1,5 +1,5 @@
 // eslint-disable-next-line import/order
-import {server} from './config';
+import {server, postgresSchema} from './config';
 
 import {resolve, join} from 'path';
 import debug from 'debug';
@@ -18,6 +18,7 @@ createExpressApp({
     migrationsDir: resolve(
       join(__dirname, 'services', 'database', 'migrations'),
     ),
+    schemaName: postgresSchema,
   },
   messageBusHandlers: {
     [TOPICS.NEW_REQUEST]: async (message, {accept, reject}) => {
@@ -31,6 +32,11 @@ createExpressApp({
       }
     },
   },
-}).then(app => {
-  app.use('/', routes);
-});
+})
+  .then(app => {
+    app.use('/', routes);
+  })
+  .catch(err => {
+    log(err.message);
+    process.exit(1);
+  });

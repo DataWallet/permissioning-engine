@@ -48,7 +48,10 @@ export default async function createExpressApp({
   postgres,
 }) {
   if (port == null) {
-    throw new Error('`port` missing');
+    throw new Error(`Service bootstrap error:\`port\` missing`);
+  }
+  if (!serviceName) {
+    throw new Error(`Service bootstrap error:\`serviceName\` missing`);
   }
   const log = debug(`${serviceName}:service-base`);
   const app = express();
@@ -82,6 +85,16 @@ export default async function createExpressApp({
   }
 
   if (usesPostgres) {
+    if (!postgres.schemaName) {
+      throw new Error(
+        `Service bootstrap error:\`postgres.schemaName\` missing`,
+      );
+    }
+    if (!postgres.migrationsDir) {
+      throw new Error(
+        `Service bootstrap error:\`postgres.migrationsDir\` missing`,
+      );
+    }
     const {default: migrate} = await import('./postgres/migrations');
     await migrate(postgres.schemaName, postgres.migrationsDir, log);
   }

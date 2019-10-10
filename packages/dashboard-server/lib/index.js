@@ -46,23 +46,28 @@ createExpressApp({
     ),
     schemaName: postgresSchema,
   },
-}).then(app => {
-  const PGSessionStore = pgSession(session);
-  app.use(
-    session({
-      secret: server.sessionSecret,
-      resave: false,
-      saveUninitialized: false,
-      unset: 'destroy',
-      store: new PGSessionStore({
-        pool,
-        schemaName: 'dashboard',
-        tableName: 'user_sessions',
+})
+  .then(app => {
+    const PGSessionStore = pgSession(session);
+    app.use(
+      session({
+        secret: server.sessionSecret,
+        resave: false,
+        saveUninitialized: false,
+        unset: 'destroy',
+        store: new PGSessionStore({
+          pool,
+          schemaName: 'dashboard',
+          tableName: 'user_sessions',
+        }),
       }),
-    }),
-  );
+    );
 
-  Object.keys(routes).forEach(routeName => {
-    app.use(`/${routeName}`, routes[routeName]);
+    Object.keys(routes).forEach(routeName => {
+      app.use(`/${routeName}`, routes[routeName]);
+    });
+  })
+  .catch(err => {
+    log(err);
+    process.exit(1);
   });
-});
