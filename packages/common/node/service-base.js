@@ -9,6 +9,8 @@ import passport from 'passport';
 
 import {receiver} from '@datawallet/bus-stop';
 
+import errorHandler from './express-middleware/error-handler';
+
 logger.token('user', req =>
   typeof req.user === 'object' && req.user
     ? req.user.id
@@ -55,14 +57,21 @@ export default async function createExpressApp({
   app.use(requestLogger);
   app.use(bodyParser.json());
 
-  if (busMessagesHandlers && Object.keys(busMessagesHandlers).length) {
-    receiver({
+  const usesBus =
+    busMessagesHandlers && Object.keys(busMessagesHandlers).length;
+  const usesPassport =
+    passportStrategies && Object.keys(passportStrategies).length;
+  const usesPostgres = postgres && Object.keys(postgres).length;
+
+  let closeBusConnection;
+  if (usesBus) {
+    closeBusConnection = receiver({
       serviceName,
       handlers: busMessagesHandlers,
     });
   }
 
-  if (passportStrategies && Object.keys(passportStrategies).length) {
+  if (usesPassport) {
     app.use(passport.initialize());
     passport.serializeUser((user, done) => done(null, user));
     passport.deserializeUser((user, done) => done(null, user));
@@ -72,7 +81,7 @@ export default async function createExpressApp({
     });
   }
 
-  if (postgres && Object.keys(postgres).length) {
+  if (usesPostgres) {
     const {default: migrate} = await import('./postgres/migrations');
     await migrate(postgres.schemaName, postgres.migrationsDir, log);
   }
@@ -92,16 +101,19 @@ export default async function createExpressApp({
   }
 
   app.get('/', (req, res) => res.status(200).send());
+  app.use(errorHandler(log));
 
   const server = app.listen(app.get('port'), () => {
     log(`Server is running on port ${app.get('port')}`);
   });
 
   process.on('SIGUSR2', async () => {
-    if (postgres && Object.keys(postgres).length) {
-      const {pool} = await import('./postgres/query');
-      await pool.end();
-    }
+    await Promise.all(
+      [
+        closeBusConnection && closeBusConnection(),
+        usesPostgres && import('./postgres/query').then(({pool}) => pool.end()),
+      ].filter(Boolean),
+    );
     server.close();
     process.exit(0);
   });
