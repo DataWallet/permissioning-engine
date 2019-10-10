@@ -57,7 +57,7 @@ createExpressApp({
         unset: 'destroy',
         store: new PGSessionStore({
           pool,
-          schemaName: 'dashboard',
+          schemaName: postgresSchema.split('.')[0],
           tableName: 'user_sessions',
         }),
       }),

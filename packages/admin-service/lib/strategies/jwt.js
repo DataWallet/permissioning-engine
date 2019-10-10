@@ -4,7 +4,7 @@ import debug from 'debug';
 import {passport, server} from '../config';
 import {findUser} from '../models/user';
 
-const log = debug('dashboard-server:strategies:jwt');
+const log = debug('admin-service:strategies:jwt');
 
 const {publicKey, privateKey} = passport.jwt;
 

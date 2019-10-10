@@ -62,13 +62,13 @@ dev-cosmos: deps
 # DASHBOARD
 setup-dashboard: deps
 	lerna run --stream \
-		--scope=@datawallet/dashboard-server \
+		--scope=@datawallet/admin-service \
 	generate_key_pair
 
 .PHONY: create-dashboard-user
 create-dashboard-user: setup-dashboard
 	lerna exec \
-		--scope=@datawallet/dashboard-server \
+		--scope=@datawallet/admin-service \
 	-- yarn create_user
 
 .PHONY: dev-dashboard
@@ -76,7 +76,7 @@ dev-dashboard: setup-dashboard
 	docker-compose up -d db_dev
 	lerna run --stream \
 		--scope=@datawallet/dashboard \
-		--scope=@datawallet/dashboard-server \
+		--scope=@datawallet/admin-service \
 	dev
 
 # -----------------------------------------------------------------------------

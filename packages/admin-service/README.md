@@ -1,4 +1,4 @@
-# `@datawallet/dashboard-server`
+# `@datawallet/admin-service`
 
 > TODO: description
 

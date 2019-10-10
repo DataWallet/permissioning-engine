@@ -9,16 +9,16 @@ WORKDIR /usr/src/app
 
 COPY package.json lerna.json ./
 COPY yarn.lock ./
-COPY ./packages/dashboard-server ./packages/dashboard-server
+COPY ./packages/admin-service ./packages/admin-service
 COPY ./packages/constants ./packages/constants
 COPY ./packages/common ./packages/common
 COPY ./packages/bus-stop ./packages/bus-stop
 
 RUN lerna bootstrap \
-  --scope=@datawallet/dashboard-server \
+  --scope=@datawallet/admin-service \
   --scope=@datawallet/constants \
   --scope=@datawallet/common \
   --scope=@datawallet/bus-stop \
   && /bin/node-prune
 
-CMD ["npm", "--prefix", "packages/dashboard-server", "start"]
+CMD ["npm", "--prefix", "packages/admin-service", "start"]

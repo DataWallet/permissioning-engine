@@ -22,7 +22,7 @@ response=$(curl $server/auth/register \
 echo
 echo
 if [ $response -eq 000 ]; then
-    echo "Couldnt create user. Are you sure \`dashboard-server\` is running?";
+    echo "Couldnt create user. Are you sure \`admin-service\` is running?";
     echo
     exit 1;
 elif [ $response -eq 204 ]; then
