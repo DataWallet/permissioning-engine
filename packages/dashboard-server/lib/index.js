@@ -9,13 +9,15 @@ import logger from 'morgan';
 import debug from 'debug';
 import passport from 'passport';
 import session from 'express-session';
+import pgSession from 'connect-pg-simple';
 
+import {pool} from '@datawallet/common/node/postgres/query';
 import {receiver} from '@datawallet/bus-stop';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
-import {openTicket} from './providers/trello';
 
-import * as strategies from './strategies';
 import * as routes from './routes';
+import * as strategies from './strategies';
+import {openTicket} from './providers/trello';
 
 const app = express();
 
@@ -37,11 +39,19 @@ app.use(
 );
 app.use(bodyParser.json());
 app.use(passport.initialize());
+
+const PGSessionStore = pgSession(session);
 app.use(
   session({
     secret: server.sessionSecret,
+    resave: false,
     saveUninitialized: false,
     unset: 'destroy',
+    store: new PGSessionStore({
+      pool,
+      schemaName: 'dashboard',
+      tableName: 'user_sessions',
+    }),
   }),
 );
 
