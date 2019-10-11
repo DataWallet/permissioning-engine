@@ -1,5 +1,5 @@
 import {stringify} from 'querystring';
-import {BACK_END_URL} from '@datawallet/constants/urls';
+import {REQUEST_SERVICE_URL} from '@datawallet/constants/urls';
 import {isDev} from '@datawallet/constants/environment';
 
 const {searchParams} = new URL(window.location.href);
@@ -18,7 +18,7 @@ const companyId = (() => {
 
 export {companyId};
 
-const SERVICE_URL = `${BACK_END_URL}/data-lookup`;
+const SERVICE_URL = `${REQUEST_SERVICE_URL}/data-lookup`;
 // url the server should redirect to after confirming an identity
 // :id will be replaced by the correct ID on the server
 const CONFIRM_URL = `${window.origin}/confirm-identity/:id?cid=${companyId}`;

@@ -70,7 +70,7 @@ export const DASHBOARD_FRONT_END_URL = buildWellKnownURL(
 export const DATA_UPLOAD_SERVICE_URL = buildWellKnownURL(
   'DATA_UPLOAD_SERVICE_URL',
   5002,
-  'data-upload-backend',
+  'data-upload-service',
 );
 
 export const DATA_UPLOAD_FRONT_END_URL = buildWellKnownURL(
