@@ -47,7 +47,7 @@ function isActionableRequest(body, listIds) {
 const webhooks = Router();
 
 function verifyRequestAuthenticity(req, res, next) {
-  if (isDev) {
+  if (isDev || req.method === 'HEAD') {
     next();
     return;
   }
