@@ -4,6 +4,7 @@ import passport from 'passport';
 import {send} from '@datawallet/bus-stop/lib';
 import {newRequest} from '@datawallet/bus-stop/lib/messages/request';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 
 import {createRequest} from './models/request';
 import {SIGNING_SERVICE_URL} from '../../config';

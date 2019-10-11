@@ -6,6 +6,7 @@ import {SIGNING_SERVICE_URL} from '@datawallet/constants/urls';
 
 const router = Router();
 
+router.use(passport.authenticate('jwt', {session: false}));
 router.get(
   '/',
   wrapRoute(async (req, res) => {

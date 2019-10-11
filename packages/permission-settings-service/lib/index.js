@@ -26,7 +26,7 @@ createExpressApp({
     schemaName: config.postgresSchema,
   },
   busMessagesHandlers: {
-    [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK]: (message, {accept}) => {},
+    [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK]: () => {},
     [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_ERR]: () => {},
   },
   passportStrategies: strategies,
