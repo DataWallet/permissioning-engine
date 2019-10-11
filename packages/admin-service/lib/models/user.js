@@ -16,6 +16,7 @@ import {setRole} from './permissions';
  * companyId: string
  * resetPwdToken?: string
  * resetPwdExp?: Date
+ * pending: boolean
  * }} SafeUser
  * @typedef {SafeUser & {password: string} & Permission} User
  *
@@ -34,6 +35,7 @@ const user = row => {
     companyId: row.company_id,
     resetPwdToken: row.reset_pwd_token,
     resetPwdExp: row.reset_pwd_exp,
+    pending: Boolean(row.confirm_token),
     role: getRoleName(row.permissions || []),
     permissions: row.permissions || [],
   };
@@ -88,6 +90,22 @@ export const getOne = async id => {
   );
   return user(result.rows[0]);
 };
+
+export async function getAllByCompanyId(companyId) {
+  const result = await query(
+    `
+    SELECT * FROM ${postgresSchema}users
+    LEFT JOIN ${postgresSchema}user_permissions
+    ON user_permissions.user_id = users.id
+    WHERE users.company_id = $1
+    `,
+    [companyId],
+  );
+
+  return result.rows.map(row =>
+    omit(user(row), ['password', 'resetPwdToken', 'resetPwdExp']),
+  );
+}
 
 /**
  *
