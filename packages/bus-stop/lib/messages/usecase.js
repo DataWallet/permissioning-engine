@@ -17,19 +17,4 @@ export function newOptOutFromUseCases({userId, useCaseIds}) {
   };
 }
 
-/**
- * @typedef {{ userId: string, useCaseIds: string[] }} OptOutOKBody
- *
- * @param {{ userId: string, useCaseIds: string[] }} param0
- *
- * @returns {{ topic: TOPICS.COSMOS.OPT_OUT_FROM_USECASES_OK, body: OptOutOKBody}}
- */
-export function newOptOutFromUseCasesOK({userId, useCaseIds}) {
-  return {
-    topic: TOPICS.COSMOS.OPT_OUT_FROM_USECASES_OK,
-    body: {
-      userId,
-      useCaseIds,
-    },
-  };
-}
+export function newOptInToUseCases() {}

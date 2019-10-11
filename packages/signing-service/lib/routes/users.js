@@ -8,13 +8,12 @@ const router = Router();
 router.get(
   '/:userId/data-point-group-requests',
   wrapRoute(async (req, res) => {
-    const {companyId, userId} = req.params;
-
+    const {userId} = req.params;
+    const {companyId} = req.query;
     const {cosmosRestUrl} = await getCluster(companyId);
-
     const response = await cosmosFetch(
       cosmosRestUrl,
-      `permissions/${userId}/data-point-group-requests`,
+      `permissions/users/${userId}/data-point-group-requests`,
     );
     res.json(response);
   }),

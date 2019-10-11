@@ -7,10 +7,7 @@ import TOPICS from '../topics';
  *
  * @returns {{ topic: COSMOS_OPT_OUT_FROM_USECASES_OK, body: Body}}
  */
-export default function newCosmosOptOutFromUseCasesOk({
-  useCaseIds,
-  transactionHash,
-}) {
+export function newCosmosOptOutFromUseCasesOk({useCaseIds, transactionHash}) {
   return {
     topic: TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK,
     body: {
@@ -19,3 +16,5 @@ export default function newCosmosOptOutFromUseCasesOk({
     },
   };
 }
+
+export function newCosmosOptInToUseCasesOk() {}

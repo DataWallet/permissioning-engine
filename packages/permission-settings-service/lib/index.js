@@ -11,6 +11,7 @@ import choicesRoutes from './services/choices/routes';
 import dataPointGroupsRoutes from './services/data-point-groups/routes';
 import useCaseCategoriesRoutes from './services/use-case-categories/routes';
 import useCaseRoutes from './services/use-cases/routes';
+import requestRoutes from './services/requests/routes';
 import * as config from './config';
 import * as strategies from './strategies';
 
@@ -39,6 +40,7 @@ createExpressApp({
     // TODO don't mount these under /users
     app.use('/users', activityRoutes);
     app.use('/users', choicesRoutes);
+    app.use('/users', requestRoutes);
   })
   .catch(e => {
     log(e.message);
