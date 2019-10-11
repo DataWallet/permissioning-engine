@@ -4,12 +4,15 @@ import {query} from '@datawallet/common/node/postgres/query';
 import {postgresSchema} from '../../../config';
 
 /**
+ * @typedef {import('@datawallet/constants/cosmos').Action} Action
+ * @typedef {import('@datawallet/constants/cosmos').Status} Status
+ *
  * @param {*} row
  * @typedef {{
  *  id: string
  *  userId: string
- *  action: string
- *  status: string
+ *  action: Action
+ *  status: Status
  *  requestedTs: number
  *  doneTs: number
  *  dataPointGroupIds: string[]
@@ -73,11 +76,10 @@ export async function getRequest(requestId) {
 }
 
 /**
- *
  * @param {string} requestId
- * @param {{[x: string]: any}} updates
+ * @param {Status} status
  */
-export async function updateRequest(requestId, {doneTs, status}) {
+export async function updateRequest(requestId, status) {
   return query(
     `UPDATE ${postgresSchema}requests
       SET (
@@ -85,6 +87,6 @@ export async function updateRequest(requestId, {doneTs, status}) {
         status = $2
       )
       WHERE id = $3`,
-    [new Date(), doneTs, status, requestId],
+    [new Date(), status, requestId],
   );
 }
