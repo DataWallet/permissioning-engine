@@ -23,11 +23,12 @@
     "url": "git+https://github.com/DataWallet/user-facing.git"
   },
   "scripts": {
-    "dev": "DEBUG=request-service:* nodemon --watch lib -r esm lib/bin/index.js",
-    "start": "DEBUG=request-service:* node -r esm lib/bin/index.js",
+    "dev": "DEBUG=permission-settings-service:* nodemon --watch lib -r esm lib/index.js",
+    "start": "DEBUG=permission-settings-service:* node -r esm lib/index.js",
     "test": "ava || exit 0"
   },
   "dependencies": {
+    "@datawallet/bus-stop": "^0.0.0",
     "@datawallet/common": "^0.0.0",
     "@datawallet/constants": "^0.0.0",
     "@lunie/cosmos-api": "^0.0.22-dw",
@@ -39,9 +40,12 @@
     "dotenv": "^8.1.0",
     "express": "^4.17.1",
     "helmet": "^3.21.1",
+    "isomorphic-fetch": "^2.2.1",
+    "jsonwebtoken": "^8.5.1",
     "lodash": "^4.17.15",
     "morgan": "^1.9.1",
     "passport": "^0.4.0",
+    "passport-jwt": "^4.0.0",
     "redis": "^2.8.0"
   },
   "devDependencies": {

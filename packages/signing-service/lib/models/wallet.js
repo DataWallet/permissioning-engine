@@ -5,6 +5,7 @@ import {postgresSchema} from '../config';
  *
  * @typedef {{
  * userId: string
+ * companyId: string
  * cosmosAddress: string
  * publicKey: string
  * privateKey: string
@@ -19,6 +20,7 @@ const wallet = row => {
 
   return {
     userId: row.user_id,
+    companyId: row.company_id,
     cosmosAddress: row.cosmos_address,
     publicKey: row.public_key,
     privateKey: row.private_key,
@@ -40,12 +42,16 @@ export const getAll = async () => {
 
 export async function createWallet(
   userId,
+  companyId,
   cosmosAddress,
   publicKey,
   privateKey,
 ) {
   if (!userId) {
     throw new Error('`userId` is mandatory');
+  }
+  if (!companyId) {
+    throw new Error('`companyId` is mandatory');
   }
   if (!cosmosAddress) {
     throw new Error('`cosmosAddress` is mandatory');
@@ -59,13 +65,14 @@ export async function createWallet(
 
   await query(
     `INSERT INTO ${postgresSchema}wallets
-      (user_id, cosmos_address, public_key, private_key)
+      (user_id, company_id, cosmos_address, public_key, private_key)
       VALUES (
         $1,
         $2,
         $3,
-        $4
+        $4,
+        $5
       )`,
-    [userId, cosmosAddress, publicKey, privateKey],
+    [userId, companyId, cosmosAddress, publicKey, privateKey],
   );
 }

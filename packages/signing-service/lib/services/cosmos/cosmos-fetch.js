@@ -1,8 +1,9 @@
-import * as config from '../../config';
+import fetch from 'isomorphic-fetch';
 
-export default async function cosmosFetch(url) {
-  const response = await fetch(`${config.cosmosRestUrl}/${url}`)
+export default async function cosmosFetch(clusterUrl, url) {
+  const response = await fetch(`${clusterUrl}/${url}`)
     .then(cosmosRes => cosmosRes.json())
+    .catch(e => console.log('>>>>', e))
     .then(json => json.result);
   return response;
 }

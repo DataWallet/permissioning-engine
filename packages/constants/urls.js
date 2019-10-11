@@ -73,6 +73,13 @@ export const DATA_UPLOAD_SERVICE_URL = buildWellKnownURL(
   'data-upload-service',
 );
 
+export const SIGNING_SERVICE_URL = buildWellKnownURL(
+  // cosmos reading service
+  'SIGNING_SERVICE_URL',
+  5005,
+  'signing-service',
+);
+
 export const DATA_UPLOAD_FRONT_END_URL = buildWellKnownURL(
   'DATA_UPLOAD_FRONT_END_URL',
   1236,

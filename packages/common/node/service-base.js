@@ -66,6 +66,21 @@ export default async function createExpressApp({
     passportStrategies && Object.keys(passportStrategies).length;
   const usesPostgres = postgres && Object.keys(postgres).length;
 
+  if (usesPostgres) {
+    if (!postgres.schemaName) {
+      throw new Error(
+        `Service bootstrap error:\`postgres.schemaName\` missing`,
+      );
+    }
+    if (!postgres.migrationsDir) {
+      throw new Error(
+        `Service bootstrap error:\`postgres.migrationsDir\` missing`,
+      );
+    }
+    const {default: migrate} = await import('./postgres/migrations');
+    await migrate(postgres.schemaName, postgres.migrationsDir, log);
+  }
+
   let closeBusConnection;
   if (usesBus) {
     closeBusConnection = await receiver({
@@ -82,21 +97,6 @@ export default async function createExpressApp({
     Object.keys(passportStrategies).forEach(strategyName => {
       passport.use(strategyName, passportStrategies[strategyName]);
     });
-  }
-
-  if (usesPostgres) {
-    if (!postgres.schemaName) {
-      throw new Error(
-        `Service bootstrap error:\`postgres.schemaName\` missing`,
-      );
-    }
-    if (!postgres.migrationsDir) {
-      throw new Error(
-        `Service bootstrap error:\`postgres.migrationsDir\` missing`,
-      );
-    }
-    const {default: migrate} = await import('./postgres/migrations');
-    await migrate(postgres.schemaName, postgres.migrationsDir, log);
   }
 
   if (frontendURL) {
@@ -117,9 +117,8 @@ export default async function createExpressApp({
   app.use(errorHandler(log));
 
   const server = app.listen(app.get('port'), () => {
-    log(`Server is running on port ${app.get('port')}`);
+    log(`${serviceName} is running on port ${app.get('port')}`);
   });
-
   process.on('SIGUSR2', async () => {
     await Promise.all(
       [

@@ -20,7 +20,7 @@ db_dump_file_name := db_dump.sql
 .PHONY: initialize-database
 initialize-database:
 	docker-compose up -d db_dev
-	sleep 1
+	sleep 3
 	@echo Creating DB...
 	@$(psql_dev) -d postgres -c 'CREATE DATABASE $(db_name)' || echo "Database exists, skipping...";
 
@@ -150,6 +150,16 @@ dev-server:
 dev-signing-service:
 	docker-compose up -d
 	lerna run dev --scope=@datawallet/signing-service --stream
+
+.PHONY: all-services
+all-services: deps initialize-database
+	docker-compose up -d
+	lerna run dev --parallel \
+		--scope=@datawallet/dashboard-server \
+		--scope=@datawallet/signing-service \
+		--scope=@datawallet/permission-settings-service \
+		--scope=@datawallet/permission-settings
+
 
 # -----------------------------------------------------------------------------
 # STORYBOOK
