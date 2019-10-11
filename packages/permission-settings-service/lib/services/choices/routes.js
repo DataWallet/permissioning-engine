@@ -2,10 +2,8 @@ import {Router} from 'express';
 import debugFactory from 'debug';
 import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
-import {cosmosFetch, sendSignedMessage} from '../cosmos';
 import {addItem as trackActivity} from '../activity/storage';
 import {optInToUseCase} from './messages';
-import requireWallet from './require-wallet';
 import {send} from '@datawallet/bus-stop';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 import newOptOutFromUseCases from '@datawallet/bus-stop/lib/messages/opt-out-from-usecase';
@@ -41,7 +39,6 @@ router.get(
 router.post(
   '/:user/opt-out-from-use-cases',
   passport.authenticate('jwt', {session: false}),
-  requireWallet,
   wrapRoute(async (req, res) => {
     const {user} = req.params;
     const body = newOptOutFromUseCases(user, req.body);
@@ -80,7 +77,6 @@ router.post(
 router.post(
   '/:user/opt-in-to-use-cases',
   passport.authenticate('jwt', {session: false}),
-  requireWallet,
   wrapRoute(async (req, res) => {
     const {user} = req.params;
     const {wallet} = req.user;

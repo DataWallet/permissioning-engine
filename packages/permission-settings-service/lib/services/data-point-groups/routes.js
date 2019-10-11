@@ -1,40 +1,18 @@
 import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 
-import {cosmosFetch, sendSignedMessage, adminData} from '../cosmos';
-import {addDataPointGroups as MsgAddDataPointGroups} from './messages';
+import {SIGNING_SERVICE_URL} from '@datawallet/constants/urls';
 
 const router = Router();
-
-export function getDataPointGroups() {
-  return cosmosFetch(`permissions/data-point-groups`);
-}
 
 router.get(
   '/',
   wrapRoute(async (req, res) => {
-    const response = await getDataPointGroups();
+    const {companyId} = req.user;
+    const response = await fetch(
+      `${SIGNING_SERVICE_URL}/permissions/data-point-groups?companyId=${companyId}`,
+    ).then(x => x.json());
     res.json(response);
-  }),
-);
-
-export async function addDataPointGroups(dataPointGroups) {
-  await sendSignedMessage(
-    MsgAddDataPointGroups({
-      dataPointGroups: dataPointGroups.map(dpg => ({
-        name: dpg.name,
-        description: dpg.description,
-      })),
-      sender: adminData.cosmosAddress,
-    }),
-  );
-}
-
-router.post(
-  '/',
-  wrapRoute(async (req, res) => {
-    await addDataPointGroups(req.body);
-    res.status(201).send();
   }),
 );
 
