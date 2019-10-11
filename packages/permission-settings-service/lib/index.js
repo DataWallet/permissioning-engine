@@ -1,3 +1,5 @@
+import {join, resolve} from 'path';
+
 import debugConfig from 'debug';
 import createExpressApp from '@datawallet/common/node/service-base';
 import activityRoutes from './services/activity/routes';
@@ -13,8 +15,16 @@ const log = debugConfig('permission-settings-service:index');
 createExpressApp({
   serviceName,
   port: config.port,
-  // todo: postgres
-  // todo: busMessagesHandlers
+  frontendURL: FRONT_END_URL,
+  postgres: {
+    migrationsDir: resolve(join(__dirname, 'database', 'migrations')),
+    schemaName: config.postgresSchema,
+  },
+  busMessagesHandlers: {
+    [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK]: (message, {accept}) => {},
+    [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_ERR]: () => {},
+  },
+  passportStrategies: strategies,
 })
   .then(app => {
     app.use('/permissions/categories', useCaseCategoriesRoutes);

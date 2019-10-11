@@ -6,7 +6,7 @@ import {addItem as trackActivity} from '../activity/storage';
 import {optInToUseCase} from './messages';
 import {send} from '@datawallet/bus-stop';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
-import newOptOutFromUseCases from '@datawallet/bus-stop/lib/messages/opt-out-from-usecase';
+import {newOptOutFromUseCases} from '@datawallet/bus-stop/lib/messages/usecase';
 
 const debug = debugFactory('server:choices');
 
