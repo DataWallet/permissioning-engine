@@ -1,22 +1,23 @@
 import bcrypt from 'bcrypt';
 import omit from 'lodash/omit';
-import {query} from '@datawallet/common/node/postgres/query';
+import {getRoleName} from '@datawallet/common/utils/admin-dashboard-roles';
+import {query, withTransaction} from '@datawallet/common/node/postgres/query';
 import {saveCredentials} from './third-party-credentials';
 import {postgresSchema} from '../config';
+import {setRole} from './permissions';
 
-export const ROLE_ENUM = ['default', 'admin'];
 /**
- *
+ * @typedef {import('@datawallet/common/utils/admin-dashboard-roles').Role} Role
+ * @typedef {import('./permissions').Permission} Permission
  * @typedef {{
  * id: string
  * name: string
  * email: string
  * companyId: string
- * role?: 'admin'|'default'
  * resetPwdToken?: string
  * resetPwdExp?: Date
  * }} SafeUser
- * @typedef {SafeUser & {password: string}} User
+ * @typedef {SafeUser & {password: string} & Permission} User
  *
  * @returns {User}
  */
@@ -31,9 +32,10 @@ const user = row => {
     password: row.password,
     email: row.email,
     companyId: row.company_id,
-    role: ROLE_ENUM[row.role] || 'default',
     resetPwdToken: row.reset_pwd_token,
     resetPwdExp: row.reset_pwd_exp,
+    role: getRoleName(row.permissions || []),
+    permissions: row.permissions || [],
   };
 };
 
@@ -74,14 +76,14 @@ export function verifyPassword(derivedKey, potentialPassword) {
   });
 }
 
-export const getAll = async () => {
-  const result = await query(`SELECT * FROM ${postgresSchema}users`);
-  return result.rows.map(user);
-};
-
 export const getOne = async id => {
   const result = await query(
-    `SELECT * FROM ${postgresSchema}users WHERE id = $1`,
+    `
+    SELECT * FROM ${postgresSchema}users
+    LEFT JOIN ${postgresSchema}user_permissions
+    ON user_permissions.user_id = users.id
+    WHERE id = $1
+    `,
     [id],
   );
   return user(result.rows[0]);
@@ -89,15 +91,20 @@ export const getOne = async id => {
 
 /**
  *
- * @param {{id?: string, email?: string}} selector
+ * @param {{id: string}|{email: string}} selector
  */
 export async function findUser(selector) {
-  if (selector.id) {
+  if ('id' in selector) {
     return getOne(selector.id);
   }
-  if (selector.email) {
+  if ('email' in selector) {
     const result = await query(
-      `SELECT * FROM ${postgresSchema}users WHERE email = $1`,
+      `
+      SELECT * FROM ${postgresSchema}users
+      LEFT JOIN ${postgresSchema}user_permissions
+      ON user_permissions.user_id = users.id
+      WHERE email = $1
+      `,
       [selector.email],
     );
     return user(result.rows[0]);
@@ -109,7 +116,7 @@ export async function findUser(selector) {
 const UNSAFE_VALUES = Object.freeze(['password']);
 /**
  *
- * @param {{id?: string, email?: string}} selector
+ * @param {{id: string}|{email: string}} selector
  * @returns {Promise<SafeUser>}
  */
 export async function findSafeUser(selector) {
@@ -118,7 +125,17 @@ export async function findSafeUser(selector) {
   return safe;
 }
 
-export async function createUser({name, email, password, companyName}) {
+/**
+ *
+ * @param {{
+ * name: string
+ * email: string
+ * password: string
+ * companyName: string
+ * role: Role
+ * }} param0
+ */
+export async function createUser({name, email, password, companyName, role}) {
   if (!email) {
     throw new Error('`email` is mandatory');
   }
@@ -135,18 +152,24 @@ export async function createUser({name, email, password, companyName}) {
     throw new Error(`User with email \`${email}\` already exists`);
   }
 
-  await query(
-    `INSERT INTO ${postgresSchema}users
-      (name, email, password, company_id, role)
+  return withTransaction(async transactionQuery => {
+    const {id} = await transactionQuery(
+      `
+      INSERT INTO ${postgresSchema}users
+      (name, email, password, company_id)
       VALUES (
         $1,
         $2,
         $3,
-        (SELECT id from ${postgresSchema}companies WHERE name = $4),
-        $5
-      )`,
-    [name, email, await saltPassword(password), companyName, 0],
-  );
+        (SELECT id from ${postgresSchema}companies WHERE name = $4)
+      )
+      RETURNING *
+      `,
+      [name, email, await saltPassword(password), companyName],
+    ).then(result => user(result.rows[0]));
+
+    await setRole(id, role, transactionQuery);
+  });
 }
 
 /**
