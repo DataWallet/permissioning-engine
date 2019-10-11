@@ -1,6 +1,6 @@
 import jsonwebtoken from 'jsonwebtoken';
 import OAuthStrategy from 'passport-oauth1';
-import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
+import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
 import {passport} from '../config';
 import {addProviderInfo} from '../models/user';
 
@@ -72,7 +72,7 @@ class TrelloStrategy extends OAuthStrategy {
   }
 }
 
-const baseURL = `${DASHBOARD_BACK_END_URL}/auth/trello`;
+const baseURL = `${ADMIN_SERVICE_URL}/auth/trello`;
 
 export default new TrelloStrategy(
   {

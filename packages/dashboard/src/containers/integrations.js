@@ -3,7 +3,7 @@ import {Route, Redirect} from 'react-router-dom';
 import IntegrationContainer from '@datawallet/ui/components/dashboard/integrations/container';
 import Content from '@datawallet/ui/components/dashboard/content';
 import Connect from '@datawallet/ui/components/dashboard/integrations/connect';
-import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
+import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
 import {
   DATA_REQUESTS_INTEGRATIONS,
   USER_PERMISSIONS_INTEGRATIONS,
@@ -104,7 +104,7 @@ export default function Integrations() {
               <Connect
                 {...config}
                 onConnect={() => {
-                  const redirectUrl = `${DASHBOARD_BACK_END_URL}/auth/${config.apiName}`;
+                  const redirectUrl = `${ADMIN_SERVICE_URL}/auth/${config.apiName}`;
                   window.location.href = `${redirectUrl}?token=${session.token}`;
                 }}
               />

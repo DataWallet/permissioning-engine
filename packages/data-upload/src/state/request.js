@@ -1,6 +1,6 @@
 import {createContainer} from 'unstated-next';
 import {useState, useCallback} from 'react';
-import {DATA_UPLOAD_BACK_END_URL} from '@datawallet/constants/urls';
+import {DATA_UPLOAD_SERVICE_URL} from '@datawallet/constants/urls';
 import {getSHA512} from '@datawallet/common/browser/file-utils';
 
 function useRequest() {
@@ -12,7 +12,7 @@ function useRequest() {
   const fetchRequest = useCallback(async requestId => {
     setFetching(true);
     try {
-      const response = await fetch(`${DATA_UPLOAD_BACK_END_URL}/${requestId}`);
+      const response = await fetch(`${DATA_UPLOAD_SERVICE_URL}/${requestId}`);
       const json = await response.json();
       if (!response.ok) {
         throw new Error(json.error);
@@ -30,7 +30,7 @@ function useRequest() {
       setUploading(true);
       if (file instanceof File) {
         const response = await fetch(
-          `${DATA_UPLOAD_BACK_END_URL}/${requestId}`,
+          `${DATA_UPLOAD_SERVICE_URL}/${requestId}`,
           {
             method: 'POST',
             headers: {
@@ -74,7 +74,7 @@ function useRequest() {
     async requestId => {
       setUploading(true);
       try {
-        await fetch(`${DATA_UPLOAD_BACK_END_URL}/${requestId}`, {
+        await fetch(`${DATA_UPLOAD_SERVICE_URL}/${requestId}`, {
           method: 'DELETE',
           headers: {
             'Content-Type': 'application/json',

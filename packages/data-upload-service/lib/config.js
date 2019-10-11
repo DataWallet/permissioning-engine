@@ -5,13 +5,13 @@ dotenv.config({
   path: resolve(join(__dirname, '..', '.env')),
 });
 const {
-  DATA_UPLOAD_BACK_END_URL,
+  DATA_UPLOAD_SERVICE_URL,
   DATA_UPLOAD_FRONT_END_URL,
 } = require('@datawallet/constants/urls'); // eslint-disable-line
 
 export const server = {
   port: +process.env.PORT || 5002,
-  backendURL: DATA_UPLOAD_BACK_END_URL,
+  backendURL: DATA_UPLOAD_SERVICE_URL,
   frontendURL: DATA_UPLOAD_FRONT_END_URL,
 };
 

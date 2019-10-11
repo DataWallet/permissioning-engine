@@ -1,12 +1,12 @@
 import jsonwebtoken from 'jsonwebtoken';
 import {Strategy as HubspotStrategy} from 'passport-hubspot-oauth2';
-import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
+import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
 import {passport} from '../config';
 import {addProviderInfo} from '../models/user';
 
 const {clientID, clientSecret} = passport.hubspot;
 
-const baseURL = `${DASHBOARD_BACK_END_URL}/auth/hubspot`;
+const baseURL = `${ADMIN_SERVICE_URL}/auth/hubspot`;
 
 export default new HubspotStrategy(
   {
