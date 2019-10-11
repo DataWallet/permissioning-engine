@@ -135,6 +135,7 @@ async function setupWebhook({
         accessToken,
       }));
       await createOrUpdateWebhook(companyId, PROVIDER_NAME, action, webhookId);
+      return;
     }
     await fetchTrello({
       path: `/webhooks/${existingWebhook.thirdPartyId}`,
