@@ -158,7 +158,8 @@ all-services: deps initialize-database
 		--scope=@datawallet/dashboard-server \
 		--scope=@datawallet/signing-service \
 		--scope=@datawallet/permission-settings-service \
-		--scope=@datawallet/permission-settings
+		--scope=@datawallet/permission-settings \
+		--scope=@datawallet/admin-service
 
 
 # -----------------------------------------------------------------------------
