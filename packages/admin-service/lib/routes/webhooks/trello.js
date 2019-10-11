@@ -4,7 +4,7 @@ import {createHmac, timingSafeEqual} from 'crypto';
 
 import {isLive, isDev} from '@datawallet/constants/environment';
 import {
-  DASHBOARD_BACK_END_URL,
+  ADMIN_SERVICE_URL,
   DATA_UPLOAD_BUCKET,
 } from '@datawallet/constants/urls';
 import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
@@ -51,7 +51,7 @@ function verifyRequestAuthenticity(req, res, next) {
     next();
     return;
   }
-  const content = `${JSON.stringify(req.body)}${DASHBOARD_BACK_END_URL}${
+  const content = `${JSON.stringify(req.body)}${ADMIN_SERVICE_URL}${
     req.originalUrl
   }`;
   const digest = createHmac('sha1', passport.trello.clientSecret)

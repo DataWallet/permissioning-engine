@@ -13,10 +13,19 @@ const buildWellKnownURL = (varName, devPort, prodSubDomain) =>
     ? process.env[varName] || `http://localhost:${devPort}`
     : `https://${prodSubDomain}.${DOMAIN}.com`;
 
+/**
+ * @deprecated
+ */
 export const BACK_END_URL = buildWellKnownURL(
   'BACK_END_URL',
   5000,
   'permissions-backend',
+);
+
+export const REQUEST_SERVICE_URL = buildWellKnownURL(
+  'REQUEST_SERVICE_URL',
+  5007,
+  'request-service',
 );
 
 export const FRONT_END_URL = buildWellKnownURL(
@@ -46,8 +55,8 @@ export const BLOCKCHAIN_EXPLORER_URL = buildWellKnownURL(
   'explorer',
 );
 
-export const DASHBOARD_BACK_END_URL = buildWellKnownURL(
-  'DASHBOARD_BACK_END_URL',
+export const ADMIN_SERVICE_URL = buildWellKnownURL(
+  'ADMIN_SERVICE_URL',
   5001,
   'admin-backend',
 );
@@ -58,10 +67,10 @@ export const DASHBOARD_FRONT_END_URL = buildWellKnownURL(
   'dashboard',
 );
 
-export const DATA_UPLOAD_BACK_END_URL = buildWellKnownURL(
-  'DATA_UPLOAD_BACK_END_URL',
+export const DATA_UPLOAD_SERVICE_URL = buildWellKnownURL(
+  'DATA_UPLOAD_SERVICE_URL',
   5002,
-  'data-upload-backend',
+  'data-upload-service',
 );
 
 export const DATA_UPLOAD_FRONT_END_URL = buildWellKnownURL(

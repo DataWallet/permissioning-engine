@@ -6,7 +6,7 @@ dotenv.config({
   path: resolve(join(__dirname, '..', '.env')),
 });
 const {
-  DASHBOARD_BACK_END_URL,
+  ADMIN_SERVICE_URL,
   DASHBOARD_FRONT_END_URL,
 } = require('@datawallet/constants/urls'); // eslint-disable-line
 
@@ -36,7 +36,7 @@ export const passport = {
 export const server = {
   port: +process.env.PORT || 5001,
   sessionSecret: process.env.SESSION_SECRET,
-  backendURL: DASHBOARD_BACK_END_URL,
+  backendURL: ADMIN_SERVICE_URL,
   frontendURL: DASHBOARD_FRONT_END_URL,
 };
 

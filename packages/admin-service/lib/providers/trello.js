@@ -3,7 +3,7 @@ import {isDev} from '@datawallet/constants/environment';
 import {ACTIONS, ACTION_NOUNS} from '@datawallet/constants/cosmos';
 import {
   DATA_UPLOAD_FRONT_END_URL,
-  DASHBOARD_BACK_END_URL,
+  ADMIN_SERVICE_URL,
 } from '@datawallet/constants/urls';
 import addDays from 'date-fns/addDays';
 import strategy from '../strategies/trello';
@@ -206,7 +206,7 @@ export async function saveSettings({
   const noun = ACTION_NOUNS[requestType];
 
   // todo: idk another way than ngrok for local testing
-  const URL = isDev ? 'https://36224d3f.eu.ngrok.io' : DASHBOARD_BACK_END_URL;
+  const URL = isDev ? 'https://36224d3f.eu.ngrok.io' : ADMIN_SERVICE_URL;
   await setupWebhook({
     boardId: selectedBoard,
     callbackURL: `${URL}/webhooks/trello/${noun}-complete`,

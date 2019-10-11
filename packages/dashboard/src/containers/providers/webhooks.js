@@ -4,7 +4,7 @@ import {withRouter} from 'react-router-dom';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import {isURL} from 'validator';
 import * as R from 'ramda';
-import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
+import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
 import DataRequest from '@datawallet/ui/components/dashboard/integrations/data-request';
 import {
   DeletionRequests,
@@ -79,8 +79,8 @@ function WebhooksProvider({match: {params}}) {
           return (
             <Component
               companyName={company.name}
-              generatedSuccessURL={`${DASHBOARD_BACK_END_URL}/webhooks/todo`}
-              generatedFailureURL={`${DASHBOARD_BACK_END_URL}/webhooks/todo`}
+              generatedSuccessURL={`${ADMIN_SERVICE_URL}/webhooks/todo`}
+              generatedFailureURL={`${ADMIN_SERVICE_URL}/webhooks/todo`}
               userChosenURL={url}
               inputError={inputError}
               onChangeURL={setUrl}

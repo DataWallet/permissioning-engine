@@ -1,12 +1,12 @@
 import jsonwebtoken from 'jsonwebtoken';
 import {Strategy as SalesforceStrategy} from 'passport-forcedotcom';
-import {DASHBOARD_BACK_END_URL} from '@datawallet/constants/urls';
+import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
 import {passport} from '../config';
 import {addProviderInfo} from '../models/user';
 
 const {clientID, clientSecret} = passport.salesforce;
 
-const baseURL = `${DASHBOARD_BACK_END_URL}/auth/salesforce`;
+const baseURL = `${ADMIN_SERVICE_URL}/auth/salesforce`;
 
 export default new SalesforceStrategy(
   {
