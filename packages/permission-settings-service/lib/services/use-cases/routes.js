@@ -7,7 +7,7 @@ import fetch from '../reading-service-fetch';
 const router = Router();
 
 router
-  // .use(passport.authenticate('jwt', {session: false}))
+  .use(passport.authenticate('jwt', {session: false}))
   .get(
     '/',
     wrapRoute(async (req, res) => {
