@@ -4,7 +4,6 @@ import styled from 'styled-components';
 import {Box} from 'grommet';
 import {More} from 'grommet-icons';
 import Button from './button';
-import FormattedText from './formatted-text';
 
 const Popover = styled(Box)`
   position: absolute;
@@ -35,7 +34,7 @@ const Cover = styled(Box)`
   bottom: 0;
   left: 0;
 `;
-const PopoverMenu = ({onEditClick, onDeleteClick}) => {
+const PopoverMenu = ({items}) => {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <Box height="30px" width="51px">
@@ -61,35 +60,19 @@ const PopoverMenu = ({onEditClick, onDeleteClick}) => {
         {menuOpen && <Cover plain onClick={() => setMenuOpen(false)} />}
         {menuOpen && (
           <Menu background="light-1">
-            <MenuItem>
-              <Button
-                onClick={() => {
-                  setMenuOpen(false);
-                  onEditClick();
-                }}
-                align="start"
-                plain
-                label={
-                  <FormattedText id="data-box.edit-btn" defaultMessage="Edit" />
-                }
-              />
-            </MenuItem>
-            <MenuItem>
-              <Button
-                onClick={() => {
-                  setMenuOpen(false);
-                  onDeleteClick();
-                }}
-                align="start"
-                plain
-                label={
-                  <FormattedText
-                    id="data-box.delete-btn"
-                    defaultMessage="Delete"
-                  />
-                }
-              />
-            </MenuItem>
+            {items.map(({id, label, callback}) => (
+              <MenuItem key={id}>
+                <Button
+                  onClick={() => {
+                    setMenuOpen(false);
+                    callback();
+                  }}
+                  align="start"
+                  plain
+                  label={label}
+                />
+              </MenuItem>
+            ))}
           </Menu>
         )}
       </Popover>
@@ -97,7 +80,12 @@ const PopoverMenu = ({onEditClick, onDeleteClick}) => {
   );
 };
 PopoverMenu.propTypes = {
-  onEditClick: PropTypes.func.isRequired,
-  onDeleteClick: PropTypes.func.isRequired,
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.string,
+      label: PropTypes.node,
+      callback: PropTypes.func,
+    }),
+  ).isRequired,
 };
 export default PopoverMenu;
