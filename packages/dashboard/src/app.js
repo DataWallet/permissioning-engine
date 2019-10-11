@@ -10,6 +10,7 @@ import Integrations from './containers/integrations';
 import Login from './containers/auth/login';
 import Logout from './containers/auth/logout';
 import Configuration from './containers/configuration';
+import Team from './containers/team';
 import Authentication from './state/authentication';
 import User from './state/user';
 import Theme from './state/theme';
@@ -87,6 +88,7 @@ function App({intl}) {
             <Route path="/data" render={Configuration} />
             <Route path="/integrations" render={withLayout(Integrations)} />
             <Route exact path="/branding" render={withLayout(Branding)} />
+            <Route path="/team" render={withLayout(Team)} />
             <Route
               path="/logout"
               component={() => <Logout onLoad={logout} />}
