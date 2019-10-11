@@ -42,15 +42,13 @@ export async function createRequest({userId, action, dataPointGroupIds}) {
         action,
         status,
         requested_ts,
-        data_point_group_ids,
+        data_point_group_ids
       ) VALUES (
         $1,
         $2,
         $3,
         $4,
-        $5,
-        $6,
-        $7
+        $5
       ) RETURNING *`,
     [userId, action, STATUSES.PENDING, new Date(), dataPointGroupIds],
   );

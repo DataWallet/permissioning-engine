@@ -1,5 +1,5 @@
 CREATE TABLE ${schema}requests (
-  id uuid PRIMARY KEY,
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid NOT NULL,
   action text NOT NULL,
   status text NOT NULL,
