@@ -18,7 +18,7 @@ function validateTopic(topic) {
 
   if (!reverseTopics[topic]) {
     throw new Error(
-      `Invalid queue specified "${topic}". No one is broadcasting or listening on this topic.`,
+      `Invalid topic specified "${topic}". No one is broadcasting or listening on this topic.`,
     );
   }
 }
