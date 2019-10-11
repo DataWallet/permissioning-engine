@@ -84,12 +84,7 @@ export async function updateRequest(requestId, {doneTs, status}) {
         done_ts = $1,
         status = $2
       )
-      WHERE id = $3`
-    [
-      new Date(),
-      doneTs,
-      status,
-      requestId,
-    ],
+      WHERE id = $3`,
+    [new Date(), doneTs, status, requestId],
   );
 }
