@@ -1,4 +1,5 @@
 import {Router} from 'express';
+import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 
 import {SIGNING_SERVICE_URL} from '@datawallet/constants/urls';

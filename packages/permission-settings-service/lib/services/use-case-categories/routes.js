@@ -13,8 +13,11 @@ const routes = Router();
 
 routes.get(
   '/',
+  passport.authenticate('jwt', {session: false}),
   wrapRoute(async (req, res) => {
+    console.log(req.user);
     const categories = await getCategories();
+    console.log('>', categories);
     res.json(categories);
   }),
 );

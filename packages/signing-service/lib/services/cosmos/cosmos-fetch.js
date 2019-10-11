@@ -1,7 +1,7 @@
-import * as config from '../../config';
+import fetch from 'isomorphic-fetch';
 
-export default async function cosmosFetch(url) {
-  const response = await fetch(`${config.cosmosRestUrl}/${url}`)
+export default async function cosmosFetch(clusterUrl, url) {
+  const response = await fetch(`${clusterUrl}/${url}`)
     .then(cosmosRes => cosmosRes.json())
     .then(json => json.result);
   return response;

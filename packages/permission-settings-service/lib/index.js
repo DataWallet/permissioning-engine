@@ -1,13 +1,18 @@
 import {join, resolve} from 'path';
 
 import debugConfig from 'debug';
+
 import createExpressApp from '@datawallet/common/node/service-base';
+import {FRONT_END_URL} from '@datawallet/constants/urls';
+import TOPICS from '@datawallet/bus-stop/lib/topics';
+
 import activityRoutes from './services/activity/routes';
 import choicesRoutes from './services/choices/routes';
 import dataPointGroupsRoutes from './services/data-point-groups/routes';
 import useCaseCategoriesRoutes from './services/use-case-categories/routes';
 import useCaseRoutes from './services/use-cases/routes';
 import * as config from './config';
+import * as strategies from './strategies';
 
 const serviceName = 'permission-settings-service';
 const log = debugConfig('permission-settings-service:index');

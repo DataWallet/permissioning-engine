@@ -7,6 +7,7 @@ import TOPICS from '@datawallet/bus-stop/lib/topics';
 import newTransactionMined from '@datawallet/bus-stop/lib/messages/transaction-mined';
 import {TRANSACTION_STATUS} from '@datawallet/constants/cosmos';
 
+import routes from './routes';
 import {optOutFromUseCases} from './methods/users';
 import {createCluster, getOne as getCluster} from './models/cluster';
 import * as config from './config';
@@ -53,7 +54,11 @@ createExpressApp({
       accept();
     },
   },
-}).catch(err => {
-  log(err.message);
-  process.exit(1);
-});
+})
+  .then(app => {
+    app.use('/', routes);
+  })
+  .catch(err => {
+    log(err.message);
+    process.exit(1);
+  });

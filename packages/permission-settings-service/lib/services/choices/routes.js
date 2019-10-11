@@ -106,12 +106,4 @@ router.post(
   }),
 );
 
-// todo: wtf is this
-router.get(
-  '/:user/data-point-group-requests',
-  wrapRoute(async (req, res) => {
-    res.json([]);
-  }),
-);
-
 export default router;
