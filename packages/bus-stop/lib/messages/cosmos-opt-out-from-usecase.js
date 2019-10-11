@@ -5,11 +5,11 @@ import TOPICS from '../topics';
  *
  * @param {{ userId: string, useCaseIds: string[] }} param0
  *
- * @returns {{ topic: OPT_OUT_FROM_USECASES, body: Body}}
+ * @returns {{ topic: COSMOS_OPT_OUT_FROM_USECASES, body: Body}}
  */
-export default function newOptOutFromUseCases({userId, useCaseIds}) {
+export default function newCosmosOptOutFromUseCases({userId, useCaseIds}) {
   return {
-    topic: TOPICS.OPT_OUT_FROM_USECASES,
+    topic: TOPICS.COSMOS_OPT_OUT_FROM_USECASES,
     body: {
       userId,
       useCaseIds,
