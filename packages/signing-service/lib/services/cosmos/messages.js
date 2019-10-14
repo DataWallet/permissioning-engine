@@ -1,3 +1,9 @@
+/**
+ * @typedef {{ id: string, name: string, shortDescription: string, longDescription: string, required: string, warning: string. optInByDefault: bool }} UseCase
+ * @typedef {{ useCases: UseCase[], sender: string }} MsgAddUseCasesBody
+ * @param { MsgAddUseCasesBody } param0
+ * @returns {{ type: string, value: MsgAddUseCasesBody}}
+ */
 export const MsgAddUseCases = ({useCases, sender}) => ({
   type: 'permissions/AddUseCases',
   value: {
@@ -6,6 +12,12 @@ export const MsgAddUseCases = ({useCases, sender}) => ({
   },
 });
 
+/**
+ * @typedef {{ id: string, name: string, description: string }} DataPointGroup
+ * @typedef {{ dataPointGroups: DataPointGroup[], sender: string }} MsgAddDataPointGroupsBody
+ * @param { MsgAddDataPointGroupsBody } param0
+ * @returns {{ type: string, value: MsgAddDataPointGroupsBody}}
+ */
 export const MsgAddDataPointGroups = ({dataPointGroups, sender}) => ({
   type: 'permissions/AddDataPointGroups',
   value: {
@@ -14,6 +26,12 @@ export const MsgAddDataPointGroups = ({dataPointGroups, sender}) => ({
   },
 });
 
+/**
+ * @typedef {{ useCaseId: string, dataPointGroupId: string }} Request
+ * @typedef {{ requests: Request[], sender: string }} MsgAddDataPointGroupsToUseCasesBody
+ * @param { MsgAddDataPointGroupsToUseCasesBody } param0
+ * @returns {{ type: string, value: MsgAddDataPointGroupsToUseCasesBody}}
+ */
 export const MsgAddDataPointGroupsToUseCases = ({requests, sender}) => ({
   type: 'permissions/AddDataPointGroupsToUseCases',
   value: {
