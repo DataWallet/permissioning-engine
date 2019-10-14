@@ -5,5 +5,6 @@ CREATE TABLE ${schema}requests (
   status text NOT NULL,
   requested_ts date NOT NULL,
   done_ts date,
-  data_point_group_ids text[] NOT NULL
+  data_point_group_ids text[] NOT NULL,
+  download_url text
 );

@@ -5,7 +5,7 @@ import {send} from '@datawallet/bus-stop/lib';
 import {newRequest} from '@datawallet/bus-stop/lib/messages/request';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 
-import {createRequest} from './models/request';
+import {createRequest, getRequests} from './models/request';
 import {SIGNING_SERVICE_URL} from '../../config';
 
 const router = Router();
@@ -20,18 +20,14 @@ router
       const {userId, companyId} = req.user;
 
       const [requests, dataPointGroups] = await Promise.all([
-        fetch(
-          `${SIGNING_SERVICE_URL}/users/${userId}/data-point-group-requests?companyId=${companyId}`,
-        ).then(x => x.json()),
+        getRequests(userId),
         fetch(
           `${SIGNING_SERVICE_URL}/data-point-groups?companyId=${companyId}`,
         ).then(x => x.json()),
       ]);
 
-      const {dataPointGroupRequests} = requests;
-
       res.json(
-        dataPointGroupRequests.map(({dataPointGroupIds, ...request}) => ({
+        requests.map(({dataPointGroupIds, ...request}) => ({
           ...request,
           dataPointGroups: dataPointGroups.filter(({id}) =>
             dataPointGroupIds.includes(id),

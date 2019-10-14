@@ -14,6 +14,7 @@ import useCaseRoutes from './services/use-cases/routes';
 import requestRoutes from './services/requests/routes';
 import * as config from './config';
 import * as strategies from './strategies';
+import {updateRequest} from './services/requests/models/request';
 
 const serviceName = 'permission-settings-service';
 const log = debugConfig('permission-settings-service:index');
@@ -29,6 +30,11 @@ createExpressApp({
   busMessagesHandlers: {
     [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK]: () => {},
     [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_ERR]: () => {},
+    [TOPICS.UPDATE_REQUEST_STATUS]: async (message, {accept}) => {
+      const {requestId, downloadURL, status} = message.body;
+      await updateRequest(requestId, status, downloadURL);
+      accept();
+    },
   },
   passportStrategies: strategies,
 })

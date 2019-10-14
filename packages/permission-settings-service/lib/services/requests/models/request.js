@@ -16,6 +16,7 @@ import {postgresSchema} from '../../../config';
  *  requestedTs: number
  *  doneTs: number
  *  dataPointGroupIds: string[]
+ *  link: string
  * }}
  */
 const request = row => {
@@ -31,6 +32,7 @@ const request = row => {
     requestedTs: row.requested_ts,
     doneTs: row.done_ts || null,
     dataPointGroupIds: row.data_point_group_ids,
+    link: row.download_url,
   };
 };
 
@@ -77,14 +79,14 @@ export async function getRequest(requestId) {
  * @param {string} requestId
  * @param {Status} status
  */
-export async function updateRequest(requestId, status) {
+export async function updateRequest(requestId, status, downloadUrl) {
   return query(
     `UPDATE ${postgresSchema}requests
-      SET (
+      SET
         done_ts = $1,
-        status = $2
-      )
-      WHERE id = $3`,
-    [new Date(), status, requestId],
+        status = $2,
+        download_url = $3
+      WHERE id = $4`,
+    [new Date(), status, downloadUrl, requestId],
   );
 }
