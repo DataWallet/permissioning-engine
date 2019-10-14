@@ -93,7 +93,7 @@ function App({intl}) {
 
             <Route exact path="/team" render={withLayout(ListMembers)} />
             <Route exact path="/team/new" component={InviteMember} />
-            <Route exact path="/team/edit/:id" component={EditMember} />
+            <Route exact path="/team/edit/:userId" component={EditMember} />
 
             <Route
               path="/logout"

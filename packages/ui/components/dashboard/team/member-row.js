@@ -8,7 +8,7 @@ export default function MemberRow({email, role, pending, menuItems}) {
     <Box
       direction="row"
       justify="between"
-      border={{color: 'light-2', side: 'horizontal'}}
+      border={{color: 'light-2', side: 'top'}}
       pad="medium"
       gap="medium"
     >

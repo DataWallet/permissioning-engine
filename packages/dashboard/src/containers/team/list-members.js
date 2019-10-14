@@ -10,8 +10,10 @@ import Button from '@datawallet/ui/components/button';
 import FormattedText from '@datawallet/ui/components/formatted-text';
 import ConfirmModal from '@datawallet/ui/modals/confirm';
 import Team from '../../state/team';
+import User from '../../state/user';
 
 function ListMembersContainer({history: {push: redirect}}) {
+  const {user} = User.useContainer();
   const {fetchTeam, members, fetching} = Team.useContainer();
   const [removingUser, setRemovingUser] = useState(null);
 
@@ -28,7 +30,7 @@ function ListMembersContainer({history: {push: redirect}}) {
         containerBorder={{flex: 'grow'}}
         contentBoxStyle={{
           width: 'large',
-          height: 'calc(100vh - 257px)',
+          style: {minHeight: 'calc(100vh - 257px)'},
           pad: {top: 'small'},
         }}
         headerRender={() => (
@@ -61,7 +63,7 @@ function ListMembersContainer({history: {push: redirect}}) {
           </Box>
         )}
         render={() => (
-          <Box>
+          <Box flex={{shrink: 0}}>
             {members.map(({id, email, role, pending}) => (
               <MemberRow
                 email={email}
@@ -70,17 +72,6 @@ function ListMembersContainer({history: {push: redirect}}) {
                 menuItems={
                   pending
                     ? [
-                        {
-                          id: 'revoke',
-                          label: (
-                            <FormattedText
-                              id="team.list.member-revoke-btn"
-                              defaultMessage="Revoke"
-                            />
-                          ),
-                          // TODO: revoke invitation
-                          callback: () => {},
-                        },
                         {
                           id: 'resend',
                           label: (
@@ -91,6 +82,17 @@ function ListMembersContainer({history: {push: redirect}}) {
                           ),
                           // TODO: resend invitation
                           callback: () => {},
+                        },
+                        {
+                          id: 'revoke',
+                          label: (
+                            <FormattedText
+                              id="team.list.member-revoke-btn"
+                              defaultMessage="Revoke"
+                            />
+                          ),
+                          callback: () =>
+                            setRemovingUser({id, email, role, pending}),
                         },
                       ]
                     : [
@@ -112,8 +114,9 @@ function ListMembersContainer({history: {push: redirect}}) {
                               defaultMessage="Remove"
                             />
                           ),
-                          // TODO: show modal remove member
-                          callback: () => setRemovingUser({id, email, role}),
+                          disabled: id === user.id,
+                          callback: () =>
+                            setRemovingUser({id, email, role, pending}),
                         },
                       ]
                 }
@@ -130,7 +133,12 @@ function ListMembersContainer({history: {push: redirect}}) {
           cancelText="Keep them"
           onDismiss={() => setRemovingUser(null)}
           onConfirm={() => {
-            // TODO: delete user from org, or completely? then dismiss
+            console.log(removingUser);
+            if (removingUser.pending) {
+              // TODO: revoke + delete
+            } else {
+              // TODO: delete
+            }
             setRemovingUser(null);
           }}
           renderHeader={() => (
