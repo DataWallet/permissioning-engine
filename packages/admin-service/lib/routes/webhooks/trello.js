@@ -93,19 +93,35 @@ webhooks.post(`/download-complete/:companyId`, async (req, res) => {
     return end();
   }
   const {data} = req.body.action;
+  const {id: listId} = data.listAfter;
   const {card} = data;
   const requestId = card.name.split(TICKET_PREFIX)[1];
+
+  let downloadURL;
+  try {
+    downloadURL =
+      listId === settings.selectedFinalList
+        ? await getS3FileDownloadURL({
+            Bucket: DATA_UPLOAD_BUCKET,
+            Key: requestId,
+            awsCredentials,
+          })
+        : null;
+  } catch (e) {
+    if (e.message === 'File not found') {
+      await labelCard({cardId: card.id, companyId});
+      await moveCard({cardId: card.id, to: data.listBefore.id, companyId});
+    }
+
+    return end();
+  }
 
   await send(
     updateRequestStatus({
       requestId,
       companyId,
       status: STATUSES.DOWNLOAD_READY,
-      downloadURL: await getS3FileDownloadURL({
-        Bucket: DATA_UPLOAD_BUCKET,
-        Key: requestId,
-        awsCredentials,
-      }),
+      downloadURL,
     }),
   );
 
