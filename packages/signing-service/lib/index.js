@@ -24,7 +24,6 @@ createExpressApp({
   busMessagesHandlers: {
     [TOPICS.OPT_OUT_FROM_USECASES]: async (message, {accept, reject}) => {
       const {userId, companyId, useCaseIds} = message.body;
-      console.log('> signing service', message.body);
       try {
         const {cosmosRestUrl} = await getCluster(companyId);
         const transactionHash = await optOutFromUseCases(userId, useCaseIds, {

@@ -44,6 +44,7 @@ router
     '/:user/data-point-group-requests',
     wrapRoute(async (req, res) => {
       const {user} = req.params;
+      const {companyId} = req.user;
       const {dataPointGroupIds, action} = req.body;
 
       const request = await createRequest({
@@ -55,9 +56,12 @@ router
       await send(
         newRequest({
           userId: user,
+          companyId,
           requestId: request.id,
           type: action,
-          dataPointGroupIds,
+          payload: {
+            dataPointGroupIds,
+          },
         }),
       );
 
