@@ -63,7 +63,7 @@ const RoundedBox = (
         <Box
           background={contentBackgroundColor}
           round={{size: '22px', corner: headerRender ? 'bottom' : undefined}}
-          overflow="hidden"
+          // overflow="hidden"
           {...contentBoxStyle}
         >
           {render()}

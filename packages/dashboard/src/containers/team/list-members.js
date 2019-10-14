@@ -41,7 +41,7 @@ function ListMembersContainer({history: {push: redirect}}) {
             <FormattedText
               weight={500}
               size="xxlarge"
-              id="team.title"
+              id="team.list.title"
               defaultMessage="Team"
             />
             <Button
@@ -52,7 +52,7 @@ function ListMembersContainer({history: {push: redirect}}) {
               label={
                 <FormattedText
                   color="light-1"
-                  id="team.invite-btn"
+                  id="team.list.invite-btn"
                   size="large"
                   defaultMessage="Invite Teammate"
                 />
@@ -74,7 +74,7 @@ function ListMembersContainer({history: {push: redirect}}) {
                           id: 'revoke',
                           label: (
                             <FormattedText
-                              id="team.member-revoke-btn"
+                              id="team.list.member-revoke-btn"
                               defaultMessage="Revoke"
                             />
                           ),
@@ -85,7 +85,7 @@ function ListMembersContainer({history: {push: redirect}}) {
                           id: 'resend',
                           label: (
                             <FormattedText
-                              id="member-resend-btn"
+                              id="team.list.member-resend-btn"
                               defaultMessage="Resend"
                             />
                           ),
@@ -98,7 +98,7 @@ function ListMembersContainer({history: {push: redirect}}) {
                           id: 'edit',
                           label: (
                             <FormattedText
-                              id="member-edit-btn"
+                              id="team.list.member-edit-btn"
                               defaultMessage="Edit"
                             />
                           ),
@@ -108,7 +108,7 @@ function ListMembersContainer({history: {push: redirect}}) {
                           id: 'remove',
                           label: (
                             <FormattedText
-                              id="member-remove-btn"
+                              id="team.list.member-remove-btn"
                               defaultMessage="Remove"
                             />
                           ),
