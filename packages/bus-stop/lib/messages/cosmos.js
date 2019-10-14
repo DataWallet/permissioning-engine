@@ -67,19 +67,19 @@ export function newCosmosRequestOK({
  *  companyId: string,
  *  status: Status,
  *  downloadURL?: string,
- *  txHash: string
+ *  txDetails: {[x: string]: any}
  * }} UpdateRequestStatus
  *
  * @param { UpdateRequestStatus } param0
  *
  * @returns {{ topic: string, body: UpdateRequestStatus}}
  */
-export function updateRequestStatus({
+export function newCosmosUpdateRequestStatusOK({
   requestId,
   companyId,
   status,
   downloadURL,
-  txHash,
+  txDetails,
 }) {
   if (!Object.values(STATUSES).includes(status)) {
     throw new Error(`Invalid status ${status} for request ${requestId}`);
@@ -92,7 +92,7 @@ export function updateRequestStatus({
       companyId,
       status,
       downloadURL,
-      txHash,
+      txDetails,
     },
   };
 }

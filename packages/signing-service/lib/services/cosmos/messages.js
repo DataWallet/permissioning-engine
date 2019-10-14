@@ -67,9 +67,9 @@ export const MsgAddDataPointGroupRequestToUser = ({
   },
 });
 
+// todo: shouldn't we have the link here??
 export const MsgUpdateUserDataPointRequestGroup = ({
   user,
-  dataPointGroupId,
   dataPointGroupRequestId,
   status,
   sender,
@@ -77,7 +77,6 @@ export const MsgUpdateUserDataPointRequestGroup = ({
   type: 'permissions/UpdateUserDataPointGroupRequest',
   value: {
     user,
-    dataPointGroupId,
     dataPointGroupRequestId,
     status,
     sender,
