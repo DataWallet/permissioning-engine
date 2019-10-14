@@ -19,7 +19,7 @@ function addLink(activity) {
   if ('useCaseId' in activity) {
     href = `/data/${activity.useCaseCategoryId}/${activity.useCaseId}`;
   } else {
-    href = `/requests/${activity.dataPointGroupRequestId}`;
+    href = `/requests/${activity.requestId}`;
   }
   return {
     ...activity,

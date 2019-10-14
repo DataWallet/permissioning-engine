@@ -12,8 +12,8 @@ const cosmosInstances = {};
 // todo: pass wallet and rethink how we build messages with Sender
 export default async function sendSignedMessage(
   action,
-  wallet = adminData,
   cosmosRestUrl,
+  wallet = adminData,
 ) {
   if (!cosmosInstances[cosmosRestUrl]) {
     cosmosInstances[cosmosRestUrl] = new Cosmos(config.cosmosRestUrl, 'engine');

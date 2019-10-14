@@ -7,6 +7,7 @@ import sendSignedMessage, {
 } from '../services/cosmos/send-signed-message';
 
 import {
+  MsgAddDataPointGroupRequestToUser,
   MsgOptInToUseCase,
   MsgOptOutFromUseCase,
 } from '../services/cosmos/messages';
@@ -15,24 +16,27 @@ import {getOrGenerateWallet, persistWallet} from '../services/cosmos/wallets';
 
 const debug = debugConfig('signing-service:app');
 
-export default async function addDataPointGroupRequestToUser({
-  user,
+export async function addDataPointGroupRequestToUser(
+  userId,
+  companyId,
   dataPointGroupIds,
   action,
-}) {
-  const wallet = await getOrGenerateWallet(user);
+  opts,
+) {
+  const wallet = await getOrGenerateWallet(userId);
+
   if (wallet.notPersisted) {
-    await persistWallet(user, wallet);
+    await persistWallet(userId, companyId, wallet);
   }
   const dataPointGroupRequestId = v4();
-  const cosmosAction = addDataPointGroupRequestToUser({
+  const cosmosAction = MsgAddDataPointGroupRequestToUser({
     action,
     dataPointGroupIds,
     dataPointGroupRequestId,
     sender: adminData.cosmosAddress, // TODO: Receive a senderId and look for this Cosmos address in the DB
-    user,
+    user: userId,
   });
-  return sendSignedMessage(cosmosAction);
+  return sendSignedMessage(cosmosAction, wallet, opts.cosmoRestUrl);
 }
 
 export async function getUserChoices(userId) {

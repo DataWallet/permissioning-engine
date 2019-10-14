@@ -2,7 +2,7 @@ import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {COSMOS_REST_URL} from '@datawallet/constants/urls';
 
-import {getItems as getActivity} from './storage';
+import {getActivity} from './models/activity';
 
 import {getCategory} from '../use-case-categories/storage';
 
@@ -11,25 +11,20 @@ const router = Router();
 router.get(
   '/:user/activity',
   wrapRoute(async (req, res) => {
-    const activityList = await getActivity(req.params.user);
-    const activityListWithTxDetails = await Promise.all(
-      activityList.map(activity =>
-        fetch(`${COSMOS_REST_URL}/txs/${activity.txHash}`)
-          .then(r => r.json())
-          .then(
-            txData =>
-              txData.tx && {
-                ...activity,
-                txDetails: {
-                  blockNumber: txData.height,
-                  msg: txData.tx.value.msg[0].type,
-                  params: txData.tx.value.msg[0].value,
-                },
-              },
-          ),
-      ),
-    );
-    return res.json(activityListWithTxDetails.filter(Boolean));
+    const activity = await getActivity(req.params.user);
+
+    const result = activity.map(a => ({
+      ...a.payload,
+
+      date: a.date,
+      action: a.payload.type,
+      dataPointGroups: a.payload.dataPointGroupIds,
+      sender: a.txDetails.params.sender,
+      txHash: a.txDetails.hash,
+      txDetails: a.txDetails,
+    }));
+
+    return res.json(result);
   }),
 );
 

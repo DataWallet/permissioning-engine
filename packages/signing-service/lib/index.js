@@ -1,13 +1,25 @@
 import {resolve, join} from 'path';
+
 import debugConfig from 'debug';
+import {v4} from 'uuid';
+
 import {send} from '@datawallet/bus-stop';
 import createExpressApp from '@datawallet/common/node/service-base';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 import routes from './routes';
-import {optOutFromUseCases} from './methods/users';
+import {
+  optOutFromUseCases,
+  addDataPointGroupRequestToUser,
+} from './methods/users';
+import {middleware} from './services/cosmos/wallets';
 import {createCluster, getOne as getCluster} from './models/cluster';
 import * as config from './config';
-import {newCosmosOptOutFromUseCasesOk} from '@datawallet/bus-stop/lib/messages/cosmos';
+import {
+  newCosmosOptOutFromUseCasesOk,
+  newCosmosRequestOK,
+} from '@datawallet/bus-stop/lib/messages/cosmos';
+import {MsgAddDataPointGroupRequestToUser} from './services/cosmos/messages';
+import sendSignedMessage from './services/cosmos/send-signed-message';
 
 const serviceName = 'signing-service';
 const log = debugConfig(`${serviceName}:index`);
@@ -22,6 +34,55 @@ createExpressApp({
     schemaName: config.postgresSchema,
   },
   busMessagesHandlers: {
+    [TOPICS.NEW_REQUEST]: middleware(async (message, user, {accept}) => {
+      log(message.body);
+      const {
+        userId,
+        companyId,
+        payload: {dataPointGroupIds},
+        action,
+        type,
+        requestId,
+      } = message.body;
+      try {
+        const txHash = await sendSignedMessage(
+          MsgAddDataPointGroupRequestToUser({
+            user: userId,
+            dataPointGroupRequestId: requestId,
+            dataPointGroupIds,
+            action: action || type,
+            sender: user.cosmosAddress,
+          }),
+          user.cluster.cosmosRestUrl,
+          user,
+        );
+
+        const txData = await fetch(
+          `${config.cosmosRestUrl}/txs/${txHash}`,
+        ).then(x => x.json());
+        console.log(txData);
+        const txDetails = {
+          hash: txHash,
+          blockNumber: txData.height,
+          msg: txData.tx.value.msg[0].type,
+          params: txData.tx.value.msg[0].value,
+        };
+
+        const msg = newCosmosRequestOK({
+          type,
+          userId,
+          companyId,
+          requestId,
+          payload: {dataPointGroupIds},
+          txDetails,
+        });
+        await send(msg);
+        await accept();
+      } catch (e) {
+        log(e);
+        await reject(e);
+      }
+    }),
     [TOPICS.OPT_OUT_FROM_USECASES]: async (message, {accept, reject}) => {
       const {userId, companyId, useCaseIds} = message.body;
       try {

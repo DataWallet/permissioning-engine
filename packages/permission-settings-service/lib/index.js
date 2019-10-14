@@ -14,7 +14,10 @@ import useCaseRoutes from './services/use-cases/routes';
 import requestRoutes from './services/requests/routes';
 import * as config from './config';
 import * as strategies from './strategies';
-import {updateRequest} from './services/requests/models/request';
+import {updateRequest, createRequest} from './services/requests/models/request';
+import {addItem} from './services/activity/storage';
+import {createActivityRow} from './services/activity/models/activity';
+import {STATUSES} from '@datawallet/constants/cosmos';
 
 const serviceName = 'permission-settings-service';
 const log = debugConfig('permission-settings-service:index');
@@ -30,9 +33,40 @@ createExpressApp({
   busMessagesHandlers: {
     [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK]: () => {},
     [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_ERR]: () => {},
-    [TOPICS.UPDATE_REQUEST_STATUS]: async (message, {accept}) => {
-      const {requestId, downloadURL, status} = message.body;
+    [TOPICS.COSMOS_NEW_REQUEST_OK]: async (message, {accept, reject}) => {
+      console.log('> COSMOS_NEW_REQUEST', message.body);
+
+      try {
+        const {
+          requestId,
+          userId,
+          companyId,
+          payload: {dataPointGroupIds},
+          type,
+          txDetails,
+        } = message.body;
+        await createRequest({userId, dataPointGroupIds, action: type});
+        await createActivityRow({
+          userId,
+          payload: {
+            dataPointGroupIds,
+            type,
+            requestId,
+            status: STATUSES.PENDING,
+          },
+          txDetails,
+        });
+        accept();
+      } catch (e) {
+        console.log('unable to handle message', e);
+        reject();
+      }
+    },
+
+    [TOPICS.COSMOS_UPDATE_REQUEST_STATUS_OK]: async (message, {accept}) => {
+      const {requestId, downloadURL, status, userId} = message.body;
       await updateRequest(requestId, status, downloadURL);
+      await createActivityRow({userId, payload: message.body});
       accept();
     },
   },
