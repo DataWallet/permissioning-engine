@@ -5,7 +5,7 @@ import {postgresSchema} from '../config';
  *
  * @typedef {{
  * id: number
- * name: string
+ * title: string
  * description: string
  * }} DataSource
  *
@@ -18,7 +18,7 @@ const dataSource = row => {
 
   return {
     id: String(row.id),
-    name: row.name,
+    title: row.title,
     description: row.description,
   };
 };
@@ -45,16 +45,16 @@ export async function getAll() {
   return result.rows.map(dataSource);
 }
 
-export async function create({name, description, companyId}) {
+export async function create({title, description, companyId}) {
   return withTransaction(async transactionQuery => {
     const result = await transactionQuery(
       `
       INSERT INTO ${postgresSchema}data_sources
-      (name, description)
+      (title, description)
       VALUES ($1, $2)
       RETURNING *
       `,
-      [name, description],
+      [title, description],
     );
     const ds = dataSource(result.rows[0]);
     await transactionQuery(
@@ -69,15 +69,15 @@ export async function create({name, description, companyId}) {
   });
 }
 
-export async function edit({id, name, description}) {
+export async function edit({id, title, description}) {
   const result = await query(
     `
     UPDATE ${postgresSchema}data_sources
-    SET name=$2, description=$3
+    SET title=$2, description=$3
     WHERE id=$1
     RETURNING *
     `,
-    [id, name, description],
+    [id, title, description],
   );
   return dataSource(result.rows[0]);
 }

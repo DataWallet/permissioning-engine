@@ -55,6 +55,23 @@ export async function get(id) {
   return useCase(result.rows[0]);
 }
 
+export async function getAll() {
+  const result = await query(
+    `
+    SELECT u.*,
+    (
+      SELECT json_agg(dpg.*)
+      FROM data_points_group dpg
+      JOIN use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
+      where u.id=udp.use_case_id
+    ) as data_points_group
+    FROM use_case u
+    `,
+  );
+
+  return result.rows.map(useCase);
+}
+
 export async function getAllByCategory(useCaseCategoryId) {
   const result = await query(
     `
