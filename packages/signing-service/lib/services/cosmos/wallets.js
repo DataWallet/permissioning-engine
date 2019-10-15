@@ -55,5 +55,5 @@ export async function ensureUserExists(message) {
     cluster.cosmosRestUrl,
   );
 
-  return {newWallet, ...cluster};
+  return {...newWallet, cluster};
 }

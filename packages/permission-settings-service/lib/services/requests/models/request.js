@@ -36,7 +36,13 @@ const request = row => {
   };
 };
 
-export async function createRequest({userId, action, dataPointGroupIds}) {
+export async function createRequest({
+  userId,
+  action,
+  dataPointGroupIds,
+  status = STATUSES.PENDING,
+  downloadURL,
+}) {
   const result = await query(
     `INSERT INTO ${postgresSchema}requests
       (
@@ -44,15 +50,17 @@ export async function createRequest({userId, action, dataPointGroupIds}) {
         action,
         status,
         requested_ts,
-        data_point_group_ids
+        data_point_group_ids,
+        download_url
       ) VALUES (
         $1,
         $2,
         $3,
         $4,
-        $5
+        $5,
+        $6
       ) RETURNING *`,
-    [userId, action, STATUSES.PENDING, new Date(), dataPointGroupIds],
+    [userId, action, status, new Date(), dataPointGroupIds, downloadURL],
   );
 
   return request(result.rows[0]);

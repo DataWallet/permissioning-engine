@@ -5,7 +5,7 @@ import debugConfig from 'debug';
 import createExpressApp from '@datawallet/common/node/service-base';
 import {FRONT_END_URL} from '@datawallet/constants/urls';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
-import {STATUSES} from '@datawallet/constants/cosmos';
+import {STATUSES, ACTIONS} from '@datawallet/constants/cosmos';
 
 import activityRoutes from './services/activity/routes';
 import choicesRoutes from './services/choices/routes';
@@ -65,7 +65,19 @@ createExpressApp({
 
     [TOPICS.COSMOS_UPDATE_REQUEST_STATUS_OK]: async (message, {accept}) => {
       const {requestId, downloadURL, status, userId, txDetails} = message.body;
-      const {dataPointGroupIds, action: type} = await getRequest(requestId);
+      const request = await getRequest(requestId);
+      if (!request) {
+        await createRequest({
+          userId,
+          status,
+          action: ACTIONS.LOOKUP,
+          downloadURL,
+          dataPointGroupIds: ['*'],
+        }); // likely a lookup request
+        accept();
+        return;
+      }
+      const {dataPointGroupIds, action: type} = request;
 
       await updateRequest(requestId, status, downloadURL);
       await createActivityRow({

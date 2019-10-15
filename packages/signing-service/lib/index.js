@@ -44,7 +44,7 @@ createExpressApp({
         const {
           userId,
           companyId,
-          payload: {dataPointGroupIds},
+          payload: {dataPointGroupIds, lookupData},
           action,
           type,
           requestId,
@@ -63,7 +63,7 @@ createExpressApp({
           );
 
           const txData = await fetch(
-            `${config.cosmosRestUrl}/txs/${txHash}`,
+            `${wallet.cluster.cosmosRestUrl}/txs/${txHash}`,
           ).then(x => x.json());
 
           const txDetails = {
@@ -78,7 +78,7 @@ createExpressApp({
             userId,
             companyId,
             requestId,
-            payload: {dataPointGroupIds},
+            payload: {dataPointGroupIds, lookupData},
             txDetails,
           });
           await send(msg);
@@ -110,9 +110,9 @@ createExpressApp({
           adminData,
         );
 
-        const txData = await fetch(
-          `${config.cosmosRestUrl}/txs/${txHash}`,
-        ).then(x => x.json());
+        const txData = await fetch(`${cosmosRestUrl}/txs/${txHash}`).then(x =>
+          x.json(),
+        );
 
         const msg = newCosmosUpdateRequestStatusOK({
           companyId,

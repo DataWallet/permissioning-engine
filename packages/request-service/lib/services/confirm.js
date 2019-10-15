@@ -67,6 +67,7 @@ export default async function confirm(req, res) {
         newRequest({
           type: ACTIONS.LOOKUP,
           requestId: user.id, // todo: maybe change user table to pending_requests or just requests
+          userId: user.id,
           companyId: user.companyId,
           payload: {
             dataPointGroupIds: ['*'],
