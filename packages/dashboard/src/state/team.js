@@ -28,14 +28,80 @@ export function useTeam() {
     }
   }, [fetch, fetching, company]);
 
+  const inviteMember = useCallback(
+    /**
+     * @param {{
+     * email: string
+     * permissions: import('@datawallet/common/utils/admin-dashboard-roles').Permission[]
+     * }}
+     */
+    async ({email, permissions}) => {
+      const response = await fetch(`user/invite`, {
+        method: 'POST',
+        body: JSON.stringify({
+          email,
+          permissions,
+        }),
+      });
+      if (response.ok) {
+        await fetchTeam();
+      } else {
+        const errResponse = await response.json();
+        throw new Error(errResponse.error);
+      }
+    },
+    [fetch, fetchTeam],
+  );
+
+  const deleteMember = useCallback(
+    /**
+     * @param {{
+     * id: string
+     * }}
+     */
+    async ({id}) => {
+      const response = await fetch(`user/${id}`, {
+        method: 'DELETE',
+      });
+      if (response.ok) {
+        await fetchTeam();
+      } else {
+        const errResponse = await response.json();
+        throw new Error(errResponse.error);
+      }
+    },
+    [fetch, fetchTeam],
+  );
+
+  const setPermissions = useCallback(
+    /**
+     * @param {{
+     * id: string
+     * permissions: import('@datawallet/common/utils/admin-dashboard-roles').Permission[]
+     * }}
+     */
+    async ({id, permissions}) => {
+      const response = await fetch(`user/${id}/permissions`, {
+        method: 'PUT',
+        body: JSON.stringify(permissions),
+      });
+      if (response.ok) {
+        await fetchTeam();
+      } else {
+        const errResponse = await response.json();
+        throw new Error(errResponse.error);
+      }
+    },
+    [fetch, fetchTeam],
+  );
+
   return {
     members,
     fetching,
     fetchTeam,
-    // inviteMember,
-    // revokeInvitation,
-    // resendInvitation,
-    // setRole,
+    inviteMember,
+    deleteMember,
+    setPermissions,
   };
 }
 

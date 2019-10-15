@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {withRouter} from 'react-router-dom';
 import {Box, Markdown} from 'grommet';
 import {AddCircle} from 'grommet-icons';
-import {ROLES} from '@datawallet/common/utils/admin-dashboard-roles';
+import {ROLES_ORDER} from '@datawallet/common/utils/admin-dashboard-roles';
 import Content from '@datawallet/ui/components/dashboard/content';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import MemberRow from '@datawallet/ui/components/dashboard/team/member-row';
@@ -14,7 +14,13 @@ import User from '../../state/user';
 
 function ListMembersContainer({history: {push: redirect}}) {
   const {user} = User.useContainer();
-  const {fetchTeam, members, fetching} = Team.useContainer();
+  const {
+    fetchTeam,
+    members,
+    fetching,
+    inviteMember,
+    deleteMember,
+  } = Team.useContainer();
   const [removingUser, setRemovingUser] = useState(null);
 
   useEffect(() => {
@@ -29,7 +35,7 @@ function ListMembersContainer({history: {push: redirect}}) {
         withShadow
         containerBorder={{flex: 'grow'}}
         contentBoxStyle={{
-          width: 'large',
+          width: 'xlarge',
           style: {minHeight: 'calc(100vh - 257px)'},
           pad: {top: 'small'},
         }}
@@ -64,64 +70,66 @@ function ListMembersContainer({history: {push: redirect}}) {
         )}
         render={() => (
           <Box flex={{shrink: 0}}>
-            {members.map(({id, email, role, pending}) => (
-              <MemberRow
-                email={email}
-                role={ROLES[role]}
-                pending={pending}
-                menuItems={
-                  pending
-                    ? [
-                        {
-                          id: 'resend',
-                          label: (
-                            <FormattedText
-                              id="team.list.member-resend-btn"
-                              defaultMessage="Resend"
-                            />
-                          ),
-                          // TODO: resend invitation
-                          callback: () => {},
-                        },
-                        {
-                          id: 'revoke',
-                          label: (
-                            <FormattedText
-                              id="team.list.member-revoke-btn"
-                              defaultMessage="Revoke"
-                            />
-                          ),
-                          callback: () =>
-                            setRemovingUser({id, email, role, pending}),
-                        },
-                      ]
-                    : [
-                        {
-                          id: 'edit',
-                          label: (
-                            <FormattedText
-                              id="team.list.member-edit-btn"
-                              defaultMessage="Edit"
-                            />
-                          ),
-                          callback: () => redirect(`/team/edit/${id}`),
-                        },
-                        {
-                          id: 'remove',
-                          label: (
-                            <FormattedText
-                              id="team.list.member-remove-btn"
-                              defaultMessage="Remove"
-                            />
-                          ),
-                          disabled: id === user.id,
-                          callback: () =>
-                            setRemovingUser({id, email, role, pending}),
-                        },
-                      ]
-                }
-              />
-            ))}
+            {members
+              .sort((a, b) => ROLES_ORDER[a.role] - ROLES_ORDER[b.role])
+              .map(({id, email, role, permissions, pending}) => (
+                <MemberRow
+                  email={email}
+                  role={role}
+                  hideMenu={role === 'owner' || id === user.id}
+                  pending={pending}
+                  menuItems={
+                    pending
+                      ? [
+                          {
+                            id: 'resend',
+                            label: (
+                              <FormattedText
+                                id="team.list.member-resend-btn"
+                                defaultMessage="Resend"
+                              />
+                            ),
+                            callback: () => inviteMember({email, permissions}),
+                          },
+                          {
+                            id: 'revoke',
+                            label: (
+                              <FormattedText
+                                id="team.list.member-revoke-btn"
+                                defaultMessage="Revoke"
+                              />
+                            ),
+                            callback: () =>
+                              setRemovingUser({id, email, role, pending}),
+                          },
+                        ]
+                      : [
+                          {
+                            id: 'edit',
+                            label: (
+                              <FormattedText
+                                id="team.list.member-edit-btn"
+                                defaultMessage="Edit"
+                              />
+                            ),
+                            callback: () => redirect(`/team/edit/${id}`),
+                          },
+                          {
+                            id: 'remove',
+                            label: (
+                              <FormattedText
+                                id="team.list.member-remove-btn"
+                                defaultMessage="Remove"
+                              />
+                            ),
+                            disabled: id === user.id,
+                            callback: () =>
+                              setRemovingUser({id, email, role, pending}),
+                          },
+                        ]
+                  }
+                />
+              ))}
           </Box>
         )}
       />
@@ -132,13 +140,8 @@ function ListMembersContainer({history: {push: redirect}}) {
           confirmText="Remove them"
           cancelText="Keep them"
           onDismiss={() => setRemovingUser(null)}
-          onConfirm={() => {
-            console.log(removingUser);
-            if (removingUser.pending) {
-              // TODO: revoke + delete
-            } else {
-              // TODO: delete
-            }
+          onConfirm={async () => {
+            await deleteMember({id: removingUser.id});
             setRemovingUser(null);
           }}
           renderHeader={() => (

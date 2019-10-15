@@ -16,6 +16,7 @@ import Button from '@datawallet/ui/components/button';
 import FormattedText from '@datawallet/ui/components/formatted-text';
 import FormField from '@datawallet/ui/components/form-field';
 import AutoComplete from '@datawallet/ui/components//select';
+import Team from '../../state/team';
 
 const StyledLink = styled(Link)`
   color: ${props => props.theme.global.colors['dark-2']};
@@ -25,7 +26,8 @@ const StyledLink = styled(Link)`
 const DEFAULT_PERMISSIONS = ROLE_PERMISSIONS.content_master;
 const DEFAULT_ROLE = getRoleName(DEFAULT_PERMISSIONS);
 
-export default function InviteMemberContainer() {
+export default function InviteMemberContainer({history: {push: redirect}}) {
+  const {inviteMember} = Team.useContainer();
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState(null);
   const [role, setRole] = useState(DEFAULT_ROLE);
@@ -50,81 +52,89 @@ export default function InviteMemberContainer() {
   return (
     <Content>
       <Back url="/team" />
-      <Content>
-        <RoundedBox
-          render={() => (
-            <Box width="large">
-              <Box
-                direction="row"
-                justify="between"
-                pad={{horizontal: 'large', top: 'large', bottom: 'medium'}}
-              >
+      <RoundedBox
+        render={() => (
+          <Box width="large">
+            <Box
+              direction="row"
+              justify="between"
+              pad={{horizontal: 'large', top: 'large', bottom: 'medium'}}
+            >
+              <FormattedText
+                weight={500}
+                size="xxlarge"
+                id="team.new.title"
+                defaultMessage="Invite a new teammate"
+                color="dark-1"
+              />
+              <Button
+                disabled={emailError || !email || !permissions.length}
+                onClick={() =>
+                  inviteMember({email, permissions}).then(() =>
+                    redirect('/team'),
+                  )
+                }
+                primary
+                label={
+                  <FormattedText
+                    id="team.new.btn"
+                    defaultMessage="Send invite"
+                    color="light-1"
+                  />
+                }
+              />
+            </Box>
+            <Box>
+              <Box pad={{horizontal: 'large', vertical: 'medium'}}>
+                <FormField
+                  placeholder="Email"
+                  value={email}
+                  name="description"
+                  onChange={event => setEmail(event.target.value)}
+                  error={emailError}
+                />
+              </Box>
+            </Box>
+            <Box pad={{horizontal: 'large', vertical: 'medium'}}>
+              <Box pad={{vertical: 'small'}}>
                 <FormattedText
                   weight={500}
-                  size="xxlarge"
-                  id="team.new.title"
-                  defaultMessage="Invite a new teammate"
+                  id="team.new.role"
+                  defaultMessage="Role"
                   color="dark-1"
                 />
-                <Button
-                  onClick={null}
-                  primary
-                  label={
-                    <FormattedText
-                      id="team.new.btn"
-                      defaultMessage="Send invite"
-                      color="light-1"
-                    />
-                  }
-                />
-              </Box>
-              <Box>
-                <Box pad={{horizontal: 'large', vertical: 'medium'}}>
-                  <FormField
-                    placeholder="Email"
-                    value={email}
-                    name="description"
-                    onChange={event => setEmail(event.target.value)}
-                    error={emailError}
-                  />
-                </Box>
-              </Box>
-              <Box pad={{horizontal: 'large', vertical: 'medium'}}>
-                <Box pad={{vertical: 'small'}}>
+                <Box direction="row" gap="xsmall">
                   <FormattedText
-                    weight={500}
-                    id="team.new.role"
-                    defaultMessage="Role"
-                    color="dark-1"
+                    id="team.new.role-info"
+                    defaultMessage="You can find out more about access"
+                    color="dark-2"
+                    as={Markdown}
                   />
-                  <Box direction="row" gap="xsmall">
+                  <StyledLink to="/team/info">
                     <FormattedText
-                      id="team.new.role-info"
-                      defaultMessage="You can find out more about access"
+                      id="team.new.role-info-link"
+                      defaultMessage="privileges here"
                       color="dark-2"
-                      as={Markdown}
                     />
-                    <StyledLink to="/team/info">
-                      <FormattedText
-                        id="team.new.role-info-link"
-                        defaultMessage="privileges here"
-                        color="dark-2"
-                      />
-                    </StyledLink>
-                  </Box>
+                  </StyledLink>
                 </Box>
-                <AutoComplete
-                  isMulti={false}
-                  options={Object.keys(ROLES).map(key => ({
+              </Box>
+              <AutoComplete
+                isMulti={false}
+                options={Object.keys(ROLES)
+                  .filter(x => x !== 'owner')
+                  .map(key => ({
                     value: key,
                     label: ROLES[key],
                   }))}
-                  value={{value: role, label: ROLES[role]}}
-                  onChange={({value}) => setRole(value)}
-                />
-                {role === 'custom' && (
-                  <Box gap="medium" pad={{vertical: 'medium'}}>
-                    {Object.keys(PERMISSIONS).map(key => (
+                value={{value: role, label: ROLES[role]}}
+                onChange={({value}) => setRole(value)}
+              />
+              {role === 'custom' && (
+                <Box gap="medium" pad={{vertical: 'medium'}}>
+                  {Object.keys(PERMISSIONS)
+                    .filter(p => !p.startsWith('admin'))
+                    .map(key => (
                       <Box
                         key={key}
                         direction="row"
@@ -143,13 +153,12 @@ export default function InviteMemberContainer() {
                         <Text>{PERMISSIONS[key]}</Text>
                       </Box>
                     ))}
-                  </Box>
-                )}
-              </Box>
+                </Box>
+              )}
             </Box>
-          )}
-        />
-      </Content>
+          </Box>
+        )}
+      />
     </Content>
   );
 }

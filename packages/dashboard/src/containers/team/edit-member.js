@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import * as R from 'ramda';
-import {Link} from 'react-router-dom';
+import {Redirect, Link} from 'react-router-dom';
 import styled from 'styled-components';
 import {Box, CheckBox, Text, Markdown} from 'grommet';
 import Content from '@datawallet/ui/components/dashboard/content';
@@ -17,6 +17,7 @@ import FormattedText from '@datawallet/ui/components/formatted-text';
 import FormField from '@datawallet/ui/components/form-field';
 import AutoComplete from '@datawallet/ui/components/select';
 import Team from '../../state/team';
+import User from '../../state/user';
 
 const StyledLink = styled(Link)`
   color: ${props => props.theme.global.colors['dark-2']};
@@ -28,7 +29,13 @@ export default function EditMemberContainer({
     params: {userId},
   },
 }) {
-  const {members, fetchTeam, fetching} = Team.useContainer();
+  const {
+    members,
+    fetchTeam,
+    fetching,
+    setPermissions: editMemberPermissions,
+  } = Team.useContainer();
+  const {user} = User.useContainer();
   useEffect(() => {
     if (members.length === 0 && !fetching) {
       fetchTeam();
@@ -61,6 +68,10 @@ export default function EditMemberContainer({
     return null;
   }
 
+  if (user.id === userId || !Object.keys(member).length) {
+    return <Redirect to="/team" />;
+  }
+
   return (
     <Content>
       <Back url="/team" />
@@ -81,7 +92,7 @@ export default function EditMemberContainer({
                 color="dark-1"
               />
               <Button
-                onClick={null}
+                onClick={() => editMemberPermissions({id: userId, permissions})}
                 disabled={
                   !permissions.length ||
                   R.equals(permissions, member.permissions)
@@ -132,34 +143,38 @@ export default function EditMemberContainer({
               </Box>
               <AutoComplete
                 isMulti={false}
-                options={Object.keys(ROLES).map(key => ({
-                  value: key,
-                  label: ROLES[key],
-                }))}
+                options={Object.keys(ROLES)
+                  .filter(x => x !== 'owner')
+                  .map(key => ({
+                    value: key,
+                    label: ROLES[key],
+                  }))}
                 value={{value: role, label: ROLES[role]}}
                 onChange={({value}) => setRole(value)}
               />
               {role === 'custom' && (
                 <Box gap="medium" pad={{vertical: 'medium'}}>
-                  {Object.keys(PERMISSIONS).map(key => (
-                    <Box
-                      key={key}
-                      direction="row"
-                      gap="medium"
-                      style={{cursor: 'pointer'}}
-                      onClick={() =>
-                        setPermissions(oldPermissions => {
-                          if (oldPermissions.includes(key)) {
-                            return oldPermissions.filter(x => x !== key);
-                          }
-                          return oldPermissions.concat([key]);
-                        })
-                      }
-                    >
-                      <CheckBox checked={permissions.includes(key)} />
-                      <Text>{PERMISSIONS[key]}</Text>
-                    </Box>
-                  ))}
+                  {Object.keys(PERMISSIONS)
+                    .filter(p => !p.startsWith('admin'))
+                    .map(key => (
+                      <Box
+                        key={key}
+                        direction="row"
+                        gap="medium"
+                        style={{cursor: 'pointer'}}
+                        onClick={() =>
+                          setPermissions(oldPermissions => {
+                            if (oldPermissions.includes(key)) {
+                              return oldPermissions.filter(x => x !== key);
+                            }
+                            return oldPermissions.concat([key]);
+                          })
+                        }
+                      >
+                        <CheckBox checked={permissions.includes(key)} />
+                        <Text>{PERMISSIONS[key]}</Text>
+                      </Box>
+                    ))}
                   {hint && (
                     <Box pad={{top: 'medium'}}>
                       <FormattedText

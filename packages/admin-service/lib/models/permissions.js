@@ -26,14 +26,14 @@ const permission = row => {
   };
 };
 
-export async function getAllByUserId(userId) {
+export async function getPermissionsByUserId(userId) {
   const result = await query(
     `
     SELECT * FROM ${postgresSchema}user_permissions WHERE user_id = $1
     `,
     [userId],
   );
-  return result.rows.map(permission);
+  return permission(result.rows[0]);
 }
 
 /**
@@ -47,11 +47,11 @@ export async function setPermissions(userId, permissions, sql = query) {
     `
     INSERT INTO ${postgresSchema}user_permissions (user_id, permissions)
     VALUES ($1, $2)
-    ON CONFLICT DO UPDATE SET permissions = $2
+    ON CONFLICT (user_id) DO UPDATE SET permissions = $2
     `,
     [userId, permissions],
   );
-  return result.rows.map(permission);
+  return permission(result.rows[0]);
 }
 
 /**
@@ -61,12 +61,5 @@ export async function setPermissions(userId, permissions, sql = query) {
  * @param {typeof query} sql
  */
 export async function setRole(userId, role, sql = query) {
-  const result = await sql(
-    `
-    INSERT INTO ${postgresSchema}user_permissions (user_id, permissions)
-    VALUES ($1, $2)
-    `,
-    [userId, ROLE_PERMISSIONS[role]],
-  );
-  return result.rows.map(permission);
+  return setPermissions(userId, ROLE_PERMISSIONS[role], sql);
 }

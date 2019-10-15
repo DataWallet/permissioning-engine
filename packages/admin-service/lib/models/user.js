@@ -4,7 +4,7 @@ import {getRoleName} from '@datawallet/common/utils/admin-dashboard-roles';
 import {query, withTransaction} from '@datawallet/common/node/postgres/query';
 import {saveCredentials} from './third-party-credentials';
 import {postgresSchema} from '../config';
-import {setRole} from './permissions';
+import {setRole, setPermissions} from './permissions';
 
 /**
  * @typedef {import('@datawallet/common/utils/admin-dashboard-roles').Role} Role
@@ -16,6 +16,7 @@ import {setRole} from './permissions';
  * companyId: string
  * resetPwdToken?: string
  * resetPwdExp?: Date
+ * confirmToken?: string
  * pending: boolean
  * }} SafeUser
  * @typedef {SafeUser & {password: string} & Permission} User
@@ -38,6 +39,7 @@ const user = row => {
     pending: Boolean(row.confirm_token),
     role: getRoleName(row.permissions || []),
     permissions: row.permissions || [],
+    confirmToken: row.confirm_token,
   };
 };
 
@@ -145,6 +147,7 @@ export async function findSafeUser(selector) {
 
 /**
  *
+ * @deprecated Only used by CLI to generate dev user
  * @param {{
  * name: string
  * email: string
@@ -192,6 +195,34 @@ export async function createUser({name, email, password, companyName, role}) {
 
 /**
  *
+ * @typedef {import('./permissions').PermissionItem} PermissionItem
+ * @param {{
+ * email: string
+ * companyId: string,
+ * permissions: PermissionItem[]
+ * }} param0
+ */
+export async function createUnverifiedUser({email, companyId, permissions}) {
+  return withTransaction(async transactionQuery => {
+    const newUser = await transactionQuery(
+      `
+      INSERT INTO ${postgresSchema}users
+      (email, company_id)
+      VALUES (
+        $1,
+        $2
+      )
+      RETURNING *
+      `,
+      [email, companyId],
+    ).then(result => user(result.rows[0]));
+    await setPermissions(newUser.id, permissions, transactionQuery);
+    return newUser;
+  });
+}
+
+/**
+ *
  * @param {{
  * id: string
  * provider: string
@@ -219,4 +250,19 @@ export async function addProviderInfo({
     refreshToken,
     tokenSecret,
   });
+}
+
+/**
+ *
+ * @param {string} userId
+ * @param {typeof query} sql
+ */
+export async function deleteUser(userId, sql = query) {
+  await sql(
+    `
+    DELETE FROM ${postgresSchema}users
+    WHERE id = $1
+    `,
+    [userId],
+  );
 }

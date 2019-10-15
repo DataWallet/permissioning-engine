@@ -1,32 +1,32 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
+import {ROLES} from '@datawallet/common/utils/admin-dashboard-roles';
 import PopoverMenu from '../../popover-menu';
 
-export default function MemberRow({email, role, pending, menuItems}) {
+export default function MemberRow({email, role, pending, menuItems, hideMenu}) {
   return (
     <Box
       direction="row"
       justify="between"
       border={{color: 'light-2', side: 'top'}}
       pad="medium"
-      gap="medium"
     >
       <Box direction="row" flex="grow" align="center">
-        <Box width="80%">
+        <Box width="65%">
           <Text size="large" weight={500}>
             {email}
           </Text>
         </Box>
         <Box>
-          <Text size="large">{role}</Text>
+          <Text size="large">{ROLES[role]}</Text>
         </Box>
       </Box>
-      <Box width="27%" direction="row" justify="between" align="center">
+      <Box width="30%" direction="row" justify="end" align="center" gap="large">
         <Text size="large" color="primary">
           {pending && 'Pending'}
         </Text>
-        <PopoverMenu items={menuItems} />
+        {!hideMenu && <PopoverMenu items={menuItems} />}
       </Box>
     </Box>
   );
@@ -35,6 +35,7 @@ export default function MemberRow({email, role, pending, menuItems}) {
 MemberRow.defaultProps = {
   menuItems: [],
   pending: false,
+  hideMenu: false,
 };
 
 MemberRow.propTypes = {
@@ -42,4 +43,5 @@ MemberRow.propTypes = {
   role: PropTypes.string.isRequired,
   pending: PropTypes.bool,
   menuItems: PopoverMenu.propTypes.items,
+  hideMenu: PropTypes.bool,
 };
