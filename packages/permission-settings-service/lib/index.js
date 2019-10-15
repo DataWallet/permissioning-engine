@@ -45,7 +45,6 @@ createExpressApp({
           type,
           txDetails,
         } = message.body;
-        await createRequest({userId, dataPointGroupIds, action: type});
         await createActivityRow({
           userId,
           payload: {

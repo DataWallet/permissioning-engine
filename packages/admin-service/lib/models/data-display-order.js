@@ -36,7 +36,6 @@ const TABLE_NAMES_MAP = {
   dataSources: 'data_sources',
   dataPointsGroup: 'data_points_group',
   useCaseCategories: 'use_case_categories',
-  useCases: 'use_cases',
 };
 
 export async function create({companyId, ...data}) {
