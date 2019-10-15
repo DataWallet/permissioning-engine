@@ -195,11 +195,11 @@ export default function MenuItems({
           <MenuBox margin={{bottom: 'large'}} flex={{shrink: 0}}>
             <Shadow />
             <MenuBoxInner background="light-1">
-              <MenuLink to="deploy">
+              <MenuLink to="/history/versions">
                 <MenuItemBox size={size}>
                   <FormattedText
                     id="menu.deploy"
-                    defaultMessage="Deploy"
+                    defaultMessage="Version History"
                     size={size === 'small' ? 'large' : 'medium'}
                   />
                 </MenuItemBox>
