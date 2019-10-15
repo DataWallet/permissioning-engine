@@ -36,7 +36,7 @@ export const FRONT_END_URL = buildWellKnownURL(
 
 export const NO_ACCOUNT_FRONT_END_URL = buildWellKnownURL(
   'NO_ACCOUNT_FRONT_END_URL',
-  1235,
+  1236,
   'no-account-permission-settings',
 );
 
@@ -82,7 +82,7 @@ export const SIGNING_SERVICE_URL = buildWellKnownURL(
 
 export const DATA_UPLOAD_FRONT_END_URL = buildWellKnownURL(
   'DATA_UPLOAD_FRONT_END_URL',
-  1236,
+  1237,
   'up',
 );
 

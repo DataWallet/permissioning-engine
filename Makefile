@@ -156,12 +156,14 @@ all-services: deps initialize-database
 	docker-compose up -d
 	lerna run dev --parallel \
 		--scope=@datawallet/dashboard \
+		--scope=@datawallet/no-account-app \
+		--scope=@datawallet/data-upload \
+		--scope=@datawallet/permission-settings \
 		--scope=@datawallet/signing-service \
 		--scope=@datawallet/permission-settings-service \
-		--scope=@datawallet/permission-settings \
-		--scope=@datawallet/data-upload \
 		--scope=@datawallet/data-upload-service \
-		--scope=@datawallet/admin-service
+		--scope=@datawallet/admin-service \
+		--scope=@datawallet/request-service
 
 
 # -----------------------------------------------------------------------------

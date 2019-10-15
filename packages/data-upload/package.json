@@ -23,7 +23,7 @@
     "build:debug": "parcel build src/index.prod.html --no-minify",
     "build": "yarn clean && yarn build:minified",
     "dev": "yarn watch",
-    "watch": "yarn clean && PORT=1236 parcel src/index.dev.html"
+    "watch": "yarn clean && PORT=1237 parcel src/index.dev.html"
   },
   "bugs": {
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
