@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
-import {ROLES} from '@datawallet/common/utils/admin-dashboard-roles';
+import {ROLE_NAMES} from '@datawallet/common/utils/admin-dashboard-roles';
 import PopoverMenu from '../../popover-menu';
 
 export default function MemberRow({email, role, pending, menuItems, hideMenu}) {
@@ -19,7 +19,7 @@ export default function MemberRow({email, role, pending, menuItems, hideMenu}) {
           </Text>
         </Box>
         <Box>
-          <Text size="large">{ROLES[role]}</Text>
+          <Text size="large">{ROLE_NAMES[role]}</Text>
         </Box>
       </Box>
       <Box width="30%" direction="row" justify="end" align="center" gap="large">

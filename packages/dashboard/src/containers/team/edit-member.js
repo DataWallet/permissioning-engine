@@ -7,7 +7,7 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import Back from '@datawallet/ui/components/back';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import {
-  ROLES,
+  ROLE_NAMES,
   PERMISSIONS,
   ROLE_PERMISSIONS,
   getRoleName,
@@ -143,13 +143,13 @@ export default function EditMemberContainer({
               </Box>
               <AutoComplete
                 isMulti={false}
-                options={Object.keys(ROLES)
+                options={Object.keys(ROLE_NAMES)
                   .filter(x => x !== 'owner')
                   .map(key => ({
                     value: key,
-                    label: ROLES[key],
+                    label: ROLE_NAMES[key],
                   }))}
-                value={{value: role, label: ROLES[role]}}
+                value={{value: role, label: ROLE_NAMES[role]}}
                 onChange={({value}) => setRole(value)}
               />
               {role === 'custom' && (
@@ -180,7 +180,7 @@ export default function EditMemberContainer({
                       <FormattedText
                         id="team.edit.hint"
                         defaultMessage="This combination of roles is available as {roleName}"
-                        values={{roleName: ROLES[hint]}}
+                        values={{roleName: ROLE_NAMES[hint]}}
                         color="primary"
                       />
                     </Box>

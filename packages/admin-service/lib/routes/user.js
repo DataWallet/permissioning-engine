@@ -1,7 +1,10 @@
 import {Router} from 'express';
 import uniq from 'lodash/uniq';
 import differenceInHours from 'date-fns/differenceInHours';
-import {PERMISSIONS} from '@datawallet/common/utils/admin-dashboard-roles';
+import {
+  PERMISSIONS,
+  ROLES,
+} from '@datawallet/common/utils/admin-dashboard-roles';
 import {DASHBOARD_FRONT_END_URL} from '@datawallet/constants/urls';
 import {
   findSafeUser,
@@ -26,11 +29,11 @@ router
     const {id} = req.params;
     const userToBeDeleted = await findUser({id});
 
-    if (userToBeDeleted.role === 'owner') {
+    if (userToBeDeleted.role === ROLES.owner) {
       res.status(400).json({status: 400, error: "Can't delete an Owner."});
       return;
     }
-    if (userToBeDeleted.role === 'admin' && req.user.role !== 'owner') {
+    if (userToBeDeleted.role === ROLES.admin && req.user.role !== ROLES.owner) {
       res
         .status(400)
         .json({status: 400, error: 'Only Owners can delete admins.'});
@@ -96,11 +99,11 @@ router
     }
 
     const userToBeEdited = await findUser({id});
-    if (userToBeEdited.role === 'owner') {
+    if (userToBeEdited.role === ROLES.owner) {
       res.status(400).json({status: 400, error: "Can't edit an owner."});
       return;
     }
-    if (userToBeEdited.role === 'admin' && req.user.role !== 'owner') {
+    if (userToBeEdited.role === ROLES.admin && req.user.role !== ROLES.owner) {
       res
         .status(400)
         .json({status: 400, error: 'Only Owners can edit admins.'});

@@ -2,6 +2,17 @@ import isEqual from 'lodash/isEqual';
 import uniq from 'lodash/uniq';
 
 export const ROLES = Object.freeze({
+  owner: 'owner',
+  admin: 'admin',
+  content_master: 'content_master',
+  brander: 'brander',
+  translater: 'translater',
+  analyst: 'analyst',
+  integrator: 'integrator',
+  custom: 'custom',
+});
+
+export const ROLE_NAMES = Object.freeze({
   owner: 'Owner',
   admin: 'Admin',
   content_master: 'Content Master',
