@@ -72,7 +72,7 @@ export async function getRequest(requestId) {
       WHERE id = $1`,
     [requestId],
   );
-  return result.rows.map(request);
+  return request(result.rows[0]);
 }
 
 /**

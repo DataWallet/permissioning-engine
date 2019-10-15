@@ -7,7 +7,7 @@ import createExpressApp from '@datawallet/common/node/service-base';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 import routes from './routes';
 import {optOutFromUseCases} from './methods/users';
-import {middleware} from './services/cosmos/wallets';
+import {ensureUserExists} from './services/cosmos/wallets';
 import {createCluster, getOne as getCluster} from './models/cluster';
 import * as config from './config';
 import {
@@ -36,8 +36,10 @@ createExpressApp({
     schemaName: config.postgresSchema,
   },
   busMessagesHandlers: {
-    [TOPICS.NEW_REQUEST]: middleware(
-      async (message, user, {accept, reject}) => {
+    // todo: refactor these handlers majorly w/ middleware and
+    // a service architecture
+    [TOPICS.NEW_REQUEST]: (message, user, {accept, reject}) =>
+      ensureUserExists(message).then(async () => {
         log(message.body);
         const {
           userId,
@@ -85,8 +87,7 @@ createExpressApp({
           log(e);
           await reject(e);
         }
-      },
-    ),
+      }),
     [TOPICS.UPDATE_REQUEST_STATUS]: async (message, {accept}) => {
       try {
         const {
