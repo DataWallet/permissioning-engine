@@ -6,6 +6,7 @@ import {
 } from '@datawallet/constants/urls';
 import fetch from 'isomorphic-fetch';
 
+// D MMMM YYYY, HH:mm:ss Z TODO: change to this date format
 const DATE_FORMAT = 'd MMMM yyyy';
 
 const logoUrl = companyId =>
