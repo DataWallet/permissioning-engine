@@ -10,6 +10,7 @@ import {findByUserId, updatePersonalization} from '../models/company';
 import {getAllByCompany} from '../models/third-party-credentials';
 import {aws} from '../config';
 import jwtAuthenticate from '../utils/jwt-authenticate';
+import {getAllByCompanyId as getUsers} from '../models/user';
 
 const awsCredentials = isLive
   ? {}
@@ -33,6 +34,10 @@ router
         ...savedCredentials.filter(x => !x.expiredAt).map(x => x.serviceName),
       ],
     });
+  })
+  .get('/users', async (req, res) => {
+    const teamMembers = await getUsers(req.user.companyId);
+    res.json(teamMembers);
   })
   .put('/personalization', async (req, res) => {
     // todo: some sanity checks on req.body

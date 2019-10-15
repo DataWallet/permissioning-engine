@@ -73,7 +73,7 @@ create-dashboard-user: setup-dashboard
 
 .PHONY: dev-dashboard
 dev-dashboard: setup-dashboard
-	docker-compose up -d db_dev
+	docker-compose up -d
 	lerna run --stream \
 		--scope=@datawallet/dashboard \
 		--scope=@datawallet/admin-service \

@@ -10,6 +10,7 @@ import Required from '../../svg/required';
 import Warning from '../../svg/warning';
 import Toggle from '../toggle';
 import PopoverMenu from '../popover-menu';
+import FormattedText from '../formatted-text';
 
 const Badge = styled(Button)`
   cursor: unset;
@@ -107,8 +108,28 @@ const UseCase = ({
                   />
                 </Box>
                 <PopoverMenu
-                  onDeleteClick={() => onDeleteClick({id})}
-                  onEditClick={() => onEditClick({useCaseId: id})}
+                  items={[
+                    {
+                      id: 'edit',
+                      label: (
+                        <FormattedText
+                          id="data-box.edit-btn"
+                          defaultMessage="Edit"
+                        />
+                      ),
+                      onClick: () => onEditClick({useCaseId: id}),
+                    },
+                    {
+                      id: 'delete',
+                      label: (
+                        <FormattedText
+                          id="data-box.delete-btn"
+                          defaultMessage="Delete"
+                        />
+                      ),
+                      onClick: () => onDeleteClick({id}),
+                    },
+                  ]}
                 />
               </Box>
             </Box>

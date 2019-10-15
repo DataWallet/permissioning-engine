@@ -8,7 +8,7 @@ const OuterBox = styled(Box)`
 `;
 
 const ContentBox = styled(Box)`
-  max-width: 608px;
+  max-width: 100%;
   @media only screen and (max-width: 576px) {
     max-width: 100%;
   }

@@ -23,12 +23,18 @@ export async function query(queryString, values = []) {
   }
 }
 
+/**
+ * @template T
+ * @param {(transactionQuery: typeof query) => T} callback
+ * @return {Promise<T>} return value of callback
+ */
 export async function withTransaction(callback) {
   const client = await pool.connect();
   try {
     await client.query(`BEGIN`);
-    await callback();
+    const returnValue = await callback(client.query.bind(client));
     await client.query(`COMMIT`);
+    return returnValue;
   } catch (e) {
     await client.query(`ROLLBACK`);
     throw e;

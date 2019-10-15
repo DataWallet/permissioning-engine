@@ -1,4 +1,4 @@
-import {query} from '@datawallet/common/node/postgres/query';
+import {query, withTransaction} from '@datawallet/common/node/postgres/query';
 import {dataPointsGroup as dataPointsGroupModel} from './data-points-group';
 import {expand, flatten} from '../utils/helpers';
 import {postgresSchema} from '../config';
@@ -83,39 +83,41 @@ export async function create({
   useCaseCategoryId,
   dataPointsGroup,
 }) {
-  const result = await query(
-    `INSERT INTO ${postgresSchema}use_case
-    (title, short_description, long_description, default_setting, warning_message, required_message, use_case_category_id)
-    VALUES ($1, $2, $3, $4, $5, $6, $7)
-    RETURNING *
-    `,
-    [
-      title,
-      shortDescription,
-      longDescription,
-      defaultSetting,
-      warningMessage,
-      requiredMessage,
-      useCaseCategoryId,
-    ],
-  );
-  const useCaseRow = useCase(result.rows[0]);
-  if (dataPointsGroup.length) {
-    const dataPointsGroupRows = dataPointsGroup.map(dpg => [
-      Number(useCaseRow.id),
-      Number(dpg.id),
-    ]);
-    await query(
+  return withTransaction(async transactionQuery => {
+    const result = await transactionQuery(
       `
-       INSERT INTO ${postgresSchema}use_case_data_points_group
+      INSERT INTO ${postgresSchema}use_case
+      (title, short_description, long_description, default_setting, warning_message, required_message, use_case_category_id)
+      VALUES ($1, $2, $3, $4, $5, $6, $7)
+      RETURNING *
+      `,
+      [
+        title,
+        shortDescription,
+        longDescription,
+        defaultSetting,
+        warningMessage,
+        requiredMessage,
+        useCaseCategoryId,
+      ],
+    );
+    const useCaseRow = useCase(result.rows[0]);
+    if (dataPointsGroup.length) {
+      const dataPointsGroupRows = dataPointsGroup.map(dpg => [
+        Number(useCaseRow.id),
+        Number(dpg.id),
+      ]);
+      await transactionQuery(
+        `
+        INSERT INTO ${postgresSchema}use_case_data_points_group
         (use_case_id, data_points_group_id)
         VALUES ${expand(dataPointsGroupRows)}
        `,
-      flatten(dataPointsGroupRows),
-    );
-  }
-  const resp = await query(
-    `
+        flatten(dataPointsGroupRows),
+      );
+    }
+    const resp = await transactionQuery(
+      `
       SELECT u.*,
       (
         SELECT json_agg(dpg.*)
@@ -125,10 +127,11 @@ export async function create({
       ) as data_points_group
       FROM ${postgresSchema}use_case u
       WHERE id=$1
-    `,
-    [useCaseRow.id],
-  );
-  return useCase(resp.rows[0]);
+      `,
+      [useCaseRow.id],
+    );
+    return useCase(resp.rows[0]);
+  });
 }
 
 export async function edit({
@@ -141,43 +144,45 @@ export async function edit({
   requiredMessage,
   dataPointsGroup,
 }) {
-  await query(
-    `
+  await withTransaction(async transactionQuery => {
+    await transactionQuery(
+      `
     UPDATE ${postgresSchema}use_case
     SET title=$2, short_description=$3, long_description=$4, default_setting=$5, warning_message=$6, required_message=$7
     WHERE id=$1
     `,
-    [
-      id,
-      title,
-      shortDescription,
-      longDescription,
-      defaultSetting,
-      warningMessage,
-      requiredMessage,
-    ],
-  );
+      [
+        id,
+        title,
+        shortDescription,
+        longDescription,
+        defaultSetting,
+        warningMessage,
+        requiredMessage,
+      ],
+    );
 
-  await query(
-    `
-    DELETE
-    FROM ${postgresSchema}use_case_data_points_group
-    WHERE use_case_id=$1
-   `,
-    [id],
-  );
-
-  if (dataPointsGroup.length) {
-    const dataPointsGroupRows = dataPointsGroup.map(dpg => [id, dpg.id]);
-    await query(
+    await transactionQuery(
       `
-       INSERT INTO ${postgresSchema}use_case_data_points_group
+      DELETE
+      FROM ${postgresSchema}use_case_data_points_group
+      WHERE use_case_id=$1
+      `,
+      [id],
+    );
+
+    if (dataPointsGroup.length) {
+      const dataPointsGroupRows = dataPointsGroup.map(dpg => [id, dpg.id]);
+      await transactionQuery(
+        `
+        INSERT INTO ${postgresSchema}use_case_data_points_group
         (use_case_id, data_points_group_id)
         VALUES ${expand(dataPointsGroupRows)}
        `,
-      flatten(dataPointsGroupRows),
-    );
-  }
+        flatten(dataPointsGroupRows),
+      );
+    }
+  });
   const result = await query(
     `
     SELECT u.*,

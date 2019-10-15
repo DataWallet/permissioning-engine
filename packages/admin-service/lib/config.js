@@ -50,3 +50,9 @@ export const aws = {
   accessKeyId: process.env.AWS_ACCESS_KEY_ID,
   secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
 };
+
+export const email = {
+  url: process.env.AWS_SES_URL,
+  user: process.env.AWS_SES_USER,
+  password: process.env.AWS_SES_PASSWORD,
+};

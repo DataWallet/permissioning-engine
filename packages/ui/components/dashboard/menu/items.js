@@ -181,6 +181,15 @@ export default function MenuItems({
                   />
                 </MenuItemBox>
               </MenuLink>
+              <MenuLink to="/team">
+                <MenuItemBox size={size}>
+                  <FormattedText
+                    id="menu.team"
+                    defaultMessage="Team"
+                    size={size === 'small' ? 'large' : 'medium'}
+                  />
+                </MenuItemBox>
+              </MenuLink>
             </MenuBoxInner>
           </MenuBox>
           <MenuBox margin={{bottom: 'large'}} flex={{shrink: 0}}>
@@ -208,7 +217,7 @@ export default function MenuItems({
           <MenuBox>
             <Shadow />
             <MenuBoxInner background="light-1">
-              <MenuLink to="/accounts">
+              <MenuLink to="/account">
                 <MenuItemBox pad={{horizontal: '24px', vertical: 'medium'}}>
                   <Text
                     size={size === 'small' ? 'large' : 'medium'}

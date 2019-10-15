@@ -1,4 +1,4 @@
-import {query} from '@datawallet/common/node/postgres/query';
+import {query, withTransaction} from '@datawallet/common/node/postgres/query';
 import {postgresSchema} from '../config';
 
 /**
@@ -33,21 +33,27 @@ export async function getAll() {
 }
 
 export async function create({title, description, companyId}) {
-  const result = await query(
-    `INSERT INTO ${postgresSchema}use_case_categories (title, description)
-                             VALUES ($1, $2)
-                             RETURNING *`,
-    [title, description],
-  );
+  return withTransaction(async transactionQuery => {
+    const result = await transactionQuery(
+      `
+      INSERT INTO ${postgresSchema}use_case_categories (title, description)
+      VALUES ($1, $2)
+      RETURNING *
+      `,
+      [title, description],
+    );
 
-  const cat = category(result.rows[0]);
-  await query(
-    `UPDATE ${postgresSchema}data_display_orders
+    const cat = category(result.rows[0]);
+    await transactionQuery(
+      `
+      UPDATE ${postgresSchema}data_display_orders
       SET use_case_categories = array_append(use_case_categories, $2)
-      WHERE company_id = $1`,
-    [companyId, cat.id],
-  );
-  return cat;
+      WHERE company_id = $1
+      `,
+      [companyId, cat.id],
+    );
+    return cat;
+  });
 }
 
 export async function edit({id, title, description}) {
@@ -72,6 +78,10 @@ export async function editUseCasesDisplayOrder({id, useCasesDisplayOrder}) {
   return category(result.rows[0]);
 }
 
+/**
+ *
+ * @param {{id: string}} param0
+ */
 export async function deleteCategory({id}) {
   await query(
     `

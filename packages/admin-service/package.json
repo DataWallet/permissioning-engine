@@ -23,7 +23,7 @@
   "scripts": {
     "test": "echo WARNING: no tests for @datawallet/admin-service",
     "generate_key_pair": "sh ./scripts/generate_es512_key.sh",
-    "create_user": "sh ./scripts/create_user.sh",
+    "create_user": "DEBUG=* node -r esm ./scripts/create_user.js",
     "dev": "DEBUG=admin-service:* nodemon --watch lib -r esm lib/index.js",
     "start": "DEBUG=admin-service:* node -r esm lib/index.js"
   },
@@ -41,8 +41,10 @@
     "date-fns": "^2.4.1",
     "debug": "^4.1.1",
     "dotenv": "^8.0.0",
+    "email-templates": "^6.0.3",
     "express": "^4.17.1",
     "express-session": "^1.16.2",
+    "handlebars": "^4.4.3",
     "jsonwebtoken": "^8.5.1",
     "lodash": "^4.17.15",
     "node-fetch": "^2.6.0",

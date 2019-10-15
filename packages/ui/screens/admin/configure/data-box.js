@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import {Draggable} from 'react-beautiful-dnd';
 import PopoverMenu from '../../../components/popover-menu';
+import FormattedText from '../../../components/formatted-text';
 
 export default function DataBox({
   id,
@@ -31,8 +32,28 @@ export default function DataBox({
               {title || name}
             </Text>
             <PopoverMenu
-              onEditClick={onEditClick}
-              onDeleteClick={onDeleteClick}
+              items={[
+                {
+                  id: 'edit',
+                  label: (
+                    <FormattedText
+                      id="data-box.edit-btn"
+                      defaultMessage="Edit"
+                    />
+                  ),
+                  onClick: onEditClick,
+                },
+                {
+                  id: 'delete',
+                  label: (
+                    <FormattedText
+                      id="data-box.delete-btn"
+                      defaultMessage="Delete"
+                    />
+                  ),
+                  onClick: onDeleteClick,
+                },
+              ]}
             />
           </Box>
           <Box width="80%">

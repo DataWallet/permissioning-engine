@@ -16,6 +16,9 @@ import Theme from './state/theme';
 import Company from './state/company';
 
 import Branding from './containers/branding';
+import ListMembers from './containers/team/list-members';
+import EditMember from './containers/team/edit-member';
+import InviteMember from './containers/team/invite-member';
 
 function App({intl}) {
   const {
@@ -87,6 +90,11 @@ function App({intl}) {
             <Route path="/data" render={Configuration} />
             <Route path="/integrations" render={withLayout(Integrations)} />
             <Route exact path="/branding" render={withLayout(Branding)} />
+
+            <Route exact path="/team" render={withLayout(ListMembers)} />
+            <Route exact path="/team/new" component={InviteMember} />
+            <Route exact path="/team/edit/:userId" component={EditMember} />
+
             <Route
               path="/logout"
               component={() => <Logout onLoad={logout} />}
