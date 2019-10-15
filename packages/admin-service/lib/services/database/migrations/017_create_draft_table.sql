@@ -6,4 +6,3 @@ CREATE TABLE draft (
   current BOOLEAN NOT NULL DEFAULT false,
   draft_json jsonb NOT NULL DEFAULT '[]'
 );
-

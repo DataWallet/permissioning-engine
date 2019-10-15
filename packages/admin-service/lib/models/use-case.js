@@ -61,8 +61,8 @@ export async function getAll() {
     SELECT u.*,
     (
       SELECT json_agg(dpg.*)
-      FROM data_points_group dpg
-      JOIN use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
+      FROM ${postgresSchema}data_points_group dpg
+      JOIN ${postgresSchema}use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
       where u.id=udp.use_case_id
     ) as data_points_group
     FROM use_case u

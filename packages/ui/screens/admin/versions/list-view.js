@@ -48,7 +48,7 @@ const ListView = ({data}) => {
                       {new Date(dataObj.createdAt).toLocaleString()}
                     </Text>
                     <Box>
-                      <PopoverMenu menuItems={menuItems} />
+                      <PopoverMenu items={menuItems} />
                     </Box>
                   </Box>
                 </Box>

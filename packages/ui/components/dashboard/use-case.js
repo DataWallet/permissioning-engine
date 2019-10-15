@@ -108,7 +108,6 @@ const UseCase = ({
                   />
                 </Box>
                 <PopoverMenu
-<<<<<<< HEAD
                   items={[
                     {
                       id: 'edit',
@@ -131,14 +130,6 @@ const UseCase = ({
                       onClick: () => onDeleteClick({id}),
                     },
                   ]}
-=======
-                  menuItems={[
-                    {label: 'Edit', onClick: onEditClick},
-                    {label: 'Delete', onClick: onDeleteClick},
-                  ]}
-                  onDeleteClick={() => onDeleteClick({id})}
-                  onEditClick={() => onEditClick({useCaseId: id})}
->>>>>>> [ui] fix: remove hard coded content component width, let use case component use menu items
                 />
               </Box>
             </Box>

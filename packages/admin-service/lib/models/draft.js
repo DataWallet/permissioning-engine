@@ -1,4 +1,5 @@
-import {query} from '../services/database/query';
+import {query} from '@datawallet/common/node/postgres/query';
+import {postgresSchema} from '../config';
 
 /**
  *
@@ -29,7 +30,7 @@ const draft = row => {
 export async function getAll({companyId}) {
   const result = await query(
     `
-      SELECT * FROM draft WHERE company_id = $1
+      SELECT * FROM ${postgresSchema}draft WHERE company_id = $1
     `,
     [companyId],
   );
@@ -39,14 +40,14 @@ export async function getAll({companyId}) {
 export async function create({companyId, draftJson, description}) {
   await query(
     `
-    UPDATE  draft
+    UPDATE  ${postgresSchema}draft
     SET current=false
     WHERE current=true
     `,
   );
   const result = await query(
     `
-    INSERT INTO draft
+    INSERT INTO ${postgresSchema}draft
     (company_id, description, draft_json, current)
     VALUES ($1, $2, $3, true)
     RETURNING *
