@@ -8,7 +8,7 @@ import TextArea from '../../../components/text-area';
 
 export default function DataSourceForm({
   id,
-  name,
+  title,
   description,
   onInputChange,
   onSubmit,
@@ -48,8 +48,8 @@ export default function DataSourceForm({
           >
             <FormField
               placeholder="Name"
-              value={name}
-              name="name"
+              value={title}
+              name="title"
               onChange={onInputChange}
             />
           </Box>
@@ -69,7 +69,7 @@ export default function DataSourceForm({
 
 DataSourceForm.propTypes = {
   id: PropTypes.string.isRequired,
-  name: PropTypes.string.isRequired,
+  title: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
   onInputChange: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,

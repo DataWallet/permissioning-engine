@@ -28,11 +28,7 @@ function DeployContainer({history: {push: redirect}}) {
     fetchCategories,
   } = UseCaseCategories.useContainer();
   const {allUseCases, fetchAllUseCases} = UseCaseState.useContainer();
-  const {
-    allDataPoints,
-    dataPoints,
-    fetchDataPointsGroup,
-  } = DataPointsGroup.useContainer();
+  const {dataPoints, fetchDataPointsGroup} = DataPointsGroup.useContainer();
   const {dataSources, fetchDataSources} = DataSources.useContainer();
   const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
   const {drafts, fetchDrafts, createDraft} = DraftState.useContainer();
@@ -45,7 +41,9 @@ function DeployContainer({history: {push: redirect}}) {
   const [form, setForm] = useState(DEFAULT_FORM);
 
   useEffect(() => {
-    fetchDrafts({companyId: company && company.id});
+    if (company) {
+      fetchDrafts({companyId: company.id});
+    }
     if (!allCategories) {
       fetchCategories();
       fetchAllUseCases();
@@ -66,12 +64,13 @@ function DeployContainer({history: {push: redirect}}) {
 
   useEffect(() => {
     const currentDraftId = R.keys(R.pickBy(d => d.current, drafts))[0];
-    const currentDraft = drafts[currentDraftId];
-    const currentDraftJson = (currentDraft || {}).draftJson;
-    const prevCategories = (currentDraftJson || {}).categories;
-    const prevDataPointsGroup = (currentDraftJson || {}).dataPointGroups;
-    const prevDataSources = (currentDraftJson || {}).dataSources;
-    const prevUseCases = (currentDraftJson || {}).useCases;
+    const currentDraft = drafts[currentDraftId] || {};
+    const {
+      categories: prevCategories,
+      dataPointGroups: prevDataPointsGroup,
+      dataSources: prevDataSources,
+      useCases: prevUseCases,
+    } = currentDraft.draftJson || {};
     const categoriesDiff = itemsDiff({
       prevItems: prevCategories || [],
       items: categories || {},
@@ -89,25 +88,15 @@ function DeployContainer({history: {push: redirect}}) {
       useCases: allUseCases || {},
     });
     setDiff({
-      ...diff,
       categories: categoriesDiff,
       dataPointsGroup: dataPointsGroupDiff,
       dataSources: dataSourcesDiff,
       useCases: useCasesDiff,
     });
-  }, [
-    allCategories,
-    categories,
-    allDataPoints,
-    dataPoints,
-    drafts,
-    allUseCases,
-    dataSources,
-    diff,
-  ]);
+  }, [drafts, categories, dataPoints, dataSources, allUseCases]);
 
   const onInputChange = evt => {
-    setForm({...form, [evt.target.name]: evt.target.value});
+    setForm({description: evt.target.value});
   };
 
   const onDeploy = () => {
@@ -120,7 +109,7 @@ function DeployContainer({history: {push: redirect}}) {
     };
     createDraft({description, companyId: company.id, draftJson});
     setForm(DEFAULT_FORM);
-    redirect('/history/versions');
+    redirect('/history/versions', {tab: 'versions'});
   };
 
   const Components = {
