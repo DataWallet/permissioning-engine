@@ -62,7 +62,7 @@ export default function EditMemberContainer({
         setHint(roleName);
       }
     }
-  }, [role, member.role, permissions.length, permissions]);
+  }, [role, member.role, permissions]);
 
   if (members.length === 0) {
     return null;
