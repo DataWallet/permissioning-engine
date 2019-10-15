@@ -67,7 +67,6 @@ export const MsgAddDataPointGroupRequestToUser = ({
   },
 });
 
-// todo: shouldn't we have the link here??
 export const MsgUpdateUserDataPointRequestGroup = ({
   user,
   dataPointGroupRequestId,

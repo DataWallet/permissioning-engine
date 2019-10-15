@@ -38,7 +38,7 @@ createExpressApp({
   },
   busMessagesHandlers: {
     // todo: refactor these handlers majorly w/ middleware and
-    // a service architecture
+    // a service architecture https://datawallet.atlassian.net/jira/software/projects/PE/boards/9/backlog?selectedIssue=PE-272
     [TOPICS.NEW_REQUEST]: (message, {accept, reject}) =>
       ensureUserExists(message).then(async wallet => {
         const {
