@@ -41,7 +41,7 @@ export async function createRequest({
   action,
   dataPointGroupIds,
   status = STATUSES.PENDING,
-  downloadURL,
+  downloadURL = null,
 }) {
   const result = await query(
     `INSERT INTO ${postgresSchema}requests
