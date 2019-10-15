@@ -39,9 +39,8 @@ createExpressApp({
   busMessagesHandlers: {
     // todo: refactor these handlers majorly w/ middleware and
     // a service architecture
-    [TOPICS.NEW_REQUEST]: (message, user, {accept, reject}) =>
-      ensureUserExists(message).then(async () => {
-        log(message.body);
+    [TOPICS.NEW_REQUEST]: (message, {accept, reject}) =>
+      ensureUserExists(message).then(async wallet => {
         const {
           userId,
           companyId,
@@ -57,10 +56,10 @@ createExpressApp({
               dataPointGroupRequestId: requestId,
               dataPointGroupIds,
               action: action || type,
-              sender: user.cosmosAddress,
+              sender: wallet.cosmosAddress,
             }),
-            user.cluster.cosmosRestUrl,
-            user,
+            wallet.cluster.cosmosRestUrl,
+            wallet,
           );
 
           const txData = await fetch(
