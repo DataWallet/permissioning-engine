@@ -87,7 +87,7 @@ export default function EditMemberContainer({
               <FormattedText
                 weight={500}
                 size="xxlarge"
-                id="team.edit.title"
+                id="team-edit.title"
                 defaultMessage="Edit role of a teammate"
                 color="dark-1"
               />
@@ -100,7 +100,7 @@ export default function EditMemberContainer({
                 primary
                 label={
                   <FormattedText
-                    id="team.edit.btn"
+                    id="team-edit.btn"
                     defaultMessage="Save"
                     color="light-1"
                   />
@@ -121,20 +121,20 @@ export default function EditMemberContainer({
               <Box pad={{vertical: 'small'}}>
                 <FormattedText
                   weight={500}
-                  id="team.edit.role"
+                  id="team-edit.role"
                   defaultMessage="Role"
                   color="dark-1"
                 />
                 <Box direction="row" gap="xsmall">
                   <FormattedText
-                    id="team.edit.role-info"
+                    id="team-edit.role-info"
                     defaultMessage="You can find out more about access"
                     color="dark-2"
                     as={Markdown}
                   />
                   <StyledLink to="/team/info">
                     <FormattedText
-                      id="team.edit.role-info-link"
+                      id="team-edit.role-info-link"
                       defaultMessage="privileges here"
                       color="dark-2"
                     />
@@ -178,7 +178,7 @@ export default function EditMemberContainer({
                   {hint && (
                     <Box pad={{top: 'medium'}}>
                       <FormattedText
-                        id="team.edit.hint"
+                        id="team-edit.hint"
                         defaultMessage="This combination of roles is available as {roleName}"
                         values={{roleName: ROLE_NAMES[hint]}}
                         color="primary"

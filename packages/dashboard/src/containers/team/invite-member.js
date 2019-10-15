@@ -63,7 +63,7 @@ export default function InviteMemberContainer({history: {push: redirect}}) {
               <FormattedText
                 weight={500}
                 size="xxlarge"
-                id="team.new.title"
+                id="team-new.title"
                 defaultMessage="Invite a new teammate"
                 color="dark-1"
               />
@@ -77,7 +77,7 @@ export default function InviteMemberContainer({history: {push: redirect}}) {
                 primary
                 label={
                   <FormattedText
-                    id="team.new.btn"
+                    id="team-new.btn"
                     defaultMessage="Send invite"
                     color="light-1"
                   />
@@ -99,20 +99,20 @@ export default function InviteMemberContainer({history: {push: redirect}}) {
               <Box pad={{vertical: 'small'}}>
                 <FormattedText
                   weight={500}
-                  id="team.new.role"
+                  id="team-new.role"
                   defaultMessage="Role"
                   color="dark-1"
                 />
                 <Box direction="row" gap="xsmall">
                   <FormattedText
-                    id="team.new.role-info"
+                    id="team-new.role-info"
                     defaultMessage="You can find out more about access"
                     color="dark-2"
                     as={Markdown}
                   />
                   <StyledLink to="/team/info">
                     <FormattedText
-                      id="team.new.role-info-link"
+                      id="team-new.role-info-link"
                       defaultMessage="privileges here"
                       color="dark-2"
                     />
