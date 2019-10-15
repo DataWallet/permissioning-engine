@@ -89,6 +89,8 @@ function App({intl}) {
         {authenticated && user && (
           <Switch>
             <Redirect from="/" to="/data" exact />
+            <Route path="/data" component={Configuration} />
+            <Route path="/integrations" render={withLayout(Integrations)} />
             <Route exact path="/branding" render={withLayout(Branding)} />
             <Route exact path="/team" render={withLayout(ListMembers)} />
             <Route exact path="/team/new" component={InviteMember} />
