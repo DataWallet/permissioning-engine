@@ -157,15 +157,20 @@ webhooks.post(`/deletion-complete/:companyId`, async (req, res) => {
   }
   const {data} = req.body.action;
   const {card} = data;
-  const requestId = card.name.split(TICKET_PREFIX)[1];
+  const {id: externalId} = card;
+  const {requestId, userId} = await getPendingRequest(externalId);
 
   await send(
     updateRequestStatus({
       requestId,
       companyId,
+      userId,
       status: STATUSES.DELETED,
     }),
   );
+
+  await fulfillPendingRequest(externalId);
+
   return end();
 });
 
