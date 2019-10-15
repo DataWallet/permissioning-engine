@@ -13,6 +13,7 @@ export function useUseCaseCategory() {
   } = DataDisplayOrder.useContainer();
   const {company} = Company.useContainer();
   const [categories, setCategories] = useState({});
+  const [allCategories, setAllCategories] = useState(null);
   const [fetching, setFetching] = useState(false);
   const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
 
@@ -23,6 +24,7 @@ export function useUseCaseCategory() {
 
       const objResult = R.mergeAll(result.map(ucg => ({[ucg.id]: ucg})));
 
+      setAllCategories(result);
       setCategories(objResult);
     } else {
       const errResponse = await response.json();
@@ -101,6 +103,7 @@ export function useUseCaseCategory() {
   }
 
   return {
+    allCategories,
     categories,
     fetching,
     fetchCategories,

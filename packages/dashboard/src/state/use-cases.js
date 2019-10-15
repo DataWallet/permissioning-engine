@@ -11,6 +11,7 @@ export function useUseCase() {
   } = UseCaseCategories.useContainer();
   const {fetch} = Authentication.useContainer();
   const [useCases, setUseCases] = useState({});
+  const [allUseCases, setAllUseCases] = useState([]);
   const [useCase, setUseCase] = useState(null);
   const [fetching, setFetching] = useState(false);
 
@@ -31,6 +32,19 @@ export function useUseCase() {
     },
     [fetch],
   );
+
+  const fetchAllUseCases = useCallback(async () => {
+    const response = await fetch(`/use_cases`);
+    const result = await response.json();
+    setFetching(false);
+    if (response.ok) {
+      const objResult = R.mergeAll(result.map(uc => ({[uc.id]: uc})));
+
+      setAllUseCases(objResult);
+    } else {
+      throw new Error(result.error);
+    }
+  }, [fetch]);
 
   const fetchUseCases = useCallback(
     async ({useCaseCategoryId}) => {
@@ -63,6 +77,7 @@ export function useUseCase() {
     setFetching(false);
     if (response.ok) {
       setUseCases(R.merge({[result.id]: result}, useCases));
+      setAllUseCases(R.merge({[result.id]: result}, allUseCases));
       await editUseCasesDisplayOrder({
         id: form.useCaseCategoryId,
         useCasesDisplayOrder: [
@@ -89,6 +104,7 @@ export function useUseCase() {
     setFetching(false);
     if (response.ok) {
       setUseCases({...useCases, [id]: result});
+      setAllUseCases({...allUseCases, [id]: result});
     } else {
       throw new Error(result.error);
     }
@@ -106,6 +122,7 @@ export function useUseCase() {
     setFetching(false);
     if (response.ok) {
       setUseCases(R.omit([id], useCases));
+      setAllUseCases(R.omit([id], allUseCases));
       await editUseCasesDisplayOrder({
         id: useCaseCategoryId,
         useCasesDisplayOrder: categories[
@@ -118,10 +135,12 @@ export function useUseCase() {
   }
 
   return {
+    allUseCases,
     useCases,
     useCase,
     fetching,
     fetchUseCases,
+    fetchAllUseCases,
     createUseCase,
     fetchUseCase,
     editUseCase,

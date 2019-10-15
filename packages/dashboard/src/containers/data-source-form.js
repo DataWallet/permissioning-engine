@@ -6,7 +6,7 @@ import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
 import DataSourcesState from '../state/data-sources';
 
-const DEFAULT_FORM = {id: null, name: '', description: ''};
+const DEFAULT_FORM = {id: null, title: '', description: ''};
 
 function DataSourceFormContainer({
   match: {

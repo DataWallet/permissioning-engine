@@ -94,6 +94,7 @@ function App({intl}) {
             <Route exact path="/team/new" component={InviteMember} />
             <Route exact path="/team/edit/:userId" component={EditMember} />
             <Route exact path="/deploy" render={withLayout(Deploy)} />
+            <Route path="/history/:tab" render={withLayout(Deploy)} />
             <Route
               path="/logout"
               component={() => <Logout onLoad={logout} />}
