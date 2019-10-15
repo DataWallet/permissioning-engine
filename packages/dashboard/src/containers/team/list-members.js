@@ -89,7 +89,7 @@ function ListMembersContainer({history: {push: redirect}}) {
                                 defaultMessage="Resend"
                               />
                             ),
-                            callback: () => inviteMember({email, permissions}),
+                            onClick: () => inviteMember({email, permissions}),
                           },
                           {
                             id: 'revoke',
@@ -99,7 +99,7 @@ function ListMembersContainer({history: {push: redirect}}) {
                                 defaultMessage="Revoke"
                               />
                             ),
-                            callback: () =>
+                            onClick: () =>
                               setRemovingUser({id, email, role, pending}),
                           },
                         ]
@@ -112,7 +112,7 @@ function ListMembersContainer({history: {push: redirect}}) {
                                 defaultMessage="Edit"
                               />
                             ),
-                            callback: () => redirect(`/team/edit/${id}`),
+                            onClick: () => redirect(`/team/edit/${id}`),
                           },
                           {
                             id: 'remove',
@@ -123,7 +123,7 @@ function ListMembersContainer({history: {push: redirect}}) {
                               />
                             ),
                             disabled: id === user.id,
-                            callback: () =>
+                            onClick: () =>
                               setRemovingUser({id, email, role, pending}),
                           },
                         ]

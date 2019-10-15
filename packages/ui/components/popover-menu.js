@@ -60,7 +60,7 @@ const PopoverMenu = ({items}) => {
         {menuOpen && <Cover plain onClick={() => setMenuOpen(false)} />}
         {menuOpen && (
           <Menu background="light-1">
-            {items.map(({id, label, callback, disabled}) => (
+            {items.map(({id, label, onClick, disabled}) => (
               <MenuItem key={id}>
                 <Button
                   disabled={disabled}
@@ -69,7 +69,7 @@ const PopoverMenu = ({items}) => {
                       ? null
                       : () => {
                           setMenuOpen(false);
-                          callback();
+                          onClick();
                         }
                   }
                   align="start"
@@ -89,7 +89,7 @@ PopoverMenu.propTypes = {
     PropTypes.shape({
       id: PropTypes.string,
       label: PropTypes.node,
-      callback: PropTypes.func,
+      onClick: PropTypes.func,
       disabled: PropTypes.bool,
     }),
   ).isRequired,

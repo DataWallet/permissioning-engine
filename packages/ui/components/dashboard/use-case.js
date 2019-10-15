@@ -117,7 +117,7 @@ const UseCase = ({
                           defaultMessage="Edit"
                         />
                       ),
-                      callback: () => onEditClick({useCaseId: id}),
+                      onClick: () => onEditClick({useCaseId: id}),
                     },
                     {
                       id: 'delete',
@@ -127,7 +127,7 @@ const UseCase = ({
                           defaultMessage="Delete"
                         />
                       ),
-                      callback: () => onDeleteClick({id}),
+                      onClick: () => onDeleteClick({id}),
                     },
                   ]}
                 />

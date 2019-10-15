@@ -41,7 +41,7 @@ export default function DataBox({
                       defaultMessage="Edit"
                     />
                   ),
-                  callback: onEditClick,
+                  onClick: onEditClick,
                 },
                 {
                   id: 'delete',
@@ -51,7 +51,7 @@ export default function DataBox({
                       defaultMessage="Delete"
                     />
                   ),
-                  callback: onDeleteClick,
+                  onClick: onDeleteClick,
                 },
               ]}
             />
