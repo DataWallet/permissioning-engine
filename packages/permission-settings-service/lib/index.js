@@ -14,8 +14,11 @@ import useCaseRoutes from './services/use-cases/routes';
 import requestRoutes from './services/requests/routes';
 import * as config from './config';
 import * as strategies from './strategies';
-import {updateRequest, createRequest} from './services/requests/models/request';
-import {addItem} from './services/activity/storage';
+import {
+  updateRequest,
+  createRequest,
+  getRequest,
+} from './services/requests/models/request';
 import {createActivityRow} from './services/activity/models/activity';
 import {STATUSES} from '@datawallet/constants/cosmos';
 
@@ -34,13 +37,10 @@ createExpressApp({
     [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK]: () => {},
     [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_ERR]: () => {},
     [TOPICS.COSMOS_NEW_REQUEST_OK]: async (message, {accept, reject}) => {
-      console.log('> COSMOS_NEW_REQUEST', message.body);
-
       try {
         const {
           requestId,
           userId,
-          companyId,
           payload: {dataPointGroupIds},
           type,
           txDetails,
@@ -64,9 +64,20 @@ createExpressApp({
     },
 
     [TOPICS.COSMOS_UPDATE_REQUEST_STATUS_OK]: async (message, {accept}) => {
-      const {requestId, downloadURL, status, userId} = message.body;
+      const {requestId, downloadURL, status, userId, txDetails} = message.body;
+      const {dataPointGroupIds, action: type} = await getRequest(requestId);
+
       await updateRequest(requestId, status, downloadURL);
-      await createActivityRow({userId, payload: message.body});
+      await createActivityRow({
+        userId,
+        payload: {
+          dataPointGroupIds,
+          type,
+          requestId,
+          status,
+        },
+        txDetails,
+      });
       accept();
     },
   },

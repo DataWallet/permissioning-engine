@@ -1,16 +1,12 @@
 import {resolve, join} from 'path';
 
 import debugConfig from 'debug';
-import {v4} from 'uuid';
 
 import {send} from '@datawallet/bus-stop';
 import createExpressApp from '@datawallet/common/node/service-base';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 import routes from './routes';
-import {
-  optOutFromUseCases,
-  addDataPointGroupRequestToUser,
-} from './methods/users';
+import {optOutFromUseCases} from './methods/users';
 import {middleware} from './services/cosmos/wallets';
 import {createCluster, getOne as getCluster} from './models/cluster';
 import * as config from './config';
@@ -67,7 +63,7 @@ createExpressApp({
           const txData = await fetch(
             `${config.cosmosRestUrl}/txs/${txHash}`,
           ).then(x => x.json());
-          console.log(txData);
+
           const txDetails = {
             hash: txHash,
             blockNumber: txData.height,
@@ -91,15 +87,20 @@ createExpressApp({
         }
       },
     ),
-    [TOPICS.UPDATE_REQUEST_STATUS]: async (message, {accept, reject}) => {
-      console.log('> UPDATE_REQUEST_STATUS');
+    [TOPICS.UPDATE_REQUEST_STATUS]: async (message, {accept}) => {
       try {
-        const {requestId, companyId, status, downloadURL} = message.body;
+        const {
+          requestId,
+          companyId,
+          userId,
+          status,
+          downloadURL,
+        } = message.body;
         const {cosmosRestUrl} = await getCluster(companyId);
 
         const txHash = await sendSignedMessage(
           MsgUpdateUserDataPointRequestGroup({
-            user: 'xxxx', // todo: we don't need this
+            user: userId,
             dataPointGroupRequestId: requestId,
             status,
             sender: adminData.cosmosAddress,
@@ -115,6 +116,7 @@ createExpressApp({
         const msg = newCosmosUpdateRequestStatusOK({
           companyId,
           requestId,
+          userId,
           status,
           downloadURL,
           txDetails: {
@@ -128,7 +130,7 @@ createExpressApp({
         await accept();
       } catch (e) {
         log(e);
-        await reject(e);
+        await accept();
       }
     },
     [TOPICS.OPT_OUT_FROM_USECASES]: async (message, {accept, reject}) => {

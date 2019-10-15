@@ -17,6 +17,7 @@ import {
   getAllByCompanyIdAndServiceName as getSettings,
 } from '../models/third-party-integrations';
 import {findUser} from '../models/user';
+import {create as createPendingRequest} from '../models/pending-requests';
 import {
   createOrUpdateWebhook,
   findAllByCompanyIdAndServiceName,
@@ -302,11 +303,21 @@ export async function openTicket({
     now: new Date().toUTCString(),
   });
 
-  await createCard({
+  const {id: externalId} = await createCard({
     ...credentials,
     idList: actionSettings.settings.selectedInitialList,
     name: ticketName,
     desc: ticketDescription,
     due: addDays(Date.now(), DUE_DAYS),
+  });
+
+  await createPendingRequest({
+    externalId,
+    requestId,
+    companyId,
+    userId,
+    metadata: {
+      dataPointGroupIds: dataPoints,
+    },
   });
 }

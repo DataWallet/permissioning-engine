@@ -28,7 +28,7 @@ export function newRequest({type, userId, companyId, requestId, payload}) {
 
 /**
  * @typedef {import('@datawallet/constants/cosmos').Status} Status
- * @typedef {{ requestId: string, companyId: string, status: Status, downloadURL?: string}} UpdateRequestStatus
+ * @typedef {{ requestId: string, companyId: string, userId: string, status: Status, downloadURL?: string}} UpdateRequestStatus
  *
  * @param { UpdateRequestStatus } param0
  *
@@ -37,6 +37,7 @@ export function newRequest({type, userId, companyId, requestId, payload}) {
 export function updateRequestStatus({
   requestId,
   companyId,
+  userId,
   status,
   downloadURL,
 }) {
@@ -49,6 +50,7 @@ export function updateRequestStatus({
     body: {
       requestId,
       companyId,
+      userId,
       status,
       downloadURL,
     },

@@ -15,6 +15,10 @@ import {updateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
 import {aws, passport} from '../../config';
 import {getAllByCompanyIdAndServiceName as getSettings} from '../../models/third-party-integrations';
 import {
+  fulfill as fulfillPendingRequest,
+  get as getPendingRequest,
+} from '../../models/pending-requests';
+import {
   PROVIDER_NAME,
   TICKET_PREFIX,
   labelCard,
@@ -95,7 +99,8 @@ webhooks.post(`/download-complete/:companyId`, async (req, res) => {
   const {data} = req.body.action;
   const {id: listId} = data.listAfter;
   const {card} = data;
-  const requestId = card.name.split(TICKET_PREFIX)[1];
+  const {id: externalId} = card;
+  const {requestId, userId} = await getPendingRequest(externalId);
 
   let downloadURL;
   try {
@@ -120,10 +125,13 @@ webhooks.post(`/download-complete/:companyId`, async (req, res) => {
     updateRequestStatus({
       requestId,
       companyId,
+      userId,
       status: STATUSES.DOWNLOAD_READY,
       downloadURL,
     }),
   );
+
+  await fulfillPendingRequest(externalId);
 
   return end();
 });

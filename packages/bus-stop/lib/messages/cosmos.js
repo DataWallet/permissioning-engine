@@ -20,7 +20,7 @@ export function newCosmosOptOutFromUseCasesOk({useCaseIds, transactionHash}) {
 
 export function newCosmosOptInToUseCasesOk() {}
 
-const {COSMOS_NEW_REQUEST_OK, COSMOS_UPDATE_REQUEST_STATUS} = TOPICS;
+const {COSMOS_NEW_REQUEST_OK, COSMOS_UPDATE_REQUEST_STATUS_OK} = TOPICS;
 /**
  * @typedef {import('@datawallet/constants/cosmos').Action} Action
  * @typedef {{
@@ -65,6 +65,7 @@ export function newCosmosRequestOK({
  * @typedef {{
  *  requestId: string,
  *  companyId: string,
+ *  userId: string,
  *  status: Status,
  *  downloadURL?: string,
  *  txDetails: {[x: string]: any}
@@ -76,6 +77,7 @@ export function newCosmosRequestOK({
  */
 export function newCosmosUpdateRequestStatusOK({
   requestId,
+  userId,
   companyId,
   status,
   downloadURL,
@@ -86,10 +88,11 @@ export function newCosmosUpdateRequestStatusOK({
   }
 
   return {
-    topic: COSMOS_UPDATE_REQUEST_STATUS,
+    topic: COSMOS_UPDATE_REQUEST_STATUS_OK,
     body: {
       requestId,
       companyId,
+      userId,
       status,
       downloadURL,
       txDetails,
