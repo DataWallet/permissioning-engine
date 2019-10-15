@@ -5,6 +5,7 @@ import debugConfig from 'debug';
 import createExpressApp from '@datawallet/common/node/service-base';
 import {FRONT_END_URL} from '@datawallet/constants/urls';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
+import {STATUSES} from '@datawallet/constants/cosmos';
 
 import activityRoutes from './services/activity/routes';
 import choicesRoutes from './services/choices/routes';
@@ -20,7 +21,6 @@ import {
   getRequest,
 } from './services/requests/models/request';
 import {createActivityRow} from './services/activity/models/activity';
-import {STATUSES} from '@datawallet/constants/cosmos';
 
 const serviceName = 'permission-settings-service';
 const log = debugConfig('permission-settings-service:index');
@@ -58,8 +58,8 @@ createExpressApp({
         });
         accept();
       } catch (e) {
-        console.log('unable to handle message', e);
-        reject();
+        log(e);
+        reject(e);
       }
     },
 

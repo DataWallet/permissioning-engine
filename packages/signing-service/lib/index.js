@@ -5,16 +5,17 @@ import debugConfig from 'debug';
 import {send} from '@datawallet/bus-stop';
 import createExpressApp from '@datawallet/common/node/service-base';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
-import routes from './routes';
-import {optOutFromUseCases} from './methods/users';
-import {ensureUserExists} from './services/cosmos/wallets';
-import {createCluster, getOne as getCluster} from './models/cluster';
-import * as config from './config';
 import {
   newCosmosOptOutFromUseCasesOk,
   newCosmosRequestOK,
   newCosmosUpdateRequestStatusOK,
 } from '@datawallet/bus-stop/lib/messages/cosmos';
+
+import routes from './routes';
+import {optOutFromUseCases} from './methods/users';
+import {ensureUserExists} from './services/cosmos/wallets';
+import {createCluster, getOne as getCluster} from './models/cluster';
+import * as config from './config';
 import {
   MsgAddDataPointGroupRequestToUser,
   MsgUpdateUserDataPointRequestGroup,
@@ -152,7 +153,6 @@ createExpressApp({
     },
     [TOPICS.NEW_COMPANY]: async (message, {accept}) => {
       const {id: companyId, cosmosRestUrl} = message.body;
-      console.log('> setting', companyId, 'cosmos_rest_url', cosmosRestUrl);
       await createCluster({
         companyId,
         cosmosRestUrl,

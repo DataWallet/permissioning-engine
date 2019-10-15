@@ -1,17 +1,15 @@
-import cosmosFetch from '../services/cosmos/cosmos-fetch';
 import debugConfig from 'debug';
 import {v4} from 'uuid';
 
 import sendSignedMessage, {
   adminData,
 } from '../services/cosmos/send-signed-message';
-
 import {
   MsgAddDataPointGroupRequestToUser,
   MsgOptInToUseCase,
   MsgOptOutFromUseCase,
 } from '../services/cosmos/messages';
-
+import cosmosFetch from '../services/cosmos/cosmos-fetch';
 import {getOrGenerateWallet, persistWallet} from '../services/cosmos/wallets';
 
 const debug = debugConfig('signing-service:app');

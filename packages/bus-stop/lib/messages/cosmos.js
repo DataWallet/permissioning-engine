@@ -1,5 +1,5 @@
-import TOPICS from '../topics';
 import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
+import TOPICS from '../topics';
 
 /**
  * @typedef {{ useCaseIds: string[], transactionHash: string }} Body
