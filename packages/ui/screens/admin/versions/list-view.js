@@ -9,6 +9,13 @@ const ListView = ({data}) => {
     {onClick: () => {}, label: 'Restore'},
     {onClick: () => {}, label: 'View'},
   ];
+  if (keys(data).length === 0) {
+    return (
+      <Box pad={{horizontal: 'large', vertical: 'large'}}>
+        <Text size="large"> No deployments yet! </Text>
+      </Box>
+    );
+  }
   return (
     <>
       {keys(data)

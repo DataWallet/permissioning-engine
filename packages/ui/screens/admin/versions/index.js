@@ -62,11 +62,7 @@ const Content = withRouter(({history, match, children}) => {
   }
 
   return (
-    <Box
-      direction="row"
-      justify="between"
-      border={{side: 'bottom', color: 'light-2'}}
-    >
+    <Box direction="row" justify="between">
       <Tabs
         justify="start"
         activeIndex={activeIndex}
@@ -83,7 +79,7 @@ const Content = withRouter(({history, match, children}) => {
               </Text>
             }
           >
-            <Box border={{side: 'top', color: 'light-3'}}>{children}</Box>
+            <Box border>{children}</Box>
           </CustomTab>
         ))}
       </Tabs>
