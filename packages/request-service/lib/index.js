@@ -44,6 +44,7 @@ createExpressApp({
             )
           : await noDataEmail(request.date, request.companyId),
       });
+      accept();
     },
   },
 })
