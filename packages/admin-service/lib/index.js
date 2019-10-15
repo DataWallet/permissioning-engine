@@ -21,7 +21,7 @@ createExpressApp({
   frontendURL: server.frontendURL,
   port: server.port,
   busMessagesHandlers: {
-    [TOPICS.NEW_REQUEST]: async (message, {accept, reject}) => {
+    [TOPICS.COSMOS_NEW_REQUEST_OK]: async (message, {accept, reject}) => {
       try {
         const {requestId, userId, companyId, type, payload} = message.body;
         await openTicket({

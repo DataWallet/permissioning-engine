@@ -5,6 +5,7 @@ import debugConfig from 'debug';
 import createExpressApp from '@datawallet/common/node/service-base';
 import {FRONT_END_URL} from '@datawallet/constants/urls';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
+import {STATUSES} from '@datawallet/constants/cosmos';
 
 import activityRoutes from './services/activity/routes';
 import choicesRoutes from './services/choices/routes';
@@ -14,6 +15,12 @@ import useCaseRoutes from './services/use-cases/routes';
 import requestRoutes from './services/requests/routes';
 import * as config from './config';
 import * as strategies from './strategies';
+import {
+  updateRequest,
+  createRequest,
+  getRequest,
+} from './services/requests/models/request';
+import {createActivityRow} from './services/activity/models/activity';
 
 const serviceName = 'permission-settings-service';
 const log = debugConfig('permission-settings-service:index');
@@ -29,6 +36,50 @@ createExpressApp({
   busMessagesHandlers: {
     [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK]: () => {},
     [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_ERR]: () => {},
+    [TOPICS.COSMOS_NEW_REQUEST_OK]: async (message, {accept, reject}) => {
+      try {
+        const {
+          requestId,
+          userId,
+          payload: {dataPointGroupIds},
+          type,
+          txDetails,
+        } = message.body;
+        await createRequest({userId, dataPointGroupIds, action: type});
+        await createActivityRow({
+          userId,
+          payload: {
+            dataPointGroupIds,
+            type,
+            requestId,
+            status: STATUSES.PENDING,
+          },
+          txDetails,
+        });
+        accept();
+      } catch (e) {
+        log(e);
+        reject(e);
+      }
+    },
+
+    [TOPICS.COSMOS_UPDATE_REQUEST_STATUS_OK]: async (message, {accept}) => {
+      const {requestId, downloadURL, status, userId, txDetails} = message.body;
+      const {dataPointGroupIds, action: type} = await getRequest(requestId);
+
+      await updateRequest(requestId, status, downloadURL);
+      await createActivityRow({
+        userId,
+        payload: {
+          dataPointGroupIds,
+          type,
+          requestId,
+          status,
+        },
+        txDetails,
+      });
+      accept();
+    },
   },
   passportStrategies: strategies,
 })

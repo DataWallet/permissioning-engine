@@ -20,6 +20,7 @@ createExpressApp({
     ),
     schemaName: postgresSchema,
   },
+  frontendURL: server.frontendURL,
   busMessagesHandlers: {
     [TOPICS.NEW_REQUEST]: async (message, {accept, reject}) => {
       try {

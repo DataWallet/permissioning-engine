@@ -69,7 +69,6 @@ export const MsgAddDataPointGroupRequestToUser = ({
 
 export const MsgUpdateUserDataPointRequestGroup = ({
   user,
-  dataPointGroupId,
   dataPointGroupRequestId,
   status,
   sender,
@@ -77,7 +76,6 @@ export const MsgUpdateUserDataPointRequestGroup = ({
   type: 'permissions/UpdateUserDataPointGroupRequest',
   value: {
     user,
-    dataPointGroupId,
     dataPointGroupRequestId,
     status,
     sender,

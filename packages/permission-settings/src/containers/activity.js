@@ -12,7 +12,7 @@ import DataPointGroups from '../state/data-point-groups';
  * @returns {(string) => string}
  */
 function findDataPointGroupName(dataPointGroups) {
-  return ({id}) => {
+  return id => {
     const group = (dataPointGroups || []).find(x => x.id === id);
     if (!group) {
       return null;

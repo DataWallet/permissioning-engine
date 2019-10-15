@@ -155,10 +155,13 @@ dev-signing-service:
 all-services: deps initialize-database
 	docker-compose up -d
 	lerna run dev --parallel \
-		--scope=@datawallet/dashboard-server \
+		--scope=@datawallet/dashboard \
 		--scope=@datawallet/signing-service \
 		--scope=@datawallet/permission-settings-service \
-		--scope=@datawallet/permission-settings
+		--scope=@datawallet/permission-settings \
+		--scope=@datawallet/data-upload \
+		--scope=@datawallet/data-upload-service \
+		--scope=@datawallet/admin-service
 
 
 # -----------------------------------------------------------------------------
