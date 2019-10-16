@@ -61,6 +61,9 @@ export const datawalletTheme = {
       'dark-4': '#E0E0E0',
       'blue-1': '#183043',
       alert: REPLACEMENTS.alert,
+      added: '#EAFFE5',
+      deleted: '#FFE5E6',
+      edited: '#EDEDED',
       primary: REPLACEMENTS.primary,
       text: {
         dark: '#000',
@@ -136,6 +139,15 @@ export const datawalletTheme = {
     },
     small: {
       size: '25px',
+    },
+  },
+  table: {
+    header: {
+      border: {side: 'bottom', color: 'light-2'},
+      pad: {horizontal: 'large'},
+    },
+    body: {
+      pad: {horizontal: 'large'},
     },
   },
   rangeInput: {

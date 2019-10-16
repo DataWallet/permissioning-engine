@@ -47,3 +47,13 @@ a:visited {
   text-decoration: none;
   color: initial;
 }
+
+table,
+thead,
+tbody,
+tfoot,
+tr,
+th,
+td {
+  border: none;
+}

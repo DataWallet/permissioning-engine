@@ -20,6 +20,8 @@ import ListMembers from './containers/team/list-members';
 import EditMember from './containers/team/edit-member';
 import InviteMember from './containers/team/invite-member';
 
+import Deploy from './containers/deploy';
+
 function App({intl}) {
   const {
     authenticated,
@@ -87,14 +89,13 @@ function App({intl}) {
         {authenticated && user && (
           <Switch>
             <Redirect from="/" to="/data" exact />
-            <Route path="/data" render={Configuration} />
+            <Route path="/data" component={Configuration} />
             <Route path="/integrations" render={withLayout(Integrations)} />
             <Route exact path="/branding" render={withLayout(Branding)} />
-
             <Route exact path="/team" render={withLayout(ListMembers)} />
             <Route exact path="/team/new" component={InviteMember} />
             <Route exact path="/team/edit/:userId" component={EditMember} />
-
+            <Route path="/history/:tab" render={withLayout(Deploy)} />
             <Route
               path="/logout"
               component={() => <Logout onLoad={logout} />}

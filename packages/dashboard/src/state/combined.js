@@ -11,6 +11,7 @@ import DataPointsGroup from './data-points-group';
 import DataSources from './data-sources';
 import DataDisplayOrder from './data-display-order';
 import Team from './team';
+import Draft from './draft';
 
 const INTEGRATION_PROVIDERS = [Webhooks, Trello];
 
@@ -25,6 +26,7 @@ const ALL_PROVIDERS = [
   DataPointsGroup,
   DataSources,
   Team,
+  Draft,
   ...INTEGRATION_PROVIDERS,
 ];
 

@@ -13,6 +13,7 @@ export function useDataSources() {
   } = DataDisplayOrder.useContainer();
   const {company} = Company.useContainer();
   const [dataSources, setDataSources] = useState({});
+  const [allDataSources, setAllDataSources] = useState(null);
   const [fetching, setFetching] = useState(false);
   const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
 
@@ -24,6 +25,7 @@ export function useDataSources() {
       const objResult = R.mergeAll(result.map(ds => ({[ds.id]: ds})));
 
       setDataSources(objResult);
+      setAllDataSources(result);
     } else {
       const errResponse = await response.json();
       throw new Error(errResponse.error);
@@ -81,6 +83,7 @@ export function useDataSources() {
   }
 
   return {
+    allDataSources,
     dataSources,
     fetching,
     fetchDataSources,
