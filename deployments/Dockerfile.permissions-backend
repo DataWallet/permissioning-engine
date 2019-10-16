@@ -9,7 +9,7 @@ WORKDIR /usr/src/app
 
 COPY package.json lerna.json ./
 COPY yarn.lock ./
-COPY ./packages/permissions-backend ./packages/permissions-backend
+COPY ./packages/permission-settings-service ./packages/permission-settings-service
 COPY ./packages/bus-stop ./packages/bus-stop
 COPY ./packages/common ./packages/common
 COPY ./packages/constants ./packages/constants
@@ -17,7 +17,7 @@ COPY ./packages/cosmos-api ./packages/cosmos-api
 COPY ./packages/cosmos-keys ./packages/cosmos-keys
 
 RUN lerna bootstrap \
-  --scope=@datawallet/permissions-backend \
+  --scope=@datawallet/permission-settings-service \
   --scope=@datawallet/bus-stop \
   --scope=@datawallet/common \
   --scope=@datawallet/constants \
@@ -25,4 +25,4 @@ RUN lerna bootstrap \
   --scope=cosmos-keys \
   && /bin/node-prune
 
-CMD ["npm", "--prefix", "packages/permissions-backend", "start"]
+CMD ["npm", "--prefix", "packages/permission-settings-service", "start"]
