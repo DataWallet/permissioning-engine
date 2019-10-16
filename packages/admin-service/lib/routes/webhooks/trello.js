@@ -237,6 +237,8 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
     }),
   );
 
+  await fulfillPendingRequest(externalId);
+
   return end();
 });
 

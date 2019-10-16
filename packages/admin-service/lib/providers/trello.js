@@ -1,3 +1,4 @@
+import debugConfig from 'debug';
 import fetch from 'node-fetch';
 import {isDev} from '@datawallet/constants/environment';
 import {ACTIONS, ACTION_NOUNS} from '@datawallet/constants/cosmos';
@@ -17,7 +18,10 @@ import {
   getAllByCompanyIdAndServiceName as getSettings,
 } from '../models/third-party-integrations';
 import {findUser} from '../models/user';
-import {create as createPendingRequest} from '../models/pending-requests';
+import {
+  create as createPendingRequest,
+  getByRequestId,
+} from '../models/pending-requests';
 import {
   createOrUpdateWebhook,
   findAllByCompanyIdAndServiceName,
@@ -27,6 +31,7 @@ import renderTemplate from './templates/render';
 export const PROVIDER_NAME = 'trello';
 export const TICKET_PREFIX = 'Datawallet-ticket#';
 const DUE_DAYS = 45;
+const log = debugConfig('admin-service:trello');
 
 async function getCredentials({userId = null, companyId = null}) {
   const credentials = companyId
@@ -302,6 +307,12 @@ export async function openTicket({
       .join('\n'),
     now: new Date().toUTCString(),
   });
+
+  const request = await getByRequestId(requestId);
+  if (request) {
+    log('request already exists, ignoring');
+    return;
+  }
 
   const {id: externalId} = await createCard({
     ...credentials,

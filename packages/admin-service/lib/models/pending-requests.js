@@ -41,6 +41,18 @@ export async function get(externalId) {
   return pendingRequest(result.rows[0]);
 }
 
+export async function getByRequestId(id) {
+  const result = await query(
+    `
+    SELECT *
+    FROM ${postgresSchema}pending_requests
+    WHERE request_id=$1
+    `,
+    [id],
+  );
+  return pendingRequest(result.rows[0]);
+}
+
 export async function create({
   externalId,
   requestId,
