@@ -8,9 +8,10 @@ import logger from 'morgan';
 import passport from 'passport';
 
 import {receiver} from '@datawallet/bus-stop';
-import busLogger from './bus-middleware/logger';
 
 import errorHandler from './express-middleware/error-handler';
+import correlationTracking from './express-middleware/request-tracking';
+import busLogger from './bus-middleware/logger';
 
 logger.token('user', req =>
   typeof req.user === 'object' && req.user
@@ -84,19 +85,20 @@ export default async function createExpressApp({
 
   let closeBusConnection;
   if (usesBus) {
-    // const defaultMiddlewares = [
-    //   // correlation id creator
-    //   // message validator
-    //   busLogger,
-    // ];
+    const defaultMiddlewares = [
+      // anything else
+      busLogger,
+    ];
 
     const wrappedHandlers = Object.keys(busMessagesHandlers).reduce(
       (accum, topic) => {
-        accum[topic] = (...args) =>
-          // todo: replace this with defaultMiddlewares array
-          busLogger({topic, serviceName})(...args).then(ps =>
-            busMessagesHandlers[topic](...ps),
-          );
+        accum[topic] = async (...args) => {
+          const final = await defaultMiddlewares.reduce(async (prev, curr) => {
+            await prev;
+            return curr({topic, serviceName})(...args);
+          }, Promise.resolve(args));
+          busMessagesHandlers[topic](...final);
+        };
         return accum;
       },
       {},
@@ -134,6 +136,7 @@ export default async function createExpressApp({
 
   app.get('/', (req, res) => res.status(200).send());
   app.use(errorHandler(log));
+  app.use(correlationTracking());
 
   const server = app.listen(app.get('port'), () => {
     log(`${serviceName} is running on port ${app.get('port')}`);
