@@ -81,7 +81,7 @@ export function useCaseDiff({prevUseCases, useCases}) {
   const addedUseCases = addedUseCasesIds.map(c => ({
     type: 'ADDED',
     original: useCases[c],
-    edit: {},
+    edit: useCases[c],
   }));
 
   return diff.concat(addedUseCases);
