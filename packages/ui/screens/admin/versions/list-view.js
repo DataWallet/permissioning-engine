@@ -9,7 +9,8 @@ const ListView = ({data}) => {
     {onClick: () => {}, label: 'Restore'},
     {onClick: () => {}, label: 'View'},
   ];
-  if (keys(data).length === 0) {
+  const dataKeys = keys(data);
+  if (dataKeys.length === 0) {
     return (
       <Box pad={{horizontal: 'large', vertical: 'large'}}>
         <Text size="large"> No deployments yet! </Text>
@@ -18,15 +19,22 @@ const ListView = ({data}) => {
   }
   return (
     <>
-      {keys(data)
+      {dataKeys
         .sort(
           (a, b) =>
             data[b].current - data[a].current && data[b].id - data[a].id,
         )
-        .map(key => {
+        .map((key, i) => {
           const dataObj = data[key];
           return (
-            <Box key={key} border={{side: 'bottom', color: 'light-2'}}>
+            <Box
+              key={key}
+              border={
+                i < dataKeys.length - 1
+                  ? {side: 'bottom', color: 'light-2'}
+                  : null
+              }
+            >
               <Box pad={{vertical: 'large', horizontal: 'large'}}>
                 <Box
                   direction="row-responsive"

@@ -38,11 +38,12 @@ const StyledTextArea = styled(GrommetTextArea)`
   }
 `;
 
-const TextArea = ({placeholder, value, name, onChange, error}) => (
+const TextArea = ({placeholder, value, name, onChange, error, disabled}) => (
   <>
     <Box style={{position: 'relative'}}>
       {placeholder && <Placeholder value={value}>{placeholder}</Placeholder>}
       <StyledTextArea
+        disabled={disabled}
         name={name}
         value={value}
         onChange={onChange}
@@ -63,11 +64,13 @@ TextArea.propTypes = {
   error: PropTypes.bool,
   name: PropTypes.string.isRequired,
   onChange: PropTypes.func.isRequired,
+  disabled: PropTypes.bool,
 };
 
 TextArea.defaultProps = {
   placeholder: null,
   error: false,
+  disabled: false,
 };
 
 export default TextArea;

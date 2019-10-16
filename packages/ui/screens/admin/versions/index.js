@@ -79,7 +79,7 @@ const Content = withRouter(({history, match, children}) => {
               </Text>
             }
           >
-            <Box border>{children}</Box>
+            <Box border={{side: 'top', color: 'light-2'}}>{children}</Box>
           </CustomTab>
         ))}
       </Tabs>

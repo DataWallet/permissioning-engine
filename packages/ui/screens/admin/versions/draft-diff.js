@@ -255,10 +255,12 @@ export default function Diff({
           value={description}
           name="description"
           onChange={onInputChange}
+          disabled={noChanges}
         />
         <Box direction="row" justify="end" pad={{vertical: 'medium'}}>
           <Button
             plain
+            disabled={noChanges}
             label={
               <FormattedText
                 id="versions.cancel-btn"
@@ -271,6 +273,7 @@ export default function Diff({
           <Box width="small">
             <Button
               primary
+              disabled={noChanges}
               label={
                 <FormattedText
                   id="versions.deployemnt-btn"
