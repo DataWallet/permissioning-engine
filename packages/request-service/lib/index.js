@@ -2,9 +2,14 @@ import {resolve, join} from 'path';
 
 import debugConfig from 'debug';
 import {Router} from 'express';
+import jsonwebtoken from 'jsonwebtoken';
 
-import {NO_ACCOUNT_FRONT_END_URL as frontendURL} from '@datawallet/constants/urls';
+import {
+  NO_ACCOUNT_FRONT_END_URL as frontendURL,
+  FRONT_END_URL as permissionSettingsFrontendURL,
+} from '@datawallet/constants/urls';
 import createExpressApp from '@datawallet/common/node/service-base';
+import {gmFakePrivateKey} from '@datawallet/common/utils/keys';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 
 import {port, postgresSchema} from './config';
@@ -33,12 +38,26 @@ createExpressApp({
     [TOPICS.COSMOS_UPDATE_REQUEST_STATUS_OK]: async (message, {accept}) => {
       const {downloadURL, requestId} = message.body;
       const request = await getRequest(requestId);
+      const email = request.emails[0].id;
       await sendEmail({
-        to: request.emails[0].id,
+        to: email,
         subject: 'Your data lookup',
         body: downloadURL
           ? await dataEmail(
-              `${frontendURL}/requests/${request.id}?uid=${request.id}`,
+              `${permissionSettingsFrontendURL}/requests/${
+                request.id
+              }?id_token=${jsonwebtoken.sign(
+                {
+                  sub: request.id,
+                  iss: request.companyId,
+                  email,
+                  iat: Date.now(),
+                },
+                gmFakePrivateKey,
+                {
+                  algorithm: 'RS256',
+                },
+              )}`,
               request.date,
               request.companyId,
             )
