@@ -8,6 +8,7 @@ import logger from 'morgan';
 import passport from 'passport';
 
 import {receiver} from '@datawallet/bus-stop';
+import busLogger from './bus-middleware/logger';
 
 import errorHandler from './express-middleware/error-handler';
 
@@ -83,9 +84,27 @@ export default async function createExpressApp({
 
   let closeBusConnection;
   if (usesBus) {
+    // const defaultMiddlewares = [
+    //   // correlation id creator
+    //   // message validator
+    //   busLogger,
+    // ];
+
+    const wrappedHandlers = Object.keys(busMessagesHandlers).reduce(
+      (accum, topic) => {
+        accum[topic] = (...args) =>
+          // todo: replace this with defaultMiddlewares array
+          busLogger({topic, serviceName})(...args).then(ps =>
+            busMessagesHandlers[topic](...ps),
+          );
+        return accum;
+      },
+      {},
+    );
+
     closeBusConnection = await receiver({
       serviceName,
-      handlers: busMessagesHandlers,
+      handlers: wrappedHandlers,
     });
   }
 
