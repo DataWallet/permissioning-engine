@@ -1,154 +1,154 @@
-import {NewPublishedDraft} from '@datawallet/bus-stop/lib/messages/draft';
-import {getDataPointGroups} from '../methods/data-point-groups';
-import {getUseCases} from '../methods/use-cases';
+/* eslint-disable react-hooks/rules-of-hooks */
+
+import * as R from 'ramda';
+// import {NewPublishedDraft} from '@datawallet/bus-stop/lib/messages/draft';
+// import {getDataPointGroups} from '../methods/data-point-groups';
+// import {getUseCases} from '../methods/use-cases';
 import {
   MsgUpdateDataPointGroup,
   MsgAddUseCase,
   MsgUpdateUseCase,
-  MsgSetDataPointGroupsInUseCase,
   MsgAddDataPointGroup,
+  MsgRemoveUseCase,
+  MsgRemoveDataPointGroup,
+  MsgAddDataPointGroupToUseCase,
+  MsgRemoveDataPointGroupFromUseCase,
 } from '../services/cosmos/messages';
-import {adminData} from '../services/cosmos/send-signed-message';
+// import {adminData} from '../services/cosmos/send-signed-message';
 
-/**
- * @returns {{current: string[], create: string[], del: string[]}}
- */
-export const diff = (draft, current) => ({
-  update: draft
-    .filter(dg => current.find(cdg => cdg.id === dg.id))
-    .map(({id}) => id),
-  create: draft
-    .filter(dg => !current.find(cdg => cdg.id === dg.id))
-    .map(({id}) => id),
-  del: current
-    .filter(cdg => !draft.find(dg => cdg.id === dg.id))
-    .map(({id}) => id),
-});
-
-export function addDataPointGroupsFromDiff(dataPointGroups, create) {
-  return create
-    .map(aid => dataPointGroups.find(({id}) => aid === id))
-    .filter(Boolean)
-    .map(dg =>
-      MsgAddDataPointGroup({
-        dataPointGroup: {
-          id: dg.id,
-          name: dg.title,
-          description: dg.description,
-        },
-      }),
-    );
+function parseCosmosUseCase({useCase, dataPointGroups}) {
+  return {
+    ...useCase,
+    dataPointGroups,
+  };
 }
 
-export function updateDataPointGroupsFromDiff(dataPointGroups, update) {
-  return update
-    .map(uid => dataPointGroups.find(({id}) => uid === id))
-    .filter(Boolean)
-    .map(dg =>
-      MsgUpdateDataPointGroup({
-        dataPointGroup: {
-          id: dg.id,
-          name: dg.title,
-          description: dg.description,
-        },
-      }),
-    );
+export function parseCosmosUseCasesResponse({result: {useCases}}) {
+  return useCases.map(parseCosmosUseCase);
 }
 
-export function addUseCasesFromDiff(useCases, create) {
-  return create
-    .map(aid => useCases.find(({id}) => aid === id))
-    .filter(Boolean)
-    .map(uc =>
-      MsgAddUseCase({
-        useCase: {
-          id: uc.id,
-          name: uc.title,
-          shortDescription: uc.shortDescription,
-          longDescription: uc.longDescription,
-          required: true, // TODO
-          warning: uc.warningMessage,
-          optInByDefault: uc.defaultSetting,
-        },
-      }),
-    );
+export function diffIds(current, draft) {
+  const cmpId = (a, b) => a.id === b.id;
+  const toCreate = R.differenceWith(cmpId, draft, current);
+  const toDelete = R.differenceWith(cmpId, current, draft);
+  const toUpdate = R.differenceWith(cmpId, draft, toCreate);
+  return {
+    toCreate,
+    toDelete,
+    toUpdate,
+  };
 }
 
-export function updateUseCasesFromDiff(useCases, update) {
-  return update
-    .map(uid => useCases.find(({id}) => uid === id))
-    .filter(Boolean)
-    .map(uc =>
-      MsgUpdateUseCase({
-        useCase: {
-          id: uc.id,
-          name: uc.title,
-          shortDescription: uc.shortDescription,
-          longDescription: uc.longDescription,
-          required: true, // TODO
-          warning: uc.warningMessage,
-          optInByDefault: uc.defaultSetting,
-        },
-      }),
-    );
+export function useCaseMessagesFromDiff(d) {
+  return [
+    ...R.map(MsgAddUseCase, d.toCreate),
+    ...R.map(MsgUpdateUseCase, d.toUpdate),
+    ...R.map(MsgRemoveUseCase, d.toDelete),
+  ];
 }
 
-export function setUseCaseDataPointGroupsFromDraft(useCases) {
-  return useCases.map(uc =>
-    MsgSetDataPointGroupsInUseCase({
-      useCaseId: uc.id,
-      dataPointGroupIds: uc.dataPointGroups.map(({id}) => id),
+export function createMessagesForUseCases(current, draft) {
+  const diffed = diffIds(current, draft);
+  return useCaseMessagesFromDiff(diffed);
+}
+
+export const parseCosmosDataPointGroupsResponse = ({result}) => result;
+
+export function dataPointGroupMessagesFromDiff(d) {
+  return [
+    ...R.map(MsgAddDataPointGroup, d.toCreate),
+    ...R.map(MsgUpdateDataPointGroup, d.toUpdate),
+    ...R.map(MsgRemoveDataPointGroup, d.toDelete),
+  ];
+}
+
+export function createMessagesForDataPointGroups(current, draft) {
+  const diffed = diffIds(current, draft);
+  return dataPointGroupMessagesFromDiff(diffed);
+}
+
+export const useCasesToUseCaseIdsXDataPointGroupIds = R.chain(
+  R.pipe(
+    R.pick(['id', 'dataPointGroups']),
+    R.evolve({
+      id: x => [x],
+      dataPointGroups: R.map(R.prop('id')),
     }),
-  );
+    R.toPairs,
+    R.map(R.last),
+    R.apply(R.xprod),
+  ),
+);
+
+const dataPointGroupToUseCaseTupleMessageFactory = factory => ([
+  useCaseId,
+  dataPointGroupId,
+]) => factory({useCaseId, dataPointGroupId});
+
+const dataPointGroupToUseCaseTupleToAdd = dataPointGroupToUseCaseTupleMessageFactory(
+  MsgAddDataPointGroupToUseCase,
+);
+
+const dataPointGroupToUseCaseTupleToRemove = dataPointGroupToUseCaseTupleMessageFactory(
+  MsgRemoveDataPointGroupFromUseCase,
+);
+
+export function createAddDataPointGroupToUseCaseMessagesForNewUseCases(
+  newUseCases,
+) {
+  return R.pipe(
+    useCasesToUseCaseIdsXDataPointGroupIds,
+    R.map(dataPointGroupToUseCaseTupleToAdd),
+  )(newUseCases);
 }
 
-export default async function handleNewPublishedDraft(message, {accept}) {
-  const draft = NewPublishedDraft.parse(message);
-  const [dataPointGroups, useCases] = await Promise.all([
-    getDataPointGroups(),
-    getUseCases(),
-  ]);
-
-  const dataPointGroupsDiff = diff(draft.dataPointGroups, dataPointGroups);
-  const addDatapointGroupsMsg = addDataPointGroupsFromDiff(
-    draft.dataPointGroups,
-    dataPointGroupsDiff.create,
+export function createAddDataPointGroupToUseCaseMessagesForUpdatedUseCases(
+  updatedUseCasesCurrent,
+  updatedUseCasesDraft,
+) {
+  const xprodCurrent = useCasesToUseCaseIdsXDataPointGroupIds(
+    updatedUseCasesCurrent,
   );
-  const updateDataPointGroupMsgs = updateDataPointGroupsFromDiff(
-    draft.dataPointGroups,
-    dataPointGroupsDiff.update,
+  const xprodDraft = useCasesToUseCaseIdsXDataPointGroupIds(
+    updatedUseCasesDraft,
   );
 
-  const useCasesDiff = diff(draft.useCases, useCases);
-  const addUseCasesMsg = addUseCasesFromDiff(
-    draft.useCases,
-    useCasesDiff.create,
-  );
-  const updateUseCaseMsgs = updateUseCasesFromDiff(
-    draft.useCases,
-    useCasesDiff.update,
-  );
+  const cmp = (
+    [useCaseIdA, dataPointGroupIdA],
+    [useCaseIdB, dataPointGroupIdB],
+  ) => useCaseIdA === useCaseIdB && dataPointGroupIdA === dataPointGroupIdB;
 
-  const setUseCaseDataPointGroupsMsgs = setUseCaseDataPointGroupsFromDraft(
-    draft.useCases,
-  );
+  const toCreate = R.differenceWith(cmp, xprodDraft, xprodCurrent);
+  const toDelete = R.differenceWith(cmp, xprodCurrent, xprodDraft);
 
-  const msgs = [
-    addDatapointGroupsMsg,
-    ...updateDataPointGroupMsgs,
-    ...addUseCasesMsg,
-    ...updateUseCaseMsgs,
-    ...setUseCaseDataPointGroupsMsgs,
-    // TODO delete
-  ].map(msg => ({
-    ...msg,
-    value: {
-      ...msg.value,
-      sender: adminData.cosmosAddress,
-    },
-  }));
-
-  // TODO send tx
-
-  accept(msgs);
+  return [
+    ...R.map(dataPointGroupToUseCaseTupleToAdd, toCreate),
+    ...R.map(dataPointGroupToUseCaseTupleToRemove, toDelete),
+  ];
 }
+
+// export default async function handleNewPublishedDraft(message, {accept}) {
+//   const draft = NewPublishedDraft.parse(message);
+// const [dataPointGroups, useCases] = await Promise.all([
+//   getDataPointGroups(),
+//   getUseCases(),
+// ]);
+
+// const msgs = [
+//   addDatapointGroupsMsg,
+//   ...updateDataPointGroupMsgs,
+//   ...addUseCasesMsg,
+//   ...updateUseCaseMsgs,
+//   // TODO delete
+// ].map(msg => ({
+//   ...msg,
+//   value: {
+//     ...msg.value,
+//     sender: adminData.cosmosAddress,
+//   },
+// }));
+
+// // TODO send tx
+
+// accept();
+// }

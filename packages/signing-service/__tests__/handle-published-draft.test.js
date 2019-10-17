@@ -1,260 +1,495 @@
 import test from 'ava';
+import {readFileSync} from 'fs';
 import {
-  addDataPointGroupsFromDiff,
-  diff,
-  updateDataPointGroupsFromDiff,
-  addUseCasesFromDiff,
-  updateUseCasesFromDiff,
-  setUseCaseDataPointGroupsFromDraft,
+  parseCosmosUseCasesResponse,
+  diffIds,
+  useCaseMessagesFromDiff,
+  createMessagesForUseCases,
+  parseCosmosDataPointGroupsResponse,
+  dataPointGroupMessagesFromDiff,
+  createMessagesForDataPointGroups,
+  useCasesToUseCaseIdsXDataPointGroupIds,
+  createAddDataPointGroupToUseCaseMessagesForNewUseCases,
+  createAddDataPointGroupToUseCaseMessagesForUpdatedUseCases,
 } from '../lib/message-handlers/new-published-draft';
 
-const toIds = i => ({id: i});
+const COSMOS_USE_CASES_RESPONSE = JSON.parse(
+  readFileSync(`${__dirname}/cosmos-use-cases-response.json`),
+);
+const COSMOS_DATA_POINT_GROUPS_RESPONSE = JSON.parse(
+  readFileSync(`${__dirname}/cosmos-data-point-groups-response.json`),
+);
 
-test('diff', t => {
-  const current = [1, 2].map(toIds);
-  const draft = [2, 3].map(toIds);
-
-  const {update, create, del} = diff(draft, current);
-
-  t.deepEqual(update, [2]);
-  t.deepEqual(create, [3]);
-  t.deepEqual(del, [1]);
-});
-
-const DATA_POINTS_DRAFT = [
-  {
-    id: 1,
-    title: 'title 1',
-    description: 'description 1',
-  },
-  {
-    id: 2,
-    title: 'title 2',
-    description: 'description 2',
-  },
-  {
-    id: 3,
-    title: 'title 3',
-    description: 'description 3',
-  },
-];
-
-const USE_CASES_DRAFT = [
-  {
-    id: '1',
-    title: 'title 1',
-    shortDescription: 'sd 1',
-    longDescription: 'ld 1',
-    warningMessage: 'warning 1',
-    defaultSetting: false,
-    dataPointGroups: [
-      {
-        id: '11',
-      },
-      {
-        id: '22',
-      },
-    ],
-  },
-  {
-    id: '2',
-    title: 'title 2',
-    shortDescription: 'sd 2',
-    longDescription: 'ld 2',
-    warningMessage: 'warning 2',
-    defaultSetting: true,
-    dataPointGroups: [
-      {
-        id: '33',
-      },
-      {
-        id: '44',
-      },
-    ],
-  },
-  {
-    id: '3',
-    title: 'title 3',
-    shortDescription: 'sd 3',
-    longDescription: 'ld 3',
-    warningMessage: 'warning 3',
-    defaultSetting: false,
-    dataPointGroups: [
-      {
-        id: '11',
-      },
-      {
-        id: '55',
-      },
-    ],
-  },
-];
-
-test('addDataPointGroupsFromDiff', t => {
-  const create = [1, 2];
-
-  const created = addDataPointGroupsFromDiff(DATA_POINTS_DRAFT, create);
-
-  t.deepEqual(created, [
+test('parseCosmosUseCasesResponse', t => {
+  const expected = [
     {
-      type: 'permissions/AddDataPointGroup',
-      value: {
-        dataPointGroup: {
-          id: 1,
-          name: 'title 1',
-          description: 'description 1',
-        },
-        sender: undefined,
-      },
-    },
-    {
-      type: 'permissions/AddDataPointGroup',
-      value: {
-        dataPointGroup: {
-          id: 2,
-          name: 'title 2',
-          description: 'description 2',
-        },
-        sender: undefined,
-      },
-    },
-  ]);
-});
-
-test('updateDataPointGroupsFromDiff', t => {
-  const update = [1, 2];
-
-  const updated = updateDataPointGroupsFromDiff(DATA_POINTS_DRAFT, update);
-
-  t.deepEqual(updated, [
-    {
-      type: 'permissions/UpdateDataPointGroup',
-      value: {
-        dataPointGroup: {
-          id: 1,
-          name: 'title 1',
-          description: 'description 1',
-        },
-        sender: undefined,
-      },
-    },
-    {
-      type: 'permissions/UpdateDataPointGroup',
-      value: {
-        dataPointGroup: {
-          id: 2,
-          name: 'title 2',
-          description: 'description 2',
-        },
-        sender: undefined,
-      },
-    },
-  ]);
-});
-
-test('addUseCasesFromDiff', t => {
-  const create = ['1', '2'];
-
-  const created = addUseCasesFromDiff(USE_CASES_DRAFT, create);
-
-  t.deepEqual(created, [
-    {
-      type: 'permissions/AddUseCase',
-      value: {
-        useCase: {
+      id: '1',
+      name: 'Gps Coords',
+      shortDescription: 'Desc1',
+      longDescription: 'Long1',
+      requiredMessage: 'required',
+      warningMessage: 'warningMessage',
+      optInByDefault: true,
+      dataPointGroups: [
+        {
           id: '1',
-          name: 'title 1',
-          shortDescription: 'sd 1',
-          longDescription: 'ld 1',
-          required: true,
-          warning: 'warning 1',
-          optInByDefault: false,
+          name: 'GM ID account and vehicle information',
+          description:
+            'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
         },
-        sender: undefined,
-      },
+        {
+          id: '2',
+          name: 'GM Onstar Services information',
+          description:
+            'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+        },
+      ],
+    },
+    {
+      id: '2',
+      name: 'Abs Metrics',
+      shortDescription: 'Desc1',
+      longDescription: 'Long1',
+      requiredMessage: 'false',
+      warningMessage: '',
+      optInByDefault: true,
+      dataPointGroups: [
+        {
+          id: '1',
+          name: 'GM ID account and vehicle information',
+          description:
+            'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+        },
+        {
+          id: '2',
+          name: 'GM Onstar Services information',
+          description:
+            'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+        },
+      ],
+    },
+    {
+      id: '3',
+      name: 'Gas Consumption',
+      shortDescription: 'Desc1',
+      longDescription: 'Long1',
+      requiredMessage: 'false',
+      warningMessage: '',
+      optInByDefault: true,
+      dataPointGroups: [
+        {
+          id: '2',
+          name: 'GM Onstar Services information',
+          description:
+            'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+        },
+      ],
+    },
+  ];
+
+  const parsed = parseCosmosUseCasesResponse(COSMOS_USE_CASES_RESPONSE);
+
+  t.deepEqual(parsed, expected);
+});
+
+test('diffIds', t => {
+  const current = [1, 2, 3].map(id => ({id}));
+  const draft = [2, 3, 4].map(id => ({id}));
+
+  const diffed = diffIds(current, draft);
+
+  t.deepEqual(diffed, {
+    toCreate: [{id: 4}],
+    toUpdate: [{id: 2}, {id: 3}],
+    toDelete: [{id: 1}],
+  });
+});
+
+const makeUseCase = (id, optInByDefault) => ({
+  id,
+  name: `Name ${id}`,
+  shortDescription: `Short Description ${id}`,
+  longDescription: `Long Description ${id}`,
+  requiredMessage: `Required Message ${id}`,
+  warningMessage: `Warning Message ${id}`,
+  optInByDefault: Boolean(optInByDefault),
+});
+
+test('useCaseMessagesFromDiff', t => {
+  const useCase1 = makeUseCase('1');
+  const useCase2 = makeUseCase('2');
+  const useCase3 = makeUseCase('3');
+  const useCase4 = makeUseCase('4');
+
+  const d = {
+    toCreate: [useCase1, useCase4],
+    toUpdate: [useCase2],
+    toDelete: [useCase3],
+  };
+
+  const messages = useCaseMessagesFromDiff(d);
+
+  t.deepEqual(messages, [
+    {
+      type: 'permissions/AddUseCase',
+      value: {...useCase1, sender: undefined},
     },
     {
       type: 'permissions/AddUseCase',
-      value: {
-        useCase: {
-          id: '2',
-          name: 'title 2',
-          shortDescription: 'sd 2',
-          longDescription: 'ld 2',
-          required: true,
-          warning: 'warning 2',
-          optInByDefault: true,
-        },
-        sender: undefined,
-      },
+      value: {...useCase4, sender: undefined},
     },
-  ]);
-});
-
-test('updateUseCasesFromDiff', t => {
-  const update = ['1', '2'];
-
-  const updated = updateUseCasesFromDiff(USE_CASES_DRAFT, update);
-
-  t.deepEqual(updated, [
     {
       type: 'permissions/UpdateUseCase',
+      value: {...useCase2, sender: undefined},
+    },
+    {
+      type: 'permissions/RemoveUseCase',
+      value: {id: '3', sender: undefined},
+    },
+  ]);
+});
+
+test('createMessagesForUseCases', t => {
+  const current = parseCosmosUseCasesResponse(COSMOS_USE_CASES_RESPONSE);
+  const draft = JSON.parse(readFileSync(`${__dirname}/draft.json`)).useCases;
+
+  const messages = createMessagesForUseCases(current, draft);
+
+  t.deepEqual(messages, [
+    {
+      type: 'permissions/AddUseCase',
       value: {
-        useCase: {
-          id: '1',
-          name: 'title 1',
-          shortDescription: 'sd 1',
-          longDescription: 'ld 1',
-          required: true,
-          warning: 'warning 1',
-          optInByDefault: false,
-        },
         sender: undefined,
+        id: '4',
+        longDescription: 'Long Description 4',
+        name: 'Name 4',
+        optInByDefault: true,
+        requiredMessage: 'required',
+        shortDescription: 'Short Description 4',
+        warningMessage: 'warning',
       },
     },
     {
       type: 'permissions/UpdateUseCase',
       value: {
-        useCase: {
-          id: '2',
-          name: 'title 2',
-          shortDescription: 'sd 2',
-          longDescription: 'ld 2',
-          required: true,
-          warning: 'warning 2',
-          optInByDefault: true,
-        },
+        sender: undefined,
+        id: '1',
+        longDescription: 'Long Description 1',
+        name: 'Name 1',
+        optInByDefault: true,
+        requiredMessage: 'required',
+        shortDescription: 'Short Description 1',
+        warningMessage: 'warning',
+      },
+    },
+    {
+      type: 'permissions/RemoveUseCase',
+      value: {
+        id: '2',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/RemoveUseCase',
+      value: {
+        id: '3',
         sender: undefined,
       },
     },
   ]);
 });
 
-test('setUseCaseDataPointGroupsFromDraft', t => {
-  const msgs = setUseCaseDataPointGroupsFromDraft(USE_CASES_DRAFT);
+test('parseCosmosDataPointGroupsResponse', t => {
+  const parsed = parseCosmosDataPointGroupsResponse(
+    COSMOS_DATA_POINT_GROUPS_RESPONSE,
+  );
 
-  t.deepEqual(msgs, [
+  t.deepEqual(parsed, [
     {
-      type: 'permissions/SetDataPointGroupsInUseCase',
+      id: '1',
+      name: 'GM ID account and vehicle information',
+      description:
+        'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    },
+    {
+      id: '2',
+      name: 'GM Onstar Services information',
+      description:
+        'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    },
+    {
+      id: '3',
+      name: 'Vehicle Telemetry information',
+      description:
+        'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    },
+    {
+      id: '4',
+      name: 'Advertising Partner information',
+      description:
+        'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+    },
+  ]);
+});
+
+const makeDataPointGroup = id => ({
+  id,
+  name: `Name ${id}`,
+  description: `Description ${id}`,
+});
+
+test('dataPointGroupsMessagesFromDiff', t => {
+  const dataPointGroup1 = makeDataPointGroup('1');
+  const dataPointGroup2 = makeDataPointGroup('2');
+  const dataPointGroup3 = makeDataPointGroup('3');
+  const dataPointGroup4 = makeDataPointGroup('4');
+
+  const d = {
+    toCreate: [dataPointGroup1, dataPointGroup4],
+    toUpdate: [dataPointGroup2],
+    toDelete: [dataPointGroup3],
+  };
+
+  const messages = dataPointGroupMessagesFromDiff(d);
+
+  t.deepEqual(messages, [
+    {
+      type: 'permissions/AddDataPointGroup',
+      value: {...dataPointGroup1, sender: undefined},
+    },
+    {
+      type: 'permissions/AddDataPointGroup',
+      value: {...dataPointGroup4, sender: undefined},
+    },
+    {
+      type: 'permissions/UpdateDataPointGroup',
+      value: {...dataPointGroup2, sender: undefined},
+    },
+    {
+      type: 'permissions/RemoveDataPointGroup',
+      value: {id: '3', sender: undefined},
+    },
+  ]);
+});
+
+test('createMessagesForDataPointGroups', t => {
+  const current = parseCosmosDataPointGroupsResponse(
+    COSMOS_DATA_POINT_GROUPS_RESPONSE,
+  );
+  const draft = JSON.parse(readFileSync(`${__dirname}/draft.json`))
+    .dataPointGroups;
+
+  const messages = createMessagesForDataPointGroups(current, draft);
+
+  t.deepEqual(messages, [
+    {
+      type: 'permissions/AddDataPointGroup',
       value: {
-        useCaseId: '1',
-        dataPointGroupIds: ['11', '22'],
+        id: '5',
+        name: 'Name 5',
+        description: 'Description 5',
         sender: undefined,
       },
     },
     {
-      type: 'permissions/SetDataPointGroupsInUseCase',
+      type: 'permissions/UpdateDataPointGroup',
       value: {
-        useCaseId: '2',
-        dataPointGroupIds: ['33', '44'],
+        id: '1',
+        name: 'Name 1',
+        description: 'Description 1',
         sender: undefined,
       },
     },
     {
-      type: 'permissions/SetDataPointGroupsInUseCase',
+      type: 'permissions/RemoveDataPointGroup',
+      value: {id: '2', sender: undefined},
+    },
+    {
+      type: 'permissions/RemoveDataPointGroup',
+      value: {id: '3', sender: undefined},
+    },
+    {
+      type: 'permissions/RemoveDataPointGroup',
+      value: {id: '4', sender: undefined},
+    },
+  ]);
+});
+
+test('useCasesToUseCaseIdsXDataPointGroupIds', t => {
+  const useCase1 = makeUseCase('uc1');
+  const useCase2 = makeUseCase('uc2');
+  const useCase3 = makeUseCase('uc3');
+
+  useCase1.dataPointGroups = [
+    makeDataPointGroup('dg1'),
+    makeDataPointGroup('dg2'),
+    makeDataPointGroup('dg3'),
+  ];
+
+  useCase2.dataPointGroups = [makeDataPointGroup('dg4')];
+
+  useCase3.dataPointGroups = [
+    makeDataPointGroup('dg5'),
+    makeDataPointGroup('dg6'),
+  ];
+
+  const xprod = useCasesToUseCaseIdsXDataPointGroupIds([
+    useCase1,
+    useCase2,
+    useCase3,
+  ]);
+
+  t.deepEqual(xprod, [
+    ['uc1', 'dg1'],
+    ['uc1', 'dg2'],
+    ['uc1', 'dg3'],
+
+    ['uc2', 'dg4'],
+
+    ['uc3', 'dg5'],
+    ['uc3', 'dg6'],
+  ]);
+});
+
+test('createAddDataPointGroupToUseCaseMessagesForNewUseCases', t => {
+  const useCase1 = makeUseCase('uc1');
+  const useCase2 = makeUseCase('uc2');
+  const useCase3 = makeUseCase('uc3');
+
+  useCase1.dataPointGroups = [
+    makeDataPointGroup('dg1'),
+    makeDataPointGroup('dg2'),
+    makeDataPointGroup('dg3'),
+  ];
+
+  useCase2.dataPointGroups = [makeDataPointGroup('dg4')];
+
+  useCase3.dataPointGroups = [
+    makeDataPointGroup('dg5'),
+    makeDataPointGroup('dg6'),
+  ];
+
+  const messages = createAddDataPointGroupToUseCaseMessagesForNewUseCases([
+    useCase1,
+    useCase2,
+    useCase3,
+  ]);
+
+  t.deepEqual(messages, [
+    {
+      type: 'permissions/AddDataPointGroupToUseCase',
       value: {
-        useCaseId: '3',
-        dataPointGroupIds: ['11', '55'],
+        useCaseId: 'uc1',
+        dataPointGroupId: 'dg1',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/AddDataPointGroupToUseCase',
+      value: {
+        useCaseId: 'uc1',
+        dataPointGroupId: 'dg2',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/AddDataPointGroupToUseCase',
+      value: {
+        useCaseId: 'uc1',
+        dataPointGroupId: 'dg3',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/AddDataPointGroupToUseCase',
+      value: {
+        useCaseId: 'uc2',
+        dataPointGroupId: 'dg4',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/AddDataPointGroupToUseCase',
+      value: {
+        useCaseId: 'uc3',
+        dataPointGroupId: 'dg5',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/AddDataPointGroupToUseCase',
+      value: {
+        useCaseId: 'uc3',
+        dataPointGroupId: 'dg6',
+        sender: undefined,
+      },
+    },
+  ]);
+});
+
+test('createAddDataPointGroupToUseCaseMessagesForUpdatedUseCases', t => {
+  const useCase1Current = makeUseCase('uc1');
+  const useCase2Current = makeUseCase('uc2');
+  const useCase3Current = makeUseCase('uc3');
+
+  const dataPointGroup1 = makeDataPointGroup('dg1');
+  const dataPointGroup2 = makeDataPointGroup('dg2');
+  const dataPointGroup3 = makeDataPointGroup('dg3');
+  const dataPointGroup4 = makeDataPointGroup('dg4');
+  const dataPointGroup5 = makeDataPointGroup('dg5');
+  const dataPointGroup6 = makeDataPointGroup('dg6');
+
+  useCase1Current.dataPointGroups = [
+    dataPointGroup1,
+    dataPointGroup2,
+    dataPointGroup3,
+  ];
+
+  useCase2Current.dataPointGroups = [dataPointGroup4];
+
+  useCase3Current.dataPointGroups = [dataPointGroup5, dataPointGroup6];
+
+  const useCase1Draft = makeUseCase('uc1');
+  const useCase2Draft = makeUseCase('uc2');
+  const useCase3Draft = makeUseCase('uc3');
+
+  useCase1Draft.dataPointGroups = [
+    dataPointGroup1,
+    dataPointGroup2,
+    dataPointGroup4,
+  ];
+
+  useCase2Draft.dataPointGroups = [dataPointGroup5, dataPointGroup4];
+
+  useCase3Draft.dataPointGroups = [dataPointGroup5, dataPointGroup6];
+
+  const messages = createAddDataPointGroupToUseCaseMessagesForUpdatedUseCases(
+    [useCase1Current, useCase2Current, useCase3Current],
+    [useCase1Draft, useCase2Draft, useCase3Draft],
+  );
+
+  t.deepEqual(messages, [
+    {
+      type: 'permissions/AddDataPointGroupToUseCase',
+      value: {
+        useCaseId: 'uc1',
+        dataPointGroupId: 'dg4',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/AddDataPointGroupToUseCase',
+      value: {
+        useCaseId: 'uc2',
+        dataPointGroupId: 'dg5',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/RemoveDataPointGroupFromUseCase',
+      value: {
+        useCaseId: 'uc1',
+        dataPointGroupId: 'dg3',
         sender: undefined,
       },
     },

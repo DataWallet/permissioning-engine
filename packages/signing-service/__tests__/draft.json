@@ -1,0 +1,74 @@
+{
+  "categories": [
+    {
+      "id": "1",
+      "title": "qweqwe",
+      "description": "qweqwe",
+      "useCasesDisplayOrder": [1]
+    }
+  ],
+  "useCases": [
+    {
+      "id": "1",
+      "longDescription": "Long Description 1",
+      "name": "Name 1",
+      "optInByDefault": true,
+      "requiredMessage": "required",
+      "shortDescription": "Short Description 1",
+      "useCaseCategoryId": "1",
+      "warningMessage": "warning",
+      "dataPointGroups": [
+        {
+          "dataObjectId": "12331231232",
+          "description": "Billing history and payment methods.",
+          "id": "1",
+          "title": "Financial information"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "longDescription": "Long Description 4",
+      "name": "Name 4",
+      "optInByDefault": true,
+      "requiredMessage": "required",
+      "shortDescription": "Short Description 4",
+      "useCaseCategoryId": "1",
+      "warningMessage": "warning",
+      "dataPointGroups": [
+        {
+          "dataObjectId": "12431231232",
+          "description": "Billing history and payment methods.",
+          "id": "1",
+          "title": "Financial information"
+        }
+      ]
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "1",
+      "name": "ewrg",
+      "description": "erg"
+    }
+  ],
+  "dataPointGroups": [
+    {
+      "id": "1",
+      "name": "Name 1",
+      "description": "Description 1",
+      "dataObjectId": "Data Object Id 1"
+    },
+    {
+      "id": "5",
+      "name": "Name 5",
+      "description": "Description 5",
+      "dataObjectId": "Data Object Id 5"
+    }
+  ],
+  "dataDisplayOrder": {
+    "dataSources": [1],
+    "dataPointGroups": [1],
+    "useCaseCategories": [1]
+  }
+}
