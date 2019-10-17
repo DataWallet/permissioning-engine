@@ -93,16 +93,14 @@ const dataPointGroupToUseCaseTupleToRemove = dataPointGroupToUseCaseTupleMessage
   MsgRemoveDataPointGroupFromUseCase,
 );
 
-export function createAddDataPointGroupToUseCaseMessagesForNewUseCases(
-  newUseCases,
-) {
+export function addDataPointGroupToUseCaseMessagesForNewUseCases(newUseCases) {
   return R.pipe(
     useCasesToUseCaseIdsXDataPointGroupIds,
     R.map(dataPointGroupToUseCaseTupleToAdd),
   )(newUseCases);
 }
 
-export function createAddDataPointGroupToUseCaseMessagesForUpdatedUseCases(
+export function addDataPointGroupToUseCaseMessagesForUpdatedUseCases(
   updatedUseCasesCurrent,
   updatedUseCasesDraft,
 ) {
@@ -124,6 +122,34 @@ export function createAddDataPointGroupToUseCaseMessagesForUpdatedUseCases(
   return [
     ...R.map(dataPointGroupToUseCaseTupleToAdd, toCreate),
     ...R.map(dataPointGroupToUseCaseTupleToRemove, toDelete),
+  ];
+}
+
+export const selectCurrentRecordsInDraft = R.innerJoin(
+  (current, draft) => current.id === draft.id,
+);
+
+export function createMessagesFromDraft(current, draft) {
+  const useCasesDiff = diffIds(current.useCases, draft.useCases);
+  const dataPointGroupsDiff = diffIds(
+    current.dataPointGroups,
+    draft.dataPointGroups,
+  );
+
+  const updatedUseCasesDraft = useCasesDiff.toUpdate;
+  const updatedUseCasesCurrent = selectCurrentRecordsInDraft(
+    current.useCases,
+    updatedUseCasesDraft,
+  );
+
+  return [
+    ...useCaseMessagesFromDiff(useCasesDiff),
+    ...dataPointGroupMessagesFromDiff(dataPointGroupsDiff),
+    ...addDataPointGroupToUseCaseMessagesForNewUseCases(useCasesDiff.toCreate),
+    ...addDataPointGroupToUseCaseMessagesForUpdatedUseCases(
+      updatedUseCasesCurrent,
+      updatedUseCasesDraft,
+    ),
   ];
 }
 

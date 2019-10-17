@@ -1,5 +1,6 @@
 import test from 'ava';
 import {readFileSync} from 'fs';
+import * as R from 'ramda';
 import {
   parseCosmosUseCasesResponse,
   diffIds,
@@ -9,8 +10,10 @@ import {
   dataPointGroupMessagesFromDiff,
   createMessagesForDataPointGroups,
   useCasesToUseCaseIdsXDataPointGroupIds,
-  createAddDataPointGroupToUseCaseMessagesForNewUseCases,
-  createAddDataPointGroupToUseCaseMessagesForUpdatedUseCases,
+  addDataPointGroupToUseCaseMessagesForNewUseCases,
+  addDataPointGroupToUseCaseMessagesForUpdatedUseCases,
+  selectCurrentRecordsInDraft,
+  createMessagesFromDraft,
 } from '../lib/message-handlers/new-published-draft';
 
 const COSMOS_USE_CASES_RESPONSE = JSON.parse(
@@ -351,7 +354,7 @@ test('useCasesToUseCaseIdsXDataPointGroupIds', t => {
   ]);
 });
 
-test('createAddDataPointGroupToUseCaseMessagesForNewUseCases', t => {
+test('addDataPointGroupToUseCaseMessagesForNewUseCases', t => {
   const useCase1 = makeUseCase('uc1');
   const useCase2 = makeUseCase('uc2');
   const useCase3 = makeUseCase('uc3');
@@ -369,7 +372,7 @@ test('createAddDataPointGroupToUseCaseMessagesForNewUseCases', t => {
     makeDataPointGroup('dg6'),
   ];
 
-  const messages = createAddDataPointGroupToUseCaseMessagesForNewUseCases([
+  const messages = addDataPointGroupToUseCaseMessagesForNewUseCases([
     useCase1,
     useCase2,
     useCase3,
@@ -427,7 +430,7 @@ test('createAddDataPointGroupToUseCaseMessagesForNewUseCases', t => {
   ]);
 });
 
-test('createAddDataPointGroupToUseCaseMessagesForUpdatedUseCases', t => {
+test('addDataPointGroupToUseCaseMessagesForUpdatedUseCases', t => {
   const useCase1Current = makeUseCase('uc1');
   const useCase2Current = makeUseCase('uc2');
   const useCase3Current = makeUseCase('uc3');
@@ -463,7 +466,7 @@ test('createAddDataPointGroupToUseCaseMessagesForUpdatedUseCases', t => {
 
   useCase3Draft.dataPointGroups = [dataPointGroup5, dataPointGroup6];
 
-  const messages = createAddDataPointGroupToUseCaseMessagesForUpdatedUseCases(
+  const messages = addDataPointGroupToUseCaseMessagesForUpdatedUseCases(
     [useCase1Current, useCase2Current, useCase3Current],
     [useCase1Draft, useCase2Draft, useCase3Draft],
   );
@@ -490,6 +493,207 @@ test('createAddDataPointGroupToUseCaseMessagesForUpdatedUseCases', t => {
       value: {
         useCaseId: 'uc1',
         dataPointGroupId: 'dg3',
+        sender: undefined,
+      },
+    },
+  ]);
+});
+
+test('selectCurrentRecordsInDraft', t => {
+  const useCase1Current = makeUseCase('uc1');
+  const useCase2Current = makeUseCase('uc2');
+  const useCase3Current = makeUseCase('uc3');
+
+  const useCase1Draft = makeUseCase('uc1', true);
+  useCase1Draft.shortDescription = 'Draft 1';
+
+  const useCase2Draft = makeUseCase('uc2', true);
+  useCase2Draft.shortDescription = 'Draft 2';
+
+  const currentUseCasesInDraft = selectCurrentRecordsInDraft(
+    [useCase1Current, useCase2Current, useCase3Current],
+    [useCase1Draft, useCase2Draft],
+  );
+
+  t.deepEqual(currentUseCasesInDraft, [useCase1Current, useCase2Current]);
+  t.notDeepEqual(currentUseCasesInDraft, [useCase1Draft, useCase2Draft]);
+});
+
+test('createMessagesFromDraft', t => {
+  const dataPointGroup1 = makeDataPointGroup('dg1');
+  const dataPointGroup2 = makeDataPointGroup('dg2');
+  const dataPointGroup3 = makeDataPointGroup('dg3');
+  const dataPointGroup4 = makeDataPointGroup('dg4');
+  const dataPointGroup5 = makeDataPointGroup('dg5');
+  const dataPointGroup6 = makeDataPointGroup('dg6');
+
+  const useCase1Current = makeUseCase('uc1');
+  const useCase2Current = makeUseCase('uc2');
+  const useCase3Current = makeUseCase('uc3');
+
+  const useCase1Draft = makeUseCase('uc1');
+  const useCase3Draft = makeUseCase('uc3');
+  const useCase4Draft = makeUseCase('uc4');
+
+  useCase1Current.dataPointGroups = [dataPointGroup1, dataPointGroup2];
+
+  useCase2Current.dataPointGroups = [dataPointGroup3];
+
+  useCase3Current.dataPointGroups = [dataPointGroup4, dataPointGroup5];
+
+  const current = {
+    useCases: [useCase1Current, useCase2Current, useCase3Current],
+    dataPointGroups: [
+      dataPointGroup1,
+      dataPointGroup2,
+      dataPointGroup3,
+      dataPointGroup4,
+      dataPointGroup5,
+    ],
+  };
+
+  useCase1Draft.dataPointGroups = [dataPointGroup1, dataPointGroup6];
+
+  useCase3Draft.dataPointGroups = [dataPointGroup6];
+
+  useCase4Draft.dataPointGroups = [dataPointGroup4, dataPointGroup5];
+
+  const draft = {
+    useCases: [useCase1Draft, useCase3Draft, useCase4Draft],
+    dataPointGroups: [
+      dataPointGroup1,
+      dataPointGroup6,
+      dataPointGroup4,
+      dataPointGroup5,
+    ],
+  };
+
+  const messages = createMessagesFromDraft(current, draft);
+
+  t.deepEqual(messages, [
+    {
+      type: 'permissions/AddUseCase',
+      value: {
+        ...R.dissoc('dataPointGroups', useCase4Draft),
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/UpdateUseCase',
+      value: {
+        ...R.dissoc('dataPointGroups', useCase1Draft),
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/UpdateUseCase',
+      value: {
+        ...R.dissoc('dataPointGroups', useCase3Draft),
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/RemoveUseCase',
+      value: {
+        id: 'uc2',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/AddDataPointGroup',
+      value: {
+        ...dataPointGroup6,
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/UpdateDataPointGroup',
+      value: {
+        ...dataPointGroup1,
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/UpdateDataPointGroup',
+      value: {
+        ...dataPointGroup4,
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/UpdateDataPointGroup',
+      value: {
+        ...dataPointGroup5,
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/RemoveDataPointGroup',
+      value: {
+        id: 'dg2',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/RemoveDataPointGroup',
+      value: {
+        id: 'dg3',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/AddDataPointGroupToUseCase',
+      value: {
+        dataPointGroupId: 'dg4',
+        useCaseId: 'uc4',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/AddDataPointGroupToUseCase',
+      value: {
+        dataPointGroupId: 'dg5',
+        useCaseId: 'uc4',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/AddDataPointGroupToUseCase',
+      value: {
+        dataPointGroupId: 'dg6',
+        useCaseId: 'uc1',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/AddDataPointGroupToUseCase',
+      value: {
+        dataPointGroupId: 'dg6',
+        useCaseId: 'uc3',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/RemoveDataPointGroupFromUseCase',
+      value: {
+        dataPointGroupId: 'dg2',
+        useCaseId: 'uc1',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/RemoveDataPointGroupFromUseCase',
+      value: {
+        dataPointGroupId: 'dg4',
+        useCaseId: 'uc3',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/RemoveDataPointGroupFromUseCase',
+      value: {
+        dataPointGroupId: 'dg5',
+        useCaseId: 'uc3',
         sender: undefined,
       },
     },
