@@ -39,12 +39,16 @@ export function useUseCaseCategory() {
       body: JSON.stringify({title, description}),
     });
     const result = await response.json();
-    setFetching(false);
-    if (response.ok) {
-      await fetchDataDisplayOrder();
-      setCategories(R.merge({[result.id]: result}, categories));
-    } else {
-      throw new Error(result.error);
+    try {
+      if (response.ok) {
+        await fetchDataDisplayOrder();
+        setCategories(R.merge({[result.id]: result}, categories));
+      } else {
+        throw new Error(result.error);
+      }
+      return result;
+    } finally {
+      setFetching(false);
     }
   }
 
@@ -55,11 +59,14 @@ export function useUseCaseCategory() {
       body: JSON.stringify({title, description}),
     });
     const result = await response.json();
-    setFetching(false);
-    if (response.ok) {
-      setCategories({...categories, [id]: result});
-    } else {
-      throw new Error(result.error);
+    try {
+      if (response.ok) {
+        setCategories({...categories, [id]: result});
+      } else {
+        throw new Error(result.error);
+      }
+    } finally {
+      setFetching(false);
     }
   }
   async function editUseCasesDisplayOrder({id, useCasesDisplayOrder}) {
@@ -75,11 +82,14 @@ export function useUseCaseCategory() {
       },
     );
     const result = await response.json();
-    setFetching(false);
-    if (response.ok) {
-      setCategories({...categories, [id]: result});
-    } else {
-      throw new Error(result.error);
+    try {
+      if (response.ok) {
+        setCategories({...categories, [id]: result});
+      } else {
+        throw new Error(result.error);
+      }
+    } finally {
+      setFetching(false);
     }
   }
 
@@ -89,16 +99,20 @@ export function useUseCaseCategory() {
       method: 'DELETE',
     });
     const result = await response.json();
-    setFetching(false);
-    if (response.ok) {
-      await editDataDisplayOrder({
-        companyId: company.id,
-        dataKey: 'useCaseCategories',
-        list: dataDisplayOrder.useCaseCategories.filter(ucg => ucg !== id),
-      });
-      setCategories(R.omit([id], categories));
-    } else {
-      throw new Error(result.error);
+
+    try {
+      if (response.ok) {
+        await editDataDisplayOrder({
+          companyId: company.id,
+          dataKey: 'useCaseCategories',
+          list: dataDisplayOrder.useCaseCategories.filter(ucg => ucg !== id),
+        });
+        setCategories(R.omit([id], categories));
+      } else {
+        throw new Error(result.error);
+      }
+    } finally {
+      setFetching(false);
     }
   }
 

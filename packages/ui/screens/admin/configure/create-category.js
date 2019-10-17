@@ -13,6 +13,7 @@ export default function CategoryForm({
   description,
   onInputChange,
   onSubmit,
+  fetching,
 }) {
   return (
     <Box width="large">
@@ -39,6 +40,7 @@ export default function CategoryForm({
           value={title}
           name="title"
           onChange={onInputChange}
+          disabled={fetching}
         />
       </Box>
       <Box
@@ -50,12 +52,14 @@ export default function CategoryForm({
           value={description}
           name="description"
           onChange={onInputChange}
+          disabled={fetching}
         />
       </Box>
       <Box align="end" pad={{vertical: 'medium', horizontal: 'large'}}>
         <Box width="small">
           <Button
             onClick={onSubmit}
+            disabled={fetching}
             primary
             label={
               <FormattedText
@@ -73,6 +77,7 @@ export default function CategoryForm({
 
 CategoryForm.defaultProps = {
   id: null,
+  fetching: false,
 };
 
 CategoryForm.propTypes = {
@@ -81,4 +86,5 @@ CategoryForm.propTypes = {
   description: PropTypes.string.isRequired,
   onInputChange: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
+  fetching: PropTypes.bool,
 };
