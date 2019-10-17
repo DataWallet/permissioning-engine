@@ -36,7 +36,7 @@ const requestLogger = logger(
  * port: number
  * frontendURL?: string
  * passportStrategies?: {[x: string]: any}
- * busMessagesHandlers?: {[x: string]: import('@datawallet/bus-stop').MessageHandler}
+ * busMessagesHandlers?: {[x: string]: import('@datawallet/bus-stop').MessageHandler[] | import('@datawallet/bus-stop').MessageHandler}
  * postgres?: PostgresBootstrapOptions
  * }} param0
  */
