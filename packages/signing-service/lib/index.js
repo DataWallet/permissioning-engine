@@ -39,8 +39,9 @@ createExpressApp({
   busMessagesHandlers: {
     // todo: refactor these handlers majorly w/ middleware and
     // a service architecture https://datawallet.atlassian.net/jira/software/projects/PE/boards/9/backlog?selectedIssue=PE-272
-    [TOPICS.NEW_REQUEST]: (message, {accept, reject}) =>
-      ensureUserExists(message).then(async wallet => {
+    [TOPICS.NEW_REQUEST]: [
+      ({body}) => ensureUserExists(body),
+      async ({body, correlationId}, {accept, reject}, {wallet, cluster}) => {
         const {
           userId,
           companyId,
@@ -48,7 +49,8 @@ createExpressApp({
           action,
           type,
           requestId,
-        } = message.body;
+        } = body;
+
         try {
           const txHash = await sendSignedMessage(
             MsgAddDataPointGroupRequestToUser({
@@ -58,12 +60,12 @@ createExpressApp({
               action: action || type,
               sender: wallet.cosmosAddress,
             }),
-            wallet.cluster.cosmosRestUrl,
+            cluster.cosmosRestUrl,
             wallet,
           );
 
           const txData = await fetch(
-            `${wallet.cluster.cosmosRestUrl}/txs/${txHash}`,
+            `${cluster.cosmosRestUrl}/txs/${txHash}`,
           ).then(x => x.json());
 
           const txDetails = {
@@ -80,23 +82,19 @@ createExpressApp({
             requestId,
             payload: {dataPointGroupIds, lookupData},
             txDetails,
+            correlationId,
           });
           await send(msg);
-          await accept();
+          accept();
         } catch (e) {
           log(e);
-          await reject(e);
+          reject(e);
         }
-      }),
-    [TOPICS.UPDATE_REQUEST_STATUS]: async (message, {accept}) => {
+      },
+    ],
+    [TOPICS.UPDATE_REQUEST_STATUS]: async ({body, correlationId}, {accept}) => {
       try {
-        const {
-          requestId,
-          companyId,
-          userId,
-          status,
-          downloadURL,
-        } = message.body;
+        const {requestId, companyId, userId, status, downloadURL} = body;
         const {cosmosRestUrl} = await getCluster(companyId);
 
         const txHash = await sendSignedMessage(
@@ -126,32 +124,41 @@ createExpressApp({
             msg: txData.tx.value.msg[0].type,
             params: txData.tx.value.msg[0].value,
           },
+          correlationId,
         });
         await send(msg);
-        await accept();
+        accept();
       } catch (e) {
         log(e);
-        await accept();
+        accept();
       }
     },
-    [TOPICS.OPT_OUT_FROM_USECASES]: async (message, {accept, reject}) => {
-      const {userId, companyId, useCaseIds} = message.body;
+    [TOPICS.OPT_OUT_FROM_USECASES]: async (
+      {body, correlationId},
+      {accept, reject},
+    ) => {
+      const {userId, companyId, useCaseIds} = body;
       try {
         const {cosmosRestUrl} = await getCluster(companyId);
         const transactionHash = await optOutFromUseCases(userId, useCaseIds, {
           cosmosRestUrl,
         });
 
-        const body = newCosmosOptOutFromUseCasesOk(useCaseIds, transactionHash);
-        await send(TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK, body);
-        await accept();
+        await send(
+          newCosmosOptOutFromUseCasesOk({
+            useCaseIds,
+            transactionHash,
+            correlationId,
+          }),
+        );
+        accept();
       } catch (e) {
         log(e);
-        await reject(e);
+        reject(e);
       }
     },
-    [TOPICS.NEW_COMPANY]: async (message, {accept}) => {
-      const {id: companyId, cosmosRestUrl} = message.body;
+    [TOPICS.NEW_COMPANY]: async ({body}, {accept}) => {
+      const {id: companyId, cosmosRestUrl} = body;
       await createCluster({
         companyId,
         cosmosRestUrl,

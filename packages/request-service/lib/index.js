@@ -35,8 +35,8 @@ createExpressApp({
   frontendURL,
 
   busMessagesHandlers: {
-    [TOPICS.COSMOS_UPDATE_REQUEST_STATUS_OK]: async (message, {accept}) => {
-      const {downloadURL, requestId} = message.body;
+    [TOPICS.COSMOS_UPDATE_REQUEST_STATUS_OK]: async ({body}, {accept}) => {
+      const {downloadURL, requestId} = body;
       const request = await getRequest(requestId);
       const email = request.emails[0].id;
       await sendEmail({

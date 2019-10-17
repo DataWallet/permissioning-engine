@@ -58,6 +58,7 @@ router
           payload: {
             dataPointGroupIds,
           },
+          correlationId: req.traceId,
         }),
       );
 

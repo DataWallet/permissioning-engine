@@ -4,13 +4,18 @@ import TOPICS from '../topics';
 /**
  * @typedef {{ useCaseIds: string[], transactionHash: string }} Body
  *
- * @param {{ useCaseIds: string[], transactionHash: string }} param0
+ * @param {{ useCaseIds: string[], transactionHash: string, correlationId: string }} param0
  *
- * @returns {{ topic: COSMOS_OPT_OUT_FROM_USECASES_OK, body: Body}}
+ * @returns {{ topic: TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK, body: Body, correlationId: string}}
  */
-export function newCosmosOptOutFromUseCasesOk({useCaseIds, transactionHash}) {
+export function newCosmosOptOutFromUseCasesOk({
+  useCaseIds,
+  transactionHash,
+  correlationId,
+}) {
   return {
     topic: TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK,
+    correlationId,
     body: {
       useCaseIds,
       transactionHash,
@@ -32,9 +37,9 @@ const {COSMOS_NEW_REQUEST_OK, COSMOS_UPDATE_REQUEST_STATUS_OK} = TOPICS;
  *  txDetails: {[x: string]: any}
  * }} NewRequest
  *
- * @param { NewRequest } param0
+ * @param { NewRequest & {correlationId: string} } param0
  *
- * @returns {{ topic: string, body: NewRequest}}
+ * @returns {{ topic: string, body: NewRequest, correlationId:string}}
  */
 export function newCosmosRequestOK({
   type,
@@ -43,12 +48,14 @@ export function newCosmosRequestOK({
   requestId,
   payload,
   txDetails,
+  correlationId,
 }) {
   if (!Object.values(ACTIONS).includes(type)) {
     throw new Error(`Invalid action ${type} for request ${requestId}`);
   }
   return {
     topic: COSMOS_NEW_REQUEST_OK,
+    correlationId,
     body: {
       requestId,
       userId,
@@ -71,9 +78,9 @@ export function newCosmosRequestOK({
  *  txDetails: {[x: string]: any}
  * }} UpdateRequestStatus
  *
- * @param { UpdateRequestStatus } param0
+ * @param { UpdateRequestStatus & {correlationId: string} } param0
  *
- * @returns {{ topic: string, body: UpdateRequestStatus}}
+ * @returns {{ topic: string, body: UpdateRequestStatus, correlationId: string}}
  */
 export function newCosmosUpdateRequestStatusOK({
   requestId,
@@ -82,6 +89,7 @@ export function newCosmosUpdateRequestStatusOK({
   status,
   downloadURL,
   txDetails,
+  correlationId,
 }) {
   if (!Object.values(STATUSES).includes(status)) {
     throw new Error(`Invalid status ${status} for request ${requestId}`);
@@ -89,6 +97,7 @@ export function newCosmosUpdateRequestStatusOK({
 
   return {
     topic: COSMOS_UPDATE_REQUEST_STATUS_OK,
+    correlationId,
     body: {
       requestId,
       companyId,

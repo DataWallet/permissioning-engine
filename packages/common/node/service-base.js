@@ -10,6 +10,7 @@ import passport from 'passport';
 import {receiver} from '@datawallet/bus-stop';
 
 import errorHandler from './express-middleware/error-handler';
+import correlationIdTracking from './express-middleware/request-tracking';
 
 logger.token('user', req =>
   typeof req.user === 'object' && req.user
@@ -25,6 +26,7 @@ const requestLogger = logger(
 );
 
 /**
+ * @typedef {import('@datawallet/bus-stop').MessageHandler} MessageHandler
  * @typedef {{
  * schemaName: string
  * migrationsDir: string
@@ -35,7 +37,7 @@ const requestLogger = logger(
  * port: number
  * frontendURL?: string
  * passportStrategies?: {[x: string]: any}
- * busMessagesHandlers?: {[x: string]: import('@datawallet/bus-stop').MessageHandler}
+ * busMessagesHandlers?: {[x: string]: MessageHandler[] | MessageHandler}
  * postgres?: PostgresBootstrapOptions
  * }} param0
  */
@@ -83,9 +85,41 @@ export default async function createExpressApp({
 
   let closeBusConnection;
   if (usesBus) {
+    const wrappedHandlers = Object.entries(busMessagesHandlers).reduce(
+      (accum, [topic, handler]) => {
+        const handlers = Array.isArray(handler) ? handler : [handler];
+
+        const wrappedHandler = async (message, delivery) => {
+          const start = Date.now();
+          const {body, correlationId} = message;
+          const {userId} = body;
+          const logStr = `[${userId}] :: [${correlationId ||
+            'local'}] | ${topic}`;
+
+          try {
+            await handlers.reduce(async (prev, fn) => {
+              const result = await prev;
+              return fn(message, delivery, result);
+            }, Promise.resolve(null));
+            process.stdout.write(`${logStr} - ${Date.now() - start}ms\n`);
+          } catch (e) {
+            process.stdout.write(
+              `${logStr} - ERROR:${e.message} ${Date.now() - start}ms\n`,
+            );
+          }
+        };
+
+        return {
+          ...accum,
+          [topic]: wrappedHandler,
+        };
+      },
+      {},
+    );
+
     closeBusConnection = await receiver({
       serviceName,
-      handlers: busMessagesHandlers,
+      handlers: wrappedHandlers,
     });
   }
 
@@ -115,6 +149,7 @@ export default async function createExpressApp({
 
   app.get('/', (req, res) => res.status(200).send());
   app.use(errorHandler(log));
+  app.use(correlationIdTracking());
 
   const server = app.listen(app.get('port'), () => {
     log(`${serviceName} is running on port ${app.get('port')}`);

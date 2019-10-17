@@ -77,6 +77,7 @@ export default async function confirm(req, res) {
               addresses: user.addresses,
             },
           },
+          correlationId: req.traceId,
         }),
       );
     }
