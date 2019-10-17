@@ -87,7 +87,7 @@ function DeployContainer({history: {push: redirect}}) {
       items: dataSources || {},
     });
     const useCasesDiff = ucDiff({
-      prevUseCases: prevUseCases || [],
+      prevUseCases: (prevUseCases || []).map(uc => R.omit(['name'], uc)),
       useCases: allUseCases || {},
     });
     setDiff({
@@ -108,7 +108,7 @@ function DeployContainer({history: {push: redirect}}) {
       categories: R.values(categories),
       dataSources: R.values(dataSources),
       dataPointGroups: R.values(dataPointGroups),
-      useCases: R.values(allUseCases),
+      useCases: R.values(allUseCases).map(uc => ({...uc, name: uc.title})),
     };
     createDraft({description, companyId: company.id, draftJson});
     setForm(DEFAULT_FORM);

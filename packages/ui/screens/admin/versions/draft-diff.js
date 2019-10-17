@@ -94,12 +94,12 @@ const UseCaseDiffBox = ({type, original, edit}) => {
               {original.title}
             </CrossedText>
             <Box direction="row" gap="small">
-              <Toggle onChange={() => {}} checked={original.defaultSetting} />
+              <Toggle onChange={() => {}} checked={original.optInByDefault} />
               <FormattedText
                 id="create-use-case.default-opt"
-                defaultMessage="Default set to {defaultSetting}"
+                defaultMessage="Default set to {optInByDefault}"
                 values={{
-                  defaultSetting: original.defaultSetting
+                  optInByDefault: original.optInByDefault
                     ? 'Opt in'
                     : 'Opt out',
                 }}
@@ -137,12 +137,12 @@ const UseCaseDiffBox = ({type, original, edit}) => {
             {edit.title}
           </Text>
           <Box direction="row" gap="small">
-            <Toggle checked={edit.defaultSetting} onChange={() => {}} />
+            <Toggle checked={edit.optInByDefault} onChange={() => {}} />
             <FormattedText
               id="create-use-case.default-opt"
-              defaultMessage="Default set to {defaultSetting}"
+              defaultMessage="Default set to {optInByDefault}"
               values={{
-                defaultSetting: edit.defaultSetting ? 'Opt in' : 'Opt out',
+                optInByDefault: edit.optInByDefault ? 'Opt in' : 'Opt out',
               }}
               size="small"
             />

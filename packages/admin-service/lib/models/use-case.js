@@ -166,7 +166,7 @@ export async function edit({
     await transactionQuery(
       `
     UPDATE ${postgresSchema}use_case
-    SET title=$2, short_description=$3, long_description=$4, default_setting=$5, warning_message=$6, required_message=$7
+    SET title=$2, short_description=$3, long_description=$4, opt_in_by_default=$5, warning_message=$6, required_message=$7
     WHERE id=$1
     `,
       [

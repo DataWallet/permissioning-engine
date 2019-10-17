@@ -36,7 +36,7 @@ function UseCase({
       const result = await fetchUseCase({id: useCaseId, useCaseCategoryId});
       setForm({
         ...result,
-        selectedDataPointGroups: result.dataPointsGroup.map(dp => ({
+        selectedDataPointGroups: result.dataPointGroups.map(dp => ({
           value: dp.id,
           label: dp.title,
         })),
@@ -63,7 +63,7 @@ function UseCase({
       : [];
 
     if (form.id) {
-      editUseCase({...form, dataPointsGroup: dpg});
+      editUseCase({...form, dataPointGroups: dpg});
       return redirect(
         `/data/use-case-categories/${useCaseCategoryId}/use-cases`,
       );
