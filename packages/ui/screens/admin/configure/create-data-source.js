@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {Box, Keyboard} from 'grommet';
+import {Box} from 'grommet';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import FormField from '../../../components/form-field';
@@ -39,30 +39,28 @@ export default function DataSourceForm({
           }
         />
       </Box>
-      <Keyboard onEnter={onSubmit}>
-        <Box>
-          <Box
-            margin={{bottom: 'medium'}}
-            border={{side: 'bottom', color: 'light-2'}}
-            pad={{horizontal: 'large', vertical: 'medium'}}
-          >
-            <FormField
-              placeholder="Name"
-              value={title}
-              name="title"
-              onChange={onInputChange}
-            />
-          </Box>
-          <Box pad={{horizontal: 'large', vertical: 'medium'}}>
-            <TextArea
-              placeholder="Description"
-              value={description}
-              name="description"
-              onChange={onInputChange}
-            />
-          </Box>
+      <Box>
+        <Box
+          margin={{bottom: 'medium'}}
+          border={{side: 'bottom', color: 'light-2'}}
+          pad={{horizontal: 'large', vertical: 'medium'}}
+        >
+          <FormField
+            placeholder="Name"
+            value={title}
+            name="title"
+            onChange={onInputChange}
+          />
         </Box>
-      </Keyboard>
+        <Box pad={{horizontal: 'large', vertical: 'medium'}}>
+          <TextArea
+            placeholder="Description"
+            value={description}
+            name="description"
+            onChange={onInputChange}
+          />
+        </Box>
+      </Box>
     </Box>
   );
 }

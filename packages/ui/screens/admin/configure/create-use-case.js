@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import PropTypes from 'prop-types';
-import {Box, CheckBox, Keyboard} from 'grommet';
+import {Box, CheckBox} from 'grommet';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import FormField from '../../../components/form-field';
@@ -61,190 +61,180 @@ export default function UseCaseForm({
               }
             />
           </Box>
-          <Keyboard onClick={onSubmit}>
-            <>
-              <Box
-                margin={{bottom: 'medium'}}
-                border={{side: 'bottom', color: 'light-2'}}
-                pad={{horizontal: 'large', vertical: 'medium'}}
-              >
-                <FormField
-                  placeholder="Title"
-                  value={title}
-                  name="title"
-                  onChange={onInputChange}
-                />
+          <Box
+            margin={{bottom: 'medium'}}
+            border={{side: 'bottom', color: 'light-2'}}
+            pad={{horizontal: 'large', vertical: 'medium'}}
+          >
+            <FormField
+              placeholder="Title"
+              value={title}
+              name="title"
+              onChange={onInputChange}
+            />
+          </Box>
+          <Box
+            margin={{bottom: 'medium'}}
+            border={{side: 'bottom', color: 'light-2'}}
+            pad={{horizontal: 'large', vertical: 'medium'}}
+          >
+            <FormField
+              placeholder="Short Description"
+              value={shortDescription}
+              name="shortDescription"
+              onChange={onInputChange}
+            />
+          </Box>
+          <Box
+            border={{side: 'bottom', color: 'light-2'}}
+            pad={{horizontal: 'large', vertical: 'medium'}}
+          >
+            <TextArea
+              placeholder="Long Description"
+              value={longDescription}
+              name="longDescription"
+              onChange={onInputChange}
+            />
+          </Box>
+          <Box
+            border={{side: 'bottom', color: 'light-2'}}
+            pad={{horizontal: 'large', vertical: 'large'}}
+            justify="between"
+            direction="row"
+          >
+            <Box>
+              <FormattedText
+                id="create-use-case.default-opt-title"
+                defaultMessage="Default setting"
+                size="large"
+                weight={500}
+              />
+              <FormattedText
+                id="create-use-case.default-opt-subtitle"
+                defaultMessage="Define wheter data is opt-in or opt-out by default."
+                color="dark-2"
+              />
+              <FormattedText
+                id="create-use-case.default-opt-learnmore"
+                defaultMessage="Learn more"
+                color="primary"
+              />
+            </Box>
+            <Box>
+              <Box align="end">
+                <Toggle checked={defaultSetting} onChange={onToggleChange} />
               </Box>
-              <Box
-                margin={{bottom: 'medium'}}
-                border={{side: 'bottom', color: 'light-2'}}
-                pad={{horizontal: 'large', vertical: 'medium'}}
-              >
-                <FormField
-                  placeholder="Short Description"
-                  value={shortDescription}
-                  name="shortDescription"
-                  onChange={onInputChange}
-                />
-              </Box>
-              <Box
-                border={{side: 'bottom', color: 'light-2'}}
-                pad={{horizontal: 'large', vertical: 'medium'}}
-              >
-                <TextArea
-                  placeholder="Long Description"
-                  value={longDescription}
-                  name="longDescription"
-                  onChange={onInputChange}
-                />
-              </Box>
-              <Box
-                border={{side: 'bottom', color: 'light-2'}}
-                pad={{horizontal: 'large', vertical: 'large'}}
-                justify="between"
-                direction="row"
-              >
-                <Box>
+              <FormattedText
+                id="create-use-case.default-opt"
+                defaultMessage="Default set to {defaultSetting}"
+                values={{
+                  defaultSetting: defaultSetting ? 'Opt in' : 'Opt out',
+                }}
+                color="primary"
+              />
+            </Box>
+          </Box>
+          <Box
+            border={{side: 'bottom', color: 'light-2'}}
+            pad={{horizontal: 'large', vertical: 'large'}}
+            justify="between"
+          >
+            <Box>
+              <FormattedText
+                id="create-use-case.data-objects-title"
+                defaultMessage="Data objects"
+                size="large"
+                weight={500}
+              />
+              <FormattedText
+                id="create-use-case.data-objects-subtitle"
+                defaultMessage="Add each data object that is involved for this use case."
+                color="dark-2"
+              />
+              <FormattedText
+                id="create-use-case.default-opt-learnmore"
+                defaultMessage="Manage data objects"
+                color="primary"
+              />
+            </Box>
+            <Box pad={{top: 'medium'}}>
+              <Select
+                isMulti
+                isSearchable
+                placeholder="Choose data objects"
+                name="dataPointsGroup"
+                onChange={onSelectChange}
+                value={selectedDataPointsGroup}
+                options={
+                  dataPointsGroup &&
+                  dataPointsGroup.map(d => ({
+                    value: d.id,
+                    label: d.title,
+                  }))
+                }
+              />
+            </Box>
+          </Box>
+          <Box
+            border={{side: 'bottom', color: 'light-2'}}
+            pad={{horizontal: 'large', vertical: 'large'}}
+            justify="between"
+          >
+            <Box direction="row" gap="small">
+              <CheckBox
+                checked={warningMessageSelected}
+                onChange={e => setWarningMessage(e.target.checked)}
+              />
+              <FormattedText
+                id="create-use-case.warning-message-title"
+                defaultMessage="Display a warning message to the use before they turn off permission"
+                color="dark-2"
+                weight={400}
+              />
+            </Box>
+            <Box pad={{top: 'medium'}}>
+              <FormField
+                disabled={!warningMessageSelected}
+                onChange={onInputChange}
+                value={warningMessage}
+                placeholder={
                   <FormattedText
-                    id="create-use-case.default-opt-title"
-                    defaultMessage="Default setting"
-                    size="large"
-                    weight={500}
+                    id="create-use-case.warning-message-placeholder"
+                    defaultMessage="Warning message"
                   />
+                }
+                name="warningMessage"
+              />
+            </Box>
+          </Box>
+          <Box pad={{horizontal: 'large', vertical: 'large'}} justify="between">
+            <Box direction="row" gap="small">
+              <CheckBox
+                checked={requiredMessageSelected}
+                onChange={e => setRequiredMessage(e.target.checked)}
+              />
+              <FormattedText
+                id="create-use-case.required-message-title"
+                defaultMessage="Required for service (Cannot be turned off)"
+                color="dark-2"
+                weight={400}
+              />
+            </Box>
+            <Box pad={{top: 'medium'}}>
+              <FormField
+                disabled={!requiredMessageSelected}
+                placeholder={
                   <FormattedText
-                    id="create-use-case.default-opt-subtitle"
-                    defaultMessage="Define wheter data is opt-in or opt-out by default."
-                    color="dark-2"
+                    id="create-use-case.required-message-placeholder"
+                    defaultMessage="Required message"
                   />
-                  <FormattedText
-                    id="create-use-case.default-opt-learnmore"
-                    defaultMessage="Learn more"
-                    color="primary"
-                  />
-                </Box>
-                <Box>
-                  <Box align="end">
-                    <Toggle
-                      checked={defaultSetting}
-                      onChange={onToggleChange}
-                    />
-                  </Box>
-                  <FormattedText
-                    id="create-use-case.default-opt"
-                    defaultMessage="Default set to {defaultSetting}"
-                    values={{
-                      defaultSetting: defaultSetting ? 'Opt in' : 'Opt out',
-                    }}
-                    color="primary"
-                  />
-                </Box>
-              </Box>
-              <Box
-                border={{side: 'bottom', color: 'light-2'}}
-                pad={{horizontal: 'large', vertical: 'large'}}
-                justify="between"
-              >
-                <Box>
-                  <FormattedText
-                    id="create-use-case.data-objects-title"
-                    defaultMessage="Data objects"
-                    size="large"
-                    weight={500}
-                  />
-                  <FormattedText
-                    id="create-use-case.data-objects-subtitle"
-                    defaultMessage="Add each data object that is involved for this use case."
-                    color="dark-2"
-                  />
-                  <FormattedText
-                    id="create-use-case.default-opt-learnmore"
-                    defaultMessage="Manage data objects"
-                    color="primary"
-                  />
-                </Box>
-                <Box pad={{top: 'medium'}}>
-                  <Select
-                    isMulti
-                    isSearchable
-                    placeholder="Choose data objects"
-                    name="dataPointsGroup"
-                    onChange={onSelectChange}
-                    value={selectedDataPointsGroup}
-                    options={
-                      dataPointsGroup &&
-                      dataPointsGroup.map(d => ({
-                        value: d.id,
-                        label: d.title,
-                      }))
-                    }
-                  />
-                </Box>
-              </Box>
-              <Box
-                border={{side: 'bottom', color: 'light-2'}}
-                pad={{horizontal: 'large', vertical: 'large'}}
-                justify="between"
-              >
-                <Box direction="row" gap="small">
-                  <CheckBox
-                    checked={warningMessageSelected}
-                    onChange={e => setWarningMessage(e.target.checked)}
-                  />
-                  <FormattedText
-                    id="create-use-case.warning-message-title"
-                    defaultMessage="Display a warning message to the use before they turn off permission"
-                    color="dark-2"
-                    weight={400}
-                  />
-                </Box>
-                <Box pad={{top: 'medium'}}>
-                  <FormField
-                    disabled={!warningMessageSelected}
-                    onChange={onInputChange}
-                    value={warningMessage}
-                    placeholder={
-                      <FormattedText
-                        id="create-use-case.warning-message-placeholder"
-                        defaultMessage="Warning message"
-                      />
-                    }
-                    name="warningMessage"
-                  />
-                </Box>
-              </Box>
-              <Box
-                pad={{horizontal: 'large', vertical: 'large'}}
-                justify="between"
-              >
-                <Box direction="row" gap="small">
-                  <CheckBox
-                    checked={requiredMessageSelected}
-                    onChange={e => setRequiredMessage(e.target.checked)}
-                  />
-                  <FormattedText
-                    id="create-use-case.required-message-title"
-                    defaultMessage="Required for service (Cannot be turned off)"
-                    color="dark-2"
-                    weight={400}
-                  />
-                </Box>
-                <Box pad={{top: 'medium'}}>
-                  <FormField
-                    disabled={!requiredMessageSelected}
-                    placeholder={
-                      <FormattedText
-                        id="create-use-case.required-message-placeholder"
-                        defaultMessage="Required message"
-                      />
-                    }
-                    value={requiredMessage}
-                    onChange={onInputChange}
-                    name="requiredMessage"
-                  />
-                </Box>
-              </Box>
-            </>
-          </Keyboard>
+                }
+                value={requiredMessage}
+                onChange={onInputChange}
+                name="requiredMessage"
+              />
+            </Box>
+          </Box>
         </Box>
       )}
     />

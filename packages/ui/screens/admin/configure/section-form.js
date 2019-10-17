@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {Box, Text, Keyboard} from 'grommet';
+import {Box, Text} from 'grommet';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import RoundedBox from '../../../components/rounded-box';
@@ -39,21 +39,16 @@ export default function SectionForm({
                 }
               />
             </Box>
-            <Keyboard onEnter={onSubmit}>
-              <Box>
-                <Box
-                  border={{side: 'bottom', color: 'light-2'}}
-                  pad={{horizontal: 'large', vertical: 'medium'}}
-                >
-                  <TextArea
-                    placeholder="Description"
-                    value={description}
-                    name="description"
-                    onChange={onInputChange}
-                  />
-                </Box>
+            <Box>
+              <Box pad={{horizontal: 'large', vertical: 'medium'}}>
+                <TextArea
+                  placeholder="Description"
+                  value={description}
+                  name="description"
+                  onChange={onInputChange}
+                />
               </Box>
-            </Keyboard>
+            </Box>
           </Box>
         )}
       />
