@@ -16,7 +16,8 @@
   "ava": {
     "require": [
       "esm"
-    ]
+    ],
+    "files": "__tests__/**/*.test.js"
   },
   "repository": {
     "type": "git",

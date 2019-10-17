@@ -27,7 +27,7 @@ export function parseCosmosUseCasesResponse({result: {useCases}}) {
   return useCases.map(parseCosmosUseCase);
 }
 
-export function diffIds(current, draft) {
+export function diffDraft(current, draft) {
   const cmpId = (a, b) => a.id === b.id;
   const toCreate = R.differenceWith(cmpId, draft, current);
   const toDelete = R.differenceWith(cmpId, current, draft);
@@ -120,8 +120,8 @@ export const selectCurrentRecordsInDraft = R.innerJoin(
 );
 
 export function createMessagesFromDraft(current, draft) {
-  const useCasesDiff = diffIds(current.useCases, draft.useCases);
-  const dataPointGroupsDiff = diffIds(
+  const useCasesDiff = diffDraft(current.useCases, draft.useCases);
+  const dataPointGroupsDiff = diffDraft(
     current.dataPointGroups,
     draft.dataPointGroups,
   );
