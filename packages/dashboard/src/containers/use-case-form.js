@@ -25,10 +25,10 @@ function UseCase({
     title: '',
     shortDescription: '',
     longDescription: '',
-    defaultSetting: true,
+    optInByDefault: true,
     warningMessage: '',
     requiredMessage: '',
-    selectedDataPointsGroup: [],
+    selectedDataPointGroups: [],
   });
 
   useEffect(() => {
@@ -36,7 +36,7 @@ function UseCase({
       const result = await fetchUseCase({id: useCaseId, useCaseCategoryId});
       setForm({
         ...result,
-        selectedDataPointsGroup: result.dataPointsGroup.map(dp => ({
+        selectedDataPointGroups: result.dataPointsGroup.map(dp => ({
           value: dp.id,
           label: dp.title,
         })),
@@ -54,12 +54,12 @@ function UseCase({
   };
 
   const handleSelectChange = values => {
-    setForm({...form, selectedDataPointsGroup: values});
+    setForm({...form, selectedDataPointGroups: values});
   };
   const handleSubmit = () => {
-    const {selectedDataPointsGroup} = form;
-    const dpg = selectedDataPointsGroup
-      ? selectedDataPointsGroup.map(d => ({id: d.value}))
+    const {selectedDataPointGroups} = form;
+    const dpg = selectedDataPointGroups
+      ? selectedDataPointGroups.map(d => ({id: d.value}))
       : [];
 
     if (form.id) {
@@ -71,7 +71,7 @@ function UseCase({
     createUseCase({
       ...form,
       useCaseCategoryId,
-      dataPointsGroup: dpg,
+      dataPointGroups: dpg,
     });
     return redirect(`/data/use-case-categories/${useCaseCategoryId}/use-cases`);
   };
@@ -82,7 +82,7 @@ function UseCase({
 
       <UseCaseForm
         {...form}
-        dataPointsGroup={allDataPointGroups}
+        dataPointGroups={allDataPointGroups}
         onToggleChange={handleToggleChange}
         onSelectChange={handleSelectChange}
         onInputChange={handleInputChange}
