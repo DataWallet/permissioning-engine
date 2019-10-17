@@ -20,7 +20,7 @@ const Badge = styled(GrommetButton)`
   }
 `;
 
-const DataPointsGroupBox = ({title, crossed}) => (
+const DataPointGroupsBox = ({title, crossed}) => (
   <Box
     align="center"
     justify="center"
@@ -46,10 +46,10 @@ const DataPointsGroupBox = ({title, crossed}) => (
   </Box>
 );
 
-DataPointsGroupBox.defaultProps = {
+DataPointGroupsBox.defaultProps = {
   crossed: false,
 };
-DataPointsGroupBox.propTypes = {
+DataPointGroupsBox.propTypes = {
   title: PropTypes.string.isRequired,
   crossed: PropTypes.bool,
 };
@@ -122,7 +122,7 @@ const UseCaseDiffBox = ({type, original, edit}) => {
           >
             {original.dataPointGroups &&
               original.dataPointGroups.map(dpg => (
-                <DataPointsGroupBox key={dpg.id} title={dpg.title} crossed />
+                <DataPointGroupsBox key={dpg.id} title={dpg.title} crossed />
               ))}
           </Box>
         </Box>
@@ -163,7 +163,7 @@ const UseCaseDiffBox = ({type, original, edit}) => {
         >
           {edit.dataPointGroups &&
             edit.dataPointGroups.map(dpg => (
-              <DataPointsGroupBox key={dpg.id} title={dpg.title} />
+              <DataPointGroupsBox key={dpg.id} title={dpg.title} />
             ))}
         </Box>
       </Box>

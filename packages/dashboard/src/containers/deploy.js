@@ -70,7 +70,7 @@ function DeployContainer({history: {push: redirect}}) {
     const currentDraft = drafts[currentDraftId] || {};
     const {
       categories: prevCategories,
-      dataPointGroups: prevDataPointsGroup,
+      dataPointGroups: prevDataPointGroups,
       dataSources: prevDataSources,
       useCases: prevUseCases,
     } = currentDraft.draftJson || {};
@@ -79,7 +79,7 @@ function DeployContainer({history: {push: redirect}}) {
       items: categories || {},
     });
     const dataPointGroupsDiff = itemsDiff({
-      prevItems: prevDataPointsGroup || [],
+      prevItems: prevDataPointGroups || [],
       items: dataPointGroups || {},
     });
     const dataSourcesDiff = itemsDiff({

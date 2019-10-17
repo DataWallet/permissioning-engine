@@ -5,7 +5,7 @@ import DataDisplayOrder from './data-display-order';
 import Company from './company';
 import Authentication from './authentication';
 
-export function useDataPointsGroup() {
+export function useDataPointGroups() {
   const {fetch} = Authentication.useContainer();
   const [dataPointGroups, setDataPointGroups] = useState({});
   const [allDataPointGroups, setAllDataPointGroups] = useState(null);
@@ -93,5 +93,5 @@ export function useDataPointsGroup() {
   };
 }
 
-const DataPointsGroup = createContainer(useDataPointsGroup);
-export default DataPointsGroup;
+const DataPointGroups = createContainer(useDataPointGroups);
+export default DataPointGroups;

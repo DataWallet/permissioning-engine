@@ -8,7 +8,7 @@ import DataPointGroupsState from '../state/data-point-groups';
 
 const DEFAULT_FORM = {id: null, title: '', description: '', dataObjectId: ''};
 
-function DataPointsGroup({
+function DataPointGroups({
   match: {
     params: {dataPointGroupsId},
   },
@@ -30,7 +30,7 @@ function DataPointsGroup({
     setForm(dataPointGroups[dataPointGroupsId] || DEFAULT_FORM);
   }, [dataPointGroups, dataPointGroupsId]);
 
-  const onSubmitDataPointsGroup = () => {
+  const onSubmitDataPointGroups = () => {
     const {id} = form;
     if (id) {
       editDataPointGroups(form);
@@ -52,7 +52,7 @@ function DataPointsGroup({
         render={() => (
           <DataObjectForm
             {...form}
-            onSubmit={onSubmitDataPointsGroup}
+            onSubmit={onSubmitDataPointGroups}
             onInputChange={handleInputChange}
           />
         )}
@@ -61,4 +61,4 @@ function DataPointsGroup({
   );
 }
 
-export default withRouter(DataPointsGroup);
+export default withRouter(DataPointGroups);
