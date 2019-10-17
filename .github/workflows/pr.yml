@@ -1,0 +1,31 @@
+name: Pull request (run tests)
+
+on: [pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v1
+        with:
+          fetch-depth: 1
+      - name: Fix up git URLs
+        run: echo -e '[url "https://github.com/"]\n  insteadOf = "git@github.com:"' >> ~/.gitconfig
+      - name: checkout submodules
+        uses: actions/checkout@v1
+        with:
+          token: ${{ secrets.CLONE_TOKEN }}
+          submodules: recursive
+      - uses: actions/setup-node@master
+        with:
+          node-version: '10.x'
+      - name: install lerna
+        run: npm install -g lerna
+      - name: npm install, build, and test
+        run: |
+          yarn
+          lerna bootstrap
+          make ci
+        env:
+          CI: true
