@@ -68,7 +68,12 @@ function App({intl}) {
       }}
       minBoxHeight="100vh"
     >
-      <Helmet title={intl.formatMessage({id: 'app.title'})} />
+      <Helmet
+        title={intl.formatMessage({
+          id: 'app.title',
+          defaultMessage: 'CCPA Management Dashboard',
+        })}
+      />
       <Switch>
         {!authenticated && (
           <>
