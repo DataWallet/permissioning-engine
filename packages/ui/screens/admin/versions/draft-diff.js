@@ -120,8 +120,8 @@ const UseCaseDiffBox = ({type, original, edit}) => {
             wrap
             gap="small"
           >
-            {original.dataPointsGroup &&
-              original.dataPointsGroup.map(dpg => (
+            {original.dataPointGroups &&
+              original.dataPointGroups.map(dpg => (
                 <DataPointsGroupBox key={dpg.id} title={dpg.title} crossed />
               ))}
           </Box>
@@ -161,8 +161,8 @@ const UseCaseDiffBox = ({type, original, edit}) => {
           wrap
           gap="small"
         >
-          {edit.dataPointsGroup &&
-            edit.dataPointsGroup.map(dpg => (
+          {edit.dataPointGroups &&
+            edit.dataPointGroups.map(dpg => (
               <DataPointsGroupBox key={dpg.id} title={dpg.title} />
             ))}
         </Box>
@@ -232,7 +232,7 @@ DiffBox.propTypes = {
   diff: PropTypes.shape({
     useCases: PropTypes.arrayOf(PropTypes.object),
     categories: PropTypes.arrayOf(PropTypes.object),
-    dataPointsGroup: PropTypes.arrayOf(PropTypes.object),
+    dataPointGroups: PropTypes.arrayOf(PropTypes.object),
     dataSources: PropTypes.arrayOf(PropTypes.object),
   }).isRequired,
 };
@@ -302,7 +302,7 @@ export default function Diff({
         {diff.categories.map(c => (
           <DiffBox dataType="use case category" diff={c} />
         ))}
-        {diff.dataPointsGroup.map(c => (
+        {diff.dataPointGroups.map(c => (
           <DiffBox dataType="data points group" diff={c} />
         ))}
         {diff.dataSources.map(c => (

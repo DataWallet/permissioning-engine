@@ -3,7 +3,7 @@ import {withRouter} from 'react-router';
 import Content from '@datawallet/ui/components/dashboard/content';
 import UseCaseForm from '@datawallet/ui/screens/admin/configure/create-use-case';
 import Back from '@datawallet/ui/components/back';
-import DataPointsGroup from '../state/data-points-group';
+import DataPointGroups from '../state/data-point-groups';
 import UseCaseContainer from '../state/use-cases';
 
 function UseCase({
@@ -18,7 +18,7 @@ function UseCase({
     editUseCase,
   } = UseCaseContainer.useContainer();
 
-  const {allDataPoints} = DataPointsGroup.useContainer();
+  const {allDataPointGroups} = DataPointGroups.useContainer();
 
   const [form, setForm] = useState({
     id: null,
@@ -82,7 +82,7 @@ function UseCase({
 
       <UseCaseForm
         {...form}
-        dataPointsGroup={allDataPoints}
+        dataPointsGroup={allDataPointGroups}
         onToggleChange={handleToggleChange}
         onSelectChange={handleSelectChange}
         onInputChange={handleInputChange}

@@ -13,7 +13,7 @@ import {itemsDiff, useCaseDiff as ucDiff} from '../utils/versions-diff';
 import Company from '../state/company';
 import UseCaseState from '../state/use-cases';
 import UseCaseCategories from '../state/use-case-categories';
-import DataPointsGroup from '../state/data-points-group';
+import DataPointGroups from '../state/data-point-groups';
 import DataSources from '../state/data-sources';
 import DataDisplayOrder from '../state/data-display-order';
 import DraftState from '../state/draft';
@@ -28,13 +28,16 @@ function DeployContainer({history: {push: redirect}}) {
     fetchCategories,
   } = UseCaseCategories.useContainer();
   const {allUseCases, fetchAllUseCases} = UseCaseState.useContainer();
-  const {dataPoints, fetchDataPointsGroup} = DataPointsGroup.useContainer();
+  const {
+    dataPointGroups,
+    fetchDataPointGroups,
+  } = DataPointGroups.useContainer();
   const {dataSources, fetchDataSources} = DataSources.useContainer();
   const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
   const {drafts, fetchDrafts, createDraft} = DraftState.useContainer();
   const [diff, setDiff] = useState({
     categories: [],
-    dataPointsGroup: [],
+    dataPointGroups: [],
     dataSources: [],
     useCases: [],
   });
@@ -47,7 +50,7 @@ function DeployContainer({history: {push: redirect}}) {
     if (!allCategories) {
       fetchCategories();
       fetchAllUseCases();
-      fetchDataPointsGroup();
+      fetchDataPointGroups();
       fetchDataSources();
       fetchDataDisplayOrder();
     }
@@ -57,7 +60,7 @@ function DeployContainer({history: {push: redirect}}) {
     fetchDrafts,
     fetchCategories,
     fetchAllUseCases,
-    fetchDataPointsGroup,
+    fetchDataPointGroups,
     fetchDataSources,
     fetchDataDisplayOrder,
   ]);
@@ -75,9 +78,9 @@ function DeployContainer({history: {push: redirect}}) {
       prevItems: prevCategories || [],
       items: categories || {},
     });
-    const dataPointsGroupDiff = itemsDiff({
+    const dataPointGroupsDiff = itemsDiff({
       prevItems: prevDataPointsGroup || [],
-      items: dataPoints || {},
+      items: dataPointGroups || {},
     });
     const dataSourcesDiff = itemsDiff({
       prevItems: prevDataSources || [],
@@ -89,11 +92,11 @@ function DeployContainer({history: {push: redirect}}) {
     });
     setDiff({
       categories: categoriesDiff,
-      dataPointsGroup: dataPointsGroupDiff,
+      dataPointGroups: dataPointGroupsDiff,
       dataSources: dataSourcesDiff,
       useCases: useCasesDiff,
     });
-  }, [drafts, categories, dataPoints, dataSources, allUseCases]);
+  }, [drafts, categories, dataPointGroups, dataSources, allUseCases]);
 
   const onInputChange = evt => {
     setForm({description: evt.target.value});
@@ -104,7 +107,7 @@ function DeployContainer({history: {push: redirect}}) {
     const draftJson = {
       categories: R.values(categories),
       dataSources: R.values(dataSources),
-      dataPointGroups: R.values(dataPoints),
+      dataPointGroups: R.values(dataPointGroups),
       useCases: R.values(allUseCases),
     };
     createDraft({description, companyId: company.id, draftJson});
