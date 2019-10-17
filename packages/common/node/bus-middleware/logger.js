@@ -4,8 +4,8 @@ export default function logger({topic}) {
     const start = Date.now();
     const onFinished = str => {
       process.stdout.write(
-        `[${userId}] :: [${correlationId}] | ${topic} - ${str} ${Date.now() -
-          start} ms\n`,
+        `[${userId}] :: [${correlationId ||
+          'local'}] | ${topic} - ${str} ${Date.now() - start} ms\n`,
       );
     };
 
