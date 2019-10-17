@@ -22,7 +22,12 @@ function App({intl}) {
       }}
       minBoxHeight="100vh"
     >
-      <Helmet title={intl.formatMessage({id: 'app.title'})} />
+      <Helmet
+        title={intl.formatMessage({
+          id: 'app.title',
+          defaultMessage: 'Data Upload',
+        })}
+      />
       <Switch>
         <Route exact path="/:requestId" component={Index} />
         <Route

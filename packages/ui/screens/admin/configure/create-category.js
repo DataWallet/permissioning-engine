@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {Box, Keyboard} from 'grommet';
+import {Box} from 'grommet';
 
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
@@ -29,48 +29,44 @@ export default function CategoryForm({
           weight={500}
         />
       </Box>
-      <Keyboard onEnter={onSubmit}>
-        <>
-          <Box
-            margin={{bottom: 'medium'}}
-            border={{side: 'bottom', color: 'light-2'}}
-            pad={{horizontal: 'large', vertical: 'medium'}}
-          >
-            <FormField
-              placeholder="Title"
-              value={title}
-              name="title"
-              onChange={onInputChange}
-            />
-          </Box>
-          <Box
-            border={{side: 'bottom', color: 'light-2'}}
-            pad={{horizontal: 'large', vertical: 'medium'}}
-          >
-            <TextArea
-              placeholder="Description"
-              value={description}
-              name="description"
-              onChange={onInputChange}
-            />
-          </Box>
-          <Box align="end" pad={{vertical: 'medium', horizontal: 'large'}}>
-            <Box width="small">
-              <Button
-                onClick={onSubmit}
-                primary
-                label={
-                  <FormattedText
-                    id={`category-form.submitBtn-${id ? 'edit' : 'create'}`}
-                    defaultMessage={id ? 'Save' : 'Create'}
-                    color="light-1"
-                  />
-                }
+      <Box
+        margin={{bottom: 'medium'}}
+        border={{side: 'bottom', color: 'light-2'}}
+        pad={{horizontal: 'large', vertical: 'medium'}}
+      >
+        <FormField
+          placeholder="Title"
+          value={title}
+          name="title"
+          onChange={onInputChange}
+        />
+      </Box>
+      <Box
+        border={{side: 'bottom', color: 'light-2'}}
+        pad={{horizontal: 'large', vertical: 'medium'}}
+      >
+        <TextArea
+          placeholder="Description"
+          value={description}
+          name="description"
+          onChange={onInputChange}
+        />
+      </Box>
+      <Box align="end" pad={{vertical: 'medium', horizontal: 'large'}}>
+        <Box width="small">
+          <Button
+            onClick={onSubmit}
+            primary
+            label={
+              <FormattedText
+                id={`category-form.submitBtn-${id ? 'edit' : 'create'}`}
+                defaultMessage={id ? 'Save' : 'Create'}
+                color="light-1"
               />
-            </Box>
-          </Box>
-        </>
-      </Keyboard>
+            }
+          />
+        </Box>
+      </Box>
     </Box>
   );
 }

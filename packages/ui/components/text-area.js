@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useRef, useEffect} from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import {Box, Text, TextArea as GrommetTextArea} from 'grommet';
@@ -18,7 +18,7 @@ const Placeholder = styled.span`
 `;
 
 const StyledTextArea = styled(GrommetTextArea)`
-  flex: 1;
+  flex: auto;
   font-size: 16px;
   color: #212121;
   height: 19px;
@@ -38,25 +38,35 @@ const StyledTextArea = styled(GrommetTextArea)`
   }
 `;
 
-const TextArea = ({placeholder, value, name, onChange, error, disabled}) => (
-  <>
-    <Box style={{position: 'relative'}}>
-      {placeholder && <Placeholder value={value}>{placeholder}</Placeholder>}
-      <StyledTextArea
-        disabled={disabled}
-        name={name}
-        value={value}
-        onChange={onChange}
-        resize={false}
-      />
-      {error && typeof error === 'string' && (
-        <Text color="red" margin={{left: 'small', top: 'small'}}>
-          {error}
-        </Text>
-      )}
-    </Box>
-  </>
-);
+const TextArea = ({placeholder, value, name, onChange, error, disabled}) => {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (ref.current) {
+      const domElem = ref.current;
+      domElem.style.height = `${domElem.scrollHeight + 5}px`;
+    }
+  });
+  return (
+    <>
+      <Box style={{position: 'relative'}}>
+        {placeholder && <Placeholder value={value}>{placeholder}</Placeholder>}
+        <StyledTextArea
+          disabled={disabled}
+          name={name}
+          value={value}
+          onChange={onChange}
+          ref={ref}
+          resize={false}
+        />
+        {error && typeof error === 'string' && (
+          <Text color="red" margin={{left: 'small', top: 'small'}}>
+            {error}
+          </Text>
+        )}
+      </Box>
+    </>
+  );
+};
 
 TextArea.propTypes = {
   placeholder: PropTypes.string,
