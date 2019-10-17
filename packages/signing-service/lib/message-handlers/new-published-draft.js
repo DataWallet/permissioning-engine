@@ -153,6 +153,10 @@ export function createMessagesFromDraft(current, draft) {
   ];
 }
 
+export function addSenderToMessages(messages, sender) {
+  return R.map(R.assocPath(['value', 'sender'], sender), messages);
+}
+
 // export default async function handleNewPublishedDraft(message, {accept}) {
 //   const draft = NewPublishedDraft.parse(message);
 // const [dataPointGroups, useCases] = await Promise.all([
