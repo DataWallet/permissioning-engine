@@ -25,7 +25,7 @@ function UseCase({
     title: '',
     shortDescription: '',
     longDescription: '',
-    optInByDefault: true,
+    optInByDefault: false,
     warningMessage: '',
     requiredMessage: '',
     selectedDataPointGroups: [],
@@ -50,7 +50,7 @@ function UseCase({
   };
 
   const handleToggleChange = value => {
-    setForm({...form, defaultSetting: value});
+    setForm({...form, optInByDefault: value});
   };
 
   const handleSelectChange = values => {
