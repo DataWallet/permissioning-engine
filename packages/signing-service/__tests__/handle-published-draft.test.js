@@ -5,10 +5,8 @@ import {
   parseCosmosUseCasesResponse,
   diffIds,
   useCaseMessagesFromDiff,
-  createMessagesForUseCases,
   parseCosmosDataPointGroupsResponse,
   dataPointGroupMessagesFromDiff,
-  createMessagesForDataPointGroups,
   useCasesToUseCaseIdsXDataPointGroupIds,
   addDataPointGroupToUseCaseMessagesForNewUseCases,
   addDataPointGroupToUseCaseMessagesForUpdatedUseCases,
@@ -153,56 +151,6 @@ test('useCaseMessagesFromDiff', t => {
   ]);
 });
 
-test('createMessagesForUseCases', t => {
-  const current = parseCosmosUseCasesResponse(COSMOS_USE_CASES_RESPONSE);
-  const draft = JSON.parse(readFileSync(`${__dirname}/draft.json`)).useCases;
-
-  const messages = createMessagesForUseCases(current, draft);
-
-  t.deepEqual(messages, [
-    {
-      type: 'permissions/AddUseCase',
-      value: {
-        sender: undefined,
-        id: '4',
-        longDescription: 'Long Description 4',
-        name: 'Name 4',
-        optInByDefault: true,
-        requiredMessage: 'required',
-        shortDescription: 'Short Description 4',
-        warningMessage: 'warning',
-      },
-    },
-    {
-      type: 'permissions/UpdateUseCase',
-      value: {
-        sender: undefined,
-        id: '1',
-        longDescription: 'Long Description 1',
-        name: 'Name 1',
-        optInByDefault: true,
-        requiredMessage: 'required',
-        shortDescription: 'Short Description 1',
-        warningMessage: 'warning',
-      },
-    },
-    {
-      type: 'permissions/RemoveUseCase',
-      value: {
-        id: '2',
-        sender: undefined,
-      },
-    },
-    {
-      type: 'permissions/RemoveUseCase',
-      value: {
-        id: '3',
-        sender: undefined,
-      },
-    },
-  ]);
-});
-
 test('parseCosmosDataPointGroupsResponse', t => {
   const parsed = parseCosmosDataPointGroupsResponse(
     COSMOS_DATA_POINT_GROUPS_RESPONSE,
@@ -272,49 +220,6 @@ test('dataPointGroupsMessagesFromDiff', t => {
     {
       type: 'permissions/RemoveDataPointGroup',
       value: {id: '3', sender: undefined},
-    },
-  ]);
-});
-
-test('createMessagesForDataPointGroups', t => {
-  const current = parseCosmosDataPointGroupsResponse(
-    COSMOS_DATA_POINT_GROUPS_RESPONSE,
-  );
-  const draft = JSON.parse(readFileSync(`${__dirname}/draft.json`))
-    .dataPointGroups;
-
-  const messages = createMessagesForDataPointGroups(current, draft);
-
-  t.deepEqual(messages, [
-    {
-      type: 'permissions/AddDataPointGroup',
-      value: {
-        id: '5',
-        name: 'Name 5',
-        description: 'Description 5',
-        sender: undefined,
-      },
-    },
-    {
-      type: 'permissions/UpdateDataPointGroup',
-      value: {
-        id: '1',
-        name: 'Name 1',
-        description: 'Description 1',
-        sender: undefined,
-      },
-    },
-    {
-      type: 'permissions/RemoveDataPointGroup',
-      value: {id: '2', sender: undefined},
-    },
-    {
-      type: 'permissions/RemoveDataPointGroup',
-      value: {id: '3', sender: undefined},
-    },
-    {
-      type: 'permissions/RemoveDataPointGroup',
-      value: {id: '4', sender: undefined},
     },
   ]);
 });

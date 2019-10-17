@@ -47,11 +47,6 @@ export function useCaseMessagesFromDiff(d) {
   ];
 }
 
-export function createMessagesForUseCases(current, draft) {
-  const diffed = diffIds(current, draft);
-  return useCaseMessagesFromDiff(diffed);
-}
-
 export const parseCosmosDataPointGroupsResponse = ({result}) => result;
 
 export function dataPointGroupMessagesFromDiff(d) {
@@ -60,11 +55,6 @@ export function dataPointGroupMessagesFromDiff(d) {
     ...R.map(MsgUpdateDataPointGroup, d.toUpdate),
     ...R.map(MsgRemoveDataPointGroup, d.toDelete),
   ];
-}
-
-export function createMessagesForDataPointGroups(current, draft) {
-  const diffed = diffIds(current, draft);
-  return dataPointGroupMessagesFromDiff(diffed);
 }
 
 export const useCasesToUseCaseIdsXDataPointGroupIds = R.chain(
