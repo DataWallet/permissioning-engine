@@ -1,13 +1,8 @@
-import debugConfig from 'debug';
-
 import {send} from '@datawallet/bus-stop';
 import {newCosmosRequestOK} from '@datawallet/bus-stop/lib/messages/cosmos';
 
 import {MsgAddDataPointGroupRequestToUser} from '../services/cosmos/messages';
 import sendSignedMessage from '../services/cosmos/send-signed-message';
-
-const serviceName = 'signing-service';
-const log = debugConfig(`${serviceName}:index`);
 
 export default async function handleNewRequest(
   {body, correlationId},

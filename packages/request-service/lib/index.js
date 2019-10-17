@@ -2,14 +2,9 @@ import {resolve, join} from 'path';
 
 import debugConfig from 'debug';
 import {Router} from 'express';
-import jsonwebtoken from 'jsonwebtoken';
 
-import {
-  NO_ACCOUNT_FRONT_END_URL as frontendURL,
-  FRONT_END_URL as permissionSettingsFrontendURL,
-} from '@datawallet/constants/urls';
+import {NO_ACCOUNT_FRONT_END_URL as frontendURL} from '@datawallet/constants/urls';
 import createExpressApp from '@datawallet/common/node/service-base';
-import {gmFakePrivateKey} from '@datawallet/common/utils/keys';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 
 import {port, postgresSchema} from './config';
@@ -20,7 +15,6 @@ import verifyService from './services/verify';
 import removeService from './services/remove';
 
 import {updateRequest as handleUpdateRequest} from './handlers';
-import {rejects} from 'assert';
 
 const serviceName = 'request-service';
 const log = debugConfig(`${serviceName}:index`);

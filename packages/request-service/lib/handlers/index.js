@@ -1,3 +1,3 @@
 import updateRequest from './update-request';
 
-export {updateRequest};
+export {updateRequest}; // eslint-disable-line import/prefer-default-export
