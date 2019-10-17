@@ -8,7 +8,7 @@ import TextArea from '../../../components/text-area';
 import Content from '../../../components/permissioning-app/content';
 
 export default function SectionForm({
-  name,
+  title,
   description,
   onInputChange,
   onSubmit,
@@ -25,7 +25,7 @@ export default function SectionForm({
               pad={{horizontal: 'large', top: 'large', bottom: 'medium'}}
             >
               <Text weight={500} size="xxlarge">
-                {name}
+                {title}
               </Text>
               <Button
                 onClick={onSubmit}
@@ -56,7 +56,7 @@ export default function SectionForm({
   );
 }
 SectionForm.propTypes = {
-  name: PropTypes.string.isRequired,
+  title: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
   onInputChange: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,

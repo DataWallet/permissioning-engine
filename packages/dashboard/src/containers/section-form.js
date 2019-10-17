@@ -6,6 +6,8 @@ import SectionForm from '@datawallet/ui/screens/admin/configure/section-form';
 import Back from '@datawallet/ui/components/back';
 import Company from '../state/company';
 
+const SECTION_TITLES = ['How we use your data', 'Your data', 'Data sources'];
+
 function SectionFormContainer({
   match: {
     params: {sectionId},
@@ -42,7 +44,7 @@ function SectionFormContainer({
       <SectionForm
         onInputChange={onInputChange}
         onSubmit={onSubmit}
-        name="Your data"
+        title={SECTION_TITLES[sectionId]}
         {...sectionForm}
       />
     </Content>
