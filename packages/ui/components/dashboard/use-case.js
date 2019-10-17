@@ -26,13 +26,13 @@ const Badge = styled(Button)`
 const UseCase = ({
   id,
   index,
-  dataPointsGroup,
+  dataPointGroups,
   longDescription,
   onToggleChange,
   onEditClick,
   onDeleteClick,
   title,
-  defaultSetting,
+  optInByDefault,
   shortDescription,
   requiredMessage,
   warningMessage,
@@ -92,7 +92,7 @@ const UseCase = ({
               <Box gap="small" direction="row">
                 <Box pad={{top: 'xsmall'}}>
                   <Toggle
-                    checked={defaultSetting}
+                    checked={optInByDefault}
                     onChange={checked =>
                       onToggleChange({
                         checked,
@@ -102,7 +102,7 @@ const UseCase = ({
                         shortDescription,
                         requiredMessage,
                         warningMessage,
-                        dataPointsGroup,
+                        dataPointGroups,
                       })
                     }
                   />
@@ -146,7 +146,7 @@ const UseCase = ({
             pad={{horizontal: 'medium', vertical: 'medium'}}
             border={{
               side:
-                dataPointsGroup && dataPointsGroup.length
+                dataPointGroups && dataPointGroups.length
                   ? 'horizontal'
                   : 'bottom',
               color: isDragging ? 'transparent' : 'light-2',
@@ -155,8 +155,8 @@ const UseCase = ({
             wrap
             gap="small"
           >
-            {dataPointsGroup &&
-              dataPointsGroup.map(entry => (
+            {dataPointGroups &&
+              dataPointGroups.map(entry => (
                 <Box
                   key={entry.id}
                   align="center"
@@ -198,8 +198,8 @@ UseCase.propTypes = {
   longDescription: PropTypes.string,
   shortDescription: PropTypes.string.isRequired,
   onToggleChange: PropTypes.func.isRequired,
-  defaultSetting: PropTypes.bool.isRequired,
-  dataPointsGroup: PropTypes.arrayOf(
+  optInByDefault: PropTypes.bool.isRequired,
+  dataPointGroups: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.string,
       title: PropTypes.string,

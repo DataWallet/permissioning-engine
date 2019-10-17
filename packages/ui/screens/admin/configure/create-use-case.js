@@ -17,10 +17,10 @@ export default function UseCaseForm({
   onInputChange,
   onToggleChange,
   onSelectChange,
-  defaultSetting,
+  optInByDefault,
   onSubmit,
-  dataPointsGroup,
-  selectedDataPointsGroup,
+  dataPointGroups,
+  selectedDataPointGroups,
   warningMessage,
   requiredMessage,
 }) {
@@ -122,13 +122,13 @@ export default function UseCaseForm({
             </Box>
             <Box>
               <Box align="end">
-                <Toggle checked={defaultSetting} onChange={onToggleChange} />
+                <Toggle checked={optInByDefault} onChange={onToggleChange} />
               </Box>
               <FormattedText
                 id="create-use-case.default-opt"
-                defaultMessage="Default set to {defaultSetting}"
+                defaultMessage="Default set to {optInByDefault}"
                 values={{
-                  defaultSetting: defaultSetting ? 'Opt in' : 'Opt out',
+                  optInByDefault: optInByDefault ? 'Opt in' : 'Opt out',
                 }}
                 color="primary"
               />
@@ -162,12 +162,12 @@ export default function UseCaseForm({
                 isMulti
                 isSearchable
                 placeholder="Choose data objects"
-                name="dataPointsGroup"
+                name="dataPointGroups"
                 onChange={onSelectChange}
-                value={selectedDataPointsGroup}
+                value={selectedDataPointGroups}
                 options={
-                  dataPointsGroup &&
-                  dataPointsGroup.map(d => ({
+                  dataPointGroups &&
+                  dataPointGroups.map(d => ({
                     value: d.id,
                     label: d.title,
                   }))
@@ -244,15 +244,15 @@ UseCaseForm.defaultProps = {
   title: '',
   shortDescription: '',
   longDescription: '',
-  defaultSetting: true,
-  dataPointsGroup: null,
+  optInByDefault: true,
+  dataPointGroups: null,
   id: null,
   warningMessage: '',
   requiredMessage: '',
-  selectedDataPointsGroup: [],
+  selectedDataPointGroups: [],
 };
 
-const dataPointsGroupPropTypes = {
+const dataPointGroupsPropTypes = {
   id: PropTypes.string,
   title: PropTypes.string,
   description: PropTypes.string,
@@ -265,9 +265,9 @@ UseCaseForm.propTypes = {
   onToggleChange: PropTypes.func.isRequired,
   onSelectChange: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
-  defaultSetting: PropTypes.bool,
-  selectedDataPointsGroup: dataPointsGroupPropTypes,
-  dataPointsGroup: PropTypes.arrayOf(PropTypes.shape(dataPointsGroupPropTypes)),
+  optInByDefault: PropTypes.bool,
+  selectedDataPointGroups: dataPointGroupsPropTypes,
+  dataPointGroups: PropTypes.arrayOf(PropTypes.shape(dataPointGroupsPropTypes)),
   id: PropTypes.string,
   warningMessage: PropTypes.string,
   requiredMessage: PropTypes.string,

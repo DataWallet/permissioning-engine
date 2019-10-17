@@ -8,11 +8,11 @@ import {postgresSchema} from '../config';
  * title: string
  * description: string
  * dataObjectId: string
- * }} DataPointsGroup
+ * }} DataPointGroups
  *
- * @returns {DataPointsGroup}
+ * @returns {DataPointGroups}
  */
-export const dataPointsGroup = row => {
+export const dataPointGroups = row => {
   if (!row) {
     return null;
   }
@@ -27,16 +27,16 @@ export const dataPointsGroup = row => {
 
 export async function getAll() {
   const result = await query(
-    `SELECT * FROM ${postgresSchema}data_points_group`,
+    `SELECT * FROM ${postgresSchema}data_point_groups`,
   );
-  return result.rows.map(dataPointsGroup);
+  return result.rows.map(dataPointGroups);
 }
 
 export async function create({title, description, dataObjectId, companyId}) {
   return withTransaction(async transactionQuery => {
     const result = await transactionQuery(
       `
-      INSERT INTO ${postgresSchema}data_points_group
+      INSERT INTO ${postgresSchema}data_point_groups
       (title, description, data_object_id)
       VALUES ($1, $2, $3)
       RETURNING *
@@ -44,11 +44,11 @@ export async function create({title, description, dataObjectId, companyId}) {
       [title, description, dataObjectId],
     );
 
-    const dpg = dataPointsGroup(result.rows[0]);
+    const dpg = dataPointGroups(result.rows[0]);
     await transactionQuery(
       `
       UPDATE ${postgresSchema}data_display_orders
-      SET data_points_group = array_append(data_points_group, $2)
+      SET data_point_groups = array_append(data_point_groups, $2)
       WHERE company_id = $1
       `,
       [companyId, dpg.id],
@@ -60,14 +60,14 @@ export async function create({title, description, dataObjectId, companyId}) {
 export async function edit({id, title, description}) {
   const result = await query(
     `
-    UPDATE ${postgresSchema}data_points_group
+    UPDATE ${postgresSchema}data_point_groups
     SET title=$1, description=$2
     WHERE id=$3
     RETURNING *
     `,
     [title, description, id],
   );
-  return dataPointsGroup(result.rows[0]);
+  return dataPointGroups(result.rows[0]);
 }
 
 export async function deleteDataPoints({id}) {
@@ -75,15 +75,15 @@ export async function deleteDataPoints({id}) {
     await transactionQuery(
       `
       DELETE
-      FROM ${postgresSchema}use_case_data_points_group
-      WHERE data_points_group_id=$1;
+      FROM ${postgresSchema}use_case_data_point_groups
+      WHERE data_point_groups_id=$1;
     `,
       [id],
     );
     await transactionQuery(
       `
       DELETE
-      FROM ${postgresSchema}data_points_group
+      FROM ${postgresSchema}data_point_groups
       WHERE id=$1
     `,
       [id],

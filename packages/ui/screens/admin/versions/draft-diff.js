@@ -20,7 +20,7 @@ const Badge = styled(GrommetButton)`
   }
 `;
 
-const DataPointsGroupBox = ({title, crossed}) => (
+const DataPointGroupsBox = ({title, crossed}) => (
   <Box
     align="center"
     justify="center"
@@ -46,10 +46,10 @@ const DataPointsGroupBox = ({title, crossed}) => (
   </Box>
 );
 
-DataPointsGroupBox.defaultProps = {
+DataPointGroupsBox.defaultProps = {
   crossed: false,
 };
-DataPointsGroupBox.propTypes = {
+DataPointGroupsBox.propTypes = {
   title: PropTypes.string.isRequired,
   crossed: PropTypes.bool,
 };
@@ -94,12 +94,12 @@ const UseCaseDiffBox = ({type, original, edit}) => {
               {original.title}
             </CrossedText>
             <Box direction="row" gap="small">
-              <Toggle onChange={() => {}} checked={original.defaultSetting} />
+              <Toggle onChange={() => {}} checked={original.optInByDefault} />
               <FormattedText
                 id="create-use-case.default-opt"
-                defaultMessage="Default set to {defaultSetting}"
+                defaultMessage="Default set to {optInByDefault}"
                 values={{
-                  defaultSetting: original.defaultSetting
+                  optInByDefault: original.optInByDefault
                     ? 'Opt in'
                     : 'Opt out',
                 }}
@@ -120,9 +120,9 @@ const UseCaseDiffBox = ({type, original, edit}) => {
             wrap
             gap="small"
           >
-            {original.dataPointsGroup &&
-              original.dataPointsGroup.map(dpg => (
-                <DataPointsGroupBox key={dpg.id} title={dpg.title} crossed />
+            {original.dataPointGroups &&
+              original.dataPointGroups.map(dpg => (
+                <DataPointGroupsBox key={dpg.id} title={dpg.title} crossed />
               ))}
           </Box>
         </Box>
@@ -137,12 +137,12 @@ const UseCaseDiffBox = ({type, original, edit}) => {
             {edit.title}
           </Text>
           <Box direction="row" gap="small">
-            <Toggle checked={edit.defaultSetting} onChange={() => {}} />
+            <Toggle checked={edit.optInByDefault} onChange={() => {}} />
             <FormattedText
               id="create-use-case.default-opt"
-              defaultMessage="Default set to {defaultSetting}"
+              defaultMessage="Default set to {optInByDefault}"
               values={{
-                defaultSetting: edit.defaultSetting ? 'Opt in' : 'Opt out',
+                optInByDefault: edit.optInByDefault ? 'Opt in' : 'Opt out',
               }}
               size="small"
             />
@@ -161,9 +161,9 @@ const UseCaseDiffBox = ({type, original, edit}) => {
           wrap
           gap="small"
         >
-          {edit.dataPointsGroup &&
-            edit.dataPointsGroup.map(dpg => (
-              <DataPointsGroupBox key={dpg.id} title={dpg.title} />
+          {edit.dataPointGroups &&
+            edit.dataPointGroups.map(dpg => (
+              <DataPointGroupsBox key={dpg.id} title={dpg.title} />
             ))}
         </Box>
       </Box>
@@ -232,7 +232,7 @@ DiffBox.propTypes = {
   diff: PropTypes.shape({
     useCases: PropTypes.arrayOf(PropTypes.object),
     categories: PropTypes.arrayOf(PropTypes.object),
-    dataPointsGroup: PropTypes.arrayOf(PropTypes.object),
+    dataPointGroups: PropTypes.arrayOf(PropTypes.object),
     dataSources: PropTypes.arrayOf(PropTypes.object),
   }).isRequired,
 };
@@ -302,7 +302,7 @@ export default function Diff({
         {diff.categories.map(c => (
           <DiffBox dataType="use case category" diff={c} />
         ))}
-        {diff.dataPointsGroup.map(c => (
+        {diff.dataPointGroups.map(c => (
           <DiffBox dataType="data points group" diff={c} />
         ))}
         {diff.dataSources.map(c => (

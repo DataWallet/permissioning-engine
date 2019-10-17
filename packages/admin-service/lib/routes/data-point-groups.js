@@ -4,7 +4,7 @@ import {
   create,
   edit,
   deleteDataPoints,
-} from '../models/data-points-group';
+} from '../models/data-point-groups';
 import jwtAuthenticate from '../utils/jwt-authenticate';
 
 const router = Router();
@@ -14,7 +14,7 @@ router
     res.json(await getAll());
   })
   .post('/', async (req, res) => {
-    res.json(await create(req.body));
+    res.json(await create({...req.body, companyId: req.user.companyId}));
   })
   .delete('/:id', async (req, res) => {
     res.json(await deleteDataPoints({id: req.params.id}));

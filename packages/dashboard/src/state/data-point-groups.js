@@ -5,10 +5,10 @@ import DataDisplayOrder from './data-display-order';
 import Company from './company';
 import Authentication from './authentication';
 
-export function useDataPointsGroup() {
+export function useDataPointGroups() {
   const {fetch} = Authentication.useContainer();
-  const [dataPoints, setDataPoints] = useState({});
-  const [allDataPoints, setAllDataPoints] = useState(null);
+  const [dataPointGroups, setDataPointGroups] = useState({});
+  const [allDataPointGroups, setAllDataPointGroups] = useState(null);
   const {
     dataDisplayOrder,
     editDataDisplayOrder,
@@ -17,24 +17,24 @@ export function useDataPointsGroup() {
   const {company} = Company.useContainer();
   const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
 
-  const fetchDataPointsGroup = useCallback(async () => {
-    const response = await fetch(`/data_points_group`);
+  const fetchDataPointGroups = useCallback(async () => {
+    const response = await fetch(`/data_point_groups`);
     if (response.ok) {
       const result = await response.json();
 
       const objResult = R.mergeAll(result.map(dpg => ({[dpg.id]: dpg})));
 
-      setAllDataPoints(result);
-      setDataPoints(objResult);
+      setAllDataPointGroups(result);
+      setDataPointGroups(objResult);
     } else {
       const errResponse = await response.json();
       throw new Error(errResponse.error);
     }
   }, [fetch]);
 
-  async function createDataPointsGroup(dataPointGroup) {
+  async function createDataPointGroups(dataPointGroup) {
     setFetching(true);
-    const response = await fetch(`/data_points_group`, {
+    const response = await fetch(`/data_point_groups`, {
       method: 'POST',
       body: JSON.stringify(dataPointGroup),
     });
@@ -42,30 +42,30 @@ export function useDataPointsGroup() {
     setFetching(false);
     if (response.ok) {
       await fetchDataDisplayOrder();
-      setDataPoints(R.merge({[result.id]: result}, dataPoints));
+      setDataPointGroups(R.merge({[result.id]: result}, dataPointGroups));
     } else {
       throw new Error(result.error);
     }
   }
 
-  async function editDataPointsGroup({id, title, description}) {
+  async function editDataPointGroups({id, title, description}) {
     setFetching(true);
-    const response = await fetch(`/data_points_group/${id}`, {
+    const response = await fetch(`/data_point_groups/${id}`, {
       method: 'PUT',
       body: JSON.stringify({title, description}),
     });
     const result = await response.json();
     setFetching(false);
     if (response.ok) {
-      setDataPoints({...dataPoints, [id]: result});
+      setDataPointGroups({...dataPointGroups, [id]: result});
     } else {
       throw new Error(result.error);
     }
   }
 
-  async function deleteDataPointsGroup({id}) {
+  async function deleteDataPointGroups({id}) {
     setFetching(true);
-    const response = await fetch(`/data_points_group/${id}`, {
+    const response = await fetch(`/data_point_groups/${id}`, {
       method: 'DELETE',
     });
     const result = await response.json();
@@ -73,25 +73,25 @@ export function useDataPointsGroup() {
     if (response.ok) {
       await editDataDisplayOrder({
         companyId: company.id,
-        list: dataDisplayOrder.dataPointsGroup.filter(dpg => dpg !== id),
-        dataKey: 'dataPointsGroup',
+        list: dataDisplayOrder.dataPointGroups.filter(dpg => dpg !== id),
+        dataKey: 'dataPointGroups',
       });
-      setDataPoints(R.omit([id], dataPoints));
+      setDataPointGroups(R.omit([id], dataPointGroups));
     } else {
       throw new Error(result.error);
     }
   }
 
   return {
-    dataPoints,
-    allDataPoints,
+    dataPointGroups,
+    allDataPointGroups,
     fetching,
-    fetchDataPointsGroup,
-    createDataPointsGroup,
-    editDataPointsGroup,
-    deleteDataPointsGroup,
+    fetchDataPointGroups,
+    createDataPointGroups,
+    editDataPointGroups,
+    deleteDataPointGroups,
   };
 }
 
-const DataPointsGroup = createContainer(useDataPointsGroup);
-export default DataPointsGroup;
+const DataPointGroups = createContainer(useDataPointGroups);
+export default DataPointGroups;

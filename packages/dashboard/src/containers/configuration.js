@@ -8,13 +8,13 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import DataBox from '@datawallet/ui/screens/admin/configure/data-box';
 import UseCaseCategories from '../state/use-case-categories';
 import UseCaseCategoryUseCases from './use-case-category-use-cases';
-import DataPointsGroup from '../state/data-points-group';
+import DataPointGroups from '../state/data-point-groups';
 import DataSources from '../state/data-sources';
 import DataDisplayOrder from '../state/data-display-order';
 import User from '../state/user';
 import Company from '../state/company';
 import UseCaseFormContainer from './use-case-form';
-import DataPointsGroupContainer from './data-points-group';
+import DataPointGroupsContainer from './data-point-groups';
 import DataSourceFormContainer from './data-source-form';
 import UseCaseCategoryFormContainer from './use-case-category-form';
 import SectionFormContainer from './section-form';
@@ -28,10 +28,10 @@ function Configuration({history: {push: redirect}}) {
     deleteCategory,
   } = UseCaseCategories.useContainer();
   const {
-    dataPoints,
-    fetchDataPointsGroup,
-    deleteDataPointsGroup,
-  } = DataPointsGroup.useContainer();
+    dataPointGroups,
+    fetchDataPointGroups,
+    deleteDataPointGroups,
+  } = DataPointGroups.useContainer();
   const {
     dataSources,
     fetchDataSources,
@@ -45,12 +45,12 @@ function Configuration({history: {push: redirect}}) {
 
   useEffect(() => {
     fetchCategories();
-    fetchDataPointsGroup();
+    fetchDataPointGroups();
     fetchDataSources();
     fetchDataDisplayOrder();
   }, [
     fetchCategories,
-    fetchDataPointsGroup,
+    fetchDataPointGroups,
     fetchDataSources,
     fetchDataDisplayOrder,
   ]);
@@ -102,30 +102,30 @@ function Configuration({history: {push: redirect}}) {
               />
               <Configure
                 configBoxId={2}
-                data={dataPoints}
+                data={dataPointGroups}
                 fetching={
-                  !dataDisplayOrder || !dataDisplayOrder.dataPointsGroup.length
+                  !dataDisplayOrder || !dataDisplayOrder.dataPointGroups.length
                 }
                 dataComponent={props => <DataBox {...props} />}
                 dataDisplayOrder={
-                  dataDisplayOrder ? dataDisplayOrder.dataPointsGroup : []
+                  dataDisplayOrder ? dataDisplayOrder.dataPointGroups : []
                 }
                 onDataDragEnd={onDataDragEnd}
-                dataKey="dataPointsGroup"
+                dataKey="dataPointGroups"
                 onDataEditClick={({id}) =>
-                  redirect(`/data/data-points-group/${id}`)
+                  redirect(`/data/data-point-groups/${id}`)
                 }
-                onDataDeleteClick={({id}) => deleteDataPointsGroup({id})}
+                onDataDeleteClick={({id}) => deleteDataPointGroups({id})}
                 sectionTitle="Your data"
                 onSectionEditClick={() => redirect(`/data/section/1`)}
                 sectionDescription={R.path(
                   ['personalization', 'sections', 1],
                   company,
                 )}
-                translationId="data-points-group"
+                translationId="data-point-groups"
                 addBtnConfig={{
                   title: 'New data object',
-                  onClick: () => redirect(`/data/data-points-group`),
+                  onClick: () => redirect(`/data/data-point-groups`),
                 }}
                 tipText="Data objects are something maybe but you would put a database in a fish bowl."
               />
@@ -187,13 +187,13 @@ function Configuration({history: {push: redirect}}) {
       />
       <Route
         exact
-        path="/data/data-points-group"
-        render={DataPointsGroupContainer}
+        path="/data/data-point-groups"
+        render={DataPointGroupsContainer}
       />
       <Route
         exact
-        path="/data/data-points-group/:dataPointsGroupId"
-        render={DataPointsGroupContainer}
+        path="/data/data-point-groups/:dataPointGroupsId"
+        render={DataPointGroupsContainer}
       />
       <Route exact path="/data/data-sources" render={DataSourceFormContainer} />
       <Route

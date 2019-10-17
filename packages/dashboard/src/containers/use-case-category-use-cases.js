@@ -39,7 +39,7 @@ function UseCaseCategory({
   }, [selectedCategory, fetchUseCases]);
 
   const handleUseCaseToggleChange = ({useCaseId, checked, ...useCase}) => {
-    editUseCase({id: useCaseId, defaultSetting: checked, ...useCase});
+    editUseCase({id: useCaseId, optInByDefault: checked, ...useCase});
   };
 
   const onDataDragEnd = ({list}) => {

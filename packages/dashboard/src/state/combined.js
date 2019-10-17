@@ -7,7 +7,7 @@ import Webhooks from './providers/webhooks';
 import Trello from './providers/trello';
 import UseCaseCategories from './use-case-categories';
 import UseCase from './use-cases';
-import DataPointsGroup from './data-points-group';
+import DataPointGroups from './data-point-groups';
 import DataSources from './data-sources';
 import DataDisplayOrder from './data-display-order';
 import Team from './team';
@@ -23,7 +23,7 @@ const ALL_PROVIDERS = [
   DataDisplayOrder,
   UseCaseCategories,
   UseCase,
-  DataPointsGroup,
+  DataPointGroups,
   DataSources,
   Team,
   Draft,

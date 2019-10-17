@@ -4,21 +4,21 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import DataObjectForm from '@datawallet/ui/screens/admin/configure/create-data-object';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
-import DataPointsGroupState from '../state/data-points-group';
+import DataPointGroupsState from '../state/data-point-groups';
 
 const DEFAULT_FORM = {id: null, title: '', description: '', dataObjectId: ''};
 
-function DataPointsGroup({
+function DataPointGroups({
   match: {
-    params: {dataPointsGroupId},
+    params: {dataPointGroupsId},
   },
   history: {push: redirect},
 }) {
   const {
-    dataPoints,
-    createDataPointsGroup,
-    editDataPointsGroup,
-  } = DataPointsGroupState.useContainer();
+    dataPointGroups,
+    createDataPointGroups,
+    editDataPointGroups,
+  } = DataPointGroupsState.useContainer();
 
   const [form, setForm] = useState(DEFAULT_FORM);
 
@@ -27,15 +27,15 @@ function DataPointsGroup({
   };
 
   useEffect(() => {
-    setForm(dataPoints[dataPointsGroupId] || DEFAULT_FORM);
-  }, [dataPoints, dataPointsGroupId]);
+    setForm(dataPointGroups[dataPointGroupsId] || DEFAULT_FORM);
+  }, [dataPointGroups, dataPointGroupsId]);
 
-  const onSubmitDataPointsGroup = () => {
+  const onSubmitDataPointGroups = () => {
     const {id} = form;
     if (id) {
-      editDataPointsGroup(form);
+      editDataPointGroups(form);
     } else {
-      createDataPointsGroup(form);
+      createDataPointGroups(form);
     }
     resetForm();
     redirect('/data');
@@ -52,7 +52,7 @@ function DataPointsGroup({
         render={() => (
           <DataObjectForm
             {...form}
-            onSubmit={onSubmitDataPointsGroup}
+            onSubmit={onSubmitDataPointGroups}
             onInputChange={handleInputChange}
           />
         )}
@@ -61,4 +61,4 @@ function DataPointsGroup({
   );
 }
 
-export default withRouter(DataPointsGroup);
+export default withRouter(DataPointGroups);
