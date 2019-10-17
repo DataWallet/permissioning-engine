@@ -1,5 +1,5 @@
 import {query, withTransaction} from '@datawallet/common/node/postgres/query';
-import {dataPointsGroup as dataPointsGroupModel} from './data-points-group';
+import {dataPointGroups as dataPointGroupsModel} from './data-point-groups';
 import {expand, flatten} from '../utils/helpers';
 import {postgresSchema} from '../config';
 
@@ -14,7 +14,7 @@ import {postgresSchema} from '../config';
  * warningMessage: string
  * requiredMessage: string
  * useCaseCategoryId: string
- * dataPointsGroup:  dataPointsGroupModel[]
+ * dataPointGroups:  dataPointGroupsModel[]
  * }} UseCase
  *
  * @returns {UseCase}
@@ -29,11 +29,11 @@ const useCase = row => {
     title: row.title,
     shortDescription: row.short_description,
     longDescription: row.long_description,
-    defaultSetting: row.default_setting,
+    optInByDefault: row.opt_in_by_default,
     warningMessage: row.warning_message,
     requiredMessage: row.required_message,
     useCaseCategoryId: row.use_case_category_id,
-    dataPointsGroup: (row.data_points_group || []).map(dataPointsGroupModel),
+    dataPointGroups: (row.data_point_groups || []).map(dataPointGroupsModel),
   };
 };
 
@@ -43,10 +43,10 @@ export async function get(id) {
     SELECT u.*,
     (
       SELECT json_agg(dpg.*)
-      FROM ${postgresSchema}data_points_group dpg
-      JOIN ${postgresSchema}use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
+      FROM ${postgresSchema}data_point_groups dpg
+      JOIN ${postgresSchema}use_case_data_point_groups udp ON dpg.id=udp.data_point_groups_id
       where u.id=udp.use_case_id
-    ) as data_points_group
+    ) as data_point_groups
     FROM ${postgresSchema}use_case u
     WHERE id=$1
     `,
@@ -61,11 +61,11 @@ export async function getAll() {
     SELECT u.*,
     (
       SELECT json_agg(dpg.*)
-      FROM ${postgresSchema}data_points_group dpg
-      JOIN ${postgresSchema}use_case_data_points_group udp
-      ON dpg.id=udp.data_points_group_id
+      FROM ${postgresSchema}data_point_groups dpg
+      JOIN ${postgresSchema}use_case_data_point_groups udp
+      ON dpg.id=udp.data_point_groups_id
       WHERE u.id=udp.use_case_id
-    ) as data_points_group
+    ) as data_point_groups
     FROM ${postgresSchema}use_case u
     `,
   );
@@ -79,10 +79,10 @@ export async function getAllByCategory(useCaseCategoryId) {
     SELECT u.*,
     (
       SELECT json_agg(dpg.*)
-      FROM ${postgresSchema}data_points_group dpg
-      JOIN ${postgresSchema}use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
+      FROM ${postgresSchema}data_point_groups dpg
+      JOIN ${postgresSchema}use_case_data_point_groups udp ON dpg.id=udp.data_point_groups_id
       where u.id=udp.use_case_id
-    ) as data_points_group
+    ) as data_point_groups
     FROM ${postgresSchema}use_case u
     WHERE use_case_category_id=$1
     `,
@@ -99,7 +99,7 @@ export async function create({
   warningMessage,
   requiredMessage,
   useCaseCategoryId,
-  dataPointsGroup,
+  dataPointGroups,
 }) {
   return withTransaction(async transactionQuery => {
     const result = await transactionQuery(
@@ -120,18 +120,18 @@ export async function create({
       ],
     );
     const useCaseRow = useCase(result.rows[0]);
-    if (dataPointsGroup.length) {
-      const dataPointsGroupRows = dataPointsGroup.map(dpg => [
+    if (dataPointGroups.length) {
+      const dataPointGroupsRows = dataPointGroups.map(dpg => [
         Number(useCaseRow.id),
         Number(dpg.id),
       ]);
       await transactionQuery(
         `
-        INSERT INTO ${postgresSchema}use_case_data_points_group
-        (use_case_id, data_points_group_id)
-        VALUES ${expand(dataPointsGroupRows)}
+        INSERT INTO ${postgresSchema}use_case_data_point_groups
+        (use_case_id, data_point_groups_id)
+        VALUES ${expand(dataPointGroupsRows)}
        `,
-        flatten(dataPointsGroupRows),
+        flatten(dataPointGroupsRows),
       );
     }
     const resp = await transactionQuery(
@@ -139,10 +139,10 @@ export async function create({
       SELECT u.*,
       (
         SELECT json_agg(dpg.*)
-        FROM ${postgresSchema}data_points_group dpg
-        JOIN ${postgresSchema}use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
+        FROM ${postgresSchema}data_point_groups dpg
+        JOIN ${postgresSchema}use_case_data_point_groups udp ON dpg.id=udp.data_point_groups_id
         where u.id=udp.use_case_id
-      ) as data_points_group
+      ) as data_point_groups
       FROM ${postgresSchema}use_case u
       WHERE id=$1
       `,
@@ -160,7 +160,7 @@ export async function edit({
   defaultSetting,
   warningMessage,
   requiredMessage,
-  dataPointsGroup,
+  dataPointGroups,
 }) {
   await withTransaction(async transactionQuery => {
     await transactionQuery(
@@ -183,21 +183,21 @@ export async function edit({
     await transactionQuery(
       `
       DELETE
-      FROM ${postgresSchema}use_case_data_points_group
+      FROM ${postgresSchema}use_case_data_point_groups
       WHERE use_case_id=$1
       `,
       [id],
     );
 
-    if (dataPointsGroup.length) {
-      const dataPointsGroupRows = dataPointsGroup.map(dpg => [id, dpg.id]);
+    if (dataPointGroups.length) {
+      const dataPointGroupsRows = dataPointGroups.map(dpg => [id, dpg.id]);
       await transactionQuery(
         `
-        INSERT INTO ${postgresSchema}use_case_data_points_group
-        (use_case_id, data_points_group_id)
-        VALUES ${expand(dataPointsGroupRows)}
+        INSERT INTO ${postgresSchema}use_case_data_point_groups
+        (use_case_id, data_point_groups_id)
+        VALUES ${expand(dataPointGroupsRows)}
        `,
-        flatten(dataPointsGroupRows),
+        flatten(dataPointGroupsRows),
       );
     }
   });
@@ -206,10 +206,10 @@ export async function edit({
     SELECT u.*,
     (
       SELECT json_agg(dpg.*)
-      FROM ${postgresSchema}data_points_group dpg
-      JOIN ${postgresSchema}use_case_data_points_group udp ON dpg.id=udp.data_points_group_id
+      FROM ${postgresSchema}data_point_groups dpg
+      JOIN ${postgresSchema}use_case_data_point_groups udp ON dpg.id=udp.data_point_groups_id
       where u.id=udp.use_case_id
-    ) as data_points_group
+    ) as data_point_groups
     FROM ${postgresSchema}use_case u
     WHERE id=$1
     `,

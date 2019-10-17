@@ -13,7 +13,7 @@ import {postgresSchema} from '../config';
  * useCases: number[]
  * useCaseCategories: string[]
  * dataSources: string[]
- * dataPointsGroup: string[]
+ * dataPointGroups: string[]
  * }} DataDisplayOrder
  * @returns {DataDisplayOrder}
  * */
@@ -26,7 +26,7 @@ const dataDisplayOrder = row => {
     id: String(row.id),
     companyId: row.company_id,
     dataSources: row.data_sources,
-    dataPointsGroup: row.data_points_group,
+    dataPointGroups: row.data_point_groups,
     useCaseCategories: row.use_case_categories,
     useCases: row.use_cases,
   };
@@ -34,7 +34,7 @@ const dataDisplayOrder = row => {
 
 const TABLE_NAMES_MAP = {
   dataSources: 'data_sources',
-  dataPointsGroup: 'data_points_group',
+  dataPointGroups: 'data_point_groups',
   useCaseCategories: 'use_case_categories',
 };
 
@@ -84,7 +84,7 @@ export async function getAllByCompanyId(companyId) {
     return create({
       companyId,
       dataSources: [],
-      dataPointsGroup: [],
+      dataPointGroups: [],
       useCaseCategories: [],
       useCases: [],
     });
