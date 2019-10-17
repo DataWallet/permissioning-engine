@@ -15,6 +15,7 @@ import routes from './routes';
 import {optOutFromUseCases} from './methods/users';
 import {ensureUserExists} from './services/cosmos/wallets';
 import {createCluster, getOne as getCluster} from './models/cluster';
+import {getOne as getWallet} from './models/wallet';
 import * as config from './config';
 import {
   MsgAddDataPointGroupRequestToUser,
@@ -39,8 +40,9 @@ createExpressApp({
   busMessagesHandlers: {
     // todo: refactor these handlers majorly w/ middleware and
     // a service architecture https://datawallet.atlassian.net/jira/software/projects/PE/boards/9/backlog?selectedIssue=PE-272
-    [TOPICS.NEW_REQUEST]: ({body, correlationId}, {accept, reject}) =>
-      ensureUserExists(body).then(async wallet => {
+    [TOPICS.NEW_REQUEST]: [
+      ({body}) => ensureUserExists(body),
+      async ({body, correlationId}, {accept, reject}) => {
         const {
           userId,
           companyId,
@@ -49,6 +51,10 @@ createExpressApp({
           type,
           requestId,
         } = body;
+
+        const wallet = await getWallet(userId);
+        const cluster = await getCluster(companyId);
+
         try {
           const txHash = await sendSignedMessage(
             MsgAddDataPointGroupRequestToUser({
@@ -58,12 +64,12 @@ createExpressApp({
               action: action || type,
               sender: wallet.cosmosAddress,
             }),
-            wallet.cluster.cosmosRestUrl,
+            cluster.cosmosRestUrl,
             wallet,
           );
 
           const txData = await fetch(
-            `${wallet.cluster.cosmosRestUrl}/txs/${txHash}`,
+            `${cluster.cosmosRestUrl}/txs/${txHash}`,
           ).then(x => x.json());
 
           const txDetails = {
@@ -88,7 +94,8 @@ createExpressApp({
           log(e);
           reject(e);
         }
-      }),
+      },
+    ],
     [TOPICS.UPDATE_REQUEST_STATUS]: async ({body, correlationId}, {accept}) => {
       try {
         const {requestId, companyId, userId, status, downloadURL} = body;

@@ -28,12 +28,11 @@ export async function persistWallet(userId, companyId, wallet) {
   await setUserIdentity(userId, wallet.cosmosAddress, false);
 }
 
-// todo: make this into middleware at some point
 export async function ensureUserExists({userId, companyId}) {
   const wallet = await getWallet(userId);
   const cluster = await getCluster(companyId);
   if (wallet) {
-    return {...wallet, cluster};
+    return;
   }
 
   const newWallet = generateWallet();
@@ -53,6 +52,4 @@ export async function ensureUserExists({userId, companyId}) {
     }),
     cluster.cosmosRestUrl,
   );
-
-  return {...newWallet, cluster};
 }
