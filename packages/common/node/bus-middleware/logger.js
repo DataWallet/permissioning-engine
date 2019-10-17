@@ -1,14 +1,11 @@
-import debugConfig from 'debug';
-
-export default function logger({topic, serviceName}) {
-  const log = debugConfig(`${serviceName}:bus-middleware`);
-  return function(message, handles) {
+export default function logger({topic}) {
+  return (message, handles) => {
     const {userId, correlationId} = message.body;
     const start = Date.now();
     const onFinished = str => {
-      log(
-        `${Date.now() -
-          start}ms - ${topic} [${correlationId}] | [${userId}] - ${str}`,
+      process.stdout.write(
+        `[${userId}] :: [${correlationId}] | ${topic} - ${str} ${Date.now() -
+          start} ms\n`,
       );
     };
 
