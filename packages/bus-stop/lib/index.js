@@ -58,7 +58,7 @@ export async function getConnection(config = defaultConfig) {
  *  correlationId: string
  * }} BusMessage
  *
- * @typedef {(message: BusMessage, deliveryOptions: Container.Delivery) => void} MessageHandler invoked with
+ * @typedef {(message: BusMessage, deliveryOptions: Container.Delivery, previousMiddlewareReturnValue: any) => Promise<any>} MessageHandler invoked with
  * the message content as well as a function to register receipt of the message
  *
  * @param {object} options the options object we use to configure the receiver

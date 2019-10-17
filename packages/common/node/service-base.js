@@ -26,6 +26,7 @@ const requestLogger = logger(
 );
 
 /**
+ * @typedef {import('@datawallet/bus-stop').MessageHandler} MessageHandler
  * @typedef {{
  * schemaName: string
  * migrationsDir: string
@@ -36,7 +37,7 @@ const requestLogger = logger(
  * port: number
  * frontendURL?: string
  * passportStrategies?: {[x: string]: any}
- * busMessagesHandlers?: {[x: string]: import('@datawallet/bus-stop').MessageHandler[] | import('@datawallet/bus-stop').MessageHandler}
+ * busMessagesHandlers?: {[x: string]: MessageHandler[] | MessageHandler}
  * postgres?: PostgresBootstrapOptions
  * }} param0
  */
@@ -88,7 +89,7 @@ export default async function createExpressApp({
       (accum, [topic, handler]) => {
         const handlers = Array.isArray(handler) ? handler : [handler];
 
-        const wrappedHandler = async (message, handles) => {
+        const wrappedHandler = async (message, delivery) => {
           const start = Date.now();
           const {body, correlationId} = message;
           const {userId} = body;
@@ -98,8 +99,8 @@ export default async function createExpressApp({
           try {
             await handlers.reduce(async (prev, fn) => {
               const result = await prev;
-              return fn(...result);
-            }, Promise.resolve([message, handles]));
+              return fn(message, delivery, result);
+            }, Promise.resolve(null));
             process.stdout.write(`${logStr} - ${Date.now() - start}ms\n`);
           } catch (e) {
             process.stdout.write(

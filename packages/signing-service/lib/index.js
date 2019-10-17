@@ -15,7 +15,6 @@ import routes from './routes';
 import {optOutFromUseCases} from './methods/users';
 import {ensureUserExists} from './services/cosmos/wallets';
 import {createCluster, getOne as getCluster} from './models/cluster';
-import {getOne as getWallet} from './models/wallet';
 import * as config from './config';
 import {
   MsgAddDataPointGroupRequestToUser,
@@ -42,7 +41,7 @@ createExpressApp({
     // a service architecture https://datawallet.atlassian.net/jira/software/projects/PE/boards/9/backlog?selectedIssue=PE-272
     [TOPICS.NEW_REQUEST]: [
       ({body}) => ensureUserExists(body),
-      async ({body, correlationId}, {accept, reject}) => {
+      async ({body, correlationId}, {accept, reject}, {wallet, cluster}) => {
         const {
           userId,
           companyId,
@@ -51,9 +50,6 @@ createExpressApp({
           type,
           requestId,
         } = body;
-
-        const wallet = await getWallet(userId);
-        const cluster = await getCluster(companyId);
 
         try {
           const txHash = await sendSignedMessage(

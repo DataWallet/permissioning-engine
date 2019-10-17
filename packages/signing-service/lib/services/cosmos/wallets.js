@@ -32,7 +32,7 @@ export async function ensureUserExists({userId, companyId}) {
   const wallet = await getWallet(userId);
   const cluster = await getCluster(companyId);
   if (wallet) {
-    return;
+    return {wallet, cluster};
   }
 
   const newWallet = generateWallet();
@@ -52,4 +52,6 @@ export async function ensureUserExists({userId, companyId}) {
     }),
     cluster.cosmosRestUrl,
   );
+
+  return {wallet: newWallet, cluster};
 }
