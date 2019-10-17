@@ -29,8 +29,7 @@ export async function persistWallet(userId, companyId, wallet) {
 }
 
 // todo: make this into middleware at some point
-export async function ensureUserExists(message) {
-  const {userId, companyId} = message.body;
+export async function ensureUserExists({userId, companyId}) {
   const wallet = await getWallet(userId);
   const cluster = await getCluster(companyId);
   if (wallet) {

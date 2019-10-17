@@ -10,7 +10,7 @@ import passport from 'passport';
 import {receiver} from '@datawallet/bus-stop';
 
 import errorHandler from './express-middleware/error-handler';
-import correlationTracking from './express-middleware/request-tracking';
+import correlationIdTracking from './express-middleware/request-tracking';
 import busLogger from './bus-middleware/logger';
 
 logger.token('user', req =>
@@ -94,8 +94,8 @@ export default async function createExpressApp({
       (accum, topic) => {
         accum[topic] = async (...args) => {
           const final = await defaultMiddlewares.reduce(async (prev, curr) => {
-            await prev;
-            return curr({topic, serviceName})(...args);
+            const result = await prev;
+            return curr({topic, serviceName})(...result);
           }, Promise.resolve(args));
           busMessagesHandlers[topic](...final);
         };
@@ -136,7 +136,7 @@ export default async function createExpressApp({
 
   app.get('/', (req, res) => res.status(200).send());
   app.use(errorHandler(log));
-  app.use(correlationTracking());
+  app.use(correlationIdTracking());
 
   const server = app.listen(app.get('port'), () => {
     log(`${serviceName} is running on port ${app.get('port')}`);

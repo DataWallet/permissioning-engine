@@ -4,12 +4,12 @@ const {NEW_COMPANY} = TOPICS;
 /**
  * @typedef {{ id: string, cosmosRestUrl: string }} NewCompany
  *
- * @param { NewCompany } param0
+ * @param { NewCompany & {correlationId: string} } param0
  *
- * @returns {{ topic: string, body: NewCompany}}
+ * @returns {{topic: string, body: NewCompany, correlationId: string}}
  */
 // eslint-disable-next-line
-export function newCompany({id, cosmosRestUrl}) {
+export function newCompany({id, cosmosRestUrl, correlationId}) {
   if (!id || !cosmosRestUrl) {
     throw new Error(
       'Invalid newCompany parameters, need an id and a cosmosRestUrl',
@@ -17,6 +17,7 @@ export function newCompany({id, cosmosRestUrl}) {
   }
   return {
     topic: NEW_COMPANY,
+    correlationId,
     body: {
       id,
       cosmosRestUrl,

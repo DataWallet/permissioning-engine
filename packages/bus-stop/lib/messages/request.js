@@ -6,16 +6,24 @@ const {NEW_REQUEST, UPDATE_REQUEST_STATUS} = TOPICS;
  * @typedef {import('@datawallet/constants/cosmos').Action} Action
  * @typedef {{ userId: string, requestId: string, companyId: string, type: Action, payload: {[x: string]: any}}} NewRequest
  *
- * @param { NewRequest } param0
+ * @param { NewRequest & {correlationId: string} } param0
  *
- * @returns {{ topic: string, body: NewRequest}}
+ * @returns {{ topic: string, body: NewRequest, correlationId: string}}
  */
-export function newRequest({type, userId, companyId, requestId, payload}) {
+export function newRequest({
+  type,
+  userId,
+  companyId,
+  requestId,
+  payload,
+  correlationId,
+}) {
   if (!Object.values(ACTIONS).includes(type)) {
     throw new Error(`Invalid action ${type} for request ${requestId}`);
   }
   return {
     topic: NEW_REQUEST,
+    correlationId,
     body: {
       requestId,
       userId,
@@ -30,9 +38,9 @@ export function newRequest({type, userId, companyId, requestId, payload}) {
  * @typedef {import('@datawallet/constants/cosmos').Status} Status
  * @typedef {{ requestId: string, companyId: string, userId: string, status: Status, downloadURL?: string}} UpdateRequestStatus
  *
- * @param { UpdateRequestStatus } param0
+ * @param { UpdateRequestStatus & {correlationId: string} } param0
  *
- * @returns {{ topic: string, body: UpdateRequestStatus}}
+ * @returns {{ topic: string, body: UpdateRequestStatus, correlationId: string}}
  */
 export function updateRequestStatus({
   requestId,
@@ -40,6 +48,7 @@ export function updateRequestStatus({
   userId,
   status,
   downloadURL,
+  correlationId,
 }) {
   if (!Object.values(STATUSES).includes(status)) {
     throw new Error(`Invalid status ${status} for request ${requestId}`);
@@ -47,6 +56,7 @@ export function updateRequestStatus({
 
   return {
     topic: UPDATE_REQUEST_STATUS,
+    correlationId,
     body: {
       requestId,
       companyId,

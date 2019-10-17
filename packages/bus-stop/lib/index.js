@@ -53,7 +53,13 @@ export async function getConnection(config = defaultConfig) {
 }
 
 /**
- * @typedef {(message: any, deliveryOptions: Container.Delivery) => void} MessageHandler invoked with
+ * @typedef {{
+ *  body: any
+ *  headers: any
+ *  correlationId: string
+ * }} BusMessage
+ *
+ * @typedef {(message: BusMessage, deliveryOptions: Container.Delivery) => void} MessageHandler invoked with
  * the message content as well as a function to register receipt of the message
  *
  * @param {object} options the options object we use to configure the receiver
@@ -88,13 +94,20 @@ export async function receiver({
       });
       recv.on(ReceiverEvents.receiverOpen, () => {
         recv.on('message', ({message, delivery}) =>
-          handler(message, {
-            accept: delivery.accept.bind(delivery),
-            release: delivery.release.bind(delivery),
-            reject: delivery.reject.bind(delivery),
-            update: delivery.update.bind(delivery),
-            modified: delivery.modified.bind(delivery),
-          }),
+          handler(
+            {
+              body: message.body,
+              headers: message.headers,
+              correlationId: message.correlation_id,
+            },
+            {
+              accept: delivery.accept.bind(delivery),
+              release: delivery.release.bind(delivery),
+              reject: delivery.reject.bind(delivery),
+              update: delivery.update.bind(delivery),
+              modified: delivery.modified.bind(delivery),
+            },
+          ),
         );
         receivers[topic] = recv;
         resolve(recv);
@@ -123,14 +136,16 @@ export async function receiver({
 
 /**
  * @param {object} options the options object we use to configure our connection
- * @param {string}                      options.topic the topic to broadcast a message on
- * @param {any}                         options.body the message to send
+ * @param {string}                       options.topic the topic to broadcast a message on
+ * @param {any}                          options.body the message to send
+ * @param {string}                       options.correlationId the correlation id to send with the message
  * @param {Container.ConnectionDetails=} options.config the optional AMQP (rhea) configuration
  * @param {Container.Connection=}        options.connection the optional connection object to use to send
  */
 export async function send({
   topic,
   body,
+  correlationId,
   config = defaultConfig,
   connection = globalConnection,
 }) {
@@ -147,7 +162,7 @@ export async function send({
       },
     });
     sender.on('sendable', () => {
-      sender.send({body});
+      sender.send({body, correlation_id: correlationId});
       sender.close();
       sender.on(SenderEvents.senderClose, resolve);
     });
