@@ -10,7 +10,7 @@ import {postgresSchema} from '../config';
  * title: string
  * shortDescription: string
  * longDescription: string
- * defaultSetting: string
+ * optInByDefault: boolean,
  * warningMessage: string
  * requiredMessage: string
  * useCaseCategoryId: string
@@ -95,7 +95,7 @@ export async function create({
   title,
   shortDescription,
   longDescription,
-  defaultSetting,
+  optInByDefault,
   warningMessage,
   requiredMessage,
   useCaseCategoryId,
@@ -105,7 +105,7 @@ export async function create({
     const result = await transactionQuery(
       `
       INSERT INTO ${postgresSchema}use_case
-      (title, short_description, long_description, default_setting, warning_message, required_message, use_case_category_id)
+      (title, short_description, long_description, opt_in_by_default, warning_message, required_message, use_case_category_id)
       VALUES ($1, $2, $3, $4, $5, $6, $7)
       RETURNING *
       `,
@@ -113,7 +113,7 @@ export async function create({
         title,
         shortDescription,
         longDescription,
-        defaultSetting,
+        optInByDefault,
         warningMessage,
         requiredMessage,
         useCaseCategoryId,
@@ -157,7 +157,7 @@ export async function edit({
   title,
   shortDescription,
   longDescription,
-  defaultSetting,
+  optInByDefault,
   warningMessage,
   requiredMessage,
   dataPointGroups,
@@ -174,7 +174,7 @@ export async function edit({
         title,
         shortDescription,
         longDescription,
-        defaultSetting,
+        optInByDefault,
         warningMessage,
         requiredMessage,
       ],
