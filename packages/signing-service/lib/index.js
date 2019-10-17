@@ -83,10 +83,10 @@ createExpressApp({
             correlationId,
           });
           await send(msg);
-          await accept();
+          accept();
         } catch (e) {
           log(e);
-          await reject(e);
+          reject(e);
         }
       }),
     [TOPICS.UPDATE_REQUEST_STATUS]: async ({body, correlationId}, {accept}) => {
@@ -124,10 +124,10 @@ createExpressApp({
           correlationId,
         });
         await send(msg);
-        await accept();
+        accept();
       } catch (e) {
         log(e);
-        await accept();
+        accept();
       }
     },
     [TOPICS.OPT_OUT_FROM_USECASES]: async (
@@ -148,10 +148,10 @@ createExpressApp({
             correlationId,
           }),
         );
-        await accept();
+        accept();
       } catch (e) {
         log(e);
-        await reject(e);
+        reject(e);
       }
     },
     [TOPICS.NEW_COMPANY]: async ({body}, {accept}) => {

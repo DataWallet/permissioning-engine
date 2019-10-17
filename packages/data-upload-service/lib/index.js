@@ -26,10 +26,10 @@ createExpressApp({
       try {
         const {requestId, companyId, userId} = message.body;
         await requests.insertOne({requestId, companyId, userId});
-        await accept();
+        accept();
       } catch (e) {
         log(e);
-        await reject(e); // todo: figure out how to drop messages when rejected
+        reject(e); // todo: figure out how to drop messages when rejected
       }
     },
   },
