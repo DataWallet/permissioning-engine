@@ -55,7 +55,6 @@ export async function getConnection(config = defaultConfig) {
 /**
  * @typedef {{
  *  body: any
- *  headers: any
  *  correlationId: string
  * }} BusMessage
  *
@@ -97,7 +96,6 @@ export async function receiver({
           handler(
             {
               body: message.body,
-              headers: message.headers,
               correlationId: message.correlation_id,
             },
             {

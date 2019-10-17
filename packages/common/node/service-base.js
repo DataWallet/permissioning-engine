@@ -92,14 +92,17 @@ export default async function createExpressApp({
 
     const wrappedHandlers = Object.keys(busMessagesHandlers).reduce(
       (accum, topic) => {
-        accum[topic] = async (...args) => {
+        const wrappedHandler = async (...args) => {
           const final = await defaultMiddlewares.reduce(async (prev, curr) => {
             const result = await prev;
-            return curr({topic, serviceName})(...result);
+            return curr({topic})(...result);
           }, Promise.resolve(args));
           busMessagesHandlers[topic](...final);
         };
-        return accum;
+        return {
+          ...accum,
+          [topic]: wrappedHandler,
+        };
       },
       {},
     );
