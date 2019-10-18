@@ -60,6 +60,7 @@ bundler.bundle().then(() => {
     });
 
     app.listen(port, () => {
+      // eslint-disable-next-line no-console
       console.info(
         `Dev server for ${appName} listening on: http://localhost:${port}`,
       );
