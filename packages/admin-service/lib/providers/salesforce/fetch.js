@@ -14,7 +14,7 @@ function buildURL(path, params = {}) {
 
 export default function fetchSalesforce({
   path,
-  accessToken,
+  accessToken = null,
   params = {},
   fetchOptions = {},
 }) {
@@ -32,12 +32,15 @@ export default function fetchSalesforce({
       ...params,
     }),
     options,
-  ).then(response => {
+  ).then(async response => {
+    const raw = await response.text();
     if (response.ok) {
-      return response.json();
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        return raw;
+      }
     }
-    return response.text().then(text => {
-      throw text;
-    });
+    return raw;
   });
 }

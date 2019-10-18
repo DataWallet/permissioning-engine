@@ -13,13 +13,13 @@ const DEV_APPS = {
     port: 1235,
     entry: 'index.dev.html',
   },
-  'data-upload': {
-    port: 1236,
-    entry: 'index.dev.html',
-  },
   'no-account-app': {
-    port: 1237,
+    port: 1236,
     entry: 'index.html',
+  },
+  'data-upload': {
+    port: 1237,
+    entry: 'index.dev.html',
   },
 };
 

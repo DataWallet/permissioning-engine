@@ -30,7 +30,6 @@
   "dependencies": {
     "@datawallet/common": "*",
     "@datawallet/constants": "*",
-    "@datawallet/dashboard-server": "*",
     "@lunie/cosmos-api": "0.0.22-dw",
     "@lunie/cosmos-keys": "0.0.10-dw",
     "body-parser": "^1.18.3",

@@ -1,10 +1,12 @@
 import {passport} from '../../config';
 import fetchSalesforce from './fetch';
 import {
-  findByUserIdAndServiceName as findCreds,
   updateToken,
+  findByCompanyIdAndServiceName,
+  findByUserIdAndServiceName,
 } from '../../models/third-party-credentials';
 
+export const PROVIDER_NAME = 'salesforce';
 const SALESFORCE_ENTRY_URL =
   'https://login.salesforce.com/services/oauth2/userinfo';
 
@@ -46,8 +48,13 @@ async function refreshAndFetchUserInfo(refreshToken, companyId) {
   return fetchUserInfo(refreshed.access_token);
 }
 
-export default async function getCredentials({userId}) {
-  const credentials = await findCreds(userId, 'salesforce');
+export default async function getCredentials({
+  userId = null,
+  companyId = null,
+}) {
+  const credentials = companyId
+    ? await findByCompanyIdAndServiceName(companyId, PROVIDER_NAME)
+    : await findByUserIdAndServiceName(userId, PROVIDER_NAME);
 
   if (!credentials) {
     throw new Error(`Salesforce is not connected for user ${userId}`);
@@ -55,7 +62,7 @@ export default async function getCredentials({userId}) {
 
   let tokenInfo;
 
-  const {accessToken, refreshToken, tokenSecret, companyId} = credentials;
+  const {accessToken, refreshToken, tokenSecret} = credentials;
 
   try {
     tokenInfo = await fetchUserInfo(accessToken);

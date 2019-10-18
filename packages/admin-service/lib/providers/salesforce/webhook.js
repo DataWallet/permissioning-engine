@@ -21,17 +21,35 @@ The process will be the following:
   - the OBM is sent to our server endpoint following the SOAP protocol
   - our server parses the message XML and extracts the task data
   - our server sends an ACK to salesforce server to finalize the transaction
-*/
+  */
 
-import {DASHBOARD_BACK_END_URL, BACK_END_URL} from '@datawallet/constants/urls';
-import * as rawWebhooks from '@datawallet/server/lib/services/webhooks';
-
-import {ACTIONS} from '@datawallet/constants/cosmos';
+import debug from 'debug';
+import getS3FileDownloadURL from '@datawallet/common/node/aws/get-s3-file-download-url';
+import {isLive} from '@datawallet/constants/environment';
+import {WEBHOOK_URL, DATA_UPLOAD_BUCKET} from '@datawallet/constants/urls';
+import {STATUSES} from '@datawallet/constants/cosmos';
+import {send} from '@datawallet/bus-stop';
+import {updateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
+import {aws} from '../../config';
 import fetchSalesforce from './fetch';
 import getCredentials from './credentials';
-import {getAllByUserIdAndServiceName} from '../../models/third-party-integrations';
+import {getAllByCompanyIdAndServiceName} from '../../models/third-party-integrations';
+import {createOrUpdateWebhook} from '../../models/webhooks';
+import {
+  fulfill as fulfillPendingRequest,
+  get as getPendingRequest,
+} from '../../models/pending-requests';
+
+const awsCredentials = isLive
+  ? {}
+  : {
+      accessKeyId: aws.accessKeyId,
+      secretAccessKey: aws.secretAccessKey,
+    };
 
 export const TASK_SUFFIX = '[Datawallet]';
+export const SERVICE_NAME = 'salesforce';
+const log = debug(`admin-service:salesforce`);
 
 const OBM_NAME = 'datawallet_message';
 const RULE_NAME = 'datawallet_rule';
@@ -50,6 +68,16 @@ async function findOBM({accessToken, tokenInfo}) {
   return {id: obm.records[0].Id};
 }
 
+async function deleteOBM(obmId, {accessToken, tokenInfo}) {
+  await fetchSalesforce({
+    path: `${tokenInfo.urls.tooling_rest}sobjects/WorkflowOutboundMessage/${obmId}`,
+    accessToken,
+    fetchOptions: {
+      method: 'DELETE',
+    },
+  });
+}
+
 function createOBM({accessToken, tokenInfo}) {
   const params = {
     fullName: `Task.${OBM_NAME}`,
@@ -60,7 +88,7 @@ function createOBM({accessToken, tokenInfo}) {
       description:
         'A message sent to Datawallet servers to notify about changes in relevant tasks',
       fields: ['Id', 'Subject', 'Status', 'Description'],
-      endpointUrl: `${DASHBOARD_BACK_END_URL}/integrations/salesforce/soap`,
+      endpointUrl: `${WEBHOOK_URL}/webhooks/salesforce/soap`,
     },
   };
 
@@ -87,6 +115,16 @@ async function findRule({accessToken, tokenInfo}) {
   if (!rule || rule.size === 0) return null;
 
   return {id: rule.records[0].Id};
+}
+
+async function deleteRule(ruleId, {accessToken, tokenInfo}) {
+  await fetchSalesforce({
+    path: `${tokenInfo.urls.tooling_rest}sobjects/WorkflowRule/${ruleId}`,
+    accessToken,
+    fetchOptions: {
+      method: 'DELETE',
+    },
+  });
 }
 
 async function createRule({accessToken, tokenInfo}) {
@@ -130,42 +168,85 @@ async function createRule({accessToken, tokenInfo}) {
   });
 }
 
-export async function setupWebhook(userId) {
-  const credentials = await getCredentials({userId});
+export async function setupWebhook(companyId) {
+  const credentials = await getCredentials({companyId});
 
-  let obm = await findOBM(credentials);
-  let rule = await findRule(credentials);
+  const existingOBM = await findOBM(credentials);
+  if (existingOBM) {
+    await deleteOBM(existingOBM.id, credentials);
+  }
+  const existingRule = await findRule(credentials);
+  if (existingRule) {
+    await deleteRule(existingRule.id, credentials);
+  }
 
-  if (!obm) obm = await createOBM(credentials);
-  if (!rule) rule = await createRule(credentials);
+  const [obm, rule] = await Promise.all([
+    createOBM(credentials),
+    createRule(credentials),
+  ]);
+
+  await createOrUpdateWebhook(
+    companyId,
+    SERVICE_NAME,
+    '*',
+    JSON.stringify({obm, rule}),
+  );
 
   return {obm, rule};
 }
 
-// @TODO fetch this instead of hardcoding
-const USER_ID = 'c65ec897-7586-478a-bfd5-819b34fe0d2f';
-
 export async function handleWebhook(task) {
-  // @TODO deal with the other actions
-  const action = ACTIONS.LOOKUP;
+  const {id: externalId} = task;
+  const {userId, requestId, companyId, correlationId} = await getPendingRequest(
+    externalId,
+  );
+  const [actionSettings] = await getAllByCompanyIdAndServiceName(
+    companyId,
+    SERVICE_NAME,
+  );
 
-  const settings = await getAllByUserIdAndServiceName(USER_ID, 'salesforce');
-  const actionSetings = settings.find(s => s.action === action);
-
-  // parse task description to find ids :(
-  const ids = task.description.split('---').pop();
-  const [userId, requestId] = ids
-    .split(/(\s|\n)+/g)
-    .map(x => x.trim())
-    .filter(Boolean);
-
-  if (task.status === actionSetings.settings.successStatus) {
-    rawWebhooks.handleLookup({
-      body: {
-        user: userId,
-        requestId,
-        link: `${BACK_END_URL}/downloads/${userId}-${requestId}.json`,
-      },
-    });
+  if (!actionSettings) {
+    // todo
+    log('todo: NO SETTINGS FOUND');
+    return;
   }
+
+  // TODO HANDLE OTHER STATUSES
+  if (task.status !== actionSettings.settings.successStatus) {
+    log('scchhhkip!');
+    return;
+  }
+
+  let downloadURL;
+  try {
+    downloadURL =
+      task.status === actionSettings.settings.successStatus
+        ? await getS3FileDownloadURL({
+            Bucket: DATA_UPLOAD_BUCKET,
+            Key: requestId,
+            awsCredentials,
+          })
+        : null;
+  } catch (e) {
+    if (e.message === 'File not found') {
+      // TODO add comment?
+    }
+    return;
+  }
+
+  await send(
+    updateRequestStatus({
+      correlationId,
+      userId,
+      requestId,
+      companyId,
+      status:
+        task.status === actionSettings.settings.successStatus
+          ? STATUSES.DOWNLOAD_READY
+          : STATUSES.NO_DATA_FOUND,
+      downloadURL,
+    }),
+  );
+
+  await fulfillPendingRequest(externalId);
 }

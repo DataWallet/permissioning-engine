@@ -81,8 +81,6 @@ function SalesforceProvider({match: {params}}) {
 
   function onChangeTaskPrefix(prefix = '') {
     setTaskPrefix(prefix);
-    setInitialStatus('');
-    setFinalStatus('');
   }
 
   function onSave() {

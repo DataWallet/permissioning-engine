@@ -61,6 +61,11 @@ export const ADMIN_SERVICE_URL = buildWellKnownURL(
   'admin-backend',
 );
 
+// todo: idk another way than ngrok for local testing
+export const WEBHOOK_URL = isDev
+  ? 'https://a536715b.eu.ngrok.io'
+  : ADMIN_SERVICE_URL;
+
 export const DASHBOARD_FRONT_END_URL = buildWellKnownURL(
   'DASHBOARD_FRONT_END_URL',
   1235,

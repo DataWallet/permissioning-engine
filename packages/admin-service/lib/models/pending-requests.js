@@ -5,11 +5,13 @@ import {postgresSchema} from '../config';
  *
  * @typedef {{
  * externalId: number
+ * serviceName: string
  * requestId: string
  * userId: string
  * companyId: string
  * metadata: any,
  * date: number
+ * correlationId: string,
  * }} PendingRequest
  *
  * @returns {PendingRequest}
@@ -21,11 +23,13 @@ const pendingRequest = row => {
 
   return {
     externalId: row.external_id,
+    serviceName: row.service_name,
     requestId: row.request_id,
     userId: row.user_id,
     companyId: row.company_id,
     metadata: row.metadata,
     date: row.date,
+    correlationId: row.correlation_id,
   };
 };
 
@@ -55,18 +59,29 @@ export async function getByRequestId(id) {
 
 export async function create({
   externalId,
+  serviceName,
   requestId,
   userId,
   companyId,
   metadata = {},
+  correlationId,
 }) {
   const result = await query(
     `INSERT INTO ${postgresSchema}pending_requests
-    (external_id, request_id, user_id, company_id, metadata, date)
-    VALUES ($1, $2, $3, $4, $5, $6)
+    (external_id, service_name, request_id, user_id, company_id, metadata, date, correlation_id)
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
     RETURNING *
     `,
-    [externalId, requestId, userId, companyId, metadata, new Date()],
+    [
+      externalId,
+      serviceName,
+      requestId,
+      userId,
+      companyId,
+      metadata,
+      new Date(),
+      correlationId,
+    ],
   );
   return pendingRequest(result.rows[0]);
 }

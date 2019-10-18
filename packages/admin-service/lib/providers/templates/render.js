@@ -1,9 +1,18 @@
 import fs from 'fs';
 import {join} from 'path';
 
+const templates = fs
+  .readdirSync(join(__dirname))
+  .filter(x => x !== 'render.js')
+  .reduce((acc, fileName) => {
+    const withoutExt = fileName.substring(0, fileName.lastIndexOf('.'));
+    acc[withoutExt] = join(__dirname, fileName);
+    return acc;
+  }, {});
+
 export default async function renderTemplate(templateName, variables) {
   const template = await new Promise((resolve, reject) => {
-    fs.readFile(join(__dirname, `${templateName}.md`), (err, data) => {
+    fs.readFile(templates[templateName], (err, data) => {
       if (err) {
         reject(err);
         return;

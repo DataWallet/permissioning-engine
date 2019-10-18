@@ -30,17 +30,27 @@ export function createJWT(userId, companyId) {
   return jwt;
 }
 
-export function isValidJWT(jwt) {
+/**
+ *
+ * @param {string} jwt
+ * @param {{ignoreExpiration?: boolean}=} param1
+ * @returns {{
+ * iss: string
+ * aud: string
+ * sub: string
+ * iat: number
+ * }}
+ */
+export function verifyJWT(jwt, {ignoreExpiration = false} = {}) {
   try {
-    const decoded = jsonwebtoken.verify(
-      jwt,
-      JWT_OPTIONS.secretOrKey,
-      JWT_OPTIONS,
-    );
-    return Boolean(decoded);
+    const decoded = jsonwebtoken.verify(jwt, JWT_OPTIONS.secretOrKey, {
+      ...JWT_OPTIONS,
+      ignoreExpiration,
+    });
+    return decoded;
   } catch (e) {
     log(e);
-    return false;
+    return null;
   }
 }
 
