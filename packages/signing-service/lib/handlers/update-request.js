@@ -2,7 +2,7 @@ import {send} from '@datawallet/bus-stop';
 import {newCosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/cosmos';
 
 import {getOne as getCluster} from '../models/cluster';
-import {MsgUpdateUserDataPointRequestGroup} from '../services/cosmos/messages';
+import {MsgUpdateUserDataPointGroupRequest} from '../services/cosmos/messages';
 import sendSignedMessage, {
   adminData,
 } from '../services/cosmos/send-signed-message';
@@ -12,7 +12,7 @@ export default async function handleUpdateRequest({body, correlationId}) {
   const {cosmosRestUrl} = await getCluster(companyId);
 
   const txHash = await sendSignedMessage(
-    MsgUpdateUserDataPointRequestGroup({
+    MsgUpdateUserDataPointGroupRequest({
       user: userId,
       dataPointGroupRequestId: requestId,
       status,
