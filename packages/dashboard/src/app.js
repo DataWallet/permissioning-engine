@@ -19,8 +19,9 @@ import Branding from './containers/branding';
 import ListMembers from './containers/team/list-members';
 import EditMember from './containers/team/edit-member';
 import InviteMember from './containers/team/invite-member';
+import View from './containers/versions/view';
 
-import Deploy from './containers/deploy';
+import Versions from './containers/versions';
 
 function App({intl}) {
   const {
@@ -100,7 +101,8 @@ function App({intl}) {
             <Route exact path="/team" render={withLayout(ListMembers)} />
             <Route exact path="/team/new" component={InviteMember} />
             <Route exact path="/team/edit/:userId" component={EditMember} />
-            <Route path="/history/:tab" render={withLayout(Deploy)} />
+            <Route path="/history/:tab" render={withLayout(Versions)} />
+            <Route exact path="/version-view/:id" render={View} />
             <Route
               path="/logout"
               component={() => <Logout onLoad={logout} />}
