@@ -10,7 +10,7 @@ export const adminData = getNewWalletFromSeed(adminMnemonic);
 const cosmosInstances = {};
 
 // todo: pass wallet and rethink how we build messages with Sender
-export default async function sendSignedMessage(
+export async function sendSignedMessage(
   action,
   cosmosRestUrl,
   wallet = adminData,

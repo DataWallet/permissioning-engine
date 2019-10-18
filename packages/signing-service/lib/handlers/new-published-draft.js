@@ -18,8 +18,9 @@ import {
   MsgAddDataPointGroupToUseCase,
   MsgRemoveDataPointGroupFromUseCase,
 } from '../services/cosmos/messages';
-import sendSignedMessage, {
+import {
   adminData,
+  sendSignedMessage,
 } from '../services/cosmos/send-signed-message';
 
 function parseCosmosUseCase({useCase, dataPointGroups}) {
@@ -178,6 +179,7 @@ export default async function handleNewPublishedDraft(
     accept();
     await send(PublishedDraftSuccess.serialize(draft));
   } catch (e) {
+    // TODO logging
     reject();
   }
 }
