@@ -96,8 +96,6 @@ async function buildDescription({
   return ticketDescription;
 }
 
-export const TG = 0;
-
 /**
  *
  * @param {{
