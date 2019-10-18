@@ -43,7 +43,10 @@ createExpressApp({
       handleNewCompany(message)
         .then(() => accept())
         .catch(e => reject(e)),
-    [TOPICS.NEW_PUBLISHED_DRAFT]: handleNewPublishedDraft,
+    [TOPICS.NEW_PUBLISHED_DRAFT]: [
+      ({body}) => ensureUserExists(body),
+      handleNewPublishedDraft,
+    ],
   },
 })
   .then(app => {
