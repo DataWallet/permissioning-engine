@@ -157,12 +157,13 @@ export function addSenderToMessages(messages, sender) {
 export default async function handleNewPublishedDraft(
   message,
   {accept, reject},
+  {cluster} = {cluster: {cosmosRestUrl: undefined}},
 ) {
   const draft = NewPublishedDraft.parse(message);
 
   const [dataPointGroupsResponse, useCasesResponse] = await Promise.all([
-    getDataPointGroups(),
-    getUseCases(),
+    getDataPointGroups(cluster.cosmosRestUrl),
+    getUseCases(cluster.cosmosRestUrl),
   ]);
 
   const dataPointGroups = parseCosmosDataPointGroupsResponse(
@@ -175,6 +176,7 @@ export default async function handleNewPublishedDraft(
   try {
     await sendSignedMessage(
       addSenderToMessages(messages, adminData.cosmosAddress),
+      cluster.cosmosRestUrl,
     );
     accept();
     await send(PublishedDraftSuccess.serialize(draft));
