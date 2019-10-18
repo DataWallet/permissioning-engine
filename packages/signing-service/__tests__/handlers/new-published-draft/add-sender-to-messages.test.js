@@ -1,5 +1,5 @@
 import test from 'ava';
-import {addSenderToMessages} from '../../../lib/message-handlers/new-published-draft';
+import {addSenderToMessages} from '../../../lib/handlers/new-published-draft';
 
 test('addSenderToMessages', t => {
   const msgsIn = [

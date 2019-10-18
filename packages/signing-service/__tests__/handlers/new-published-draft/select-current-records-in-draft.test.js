@@ -1,6 +1,6 @@
 import test from 'ava';
 import {useCaseFactory} from './factories';
-import {selectCurrentRecordsInDraft} from '../../../lib/message-handlers/new-published-draft';
+import {selectCurrentRecordsInDraft} from '../../../lib/handlers/new-published-draft';
 
 test('selectCurrentRecordsInDraft', t => {
   const useCase1Current = useCaseFactory('uc1');

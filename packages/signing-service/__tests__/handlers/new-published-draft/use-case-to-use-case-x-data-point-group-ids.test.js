@@ -1,6 +1,6 @@
 import test from 'ava';
 import {dataPointGroupFactory, useCaseFactory} from './factories';
-import {useCasesToUseCaseIdsXDataPointGroupIds} from '../../../lib/message-handlers/new-published-draft';
+import {useCasesToUseCaseIdsXDataPointGroupIds} from '../../../lib/handlers/new-published-draft';
 
 test('useCasesToUseCaseIdsXDataPointGroupIds', t => {
   const useCase1 = useCaseFactory('uc1');

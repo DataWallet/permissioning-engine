@@ -1,6 +1,6 @@
 import test from 'ava';
 import {readFileSync} from 'fs';
-import {parseCosmosDataPointGroupsResponse} from '../../../lib/message-handlers/new-published-draft';
+import {parseCosmosDataPointGroupsResponse} from '../../../lib/handlers/new-published-draft';
 
 const COSMOS_DATA_POINT_GROUPS_RESPONSE = JSON.parse(
   readFileSync(`${__dirname}/cosmos-data-point-groups-response.json`),

@@ -1,7 +1,7 @@
 import test from 'ava';
 import * as R from 'ramda';
 import {dataPointGroupFactory, useCaseFactory} from './factories';
-import {createMessagesFromDraft} from '../../../lib/message-handlers/new-published-draft';
+import {createMessagesFromDraft} from '../../../lib/handlers/new-published-draft';
 
 test('createMessagesFromDraft', t => {
   const dataPointGroup1 = dataPointGroupFactory('dg1');

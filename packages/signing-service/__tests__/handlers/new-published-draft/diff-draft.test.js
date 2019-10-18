@@ -1,5 +1,5 @@
 import test from 'ava';
-import {diffDraft} from '../../../lib/message-handlers/new-published-draft';
+import {diffDraft} from '../../../lib/handlers/new-published-draft';
 
 test('diffDraft', t => {
   const current = [1, 2, 3].map(id => ({id}));

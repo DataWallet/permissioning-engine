@@ -1,6 +1,6 @@
 import test from 'ava';
 import {useCaseFactory} from './factories';
-import {useCaseMessagesFromDiff} from '../../../lib/message-handlers/new-published-draft';
+import {useCaseMessagesFromDiff} from '../../../lib/handlers/new-published-draft';
 
 test('useCaseMessagesFromDiff', t => {
   const useCase1 = useCaseFactory('1');

@@ -1,6 +1,6 @@
 import test from 'ava';
 import {readFileSync} from 'fs';
-import {parseCosmosUseCasesResponse} from '../../../lib/message-handlers/new-published-draft';
+import {parseCosmosUseCasesResponse} from '../../../lib/handlers/new-published-draft';
 
 const COSMOS_USE_CASES_RESPONSE = JSON.parse(
   readFileSync(`${__dirname}/cosmos-use-cases-response.json`),

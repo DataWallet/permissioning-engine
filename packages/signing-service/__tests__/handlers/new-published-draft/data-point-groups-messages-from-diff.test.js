@@ -1,6 +1,6 @@
 import test from 'ava';
 import {dataPointGroupFactory} from './factories';
-import {dataPointGroupMessagesFromDiff} from '../../../lib/message-handlers/new-published-draft';
+import {dataPointGroupMessagesFromDiff} from '../../../lib/handlers/new-published-draft';
 
 test('dataPointGroupsMessagesFromDiff', t => {
   const dataPointGroup1 = dataPointGroupFactory('1');
