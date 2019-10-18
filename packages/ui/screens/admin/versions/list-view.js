@@ -1,14 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import {withRouter} from 'react-router';
 import {Box, Text} from 'grommet';
 import keys from 'lodash/keys';
 import PopoverMenu from '../../../components/popover-menu';
 
-const ListView = ({data}) => {
-  const menuItems = [
-    {onClick: () => {}, label: 'Restore'},
-    {onClick: () => {}, label: 'View'},
-  ];
+// eslint-disable-next-line react/prop-types
+const ListView = ({history: {push: redirect}, data}) => {
   const dataKeys = keys(data);
   if (dataKeys.length === 0) {
     return (
@@ -26,6 +24,12 @@ const ListView = ({data}) => {
         )
         .map((key, i) => {
           const dataObj = data[key];
+          const menuItems = [
+            {
+              label: 'View',
+              onClick: () => redirect(`/version-view/${dataObj.id}`),
+            },
+          ];
           return (
             <Box
               key={key}
@@ -90,4 +94,4 @@ ListView.propTypes = {
   ),
 };
 
-export default ListView;
+export default withRouter(ListView);

@@ -8,15 +8,15 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import ListView from '@datawallet/ui/screens/admin/versions/list-view';
 import Deploy from '@datawallet/ui/screens/admin/versions/draft-diff';
 
-import {itemsDiff, useCaseDiff as ucDiff} from '../utils/versions-diff';
+import {itemsDiff, useCaseDiff as ucDiff} from '../../utils/versions-diff';
 
-import Company from '../state/company';
-import UseCaseState from '../state/use-cases';
-import UseCaseCategories from '../state/use-case-categories';
-import DataPointGroups from '../state/data-point-groups';
-import DataSources from '../state/data-sources';
-import DataDisplayOrder from '../state/data-display-order';
-import DraftState from '../state/draft';
+import Company from '../../state/company';
+import UseCaseState from '../../state/use-cases';
+import UseCaseCategories from '../../state/use-case-categories';
+import DataPointGroups from '../../state/data-point-groups';
+import DataSources from '../../state/data-sources';
+import DataDisplayOrder from '../../state/data-display-order';
+import DraftState from '../../state/draft';
 
 const DEFAULT_FORM = {description: ''};
 
@@ -110,7 +110,12 @@ function DeployContainer({history: {push: redirect}}) {
       dataPointGroups: R.values(dataPointGroups),
       useCases: R.values(allUseCases).map(uc => ({...uc, name: uc.title})),
     };
-    createDraft({description, companyId: company.id, draftJson});
+    createDraft({
+      description,
+      companyId: company.id,
+      draftJson,
+      draftDiff: diff,
+    });
     setForm(DEFAULT_FORM);
     redirect('/history/versions', {tab: 'versions'});
   };

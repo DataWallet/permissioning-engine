@@ -1,0 +1,139 @@
+/* eslint-disable react/forbid-prop-types */
+import React from 'react';
+import PropTypes from 'prop-types';
+import {Box, Text} from 'grommet';
+import RoundedBox from '../../../components/rounded-box';
+import FormattedText from '../../../components/formatted-text';
+import UseCaseDiffBox from './use-case-diff-box';
+import DiffBox from './diff-box';
+
+const Header = ({current, createdAt}) => {
+  return (
+    <Box
+      pad={{vertical: 'large', horizontal: 'large'}}
+      direction="row"
+      justify="between"
+      border={{side: 'bottom', color: 'light-2'}}
+    >
+      <Box gap="small">
+        <FormattedText
+          id="versions.header-title"
+          defaultMessage="Version History"
+          weight={500}
+          size="xxlarge"
+        />
+        {current && (
+          <FormattedText
+            id="versions.header-title"
+            defaultMessage="Deployed"
+            weight={500}
+            size="large"
+            color="primary"
+          />
+        )}
+      </Box>
+      <Box justify="end">
+        <Text color="dark-2" size="large">
+          {new Date(createdAt).toLocaleString()}
+        </Text>
+      </Box>
+    </Box>
+  );
+};
+
+Header.defaultProps = {
+  current: false,
+};
+
+Header.propTypes = {
+  current: PropTypes.bool,
+  createdAt: PropTypes.string.isRequired,
+};
+
+const Content = ({
+  description,
+  categories,
+  useCases,
+  dataPointGroups,
+  dataSources,
+}) => {
+  return (
+    <Box>
+      <Box
+        pad={{vertical: 'large', horizontal: 'large'}}
+        border={{side: 'bottom', color: 'light-2'}}
+      >
+        <Text size="large">
+          {description}
+          {!description && 'No deployment message'}
+        </Text>
+      </Box>
+      <Box pad={{vertical: 'large', horizontal: 'large'}}>
+        <FormattedText
+          id="versions.changes-title"
+          defaultMessage="Changes"
+          weight={500}
+          size="xlarge"
+        />
+        {categories.map(c => (
+          <DiffBox dataType="use case category" diff={c} />
+        ))}
+        {useCases.map(c => (
+          <UseCaseDiffBox {...c} />
+        ))}
+        {dataPointGroups.map(dpg => (
+          <DiffBox dataType="data points group" diff={dpg} />
+        ))}
+        {dataSources.map(ds => (
+          <DiffBox dataType="data sources" diff={ds} />
+        ))}
+      </Box>
+    </Box>
+  );
+};
+
+Content.defaultProps = {
+  categories: [],
+  useCases: [],
+  dataPointGroups: [],
+  dataSources: [],
+  description: '',
+};
+
+Content.propTypes = {
+  useCases: PropTypes.arrayOf(PropTypes.object),
+  categories: PropTypes.arrayOf(PropTypes.object),
+  dataPointGroups: PropTypes.arrayOf(PropTypes.object),
+  dataSources: PropTypes.arrayOf(PropTypes.object),
+  description: PropTypes.string,
+};
+
+export default function View({version}) {
+  const diff = version.draftDiff ? version.draftDiff : {};
+
+  return (
+    <RoundedBox
+      contentBoxStyle={{width: '600px'}}
+      headerPadding={{}}
+      headerRender={() => (
+        <Header current={version.current} createdAt={version.createdAt} />
+      )}
+      render={() => <Content description={version.description} {...diff} />}
+    />
+  );
+}
+
+View.defaultProps = {
+  version: {},
+};
+
+View.propTypes = {
+  version: PropTypes.shape({
+    id: PropTypes.number,
+    current: PropTypes.bool,
+    createdAt: PropTypes.string,
+    description: PropTypes.string,
+    draftJson: PropTypes.object,
+    draftDiff: PropTypes.object,
+  }),
+};

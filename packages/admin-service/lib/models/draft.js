@@ -10,6 +10,7 @@ import {postgresSchema} from '../config';
  * description: string
  * current: boolean
  * draftJson: {[x: string]: any}
+ * draftDiff: {[x: string]: any}
  * }} Draft
  * @returns {Draft}
  * */
@@ -24,6 +25,7 @@ const draft = row => {
     createdAt: row.created_at,
     current: row.current,
     draftJson: row.draft_json,
+    draftDiff: row.draft_diff,
   };
 };
 
@@ -37,7 +39,7 @@ export async function getAll({companyId}) {
   return result.rows.map(draft);
 }
 
-export async function create({companyId, draftJson, description}) {
+export async function create({companyId, draftJson, draftDiff, description}) {
   await query(
     `
     UPDATE  ${postgresSchema}draft
@@ -48,11 +50,11 @@ export async function create({companyId, draftJson, description}) {
   const result = await query(
     `
     INSERT INTO ${postgresSchema}draft
-    (company_id, description, draft_json, current)
-    VALUES ($1, $2, $3, true)
+    (company_id, description, draft_json, draft_diff, current)
+    VALUES ($1, $2, $3, $4, true)
     RETURNING *
     `,
-    [companyId, description, draftJson],
+    [companyId, description, draftJson, draftDiff],
   );
 
   return draft(result.rows[0]);
