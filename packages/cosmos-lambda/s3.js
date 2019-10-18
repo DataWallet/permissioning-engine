@@ -1,17 +1,25 @@
-const AWS = require('aws-sdk');
-const config = require('./config');
+import {S3} from 'aws-sdk';
+import {isLive} from '@datawallet/constants/environment';
+import {aws, server} from './config';
 
-AWS.config.update({
-  accessKeyId: config.accessKeyId,
-  secretAccessKey: config.secretAccessKey,
+const awsCredentials = isLive
+  ? {}
+  : {
+      accessKeyId: aws.accessKeyId,
+      secretAccessKey: aws.secretAccessKey,
+    };
+
+const s3 = new S3({
+  region: 'eu-central-1',
+  sslEnabled: true,
+  computeChecksums: true,
+  ...(awsCredentials || {}),
 });
-
-const s3 = new AWS.S3();
 
 const buildKey = (dateString, blockHeight) => {
   const date = new Date(dateString);
   return `company=${
-    config.companyId
+    server.companyId
   }/year=${date.getFullYear()}/month=${date.getMonth() +
     1}/day=${date.getDate()}/${blockHeight}.json`;
 };
@@ -27,7 +35,7 @@ export const storeInS3 = async (timestamp, blockHeight, transactions) => {
   const body = buildBody(transactions);
 
   const params = {
-    Bucket: config.bucketName,
+    Bucket: aws.bucketName,
     Body: body,
     Key: key,
   };
@@ -41,7 +49,7 @@ const getLastFolderInPath = folder => {
 
 export const getFiles = async folder => {
   const params = {
-    Bucket: config.bucketName,
+    Bucket: aws.bucketName,
     Delimiter: '/',
     Prefix: `${folder}/`,
   };
@@ -53,7 +61,7 @@ export const getFiles = async folder => {
 
 export const getSubFolders = async folder => {
   const params = {
-    Bucket: config.bucketName,
+    Bucket: aws.bucketName,
     Delimiter: '/',
     Prefix: `${folder}/`,
   };

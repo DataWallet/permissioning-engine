@@ -1,6 +1,6 @@
 import {getSubFolders, getFiles, storeInS3} from './s3';
 import {getLatestBlockHeight, getBlock} from './cosmos';
-import {companyId} from './config';
+import {server} from './config';
 
 const getFirstIntValue = folder => {
   return parseInt(folder.split('.')[0], 10);
@@ -11,14 +11,14 @@ const getSecondIntValue = folder => {
 };
 
 const getNextBlockInS3 = async () => {
-  const yearFolders = await getSubFolders(`company=${companyId}`);
+  const yearFolders = await getSubFolders(`company=${server.companyId}`);
   if (yearFolders.length === 0) {
     return 1;
   }
   const years = yearFolders.map(getSecondIntValue);
   const maxYear = Math.max.apply(null, years);
   const monthFolders = await getSubFolders(
-    `company=${companyId}/year=${maxYear}`,
+    `company=${server.companyId}/year=${maxYear}`,
   );
   if (monthFolders.length === 0) {
     return 1;
@@ -26,7 +26,7 @@ const getNextBlockInS3 = async () => {
   const months = monthFolders.map(getSecondIntValue);
   const maxMonth = Math.max.apply(null, months);
   const dayFolders = await getSubFolders(
-    `company=${companyId}/year=${maxYear}/month=${maxMonth}`,
+    `company=${server.companyId}/year=${maxYear}/month=${maxMonth}`,
   );
   if (dayFolders.length === 0) {
     return 1;
@@ -34,7 +34,7 @@ const getNextBlockInS3 = async () => {
   const days = dayFolders.map(getSecondIntValue);
   const maxDay = Math.max.apply(null, days);
   const blockFiles = await getFiles(
-    `company=${companyId}/year=${maxYear}/month=${maxMonth}/day=${maxDay}`,
+    `company=${server.companyId}/year=${maxYear}/month=${maxMonth}/day=${maxDay}`,
   );
   if (blockFiles.length === 0) {
     return 1;

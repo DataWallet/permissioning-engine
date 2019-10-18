@@ -1,9 +1,9 @@
 import fetch from 'isomorphic-fetch';
 import {sha256} from 'js-sha256';
-import config from './config';
+import {server} from './config';
 
 export const getLatestBlockHeight = async () => {
-  const url = `${config.cosmosUrl}/blocks/latest`;
+  const url = `${server.cosmosUrl}/blocks/latest`;
   return fetch(url)
     .then(response => {
       if (response.ok) {
@@ -23,7 +23,7 @@ const decodeTransactionHash = encodedHash => {
 };
 
 const getTransaction = async hash => {
-  return fetch(`${config.cosmosUrl}/txs/${hash}`)
+  return fetch(`${server.cosmosUrl}/txs/${hash}`)
     .then(response => {
       if (response.ok) {
         return response.json();
@@ -38,7 +38,7 @@ const getTransaction = async hash => {
 };
 
 export const getBlock = async height => {
-  const url = `${config.cosmosUrl}/blocks/${height}`;
+  const url = `${server.cosmosUrl}/blocks/${height}`;
   return fetch(url)
     .then(response => {
       if (response.ok) {
