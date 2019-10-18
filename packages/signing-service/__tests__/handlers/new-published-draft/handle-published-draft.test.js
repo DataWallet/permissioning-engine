@@ -55,22 +55,20 @@ test('createMessagesFromDraft', async t => {
     });
 
   const getUseCases = sinon.stub(useCaseMethods, 'getUseCases').returns({
-    result: {
-      useCases: [
-        {
-          useCase: useCase1Current,
-          dataPointGroups: [dataPointGroup1, dataPointGroup2],
-        },
-        {
-          useCase: useCase2Current,
-          dataPointGroups: [dataPointGroup3],
-        },
-        {
-          useCase: useCase3Current,
-          dataPointGroups: [dataPointGroup4, dataPointGroup5],
-        },
-      ],
-    },
+    useCases: [
+      {
+        useCase: useCase1Current,
+        dataPointGroups: [dataPointGroup1, dataPointGroup2],
+      },
+      {
+        useCase: useCase2Current,
+        dataPointGroups: [dataPointGroup3],
+      },
+      {
+        useCase: useCase3Current,
+        dataPointGroups: [dataPointGroup4, dataPointGroup5],
+      },
+    ],
   });
 
   const sendSignedMessage = sinon
