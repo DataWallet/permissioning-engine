@@ -14,7 +14,6 @@ const Popover = styled(Box)`
 const Menu = styled(Box)`
   box-shadow: 0px 0px 10px #00000029;
   width: 124px;
-  height: 96px;
   z-index: 100;
   border-radius: 10px;
 `;

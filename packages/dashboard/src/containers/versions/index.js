@@ -1,0 +1,154 @@
+import React, {useState, useEffect} from 'react';
+import {Route, Redirect} from 'react-router-dom';
+import {withRouter} from 'react-router';
+import * as R from 'ramda';
+
+import Versions from '@datawallet/ui/screens/admin/versions';
+import Content from '@datawallet/ui/components/dashboard/content';
+import ListView from '@datawallet/ui/screens/admin/versions/list-view';
+import Deploy from '@datawallet/ui/screens/admin/versions/draft-diff';
+
+import {itemsDiff, useCaseDiff as ucDiff} from '../../utils/versions-diff';
+
+import Company from '../../state/company';
+import UseCaseState from '../../state/use-cases';
+import UseCaseCategories from '../../state/use-case-categories';
+import DataPointGroups from '../../state/data-point-groups';
+import DataSources from '../../state/data-sources';
+import DataDisplayOrder from '../../state/data-display-order';
+import DraftState from '../../state/draft';
+
+const DEFAULT_FORM = {description: ''};
+
+function DeployContainer({history: {push: redirect}}) {
+  const {company} = Company.useContainer();
+  const {
+    allCategories,
+    categories,
+    fetchCategories,
+  } = UseCaseCategories.useContainer();
+  const {allUseCases, fetchAllUseCases} = UseCaseState.useContainer();
+  const {
+    dataPointGroups,
+    fetchDataPointGroups,
+  } = DataPointGroups.useContainer();
+  const {dataSources, fetchDataSources} = DataSources.useContainer();
+  const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
+  const {drafts, fetchDrafts, createDraft} = DraftState.useContainer();
+  const [diff, setDiff] = useState({
+    categories: [],
+    dataPointGroups: [],
+    dataSources: [],
+    useCases: [],
+  });
+  const [form, setForm] = useState(DEFAULT_FORM);
+
+  useEffect(() => {
+    if (company) {
+      fetchDrafts({companyId: company.id});
+    }
+    if (!allCategories) {
+      fetchCategories();
+      fetchAllUseCases();
+      fetchDataPointGroups();
+      fetchDataSources();
+      fetchDataDisplayOrder();
+    }
+  }, [
+    company,
+    allCategories,
+    fetchDrafts,
+    fetchCategories,
+    fetchAllUseCases,
+    fetchDataPointGroups,
+    fetchDataSources,
+    fetchDataDisplayOrder,
+  ]);
+
+  useEffect(() => {
+    const currentDraftId = R.keys(R.pickBy(d => d.current, drafts))[0];
+    const currentDraft = drafts[currentDraftId] || {};
+    const {
+      categories: prevCategories,
+      dataPointGroups: prevDataPointGroups,
+      dataSources: prevDataSources,
+      useCases: prevUseCases,
+    } = currentDraft.draftJson || {};
+    const categoriesDiff = itemsDiff({
+      prevItems: prevCategories || [],
+      items: categories || {},
+    });
+    const dataPointGroupsDiff = itemsDiff({
+      prevItems: prevDataPointGroups || [],
+      items: dataPointGroups || {},
+    });
+    const dataSourcesDiff = itemsDiff({
+      prevItems: prevDataSources || [],
+      items: dataSources || {},
+    });
+    const useCasesDiff = ucDiff({
+      prevUseCases: (prevUseCases || []).map(uc => R.omit(['name'], uc)),
+      useCases: allUseCases || {},
+    });
+    setDiff({
+      categories: categoriesDiff,
+      dataPointGroups: dataPointGroupsDiff,
+      dataSources: dataSourcesDiff,
+      useCases: useCasesDiff,
+    });
+  }, [drafts, categories, dataPointGroups, dataSources, allUseCases]);
+
+  const onInputChange = evt => {
+    setForm({description: evt.target.value});
+  };
+
+  const onDeploy = () => {
+    const {description} = form;
+    const draftJson = {
+      categories: R.values(categories),
+      dataSources: R.values(dataSources),
+      dataPointGroups: R.values(dataPointGroups),
+      useCases: R.values(allUseCases).map(uc => ({...uc, name: uc.title})),
+    };
+    createDraft({
+      description,
+      companyId: company.id,
+      draftJson,
+      draftDiff: diff,
+    });
+    setForm(DEFAULT_FORM);
+    redirect('/history/versions', {tab: 'versions'});
+  };
+
+  const Components = {
+    versions: <ListView data={drafts} />,
+    deploy: (
+      <Deploy
+        onInputChange={onInputChange}
+        description={form.description}
+        diff={diff}
+        onDeployClick={onDeploy}
+      />
+    ),
+  };
+
+  return (
+    <Content>
+      <Versions drafts={drafts}>
+        <Route
+          exact
+          path="/history/:tab"
+          render={({match}) => {
+            const component = Components[match.params.tab];
+            if (!component) {
+              return <Redirect to="/history/versions" />;
+            }
+            return <>{component}</>;
+          }}
+        />
+      </Versions>
+    </Content>
+  );
+}
+
+export default withRouter(DeployContainer);
