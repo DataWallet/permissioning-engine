@@ -3,8 +3,9 @@ import {newCosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/
 
 import {getOne as getCluster} from '../models/cluster';
 import {MsgUpdateUserDataPointGroupRequest} from '../services/cosmos/messages';
-import sendSignedMessage, {
+import {
   adminData,
+  sendSignedMessage,
 } from '../services/cosmos/send-signed-message';
 
 export default async function handleUpdateRequest({body, correlationId}) {

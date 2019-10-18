@@ -2,7 +2,7 @@ import {send} from '@datawallet/bus-stop';
 import {newCosmosRequestOK} from '@datawallet/bus-stop/lib/messages/cosmos';
 
 import {MsgAddDataPointGroupRequestToUser} from '../services/cosmos/messages';
-import sendSignedMessage from '../services/cosmos/send-signed-message';
+import {sendSignedMessage} from '../services/cosmos/send-signed-message';
 
 export default async function handleNewRequest(
   {body, correlationId},

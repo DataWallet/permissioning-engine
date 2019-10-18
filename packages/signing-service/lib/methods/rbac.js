@@ -1,7 +1,8 @@
 import {MsgCreateRole, MsgAddAccountToRole} from '../services/cosmos/messages';
 
-import sendSignedMessage, {
+import {
   adminData,
+  sendSignedMessage,
 } from '../services/cosmos/send-signed-message';
 
 export async function createRole(name, description) {
