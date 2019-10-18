@@ -1,8 +1,5 @@
 import TOPICS from '../topics';
 
-const jsonBody = data => Buffer.from(JSON.stringify(data), 'utf8');
-const parseJsonBody = buf => JSON.parse(buf.toString());
-
 /**
  * @typedef {{id: string, name: string, description: string, useCasesDisplayOrder: number[]}} Category
  * @typedef {{id: string, name: string, dataObjectId: string, description: string}} DataPointGroup
@@ -12,12 +9,12 @@ const parseJsonBody = buf => JSON.parse(buf.toString());
  * @typedef {{ categories: Category[], useCases: UseCase[], dataSources: DataSource[], dataPointGroups: DataPointGroup[] dataDisplayOrder: DisplayOrderDefinition }} Draft
  *
  * @param {Draft} draft the draft
- * @returns {{ topic: TOPICS.NEW_PUBLISHED_DRAFT, body: Buffer}}
+ * @returns {{ topic: TOPICS.NEW_PUBLISHED_DRAFT, body: Draft}}
  */
 function newPublishedDraft(draft) {
   return {
     topic: TOPICS.NEW_PUBLISHED_DRAFT,
-    body: jsonBody(draft),
+    body: draft,
   };
 }
 
@@ -26,7 +23,7 @@ function newPublishedDraft(draft) {
  * @returns {Draft}
  */
 function parseNewPublishedDraft(message) {
-  return parseJsonBody(message.body);
+  return message.body;
 }
 
 // eslint-disable-next-line import/prefer-default-export
@@ -38,15 +35,15 @@ export const NewPublishedDraft = {
 export const PublishedDraftSuccess = {
   /**
    * @param {Draft} draft the draft
-   * @returns {{ topic: TOPICS.PUBLISHED_DRAFT_SUCCESS, body: Buffer}}
+   * @returns {{ topic: TOPICS.PUBLISHED_DRAFT_SUCCESS, body: Draft}}
    */
   serialize: draft => ({
     topic: TOPICS.PUBLISHED_DRAFT_SUCCESS,
-    body: jsonBody(draft),
+    body: draft,
   }),
   /**
    * @param {{body: Buffer}} message the message
    * @returns {Draft}
    */
-  parse: message => parseJsonBody(message.body),
+  parse: message => message.body,
 };
