@@ -3,6 +3,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import values from 'lodash';
+import PureDataComponent from '../../../components/pure-data-component';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import TextArea from '../../../components/text-area';
@@ -68,18 +69,27 @@ export default function Diff({
         {noChanges && (
           <Box pad={{vertical: 'medium'}}> There are no changes.</Box>
         )}
-        {diff.useCases.map(c => (
-          <UseCaseDiffBox {...c} />
-        ))}
-        {diff.categories.map(c => (
-          <DiffBox dataType="use case category" diff={c} />
-        ))}
-        {diff.dataPointGroups.map(c => (
-          <DiffBox dataType="data points group" diff={c} />
-        ))}
-        {diff.dataSources.map(c => (
-          <DiffBox dataType="data sources" diff={c} />
-        ))}
+
+        <PureDataComponent data={diff.useCases}>
+          {diff.useCases.map(c => (
+            <UseCaseDiffBox {...c} />
+          ))}
+        </PureDataComponent>
+        <PureDataComponent data={diff.categories}>
+          {diff.categories.map(c => (
+            <DiffBox dataType="use case category" diff={c} />
+          ))}
+        </PureDataComponent>
+        <PureDataComponent data={diff.dataPointGroups}>
+          {diff.dataPointGroups.map(c => (
+            <DiffBox dataType="data points group" diff={c} />
+          ))}
+        </PureDataComponent>
+        <PureDataComponent data={diff.dataSources}>
+          {diff.dataSources.map(c => (
+            <DiffBox dataType="data sources" diff={c} />
+          ))}
+        </PureDataComponent>
       </Box>
     </Box>
   );
