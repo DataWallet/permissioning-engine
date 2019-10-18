@@ -28,9 +28,6 @@ test('createMessagesFromDraft', async t => {
   const useCase3Draft = useCaseFactory('uc3');
   const useCase4Draft = useCaseFactory('uc4');
 
-  // useCase2Current.dataPointGroups = [dataPointGroup3];
-  // useCase3Current.dataPointGroups = [dataPointGroup4, dataPointGroup5];
-
   useCase1Draft.dataPointGroups = [dataPointGroup1, dataPointGroup6];
   useCase3Draft.dataPointGroups = [dataPointGroup6];
   useCase4Draft.dataPointGroups = [dataPointGroup4, dataPointGroup5];
