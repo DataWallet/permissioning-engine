@@ -1,9 +1,13 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 
 import * as R from 'ramda';
-// import {NewPublishedDraft} from '@datawallet/bus-stop/lib/messages/draft';
-// import {getDataPointGroups} from '../methods/data-point-groups';
-// import {getUseCases} from '../methods/use-cases';
+import {
+  NewPublishedDraft,
+  PublishedDraftSuccess,
+} from '@datawallet/bus-stop/lib/messages/draft';
+import {send} from '@datawallet/bus-stop';
+import {getDataPointGroups} from '../methods/data-point-groups';
+import {getUseCases} from '../methods/use-cases';
 import {
   MsgUpdateDataPointGroup,
   MsgAddUseCase,
@@ -14,7 +18,9 @@ import {
   MsgAddDataPointGroupToUseCase,
   MsgRemoveDataPointGroupFromUseCase,
 } from '../services/cosmos/messages';
-// import {adminData} from '../services/cosmos/send-signed-message';
+import sendSignedMessage, {
+  adminData,
+} from '../services/cosmos/send-signed-message';
 
 function parseCosmosUseCase({useCase, dataPointGroups}) {
   return {
@@ -147,28 +153,31 @@ export function addSenderToMessages(messages, sender) {
   return R.map(R.assocPath(['value', 'sender'], sender), messages);
 }
 
-// export default async function handleNewPublishedDraft(message, {accept}) {
-//   const draft = NewPublishedDraft.parse(message);
-// const [dataPointGroups, useCases] = await Promise.all([
-//   getDataPointGroups(),
-//   getUseCases(),
-// ]);
+export default async function handleNewPublishedDraft(
+  message,
+  {accept, reject},
+) {
+  const draft = NewPublishedDraft.parse(message);
 
-// const msgs = [
-//   addDatapointGroupsMsg,
-//   ...updateDataPointGroupMsgs,
-//   ...addUseCasesMsg,
-//   ...updateUseCaseMsgs,
-//   // TODO delete
-// ].map(msg => ({
-//   ...msg,
-//   value: {
-//     ...msg.value,
-//     sender: adminData.cosmosAddress,
-//   },
-// }));
+  const [dataPointGroupsResponse, useCasesResponse] = await Promise.all([
+    getDataPointGroups(),
+    getUseCases(),
+  ]);
 
-// // TODO send tx
+  const dataPointGroups = parseCosmosDataPointGroupsResponse(
+    dataPointGroupsResponse,
+  );
+  const useCases = parseCosmosUseCasesResponse(useCasesResponse);
 
-// accept();
-// }
+  const messages = createMessagesFromDraft({dataPointGroups, useCases}, draft);
+
+  try {
+    await sendSignedMessage(
+      addSenderToMessages(messages, adminData.cosmosAddress),
+    );
+    accept();
+    await send(PublishedDraftSuccess.serialize(draft));
+  } catch (e) {
+    reject();
+  }
+}

@@ -18,6 +18,7 @@ const TOPICS = {
 
   // drafts
   NEW_PUBLISHED_DRAFT: 'NewPublishedDraft',
+  PUBLISHED_DRAFT_SUCCESS: 'PublishedDraftSuccess',
 };
 
 export default TOPICS;
