@@ -44,15 +44,13 @@ test('createMessagesFromDraft', async t => {
 
   const getDataPointGroups = sinon
     .stub(dataPointGroupMethods, 'getDataPointGroups')
-    .returns({
-      result: [
-        dataPointGroup1,
-        dataPointGroup2,
-        dataPointGroup3,
-        dataPointGroup4,
-        dataPointGroup5,
-      ],
-    });
+    .returns([
+      dataPointGroup1,
+      dataPointGroup2,
+      dataPointGroup3,
+      dataPointGroup4,
+      dataPointGroup5,
+    ]);
 
   const getUseCases = sinon.stub(useCaseMethods, 'getUseCases').returns({
     useCases: [

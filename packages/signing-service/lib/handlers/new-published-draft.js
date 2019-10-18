@@ -54,7 +54,7 @@ export function useCaseMessagesFromDiff(d) {
   ];
 }
 
-export const parseCosmosDataPointGroupsResponse = ({result}) => result;
+export const parseCosmosDataPointGroupsResponse = R.identity;
 
 export function dataPointGroupMessagesFromDiff(d) {
   return [
