@@ -56,19 +56,19 @@ function UseCase({
   const handleSelectChange = values => {
     setForm({...form, selectedDataPointGroups: values});
   };
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const {selectedDataPointGroups} = form;
     const dpg = selectedDataPointGroups
       ? selectedDataPointGroups.map(d => ({id: d.value}))
       : [];
 
     if (form.id) {
-      editUseCase({...form, dataPointGroups: dpg});
+      await editUseCase({...form, dataPointGroups: dpg});
       return redirect(
         `/data/use-case-categories/${useCaseCategoryId}/use-cases`,
       );
     }
-    createUseCase({
+    await createUseCase({
       ...form,
       useCaseCategoryId,
       dataPointGroups: dpg,

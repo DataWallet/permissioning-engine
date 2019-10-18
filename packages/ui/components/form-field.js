@@ -21,7 +21,7 @@ const Placeholder = styled.span`
 const Input = styled.input`
   flex: 1;
   font-size: 16px;
-  color: #212121;
+  color: ${p => (p.disabled ? '#bebebe' : '#212121')};
   height: 19px;
   font-weight: 400;
   padding-top: 29px;

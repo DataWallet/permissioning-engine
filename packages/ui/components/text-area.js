@@ -1,4 +1,5 @@
 import React, {useRef, useEffect} from 'react';
+import countLines from '@datawallet/common/browser/count-lines';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import {Box, Text, TextArea as GrommetTextArea} from 'grommet';
@@ -21,7 +22,7 @@ const StyledTextArea = styled(GrommetTextArea)`
   flex: auto;
   font-size: 16px;
   color: #212121;
-  height: 19px;
+  height: 86px;
   padding-top: 49px;
   padding-bottom: 16px;
   padding-top: ${p => (p.value ? '28px' : '20px')};
@@ -42,14 +43,16 @@ const TextArea = ({placeholder, value, name, onChange, error, disabled}) => {
   const ref = useRef(null);
   useEffect(() => {
     if (ref.current) {
-      const domElem = ref.current;
-      domElem.style.height = `${domElem.scrollHeight + 5}px`;
+      // base height + (fontsize * nlines)
+      ref.current.style.height = `${86 + 16 * countLines(ref.current)}px`;
     }
-  });
+  }, [value]);
   return (
     <>
       <Box style={{position: 'relative'}}>
-        {placeholder && <Placeholder value={value}>{placeholder}</Placeholder>}
+        {placeholder && (
+          <Placeholder value={Boolean(value)}>{placeholder}</Placeholder>
+        )}
         <StyledTextArea
           disabled={disabled}
           name={name}

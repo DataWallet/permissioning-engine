@@ -18,22 +18,25 @@ function UseCaseCategoryFormContainer({
     categories,
     createCategory,
     editCategory,
+    fetching,
   } = UseCaseCategories.useContainer();
 
   const [form, setForm] = useState(DEFAULT_FORM);
 
   useEffect(() => {
-    setForm(categories[useCaseCategoryId] || DEFAULT_FORM);
-  }, [categories, useCaseCategoryId]);
+    if (!fetching) {
+      setForm(categories[useCaseCategoryId] || DEFAULT_FORM);
+    }
+  }, [categories, fetching, useCaseCategoryId]);
 
-  const onSubmitUseCaseCategory = () => {
+  const onSubmitUseCaseCategory = async () => {
     const {id} = form;
     if (id) {
-      editCategory(form);
+      await editCategory(form);
       redirect(`/data/use-case-categories/${useCaseCategoryId}/use-cases`);
     } else {
-      createCategory(form);
-      redirect('/data');
+      const {id: newUseCaseCategoryId} = await createCategory(form);
+      redirect(`/data/use-case-categories/${newUseCaseCategoryId}/use-cases`);
     }
   };
 
@@ -55,6 +58,7 @@ function UseCaseCategoryFormContainer({
             {...form}
             onSubmit={onSubmitUseCaseCategory}
             onInputChange={handleInputChange}
+            fetching={fetching}
           />
         )}
       />
