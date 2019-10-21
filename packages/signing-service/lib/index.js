@@ -12,6 +12,7 @@ import {
   newRequest as handleNewRequest,
   updateRequest as handleUpdateRequest,
   newCompany as handleNewCompany,
+  userChoiceChange as handleUserChoiceChange,
 } from './handlers';
 import handleNewPublishedDraft from './handlers/new-published-draft';
 
@@ -46,6 +47,13 @@ createExpressApp({
     [TOPICS.NEW_PUBLISHED_DRAFT]: [
       ({body}) => ensureUserExists(body),
       handleNewPublishedDraft,
+    ],
+    [TOPICS.USER_CHOICE_CHANGE]: [
+      ({body}) => ensureUserExists(body),
+      (message, {accept, reject}, opts) =>
+        handleUserChoiceChange(message, opts)
+          .then(() => accept())
+          .catch(e => console.log(e) || accept(e)),
     ],
   },
 })

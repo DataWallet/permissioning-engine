@@ -7,13 +7,21 @@ import TOPICS from '../topics';
  *
  * @returns {{ topic: TOPICS.OPT_OUT_FROM_USECASES, body: OptOutBody, correlationId: string}}
  */
-export function newOptOutFromUseCases({userId, useCaseIds, correlationId}) {
+export function newUserChoiceChange({
+  userId,
+  companyId,
+  useCaseId,
+  correlationId,
+  optIn,
+}) {
   return {
-    topic: TOPICS.OPT_OUT_FROM_USECASES,
+    topic: TOPICS.USER_CHOICE_CHANGE,
     correlationId,
     body: {
       userId,
-      useCaseIds,
+      companyId,
+      useCaseId,
+      optIn,
     },
   };
 }

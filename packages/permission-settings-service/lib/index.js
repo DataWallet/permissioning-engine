@@ -35,8 +35,11 @@ createExpressApp({
     schemaName: config.postgresSchema,
   },
   busMessagesHandlers: {
-    [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK]: () => {},
-    [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_ERR]: () => {},
+    [TOPICS.COSMOS_USER_CHOICE_CHANGE_OK]: (message, {accept, reject}) => {
+      // todo: track activity
+      console.log('> COSMOS_USER_CHOICE_CHANGE_OK');
+      accept();
+    },
     [TOPICS.COSMOS_NEW_REQUEST_OK]: async (message, {accept, reject}) =>
       handleNewRequest(message)
         .then(() => accept())

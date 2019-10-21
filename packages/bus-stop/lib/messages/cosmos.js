@@ -8,22 +8,26 @@ import TOPICS from '../topics';
  *
  * @returns {{ topic: TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK, body: Body, correlationId: string}}
  */
-export function newCosmosOptOutFromUseCasesOk({
-  useCaseIds,
-  transactionHash,
+export function newCosmosUserChoiceChangeOK({
+  userId,
+  companyId,
   correlationId,
+  useCaseId,
+  optIn,
+  txDetails,
 }) {
   return {
-    topic: TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK,
+    topic: TOPICS.COSMOS_USER_CHOICE_CHANGE_OK,
     correlationId,
     body: {
-      useCaseIds,
-      transactionHash,
+      userId,
+      companyId,
+      useCaseId,
+      optIn,
+      txDetails,
     },
   };
 }
-
-export function newCosmosOptInToUseCasesOk() {}
 
 const {COSMOS_NEW_REQUEST_OK, COSMOS_UPDATE_REQUEST_STATUS_OK} = TOPICS;
 /**
