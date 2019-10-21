@@ -11,7 +11,7 @@ import {postgresSchema} from '../config';
  *
  * @returns {DataSource}
  */
-const dataSource = row => {
+export const dataSource = row => {
   if (!row) {
     return null;
   }
