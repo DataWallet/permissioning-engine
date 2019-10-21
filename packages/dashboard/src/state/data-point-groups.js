@@ -48,11 +48,11 @@ export function useDataPointGroups() {
     }
   }
 
-  async function editDataPointGroups({id, title, description}) {
+  async function editDataPointGroups({id, title, description, dataSources}) {
     setFetching(true);
     const response = await fetch(`/data_point_groups/${id}`, {
       method: 'PUT',
-      body: JSON.stringify({title, description}),
+      body: JSON.stringify({title, description, dataSources}),
     });
     const result = await response.json();
     setFetching(false);
