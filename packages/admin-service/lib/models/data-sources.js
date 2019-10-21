@@ -35,12 +35,14 @@ export async function get(id) {
   return dataSource(result.rows[0]);
 }
 
-export async function getAll() {
+export async function getAll({companyId}) {
   const result = await query(
     `
     SELECT *
     FROM ${postgresSchema}data_sources
+    WHERE company_id=$1
     `,
+    [companyId],
   );
   return result.rows.map(dataSource);
 }
@@ -50,11 +52,11 @@ export async function create({title, description, companyId}) {
     const result = await transactionQuery(
       `
       INSERT INTO ${postgresSchema}data_sources
-      (title, description)
-      VALUES ($1, $2)
+      (title, description, company_id)
+      VALUES ($1, $2, $3)
       RETURNING *
       `,
-      [title, description],
+      [title, description, companyId],
     );
     const ds = dataSource(result.rows[0]);
     await transactionQuery(

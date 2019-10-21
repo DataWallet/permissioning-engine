@@ -11,7 +11,7 @@ const router = Router();
 router
   .use(jwtAuthenticate)
   .get('/', async (req, res) => {
-    res.json(await getAll());
+    res.json(await getAll({companyId: req.user.companyId}));
   })
   .post('/', async (req, res) => {
     res.json(await create({...req.body, companyId: req.user.companyId}));

@@ -55,7 +55,7 @@ export async function get(id) {
   return useCase(result.rows[0]);
 }
 
-export async function getAll() {
+export async function getAll({companyId}) {
   const result = await query(
     `
     SELECT u.*,
@@ -67,7 +67,9 @@ export async function getAll() {
       WHERE u.id=udp.use_case_id
     ) as data_point_groups
     FROM ${postgresSchema}use_case u
+    WHERE company_id=$1
     `,
+    [companyId],
   );
 
   return result.rows.map(useCase);
@@ -100,13 +102,14 @@ export async function create({
   requiredMessage,
   useCaseCategoryId,
   dataPointGroups,
+  companyId,
 }) {
   return withTransaction(async transactionQuery => {
     const result = await transactionQuery(
       `
       INSERT INTO ${postgresSchema}use_case
-      (title, short_description, long_description, opt_in_by_default, warning_message, required_message, use_case_category_id)
-      VALUES ($1, $2, $3, $4, $5, $6, $7)
+      (title, short_description, long_description, opt_in_by_default, warning_message, required_message, use_case_category_id, company_id)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
       RETURNING *
       `,
       [
@@ -117,6 +120,7 @@ export async function create({
         warningMessage,
         requiredMessage,
         useCaseCategoryId,
+        companyId,
       ],
     );
     const useCaseRow = useCase(result.rows[0]);

@@ -25,9 +25,10 @@ export const dataPointGroups = row => {
   };
 };
 
-export async function getAll() {
+export async function getAll({companyId}) {
   const result = await query(
-    `SELECT * FROM ${postgresSchema}data_point_groups`,
+    `SELECT * FROM ${postgresSchema}data_point_groups WHERE company_id=$1`,
+    [companyId],
   );
   return result.rows.map(dataPointGroups);
 }
@@ -37,11 +38,11 @@ export async function create({title, description, dataObjectId, companyId}) {
     const result = await transactionQuery(
       `
       INSERT INTO ${postgresSchema}data_point_groups
-      (title, description, data_object_id)
-      VALUES ($1, $2, $3)
+      (title, description, data_object_id, company_id)
+      VALUES ($1, $2, $3, $4)
       RETURNING *
       `,
-      [title, description, dataObjectId],
+      [title, description, dataObjectId, companyId],
     );
 
     const dpg = dataPointGroups(result.rows[0]);
