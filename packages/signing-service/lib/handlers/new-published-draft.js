@@ -184,6 +184,6 @@ export default async function handleNewPublishedDraft(
     await send(PublishedDraftSuccess.serialize(draft));
   } catch (e) {
     // TODO logging
-    reject();
+    reject(e);
   }
 }
