@@ -1,10 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
+import keys from 'lodash/keys';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import FormField from '../../../components/form-field';
 import TextArea from '../../../components/text-area';
+import Select from '../../../components/select';
 
 export default function DataObjectForm({
   id,
@@ -12,6 +14,9 @@ export default function DataObjectForm({
   description,
   dataObjectId,
   onInputChange,
+  selectedDataSources,
+  onSelectChange,
+  dataSources,
   onSubmit,
 }) {
   return (
@@ -66,7 +71,10 @@ export default function DataObjectForm({
             onChange={onInputChange}
           />
         </Box>
-        <Box pad={{horizontal: 'large', vertical: 'medium'}}>
+        <Box
+          pad={{horizontal: 'large', vertical: 'medium'}}
+          border={{side: 'bottom', color: 'light-2'}}
+        >
           <TextArea
             placeholder="Description"
             value={description}
@@ -74,10 +82,37 @@ export default function DataObjectForm({
             onChange={onInputChange}
           />
         </Box>
+        <Box pad={{horizontal: 'large', vertical: 'medium'}}>
+          <Select
+            isMulti
+            isSearchable
+            placeholder="Choose data sources"
+            name="dataSources"
+            onChange={onSelectChange}
+            value={selectedDataSources}
+            options={
+              dataSources &&
+              keys(dataSources).map(key => ({
+                value: dataSources[key].id,
+                label: dataSources[key].title,
+              }))
+            }
+          />
+        </Box>
       </Box>
     </Box>
   );
 }
+
+const dataSourcesPropTypes = {
+  id: PropTypes.string,
+  title: PropTypes.string,
+  description: PropTypes.string,
+};
+DataObjectForm.defaultProps = {
+  dataSources: {},
+  selectedDataSources: [],
+};
 
 DataObjectForm.propTypes = {
   id: PropTypes.string.isRequired,
@@ -86,4 +121,7 @@ DataObjectForm.propTypes = {
   dataObjectId: PropTypes.string.isRequired,
   onInputChange: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
+  onSelectChange: PropTypes.func.isRequired,
+  dataSources: PropTypes.arrayOf(PropTypes.shape(dataSourcesPropTypes)),
+  selectedDataSources: PropTypes.arrayOf(PropTypes.shape(dataSourcesPropTypes)),
 };
