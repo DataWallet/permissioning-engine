@@ -1,6 +1,8 @@
 import passport from 'passport';
 import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
+import {send} from '@datawallet/bus-stop';
+import {NewPublishedDraft} from '@datawallet/bus-stop/lib/messages/draft';
 import {getAll, create} from '../models/draft';
 
 const router = Router();
@@ -16,7 +18,15 @@ router
     '/',
     passport.authenticate('jwt', {session: false}),
     wrapRoute(async (req, res) => {
-      res.json(await create(req.body));
+      const draft = await create(req.body);
+      await send(
+        NewPublishedDraft.serialize({
+          ...draft.draftJson,
+          userId: req.user.id,
+          companyId: req.user.companyId,
+        }),
+      );
+      res.json(draft);
     }),
   );
 

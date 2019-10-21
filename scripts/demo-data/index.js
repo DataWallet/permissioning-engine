@@ -6,25 +6,20 @@ import {
   setUserIdentity,
   addAccountToRole,
 } from '../../packages/server/lib/services/rbac';
+
+import {NewPublishedDraft} from '@datawallet/bus-stop/lib/messages/draft';
 import {
-  getUseCases,
-  addUseCases,
-  addDataPointGroupsToUseCases,
-} from '../../packages/server/lib/routes/use-cases';
+  sendSignedMessage,
+  adminData,
+} from '../../packages/signing-service/lib/services/cosmos/send-signed-message';
 import {
-  getDataPointGroups,
-  addDataPointGroups,
-} from '../../packages/server/lib/routes/data-point-groups';
-import {setCategory} from '../../packages/server/lib/services/use-case-categories-storage';
+  createMessagesFromDraft,
+  addSenderToMessages,
+} from '../../packages/signing-service/lib/handlers/new-published-draft';
 
 const {readFile} = promises;
 
-const files = [
-  'roles.json',
-  './use_case.json',
-  'category.json',
-  'data_point.json',
-];
+const files = ['roles.json', 'draft.json'];
 
 async function run(msg, cb) {
   process.stdout.write('\n' + msg);
@@ -46,7 +41,7 @@ async function run(msg, cb) {
 async function main() {
   console.log(`\n${chalk.whiteBright('Creating demo data in Cosmos...')}`);
 
-  const [roles, useCases, categories, dataPointGroups] = await Promise.all(
+  const [roles, draft] = await Promise.all(
     files.map(file =>
       readFile(join(__dirname, file))
         .then(b => b.toString())
@@ -74,62 +69,16 @@ async function main() {
     }
   }
 
-  const ucLog = `adding ${useCases.length} usecases...`;
-  await run(ucLog, addUseCases(useCases));
-
-  const dpgLog = `adding ${dataPointGroups.length} data point groups...`;
-  await run(dpgLog, addDataPointGroups(dataPointGroups));
-
-  const dgLog = `adding data point groups to use cases...`;
-
-  const {useCases: loadedUseCases} = await getUseCases();
-  const loadedDataPoints = await getDataPointGroups();
-
-  const msgs = [];
-  for (const useCase of useCases) {
-    const {useCase: luc} = loadedUseCases.find(
-      ({useCase: luc}) =>
-        luc.name === useCase.name &&
-        luc.shortDescription === useCase.shortDescription &&
-        luc.longDescription === useCase.longDescription,
+  const dLog = `publishing draft`;
+  await run(dLog, async () => {
+    const messages = createMessagesFromDraft(
+      {dataPointGroups: [], useCases: []},
+      draft,
     );
-
-    for (const dpgId of useCase.dataPointsIds) {
-      const dpg = dataPointGroups.find(e => e.id === dpgId);
-      const {id} = loadedDataPoints.find(
-        e => e.name === dpg.name && e.description === dpg.description,
-      );
-      msgs.push({useCaseId: luc.id, dataPointGroupId: id});
-    }
-  }
-  await run(dgLog, addDataPointGroupsToUseCases(msgs));
-
-  const cLog = `adding ${categories.length} categories...`;
-
-  await run(cLog, async () => {
-    for (const category of categories) {
-      const loadedUseCaseIds = category.useCaseIds.map(id => {
-        const useCase = useCases.find(uc => uc.id === id);
-        const loadedUseCase = loadedUseCases.find(
-          ({useCase: luc}) =>
-            luc.name === useCase.name &&
-            luc.shortDescription === useCase.shortDescription &&
-            luc.longDescription === useCase.longDescription,
-        );
-        return loadedUseCase.useCase.id;
-      });
-
-      const cat = {
-        id: category.name
-          .toLowerCase()
-          .split(' ')
-          .join('_'),
-        name: category.name,
-        description: category.description,
-        useCaseIds: loadedUseCaseIds,
-      };
-      await setCategory(cat.id, cat);
-    }
+    await sendSignedMessage(
+      addSenderToMessages(messages, adminData.cosmosAddress),
+      'http://localhost:1317',
+    );
   });
 }
 

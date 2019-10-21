@@ -1,7 +1,8 @@
 import {MsgSetUserIdentity} from '../services/cosmos/messages';
 
-import sendSignedMessage, {
+import {
   adminData,
+  sendSignedMessage,
 } from '../services/cosmos/send-signed-message';
 
 /* eslint-disable import/prefer-default-export */

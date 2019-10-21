@@ -4,7 +4,7 @@ import {getOne as getCluster} from '../../models/cluster';
 import {setUserIdentity} from '../../methods/identity';
 import {generateWallet} from './lunie-wrapper';
 import {MsgSetUserIdentity} from './messages';
-import sendSignedMessage, {adminData} from './send-signed-message';
+import {sendSignedMessage, adminData} from './send-signed-message';
 
 export async function getOrGenerateWallet(userId) {
   let wallet = await getWallet(userId);

@@ -1,8 +1,9 @@
 import debugConfig from 'debug';
 import {v4} from 'uuid';
 
-import sendSignedMessage, {
+import {
   adminData,
+  sendSignedMessage,
 } from '../services/cosmos/send-signed-message';
 import {
   MsgAddDataPointGroupRequestToUser,

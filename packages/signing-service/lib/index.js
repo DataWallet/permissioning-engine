@@ -13,6 +13,7 @@ import {
   updateRequest as handleUpdateRequest,
   newCompany as handleNewCompany,
 } from './handlers';
+import handleNewPublishedDraft from './handlers/new-published-draft';
 
 const serviceName = 'signing-service';
 const log = debugConfig(`${serviceName}:index`);
@@ -42,6 +43,10 @@ createExpressApp({
       handleNewCompany(message)
         .then(() => accept())
         .catch(e => reject(e)),
+    [TOPICS.NEW_PUBLISHED_DRAFT]: [
+      ({body}) => ensureUserExists(body),
+      handleNewPublishedDraft,
+    ],
   },
 })
   .then(app => {

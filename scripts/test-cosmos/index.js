@@ -15,10 +15,6 @@ async function main() {
   assert.equal(5, loadedDataPoints.length);
   console.log(`There should be 5 data point groups ${chalk.green('OK')}`);
 
-  const categories = await getCategories();
-  assert.equal(5, categories.length);
-  console.log(`There should be 5 categories ${chalk.green('OK')}`);
-
   console.log(`\n${chalk.whiteBright('Tests finished.')}\n`);
 }
 

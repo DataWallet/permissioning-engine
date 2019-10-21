@@ -1,0 +1,68 @@
+{
+  "useCases": [
+    {
+      "dataPointGroups": [
+        {
+          "description": "Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.",
+          "id": "1",
+          "name": "GM ID account and vehicle information"
+        },
+        {
+          "description": "Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.",
+          "id": "2",
+          "name": "GM Onstar Services information"
+        }
+      ],
+      "useCase": {
+        "id": "1",
+        "longDescription": "Long1",
+        "name": "Gps Coords",
+        "optInByDefault": true,
+        "requiredMessage": "required",
+        "shortDescription": "Desc1",
+        "warningMessage": "warningMessage"
+      }
+    },
+    {
+      "dataPointGroups": [
+        {
+          "description": "Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.",
+          "id": "1",
+          "name": "GM ID account and vehicle information"
+        },
+        {
+          "description": "Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.",
+          "id": "2",
+          "name": "GM Onstar Services information"
+        }
+      ],
+      "useCase": {
+        "id": "2",
+        "longDescription": "Long1",
+        "name": "Abs Metrics",
+        "optInByDefault": true,
+        "requiredMessage": "false",
+        "shortDescription": "Desc1",
+        "warningMessage": ""
+      }
+    },
+    {
+      "dataPointGroups": [
+        {
+          "description": "Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.",
+          "id": "2",
+          "name": "GM Onstar Services information"
+        }
+      ],
+      "useCase": {
+        "id": "3",
+        "longDescription": "Long1",
+        "name": "Gas Consumption",
+        "optInByDefault": true,
+        "requiredMessage": "false",
+        "shortDescription": "Desc1",
+        "warningMessage": ""
+      }
+    }
+  ]
+}
