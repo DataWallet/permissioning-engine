@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import PropTypes from 'prop-types';
 import {Box, CheckBox} from 'grommet';
-import keys from 'lodash/keys';
+import values from 'lodash/values';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import FormField from '../../../components/form-field';
@@ -168,9 +168,9 @@ export default function UseCaseForm({
                 value={selectedDataPointGroups}
                 options={
                   dataPointGroups &&
-                  keys(dataPointGroups).map(key => ({
-                    value: dataPointGroups[key].id,
-                    label: dataPointGroups[key].title,
+                  values(dataPointGroups).map(dpg => ({
+                    value: dpg.id,
+                    label: dpg.title,
                   }))
                 }
               />

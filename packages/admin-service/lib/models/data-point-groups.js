@@ -40,7 +40,9 @@ export async function getAll({companyId}) {
       where dpg.id=dpgds.data_point_group_id
     ) as data_sources
     FROM ${postgresSchema}data_point_groups dpg
+    WHERE company_id=$1
     `,
+    [companyId],
   );
   return result.rows.map(dataPointGroups);
 }
@@ -73,10 +75,7 @@ export async function create({
       [companyId, dpg.id],
     );
     if (dataSources.length) {
-      const dataSourcesRows = dataSources.map(ds => [
-        Number(dpg.id),
-        Number(ds.id),
-      ]);
+      const dataSourcesRows = dataSources.map(ds => [dpg.id, ds.id]);
       await transactionQuery(
         `
         INSERT INTO ${postgresSchema}data_point_groups_data_sources

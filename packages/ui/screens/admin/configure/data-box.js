@@ -77,13 +77,17 @@ export default function DataBox({
                 {description}
               </Text>
             </Box>
-            {dataSources && (
+            {dataSources.length && (
               <Box
                 pad={{horizontal: 'medium', top: 'medium'}}
-                border={{
-                  side: 'top',
-                  color: 'light-2',
-                }}
+                border={
+                  !lastElement
+                    ? {
+                        side: 'top',
+                        color: 'light-2',
+                      }
+                    : null
+                }
                 direction="row"
                 gap="small"
               >
