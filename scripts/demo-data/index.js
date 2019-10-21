@@ -8,7 +8,14 @@ import {
 } from '../../packages/server/lib/services/rbac';
 
 import {NewPublishedDraft} from '@datawallet/bus-stop/lib/messages/draft';
-import publishDraft from '../../packages/signing-service/lib/handlers/new-published-draft';
+import {
+  sendSignedMessage,
+  adminData,
+} from '../../packages/signing-service/lib/services/cosmos/send-signed-message';
+import {
+  createMessagesFromDraft,
+  addSenderToMessages,
+} from '../../packages/signing-service/lib/handlers/new-published-draft';
 
 const {readFile} = promises;
 
@@ -63,19 +70,16 @@ async function main() {
   }
 
   const dLog = `publishing draft`;
-  await run(
-    dLog,
-    publishDraft(
-      NewPublishedDraft.serialize(draft),
-      {
-        accept: () => Promise.resolve(),
-        reject: e => Promise.reject(e),
-      },
-      {
-        cluster: {cosmosRestUrl: 'http://localhost:1317'},
-      },
-    ),
-  );
+  await run(dLog, async () => {
+    const messages = createMessagesFromDraft(
+      {dataPointGroups: [], useCases: []},
+      draft,
+    );
+    await sendSignedMessage(
+      addSenderToMessages(messages, adminData.cosmosAddress),
+      'http://localhost:1317',
+    );
+  });
 }
 
 main()
