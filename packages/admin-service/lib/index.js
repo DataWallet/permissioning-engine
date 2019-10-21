@@ -38,6 +38,9 @@ createExpressApp({
         reject();
       }
     },
+    [TOPICS.PUBLISHED_DRAFT_SUCCESS]: (message, {accept}) => {
+      accept();
+    },
   },
   passportStrategies: strategies,
   postgres: {
