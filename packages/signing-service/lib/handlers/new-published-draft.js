@@ -174,10 +174,12 @@ export default async function handleNewPublishedDraft(
   const messages = createMessagesFromDraft({dataPointGroups, useCases}, draft);
 
   try {
-    await sendSignedMessage(
-      addSenderToMessages(messages, adminData.cosmosAddress),
-      cluster.cosmosRestUrl,
-    );
+    if (messages.length > 0) {
+      await sendSignedMessage(
+        addSenderToMessages(messages, adminData.cosmosAddress),
+        cluster.cosmosRestUrl,
+      );
+    }
     accept();
     await send(PublishedDraftSuccess.serialize(draft));
   } catch (e) {
