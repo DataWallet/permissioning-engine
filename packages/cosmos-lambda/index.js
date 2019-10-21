@@ -1,9 +1,3 @@
-import {continueMigration} from './migration';
+const {continueMigration} = require('esm')(module)('./migration');
 
-// module.exports.handler = () => migration.continueMigration();
-
-const main = async () => {
-  await continueMigration();
-};
-
-main();
+module.exports.handler = continueMigration;

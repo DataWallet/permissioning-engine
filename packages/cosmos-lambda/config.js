@@ -1,10 +1,9 @@
-export const aws = {
-  accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-  secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-  bucketName: process.env.BUCKET_NAME || 'cosmos-test.pnyks.com',
+import {DOMAIN} from '@datawallet/constants/urls';
+
+const aws = {
+  accessKeyId: process.env.ACCESS_KEY_ID,
+  secretAccessKey: process.env.SECRET_ACCESS_KEY,
+  bucketName: process.env.BUCKET_NAME || `cosmos-test.${DOMAIN}.com`,
 };
 
-export const server = {
-  cosmosUrl: process.env.COSMOS_URL || 'http://localhost:1317',
-  companyId: process.env.COMPANY_ID,
-};
+export default aws;

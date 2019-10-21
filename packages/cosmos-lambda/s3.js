@@ -1,6 +1,7 @@
-import {S3} from 'aws-sdk';
 import {isLive} from '@datawallet/constants/environment';
-import {aws, server} from './config';
+import {S3} from 'aws-sdk';
+import {basename} from 'path';
+import aws from './config';
 
 const awsCredentials = isLive
   ? {}
@@ -16,11 +17,9 @@ const s3 = new S3({
   ...(awsCredentials || {}),
 });
 
-const buildKey = (dateString, blockHeight) => {
+const buildKey = (dateString, blockHeight, companyId) => {
   const date = new Date(dateString);
-  return `company=${
-    server.companyId
-  }/year=${date.getFullYear()}/month=${date.getMonth() +
+  return `company=${companyId}/year=${date.getFullYear()}/month=${date.getMonth() +
     1}/day=${date.getDate()}/${blockHeight}.json`;
 };
 
@@ -30,8 +29,13 @@ const buildBody = transactions => {
     .join('\r\n');
 };
 
-export const storeInS3 = async (timestamp, blockHeight, transactions) => {
-  const key = buildKey(timestamp, blockHeight);
+export const storeInS3 = async (
+  timestamp,
+  blockHeight,
+  transactions,
+  companyId,
+) => {
+  const key = buildKey(timestamp, blockHeight, companyId);
   const body = buildBody(transactions);
 
   const params = {
@@ -43,10 +47,6 @@ export const storeInS3 = async (timestamp, blockHeight, transactions) => {
   await s3.putObject(params).promise();
 };
 
-const getLastFolderInPath = folder => {
-  return folder.match(/([^]*)\/*$/)[1];
-};
-
 export const getFiles = async folder => {
   const params = {
     Bucket: aws.bucketName,
@@ -55,7 +55,7 @@ export const getFiles = async folder => {
   };
 
   const data = await s3.listObjectsV2(params).promise();
-  const files = data.Contents.map(({Key}) => getLastFolderInPath(Key));
+  const files = data.Contents.map(({Key}) => basename(Key));
   return files;
 };
 
@@ -65,11 +65,7 @@ export const getSubFolders = async folder => {
     Delimiter: '/',
     Prefix: `${folder}/`,
   };
-
   const data = await s3.listObjectsV2(params).promise();
-  const folders = data.CommonPrefixes.map(({Prefix}) =>
-    getLastFolderInPath(Prefix),
-  );
-
+  const folders = data.CommonPrefixes.map(({Prefix}) => basename(Prefix));
   return folders;
 };
