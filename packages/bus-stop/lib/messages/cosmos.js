@@ -2,11 +2,17 @@ import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
 import TOPICS from '../topics';
 
 /**
- * @typedef {{ useCaseIds: string[], transactionHash: string }} Body
+ * @typedef {{
+ *  userId: string,
+ *  companyId: string,
+ *  useCaseId: string,
+ *  optIn: bool,
+ *  txDetails: {[x: string]: any}
+ * }} NewChoiceChange
  *
- * @param {{ useCaseIds: string[], transactionHash: string, correlationId: string }} param0
+ * @param { NewChoiceChange & {correlationId: string} } param0
  *
- * @returns {{ topic: TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK, body: Body, correlationId: string}}
+ * @returns {{topic: string, body: NewChoiceChange, correlationId:string}}
  */
 export function newCosmosUserChoiceChangeOK({
   userId,

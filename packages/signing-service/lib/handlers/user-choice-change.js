@@ -8,23 +8,33 @@ import {
 } from '../services/cosmos/messages';
 import {sendSignedMessage} from '../services/cosmos/send-signed-message';
 
+export function getCosmosMessage({userId, useCaseId, sender, optIn}) {
+  const message = optIn
+    ? MsgOptInToUseCase({
+        user: userId,
+        useCaseId,
+        sender,
+      })
+    : MsgOptOutFromUseCase({
+        user: userId,
+        useCaseId,
+        sender,
+      });
+  return message;
+}
+
 export default async function handleUserChoiceChange(
   {body, correlationId},
   {wallet, cluster},
 ) {
   const {userId, companyId, useCaseId, optIn} = body;
 
-  const message = optIn
-    ? MsgOptInToUseCase({
-        user: userId,
-        useCaseId,
-        sender: wallet.cosmosAddress,
-      })
-    : MsgOptOutFromUseCase({
-        user: userId,
-        useCaseId,
-        sender: wallet.cosmosAddress,
-      });
+  const message = getCosmosMessage({
+    userId,
+    useCaseId,
+    sender: wallet.cosmosAddress,
+    optIn,
+  });
 
   const txHash = await sendSignedMessage(message, cluster.cosmoRestUrl, wallet);
   const txData = await cosmosFetch(cluster.cosmosRestUrl, `txs/${txHash}`);
