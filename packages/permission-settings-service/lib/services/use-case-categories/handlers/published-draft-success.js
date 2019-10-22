@@ -38,7 +38,7 @@ export default async function handleUpdateUseCaseCategories(
   const dtos = mappingToCatogryDtos(mapping, byId);
 
   try {
-    // TODO delete old categories
+    await repository.deleteCategories();
     await storeDtos(dtos, repository.setCategory);
     accept();
   } catch (e) {

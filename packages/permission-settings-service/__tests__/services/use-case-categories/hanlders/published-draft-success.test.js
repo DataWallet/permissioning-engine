@@ -139,17 +139,20 @@ test('handleUpdateUseCaseCategories', async t => {
   const reject = sinon.spy();
 
   const setCategory = sinon.stub().returns(Promise.resolve());
+  const deleteCategories = sinon.stub().returns(Promise.resolve());
 
   await handleUpdateUseCaseCategories(
     message,
     {accept, reject},
     {
-      repository: {setCategory},
+      repository: {deleteCategories, setCategory},
     },
   );
 
   t.true(accept.called);
   t.false(reject.called);
+
+  t.true(deleteCategories.called);
 
   t.true(setCategory.called);
 
