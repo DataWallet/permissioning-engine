@@ -93,7 +93,7 @@ test('handles a choice change', async t => {
     },
   };
 
-  const cosmosFetchMock = sinon.stub(cosmosFetch, 'default').returns({
+  sinon.stub(cosmosFetch, 'default').returns({
     height: 5,
     tx: {
       value: {
