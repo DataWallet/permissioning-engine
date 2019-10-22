@@ -3,7 +3,6 @@ import debugFactory from 'debug';
 import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {send} from '@datawallet/bus-stop';
-import TOPICS from '@datawallet/bus-stop/lib/topics';
 import {newUserChoiceChange} from '@datawallet/bus-stop/lib/messages/usecase';
 
 import fetch from '../reading-service-fetch';

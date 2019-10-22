@@ -53,7 +53,7 @@ createExpressApp({
       (message, {accept, reject}, opts) =>
         handleUserChoiceChange(message, opts)
           .then(() => accept())
-          .catch(e => console.log(e) || accept(e)),
+          .catch(e => reject(e)),
     ],
   },
 })
