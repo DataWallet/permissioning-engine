@@ -18,9 +18,13 @@ import {
   newRequest as handleNewRequest,
   updateRequest as handleUpdateRequest,
 } from './services/requests/handlers';
+import handlePublishedDraftSuccess from './services/use-case-categories/handlers/published-draft-success';
+import repositoryMiddlewareFactory from './repository/middleware/bus';
 
 const serviceName = 'permission-settings-service';
 const log = debugConfig('permission-settings-service:index');
+
+const repositoryMiddleware = repositoryMiddlewareFactory();
 
 createExpressApp({
   serviceName,
@@ -44,6 +48,10 @@ createExpressApp({
       handleUpdateRequest(message)
         .then(() => accept())
         .catch(e => reject(e)),
+    [TOPICS.PUBLISHED_DRAFT_SUCCESS]: [
+      repositoryMiddleware,
+      handlePublishedDraftSuccess,
+    ],
   },
   passportStrategies: strategies,
 })

@@ -16,7 +16,8 @@
   "ava": {
     "require": [
       "esm"
-    ]
+    ],
+    "files": "__tests__/**/*.test.js"
   },
   "repository": {
     "type": "git",
@@ -25,7 +26,7 @@
   "scripts": {
     "dev": "DEBUG=permission-settings-service:* nodemon --watch lib -r esm lib/index.js",
     "start": "DEBUG=permission-settings-service:* node -r esm lib/index.js",
-    "test": "ava || exit 0"
+    "test": "ava"
   },
   "dependencies": {
     "@datawallet/bus-stop": "^0.0.0",
@@ -46,9 +47,11 @@
     "morgan": "^1.9.1",
     "passport": "^0.4.0",
     "passport-jwt": "^4.0.0",
+    "ramda": "^0.26.1",
     "redis": "^2.8.0"
   },
   "devDependencies": {
+    "@types/sinon": "^7.5.0",
     "ava": "^1.4.1",
     "esm": "^3.2.25",
     "nodemon": "^1.18.11",

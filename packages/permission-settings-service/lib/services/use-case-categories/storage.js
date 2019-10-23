@@ -23,3 +23,7 @@ export function setCategory(id, value) {
 export function deleteCategory(id) {
   return redis.hdel(CATEGORIES_HASH_NAME, id);
 }
+
+export function deleteCategories() {
+  return redis.del(CATEGORIES_HASH_NAME);
+}

@@ -203,6 +203,7 @@ ci: lint test test-cosmos integration-test
 
 .PHONY: initialize-data
 initialize-data: deps
+	docker-compose up -d redis
 	node -r esm scripts/demo-data
 
 .PHONY: check-ports
