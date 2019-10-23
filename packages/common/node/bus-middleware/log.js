@@ -1,15 +1,13 @@
 import dotenv from 'dotenv';
 import winston from 'winston';
 import {Loggly, flushLogsAndExit} from 'winston-loggly-bulk';
-import {releaseStage} from '@datawallet/constants/environment';
+import {releaseStage, isDev} from '@datawallet/constants/environment';
 
 dotenv.config();
 
-const ENV = releaseStage();
+const STAGE = releaseStage();
 
-const IS_DEV = ENV !== 'production' && ENV !== 'staging';
-
-if (!IS_DEV) {
+if (!isDev) {
   const handler = () => {
     // eslint-disable-next-line no-console
     console.log('SIGINT received, flushing logs and exiting');
@@ -40,27 +38,27 @@ const cliFormatter = format.combine(
 );
 
 const transports = [
-  IS_DEV
+  isDev
     ? new winston.transports.Console()
     : new Loggly({
         token: process.env.LOGGLY_TOKEN,
         subdomain: process.env.LOGGLY_SUBDOMAIN,
-        tags: ['Winston-NodeJS', ENV, GROUP_TAG],
+        tags: ['Winston-NodeJS', STAGE, GROUP_TAG],
         json: true,
       }),
 ];
 
 const defaultLogger = winston.createLogger({
-  level: process.env.LOG_LEVEL || ENV === 'development' ? 'debug' : 'info',
+  level: process.env.LOG_LEVEL || STAGE === 'development' ? 'debug' : 'info',
   format: format.combine(
     format.splat(),
     format.metadata(),
     format.timestamp(),
     format.errors({stack: true}),
-    IS_DEV ? cliFormatter : format.json(),
+    isDev ? cliFormatter : format.json(),
   ),
   defaultMeta: {
-    releaseStage: ENV,
+    releaseStage: STAGE,
   },
   transports,
 });
