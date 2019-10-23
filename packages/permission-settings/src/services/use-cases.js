@@ -51,17 +51,17 @@ export async function getUseCaseCategories(fetch) {
   return result;
 }
 
-export async function optOutFromUseCase(user, useCaseId, fetch) {
-  await fetch(`users/${user}/opt-out-from-use-case`, {
+export async function optOutFromUseCases(user, useCaseIds, fetch) {
+  await fetch(`users/${user}/opt-out-from-use-cases`, {
     method: 'POST',
-    body: JSON.stringify(useCaseId),
+    body: JSON.stringify(useCaseIds),
   });
 }
 
-export async function optInToUseCase(user, useCaseId, fetch) {
-  await fetch(`users/${user}/opt-in-to-use-case`, {
+export async function optInToUseCases(user, useCaseIds, fetch) {
+  await fetch(`users/${user}/opt-in-to-use-cases`, {
     method: 'POST',
-    body: JSON.stringify(useCaseId),
+    body: JSON.stringify(useCaseIds),
   });
 }
 
