@@ -32,7 +32,7 @@ export const getBlock = async (height, cosmosRestUrl) => {
   const {time} = json.block_meta.header;
   let transactions = [];
   if (txs && txs.length > 0) {
-    const decodedHashes = await Promise.all(txs.map(decodeTransactionHash));
+    const decodedHashes = txs.map(decodeTransactionHash);
     transactions = await Promise.all(
       decodedHashes.map(hash => getTransaction(hash, cosmosRestUrl)),
     );
