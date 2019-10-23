@@ -1,5 +1,10 @@
 #!/usr/bin/env node -r esm
 
+// Reads a message from stdin and publishes it to --topic
+//
+// USAGE:
+// scripts/send-bus-msg-js --topic TheTopic < message.json
+
 import {readFileSync} from 'fs';
 import {v4 as uuid} from 'uuid';
 import {argv} from 'yargs';
