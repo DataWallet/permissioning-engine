@@ -97,9 +97,6 @@ export default async function createExpressApp({
         const wrappedHandler = async (message, delivery) => {
           const start = Date.now();
           const {body, correlationId} = message;
-          // const {userId} = body;
-          // const logStr = `[${userId}] :: [${correlationId ||
-          //   'local'}] | ${topic}`;
 
           const handlerLogger = addLogger({correlationId, body});
 
@@ -110,9 +107,6 @@ export default async function createExpressApp({
             }, Promise.resolve(null));
           } catch (e) {
             handlerLogger.log.error(e);
-            // process.stdout.write(
-            //   `${logStr} - ERROR:${e.message} ${Date.now() - start}ms\n`,
-            // );
           }
           handlerLogger.log.info(`Finished after ${Date.now() - start}ms\n`);
         };
