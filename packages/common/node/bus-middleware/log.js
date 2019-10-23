@@ -4,6 +4,8 @@ import {Loggly, flushLogsAndExit} from 'winston-loggly-bulk';
 
 dotenv.config();
 
+const ENV = process.env.NODE_ENV || 'development';
+
 const IS_DEV =
   process.env.NODE_ENV !== 'production' && process.env.NODE_ENV !== 'staging';
 
@@ -43,17 +45,13 @@ const transports = [
     : new Loggly({
         token: process.env.LOGGLY_TOKEN,
         subdomain: process.env.LOGGLY_SUBDOMAIN,
-        tags: [
-          'Winston-NodeJS',
-          process.env.NODE_ENV || 'development',
-          GROUP_TAG,
-        ],
+        tags: ['Winston-NodeJS', ENV, GROUP_TAG],
         json: true,
       }),
 ];
 
 const defaultLogger = winston.createLogger({
-  level: process.env.LOG_LEVEL || 'info',
+  level: process.env.LOG_LEVEL || ENV === 'development' ? 'debug' : 'info',
   format: format.combine(
     format.splat(),
     format.metadata(),
@@ -62,7 +60,7 @@ const defaultLogger = winston.createLogger({
     IS_DEV ? cliFormatter : format.json(),
   ),
   defaultMeta: {
-    environment: process.env.NODE_ENV || 'development',
+    environment: ENV,
   },
   transports,
 });
