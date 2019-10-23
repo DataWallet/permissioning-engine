@@ -6,6 +6,7 @@ import TOPICS from '../topics';
  *  userId: string,
  *  companyId: string,
  *  useCaseId: string,
+ *  useCaseName: string,
  *  optIn: bool,
  *  txDetails: {[x: string]: any}
  * }} NewChoiceChange
@@ -19,6 +20,7 @@ export function newCosmosUserChoiceChangeOK({
   companyId,
   correlationId,
   useCaseId,
+  useCaseName,
   optIn,
   txDetails,
 }) {
@@ -29,6 +31,7 @@ export function newCosmosUserChoiceChangeOK({
       userId,
       companyId,
       useCaseId,
+      useCaseName,
       optIn,
       txDetails,
     },

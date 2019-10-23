@@ -46,12 +46,20 @@ export default async function handleUserChoiceChange(
     params: txData.tx.value.msg[0].value,
   };
 
+  const {
+    useCase: {name},
+  } = await cosmosFetch(
+    cluster.cosmosRestUrl,
+    `permissions/use-cases/${useCaseId}`,
+  );
+
   await send(
     newCosmosUserChoiceChangeOK({
       userId,
       companyId,
       correlationId,
       useCaseId,
+      useCaseName: name,
       optIn,
       txDetails,
     }),
