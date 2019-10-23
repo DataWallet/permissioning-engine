@@ -28,7 +28,7 @@ export const storeDtos = (dtos, setCategory) =>
 export default async function handleUpdateUseCaseCategories(
   message,
   {accept, reject},
-  {repository},
+  {log, repository},
 ) {
   const draft = PublishedDraftSuccess.parse(message);
 
@@ -42,7 +42,7 @@ export default async function handleUpdateUseCaseCategories(
     await storeDtos(dtos, repository.setCategory);
     accept();
   } catch (e) {
-    // TODO error handling
+    log.error(e);
     reject();
   }
 }

@@ -12,6 +12,8 @@ import {receiver} from '@datawallet/bus-stop';
 import errorHandler from './express-middleware/error-handler';
 import correlationIdTracking from './express-middleware/request-tracking';
 
+import busLoggingMiddlewareFactory from './bus-middleware/log';
+
 logger.token('user', req =>
   typeof req.user === 'object' && req.user
     ? req.user.id
@@ -87,26 +89,26 @@ export default async function createExpressApp({
   if (usesBus) {
     const wrappedHandlers = Object.entries(busMessagesHandlers).reduce(
       (accum, [topic, handler]) => {
-        const handlers = Array.isArray(handler) ? handler : [handler];
+        const addLogger = busLoggingMiddlewareFactory({serviceName, topic});
+        const handlers = Array.isArray(handler)
+          ? [addLogger, ...handler]
+          : [addLogger, handler];
 
         const wrappedHandler = async (message, delivery) => {
           const start = Date.now();
           const {body, correlationId} = message;
-          const {userId} = body;
-          const logStr = `[${userId}] :: [${correlationId ||
-            'local'}] | ${topic}`;
+
+          const handlerLogger = addLogger({correlationId, body});
 
           try {
             await handlers.reduce(async (prev, fn) => {
               const result = await prev;
               return fn(message, delivery, result);
             }, Promise.resolve(null));
-            process.stdout.write(`${logStr} - ${Date.now() - start}ms\n`);
           } catch (e) {
-            process.stdout.write(
-              `${logStr} - ERROR:${e.message} ${Date.now() - start}ms\n`,
-            );
+            handlerLogger.log.error(e);
           }
+          handlerLogger.log.info(`Finished after ${Date.now() - start}ms\n`);
         };
 
         return {
