@@ -157,7 +157,7 @@ export function addSenderToMessages(messages, sender) {
 export default async function handleNewPublishedDraft(
   message,
   {accept, reject},
-  {cluster} = {cluster: {cosmosRestUrl: undefined}},
+  {cluster, log} = {cluster: {cosmosRestUrl: undefined}},
 ) {
   const draft = NewPublishedDraft.parse(message);
 
@@ -183,7 +183,7 @@ export default async function handleNewPublishedDraft(
     accept();
     await send(PublishedDraftSuccess.serialize(draft));
   } catch (e) {
-    // TODO logging
+    log.error(e);
     reject(e);
   }
 }
