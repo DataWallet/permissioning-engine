@@ -34,8 +34,11 @@ router.post(
   passport.authenticate('jwt', {session: false}),
   wrapRoute(async (req, res) => {
     const {userId} = req.params;
-    const {useCaseId} = req.body;
-    await send(newUserChoiceChange({userId, useCaseId, optIn: false}));
+    const {companyId} = req.user;
+    const useCaseId = req.body;
+    await send(
+      newUserChoiceChange({userId, companyId, useCaseId, optIn: false}),
+    );
     res.status(201).send();
   }),
 );
@@ -45,8 +48,11 @@ router.post(
   passport.authenticate('jwt', {session: false}),
   wrapRoute(async (req, res) => {
     const {userId} = req.params;
-    const {useCaseId} = req.body;
-    await send(newUserChoiceChange({userId, useCaseId, optIn: true}));
+    const {companyId} = req.user;
+    const useCaseId = req.body;
+    await send(
+      newUserChoiceChange({userId, companyId, useCaseId, optIn: true}),
+    );
     res.status(201).send();
   }),
 );
