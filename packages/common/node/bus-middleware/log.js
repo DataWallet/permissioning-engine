@@ -5,8 +5,6 @@ import {releaseStage, isDev} from '@datawallet/constants/environment';
 
 dotenv.config();
 
-const STAGE = releaseStage();
-
 if (!isDev) {
   const handler = () => {
     // eslint-disable-next-line no-console
@@ -43,13 +41,14 @@ const transports = [
     : new Loggly({
         token: process.env.LOGGLY_TOKEN,
         subdomain: process.env.LOGGLY_SUBDOMAIN,
-        tags: ['Winston-NodeJS', STAGE, GROUP_TAG],
+        tags: ['Winston-NodeJS', releaseStage, GROUP_TAG],
         json: true,
       }),
 ];
 
 const defaultLogger = winston.createLogger({
-  level: process.env.LOG_LEVEL || STAGE === 'development' ? 'debug' : 'info',
+  level:
+    process.env.LOG_LEVEL || releaseStage === 'development' ? 'debug' : 'info',
   format: format.combine(
     format.splat(),
     format.metadata(),
@@ -58,7 +57,7 @@ const defaultLogger = winston.createLogger({
     isDev ? cliFormatter : format.json(),
   ),
   defaultMeta: {
-    releaseStage: STAGE,
+    releaseStage,
   },
   transports,
 });
