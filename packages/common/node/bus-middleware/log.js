@@ -67,15 +67,34 @@ const defaultLogger = winston.createLogger({
   transports,
 });
 
-const busLoggingMiddlewareFactory = (
-  {serviceName, topic},
-  _unused,
-  prevMiddlewares = {},
-) => {
-  return ({correlationId, body: {userId}}) => {
+const busLoggingMiddlewareFactory = ({serviceName, topic}) => {
+  return (
+    {correlationId, body: {userId}},
+    delivery = {},
+    prevMiddlewares = {},
+  ) => {
+    const log = defaultLogger.child({
+      correlationId,
+      serviceName,
+      topic,
+      userId,
+    });
+    // eslint-disable-next-line no-restricted-syntax
+    for (const key in delivery) {
+      if (!Object.prototype.hasOwnProperty.call(delivery, key)) {
+        // eslint-disable-next-line no-continue
+        continue;
+      }
+      const oldFn = delivery[key];
+      // eslint-disable-next-line no-param-reassign
+      delivery[key] = (...args) => {
+        log.info(`delivered: ${key}`, {deliveryArguments: args});
+        oldFn(...args);
+      };
+    }
     return {
       ...prevMiddlewares,
-      log: defaultLogger.child({correlationId, serviceName, topic, userId}),
+      log,
     };
   };
 };
