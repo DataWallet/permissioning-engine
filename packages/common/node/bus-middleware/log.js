@@ -1,13 +1,13 @@
 import dotenv from 'dotenv';
 import winston from 'winston';
 import {Loggly, flushLogsAndExit} from 'winston-loggly-bulk';
+import {releaseStage} from '@datawallet/constants/environment';
 
 dotenv.config();
 
-const ENV = process.env.NODE_ENV || 'development';
+const ENV = releaseStage();
 
-const IS_DEV =
-  process.env.NODE_ENV !== 'production' && process.env.NODE_ENV !== 'staging';
+const IS_DEV = ENV !== 'production' && ENV !== 'staging';
 
 if (!IS_DEV) {
   const handler = () => {
@@ -60,7 +60,7 @@ const defaultLogger = winston.createLogger({
     IS_DEV ? cliFormatter : format.json(),
   ),
   defaultMeta: {
-    environment: ENV,
+    releaseStage: ENV,
   },
   transports,
 });
