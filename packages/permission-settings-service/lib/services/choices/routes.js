@@ -22,19 +22,9 @@ router.get(
   '/:user/choices',
   wrapRoute(async (req, res) => {
     const {companyId} = req.user;
-    let choices = [];
-    try {
-      const response = await fetch(
-        `permissions/users/${req.params.user}/choices`,
-        {companyId},
-      );
-      if (response.choices) {
-        // eslint-disable-next-line prefer-destructuring
-        choices = response.choices;
-      }
-    } catch (e) {
-      debug(e);
-    }
+    const choices = await fetch(`users/${req.params.user}/choices`, {
+      companyId,
+    });
     res.json(choices);
   }),
 );
