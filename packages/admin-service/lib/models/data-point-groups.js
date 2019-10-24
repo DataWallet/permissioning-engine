@@ -4,7 +4,7 @@ import {postgresSchema} from '../config';
 /**
  *
  * @typedef {{
- * id: number
+ * id: string
  * title: string
  * description: string
  * dataObjectId: string
@@ -18,7 +18,7 @@ export const dataPointGroups = row => {
   }
 
   return {
-    id: String(row.id),
+    id: row.id,
     title: row.title,
     dataObjectId: row.data_object_id,
     description: row.description,
