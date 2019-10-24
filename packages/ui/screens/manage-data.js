@@ -38,14 +38,15 @@ export default function ManageData({
           </Box>
         )}
         render={() =>
-          useCaseCategories.map(({id, title, description}) => (
+          useCaseCategories.map(({id, name, description}) => (
             <UseCaseCategory
               key={id}
-              title={title}
+              title={name}
               description={description}
               id={id}
             />
-          ))}
+          ))
+        }
       />
 
       <RoundedBox
