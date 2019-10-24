@@ -14,15 +14,19 @@ async function handleNewCompany({body}) {
 
 export const updateClusters = async () => {
   const handlers = {
-    [TOPICS.NEW_COMPANY]: async (message, {accept, reject}) =>
+    [TOPICS.NEW_COMPANY]: (message, {accept, reject}) =>
       handleNewCompany(message)
         .then(() => accept())
         .catch(e => reject(e)),
   };
-
   const serviceName = 'cosmos-lambda';
   const closeReceiver = await receiver({serviceName, handlers});
-  setTimeout(closeReceiver, 3000);
+  return new Promise(resolve => {
+    setTimeout(async () => {
+      await closeReceiver();
+      resolve();
+    }, 3000);
+  });
 };
 
 export const getClusters = async () => {
