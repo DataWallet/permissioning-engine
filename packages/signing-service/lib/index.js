@@ -45,13 +45,7 @@ createExpressApp({
         .then(() => accept())
         .catch(e => reject(e)),
     [TOPICS.NEW_PUBLISHED_DRAFT]: [ensureUserExists, handleNewPublishedDraft],
-    [TOPICS.USER_CHOICE_CHANGE]: [
-      ensureUserExists,
-      (message, {accept, reject}, opts) =>
-        handleUserChoiceChange(message, opts)
-          .then(() => accept())
-          .catch(e => reject(e)),
-    ],
+    [TOPICS.USER_CHOICE_CHANGE]: [ensureUserExists, handleUserChoiceChange],
   },
 })
   .then(app => {

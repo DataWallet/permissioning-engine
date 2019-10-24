@@ -25,7 +25,8 @@ export function getCosmosMessage({userId, useCaseId, sender, optIn}) {
 
 export default async function handleUserChoiceChange(
   {body, correlationId},
-  {wallet, cluster},
+  {accept, reject},
+  {wallet, cluster, log},
 ) {
   const {userId, companyId, useCaseId, optIn} = body;
 
@@ -36,8 +37,27 @@ export default async function handleUserChoiceChange(
     optIn,
   });
 
-  const txHash = await sendSignedMessage(message, cluster.cosmoRestUrl, wallet);
-  const txData = await cosmosFetch(cluster.cosmosRestUrl, `txs/${txHash}`);
+  let txHash;
+  try {
+    txHash = await sendSignedMessage(message, cluster.cosmoRestUrl, wallet);
+  } catch (e) {
+    log.error(
+      new Error(
+        `Error while sending opt-in/out message to cosmos: ${e.message}`,
+      ),
+    );
+    reject();
+    return;
+  }
+
+  let txData;
+  try {
+    txData = await cosmosFetch(cluster.cosmosRestUrl, `txs/${txHash}`);
+  } catch (e) {
+    log.error(e);
+    reject();
+    return;
+  }
 
   const txDetails = {
     hash: txHash,
@@ -46,20 +66,38 @@ export default async function handleUserChoiceChange(
     params: txData.tx.value.msg[0].value,
   };
 
-  const {useCase: {name}} = await cosmosFetch(
-    cluster.cosmosRestUrl,
-    `permissions/use-cases/${useCaseId}`,
-  );
+  let cosmosResult;
+  try {
+    cosmosResult = await cosmosFetch(
+      cluster.cosmosRestUrl,
+      `permissions/use-cases/${useCaseId}`,
+    );
+  } catch (e) {
+    log.error(e);
+    reject();
+    return;
+  }
 
-  await send(
-    newCosmosUserChoiceChangeOK({
-      userId,
-      companyId,
-      correlationId,
-      useCaseId,
-      useCaseName: name,
-      optIn,
-      txDetails,
-    }),
-  );
+  const {
+    useCase: {name},
+  } = cosmosResult;
+
+  try {
+    await send(
+      newCosmosUserChoiceChangeOK({
+        userId,
+        companyId,
+        correlationId,
+        useCaseId,
+        useCaseName: name,
+        optIn,
+        txDetails,
+      }),
+    );
+  } catch (e) {
+    log.error(e);
+    reject();
+    return;
+  }
+  accept();
 }
