@@ -40,8 +40,8 @@ function isUseCaseEdited({prevUseCase, useCase}) {
   const keys = R.keys(prevUseCaseWithoutDPG);
   let edited = R.any(k => prevUseCaseWithoutDPG[k] !== useCase[k], keys);
 
-  const prevDPGIds = prevUseCase.dataPointGroups.map(dpg => Number(dpg.id));
-  const DPGIds = useCase.dataPointGroups.map(dpg => Number(dpg.id));
+  const prevDPGIds = prevUseCase.dataPointGroups.map(dpg => dpg.id);
+  const DPGIds = useCase.dataPointGroups.map(dpg => dpg.id);
 
   edited =
     edited ||
@@ -73,8 +73,9 @@ export function useCaseDiff({prevUseCases, useCases}) {
     }
     return undefined;
   });
+
   const addedUseCasesIds = R.difference(
-    R.keys(useCases).map(k => Number(k)),
+    R.keys(useCases),
     R.map(c => c.id, prevUseCases),
   );
 
