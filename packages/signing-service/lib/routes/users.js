@@ -31,9 +31,8 @@ router.get(
         cosmosRestUrl,
         `permissions/users/${userId}/choices`,
       );
-      res.json(response.choices);
+      res.json(response.choices || []);
     } catch (e) {
-      debug(e);
       res.json([]);
     }
   }),
