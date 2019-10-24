@@ -87,5 +87,13 @@
       "taskDefinition": "tf-signing-service",
       "dockerfile": "deployments/Dockerfile.signing-service"
     }
+  ],
+  "lambdas": [
+    {
+      "name": "tf_cluster-transactions-parser",
+      "source": ".",
+      "buildArgs": {},
+      "Dockerfile": "deployments/Dockerfile.cluster_parser"
+    }
   ]
 }
