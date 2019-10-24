@@ -6,11 +6,11 @@ import {postgresSchema} from '../config';
 /**
  *
  * @typedef {{
- * id: number
+ * id: string
  * title: string
  * shortDescription: string
  * longDescription: string
- * optInByDefault: boolean,
+ * optInByDefault: boolean
  * warningMessage: string
  * requiredMessage: string
  * useCaseCategoryId: string
@@ -122,8 +122,8 @@ export async function create({
     const useCaseRow = useCase(result.rows[0]);
     if (dataPointGroups.length) {
       const dataPointGroupsRows = dataPointGroups.map(dpg => [
-        Number(useCaseRow.id),
-        Number(dpg.id),
+        useCaseRow.id,
+        dpg.id,
       ]);
       await transactionQuery(
         `

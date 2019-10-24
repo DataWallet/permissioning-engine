@@ -4,10 +4,10 @@ import {postgresSchema} from '../config';
 /**
  *
  * @typedef {{
- * id: number
+ * id: string
  * title: string
  * description: string
- * useCasesDisplayOrder: number[]
+ * useCasesDisplayOrder: string[]
  * }} Category
  *
  * @returns {Category}
@@ -18,7 +18,7 @@ const category = row => {
   }
 
   return {
-    id: String(row.id),
+    id: row.id,
     title: row.title,
     description: row.description,
     useCasesDisplayOrder: row.use_cases_display_order,
