@@ -33,8 +33,7 @@ const cliFormatter = format.combine(
       timestamp,
       level,
       message,
-      stack,
-      metadata: {correlationId, serviceName, topic, userId},
+      metadata: {correlationId, serviceName, stack, topic, userId},
     }) => {
       const stackStr = stack ? `\n${stack}` : '';
       return `${timestamp} [${serviceName}] [${topic}] [${correlationId}] [${userId}] ${level}: ${message}${stackStr}`;
