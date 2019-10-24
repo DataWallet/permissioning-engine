@@ -23,6 +23,12 @@ router
         ...c,
         name: c.title,
       }));
+      draft.draftJson.dataPointGroups = draft.draftJson.dataPointGroups.map(
+        d => ({
+          ...d,
+          name: d.title,
+        }),
+      );
       await send(
         NewPublishedDraft.serialize({
           ...draft.draftJson,
