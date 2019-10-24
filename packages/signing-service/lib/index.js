@@ -30,7 +30,7 @@ createExpressApp({
   },
   busMessagesHandlers: {
     [TOPICS.NEW_REQUEST]: [
-      ({body}) => ensureUserExists(body),
+      ensureUserExists,
       async (message, {accept, reject}, {wallet, cluster}) =>
         handleNewRequest(message, {wallet, cluster})
           .then(() => accept())
@@ -44,12 +44,9 @@ createExpressApp({
       handleNewCompany(message)
         .then(() => accept())
         .catch(e => reject(e)),
-    [TOPICS.NEW_PUBLISHED_DRAFT]: [
-      ({body}) => ensureUserExists(body),
-      handleNewPublishedDraft,
-    ],
+    [TOPICS.NEW_PUBLISHED_DRAFT]: [ensureUserExists, handleNewPublishedDraft],
     [TOPICS.USER_CHOICE_CHANGE]: [
-      ({body}) => ensureUserExists(body),
+      ensureUserExists,
       (message, {accept, reject}, opts) =>
         handleUserChoiceChange(message, opts)
           .then(() => accept())
