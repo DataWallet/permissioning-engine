@@ -50,11 +50,7 @@ const migrateCompany = async (companyId, cosmosRestUrl) => {
   const latest = await getLatestBlockHeight(cosmosRestUrl);
 
   console.log(
-    'migrateCompany: ',
-    companyId,
-    cosmosRestUrl,
-    startingHeight,
-    latest,
+    `Migrating ${companyId} - last parsed block: ${startingHeight}, current height: ${latest}`,
   );
 
   /* eslint-disable no-await-in-loop */
@@ -66,8 +62,7 @@ const migrateCompany = async (companyId, cosmosRestUrl) => {
 
 export const migrateForAllCompanies = async () => {
   await updateClusters();
-  const clusters = await getClusters();
-  const {companies} = clusters;
+  const {companies} = await getClusters();
 
   /* eslint-disable no-await-in-loop */
   for (let i = 0; i <= companies.length; i += 1) {
