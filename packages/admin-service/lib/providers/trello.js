@@ -32,7 +32,7 @@ export const TICKET_PREFIX = 'Datawallet-ticket#';
 const DUE_DAYS = 45;
 const log = debugConfig(`admin-service:${PROVIDER_NAME}`);
 
-async function getCredentials({userId = null, companyId = null}) {
+export async function getCredentials({userId = null, companyId = null}) {
   const credentials = companyId
     ? await findByCompanyIdAndServiceName(companyId, PROVIDER_NAME)
     : await findByUserIdAndServiceName(userId, PROVIDER_NAME);
@@ -66,7 +66,12 @@ function buildURL(path, params = {}) {
   return res;
 }
 
-function fetchTrello({path, accessToken, params = {}, fetchOptions = {}}) {
+export function fetchTrello({
+  path,
+  accessToken,
+  params = {},
+  fetchOptions = {},
+}) {
   return fetch(
     buildURL(path, {
       key: passport.trello.clientID,
@@ -157,8 +162,11 @@ async function setupWebhook({
   }
 }
 
-const DATAWALLET_LABEL = 'datawallet:file-missing';
-export async function labelCard({cardId, companyId}) {
+export const LABELS = {
+  ERROR_MISSING: 'datawallet:error-missing',
+  FILE_MISSING: 'datawallet:file-missing',
+};
+export async function labelCard({cardId, companyId}, label) {
   const {accessToken} = await getCredentials({companyId});
 
   await fetchTrello({
@@ -169,7 +177,7 @@ export async function labelCard({cardId, companyId}) {
     },
     params: {
       color: 'red',
-      name: DATAWALLET_LABEL,
+      name: label,
     },
   }).catch(e => {
     if (e === 'that label is already on the card') {
@@ -202,6 +210,7 @@ export async function saveSettings({
   selectedFinalList,
   selectedSuccessList,
   selectedFailureList,
+  selectedErrorList,
 }) {
   if (!Object.values(ACTIONS).includes(requestType)) {
     throw new Error(`Invalid action ${requestType}`);
@@ -228,6 +237,7 @@ export async function saveSettings({
       selectedFinalList,
       selectedSuccessList,
       selectedFailureList,
+      selectedErrorList,
     },
   });
 }

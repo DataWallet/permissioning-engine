@@ -1,6 +1,6 @@
 /* eslint-disable import/prefer-default-export */
 import React from 'react';
-import {Checkmark} from 'grommet-icons';
+import {Checkmark, Close} from 'grommet-icons';
 import {STATUSES} from '@datawallet/constants/cosmos';
 
 export const STATUS_MAP = {
@@ -43,5 +43,13 @@ export const STATUS_MAP = {
     icon: <Checkmark size="small" />,
     statusDescription: 'Data permanently deleted',
     translationId: 'deleted',
+  },
+  [STATUSES.ERROR]: {
+    statusColor: 'dark-1',
+    background: 'primary',
+    statusText: 'Error',
+    icon: <Close size="small" />,
+    statusDescription: 'Unable to complete data request',
+    translationId: 'error',
   },
 };

@@ -248,6 +248,7 @@ export function LookupRequests({
   selectedInitialList,
   selectedSuccessList,
   selectedFailureList,
+  selectedErrorList,
   onChange,
 }) {
   return (
@@ -364,6 +365,34 @@ export function LookupRequests({
           />
         </Box>
       </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${LookupBaseId}.select-failure-column-title`}
+          defaultMessage="Unable to fetch data"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${LookupBaseId}.select-failure-column-description`}
+          defaultMessage="If you're unable to fulfill the lookup request for any reason, send the ticket here"
+        />
+        <Box pad={{top: 'medium'}}>
+          <AutoComplete
+            isMulti={false}
+            isDisabled={disabled || !selectedBoard}
+            isLoading={selectedBoard && !lists}
+            options={lists || []}
+            value={
+              selectedErrorList &&
+              (lists || []).find(x => x.value === selectedErrorList)
+            }
+            onChange={onChange('error')}
+          />
+        </Box>
+      </Section>
     </Box>
   );
 }
@@ -375,6 +404,7 @@ LookupRequests.defaultProps = {
   selectedInitialList: null,
   selectedSuccessList: null,
   selectedFailureList: null,
+  selectedErrorList: null,
 };
 
 LookupRequests.propTypes = {
@@ -384,6 +414,7 @@ LookupRequests.propTypes = {
   selectedInitialList: string,
   selectedSuccessList: string,
   selectedFailureList: string,
+  selectedErrorList: string,
   onChange: func.isRequired,
   disabled: bool.isRequired,
 };

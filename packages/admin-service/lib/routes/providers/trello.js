@@ -19,6 +19,7 @@ router.put('/', async (req, res) => {
     selectedFinalList,
     selectedSuccessList,
     selectedFailureList,
+    selectedErrorList,
   } = req.body;
   const {user} = req;
   // todo body check
@@ -31,6 +32,7 @@ router.put('/', async (req, res) => {
     selectedFinalList,
     selectedSuccessList,
     selectedFailureList,
+    selectedErrorList,
   });
   res.status(204).send();
 });

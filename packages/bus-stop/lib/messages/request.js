@@ -36,19 +36,20 @@ export function newRequest({
 
 /**
  * @typedef {import('@datawallet/constants/cosmos').Status} Status
- * @typedef {{ requestId: string, companyId: string, userId: string, status: Status, downloadURL?: string}} UpdateRequestStatus
+ * @typedef {{ requestId: string, companyId: string, userId: string, status: Status, downloadURL?: string, error?: string}} UpdateRequestStatus
  *
  * @param { UpdateRequestStatus & {correlationId: string} } param0
  *
  * @returns {{ topic: string, body: UpdateRequestStatus, correlationId: string}}
  */
 export function updateRequestStatus({
+  correlationId,
   requestId,
   companyId,
   userId,
   status,
   downloadURL,
-  correlationId,
+  error,
 }) {
   if (!Object.values(STATUSES).includes(status)) {
     throw new Error(`Invalid status ${status} for request ${requestId}`);
@@ -62,6 +63,7 @@ export function updateRequestStatus({
       companyId,
       userId,
       status,
+      error,
       downloadURL,
     },
   };

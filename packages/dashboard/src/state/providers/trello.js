@@ -23,6 +23,7 @@ export function useTrello() {
     selectedFinalList,
     selectedSuccessList,
     selectedFailureList,
+    selectedErrorList,
   }) {
     await saveApiSettings('trello', {
       requestType,

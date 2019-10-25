@@ -11,12 +11,48 @@ export default function RequestData({
   phone,
   status,
   action,
+  error
 }) {
   const showData = action === ACTIONS.LOOKUP;
   const downloadReady = status === STATUSES.DOWNLOAD_READY;
 
   if (!downloadReady && !showData) {
     return <Box width="large" />;
+  }
+
+  if (error) {
+    return (
+      <Box
+      border={{
+        side: 'top',
+        color: 'light-2',
+        style: showData || downloadReady ? 'solid' : 'none',
+      }}
+      pad={{horizontal: 'medium'}}
+      width="large"
+    >
+      {showData && (
+        <>
+          <Box
+            direction="row"
+            border={{side: 'bottom', color: 'light-2'}}
+            pad={{vertical: 'medium', horizontal: 'medium'}}
+          >
+            <Box width="xsmall">
+              <FormattedText
+                id="requests-data.error"
+                defaultMessage="Error"
+                color="dark-1"
+              />
+            </Box>
+            <Box pad={{left: 'large'}}>
+              <Text color="dark-2">{error}</Text>
+            </Box>
+          </Box>
+        </>
+      )}
+    </Box>
+    )
   }
 
   return (
@@ -114,6 +150,7 @@ export default function RequestData({
 RequestData.defaultProps = {
   address: null,
   link: null,
+  error: null,
   email: null,
   phone: null,
   status: null,
@@ -123,6 +160,7 @@ RequestData.defaultProps = {
 RequestData.propTypes = {
   address: PropTypes.string,
   link: PropTypes.string,
+  error: PropTypes.string,
   email: PropTypes.string,
   phone: PropTypes.string,
   status: PropTypes.string,

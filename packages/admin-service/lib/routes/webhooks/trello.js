@@ -23,6 +23,9 @@ import {
   TICKET_PREFIX,
   labelCard,
   moveCard,
+  fetchTrello,
+  getCredentials,
+  LABELS,
 } from '../../providers/trello';
 
 const awsCredentials = isLive
@@ -194,6 +197,7 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
     !isActionableRequest(req.body, [
       settings.selectedSuccessList,
       settings.selectedFailureList,
+      settings.selectedErrorList,
     ])
   ) {
     return end();
@@ -207,6 +211,42 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
     externalId,
   );
 
+  const {accessToken} = await getCredentials({companyId});
+
+  if (listId === settings.selectedErrorList) {
+    const comments = (await fetchTrello({
+      path: `/cards/${externalId}/actions`,
+      accessToken,
+    })).filter(({type}) => type === 'commentCard');
+
+    const errorComment = comments.find(({data: {text}}) =>
+      text.startsWith('ERROR:'),
+    );
+    if (!errorComment) {
+      await labelCard({cardId: card.id, companyId}, LABELS.ERROR_MISSING);
+      await moveCard({cardId: card.id, to: data.listBefore.id, companyId});
+      return end();
+    }
+
+    const {
+      data: {text},
+    } = errorComment;
+    const error = text.substring(6);
+
+    await send(
+      updateRequestStatus({
+        correlationId,
+        userId,
+        requestId,
+        companyId,
+        error,
+        status: STATUSES.ERROR,
+      }),
+    );
+    await fulfillPendingRequest(externalId);
+    return end();
+  }
+
   let downloadURL;
   try {
     downloadURL =
@@ -219,7 +259,7 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
         : null;
   } catch (e) {
     if (e.message === 'File not found') {
-      await labelCard({cardId: card.id, companyId});
+      await labelCard({cardId: card.id, companyId}, LABELS.FILE_MISSING);
       await moveCard({cardId: card.id, to: data.listBefore.id, companyId});
     }
 

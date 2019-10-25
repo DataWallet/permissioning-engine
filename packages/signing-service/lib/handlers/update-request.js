@@ -9,13 +9,14 @@ import {
 } from '../services/cosmos/send-signed-message';
 
 export default async function handleUpdateRequest({body, correlationId}) {
-  const {requestId, companyId, userId, status, downloadURL} = body;
+  const {requestId, companyId, userId, status, error, downloadURL} = body;
   const {cosmosRestUrl} = await getCluster(companyId);
 
   const txHash = await sendSignedMessage(
     MsgUpdateUserDataPointGroupRequest({
       user: userId,
       dataPointGroupRequestId: requestId,
+      error,
       status,
       sender: adminData.cosmosAddress,
     }),
@@ -32,6 +33,7 @@ export default async function handleUpdateRequest({body, correlationId}) {
     requestId,
     userId,
     status,
+    error,
     downloadURL,
     txDetails: {
       hash: txHash,
