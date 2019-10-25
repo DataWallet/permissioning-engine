@@ -215,20 +215,29 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
 
   if (listId === settings.selectedErrorList) {
     // https://developers.trello.com/docs/getting-started-custom-fields#section-custom-field-values-on-cards
-    const boardItems = await fetchTrello({
-      path: `/boards/${settings.selectedBoard}/customFields`,
-      accessToken,
-    });
-    const {id} = boardItems.find(({name}) => name.toLowerCase() === 'error');
+    const [boardItems, {customFieldItems: cardItems}] = await Promise.all([
+      fetchTrello({
+        path: `/boards/${settings.selectedBoard}/customFields`,
+        accessToken,
+      }),
+      fetchTrello({
+        path: `/cards/${externalId}`,
+        accessToken,
+        params: {
+          fields: 'name',
+          customFieldItems: true,
+        },
+      }),
+    ]);
 
-    const {customFieldItems: cardItems} = await fetchTrello({
-      path: `/cards/${externalId}`,
-      accessToken,
-      params: {
-        fields: 'name',
-        customFieldItems: true,
-      },
-    });
+    const errorField = boardItems.find(
+      ({name}) => name.toLowerCase() === 'error',
+    );
+    if (!errorField) {
+      // no integration enabled...
+      return end();
+    }
+    const {id} = errorField;
 
     if (cardItems.length === 0) {
       await labelCard({cardId: card.id, companyId}, LABELS.ERROR_MISSING);
