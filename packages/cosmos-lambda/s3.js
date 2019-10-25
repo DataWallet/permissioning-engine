@@ -17,6 +17,8 @@ const s3 = new S3({
   ...(awsCredentials || {}),
 });
 
+const CONFIG_KEY = 'config.json';
+
 const buildKey = (dateString, blockHeight, companyId) => {
   const date = new Date(dateString);
   return `company=${companyId}/year=${date.getFullYear()}/month=${date.getMonth() +
@@ -68,4 +70,30 @@ export const getSubFolders = async folder => {
   const data = await s3.listObjectsV2(params).promise();
   const folders = data.CommonPrefixes.map(({Prefix}) => basename(Prefix));
   return folders;
+};
+
+export const storeConfigInS3 = async config => {
+  const params = {
+    Bucket: aws.bucketName,
+    Body: JSON.stringify(config),
+    Key: CONFIG_KEY,
+  };
+
+  await s3.putObject(params).promise();
+};
+
+export const getConfigFromS3 = async () => {
+  const params = {
+    Bucket: aws.bucketName,
+    Key: CONFIG_KEY,
+  };
+  try {
+    const data = await s3.getObject(params).promise();
+    return JSON.parse(data.Body.toString('utf-8'));
+  } catch (e) {
+    if (e.code === 'NoSuchKey') {
+      return {};
+    }
+    throw e;
+  }
 };

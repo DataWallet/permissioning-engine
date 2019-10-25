@@ -1,5 +1,6 @@
 import {getSubFolders, getFiles, storeInS3} from './s3';
 import {getLatestBlockHeight, getBlock} from './cosmos';
+import {getClusters, updateClusters} from './clusters';
 
 const INITIAL_BLOCK = 1;
 
@@ -44,15 +45,30 @@ const getNextBlockInS3 = async companyId => {
   return Math.max(...blocks) + 1;
 };
 
-export const continueMigration = async (companyId, cosmosUrl) => {
+const migrateCompany = async (companyId, cosmosRestUrl) => {
   const startingHeight = await getNextBlockInS3(companyId);
-  const latest = await getLatestBlockHeight(cosmosUrl);
+  const latest = await getLatestBlockHeight(cosmosRestUrl);
+
+  console.log(
+    `Migrating ${companyId} - last parsed block: ${startingHeight}, current height: ${latest}`,
+  );
 
   /* eslint-disable no-await-in-loop */
   for (let height = startingHeight; height <= latest; height += 1) {
-    const {timestamp, transactions} = await getBlock(height, cosmosUrl);
+    const {timestamp, transactions} = await getBlock(height, cosmosRestUrl);
     await storeInS3(timestamp, height, transactions, companyId);
   }
 };
 
-export default continueMigration;
+export const migrateForAllCompanies = async () => {
+  await updateClusters();
+  const {companies} = await getClusters();
+
+  /* eslint-disable no-await-in-loop */
+  for (let i = 0; i <= companies.length; i += 1) {
+    const {companyId, cosmosRestUrl} = companies[i];
+    await migrateCompany(companyId, cosmosRestUrl);
+  }
+};
+
+export default migrateForAllCompanies;

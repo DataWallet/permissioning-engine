@@ -1,6 +1,3 @@
-import {continueMigration} from '../migration';
+import {migrateForAllCompanies} from '../migration';
 
-const companyId = process.argv[2];
-const cosmosUrl = process.argv[3];
-
-continueMigration(companyId, cosmosUrl).then(() => process.exit(0));
+migrateForAllCompanies().then(() => process.exit(0));

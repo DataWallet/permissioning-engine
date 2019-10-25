@@ -1,3 +1,3 @@
-const {continueMigration} = require('esm')(module)('./migration');
+const {migrateForAllCompanies} = require('esm')(module)('./migration');
 
-module.exports.handler = continueMigration;
+exports.handler = migrateForAllCompanies;

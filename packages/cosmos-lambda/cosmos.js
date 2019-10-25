@@ -9,8 +9,8 @@ const fetchFromCosmos = async url => {
   throw response.text();
 };
 
-export const getLatestBlockHeight = async cosmosUrl => {
-  const url = `${cosmosUrl}/blocks/latest`;
+export const getLatestBlockHeight = async cosmosRestUrl => {
+  const url = `${cosmosRestUrl}/blocks/latest`;
   const json = await fetchFromCosmos(url);
   return json.block.header.height;
 };
@@ -19,22 +19,22 @@ const decodeTransactionHash = encodedHash => {
   return sha256(Buffer.from(encodedHash, 'base64'));
 };
 
-const getTransaction = async (hash, cosmosUrl) => {
-  const url = `${cosmosUrl}/txs/${hash}`;
+const getTransaction = async (hash, cosmosRestUrl) => {
+  const url = `${cosmosRestUrl}/txs/${hash}`;
   const json = await fetchFromCosmos(url);
   return json.tx.value.msg;
 };
 
-export const getBlock = async (height, cosmosUrl) => {
-  const url = `${cosmosUrl}/blocks/${height}`;
+export const getBlock = async (height, cosmosRestUrl) => {
+  const url = `${cosmosRestUrl}/blocks/${height}`;
   const json = await fetchFromCosmos(url);
   const {txs} = json.block.data;
   const {time} = json.block_meta.header;
   let transactions = [];
   if (txs && txs.length > 0) {
-    const decodedHashes = await Promise.all(txs.map(decodeTransactionHash));
+    const decodedHashes = txs.map(decodeTransactionHash);
     transactions = await Promise.all(
-      decodedHashes.map(hash => getTransaction(hash, cosmosUrl)),
+      decodedHashes.map(hash => getTransaction(hash, cosmosRestUrl)),
     );
   }
   return {

@@ -1,0 +1,27 @@
+FROM node:10-alpine
+
+# Install C and wget
+RUN apk --no-cache add zip && \
+  npm install --quiet lerna -g
+
+
+WORKDIR /usr/src/app
+
+COPY package.json lerna.json ./
+COPY yarn.lock ./
+COPY ./packages/cosmos-lambda ./packages/cosmos-lambda
+COPY ./packages/common ./packages/common
+COPY ./packages/constants ./packages/constants
+COPY ./packages/bus-stop ./packages/bus-stop
+
+RUN lerna bootstrap \
+  --scope=@datawallet/cosmos-lambda \
+  --scope=@datawallet/constants \
+  --scope=@datawallet/common \
+  --scope=@datawallet/bus-stop
+
+ARG OUTPUT_FILENAME
+
+RUN zip -r9 ${OUTPUT_FILENAME}.zip .
+
+CMD cp *.zip /artifacts
