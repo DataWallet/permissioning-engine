@@ -214,24 +214,31 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
   const {accessToken} = await getCredentials({companyId});
 
   if (listId === settings.selectedErrorList) {
-    const comments = (await fetchTrello({
-      path: `/cards/${externalId}/actions`,
+    // https://developers.trello.com/docs/getting-started-custom-fields#section-custom-field-values-on-cards
+    const boardItems = await fetchTrello({
+      path: `/boards/${settings.selectedBoard}/customFields`,
       accessToken,
-    })).filter(({type}) => type === 'commentCard');
+    });
+    const {id} = boardItems.find(({name}) => name.toLowerCase() === 'error');
 
-    const errorComment = comments.find(({data: {text}}) =>
-      text.startsWith('ERROR:'),
-    );
-    if (!errorComment) {
+    const {customFieldItems: cardItems} = await fetchTrello({
+      path: `/cards/${externalId}`,
+      accessToken,
+      params: {
+        fields: 'name',
+        customFieldItems: true,
+      },
+    });
+
+    if (cardItems.length === 0) {
       await labelCard({cardId: card.id, companyId}, LABELS.ERROR_MISSING);
       await moveCard({cardId: card.id, to: data.listBefore.id, companyId});
       return end();
     }
 
     const {
-      data: {text},
-    } = errorComment;
-    const error = text.substring(6);
+      value: {text: error},
+    } = cardItems.find(i => i.idCustomField === id);
 
     await send(
       updateRequestStatus({
