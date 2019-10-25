@@ -1,5 +1,6 @@
-import {query} from '@datawallet/common/node/postgres/query';
+import {query, withTransaction} from '@datawallet/common/node/postgres/query';
 import {postgresSchema} from '../config';
+import {expand, flatten} from '../utils/helpers';
 
 /**
  *
@@ -58,4 +59,232 @@ export async function create({companyId, draftJson, draftDiff, description}) {
   );
 
   return draft(result.rows[0]);
+}
+
+async function updateDataDisplayOrder({
+  companyId,
+  categories,
+  dataPointGroups,
+  dataSources,
+}) {
+  return withTransaction(async transactionQuery => {
+    await transactionQuery(
+      `
+      UPDATE ${postgresSchema}data_display_orders
+      SET
+      use_case_categories = $2,
+      data_point_groups = $3,
+      data_sources = $4
+      WHERE company_id = $1
+      `,
+      [
+        companyId,
+        categories.map(c => c.id),
+        dataPointGroups.map(dpg => dpg.id),
+        dataSources.map(ds => ds.id),
+      ],
+    );
+  });
+}
+
+async function clean({companyId}) {
+  return withTransaction(async transactionQuery => {
+    await transactionQuery(
+      `
+    DELETE FROM ${postgresSchema}use_case_categories WHERE company_id=$1;
+    `,
+      [companyId],
+    );
+    await transactionQuery(
+      `
+    DELETE FROM ${postgresSchema}use_case WHERE company_id=$1;
+    `,
+      [companyId],
+    );
+    await transactionQuery(
+      `
+    DELETE FROM ${postgresSchema}data_point_groups WHERE company_id=$1;
+    `,
+      [companyId],
+    );
+    await transactionQuery(
+      `
+    DELETE FROM ${postgresSchema}data_sources WHERE company_id=$1;
+    `,
+      [companyId],
+    );
+  });
+}
+
+export async function restore({companyId, versionId}) {
+  return withTransaction(async transactionQuery => {
+    await clean({companyId});
+
+    const targetVersionRaw = await query(
+      `
+        SELECT * 
+        FROM ${postgresSchema}draft
+        WHERE id=$1
+      `,
+      [versionId],
+    );
+    const targetVersion = draft(targetVersionRaw.rows[0]);
+    const {
+      useCases,
+      categories,
+      dataSources,
+      dataPointGroups,
+    } = targetVersion.draftJson;
+
+    const categoriesRows = categories.map(
+      ({id, title, description, useCasesDisplayOrder}) => [
+        id,
+        title,
+        description,
+        useCasesDisplayOrder,
+        companyId,
+      ],
+    );
+    const dataPointGroupsRows = dataPointGroups.map(
+      ({id, title, description, dataObjectId}) => [
+        id,
+        title,
+        description,
+        dataObjectId,
+        companyId,
+      ],
+    );
+
+    const dataSourcesRows = dataSources.map(({id, title, description}) => [
+      id,
+      title,
+      description,
+      companyId,
+    ]);
+
+    const useCasesRows = useCases.map(
+      ({
+        id,
+        title,
+        shortDescription,
+        longDescription,
+        optInByDefault,
+        warningMessage,
+        requiredMessage,
+        useCaseCategoryId,
+      }) => {
+        return [
+          id,
+          title,
+          shortDescription,
+          longDescription,
+          optInByDefault,
+          warningMessage,
+          requiredMessage,
+          useCaseCategoryId,
+          companyId,
+        ];
+      },
+    );
+
+    if (categoriesRows.length) {
+      await transactionQuery(
+        `
+        INSERT INTO ${postgresSchema}use_case_categories
+        (id, title, description, use_cases_display_order, company_id)
+        VALUES ${expand(categoriesRows)}
+        RETURNING *
+       `,
+        flatten(categoriesRows),
+      );
+    }
+
+    if (dataPointGroupsRows.length) {
+      await transactionQuery(
+        `
+        INSERT INTO ${postgresSchema}data_point_groups
+        (id, title, description, data_object_id, company_id)
+        VALUES ${expand(dataPointGroupsRows)}
+       `,
+        flatten(dataPointGroupsRows),
+      );
+    }
+
+    if (dataSourcesRows.length) {
+      await transactionQuery(
+        `
+        INSERT INTO ${postgresSchema}data_sources
+        (id, title, description, company_id)
+        VALUES ${expand(dataSourcesRows)}
+       `,
+        flatten(dataSourcesRows),
+      );
+    }
+
+    if (useCasesRows.length) {
+      await transactionQuery(
+        `
+      INSERT INTO ${postgresSchema}use_case
+      (
+      id,
+      title,
+      short_description,
+      long_description,
+      opt_in_by_default,
+      warning_message,
+      required_message,
+      use_case_category_id,
+      company_id
+      )
+      VALUES ${expand(useCasesRows)}
+      `,
+        flatten(useCasesRows),
+      );
+      const dpgRows = [];
+      useCases.map(uc => {
+        if (uc.dataPointGroups.length) {
+          dataPointGroups.map(dpg => {
+            dpgRows.push([uc.id, dpg.id]);
+            return undefined;
+          });
+        }
+        return undefined;
+      });
+      if (dpgRows.length) {
+        await transactionQuery(
+          `
+      INSERT INTO ${postgresSchema}use_case_data_point_groups
+      (use_case_id, data_point_groups_id)
+      VALUES ${expand(dpgRows)}
+      `,
+          flatten(dpgRows),
+        );
+      }
+    }
+
+    await updateDataDisplayOrder({
+      companyId,
+      categories,
+      dataPointGroups,
+      dataSources,
+    });
+
+    await transactionQuery(
+      `
+      UPDATE  ${postgresSchema}draft
+      SET current=false
+      WHERE current=true
+      `,
+    );
+    const currentVersion = await transactionQuery(
+      `
+      UPDATE  ${postgresSchema}draft
+      SET current=true
+      WHERE id=$1
+      RETURNING *
+      `,
+      [versionId],
+    );
+    return draft(currentVersion.rows[0]);
+  });
 }

@@ -15,7 +15,7 @@ router
     '/',
     passport.authenticate('jwt', {session: false}),
     wrapRoute(async (req, res) => {
-      res.json(await getAll());
+      res.json(await getAll({companyId: req.user.companyId}));
     }),
   )
   .get(

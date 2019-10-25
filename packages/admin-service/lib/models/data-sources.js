@@ -86,7 +86,7 @@ export async function edit({id, title, description}) {
 
 /**
  *
- * @param {{id: string}} param0
+ * @param {{id: string}} param
  */
 export async function deleteDataSource({id}) {
   await query(

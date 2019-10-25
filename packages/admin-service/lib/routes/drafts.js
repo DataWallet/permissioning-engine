@@ -3,7 +3,7 @@ import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {send} from '@datawallet/bus-stop';
 import {NewPublishedDraft} from '@datawallet/bus-stop/lib/messages/draft';
-import {getAll, create} from '../models/draft';
+import {getAll, create, restore} from '../models/draft';
 
 const router = Router();
 router
@@ -37,6 +37,13 @@ router
         }),
       );
       res.json(draft);
+    }),
+  )
+  .post(
+    '/restore',
+    passport.authenticate('jwt', {session: false}),
+    wrapRoute(async (req, res) => {
+      res.json(await restore({...req.body, companyId: req.user.companyId}));
     }),
   );
 
