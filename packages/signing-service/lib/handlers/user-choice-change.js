@@ -66,6 +66,8 @@ export default async function handleUserChoiceChange(
     params: txData.tx.value.msg[0].value,
   };
 
+  // todo: once we're saving the use cases in the permission
+  // settings service we don't have to send useCaseName
   let cosmosResult;
   try {
     cosmosResult = await cosmosFetch(
