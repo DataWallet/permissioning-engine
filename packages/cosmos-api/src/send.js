@@ -159,7 +159,9 @@ function assertOk(res) {
   if (res.code) {
     const raw_log = JSON.parse(res.raw_log);
     if (Array.isArray(raw_log)) {
-      const messages = raw_log.map(({log}) => JSON.parse(log).message);
+      const messages = raw_log
+        .filter(({log}) => log !== '')
+        .map(({log}) => JSON.parse(log).message);
       throw new Error(messages);
     } else {
       throw new Error(raw_log.message);

@@ -19,6 +19,16 @@ router
     passport.authenticate('jwt', {session: false}),
     wrapRoute(async (req, res) => {
       const draft = await create(req.body);
+      draft.draftJson.categories = draft.draftJson.categories.map(c => ({
+        ...c,
+        name: c.title,
+      }));
+      draft.draftJson.dataPointGroups = draft.draftJson.dataPointGroups.map(
+        d => ({
+          ...d,
+          name: d.title,
+        }),
+      );
       await send(
         NewPublishedDraft.serialize({
           ...draft.draftJson,

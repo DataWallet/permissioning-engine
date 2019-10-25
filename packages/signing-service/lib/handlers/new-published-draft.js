@@ -180,8 +180,8 @@ export default async function handleNewPublishedDraft(
         cluster.cosmosRestUrl,
       );
     }
-    accept();
     await send(PublishedDraftSuccess.serialize(draft));
+    accept();
   } catch (e) {
     log.error(e);
     reject(e);

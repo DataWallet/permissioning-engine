@@ -16,6 +16,11 @@ export const STATUSES = {
   DELETED: 'deleted',
 };
 
+export const USE_CASE_STATUSES = {
+  OPT_IN: 'resumed',
+  OPT_OUT: 'paused',
+};
+
 /**
  * @typedef {'download'|'delete'|'lookup'} Action
  * @type {{

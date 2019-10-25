@@ -29,14 +29,14 @@ export async function persistWallet(userId, companyId, wallet) {
 }
 
 export async function ensureUserExists(
-  {userId, companyId},
+  {body: {userId, companyId}},
   _unused,
   prevMiddlewares = {},
 ) {
   const wallet = await getWallet(userId);
   const cluster = await getCluster(companyId);
   if (wallet) {
-    return {wallet, cluster};
+    return {...prevMiddlewares, wallet, cluster};
   }
 
   const newWallet = generateWallet();

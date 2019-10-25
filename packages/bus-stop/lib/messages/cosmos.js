@@ -2,28 +2,41 @@ import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
 import TOPICS from '../topics';
 
 /**
- * @typedef {{ useCaseIds: string[], transactionHash: string }} Body
+ * @typedef {{
+ *  userId: string,
+ *  companyId: string,
+ *  useCaseId: string,
+ *  useCaseName: string,
+ *  optIn: bool,
+ *  txDetails: {[x: string]: any}
+ * }} NewChoiceChange
  *
- * @param {{ useCaseIds: string[], transactionHash: string, correlationId: string }} param0
+ * @param { NewChoiceChange & {correlationId: string} } param0
  *
- * @returns {{ topic: TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK, body: Body, correlationId: string}}
+ * @returns {{topic: string, body: NewChoiceChange, correlationId:string}}
  */
-export function newCosmosOptOutFromUseCasesOk({
-  useCaseIds,
-  transactionHash,
+export function newCosmosUserChoiceChangeOK({
+  userId,
+  companyId,
   correlationId,
+  useCaseId,
+  useCaseName,
+  optIn,
+  txDetails,
 }) {
   return {
-    topic: TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK,
+    topic: TOPICS.COSMOS_USER_CHOICE_CHANGE_OK,
     correlationId,
     body: {
-      useCaseIds,
-      transactionHash,
+      userId,
+      companyId,
+      useCaseId,
+      useCaseName,
+      optIn,
+      txDetails,
     },
   };
 }
-
-export function newCosmosOptInToUseCasesOk() {}
 
 const {COSMOS_NEW_REQUEST_OK, COSMOS_UPDATE_REQUEST_STATUS_OK} = TOPICS;
 /**

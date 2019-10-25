@@ -12,6 +12,7 @@ import {
   newRequest as handleNewRequest,
   updateRequest as handleUpdateRequest,
   newCompany as handleNewCompany,
+  userChoiceChange as handleUserChoiceChange,
 } from './handlers';
 import handleNewPublishedDraft from './handlers/new-published-draft';
 
@@ -29,7 +30,7 @@ createExpressApp({
   },
   busMessagesHandlers: {
     [TOPICS.NEW_REQUEST]: [
-      ({body}) => ensureUserExists(body),
+      ensureUserExists,
       async (message, {accept, reject}, {wallet, cluster}) =>
         handleNewRequest(message, {wallet, cluster})
           .then(() => accept())
@@ -43,10 +44,8 @@ createExpressApp({
       handleNewCompany(message)
         .then(() => accept())
         .catch(e => reject(e)),
-    [TOPICS.NEW_PUBLISHED_DRAFT]: [
-      ({body}) => ensureUserExists(body),
-      handleNewPublishedDraft,
-    ],
+    [TOPICS.NEW_PUBLISHED_DRAFT]: [ensureUserExists, handleNewPublishedDraft],
+    [TOPICS.USER_CHOICE_CHANGE]: [ensureUserExists, handleUserChoiceChange],
   },
 })
   .then(app => {

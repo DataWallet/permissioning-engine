@@ -17,6 +17,7 @@ import * as strategies from './strategies';
 import {
   newRequest as handleNewRequest,
   updateRequest as handleUpdateRequest,
+  choiceChange as handleChoiceChange,
 } from './services/requests/handlers';
 import handlePublishedDraftSuccess from './services/use-case-categories/handlers/published-draft-success';
 import repositoryMiddlewareFactory from './repository/middleware/bus';
@@ -35,8 +36,11 @@ createExpressApp({
     schemaName: config.postgresSchema,
   },
   busMessagesHandlers: {
-    [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_OK]: () => {},
-    [TOPICS.COSMOS_OPT_OUT_FROM_USECASES_ERR]: () => {},
+    [TOPICS.COSMOS_USER_CHOICE_CHANGE_OK]: (message, {accept, reject}) => {
+      handleChoiceChange(message)
+        .then(() => accept())
+        .catch(e => reject(e));
+    },
     [TOPICS.COSMOS_NEW_REQUEST_OK]: async (message, {accept, reject}) =>
       handleNewRequest(message)
         .then(() => accept())

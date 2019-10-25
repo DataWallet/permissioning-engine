@@ -27,7 +27,7 @@ router
         const {name, description, useCaseIds} = category;
         const useCases = await Promise.all(
           useCaseIds.map(async useCaseId =>
-            fetch(`permissions/use-cases/${useCaseId}`, {companyId}),
+            fetch(`use-cases/${useCaseId}`, {companyId}),
           ),
         );
         res.json({

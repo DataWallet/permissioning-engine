@@ -1,21 +1,28 @@
 import TOPICS from '../topics';
 
 /**
- * @typedef {{ userId: string, useCaseIds: string[] }} OptOutBody
+ * @typedef {{userId: string, companyId: string, useCaseId: string, optIn: boolean}} ChangeBody
  *
- * @param {{ userId: string, useCaseIds: string[], correlationId: string }} param0
+ * @param {{ChangeBody & correlationId: string}} param0
  *
- * @returns {{ topic: TOPICS.OPT_OUT_FROM_USECASES, body: OptOutBody, correlationId: string}}
+ * @returns {{topic: TOPICS.USER_CHOICE_CHANGE, body: OptOutBody, correlationId: string}}
  */
-export function newOptOutFromUseCases({userId, useCaseIds, correlationId}) {
+// eslint-disable-next-line import/prefer-default-export
+export function newUserChoiceChange({
+  userId,
+  companyId,
+  useCaseId,
+  correlationId,
+  optIn,
+}) {
   return {
-    topic: TOPICS.OPT_OUT_FROM_USECASES,
+    topic: TOPICS.USER_CHOICE_CHANGE,
     correlationId,
     body: {
       userId,
-      useCaseIds,
+      companyId,
+      useCaseId,
+      optIn,
     },
   };
 }
-
-export function newOptInToUseCases() {}

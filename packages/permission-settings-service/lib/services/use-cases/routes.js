@@ -12,7 +12,7 @@ router
     '/',
     wrapRoute(async (req, res) => {
       const {companyId} = req.user;
-      const response = await fetch('permissions/use-cases', {companyId});
+      const response = await fetch('use-cases', {companyId});
       res.json(response);
     }),
   )
@@ -20,10 +20,9 @@ router
     '/:useCaseId',
     wrapRoute(async (req, res) => {
       const {companyId} = req.user;
-      const response = await fetch(
-        `permissions/use-cases/${req.params.useCaseId}`,
-        {companyId},
-      );
+      const response = await fetch(`use-cases/${req.params.useCaseId}`, {
+        companyId,
+      });
       res.json(response);
     }),
   )
