@@ -55,8 +55,12 @@ export const getFiles = async folder => {
     Delimiter: '/',
     Prefix: `${folder}/`,
   };
-
-  const data = await s3.listObjectsV2(params).promise();
+  let data = await s3.listObjectsV2(params).promise();
+  /* eslint-disable no-await-in-loop */
+  while ('NextContinuationToken' in data) {
+    params.ContinuationToken = data.NextContinuationToken;
+    data = await s3.listObjectsV2(params).promise();
+  }
   const files = data.Contents.map(({Key}) => basename(Key));
   return files;
 };

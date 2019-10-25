@@ -65,7 +65,7 @@ export const migrateForAllCompanies = async () => {
   const {companies} = await getClusters();
 
   /* eslint-disable no-await-in-loop */
-  for (let i = 0; i <= companies.length; i += 1) {
+  for (let i = 0; i < companies.length; i += 1) {
     const {companyId, cosmosRestUrl} = companies[i];
     await migrateCompany(companyId, cosmosRestUrl);
   }
