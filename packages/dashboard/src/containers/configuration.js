@@ -177,12 +177,12 @@ function Configuration({history: {push: redirect}}) {
       />
       <Route
         exact
-        path="/data/use-case-categories/:useCaseCategoryId/use-cases/new"
+        path="/data/use-case-categories/:useCaseCategoryId/use-cases/form"
         render={UseCaseFormContainer}
       />
       <Route
         exact
-        path="/data/use-case-categories/:useCaseCategoryId/use-cases/:useCaseId"
+        path="/data/use-case-categories/:useCaseCategoryId/use-cases/form/:useCaseId"
         render={UseCaseFormContainer}
       />
       <Route
