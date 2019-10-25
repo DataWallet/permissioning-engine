@@ -39,11 +39,27 @@ export function useDraft() {
     }
   }
 
+  async function restore({versionId}) {
+    setFetching(true);
+    const response = await fetch(`/drafts/restore`, {
+      method: 'POST',
+      body: JSON.stringify({versionId}),
+    });
+    const result = await response.json();
+    setFetching(false);
+    if (response.ok) {
+      await fetchDrafts({companyId: company.id});
+    } else {
+      throw new Error(result.error);
+    }
+  }
+
   return {
     fetchDrafts,
     createDraft,
     drafts,
     fetching,
+    restore,
   };
 }
 
