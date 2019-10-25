@@ -32,6 +32,7 @@ export function useTrello() {
       selectedFinalList,
       selectedSuccessList,
       selectedFailureList,
+      selectedErrorList,
     });
   }
 
