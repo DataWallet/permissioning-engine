@@ -1,12 +1,17 @@
-import React from 'react';
+import React, {useState} from 'react';
 import PropTypes from 'prop-types';
 import {withRouter} from 'react-router';
 import {Box, Text} from 'grommet';
 import keys from 'lodash/keys';
 import PopoverMenu from '../../../components/popover-menu';
+import FormattedText from '../../../components/formatted-text';
+
+import ConfirmModal from '../../../modals/confirm';
 
 // eslint-disable-next-line react/prop-types
-const ListView = ({history: {push: redirect}, data}) => {
+const ListView = ({history: {push: redirect}, data, onRestoreClick}) => {
+  const [confirm, setConfirmModalOpen] = useState(null);
+  const [selectedVersionId, setSelectedVersionId] = useState(null);
   const dataKeys = keys(data);
   if (dataKeys.length === 0) {
     return (
@@ -18,10 +23,7 @@ const ListView = ({history: {push: redirect}, data}) => {
   return (
     <>
       {dataKeys
-        .sort(
-          (a, b) =>
-            data[b].current - data[a].current && data[b].id - data[a].id,
-        )
+        .sort((a, b) => data[b].current - data[a].current)
         .map((key, i) => {
           const dataObj = data[key];
           const menuItems = [
@@ -30,6 +32,15 @@ const ListView = ({history: {push: redirect}, data}) => {
               onClick: () => redirect(`/version-view/${dataObj.id}`),
             },
           ];
+          if (!dataObj.current) {
+            menuItems.push({
+              label: 'Restore',
+              onClick: () => {
+                setConfirmModalOpen(true);
+                setSelectedVersionId(dataObj.id);
+              },
+            });
+          }
           return (
             <Box
               key={key}
@@ -75,6 +86,39 @@ const ListView = ({history: {push: redirect}, data}) => {
             </Box>
           );
         })}
+      {confirm && (
+        <ConfirmModal
+          onConfirm={() => {
+            onRestoreClick({id: selectedVersionId});
+            setConfirmModalOpen(null);
+          }}
+          renderHeader={() => (
+            <Box>
+              <FormattedText
+                size="xxlarge"
+                weight="500"
+                margin={{bottom: 'xsmall'}}
+                id="warning-confirmation.title"
+                defaultMessage="Are you sure you want to restore this version?"
+              />
+            </Box>
+          )}
+          renderBody={() => (
+            <Box>
+              <FormattedText
+                size="large"
+                weight="500"
+                color="dark-2"
+                margin={{bottom: 'xsmall'}}
+                id="warning-confirmation.subtitle"
+                defaultMessage="Any unsaved work will be lost!"
+              />
+            </Box>
+          )}
+          onDismiss={() => setConfirmModalOpen(null)}
+          alert
+        />
+      )}
     </>
   );
 };
