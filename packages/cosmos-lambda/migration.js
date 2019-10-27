@@ -1,12 +1,8 @@
-import {getSubFolders, getFiles, storeInS3} from './s3';
+import {getSubFolders, getMaxBlockFromFiles, storeInS3} from './s3';
 import {getLatestBlockHeight, getBlock} from './cosmos';
 import {getClusters, updateClusters} from './clusters';
 
 const INITIAL_BLOCK = 1;
-
-const getBlockNumberFromFileName = folder => {
-  return parseInt(folder.split('.')[0], 10);
-};
 
 const getNumberFromFolderName = folder => {
   return parseInt(folder.split('=')[1], 10);
@@ -35,14 +31,11 @@ const getNextBlockInS3 = async companyId => {
   }
   const days = dayFolders.map(getNumberFromFolderName);
   const maxDay = Math.max(...days);
-  const blockFiles = await getFiles(
+  const maxBlock = await getMaxBlockFromFiles(
     `company=${companyId}/year=${maxYear}/month=${maxMonth}/day=${maxDay}`,
+    INITIAL_BLOCK,
   );
-  if (blockFiles.length === 0) {
-    return INITIAL_BLOCK;
-  }
-  const blocks = blockFiles.map(getBlockNumberFromFileName);
-  return Math.max(...blocks) + 1;
+  return maxBlock + 1;
 };
 
 const migrateCompany = async (companyId, cosmosRestUrl) => {
@@ -50,7 +43,7 @@ const migrateCompany = async (companyId, cosmosRestUrl) => {
   const latest = await getLatestBlockHeight(cosmosRestUrl);
 
   console.log(
-    `Migrating ${companyId} - last parsed block: ${startingHeight}, current height: ${latest}`,
+    `Migrating company ${companyId} - next block to parse: ${startingHeight}, current height: ${latest}`,
   );
 
   /* eslint-disable no-await-in-loop */
