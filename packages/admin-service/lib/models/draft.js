@@ -193,7 +193,6 @@ export async function restore({companyId, versionId}) {
         INSERT INTO ${postgresSchema}use_case_categories
         (id, title, description, use_cases_display_order, company_id)
         VALUES ${expand(categoriesRows)}
-        RETURNING *
        `,
         flatten(categoriesRows),
       );

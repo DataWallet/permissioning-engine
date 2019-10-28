@@ -33,7 +33,6 @@ function UseCase({
 
   useEffect(() => {
     const getUseCase = async () => {
-      if (useCaseId === 'new' || !useCaseId) return;
       const result = await fetchUseCase({id: useCaseId, useCaseCategoryId});
       setForm({
         ...result,
