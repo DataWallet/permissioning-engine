@@ -2,7 +2,6 @@
 import React, {useState} from 'react';
 import styled from 'styled-components';
 import {Box, Button, Collapsible, Text} from 'grommet';
-import keys from 'lodash/keys';
 import values from 'lodash/values';
 import PropTypes from 'prop-types';
 import {Draggable} from 'react-beautiful-dnd';
@@ -13,6 +12,7 @@ import Warning from '../../svg/warning';
 import Toggle from '../toggle';
 import PopoverMenu from '../popover-menu';
 import FormattedText from '../formatted-text';
+import ConfirmModal from '../../modals/confirm';
 
 const Badge = styled(Button)`
   cursor: unset;
@@ -23,6 +23,12 @@ const Badge = styled(Button)`
     */
     line-height: 18px;
   }
+`;
+
+const RoundedBox = styled(Box)`
+  border-radius: ${props => (props.isDragging ? '22px !important' : 0)};
+  border-bottom-left-radius: ${props => (props.lastElement ? '22px' : 0)};
+  border-bottom-right-radius: ${props => (props.lastElement ? '22px' : 0)};
 `;
 
 const UseCase = ({
@@ -38,150 +44,199 @@ const UseCase = ({
   shortDescription,
   requiredMessage,
   warningMessage,
+  lastElement,
 }) => {
   const [showMore, setShowMore] = useState(false);
+  const [confirmModalOpen, setConfirmModalOpen] = useState(null);
 
   if (!id) return <></>; // need this because react-beautiful-dnd crashes if id is not set
 
   return (
-    <Draggable key={id} draggableId={id} index={index}>
-      {(provided, {isDragging}) => (
-        <Box
-          background="light-1"
-          elevation={isDragging ? 'medium' : 'none'}
-          round={{size: '22px'}}
-          ref={provided.innerRef}
-          {...provided.draggableProps}
-          {...provided.dragHandleProps}
-        >
-          <Box
-            direction="row"
-            align="center"
-            flex={{grow: 1}}
-            pad={{top: 'large'}}
+    <>
+      <Draggable key={id} draggableId={id} index={index}>
+        {(provided, {isDragging}) => (
+          <RoundedBox
+            background="light-1"
+            elevation={isDragging ? 'medium' : 'none'}
+            ref={provided.innerRef}
+            border={
+              !dataPointGroups.length
+                ? {side: 'bottom', color: 'light-2'}
+                : null
+            }
+            {...provided.draggableProps}
+            {...provided.dragHandleProps}
+            lastElement={lastElement}
+            isDragging={isDragging}
           >
             <Box
               direction="row"
-              width="100vw"
-              justify="between"
-              pad={{horizontal: 'large'}}
+              align="center"
+              flex={{grow: 1}}
+              pad={{top: 'large'}}
             >
-              <Box>
-                <Box margin={{bottom: 'large'}}>
-                  <Text weight={500} size="xlarge" margin={{bottom: 'xsmall'}}>
-                    {title}
-                  </Text>
-                  <Box direction="row" gap="small">
-                    {requiredMessage ? <RequiredActive /> : <Required />}
-                    {warningMessage ? <WarningActive /> : <Warning />}
+              <Box
+                direction="row"
+                width="100vw"
+                justify="between"
+                pad={{horizontal: 'large'}}
+              >
+                <Box>
+                  <Box margin={{bottom: 'large'}}>
+                    <Text
+                      weight={500}
+                      size="xlarge"
+                      margin={{bottom: 'xsmall'}}
+                    >
+                      {title}
+                    </Text>
+                    <Box direction="row" gap="small">
+                      {requiredMessage ? <RequiredActive /> : <Required />}
+                      {warningMessage ? <WarningActive /> : <Warning />}
+                    </Box>
+                  </Box>
+                  <Box pad={{bottom: 'small'}}>
+                    <Text color="dark-2">{shortDescription}</Text>
+                    {longDescription && (
+                      <Button
+                        plain
+                        onClick={() => setShowMore(!showMore)}
+                        label={
+                          <Text color="primary">
+                            {showMore ? 'Learn less' : 'Learn more'}
+                          </Text>
+                        }
+                      />
+                    )}
                   </Box>
                 </Box>
-                <Box pad={{bottom: 'small'}}>
-                  <Text color="dark-2">{shortDescription}</Text>
-                  {longDescription && (
-                    <Button
-                      plain
-                      onClick={() => setShowMore(!showMore)}
+                <Box gap="small" direction="row">
+                  <Box pad={{top: 'xsmall'}}>
+                    <Toggle
+                      checked={optInByDefault}
+                      onChange={checked =>
+                        onToggleChange({
+                          checked,
+                          useCaseId: id,
+                          title,
+                          longDescription,
+                          shortDescription,
+                          requiredMessage,
+                          warningMessage,
+                          dataPointGroups: values(dataPointGroups),
+                        })
+                      }
+                    />
+                  </Box>
+                  <Box>
+                    <PopoverMenu
+                      items={[
+                        {
+                          id: 'edit',
+                          label: (
+                            <FormattedText
+                              id="data-box.edit-btn"
+                              defaultMessage="Edit"
+                            />
+                          ),
+                          onClick: () => onEditClick({useCaseId: id}),
+                        },
+                        {
+                          id: 'delete',
+                          label: (
+                            <FormattedText
+                              id="data-box.delete-btn"
+                              defaultMessage="Delete"
+                            />
+                          ),
+                          onClick: () => {
+                            setConfirmModalOpen(true);
+                          },
+                        },
+                      ]}
+                    />
+                  </Box>
+                </Box>
+              </Box>
+            </Box>
+            <Box flex={{grow: 1}} pad={{bottom: 'medium', horizontal: 'large'}}>
+              <Collapsible open={showMore}>
+                <Box pad={{vertical: 'small'}} width="large">
+                  <Text wordBreak="break-all">{longDescription}</Text>
+                </Box>
+              </Collapsible>
+            </Box>
+            <Box
+              direction="row"
+              pad={{horizontal: 'medium', vertical: 'medium'}}
+              border={
+                dataPointGroups && dataPointGroups.length
+                  ? {
+                      side: 'horizontal',
+                      color: isDragging ? 'transparent' : 'light-2',
+                    }
+                  : null
+              }
+              flex={{grow: 1}}
+              wrap
+              gap="small"
+            >
+              {dataPointGroups &&
+                dataPointGroups.map(entry => (
+                  <Box
+                    key={entry.id}
+                    align="center"
+                    justify="center"
+                    flex={{shrink: 0}}
+                    margin={{bottom: 'small'}}
+                    background="light-2"
+                    round="medium"
+                  >
+                    <Badge
+                      type="label"
                       label={
-                        <Text color="primary">
-                          {showMore ? 'Learn less' : 'Learn more'}
+                        <Text color="dark-2" size="small" weight={400}>
+                          {entry.title}
                         </Text>
                       }
                     />
-                  )}
-                </Box>
-              </Box>
-              <Box gap="small" direction="row">
-                <Box pad={{top: 'xsmall'}}>
-                  <Toggle
-                    checked={optInByDefault}
-                    onChange={checked =>
-                      onToggleChange({
-                        checked,
-                        useCaseId: id,
-                        title,
-                        longDescription,
-                        shortDescription,
-                        requiredMessage,
-                        warningMessage,
-                        dataPointGroups: values(dataPointGroups),
-                      })
-                    }
-                  />
-                </Box>
-                <PopoverMenu
-                  items={[
-                    {
-                      id: 'edit',
-                      label: (
-                        <FormattedText
-                          id="data-box.edit-btn"
-                          defaultMessage="Edit"
-                        />
-                      ),
-                      onClick: () => onEditClick({useCaseId: id}),
-                    },
-                    {
-                      id: 'delete',
-                      label: (
-                        <FormattedText
-                          id="data-box.delete-btn"
-                          defaultMessage="Delete"
-                        />
-                      ),
-                      onClick: () => onDeleteClick({id}),
-                    },
-                  ]}
-                />
-              </Box>
+                  </Box>
+                ))}
             </Box>
-          </Box>
-          <Box flex={{grow: 1}} pad={{bottom: 'medium', horizontal: 'large'}}>
-            <Collapsible open={showMore}>
-              <Box pad={{vertical: 'small'}} width="large">
-                <Text wordBreak="break-all">{longDescription}</Text>
-              </Box>
-            </Collapsible>
-          </Box>
-          <Box
-            direction="row"
-            pad={{horizontal: 'medium', vertical: 'medium'}}
-            border={{
-              side:
-                dataPointGroups && keys(dataPointGroups).length
-                  ? 'horizontal'
-                  : 'bottom',
-              color: isDragging ? 'transparent' : 'light-2',
-            }}
-            flex={{grow: 1}}
-            wrap
-            gap="small"
-          >
-            {dataPointGroups &&
-              keys(dataPointGroups).map(key => (
-                <Box
-                  key={key}
-                  align="center"
-                  justify="center"
-                  flex={{shrink: 0}}
-                  margin={{bottom: 'small'}}
-                  background="light-2"
-                  round="medium"
-                >
-                  <Badge
-                    type="label"
-                    label={
-                      <Text color="dark-2" size="small" weight={400}>
-                        {dataPointGroups[key].title}
-                      </Text>
-                    }
-                  />
-                </Box>
-              ))}
-          </Box>
-        </Box>
+          </RoundedBox>
+        )}
+      </Draggable>
+      {confirmModalOpen && (
+        <ConfirmModal
+          alert
+          onDismiss={() => setConfirmModalOpen(null)}
+          renderHeader={() => (
+            <Box>
+              <FormattedText
+                size="xxlarge"
+                weight="500"
+                margin={{bottom: 'xsmall'}}
+                id="delete-confirmation.title"
+                defaultMessage="Warning!"
+              />
+            </Box>
+          )}
+          renderBody={() => (
+            <Box>
+              <FormattedText
+                size="large"
+                weight="500"
+                color="dark-2"
+                margin={{bottom: 'xsmall'}}
+                id="delete-confirmation.subtitle"
+                defaultMessage="Are you sure you want to delete this use case?"
+              />
+            </Box>
+          )}
+          onConfirm={onDeleteClick}
+        />
       )}
-    </Draggable>
+    </>
   );
 };
 
@@ -210,6 +265,7 @@ UseCase.propTypes = {
   ).isRequired,
   requiredMessage: PropTypes.string,
   warningMessage: PropTypes.string,
+  lastElement: PropTypes.string.isRequired,
 };
 
 export default UseCase;

@@ -82,7 +82,12 @@ function Configuration({history: {push: redirect}}) {
                 }
                 onDataDragEnd={onDataDragEnd}
                 dataKey="useCaseCategories"
-                dataComponent={props => <DataBox {...props} />}
+                dataComponent={props => (
+                  <DataBox
+                    deleteConfirmationText="Are you sure you want to delete this use case?"
+                    {...props}
+                  />
+                )}
                 onSectionEditClick={() => redirect(`/data/section/0`)}
                 onDataEditClick={({id}) =>
                   redirect(`/data/use-case-categories/${id}/use-cases`)
@@ -106,7 +111,12 @@ function Configuration({history: {push: redirect}}) {
                 fetching={
                   !dataDisplayOrder || !dataDisplayOrder.dataPointGroups.length
                 }
-                dataComponent={props => <DataBox {...props} />}
+                dataComponent={props => (
+                  <DataBox
+                    deleteConfirmationText="Are you sure you want to delete this data object?"
+                    {...props}
+                  />
+                )}
                 dataDisplayOrder={
                   dataDisplayOrder ? dataDisplayOrder.dataPointGroups : []
                 }
@@ -135,7 +145,12 @@ function Configuration({history: {push: redirect}}) {
                 fetching={
                   !dataDisplayOrder || !dataDisplayOrder.dataSources.length
                 }
-                dataComponent={props => <DataBox {...props} />}
+                dataComponent={props => (
+                  <DataBox
+                    deleteConfirmationText="Are you sure you want to delete this data source?"
+                    {...props}
+                  />
+                )}
                 dataDisplayOrder={
                   dataDisplayOrder ? dataDisplayOrder.dataSources : []
                 }
