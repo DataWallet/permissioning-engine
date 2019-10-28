@@ -49,16 +49,32 @@ export const storeInS3 = async (
   await s3.putObject(params).promise();
 };
 
-export const getFiles = async folder => {
+const getBlockNumberFromFileName = folder => {
+  return parseInt(folder.split('.')[0], 10);
+};
+
+export const getMaxBlockFromFiles = async (folder, initialBlock) => {
   const params = {
     Bucket: aws.bucketName,
     Delimiter: '/',
     Prefix: `${folder}/`,
   };
-
-  const data = await s3.listObjectsV2(params).promise();
-  const files = data.Contents.map(({Key}) => basename(Key));
-  return files;
+  let data = await s3.listObjectsV2(params).promise();
+  if (data.Contents.length === 0) {
+    return initialBlock;
+  }
+  let files = data.Contents.map(({Key}) => basename(Key));
+  let blocks = files.map(getBlockNumberFromFileName);
+  let maxBlock = Math.max(...blocks);
+  /* eslint-disable no-await-in-loop */
+  while ('NextContinuationToken' in data) {
+    params.ContinuationToken = data.NextContinuationToken;
+    data = await s3.listObjectsV2(params).promise();
+    files = data.Contents.map(({Key}) => basename(Key));
+    blocks = files.map(getBlockNumberFromFileName);
+    maxBlock = Math.max(...blocks, maxBlock);
+  }
+  return maxBlock;
 };
 
 export const getSubFolders = async folder => {
