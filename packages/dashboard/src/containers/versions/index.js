@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
 import {Route, Redirect} from 'react-router-dom';
 import {withRouter} from 'react-router';
 import * as R from 'ramda';
@@ -19,7 +19,12 @@ import DataDisplayOrder from '../../state/data-display-order';
 import DraftState from '../../state/draft';
 
 const DEFAULT_FORM = {description: ''};
-
+const DEFAULT_DIFF = {
+  categories: [],
+  dataPointGroups: [],
+  dataSources: [],
+  useCases: [],
+};
 function DeployContainer({history: {push: redirect}}) {
   const {company} = Company.useContainer();
   const {
@@ -34,36 +39,31 @@ function DeployContainer({history: {push: redirect}}) {
   } = DataPointGroups.useContainer();
   const {dataSources, fetchDataSources} = DataSources.useContainer();
   const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
-  const {drafts, fetchDrafts, createDraft} = DraftState.useContainer();
-  const [diff, setDiff] = useState({
-    categories: [],
-    dataPointGroups: [],
-    dataSources: [],
-    useCases: [],
-  });
+  const {drafts, fetchDrafts, createDraft, restore} = DraftState.useContainer();
+  const [diff, setDiff] = useState(DEFAULT_DIFF);
   const [form, setForm] = useState(DEFAULT_FORM);
-
-  useEffect(() => {
-    if (company) {
-      fetchDrafts({companyId: company.id});
-    }
-    if (!allCategories) {
-      fetchCategories();
-      fetchAllUseCases();
-      fetchDataPointGroups();
-      fetchDataSources();
-      fetchDataDisplayOrder();
-    }
+  const fetchEverything = useCallback(() => {
+    fetchCategories();
+    fetchAllUseCases();
+    fetchDataPointGroups();
+    fetchDataSources();
+    fetchDataDisplayOrder();
   }, [
-    company,
-    allCategories,
-    fetchDrafts,
     fetchCategories,
     fetchAllUseCases,
     fetchDataPointGroups,
     fetchDataSources,
     fetchDataDisplayOrder,
   ]);
+
+  useEffect(() => {
+    if (company) {
+      fetchDrafts({companyId: company.id});
+    }
+    if (!allCategories) {
+      fetchEverything();
+    }
+  }, [company, allCategories, fetchDrafts, fetchEverything]);
 
   useEffect(() => {
     const currentDraftId = R.keys(R.pickBy(d => d.current, drafts))[0];
@@ -74,6 +74,7 @@ function DeployContainer({history: {push: redirect}}) {
       dataSources: prevDataSources,
       useCases: prevUseCases,
     } = currentDraft.draftJson || {};
+
     const categoriesDiff = itemsDiff({
       prevItems: prevCategories || [],
       items: categories || {},
@@ -120,8 +121,13 @@ function DeployContainer({history: {push: redirect}}) {
     redirect('/history/versions', {tab: 'versions'});
   };
 
+  const handleVersionRestore = async ({id}) => {
+    await restore({versionId: id});
+    fetchEverything();
+  };
+
   const Components = {
-    versions: <ListView data={drafts} />,
+    versions: <ListView data={drafts} onRestoreClick={handleVersionRestore} />,
     deploy: (
       <Deploy
         onInputChange={onInputChange}

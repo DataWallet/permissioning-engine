@@ -86,7 +86,6 @@ export async function getAllByCompanyId(companyId) {
       dataSources: [],
       dataPointGroups: [],
       useCaseCategories: [],
-      useCases: [],
     });
   }
   return dataDisplayOrder(result.rows[0]);

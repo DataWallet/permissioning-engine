@@ -1,4 +1,3 @@
-import passport from 'passport';
 import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {
@@ -8,26 +7,25 @@ import {
   edit,
   deleteDataSource,
 } from '../models/data-sources';
+import jwtAuthenticate from '../utils/jwt-authenticate';
 
 const router = Router();
 router
+  .use(jwtAuthenticate)
   .get(
     '/',
-    passport.authenticate('jwt', {session: false}),
     wrapRoute(async (req, res) => {
-      res.json(await getAll());
+      res.json(await getAll({companyId: req.user.companyId}));
     }),
   )
   .get(
     '/:id',
-    passport.authenticate('jwt', {session: false}),
     wrapRoute(async (req, res) => {
       res.json(await get(req.params.id));
     }),
   )
   .post(
     '/',
-    passport.authenticate('jwt', {session: false}),
     wrapRoute(async (req, res) => {
       res.json(
         await create({
@@ -39,14 +37,12 @@ router
   )
   .delete(
     '/:id',
-    passport.authenticate('jwt', {session: false}),
     wrapRoute(async (req, res) => {
       res.json(await deleteDataSource({id: req.params.id}));
     }),
   )
   .put(
     '/:id',
-    passport.authenticate('jwt', {session: false}),
     wrapRoute(async (req, res) => {
       res.json(await edit({id: req.params.id, ...req.body}));
     }),

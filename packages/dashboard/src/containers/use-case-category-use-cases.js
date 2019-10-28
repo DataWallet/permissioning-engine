@@ -69,7 +69,7 @@ function UseCaseCategory({
         onDataEditClick={({id}) =>
           redirect(
             `/data/use-case-categories/${selectedCategory &&
-              selectedCategory.id}/use-cases/${id}`,
+              selectedCategory.id}/use-cases/form/${id}`,
           )
         }
         onDataDeleteClick={({id}) => deleteUseCase({id, useCaseCategoryId})}
@@ -85,7 +85,7 @@ function UseCaseCategory({
           onClick: () =>
             redirect({
               pathname: `/data/use-case-categories/${selectedCategory &&
-                selectedCategory.id}/use-cases/new`,
+                selectedCategory.id}/use-cases/form`,
             }),
         }}
         tipText="Add use cases to give your users fine grained control over their data within your organisation."

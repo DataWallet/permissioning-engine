@@ -6,14 +6,14 @@ const router = Router();
 router
   .use(jwtAuthenticate)
   .get('/', async (req, res) => {
-    res.json(await getAll());
+    res.json(await getAll({companyId: req.user.companyId}));
   })
   .get('/:id', async (req, res) => {
     const {id} = req.params;
     res.json(await get(id));
   })
   .post('/', async (req, res) => {
-    res.json(await create(req.body));
+    res.json(await create({...req.body, companyId: req.user.companyId}));
   })
   .delete('/:id', async (req, res) => {
     res.json(await deleteUseCase({id: req.params.id}));

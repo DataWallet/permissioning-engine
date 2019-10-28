@@ -25,9 +25,10 @@ const category = row => {
   };
 };
 
-export async function getAll() {
+export async function getAll({companyId}) {
   const result = await query(
-    `SELECT * FROM ${postgresSchema}use_case_categories`,
+    `SELECT * FROM ${postgresSchema}use_case_categories WHERE company_id=$1`,
+    [companyId],
   );
   return result.rows.map(category);
 }
@@ -36,11 +37,11 @@ export async function create({title, description, companyId}) {
   return withTransaction(async transactionQuery => {
     const result = await transactionQuery(
       `
-      INSERT INTO ${postgresSchema}use_case_categories (title, description)
-      VALUES ($1, $2)
+      INSERT INTO ${postgresSchema}use_case_categories (title, description, company_id)
+      VALUES ($1, $2, $3)
       RETURNING *
       `,
-      [title, description],
+      [title, description, companyId],
     );
 
     const cat = category(result.rows[0]);

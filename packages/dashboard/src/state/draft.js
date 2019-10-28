@@ -12,13 +12,18 @@ export function useDraft() {
 
   const fetchDrafts = useCallback(
     async ({companyId}) => {
-      const response = await fetch(`/drafts/${companyId}`);
-      const result = await response.json();
-      if (response.ok) {
-        const objResult = R.mergeAll(result.map(d => ({[d.id]: d})));
-        setDrafts(objResult);
-      } else {
-        throw new Error(result.error);
+      setFetching(true);
+      try {
+        const response = await fetch(`/drafts/${companyId}`);
+        const result = await response.json();
+        if (response.ok) {
+          const objResult = R.mergeAll(result.map(d => ({[d.id]: d})));
+          setDrafts(objResult);
+        } else {
+          throw new Error(result.error);
+        }
+      } finally {
+        setFetching(false);
       }
     },
     [fetch],
@@ -26,16 +31,37 @@ export function useDraft() {
 
   async function createDraft(draft) {
     setFetching(true);
-    const response = await fetch(`/drafts`, {
-      method: 'POST',
-      body: JSON.stringify(draft),
-    });
-    const result = await response.json();
-    setFetching(false);
-    if (response.ok) {
-      await fetchDrafts({companyId: company.id});
-    } else {
-      throw new Error(result.error);
+    try {
+      const response = await fetch(`/drafts`, {
+        method: 'POST',
+        body: JSON.stringify(draft),
+      });
+      const result = await response.json();
+      if (response.ok) {
+        await fetchDrafts({companyId: company.id});
+      } else {
+        throw new Error(result.error);
+      }
+    } finally {
+      setFetching(false);
+    }
+  }
+
+  async function restore({versionId}) {
+    setFetching(true);
+    try {
+      const response = await fetch(`/drafts/restore`, {
+        method: 'POST',
+        body: JSON.stringify({versionId}),
+      });
+      const result = await response.json();
+      if (response.ok) {
+        await fetchDrafts({companyId: company.id});
+      } else {
+        throw new Error(result.error);
+      }
+    } finally {
+      setFetching(false);
     }
   }
 
@@ -44,6 +70,7 @@ export function useDraft() {
     createDraft,
     drafts,
     fetching,
+    restore,
   };
 }
 

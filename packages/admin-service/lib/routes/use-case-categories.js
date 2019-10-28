@@ -19,7 +19,7 @@ const router = Router();
 router
   .use(jwtAuthenticate)
   .get('/', async (req, res) => {
-    res.json(await getAll());
+    res.json(await getAll({companyId: req.user.companyId}));
   })
   .post('/', async (req, res) => {
     res.json(
@@ -47,7 +47,7 @@ router
     res.json(await getUseCase(id));
   })
   .post('/:useCaseCategoryId/use_cases', async (req, res) => {
-    res.json(await createUseCase(req.body));
+    res.json(await createUseCase({...req.body, companyId: req.user.companyId}));
   })
   .delete('/:useCaseCategoryId/use_cases/:id', async (req, res) => {
     res.json(await deleteUseCase({id: req.params.id}));
