@@ -15,7 +15,7 @@ const TxDetailsContainer = styled(Box)`
 const StyledLayer = styled(Layer)`
   border-radius: 18px;
   position: relative;
-  width: 600px;
+  max-width: 600px;
 `;
 const CloseBtnContainer = styled(Box)`
   position: absolute;

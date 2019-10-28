@@ -173,7 +173,7 @@ export default function MenuItems({
           <MenuBox margin={{bottom: 'large'}} flex={{shrink: 0}}>
             <Shadow />
             <MenuBoxInner background="light-1">
-              <MenuLink to="/data">
+              <MenuLink to="/data" onClick={onCloseMenu}>
                 <MenuItemBox size={size}>
                   <FormattedText
                     id="menu.manage-data"
@@ -182,7 +182,7 @@ export default function MenuItems({
                   />
                 </MenuItemBox>
               </MenuLink>
-              <MenuLink to="/activity">
+              <MenuLink to="/activity" onClick={onCloseMenu}>
                 <MenuItemBox size={size}>
                   <FormattedText
                     id="menu.activity"
@@ -191,7 +191,7 @@ export default function MenuItems({
                   />
                 </MenuItemBox>
               </MenuLink>
-              <MenuLink to="/requests">
+              <MenuLink to="/requests" onClick={onCloseMenu}>
                 <MenuItemBox
                   size={size}
                   direction="row"
@@ -248,7 +248,7 @@ export default function MenuItems({
           <MenuBox>
             <Shadow />
             <MenuBoxInner background="light-1">
-              <MenuLink to="/accounts">
+              <MenuLink to="/accounts" onClick={onCloseMenu}>
                 <MenuItemBox pad={{horizontal: '24px', vertical: 'medium'}}>
                   <FormattedText
                     id="menu.accounts"
@@ -263,37 +263,46 @@ export default function MenuItems({
           </MenuBox>
         </Box>
       </Box>
-      <CloseBox style={{position: 'fixed', top: 24, right: 24}}>
-        <Button
-          plain
-          onClick={onCloseApp}
-          label={
-            <Box direction="row" alignSelf="end" align="center">
-              <Box background="white" round="50%" pad="small">
-                <Close color="dark-1" size="small" />
-              </Box>
-            </Box>
-          }
-        />
-      </CloseBox>
-      <Box style={{position: 'fixed', bottom: 24, right: 24}}>
-        <HelpBox background="light-1" round="10px" width="64px" height="34px">
-          <MenuLink to="/help">
+      {size !== 'small' && (
+        <>
+          <CloseBox style={{position: 'fixed', top: 24, right: 24}}>
             <Button
               plain
-              margin={{top: '8px', left: '16px'}}
+              onClick={onCloseApp}
               label={
-                <FormattedText
-                  id="menu.help"
-                  defaultMessage="Help"
-                  size={size === 'small' ? 'large' : 'medium'}
-                  weight={500}
-                />
+                <Box direction="row" alignSelf="end" align="center">
+                  <Box background="white" round="50%" pad="small">
+                    <Close color="dark-1" size="small" />
+                  </Box>
+                </Box>
               }
             />
-          </MenuLink>
-        </HelpBox>
-      </Box>
+          </CloseBox>
+          <Box style={{position: 'fixed', bottom: 24, right: 24}}>
+            <HelpBox
+              background="light-1"
+              round="10px"
+              width="64px"
+              height="34px"
+            >
+              <MenuLink to="/help">
+                <Button
+                  plain
+                  margin={{top: '8px', left: '16px'}}
+                  label={
+                    <FormattedText
+                      id="menu.help"
+                      defaultMessage="Help"
+                      size={size === 'small' ? 'large' : 'medium'}
+                      weight={500}
+                    />
+                  }
+                />
+              </MenuLink>
+            </HelpBox>
+          </Box>
+        </>
+      )}
     </>
   );
 }

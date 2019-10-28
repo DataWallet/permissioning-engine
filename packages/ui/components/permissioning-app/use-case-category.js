@@ -19,11 +19,13 @@ const UseCaseCategoryBox = styled(Box)`
   }
   &:last-child {
     border: none;
+    border-bottom-right-radius: ${({isLast}) => (isLast ? '22px' : 0)};
+    border-bottom-left-radius: ${({isLast}) => (isLast ? '22px' : 0)};
   }
   cursor: pointer;
 `;
 
-const UseCaseCategory = ({name, description, id}) => {
+const UseCaseCategory = ({name, description, id, isLast}) => {
   return (
     <PlainLink to={`/data/${id}`}>
       <UseCaseCategoryBox
@@ -34,6 +36,7 @@ const UseCaseCategory = ({name, description, id}) => {
         background="light-3"
         justify="between"
         align="start"
+        isLast={isLast}
       >
         <Box>
           <TextBox margin={{vertical: 'small'}}>
@@ -53,10 +56,15 @@ const UseCaseCategory = ({name, description, id}) => {
   );
 };
 
+UseCaseCategory.defaultProps = {
+  isLast: false,
+};
+
 UseCaseCategory.propTypes = {
   name: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
   id: PropTypes.string.isRequired,
+  isLast: PropTypes.bool,
 };
 
 export default UseCaseCategory;
