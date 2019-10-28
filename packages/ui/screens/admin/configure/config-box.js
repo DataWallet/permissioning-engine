@@ -141,6 +141,7 @@ export default function ConfigurationBox({
                     {dataComponent({
                       dataId,
                       index,
+                      lastElement: index === dataDisplayOrder.length - 1,
                       onEditClick: () => handleDataEdit(data[dataId]),
                       onDeleteClick: () => onDataDeleteClick({id: dataId}),
                       ...data[dataId],

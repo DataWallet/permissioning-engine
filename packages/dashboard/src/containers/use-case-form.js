@@ -18,7 +18,7 @@ function UseCase({
     editUseCase,
   } = UseCaseContainer.useContainer();
 
-  const {allDataPointGroups} = DataPointGroups.useContainer();
+  const {dataPointGroups} = DataPointGroups.useContainer();
 
   const [form, setForm] = useState({
     id: null,
@@ -82,7 +82,7 @@ function UseCase({
 
       <UseCaseForm
         {...form}
-        dataPointGroups={allDataPointGroups}
+        dataPointGroups={dataPointGroups}
         onToggleChange={handleToggleChange}
         onSelectChange={handleSelectChange}
         onInputChange={handleInputChange}

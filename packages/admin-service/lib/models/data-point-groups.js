@@ -1,5 +1,7 @@
 import {query, withTransaction} from '@datawallet/common/node/postgres/query';
 import {postgresSchema} from '../config';
+import {dataSource as dataSourceModel} from './data-sources';
+import {expand, flatten} from '../utils/helpers';
 
 /**
  *
@@ -8,6 +10,7 @@ import {postgresSchema} from '../config';
  * title: string
  * description: string
  * dataObjectId: string
+ * dataSources:  dataSourcesModel[]
  * }} DataPointGroups
  *
  * @returns {DataPointGroups}
@@ -22,18 +25,35 @@ export const dataPointGroups = row => {
     title: row.title,
     dataObjectId: row.data_object_id,
     description: row.description,
+    dataSources: (row.data_sources || []).map(dataSourceModel),
   };
 };
 
 export async function getAll({companyId}) {
   const result = await query(
-    `SELECT * FROM ${postgresSchema}data_point_groups WHERE company_id=$1`,
+    `
+    SELECT dpg.*,
+    (
+      SELECT json_agg(ds.*)
+      FROM ${postgresSchema}data_sources ds
+      JOIN ${postgresSchema}data_point_groups_data_sources dpgds ON ds.id=dpgds.data_source_id
+      where dpg.id=dpgds.data_point_group_id
+    ) as data_sources
+    FROM ${postgresSchema}data_point_groups dpg
+    WHERE company_id=$1
+    `,
     [companyId],
   );
   return result.rows.map(dataPointGroups);
 }
 
-export async function create({title, description, dataObjectId, companyId}) {
+export async function create({
+  title,
+  description,
+  dataObjectId,
+  companyId,
+  dataSources,
+}) {
   return withTransaction(async transactionQuery => {
     const result = await transactionQuery(
       `
@@ -54,21 +74,82 @@ export async function create({title, description, dataObjectId, companyId}) {
       `,
       [companyId, dpg.id],
     );
-    return dpg;
+    if (dataSources.length) {
+      const dataSourcesRows = dataSources.map(ds => [dpg.id, ds.id]);
+      await transactionQuery(
+        `
+        INSERT INTO ${postgresSchema}data_point_groups_data_sources
+        (data_point_group_id, data_source_id)
+        VALUES ${expand(dataSourcesRows)}
+       `,
+        flatten(dataSourcesRows),
+      );
+    }
+    const resp = await transactionQuery(
+      `
+      SELECT dpg.*,
+      (
+        SELECT json_agg(ds.*)
+        FROM ${postgresSchema}data_sources ds
+        JOIN ${postgresSchema}data_point_groups_data_sources dpgds ON ds.id=dpgds.data_source_id
+        where dpg.id=dpgds.data_point_group_id
+      ) as data_sources
+      FROM ${postgresSchema}data_point_groups dpg
+      WHERE id=$1
+      `,
+      [dpg.id],
+    );
+    return dataPointGroups(resp.rows[0]);
   });
 }
 
-export async function edit({id, title, description}) {
-  const result = await query(
-    `
+export async function edit({id, title, description, dataSources}) {
+  await withTransaction(async transactionQuery => {
+    await transactionQuery(
+      `
     UPDATE ${postgresSchema}data_point_groups
     SET title=$1, description=$2
     WHERE id=$3
-    RETURNING *
     `,
-    [title, description, id],
+      [title, description, id],
+    );
+
+    await transactionQuery(
+      `
+      DELETE
+      FROM ${postgresSchema}data_point_groups_data_sources
+      WHERE data_point_group_id=$1
+      `,
+      [id],
+    );
+
+    if (dataSources.length) {
+      const dataSourcesRows = dataSources.map(dpg => [id, dpg.id]);
+      await transactionQuery(
+        `
+        INSERT INTO ${postgresSchema}data_point_groups_data_sources
+        (data_point_group_id, data_source_id)
+        VALUES ${expand(dataSourcesRows)}
+       `,
+        flatten(dataSourcesRows),
+      );
+    }
+  });
+  const resp = await query(
+    `
+    SELECT dpg.*,
+    (
+      SELECT json_agg(ds.*)
+      FROM ${postgresSchema}data_sources ds
+      JOIN ${postgresSchema}data_point_groups_data_sources dpgds ON ds.id=dpgds.data_source_id
+      where dpg.id=dpgds.data_point_group_id
+    ) as data_sources
+    FROM ${postgresSchema}data_point_groups dpg
+    WHERE id=$1
+    `,
+    [id],
   );
-  return dataPointGroups(result.rows[0]);
+  return dataPointGroups(resp.rows[0]);
 }
 
 export async function deleteDataPoints({id}) {
@@ -78,6 +159,14 @@ export async function deleteDataPoints({id}) {
       DELETE
       FROM ${postgresSchema}use_case_data_point_groups
       WHERE data_point_groups_id=$1;
+    `,
+      [id],
+    );
+    await transactionQuery(
+      `
+      DELETE
+      FROM ${postgresSchema}data_point_groups_data_sources
+      WHERE data_point_group_id=$1;
     `,
       [id],
     );

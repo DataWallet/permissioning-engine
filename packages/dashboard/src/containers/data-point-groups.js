@@ -5,8 +5,15 @@ import DataObjectForm from '@datawallet/ui/screens/admin/configure/create-data-o
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
 import DataPointGroupsState from '../state/data-point-groups';
+import DataSourcesState from '../state/data-sources';
 
-const DEFAULT_FORM = {id: null, title: '', description: '', dataObjectId: ''};
+const DEFAULT_FORM = {
+  id: null,
+  title: '',
+  description: '',
+  dataObjectId: '',
+  selectedDataSources: [],
+};
 
 function DataPointGroups({
   match: {
@@ -20,6 +27,8 @@ function DataPointGroups({
     editDataPointGroups,
   } = DataPointGroupsState.useContainer();
 
+  const {dataSources} = DataSourcesState.useContainer();
+
   const [form, setForm] = useState(DEFAULT_FORM);
 
   const resetForm = () => {
@@ -27,15 +36,32 @@ function DataPointGroups({
   };
 
   useEffect(() => {
-    setForm(dataPointGroups[dataPointGroupsId] || DEFAULT_FORM);
+    const dpg = dataPointGroups[dataPointGroupsId];
+    const filledForm = dpg
+      ? {
+          ...dpg,
+          selectedDataSources: dpg.dataSources.map(ds => ({
+            value: ds.id,
+            label: ds.title,
+          })),
+        }
+      : DEFAULT_FORM;
+    setForm(filledForm);
   }, [dataPointGroups, dataPointGroupsId]);
 
+  const handleSelectChange = values => {
+    setForm({...form, selectedDataSources: values});
+  };
+
   const onSubmitDataPointGroups = () => {
-    const {id} = form;
+    const {id, selectedDataSources} = form;
+    const ds = selectedDataSources
+      ? selectedDataSources.map(d => ({id: d.value}))
+      : [];
     if (id) {
-      editDataPointGroups(form);
+      editDataPointGroups({...form, dataSources: ds});
     } else {
-      createDataPointGroups(form);
+      createDataPointGroups({...form, dataSources: ds});
     }
     resetForm();
     redirect('/data');
@@ -54,6 +80,8 @@ function DataPointGroups({
             {...form}
             onSubmit={onSubmitDataPointGroups}
             onInputChange={handleInputChange}
+            onSelectChange={handleSelectChange}
+            dataSources={dataSources}
           />
         )}
       />

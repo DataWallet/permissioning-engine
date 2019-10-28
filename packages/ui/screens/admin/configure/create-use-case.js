@@ -1,6 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import PropTypes from 'prop-types';
 import {Box, CheckBox} from 'grommet';
+import values from 'lodash/values';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import FormField from '../../../components/form-field';
@@ -167,9 +168,9 @@ export default function UseCaseForm({
                 value={selectedDataPointGroups}
                 options={
                   dataPointGroups &&
-                  dataPointGroups.map(d => ({
-                    value: d.id,
-                    label: d.title,
+                  values(dataPointGroups).map(dpg => ({
+                    value: dpg.id,
+                    label: dpg.title,
                   }))
                 }
               />
@@ -266,7 +267,9 @@ UseCaseForm.propTypes = {
   onSelectChange: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
   optInByDefault: PropTypes.bool,
-  selectedDataPointGroups: dataPointGroupsPropTypes,
+  selectedDataPointGroups: PropTypes.arrayOf(
+    PropTypes.shape(dataPointGroupsPropTypes),
+  ),
   dataPointGroups: PropTypes.arrayOf(PropTypes.shape(dataPointGroupsPropTypes)),
   id: PropTypes.string,
   warningMessage: PropTypes.string,

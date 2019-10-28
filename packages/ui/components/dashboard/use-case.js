@@ -2,6 +2,8 @@
 import React, {useState} from 'react';
 import styled from 'styled-components';
 import {Box, Button, Collapsible, Text} from 'grommet';
+import keys from 'lodash/keys';
+import values from 'lodash/values';
 import PropTypes from 'prop-types';
 import {Draggable} from 'react-beautiful-dnd';
 import RequiredActive from '../../svg/required-color';
@@ -102,7 +104,7 @@ const UseCase = ({
                         shortDescription,
                         requiredMessage,
                         warningMessage,
-                        dataPointGroups,
+                        dataPointGroups: values(dataPointGroups),
                       })
                     }
                   />
@@ -146,7 +148,7 @@ const UseCase = ({
             pad={{horizontal: 'medium', vertical: 'medium'}}
             border={{
               side:
-                dataPointGroups && dataPointGroups.length
+                dataPointGroups && keys(dataPointGroups).length
                   ? 'horizontal'
                   : 'bottom',
               color: isDragging ? 'transparent' : 'light-2',
@@ -156,9 +158,9 @@ const UseCase = ({
             gap="small"
           >
             {dataPointGroups &&
-              dataPointGroups.map(entry => (
+              keys(dataPointGroups).map(key => (
                 <Box
-                  key={entry.id}
+                  key={key}
                   align="center"
                   justify="center"
                   flex={{shrink: 0}}
@@ -170,7 +172,7 @@ const UseCase = ({
                     type="label"
                     label={
                       <Text color="dark-2" size="small" weight={400}>
-                        {entry.title}
+                        {dataPointGroups[key].title}
                       </Text>
                     }
                   />
