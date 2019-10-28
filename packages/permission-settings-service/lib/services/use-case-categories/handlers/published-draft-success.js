@@ -37,7 +37,6 @@ export default async function handleUpdateUseCaseCategories(
   const byId = categoriesById(draft.categories);
 
   const dtos = mappingToCatogryDtos(mapping, byId);
-  console.log(dtos);
   try {
     await repository.deleteAll(companyId);
     await storeDtos(

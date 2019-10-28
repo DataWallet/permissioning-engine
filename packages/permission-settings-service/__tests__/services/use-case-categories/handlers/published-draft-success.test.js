@@ -99,15 +99,15 @@ test('storeDtos', async t => {
   const calls = setCategory.getCalls();
   t.is(calls.length, 2);
 
-  t.is(calls[0].args[0], 'c1');
-  t.deepEqual(calls[0].args[1], {
+  t.deepEqual(calls[0].args[0], {
+    id: 'c1',
     name: 'Name 1',
     description: 'Description 1',
     useCaseIds: ['uc1', 'uc2'],
   });
 
-  t.is(calls[1].args[0], 'c2');
-  t.deepEqual(calls[1].args[1], {
+  t.deepEqual(calls[1].args[0], {
+    id: 'c2',
     name: 'Name 2',
     description: 'Description 2',
     useCaseIds: ['uc3'],
@@ -136,36 +136,39 @@ test('handleUpdateUseCaseCategories', async t => {
   const accept = sinon.spy();
   const reject = sinon.spy();
 
-  const setCategory = sinon.stub().returns(Promise.resolve());
-  const deleteCategories = sinon.stub().returns(Promise.resolve());
+  const create = sinon.stub().returns(Promise.resolve());
+  const deleteAll = sinon.stub().returns(Promise.resolve());
 
   await handleUpdateUseCaseCategories(
     message,
     {accept, reject},
     {
-      repository: {deleteCategories, setCategory},
+      repository: {deleteAll, create},
+      log: {error() {}, info() {}},
     },
   );
 
   t.true(accept.called);
   t.false(reject.called);
 
-  t.true(deleteCategories.called);
+  t.true(deleteAll.called);
 
-  t.true(setCategory.called);
+  t.true(create.called);
 
-  const calls = setCategory.getCalls();
+  const calls = create.getCalls();
   t.is(calls.length, 2);
 
-  t.is(calls[0].args[0], 'c1');
-  t.deepEqual(calls[0].args[1], {
+  t.deepEqual(calls[0].args[0], {
+    id: 'c1',
+    companyId: undefined,
     name: 'Name 1',
     description: 'Description 1',
     useCaseIds: ['uc1', 'uc2'],
   });
 
-  t.is(calls[1].args[0], 'c2');
-  t.deepEqual(calls[1].args[1], {
+  t.deepEqual(calls[1].args[0], {
+    id: 'c2',
+    companyId: undefined,
     name: 'Name 2',
     description: 'Description 2',
     useCaseIds: ['uc3'],
