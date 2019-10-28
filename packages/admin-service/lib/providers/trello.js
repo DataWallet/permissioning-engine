@@ -246,6 +246,26 @@ export async function labelCard({cardId, companyId}, label) {
   });
 }
 
+export async function removeLabelFromCard({cardId, companyId}, label) {
+  const {accessToken} = await getCredentials({companyId});
+
+  const currentLabels = await fetchTrello({
+    path: `/cards/${cardId}/labels`,
+    accessToken,
+  });
+
+  const labelToRemove = currentLabels.find(({name}) => name === label);
+  if (labelToRemove) {
+    await fetchTrello({
+      path: `/cards/${cardId}/idLabels/${labelToRemove.id}`,
+      accessToken,
+      fetchOptions: {
+        method: 'DELETE',
+      },
+    });
+  }
+}
+
 export async function moveCard({cardId, to, companyId}) {
   const {accessToken} = await getCredentials({companyId});
 
