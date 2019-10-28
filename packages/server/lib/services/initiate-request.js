@@ -8,15 +8,15 @@ import * as config from '../config';
 import {addDataPointGroupRequestToUser} from './cosmos/msgs';
 
 // import {openTicket} from './providers/trello';
+// import {openTask} from './providers/salesforce';
 import {setUserIdentity} from './rbac';
-import {openTask} from './providers/salesforce';
 
 export default async function initiateRequest({
   userId,
   dataPointGroupIds,
   action,
   sender = adminData.cosmosAddress,
-  lookupData = {},
+  // lookupData = {},
 }) {
   const dataPointGroupRequestId = v4();
   const cosmosAction = addDataPointGroupRequestToUser({
@@ -89,11 +89,11 @@ export default async function initiateRequest({
   // });
 
   // todo: only ping salesforce if the company account has salesforce setup
-  await openTask({
-    action,
-    userId,
-    requestId: dataPointGroupRequestId,
-    dataPoints: dataPointGroups,
-    lookupData,
-  });
+  // await openTask({
+  //   action,
+  //   userId,
+  //   requestId: dataPointGroupRequestId,
+  //   dataPoints: dataPointGroups,
+  //   lookupData,
+  // });
 }
