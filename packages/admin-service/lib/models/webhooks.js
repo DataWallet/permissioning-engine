@@ -7,7 +7,7 @@ import {postgresSchema} from '../config';
  * @typedef {{
  * companyId: string
  * serviceName: string
- * action: Action
+ * action: Action | '*'
  * active: boolean
  * thirdPartyId: string
  * }} Webhook
@@ -47,7 +47,7 @@ export async function findAllByCompanyIdAndServiceName(companyId, serviceName) {
 /**
  * @param {string} companyId
  * @param {string} serviceName
- * @param {Action} action
+ * @param {Action | '*'} action
  * @param {string} serviceName
  */
 export async function createOrUpdateWebhook(
@@ -71,7 +71,7 @@ export async function createOrUpdateWebhook(
 /**
  * @param {string} companyId
  * @param {string} serviceName
- * @param {Action} action
+ * @param {Action | '*'} action
  */
 export async function removeWebhook(
   companyId,

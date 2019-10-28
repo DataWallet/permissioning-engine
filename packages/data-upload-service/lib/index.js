@@ -22,7 +22,7 @@ createExpressApp({
   },
   frontendURL: server.frontendURL,
   busMessagesHandlers: {
-    [TOPICS.NEW_REQUEST]: async (message, {accept, reject}) => {
+    [TOPICS.COSMOS_NEW_REQUEST_OK]: async (message, {accept, reject}) => {
       try {
         const {requestId, companyId, userId} = message.body;
         await requests.insertOne({requestId, companyId, userId});

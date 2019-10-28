@@ -7,7 +7,6 @@ import express from 'express';
 import helmet from 'helmet';
 import logger from 'morgan';
 import errorHandler from '@datawallet/common/node/express-middleware/error-handler';
-import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import passport from 'passport';
 import {
   categoryRoutes,
@@ -22,7 +21,6 @@ import {
   handleDownload,
   handleLookup,
 } from './services/webhooks';
-import * as webhooksProviders from './services/providers/webhooks';
 import * as strategies from './strategies';
 
 const debug = debugConfig('server:app');
@@ -79,11 +77,6 @@ app.post('/webhooks/lookup-complete', (req, res) => {
 
 app.get('/downloads/:file', (req, res) => {
   res.download(join('lib', './mock-data.json'), req.params.file);
-});
-
-Object.keys(webhooksProviders).forEach(webhooksProviderName => {
-  const subRouter = webhooksProviders[webhooksProviderName];
-  app.use(`/webhooks/${webhooksProviderName}`, wrapRoute(subRouter));
 });
 
 app.use('*', (req, res, next) => {

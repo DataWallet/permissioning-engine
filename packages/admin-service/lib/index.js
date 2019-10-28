@@ -2,16 +2,17 @@
 import {server, postgresSchema} from './config';
 import {resolve, join} from 'path';
 import session from 'express-session';
+import xmlParser from 'express-xml-bodyparser';
 import pgSession from 'connect-pg-simple';
 import debug from 'debug';
 
+import TOPICS from '@datawallet/bus-stop/lib/topics';
 import {pool} from '@datawallet/common/node/postgres/query';
 import createExpressApp from '@datawallet/common/node/service-base';
-import TOPICS from '@datawallet/bus-stop/lib/topics';
 
-import * as routes from './routes';
 import * as strategies from './strategies';
-import {openTicket} from './providers/trello';
+import * as routes from './routes';
+import * as busMessagesHandlers from './bus-handlers';
 
 const serviceName = 'admin-service';
 const log = debug(`${serviceName}:index`);
@@ -23,19 +24,10 @@ createExpressApp({
   busMessagesHandlers: {
     [TOPICS.COSMOS_NEW_REQUEST_OK]: async (message, {accept, reject}) => {
       try {
-        const {requestId, userId, companyId, type, payload} = message.body;
-        await openTicket({
-          action: type,
-          requestId,
-          userId,
-          companyId,
-          dataPoints: payload && payload.dataPointGroupIds, // todo names instead,
-          lookupData: payload && payload.lookupData,
-        });
+        await busMessagesHandlers.cosmosNewRequestOkHandler(message);
         accept();
       } catch (e) {
-        log(e);
-        reject();
+        reject(e);
       }
     },
     [TOPICS.PUBLISHED_DRAFT_SUCCESS]: (message, {accept}) => {
@@ -51,6 +43,8 @@ createExpressApp({
   },
 })
   .then(app => {
+    app.use(xmlParser());
+
     const PGSessionStore = pgSession(session);
     app.use(
       session({

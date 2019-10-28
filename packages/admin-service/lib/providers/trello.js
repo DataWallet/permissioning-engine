@@ -1,10 +1,9 @@
 import debugConfig from 'debug';
 import fetch from 'node-fetch';
-import {isDev} from '@datawallet/constants/environment';
 import {ACTIONS, ACTION_NOUNS} from '@datawallet/constants/cosmos';
 import {
   DATA_UPLOAD_FRONT_END_URL,
-  ADMIN_SERVICE_URL,
+  WEBHOOK_URL,
 } from '@datawallet/constants/urls';
 import addDays from 'date-fns/addDays';
 import strategy from '../strategies/trello';
@@ -31,7 +30,7 @@ import renderTemplate from './templates/render';
 export const PROVIDER_NAME = 'trello';
 export const TICKET_PREFIX = 'Datawallet-ticket#';
 const DUE_DAYS = 45;
-const log = debugConfig('admin-service:trello');
+const log = debugConfig(`admin-service:${PROVIDER_NAME}`);
 
 async function getCredentials({userId = null, companyId = null}) {
   const credentials = companyId
@@ -211,11 +210,9 @@ export async function saveSettings({
   const user = await findUser({id: userId});
   const noun = ACTION_NOUNS[requestType];
 
-  // todo: idk another way than ngrok for local testing
-  const URL = isDev ? 'https://36224d3f.eu.ngrok.io' : ADMIN_SERVICE_URL;
   await setupWebhook({
     boardId: selectedBoard,
-    callbackURL: `${URL}/webhooks/trello/${noun}-complete`,
+    callbackURL: `${WEBHOOK_URL}/webhooks/trello/${noun}-complete`,
     accessToken,
     action: requestType,
     companyId: user.companyId,
@@ -260,6 +257,7 @@ function createCard({accessToken, idList, name, desc, due}) {
  * userId: string
  * dataPoints: any[]
  * lookupData?: {emails: string[], phones:[], addresses: any[]}
+ * correlationId: string
  * }} param0
  */
 export async function openTicket({
@@ -269,6 +267,7 @@ export async function openTicket({
   userId,
   dataPoints,
   lookupData,
+  correlationId,
 }) {
   if (!Object.values(ACTIONS).includes(action)) {
     throw new Error(`Invalid action ${action}`);
@@ -323,7 +322,9 @@ export async function openTicket({
   });
 
   await createPendingRequest({
+    correlationId,
     externalId,
+    serviceName: PROVIDER_NAME,
     requestId,
     companyId,
     userId,

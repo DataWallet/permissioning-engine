@@ -203,7 +203,9 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
   const {id: listId} = data.listAfter;
   const {card} = data;
   const {id: externalId} = card;
-  const {requestId, userId} = await getPendingRequest(externalId);
+  const {requestId, userId, correlationId} = await getPendingRequest(
+    externalId,
+  );
 
   let downloadURL;
   try {
@@ -226,6 +228,7 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
 
   await send(
     updateRequestStatus({
+      correlationId,
       userId,
       requestId,
       companyId,

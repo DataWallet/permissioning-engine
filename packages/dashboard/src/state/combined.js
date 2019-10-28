@@ -5,6 +5,7 @@ import Company from './company';
 import Theme from './theme';
 import Webhooks from './providers/webhooks';
 import Trello from './providers/trello';
+import Salesforce from './providers/salesforce';
 import UseCaseCategories from './use-case-categories';
 import UseCase from './use-cases';
 import DataPointGroups from './data-point-groups';
@@ -13,7 +14,7 @@ import DataDisplayOrder from './data-display-order';
 import Team from './team';
 import Draft from './draft';
 
-const INTEGRATION_PROVIDERS = [Webhooks, Trello];
+const INTEGRATION_PROVIDERS = [Webhooks, Trello, Salesforce];
 
 const ALL_PROVIDERS = [
   Authentication,

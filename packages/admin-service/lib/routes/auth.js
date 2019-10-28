@@ -3,7 +3,7 @@ import passport from 'passport';
 import debugConfig from 'debug';
 
 import * as strategies from '../strategies';
-import {createJWT, isValidJWT} from '../strategies/jwt';
+import {createJWT, verifyJWT} from '../strategies/jwt';
 import {server, passport as passportConfig} from '../config';
 import {createUser, findUser, verifyPassword} from '../models/user';
 
@@ -21,7 +21,7 @@ Object.keys(strategies)
           next(new Error('Unauthorized'));
           return;
         }
-        if (!(await isValidJWT(req.query.token))) {
+        if (!(await verifyJWT(req.query.token))) {
           next(new Error('Unauthorized'));
           return;
         }

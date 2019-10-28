@@ -7,7 +7,8 @@ import {addItem as trackActivity} from './user-activity-storage';
 import * as config from '../config';
 import {addDataPointGroupRequestToUser} from './cosmos/msgs';
 
-import {openTicket} from './providers/trello';
+// import {openTicket} from './providers/trello';
+// import {openTask} from './providers/salesforce';
 import {setUserIdentity} from './rbac';
 
 export default async function initiateRequest({
@@ -15,7 +16,7 @@ export default async function initiateRequest({
   dataPointGroupIds,
   action,
   sender = adminData.cosmosAddress,
-  lookupData = {},
+  // lookupData = {},
 }) {
   const dataPointGroupRequestId = v4();
   const cosmosAction = addDataPointGroupRequestToUser({
@@ -60,11 +61,13 @@ export default async function initiateRequest({
     status: action,
     sender: adminData.cosmosAddress,
   });
+
   await createRequest(userId, action, {
     dataPointGroupIds,
     requestId: dataPointGroupRequestId,
   });
-  fetch(`${config.url.dummyCompany}/requests/${action}`, {
+
+  await fetch(`${config.url.dummyCompany}/requests/${action}`, {
     headers: {
       'content-type': 'application/json',
     },
@@ -77,11 +80,20 @@ export default async function initiateRequest({
   });
 
   // todo: only ping trello if the company account has trello setup
-  await openTicket({
-    action,
-    userId,
-    requestId: dataPointGroupRequestId,
-    dataPoints: dataPointGroups,
-    lookupData,
-  });
+  // await openTicket({
+  //   action,
+  //   userId,
+  //   requestId: dataPointGroupRequestId,
+  //   dataPoints: dataPointGroups,
+  //   lookupData,
+  // });
+
+  // todo: only ping salesforce if the company account has salesforce setup
+  // await openTask({
+  //   action,
+  //   userId,
+  //   requestId: dataPointGroupRequestId,
+  //   dataPoints: dataPointGroups,
+  //   lookupData,
+  // });
 }
