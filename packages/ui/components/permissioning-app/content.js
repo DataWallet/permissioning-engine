@@ -8,7 +8,10 @@ const OuterBox = styled(Box)`
 `;
 
 const ContentBox = styled(Box)`
-  max-width: 608px;
+  width: 608px;
+  @media only screen and (max-width: 576px) {
+    width: 100vw;
+  }
 `;
 
 export default function Content({children}) {

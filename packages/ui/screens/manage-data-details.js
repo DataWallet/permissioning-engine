@@ -18,6 +18,10 @@ const BackBox = styled.div`
   position: absolute;
   top: 30px;
   left: 30px;
+  @media only screen and (max-width: 576px) {
+    top: 12px;
+    left: 9px;
+  }
 `;
 
 export function ManageDataDetailsPlaceholder({
@@ -157,6 +161,7 @@ export default function ManageDataDetails({
         </Button>
       </BackBox>
       <RoundedBox
+        containerBorder={{width: '100%'}}
         render={() => (
           <Box pad={{horizontal: 'large', vertical: 'large'}}>
             <FormattedText

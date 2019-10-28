@@ -9,6 +9,7 @@ const Btn = styled(GrommetButton)`
   cursor: inherit;
 `;
 const BtnContainer = styled(Box)`
+  text-align: center;
   cursor: ${props => (!props.disabled ? 'pointer' : 'default')};
   opacity: ${props => (props.disabled ? 0.65 : 1)};
   > div {

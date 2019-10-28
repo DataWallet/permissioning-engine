@@ -28,8 +28,12 @@ export default function Activity({activities}) {
           </Box>
         )}
         render={() =>
-          activities.map(activity => (
-            <ActivityRecord key={activity.id} {...activity} />
+          activities.map((activity, i) => (
+            <ActivityRecord
+              key={activity.id}
+              isLast={i === activities.length - 1}
+              {...activity}
+            />
           ))
         }
       />

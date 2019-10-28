@@ -38,12 +38,13 @@ export default function ManageData({
           </Box>
         )}
         render={() =>
-          useCaseCategories.map(({id, name, description}) => (
+          useCaseCategories.map(({id, name, description}, i) => (
             <UseCaseCategory
               key={id}
               title={name}
               description={description}
               id={id}
+              isLast={i === useCaseCategories.length - 1}
             />
           ))
         }

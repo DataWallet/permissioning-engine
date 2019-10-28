@@ -1,5 +1,5 @@
 import React from 'react';
-import {Box, Grommet, Image} from 'grommet';
+import {Box, Grommet, Image, ResponsiveContext} from 'grommet';
 import PropTypes from 'prop-types';
 
 const Container = ({
@@ -31,31 +31,42 @@ const Container = ({
 
   return (
     <Grommet full theme={theme}>
-      <Box
-        {...props}
-        width={boxWidth}
-        style={{minHeight: minBoxHeight, ...style}}
-      >
-        {children}
-      </Box>{' '}
-      <Box
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          width: '100vw',
-          height: '100vh',
-          pointerEvents: 'none',
-          zIndex: -1,
-        }}
-        background={{color}}
-      >
-        <Image
-          src={image}
-          style={{opacity, height: '100vh', width: '100vw'}}
-          fit="cover"
-        />
-      </Box>
+      <ResponsiveContext.Consumer>
+        {size => (
+          <>
+            <Box
+              {...props}
+              width={boxWidth}
+              pad={
+                size !== 'small'
+                  ? undefined
+                  : {vertical: 'large', horizontal: 'medium'}
+              }
+              style={{minHeight: minBoxHeight, ...style}}
+            >
+              {children}
+            </Box>{' '}
+            <Box
+              style={{
+                position: 'fixed',
+                top: 0,
+                left: 0,
+                width: '100vw',
+                height: '100vh',
+                pointerEvents: 'none',
+                zIndex: -1,
+              }}
+              background={{color}}
+            >
+              <Image
+                src={image}
+                style={{opacity, height: '100vh', width: '100vw'}}
+                fit="cover"
+              />
+            </Box>
+          </>
+        )}
+      </ResponsiveContext.Consumer>
     </Grommet>
   );
 };

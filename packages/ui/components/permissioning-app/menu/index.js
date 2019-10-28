@@ -1,12 +1,16 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {number, func, string} from 'prop-types';
 import {Box, ResponsiveContext, Layer} from 'grommet';
 
 import MenuButton from './button';
 import MenuItems from './items';
 
+let first = true;
 export default function Menu({pendingRequests, onCloseApp, email}) {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(first);
+  useEffect(() => {
+    first = false;
+  }, []);
 
   return (
     <ResponsiveContext.Consumer>
