@@ -1,4 +1,4 @@
-import * as useCaseCategoriesRepository from '../../services/use-case-categories/storage';
+import * as useCaseCategoriesRepository from '../../services/use-case-categories/models/category';
 
 const repositoryMiddlewareFactory = () => (
   _unused1,

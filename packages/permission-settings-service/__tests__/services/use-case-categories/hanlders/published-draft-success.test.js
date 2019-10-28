@@ -10,8 +10,6 @@ import handleUpdateUseCaseCategories, {
   storeDtos,
 } from '../../../../lib/services/use-case-categories/handlers/published-draft-success';
 
-// import * as categoriesStorage from '../../../../lib/services/use-case-categories/storage'
-
 const categoryFactory = id => ({
   id: `c${id}`,
   name: `Name ${id}`,
