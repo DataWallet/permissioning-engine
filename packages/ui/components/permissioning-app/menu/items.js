@@ -221,6 +221,17 @@ export default function MenuItems({
                   )}
                 </MenuItemBox>
               </MenuLink>
+              {size === 'small' && (
+                <MenuLink to="/accounts" onClick={onCloseMenu}>
+                  <MenuItemBox size={size}>
+                    <FormattedText
+                      id="menu.accounts"
+                      defaultMessage="Manage accounts"
+                      size={size === 'small' ? 'large' : 'medium'}
+                    />
+                  </MenuItemBox>
+                </MenuLink>
+              )}
             </MenuBoxInner>
           </MenuBox>
           {/* <MenuBox>
@@ -238,30 +249,57 @@ export default function MenuItems({
             </MenuBoxInner>
           </MenuBox> */}
         </Box>
-        <Box
-          margin={{horizontal: size === 'small' ? 'auto' : null}}
-          direction="row"
-          align="center"
-          justify="between"
-          gap="large"
-        >
-          <MenuBox>
-            <Shadow />
-            <MenuBoxInner background="light-1">
-              <MenuLink to="/accounts" onClick={onCloseMenu}>
-                <MenuItemBox pad={{horizontal: '24px', vertical: 'medium'}}>
-                  <FormattedText
-                    id="menu.accounts"
-                    defaultMessage="Manage accounts"
-                    size={size === 'small' ? 'large' : 'medium'}
-                    weight={500}
-                  />
-                  <UserText color="dark-2">{email}</UserText>
-                </MenuItemBox>
-              </MenuLink>
-            </MenuBoxInner>
-          </MenuBox>
-        </Box>
+        {size === 'small' && (
+          <Box
+            margin={{horizontal: size === 'small' ? 'auto' : null}}
+            direction="row"
+            align="center"
+            justify="between"
+            gap="large"
+          >
+            <MenuBox>
+              <Shadow />
+              <MenuBoxInner background="light-1">
+                <MenuLink to="/" onClick={onCloseApp}>
+                  <MenuItemBox size={size}>
+                    <FormattedText
+                      id="menu.exit"
+                      defaultMessage="Exit application"
+                      size={size === 'small' ? 'large' : 'medium'}
+                      weight={500}
+                    />
+                  </MenuItemBox>
+                </MenuLink>
+              </MenuBoxInner>
+            </MenuBox>
+          </Box>
+        )}
+        {size !== 'small' && (
+          <Box
+            margin={{horizontal: size === 'small' ? 'auto' : null}}
+            direction="row"
+            align="center"
+            justify="between"
+            gap="large"
+          >
+            <MenuBox>
+              <Shadow />
+              <MenuBoxInner background="light-1">
+                <MenuLink to="/accounts" onClick={onCloseMenu}>
+                  <MenuItemBox pad={{horizontal: '24px', vertical: 'medium'}}>
+                    <FormattedText
+                      id="menu.accounts"
+                      defaultMessage="Manage accounts"
+                      size={size === 'small' ? 'large' : 'medium'}
+                      weight={500}
+                    />
+                    <UserText color="dark-2">{email}</UserText>
+                  </MenuItemBox>
+                </MenuLink>
+              </MenuBoxInner>
+            </MenuBox>
+          </Box>
+        )}
       </Box>
       {size !== 'small' && (
         <>
