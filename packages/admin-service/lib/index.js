@@ -30,8 +30,13 @@ createExpressApp({
         reject(e);
       }
     },
-    [TOPICS.PUBLISHED_DRAFT_SUCCESS]: (message, {accept}) => {
-      accept();
+    [TOPICS.PUBLISHED_DRAFT_SUCCESS]: async (message, {accept, reject}) => {
+      try {
+        await busMessagesHandlers.cosmosPublishedDraftSuccessHandler(message);
+        accept();
+      } catch (e) {
+        reject(e);
+      }
     },
   },
   passportStrategies: strategies,
