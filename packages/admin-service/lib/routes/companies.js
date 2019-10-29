@@ -5,7 +5,6 @@ import {
   BRAND_S3_BUCKET,
   WELL_KNOWN_COMPANY_URLS,
 } from '@datawallet/constants/urls';
-import uploadJSON from '@datawallet/common/node/aws/upload-json';
 import {findByUserId, updatePersonalization} from '../models/company';
 import {getAllByCompany} from '../models/third-party-credentials';
 import {aws} from '../config';
@@ -42,13 +41,6 @@ router
   .put('/personalization', async (req, res) => {
     // todo: some sanity checks on req.body
     const company = await updatePersonalization(req.user.companyId, req.body);
-    // todo: only do this on draft publication
-    await uploadJSON({
-      awsCredentials,
-      Bucket: BRAND_S3_BUCKET,
-      Key: WELL_KNOWN_COMPANY_URLS.personalization(req.user.companyId),
-      json: company.personalization,
-    });
     await res.status(200).json(company);
   })
   .post('/upload-asset', async (req, res) => {
