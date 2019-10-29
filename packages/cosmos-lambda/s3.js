@@ -17,6 +17,8 @@ const s3 = new S3({
 });
 
 const CONFIG_KEY = 'config.json';
+const LAST_PARSED_FILE_NAME = 'last_parsed_block';
+const PRE_INITIAL_BLOCK = 0;
 
 const buildKey = (dateString, blockHeight, companyId) => {
   const date = new Date(dateString);
@@ -24,20 +26,8 @@ const buildKey = (dateString, blockHeight, companyId) => {
     1}/day=${date.getDate()}/${blockHeight}.json`;
 };
 
-const buildBody = transactions => {
-  return transactions
-    .map(transaction => JSON.stringify(transaction))
-    .join('\r\n');
-};
-
-export const storeInS3 = async (
-  timestamp,
-  blockHeight,
-  transactions,
-  companyId,
-) => {
+export const storeInS3 = async (timestamp, blockHeight, body, companyId) => {
   const key = buildKey(timestamp, blockHeight, companyId);
-  const body = buildBody(transactions);
 
   const params = {
     Bucket: aws.bucketName,
@@ -69,6 +59,32 @@ export const getConfigFromS3 = async () => {
   } catch (e) {
     if (e.code === 'NoSuchKey') {
       return {};
+    }
+    throw e;
+  }
+};
+
+export const storeLastBlockInS3 = async (companyId, lastBlock) => {
+  const params = {
+    Bucket: aws.bucketName,
+    Body: lastBlock.toString(),
+    Key: `${LAST_PARSED_FILE_NAME}/${companyId}`,
+  };
+
+  await s3.putObject(params).promise();
+};
+
+export const getLastBlockFromS3 = async companyId => {
+  const params = {
+    Bucket: aws.bucketName,
+    Key: `${LAST_PARSED_FILE_NAME}/${companyId}`,
+  };
+  try {
+    const data = await s3.getObject(params).promise();
+    return parseInt(data.Body.toString('utf-8'), 10);
+  } catch (e) {
+    if (e.code === 'NoSuchKey') {
+      return PRE_INITIAL_BLOCK;
     }
     throw e;
   }

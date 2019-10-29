@@ -1,21 +1,22 @@
-import {storeInS3, getConfigFromS3, storeConfigInS3} from './s3';
+import {storeInS3, getLastBlockFromS3, storeLastBlockInS3} from './s3';
 import {getLatestBlockHeight, getBlock} from './cosmos';
 import {getClusters, updateClusters} from './clusters';
+import buildBody from './transactions';
 
-const INITIAL_BLOCK = 1;
-
-const updateLastBlockInConfig = async (companyId, lastBlock) => {
-  const config = await getConfigFromS3();
-  for (let i = 0; i < config.companies.length; i += 1) {
-    if (config.companies[i].companyId === companyId) {
-      config.companies[i].lastBlock = lastBlock;
-      break;
+// TODO: Use Promise.all to do some blocks in parallel
+const exportBlock = async (height, companyId, cosmosRestUrl) => {
+  const {timestamp, transactions} = await getBlock(height, cosmosRestUrl);
+  if (transactions.length > 0) {
+    const body = buildBody(transactions);
+    if (body !== '') {
+      await storeInS3(timestamp, height, body, companyId);
     }
   }
-  await storeConfigInS3(config);
+  await storeLastBlockInS3(companyId, height);
 };
 
-const migrateCompany = async (companyId, cosmosRestUrl, lastBlock) => {
+const migrateCompany = async (companyId, cosmosRestUrl) => {
+  const lastBlock = await getLastBlockFromS3(companyId);
   const startingHeight = lastBlock + 1;
   const latest = await getLatestBlockHeight(cosmosRestUrl);
 
@@ -25,11 +26,7 @@ const migrateCompany = async (companyId, cosmosRestUrl, lastBlock) => {
 
   /* eslint-disable no-await-in-loop */
   for (let height = startingHeight; height <= latest; height += 1) {
-    const {timestamp, transactions} = await getBlock(height, cosmosRestUrl);
-    if (transactions.length > 0) {
-      await storeInS3(timestamp, height, transactions, companyId);
-    }
-    await updateLastBlockInConfig(companyId, height);
+    await exportBlock(height, companyId, cosmosRestUrl);
   }
 };
 
@@ -39,8 +36,8 @@ export const migrateForAllCompanies = async () => {
 
   /* eslint-disable no-await-in-loop */
   for (let i = 0; i < companies.length; i += 1) {
-    const {companyId, cosmosRestUrl, lastBlock = INITIAL_BLOCK} = companies[i];
-    await migrateCompany(companyId, cosmosRestUrl, lastBlock);
+    const {companyId, cosmosRestUrl} = companies[i];
+    await migrateCompany(companyId, cosmosRestUrl);
   }
 };
 
