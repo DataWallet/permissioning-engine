@@ -27,6 +27,7 @@ export function DownloadRequests({
   selectedBoard,
   selectedInitialList,
   selectedFinalList,
+  selectedErrorList,
   onChange,
 }) {
   return (
@@ -115,6 +116,34 @@ export function DownloadRequests({
           />
         </Box>
       </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${DownloadBaseId}.select-failure-column-title`}
+          defaultMessage="Choose a __woopsie doopsie__ column"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${DownloadBaseId}.select-failure-column-description`}
+          defaultMessage="If you're unable to fulfill the download request for any reason, drag'n drop the card here"
+        />
+        <Box pad={{top: 'medium'}}>
+          <AutoComplete
+            isMulti={false}
+            isDisabled={disabled || !selectedBoard}
+            isLoading={selectedBoard && !lists}
+            options={lists || []}
+            value={
+              selectedErrorList &&
+              (lists || []).find(x => x.value === selectedErrorList)
+            }
+            onChange={onChange('error')}
+          />
+        </Box>
+      </Section>
     </Box>
   );
 }
@@ -125,6 +154,7 @@ DownloadRequests.defaultProps = {
   selectedBoard: null,
   selectedInitialList: null,
   selectedFinalList: null,
+  selectedErrorList: null,
 };
 
 DownloadRequests.propTypes = {
@@ -133,6 +163,7 @@ DownloadRequests.propTypes = {
   selectedBoard: string,
   selectedInitialList: string,
   selectedFinalList: string,
+  selectedErrorList: string,
   onChange: func.isRequired,
   disabled: bool.isRequired,
 };
@@ -145,6 +176,7 @@ export function DeletionRequests({
   selectedBoard,
   selectedInitialList,
   selectedFinalList,
+  selectedErrorList,
   onChange,
 }) {
   return (
@@ -230,6 +262,34 @@ export function DeletionRequests({
               (lists || []).find(x => x.value === selectedFinalList)
             }
             onChange={onChange('final')}
+          />
+        </Box>
+      </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${DeletionBaseId}.select-failure-column-title`}
+          defaultMessage="Choose a __woopsie doopsie__ column"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${DeletionBaseId}.select-failure-column-description`}
+          defaultMessage="If you're unable to fulfill the data deletion request for any reason, drag'n drop the card here"
+        />
+        <Box pad={{top: 'medium'}}>
+          <AutoComplete
+            isMulti={false}
+            isDisabled={disabled || !selectedBoard}
+            isLoading={selectedBoard && !lists}
+            options={lists || []}
+            value={
+              selectedErrorList &&
+              (lists || []).find(x => x.value === selectedErrorList)
+            }
+            onChange={onChange('error')}
           />
         </Box>
       </Section>
@@ -370,14 +430,14 @@ export function LookupRequests({
           size="medium"
           weight={500}
           id={`${LookupBaseId}.select-failure-column-title`}
-          defaultMessage="Unable to fetch data"
+          defaultMessage="Choose a __woopsie doopsie__ column"
           as={Markdown}
         />
         <FormattedText
           size="medium"
           color="dark-2"
           id={`${LookupBaseId}.select-failure-column-description`}
-          defaultMessage="If you're unable to fulfill the lookup request for any reason, send the ticket here"
+          defaultMessage="If you're unable to fulfill the lookup request for any reason, drag'n drop the card here"
         />
         <Box pad={{top: 'medium'}}>
           <AutoComplete

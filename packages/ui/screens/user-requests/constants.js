@@ -45,7 +45,7 @@ export const STATUS_MAP = {
     translationId: 'deleted',
   },
   [STATUSES.ERROR]: {
-    statusColor: 'dark-1',
+    statusColor: 'light-1',
     background: 'primary',
     statusText: 'Error',
     icon: <Close size="small" />,

@@ -11,9 +11,9 @@ export default function RequestData({
   phone,
   status,
   action,
-  error
+  error,
 }) {
-  const showData = action === ACTIONS.LOOKUP;
+  const showData = error || action === ACTIONS.LOOKUP;
   const downloadReady = status === STATUSES.DOWNLOAD_READY;
 
   if (!downloadReady && !showData) {
@@ -23,36 +23,36 @@ export default function RequestData({
   if (error) {
     return (
       <Box
-      border={{
-        side: 'top',
-        color: 'light-2',
-        style: showData || downloadReady ? 'solid' : 'none',
-      }}
-      pad={{horizontal: 'medium'}}
-      width="large"
-    >
-      {showData && (
-        <>
-          <Box
-            direction="row"
-            border={{side: 'bottom', color: 'light-2'}}
-            pad={{vertical: 'medium', horizontal: 'medium'}}
-          >
-            <Box width="xsmall">
-              <FormattedText
-                id="requests-data.error"
-                defaultMessage="Error"
-                color="dark-1"
-              />
+        border={{
+          side: 'top',
+          color: 'light-2',
+          style: 'solid',
+        }}
+        pad={{horizontal: 'medium'}}
+        width="large"
+      >
+        {showData && (
+          <>
+            <Box
+              direction="row"
+              border={{side: 'bottom', color: 'light-2'}}
+              pad={{vertical: 'medium', horizontal: 'medium'}}
+            >
+              <Box width="xsmall">
+                <FormattedText
+                  id="requests-data.error"
+                  defaultMessage="Error"
+                  color="dark-1"
+                />
+              </Box>
+              <Box pad={{left: 'large'}}>
+                <Text color="dark-2">{error}</Text>
+              </Box>
             </Box>
-            <Box pad={{left: 'large'}}>
-              <Text color="dark-2">{error}</Text>
-            </Box>
-          </Box>
-        </>
-      )}
-    </Box>
-    )
+          </>
+        )}
+      </Box>
+    );
   }
 
   return (

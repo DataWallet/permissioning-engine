@@ -26,11 +26,11 @@ export default async function updateRequest(message) {
       error,
       dataPointGroupIds: ['*'],
     }); // likely a lookup request
-    return;
+  } else {
+    await updateRequestRow(requestId, status, downloadURL, error);
   }
-  const {dataPointGroupIds, action: type} = request;
 
-  await updateRequestRow(requestId, status, downloadURL, error);
+  const {dataPointGroupIds, action: type} = request;
   await createActivityRow({
     userId,
     payload: {
