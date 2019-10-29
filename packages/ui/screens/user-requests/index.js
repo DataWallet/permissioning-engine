@@ -24,7 +24,7 @@ export default function Requests({highlightedRequestId, requests}) {
 
   return (
     <Content>
-      {!requests.length && (
+      {requests.length === 0 && (
         <RoundedBox
           render={() => (
             <Box pad="large" width="large">

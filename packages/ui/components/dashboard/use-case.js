@@ -149,9 +149,7 @@ const UseCase = ({
                               defaultMessage="Delete"
                             />
                           ),
-                          onClick: () => {
-                            setConfirmModalOpen(true);
-                          },
+                          onClick: () => setConfirmModalOpen(id),
                         },
                       ]}
                     />
@@ -170,7 +168,7 @@ const UseCase = ({
               direction="row"
               pad={{horizontal: 'medium', vertical: 'medium'}}
               border={
-                dataPointGroups && dataPointGroups.length
+                dataPointGroups && dataPointGroups.length > 0
                   ? {
                       side: 'horizontal',
                       color: isDragging ? 'transparent' : 'light-2',

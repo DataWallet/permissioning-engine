@@ -32,6 +32,7 @@ export default function DataBox({
 }) {
   const [confirmModalOpen, setConfirmModalOpen] = useState(null);
   if (!id) return <></>; // need this because react-beautiful-dnd crashes if id is not set
+
   return (
     <>
       <Draggable key={id} draggableId={id} index={index}>
@@ -70,7 +71,7 @@ export default function DataBox({
                         defaultMessage="Delete"
                       />
                     ),
-                    onClick: onDeleteClick,
+                    onClick: () => setConfirmModalOpen(id),
                   },
                 ]}
               />
@@ -81,7 +82,7 @@ export default function DataBox({
                   {description}
                 </Text>
               </Box>
-              {dataSources.length && (
+              {dataSources.length > 0 && (
                 <Box
                   pad={{horizontal: 'medium', top: 'medium'}}
                   border={
@@ -121,37 +122,37 @@ export default function DataBox({
             </Box>
           </Box>
         )}
-        {confirmModalOpen && (
-          <ConfirmModal
-            alert
-            onDismiss={() => setConfirmModalOpen(null)}
-            renderHeader={() => (
-              <Box>
-                <FormattedText
-                  size="xxlarge"
-                  weight="500"
-                  margin={{bottom: 'xsmall'}}
-                  id="delete-confirmation.title"
-                  defaultMessage="Warning!"
-                />
-              </Box>
-            )}
-            renderBody={() => (
-              <Box>
-                <FormattedText
-                  size="large"
-                  weight="500"
-                  color="dark-2"
-                  margin={{bottom: 'xsmall'}}
-                  id="delete-confirmation.subtitle"
-                  defaultMessage={deleteConfirmationText}
-                />
-              </Box>
-            )}
-            onConfirm={onDeleteClick}
-          />
-        )}
       </Draggable>
+      {confirmModalOpen && (
+        <ConfirmModal
+          alert
+          onDismiss={() => setConfirmModalOpen(null)}
+          renderHeader={() => (
+            <Box>
+              <FormattedText
+                size="xxlarge"
+                weight="500"
+                margin={{bottom: 'xsmall'}}
+                id="delete-confirmation.title"
+                defaultMessage="Warning!"
+              />
+            </Box>
+          )}
+          renderBody={() => (
+            <Box>
+              <FormattedText
+                size="large"
+                weight="500"
+                color="dark-2"
+                margin={{bottom: 'xsmall'}}
+                id="delete-confirmation.subtitle"
+                defaultMessage={deleteConfirmationText}
+              />
+            </Box>
+          )}
+          onConfirm={onDeleteClick}
+        />
+      )}
     </>
   );
 }
