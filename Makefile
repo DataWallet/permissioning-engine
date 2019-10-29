@@ -216,7 +216,8 @@ clean-containers:
 	docker-compose down -v
 
 .PHONY: test-cosmos
-test-cosmos: deps clean-containers initialize-database
+test-cosmos: deps clean-containers
+	@$(psql_dev) -d postgres -c 'CREATE DATABASE $(db_name)' || echo "Database exists, skipping...";
 	cd packages/cosmos-blockchain && $(MAKE) docker-detach
 	sleep 9 # We wait so that the correct sequence number is returned for the cosmos address
 	node -r esm scripts/demo-data
