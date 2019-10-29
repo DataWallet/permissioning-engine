@@ -86,6 +86,15 @@ async function main() {
     );
   });
 
+  const migrationsDir = join(
+    __dirname,
+    '../../packages/permission-settings-service/lib/database/migrations',
+  );
+  const {default: migrate} = await import(
+    '../../packages/common/node/postgres/migrations'
+  );
+  await migrate('permission_settings.', migrationsDir, () => {});
+
   await run('saving categories', async () => {
     const message = PublishedDraftSuccess.serialize(draft);
     await handleUpdateUseCaseCategories(
