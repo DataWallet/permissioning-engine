@@ -1,45 +1,22 @@
-import {getSubFolders, getMaxBlockFromFiles, storeInS3} from './s3';
+import {storeInS3, getConfigFromS3, storeConfigInS3} from './s3';
 import {getLatestBlockHeight, getBlock} from './cosmos';
 import {getClusters, updateClusters} from './clusters';
 
 const INITIAL_BLOCK = 1;
 
-const getNumberFromFolderName = folder => {
-  return parseInt(folder.split('=')[1], 10);
+const updateLastBlockInConfig = async (companyId, lastBlock) => {
+  const config = await getConfigFromS3();
+  for (let i = 0; i < config.companies.length; i += 1) {
+    if (config.companies[i].companyId === companyId) {
+      config.companies[i].lastBlock = lastBlock;
+      break;
+    }
+  }
+  await storeConfigInS3(config);
 };
 
-const getNextBlockInS3 = async companyId => {
-  const yearFolders = await getSubFolders(`company=${companyId}`);
-  if (yearFolders.length === 0) {
-    return INITIAL_BLOCK;
-  }
-  const years = yearFolders.map(getNumberFromFolderName);
-  const maxYear = Math.max(...years);
-  const monthFolders = await getSubFolders(
-    `company=${companyId}/year=${maxYear}`,
-  );
-  if (monthFolders.length === 0) {
-    return INITIAL_BLOCK;
-  }
-  const months = monthFolders.map(getNumberFromFolderName);
-  const maxMonth = Math.max(...months);
-  const dayFolders = await getSubFolders(
-    `company=${companyId}/year=${maxYear}/month=${maxMonth}`,
-  );
-  if (dayFolders.length === 0) {
-    return INITIAL_BLOCK;
-  }
-  const days = dayFolders.map(getNumberFromFolderName);
-  const maxDay = Math.max(...days);
-  const maxBlock = await getMaxBlockFromFiles(
-    `company=${companyId}/year=${maxYear}/month=${maxMonth}/day=${maxDay}`,
-    INITIAL_BLOCK,
-  );
-  return maxBlock + 1;
-};
-
-const migrateCompany = async (companyId, cosmosRestUrl) => {
-  const startingHeight = await getNextBlockInS3(companyId);
+const migrateCompany = async (companyId, cosmosRestUrl, lastBlock) => {
+  const startingHeight = lastBlock + 1;
   const latest = await getLatestBlockHeight(cosmosRestUrl);
 
   console.log(
@@ -49,7 +26,10 @@ const migrateCompany = async (companyId, cosmosRestUrl) => {
   /* eslint-disable no-await-in-loop */
   for (let height = startingHeight; height <= latest; height += 1) {
     const {timestamp, transactions} = await getBlock(height, cosmosRestUrl);
-    await storeInS3(timestamp, height, transactions, companyId);
+    if (transactions.length > 0) {
+      await storeInS3(timestamp, height, transactions, companyId);
+    }
+    await updateLastBlockInConfig(companyId, height);
   }
 };
 
@@ -59,8 +39,8 @@ export const migrateForAllCompanies = async () => {
 
   /* eslint-disable no-await-in-loop */
   for (let i = 0; i < companies.length; i += 1) {
-    const {companyId, cosmosRestUrl} = companies[i];
-    await migrateCompany(companyId, cosmosRestUrl);
+    const {companyId, cosmosRestUrl, lastBlock = INITIAL_BLOCK} = companies[i];
+    await migrateCompany(companyId, cosmosRestUrl, lastBlock);
   }
 };
 
