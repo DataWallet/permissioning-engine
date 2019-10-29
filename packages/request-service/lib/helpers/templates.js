@@ -110,3 +110,35 @@ export const noDataEmail = async (date, companyId) => {
     </div>
   `;
 };
+
+export const errorEmail = async (link, date, companyId) => {
+  const start = format(date, DATE_FORMAT);
+
+  return `
+    <div style="${styles.screen}">
+      <div style="${styles.container}">
+        <img src="${await logoUrl(companyId)}" style="${styles.logo}" />
+
+        <span style="${styles.title}">
+          Your data lookup
+        </span>
+
+        <span style="${styles.text} margin-bottom: 32px;">
+          The data lookup you requested on ${start} failed. You may need to request another, this time providing more information.
+        </span>
+
+        <span style="${styles.text}">
+          Sincerely,
+        </span>
+
+        <span style="${styles.text} margin-bottom: 32px;">
+          Samba TV Support
+        </span>
+
+        <a href="${link}" style="${styles.button}">
+          Manage your data
+        </a>
+      </div>
+    </div>
+  `;
+};

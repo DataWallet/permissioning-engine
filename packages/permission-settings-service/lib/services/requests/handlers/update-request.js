@@ -8,7 +8,14 @@ import {
 import {createActivityRow} from '../../activity/models/activity';
 
 export default async function updateRequest(message) {
-  const {requestId, downloadURL, status, userId, txDetails} = message.body;
+  const {
+    requestId,
+    downloadURL,
+    status,
+    error,
+    userId,
+    txDetails,
+  } = message.body;
   const request = await getRequest(requestId);
   if (!request) {
     await createRequest({
@@ -16,13 +23,14 @@ export default async function updateRequest(message) {
       status,
       action: ACTIONS.LOOKUP,
       downloadURL,
+      error,
       dataPointGroupIds: ['*'],
     }); // likely a lookup request
-    return;
+  } else {
+    await updateRequestRow(requestId, status, downloadURL, error);
   }
-  const {dataPointGroupIds, action: type} = request;
 
-  await updateRequestRow(requestId, status, downloadURL);
+  const {dataPointGroupIds, action: type} = request;
   await createActivityRow({
     userId,
     payload: {

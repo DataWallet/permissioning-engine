@@ -220,6 +220,7 @@ export const MsgUpdateUserDataPointGroupRequest = ({
   user,
   dataPointGroupRequestId,
   status,
+  error,
   sender,
 }) => ({
   type: 'permissions/UpdateUserDataPointGroupRequest',
@@ -227,6 +228,7 @@ export const MsgUpdateUserDataPointGroupRequest = ({
     user,
     dataPointGroupRequestId,
     status,
+    error,
     sender,
   },
 });

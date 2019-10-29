@@ -33,6 +33,7 @@ const request = row => {
     doneTs: row.done_ts || null,
     dataPointGroupIds: row.data_point_group_ids,
     link: row.download_url,
+    error: row.error,
   };
 };
 
@@ -42,6 +43,7 @@ export async function createRequest({
   dataPointGroupIds,
   status = STATUSES.PENDING,
   downloadURL = null,
+  error = null,
 }) {
   const result = await query(
     `INSERT INTO ${postgresSchema}requests
@@ -51,16 +53,18 @@ export async function createRequest({
         status,
         requested_ts,
         data_point_group_ids,
-        download_url
+        download_url,
+        error
       ) VALUES (
         $1,
         $2,
         $3,
         $4,
         $5,
-        $6
+        $6,
+        $7
       ) RETURNING *`,
-    [userId, action, status, new Date(), dataPointGroupIds, downloadURL],
+    [userId, action, status, new Date(), dataPointGroupIds, downloadURL, error],
   );
 
   return request(result.rows[0]);
@@ -87,14 +91,15 @@ export async function getRequest(requestId) {
  * @param {string} requestId
  * @param {Status} status
  */
-export async function updateRequest(requestId, status, downloadUrl) {
+export async function updateRequest(requestId, status, downloadUrl, error) {
   return query(
     `UPDATE ${postgresSchema}requests
       SET
         done_ts = $1,
         status = $2,
-        download_url = $3
-      WHERE id = $4`,
-    [new Date(), status, downloadUrl, requestId],
+        download_url = $3,
+        error = $4
+      WHERE id = $5`,
+    [new Date(), status, downloadUrl, error, requestId],
   );
 }

@@ -32,7 +32,7 @@ export const TICKET_PREFIX = 'Datawallet-ticket#';
 const DUE_DAYS = 45;
 const log = debugConfig(`admin-service:${PROVIDER_NAME}`);
 
-async function getCredentials({userId = null, companyId = null}) {
+export async function getCredentials({userId = null, companyId = null}) {
   const credentials = companyId
     ? await findByCompanyIdAndServiceName(companyId, PROVIDER_NAME)
     : await findByUserIdAndServiceName(userId, PROVIDER_NAME);
@@ -66,7 +66,12 @@ function buildURL(path, params = {}) {
   return res;
 }
 
-function fetchTrello({path, accessToken, params = {}, fetchOptions = {}}) {
+export function fetchTrello({
+  path,
+  accessToken,
+  params = {},
+  fetchOptions = {},
+}) {
   return fetch(
     buildURL(path, {
       key: passport.trello.clientID,
@@ -110,6 +115,57 @@ export async function getLists({userId, boardId}) {
   return lists;
 }
 
+const PLUGIN_ALREADY_ENABLED = 'PLUGIN_ALREADY_ENABLED';
+const CUSTOM_FIELD_DUPLICATE_FIELD = 'CUSTOM_FIELD_DUPLICATE_FIELD';
+// we want to enable the custom fields power up && add an error
+// field if it doesn't already exist.
+async function enableCustomFieldsPowerUp({boardId, accessToken}) {
+  const powerUpId = '56d5e249a98895a9797bebb9';
+  try {
+    await fetchTrello({
+      path: `/boards/${boardId}/boardPlugins`,
+      fetchOptions: {
+        method: 'POST',
+      },
+      params: {
+        idPlugin: powerUpId,
+      },
+      accessToken,
+    });
+  } catch (e) {
+    const {error} = JSON.parse(e);
+    if (error !== PLUGIN_ALREADY_ENABLED) {
+      throw e;
+    }
+  }
+
+  try {
+    await fetchTrello({
+      path: `/customFields`,
+      fetchOptions: {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          idModel: boardId,
+          modelType: 'board',
+          name: 'Error',
+          type: 'text',
+          pos: 'bottom',
+          display_cardFront: true,
+        }),
+      },
+      accessToken,
+    });
+  } catch (e) {
+    const {error} = JSON.parse(e);
+    if (error !== CUSTOM_FIELD_DUPLICATE_FIELD) {
+      throw e;
+    }
+  }
+}
+
 async function setupWebhook({
   boardId,
   companyId,
@@ -140,6 +196,10 @@ async function setupWebhook({
         accessToken,
       }));
       await createOrUpdateWebhook(companyId, PROVIDER_NAME, action, webhookId);
+      await enableCustomFieldsPowerUp({
+        boardId,
+        accessToken,
+      });
       return;
     }
     await fetchTrello({
@@ -150,6 +210,10 @@ async function setupWebhook({
       params,
       accessToken,
     });
+    await enableCustomFieldsPowerUp({
+      boardId,
+      accessToken,
+    });
   } catch (e) {
     if (e !== 'A webhook with that callback, model, and token already exists') {
       throw e;
@@ -157,8 +221,11 @@ async function setupWebhook({
   }
 }
 
-const DATAWALLET_LABEL = 'datawallet:file-missing';
-export async function labelCard({cardId, companyId}) {
+export const LABELS = {
+  ERROR_MISSING: 'datawallet:error-missing',
+  FILE_MISSING: 'datawallet:file-missing',
+};
+export async function labelCard({cardId, companyId}, label) {
   const {accessToken} = await getCredentials({companyId});
 
   await fetchTrello({
@@ -169,7 +236,7 @@ export async function labelCard({cardId, companyId}) {
     },
     params: {
       color: 'red',
-      name: DATAWALLET_LABEL,
+      name: label,
     },
   }).catch(e => {
     if (e === 'that label is already on the card') {
@@ -177,6 +244,26 @@ export async function labelCard({cardId, companyId}) {
     }
     throw e;
   });
+}
+
+export async function removeLabelFromCard({cardId, companyId}, label) {
+  const {accessToken} = await getCredentials({companyId});
+
+  const currentLabels = await fetchTrello({
+    path: `/cards/${cardId}/labels`,
+    accessToken,
+  });
+
+  const labelToRemove = currentLabels.find(({name}) => name === label);
+  if (labelToRemove) {
+    await fetchTrello({
+      path: `/cards/${cardId}/idLabels/${labelToRemove.id}`,
+      accessToken,
+      fetchOptions: {
+        method: 'DELETE',
+      },
+    });
+  }
 }
 
 export async function moveCard({cardId, to, companyId}) {
@@ -202,6 +289,7 @@ export async function saveSettings({
   selectedFinalList,
   selectedSuccessList,
   selectedFailureList,
+  selectedErrorList,
 }) {
   if (!Object.values(ACTIONS).includes(requestType)) {
     throw new Error(`Invalid action ${requestType}`);
@@ -228,6 +316,7 @@ export async function saveSettings({
       selectedFinalList,
       selectedSuccessList,
       selectedFailureList,
+      selectedErrorList,
     },
   });
 }

@@ -14,6 +14,7 @@ export const STATUSES = {
   DATA_FOUND: 'data-found',
   DOWNLOAD_READY: 'download-ready',
   DELETED: 'deleted',
+  ERROR: 'error',
 };
 
 export const USE_CASE_STATUSES = {

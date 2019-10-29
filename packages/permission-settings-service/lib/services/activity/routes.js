@@ -12,7 +12,6 @@ router.get(
   '/:user/activity',
   wrapRoute(async (req, res) => {
     const activity = await getActivity(req.params.user);
-
     const result = activity.map(a => ({
       ...a.payload,
 

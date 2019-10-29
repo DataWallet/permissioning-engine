@@ -34,6 +34,7 @@ function TrelloProvider({match: {params}}) {
   const [selectedFinalList, setSelectedFinalList] = useState(null);
   const [selectedSuccessList, setSelectedSuccessList] = useState(null);
   const [selectedFailureList, setSelectedFailureList] = useState(null);
+  const [selectedErrorList, setSelectedErrorList] = useState(null);
 
   const shouldSaveBoard =
     selectedBoard &&
@@ -54,6 +55,10 @@ function TrelloProvider({match: {params}}) {
     selectedFailureList &&
     selectedFailureList !==
       R.path([requestType, 'selectedFailureList'], apiSettings);
+  const shouldSaveErrorList =
+    selectedErrorList &&
+    selectedErrorList !==
+      R.path([requestType, 'selectedErrorList'], apiSettings);
 
   const canSave =
     !saving &&
@@ -61,7 +66,8 @@ function TrelloProvider({match: {params}}) {
       shouldSaveInitialList ||
       shouldSaveFinalList ||
       shouldSaveSuccessList ||
-      shouldSaveFailureList);
+      shouldSaveFailureList ||
+      shouldSaveErrorList);
 
   useEffect(() => {
     fetchApiSettings();
@@ -79,21 +85,26 @@ function TrelloProvider({match: {params}}) {
     }
   }, [selectedBoard, prevSelectedBoard, fetchLists]);
 
-  useEffect(() => {
-    if (!apiSettings || !apiSettings[requestType]) {
-      setSelectedBoard(null);
-      setSelectedInitialList(null);
-      setSelectedFinalList(null);
-      setSelectedSuccessList(null);
-      setSelectedFailureList(null);
-      return;
-    }
-    setSelectedBoard(apiSettings[requestType].selectedBoard);
-    setSelectedInitialList(apiSettings[requestType].selectedInitialList);
-    setSelectedFinalList(apiSettings[requestType].selectedFinalList);
-    setSelectedSuccessList(apiSettings[requestType].selectedSuccessList);
-    setSelectedFailureList(apiSettings[requestType].selectedFailureList);
-  }, [apiSettings, requestType]);
+  useEffect(
+    () => {
+      if (!apiSettings || !apiSettings[requestType]) {
+        setSelectedBoard(null);
+        setSelectedInitialList(null);
+        setSelectedFinalList(null);
+        setSelectedSuccessList(null);
+        setSelectedFailureList(null);
+        setSelectedErrorList(null);
+        return;
+      }
+      setSelectedBoard(apiSettings[requestType].selectedBoard);
+      setSelectedInitialList(apiSettings[requestType].selectedInitialList);
+      setSelectedFinalList(apiSettings[requestType].selectedFinalList);
+      setSelectedSuccessList(apiSettings[requestType].selectedSuccessList);
+      setSelectedFailureList(apiSettings[requestType].selectedFailureList);
+      setSelectedErrorList(apiSettings[requestType].selectedErrorList);
+    },
+    [apiSettings, requestType],
+  );
 
   if (!user) {
     return null;
@@ -113,6 +124,7 @@ function TrelloProvider({match: {params}}) {
       selectedFinalList,
       selectedSuccessList,
       selectedFailureList,
+      selectedErrorList,
     });
   }
 
@@ -139,10 +151,9 @@ function TrelloProvider({match: {params}}) {
           setSelectedSuccessList,
         );
       case 'failure':
-        return R.pipe(
-          R.path(['value']),
-          setSelectedFailureList,
-        );
+        return R.pipe(R.path(['value']), setSelectedFailureList);
+      case 'error':
+        return R.pipe(R.path(['value']), setSelectedErrorList);
       default:
         throw Error(`no action defined for type ${type}`);
     }
@@ -177,6 +188,7 @@ function TrelloProvider({match: {params}}) {
               selectedInitialList={selectedInitialList}
               selectedSuccessList={selectedSuccessList}
               selectedFailureList={selectedFailureList}
+              selectedErrorList={selectedErrorList}
               disabled={saving}
             />
           );

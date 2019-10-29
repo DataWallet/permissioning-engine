@@ -22,7 +22,11 @@ import {
   PROVIDER_NAME,
   TICKET_PREFIX,
   labelCard,
+  removeLabelFromCard,
   moveCard,
+  fetchTrello,
+  getCredentials,
+  LABELS,
 } from '../../providers/trello';
 
 const awsCredentials = isLive
@@ -39,10 +43,10 @@ function isActionableRequest(body, listIds) {
       return false;
     }
 
-    return (
+    return Boolean(
       listAfter &&
-      listBefore.id !== listAfter.id &&
-      listIds.some(listId => listAfter.id === listId)
+        listBefore.id !== listAfter.id &&
+        listIds.some(listId => listAfter.id === listId),
     );
   }
   return false;
@@ -73,6 +77,201 @@ function verifyRequestAuthenticity(req, res, next) {
   }
 }
 
+/**
+ *
+ * @param {{
+ * companyId: string
+ * boardId: string
+ * externalId: string
+ * previousListId: string
+ * correlationId: string
+ * userId: string
+ * requestId: string
+ * }} param0
+ */
+async function handleError({
+  companyId,
+  boardId,
+  externalId,
+  previousListId,
+  correlationId,
+  userId,
+  requestId,
+}) {
+  const {accessToken} = await getCredentials({companyId});
+
+  // https://developers.trello.com/docs/getting-started-custom-fields#section-custom-field-values-on-cards
+  const [boardItems, {customFieldItems: cardItems}] = await Promise.all([
+    fetchTrello({
+      path: `/boards/${boardId}/customFields`,
+      accessToken,
+    }),
+    fetchTrello({
+      path: `/cards/${externalId}`,
+      accessToken,
+      params: {
+        fields: 'name',
+        customFieldItems: true,
+      },
+    }),
+  ]);
+
+  const errorField = boardItems.find(
+    ({name}) => name.toLowerCase() === 'error',
+  );
+  if (!errorField) {
+    // no integration enabled...
+    return null;
+  }
+
+  const {id} = errorField;
+  if (cardItems.length === 0) {
+    await labelCard({cardId: externalId, companyId}, LABELS.ERROR_MISSING);
+    await moveCard({cardId: externalId, to: previousListId, companyId});
+    return null;
+  }
+
+  await removeLabelFromCard(
+    {cardId: externalId, companyId},
+    LABELS.ERROR_MISSING,
+  );
+  const {
+    value: {text: error},
+  } = cardItems.find(i => i.idCustomField === id);
+
+  if (error) {
+    await send(
+      updateRequestStatus({
+        correlationId,
+        userId,
+        requestId,
+        companyId,
+        error,
+        status: STATUSES.ERROR,
+      }),
+    );
+    await fulfillPendingRequest(externalId);
+  }
+  return error;
+}
+
+/**
+ * @typedef {'selectedFinalList'|'selectedErrorList'|'selectedSuccessList'|'selectedFailureList'} ListName
+ * @typedef {import('../../models/webhooks').Action} Action
+ * @type {{[x in Action]: ListName[]}} ACTION_SETTINGS_MAP
+ */
+const ACTION_SETTINGS_MAP = {
+  [ACTIONS.DOWNLOAD]: ['selectedFinalList', 'selectedErrorList'],
+  [ACTIONS.DELETE]: ['selectedFinalList', 'selectedErrorList'],
+  [ACTIONS.LOOKUP]: [
+    'selectedSuccessList',
+    'selectedFailureList',
+    'selectedErrorList',
+  ],
+};
+/**
+ * @param {{
+ * companyId: string
+ * action: Action
+ * body: any
+ * }} param0
+ */
+async function getInformation({companyId, action, body}) {
+  const companySettings = await getSettings(companyId, PROVIDER_NAME);
+  const actionRow = companySettings.find(x => x.action === action);
+
+  if (!actionRow || !actionRow.settings) {
+    return null;
+  }
+
+  const {settings} = actionRow;
+  const actionableListIds = ACTION_SETTINGS_MAP[action].map(
+    key => settings[key],
+  );
+
+  if (!isActionableRequest(body, actionableListIds)) {
+    return null;
+  }
+
+  const {data} = body.action;
+  const {
+    card,
+    listBefore: {id: previousListId},
+    listAfter: {id: listId},
+  } = data;
+  const {id: externalId} = card;
+  const {requestId, userId, correlationId} = await getPendingRequest(
+    externalId,
+  );
+
+  const info = {
+    previousListId,
+    previousListIdName: ACTION_SETTINGS_MAP[action].find(
+      listName => settings[listName] === previousListId,
+    ),
+    listId,
+    listIdName: ACTION_SETTINGS_MAP[action].find(
+      listName => settings[listName] === listId,
+    ),
+    externalId,
+    requestId,
+    userId,
+    correlationId,
+    boardId: settings.selectedBoard,
+    companyId,
+  };
+
+  if (info.listIdName === 'selectedErrorList') {
+    await handleError({
+      companyId,
+      previousListId,
+      externalId,
+      boardId: info.boardId,
+      correlationId,
+      userId,
+      requestId,
+    });
+    return null;
+  }
+
+  return info;
+}
+
+/**
+ *
+ * @param {{
+ * requestId: string
+ * companyId: string
+ * previousListId: string
+ * externalId: string
+ * }} param0
+ */
+async function getDownloadURL({
+  requestId,
+  companyId,
+  previousListId,
+  externalId,
+}) {
+  try {
+    const url = await getS3FileDownloadURL({
+      Bucket: DATA_UPLOAD_BUCKET,
+      Key: requestId,
+      awsCredentials,
+    });
+    await removeLabelFromCard(
+      {cardId: externalId, companyId},
+      LABELS.FILE_MISSING,
+    );
+    return url;
+  } catch (e) {
+    if (e.message === 'File not found') {
+      await labelCard({cardId: externalId, companyId}, LABELS.FILE_MISSING);
+      await moveCard({cardId: externalId, to: previousListId, companyId});
+    }
+    return null;
+  }
+}
+
 webhooks.use(verifyRequestAuthenticity);
 
 webhooks.head(`/download-complete/:companyId`, (req, res) =>
@@ -80,58 +279,34 @@ webhooks.head(`/download-complete/:companyId`, (req, res) =>
 );
 webhooks.post(`/download-complete/:companyId`, async (req, res) => {
   const end = () => res.status(204).send();
-
   const {companyId} = req.params;
-  const companySettings = await getSettings(companyId, PROVIDER_NAME);
-  const lookupSettings = companySettings.find(
-    x => x.action === ACTIONS.DOWNLOAD,
-  );
 
-  if (!lookupSettings || !lookupSettings.settings) {
-    // todo could something be fucked if this scenario happens?
+  const info = await getInformation({
+    companyId,
+    action: ACTIONS.DOWNLOAD,
+    body: req.body,
+  });
+
+  if (!info) {
     return end();
   }
-
-  const {settings} = lookupSettings;
-  if (!isActionableRequest(req.body, [settings.selectedFinalList])) {
-    return end();
-  }
-  const {data} = req.body.action;
-  const {id: listId} = data.listAfter;
-  const {card} = data;
-  const {id: externalId} = card;
-  const {requestId, userId} = await getPendingRequest(externalId);
 
   let downloadURL;
-  try {
-    downloadURL =
-      listId === settings.selectedFinalList
-        ? await getS3FileDownloadURL({
-            Bucket: DATA_UPLOAD_BUCKET,
-            Key: requestId,
-            awsCredentials,
-          })
-        : null;
-  } catch (e) {
-    if (e.message === 'File not found') {
-      await labelCard({cardId: card.id, companyId});
-      await moveCard({cardId: card.id, to: data.listBefore.id, companyId});
+  if (info.listIdName === 'selectedFinalList') {
+    downloadURL = await getDownloadURL(info);
+    if (!downloadURL) {
+      return end();
     }
-
-    return end();
   }
 
   await send(
     updateRequestStatus({
-      requestId,
-      companyId,
-      userId,
+      ...info,
       status: STATUSES.DOWNLOAD_READY,
-      downloadURL,
     }),
   );
 
-  await fulfillPendingRequest(externalId);
+  await fulfillPendingRequest(info.externalId);
 
   return end();
 });
@@ -141,35 +316,26 @@ webhooks.head(`/deletion-complete/:companyId`, (req, res) =>
 );
 webhooks.post(`/deletion-complete/:companyId`, async (req, res) => {
   const end = () => res.status(204).send();
-
   const {companyId} = req.params;
-  const companySettings = await getSettings(companyId, PROVIDER_NAME);
-  const lookupSettings = companySettings.find(x => x.action === ACTIONS.DELETE);
 
-  if (!lookupSettings || !lookupSettings.settings) {
-    // todo could something be fucked if this scenario happens?
+  const info = await getInformation({
+    companyId,
+    action: ACTIONS.DELETE,
+    body: req.body,
+  });
+
+  if (!info) {
     return end();
   }
-
-  const {settings} = lookupSettings;
-  if (!isActionableRequest(req.body, [settings.selectedFinalList])) {
-    return end();
-  }
-  const {data} = req.body.action;
-  const {card} = data;
-  const {id: externalId} = card;
-  const {requestId, userId} = await getPendingRequest(externalId);
 
   await send(
     updateRequestStatus({
-      requestId,
-      companyId,
-      userId,
+      ...info,
       status: STATUSES.DELETED,
     }),
   );
 
-  await fulfillPendingRequest(externalId);
+  await fulfillPendingRequest(info.externalId);
 
   return end();
 });
@@ -179,68 +345,38 @@ webhooks.head(`/lookup-complete/:companyId`, (req, res) =>
 );
 webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
   const end = () => res.status(204).send();
-
   const {companyId} = req.params;
-  const companySettings = await getSettings(companyId, PROVIDER_NAME);
-  const lookupSettings = companySettings.find(x => x.action === ACTIONS.LOOKUP);
 
-  if (!lookupSettings || !lookupSettings.settings) {
-    // todo could something be fucked if this scenario happens?
+  const info = await getInformation({
+    companyId,
+    action: ACTIONS.LOOKUP,
+    body: req.body,
+  });
+
+  if (!info) {
     return end();
   }
-
-  const {settings} = lookupSettings;
-  if (
-    !isActionableRequest(req.body, [
-      settings.selectedSuccessList,
-      settings.selectedFailureList,
-    ])
-  ) {
-    return end();
-  }
-
-  const {data} = req.body.action;
-  const {id: listId} = data.listAfter;
-  const {card} = data;
-  const {id: externalId} = card;
-  const {requestId, userId, correlationId} = await getPendingRequest(
-    externalId,
-  );
 
   let downloadURL;
-  try {
-    downloadURL =
-      listId === settings.selectedSuccessList
-        ? await getS3FileDownloadURL({
-            Bucket: DATA_UPLOAD_BUCKET,
-            Key: requestId,
-            awsCredentials,
-          })
-        : null;
-  } catch (e) {
-    if (e.message === 'File not found') {
-      await labelCard({cardId: card.id, companyId});
-      await moveCard({cardId: card.id, to: data.listBefore.id, companyId});
+  if (info.listIdName === 'selectedSuccessList') {
+    downloadURL = await getDownloadURL(info);
+    if (!downloadURL) {
+      return end();
     }
-
-    return end();
   }
 
   await send(
     updateRequestStatus({
-      correlationId,
-      userId,
-      requestId,
-      companyId,
+      ...info,
       status:
-        listId === settings.selectedSuccessList
+        info.listIdName === 'selectedSuccessList'
           ? STATUSES.DOWNLOAD_READY
           : STATUSES.NO_DATA_FOUND,
       downloadURL,
     }),
   );
 
-  await fulfillPendingRequest(externalId);
+  await fulfillPendingRequest(info.externalId);
 
   return end();
 });
