@@ -25,11 +25,11 @@ const getTransaction = async (hash, cosmosRestUrl) => {
   return json.tx.value.msg;
 };
 
-export const getBlock = async (height, cosmosRestUrl) => {
-  const url = `${cosmosRestUrl}/blocks/${height}`;
+export const getBlock = async (block, cosmosRestUrl) => {
+  const url = `${cosmosRestUrl}/blocks/${block}`;
   const json = await fetchFromCosmos(url);
   const {txs} = json.block.data;
-  const {time} = json.block_meta.header;
+  const {time, height} = json.block_meta.header;
   let transactions = [];
   if (txs && txs.length > 0) {
     const decodedHashes = txs.map(decodeTransactionHash);
@@ -40,5 +40,6 @@ export const getBlock = async (height, cosmosRestUrl) => {
   return {
     timestamp: time,
     transactions,
+    blockHeight: height,
   };
 };

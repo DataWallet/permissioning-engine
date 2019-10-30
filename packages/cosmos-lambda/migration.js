@@ -3,30 +3,42 @@ import {getLatestBlockHeight, getBlock} from './cosmos';
 import {getClusters, updateClusters} from './clusters';
 import buildBody from './transactions';
 
-// TODO: Use Promise.all to do some blocks in parallel
-const exportBlock = async (height, companyId, cosmosRestUrl) => {
-  const {timestamp, transactions} = await getBlock(height, cosmosRestUrl);
-  if (transactions.length > 0) {
-    const body = buildBody(transactions);
-    if (body !== '') {
-      await storeInS3(timestamp, height, body, companyId);
-    }
-  }
-  await storeLastBlockInS3(companyId, height);
-};
+const CONCURRENCY = 10;
 
 const migrateCompany = async (companyId, cosmosRestUrl) => {
   const lastBlock = await getLastBlockFromS3(companyId);
-  const startingHeight = lastBlock + 1;
+  const startInBlock = lastBlock + 1;
   const latest = await getLatestBlockHeight(cosmosRestUrl);
 
   console.log(
-    `Migrating company ${companyId} - next block to parse: ${startingHeight}, current height: ${latest}`,
+    `Migrating company ${companyId} - next block to parse: ${startInBlock}, current height: ${latest}`,
   );
 
   /* eslint-disable no-await-in-loop */
-  for (let height = startingHeight; height <= latest; height += 1) {
-    await exportBlock(height, companyId, cosmosRestUrl);
+  for (let height = startInBlock; height <= latest; height += CONCURRENCY) {
+    const blocksToFetch = [];
+    for (let i = height; i < height + CONCURRENCY; i += 1) {
+      blocksToFetch.push(i);
+    }
+    const blocks = await Promise.all(
+      blocksToFetch.map(block => getBlock(block, cosmosRestUrl)),
+    );
+    const blocksWithTxs = blocks.filter(block => block.transactions.length > 0);
+    const blocksWithBody = blocksWithTxs.map(block => {
+      const {transactions} = block;
+      const body = buildBody(transactions);
+      return {...block, body};
+    });
+    const blocksWithMessages = blocksWithBody.filter(
+      block => block.body !== '',
+    );
+    Promise.all(
+      blocksWithMessages.map(block => {
+        const {timestamp, blockHeight, body} = block;
+        return storeInS3(timestamp, blockHeight, body, companyId);
+      }),
+    );
+    await storeLastBlockInS3(companyId, height + CONCURRENCY - 1);
   }
 };
 
