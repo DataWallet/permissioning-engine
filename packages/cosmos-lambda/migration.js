@@ -23,18 +23,18 @@ const migrateCompany = async (companyId, cosmosRestUrl) => {
     const blocks = await Promise.all(
       blocksToFetch.map(block => getBlock(block, cosmosRestUrl)),
     );
-    const blocksWithTxs = blocks.filter(block => block.transactions.length > 0);
-    const blocksWithBody = blocksWithTxs.map(block => {
-      const {transactions} = block;
-      const body = buildBody(transactions);
-      return {...block, body};
-    });
-    const blocksWithMessages = blocksWithBody.filter(
-      block => block.body !== '',
-    );
+
+    const validBlocks = blocks
+      .filter(block => block.transactions.length > 0)
+      .map(block => {
+        const {transactions} = block;
+        const body = buildBody(transactions);
+        return {...block, body};
+      })
+      .filter(block => block.body !== '');
 
     await Promise.all(
-      blocksWithMessages.map(block => {
+      validBlocks.map(block => {
         const {timestamp, blockHeight, body} = block;
         return storeInS3(timestamp, blockHeight, body, companyId);
       }),
