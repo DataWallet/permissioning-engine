@@ -30,10 +30,7 @@ createExpressApp({
   },
   busMessagesHandlers: {
     [TOPICS.NEW_REQUEST]: [ensureUserExists, handleNewRequest],
-    [TOPICS.UPDATE_REQUEST_STATUS]: async (message, {accept, reject}) =>
-      handleUpdateRequest(message)
-        .then(() => accept())
-        .catch(e => reject(e)),
+    [TOPICS.UPDATE_REQUEST_STATUS]: handleUpdateRequest,
     [TOPICS.NEW_COMPANY]: async (message, {accept, reject}) =>
       handleNewCompany(message)
         .then(() => accept())

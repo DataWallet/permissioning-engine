@@ -4,6 +4,21 @@ import TOPICS from '../topics';
 
 const {NEW_REQUEST, UPDATE_REQUEST_STATUS} = TOPICS;
 
+const validatorFactory = schema => ({body}) => {
+  const ajv = new Ajv();
+  const valid = ajv.validate(schema, body);
+  if (!valid) {
+    const {errors} = ajv;
+    const toString = ajv.errorsText.bind(ajv);
+    return {
+      errors,
+      hasErrors: true,
+      toString,
+    };
+  }
+  return {errors: [], hasErrors: false};
+};
+
 const newRequestSchema = {
   type: 'object',
   properties: {
@@ -80,55 +95,82 @@ export const NewRequest = {
     };
   },
 
-  validate: ({body}) => {
-    const ajv = new Ajv();
-    const valid = ajv.validate(newRequestSchema, body);
-    if (!valid) {
-      const {errors} = ajv;
-      const toString = ajv.errorsText.bind(ajv);
-      return {
-        errors,
-        hasErrors: true,
-        toString,
-      };
-    }
-    return {errors: [], hasErrors: false};
-  },
+  validate: validatorFactory(newRequestSchema),
 
   schema: newRequestSchema,
 };
 
-/**
- * @typedef {import('@datawallet/constants/cosmos').Status} Status
- * @typedef {{ requestId: string, companyId: string, userId: string, status: Status, downloadURL?: string, error?: string}} UpdateRequestStatus
- *
- * @param { UpdateRequestStatus & {correlationId: string} } param0
- *
- * @returns {{ topic: string, body: UpdateRequestStatus, correlationId: string}}
- */
-export function updateRequestStatus({
-  correlationId,
-  requestId,
-  companyId,
-  userId,
-  status,
-  downloadURL,
-  error,
-}) {
-  if (!Object.values(STATUSES).includes(status)) {
-    throw new Error(`Invalid status ${status} for request ${requestId}`);
-  }
-
-  return {
-    topic: UPDATE_REQUEST_STATUS,
-    correlationId,
-    body: {
-      requestId,
-      companyId,
-      userId,
-      status,
-      error,
-      downloadURL,
+const updateRequestStatusSchema = {
+  type: 'object',
+  properties: {
+    companyId: {type: 'string'},
+    downloadURL: {type: 'string'},
+    error: {type: 'string'},
+    requestId: {type: 'string'},
+    status: {
+      type: 'string',
+      enum: [
+        'data-found',
+        'deleted',
+        'download-ready',
+        'error',
+        'no-data-found',
+        'pending',
+      ],
     },
-  };
-}
+    userId: {type: 'string'},
+  },
+  required: ['companyId', 'requestId', 'status', 'userId'],
+};
+
+export const UpdateRequestStatus = {
+  /**
+   * @typedef {import('@datawallet/constants/cosmos').Status} Status
+   * @typedef {{ requestId: string, companyId: string, userId: string, status: Status, downloadURL?: string, error?: string}} UpdateRequestStatus
+   *
+   * @param { UpdateRequestStatus & {correlationId: string} } param0
+   *
+   * @returns {{ topic: string, body: UpdateRequestStatus, correlationId: string}}
+   */
+  serialize: ({
+    correlationId,
+    requestId,
+    companyId,
+    userId,
+    status,
+    downloadURL,
+    error,
+  }) => {
+    if (!Object.values(STATUSES).includes(status)) {
+      throw new Error(`Invalid status ${status} for request ${requestId}`);
+    }
+
+    return {
+      topic: UPDATE_REQUEST_STATUS,
+      correlationId,
+      body: {
+        companyId,
+        downloadURL,
+        error,
+        requestId,
+        status,
+        userId,
+      },
+    };
+  },
+
+  parse: ({
+    body: {companyId, downloadURL, error, requestId, status, userId},
+    correlationId,
+  }) => ({
+    companyId,
+    correlationId,
+    downloadURL,
+    error,
+    requestId,
+    status,
+    userId,
+  }),
+
+  validate: validatorFactory(updateRequestStatusSchema),
+};

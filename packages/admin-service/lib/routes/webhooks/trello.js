@@ -11,7 +11,7 @@ import {
 import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
 import {send} from '@datawallet/bus-stop';
 import getS3FileDownloadURL from '@datawallet/common/node/aws/get-s3-file-download-url';
-import {updateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
+import {UpdateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
 
 import {aws, passport} from '../../config';
 import {getAllByCompanyIdAndServiceName as getSettings} from '../../models/third-party-integrations';
@@ -144,7 +144,7 @@ async function handleError({
 
   if (error) {
     await send(
-      updateRequestStatus({
+      UpdateRequestStatus.serialize({
         correlationId,
         userId,
         requestId,
@@ -305,7 +305,7 @@ webhooks.post(`/download-complete/:companyId`, async (req, res) => {
   }
 
   await send(
-    updateRequestStatus({
+    UpdateRequestStatus.serialize({
       ...info,
       status: STATUSES.DOWNLOAD_READY,
     }),
@@ -334,7 +334,7 @@ webhooks.post(`/deletion-complete/:companyId`, async (req, res) => {
   }
 
   await send(
-    updateRequestStatus({
+    UpdateRequestStatus.serialize({
       ...info,
       status: STATUSES.DELETED,
     }),
@@ -371,7 +371,7 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
   }
 
   await send(
-    updateRequestStatus({
+    UpdateRequestStatus.serialize({
       ...info,
       status:
         info.listIdName === 'selectedSuccessList'
