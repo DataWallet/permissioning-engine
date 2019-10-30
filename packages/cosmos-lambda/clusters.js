@@ -2,19 +2,10 @@ import {receiver} from '../bus-stop';
 import TOPICS from '../bus-stop/lib/topics';
 import {getConfigFromS3, storeConfigInS3} from './s3';
 
-const PRE_INITIAL_BLOCK = 0;
-
 async function handleNewCompany({body}) {
   const {companyId, cosmosRestUrl} = body;
   const config = await getConfigFromS3();
-  if (!('companies' in config)) {
-    config.companies = [];
-  }
-  config.companies.push({
-    companyId,
-    cosmosRestUrl,
-    lastBlock: PRE_INITIAL_BLOCK,
-  });
+  config[companyId] = cosmosRestUrl;
   await storeConfigInS3(config);
 }
 

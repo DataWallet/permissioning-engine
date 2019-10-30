@@ -44,11 +44,11 @@ const migrateCompany = async (companyId, cosmosRestUrl) => {
 
 export const migrateForAllCompanies = async () => {
   await updateClusters();
-  const {companies} = await getClusters();
-
-  /* eslint-disable no-await-in-loop */
-  for (let i = 0; i < companies.length; i += 1) {
-    const {companyId, cosmosRestUrl} = companies[i];
+  const companies = await getClusters();
+  const companyIds = Object.keys(companies);
+  for (let i = 0; i < companyIds.length; i += 1) {
+    const companyId = companyIds[i];
+    const cosmosRestUrl = companies[companyId];
     await migrateCompany(companyId, cosmosRestUrl);
   }
 };
