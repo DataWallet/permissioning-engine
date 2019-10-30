@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import capitalize from 'lodash/capitalize';
 import PropTypes from 'prop-types';
 import {withRouter} from 'react-router';
@@ -53,7 +53,11 @@ const Content = withRouter(({history, match, children}) => {
 
   const locationIndex = tabs.findIndex(tab => tab === match.params.tab);
 
-  const [activeIndex, setActiveIndex] = useState(locationIndex || 0);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    setActiveIndex(locationIndex < 0 ? 0 : locationIndex);
+  }, [locationIndex]);
 
   function onActive(i) {
     setActiveIndex(i);
