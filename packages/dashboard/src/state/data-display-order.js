@@ -21,7 +21,7 @@ export function useDataDisplayOrder() {
     setFetching(true);
     const response = await fetch(`/data_display_order`, {
       method: 'PUT',
-      body: JSON.stringify({companyId, [dataKey]: list.map(String)}),
+      body: JSON.stringify({companyId, [dataKey]: list}),
     });
     const result = await response.json();
     setFetching(false);
