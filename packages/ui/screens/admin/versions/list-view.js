@@ -24,7 +24,15 @@ const ListView = ({history: {push: redirect}, data, onRestoreClick}) => {
   return (
     <>
       {dataKeys
-        .sort((a, b) => data[b].current - data[a].current)
+        .sort((a, b) => {
+          if (data[b].current === data[a].current) {
+            return (
+              new Date(data[b].createdAt).getTime() -
+              new Date(data[a].createdAt).getTime()
+            );
+          }
+          return data[b].current - data[a].current;
+        })
         .map((key, i) => {
           const dataObj = data[key];
           const menuItems = [
