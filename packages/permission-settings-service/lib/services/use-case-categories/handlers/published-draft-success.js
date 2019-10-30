@@ -23,7 +23,7 @@ export const mappingToCatogryDtos = (mapping, categories) =>
   )(mapping);
 
 export const storeDtos = (dtos, setCategory) =>
-  Promise.all(R.map(dto => setCategory(dto.id, R.dissoc('id', dto)), dtos));
+  Promise.all(R.map(dto => setCategory(dto), dtos));
 
 export default async function handleUpdateUseCaseCategories(
   message,
@@ -31,15 +31,21 @@ export default async function handleUpdateUseCaseCategories(
   {log, repository},
 ) {
   const draft = PublishedDraftSuccess.parse(message);
+  const {companyId} = draft;
 
   const mapping = categoryIdsToUseCaseIdsMapping(draft.useCases);
   const byId = categoriesById(draft.categories);
 
   const dtos = mappingToCatogryDtos(mapping, byId);
-
   try {
-    await repository.deleteCategories();
-    await storeDtos(dtos, repository.setCategory);
+    await repository.deleteAll(companyId);
+    await storeDtos(
+      dtos.map(dto => ({
+        ...dto,
+        companyId,
+      })),
+      repository.create,
+    );
     accept();
   } catch (e) {
     log.error(e);

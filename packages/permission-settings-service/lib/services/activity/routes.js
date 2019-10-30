@@ -4,7 +4,7 @@ import {COSMOS_REST_URL} from '@datawallet/constants/urls';
 
 import {getActivity} from './models/activity';
 
-import {getCategory} from '../use-case-categories/storage';
+import {getOne as getCategory} from '../use-case-categories/models/category';
 
 const router = Router();
 

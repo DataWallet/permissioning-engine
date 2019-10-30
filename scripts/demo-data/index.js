@@ -6,11 +6,6 @@ import {
   setUserIdentity,
   addAccountToRole,
 } from '../../packages/server/lib/services/rbac';
-
-import {
-  NewPublishedDraft,
-  PublishedDraftSuccess,
-} from '@datawallet/bus-stop/lib/messages/draft';
 import {
   sendSignedMessage,
   adminData,
@@ -19,8 +14,6 @@ import {
   createMessagesFromDraft,
   addSenderToMessages,
 } from '../../packages/signing-service/lib/handlers/new-published-draft';
-import handleUpdateUseCaseCategories from '../../packages/permission-settings-service/lib/services/use-case-categories/handlers/published-draft-success';
-import repositoryMiddlewareFactory from '../../packages/permission-settings-service/lib/repository/middleware/bus';
 
 const {readFile} = promises;
 
@@ -83,22 +76,6 @@ async function main() {
     await sendSignedMessage(
       addSenderToMessages(messages, adminData.cosmosAddress),
       'http://localhost:1317',
-    );
-  });
-
-  await run('saving categories', async () => {
-    const message = PublishedDraftSuccess.serialize(draft);
-    await handleUpdateUseCaseCategories(
-      message,
-      {
-        accept: () => {},
-        reject: () => {
-          throw new Error('unable to update use case categories');
-        },
-      },
-      {
-        ...repositoryMiddlewareFactory()(),
-      },
     );
   });
 }

@@ -6,7 +6,7 @@ import TOPICS from '../topics';
  * @typedef {{id: string, name: string, shortDescription: string, longDescription: string, optInByDefault: boolean, warningMessage: string, requiredMessage: string, useCaseCategoryId: string, dataPointGroups: DataPointGroup[]}} UseCase
  * @typedef {{id: string, name: string, description: string}} DataSource
  * @typedef {{dataSources: string[], dataPointGroups: string[], useCaseCategories: string[]}} DisplayOrderDefinition
- * @typedef {{ categories: Category[], useCases: UseCase[], dataSources: DataSource[], dataPointGroups: DataPointGroup[] dataDisplayOrder: DisplayOrderDefinition }} Draft
+ * @typedef {{ categories: Category[], useCases: UseCase[], dataSources: DataSource[], dataPointGroups: DataPointGroup[] dataDisplayOrder: DisplayOrderDefinition, companyId: string }} Draft
  *
  * @param {Draft} draft the draft
  * @returns {{ topic: TOPICS.NEW_PUBLISHED_DRAFT, body: Draft}}

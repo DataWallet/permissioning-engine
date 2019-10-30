@@ -1,18 +1,23 @@
-import {getUseCases} from '../../packages/server/lib/routes/use-cases';
-import {getDataPointGroups} from '../../packages/server/lib/routes/data-point-groups';
-import {getCategories} from '../../packages/server/lib/services/use-case-categories-storage';
 import chalk from 'chalk';
-var assert = require('assert');
+import fetch from 'isomorphic-fetch';
+
+const assert = require('assert');
 
 async function main() {
   console.log(`\n${chalk.whiteBright('Running tests...')}\n`);
 
-  const {useCases: loadedUseCases} = await getUseCases();
-  assert.equal(11, loadedUseCases.length);
+  const {
+    result: {useCases},
+  } = await fetch('http://localhost:1317/permissions/use-cases').then(x =>
+    x.json(),
+  );
+  assert.equal(11, useCases.length);
   console.log(`There should be 11 usecases ${chalk.green('OK')}`);
 
-  const loadedDataPoints = await getDataPointGroups();
-  assert.equal(5, loadedDataPoints.length);
+  const {result: dataPointGroups} = await fetch(
+    'http://localhost:1317/permissions/data-point-groups',
+  ).then(x => x.json());
+  assert.equal(5, dataPointGroups.length);
   console.log(`There should be 5 data point groups ${chalk.green('OK')}`);
 
   console.log(`\n${chalk.whiteBright('Tests finished.')}\n`);
