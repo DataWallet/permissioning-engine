@@ -6,7 +6,9 @@ const fetchFromCosmos = async url => {
   if (response.ok) {
     return response.json();
   }
-  throw response.text();
+
+  const error = await response.text();
+  throw error;
 };
 
 export const getLatestBlockHeight = async cosmosRestUrl => {

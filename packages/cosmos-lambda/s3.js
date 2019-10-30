@@ -67,7 +67,7 @@ export const getConfigFromS3 = async () => {
 export const storeLastBlockInS3 = async (companyId, lastBlock) => {
   const params = {
     Bucket: aws.bucketName,
-    Body: lastBlock.toString(),
+    Body: Buffer.from(lastBlock.toString()),
     Key: `${LAST_PARSED_FILE_NAME}/${companyId}`,
   };
 

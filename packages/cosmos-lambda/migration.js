@@ -32,7 +32,8 @@ const migrateCompany = async (companyId, cosmosRestUrl) => {
     const blocksWithMessages = blocksWithBody.filter(
       block => block.body !== '',
     );
-    Promise.all(
+
+    await Promise.all(
       blocksWithMessages.map(block => {
         const {timestamp, blockHeight, body} = block;
         return storeInS3(timestamp, blockHeight, body, companyId);
