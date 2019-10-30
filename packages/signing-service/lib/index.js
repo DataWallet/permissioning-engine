@@ -29,13 +29,7 @@ createExpressApp({
     schemaName: config.postgresSchema,
   },
   busMessagesHandlers: {
-    [TOPICS.NEW_REQUEST]: [
-      ensureUserExists,
-      async (message, {accept, reject}, {wallet, cluster}) =>
-        handleNewRequest(message, {wallet, cluster})
-          .then(() => accept())
-          .catch(e => reject(e)),
-    ],
+    [TOPICS.NEW_REQUEST]: [ensureUserExists, handleNewRequest],
     [TOPICS.UPDATE_REQUEST_STATUS]: async (message, {accept, reject}) =>
       handleUpdateRequest(message)
         .then(() => accept())
