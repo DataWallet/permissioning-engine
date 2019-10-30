@@ -8,13 +8,12 @@ const {clientID, clientSecret} = passport.hubspot;
 
 const baseURL = `${ADMIN_SERVICE_URL}/auth/hubspot`;
 
-export default new HubspotStrategy(
+const hubspotStrategy = new HubspotStrategy(
   {
     clientID,
     clientSecret,
     callbackURL: `${baseURL}/callback`,
     scope: ['contacts', 'oauth', 'hubdb', 'tickets'],
-    passReqToCallback: true,
   },
   async function verify(req, accessToken, refreshToken, profile, done) {
     try {
@@ -32,3 +31,8 @@ export default new HubspotStrategy(
     }
   },
 );
+
+// monkey patch default hubspot strategy behavior for passReqToCallback as the npm package disables it internally
+hubspotStrategy._passReqToCallback = true; // eslint-disable-line no-underscore-dangle
+
+export default hubspotStrategy;

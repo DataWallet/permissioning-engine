@@ -92,12 +92,16 @@ export default function Integrations() {
             return null;
           }
           const {integration, requestType} = match.params;
-          const config = availableConfigurations.find(
-            x => integration === x.apiName,
-          );
+          const isIntegration = config => config.apiName === integration;
+
+          const config =
+            availableConfigurations.find(isIntegration) ||
+            availablePermissionsConfigurations.find(isIntegration);
+
           if (!config) {
             return <Redirect to="/integrations" />;
           }
+
           const CONNECT_PATH = 'connect';
           if (requestType === CONNECT_PATH) {
             return (
