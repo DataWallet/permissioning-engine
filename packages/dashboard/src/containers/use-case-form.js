@@ -45,6 +45,10 @@ function UseCase({
     getUseCase();
   }, [fetchUseCase, useCaseId, useCaseCategoryId]);
 
+  const handleMessageChange = ({name, isMessageSet}) => {
+    setForm({...form, [name]: isMessageSet ? form[name] : ''});
+  };
+
   const handleInputChange = evt => {
     setForm({...form, [evt.target.name]: evt.target.value});
   };
@@ -87,6 +91,7 @@ function UseCase({
         onSelectChange={handleSelectChange}
         onInputChange={handleInputChange}
         onSubmit={handleSubmit}
+        onMessageChange={handleMessageChange}
       />
     </Content>
   );

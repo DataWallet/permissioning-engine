@@ -60,7 +60,7 @@ const UseCase = ({
             elevation={isDragging ? 'medium' : 'none'}
             ref={provided.innerRef}
             border={
-              !dataPointGroups.length
+              dataPointGroups.length > 0 && !lastElement
                 ? {side: 'bottom', color: 'light-2'}
                 : null
             }
@@ -170,7 +170,7 @@ const UseCase = ({
               border={
                 dataPointGroups && dataPointGroups.length > 0
                   ? {
-                      side: 'horizontal',
+                      side: 'top',
                       color: isDragging ? 'transparent' : 'light-2',
                     }
                   : null
