@@ -17,6 +17,7 @@ export default function UseCaseForm({
   longDescription,
   onInputChange,
   onToggleChange,
+  onMessageChange,
   onSelectChange,
   optInByDefault,
   onSubmit,
@@ -184,7 +185,13 @@ export default function UseCaseForm({
             <Box direction="row" gap="small">
               <CheckBox
                 checked={warningMessageSelected}
-                onChange={e => setWarningMessage(e.target.checked)}
+                onChange={e => {
+                  setWarningMessage(e.target.checked);
+                  onMessageChange({
+                    name: 'warningMessage',
+                    isMessageSet: e.target.checked,
+                  });
+                }}
               />
               <FormattedText
                 id="create-use-case.warning-message-title"
@@ -212,7 +219,13 @@ export default function UseCaseForm({
             <Box direction="row" gap="small">
               <CheckBox
                 checked={requiredMessageSelected}
-                onChange={e => setRequiredMessage(e.target.checked)}
+                onChange={e => {
+                  setRequiredMessage(e.target.checked);
+                  onMessageChange({
+                    name: 'requiredMessage',
+                    isMessageSet: e.target.checked,
+                  });
+                }}
               />
               <FormattedText
                 id="create-use-case.required-message-title"
@@ -274,4 +287,5 @@ UseCaseForm.propTypes = {
   id: PropTypes.string,
   warningMessage: PropTypes.string,
   requiredMessage: PropTypes.string,
+  onMessageChange: PropTypes.func.isRequired,
 };
