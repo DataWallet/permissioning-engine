@@ -1,18 +1,10 @@
 import chalk from 'chalk';
 import fetch from 'isomorphic-fetch';
 
-import {getAll as getCategories} from '../../packages/permission-settings-service/lib/services/use-case-categories/models/category';
-
-var assert = require('assert');
-
-const companyId = '00000000-0000-0000-0000-000000000000';
+const assert = require('assert');
 
 async function main() {
   console.log(`\n${chalk.whiteBright('Running tests...')}\n`);
-
-  const categories = await getCategories(companyId);
-  assert.equal(5, categories.length);
-  console.log(`There should be 5 categories ${chalk.green('OK')}`);
 
   const {
     result: {useCases},
