@@ -25,6 +25,7 @@
   },
   "dependencies": {
     "@datawallet/constants": "*",
+    "debug": "^4.1.1",
     "rhea": "^1.0.10"
   },
   "devDependencies": {

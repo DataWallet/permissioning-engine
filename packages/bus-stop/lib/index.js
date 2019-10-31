@@ -1,9 +1,12 @@
 import Container from 'rhea';
+import debug from 'debug';
 
 import {isLive} from '@datawallet/constants/environment';
 
 import defaultConfig from './config';
 import TOPICS from './topics';
+
+const log = debug('bus-stop');
 
 const {ReceiverEvents, SenderEvents, ConnectionEvents} = Container;
 
@@ -101,7 +104,14 @@ export async function receiver({
             {
               accept: delivery.accept.bind(delivery),
               release: delivery.release.bind(delivery),
-              reject: delivery.reject.bind(delivery),
+              reject: error => {
+                // TODO: refactor me maybe
+                delivery.accept();
+                log(
+                  `unhandled error while receiving message`,
+                  JSON.stringify({error, message}),
+                );
+              },
               update: delivery.update.bind(delivery),
               modified: delivery.modified.bind(delivery),
             },
