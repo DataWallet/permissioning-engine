@@ -1,26 +1,41 @@
 import TOPICS from '../topics';
+import validatorFactory from './utils/validator-factory';
 
 const {NEW_COMPANY} = TOPICS;
-/**
- * @typedef {{ id: string, cosmosRestUrl: string }} NewCompany
- *
- * @param { NewCompany & {correlationId: string} } param0
- *
- * @returns {{topic: string, body: NewCompany, correlationId: string}}
- */
-// eslint-disable-next-line
-export function newCompany({id, cosmosRestUrl, correlationId}) {
-  if (!id || !cosmosRestUrl) {
-    throw new Error(
-      'Invalid newCompany parameters, need an id and a cosmosRestUrl',
-    );
-  }
-  return {
-    topic: NEW_COMPANY,
-    correlationId,
-    body: {
-      id,
-      cosmosRestUrl,
-    },
-  };
-}
+
+const newCompanySchema = {
+  type: 'object',
+  properties: {
+    cosmosRestUrl: 'string',
+    id: 'string',
+  },
+  required: ['cosmosRestUrl', 'id'],
+};
+
+// eslint-disable-next-line import/prefer-default-export
+export const NewCompany = {
+  /**
+   * @typedef {{ id: string, cosmosRestUrl: string }} NewCompany
+   *
+   * @param { NewCompany & {correlationId: string} } param0
+   *
+   * @returns {{topic: string, body: NewCompany, correlationId: string}}
+   */
+  serialize: ({id, cosmosRestUrl, correlationId}) => {
+    return {
+      topic: NEW_COMPANY,
+      correlationId,
+      body: {
+        id,
+        cosmosRestUrl,
+      },
+    };
+  },
+
+  parse: ({body: {id, cosmosRestUrl}}) => {
+    return {id, cosmosRestUrl};
+  },
+
+  validate: validatorFactory(newCompanySchema),
+  schema: newCompanySchema,
+};

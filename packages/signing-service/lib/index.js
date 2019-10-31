@@ -31,10 +31,7 @@ createExpressApp({
   busMessagesHandlers: {
     [TOPICS.NEW_REQUEST]: [ensureUserExists, handleNewRequest],
     [TOPICS.UPDATE_REQUEST_STATUS]: handleUpdateRequest,
-    [TOPICS.NEW_COMPANY]: async (message, {accept, reject}) =>
-      handleNewCompany(message)
-        .then(() => accept())
-        .catch(e => reject(e)),
+    [TOPICS.NEW_COMPANY]: handleNewCompany,
     [TOPICS.NEW_PUBLISHED_DRAFT]: [ensureUserExists, handleNewPublishedDraft],
     [TOPICS.USER_CHOICE_CHANGE]: [ensureUserExists, handleUserChoiceChange],
   },
