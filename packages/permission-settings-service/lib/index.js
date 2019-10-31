@@ -41,10 +41,7 @@ createExpressApp({
         .then(() => accept())
         .catch(e => reject(e));
     },
-    [TOPICS.COSMOS_NEW_REQUEST_OK]: async (message, {accept, reject}) =>
-      handleNewRequest(message)
-        .then(() => accept())
-        .catch(e => reject(e)),
+    [TOPICS.COSMOS_NEW_REQUEST_OK]: handleNewRequest,
     [TOPICS.COSMOS_UPDATE_REQUEST_STATUS_OK]: async (
       message,
       {accept, reject},

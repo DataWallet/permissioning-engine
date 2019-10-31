@@ -1,5 +1,7 @@
 import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
 import TOPICS from '../topics';
+import {NewRequest} from './request';
+import validatorFactory from './utils/validator-factory';
 
 /**
  * @typedef {{
@@ -39,46 +41,79 @@ export function newCosmosUserChoiceChangeOK({
 }
 
 const {COSMOS_NEW_REQUEST_OK, COSMOS_UPDATE_REQUEST_STATUS_OK} = TOPICS;
-/**
- * @typedef {import('@datawallet/constants/cosmos').Action} Action
- * @typedef {{
- *  userId: string,
- *  requestId: string,
- *  companyId: string,
- *  type: Action,
- *  payload: {[x: string]: any},
- *  txDetails: {[x: string]: any}
- * }} NewRequest
- *
- * @param { NewRequest & {correlationId: string} } param0
- *
- * @returns {{ topic: string, body: NewRequest, correlationId:string}}
- */
-export function newCosmosRequestOK({
-  type,
-  userId,
-  companyId,
-  requestId,
-  payload,
-  txDetails,
-  correlationId,
-}) {
-  if (!Object.values(ACTIONS).includes(type)) {
-    throw new Error(`Invalid action ${type} for request ${requestId}`);
-  }
-  return {
-    topic: COSMOS_NEW_REQUEST_OK,
-    correlationId,
-    body: {
-      requestId,
-      userId,
-      companyId,
-      type,
-      payload,
-      txDetails,
+
+const cosmosNewRequestOkSchema = {
+  allOf: [
+    NewRequest.schema,
+    {
+      type: 'object',
+      properties: {
+        txDetails: {type: 'object'},
+      },
+      required: ['txDetails'],
     },
-  };
-}
+  ],
+};
+
+export const CosmosNewRequestOk = {
+  /**
+   * @typedef {import('@datawallet/constants/cosmos').Action} Action
+   * @typedef {{
+   *  userId: string,
+   *  requestId: string,
+   *  companyId: string,
+   *  type: Action,
+   *  payload: {[x: string]: any},
+   *  txDetails: {[x: string]: any}
+   * }} NewRequest
+   *
+   * @param { NewRequest & {correlationId: string} } param0
+   *
+   * @returns {{ topic: string, body: NewRequest, correlationId:string}}
+   */
+  serialize: ({
+    companyId,
+    correlationId,
+    payload,
+    requestId,
+    txDetails,
+    type,
+    userId,
+  }) => {
+    if (!Object.values(ACTIONS).includes(type)) {
+      throw new Error(`Invalid action ${type} for request ${requestId}`);
+    }
+    return {
+      topic: COSMOS_NEW_REQUEST_OK,
+      correlationId,
+      body: {
+        companyId,
+        payload,
+        requestId,
+        txDetails,
+        type,
+        userId,
+      },
+    };
+  },
+
+  parse: ({
+    body: {companyId, payload, requestId, txDetails, type, userId},
+    correlationId,
+  }) => ({
+    companyId,
+    correlationId,
+    payload,
+    requestId,
+    txDetails,
+    type,
+    userId,
+  }),
+
+  validate: validatorFactory(cosmosNewRequestOkSchema),
+
+  schema: cosmosNewRequestOkSchema,
+};
 
 /**
  * @typedef {import('@datawallet/constants/cosmos').Status} Status

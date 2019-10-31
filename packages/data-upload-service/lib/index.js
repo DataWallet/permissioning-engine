@@ -5,11 +5,13 @@ import {resolve, join} from 'path';
 import debug from 'debug';
 import createExpressApp from '@datawallet/common/node/service-base';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
+import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
+import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import routes from './routes';
 import * as requests from './models/requests';
 
 const serviceName = 'data-upload-service';
-const log = debug(`${serviceName}:index`);
+const appLog = debug(`${serviceName}:index`);
 
 createExpressApp({
   serviceName,
@@ -22,14 +24,30 @@ createExpressApp({
   },
   frontendURL: server.frontendURL,
   busMessagesHandlers: {
-    [TOPICS.COSMOS_NEW_REQUEST_OK]: async (message, {accept, reject}) => {
+    [TOPICS.COSMOS_NEW_REQUEST_OK]: async (
+      message,
+      {accept, reject},
+      {log},
+    ) => {
       try {
-        const {requestId, companyId, userId} = message.body;
+        const report = CosmosNewRequestOk.validate(message);
+        if (report.hasErrors) {
+          reject({
+            condition: PRECONDITION_FAILED,
+            description: report.toString(),
+          });
+          return;
+        }
+
+        const {requestId, companyId, userId} = CosmosNewRequestOk.parse(
+          message,
+        );
+
         await requests.insertOne({requestId, companyId, userId});
+
         accept();
       } catch (e) {
-        log(e);
-        reject(e); // todo: figure out how to drop messages when rejected
+        log.error(e);
       }
     },
   },
@@ -38,6 +56,6 @@ createExpressApp({
     app.use('/', routes);
   })
   .catch(err => {
-    log(err.message);
+    appLog(err.message);
     process.exit(1);
   });

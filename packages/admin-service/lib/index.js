@@ -22,14 +22,8 @@ createExpressApp({
   frontendURL: server.frontendURL,
   port: server.port,
   busMessagesHandlers: {
-    [TOPICS.COSMOS_NEW_REQUEST_OK]: async (message, {accept, reject}) => {
-      try {
-        await busMessagesHandlers.cosmosNewRequestOkHandler(message);
-        accept();
-      } catch (e) {
-        reject(e);
-      }
-    },
+    [TOPICS.COSMOS_NEW_REQUEST_OK]:
+      busMessagesHandlers.cosmosNewRequestOkHandler,
     [TOPICS.PUBLISHED_DRAFT_SUCCESS]: async (message, {accept, reject}) => {
       try {
         await busMessagesHandlers.cosmosPublishedDraftSuccessHandler(message);

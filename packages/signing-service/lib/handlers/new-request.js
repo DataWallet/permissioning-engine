@@ -1,5 +1,5 @@
 import {send} from '@datawallet/bus-stop';
-import {newCosmosRequestOK} from '@datawallet/bus-stop/lib/messages/cosmos';
+import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {NewRequest} from '@datawallet/bus-stop/lib/messages/request';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 
@@ -68,7 +68,7 @@ export default async function handleNewRequest(
     params: txData.tx.value.msg[0].value,
   };
 
-  const msg = newCosmosRequestOK({
+  const msg = CosmosNewRequestOk.serialize({
     type,
     userId,
     companyId,
