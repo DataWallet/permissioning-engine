@@ -170,4 +170,6 @@ export const UpdateRequestStatus = {
   }),
 
   validate: validatorFactory(updateRequestStatusSchema),
+
+  schema: updateRequestStatusSchema,
 };

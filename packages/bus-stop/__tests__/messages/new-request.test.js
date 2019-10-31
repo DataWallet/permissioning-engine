@@ -3,7 +3,7 @@ import jsf from 'json-schema-faker';
 import * as R from 'ramda';
 import {NewRequest} from '../../lib/messages/request';
 
-test('new request types', t => {
+test('valid request types', t => {
   const types = ['delete', 'download', 'lookup'];
 
   t.plan(types.length);
@@ -25,7 +25,7 @@ test('new request types', t => {
   });
 });
 
-test('wrong type', t => {
+test('wrong request type', t => {
   const body = {
     companyId: 'company-id',
     payload: {
