@@ -1,8 +1,6 @@
 import {signWithPrivateKey, getNewWalletFromSeed} from '@lunie/cosmos-keys';
 import Cosmos from '@lunie/cosmos-api/src';
 
-import * as config from '../../config';
-
 const adminMnemonic =
   'grid swing chef extend cup online cable discover pair arrange siren wire rotate leaf record poet nerve disagree cinnamon noble gas six replace forest';
 export const adminData = getNewWalletFromSeed(adminMnemonic);
@@ -16,7 +14,7 @@ export async function sendSignedMessage(
   wallet = adminData,
 ) {
   if (!cosmosInstances[cosmosRestUrl]) {
-    cosmosInstances[cosmosRestUrl] = new Cosmos(config.cosmosRestUrl, 'engine');
+    cosmosInstances[cosmosRestUrl] = new Cosmos(cosmosRestUrl, 'engine');
   }
 
   const {cosmosAddress, publicKey, privateKey} = wallet;
