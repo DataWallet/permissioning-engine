@@ -1,12 +1,17 @@
-import {storeInS3, getLastBlockFromS3, storeLastBlockInS3} from './s3';
+import {
+  writeBlock,
+  getConfig,
+  updateLastParsedBlock,
+  getLastParsedBlock,
+} from './s3';
 import {getLatestBlockHeight, getBlock} from './cosmos';
-import {getClusters, updateClusters} from './clusters';
+import updateClusters from './clusters';
 import buildBody from './transactions';
 
-const CONCURRENCY = 10;
+const CONCURRENCY = 5;
 
 const migrateCompany = async (companyId, cosmosRestUrl) => {
-  const lastBlock = await getLastBlockFromS3(companyId);
+  const lastBlock = await getLastParsedBlock(companyId);
   const startInBlock = lastBlock + 1;
   const latest = await getLatestBlockHeight(cosmosRestUrl);
 
@@ -36,21 +41,21 @@ const migrateCompany = async (companyId, cosmosRestUrl) => {
     await Promise.all(
       validBlocks.map(block => {
         const {timestamp, blockHeight, body} = block;
-        return storeInS3(timestamp, blockHeight, body, companyId);
+        return writeBlock(timestamp, blockHeight, body, companyId);
       }),
     );
-    await storeLastBlockInS3(companyId, height + CONCURRENCY - 1);
+    await updateLastParsedBlock(companyId, height + CONCURRENCY - 1);
   }
 };
 
 export const migrateForAllCompanies = async () => {
   await updateClusters();
-  const companies = await getClusters();
-  const companyIds = Object.keys(companies);
-  for (let i = 0; i < companyIds.length; i += 1) {
-    const companyId = companyIds[i];
-    const cosmosRestUrl = companies[companyId];
-    await migrateCompany(companyId, cosmosRestUrl);
+  const companies = await getConfig();
+
+  const entries = Object.entries(companies);
+  // eslint-disable-next-line no-restricted-syntax
+  for (const [companyId, clusterUrl] of entries) {
+    await migrateCompany(companyId, clusterUrl);
   }
 };
 

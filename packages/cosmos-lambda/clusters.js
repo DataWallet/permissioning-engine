@@ -1,15 +1,15 @@
 import {receiver} from '../bus-stop';
 import TOPICS from '../bus-stop/lib/topics';
-import {getConfigFromS3, storeConfigInS3} from './s3';
+import {getConfig, updateConfig} from './s3';
 
 async function handleNewCompany({body}) {
   const {companyId, cosmosRestUrl} = body;
-  const config = await getConfigFromS3();
+  const config = await getConfig();
   config[companyId] = cosmosRestUrl;
-  await storeConfigInS3(config);
+  await updateConfig(config);
 }
 
-export const updateClusters = async () => {
+export default async function updateClusters() {
   const handlers = {
     [TOPICS.NEW_COMPANY]: (message, {accept, reject}) =>
       handleNewCompany(message)
@@ -24,8 +24,4 @@ export const updateClusters = async () => {
       resolve();
     }, 3000);
   });
-};
-
-export const getClusters = async () => {
-  return getConfigFromS3();
-};
+}
