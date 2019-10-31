@@ -41,7 +41,7 @@ export default function ManageData({
           useCaseCategories.map(({id, name, description}, i) => (
             <UseCaseCategory
               key={id}
-              title={name}
+              name={name}
               description={description}
               id={id}
               isLast={i === useCaseCategories.length - 1}
