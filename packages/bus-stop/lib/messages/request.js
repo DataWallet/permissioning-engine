@@ -5,7 +5,7 @@ import TOPICS from '../topics';
 const {NEW_REQUEST, UPDATE_REQUEST_STATUS} = TOPICS;
 
 const validatorFactory = schema => ({body}) => {
-  const ajv = new Ajv();
+  const ajv = new Ajv({allErrors: true});
   const valid = ajv.validate(schema, body);
   if (!valid) {
     const {errors} = ajv;
@@ -22,7 +22,6 @@ const validatorFactory = schema => ({body}) => {
 const newRequestSchema = {
   type: 'object',
   properties: {
-    action: {type: 'string'},
     companyId: {type: 'string'},
     payload: {
       type: 'object',
@@ -33,8 +32,8 @@ const newRequestSchema = {
           minItems: 1,
         },
         lookupData: {type: 'object'},
-        required: ['dataPointGroupIds'],
       },
+      required: ['dataPointGroupIds'],
     },
     requestId: {type: 'string'},
     type: {
@@ -43,7 +42,7 @@ const newRequestSchema = {
     },
     userId: {type: 'string'},
   },
-  required: ['action', 'companyId', 'payload', 'requestId', 'type', 'userId'],
+  required: ['companyId', 'payload', 'requestId', 'type', 'userId'],
 };
 
 export const NewRequest = {
@@ -55,7 +54,7 @@ export const NewRequest = {
    *
    * @returns {{ topic: string, body: NewRequest, correlationId: string}}
    */
-  serialize: ({type, userId, companyId, requestId, payload, correlationId}) => {
+  serialize: ({companyId, correlationId, payload, requestId, type, userId}) => {
     if (!Object.values(ACTIONS).includes(type)) {
       throw new Error(`Invalid action ${type} for request ${requestId}`);
     }
@@ -63,11 +62,11 @@ export const NewRequest = {
       topic: NEW_REQUEST,
       correlationId,
       body: {
-        requestId,
-        userId,
         companyId,
-        type,
         payload,
+        requestId,
+        type,
+        userId,
       },
     };
   },
@@ -75,7 +74,6 @@ export const NewRequest = {
   parse: ({
     correlationId,
     body: {
-      action,
       companyId,
       payload: {dataPointGroupIds, lookupData},
       requestId,
@@ -84,7 +82,6 @@ export const NewRequest = {
     },
   }) => {
     return {
-      action,
       companyId,
       correlationId,
       dataPointGroupIds,
