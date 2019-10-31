@@ -8,7 +8,7 @@ import {getLatestBlockHeight, getBlock} from './cosmos';
 import updateClusters from './clusters';
 import buildBody from './transactions';
 
-const CONCURRENCY = 5;
+const CONCURRENCY = 10;
 
 const migrateCompany = async (companyId, cosmosRestUrl) => {
   const lastBlock = await getLastParsedBlock(companyId);
