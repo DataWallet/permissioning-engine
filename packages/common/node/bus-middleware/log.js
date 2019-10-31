@@ -42,6 +42,7 @@ const cliFormatter = format.combine(
 );
 
 const transports = [
+  new winston.transports.Console(),
   USE_LOGGLY
     ? new Loggly({
         token: process.env.LOGGLY_TOKEN,
@@ -49,8 +50,8 @@ const transports = [
         tags: ['Winston-NodeJS', releaseStage, GROUP_TAG],
         json: true,
       })
-    : new winston.transports.Console(),
-];
+    : null,
+].filter(Boolean);
 
 const defaultLogger = winston.createLogger({
   level:
