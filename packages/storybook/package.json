@@ -31,7 +31,7 @@
   "scripts": {
     "storybook": "start-storybook -p 9001 -c .storybook",
     "build": "build-storybook -c .storybook -o .build",
-    "test": "echo \"not running tests right now\"",
+    "test": "jest --no-cache",
     "test:update-snapshots": "jest --updateSnapshot",
     "test:watch": "jest --watch"
   },
