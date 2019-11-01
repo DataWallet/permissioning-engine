@@ -6,11 +6,14 @@ import {
   ROLES,
 } from '@datawallet/common/utils/admin-dashboard-roles';
 import {DASHBOARD_FRONT_END_URL} from '@datawallet/constants/urls';
+import {isLive} from '@datawallet/constants/environment';
 import {
   findSafeUser,
   createUnverifiedUser,
   findUser,
   deleteUser,
+  verifyPassword,
+  updateUser,
 } from '../models/user';
 import jwtAuthenticate from '../utils/jwt-authenticate';
 import hasPermission from '../utils/has-permission';
@@ -116,6 +119,41 @@ router
 
     await setPermissions(userToBeEdited.id, newPermissions);
     res.status(204).send();
+  })
+  .put('/', async (req, res) => {
+    const {email, newPassword, name, currentPassword} = req.body;
+
+    if (!email && !name && !newPassword) {
+      res.status(401).json({
+        code: 401,
+        error: `New email, new name, or new password necessary`,
+      });
+      return;
+    }
+
+    if (
+      !currentPassword ||
+      !(await verifyPassword(req.user.password, currentPassword))
+    ) {
+      res.status(401).json({code: 401, error: `Wrong password`});
+      return;
+    }
+
+    try {
+      await updateUser(req.user.id, {email, password: newPassword, name});
+    } catch (e) {
+      if (e.message.includes('unique')) {
+        res.status(403).json({
+          code: 403,
+          error: 'A user with the same email already exists',
+        });
+      }
+      res
+        .status(500)
+        .json({code: 500, error: isLive ? 'Internal server error' : e});
+      return;
+    }
+    res.status(200).send(await findSafeUser({id: req.user.id}));
   });
 
 export default router;

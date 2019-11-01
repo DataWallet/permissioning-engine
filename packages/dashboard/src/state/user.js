@@ -20,16 +20,33 @@ export function useUser() {
       }
     } catch (e) {
       // noop ?
-      console.log(e);
+      console.log(e); // eslint-disable-line
     } finally {
       setFetching(false);
     }
   }, [fetch, logout]);
 
+  const update = useCallback(
+    async updates => {
+      const response = await fetch(`user`, {
+        method: 'PUT',
+        body: JSON.stringify(updates),
+      });
+      if (response.ok) {
+        setUser(await response.json());
+      } else {
+        const errResponse = await response.json();
+        throw new Error(errResponse.error);
+      }
+    },
+    [fetch],
+  );
+
   return {
     user,
     fetching,
     fetchUser,
+    update,
   };
 }
 

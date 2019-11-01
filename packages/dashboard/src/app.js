@@ -19,6 +19,8 @@ import Branding from './containers/branding';
 import ListMembers from './containers/team/list-members';
 import EditMember from './containers/team/edit-member';
 import InviteMember from './containers/team/invite-member';
+import Profile from './containers/settings/profile';
+import CompanyProfile from './containers/settings/company';
 import View from './containers/versions/view';
 
 import Versions from './containers/versions';
@@ -101,6 +103,17 @@ function App({intl}) {
             <Route exact path="/team" render={withLayout(ListMembers)} />
             <Route exact path="/team/new" component={InviteMember} />
             <Route exact path="/team/edit/:userId" component={EditMember} />
+            <Redirect from="/settings" to="/settings/account" exact />
+            <Route
+              exact
+              path="/settings/account"
+              render={withLayout(Profile)}
+            />
+            <Route
+              exact
+              path="/settings/company"
+              render={withLayout(CompanyProfile)}
+            />
             <Route path="/history/:tab" render={withLayout(Versions)} />
             <Route exact path="/version-view/:id" render={View} />
             <Route

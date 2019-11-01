@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import {withRouter} from 'react-router';
 import {Box, Text} from 'grommet';
 import keys from 'lodash/keys';
-import PopoverMenu from '../../../components/popover-menu';
+import DefaultPopoverMenu from '../../../components/popover-menu';
 import FormattedText from '../../../components/formatted-text';
 
 import ConfirmModal from '../../../modals/confirm';
@@ -78,7 +78,7 @@ const ListView = ({history: {push: redirect}, data, onRestoreClick}) => {
                       {new Date(dataObj.createdAt).toLocaleString()}
                     </Text>
                     <Box>
-                      <PopoverMenu items={menuItems} />
+                      <DefaultPopoverMenu items={menuItems} />
                     </Box>
                   </Box>
                 </Box>

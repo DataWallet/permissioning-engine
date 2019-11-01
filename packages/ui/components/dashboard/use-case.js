@@ -10,7 +10,7 @@ import WarningActive from '../../svg/warning-color';
 import Required from '../../svg/required';
 import Warning from '../../svg/warning';
 import Toggle from '../toggle';
-import PopoverMenu from '../popover-menu';
+import DefaultPopoverMenu from '../popover-menu';
 import FormattedText from '../formatted-text';
 import ConfirmModal from '../../modals/confirm';
 
@@ -129,7 +129,7 @@ const UseCase = ({
                     />
                   </Box>
                   <Box>
-                    <PopoverMenu
+                    <DefaultPopoverMenu
                       items={[
                         {
                           id: 'edit',
