@@ -67,6 +67,14 @@ router.post('/login', async (req, res) => {
     return;
   }
 
+  if (user.confirmToken) {
+    res.status(401).json({
+      code: 401,
+      error: `You must confirm your email in order to login`,
+    });
+    return;
+  }
+
   if (!(await verifyPassword(user.password, password))) {
     res.status(401).json({code: 401, error: `Wrong password or email`});
     return;
@@ -77,10 +85,12 @@ router.post('/login', async (req, res) => {
 });
 
 router.get('/certs', async (req, res) => {
-  res.status(200).json({
-    pub: passportConfig.jwt.publicKey.toString(),
-    alg: 'ES512',
-  });
+  res.status(200).json([
+    {
+      pub: passportConfig.jwt.publicKey.toString(),
+      alg: 'ES512',
+    },
+  ]);
 });
 
 export default router;
