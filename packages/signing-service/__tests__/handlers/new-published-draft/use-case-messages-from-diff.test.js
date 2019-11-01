@@ -1,4 +1,5 @@
 import test from 'ava';
+import * as R from 'ramda';
 import {useCaseFactory} from './factories';
 import {useCaseMessagesFromDiff} from '../../../lib/handlers/new-published-draft';
 
@@ -19,15 +20,15 @@ test('useCaseMessagesFromDiff', t => {
   t.deepEqual(messages, [
     {
       type: 'permissions/AddUseCase',
-      value: {...useCase1, sender: undefined},
+      value: {...R.omit(['useCaseCategoryId'], useCase1), sender: undefined},
     },
     {
       type: 'permissions/AddUseCase',
-      value: {...useCase4, sender: undefined},
+      value: {...R.omit(['useCaseCategoryId'], useCase4), sender: undefined},
     },
     {
       type: 'permissions/UpdateUseCase',
-      value: {...useCase2, sender: undefined},
+      value: {...R.omit(['useCaseCategoryId'], useCase2), sender: undefined},
     },
     {
       type: 'permissions/RemoveUseCase',

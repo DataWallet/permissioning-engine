@@ -22,6 +22,7 @@ import {
   adminData,
   sendSignedMessage,
 } from '../services/cosmos/send-signed-message';
+import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 
 function parseCosmosUseCase({useCase, dataPointGroups}) {
   return {
@@ -157,8 +158,21 @@ export function addSenderToMessages(messages, sender) {
 export default async function handleNewPublishedDraft(
   message,
   {accept, reject},
-  {cluster, log} = {cluster: {cosmosRestUrl: undefined}},
+  {cluster, log},
 ) {
+  const report = NewPublishedDraft.validate(message);
+  if (report.hasErrors) {
+    const errorMessage = `Invalid NewPublishedDraft message: ${report.toString()}`;
+    log.error(new Error(errorMessage));
+    reject({
+      condition: PRECONDITION_FAILED,
+      description: errorMessage,
+    });
+    return;
+  }
+
+  accept();
+
   const draft = NewPublishedDraft.parse(message);
 
   const [dataPointGroupsResponse, useCasesResponse] = await Promise.all([
@@ -181,9 +195,7 @@ export default async function handleNewPublishedDraft(
       );
     }
     await send(PublishedDraftSuccess.serialize(draft));
-    accept();
   } catch (e) {
     log.error(e);
-    reject(e);
   }
 }

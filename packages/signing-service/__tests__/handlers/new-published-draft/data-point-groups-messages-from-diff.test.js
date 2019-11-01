@@ -1,4 +1,5 @@
 import test from 'ava';
+import * as R from 'ramda';
 import {dataPointGroupFactory} from './factories';
 import {dataPointGroupMessagesFromDiff} from '../../../lib/handlers/new-published-draft';
 
@@ -19,15 +20,15 @@ test('dataPointGroupsMessagesFromDiff', t => {
   t.deepEqual(messages, [
     {
       type: 'permissions/AddDataPointGroup',
-      value: {...dataPointGroup1, sender: undefined},
+      value: {...R.omit(['dataObjectId'], dataPointGroup1), sender: undefined},
     },
     {
       type: 'permissions/AddDataPointGroup',
-      value: {...dataPointGroup4, sender: undefined},
+      value: {...R.omit(['dataObjectId'], dataPointGroup4), sender: undefined},
     },
     {
       type: 'permissions/UpdateDataPointGroup',
-      value: {...dataPointGroup2, sender: undefined},
+      value: {...R.omit(['dataObjectId'], dataPointGroup2), sender: undefined},
     },
     {
       type: 'permissions/RemoveDataPointGroup',

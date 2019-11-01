@@ -22,7 +22,7 @@
           "dataObjectId": "12331231232",
           "description": "Billing history and payment methods.",
           "id": "1",
-          "title": "Financial information"
+          "name": "Financial information"
         }
       ]
     },
@@ -40,7 +40,7 @@
           "dataObjectId": "12431231232",
           "description": "Billing history and payment methods.",
           "id": "1",
-          "title": "Financial information"
+          "name": "Financial information"
         }
       ]
     }
@@ -67,8 +67,8 @@
     }
   ],
   "dataDisplayOrder": {
-    "dataSources": [1],
-    "dataPointGroups": [1],
-    "useCaseCategories": [1]
+    "dataSources": ["1"],
+    "dataPointGroups": ["1"],
+    "useCaseCategories": ["1"]
   }
 }

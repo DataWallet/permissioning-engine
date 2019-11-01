@@ -58,21 +58,21 @@ test('createMessagesFromDraft', t => {
     {
       type: 'permissions/AddUseCase',
       value: {
-        ...R.dissoc('dataPointGroups', useCase4Draft),
+        ...R.omit(['dataPointGroups', 'useCaseCategoryId'], useCase4Draft),
         sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateUseCase',
       value: {
-        ...R.dissoc('dataPointGroups', useCase1Draft),
+        ...R.omit(['dataPointGroups', 'useCaseCategoryId'], useCase1Draft),
         sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateUseCase',
       value: {
-        ...R.dissoc('dataPointGroups', useCase3Draft),
+        ...R.omit(['dataPointGroups', 'useCaseCategoryId'], useCase3Draft),
         sender: undefined,
       },
     },
@@ -86,28 +86,28 @@ test('createMessagesFromDraft', t => {
     {
       type: 'permissions/AddDataPointGroup',
       value: {
-        ...dataPointGroup6,
+        ...R.omit(['dataObjectId'], dataPointGroup6),
         sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
-        ...dataPointGroup1,
+        ...R.omit(['dataObjectId'], dataPointGroup1),
         sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
-        ...dataPointGroup4,
+        ...R.omit(['dataObjectId'], dataPointGroup4),
         sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
-        ...dataPointGroup5,
+        ...R.omit(['dataObjectId'], dataPointGroup5),
         sender: undefined,
       },
     },

@@ -26,7 +26,8 @@
   "scripts": {
     "dev": "DEBUG=signing-service:* nodemon --watch lib -r esm lib/index.js",
     "start": "DEBUG=signing-service:* node -r esm lib/index.js",
-    "test": "ava"
+    "test": "ava",
+    "test:watch": "ava --watch"
   },
   "dependencies": {
     "@datawallet/bus-stop": "^0.0.0",
