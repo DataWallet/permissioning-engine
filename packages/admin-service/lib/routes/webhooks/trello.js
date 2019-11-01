@@ -1,5 +1,6 @@
 // import fetch from 'isomorphic-fetch';
 import {Router} from 'express';
+import debug from 'debug';
 import {createHmac, timingSafeEqual} from 'crypto';
 
 import {isLive, isDev} from '@datawallet/constants/environment';
@@ -28,6 +29,8 @@ import {
   getCredentials,
   LABELS,
 } from '../../providers/trello';
+
+const log = debug('admin-service:webhooks:trello');
 
 const awsCredentials = isLive
   ? {}
@@ -267,6 +270,8 @@ async function getDownloadURL({
     if (e.message === 'File not found') {
       await labelCard({cardId: externalId, companyId}, LABELS.FILE_MISSING);
       await moveCard({cardId: externalId, to: previousListId, companyId});
+    } else {
+      log('getDownloadURL', requestId, e);
     }
     return null;
   }

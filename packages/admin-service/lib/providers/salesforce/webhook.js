@@ -54,7 +54,7 @@ const awsCredentials = isLive
       secretAccessKey: aws.secretAccessKey,
     };
 
-const log = debug(`admin-service:salesforce`);
+const log = debug(`admin-service:webhooks:salesforce`);
 
 const OBM_NAME = 'datawallet_message';
 const RULE_NAME = 'datawallet_rule';
@@ -228,7 +228,7 @@ export async function handleWebhook(task) {
   const statusId = statuses.find(x => x.name === task.status).id;
 
   if (statusId === previousStatusId) {
-    log('scchhhkip!', {task, statusId, previousStatusId});
+    // skip
     return;
   }
 
@@ -236,15 +236,14 @@ export async function handleWebhook(task) {
 
   if (
     action === 'lookup' &&
-    ['successStatus', 'failureStatus'].every(
-      key => settings[key] !== task.status,
-    )
+    task.status !== settings.successStatus &&
+    task.status !== settings.failureStatus
   ) {
-    log('scchhhkip!', task);
+    // skip
     return;
   }
   if (task.status !== settings.finalStatus) {
-    log('scchhhkip!', task);
+    // skip
     return;
   }
 
@@ -283,6 +282,8 @@ ${new Date().toUTCString()}
           },
         });
         await updateMetadata(externalId, {last_status: previousStatusId});
+      } else {
+        log('getDownloadURL', requestId, e);
       }
       return;
     }
