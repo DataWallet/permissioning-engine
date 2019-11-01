@@ -71,6 +71,7 @@ const FormField = ({
   error,
   onRemove,
   disabled,
+  autoComplete,
   ...props
 }) => (
   <>
@@ -87,6 +88,7 @@ const FormField = ({
         value={value}
         onChange={onChange}
         error={error}
+        autoComplete={autoComplete}
       />
       {onRemove && <Remove onClick={onRemove} />}
     </Box>
@@ -108,6 +110,7 @@ FormField.propTypes = {
   onRemove: PropTypes.func,
   name: PropTypes.string,
   disabled: PropTypes.bool,
+  autoComplete: PropTypes.string,
 };
 
 FormField.defaultProps = {
@@ -117,6 +120,7 @@ FormField.defaultProps = {
   error: false,
   type: 'text',
   onRemove: null,
+  autoComplete: null,
 };
 
 export default FormField;

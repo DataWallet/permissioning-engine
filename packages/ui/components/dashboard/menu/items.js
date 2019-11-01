@@ -1,10 +1,11 @@
 import React, {useContext} from 'react';
 import {func, string} from 'prop-types';
 import styled from 'styled-components';
-import {Box, Text, Button, ThemeContext, Image} from 'grommet';
+import {Box, Button, ThemeContext, Image} from 'grommet';
 import {NavLink} from 'react-router-dom';
 import MenuButton from './button';
 import FormattedText from '../../formatted-text';
+import ProfileButton from './profile-button';
 
 const ifSmall = (size, whenSmall, whenLarge) =>
   size === 'small' ? whenSmall : whenLarge;
@@ -32,11 +33,6 @@ const MenuItemBox = styled(MenuItem)`
   @media only screen and (min-width: 576px) {
     max-width: 240px;
   }
-`;
-
-const UserText = styled(Text)`
-  overflow: hidden;
-  text-overflow: ellipsis;
 `;
 
 const MenuBox = styled(Box)`
@@ -209,30 +205,22 @@ export default function MenuItems({
         </Box>
         <Box
           margin={{horizontal: size === 'small' ? 'auto' : null}}
-          direction="row"
+          direction={size === 'small' ? 'column' : 'row'}
           align="center"
           justify="between"
           gap="large"
         >
           <MenuBox>
             <Shadow />
-            <MenuBoxInner background="light-1">
-              <MenuLink to="/account">
-                <MenuItemBox pad={{horizontal: '24px', vertical: 'medium'}}>
-                  <Text
-                    size={size === 'small' ? 'large' : 'medium'}
-                    weight={500}
-                  >
-                    {companyName}
-                  </Text>
-                  <UserText color="dark-2">{email}</UserText>
-                </MenuItemBox>
-              </MenuLink>
-            </MenuBoxInner>
+            <ProfileButton email={email} companyName={companyName} />
           </MenuBox>
         </Box>
       </Box>
-      <Box style={{position: 'fixed', bottom: 24, right: 24}}>
+      <Box
+        style={
+          size === 'small' ? null : {position: 'fixed', bottom: 24, right: 24}
+        }
+      >
         <HelpBox background="light-1" round="10px" width="64px" height="34px">
           <MenuLink to="/help">
             <Button
