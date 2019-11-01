@@ -266,3 +266,39 @@ export async function deleteUser(userId, sql = query) {
     [userId],
   );
 }
+
+/**
+ *
+ * @param {string} userId
+ * @param {{
+ * email?: string
+ * password?: string
+ * name? :string
+ * }} changes
+ * @param {typeof query} sql
+ */
+export async function updateUser(userId, {email, password, name}, sql = query) {
+  const updates = [];
+  const args = [userId];
+  if (email) {
+    updates.push(`email = $${args.length + 1}`);
+    args.push(email);
+  }
+  if (name) {
+    updates.push(`name = $${args.length + 1}`);
+    args.push(name);
+  }
+  if (password) {
+    updates.push(`password = $${args.length + 1}`);
+    args.push(await saltPassword(password));
+  }
+
+  await sql(
+    `
+      UPDATE ${postgresSchema}users
+      SET ${updates.join(', ')}
+      WHERE id = $1
+    `,
+    args,
+  );
+}
