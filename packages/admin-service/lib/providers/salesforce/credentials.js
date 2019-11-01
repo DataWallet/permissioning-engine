@@ -66,6 +66,9 @@ export default async function getCredentials({
 
   try {
     tokenInfo = await fetchUserInfo(accessToken);
+    if (tokenInfo === 'Bad_OAuth_Token') {
+      throw new Error(tokenInfo);
+    }
   } catch (e) {
     tokenInfo = await refreshAndFetchUserInfo(refreshToken, companyId);
   }
