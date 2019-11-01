@@ -40,7 +40,12 @@ import {
   get as getPendingRequest,
   updateMetadata,
 } from '../../models/pending-requests';
-import {getStatuses, formatSalesforceDescription} from '.';
+import {
+  getStatuses,
+  formatSalesforceDescription,
+  TASK_SUFFIX,
+  SERVICE_NAME,
+} from './helpers';
 
 const awsCredentials = isLive
   ? {}
@@ -49,8 +54,6 @@ const awsCredentials = isLive
       secretAccessKey: aws.secretAccessKey,
     };
 
-export const TASK_SUFFIX = '[Datawallet]';
-export const SERVICE_NAME = 'salesforce';
 const log = debug(`admin-service:salesforce`);
 
 const OBM_NAME = 'datawallet_message';
@@ -196,12 +199,6 @@ export async function setupWebhook(companyId) {
 
   return {obm, rule};
 }
-
-// taskPrefix,
-// initialStatus,
-// finalStatus,
-// successStatus,
-// failureStatus,
 
 export async function handleWebhook(task) {
   const {id: externalId} = task;
