@@ -5,6 +5,24 @@ import {NewPublishedDraft} from '@datawallet/bus-stop/lib/messages/draft';
 import {getAll, create, restore} from '../models/draft';
 import jwtAuthenticate from '../utils/jwt-authenticate';
 
+/**
+ *
+ * @param {import('../models/draft').Draft} pgDraft
+ */
+function happyCosmosDraft(pgDraft) {
+  const draftJson = {...pgDraft.draftJson};
+  draftJson.categories = draftJson.categories.map(c => ({
+    ...c,
+    name: c.title,
+  }));
+  draftJson.dataPointGroups = draftJson.dataPointGroups.map(d => ({
+    ...d,
+    name: d.title,
+  }));
+
+  return draftJson;
+}
+
 const router = Router();
 router
   .use(jwtAuthenticate)
@@ -18,19 +36,10 @@ router
     '/',
     wrapRoute(async (req, res) => {
       const draft = await create(req.body);
-      draft.draftJson.categories = draft.draftJson.categories.map(c => ({
-        ...c,
-        name: c.title,
-      }));
-      draft.draftJson.dataPointGroups = draft.draftJson.dataPointGroups.map(
-        d => ({
-          ...d,
-          name: d.title,
-        }),
-      );
+      const draftJson = happyCosmosDraft(draft);
       await send(
         NewPublishedDraft.serialize({
-          ...draft.draftJson,
+          ...draftJson,
           userId: req.user.id,
           companyId: req.user.companyId,
         }),
@@ -41,7 +50,17 @@ router
   .post(
     '/restore',
     wrapRoute(async (req, res) => {
-      res.json(await restore({...req.body, companyId: req.user.companyId}));
+      const draft = await restore({...req.body, companyId: req.user.companyId});
+      const draftJson = happyCosmosDraft(draft);
+      await send(
+        NewPublishedDraft.serialize({
+          ...draftJson,
+          userId: req.user.id,
+          companyId: req.user.companyId,
+        }),
+      );
+
+      res.json(draft);
     }),
   );
 

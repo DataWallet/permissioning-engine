@@ -34,10 +34,10 @@ export function useAuthentication() {
   const [authenticating, setAuthenticating] = useState(false);
   const [authenticationError, setAuthenticationError] = useState(null);
 
-  const logout = useCallback(() => {
+  const logout = useCallback(error => {
     setSession(null);
     setAuthenticated(false);
-    setAuthenticationError(null);
+    setAuthenticationError(error);
     setAuthenticating(false);
     clearSession();
   }, []);
@@ -75,7 +75,7 @@ export function useAuthentication() {
 
   function authenticatedFetch(url, options = {}) {
     if (!session || !session.token) {
-      return new Response();
+      throw new Error('No session found');
     }
 
     const {headers, ...rest} = options;
