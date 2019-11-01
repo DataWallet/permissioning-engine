@@ -720,19 +720,9 @@
 									<li class="menu-item menu-ad-specs"><a
 											href="https://platform.samba.tv/audiences/ad-specs/">Ad Specs</a></li>
 									<li class="menu-item menu-opt-out"><a
-											href="https://samba.tv/legal/privacy-policy/#s-opt-out">Opt-out</a></li>
-								</ul>
-							</li>
-						</ul>
-						<ul id="menu-footer-3" class="menu menu--vertical menu--white">
-							<li class="menu-item menu-item-has-children menu-the-legal-stuff"><a href="#">MY DATA</a>
-								<ul class="sub-menu">
-									<li class="menu-item menu-privacy-center"><a role="button"
-											id="datawallet-with-account-btn" href="#manage-my-data">Manage my
-											data</a></li>
-									<li class="menu-item menu-privacy-policy"><a role="button"
-											id="datawallet-no-account-btn" href="#data-lookup">Request data</a>
-									</li>
+                      href="https://samba.tv/legal/privacy-policy/#s-opt-out">Opt-out</a></li>
+                      <li class="menu-item menu-privacy-center"><a role="button"
+											id="datawallet-btn" href="#ccpa">Do Not Sell My Personal Information</a></li>
 								</ul>
 							</li>
 						</ul>
@@ -1029,6 +1019,17 @@
 			/* form */
 			margin: 2rem 0;
 		}
+    #account-modal-form>.no-account {
+      padding-top: 1em;
+    }
+    #account-modal-form>.no-account a {
+      cursor: pointer;
+      color: #868CAF;
+    }
+
+    #account-modal-form>.no-account a:hover {
+      color: #fff;
+    }
 	</style>
 	<div id="account-modal-container">
 		<div id="account-modal-overlay"></div>
@@ -1055,7 +1056,10 @@
 						aria-required="true" aria-invalid="false" placeholder="Password" /></span>
 			</div>
 			<div>
-				<button class="solid-button gray" id="datawallet-login-btn">Log in</button>
+				<a class="solid-button gray" id="datawallet-with-account-btn" href="#ccpa-with-account">Log in</a>
+      </div>
+      <div class="no-account">
+				<a id="datawallet-no-account-btn" href="#ccpa-no-account">Continue without an account.</a>
 			</div>
 		</div>
 	</div>
@@ -1073,9 +1077,9 @@
 	</script>
 	<script>
 		// buttons
+		var showModalBtn = document.getElementById('datawallet-btn');
 		var withAccountBtn = document.getElementById('datawallet-with-account-btn');
 		var noAccountBtn = document.getElementById('datawallet-no-account-btn');
-		var loginBtn = document.getElementById('datawallet-login-btn');
 
 		// ui
 		var modal = document.getElementById('account-modal-container');
@@ -1084,7 +1088,7 @@
 		noAccountBtn.onclick = function () {
 			dwSDK('launch')
 		}
-		loginBtn.onclick = function () {
+		withAccountBtn.onclick = function () {
       // const jwtPayload = {
       //   sub: '00000000-0000-0000-0000-000000000002',
       //   email: 'jsmith@samba.tv',
@@ -1098,9 +1102,19 @@
 		overlay.onclick = function () {
 			modal.classList.remove('visible');
 		};
-		withAccountBtn.onclick = function () {
+		showModalBtn.onclick = function () {
 			modal.classList.add('visible');
-		}
+    }
+
+    if (window.location.hash === '#ccpa') {
+      showModalBtn.click();
+    }
+    if (window.location.hash === '#ccpa-with-account') {
+      withAccountBtn.click();
+    }
+    if (window.location.hash === '#ccpa-no-account') {
+      noAccountBtn.click();
+    }
 	</script>
 	<!-- End Datawallet Permissioning Engine -->
 </body>
