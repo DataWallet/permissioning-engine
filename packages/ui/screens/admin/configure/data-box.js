@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import {Box, Text, Button} from 'grommet';
 import styled from 'styled-components';
 import {Draggable} from 'react-beautiful-dnd';
-import PopoverMenu from '../../../components/popover-menu';
+import DefaultPopoverMenu from '../../../components/popover-menu';
 import FormattedText from '../../../components/formatted-text';
 import ConfirmModal from '../../../modals/confirm';
 
@@ -51,7 +51,7 @@ export default function DataBox({
               <Text size="large" weight={500}>
                 {title || name}
               </Text>
-              <PopoverMenu
+              <DefaultPopoverMenu
                 items={[
                   {
                     id: 'edit',

@@ -20,7 +20,7 @@ export function useUser() {
       }
     } catch (e) {
       // noop ?
-      console.log(e);
+      console.log(e); // eslint-disable-line
     } finally {
       setFetching(false);
     }

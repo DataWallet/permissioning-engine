@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import {ROLE_NAMES} from '@datawallet/common/utils/admin-dashboard-roles';
-import PopoverMenu from '../../popover-menu';
+import DefaultPopoverMenu from '../../popover-menu';
 
 export default function MemberRow({email, role, pending, menuItems, hideMenu}) {
   return (
@@ -26,7 +26,7 @@ export default function MemberRow({email, role, pending, menuItems, hideMenu}) {
         <Text size="large" color="primary">
           {pending && 'Pending'}
         </Text>
-        {!hideMenu && <PopoverMenu items={menuItems} />}
+        {!hideMenu && <DefaultPopoverMenu items={menuItems} />}
       </Box>
     </Box>
   );
@@ -42,6 +42,6 @@ MemberRow.propTypes = {
   email: PropTypes.string.isRequired,
   role: PropTypes.string.isRequired,
   pending: PropTypes.bool,
-  menuItems: PopoverMenu.propTypes.items,
+  menuItems: DefaultPopoverMenu.propTypes.items,
   hideMenu: PropTypes.bool,
 };
