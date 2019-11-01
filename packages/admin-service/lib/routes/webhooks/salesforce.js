@@ -15,7 +15,6 @@ webhooks.post('/soap', async (req, res) => {
       throw new Error('Could not read Task object');
     }
 
-    // @TODO do something related to the task
     log(task);
 
     await handleWebhook(task);

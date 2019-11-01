@@ -10,7 +10,7 @@ router.get(
   async (req, res) => {
     res.json(
       await salesforce.getStatuses({
-        userId: req.user.id,
+        companyId: req.user.companyId,
       }),
     );
   },

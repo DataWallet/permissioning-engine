@@ -9,7 +9,7 @@ import {postgresSchema} from '../config';
  * requestId: string
  * userId: string
  * companyId: string
- * metadata: any,
+ * metadata: {[x: string]: string},
  * date: number
  * correlationId: string,
  * }} PendingRequest
@@ -92,5 +92,13 @@ export async function fulfill(externalId) {
     WHERE external_id = $1`,
     [externalId],
   );
-  return Promise.resolve();
+}
+
+export async function updateMetadata(externalId, partialUpdate) {
+  await query(
+    `UPDATE ${postgresSchema}pending_requests
+    SET metadata = metadata || $2
+    WHERE external_id = $1`,
+    [externalId, partialUpdate],
+  );
 }

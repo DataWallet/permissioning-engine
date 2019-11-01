@@ -1,40 +1,21 @@
 import debugConfig from 'debug';
 import addDays from 'date-fns/addDays';
-import {ACTIONS, ACTION_NOUNS} from '@datawallet/constants/cosmos';
-import {DATA_UPLOAD_FRONT_END_URL} from '@datawallet/constants/urls';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import {
   getAllByCompanyIdAndServiceName as getSettingsFromDb,
   saveSettings as saveSettingsToDb,
 } from '../../models/third-party-integrations';
 import getCredentials from './credentials';
 import fetchSalesforce from './fetch';
-import {TASK_SUFFIX} from './webhook';
-import renderTemplate from '../templates/render';
 import {
   create as createPendingRequest,
   getByRequestId,
 } from '../../models/pending-requests';
+import {TASK_SUFFIX, getStatuses, buildDescription} from './helpers';
 
 export const PROVIDER_NAME = 'salesforce';
 const DUE_DAYS = 45;
 const log = debugConfig(`admin-service:${PROVIDER_NAME}`);
-
-export async function getStatuses({userId}) {
-  const {accessToken, tokenInfo} = await getCredentials({userId});
-
-  const lists = await fetchSalesforce({
-    path: tokenInfo.urls.query,
-    params: {
-      q: 'SELECT Id, ApiName FROM TaskStatus',
-    },
-    accessToken,
-  });
-
-  return lists.records.map(list => ({
-    id: list.Id,
-    name: list.ApiName,
-  }));
-}
 
 export async function saveSettings({
   companyId,
@@ -63,39 +44,6 @@ export async function saveSettings({
   });
 }
 
-async function buildDescription({
-  action,
-  userId,
-  requestId,
-  dataPoints,
-  lookupData,
-}) {
-  const noun = ACTION_NOUNS[action];
-
-  // todo
-  // const allDataPointGroups = await getDataPointGroups();
-  const dataPointNames = dataPoints.map(({id}) =>
-    // todo
-    // allDataPointGroups.find(x => x.id === id),
-    ({id, name: 'TODO: fetch name'}),
-  );
-
-  const ticketDescription = await renderTemplate(`salesforce-task-${noun}`, {
-    userId,
-    lookupData:
-      lookupData && Object.keys(lookupData).length
-        ? JSON.stringify(lookupData, null, 2)
-        : '',
-    uploadLink: `${DATA_UPLOAD_FRONT_END_URL}/${requestId}`,
-    dataPointNames: dataPointNames
-      .map(({name, id}) => `- **${name}** (\`${id}\`)`)
-      .join('\n'),
-    now: new Date().toUTCString(),
-  });
-
-  return ticketDescription;
-}
-
 /**
  *
  * @param {{
@@ -121,8 +69,11 @@ export async function openTask({
     throw new Error(`Invalid action ${action}`);
   }
 
-  const {accessToken, tokenInfo} = await getCredentials({companyId});
-  const allSettings = await getSettingsFromDb(companyId, 'salesforce');
+  const [{accessToken, tokenInfo}, allSettings, statuses] = await Promise.all([
+    getCredentials({companyId}),
+    getSettingsFromDb(companyId, 'salesforce'),
+    getStatuses({companyId}),
+  ]);
   const actionSettings = allSettings.find(s => s.action === action);
 
   if (!actionSettings) {
@@ -132,7 +83,7 @@ export async function openTask({
 
   const params = {
     Subject: `${TASK_SUFFIX}[${actionSettings.settings.taskPrefix}]: ${requestId}`,
-    Status: 'Not Started',
+    Status: actionSettings.settings.initialStatus,
     ActivityDate: addDays(Date.now(), DUE_DAYS),
     Description: await buildDescription({
       action,
@@ -172,8 +123,12 @@ export async function openTask({
     companyId,
     userId,
     metadata: {
+      action,
       dataPointGroupIds: dataPoints,
       lookupData,
+      last_status: statuses.find(
+        x => x.name === actionSettings.settings.initialStatus,
+      ).id,
     },
   });
 }
