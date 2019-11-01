@@ -159,13 +159,15 @@ export default function DataBox({
 
 DataBox.defaultProps = {
   dataSources: [],
+  name: null,
+  title: null,
 };
 
 DataBox.propTypes = {
   index: PropTypes.number.isRequired,
   id: PropTypes.string.isRequired,
-  name: PropTypes.string.isRequired,
-  title: PropTypes.string.isRequired,
+  name: PropTypes.string,
+  title: PropTypes.string,
   description: PropTypes.string.isRequired,
   onEditClick: PropTypes.func.isRequired,
   onDeleteClick: PropTypes.func.isRequired,

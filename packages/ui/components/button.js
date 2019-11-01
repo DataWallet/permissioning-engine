@@ -63,7 +63,7 @@ const Button = ({
       outline={outline}
       border={{
         color: primary ? 'primary' : 'dark-2',
-        style: outline ? 'solid' : 'none',
+        style: outline ? 'solid' : 'hidden',
       }}
       round="small"
       height="3.5em"

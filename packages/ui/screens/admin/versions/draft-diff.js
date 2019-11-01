@@ -97,11 +97,17 @@ export default function Diff({
 
 Diff.defaultProps = {
   description: '',
+  diff: {},
 };
 
 Diff.propTypes = {
   description: PropTypes.string,
-  diff: DiffBox.propTypes.diff.isRequired,
+  diff: PropTypes.shape({
+    useCases: PropTypes.array,
+    categories: PropTypes.array,
+    dataPointGroups: PropTypes.array,
+    dataSources: PropTypes.array,
+  }),
   onInputChange: PropTypes.func.isRequired,
   onDeployClick: PropTypes.func.isRequired,
 };

@@ -24,21 +24,19 @@ const CloseBtnContainer = styled(Box)`
   right: 10px;
 `;
 
-const RoundedBox = (
-  {
-    headerRender,
-    render,
-    contentBackgroundColor,
-    contentBoxStyle,
-    containerBorder,
-    containerBoxStyle,
-    withShadow,
-    headerPadding,
-    modal,
-    onDismiss,
-  },
+const RoundedBox = ({
   ref,
-) => {
+  headerRender,
+  render,
+  contentBackgroundColor,
+  contentBoxStyle,
+  containerBorder,
+  containerBoxStyle,
+  withShadow,
+  headerPadding,
+  modal,
+  onDismiss,
+}) => {
   return (
     <Box
       style={{
@@ -85,19 +83,23 @@ RoundedBox.defaultProps = {
   containerBoxStyle: null,
   modal: false,
   onDismiss: null,
+  ref: null,
 };
 
 RoundedBox.propTypes = {
   render: func.isRequired,
   contentBackgroundColor: string,
   containerBorder: shape({border: shape({color: string, style: string})}),
-  contentBoxStyle: Box.propTypes,
-  containerBoxStyle: Box.propTypes,
+  contentBoxStyle: shape(Box.propTypes),
+  containerBoxStyle: shape(Box.propTypes),
   headerRender: func,
   withShadow: bool,
   headerPadding: shape({pad: string}),
   modal: bool,
   onDismiss: func,
+  ref: func,
 };
 
-export default React.forwardRef(RoundedBox);
+export default React.forwardRef((props, ref) => (
+  <RoundedBox ref={ref} {...props} />
+));
