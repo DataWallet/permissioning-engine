@@ -418,6 +418,7 @@ export async function openTicket({
     companyId,
     userId,
     metadata: {
+      action,
       dataPointGroupIds: dataPoints,
       lookupData,
     },

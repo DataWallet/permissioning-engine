@@ -38,7 +38,9 @@ import {createOrUpdateWebhook} from '../../models/webhooks';
 import {
   fulfill as fulfillPendingRequest,
   get as getPendingRequest,
+  updateMetadata,
 } from '../../models/pending-requests';
+import {getStatuses, formatSalesforceDescription} from '.';
 
 const awsCredentials = isLive
   ? {}
@@ -195,43 +197,98 @@ export async function setupWebhook(companyId) {
   return {obm, rule};
 }
 
+// taskPrefix,
+// initialStatus,
+// finalStatus,
+// successStatus,
+// failureStatus,
+
 export async function handleWebhook(task) {
   const {id: externalId} = task;
-  const {userId, requestId, companyId, correlationId} = await getPendingRequest(
-    externalId,
-  );
-  const [actionSettings] = await getAllByCompanyIdAndServiceName(
+  const {
+    userId,
+    requestId,
     companyId,
-    SERVICE_NAME,
-  );
+    correlationId,
+    metadata,
+  } = await getPendingRequest(externalId);
 
+  const [{accessToken, tokenInfo}, allSettings, statuses] = await Promise.all([
+    getCredentials({companyId}),
+    getAllByCompanyIdAndServiceName(companyId, SERVICE_NAME),
+    getStatuses({companyId}),
+  ]);
+
+  const actionSettings = allSettings.find(x => x.action === metadata.action);
   if (!actionSettings) {
     // todo
     log('todo: NO SETTINGS FOUND');
     return;
   }
 
-  // TODO HANDLE OTHER STATUSES
-  if (task.status !== actionSettings.settings.successStatus) {
-    log('scchhhkip!');
+  const {action, settings} = actionSettings;
+  const previousStatusId = metadata.last_status;
+  const statusId = statuses.find(x => x.name === task.status).id;
+
+  if (statusId === previousStatusId) {
+    log('scchhhkip!', {task, statusId, previousStatusId});
+    return;
+  }
+
+  await updateMetadata(externalId, {last_status: statusId});
+
+  if (
+    action === 'lookup' &&
+    ['successStatus', 'failureStatus'].every(
+      key => settings[key] !== task.status,
+    )
+  ) {
+    log('scchhhkip!', task);
+    return;
+  }
+  if (task.status !== settings.finalStatus) {
+    log('scchhhkip!', task);
     return;
   }
 
   let downloadURL;
-  try {
-    downloadURL =
-      task.status === actionSettings.settings.successStatus
-        ? await getS3FileDownloadURL({
-            Bucket: DATA_UPLOAD_BUCKET,
-            Key: requestId,
-            awsCredentials,
-          })
-        : null;
-  } catch (e) {
-    if (e.message === 'File not found') {
-      // TODO add comment?
+  if (
+    (action === 'lookup' && task.status === settings.successStatus) ||
+    action === 'download'
+  ) {
+    log('check for file upload!');
+
+    try {
+      downloadURL = await getS3FileDownloadURL({
+        Bucket: DATA_UPLOAD_BUCKET,
+        Key: requestId,
+        awsCredentials,
+      });
+    } catch (e) {
+      if (e.message === 'File not found') {
+        const Status = statuses.find(x => x.id === previousStatusId).name;
+        await fetchSalesforce({
+          path: `${tokenInfo.urls.sobjects}Task/${externalId}`,
+          accessToken,
+          fetchOptions: {
+            method: 'PATCH',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+              Status,
+              Description: formatSalesforceDescription(`${task.description}
+
+---
+⚠️ This task was moved back to "${Status}" for the following reason: File not found. Did you forget to use the link provided above?
+${new Date().toUTCString()}
+---
+`),
+            }),
+          },
+        });
+        await updateMetadata(externalId, {last_status: previousStatusId});
+      }
+      return;
     }
-    return;
   }
 
   await send(
@@ -241,7 +298,7 @@ export async function handleWebhook(task) {
       requestId,
       companyId,
       status:
-        task.status === actionSettings.settings.successStatus
+        task.status === settings.successStatus
           ? STATUSES.DOWNLOAD_READY
           : STATUSES.NO_DATA_FOUND,
       downloadURL,

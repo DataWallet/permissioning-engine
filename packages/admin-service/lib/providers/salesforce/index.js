@@ -19,8 +19,17 @@ export const PROVIDER_NAME = 'salesforce';
 const DUE_DAYS = 45;
 const log = debugConfig(`admin-service:${PROVIDER_NAME}`);
 
-export async function getStatuses({userId}) {
-  const {accessToken, tokenInfo} = await getCredentials({userId});
+export function formatSalesforceDescription(string) {
+  // add an invisible character to prevent trimmage from stoopid salesforce.
+  return string.replace(/\n$/gm, `\n${String.fromCharCode(10240)}`);
+}
+
+/**
+ * @param {{companyId: string}} param0
+ * @returns {Promise<{id: string, name: string}[]>}
+ */
+export async function getStatuses({companyId}) {
+  const {accessToken, tokenInfo} = await getCredentials({companyId});
 
   const lists = await fetchSalesforce({
     path: tokenInfo.urls.query,
@@ -93,7 +102,7 @@ async function buildDescription({
     now: new Date().toUTCString(),
   });
 
-  return ticketDescription;
+  return formatSalesforceDescription(ticketDescription);
 }
 
 /**
@@ -121,8 +130,11 @@ export async function openTask({
     throw new Error(`Invalid action ${action}`);
   }
 
-  const {accessToken, tokenInfo} = await getCredentials({companyId});
-  const allSettings = await getSettingsFromDb(companyId, 'salesforce');
+  const [{accessToken, tokenInfo}, allSettings, statuses] = await Promise.all([
+    getCredentials({companyId}),
+    getSettingsFromDb(companyId, 'salesforce'),
+    getStatuses({companyId}),
+  ]);
   const actionSettings = allSettings.find(s => s.action === action);
 
   if (!actionSettings) {
@@ -132,7 +144,7 @@ export async function openTask({
 
   const params = {
     Subject: `${TASK_SUFFIX}[${actionSettings.settings.taskPrefix}]: ${requestId}`,
-    Status: 'Not Started',
+    Status: actionSettings.settings.initialStatus,
     ActivityDate: addDays(Date.now(), DUE_DAYS),
     Description: await buildDescription({
       action,
@@ -172,8 +184,12 @@ export async function openTask({
     companyId,
     userId,
     metadata: {
+      action,
       dataPointGroupIds: dataPoints,
       lookupData,
+      last_status: statuses.find(
+        x => x.name === actionSettings.settings.initialStatus,
+      ).id,
     },
   });
 }
