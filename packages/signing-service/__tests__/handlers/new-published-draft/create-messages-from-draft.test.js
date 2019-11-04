@@ -8,9 +8,10 @@ import {
 import {createMessagesFromDraft} from '../../../lib/handlers/new-published-draft';
 
 test('createMessagesFromDraft', t => {
-  const dataSource1 = dataSourceFactory('ds1');
+  const dataSource1 = dataSourceFactory('ds1'); //Will be removed
   const dataSource2 = dataSourceFactory('ds2');
-  const dataSource3 = dataSourceFactory('ds3');
+
+  const dataSource3 = dataSourceFactory('ds3'); //Will be added
 
   const dataPointGroup1Current = dataPointGroupFactory('dg1');
   const dataPointGroup2Current = dataPointGroupFactory('dg2'); //Will be removed
@@ -115,13 +116,6 @@ test('createMessagesFromDraft', t => {
       },
     },
     {
-      type: 'permissions/RemoveUseCase',
-      value: {
-        id: 'uc2',
-        sender: undefined,
-      },
-    },
-    {
       type: 'permissions/AddDataPointGroup',
       value: {
         ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup6Draft),
@@ -150,16 +144,16 @@ test('createMessagesFromDraft', t => {
       },
     },
     {
-      type: 'permissions/RemoveDataPointGroup',
+      type: 'permissions/AddDataSource',
       value: {
-        id: 'dg2',
+        ...dataSource3,
         sender: undefined,
       },
     },
     {
-      type: 'permissions/RemoveDataPointGroup',
+      type: 'permissions/UpdateDataSource',
       value: {
-        id: 'dg3',
+        ...dataSource2,
         sender: undefined,
       },
     },
@@ -220,16 +214,26 @@ test('createMessagesFromDraft', t => {
       },
     },
     {
-      type: 'permissions/AddDataSource',
+      type: 'permissions/AddDataSourceToDataPointGroup',
       value: {
-        ...dataSource3,
+        dataSourceId: 'ds2',
+        dataPointGroupId: 'dg6',
         sender: undefined,
       },
     },
     {
-      type: 'permissions/RemoveDataSource',
+      type: 'permissions/AddDataSourceToDataPointGroup',
       value: {
-        id: 'ds1',
+        dataSourceId: 'ds3',
+        dataPointGroupId: 'dg6',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/AddDataSourceToDataPointGroup',
+      value: {
+        dataSourceId: 'ds3',
+        dataPointGroupId: 'dg5',
         sender: undefined,
       },
     },
@@ -250,26 +254,30 @@ test('createMessagesFromDraft', t => {
       },
     },
     {
-      type: 'permissions/AddDataSourceToDataPointGroup',
+      type: 'permissions/RemoveUseCase',
       value: {
-        dataSourceId: 'ds3',
-        dataPointGroupId: 'dg5',
+        id: 'uc2',
         sender: undefined,
       },
     },
     {
-      type: 'permissions/AddDataSourceToDataPointGroup',
+      type: 'permissions/RemoveDataPointGroup',
       value: {
-        dataSourceId: 'ds2',
-        dataPointGroupId: 'dg6',
+        id: 'dg2',
         sender: undefined,
       },
     },
     {
-      type: 'permissions/AddDataSourceToDataPointGroup',
+      type: 'permissions/RemoveDataPointGroup',
       value: {
-        dataSourceId: 'ds3',
-        dataPointGroupId: 'dg6',
+        id: 'dg3',
+        sender: undefined,
+      },
+    },
+    {
+      type: 'permissions/RemoveDataSource',
+      value: {
+        id: 'ds1',
         sender: undefined,
       },
     },
