@@ -1,3 +1,4 @@
+import * as R from 'ramda';
 import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
 import TOPICS from '../topics';
 import {NewRequest, UpdateRequestStatus} from './request';
@@ -13,7 +14,10 @@ const cosmosOkSchema = {
 };
 
 const cosmosUserChoiceChangeOkSchema = {
-  allOf: [UserChoiceChange.schema, cosmosOkSchema],
+  allOf: [
+    R.dissoc('additionalProperties', UserChoiceChange.schema),
+    cosmosOkSchema,
+  ],
 };
 
 export const CosmosUserChoiceChangeOk = {
@@ -72,7 +76,7 @@ export const CosmosUserChoiceChangeOk = {
 const {COSMOS_NEW_REQUEST_OK, COSMOS_UPDATE_REQUEST_STATUS_OK} = TOPICS;
 
 const cosmosNewRequestOkSchema = {
-  allOf: [NewRequest.schema, cosmosOkSchema],
+  allOf: [R.dissoc('additionalProperties', NewRequest.schema), cosmosOkSchema],
 };
 
 export const CosmosNewRequestOk = {

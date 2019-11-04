@@ -39,12 +39,12 @@
     "@datawallet/constants": "*",
     "ajv": "^6.10.2",
     "debug": "^4.1.1",
+    "ramda": "^0.26.1",
     "rhea": "^1.0.10"
   },
   "devDependencies": {
     "@datawallet/common": "^0.0.0",
     "ava": "^2.4.0",
-    "json-schema-faker": "^0.5.0-rc23",
-    "ramda": "^0.26.1"
+    "json-schema-faker": "^0.5.0-rc23"
   }
 }

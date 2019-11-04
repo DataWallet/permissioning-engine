@@ -10,6 +10,7 @@ const newCompanySchema = {
     id: 'string',
   },
   required: ['cosmosRestUrl', 'id'],
+  additionalProperties: false,
 };
 
 // eslint-disable-next-line import/prefer-default-export

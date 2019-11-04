@@ -28,6 +28,7 @@ const newRequestSchema = {
     userId: {type: 'string'},
   },
   required: ['companyId', 'payload', 'requestId', 'type', 'userId'],
+  additionalProperties: false,
 };
 
 export const NewRequest = {
@@ -103,6 +104,7 @@ const updateRequestStatusSchema = {
     userId: {type: 'string'},
   },
   required: ['companyId', 'requestId', 'status', 'userId'],
+  additionalProperties: false,
 };
 
 export const UpdateRequestStatus = {

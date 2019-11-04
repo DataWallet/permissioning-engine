@@ -44,7 +44,6 @@ const useCaseSchema = {
       items: dataPointGroupSchema,
     },
   },
-  additionalProperties: false,
   required: [
     'id',
     'name',
@@ -56,6 +55,7 @@ const useCaseSchema = {
     'useCaseCategoryId',
     'dataPointGroups',
   ],
+  additionalProperties: false,
 };
 
 const dataSourceSchema = {
