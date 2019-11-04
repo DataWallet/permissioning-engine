@@ -1,5 +1,8 @@
 import test from 'ava';
-import {dataPointGroupFactory, useCaseFactory} from './factories';
+import {
+  dataPointGroupFactory,
+  useCaseFactory,
+} from '@datawallet/common/node/tests/factories';
 import {addDataPointGroupToUseCaseMessagesForNewUseCases} from '../../../lib/handlers/new-published-draft';
 
 test('addDataPointGroupToUseCaseMessagesForNewUseCases', t => {

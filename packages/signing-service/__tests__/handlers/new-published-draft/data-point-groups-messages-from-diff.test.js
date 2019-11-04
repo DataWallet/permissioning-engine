@@ -1,6 +1,6 @@
 import test from 'ava';
 import * as R from 'ramda';
-import {dataPointGroupFactory} from './factories';
+import {dataPointGroupFactory} from '@datawallet/common/node/tests/factories';
 import {dataPointGroupMessagesFromDiff} from '../../../lib/handlers/new-published-draft';
 
 test('dataPointGroupsMessagesFromDiff', t => {

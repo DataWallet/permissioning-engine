@@ -1,6 +1,6 @@
 import test from 'ava';
 import * as R from 'ramda';
-import {useCaseFactory} from './factories';
+import {useCaseFactory} from '@datawallet/common/node/tests/factories';
 import {useCaseMessagesFromDiff} from '../../../lib/handlers/new-published-draft';
 
 test('useCaseMessagesFromDiff', t => {
@@ -15,20 +15,22 @@ test('useCaseMessagesFromDiff', t => {
     toDelete: [useCase3],
   };
 
+  const omitDraftOnlyFields = R.omit(['dataPointGroups', 'useCaseCategoryId']);
+
   const messages = useCaseMessagesFromDiff(d);
 
   t.deepEqual(messages, [
     {
       type: 'permissions/AddUseCase',
-      value: {...R.omit(['useCaseCategoryId'], useCase1), sender: undefined},
+      value: {...omitDraftOnlyFields(useCase1), sender: undefined},
     },
     {
       type: 'permissions/AddUseCase',
-      value: {...R.omit(['useCaseCategoryId'], useCase4), sender: undefined},
+      value: {...omitDraftOnlyFields(useCase4), sender: undefined},
     },
     {
       type: 'permissions/UpdateUseCase',
-      value: {...R.omit(['useCaseCategoryId'], useCase2), sender: undefined},
+      value: {...omitDraftOnlyFields(useCase2), sender: undefined},
     },
     {
       type: 'permissions/RemoveUseCase',

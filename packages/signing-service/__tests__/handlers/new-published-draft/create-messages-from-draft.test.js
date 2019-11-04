@@ -1,6 +1,9 @@
 import test from 'ava';
 import * as R from 'ramda';
-import {dataPointGroupFactory, useCaseFactory} from './factories';
+import {
+  dataPointGroupFactory,
+  useCaseFactory,
+} from '@datawallet/common/node/tests/factories';
 import {createMessagesFromDraft} from '../../../lib/handlers/new-published-draft';
 
 test('createMessagesFromDraft', t => {

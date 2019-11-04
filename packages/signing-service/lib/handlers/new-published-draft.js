@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 
 import * as R from 'ramda';
+import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {
   NewPublishedDraft,
   PublishedDraftSuccess,
@@ -22,7 +23,6 @@ import {
   adminData,
   sendSignedMessage,
 } from '../services/cosmos/send-signed-message';
-import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 
 function parseCosmosUseCase({useCase, dataPointGroups}) {
   return {

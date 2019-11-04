@@ -2,6 +2,7 @@ import test from 'ava';
 import * as R from 'ramda';
 import * as sinon from 'sinon';
 import {PublishedDraftSuccess} from '@datawallet/bus-stop/lib/messages/draft';
+import {useCaseFactory} from '@datawallet/common/node/tests/factories';
 
 import handleUpdateUseCaseCategories, {
   categoryIdsToUseCaseIdsMapping,
@@ -14,9 +15,17 @@ const categoryFactory = id => ({
   id: `c${id}`,
   name: `Name ${id}`,
   description: `Description ${id}`,
+  useCasesDisplayOrder: [],
 });
-
 const categoriesFactory = num => R.map(categoryFactory, R.range(1, num + 1));
+
+const categoryDtoFactory = id => ({
+  id: `c${id}`,
+  name: `Name ${id}`,
+  description: `Description ${id}`,
+});
+const categoryDtosFactory = num =>
+  R.map(categoryDtoFactory, R.range(1, num + 1));
 
 test('categoryIdsToUseCaseIdsMapping', t => {
   const useCases = [
@@ -81,11 +90,11 @@ test('mappingToCatogryDtos', t => {
 test('storeDtos', async t => {
   const dtos = [
     {
-      ...categoryFactory('1'),
+      ...categoryDtoFactory('1'),
       useCaseIds: ['uc1', 'uc2'],
     },
     {
-      ...categoryFactory('2'),
+      ...categoryDtoFactory('2'),
       useCaseIds: ['uc3'],
     },
   ];
@@ -115,22 +124,25 @@ test('storeDtos', async t => {
 });
 
 test('handleUpdateUseCaseCategories', async t => {
+  const uc1 = useCaseFactory('uc1');
+  uc1.useCaseCategoryId = 'c1';
+
+  const uc2 = useCaseFactory('uc2');
+  uc2.useCaseCategoryId = 'c1';
+
+  const uc3 = useCaseFactory('uc3');
+  uc3.useCaseCategoryId = 'c2';
+
   const message = PublishedDraftSuccess.serialize({
     categories: categoriesFactory(3),
-    useCases: [
-      {
-        id: 'uc1',
-        useCaseCategoryId: 'c1',
-      },
-      {
-        id: 'uc2',
-        useCaseCategoryId: 'c1',
-      },
-      {
-        id: 'uc3',
-        useCaseCategoryId: 'c2',
-      },
-    ],
+    useCases: [uc1, uc2, uc3],
+    dataSources: [],
+    dataPointGroups: [],
+    dataDisplayOrder: {
+      dataSources: [],
+      dataPointGroups: [],
+      useCaseCategories: [],
+    },
   });
 
   const accept = sinon.spy();
@@ -144,7 +156,7 @@ test('handleUpdateUseCaseCategories', async t => {
     {accept, reject},
     {
       repository: {deleteAll, create},
-      log: {error() {}, info() {}},
+      log: {error: t.log, info: t.log},
     },
   );
 
@@ -164,6 +176,7 @@ test('handleUpdateUseCaseCategories', async t => {
     name: 'Name 1',
     description: 'Description 1',
     useCaseIds: ['uc1', 'uc2'],
+    useCasesDisplayOrder: [],
   });
 
   t.deepEqual(calls[1].args[0], {
@@ -172,5 +185,6 @@ test('handleUpdateUseCaseCategories', async t => {
     name: 'Name 2',
     description: 'Description 2',
     useCaseIds: ['uc3'],
+    useCasesDisplayOrder: [],
   });
 });

@@ -6,7 +6,10 @@ import {
   NewPublishedDraft,
   PublishedDraftSuccess,
 } from '@datawallet/bus-stop/lib/messages/draft';
-import {dataPointGroupFactory, useCaseFactory} from './factories';
+import {
+  dataPointGroupFactory,
+  useCaseFactory,
+} from '@datawallet/common/node/tests/factories';
 import * as dataPointGroupMethods from '../../../lib/methods/data-point-groups';
 import * as useCaseMethods from '../../../lib/methods/use-cases';
 import * as cosmosService from '../../../lib/services/cosmos/send-signed-message';
@@ -94,25 +97,27 @@ test('handlePublishedDraft', async t => {
 
   const sender = 'cosmos1xrrz0ex7zsvqfg3twdjx9m3zjmk36fnqe4wpgu';
 
+  const omitDraftOnlyFields = R.omit(['dataPointGroups', 'useCaseCategoryId']);
+
   const expectedCosmosMessages = [
     {
       type: 'permissions/AddUseCase',
       value: {
-        ...R.omit(['dataPointGroups', 'useCaseCategoryId'], useCase4Draft),
+        ...omitDraftOnlyFields(useCase4Draft),
         sender,
       },
     },
     {
       type: 'permissions/UpdateUseCase',
       value: {
-        ...R.omit(['dataPointGroups', 'useCaseCategoryId'], useCase1Draft),
+        ...omitDraftOnlyFields(useCase1Draft),
         sender,
       },
     },
     {
       type: 'permissions/UpdateUseCase',
       value: {
-        ...R.omit(['dataPointGroups', 'useCaseCategoryId'], useCase3Draft),
+        ...omitDraftOnlyFields(useCase3Draft),
         sender,
       },
     },

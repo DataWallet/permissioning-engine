@@ -140,7 +140,10 @@ export const CosmosNewRequestOk = {
 };
 
 const cosmosUpdateRequestStatusOkSchema = {
-  allOf: [UpdateRequestStatus.schema, cosmosOkSchema],
+  allOf: [
+    R.dissoc('additionalProperties', UpdateRequestStatus.schema),
+    cosmosOkSchema,
+  ],
 };
 
 export const CosmosUpdateRequestStatusOK = {
