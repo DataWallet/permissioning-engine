@@ -38,13 +38,7 @@ createExpressApp({
   busMessagesHandlers: {
     [TOPICS.COSMOS_USER_CHOICE_CHANGE_OK]: handleChoiceChange,
     [TOPICS.COSMOS_NEW_REQUEST_OK]: handleNewRequest,
-    [TOPICS.COSMOS_UPDATE_REQUEST_STATUS_OK]: async (
-      message,
-      {accept, reject},
-    ) =>
-      handleUpdateRequest(message)
-        .then(() => accept())
-        .catch(e => reject(e)),
+    [TOPICS.COSMOS_UPDATE_REQUEST_STATUS_OK]: handleUpdateRequest,
     [TOPICS.PUBLISHED_DRAFT_SUCCESS]: [
       repositoryMiddleware,
       handlePublishedDraftSuccess,

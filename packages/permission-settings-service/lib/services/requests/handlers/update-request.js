@@ -1,3 +1,5 @@
+import {CosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/cosmos';
+import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 
 import {
@@ -7,16 +9,31 @@ import {
 } from '../models/request';
 import {createActivityRow} from '../../activity/models/activity';
 
-export default async function updateRequest(message) {
+export default async function updateRequest(message, {accept, reject}, {log}) {
+  const report = CosmosUpdateRequestStatusOK.validate(message);
+  if (report.hasErrors) {
+    const errorMessage = `Invalid CosmosUpdateRequestStatusOK message: ${report.toString()}`;
+    log.error(new Error(errorMessage));
+    reject({
+      condition: PRECONDITION_FAILED,
+      description: errorMessage,
+    });
+    return;
+  }
+
+  accept();
+
   const {
-    requestId,
     downloadURL,
-    status,
     error,
-    userId,
+    requestId,
+    status,
     txDetails,
-  } = message.body;
+    userId,
+  } = CosmosUpdateRequestStatusOK.parse(message);
+
   const request = await getRequest(requestId);
+
   if (!request) {
     await createRequest({
       userId,
