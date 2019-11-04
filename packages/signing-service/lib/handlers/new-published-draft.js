@@ -164,6 +164,7 @@ export default async function handleNewPublishedDraft(
   if (report.hasErrors) {
     const errorMessage = `Invalid NewPublishedDraft message: ${report.toString()}`;
     log.error(new Error(errorMessage));
+    log.debug(JSON.stringify(message, null, 2));
     reject({
       condition: PRECONDITION_FAILED,
       description: errorMessage,

@@ -9,10 +9,21 @@ const categorySchema = {
     description: {type: 'string'},
     useCasesDisplayOrder: {
       type: 'array',
-      items: {type: 'number'},
+      items: {type: 'string'},
     },
   },
   required: ['id', 'name', 'description', 'useCasesDisplayOrder'],
+  additionalProperties: false,
+};
+
+const dataSourceSchema = {
+  type: 'object',
+  properties: {
+    id: {type: 'string'},
+    name: {type: 'string'},
+    description: {type: 'string'},
+  },
+  required: ['id', 'name', 'description'],
   additionalProperties: false,
 };
 
@@ -23,8 +34,12 @@ const dataPointGroupSchema = {
     name: {type: 'string'},
     description: {type: 'string'},
     dataObjectId: {type: 'string'},
+    dataSources: {
+      type: 'array',
+      items: dataSourceSchema,
+    },
   },
-  required: ['id', 'name', 'description', 'dataObjectId'],
+  required: ['id', 'name', 'description', 'dataObjectId', 'dataSources'],
   additionalProperties: false,
 };
 
@@ -55,17 +70,6 @@ const useCaseSchema = {
     'useCaseCategoryId',
     'dataPointGroups',
   ],
-  additionalProperties: false,
-};
-
-const dataSourceSchema = {
-  type: 'object',
-  properties: {
-    id: {type: 'string'},
-    name: {type: 'string'},
-    description: {type: 'string'},
-  },
-  required: ['id', 'name', 'description'],
   additionalProperties: false,
 };
 
@@ -109,6 +113,8 @@ const draftSchema = {
       items: dataPointGroupSchema,
     },
     dataDisplayOrder: displayOrderDefinitionSchema,
+    userId: {type: 'string'},
+    companyId: {type: 'string'},
   },
   required: [
     'categories',

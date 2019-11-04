@@ -17,18 +17,32 @@ test('dataPointGroupsMessagesFromDiff', t => {
 
   const messages = dataPointGroupMessagesFromDiff(d);
 
+  const omitDraftOnlyFieldsFromDataPointGroups = R.omit([
+    'dataObjectId',
+    'dataSources',
+  ]);
+
   t.deepEqual(messages, [
     {
       type: 'permissions/AddDataPointGroup',
-      value: {...R.omit(['dataObjectId'], dataPointGroup1), sender: undefined},
+      value: {
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup1),
+        sender: undefined,
+      },
     },
     {
       type: 'permissions/AddDataPointGroup',
-      value: {...R.omit(['dataObjectId'], dataPointGroup4), sender: undefined},
+      value: {
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup4),
+        sender: undefined,
+      },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
-      value: {...R.omit(['dataObjectId'], dataPointGroup2), sender: undefined},
+      value: {
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup2),
+        sender: undefined,
+      },
     },
     {
       type: 'permissions/RemoveDataPointGroup',

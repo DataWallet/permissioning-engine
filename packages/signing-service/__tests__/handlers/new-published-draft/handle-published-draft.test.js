@@ -97,27 +97,35 @@ test('handlePublishedDraft', async t => {
 
   const sender = 'cosmos1xrrz0ex7zsvqfg3twdjx9m3zjmk36fnqe4wpgu';
 
-  const omitDraftOnlyFields = R.omit(['dataPointGroups', 'useCaseCategoryId']);
+  const omitDraftOnlyFieldsFromUseCases = R.omit([
+    'dataPointGroups',
+    'useCaseCategoryId',
+  ]);
+
+  const omitDraftOnlyFieldsFromDataPointGroups = R.omit([
+    'dataObjectId',
+    'dataSources',
+  ]);
 
   const expectedCosmosMessages = [
     {
       type: 'permissions/AddUseCase',
       value: {
-        ...omitDraftOnlyFields(useCase4Draft),
+        ...omitDraftOnlyFieldsFromUseCases(useCase4Draft),
         sender,
       },
     },
     {
       type: 'permissions/UpdateUseCase',
       value: {
-        ...omitDraftOnlyFields(useCase1Draft),
+        ...omitDraftOnlyFieldsFromUseCases(useCase1Draft),
         sender,
       },
     },
     {
       type: 'permissions/UpdateUseCase',
       value: {
-        ...omitDraftOnlyFields(useCase3Draft),
+        ...omitDraftOnlyFieldsFromUseCases(useCase3Draft),
         sender,
       },
     },
@@ -131,28 +139,28 @@ test('handlePublishedDraft', async t => {
     {
       type: 'permissions/AddDataPointGroup',
       value: {
-        ...R.omit(['dataObjectId'], dataPointGroup6),
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup6),
         sender,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
-        ...R.omit(['dataObjectId'], dataPointGroup1),
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup1),
         sender,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
-        ...R.omit(['dataObjectId'], dataPointGroup4),
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup4),
         sender,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
-        ...R.omit(['dataObjectId'], dataPointGroup5),
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup5),
         sender,
       },
     },

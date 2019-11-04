@@ -15,4 +15,5 @@ export const dataPointGroupFactory = id => ({
   name: `Name ${id}`,
   description: `Description ${id}`,
   dataObjectId: `Data Object ${id}`,
+  dataSources: [],
 });

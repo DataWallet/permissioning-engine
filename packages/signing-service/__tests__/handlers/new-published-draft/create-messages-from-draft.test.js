@@ -57,6 +57,11 @@ test('createMessagesFromDraft', t => {
 
   const messages = createMessagesFromDraft(current, draft);
 
+  const omitDraftOnlyFieldsFromDataPointGroups = R.omit([
+    'dataObjectId',
+    'dataSources',
+  ]);
+
   t.deepEqual(messages, [
     {
       type: 'permissions/AddUseCase',
@@ -89,28 +94,28 @@ test('createMessagesFromDraft', t => {
     {
       type: 'permissions/AddDataPointGroup',
       value: {
-        ...R.omit(['dataObjectId'], dataPointGroup6),
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup6),
         sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
-        ...R.omit(['dataObjectId'], dataPointGroup1),
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup1),
         sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
-        ...R.omit(['dataObjectId'], dataPointGroup4),
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup4),
         sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
-        ...R.omit(['dataObjectId'], dataPointGroup5),
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup5),
         sender: undefined,
       },
     },
