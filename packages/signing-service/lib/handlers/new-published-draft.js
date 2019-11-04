@@ -50,12 +50,15 @@ export function diffDraft(current, draft) {
   };
 }
 
-export function useCaseMessagesFromDiff(d) {
+export function createAndUpdateUseCaseMessagesFromDiff(d) {
   return [
     ...R.map(MsgAddUseCase, d.toCreate),
     ...R.map(MsgUpdateUseCase, d.toUpdate),
-    ...R.map(MsgRemoveUseCase, d.toDelete),
   ];
+}
+
+export function deleteUseCaseMessagesFromDiff(d) {
+  return [...R.map(MsgRemoveUseCase, d.toDelete)];
 }
 
 function parseCosmosDataPointGroup({dataPointGroup, dataSources}) {
@@ -69,22 +72,28 @@ export function parseCosmosDataPointGroupsResponse({dataPointGroups}) {
   return dataPointGroups.map(parseCosmosDataPointGroup);
 }
 
-export function dataPointGroupMessagesFromDiff(d) {
+export function createAndUpdateDataPointGroupMessagesFromDiff(d) {
   return [
     ...R.map(MsgAddDataPointGroup, d.toCreate),
     ...R.map(MsgUpdateDataPointGroup, d.toUpdate),
-    ...R.map(MsgRemoveDataPointGroup, d.toDelete),
   ];
+}
+
+export function deleteDataPointGroupMessagesFromDiff(d) {
+  return [...R.map(MsgRemoveDataPointGroup, d.toDelete)];
 }
 
 export const parseCosmosDataSourcesResponse = R.identity;
 
-export function dataSourceMessagesFromDiff(d) {
+export function createAndUpdateDataSourceMessagesFromDiff(d) {
   return [
     ...R.map(MsgAddDataSource, d.toCreate),
     ...R.map(MsgUpdateDataSource, d.toUpdate),
-    ...R.map(MsgRemoveDataSource, d.toDelete),
   ];
+}
+
+export function deleteDataSourceMessagesFromDiff(d) {
+  return [...R.map(MsgRemoveDataSource, d.toDelete)];
 }
 
 export const dataPointGroupsToDataPointGroupIdsXDataSourceIds = R.chain(
@@ -231,9 +240,9 @@ export function createMessagesFromDraft(current, draft) {
   );
 
   return [
-    ...useCaseMessagesFromDiff(useCasesDiff),
-    ...dataPointGroupMessagesFromDiff(dataPointGroupsDiff),
-    ...dataSourceMessagesFromDiff(dataSourcesDiff),
+    ...createAndUpdateUseCaseMessagesFromDiff(useCasesDiff),
+    ...createAndUpdateDataPointGroupMessagesFromDiff(dataPointGroupsDiff),
+    ...createAndUpdateDataSourceMessagesFromDiff(dataSourcesDiff),
     ...addDataPointGroupToUseCaseMessagesForNewUseCases(useCasesDiff.toCreate),
     ...addDataPointGroupToUseCaseMessagesForUpdatedUseCases(
       updatedUseCasesCurrent,
@@ -246,6 +255,9 @@ export function createMessagesFromDraft(current, draft) {
       updatedDataPointGroupsCurrent,
       updatedDataPointGroupsDraft,
     ),
+    ...deleteUseCaseMessagesFromDiff(useCasesDiff),
+    ...deleteDataPointGroupMessagesFromDiff(dataPointGroupsDiff),
+    ...deleteDataSourceMessagesFromDiff(dataSourcesDiff),
   ];
 }
 
