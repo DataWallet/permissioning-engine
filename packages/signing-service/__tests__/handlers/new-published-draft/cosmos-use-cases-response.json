@@ -20,7 +20,8 @@
         "optInByDefault": true,
         "requiredMessage": "required",
         "shortDescription": "Desc1",
-        "warningMessage": "warningMessage"
+        "warningMessage": "warningMessage",
+        "retired": false
       }
     },
     {
@@ -43,7 +44,8 @@
         "optInByDefault": true,
         "requiredMessage": "false",
         "shortDescription": "Desc1",
-        "warningMessage": ""
+        "warningMessage": "",
+        "retired": false
       }
     },
     {
@@ -61,7 +63,8 @@
         "optInByDefault": true,
         "requiredMessage": "false",
         "shortDescription": "Desc1",
-        "warningMessage": ""
+        "warningMessage": "",
+        "retired": false
       }
     }
   ]
