@@ -42,8 +42,6 @@ export default async function handleUpdateUseCaseCategories(
     return;
   }
 
-  accept();
-
   const draft = PublishedDraftSuccess.parse(message);
   const {companyId} = draft;
 
@@ -62,5 +60,8 @@ export default async function handleUpdateUseCaseCategories(
     );
   } catch (e) {
     log.error(e);
+    return;
   }
+
+  accept();
 }

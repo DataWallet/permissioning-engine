@@ -172,8 +172,6 @@ export default async function handleNewPublishedDraft(
     return;
   }
 
-  accept();
-
   const draft = NewPublishedDraft.parse(message);
 
   const [dataPointGroupsResponse, useCasesResponse] = await Promise.all([
@@ -198,5 +196,8 @@ export default async function handleNewPublishedDraft(
     await send(PublishedDraftSuccess.serialize(draft));
   } catch (e) {
     log.error(e);
+    return;
   }
+
+  accept();
 }

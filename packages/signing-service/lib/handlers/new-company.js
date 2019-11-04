@@ -14,8 +14,6 @@ export default async function newCompany(message, {accept, reject}, {log}) {
     return;
   }
 
-  accept();
-
   const {id: companyId, cosmosRestUrl} = NewCompany.parse(message);
 
   try {
@@ -25,5 +23,8 @@ export default async function newCompany(message, {accept, reject}, {log}) {
     });
   } catch (e) {
     log.error(e);
+    return;
   }
+
+  accept();
 }

@@ -22,8 +22,6 @@ export default async function handleNewRequest(
     return;
   }
 
-  accept();
-
   const {
     action,
     correlationId,
@@ -84,5 +82,8 @@ export default async function handleNewRequest(
     await send(msg);
   } catch (e) {
     log.error(e);
+    return;
   }
+
+  accept();
 }

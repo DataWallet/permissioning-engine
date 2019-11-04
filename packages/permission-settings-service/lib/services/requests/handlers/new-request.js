@@ -19,8 +19,6 @@ export default async function handleNewRequest(
     return;
   }
 
-  accept();
-
   const {
     requestId,
     userId,
@@ -42,5 +40,8 @@ export default async function handleNewRequest(
     });
   } catch (e) {
     log.error(e);
+    return;
   }
+
+  accept();
 }

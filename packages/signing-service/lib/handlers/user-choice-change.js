@@ -41,8 +41,6 @@ export default async function handleUserChoiceChange(
     return;
   }
 
-  accept();
-
   const {companyId, optIn, useCaseId, userId} = UserChoiceChange.parse({body});
 
   const message = getCosmosMessage({
@@ -110,5 +108,8 @@ export default async function handleUserChoiceChange(
     );
   } catch (e) {
     log.error(e);
+    return;
   }
+
+  accept();
 }

@@ -21,8 +21,6 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
     return;
   }
 
-  accept();
-
   const {
     downloadURL,
     error,
@@ -58,4 +56,6 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
     },
     txDetails,
   });
+
+  accept();
 }

@@ -26,8 +26,6 @@ export default async function handleUpdateRequest(
     return;
   }
 
-  accept();
-
   const {
     companyId,
     correlationId,
@@ -73,4 +71,6 @@ export default async function handleUpdateRequest(
   });
 
   await send(msg);
+
+  accept();
 }

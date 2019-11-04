@@ -19,8 +19,6 @@ export default async function handleChoiceChange(
     return;
   }
 
-  accept();
-
   const {
     optIn,
     txDetails,
@@ -41,5 +39,8 @@ export default async function handleChoiceChange(
     });
   } catch (e) {
     log.error(e);
+    return;
   }
+
+  accept();
 }

@@ -22,8 +22,6 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
     return;
   }
 
-  accept();
-
   const {requestId, status} = CosmosUpdateRequestStatusOK.parse(message);
   const request = await getRequest(requestId);
   const email = request.emails[0].id;
@@ -76,4 +74,6 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
     subject: 'Your data lookup',
     body,
   });
+
+  accept();
 }
