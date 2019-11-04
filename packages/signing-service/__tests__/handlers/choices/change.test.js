@@ -2,7 +2,7 @@ import test from 'ava';
 import sinon from 'sinon';
 import * as bus from '@datawallet/bus-stop';
 import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
-import {newCosmosUserChoiceChangeOK} from '@datawallet/bus-stop/lib/messages/cosmos';
+import {CosmosUserChoiceChangeOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import * as cosmosService from '../../../lib/services/cosmos/send-signed-message';
 import * as cosmosFetch from '../../../lib/services/cosmos/cosmos-fetch';
 import handleUserChoiceChange, {
@@ -126,7 +126,7 @@ test('handles a choice change', async t => {
   t.true(accept.called);
   t.true(busSend.called);
   t.deepEqual(
-    newCosmosUserChoiceChangeOK({
+    CosmosUserChoiceChangeOk.serialize({
       userId,
       companyId,
       correlationId,

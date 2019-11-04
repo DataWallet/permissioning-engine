@@ -1,6 +1,6 @@
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {send} from '@datawallet/bus-stop';
-import {newCosmosUserChoiceChangeOK} from '@datawallet/bus-stop/lib/messages/cosmos';
+import {CosmosUserChoiceChangeOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
 
 import cosmosFetch from '../services/cosmos/cosmos-fetch';
@@ -98,14 +98,14 @@ export default async function handleUserChoiceChange(
 
   try {
     await send(
-      newCosmosUserChoiceChangeOK({
-        userId,
+      CosmosUserChoiceChangeOk.serialize({
         companyId,
         correlationId,
-        useCaseId,
-        useCaseName: name,
         optIn,
         txDetails,
+        useCaseId,
+        useCaseName: name,
+        userId,
       }),
     );
   } catch (e) {

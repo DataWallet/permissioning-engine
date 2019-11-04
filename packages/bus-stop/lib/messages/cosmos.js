@@ -1,58 +1,78 @@
 import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
 import TOPICS from '../topics';
 import {NewRequest, UpdateRequestStatus} from './request';
+import {UserChoiceChange} from './user-choice-change';
 import validatorFactory from './utils/validator-factory';
 
-/**
- * @typedef {{
- *  userId: string,
- *  companyId: string,
- *  useCaseId: string,
- *  useCaseName: string,
- *  optIn: bool,
- *  txDetails: {[x: string]: any}
- * }} NewChoiceChange
- *
- * @param { NewChoiceChange & {correlationId: string} } param0
- *
- * @returns {{topic: string, body: NewChoiceChange, correlationId:string}}
- */
-export function newCosmosUserChoiceChangeOK({
-  userId,
-  companyId,
-  correlationId,
-  useCaseId,
-  useCaseName,
-  optIn,
-  txDetails,
-}) {
-  return {
-    topic: TOPICS.COSMOS_USER_CHOICE_CHANGE_OK,
+const cosmosOkSchema = {
+  type: 'object',
+  properties: {
+    txDetails: {type: 'object'},
+  },
+  required: ['txDetails'],
+};
+
+const cosmosUserChoiceChangeOkSchema = {
+  allOf: [UserChoiceChange.schema, cosmosOkSchema],
+};
+
+export const CosmosUserChoiceChangeOk = {
+  /**
+   * @typedef {{
+   *  userId: string,
+   *  companyId: string,
+   *  useCaseId: string,
+   *  useCaseName: string,
+   *  optIn: bool,
+   *  txDetails: {[x: string]: any}
+   * }} NewChoiceChange
+   *
+   * @param { NewChoiceChange & {correlationId: string} } param0
+   *
+   * @returns {{topic: string, body: NewChoiceChange, correlationId:string}}
+   */
+  serialize: ({
+    companyId,
     correlationId,
-    body: {
-      userId,
-      companyId,
-      useCaseId,
-      useCaseName,
-      optIn,
-      txDetails,
-    },
-  };
-}
+    optIn,
+    txDetails,
+    useCaseId,
+    useCaseName,
+    userId,
+  }) => {
+    return {
+      topic: TOPICS.COSMOS_USER_CHOICE_CHANGE_OK,
+      correlationId,
+      body: {
+        companyId,
+        optIn,
+        txDetails,
+        useCaseId,
+        useCaseName,
+        userId,
+      },
+    };
+  },
+  parse: ({
+    correlationId,
+    body: {companyId, optIn, txDetails, useCaseId, useCaseName, userId},
+  }) => ({
+    companyId,
+    correlationId,
+    optIn,
+    txDetails,
+    useCaseId,
+    useCaseName,
+    userId,
+  }),
+  schema: cosmosUserChoiceChangeOkSchema,
+  validate: validatorFactory(cosmosUserChoiceChangeOkSchema),
+};
 
 const {COSMOS_NEW_REQUEST_OK, COSMOS_UPDATE_REQUEST_STATUS_OK} = TOPICS;
 
 const cosmosNewRequestOkSchema = {
-  allOf: [
-    NewRequest.schema,
-    {
-      type: 'object',
-      properties: {
-        txDetails: {type: 'object'},
-      },
-      required: ['txDetails'],
-    },
-  ],
+  allOf: [NewRequest.schema, cosmosOkSchema],
 };
 
 export const CosmosNewRequestOk = {
@@ -116,16 +136,7 @@ export const CosmosNewRequestOk = {
 };
 
 const cosmosUpdateRequestStatusOkSchema = {
-  allOf: [
-    UpdateRequestStatus.schema,
-    {
-      type: 'object',
-      properties: {
-        txDetails: {type: 'object'},
-      },
-      required: ['txDetails'],
-    },
-  ],
+  allOf: [UpdateRequestStatus.schema, cosmosOkSchema],
 };
 
 export const CosmosUpdateRequestStatusOK = {
