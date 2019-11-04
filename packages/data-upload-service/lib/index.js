@@ -39,13 +39,13 @@ createExpressApp({
           return;
         }
 
+        accept();
+
         const {requestId, companyId, userId} = CosmosNewRequestOk.parse(
           message,
         );
 
         await requests.insertOne({requestId, companyId, userId});
-
-        accept();
       } catch (e) {
         log.error(e);
       }

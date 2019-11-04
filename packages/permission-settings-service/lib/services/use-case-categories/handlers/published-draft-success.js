@@ -1,5 +1,7 @@
 import * as R from 'ramda';
 import {PublishedDraftSuccess} from '@datawallet/bus-stop/lib/messages/draft';
+import {CosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/cosmos';
+import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 
 export const categoryIdsToUseCaseIdsMapping = R.pipe(
   R.map(R.pick(['id', 'useCaseCategoryId'])),
@@ -30,6 +32,19 @@ export default async function handleUpdateUseCaseCategories(
   {accept, reject},
   {log, repository},
 ) {
+  const report = CosmosUpdateRequestStatusOK.validate(message);
+  if (report.hasErrors) {
+    const errorMessage = `Invalid CosmosUpdateRequestStatusOK message: ${report.toString()}`;
+    log.error(new Error(errorMessage));
+    reject({
+      condition: PRECONDITION_FAILED,
+      description: errorMessage,
+    });
+    return;
+  }
+
+  accept();
+
   const draft = PublishedDraftSuccess.parse(message);
   const {companyId} = draft;
 
@@ -46,9 +61,7 @@ export default async function handleUpdateUseCaseCategories(
       })),
       repository.create,
     );
-    accept();
   } catch (e) {
     log.error(e);
-    reject();
   }
 }
