@@ -2,7 +2,7 @@ import {Router} from 'express';
 import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {send} from '@datawallet/bus-stop';
-import {newUserChoiceChange} from '@datawallet/bus-stop/lib/messages/usecase';
+import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
 
 import fetch from '../reading-service-fetch';
 
@@ -30,7 +30,12 @@ router
       await Promise.all(
         useCaseIds.map(useCaseId =>
           send(
-            newUserChoiceChange({userId, companyId, useCaseId, optIn: false}),
+            UserChoiceChange.serialize({
+              companyId,
+              optIn: false,
+              useCaseId,
+              userId,
+            }),
           ),
         ),
       );
@@ -47,7 +52,12 @@ router
       await Promise.all(
         useCaseIds.map(useCaseId =>
           send(
-            newUserChoiceChange({userId, companyId, useCaseId, optIn: true}),
+            UserChoiceChange.serialize({
+              companyId,
+              optIn: true,
+              useCaseId,
+              userId,
+            }),
           ),
         ),
       );

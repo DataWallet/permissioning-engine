@@ -1,5 +1,7 @@
+import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {send} from '@datawallet/bus-stop';
 import {newCosmosUserChoiceChangeOK} from '@datawallet/bus-stop/lib/messages/cosmos';
+import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
 
 import cosmosFetch from '../services/cosmos/cosmos-fetch';
 import {
@@ -28,7 +30,20 @@ export default async function handleUserChoiceChange(
   {accept, reject},
   {wallet, cluster, log},
 ) {
-  const {userId, companyId, useCaseId, optIn} = body;
+  const report = UserChoiceChange.validate({body});
+  if (report.hasErrors) {
+    const errorMessage = `Invalid UserChoiceChange message: ${report.toString()}`;
+    log.error(new Error(errorMessage));
+    reject({
+      condition: PRECONDITION_FAILED,
+      description: errorMessage,
+    });
+    return;
+  }
+
+  accept();
+
+  const {companyId, optIn, useCaseId, userId} = UserChoiceChange.parse({body});
 
   const message = getCosmosMessage({
     userId,
@@ -46,7 +61,6 @@ export default async function handleUserChoiceChange(
         `Error while sending opt-in/out message to cosmos: ${e.message}`,
       ),
     );
-    reject();
     return;
   }
 
@@ -55,7 +69,6 @@ export default async function handleUserChoiceChange(
     txData = await cosmosFetch(cluster.cosmosRestUrl, `txs/${txHash}`);
   } catch (e) {
     log.error(e);
-    reject();
     return;
   }
 
@@ -76,7 +89,6 @@ export default async function handleUserChoiceChange(
     );
   } catch (e) {
     log.error(e);
-    reject();
     return;
   }
 
@@ -98,8 +110,5 @@ export default async function handleUserChoiceChange(
     );
   } catch (e) {
     log.error(e);
-    reject();
-    return;
   }
-  accept();
 }
