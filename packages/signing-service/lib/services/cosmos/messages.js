@@ -278,3 +278,82 @@ export const MsgAddAccountToRole = ({role, account, sender}) => ({
     sender,
   },
 });
+
+/**
+ * @typedef {{ id: string, name: string, description: string, sender: string }} MsgAddDataSourceBody
+ * @param { MsgAddDataSourceBody } param0
+ * @returns {{ type: string, value: MsgAddDataSourceBody}}
+ */
+export const MsgAddDataSource = ({id, name, description, sender}) => ({
+  type: 'permissions/AddDataSource',
+  value: {
+    id,
+    name,
+    description,
+    sender,
+  },
+});
+
+/**
+ * @typedef {{ id: string, name: string, description: string, sender: string }} MsgUpdateDataSourceBody
+ * @param { MsgUpdateDataSourceBody } param0
+ * @returns {{ type: string, value: MsgUpdateDataSourceBody}}
+ */
+export const MsgUpdateDataSource = ({id, name, description, sender}) => ({
+  type: 'permissions/UpdateDataSource',
+  value: {
+    id,
+    name,
+    description,
+    sender,
+  },
+});
+
+/**
+ * @typedef {{ id: string, sender: string }} MsgRemoveDataSourceBody
+ * @param { MsgRemoveDataSourceBody } param0
+ * @returns {{ type: string, value: MsgRemoveDataSourceBody}}
+ */
+export const MsgRemoveDataSource = ({id, sender}) => ({
+  type: 'permissions/RemoveDataSource',
+  value: {
+    id,
+    sender,
+  },
+});
+
+/**
+ * @typedef {{ dataPointGroupId: string, dataSourceId: string, sender: string }} MsgAddDataSourceToDataPointGroupBody
+ * @param { MsgAddDataSourceToDataPointGroupBody } param0
+ * @returns {{ type: string, value: MsgAddDataSourceToDataPointGroupBody}}
+ */
+export const MsgAddDataSourceToDataPointGroup = ({
+  dataPointGroupId,
+  dataSourceId,
+  sender,
+}) => ({
+  type: 'permissions/AddDataSourceToDataPointGroup',
+  value: {
+    dataPointGroupId,
+    dataSourceId,
+    sender,
+  },
+});
+
+/**
+ * @typedef {{ dataPointGroupId: string, dataSourceId: string, sender: string }} MsgRemoveDataSourceFromDataPointGroupBody
+ * @param { MsgRemoveDataSourceFromDataPointGroupBody } param0
+ * @returns {{ type: string, value: MsgRemoveDataSourceFromDataPointGroupBody}}
+ */
+export const MsgRemoveDataSourceFromDataPointGroup = ({
+  dataPointGroupId,
+  dataSourceId,
+  sender,
+}) => ({
+  type: 'permissions/RemoveDataSourceFromDataPointGroup',
+  value: {
+    dataPointGroupId,
+    dataSourceId,
+    sender,
+  },
+});

@@ -16,6 +16,7 @@ test('parseCosmosUseCasesResponse', t => {
       requiredMessage: 'required',
       warningMessage: 'warningMessage',
       optInByDefault: true,
+      retired: false,
       dataPointGroups: [
         {
           id: '1',
@@ -39,6 +40,7 @@ test('parseCosmosUseCasesResponse', t => {
       requiredMessage: 'false',
       warningMessage: '',
       optInByDefault: true,
+      retired: false,
       dataPointGroups: [
         {
           id: '1',
@@ -62,6 +64,7 @@ test('parseCosmosUseCasesResponse', t => {
       requiredMessage: 'false',
       warningMessage: '',
       optInByDefault: true,
+      retired: false,
       dataPointGroups: [
         {
           id: '2',
