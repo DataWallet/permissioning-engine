@@ -16,28 +16,29 @@ import * as useCaseMethods from '../../../lib/methods/use-cases';
 import handleNewPublishedDraft from '../../../lib/handlers/new-published-draft';
 
 test('handlePublishedDraft', async t => {
-  const dataSource1 = dataSourceFactory('ds1');
+  const dataSource1 = dataSourceFactory('ds1'); // Will be removed
   const dataSource2 = dataSourceFactory('ds2');
-  const dataSource3 = dataSourceFactory('ds3');
+
+  const dataSource3 = dataSourceFactory('ds3'); // Will be added
 
   const dataPointGroup1Current = dataPointGroupFactory('dg1');
-  const dataPointGroup2Current = dataPointGroupFactory('dg2'); //Will be removed
-  const dataPointGroup3Current = dataPointGroupFactory('dg3'); //Will be removed
+  const dataPointGroup2Current = dataPointGroupFactory('dg2'); // Will be removed
+  const dataPointGroup3Current = dataPointGroupFactory('dg3'); // Will be removed
   const dataPointGroup4Current = dataPointGroupFactory('dg4');
   const dataPointGroup5Current = dataPointGroupFactory('dg5');
 
   const dataPointGroup1Draft = dataPointGroupFactory('dg1');
   const dataPointGroup4Draft = dataPointGroupFactory('dg4');
   const dataPointGroup5Draft = dataPointGroupFactory('dg5');
-  const dataPointGroup6Draft = dataPointGroupFactory('dg6'); //Will be added
+  const dataPointGroup6Draft = dataPointGroupFactory('dg6'); // Will be added
 
   const useCase1Current = useCaseFactory('uc1');
-  const useCase2Current = useCaseFactory('uc2');
+  const useCase2Current = useCaseFactory('uc2'); // Will be removed
   const useCase3Current = useCaseFactory('uc3');
 
   const useCase1Draft = useCaseFactory('uc1');
   const useCase3Draft = useCaseFactory('uc3');
-  const useCase4Draft = useCaseFactory('uc4');
+  const useCase4Draft = useCaseFactory('uc4'); // Will be added
 
   //Define Draft ----------------------------------------
 
@@ -71,7 +72,7 @@ test('handlePublishedDraft', async t => {
 
   const getDataSources = sinon
     .stub(dataSourceMethods, 'getDataSources')
-    .returns([dataSource1, dataSource2, dataSource3]);
+    .returns([dataSource1, dataSource2]);
 
   const getDataPointGroups = sinon
     .stub(dataPointGroupMethods, 'getDataPointGroups')
@@ -166,13 +167,6 @@ test('handlePublishedDraft', async t => {
       },
     },
     {
-      type: 'permissions/RemoveUseCase',
-      value: {
-        id: 'uc2',
-        sender,
-      },
-    },
-    {
       type: 'permissions/AddDataPointGroup',
       value: {
         ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup6Draft),
@@ -201,17 +195,17 @@ test('handlePublishedDraft', async t => {
       },
     },
     {
-      type: 'permissions/RemoveDataPointGroup',
+      type: 'permissions/AddDataSource',
       value: {
-        id: 'dg2',
-        sender,
+        ...dataSource3,
+        sender: sender,
       },
     },
     {
-      type: 'permissions/RemoveDataPointGroup',
+      type: 'permissions/UpdateDataSource',
       value: {
-        id: 'dg3',
-        sender,
+        ...dataSource2,
+        sender: sender,
       },
     },
     {
@@ -271,17 +265,27 @@ test('handlePublishedDraft', async t => {
       },
     },
     {
-      type: 'permissions/AddDataSource',
+      type: 'permissions/AddDataSourceToDataPointGroup',
       value: {
-        ...dataSource3,
-        sender: undefined,
+        dataSourceId: 'ds2',
+        dataPointGroupId: 'dg6',
+        sender: sender,
       },
     },
     {
-      type: 'permissions/RemoveDataSource',
+      type: 'permissions/AddDataSourceToDataPointGroup',
       value: {
-        id: 'ds1',
-        sender: undefined,
+        dataSourceId: 'ds3',
+        dataPointGroupId: 'dg6',
+        sender: sender,
+      },
+    },
+    {
+      type: 'permissions/AddDataSourceToDataPointGroup',
+      value: {
+        dataSourceId: 'ds3',
+        dataPointGroupId: 'dg5',
+        sender: sender,
       },
     },
     {
@@ -289,7 +293,7 @@ test('handlePublishedDraft', async t => {
       value: {
         dataSourceId: 'ds1',
         dataPointGroupId: 'dg1',
-        sender: undefined,
+        sender: sender,
       },
     },
     {
@@ -297,31 +301,35 @@ test('handlePublishedDraft', async t => {
       value: {
         dataSourceId: 'ds2',
         dataPointGroupId: 'dg5',
-        sender: undefined,
+        sender: sender,
       },
     },
     {
-      type: 'permissions/AddDataSourceToDataPointGroup',
+      type: 'permissions/RemoveUseCase',
       value: {
-        dataSourceId: 'ds3',
-        dataPointGroupId: 'dg5',
-        sender: undefined,
+        id: 'uc2',
+        sender,
       },
     },
     {
-      type: 'permissions/AddDataSourceToDataPointGroup',
+      type: 'permissions/RemoveDataPointGroup',
       value: {
-        dataSourceId: 'ds2',
-        dataPointGroupId: 'dg6',
-        sender: undefined,
+        id: 'dg2',
+        sender,
       },
     },
     {
-      type: 'permissions/AddDataSourceToDataPointGroup',
+      type: 'permissions/RemoveDataPointGroup',
       value: {
-        dataSourceId: 'ds3',
-        dataPointGroupId: 'dg6',
-        sender: undefined,
+        id: 'dg3',
+        sender,
+      },
+    },
+    {
+      type: 'permissions/RemoveDataSource',
+      value: {
+        id: 'ds1',
+        sender: sender,
       },
     },
   ];
@@ -334,7 +342,8 @@ test('handlePublishedDraft', async t => {
   t.true(accept.called);
 
   t.true(sendSignedMessage.called);
-  t.deepEqual(expectedCosmosMessages, sendSignedMessage.getCall(0).args[0]);
+  const actualMessages = sendSignedMessage.getCall(0).args[0];
+  t.deepEqual(expectedCosmosMessages, actualMessages);
 
   t.true(send.called);
   t.deepEqual(PublishedDraftSuccess.serialize(draft), send.getCall(0).args[0]);
