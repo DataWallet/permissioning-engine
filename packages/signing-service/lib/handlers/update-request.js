@@ -1,5 +1,5 @@
 import {send} from '@datawallet/bus-stop';
-import {newCosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/cosmos';
+import {CosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {UpdateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 
@@ -54,20 +54,20 @@ export default async function handleUpdateRequest(
     x.json(),
   );
 
-  const msg = newCosmosUpdateRequestStatusOK({
+  const msg = CosmosUpdateRequestStatusOK.serialize({
     companyId,
-    requestId,
-    userId,
-    status,
-    error,
+    correlationId,
     downloadURL,
+    error,
+    requestId,
+    status,
     txDetails: {
       hash: txHash,
       blockNumber: txData.height,
       msg: txData.tx.value.msg[0].type,
       params: txData.tx.value.msg[0].value,
     },
-    correlationId,
+    userId,
   });
 
   await send(msg);

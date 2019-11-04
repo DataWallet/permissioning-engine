@@ -1,6 +1,6 @@
 import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
 import TOPICS from '../topics';
-import {NewRequest} from './request';
+import {NewRequest, UpdateRequestStatus} from './request';
 import validatorFactory from './utils/validator-factory';
 
 /**
@@ -115,46 +115,78 @@ export const CosmosNewRequestOk = {
   schema: cosmosNewRequestOkSchema,
 };
 
-/**
- * @typedef {import('@datawallet/constants/cosmos').Status} Status
- * @typedef {{
- *  requestId: string,
- *  companyId: string,
- *  userId: string,
- *  status: Status,
- *  downloadURL?: string,
- *  txDetails: {[x: string]: any}
- * }} UpdateRequestStatus
- *
- * @param { UpdateRequestStatus & {correlationId: string} } param0
- *
- * @returns {{ topic: string, body: UpdateRequestStatus, correlationId: string}}
- */
-export function newCosmosUpdateRequestStatusOK({
-  requestId,
-  userId,
-  companyId,
-  status,
-  error,
-  downloadURL,
-  txDetails,
-  correlationId,
-}) {
-  if (!Object.values(STATUSES).includes(status)) {
-    throw new Error(`Invalid status ${status} for request ${requestId}`);
-  }
-
-  return {
-    topic: COSMOS_UPDATE_REQUEST_STATUS_OK,
-    correlationId,
-    body: {
-      requestId,
-      companyId,
-      userId,
-      status,
-      error,
-      downloadURL,
-      txDetails,
+const cosmosUpdateRequestStatusOkSchema = {
+  allOf: [
+    UpdateRequestStatus.schema,
+    {
+      type: 'object',
+      properties: {
+        txDetails: {type: 'object'},
+      },
+      required: ['txDetails'],
     },
-  };
-}
+  ],
+};
+
+export const CosmosUpdateRequestStatusOK = {
+  /**
+   * @typedef {import('@datawallet/constants/cosmos').Status} Status
+   * @typedef {{
+   *  companyId: string,
+   *  downloadURL?: string,
+   *  requestId: string,
+   *  status: Status,
+   *  txDetails: {[x: string]: any}
+   *  userId: string,
+   * }} UpdateRequestStatus
+   *
+   * @param { UpdateRequestStatus & {correlationId: string} } param0
+   *
+   * @returns {{ topic: string, body: UpdateRequestStatus, correlationId: string}}
+   */
+  serialize: ({
+    companyId,
+    correlationId,
+    downloadURL,
+    error,
+    requestId,
+    status,
+    txDetails,
+    userId,
+  }) => {
+    if (!Object.values(STATUSES).includes(status)) {
+      throw new Error(`Invalid status ${status} for request ${requestId}`);
+    }
+
+    return {
+      topic: COSMOS_UPDATE_REQUEST_STATUS_OK,
+      correlationId,
+      body: {
+        companyId,
+        downloadURL,
+        error,
+        requestId,
+        status,
+        txDetails,
+        userId,
+      },
+    };
+  },
+
+  parse: ({
+    correlationId,
+    body: {companyId, downloadURL, error, requestId, status, txDetails, userId},
+  }) => ({
+    correlationId,
+    companyId,
+    downloadURL,
+    error,
+    requestId,
+    status,
+    txDetails,
+    userId,
+  }),
+
+  schema: cosmosUpdateRequestStatusOkSchema,
+  validate: validatorFactory(cosmosUpdateRequestStatusOkSchema),
+};
