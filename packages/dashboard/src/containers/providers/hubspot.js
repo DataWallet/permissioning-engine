@@ -13,11 +13,12 @@ import {USER_PERMISSIONS_INTEGRATIONS} from '../../utils/integrations';
 function HubspotProvider({history}) {
   const {
     saving,
+    canSave,
     detailedSynced,
     useCases,
     onSubmitSync,
     onDeleteSync,
-    onSave,
+    onSaveSync,
   } = Hubspot.useContainer();
 
   function goBack() {
@@ -32,7 +33,7 @@ function HubspotProvider({history}) {
   return (
     <Permissions
       {...USER_PERMISSIONS_INTEGRATIONS.hubspot}
-      onSave={!saving ? onSave : null}
+      onSave={canSave ? onSaveSync : null}
       requestType
     >
       <Redirect

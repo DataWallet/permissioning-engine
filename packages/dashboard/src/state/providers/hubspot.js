@@ -1,8 +1,17 @@
 import {useState, useEffect, useMemo} from 'react';
 import {createContainer} from 'unstated-next';
+import get from 'lodash/get';
 import nanoid from 'nanoid';
+
 import Company from '../company';
 import UseCases from '../use-cases';
+
+function hasChanged(apiSettings, synced) {
+  const apiSynced = get(apiSettings, 'hubspot.permissions.synced', {});
+  const keys = Object.keys({...apiSynced, ...synced});
+
+  return keys.some(key => apiSynced[key] !== synced[key]);
+}
 
 export function useHubspot() {
   const {
@@ -25,10 +34,8 @@ export function useHubspot() {
   }, [fetchAllUseCases]);
 
   useEffect(() => {
-    const hubspotSettings = apiSettings.hubspot || {};
-    const permissions = hubspotSettings.permissions || {};
-
-    setSynced(permissions.synced || []);
+    const apiSynced = get(apiSettings, 'hubspot.permissions.synced', []);
+    setSynced(apiSynced);
   }, [apiSettings]);
 
   const detailedSynced = useMemo(() => {
@@ -36,6 +43,9 @@ export function useHubspot() {
 
     Object.keys(synced).forEach(id => {
       const [selectedUseCase, hubspotColumn] = synced[id];
+
+      if (!allUseCases[selectedUseCase]) return;
+
       const useCaseDetail = allUseCases[selectedUseCase];
 
       details[id] = {
@@ -50,12 +60,10 @@ export function useHubspot() {
     return details;
   }, [synced, allUseCases]);
 
-  async function saveChanges(changes) {
-    await saveApiSettings('hubspot', changes);
-  }
+  const canSave = !savingApiSettings && hasChanged(apiSettings, synced);
 
-  function onSave() {
-    saveChanges({requestType: 'sync', synced});
+  function onSaveSync() {
+    saveApiSettings('hubspot', {requestType: 'permissions', synced});
   }
 
   function onSubmitSync(useCase, hubspotColumn, id = nanoid(6)) {
@@ -77,7 +85,8 @@ export function useHubspot() {
     useCases: allUseCases,
     apiSettings: apiSettings.hubspot,
     saving: savingApiSettings,
-    onSave,
+    canSave,
+    onSaveSync,
     onSubmitSync,
     onDeleteSync,
   };
