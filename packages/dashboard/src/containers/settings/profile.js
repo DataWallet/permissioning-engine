@@ -1,16 +1,18 @@
 import React, {useEffect, useState} from 'react';
 import {isEmail} from 'validator';
-import {Box, Markdown} from 'grommet';
+import {Box, Markdown, Keyboard} from 'grommet';
 import Content from '@datawallet/ui/components/dashboard/content';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Button from '@datawallet/ui/components/button';
 import FormattedText from '@datawallet/ui/components/formatted-text';
 import FormField from '@datawallet/ui/components/form-field';
+import ConfirmModal from '@datawallet/ui/modals/confirm';
 import User from '../../state/user';
 
 function Profile() {
   const {user, update} = User.useContainer();
   const [savingUpdate, setSavingUpdate] = useState(false);
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState('');
   const [name, setName] = useState('');
@@ -34,17 +36,23 @@ function Profile() {
     }
   }, [email]);
 
+  useEffect(() => {
+    if (!showConfirmModal) {
+      setCurrentPassword('');
+      setFetchError('');
+    }
+  }, [showConfirmModal]);
+
   const isPristine =
     email &&
     email === user.email &&
     (name && name === user.name) &&
     !newPassword;
   const passwordsDifferent = newPassword !== newPasswordRepeat;
-  const showPasswordSection =
-    email && !emailError && name && !passwordsDifferent && !isPristine;
-  const disabled = isPristine || passwordsDifferent || !currentPassword;
+  const disabled = isPristine || passwordsDifferent;
 
   function resetForm() {
+    setShowConfirmModal(false);
     setEmailError(null);
     setNewPassword('');
     setNewPasswordRepeat('');
@@ -53,7 +61,7 @@ function Profile() {
   }
 
   async function onSaveChanges() {
-    if (disabled) {
+    if (!currentPassword) {
       return;
     }
     setSavingUpdate(true);
@@ -104,117 +112,137 @@ function Profile() {
             <Button
               disabled={disabled}
               primary
-              onClick={onSaveChanges}
+              onClick={() => setShowConfirmModal(true)}
               label={
                 <FormattedText
                   color="light-1"
                   id="settings.profile.save-btn"
                   size="large"
-                  defaultMessage="Save changes"
+                  defaultMessage={savingUpdate ? 'Saving…' : 'Save changes'}
                 />
               }
             />
           </Box>
         )}
         render={() => (
-          <Box flex={{shrink: 0}} pad={{top: 'medium'}}>
-            <Box pad="large" border={{side: 'top', color: 'light-2'}}>
-              <FormField
-                disabled={savingUpdate}
-                value={name}
-                placeholder="Display name"
-                error={
-                  user.name && !name ? 'You cannot have no display name' : null
-                }
-                onChange={evt => setName(evt.target.value)}
-                type="text"
-                name="name"
-              />
+          <Keyboard
+            onEnter={() => {
+              if (!disabled) {
+                setShowConfirmModal(true);
+              }
+            }}
+          >
+            <Box flex={{shrink: 0}} pad={{top: 'medium'}}>
+              <Box pad="large" border={{side: 'top', color: 'light-2'}}>
+                <FormField
+                  disabled={savingUpdate}
+                  value={name}
+                  placeholder="Display name"
+                  error={
+                    user.name && !name
+                      ? 'You cannot have no display name'
+                      : null
+                  }
+                  onChange={evt => setName(evt.target.value)}
+                  type="text"
+                  name="name"
+                />
+              </Box>
+              <Box pad="large" border={{side: 'top', color: 'light-2'}}>
+                <FormField
+                  disabled={savingUpdate}
+                  value={email}
+                  placeholder="Email address"
+                  error={
+                    user.email && !email
+                      ? 'You cannot have no email address'
+                      : emailError
+                  }
+                  onChange={evt => setEmail(evt.target.value)}
+                  type="email"
+                  autoComplete="username"
+                  name="email"
+                />
+              </Box>
+              <Box
+                pad="large"
+                gap="medium"
+                border={{side: 'top', color: 'light-2'}}
+              >
+                <FormattedText
+                  color="dark-1"
+                  id="settings.profile.new-pwd"
+                  size="xlarge"
+                  defaultMessage="Change password"
+                />
+                <FormField
+                  disabled={savingUpdate}
+                  value={newPassword}
+                  placeholder="New password"
+                  onChange={evt => setNewPassword(evt.target.value)}
+                  type="password"
+                  autoComplete="new-password"
+                  name="new-password"
+                />
+                <FormField
+                  disabled={savingUpdate}
+                  value={newPasswordRepeat}
+                  error={
+                    newPassword && newPasswordRepeat && passwordsDifferent
+                      ? 'Both passwords must be identical'
+                      : null
+                  }
+                  placeholder="Repeat new password"
+                  onChange={evt => setNewPasswordRepeat(evt.target.value)}
+                  type="password"
+                  autoComplete="new-password"
+                  name="new-password"
+                />
+              </Box>
             </Box>
-            <Box pad="large" border={{side: 'top', color: 'light-2'}}>
-              <FormField
-                disabled={savingUpdate}
-                value={email}
-                placeholder="Email address"
-                error={
-                  user.email && !email
-                    ? 'You cannot have no email address'
-                    : emailError
-                }
-                onChange={evt => setEmail(evt.target.value)}
-                type="email"
-                autoComplete="username"
-                name="email"
-              />
-            </Box>
-            <Box
-              pad="large"
-              gap="medium"
-              border={{side: 'top', color: 'light-2'}}
-            >
-              <FormattedText
-                color="dark-1"
-                id="settings.profile.new-pwd"
-                size="xlarge"
-                defaultMessage="Change password"
-              />
-              <FormField
-                disabled={savingUpdate}
-                value={newPassword}
-                placeholder="New password"
-                onChange={evt => setNewPassword(evt.target.value)}
-                type="password"
-                autoComplete="new-password"
-                name="new-password"
-              />
-              <FormField
-                disabled={savingUpdate}
-                value={newPasswordRepeat}
-                error={
-                  newPassword && newPasswordRepeat && passwordsDifferent
-                    ? 'Both passwords must be identical'
-                    : null
-                }
-                placeholder="Repeat new password"
-                onChange={evt => setNewPasswordRepeat(evt.target.value)}
-                type="password"
-                autoComplete="new-password"
-                name="new-password"
-              />
-            </Box>
-            <Box
-              pad="large"
-              gap="medium"
-              border={{side: 'top', color: 'light-2'}}
-              background={showPasswordSection ? null : 'light-2'}
-              round={{corner: 'bottom', size: '22px'}}
-            >
-              <FormattedText
-                color={showPasswordSection ? 'dark-1' : 'dark-4'}
-                id="settings.profile.new-pwd"
-                size="xlarge"
-                defaultMessage="Confirm with password"
-              />
-              <FormattedText
-                color={showPasswordSection ? 'dark-1' : 'dark-4'}
-                id="member-removal-modal-body"
-                defaultMessage={`As you're about to change important information, for your security we require you to re-enter your **current** password.`}
-                as={Markdown}
-              />
-              <FormField
-                disabled={savingUpdate || !showPasswordSection}
-                value={currentPassword}
-                placeholder="Current password"
-                error={fetchError}
-                onChange={evt => setCurrentPassword(evt.target.value)}
-                type="password"
-                autoComplete="current-password"
-                name="current-password"
-              />
-            </Box>
-          </Box>
+          </Keyboard>
         )}
       />
+      {showConfirmModal && (
+        <ConfirmModal
+          disabled={savingUpdate || !currentPassword}
+          confirmText={savingUpdate ? 'Saving…' : 'Confirm'}
+          cancelText="Cancel"
+          onDismiss={() => setShowConfirmModal(false)}
+          onConfirm={onSaveChanges}
+          renderHeader={() => (
+            <FormattedText
+              size="xxlarge"
+              weight="500"
+              margin={{bottom: 'xsmall'}}
+              id="member-removal-modal-header"
+              defaultMessage="Confirm with password"
+            />
+          )}
+          renderBody={() => (
+            <Keyboard onEnter={onSaveChanges}>
+              <Box gap="large">
+                <FormattedText
+                  color="dark-1"
+                  id="member-removal-modal-body"
+                  defaultMessage={`As you're about to change important information, for your security we require you to re-enter your **current** password.`}
+                  as={Markdown}
+                />
+                <FormField
+                  disabled={savingUpdate}
+                  value={currentPassword}
+                  placeholder="Current password"
+                  error={fetchError}
+                  onChange={evt => setCurrentPassword(evt.target.value)}
+                  type="password"
+                  autoComplete="current-password"
+                  name="current-password"
+                />
+              </Box>
+            </Keyboard>
+          )}
+        />
+      )}
     </Content>
   );
 }
