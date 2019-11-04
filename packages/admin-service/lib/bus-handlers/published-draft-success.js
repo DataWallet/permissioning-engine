@@ -1,3 +1,5 @@
+import {PublishedDraftSuccess} from '@datawallet/bus-stop/lib/messages/draft';
+import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import uploadJSON from '@datawallet/common/node/aws/upload-json';
 import {isLive} from '@datawallet/constants/environment';
 import {
@@ -6,8 +8,6 @@ import {
 } from '@datawallet/constants/urls';
 import {aws} from '../config';
 import {findById} from '../models/company';
-import {PublishedDraftSuccess} from '@datawallet/bus-stop/lib/messages/draft';
-import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 
 const awsCredentials = isLive
   ? {}
