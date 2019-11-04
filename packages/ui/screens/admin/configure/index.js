@@ -22,6 +22,7 @@ export default function Configure({
   tipText,
   addBtnConfig,
   onSectionEditClick,
+  locked,
 }) {
   return (
     <RoundedBox
@@ -30,6 +31,7 @@ export default function Configure({
         <ConfigurationBox
           id={configBoxId}
           data={data}
+          locked={locked}
           fetching={fetching}
           onDataEditClick={onDataEditClick}
           onDataDeleteClick={onDataDeleteClick}
@@ -79,6 +81,7 @@ Configure.defaultProps = {
   data: null,
   addBtnConfig: null,
   sectionDescription: null,
+  locked: false,
 };
 
 Configure.propTypes = {
@@ -100,4 +103,5 @@ Configure.propTypes = {
     title: PropTypes.string.isRequired,
   }),
   tipText: PropTypes.string.isRequired,
+  locked: PropTypes.bool,
 };

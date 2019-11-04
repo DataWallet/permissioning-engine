@@ -26,8 +26,8 @@ const Input = styled.input`
   font-weight: 400;
   padding-top: 29px;
   padding-bottom: 16px;
-  padding-top: ${p => (p.value ? '28px' : '20px')};
-  padding-bottom: ${p => (p.value ? '12px' : '20px')};
+  padding-top: ${p => (p.value && p.placeholder ? '28px' : '20px')};
+  padding-bottom: ${p => (p.value && p.placeholder ? '12px' : '20px')};
   padding-left: 22px;
   padding-right: 24px;
   border: 2px solid
