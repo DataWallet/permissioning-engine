@@ -12,7 +12,8 @@ import createExpressApp from '@datawallet/common/node/service-base';
 
 import * as strategies from './strategies';
 import * as routes from './routes';
-import * as busMessagesHandlers from './bus-handlers';
+import cosmosNewRequestOkHandler from './bus-handlers/cosmos-new-request-ok';
+import cosmosPublishedDraftSuccessHandler from './bus-handlers/published-draft-success';
 
 const serviceName = 'admin-service';
 const log = debug(`${serviceName}:index`);
@@ -22,22 +23,8 @@ createExpressApp({
   frontendURL: server.frontendURL,
   port: server.port,
   busMessagesHandlers: {
-    [TOPICS.COSMOS_NEW_REQUEST_OK]: async (message, {accept, reject}) => {
-      try {
-        await busMessagesHandlers.cosmosNewRequestOkHandler(message);
-        accept();
-      } catch (e) {
-        reject(e);
-      }
-    },
-    [TOPICS.PUBLISHED_DRAFT_SUCCESS]: async (message, {accept, reject}) => {
-      try {
-        await busMessagesHandlers.cosmosPublishedDraftSuccessHandler(message);
-        accept();
-      } catch (e) {
-        reject(e);
-      }
-    },
+    [TOPICS.COSMOS_NEW_REQUEST_OK]: cosmosNewRequestOkHandler,
+    [TOPICS.PUBLISHED_DRAFT_SUCCESS]: cosmosPublishedDraftSuccessHandler,
   },
   passportStrategies: strategies,
   postgres: {

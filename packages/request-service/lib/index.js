@@ -29,13 +29,7 @@ createExpressApp({
   frontendURL,
 
   busMessagesHandlers: {
-    [TOPICS.COSMOS_UPDATE_REQUEST_STATUS_OK]: async (
-      message,
-      {accept, reject},
-    ) =>
-      handleUpdateRequest(message)
-        .then(() => accept())
-        .catch(e => reject(e)),
+    [TOPICS.COSMOS_UPDATE_REQUEST_STATUS_OK]: handleUpdateRequest,
   },
 })
   .then(app => {

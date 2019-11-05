@@ -29,7 +29,7 @@ import {isLive} from '@datawallet/constants/environment';
 import {WEBHOOK_URL, DATA_UPLOAD_BUCKET} from '@datawallet/constants/urls';
 import {STATUSES} from '@datawallet/constants/cosmos';
 import {send} from '@datawallet/bus-stop';
-import {updateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
+import {UpdateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
 import {aws} from '../../config';
 import fetchSalesforce from './fetch';
 import getCredentials from './credentials';
@@ -290,7 +290,7 @@ ${new Date().toUTCString()}
   }
 
   await send(
-    updateRequestStatus({
+    UpdateRequestStatus.serialize({
       correlationId,
       userId,
       requestId,

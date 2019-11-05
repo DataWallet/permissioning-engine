@@ -1,5 +1,5 @@
 import {send} from '@datawallet/bus-stop';
-import {newCompany} from '@datawallet/bus-stop/lib/messages/company';
+import {NewCompany} from '@datawallet/bus-stop/lib/messages/company';
 import {createCompany} from '../lib/models/company';
 
 const companyName = process.argv[2];
@@ -11,7 +11,7 @@ const cosmosRestUrl = process.argv[3];
   }
 
   const company = await createCompany({name: companyName});
-  await send(newCompany({id: company.id, cosmosRestUrl}));
+  await send(NewCompany.serialize({id: company.id, cosmosRestUrl}));
 })()
   .then(() => process.exit(0))
   .catch(e => {

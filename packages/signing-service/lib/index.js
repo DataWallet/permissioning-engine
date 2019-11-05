@@ -29,21 +29,9 @@ createExpressApp({
     schemaName: config.postgresSchema,
   },
   busMessagesHandlers: {
-    [TOPICS.NEW_REQUEST]: [
-      ensureUserExists,
-      async (message, {accept, reject}, {wallet, cluster}) =>
-        handleNewRequest(message, {wallet, cluster})
-          .then(() => accept())
-          .catch(e => reject(e)),
-    ],
-    [TOPICS.UPDATE_REQUEST_STATUS]: async (message, {accept, reject}) =>
-      handleUpdateRequest(message)
-        .then(() => accept())
-        .catch(e => reject(e)),
-    [TOPICS.NEW_COMPANY]: async (message, {accept, reject}) =>
-      handleNewCompany(message)
-        .then(() => accept())
-        .catch(e => reject(e)),
+    [TOPICS.NEW_REQUEST]: [ensureUserExists, handleNewRequest],
+    [TOPICS.UPDATE_REQUEST_STATUS]: handleUpdateRequest,
+    [TOPICS.NEW_COMPANY]: handleNewCompany,
     [TOPICS.NEW_PUBLISHED_DRAFT]: [ensureUserExists, handleNewPublishedDraft],
     [TOPICS.USER_CHOICE_CHANGE]: [ensureUserExists, handleUserChoiceChange],
   },

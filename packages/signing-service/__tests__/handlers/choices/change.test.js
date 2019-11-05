@@ -1,8 +1,8 @@
 import test from 'ava';
 import sinon from 'sinon';
 import * as bus from '@datawallet/bus-stop';
-import {newUserChoiceChange} from '@datawallet/bus-stop/lib/messages/usecase';
-import {newCosmosUserChoiceChangeOK} from '@datawallet/bus-stop/lib/messages/cosmos';
+import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
+import {CosmosUserChoiceChangeOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import * as cosmosService from '../../../lib/services/cosmos/send-signed-message';
 import * as cosmosFetch from '../../../lib/services/cosmos/cosmos-fetch';
 import handleUserChoiceChange, {
@@ -10,9 +10,9 @@ import handleUserChoiceChange, {
 } from '../../../lib/handlers/user-choice-change';
 
 test('opt in produces correct cosmos message', t => {
-  const userId = 'userId',
-    useCaseId = 'useCaseId',
-    sender = 'xxx';
+  const userId = 'userId';
+  const useCaseId = 'useCaseId';
+  const sender = 'xxx';
 
   t.deepEqual(
     {
@@ -33,9 +33,9 @@ test('opt in produces correct cosmos message', t => {
 });
 
 test('opt out produces correct cosmos message', t => {
-  const userId = 'userId',
-    useCaseId = 'useCaseId',
-    sender = 'xxx';
+  const userId = 'userId';
+  const useCaseId = 'useCaseId';
+  const sender = 'xxx';
 
   t.deepEqual(
     {
@@ -56,12 +56,12 @@ test('opt out produces correct cosmos message', t => {
 });
 
 test('handles a choice change', async t => {
-  const userId = 'xxx',
-    companyId = 'yyy',
-    correlationId = 'zzz',
-    useCaseId = 'kkk',
-    useCaseName = 'use-case-name',
-    optIn = true;
+  const userId = 'xxx';
+  const companyId = 'yyy';
+  const correlationId = 'zzz';
+  const useCaseId = 'kkk';
+  const useCaseName = 'use-case-name';
+  const optIn = true;
 
   const wallet = {
     cosmosAddress: 'cosmosAddress',
@@ -111,7 +111,7 @@ test('handles a choice change', async t => {
   const accept = sinon.spy();
   const reject = sinon.spy();
 
-  const message = newUserChoiceChange({
+  const message = UserChoiceChange.serialize({
     userId,
     companyId,
     useCaseId,
@@ -126,7 +126,7 @@ test('handles a choice change', async t => {
   t.true(accept.called);
   t.true(busSend.called);
   t.deepEqual(
-    newCosmosUserChoiceChangeOK({
+    CosmosUserChoiceChangeOk.serialize({
       userId,
       companyId,
       correlationId,

@@ -1,5 +1,5 @@
 import test from 'ava';
-import {useCaseFactory} from './factories';
+import {useCaseFactory} from '@datawallet/common/node/tests/factories';
 import {selectCurrentRecordsInDraft} from '../../../lib/handlers/new-published-draft';
 
 test('selectCurrentRecordsInDraft', t => {

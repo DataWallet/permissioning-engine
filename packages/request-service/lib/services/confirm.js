@@ -1,7 +1,7 @@
 import debug from 'debug';
 
 import {send} from '@datawallet/bus-stop';
-import {newRequest} from '@datawallet/bus-stop/lib/messages/request';
+import {NewRequest} from '@datawallet/bus-stop/lib/messages/request';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 
 import {getUser, CONFIRMED, updateUserColumn} from '../models/user';
@@ -64,7 +64,7 @@ export default async function confirm(req, res) {
     if (isFullyConfirmed(user)) {
       user = await updateUserColumn(id, 'status', CONFIRMED);
       await send(
-        newRequest({
+        NewRequest.serialize({
           type: ACTIONS.LOOKUP,
           requestId: user.id, // todo: maybe change user table to pending_requests or just requests
           userId: user.id,

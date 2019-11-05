@@ -6,13 +6,16 @@ import {
   NewPublishedDraft,
   PublishedDraftSuccess,
 } from '@datawallet/bus-stop/lib/messages/draft';
-import {dataPointGroupFactory, useCaseFactory} from './factories';
+import {
+  dataPointGroupFactory,
+  useCaseFactory,
+} from '@datawallet/common/node/tests/factories';
 import * as dataPointGroupMethods from '../../../lib/methods/data-point-groups';
 import * as useCaseMethods from '../../../lib/methods/use-cases';
 import * as cosmosService from '../../../lib/services/cosmos/send-signed-message';
 import handleNewPublishedDraft from '../../../lib/handlers/new-published-draft';
 
-test('createMessagesFromDraft', async t => {
+test('handlePublishedDraft', async t => {
   const dataPointGroup1 = dataPointGroupFactory('dg1');
   const dataPointGroup2 = dataPointGroupFactory('dg2');
   const dataPointGroup3 = dataPointGroupFactory('dg3');
@@ -33,6 +36,7 @@ test('createMessagesFromDraft', async t => {
   useCase4Draft.dataPointGroups = [dataPointGroup4, dataPointGroup5];
 
   const draft = {
+    categories: [],
     useCases: [useCase1Draft, useCase3Draft, useCase4Draft],
     dataPointGroups: [
       dataPointGroup1,
@@ -40,6 +44,12 @@ test('createMessagesFromDraft', async t => {
       dataPointGroup4,
       dataPointGroup5,
     ],
+    dataSources: [],
+    dataDisplayOrder: {
+      dataSources: [],
+      dataPointGroups: [],
+      useCaseCategories: [],
+    },
   };
 
   const getDataPointGroups = sinon
@@ -79,29 +89,43 @@ test('createMessagesFromDraft', async t => {
 
   const message = NewPublishedDraft.serialize(draft);
 
-  await handleNewPublishedDraft(message, {accept, reject});
+  await handleNewPublishedDraft(
+    message,
+    {accept, reject},
+    {log: {error: t.log}, cluster: {cosmosRestUrl: 'asdf'}},
+  );
 
   const sender = 'cosmos1xrrz0ex7zsvqfg3twdjx9m3zjmk36fnqe4wpgu';
+
+  const omitDraftOnlyFieldsFromUseCases = R.omit([
+    'dataPointGroups',
+    'useCaseCategoryId',
+  ]);
+
+  const omitDraftOnlyFieldsFromDataPointGroups = R.omit([
+    'dataObjectId',
+    'dataSources',
+  ]);
 
   const expectedCosmosMessages = [
     {
       type: 'permissions/AddUseCase',
       value: {
-        ...R.dissoc('dataPointGroups', useCase4Draft),
+        ...omitDraftOnlyFieldsFromUseCases(useCase4Draft),
         sender,
       },
     },
     {
       type: 'permissions/UpdateUseCase',
       value: {
-        ...R.dissoc('dataPointGroups', useCase1Draft),
+        ...omitDraftOnlyFieldsFromUseCases(useCase1Draft),
         sender,
       },
     },
     {
       type: 'permissions/UpdateUseCase',
       value: {
-        ...R.dissoc('dataPointGroups', useCase3Draft),
+        ...omitDraftOnlyFieldsFromUseCases(useCase3Draft),
         sender,
       },
     },
@@ -115,28 +139,28 @@ test('createMessagesFromDraft', async t => {
     {
       type: 'permissions/AddDataPointGroup',
       value: {
-        ...dataPointGroup6,
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup6),
         sender,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
-        ...dataPointGroup1,
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup1),
         sender,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
-        ...dataPointGroup4,
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup4),
         sender,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
-        ...dataPointGroup5,
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup5),
         sender,
       },
     },

@@ -1,3 +1,5 @@
+import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
+import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {getAllByCompanyId} from '../models/third-party-integrations';
 
 import * as trello from '../providers/trello';
@@ -32,27 +34,61 @@ const handlers = {
   trello: trello.openTicket,
 };
 
-export default async function cosmosNewRequestOkHandler({
-  body: {requestId, userId, companyId, type, payload},
-  correlationId,
-}) {
-  const serviceName = await getTicketIntegrationService({
+export default async function cosmosNewRequestOkHandler(
+  msg,
+  {accept, reject},
+  {log},
+) {
+  const report = CosmosNewRequestOk.validate(msg);
+  if (report.hasErrors) {
+    const errorMessage = `Invalid CosmosNewRequestOk message: ${report.toString()}`;
+    log.error(new Error(errorMessage));
+    reject({
+      condition: PRECONDITION_FAILED,
+      description: errorMessage,
+    });
+    return;
+  }
+
+  accept();
+
+  const {
     companyId,
-    action: type,
-  });
+    correlationId,
+    payload,
+    requestId,
+    type,
+    userId,
+  } = CosmosNewRequestOk.parse(msg);
+
+  let serviceName;
+  try {
+    serviceName = await getTicketIntegrationService({
+      companyId,
+      action: type,
+    });
+  } catch (e) {
+    log.error(e);
+    return;
+  }
 
   const method = handlers[serviceName];
   if (!method) {
-    throw new Error(`No settings found for serviceName: ${serviceName}`);
+    log.error(new Error(`No settings found for serviceName: ${serviceName}`));
+    return;
   }
 
-  await method({
-    action: type,
-    companyId,
-    requestId,
-    userId,
-    dataPoints: payload && payload.dataPointGroupIds,
-    lookupData: payload && payload.lookupData,
-    correlationId,
-  });
+  try {
+    await method({
+      action: type,
+      companyId,
+      requestId,
+      userId,
+      dataPoints: payload && payload.dataPointGroupIds,
+      lookupData: payload && payload.lookupData,
+      correlationId,
+    });
+  } catch (e) {
+    log.error(e);
+  }
 }

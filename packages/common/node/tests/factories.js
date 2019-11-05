@@ -6,10 +6,14 @@ export const useCaseFactory = (id, optInByDefault) => ({
   requiredMessage: `Required Message ${id}`,
   warningMessage: `Warning Message ${id}`,
   optInByDefault: Boolean(optInByDefault),
+  useCaseCategoryId: `Use Case Category Id ${id}`,
+  dataPointGroups: [],
 });
 
 export const dataPointGroupFactory = id => ({
   id,
   name: `Name ${id}`,
   description: `Description ${id}`,
+  dataObjectId: `Data Object ${id}`,
+  dataSources: [],
 });

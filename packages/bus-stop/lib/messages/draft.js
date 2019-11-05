@@ -1,4 +1,130 @@
+import validatorFactory from './utils/validator-factory';
 import TOPICS from '../topics';
+
+const categorySchema = {
+  type: 'object',
+  properties: {
+    id: {type: 'string'},
+    name: {type: 'string'},
+    description: {type: 'string'},
+    useCasesDisplayOrder: {
+      type: 'array',
+      items: {type: 'string'},
+    },
+  },
+  required: ['id', 'name', 'description', 'useCasesDisplayOrder'],
+  additionalProperties: false,
+};
+
+const dataSourceSchema = {
+  type: 'object',
+  properties: {
+    id: {type: 'string'},
+    name: {type: 'string'},
+    description: {type: 'string'},
+  },
+  required: ['id', 'name', 'description'],
+  additionalProperties: false,
+};
+
+const dataPointGroupSchema = {
+  type: 'object',
+  properties: {
+    id: {type: 'string'},
+    name: {type: 'string'},
+    description: {type: 'string'},
+    dataObjectId: {type: 'string'},
+    dataSources: {
+      type: 'array',
+      items: dataSourceSchema,
+    },
+  },
+  required: ['id', 'name', 'description', 'dataObjectId', 'dataSources'],
+  additionalProperties: false,
+};
+
+const useCaseSchema = {
+  type: 'object',
+  properties: {
+    id: {type: 'string'},
+    name: {type: 'string'},
+    shortDescription: {type: 'string'},
+    longDescription: {type: 'string'},
+    optInByDefault: {type: 'boolean'},
+    warningMessage: {type: 'string'},
+    requiredMessage: {type: 'string'},
+    useCaseCategoryId: {type: 'string'},
+    dataPointGroups: {
+      type: 'array',
+      items: dataPointGroupSchema,
+    },
+  },
+  required: [
+    'id',
+    'name',
+    'shortDescription',
+    'longDescription',
+    'optInByDefault',
+    'warningMessage',
+    'requiredMessage',
+    'useCaseCategoryId',
+    'dataPointGroups',
+  ],
+  additionalProperties: false,
+};
+
+const displayOrderDefinitionSchema = {
+  type: 'object',
+  properties: {
+    dataSources: {
+      type: 'array',
+      items: {type: 'string'},
+    },
+    dataPointGroups: {
+      type: 'array',
+      items: {type: 'string'},
+    },
+    useCaseCategories: {
+      type: 'array',
+      items: {type: 'string'},
+    },
+  },
+  required: ['dataSources', 'dataPointGroups', 'useCaseCategories'],
+  additionalProperties: false,
+};
+
+const draftSchema = {
+  type: 'object',
+  properties: {
+    categories: {
+      type: 'array',
+      items: categorySchema,
+    },
+    useCases: {
+      type: 'array',
+      items: useCaseSchema,
+    },
+    dataSources: {
+      type: 'array',
+      items: dataSourceSchema,
+    },
+    dataPointGroups: {
+      type: 'array',
+      items: dataPointGroupSchema,
+    },
+    dataDisplayOrder: displayOrderDefinitionSchema,
+    userId: {type: 'string'},
+    companyId: {type: 'string'},
+  },
+  required: [
+    'categories',
+    'useCases',
+    'dataSources',
+    'dataPointGroups',
+    'dataDisplayOrder',
+  ],
+  additionalProperties: false,
+};
 
 /**
  * @typedef {{id: string, name: string, description: string, useCasesDisplayOrder: number[]}} Category
@@ -30,6 +156,8 @@ function parseNewPublishedDraft(message) {
 export const NewPublishedDraft = {
   serialize: newPublishedDraft,
   parse: parseNewPublishedDraft,
+  schema: draftSchema,
+  validate: validatorFactory(draftSchema),
 };
 
 export const PublishedDraftSuccess = {
@@ -46,4 +174,7 @@ export const PublishedDraftSuccess = {
    * @returns {Draft}
    */
   parse: message => message.body,
+
+  schema: draftSchema,
+  validate: validatorFactory(draftSchema),
 };

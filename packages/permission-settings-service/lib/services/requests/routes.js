@@ -2,7 +2,7 @@ import {Router} from 'express';
 import passport from 'passport';
 
 import {send} from '@datawallet/bus-stop/lib';
-import {newRequest} from '@datawallet/bus-stop/lib/messages/request';
+import {NewRequest} from '@datawallet/bus-stop/lib/messages/request';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 
 import {createRequest, getRequests} from './models/request';
@@ -50,7 +50,7 @@ router
       });
 
       await send(
-        newRequest({
+        NewRequest.serialize({
           userId,
           companyId,
           requestId: request.id,

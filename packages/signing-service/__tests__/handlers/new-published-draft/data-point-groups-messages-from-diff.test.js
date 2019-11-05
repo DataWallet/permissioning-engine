@@ -1,5 +1,6 @@
 import test from 'ava';
-import {dataPointGroupFactory} from './factories';
+import * as R from 'ramda';
+import {dataPointGroupFactory} from '@datawallet/common/node/tests/factories';
 import {dataPointGroupMessagesFromDiff} from '../../../lib/handlers/new-published-draft';
 
 test('dataPointGroupsMessagesFromDiff', t => {
@@ -16,18 +17,32 @@ test('dataPointGroupsMessagesFromDiff', t => {
 
   const messages = dataPointGroupMessagesFromDiff(d);
 
+  const omitDraftOnlyFieldsFromDataPointGroups = R.omit([
+    'dataObjectId',
+    'dataSources',
+  ]);
+
   t.deepEqual(messages, [
     {
       type: 'permissions/AddDataPointGroup',
-      value: {...dataPointGroup1, sender: undefined},
+      value: {
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup1),
+        sender: undefined,
+      },
     },
     {
       type: 'permissions/AddDataPointGroup',
-      value: {...dataPointGroup4, sender: undefined},
+      value: {
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup4),
+        sender: undefined,
+      },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
-      value: {...dataPointGroup2, sender: undefined},
+      value: {
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup2),
+        sender: undefined,
+      },
     },
     {
       type: 'permissions/RemoveDataPointGroup',

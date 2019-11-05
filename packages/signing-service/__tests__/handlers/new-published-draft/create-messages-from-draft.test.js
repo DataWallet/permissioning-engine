@@ -1,6 +1,9 @@
 import test from 'ava';
 import * as R from 'ramda';
-import {dataPointGroupFactory, useCaseFactory} from './factories';
+import {
+  dataPointGroupFactory,
+  useCaseFactory,
+} from '@datawallet/common/node/tests/factories';
 import {createMessagesFromDraft} from '../../../lib/handlers/new-published-draft';
 
 test('createMessagesFromDraft', t => {
@@ -54,25 +57,30 @@ test('createMessagesFromDraft', t => {
 
   const messages = createMessagesFromDraft(current, draft);
 
+  const omitDraftOnlyFieldsFromDataPointGroups = R.omit([
+    'dataObjectId',
+    'dataSources',
+  ]);
+
   t.deepEqual(messages, [
     {
       type: 'permissions/AddUseCase',
       value: {
-        ...R.dissoc('dataPointGroups', useCase4Draft),
+        ...R.omit(['dataPointGroups', 'useCaseCategoryId'], useCase4Draft),
         sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateUseCase',
       value: {
-        ...R.dissoc('dataPointGroups', useCase1Draft),
+        ...R.omit(['dataPointGroups', 'useCaseCategoryId'], useCase1Draft),
         sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateUseCase',
       value: {
-        ...R.dissoc('dataPointGroups', useCase3Draft),
+        ...R.omit(['dataPointGroups', 'useCaseCategoryId'], useCase3Draft),
         sender: undefined,
       },
     },
@@ -86,28 +94,28 @@ test('createMessagesFromDraft', t => {
     {
       type: 'permissions/AddDataPointGroup',
       value: {
-        ...dataPointGroup6,
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup6),
         sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
-        ...dataPointGroup1,
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup1),
         sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
-        ...dataPointGroup4,
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup4),
         sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
-        ...dataPointGroup5,
+        ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup5),
         sender: undefined,
       },
     },

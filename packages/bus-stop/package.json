@@ -13,24 +13,6 @@
   "files": [
     "lib"
   ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/DataWallet/permissioning-engine.git"
-  },
-  "scripts": {
-    "integration-test": "ava"
-  },
-  "bugs": {
-    "url": "https://github.com/DataWallet/permissioning-engine/issues"
-  },
-  "dependencies": {
-    "@datawallet/constants": "*",
-    "debug": "^4.1.1",
-    "rhea": "^1.0.10"
-  },
-  "devDependencies": {
-    "ava": "^2.4.0"
-  },
   "ava": {
     "babel": false,
     "compileEnhancements": true,
@@ -40,5 +22,29 @@
     "environmentVariables": {
       "TEST": "true"
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DataWallet/permissioning-engine.git"
+  },
+  "scripts": {
+    "integration-test": "ava __tests__/*.integration.js",
+    "test": "ava __tests__/**/*.test.js",
+    "test:watch": "ava __tests__/**/*.test.js --watch"
+  },
+  "bugs": {
+    "url": "https://github.com/DataWallet/permissioning-engine/issues"
+  },
+  "dependencies": {
+    "@datawallet/constants": "*",
+    "ajv": "^6.10.2",
+    "debug": "^4.1.1",
+    "ramda": "^0.26.1",
+    "rhea": "^1.0.10"
+  },
+  "devDependencies": {
+    "@datawallet/common": "^0.0.0",
+    "ava": "^2.4.0",
+    "json-schema-faker": "^0.5.0-rc23"
   }
 }
