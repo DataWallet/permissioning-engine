@@ -1,3 +1,4 @@
+import {isLive} from '@datawallet/constants/environment';
 import validatorFactory from './utils/validator-factory';
 import TOPICS from '../topics';
 
@@ -13,7 +14,7 @@ const categorySchema = {
     },
   },
   required: ['id', 'name', 'description', 'useCasesDisplayOrder'],
-  additionalProperties: false,
+  additionalProperties: isLive,
 };
 
 const dataSourceSchema = {
@@ -24,7 +25,7 @@ const dataSourceSchema = {
     description: {type: 'string'},
   },
   required: ['id', 'name', 'description'],
-  additionalProperties: false,
+  additionalProperties: isLive,
 };
 
 const dataPointGroupSchema = {
@@ -40,7 +41,7 @@ const dataPointGroupSchema = {
     },
   },
   required: ['id', 'name', 'description', 'dataObjectId', 'dataSources'],
-  additionalProperties: false,
+  additionalProperties: isLive,
 };
 
 const useCaseSchema = {
@@ -70,7 +71,7 @@ const useCaseSchema = {
     'useCaseCategoryId',
     'dataPointGroups',
   ],
-  additionalProperties: false,
+  additionalProperties: isLive,
 };
 
 const displayOrderDefinitionSchema = {
@@ -90,7 +91,7 @@ const displayOrderDefinitionSchema = {
     },
   },
   required: ['dataSources', 'dataPointGroups', 'useCaseCategories'],
-  additionalProperties: false,
+  additionalProperties: isLive,
 };
 
 const draftSchema = {
@@ -123,7 +124,7 @@ const draftSchema = {
     'dataPointGroups',
     'dataDisplayOrder',
   ],
-  additionalProperties: false,
+  additionalProperties: isLive,
 };
 
 /**
