@@ -14,6 +14,8 @@ import correlationIdTracking from './express-middleware/request-tracking';
 
 import busLoggingMiddlewareFactory from './bus-middleware/log';
 
+import metrics from './metrics';
+
 logger.token('user', req =>
   typeof req.user === 'object' && req.user
     ? req.user.id
@@ -58,6 +60,7 @@ export default async function createExpressApp({
     throw new Error(`Service bootstrap error:\`serviceName\` missing`);
   }
   const log = debug(`${serviceName}:service-base`);
+  const metricsLogger = metrics({serviceName});
   const app = express();
   app.set('port', port);
 
@@ -108,7 +111,10 @@ export default async function createExpressApp({
           } catch (e) {
             handlerLogger.log.error(e);
           }
-          handlerLogger.log.info(`Finished after ${Date.now() - start}ms\n`);
+
+          const end = Date.now() - start;
+          metricsLogger.timing(`bus_${topic}`, end);
+          handlerLogger.log.info(`Finished after ${end}ms\n`);
         };
 
         return {
