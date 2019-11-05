@@ -28,7 +28,9 @@ const buildKey = (dateString, blockHeight, companyId) => {
   const date = new Date(dateString);
   return `company=${companyId}/year=${date.getFullYear()}/month=${leadingZeroPad(
     date.getMonth() + 1,
-  )}/day=${leadingZeroPad(date.getDate())}/${blockHeight}.json`;
+  )}/day=${leadingZeroPad(
+    date.getDate(),
+  )}/${blockHeight}-${date.toISOString()}.json`;
 };
 
 const write = ({Bucket, Body, Key}) =>
@@ -64,7 +66,7 @@ export const getConfig = async () => {
 export const updateLastParsedBlock = (companyId, lastBlock) =>
   write({
     Bucket: aws.bucketName,
-    Body: lastBlock.toString(),
+    Body: lastBlock,
     Key: `${LAST_PARSED_FILE_NAME}/${companyId}`,
   });
 
@@ -75,7 +77,7 @@ export const getLastParsedBlock = async companyId => {
   };
   try {
     const data = await s3.getObject(params).promise();
-    return parseInt(data.Body.toString('utf-8'), 10);
+    return parseInt(JSON.parse(data.Body.toString()), 10);
   } catch (e) {
     if (e.code === 'NoSuchKey') {
       return PRE_INITIAL_BLOCK;
