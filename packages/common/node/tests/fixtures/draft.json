@@ -4,7 +4,7 @@
       "id": "1",
       "name": "qweqwe",
       "description": "qweqwe",
-      "useCasesDisplayOrder": [1]
+      "useCasesDisplayOrder": ["1"]
     }
   ],
   "useCases": [
@@ -22,7 +22,14 @@
           "dataObjectId": "12331231232",
           "description": "Billing history and payment methods.",
           "id": "1",
-          "name": "Financial information"
+          "name": "Financial information",
+          "dataSources": [
+            {
+              "id": "1",
+              "name": "ewrg",
+              "description": "erg"
+            }
+          ]
         }
       ]
     },
@@ -40,7 +47,14 @@
           "dataObjectId": "12431231232",
           "description": "Billing history and payment methods.",
           "id": "1",
-          "name": "Financial information"
+          "name": "Financial information",
+          "dataSources": [
+            {
+              "id": "1",
+              "name": "ewrg",
+              "description": "erg"
+            }
+          ]
         }
       ]
     }
@@ -57,13 +71,27 @@
       "id": "1",
       "name": "Name 1",
       "description": "Description 1",
-      "dataObjectId": "Data Object Id 1"
+      "dataObjectId": "Data Object Id 1",
+      "dataSources": [
+        {
+          "id": "1",
+          "name": "ewrg",
+          "description": "erg"
+        }
+      ]
     },
     {
       "id": "5",
       "name": "Name 5",
       "description": "Description 5",
-      "dataObjectId": "Data Object Id 5"
+      "dataObjectId": "Data Object Id 5",
+      "dataSources": [
+        {
+          "id": "1",
+          "name": "ewrg",
+          "description": "erg"
+        }
+      ]
     }
   ],
   "dataDisplayOrder": {
