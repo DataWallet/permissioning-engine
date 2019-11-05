@@ -21,18 +21,13 @@ const ListView = ({history: {push: redirect}, data, onRestoreClick}) => {
       </Box>
     );
   }
+  const sortedKeys = dataKeys.sort();
   return (
     <>
-      {dataKeys
-        .sort((a, b) => {
-          if (data[b].current === data[a].current) {
-            return (
-              new Date(data[b].createdAt).getTime() -
-              new Date(data[a].createdAt).getTime()
-            );
-          }
-          return data[b].current - data[a].current;
-        })
+      {sortedKeys
+        .slice()
+        .reverse()
+        .sort((a, b) => data[b].current - data[a].current)
         .map((key, i) => {
           const dataObj = data[key];
           const menuItems = [
@@ -50,6 +45,7 @@ const ListView = ({history: {push: redirect}, data, onRestoreClick}) => {
               },
             });
           }
+
           return (
             <Box
               key={key}
@@ -69,7 +65,9 @@ const ListView = ({history: {push: redirect}, data, onRestoreClick}) => {
                   <Box gap="small" flex={{shrink: 1}}>
                     <Box direction="row" gap="medium">
                       <Text weight={500} size="large">
-                        Version {dataObj.id}
+                        Version{' '}
+                        {sortedKeys.findIndex(id => id === String(dataObj.id)) +
+                          1}
                       </Text>
                       {dataObj.current && (
                         <Text color="primary" size="large" weight={500}>
