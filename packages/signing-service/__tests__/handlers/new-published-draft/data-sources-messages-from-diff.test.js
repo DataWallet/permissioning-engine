@@ -1,5 +1,6 @@
 import test from 'ava';
-import {dataSourceFactory} from './factories';
+import * as R from 'ramda';
+import {dataSourceFactory} from '@datawallet/common/node/tests/factories';
 import {
   createAndUpdateDataSourceMessagesFromDiff,
   deleteDataSourceMessagesFromDiff,
@@ -19,18 +20,29 @@ test('createAndUpdateDataSourcesMessagesFromDiff', t => {
 
   const messages = createAndUpdateDataSourceMessagesFromDiff(d);
 
+  const omitDraftOnlyFieldsFromDataSources = R.omit(['dataSources']);
+
   t.deepEqual(messages, [
     {
       type: 'permissions/AddDataSource',
-      value: {...dataSource1, sender: undefined},
+      value: {
+        ...omitDraftOnlyFieldsFromDataSources(dataSource1),
+        sender: undefined,
+      },
     },
     {
       type: 'permissions/AddDataSource',
-      value: {...dataSource4, sender: undefined},
+      value: {
+        ...omitDraftOnlyFieldsFromDataSources(dataSource4),
+        sender: undefined,
+      },
     },
     {
       type: 'permissions/UpdateDataSource',
-      value: {...dataSource2, sender: undefined},
+      value: {
+        ...omitDraftOnlyFieldsFromDataSources(dataSource2),
+        sender: undefined,
+      },
     },
   ]);
 });

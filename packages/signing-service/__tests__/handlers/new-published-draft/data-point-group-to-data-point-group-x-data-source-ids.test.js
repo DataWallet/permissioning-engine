@@ -1,5 +1,8 @@
 import test from 'ava';
-import {dataSourceFactory, dataPointGroupFactory} from './factories';
+import {
+  dataSourceFactory,
+  dataPointGroupFactory,
+} from '@datawallet/common/node/tests/factories';
 import {dataPointGroupsToDataPointGroupIdsXDataSourceIds} from '../../../lib/handlers/new-published-draft';
 
 test('dataPointGroupsToDataPointGroupIdsXDataSourceIds', t => {

@@ -1,18 +1,21 @@
 import test from 'ava';
-import {dataSourceFactory, dataPointGroupFactory} from './factories';
+import {
+  dataSourceFactory,
+  dataPointGroupFactory,
+} from '@datawallet/common/node/tests/factories';
 import {addDataSourceToDataPointGroupMessagesForUpdatedDataPointGroups} from '../../../lib/handlers/new-published-draft';
 
 test('addDataSourceToDataPointGroupMessagesForUpdatedDataPointGroups', t => {
-  const dataPointGroup1Current = dataPointGroupFactory('uc1');
-  const dataPointGroup2Current = dataPointGroupFactory('uc2');
-  const dataPointGroup3Current = dataPointGroupFactory('uc3');
+  const dataPointGroup1Current = dataPointGroupFactory('dg1');
+  const dataPointGroup2Current = dataPointGroupFactory('dg2');
+  const dataPointGroup3Current = dataPointGroupFactory('dg3');
 
-  const dataSource1 = dataSourceFactory('dg1');
-  const dataSource2 = dataSourceFactory('dg2');
-  const dataSource3 = dataSourceFactory('dg3');
-  const dataSource4 = dataSourceFactory('dg4');
-  const dataSource5 = dataSourceFactory('dg5');
-  const dataSource6 = dataSourceFactory('dg6');
+  const dataSource1 = dataSourceFactory('ds1');
+  const dataSource2 = dataSourceFactory('ds2');
+  const dataSource3 = dataSourceFactory('ds3');
+  const dataSource4 = dataSourceFactory('ds4');
+  const dataSource5 = dataSourceFactory('ds5');
+  const dataSource6 = dataSourceFactory('ds6');
 
   dataPointGroup1Current.dataSources = [dataSource1, dataSource2, dataSource3];
 
@@ -20,9 +23,9 @@ test('addDataSourceToDataPointGroupMessagesForUpdatedDataPointGroups', t => {
 
   dataPointGroup3Current.dataSources = [dataSource5, dataSource6];
 
-  const dataPointGroup1Draft = dataPointGroupFactory('uc1');
-  const dataPointGroup2Draft = dataPointGroupFactory('uc2');
-  const dataPointGroup3Draft = dataPointGroupFactory('uc3');
+  const dataPointGroup1Draft = dataPointGroupFactory('dg1');
+  const dataPointGroup2Draft = dataPointGroupFactory('dg2');
+  const dataPointGroup3Draft = dataPointGroupFactory('dg3');
 
   dataPointGroup1Draft.dataSources = [dataSource1, dataSource2, dataSource4];
 
@@ -39,24 +42,24 @@ test('addDataSourceToDataPointGroupMessagesForUpdatedDataPointGroups', t => {
     {
       type: 'permissions/AddDataSourceToDataPointGroup',
       value: {
-        dataPointGroupId: 'uc1',
-        dataSourceId: 'dg4',
+        dataPointGroupId: 'dg1',
+        dataSourceId: 'ds4',
         sender: undefined,
       },
     },
     {
       type: 'permissions/AddDataSourceToDataPointGroup',
       value: {
-        dataPointGroupId: 'uc2',
-        dataSourceId: 'dg5',
+        dataPointGroupId: 'dg2',
+        dataSourceId: 'ds5',
         sender: undefined,
       },
     },
     {
       type: 'permissions/RemoveDataSourceFromDataPointGroup',
       value: {
-        dataPointGroupId: 'uc1',
-        dataSourceId: 'dg3',
+        dataPointGroupId: 'dg1',
+        dataSourceId: 'ds3',
         sender: undefined,
       },
     },
