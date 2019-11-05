@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import Container from '@datawallet/ui/components/container';
+import Content from '@datawallet/ui/components/dashboard/content';
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import Configure from '@datawallet/ui/screens/admin/configure';
@@ -8,6 +9,7 @@ import Category from '@datawallet/ui/screens/admin/configure/category';
 import CategoryForm from '@datawallet/ui/screens/admin/configure/create-category';
 import UseCaseForm from '@datawallet/ui/screens/admin/configure/create-use-case';
 import DataObjectForm from '@datawallet/ui/screens/admin/configure/create-data-object';
+import DataBox from '@datawallet/ui/screens/admin/configure/data-box';
 import theme from '../../../utils/theme';
 
 const useCases = [
@@ -117,27 +119,45 @@ storiesOf('Screens/Admin/Configure', module)
   .add('Configure - Default', () => {
     return (
       <Container boxBackground="light-2" theme={theme}>
-        <Configure
-          data={dataPointsGroup}
-          onSectionEditClick={() => {}}
-          onDataEditClick={() => {}}
-          onDataDeleteClick={() => {}}
-          sectionTitle="How we use your data"
-          sectionDescription="We use your data to improve ACME services and occasionally share data with our partners. Choose how we can use your data with the settings below."
-          translationId="use-case-category"
-          addBtnConfig={{
-            title: 'New category',
-            onClick: () => {},
-          }}
-          tipText="Categories help organise your data permissions into recognisable groups for your users."
-        />
+        <Content>
+          <Configure
+            configBoxId={1}
+            data={{
+              '1': {title: 'bla', description: 'blo'},
+              '2': {title: 'bla', description: 'blo'},
+            }}
+            fetching={false}
+            dataDisplayOrder={['1', '2']}
+            onDataDragEnd={action('end')}
+            dataKey="useCaseCategories"
+            dataComponent={props => (
+              <DataBox
+                deleteConfirmationText="Are you sure you want to delete this use case?"
+                {...props}
+              />
+            )}
+            onSectionEditClick={action('asd')}
+            onDataEditClick={action('edit')}
+            onDataDeleteClick={action('delete')}
+            sectionTitle="How we use your data"
+            sectionDescription="Some desc"
+            translationId="use-case-category"
+            addBtnConfig={{
+              title: 'New category',
+              onClick: () => action('add'),
+            }}
+            tipText="Categories help organise your data permissions into recognisable groups for your users."
+          />
+        </Content>
       </Container>
     );
   })
   .add('Configure - Create category', () => {
     return (
       <Container boxBackground="light-2" theme={theme}>
-        <CategoryFormStory />
+        <Content>
+          <CategoryFormStory />
+        </Content>
       </Container>
     );
   })
