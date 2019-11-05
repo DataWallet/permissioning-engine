@@ -63,9 +63,10 @@ const ListView = ({history: {push: redirect}, data, onRestoreClick}) => {
                 <Box
                   direction="row-responsive"
                   justify="between"
+                  gap="medium"
                   flex={{grow: 1}}
                 >
-                  <Box gap="small" flex={1}>
+                  <Box gap="small" flex={{shrink: 1}}>
                     <Box direction="row" gap="medium">
                       <Text weight={500} size="large">
                         Version {dataObj.id}
@@ -76,13 +77,13 @@ const ListView = ({history: {push: redirect}, data, onRestoreClick}) => {
                         </Text>
                       )}
                     </Box>
-                    <Text color="dark-2" size="large">
+                    <Text color="dark-2" size="large" truncate>
                       {dataObj.description
                         ? dataObj.description
                         : 'No deployment message'}
                     </Text>
                   </Box>
-                  <Box flex={{grow: 1}} direction="row" gap="xlarge">
+                  <Box flex={{grow: 0, shrink: 0}} direction="row" gap="xlarge">
                     <Text color="dark-2" size="large">
                       {new Date(dataObj.createdAt).toLocaleString()}
                     </Text>
