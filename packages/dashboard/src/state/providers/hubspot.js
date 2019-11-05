@@ -1,8 +1,10 @@
-import {useState, useEffect, useMemo} from 'react';
+import {useState, useEffect, useCallback, useMemo} from 'react';
 import {createContainer} from 'unstated-next';
 import get from 'lodash/get';
+import snakeCase from 'lodash/snakeCase';
 import nanoid from 'nanoid';
 
+import Authentication from '../authentication';
 import Company from '../company';
 import UseCases from '../use-cases';
 
@@ -21,9 +23,12 @@ export function useHubspot() {
     savingApiSettings,
   } = Company.useContainer();
 
+  const {fetch} = Authentication.useContainer();
   const {allUseCases, fetchAllUseCases} = UseCases.useContainer();
 
   const [synced, setSynced] = useState([]);
+  const [hubspotColumns, setHubspotColumns] = useState([]);
+  const [customColumns, setCustomColumns] = useState([]);
 
   useEffect(() => {
     fetchApiSettings('hubspot');
@@ -34,54 +39,94 @@ export function useHubspot() {
   }, [fetchAllUseCases]);
 
   useEffect(() => {
-    const apiSynced = get(apiSettings, 'hubspot.permissions.synced', []);
-    setSynced(apiSynced);
+    setSynced(get(apiSettings, 'hubspot.permissions.synced', []));
   }, [apiSettings]);
+
+  useEffect(() => {
+    async function setPropsFromAPI() {
+      const response = await fetch(`/integrations/hubspot/properties`);
+      const properties = await response.json();
+
+      setHubspotColumns(
+        properties.map(({name, label}) => ({
+          label,
+          value: name,
+        })),
+      );
+    }
+
+    setPropsFromAPI();
+  }, [fetch]);
+
+  const canSave = !savingApiSettings && hasChanged(apiSettings, synced);
 
   const detailedSynced = useMemo(() => {
     const details = {};
 
     Object.keys(synced).forEach(id => {
-      const [selectedUseCase, hubspotColumn] = synced[id];
+      const [useCase, hubspotColumn] = synced[id];
 
-      if (!allUseCases[selectedUseCase]) return;
+      const useCaseDetail = allUseCases[useCase];
+      const columnDetail =
+        hubspotColumns.find(c => c.value === hubspotColumn) ||
+        customColumns.find(c => c.value === hubspotColumn);
 
-      const useCaseDetail = allUseCases[selectedUseCase];
+      if (!useCaseDetail || !columnDetail) return;
 
       details[id] = {
         id,
         hubspotColumn,
-        selectedUseCase,
+        useCase,
         name: `${useCaseDetail.title}`,
-        description: `= ${hubspotColumn} on hubspot`,
+        description: `= ${columnDetail.label} on hubspot`,
       };
     });
 
     return details;
-  }, [synced, allUseCases]);
+  }, [synced, allUseCases, hubspotColumns, customColumns]);
 
-  const canSave = !savingApiSettings && hasChanged(apiSettings, synced);
-
-  function onSaveSync() {
+  const onSaveSync = useCallback(() => {
     saveApiSettings('hubspot', {requestType: 'permissions', synced});
-  }
+  }, [saveApiSettings, synced]);
 
-  function onSubmitSync(useCase, hubspotColumn, id = nanoid(6)) {
-    setSynced({
-      ...synced,
-      [id]: [useCase, hubspotColumn],
-    });
-  }
+  const onSubmitSync = useCallback(
+    (useCase, hubspotColumn, id = nanoid(6)) => {
+      setSynced({
+        ...synced,
+        [id]: [useCase, hubspotColumn],
+      });
+    },
+    [synced],
+  );
 
-  function onDeleteSync(id) {
-    const newSynced = {...synced};
-    delete newSynced[id];
-    setSynced(newSynced);
-  }
+  const onDeleteSync = useCallback(
+    id => {
+      const newSynced = {...synced};
+      delete newSynced[id];
+      setSynced(newSynced);
+    },
+    [synced],
+  );
+
+  const onCreateColumn = useCallback(
+    label => {
+      const column = {
+        label,
+        value: snakeCase(label),
+      };
+
+      setCustomColumns([...customColumns, column]);
+
+      return column;
+    },
+    [customColumns],
+  );
 
   return {
     synced,
     detailedSynced,
+    hubspotColumns,
+    customColumns,
     useCases: allUseCases,
     apiSettings: apiSettings.hubspot,
     saving: savingApiSettings,
@@ -89,6 +134,7 @@ export function useHubspot() {
     onSaveSync,
     onSubmitSync,
     onDeleteSync,
+    onCreateColumn,
   };
 }
 

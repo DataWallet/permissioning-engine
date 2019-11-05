@@ -1,5 +1,7 @@
 import React, {useContext} from 'react';
+import PropTypes from 'prop-types';
 import Select from 'react-select';
+import Creatable from 'react-select/creatable';
 import {ThemeContext} from 'grommet';
 
 /**
@@ -9,7 +11,7 @@ import {ThemeContext} from 'grommet';
  *
  * @param {CommonProps & SelectProps} props
  */
-export default function AutoComplete(props) {
+export default function AutoComplete({isCreatable, ...props}) {
   const {global: globalTheme} = useContext(ThemeContext);
   const customStyles = {
     multiValue: provided => ({
@@ -41,5 +43,14 @@ export default function AutoComplete(props) {
     }),
   };
 
-  return <Select styles={customStyles} {...props} menuPlacement="auto" />;
+  const Component = isCreatable ? Creatable : Select;
+  return <Component styles={customStyles} {...props} menuPlacement="auto" />;
 }
+
+AutoComplete.propTypes = {
+  isCreatable: PropTypes.bool,
+};
+
+AutoComplete.defaultProps = {
+  isCreatable: false,
+};

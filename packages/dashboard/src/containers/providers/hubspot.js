@@ -15,10 +15,13 @@ function HubspotProvider({history}) {
     saving,
     canSave,
     detailedSynced,
+    hubspotColumns,
+    customColumns,
     useCases,
     onSubmitSync,
     onDeleteSync,
     onSaveSync,
+    onCreateColumn,
   } = Hubspot.useContainer();
 
   function goBack() {
@@ -62,7 +65,10 @@ function HubspotProvider({history}) {
             id={match.params.id}
             synced={detailedSynced}
             useCases={useCases}
+            hubspotColumns={hubspotColumns}
+            customColumns={customColumns}
             disabled={saving}
+            onCreateColumn={onCreateColumn}
             onCancel={goBack}
             onSubmit={onSubmit}
           />

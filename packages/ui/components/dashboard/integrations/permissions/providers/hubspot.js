@@ -6,7 +6,6 @@ import {Box} from 'grommet';
 
 import Button from '../../../../button';
 import FormattedText from '../../../../formatted-text';
-import FormField from '../../../../form-field';
 import Select from '../../../../select';
 import Configure from '../../../../../screens/admin/configure';
 import DataBox from '../../../../../screens/admin/configure/data-box';
@@ -16,14 +15,17 @@ const SyncBaseId = `integrations.providers.hubspot.sync`;
 export function SyncPermissionsForm({
   id,
   synced,
+  hubspotColumns,
+  customColumns,
   useCases,
   onSubmit,
   onCancel,
+  onCreateColumn,
 }) {
   const [selectedUseCase, selectUseCase] = useState(null);
-  const [hubspotColumn, setHubspotColumn] = useState('');
+  const [selectedHubspotColumn, selectHubspotColumn] = useState(null);
 
-  const options = useMemo(() => {
+  const useCaseOptions = useMemo(() => {
     if (!useCases) return [];
 
     return values(useCases).map(useCase => ({
@@ -32,15 +34,24 @@ export function SyncPermissionsForm({
     }));
   }, [useCases]);
 
+  const columnOptions = [...hubspotColumns, ...customColumns];
+
   useEffect(() => {
     if (id && synced) {
       const data = synced[id];
-      const option = options.find(o => o.value === data.selectedUseCase);
 
-      setHubspotColumn(synced[id].hubspotColumn);
-      selectUseCase(option);
+      const useCase = useCaseOptions.find(o => o.value === data.useCase);
+      const column = columnOptions.find(o => o.value === data.hubspotColumn);
+
+      selectUseCase(useCase);
+      selectHubspotColumn(column);
     }
-  }, [id, synced, options]);
+  }, [id, synced, useCaseOptions, columnOptions]);
+
+  function onCreateOption(label) {
+    const column = onCreateColumn(label);
+    selectHubspotColumn(column);
+  }
 
   return (
     <Box pad={{bottom: 'small'}}>
@@ -67,8 +78,10 @@ export function SyncPermissionsForm({
           margin={{left: 'auto', right: 'small'}}
         />
         <Button
-          disabled={!selectedUseCase || !hubspotColumn}
-          onClick={() => onSubmit(selectedUseCase.value, hubspotColumn, id)}
+          disabled={!selectedUseCase || !selectedHubspotColumn}
+          onClick={() =>
+            onSubmit(selectedUseCase.value, selectedHubspotColumn.value, id)
+          }
           primary
           label={
             <FormattedText
@@ -90,10 +103,9 @@ export function SyncPermissionsForm({
         <Select
           isSearchable
           placeholder="Pick a use-case"
-          name="useCases"
           value={selectedUseCase}
+          options={useCaseOptions}
           onChange={selectUseCase}
-          options={options}
         />
       </Box>
       <Box
@@ -107,10 +119,14 @@ export function SyncPermissionsForm({
           weight={500}
           margin={{bottom: 'small'}}
         />
-        <FormField
-          value={hubspotColumn}
-          name="hubspot-column"
-          onChange={e => setHubspotColumn(e.target.value)}
+        <Select
+          isCreatable
+          isSearchable
+          placeholder="Pick a hubspot column"
+          value={selectedHubspotColumn}
+          options={columnOptions}
+          onChange={selectHubspotColumn}
+          onCreateOption={onCreateOption}
         />
       </Box>
     </Box>
@@ -128,48 +144,60 @@ const syncedPropTypes = {
   title: PropTypes.string,
   description: PropTypes.string,
 };
+const optionPropTypes = {
+  name: PropTypes.string,
+  value: PropTypes.string,
+};
 
 SyncPermissionsForm.defaultProps = {
-  useCases: {},
   synced: {},
+  useCases: {},
+  hubspotColumns: [],
+  customColumns: [],
 };
 
 SyncPermissionsForm.propTypes = {
   id: PropTypes.string.isRequired,
   useCases: PropTypes.objectOf(PropTypes.shape(useCasesPropTypes)),
   synced: PropTypes.objectOf(PropTypes.shape(syncedPropTypes)),
+  hubspotColumns: PropTypes.arrayOf(PropTypes.shape(optionPropTypes)),
+  customColumns: PropTypes.arrayOf(PropTypes.shape(optionPropTypes)),
   onCancel: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
+  onCreateColumn: PropTypes.func.isRequired,
 };
 
 // eslint-disable-next-line import/prefer-default-export
 export const SyncPermissions = withRouter(({synced, history, onDelete}) => {
   return (
-    <Configure
-      locked
-      configBoxId="hubspot-sync"
-      data={synced}
-      dataDisplayOrder={Object.keys(synced)}
-      dataComponent={props => (
-        <DataBox
-          deleteConfirmationText="Are you sure you want to delete this sync?"
-          {...props}
-          id={props.id.toString()}
-        />
-      )}
-      onDataEditClick={({id}) =>
-        history.push(`/integrations/hubspot/sync/permission/${id}`)
-      }
-      onDataDeleteClick={({id}) => onDelete(id)}
-      translationId={SyncBaseId}
-      sectionTitle="Sync users permissions with hubspot"
-      sectionDescription="Choose how permissions should be synced with your hubspot contacts"
-      tipText="Match one of your use cases with a Hubspot contact property"
-      addBtnConfig={{
-        title: 'Add sync',
-        onClick: () => history.push(`/integrations/hubspot/sync/permission`),
-      }}
-    />
+    <Box pad={{top: 'large'}}>
+      <Configure
+        locked
+        plain
+        configBoxId="hubspot-sync"
+        data={synced}
+        dataDisplayOrder={Object.keys(synced)}
+        dataComponent={props => (
+          <DataBox
+            {...props}
+            deleteConfirmationText="Are you sure you want to delete this sync?"
+            id={props.id.toString()}
+          />
+        )}
+        onDataEditClick={({id}) =>
+          history.push(`/integrations/hubspot/sync/permission/${id}`)
+        }
+        onDataDeleteClick={({id}) => onDelete(id)}
+        translationId={SyncBaseId}
+        sectionTitle="Sync users permissions with hubspot"
+        sectionDescription="Choose how permissions should be synced with your hubspot contacts"
+        tipText="Match one of your use cases with a Hubspot contact property"
+        addBtnConfig={{
+          title: 'Add sync',
+          onClick: () => history.push(`/integrations/hubspot/sync/permission`),
+        }}
+      />
+    </Box>
   );
 });
 
