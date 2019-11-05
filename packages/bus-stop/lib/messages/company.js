@@ -1,3 +1,4 @@
+import {isLive} from '@datawallet/constants/environment';
 import TOPICS from '../topics';
 import validatorFactory from './utils/validator-factory';
 
@@ -10,7 +11,7 @@ const newCompanySchema = {
     id: 'string',
   },
   required: ['cosmosRestUrl', 'id'],
-  additionalProperties: false,
+  additionalProperties: isLive,
 };
 
 // eslint-disable-next-line import/prefer-default-export
