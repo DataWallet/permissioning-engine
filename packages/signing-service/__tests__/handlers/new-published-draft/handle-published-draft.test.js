@@ -11,6 +11,7 @@ import {
   dataPointGroupFactory,
   useCaseFactory,
 } from '@datawallet/common/node/tests/factories';
+import * as dataSourceMethods from '../../../lib/methods/data-sources';
 import * as dataPointGroupMethods from '../../../lib/methods/data-point-groups';
 import * as useCaseMethods from '../../../lib/methods/use-cases';
 import handleNewPublishedDraft from '../../../lib/handlers/new-published-draft';
@@ -60,7 +61,7 @@ test('handlePublishedDraft', async t => {
       dataPointGroup4Draft,
       dataPointGroup5Draft,
     ],
-    dataSources: [dataSource1, dataSource2],
+    dataSources: [dataSource2, dataSource3],
     dataDisplayOrder: {
       dataSources: [],
       dataPointGroups: [],
