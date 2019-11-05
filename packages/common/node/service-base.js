@@ -113,7 +113,7 @@ export default async function createExpressApp({
           }
 
           const end = Date.now() - start;
-          metricsLogger.timing(topic, end);
+          metricsLogger.timing(`bus_${topic}`, end);
           handlerLogger.log.info(`Finished after ${end}ms\n`);
         };
 
