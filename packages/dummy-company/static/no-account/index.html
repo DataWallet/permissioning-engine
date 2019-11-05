@@ -1747,7 +1747,18 @@
                             data-cms-content-id="footer_legal_terms_text" href="https://my.chevrolet.com/legal">Legal
                             and Privacy Notices</a>
                         </span>
+                      </li><!-- end ngIf: !footerCtrl.isOnStarTCPS && footerCtrl.yourData -->
+                      <!-- ngIf: !footerCtrl.isOnStarTCPS && footerCtrl.yourData -->
+                      <li data-ng-if="!footerCtrl.isOnStarTCPS &amp;&amp; footerCtrl.yourData" class="ng-scope">
+                        <span class="btn btn-link ng-isolate-scope" data-gm-track-link="Footer:TermsAndConditions"
+                          data-track-delay="this" data-track-type="e" data-prop10="footer:link:terms and conditions">
+                          <a class="Test cmsRich ng-scope" data-ui-sref="oc.main.legal.aem"
+                            data-translate="footer_legal_terms_text"
+                            data-translate-values="{ baseServiceUrl: footerCtrl.baseServiceUrl }"
+                            data-cms-content-id="footer_legal_terms_text" id="FAKE-GM-BUTTON-ACCOUNT">Your Data</a>
+                        </span>
                       </li><!-- end ngIf: !footerCtrl.isOnStarTCPS && footerCtrl.disclaimerMarket -->
+                      <!-- end ngIf: !footerCtrl.isOnStarTCPS && footerCtrl.disclaimerMarket -->
                       <!-- ngIf: !footerCtrl.isOnStarTCPS && footerCtrl.disclaimerMarket -->
                       <li data-ng-if="!footerCtrl.isOnStarTCPS &amp;&amp; footerCtrl.disclaimerMarket" class="ng-scope">
                         <span class="btn btn-link ng-isolate-scope" data-gm-track-link="Footer:TermsAndConditions"
@@ -1755,7 +1766,8 @@
                           <a class="Test cmsRich ng-scope" data-ui-sref="oc.main.legal.aem"
                             data-translate="footer_legal_terms_text"
                             data-translate-values="{ baseServiceUrl: footerCtrl.baseServiceUrl }"
-                            data-cms-content-id="footer_legal_terms_text" id="FAKE-GM-BUTTON-ACCOUNT">Your Data</a>
+                            data-cms-content-id="footer_legal_terms_text" id="FAKE-GM-BUTTON-ACCOUNT-AGENT">Authorized
+                            Agent</a>
                         </span>
                       </li><!-- end ngIf: !footerCtrl.isOnStarTCPS && footerCtrl.disclaimerMarket -->
                     </ul><!-- end ngIf: footerCtrl.isOnStarTCPS === false -->
@@ -1890,9 +1902,9 @@
   <!--BEGIN iPERCEPTIONS SCRIPT-->
 
 
-  <div id="modal" class="hidden">
-    <div id="modal-overlay"></div>
-    <div id="modal-card">
+  <div id="modal" class="dwModal hidden">
+    <div class="js--modal-overlay"></div>
+    <div class="modal-card">
       <div>
         <h3 translate="homepage_OC_LogIn" class="bold cmsRich ng-scope white-text"
           ng-class="vm.homepage ? &#39;white-text&#39; : &#39;&#39;" data-cms-content-id="homepage_OC_LogIn">Log In</h3>
@@ -2021,8 +2033,8 @@
         <input type="hidden" id="tempPassFlag" name="temporaryPasswordUsedFlag" tabindex="-1" autocomplete="off">
         <input type="hidden" name="actc" value="true" tabindex="-1" autocomplete="off">
       </form>
-      <div id="modal-card-separator"></div>
-      <div id="modal-card-no-account">
+      <div class="modal-card-separator"></div>
+      <div class="modal-card-no-account">
         <div ng-hide="vm.fromEmail" class="text-center clearfix ng-isolate-scope" oc-track-link="Login:NoAccount"
           track-delay="true" track-type="o" prop10="login:link:sign up now">
           <!-- <h6 class="margin-bottom-none margin-top-md"><a class="white-text btn btn-link text-center underline cmsRich ng-scope" tabindex="6" translate="homepage_OC_createAccount" ui-sref="oc.main.signUp" data-cms-content-id="homepage_OC_createAccount" id="DATAWALLET-NO-ACCOUNT-LAUNCH">I want to request a data lookup without an account.</a></h6> -->
@@ -2045,13 +2057,62 @@
     </div>
   </div>
 
+  <div id="modal-agent" class="dwModal hidden">
+    <div class="js--modal-overlay"></div>
+    <div class="modal-card">
+      <div>
+        <h3 translate="homepage_OC_LogIn" class="bold cmsRich ng-scope white-text"
+          ng-class="vm.homepage ? &#39;white-text&#39; : &#39;&#39;" data-cms-content-id="homepage_OC_LogIn">Contact an
+          authorized CCPA Agent</h3>
+      </div>
+      <form name="loginForm" ng-submit="vm.submit($event)" novalidate=""
+        class="ng-pristine ng-valid-email ng-invalid ng-invalid-required" _lpchecked="1"
+        onsubmit="window.location.href='/with-account'; return false">
+        <div class="form-link-right">
+          <label for="Login_Username" translate="login_username_label" class="cmsRich ng-scope white-text"
+            data-cms-content-id="login_username_label">Phone number</label>
+        </div>
+        <!-- Begin Username Input -->
+        <div class="form-group ng-isolate-scope"
+          ng-class="{&#39;has-errors&#39;: loginForm.$submitted &amp;&amp; false}" oc-track-link="Login:Username"
+          track-delay="true" track-type="o" prop10="login:textbox:username">
+          <input id="login_username" autocomplete="off" autofocus="" badinput="false" readonly
+            class="form-control  ng-empty ng-valid-email ng-invalid ng-invalid-required ng-touched" name="j_username"
+            ng-focus="userSelected = true" ng-blur="userSelected = false"
+            ng-max-length="vm.usernameFieldAttribute.maxlength" ng-model="vm.username"
+            ng-model-options="{allowInvalid : true}" ng-required="true" oc-auto-focus="" placeholder="Phone number"
+            tabindex="1" type="phone" required="required"
+            style="background-image: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAASCAYAAABSO15qAAAAAXNSR0IArs4c6QAAAPhJREFUOBHlU70KgzAQPlMhEvoQTg6OPoOjT+JWOnRqkUKHgqWP4OQbOPokTk6OTkVULNSLVc62oJmbIdzd95NcuGjX2/3YVI/Ts+t0WLE2ut5xsQ0O+90F6UxFjAI8qNcEGONia08e6MNONYwCS7EQAizLmtGUDEzTBNd1fxsYhjEBnHPQNG3KKTYV34F8ec/zwHEciOMYyrIE3/ehKAqIoggo9inGXKmFXwbyBkmSQJqmUNe15IRhCG3byphitm1/eUzDM4qR0TTNjEixGdAnSi3keS5vSk2UDKqqgizLqB4YzvassiKhGtZ/jDMtLOnHz7TE+yf8BaDZXA509yeBAAAAAElFTkSuQmCC&quot;); background-repeat: no-repeat; background-attachment: scroll; background-size: 16px 18px; background-position: 98% 50%;"
+            value="+1-202-555-0108">
+        </div>
+        <!-- Error Messages -->
+        <div class="loginbox-red-text" ng-show="!userSelected">
+          <!--<span class="margin-bottom-small text-small" ng-show="loginForm.$invalid && !loginForm.j_username.$error.required" translate="{{'homepage_OC_error_nameinput'}}"></span>-->
+          <!-- TODO:  Doesn't work. -->
+          <!--<span class="margin-bottom-small text-small" ng-show="loginForm.$submitted && loginForm.j_username.$error.required" translate="{{'error_required'}}"></span>-->
+        </div>
+        <!-- End Username Input -->
+        <div oc-track-link="Login:Terms" track-delay="true" track-type="o" prop10="login:link:terms and conditions"
+          class="margin-top-md ng-isolate-scope">
+          <span translate="homepage_OC_login_acceptTerms" ng-class="vm.homepage ? &#39;white-text&#39; : &#39;&#39;"
+            class="cmsRich ng-scope white-text" data-cms-content-id="homepage_OC_login_acceptTerms">All calls made to
+            this number from a ACME handset are free from roaming, airtime, or long distance charges. Calls made to
+            this number from landlines and non-ACME phones will incur international long distance charges as well as
+            any other additional charges that may apply.</span>
+          <span translate="login_body_acceptterms_privacy"
+            ng-class="vm.homepage ? &#39;white-text&#39; : &#39;gray-dark-text&#39;" class="cmsRich ng-scope white-text"
+            data-cms-content-id="login_body_acceptterms_privacy"></span>
+        </div>
+    </div>
+  </div>
+
   <style>
-    #modal.hidden {
+    .dwModal.hidden {
       opacity: 0;
       pointer-events: none;
     }
 
-    #modal {
+    .dwModal {
       z-index: 99999;
       position: fixed;
       height: 100vh;
@@ -2066,14 +2127,14 @@
       justify-content: center;
     }
 
-    #modal-overlay {
+    .js--modal-overlay {
       width: 100%;
       height: 100%;
       background-color: rgba(255, 255, 255, 0.7);
       position: absolute;
     }
 
-    #modal-card {
+    .modal-card {
       z-index: 1;
       background-color: #222;
       width: 420px;
@@ -2081,22 +2142,22 @@
       box-shadow: 0px 2px 4px 1px rgba(0, 0, 0, 0.25);
     }
 
-    #modal.hidden #modal-card {
+    .dwModal.hidden .modal-card {
       transform: translate3d(0, 150%, 0);
     }
 
-    #modal-card-separator {
+    .modal-card-separator {
       width: 100%;
       height: 1px;
       background-color: white;
       margin-top: 15px;
     }
 
-    #modal-card> :not(#modal-card-separator) {
+    .modal-card> :not(.modal-card-separator) {
       padding: 15px 30px;
     }
 
-    #modal-card-no-account a {
+    .modal-card-no-account a {
       font-size: 18px;
       padding: 10px 0;
       margin-top: 13px;
@@ -2122,20 +2183,30 @@
 
   <script>
     var btn = document.getElementById('FAKE-GM-BUTTON-ACCOUNT');
+    var agentBtn = document.getElementById('FAKE-GM-BUTTON-ACCOUNT-AGENT');
     var launchBtn = document.getElementById('DATAWALLET-NO-ACCOUNT-LAUNCH')
     launchBtn.onclick = function () {
       dwSDK('launch')
     }
 
-    var overlay = document.getElementById('modal-overlay');
-    overlay.onclick = function () {
-      modal.classList.add('hidden');
-    };
+    var overlays = document.getElementsByClassName('js--modal-overlay');
+    Array.prototype.forEach.call(overlays, function (overlay) {
+      overlay.onclick = function () {
+        var modal = overlay.parentElement;
+        console.log(modal);
+        modal.classList.add('hidden');
+      };
+    })
 
     btn.onclick = function () {
       var modal = document.getElementById('modal');
       modal.classList.remove('hidden');
 
+    }
+
+    agentBtn.onclick = function () {
+      var modal = document.getElementById('modal-agent');
+      modal.classList.remove('hidden')
     }
 
   </script>
