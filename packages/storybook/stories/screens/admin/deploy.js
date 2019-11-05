@@ -3,22 +3,119 @@ import Container from '@datawallet/ui/components/container';
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import DraftDiff from '@datawallet/ui/screens/admin/versions/draft-diff';
+import RoundedBox from '@datawallet/ui/components/rounded-box';
 import theme from '../../../utils/theme';
 
-storiesOf('Screens/Admin/Deploy', module).add('Deploy- Default', () => {
-  return (
-    <Container boxBackground="light-2" theme={theme}>
-      <DraftDiff
-        onInputChange={action('input change')}
-        description="Desc"
-        diff={{
-          categories: [],
-          dataPointsGroup: [],
-          dataSources: [],
-          useCases: [],
-        }}
-        onDeployClick={action('on deploy')}
-      />
-    </Container>
-  );
-});
+const draftDiff = {
+  useCases: [
+    {
+      edit: {
+        title: 'erg',
+        optInByDefault: false,
+        longDescription: 'qerg',
+        shortDescription: 'eqrg',
+      },
+      type: 'ADDED',
+      original: {
+        title: 'erg',
+        optInByDefault: false,
+        longDescription: 'qerg',
+        shortDescription: 'eqrg',
+      },
+    },
+    {
+      edit: {
+        title: 'erg',
+        optInByDefault: false,
+        longDescription: 'qerg',
+        shortDescription: 'eqrg',
+      },
+      type: 'DELETE',
+      original: {
+        title: 'erg',
+        optInByDefault: false,
+        longDescription: 'qerg',
+        shortDescription: 'eqrg',
+      },
+    },
+    {
+      edit: {
+        title: 'editeed',
+        optInByDefault: true,
+        longDescription: 'qerg',
+        shortDescription: 'eqrg',
+      },
+      type: 'EDIT',
+      original: {
+        title: 'erg',
+        optInByDefault: false,
+        longDescription: 'qerg',
+        shortDescription: 'eqrg',
+      },
+    },
+  ],
+  categories: [
+    {
+      type: 'ADDED',
+      title: 'eqrg',
+      description: 'eqrg',
+    },
+    {
+      type: 'DELETE',
+      title: 'eqrg',
+      description: 'eqrg',
+    },
+    {
+      type: 'EDIT',
+      title: 'eqrg',
+      description: 'eqrg',
+      prevTitle: 'blabla',
+      prevDescription: 'bla',
+    },
+  ],
+  dataSources: [],
+  dataPointGroups: [],
+};
+
+storiesOf('Screens/Admin/Versions', module)
+  .add('Draft diff - Empty', () => {
+    return (
+      <Container boxBackground="light-2" theme={theme}>
+        <RoundedBox
+          contentBoxStyle={{width: '600px'}}
+          headerPadding={{}}
+          render={() => (
+            <DraftDiff
+              onInputChange={action('change')}
+              description="Description"
+              diff={{
+                useCases: [],
+                categories: [],
+                dataPointGroups: [],
+                dataSources: [],
+              }}
+              onDeployClick={action('deploy')}
+            />
+          )}
+        />
+      </Container>
+    );
+  })
+  .add('Draft diff - With changes all types', () => {
+    return (
+      <Container boxBackground="light-2" theme={theme}>
+        <RoundedBox
+          contentBoxStyle={{width: '600px'}}
+          headerPadding={{}}
+          render={() => (
+            <DraftDiff
+              onInputChange={action('change')}
+              description="Description"
+              diff={draftDiff}
+              onDeployClick={action('deploy')}
+            />
+          )}
+        />
+      </Container>
+    );
+  });

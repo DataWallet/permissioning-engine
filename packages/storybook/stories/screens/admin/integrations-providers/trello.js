@@ -60,11 +60,14 @@ function StoryTrello({match}) {
     if (type === 'final') {
       return ({value}) => setState(s => ({...s, selectedFinalList: value}));
     }
-    if (type === 'final') {
+    if (type === 'success') {
       return ({value}) => setState(s => ({...s, selectedSuccessList: value}));
     }
-    if (type === 'final') {
+    if (type === 'failure') {
       return ({value}) => setState(s => ({...s, selectedFailureList: value}));
+    }
+    if (type === 'error') {
+      return ({value}) => setState(s => ({...s, selectedErrorList: value}));
     }
     return null;
   }
@@ -78,9 +81,12 @@ function StoryTrello({match}) {
 
   return (
     <DataRequest
+      name="Trello"
+      description="Trello"
       apiName="trello"
       srcSet={integrationImages.trello}
       onSave={action('save')}
+      baseURL=""
     >
       <Component
         onChange={onChange}

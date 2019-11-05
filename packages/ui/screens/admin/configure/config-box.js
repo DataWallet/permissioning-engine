@@ -1,3 +1,4 @@
+/* eslint-disable react/forbid-prop-types */
 import React, {Fragment} from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
@@ -159,11 +160,12 @@ export default function ConfigurationBox({
 }
 ConfigurationBox.defaultProps = {
   data: null,
+  description: null,
 };
 ConfigurationBox.propTypes = {
   id: PropTypes.number.isRequired,
   dataKey: PropTypes.string.isRequired,
-  dataComponent: PropTypes.node.isRequired,
+  dataComponent: PropTypes.func.isRequired,
   dataDisplayOrder: PropTypes.arrayOf(PropTypes.string).isRequired,
   onDataDragEnd: PropTypes.func.isRequired,
   onSectionEditClick: PropTypes.func.isRequired,
@@ -171,16 +173,11 @@ ConfigurationBox.propTypes = {
     onClick: PropTypes.func.isRequired,
     label: PropTypes.node.isRequired,
   }).isRequired,
-  data: PropTypes.arrayOf(
-    PropTypes.shape({
-      title: PropTypes.string.isRequired,
-      description: PropTypes.string.isRequired,
-    }),
-  ),
+  data: PropTypes.object,
   fetching: PropTypes.bool.isRequired,
-  description: PropTypes.string.isRequired,
-  title: PropTypes.string.isRequired,
-  tipText: PropTypes.string.isRequired,
+  description: PropTypes.string,
+  title: PropTypes.node.isRequired,
+  tipText: PropTypes.node.isRequired,
   onDataEditClick: PropTypes.func.isRequired,
   onDataDeleteClick: PropTypes.func.isRequired,
 };

@@ -1,3 +1,4 @@
+/* eslint-disable react/forbid-prop-types */
 import React from 'react';
 import PropTypes from 'prop-types';
 import RoundedBox from '../../../components/rounded-box';
@@ -14,7 +15,6 @@ export default function Configure({
   data,
   fetching,
   dataComponent,
-  resetForm,
   sectionTitle,
   sectionDescription,
   translationId,
@@ -31,7 +31,6 @@ export default function Configure({
           id={configBoxId}
           data={data}
           fetching={fetching}
-          reset={resetForm}
           onDataEditClick={onDataEditClick}
           onDataDeleteClick={onDataDeleteClick}
           onDataDragEnd={onDataDragEnd}
@@ -79,6 +78,7 @@ Configure.defaultProps = {
   modalContent: null,
   data: null,
   addBtnConfig: null,
+  sectionDescription: null,
 };
 
 Configure.propTypes = {
@@ -87,19 +87,13 @@ Configure.propTypes = {
   onDataDragEnd: PropTypes.func.isRequired,
   dataKey: PropTypes.string.isRequired,
   dataDisplayOrder: PropTypes.arrayOf(PropTypes.string).isRequired,
-  dataComponent: PropTypes.node.isRequired,
+  dataComponent: PropTypes.func.isRequired,
   onDataDeleteClick: PropTypes.func.isRequired,
   onSectionEditClick: PropTypes.func.isRequired,
-  data: PropTypes.arrayOf(
-    PropTypes.shape({
-      name: PropTypes.string.isRequired,
-      description: PropTypes.string.isRequired,
-    }),
-  ),
+  data: PropTypes.object,
   fetching: PropTypes.bool.isRequired,
-  resetForm: PropTypes.func.isRequired,
   sectionTitle: PropTypes.string.isRequired,
-  sectionDescription: PropTypes.string.isRequired,
+  sectionDescription: PropTypes.string,
   translationId: PropTypes.string.isRequired,
   modalContent: PropTypes.node,
   addBtnConfig: PropTypes.shape({

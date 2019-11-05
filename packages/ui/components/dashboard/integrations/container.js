@@ -25,7 +25,7 @@ export default function IntegrationContainer({
   return (
     <RoundedBox
       withShadow
-      headerPadding="large"
+      headerPadding={{vertical: 'large', horizontal: 'large'}}
       headerRender={() => (
         <Box width="600px">
           <Text size="xxlarge" weight={500}>

@@ -13,7 +13,7 @@ storiesOf('Modals/Confirm', module)
         onDismiss={action('dismiss')}
         onConfirm={action('confirm')}
         renderHeader={() => (
-          <Text size="xxlarge" weight="500" margin={{bottom: 'xsmall'}}>
+          <Text size="xxlarge" weight={500} margin={{bottom: 'xsmall'}}>
             Are you sure about that?
           </Text>
         )}
@@ -32,7 +32,7 @@ storiesOf('Modals/Confirm', module)
         onDismiss={action('dismiss')}
         onConfirm={action('confirm')}
         renderHeader={() => (
-          <Text size="xxlarge" weight="500" margin={{bottom: 'xsmall'}}>
+          <Text size="xxlarge" weight={500} margin={{bottom: 'xsmall'}}>
             Are you sure about that?
           </Text>
         )}
@@ -52,7 +52,7 @@ storiesOf('Modals/Confirm', module)
         onDismiss={action('dismiss')}
         onConfirm={action('confirm')}
         renderHeader={() => (
-          <Text size="xxlarge" weight="500" margin={{bottom: 'xsmall'}}>
+          <Text size="xxlarge" weight={500} margin={{bottom: 'xsmall'}}>
             Are you sure about that?
           </Text>
         )}
@@ -73,7 +73,7 @@ storiesOf('Modals/Confirm', module)
         onDismiss={action('dismiss')}
         onConfirm={action('confirm')}
         renderHeader={() => (
-          <Text size="xxlarge" weight="500" margin={{bottom: 'xsmall'}}>
+          <Text size="xxlarge" weight={500} margin={{bottom: 'xsmall'}}>
             Are you sure about that?
           </Text>
         )}

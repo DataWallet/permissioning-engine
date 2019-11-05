@@ -40,8 +40,12 @@ export default function Menu({email, companyName}) {
     </ResponsiveContext.Consumer>
   );
 }
+Menu.defaultProps = {
+  email: '',
+  companyName: '',
+};
 
 Menu.propTypes = {
-  email: string.isRequired,
-  companyName: string.isRequired,
+  email: string,
+  companyName: string,
 };

@@ -32,6 +32,7 @@ storiesOf('Screens/Admin/Integrations/User Permissions', module)
       <StoryContainer>
         <IntegrationContainer
           title="User Permissions"
+          baseURL="asdsad"
           subtitle="Get up to date user permissions for data uses."
           docLink="#"
           rows={USER_PERMISSIONS_INTEGRATIONS}
@@ -55,6 +56,7 @@ storiesOf('Screens/Admin/Integrations/Data Requests', module)
     return (
       <StoryContainer>
         <IntegrationContainer
+          baseURL="asdsad"
           title="Data Requests"
           subtitle="Stay on top of your users' data download, deletion, and lookup requests."
           docLink="#"

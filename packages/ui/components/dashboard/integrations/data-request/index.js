@@ -90,7 +90,7 @@ export default function DataRequest({
 }) {
   return (
     <RoundedBox
-      headerPadding="0px"
+      headerPadding={{vertical: '0px', horizontal: '0px'}}
       headerRender={() => (
         <Box
           direction="row"

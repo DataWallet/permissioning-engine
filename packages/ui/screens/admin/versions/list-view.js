@@ -1,3 +1,4 @@
+/* eslint-disable react/forbid-prop-types */
 import React, {useState} from 'react';
 import PropTypes from 'prop-types';
 import {withRouter} from 'react-router';
@@ -73,7 +74,7 @@ const ListView = ({history: {push: redirect}, data, onRestoreClick}) => {
                         : 'No deployment message'}
                     </Text>
                   </Box>
-                  <Box flex={1} direction="row" gap="xlarge">
+                  <Box flex={{grow: 1}} direction="row" gap="xlarge">
                     <Text color="dark-2" size="large">
                       {new Date(dataObj.createdAt).toLocaleString()}
                     </Text>
@@ -128,14 +129,7 @@ ListView.defaultProps = {
 };
 
 ListView.propTypes = {
-  data: PropTypes.arrayOf(
-    PropTypes.shape({
-      id: PropTypes.number,
-      current: PropTypes.bool,
-      createdAt: PropTypes.string,
-      description: PropTypes.string,
-    }),
-  ),
+  data: PropTypes.object,
 };
 
 export default withRouter(ListView);
