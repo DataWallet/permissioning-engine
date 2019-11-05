@@ -15,6 +15,7 @@ const migrateCompany = async (companyId, cosmosRestUrl) => {
   const startInBlock = lastBlock + 1;
   const latest = await getLatestBlockHeight(cosmosRestUrl);
 
+  // eslint-disable-next-line no-console
   console.log(
     `Migrating company ${companyId} - next block to parse: ${startInBlock}, current height: ${latest}`,
   );
