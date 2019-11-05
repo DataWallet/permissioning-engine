@@ -720,22 +720,22 @@
 									<li class="menu-item menu-ad-specs"><a
 											href="https://platform.samba.tv/audiences/ad-specs/">Ad Specs</a></li>
 									<li class="menu-item menu-opt-out"><a
-											href="https://samba.tv/legal/privacy-policy/#s-opt-out">Opt-out</a></li>
+                      href="https://samba.tv/legal/privacy-policy/#s-opt-out">Opt-out</a></li>
 								</ul>
 							</li>
-						</ul>
-						<ul id="menu-footer-3" class="menu menu--vertical menu--white">
-							<li class="menu-item menu-item-has-children menu-the-legal-stuff"><a href="#">MY DATA</a>
-								<ul class="sub-menu">
-									<li class="menu-item menu-privacy-center"><a role="button"
-											id="datawallet-with-account-btn" href="#manage-my-data">Manage my
-											data</a></li>
-									<li class="menu-item menu-privacy-policy"><a role="button"
-											id="datawallet-no-account-btn" href="#data-lookup">Request data</a>
-									</li>
-								</ul>
-							</li>
-						</ul>
+            </ul>
+            <ul id="menu-footer-2" class="menu menu--vertical menu--white">
+              <li class="menu-item menu-item-has-children menu-data"><a
+                  href="https://samba.tv/legal/">My Data</a>
+                <ul class="sub-menu">
+                  <li class="menu-item menu-ccpa"><a
+                      href="#ccpa" role="button" id="js--datawallet-btn">Do Not Sell My Personal Information</a></li>
+                  <li class="menu-item menu-authorized-agent"><a
+                      href="#ccpa-agent" role="button" id="js--datawallet-phone-btn">Authorized Agent</a></li>
+
+                </ul>
+              </li>
+            </ul>
 					</div>
 				</div>
 				<div class="row">
@@ -961,7 +961,7 @@
 	</script>
 
 	<style>
-		#account-modal-container {
+		.account-modal-container {
 			position: fixed;
 			top: 0;
 			left: 0;
@@ -976,7 +976,7 @@
 			transition: opacity .1s ease-in-out;
 		}
 
-		#account-modal-overlay {
+		.account-modal-overlay {
 			background: rgba(0, 0, 0, .55);
 			position: fixed;
 			top: 0;
@@ -985,12 +985,12 @@
 			height: 100vh;
 		}
 
-		#account-modal-container.visible {
+		.account-modal-container.visible {
 			opacity: 1;
 			pointer-events: initial;
 		}
 
-		#account-modal-form {
+		.account-modal-form {
 			display: flex;
 			flex-direction: column;
 			background: #181C4C;
@@ -1002,37 +1002,49 @@
 			transition: transform .2s ease-in-out .1s;
 		}
 
-		#account-modal-container.visible #account-modal-form {
+		.account-modal-container.visible .account-modal-form {
 			transform: translate3d(0, 0, 0);
 		}
 
-		#account-modal-form>div {
+		.account-modal-form>div {
 			margin-bottom: 1rem;
 		}
 
-		#account-modal-form>div:nth-child(1) {
+		.account-modal-form>div:nth-child(1) {
 			/* logo */
 			margin-bottom: 1.5rem;
 		}
 
-		#account-modal-form>div:nth-child(2) {
+		.account-modal-form>div:nth-child(2) {
 			/* title */
 			font-family: "Helvetica Neue Bold", helvetica, arial, sans-serif
 		}
 
-		#account-modal-form>div:nth-child(3) {
+		.account-modal-form>div:nth-child(3) {
 			/* subtitle */
 			color: #868CAF;
 		}
 
-		#account-modal-form>div:nth-child(4) {
+		.account-modal-form>div:nth-child(4) {
 			/* form */
 			margin: 2rem 0;
 		}
-	</style>
-	<div id="account-modal-container">
-		<div id="account-modal-overlay"></div>
-		<div id="account-modal-form">
+    .account-modal-form>.no-account {
+      padding-top: 1em;
+    }
+    .account-modal-form>.no-account a {
+      cursor: pointer;
+      color: #868CAF;
+    }
+
+    .account-modal-form>.no-account a:hover {
+      color: #fff;
+    }
+  </style>
+
+	<div class="account-modal-container" id="js--account-modal-ccpa">
+		<div class="account-modal-overlay"></div>
+		<div class="account-modal-form">
 			<div>
 				<a href="https://samba.tv/" title="We improve television through better insights on viewership.">
 					<img class="logo"
@@ -1055,11 +1067,37 @@
 						aria-required="true" aria-invalid="false" placeholder="Password" /></span>
 			</div>
 			<div>
-				<button class="solid-button gray" id="datawallet-login-btn">Log in</button>
+				<a class="solid-button gray" id="js--datawallet-with-account-btn" href="#ccpa-with-account">Log in</a>
+      </div>
+      <div class="no-account">
+				<a id="js--datawallet-no-account-btn" href="#ccpa-no-account">Continue without an account.</a>
+			</div>
+		</div>
+  </div>
+
+  <div class="account-modal-container" id="js--account-modal-phone">
+		<div class="account-modal-overlay"></div>
+		<div class="account-modal-form">
+			<div>
+				<a href="https://samba.tv/" title="We improve television through better insights on viewership.">
+					<img class="logo"
+						src="https://samba.tv/wp-content/themes/samba/dist/images/logo/samba_logo_heart_Wordmark_White-2018-opt.png"
+						alt="Samba TV" />
+				</a>
+			</div>
+			<div>
+				<h2>Call this number to talk to an authorized CCPA Agent.</h2>
+			</div>
+			<div>
+				<span>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Rerum quo accusamus modi exercitationem maxime, iste odit dolorem in quae veniam, dignissimos atque odio unde corrupti quas aperiam ratione magnam placeat.</span>
+			</div>
+			<div>
+				<span class="wpcf7-form-control-wrap phone"><input type="text" name="phone" value="+1-202-555-0100" readonly
+						size="40" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required form__input"
+						aria-required="true" aria-invalid="false" placeholder="Authorized Agent #" /></span>
 			</div>
 		</div>
 	</div>
-
 
 	<!-- Datawallet Permissioning Engine -->
   <script async src="https://cdn.pnyks.com/permissioning-engine-sdk/permissioning-engine-sdk.min.js"></script>
@@ -1073,18 +1111,20 @@
 	</script>
 	<script>
 		// buttons
-		var withAccountBtn = document.getElementById('datawallet-with-account-btn');
-		var noAccountBtn = document.getElementById('datawallet-no-account-btn');
-		var loginBtn = document.getElementById('datawallet-login-btn');
+    var showModalBtn = document.getElementById('js--datawallet-btn');
+    var showPhoneModalBtn = document.getElementById('js--datawallet-phone-btn')
+		var withAccountBtn = document.getElementById('js--datawallet-with-account-btn');
+		var noAccountBtn = document.getElementById('js--datawallet-no-account-btn');
 
 		// ui
-		var modal = document.getElementById('account-modal-container');
-		var overlay = document.getElementById('account-modal-overlay');
+		var modal = document.getElementById('js--account-modal-ccpa');
+    var modalPhone = document.getElementById('js--account-modal-phone');
+    var overlays = document.getElementsByClassName('account-modal-overlay');
 
 		noAccountBtn.onclick = function () {
 			dwSDK('launch')
 		}
-		loginBtn.onclick = function () {
+		withAccountBtn.onclick = function () {
       // const jwtPayload = {
       //   sub: '00000000-0000-0000-0000-000000000002',
       //   email: 'jsmith@samba.tv',
@@ -1095,12 +1135,30 @@
         'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDIiLCJlbWFpbCI6ImpzbWl0aEBzYW1iYS50diIsInBob25lIjoiKzQ5MTU3MzA3MDcyMDciLCJpc3MiOiI1MmRkNjhlNS05YTcxLTQ1YTUtYTNmNy0wYWFiNGVmYTRjMTMiLCJpYXQiOjE1NzEyMTkwMTN9.WvRdnndtsnfB_Tt8c7YlU9yzuvlP-69xMo9NZPbvbuB0fkTYsOOiv8wCGT1wuC3NMEhmnVndT-gKMs-ECgqALc7eCW5whr7tB7-Kszj3NtqpMEPNdceYJ1Wxu7KEwqJWNqkMxrSnknjH8ZFqZvFlq-WfH13s7qg_sHnWQEeV8TwDgzKyuUaYNWrKimV_ZodUf5nzPZZxEAqBcypFkgwROJT2HDBaNXnX2dhck8oPv1bm3eRhfpQ6uzwGyJhAcftx4c1Esxjt2HeBZCm8awYA0-ZaDpVhBMZpbEK9uoRDLKa5bZsdk1ADDUtR-lmZg2jy6KeQBmKS9dSof_OBCm_fBmDBWbGQRxu5GQI8rXVhP_SiHvV1KCcjpSMDrNNylSNDk-jOGbS1RXdsWiuYprC91ckFtrAPs7QaxStf8gABe8tMUECxUakYTQMYw4ScI8Q4cT724wpCUCuYcBb7VsvhACd4g0Lgiub8QSFb9MBPGRZh89e1M9ir_miCwpm6W-ETBlhkinSNHCuuFRSAvAEV33LLiUqgRi9EiQIKBD7R32dYZCufLDJIu1cGQAxqOwUpM-iSvrAaSju4rfsslv29kT_HI5yGyHNbxTwJYSKg_YiElyf_cLRbnzH_MVWnU6V5BQW9Zg4HiouVbb1zAy-KXxO0HLM5cTo-L0U_n3YVaP4'
       );
 		}
-		overlay.onclick = function () {
-			modal.classList.remove('visible');
-		};
-		withAccountBtn.onclick = function () {
+		Array.prototype.forEach.call(overlays, function(overlay) {
+      overlay.onclick = function () {
+          overlay.parentElement.classList.remove('visible');
+      };
+    });
+		showModalBtn.onclick = function () {
 			modal.classList.add('visible');
-		}
+    }
+    showPhoneModalBtn.onclick = function () {
+      modalPhone.classList.add('visible');
+    }
+
+    if (window.location.hash === '#ccpa') {
+      showModalBtn.click();
+    }
+    if (window.location.hash === '#ccpa-agent') {
+      showPhoneModalBtn.click();
+    }
+    if (window.location.hash === '#ccpa-with-account') {
+      withAccountBtn.click();
+    }
+    if (window.location.hash === '#ccpa-no-account') {
+      noAccountBtn.click();
+    }
 	</script>
 	<!-- End Datawallet Permissioning Engine -->
 </body>
