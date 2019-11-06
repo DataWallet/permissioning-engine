@@ -7,8 +7,8 @@ const {NEW_COMPANY} = TOPICS;
 const newCompanySchema = {
   type: 'object',
   properties: {
-    cosmosRestUrl: 'string',
-    id: 'string',
+    cosmosRestUrl: {type: 'string'},
+    id: {type: 'string'},
   },
   required: ['cosmosRestUrl', 'id'],
   additionalProperties: isLive,
