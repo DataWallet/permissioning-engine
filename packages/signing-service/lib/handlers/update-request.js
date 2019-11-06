@@ -6,15 +6,13 @@ import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {getOne as getCluster} from '../models/cluster';
 import cosmosFetch from '../services/cosmos/cosmos-fetch';
 import {MsgUpdateUserDataPointGroupRequest} from '../services/cosmos/messages';
-import {
-  adminData,
-  sendSignedMessage,
-} from '../services/cosmos/send-signed-message';
+import {adminData} from '../services/cosmos/send-signed-message';
+import {getTransaction} from '../methods/transactions';
 
 export default async function handleUpdateRequest(
   updateRequestMessage,
   {accept, reject},
-  {log},
+  {log, sendSignedMessage, cosmosFetch},
 ) {
   const report = UpdateRequestStatus.validate(updateRequestMessage);
 
@@ -51,7 +49,7 @@ export default async function handleUpdateRequest(
     adminData,
   );
 
-  const txData = await cosmosFetch(cosmosRestUrl, `txs/${txHash}`);
+  const txData = await getTransaction(cosmosFetch, txHash);
 
   const msg = CosmosUpdateRequestStatusOK.serialize({
     companyId,
