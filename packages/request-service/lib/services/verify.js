@@ -4,21 +4,26 @@ import sendEmail from '../helpers/email';
 import sendPhone from '../helpers/phone';
 import {getUser} from '../models/user';
 import {confirmEmail} from '../helpers/templates';
+import getPublicData from '../helpers/company-data';
 
 const log = debug('request-service:verify');
 
-async function sendConfirmationEmail(userID, {id, code}, callback) {
+async function sendConfirmationEmail(user, {id, code}, callback) {
+  const {id: userID, companyId} = user;
   const to = id;
-  const subject = 'Your confirmation link from Samba TV';
+  const publicData = await getPublicData(companyId);
+  const subject = `Your confirmation link from ${publicData.name}`;
   const link = `${url.backend}/data-lookup/confirm?id=${userID}&email=${id}&code=${code}&callback=${callback}`;
   const body = await confirmEmail(link);
 
   await sendEmail({to, subject, body});
 }
 
-async function sendConfirmationPhone({id, code}) {
+async function sendConfirmationPhone(user, {id, code}) {
+  const {companyId} = user;
   const to = id;
-  const body = `Your Samba TV confirmation code is: ${code}`;
+  const publicData = await getPublicData(companyId);
+  const body = `Your ${publicData.name} confirmation code is: ${code}`;
 
   log(body);
 
@@ -40,7 +45,7 @@ export default async function verify(req, res) {
       await sendConfirmationEmail(user, emailData, req.query.callback);
     } else if (phone) {
       const phoneData = user.phones.find(p => p.id === phone);
-      await sendConfirmationPhone(phoneData);
+      await sendConfirmationPhone(user, phoneData);
     }
 
     res.status(200).send();

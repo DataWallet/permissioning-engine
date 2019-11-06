@@ -4,6 +4,9 @@ import {Route} from 'react-router-dom';
 import Container from '@datawallet/ui/components/data-lookup/container';
 import Wait from '@datawallet/ui/screens/data-lookup/wait';
 
+import Theme from './state/theme';
+import Company from './state/company';
+
 import Home from './screens/home';
 import Existing from './screens/existing';
 import CheckExisting from './screens/check-existing';
@@ -11,9 +14,9 @@ import RequestForm from './screens/request-form';
 import CheckEmail from './screens/check-email';
 import CheckPhone from './screens/check-phone';
 import ConfirmIdentity from './screens/confirm-identity';
-import Theme from './state/theme';
 
 const App = () => {
+  const {publicData} = Company.useContainer();
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
 
@@ -39,7 +42,10 @@ const App = () => {
       <Route exact path="/confirm-identity/:id" component={ConfirmIdentity} />
       <Route path="/confirm-identity/:id/phone" component={CheckPhone} />
 
-      <Route path="/wait" component={Wait} />
+      <Route
+        path="/wait"
+        render={() => <Wait companyName={publicData.name} />}
+      />
     </Container>
   );
 };

@@ -267,7 +267,7 @@ const UseCase = ({
         wrap
         gap="small"
       >
-        {dataPointGroups.map(entry => (
+        {(dataPointGroups || []).map(entry => (
           <Box
             key={entry.id}
             align="center"

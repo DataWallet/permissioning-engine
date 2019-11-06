@@ -10,6 +10,7 @@ import UseCaseCategories from '../state/use-case-categories';
 import DataPointGroups from '../state/data-point-groups';
 import Requests from '../state/requests';
 import DeleteDataModalBody from './delete-data-modal-body';
+import Company from '../state/company';
 
 const requestsToProps = R.ifElse(
   R.isNil,
@@ -39,6 +40,7 @@ function ManageDataDisplay() {
     fetch: fetchDataPointGroups,
   } = DataPointGroups.useContainer();
   const [warningModalForIds, setWarningModalForIds] = useState(null);
+  const {publicData} = Company.useContainer();
 
   useEffect(() => {
     fetchCategories();
@@ -77,6 +79,7 @@ function ManageDataDisplay() {
   return (
     <>
       <ManageData
+        companyName={publicData.name}
         useCaseCategories={categories || []}
         dataPointGroups={dataPointGroups || []}
         onDataPointChange={onDataPointChange}

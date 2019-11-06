@@ -12,6 +12,7 @@ const phones = ['+49123456789'];
 storiesOf('Screens/Identity', module).add('Home', () => (
   <Container boxBackground="dark-2" theme={theme}>
     <Identity
+      companyName="Storybook Corp"
       name={name}
       emails={emails}
       phones={phones}

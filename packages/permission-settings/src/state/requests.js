@@ -7,7 +7,7 @@ import User from './user';
 
 export function useRequests() {
   const {userId, setEmails, fetch} = User.useContainer();
-  const [requests, setRequests] = useState(null);
+  const [requests, setRequests] = useState([]);
 
   const onFetch = useCallback(
     async freshRequests => {

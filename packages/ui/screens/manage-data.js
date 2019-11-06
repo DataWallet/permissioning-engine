@@ -16,6 +16,7 @@ export default function ManageData({
   useCaseCategories,
   requestingDataPointGroups,
   dataPointGroups,
+  companyName,
 }) {
   return (
     <Content>
@@ -31,7 +32,8 @@ export default function ManageData({
             />
             <FormattedText
               id="manage-data.subtitle"
-              defaultMessage="We use your data to improve Samba TV services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
+              defaultMessage="We use your data to improve {companyName} services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
+              values={{companyName}}
               size="large"
               color="dark-2"
             />
@@ -89,6 +91,7 @@ export default function ManageData({
 }
 
 ManageData.propTypes = {
+  companyName: PropTypes.string.isRequired,
   onDataPointChange: PropTypes.func.isRequired,
   useCaseCategories: PropTypes.arrayOf(
     PropTypes.shape(UseCaseCategory.propTypes),

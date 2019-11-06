@@ -7,9 +7,13 @@ import Requests from './requests';
 import UseCaseCategories from './use-case-categories';
 import UseCaseCategory from './use-case-category';
 import User from './user';
+import Company from './company';
+import Theme from './theme';
 import LocalSettings from './local-settings';
 
 const ALL_PROVIDERS = [
+  Theme,
+  Company,
   Activity,
   DataPointGroups,
   // Identity,

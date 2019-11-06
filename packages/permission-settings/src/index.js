@@ -8,6 +8,7 @@ import '@datawallet/ui/css/base.css';
 
 import prepareTranslationsMessages from '@datawallet/intl';
 import translations from './translations';
+import CombinedProvider from './state/combined';
 
 import App from './app';
 
@@ -26,7 +27,9 @@ prepareTranslationsMessages(translations).then(messages => {
       textComponent={Text}
     >
       <Router>
-        <App />
+        <CombinedProvider>
+          <App />
+        </CombinedProvider>
       </Router>
     </IntlProvider>,
     document.getElementById('root'),

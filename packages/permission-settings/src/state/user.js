@@ -5,35 +5,29 @@ import jsonwebtoken from 'jsonwebtoken';
 import {BACK_END_URL} from '@datawallet/constants/urls';
 
 const {searchParams} = new URL(window.location.href);
+const token = searchParams.get('id_token') || DUMMY_USER.idToken;
+const data = jsonwebtoken.decode(token);
 
 export function useUser() {
-  const [idToken] = useState(
-    searchParams.get('id_token') || DUMMY_USER.idToken,
-  );
-
-  const data = jsonwebtoken.decode(idToken);
-  const [userId] = useState(data.sub);
   const [emails, setEmails] = useState([data.email]);
   const [phones, setPhones] = useState([data.phone]);
 
-  const fetchWithBearer = useCallback(
-    (url, options = {}) => {
-      const {headers, ...rest} = options;
-      return fetch(`${BACK_END_URL}/${url}`, {
-        headers: {
-          ...(headers || {}),
-          Authorization: `Bearer ${idToken}`,
-          'Content-Type': 'application/json',
-        },
-        ...rest,
-      });
-    },
-    [idToken],
-  );
+  const fetchWithBearer = useCallback((url, options = {}) => {
+    const {headers, ...rest} = options;
+    return fetch(`${BACK_END_URL}/${url}`, {
+      headers: {
+        ...(headers || {}),
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      ...rest,
+    });
+  }, []);
 
   return {
-    idToken,
-    userId,
+    idToken: token,
+    userId: data.sub,
+    companyId: data.iss,
     emails,
     phones,
     setEmails,

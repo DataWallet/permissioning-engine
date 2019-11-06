@@ -7,7 +7,7 @@ const {searchParams} = new URL(window.location.href);
 const DEFAULT_UUID = '00000000-0000-0000-0000-000000000000';
 const companyId = (() => {
   const res = searchParams.get('cid');
-  if (isDev && !companyId) {
+  if (isDev && !res) {
     console.warn('missing cid in url, using', DEFAULT_UUID); // eslint-disable-line no-console
     return DEFAULT_UUID;
   }
