@@ -28,13 +28,13 @@
   ],
   "dataSources": [
     {
-      "id": "00100",
+      "id": "00000000-0000-0000-0000-000000000001",
       "name": "Facebook",
       "description": "Includes contact information and preferences, devices used, and customer service records."
     },
 
     {
-      "id": "00101",
+      "id": "00000000-0000-0000-0000-000000000002",
       "name": "Instagram",
       "description": "Includes demographics, promotions and marketing campaigns you've participated in, and info related to your usage of our websites and applications."
     }
@@ -46,13 +46,13 @@
       "description": "Includes contact information and preferences, devices used, and customer service records.",
       "dataSources": [
         {
-          "id": "00100",
+          "id": "00000000-0000-0000-0000-000000000001",
           "name": "Facebook",
           "description": "Includes contact information and preferences, devices used, and customer service records."
         },
 
         {
-          "id": "00101",
+          "id": "00000000-0000-0000-0000-000000000002",
           "name": "Instagram",
           "description": "Includes demographics, promotions and marketing campaigns you've participated in, and info related to your usage of our websites and applications."
         }
@@ -65,13 +65,13 @@
       "description": "Includes demographics, promotions and marketing campaigns you've participated in, and info related to your usage of our websites and applications.",
       "dataSources": [
         {
-          "id": "00100",
+          "id": "00000000-0000-0000-0000-000000000001",
           "name": "Facebook",
           "description": "Includes contact information and preferences, devices used, and customer service records."
         },
 
         {
-          "id": "00101",
+          "id": "00000000-0000-0000-0000-000000000002",
           "name": "Instagram",
           "description": "Includes demographics, promotions and marketing campaigns you've participated in, and info related to your usage of our websites and applications."
         }
