@@ -1,6 +1,6 @@
 import test from 'ava';
 import sinon from 'sinon';
-import {getOrGenerateWallet} from '../lib/services/cosmos/wallets';
+import {getOrGenerateWallet} from '../lib/services/cosmos/wallet-middleware';
 import * as wallet from '../lib/models/wallet';
 import * as lunie from '../lib/services/cosmos/lunie-wrapper';
 
@@ -20,7 +20,7 @@ test.serial('should generate a new wallet for new users', async t => {
   t.true(wallet.getOne.calledOnce);
   t.true(lunie.generateWallet.calledOnce);
 
-  t.deepEqual(result, {...mockGeneratedWallet, notPersisted: true});
+  t.deepEqual(result, mockGeneratedWallet);
 
   sinon.restore();
 });
