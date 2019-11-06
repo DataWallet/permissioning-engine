@@ -5,10 +5,8 @@ import {resolve, join} from 'path';
 import debug from 'debug';
 import createExpressApp from '@datawallet/common/node/service-base';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
-import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
-import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import routes from './routes';
-import * as requests from './models/requests';
+import handleCosmosNewRequestOk from './handlers/cosmos-new-request-ok';
 
 const serviceName = 'data-upload-service';
 const appLog = debug(`${serviceName}:index`);
@@ -24,32 +22,7 @@ createExpressApp({
   },
   frontendURL: server.frontendURL,
   busMessagesHandlers: {
-    [TOPICS.COSMOS_NEW_REQUEST_OK]: async (
-      message,
-      {accept, reject},
-      {log},
-    ) => {
-      try {
-        const report = CosmosNewRequestOk.validate(message);
-        if (report.hasErrors) {
-          reject({
-            condition: PRECONDITION_FAILED,
-            description: report.toString(),
-          });
-          return;
-        }
-
-        const {requestId, companyId, userId} = CosmosNewRequestOk.parse(
-          message,
-        );
-
-        await requests.insertOne({requestId, companyId, userId});
-
-        accept();
-      } catch (e) {
-        log.error(e);
-      }
-    },
+    [TOPICS.COSMOS_NEW_REQUEST_OK]: handleCosmosNewRequestOk,
   },
 })
   .then(app => {
