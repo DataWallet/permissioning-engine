@@ -75,7 +75,6 @@ async function main() {
       {dataSources: [], dataPointGroups: [], useCases: []},
       draft,
     );
-    console.log({messages});
     await sendSignedMessage(
       addSenderToMessages(messages, adminData.cosmosAddress),
     );
