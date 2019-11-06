@@ -31,8 +31,9 @@ async function run(msg, cb) {
  * 1. add roles
  * 2. add users to roles
  * 3. set user identity
- * 4. add use cases
- * 5. add data point groups
+ * 4. add data sources
+ * 4. add data point groups
+ * 5. add use cases
  * 6. assign data point groups to use cases
  * 7. add categories
  */
@@ -71,9 +72,10 @@ async function main() {
   const dLog = `publishing draft`;
   await run(dLog, async () => {
     const messages = createMessagesFromDraft(
-      {dataPointGroups: [], useCases: []},
+      {dataSources: [], dataPointGroups: [], useCases: []},
       draft,
     );
+    console.log({messages});
     await sendSignedMessage(
       addSenderToMessages(messages, adminData.cosmosAddress),
     );
