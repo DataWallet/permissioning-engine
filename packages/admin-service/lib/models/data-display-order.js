@@ -10,7 +10,6 @@ import {postgresSchema} from '../config';
  * @typedef {{
  * id: string
  * companyId: string
- * useCases: number[]
  * useCaseCategories: string[]
  * dataSources: string[]
  * dataPointGroups: string[]
@@ -28,7 +27,6 @@ const dataDisplayOrder = row => {
     dataSources: row.data_sources,
     dataPointGroups: row.data_point_groups,
     useCaseCategories: row.use_case_categories,
-    useCases: row.use_cases,
   };
 };
 
