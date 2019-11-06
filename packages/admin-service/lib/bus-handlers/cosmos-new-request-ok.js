@@ -29,7 +29,7 @@ async function getTicketIntegrationService({companyId, action}) {
   throw new Error(`Couldnt find an integration that handles ${action}`);
 }
 
-const handlers = {
+const DEFAULT_HANDLERS = {
   salesforce: salesforce.openTask,
   trello: trello.openTicket,
 };
@@ -38,6 +38,7 @@ export default async function cosmosNewRequestOkHandler(
   msg,
   {accept, reject},
   {log},
+  handlers = DEFAULT_HANDLERS,
 ) {
   const report = CosmosNewRequestOk.validate(msg);
   if (report.hasErrors) {
@@ -90,6 +91,7 @@ export default async function cosmosNewRequestOkHandler(
     });
   } catch (e) {
     log.error(e);
+    return;
   }
 
   accept();

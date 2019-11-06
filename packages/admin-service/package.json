@@ -20,8 +20,17 @@
     "type": "git",
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
+  "ava": {
+    "require": [
+      "esm"
+    ],
+    "files": [
+      "__tests__/**/*.test.js"
+    ]
+  },
   "scripts": {
-    "test": "echo WARNING: no tests for @datawallet/admin-service",
+    "test": "ava",
+    "test:watch": "ava --watch",
     "generate_key_pair": "sh ./scripts/generate_es512_key.sh",
     "create_user": "DEBUG=* node -r esm ./scripts/create_user.js",
     "dev": "DEBUG=admin-service:* nodemon --watch lib -r esm lib/index.js",
@@ -61,6 +70,9 @@
     "ramda": "^0.26.1"
   },
   "devDependencies": {
-    "nodemon": "^1.19.1"
+    "ava": "^2.4.0",
+    "json-schema-faker": "^0.5.0-rc23",
+    "nodemon": "^1.19.1",
+    "sinon": "^7.5.0"
   }
 }
