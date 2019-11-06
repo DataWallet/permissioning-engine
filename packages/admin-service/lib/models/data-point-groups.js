@@ -8,6 +8,7 @@ import {expand, flatten} from '../utils/helpers';
  * @typedef {{
  * id: string
  * title: string
+ * name: string
  * description: string
  * dataObjectId: string
  * dataSources:  dataSourcesModel[]
@@ -23,6 +24,7 @@ export const dataPointGroups = row => {
   return {
     id: row.id,
     title: row.title,
+    name: row.title,
     dataObjectId: row.data_object_id,
     description: row.description,
     dataSources: (row.data_sources || []).map(dataSourceModel),

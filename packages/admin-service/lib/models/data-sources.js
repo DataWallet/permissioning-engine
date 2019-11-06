@@ -6,6 +6,7 @@ import {postgresSchema} from '../config';
  * @typedef {{
  * id: string
  * title: string
+ * name: string
  * description: string
  * }} DataSource
  *
@@ -19,6 +20,7 @@ export const dataSource = row => {
   return {
     id: row.id,
     title: row.title,
+    name: row.title,
     description: row.description,
   };
 };
