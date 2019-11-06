@@ -11858,6 +11858,513 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - Empty 1`] = `
 </div>
 `;
 
+exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 kaCgjj"
+      style={
+        Object {
+          "maxWidth": 650,
+          "position": "relative",
+        }
+      }
+    >
+      <div
+        className="sc-chPdSV cGvYXY"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 eHxQoX"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 lhNZXy"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 HYOFc"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 iyNdLJ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 HYOFc"
+                style={
+                  Object {
+                    "position": "relative",
+                  }
+                }
+              >
+                <span
+                  className="sc-hzDkRC kUPcmf"
+                  value={true}
+                >
+                  Deployment Description
+                </span>
+                <textarea
+                  className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-jhAzac iKNVZa"
+                  disabled={false}
+                  name="description"
+                  onBlur={[Function]}
+                  onChange={[Function]}
+                  onFocus={[Function]}
+                  onKeyDown={[Function]}
+                  value="Description"
+                />
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 hezITe"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
+                  disabled={false}
+                  onClick={[Function]}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 blZDcL"
+                      size="large"
+                    >
+                      Cancel
+                    </span>
+                  </button>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 eDCvtb"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hAoqWS"
+                      >
+                        Deploy
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 dqHRzI"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 cAiVuK"
+                size="xlarge"
+              >
+                Changes
+              </span>
+              <div
+                className="StyledBox-sc-13pk1d4-0 iMjrJn"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 krCxNU"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cQJFrj"
+                    size="large"
+                  >
+                    Added a new use case
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 dYbAJI"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cQJFrj"
+                    size="large"
+                  >
+                    erg
+                  </span>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 iMjrJn"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 krCxNU"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cQJFrj"
+                    size="large"
+                  >
+                    Removed a use case
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jVjfXk"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cQJFrj"
+                    size="large"
+                  >
+                    erg
+                  </span>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 iMjrJn"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 krCxNU"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cQJFrj"
+                    size="large"
+                  >
+                    Edited a use case
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 iOAQHh"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kSFORh"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 lhoupx"
+                    >
+                      Title
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jwwoZZ sc-caSCKo dwUXFr"
+                      size="large"
+                    >
+                      erg
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 htTDPp"
+                      size="large"
+                    >
+                      editeed
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fqSMuO"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 lhoupx"
+                    >
+                      Order
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 cQJFrj sc-caSCKo dwUXFr"
+                        size="large"
+                      >
+                        2
+                      </span>
+                      <div
+                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jBAdbn"
+                      />
+                      <svg
+                        aria-label="FormNextLink"
+                        className="StyledIcon-ofa7kd-0 iOkQrb"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M6,12.4 L18,12.4 M12.6,7 L18,12.4 L12.6,17.8"
+                          fill="none"
+                          stroke="#000"
+                          strokeWidth="2"
+                        />
+                      </svg>
+                      <div
+                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jBAdbn"
+                      />
+                      <span
+                        className="StyledText-sc-1sadyjn-0 cQJFrj"
+                        size="large"
+                      >
+                        1
+                      </span>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fqSMuO"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 lhoupx"
+                    >
+                      Default Opt settings
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 cQJFrj sc-caSCKo dwUXFr"
+                        size="large"
+                      >
+                        Opt out
+                      </span>
+                      <div
+                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jBAdbn"
+                      />
+                      <svg
+                        aria-label="FormNextLink"
+                        className="StyledIcon-ofa7kd-0 iOkQrb"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M6,12.4 L18,12.4 M12.6,7 L18,12.4 L12.6,17.8"
+                          fill="none"
+                          stroke="#000"
+                          strokeWidth="2"
+                        />
+                      </svg>
+                      <div
+                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jBAdbn"
+                      />
+                      <span
+                        className="StyledText-sc-1sadyjn-0 cQJFrj"
+                        size="large"
+                      >
+                        Opt in
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 iMjrJn"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 krCxNU"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cQJFrj"
+                    size="large"
+                  >
+                    Added a new use case category
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 dYbAJI"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cQJFrj"
+                    size="large"
+                  >
+                    eqrg
+                  </span>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 iMjrJn"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 krCxNU"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cQJFrj"
+                    size="large"
+                  >
+                    Removed a use case category
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jVjfXk"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cQJFrj"
+                    size="large"
+                  >
+                    eqrg
+                  </span>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 iMjrJn"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 krCxNU"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cQJFrj"
+                    size="large"
+                  >
+                    Edited a use case category
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 gAtAtf"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fqSMuO"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 lhoupx"
+                    >
+                      Title
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jwwoZZ sc-caSCKo dwUXFr"
+                      size="large"
+                    >
+                      blabla
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 htTDPp"
+                      size="large"
+                    >
+                      eqrg
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fqSMuO"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 lhoupx"
+                    >
+                      Description
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jwwoZZ sc-caSCKo dwUXFr"
+                      size="large"
+                    >
+                      bla
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 htTDPp"
+                      size="large"
+                    >
+                      eqrg
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fqSMuO"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 lhoupx"
+                    >
+                      Order
+                    </span>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 cQJFrj sc-caSCKo dwUXFr"
+                        size="large"
+                      >
+                        0
+                      </span>
+                      <div
+                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jBAdbn"
+                      />
+                      <svg
+                        aria-label="FormNextLink"
+                        className="StyledIcon-ofa7kd-0 iOkQrb"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M6,12.4 L18,12.4 M12.6,7 L18,12.4 L12.6,17.8"
+                          fill="none"
+                          stroke="#000"
+                          strokeWidth="2"
+                        />
+                      </svg>
+                      <div
+                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jBAdbn"
+                      />
+                      <span
+                        className="StyledText-sc-1sadyjn-0 cQJFrj"
+                        size="large"
+                      >
+                        4
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 gyMATw"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cQJFrj"
+                    size="large"
+                  >
+                    eqrg
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
 exports[`Storyshots Screens/Data Lookup Check email 1`] = `
 <div
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"

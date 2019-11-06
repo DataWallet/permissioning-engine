@@ -37,8 +37,12 @@ DataPointGroupsBox.propTypes = {
 };
 
 const UseCaseDiffBox = ({type, original, edit, displayOrderIndex}) => {
-  const prevDPGIds = original.dataPointGroups.map(dpg => dpg.id);
-  const DPGIds = edit.dataPointGroups.map(dpg => dpg.id);
+  const prevDPGIds = original.dataPointGroups
+    ? original.dataPointGroups.map(dpg => dpg.id)
+    : [];
+  const DPGIds = edit.dataPointGroups
+    ? edit.dataPointGroups.map(dpg => dpg.id)
+    : [];
   return (
     <Box
       round="small"
