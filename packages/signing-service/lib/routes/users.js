@@ -1,6 +1,7 @@
 import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
-import cosmosFetch from '../services/cosmos/cosmos-fetch';
+import cosmosFetchFactory from '../services/cosmos/cosmos-fetch';
+import {getUserChoices, getDataPointGroupRequests} from '../methods/users';
 import {getOne as getCluster} from '../models/cluster';
 
 const router = Router();
@@ -11,9 +12,9 @@ router.get(
     const {userId} = req.params;
     const {companyId} = req.query;
     const {cosmosRestUrl} = await getCluster(companyId);
-    const response = await cosmosFetch(
-      cosmosRestUrl,
-      `permissions/users/${userId}/data-point-group-requests`,
+    const response = await getDataPointGroupRequests(
+      cosmosFetchFactory(cosmosRestUrl),
+      userId,
     );
     res.json(response);
   }),
@@ -27,9 +28,9 @@ router.get(
     const {cosmosRestUrl} = await getCluster(companyId);
 
     try {
-      const response = await cosmosFetch(
-        cosmosRestUrl,
-        `permissions/users/${userId}/choices`,
+      const response = await getUserChoices(
+        cosmosFetchFactory(cosmosRestUrl),
+        userId,
       );
       res.json(response.choices || []);
     } catch (e) {

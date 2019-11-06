@@ -2,7 +2,6 @@ import debugConfig from 'debug';
 
 const debug = debugConfig('signing-service:app');
 
-/* eslint-disable import/prefer-default-export */
 export async function getUserChoices(cosmosFetch, userId) {
   let choices = [];
   try {
@@ -14,4 +13,8 @@ export async function getUserChoices(cosmosFetch, userId) {
     debug(e);
   }
   return choices;
+}
+
+export function getDataPointGroupRequests(cosmosFetch, userId) {
+  return cosmosFetch(`permissions/users/${userId}/data-point-group-requests`);
 }
