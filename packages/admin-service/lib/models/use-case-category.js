@@ -6,6 +6,7 @@ import {postgresSchema} from '../config';
  * @typedef {{
  * id: string
  * title: string
+ * name: string
  * description: string
  * useCasesDisplayOrder: string[]
  * }} Category
@@ -20,6 +21,7 @@ const category = row => {
   return {
     id: row.id,
     title: row.title,
+    name: row.title,
     description: row.description,
     useCasesDisplayOrder: row.use_cases_display_order,
   };

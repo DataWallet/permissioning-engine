@@ -8,6 +8,7 @@ import {postgresSchema} from '../config';
  * @typedef {{
  * id: string
  * title: string
+ * name: string
  * shortDescription: string
  * longDescription: string
  * optInByDefault: boolean
@@ -27,6 +28,7 @@ const useCase = row => {
   return {
     id: row.id,
     title: row.title,
+    name: row.title,
     shortDescription: row.short_description,
     longDescription: row.long_description,
     optInByDefault: row.opt_in_by_default,
