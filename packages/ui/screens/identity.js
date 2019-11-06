@@ -15,7 +15,14 @@ const UserId = styled(Text)`
   overflow: hidden;
 `;
 
-const Identity = ({name, emails, phones, onRequestForm, verified}) => (
+const Identity = ({
+  name,
+  emails,
+  phones,
+  onRequestForm,
+  verified,
+  companyName,
+}) => (
   <Content>
     <RoundedBox
       contentBackgroundColor="light-1"
@@ -30,7 +37,8 @@ const Identity = ({name, emails, phones, onRequestForm, verified}) => (
           />
           <FormattedText
             id="identity.subtitle"
-            defaultMessage="To keep your Samba TV Datawallet private and secure, it’s tied to your verified identity. If you think you might have more data with us under different names or addresses, you can request a look up here."
+            defaultMessage="To keep your {companyName} Datawallet private and secure, it’s tied to your verified identity. If you think you might have more data with us under different names or addresses, you can request a look up here."
+            values={{companyName}}
             size="large"
             color="dark-2"
             margin={{bottom: 'medium'}}
@@ -121,6 +129,7 @@ Identity.propTypes = {
   phones: PropTypes.arrayOf(PropTypes.string).isRequired,
   onRequestForm: PropTypes.func.isRequired,
   verified: PropTypes.string.isRequired,
+  companyName: PropTypes.string.isRequired,
 };
 
 export default Identity;

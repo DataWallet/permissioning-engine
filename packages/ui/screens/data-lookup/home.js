@@ -6,7 +6,7 @@ import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 import LogoBox from '../../components/data-lookup/logo-box';
 
-const Home = ({onRequestForm, onExisting}) => {
+const Home = ({companyName, onRequestForm, onExisting}) => {
   return (
     <LogoBox>
       <RoundedBox
@@ -15,7 +15,10 @@ const Home = ({onRequestForm, onExisting}) => {
           <Box pad="large">
             <FormattedText
               id="home.title"
-              defaultMessage="Your Data and Samba TV"
+              defaultMessage="Your Data and {companyName}"
+              values={{
+                companyName,
+              }}
               margin={{bottom: 'medium'}}
               size="2em"
               weight="bold"
@@ -68,6 +71,7 @@ const Home = ({onRequestForm, onExisting}) => {
 Home.propTypes = {
   onRequestForm: PropTypes.func.isRequired,
   onExisting: PropTypes.func.isRequired,
+  companyName: PropTypes.string.isRequired,
 };
 
 export default Home;

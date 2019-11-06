@@ -1,5 +1,6 @@
 import React from 'react';
 import {Box} from 'grommet';
+import {string} from 'prop-types';
 import {DUMMY_COMPANY_URL} from '@datawallet/constants/urls';
 
 import RoundedBox from '../../components/rounded-box';
@@ -8,6 +9,7 @@ import Button from '../../components/button';
 import LogoBox from '../../components/data-lookup/logo-box';
 
 let exitLink;
+// TODO: get exitLink from maybe public company data?
 if (window.location !== window.parent.location) {
   // The page is in an iframe
   exitLink = DUMMY_COMPANY_URL;
@@ -16,7 +18,7 @@ if (window.location !== window.parent.location) {
   exitLink = `${DUMMY_COMPANY_URL}/no-account`;
 }
 
-const Wait = () => {
+const Wait = ({companyName}) => {
   return (
     <LogoBox>
       <RoundedBox
@@ -52,7 +54,8 @@ const Wait = () => {
                 label={
                   <FormattedText
                     id="wait.btn.continue"
-                    defaultMessage="Continue to Samba TV"
+                    defaultMessage="Continue to {companyName}"
+                    values={{companyName}}
                     color="light-1"
                   />
                 }
@@ -63,6 +66,10 @@ const Wait = () => {
       />
     </LogoBox>
   );
+};
+
+Wait.propTypes = {
+  companyName: string.isRequired,
 };
 
 export default Wait;

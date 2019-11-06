@@ -1,22 +1,10 @@
 import format from 'date-fns/format';
 import {addMonths} from 'date-fns';
-import {
-  WELL_KNOWN_COMPANY_URLS,
-  BRAND_S3_BUCKET,
-} from '@datawallet/constants/urls';
-import fetch from 'isomorphic-fetch';
+import getPublicData from './company-data';
+import {getLogoImage} from './company-personalization';
 
 // D MMMM YYYY, HH:mm:ss Z TODO: change to this date format
 const DATE_FORMAT = 'd MMMM yyyy';
-
-const logoUrl = companyId =>
-  fetch(
-    `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.personalization(
-      companyId,
-    )}`,
-  )
-    .then(x => x.json())
-    .then(x => x.logo && x.logo.image);
 
 // prettier-ignore
 const styles = {
@@ -31,7 +19,7 @@ const styles = {
 export const confirmEmail = async (link, companyId) => `
 <div style="${styles.screen}">
   <div style="${styles.container}">
-    <img src="${await logoUrl(companyId)}" style="${styles.logo}" />
+    <img src="${await getLogoImage(companyId)}" style="${styles.logo}" />
 
     <span style="${styles.title}">
       Your Confirmation Link
@@ -53,7 +41,7 @@ export const dataEmail = async (link, date, companyId) => {
   return `
     <div style="${styles.screen}">
       <div style="${styles.container}">
-        <img src="${await logoUrl(companyId)}" style="${styles.logo}" />
+        <img src="${await getLogoImage(companyId)}" style="${styles.logo}" />
 
         <span style="${styles.title}">
           Your data lookup
@@ -72,7 +60,7 @@ export const dataEmail = async (link, date, companyId) => {
         </span>
 
         <span style="${styles.text} margin-bottom: 32px;">
-          Samba TV Support
+          ${(await getPublicData(companyId)).name} Support
         </span>
 
         <a href="${link}" style="${styles.button}">
@@ -89,7 +77,7 @@ export const noDataEmail = async (date, companyId) => {
   return `
     <div style="${styles.screen}">
       <div style="${styles.container}">
-        <img src="${await logoUrl(companyId)}" style="${styles.logo}" />
+        <img src="${await getLogoImage(companyId)}" style="${styles.logo}" />
 
         <span style="${styles.title}">
           Your data lookup
@@ -104,7 +92,7 @@ export const noDataEmail = async (date, companyId) => {
         </span>
 
         <span style="${styles.text} margin-bottom: 32px;">
-          Samba TV Support
+          ${(await getPublicData(companyId)).name} Support
         </span>
       </div>
     </div>
@@ -117,7 +105,7 @@ export const errorEmail = async (link, date, companyId) => {
   return `
     <div style="${styles.screen}">
       <div style="${styles.container}">
-        <img src="${await logoUrl(companyId)}" style="${styles.logo}" />
+        <img src="${await getLogoImage(companyId)}" style="${styles.logo}" />
 
         <span style="${styles.title}">
           Your data lookup
@@ -132,7 +120,7 @@ export const errorEmail = async (link, date, companyId) => {
         </span>
 
         <span style="${styles.text} margin-bottom: 32px;">
-          Samba TV Support
+          ${(await getPublicData(companyId)).name} Support
         </span>
 
         <a href="${link}" style="${styles.button}">

@@ -35,7 +35,6 @@ const Container = ({
         {size => (
           <>
             <Box
-              {...props}
               width={boxWidth}
               pad={
                 size !== 'small'
@@ -43,6 +42,7 @@ const Container = ({
                   : {vertical: 'large', horizontal: 'medium'}
               }
               style={{minHeight: minBoxHeight, ...style}}
+              {...props}
             >
               {children}
             </Box>{' '}

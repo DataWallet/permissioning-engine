@@ -10,6 +10,7 @@ import translations from './translations';
 
 import App from './app';
 import Theme from './state/theme';
+import Company from './state/company';
 
 const {searchParams} = new URL(window.location.href);
 const hidden = searchParams.get('hidden');
@@ -26,9 +27,11 @@ prepareTranslationsMessages(translations).then(messages => {
         locale={navigator.language}
         textComponent={Text}
       >
-        <Theme.Provider>
-          <App />
-        </Theme.Provider>
+        <Company.Provider>
+          <Theme.Provider>
+            <App />
+          </Theme.Provider>
+        </Company.Provider>
       </IntlProvider>
     </BrowserRouter>,
     document.getElementById('root'),

@@ -1,4 +1,5 @@
 import debug from 'debug';
+import getPublicData from '../helpers/company-data';
 import {url} from '../config';
 import {createUser} from '../models/user';
 import sendEmail from '../helpers/email';
@@ -9,7 +10,8 @@ const log = debug('request-service:request');
 async function sendConfirmationEmail(user, {id, code}, callback) {
   const {id: userID, companyId} = user;
   const to = id;
-  const subject = 'Your confirmation link from Samba TV';
+  const publicData = await getPublicData(companyId);
+  const subject = `Your confirmation link from ${publicData.name}`;
   const link = `${url.backend}/data-lookup/confirm?id=${userID}&email=${id}&code=${code}&callback=${callback}`;
   const body = await confirmEmail(link, companyId);
 

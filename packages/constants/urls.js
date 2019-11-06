@@ -99,5 +99,8 @@ export const WELL_KNOWN_COMPANY_URLS = {
   personalization(companyId) {
     return `${companyId}/personalization.json`;
   },
+  publicData(companyId) {
+    return `${companyId}/public.json`;
+  },
 };
 export const DATA_UPLOAD_BUCKET = `requests-data-uploads.${DOMAIN}.com`;

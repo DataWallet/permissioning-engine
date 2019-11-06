@@ -6,6 +6,6 @@ import theme from '../../../utils/theme';
 
 storiesOf('Screens/Data Lookup', module).add('Waiting room', () => (
   <Container boxBackground="light-1" theme={theme}>
-    <Wait />
+    <Wait companyName="Storybook Corp" />
   </Container>
 ));

@@ -82,6 +82,7 @@ storiesOf('Components/Permission Settings/Layout', module)
     <Container boxBackground="light-2" theme={theme}>
       <Layout onCloseApp={onCloseApp}>
         <ManageData
+          companyName="Storybook Corp"
           useCaseCategories={useCaseCategories}
           dataPointGroups={dataPointGroups}
           onDataPointChange={onDataPointChange}
@@ -94,6 +95,7 @@ storiesOf('Components/Permission Settings/Layout', module)
     <Container boxBackground="light-2" theme={differentTheme}>
       <Layout onCloseApp={onCloseApp}>
         <ManageData
+          companyName="Storybook Corp"
           useCaseCategories={useCaseCategories}
           dataPointGroups={dataPointGroups}
           onDataPointChange={onDataPointChange}
@@ -106,6 +108,7 @@ storiesOf('Components/Permission Settings/Layout', module)
     <Container boxBackground="light-2" theme={theme}>
       <Layout pendingRequests={2} onCloseApp={onCloseApp}>
         <ManageData
+          companyName="Storybook Corp"
           useCaseCategories={useCaseCategories}
           dataPointGroups={dataPointGroups}
           onDataPointChange={onDataPointChange}
@@ -118,6 +121,7 @@ storiesOf('Components/Permission Settings/Layout', module)
     <Container boxBackground="light-2" theme={theme}>
       <Layout pendingRequests={99} onCloseApp={onCloseApp}>
         <ManageData
+          companyName="Storybook Corp"
           useCaseCategories={useCaseCategories}
           dataPointGroups={dataPointGroups}
           onDataPointChange={onDataPointChange}
@@ -130,6 +134,7 @@ storiesOf('Components/Permission Settings/Layout', module)
     <Container boxBackground="light-2" theme={theme}>
       <Layout pendingRequests={1822064} onCloseApp={onCloseApp}>
         <ManageData
+          companyName="Storybook Corp"
           useCaseCategories={useCaseCategories}
           dataPointGroups={dataPointGroups}
           onDataPointChange={onDataPointChange}

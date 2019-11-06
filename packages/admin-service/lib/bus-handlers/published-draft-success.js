@@ -37,10 +37,18 @@ export default async function cosmosPublishDraftSuccessHandler(
   const {companyId} = PublishedDraftSuccess.parse(message);
 
   const company = await findById(companyId);
-  await uploadJSON({
-    awsCredentials,
-    Bucket: BRAND_S3_BUCKET,
-    Key: WELL_KNOWN_COMPANY_URLS.personalization(companyId),
-    json: company.personalization,
-  });
+  await Promise.all([
+    uploadJSON({
+      awsCredentials,
+      Bucket: BRAND_S3_BUCKET,
+      Key: WELL_KNOWN_COMPANY_URLS.personalization(companyId),
+      json: company.personalization,
+    }),
+    uploadJSON({
+      awsCredentials,
+      Bucket: BRAND_S3_BUCKET,
+      Key: WELL_KNOWN_COMPANY_URLS.publicData(companyId),
+      json: company.settings,
+    }),
+  ]);
 }

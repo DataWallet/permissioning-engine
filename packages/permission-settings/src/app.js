@@ -1,12 +1,10 @@
-import React from 'react';
+import React, {useCallback} from 'react';
 import {Helmet} from 'react-helmet';
 import {Switch, Route, Redirect} from 'react-router-dom';
 
 import {Box, Heading} from 'grommet';
 import {injectIntl} from 'react-intl';
 import Container from '@datawallet/ui/components/container';
-import addCustomTheme from '@datawallet/ui/theme';
-import useTheme from '@datawallet/ui/use-theme';
 import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import {STATUSES} from '@datawallet/constants/cosmos';
 import {DUMMY_COMPANY_URL} from '@datawallet/constants/urls';
@@ -18,9 +16,9 @@ import CheckPhoneContainer from './containers/check-phone';
 import ManageDataContainer from './containers/manage-data';
 import ManageDataDetailsContainer from './containers/manage-data-details';
 import RequestsContainer from './containers/requests';
-import CombinedProvider from './state/combined';
 import Requests from './state/requests';
 import User from './state/user';
+import Theme from './state/theme';
 
 let exitLink;
 if (window.location !== window.parent.location) {
@@ -32,49 +30,35 @@ if (window.location !== window.parent.location) {
 }
 
 function App({intl}) {
-  const theme = useTheme(() =>
-    Promise.resolve(
-      addCustomTheme({
-        primary: '#eb3e51',
-        accent: '#4B4D8C',
-        background: {
-          color: '#30387B',
-          opacity: 0.8,
-          image:
-            'ttps://s3.eu-central-1.amazonaws.com/test.pnyks.com/6175fdc3-4102-433e-93af-f5b4566960f2',
-        },
-        logo: {
-          image: 'https://cdn.datawallet.com/images/samba-logo.jpeg',
-          background: 'transparent',
-        },
-      }),
-    ),
+  const {theme} = Theme.useContainer();
+  const {requests} = Requests.useContainer();
+  const {emails} = User.useContainer();
+  const {brandSettings} = theme.global;
+
+  const withLayout = useCallback(
+    Component => {
+      return props => {
+        const pendingRequests = (requests || []).filter(
+          ({status}) => status === STATUSES.PENDING,
+        );
+        return (
+          <Layout
+            email={emails[0]}
+            pendingRequests={pendingRequests.length}
+            onCloseApp={() => {
+              window.location.href = exitLink;
+            }}
+          >
+            <Component {...props} />
+          </Layout>
+        );
+      };
+    },
+    [emails[0], requests.length], // eslint-disable-line
   );
 
-  const withLayout = Component => {
-    return props => {
-      const {requests} = Requests.useContainer();
-      const {emails} = User.useContainer();
-
-      const pendingRequests = (requests || []).filter(
-        ({status}) => status === STATUSES.PENDING,
-      );
-      return (
-        <Layout
-          email={emails[0]}
-          pendingRequests={pendingRequests.length}
-          onCloseApp={() => {
-            window.location.href = exitLink;
-          }}
-        >
-          <Component {...props} />
-        </Layout>
-      );
-    };
-  };
-
   return (
-    <CombinedProvider>
+    <>
       <Helmet
         title={intl.formatMessage({
           id: 'app.title',
@@ -82,57 +66,50 @@ function App({intl}) {
         })}
       />
       <Container
-        boxBackground={{
-          color: '#30387B',
-          opacity: 0.8,
-          image: 'https://cdn.datawallet.com/images/samba-bg.png',
-        }}
         theme={theme}
+        boxBackground={{
+          image: brandSettings.background.image,
+          color: brandSettings.background.color,
+          opacity: brandSettings.background.opacity,
+        }}
+        minBoxHeight="100vh"
       >
         <Switch>
           <Redirect path="/" exact to="/data" />
 
-          <Route
-            path="/data"
-            exact
-            component={withLayout(ManageDataContainer)}
-          />
+          <Route path="/data" exact render={withLayout(ManageDataContainer)} />
 
           <Route
             exact
             path="/accounts"
-            component={withLayout(IdentityContainer)}
+            render={withLayout(IdentityContainer)}
           />
-          <Route
-            exact
-            path="/accounts/form"
-            component={IdentityFormContainer}
-          />
+          <Route exact path="/accounts/form" render={IdentityFormContainer} />
           <Route
             exact
             path="/accounts/confirm/:id"
-            component={IdentityConfirmContainer}
+            render={IdentityConfirmContainer}
           />
           <Route
             exact
             path="/accounts/confirm/:id/phone"
-            component={CheckPhoneContainer}
+            render={CheckPhoneContainer}
           />
 
           {/* <Route path="/earn" component={null} /> */}
-          <Route path="/activity" component={withLayout(ActivityContainer)} />
+          <Route path="/activity" render={withLayout(ActivityContainer)} />
           <Route
             path="/requests/:requestId?"
-            component={withLayout(RequestsContainer)}
+            render={withLayout(RequestsContainer)}
           />
 
           <Route
             path="/data/:categoryId/:useCaseId?"
-            component={ManageDataDetailsContainer}
+            render={ManageDataDetailsContainer}
           />
 
           <Route
-            component={withLayout(() => (
+            render={withLayout(() => (
               <Box alignContent="center" justify="center">
                 <Heading textAlign="center">404 - Oh noes</Heading>
               </Box>
@@ -140,7 +117,7 @@ function App({intl}) {
           />
         </Switch>
       </Container>
-    </CombinedProvider>
+    </>
   );
 }
 

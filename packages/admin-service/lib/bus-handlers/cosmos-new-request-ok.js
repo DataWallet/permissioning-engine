@@ -50,8 +50,6 @@ export default async function cosmosNewRequestOkHandler(
     return;
   }
 
-  accept();
-
   const {
     companyId,
     correlationId,
@@ -69,12 +67,14 @@ export default async function cosmosNewRequestOkHandler(
     });
   } catch (e) {
     log.error(e);
+    accept();
     return;
   }
 
   const method = handlers[serviceName];
   if (!method) {
     log.error(new Error(`No settings found for serviceName: ${serviceName}`));
+    accept();
     return;
   }
 
@@ -91,4 +91,6 @@ export default async function cosmosNewRequestOkHandler(
   } catch (e) {
     log.error(e);
   }
+
+  accept();
 }
