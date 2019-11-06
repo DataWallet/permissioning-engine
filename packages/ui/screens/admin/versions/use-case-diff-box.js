@@ -1,59 +1,44 @@
 /* eslint-disable react/forbid-prop-types */
 import React from 'react';
 import PropTypes from 'prop-types';
-import {Box, Button as GrommetButton, Text} from 'grommet';
-import styled from 'styled-components';
+import difference from 'lodash/difference';
+import {Box, Text} from 'grommet';
+import {FormNextLink} from 'grommet-icons';
 import FormattedText from '../../../components/formatted-text';
-import Toggle from '../../../components/toggle';
 import {DIFF_BOX_TYPES} from './constants';
 import CrossedText from './crossed-text';
 
-const Badge = styled(GrommetButton)`
-  cursor: unset;
-  > span {
-    /*
-      idk why it needs to be 18px to be perfectly centered
-      maybe capital letters?
-    */
-    line-height: 18px;
-  }
-`;
-
-const DataPointGroupsBox = ({title, crossed}) => (
-  <Box
-    align="center"
-    justify="center"
-    flex={{shrink: 0}}
-    margin={{bottom: 'small'}}
-    background="light-1"
-    round="medium"
-  >
-    <Badge
-      type="label"
-      label={
-        crossed ? (
-          <CrossedText color="dark-2" size="small" weight={400}>
-            {title}
-          </CrossedText>
-        ) : (
-          <Text color="dark-2" size="small" weight={400}>
-            {title}
-          </Text>
-        )
-      }
-    />
+const DataPointGroupsBox = ({prev, current}) => (
+  <Box gap="small">
+    <Box direction="row" gap="medium">
+      {prev.map(({title}) => (
+        <CrossedText size="large" weight={500} color="dark-2">
+          {title}
+        </CrossedText>
+      ))}
+    </Box>
+    <Box direction="row" gap="medium">
+      {current.map(({title}) => (
+        <Text size="large" weight={500}>
+          {title}
+        </Text>
+      ))}
+    </Box>
   </Box>
 );
 
 DataPointGroupsBox.defaultProps = {
-  crossed: false,
+  prev: [],
+  current: [],
 };
 DataPointGroupsBox.propTypes = {
-  title: PropTypes.string.isRequired,
-  crossed: PropTypes.bool,
+  prev: PropTypes.arrayOf(PropTypes.shape({title: PropTypes.string})),
+  current: PropTypes.arrayOf(PropTypes.shape({title: PropTypes.string})),
 };
 
-const UseCaseDiffBox = ({type, original, edit}) => {
+const UseCaseDiffBox = ({type, original, edit, displayOrderIndex}) => {
+  const prevDPGIds = original.dataPointGroups.map(dpg => dpg.id);
+  const DPGIds = edit.dataPointGroups.map(dpg => dpg.id);
   return (
     <Box
       round="small"
@@ -73,90 +58,211 @@ const UseCaseDiffBox = ({type, original, edit}) => {
         />
       </Box>
       {type === 'EDIT' && (
-        <Box
-          background={DIFF_BOX_TYPES[type].color}
-          gap="small"
-          pad={{horizontal: 'medium', vertical: 'medium'}}
-          border={{side: 'bottom', color: 'dark-4'}}
-        >
-          <Box pad={{top: 'xsmall'}} justify="between" direction="row">
-            <CrossedText wordBreak="break-all" weight={500} size="large">
-              {original.title}
-            </CrossedText>
-            <Box direction="row" gap="small">
-              <Toggle onChange={() => {}} checked={original.optInByDefault} />
-              <FormattedText
-                id="create-use-case.default-opt"
-                defaultMessage="Default set to {optInByDefault}"
-                values={{
-                  optInByDefault: original.optInByDefault
-                    ? 'Opt in'
-                    : 'Opt out',
-                }}
-                size="small"
+        <Box background={DIFF_BOX_TYPES[type].color} gap="small">
+          {original.title !== edit.title && (
+            <Box
+              pad={{horizontal: 'medium', vertical: 'medium'}}
+              border={{side: 'bottom', color: 'dark-4'}}
+              justify="between"
+            >
+              <Text weight={500} color="dark-2">
+                Title
+              </Text>
+              <CrossedText
+                wordBreak="break-all"
+                weight={500}
+                size="large"
+                color="dark-2"
+              >
+                {original.title}
+              </CrossedText>
+              <Text
+                wordBreak="break-all"
+                weight={500}
+                size="large"
+                margin={{top: 'small'}}
+              >
+                {edit.title}
+              </Text>
+            </Box>
+          )}
+          {displayOrderIndex[0] !== displayOrderIndex[1] && (
+            <Box
+              pad={{horizontal: 'medium', vertical: 'medium'}}
+              border={{side: 'bottom', color: 'dark-4'}}
+              gap="small"
+            >
+              <Text weight={500} color="dark-2">
+                Order
+              </Text>
+              <Box direction="row" gap="xsmall">
+                <CrossedText size="large" weight={500}>
+                  {displayOrderIndex[0]}
+                </CrossedText>
+                <FormNextLink size="medium" />
+                <Text size="large" weight={500}>
+                  {displayOrderIndex[1]}
+                </Text>
+              </Box>
+            </Box>
+          )}
+          {original.shortDescription !== edit.shortDescription && (
+            <Box
+              border={{side: 'bottom', color: 'dark-4'}}
+              pad={{horizontal: 'medium', vertical: 'medium'}}
+              gap="small"
+            >
+              <Text weight={500} color="dark-2">
+                Short description
+              </Text>
+              <CrossedText
+                wordBreak="break-all"
+                weight={500}
+                size="large"
+                color="dark-2"
+              >
+                {original.shortDescription}
+              </CrossedText>
+              <Text
+                wordBreak="break-all"
+                weight={500}
+                size="large"
+                margin={{top: 'small'}}
+              >
+                {edit.shortDescription}
+              </Text>
+            </Box>
+          )}
+          {original.longDescription !== edit.longDescription && (
+            <Box
+              border={{side: 'bottom', color: 'dark-4'}}
+              pad={{horizontal: 'medium', vertical: 'medium'}}
+              gap="small"
+            >
+              <Text weight={500} color="dark-2">
+                Long description
+              </Text>
+              <CrossedText
+                wordBreak="break-all"
+                weight={500}
+                size="large"
+                color="dark-2"
+              >
+                {original.longDescription}
+              </CrossedText>
+              <Text
+                wordBreak="break-all"
+                weight={500}
+                size="large"
+                margin={{top: 'small'}}
+              >
+                {edit.longDescription}
+              </Text>
+            </Box>
+          )}
+          {difference(prevDPGIds, DPGIds).length > 0 && (
+            <Box
+              border={{side: 'bottom', color: 'dark-4'}}
+              pad={{horizontal: 'medium', vertical: 'medium'}}
+              gap="small"
+            >
+              <Text weight={500} color="dark-2">
+                Data objects
+              </Text>
+              <DataPointGroupsBox
+                prev={original.dataPointGroups}
+                current={edit.dataPointGroups}
               />
             </Box>
-          </Box>
-          <CrossedText wordBreak="break-all" color="dark-2">
-            {original.shortDescription}
-          </CrossedText>
-          <CrossedText wordBreak="break-all" color="dark-2">
-            {original.longDescription}
-          </CrossedText>
-          <Box
-            direction="row"
-            pad={{vertical: 'medium'}}
-            flex={{grow: 1}}
-            wrap
-            gap="small"
-          >
-            {original.dataPointGroups &&
-              original.dataPointGroups.map(dpg => (
-                <DataPointGroupsBox key={dpg.id} title={dpg.title} crossed />
-              ))}
-          </Box>
+          )}
+          {original.optInByDefault !== edit.optInByDefault && (
+            <Box
+              border={{side: 'bottom', color: 'dark-4'}}
+              pad={{horizontal: 'medium', vertical: 'medium'}}
+              gap="small"
+            >
+              <Text weight={500} color="dark-2">
+                Default Opt settings
+              </Text>
+              <Box direction="row" gap="xsmall">
+                <CrossedText size="large" weight={500}>
+                  {original.optInByDefault ? 'Opt in' : 'Opt out'}
+                </CrossedText>
+                <FormNextLink size="medium" />
+                <Text weight={500} size="large">
+                  {edit.optInByDefault ? 'Opt in' : 'Opt out'}
+                </Text>
+              </Box>
+            </Box>
+          )}
+          {original.warningMessage !== edit.warningMessage && (
+            <Box
+              pad={{horizontal: 'medium', vertical: 'medium'}}
+              border={{side: 'bottom', color: 'dark-4'}}
+              justify="between"
+            >
+              <Text weight={500} color="dark-2">
+                Warning Message
+              </Text>
+              <CrossedText
+                wordBreak="break-all"
+                weight={500}
+                size="large"
+                color="dark-2"
+              >
+                {original.warningMessage}
+              </CrossedText>
+              <Text
+                wordBreak="break-all"
+                weight={500}
+                size="large"
+                margin={{top: 'small'}}
+              >
+                {edit.warningMessage}
+              </Text>
+            </Box>
+          )}
+          {original.requiredMessage !== edit.requiredMessage && (
+            <Box
+              pad={{horizontal: 'medium', vertical: 'medium'}}
+              border={{side: 'bottom', color: 'dark-4'}}
+              justify="between"
+            >
+              <Text weight={500} color="dark-2">
+                Required Message
+              </Text>
+              <CrossedText
+                wordBreak="break-all"
+                weight={500}
+                size="large"
+                color="dark-2"
+              >
+                {original.requiredMessage}
+              </CrossedText>
+              <Text
+                wordBreak="break-all"
+                weight={500}
+                size="large"
+                margin={{top: 'small'}}
+              >
+                {edit.requiredMessage}
+              </Text>
+            </Box>
+          )}
         </Box>
       )}
-      <Box
-        background={DIFF_BOX_TYPES[type]}
-        gap="small"
-        pad={{horizontal: 'medium', vertical: 'medium'}}
-      >
-        <Box pad={{top: 'xsmall'}} justify="between" direction="row">
-          <Text wordBreak="break-all" weight={500} size="large">
-            {edit.title}
-          </Text>
-          <Box direction="row" gap="small">
-            <Toggle checked={edit.optInByDefault} onChange={() => {}} />
-            <FormattedText
-              id="create-use-case.default-opt"
-              defaultMessage="Default set to {optInByDefault}"
-              values={{
-                optInByDefault: edit.optInByDefault ? 'Opt in' : 'Opt out',
-              }}
-              size="small"
-            />
-          </Box>
-        </Box>
-        <Text wordBreak="break-all" color="dark-2">
-          {edit.shortDescription}
-        </Text>
-        <Text wordBreak="break-all" color="dark-2">
-          {edit.longDescription}
-        </Text>
+      {type !== 'EDIT' && (
         <Box
-          direction="row"
-          pad={{vertical: 'medium'}}
-          flex={{grow: 1}}
-          wrap
+          background={DIFF_BOX_TYPES[type].color}
+          pad={{horizontal: 'medium', vertical: 'medium'}}
           gap="small"
+          border={{side: 'bottom', color: 'dark-4'}}
         >
-          {edit.dataPointGroups &&
-            edit.dataPointGroups.map(dpg => (
-              <DataPointGroupsBox key={dpg.id} title={dpg.title} />
-            ))}
+          <Text size="large" weight={500}>
+            {original.title}
+          </Text>
         </Box>
-      </Box>
+      )}
     </Box>
   );
 };
@@ -165,6 +271,7 @@ UseCaseDiffBox.propTypes = {
   type: PropTypes.string.isRequired,
   original: PropTypes.object.isRequired,
   edit: PropTypes.object.isRequired,
+  displayOrderIndex: PropTypes.arrayOf(PropTypes.number).isRequired,
 };
 
 export default UseCaseDiffBox;

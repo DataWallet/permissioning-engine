@@ -10019,7 +10019,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                 className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
               />
               <a
-                className="sc-kgAjT dFEDxa"
+                className="sc-TOsTZ jwpuXr"
                 href="#"
               >
                 Data Requests
@@ -10036,10 +10036,10 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-cHGsZl cGAZBz"
+              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-kjoXOD hFhWKX"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 gcCqDP sc-kjoXOD hZQSmb"
+                className="StyledBox-sc-13pk1d4-0 gcCqDP sc-gisBJw iAVqgA"
               />
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10088,7 +10088,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-cHGsZl cGAZBz"
+              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-kjoXOD hFhWKX"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dCzaMn"
@@ -10142,7 +10142,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 iLMAPM"
                 >
                   <button
-                    className="StyledButton-sc-323bzc-0 epjVxA sc-TOsTZ ecdrlt"
+                    className="StyledButton-sc-323bzc-0 epjVxA sc-cHGsZl gnBJck"
                     onBlur={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
@@ -10183,7 +10183,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 iLMAPM"
                 >
                   <button
-                    className="StyledButton-sc-323bzc-0 epjVxA sc-TOsTZ ecdrlt"
+                    className="StyledButton-sc-323bzc-0 epjVxA sc-cHGsZl gnBJck"
                     onBlur={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
@@ -10225,7 +10225,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-cHGsZl cGAZBz"
+              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-kjoXOD hFhWKX"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dCzaMn"
@@ -10274,7 +10274,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 iLMAPM"
                 >
                   <button
-                    className="StyledButton-sc-323bzc-0 epjVxA sc-TOsTZ ecdrlt"
+                    className="StyledButton-sc-323bzc-0 epjVxA sc-cHGsZl gnBJck"
                     onBlur={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
@@ -10316,7 +10316,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-cHGsZl cGAZBz"
+              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-kjoXOD hFhWKX"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10365,7 +10365,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-cHGsZl cGAZBz"
+              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-kjoXOD hFhWKX"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10414,7 +10414,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-cHGsZl cGAZBz"
+              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-kjoXOD hFhWKX"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10463,7 +10463,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-cHGsZl cGAZBz"
+              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-kjoXOD hFhWKX"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10512,7 +10512,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-cHGsZl cGAZBz"
+              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-kjoXOD hFhWKX"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10676,7 +10676,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                 <button
                   aria-expanded={true}
                   aria-selected={true}
-                  className="StyledButton-sc-323bzc-0 lmKLHy sc-cJSrbW jWRLNS"
+                  className="StyledButton-sc-323bzc-0 lmKLHy sc-kgAjT jjxilU"
                   onBlur={[Function]}
                   onClick={[Function]}
                   onFocus={[Function]}
@@ -10698,7 +10698,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                 <button
                   aria-expanded={false}
                   aria-selected={false}
-                  className="StyledButton-sc-323bzc-0 fKfDhT sc-cJSrbW koTAUJ"
+                  className="StyledButton-sc-323bzc-0 fKfDhT sc-kgAjT giEpnM"
                   onBlur={[Function]}
                   onClick={[Function]}
                   onFocus={[Function]}
@@ -10720,7 +10720,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                 <button
                   aria-expanded={false}
                   aria-selected={false}
-                  className="StyledButton-sc-323bzc-0 fKfDhT sc-cJSrbW koTAUJ"
+                  className="StyledButton-sc-323bzc-0 fKfDhT sc-kgAjT giEpnM"
                   onBlur={[Function]}
                   onClick={[Function]}
                   onFocus={[Function]}
@@ -10752,7 +10752,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                     className="StyledBox-sc-13pk1d4-0 HYOFc"
                   >
                     <div
-                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-frDJqD eXMbpw"
+                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-hmzhuo imFCwj"
                     >
                       <span
                         className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -10881,7 +10881,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-frDJqD eXMbpw"
+                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-hmzhuo imFCwj"
                     >
                       <span
                         className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -11010,7 +11010,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-frDJqD eXMbpw"
+                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-hmzhuo imFCwj"
                     >
                       <span
                         className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -11139,7 +11139,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-frDJqD eXMbpw"
+                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-hmzhuo imFCwj"
                     >
                       <span
                         className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -11357,7 +11357,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
                 className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
               />
               <a
-                className="sc-kgAjT dFEDxa"
+                className="sc-TOsTZ jwpuXr"
                 href="#"
               >
                 User Permissions
@@ -11374,10 +11374,10 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-cHGsZl cGAZBz"
+              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-kjoXOD hFhWKX"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 gcCqDP sc-kjoXOD hZQSmb"
+                className="StyledBox-sc-13pk1d4-0 gcCqDP sc-gisBJw iAVqgA"
               />
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -11426,7 +11426,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-cHGsZl cGAZBz"
+              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-kjoXOD hFhWKX"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -11480,7 +11480,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-cHGsZl cGAZBz"
+              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-kjoXOD hFhWKX"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -11529,7 +11529,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-cHGsZl cGAZBz"
+              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-kjoXOD hFhWKX"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -11578,7 +11578,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-cHGsZl cGAZBz"
+              className="StyledBox-sc-13pk1d4-0 dgOFIr sc-kjoXOD hFhWKX"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -11822,621 +11822,6 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - Empty 1`] = `
                 className="StyledBox-sc-13pk1d4-0 hUFfNV"
               >
                  There are no changes.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-   
-  <div
-    className="StyledBox-sc-13pk1d4-0 jLYmtr"
-    style={
-      Object {
-        "height": "100vh",
-        "left": 0,
-        "pointerEvents": "none",
-        "position": "fixed",
-        "top": 0,
-        "width": "100vw",
-        "zIndex": -1,
-      }
-    }
-  >
-    <img
-      className="StyledImage-ey4zx9-0 fIJtXv"
-      style={
-        Object {
-          "height": "100vh",
-          "opacity": 1,
-          "width": "100vw",
-        }
-      }
-    />
-  </div>
-</div>
-`;
-
-exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1`] = `
-<div
-  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
->
-  <div
-    className="StyledBox-sc-13pk1d4-0 btatLU"
-    style={
-      Object {
-        "minHeight": "100vh",
-      }
-    }
-  >
-    <div
-      className="StyledBox-sc-13pk1d4-0 kaCgjj"
-      style={
-        Object {
-          "maxWidth": 650,
-          "position": "relative",
-        }
-      }
-    >
-      <div
-        className="sc-chPdSV cGvYXY"
-      />
-      <div
-        className="StyledBox-sc-13pk1d4-0 eHxQoX"
-      >
-        <div
-          className="StyledBox-sc-13pk1d4-0 lhNZXy"
-        >
-          <div
-            className="StyledBox-sc-13pk1d4-0 HYOFc"
-          >
-            <div
-              className="StyledBox-sc-13pk1d4-0 iyNdLJ"
-            >
-              <div
-                className="StyledBox-sc-13pk1d4-0 HYOFc"
-                style={
-                  Object {
-                    "position": "relative",
-                  }
-                }
-              >
-                <span
-                  className="sc-hzDkRC kUPcmf"
-                  value={true}
-                >
-                  Deployment Description
-                </span>
-                <textarea
-                  className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-jhAzac iKNVZa"
-                  disabled={false}
-                  name="description"
-                  onBlur={[Function]}
-                  onChange={[Function]}
-                  onFocus={[Function]}
-                  onKeyDown={[Function]}
-                  value="Description"
-                />
-              </div>
-              <div
-                className="StyledBox-sc-13pk1d4-0 hezITe"
-              >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
-                  disabled={false}
-                  onClick={[Function]}
-                >
-                  <button
-                    className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
-                    onBlur={[Function]}
-                    onFocus={[Function]}
-                    onMouseOut={[Function]}
-                    onMouseOver={[Function]}
-                    type="button"
-                  >
-                    <span
-                      className="StyledText-sc-1sadyjn-0 blZDcL"
-                      size="large"
-                    >
-                      Cancel
-                    </span>
-                  </button>
-                </div>
-                <div
-                  className="StyledBox-sc-13pk1d4-0 eDCvtb"
-                >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
-                    disabled={false}
-                    onClick={[Function]}
-                  >
-                    <button
-                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
-                      onBlur={[Function]}
-                      onFocus={[Function]}
-                      onMouseOut={[Function]}
-                      onMouseOver={[Function]}
-                      type="button"
-                    >
-                      <span
-                        className="StyledText-sc-1sadyjn-0 hAoqWS"
-                      >
-                        Deploy
-                      </span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              className="StyledBox-sc-13pk1d4-0 dqHRzI"
-            >
-              <span
-                className="StyledText-sc-1sadyjn-0 cAiVuK"
-                size="xlarge"
-              >
-                Changes
-              </span>
-              <div
-                className="StyledBox-sc-13pk1d4-0 iMjrJn"
-              >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 krCxNU"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 cQJFrj"
-                    size="large"
-                  >
-                    Added a new use case
-                  </span>
-                </div>
-                <div
-                  className="StyledBox-sc-13pk1d4-0 eJyIlT"
-                >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 bdzWeu"
-                  >
-                    <span
-                      className="StyledText-sc-1sadyjn-0 kVLwzO"
-                      size="large"
-                    >
-                      erg
-                    </span>
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 fkVmwz"
-                    >
-                      <label
-                        checked={false}
-                        className="sc-hMqMXs eyzVLH"
-                        disabled={false}
-                        readOnly={false}
-                        style={
-                          Object {
-                            "background": "#C9C9C9",
-                            "cursor": "pointer",
-                            "opacity": 1,
-                          }
-                        }
-                      >
-                        <input
-                          checked={false}
-                          className="sc-kEYyzF dYeEtB"
-                          disabled={false}
-                          onChange={[Function]}
-                          readOnly={false}
-                          style={
-                            Object {
-                              "cursor": "pointer",
-                            }
-                          }
-                          type="checkbox"
-                        />
-                      </label>
-                      <div
-                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
-                      />
-                      <span
-                        className="StyledText-sc-1sadyjn-0 bfdaNJ"
-                        size="small"
-                      >
-                        Default set to Opt out
-                      </span>
-                    </div>
-                  </div>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 hXJyoy"
-                  >
-                    eqrg
-                  </span>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 hXJyoy"
-                  >
-                    qerg
-                  </span>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 ioSiMJ"
-                  />
-                </div>
-              </div>
-              <div
-                className="StyledBox-sc-13pk1d4-0 iMjrJn"
-              >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 krCxNU"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 cQJFrj"
-                    size="large"
-                  >
-                    Removed a use case
-                  </span>
-                </div>
-                <div
-                  className="StyledBox-sc-13pk1d4-0 gwGaJi"
-                >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 bdzWeu"
-                  >
-                    <span
-                      className="StyledText-sc-1sadyjn-0 kVLwzO"
-                      size="large"
-                    >
-                      erg
-                    </span>
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 fkVmwz"
-                    >
-                      <label
-                        checked={false}
-                        className="sc-hMqMXs eyzVLH"
-                        disabled={false}
-                        readOnly={false}
-                        style={
-                          Object {
-                            "background": "#C9C9C9",
-                            "cursor": "pointer",
-                            "opacity": 1,
-                          }
-                        }
-                      >
-                        <input
-                          checked={false}
-                          className="sc-kEYyzF dYeEtB"
-                          disabled={false}
-                          onChange={[Function]}
-                          readOnly={false}
-                          style={
-                            Object {
-                              "cursor": "pointer",
-                            }
-                          }
-                          type="checkbox"
-                        />
-                      </label>
-                      <div
-                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
-                      />
-                      <span
-                        className="StyledText-sc-1sadyjn-0 bfdaNJ"
-                        size="small"
-                      >
-                        Default set to Opt out
-                      </span>
-                    </div>
-                  </div>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 hXJyoy"
-                  >
-                    eqrg
-                  </span>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 hXJyoy"
-                  >
-                    qerg
-                  </span>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 ioSiMJ"
-                  />
-                </div>
-              </div>
-              <div
-                className="StyledBox-sc-13pk1d4-0 iMjrJn"
-              >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 krCxNU"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 cQJFrj"
-                    size="large"
-                  >
-                    Edited a use case
-                  </span>
-                </div>
-                <div
-                  className="StyledBox-sc-13pk1d4-0 gyMATw"
-                >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 bdzWeu"
-                  >
-                    <span
-                      className="StyledText-sc-1sadyjn-0 kVLwzO sc-caSCKo dwUXFr"
-                      size="large"
-                    >
-                      erg
-                    </span>
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 fkVmwz"
-                    >
-                      <label
-                        checked={false}
-                        className="sc-hMqMXs eyzVLH"
-                        disabled={false}
-                        readOnly={false}
-                        style={
-                          Object {
-                            "background": "#C9C9C9",
-                            "cursor": "pointer",
-                            "opacity": 1,
-                          }
-                        }
-                      >
-                        <input
-                          checked={false}
-                          className="sc-kEYyzF dYeEtB"
-                          disabled={false}
-                          onChange={[Function]}
-                          readOnly={false}
-                          style={
-                            Object {
-                              "cursor": "pointer",
-                            }
-                          }
-                          type="checkbox"
-                        />
-                      </label>
-                      <div
-                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
-                      />
-                      <span
-                        className="StyledText-sc-1sadyjn-0 bfdaNJ"
-                        size="small"
-                      >
-                        Default set to Opt out
-                      </span>
-                    </div>
-                  </div>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 hXJyoy sc-caSCKo dwUXFr"
-                  >
-                    eqrg
-                  </span>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 hXJyoy sc-caSCKo dwUXFr"
-                  >
-                    qerg
-                  </span>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 ioSiMJ"
-                  />
-                </div>
-                <div
-                  className="StyledBox-sc-13pk1d4-0 bmqjee"
-                >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 bdzWeu"
-                  >
-                    <span
-                      className="StyledText-sc-1sadyjn-0 kVLwzO"
-                      size="large"
-                    >
-                      editeed
-                    </span>
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 fkVmwz"
-                    >
-                      <label
-                        checked={true}
-                        className="sc-hMqMXs bNUghL"
-                        disabled={false}
-                        readOnly={false}
-                        style={
-                          Object {
-                            "background": "#17A589",
-                            "cursor": "pointer",
-                            "opacity": 1,
-                          }
-                        }
-                      >
-                        <input
-                          checked={true}
-                          className="sc-kEYyzF dYeEtB"
-                          disabled={false}
-                          onChange={[Function]}
-                          readOnly={false}
-                          style={
-                            Object {
-                              "cursor": "pointer",
-                            }
-                          }
-                          type="checkbox"
-                        />
-                      </label>
-                      <div
-                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
-                      />
-                      <span
-                        className="StyledText-sc-1sadyjn-0 bfdaNJ"
-                        size="small"
-                      >
-                        Default set to Opt in
-                      </span>
-                    </div>
-                  </div>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 hXJyoy"
-                  >
-                    eqrg
-                  </span>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 hXJyoy"
-                  >
-                    qerg
-                  </span>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 ioSiMJ"
-                  />
-                </div>
-              </div>
-              <div
-                className="StyledBox-sc-13pk1d4-0 iMjrJn"
-              >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 krCxNU"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 cQJFrj"
-                    size="large"
-                  >
-                    Added a new use case category
-                  </span>
-                </div>
-                <div
-                  className="StyledBox-sc-13pk1d4-0 eJyIlT"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 kVLwzO"
-                    size="large"
-                  >
-                    eqrg
-                  </span>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 hXJyoy"
-                  >
-                    eqrg
-                  </span>
-                </div>
-              </div>
-              <div
-                className="StyledBox-sc-13pk1d4-0 iMjrJn"
-              >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 krCxNU"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 cQJFrj"
-                    size="large"
-                  >
-                    Removed a use case category
-                  </span>
-                </div>
-                <div
-                  className="StyledBox-sc-13pk1d4-0 gwGaJi"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 kVLwzO"
-                    size="large"
-                  >
-                    eqrg
-                  </span>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 hXJyoy"
-                  >
-                    eqrg
-                  </span>
-                </div>
-              </div>
-              <div
-                className="StyledBox-sc-13pk1d4-0 iMjrJn"
-              >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 krCxNU"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 cQJFrj"
-                    size="large"
-                  >
-                    Edited a use case category
-                  </span>
-                </div>
-                <div
-                  className="StyledBox-sc-13pk1d4-0 gyMATw"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 kVLwzO sc-caSCKo dwUXFr"
-                    size="large"
-                  >
-                    blabla
-                  </span>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 hXJyoy sc-caSCKo dwUXFr"
-                  >
-                    bla
-                  </span>
-                </div>
-                <div
-                  className="StyledBox-sc-13pk1d4-0 bmqjee"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 kVLwzO"
-                    size="large"
-                  >
-                    eqrg
-                  </span>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 hXJyoy"
-                  >
-                    eqrg
-                  </span>
-                </div>
               </div>
             </div>
           </div>
