@@ -38,7 +38,10 @@ function DeployContainer({history: {push: redirect}}) {
     fetchDataPointGroups,
   } = DataPointGroups.useContainer();
   const {dataSources, fetchDataSources} = DataSources.useContainer();
-  const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
+  const {
+    dataDisplayOrder,
+    fetchDataDisplayOrder,
+  } = DataDisplayOrder.useContainer();
   const {drafts, fetchDrafts, createDraft, restore} = DraftState.useContainer();
   const [diff, setDiff] = useState(DEFAULT_DIFF);
   const [form, setForm] = useState(DEFAULT_FORM);
@@ -73,23 +76,42 @@ function DeployContainer({history: {push: redirect}}) {
       dataPointGroups: prevDataPointGroups,
       dataSources: prevDataSources,
       useCases: prevUseCases,
+      dataDisplayOrder: prevDataDisplayOrder,
     } = currentDraft.draftJson || {};
 
     const categoriesDiff = itemsDiff({
       prevItems: prevCategories || [],
       items: categories || {},
+      prevDataDisplayOrder: prevDataDisplayOrder
+        ? prevDataDisplayOrder.useCaseCategories
+        : [],
+      dataDisplayOrder: dataDisplayOrder
+        ? dataDisplayOrder.useCaseCategories
+        : [],
     });
     const dataPointGroupsDiff = itemsDiff({
       prevItems: prevDataPointGroups || [],
       items: dataPointGroups || {},
+      prevDataDisplayOrder: prevDataDisplayOrder
+        ? prevDataDisplayOrder.dataPointGroups
+        : [],
+      dataDisplayOrder: dataDisplayOrder
+        ? dataDisplayOrder.dataPointGroups
+        : [],
     });
     const dataSourcesDiff = itemsDiff({
       prevItems: prevDataSources || [],
       items: dataSources || {},
+      prevDataDisplayOrder: prevDataDisplayOrder
+        ? prevDataDisplayOrder.dataSources
+        : [],
+      dataDisplayOrder: dataDisplayOrder ? dataDisplayOrder.dataSources : [],
     });
     const useCasesDiff = ucDiff({
       prevUseCases: (prevUseCases || []).map(uc => R.omit(['name'], uc)),
       useCases: allUseCases || {},
+      useCaseCategories: categories,
+      prevUseCaseCategories: prevCategories,
     });
     setDiff({
       categories: categoriesDiff,
@@ -97,7 +119,14 @@ function DeployContainer({history: {push: redirect}}) {
       dataSources: dataSourcesDiff,
       useCases: useCasesDiff,
     });
-  }, [drafts, categories, dataPointGroups, dataSources, allUseCases]);
+  }, [
+    drafts,
+    categories,
+    dataPointGroups,
+    dataSources,
+    allUseCases,
+    dataDisplayOrder,
+  ]);
 
   const onInputChange = evt => {
     setForm({description: evt.target.value});
@@ -110,6 +139,7 @@ function DeployContainer({history: {push: redirect}}) {
       dataSources: R.values(dataSources),
       dataPointGroups: R.values(dataPointGroups),
       useCases: R.values(allUseCases).map(uc => ({...uc, name: uc.title})),
+      dataDisplayOrder,
     };
     createDraft({
       description,
