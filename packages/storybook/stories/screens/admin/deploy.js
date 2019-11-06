@@ -14,6 +14,7 @@ const draftDiff = {
         optInByDefault: false,
         longDescription: 'qerg',
         shortDescription: 'eqrg',
+        dataPointGroups: [],
       },
       type: 'ADDED',
       original: {
@@ -21,7 +22,9 @@ const draftDiff = {
         optInByDefault: false,
         longDescription: 'qerg',
         shortDescription: 'eqrg',
+        dataPointGroups: [],
       },
+      displayOrderIndex: [1, 2],
     },
     {
       edit: {
@@ -29,6 +32,7 @@ const draftDiff = {
         optInByDefault: false,
         longDescription: 'qerg',
         shortDescription: 'eqrg',
+        dataPointGroups: [],
       },
       type: 'DELETE',
       original: {
@@ -36,14 +40,18 @@ const draftDiff = {
         optInByDefault: false,
         longDescription: 'qerg',
         shortDescription: 'eqrg',
+        dataPointGroups: [],
       },
+      displayOrderIndex: [0, 3],
     },
     {
+      displayOrderIndex: [2, 1],
       edit: {
         title: 'editeed',
         optInByDefault: true,
         longDescription: 'qerg',
         shortDescription: 'eqrg',
+        dataPointGroups: [],
       },
       type: 'EDIT',
       original: {
@@ -51,21 +59,25 @@ const draftDiff = {
         optInByDefault: false,
         longDescription: 'qerg',
         shortDescription: 'eqrg',
+        dataPointGroups: [],
       },
     },
   ],
   categories: [
     {
+      displayOrderIndex: [2, 1],
       type: 'ADDED',
       title: 'eqrg',
       description: 'eqrg',
     },
     {
+      displayOrderIndex: [3, 0],
       type: 'DELETE',
       title: 'eqrg',
       description: 'eqrg',
     },
     {
+      displayOrderIndex: [0, 4],
       type: 'EDIT',
       title: 'eqrg',
       description: 'eqrg',

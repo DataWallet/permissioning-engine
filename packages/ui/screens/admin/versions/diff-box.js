@@ -2,6 +2,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
+import {FormNextLink} from 'grommet-icons';
 import FormattedText from '../../../components/formatted-text';
 import {DIFF_BOX_TYPES} from './constants';
 import CrossedText from './crossed-text';
@@ -29,29 +30,87 @@ const DiffBox = ({dataType, diff}) => {
         <Box
           background={DIFF_BOX_TYPES[diff.type].color}
           gap="small"
-          pad={{horizontal: 'medium', vertical: 'medium'}}
           border={{side: 'bottom', color: 'dark-4'}}
         >
-          <CrossedText wordBreak="break-all" weight={500} size="large">
-            {diff.prevTitle || diff.title}
-          </CrossedText>
-          <CrossedText wordBreak="break-all" color="dark-2">
-            {diff.prevDescription || diff.description}
-          </CrossedText>
+          <Box
+            pad={{horizontal: 'medium', vertical: 'medium'}}
+            border={{side: 'bottom', color: 'dark-4'}}
+          >
+            <Text weight={500} color="dark-2">
+              Title
+            </Text>
+            <CrossedText
+              wordBreak="break-all"
+              weight={500}
+              size="large"
+              color="dark-2"
+            >
+              {diff.prevTitle}
+            </CrossedText>
+            <Text
+              wordBreak="break-all"
+              weight={500}
+              size="large"
+              margin={{top: 'small'}}
+            >
+              {diff.title}
+            </Text>
+          </Box>
+          <Box
+            pad={{horizontal: 'medium', vertical: 'medium'}}
+            border={{side: 'bottom', color: 'dark-4'}}
+          >
+            <Text weight={500} color="dark-2">
+              Description
+            </Text>
+            <CrossedText
+              wordBreak="break-all"
+              weight={500}
+              size="large"
+              color="dark-2"
+            >
+              {diff.prevDescription}
+            </CrossedText>
+            <Text
+              wordBreak="break-all"
+              weight={500}
+              size="large"
+              margin={{top: 'small'}}
+            >
+              {diff.description}
+            </Text>
+          </Box>
+          <Box
+            pad={{horizontal: 'medium', vertical: 'medium'}}
+            border={{side: 'bottom', color: 'dark-4'}}
+          >
+            <Text weight={500} color="dark-2">
+              Order
+            </Text>
+            <Box direction="row" gap="xsmall">
+              <CrossedText size="large" weight={500}>
+                {diff.displayOrderIndex[0]}
+              </CrossedText>
+              <FormNextLink size="medium" />
+              <Text size="large" weight={500}>
+                {diff.displayOrderIndex[1]}
+              </Text>
+            </Box>
+          </Box>
         </Box>
       )}
-      <Box
-        background={DIFF_BOX_TYPES[diff.type]}
-        gap="small"
-        pad={{horizontal: 'medium', vertical: 'medium'}}
-      >
-        <Text wordBreak="break-all" weight={500} size="large">
-          {diff.title}
-        </Text>
-        <Text wordBreak="break-all" color="dark-2">
-          {diff.description}
-        </Text>
-      </Box>
+      {diff.type !== 'EDITED' && (
+        <Box
+          background={DIFF_BOX_TYPES[diff.type].color}
+          pad={{horizontal: 'medium', vertical: 'medium'}}
+          gap="small"
+          border={{side: 'bottom', color: 'dark-4'}}
+        >
+          <Text size="large" weight={500}>
+            {diff.title}
+          </Text>
+        </Box>
+      )}
     </Box>
   );
 };
@@ -63,6 +122,7 @@ DiffBox.propTypes = {
     prevTitle: PropTypes.string,
     prevDescription: PropTypes.string,
     title: PropTypes.string,
+    displayOrderIndex: PropTypes.arrayOf(PropTypes.string),
     description: PropTypes.string,
   }).isRequired,
 };

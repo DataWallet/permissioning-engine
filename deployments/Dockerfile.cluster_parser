@@ -22,6 +22,6 @@ RUN lerna bootstrap \
 
 ARG OUTPUT_FILENAME
 
-RUN zip -r9 ${OUTPUT_FILENAME}.zip .
+RUN zip -r9q ${OUTPUT_FILENAME}.zip .
 
 CMD cp *.zip /artifacts

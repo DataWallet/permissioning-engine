@@ -1,19 +1,34 @@
 import * as R from 'ramda';
 
-export function itemsDiff({prevItems, items}) {
+export function itemsDiff({
+  prevItems,
+  items,
+  prevDataDisplayOrder,
+  dataDisplayOrder,
+}) {
   const diff = [];
   prevItems.map(({id, title, description}) => {
     const currentItem = items[id];
     if (currentItem) {
       const edited =
         title !== currentItem.title || description !== currentItem.description;
-      if (edited) {
+      const displayOrderEdited = () => {
+        const prevIndex = prevDataDisplayOrder.indexOf(id);
+        const currentIndex = dataDisplayOrder.indexOf(currentItem.id);
+        if (prevIndex !== currentIndex) {
+          return [prevIndex + 1, currentIndex + 1];
+        }
+        return [];
+      };
+      const displayOrderIndex = displayOrderEdited();
+      if (edited || displayOrderIndex.length > 0) {
         diff.push({
           type: 'EDIT',
           title: currentItem.title,
           description: currentItem.description,
           prevTitle: title,
           prevDescription: description,
+          displayOrderIndex,
           id,
         });
       }
@@ -51,17 +66,43 @@ function isUseCaseEdited({prevUseCase, useCase}) {
   return edited;
 }
 
-export function useCaseDiff({prevUseCases, useCases}) {
+export function useCaseDiff({
+  prevUseCases,
+  useCases,
+  useCaseCategories,
+  prevUseCaseCategories,
+}) {
   const diff = [];
   prevUseCases.map(prevUseCase => {
     const useCase = useCases[prevUseCase.id];
     if (useCase) {
+      const currentCategory = useCaseCategories[useCase.useCaseCategoryId];
+      const prevCategory = prevUseCaseCategories.find(
+        c => c.id === useCase.useCaseCategoryId,
+      );
       const edited = isUseCaseEdited({prevUseCase, useCase});
-      if (edited) {
+      const displayOrderEdited = () => {
+        if (!prevCategory) {
+          return [];
+        }
+        const prevIndex = prevCategory.useCasesDisplayOrder.indexOf(
+          prevUseCase.id,
+        );
+        const currentIndex = currentCategory.useCasesDisplayOrder.indexOf(
+          prevUseCase.id,
+        );
+        if (prevIndex !== currentIndex) {
+          return [prevIndex + 1, currentIndex + 1];
+        }
+        return [];
+      };
+      const displayOrderIndex = displayOrderEdited();
+      if (edited || displayOrderIndex.length > 0) {
         diff.push({
           type: 'EDIT',
           edit: useCase,
           original: prevUseCase,
+          displayOrderIndex,
         });
       }
     } else {
