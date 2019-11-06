@@ -12,7 +12,6 @@ import {
 } from '@datawallet/common/node/tests/factories';
 import * as dataPointGroupMethods from '../../../lib/methods/data-point-groups';
 import * as useCaseMethods from '../../../lib/methods/use-cases';
-import * as cosmosService from '../../../lib/services/cosmos/send-signed-message';
 import handleNewPublishedDraft from '../../../lib/handlers/new-published-draft';
 
 test('handlePublishedDraft', async t => {
@@ -79,9 +78,7 @@ test('handlePublishedDraft', async t => {
     ],
   });
 
-  const sendSignedMessage = sinon
-    .stub(cosmosService, 'sendSignedMessage')
-    .returns(Promise.resolve());
+  const sendSignedMessage = sinon.mock().returns(Promise.resolve());
   const busSend = sinon.stub(bus, 'send').returns(Promise.resolve());
 
   const accept = sinon.spy();
@@ -92,7 +89,7 @@ test('handlePublishedDraft', async t => {
   await handleNewPublishedDraft(
     message,
     {accept, reject},
-    {log: {error: t.log}, cluster: {cosmosRestUrl: 'asdf'}},
+    {log: {error: t.log}, sendSignedMessage},
   );
 
   const sender = 'cosmos1xrrz0ex7zsvqfg3twdjx9m3zjmk36fnqe4wpgu';
