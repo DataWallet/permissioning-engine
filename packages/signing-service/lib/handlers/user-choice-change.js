@@ -52,7 +52,7 @@ export default async function handleUserChoiceChange(
 
   let txHash;
   try {
-    txHash = await sendSignedMessage(message, cluster.cosmoRestUrl, wallet);
+    txHash = await sendSignedMessage(message, cluster.cosmosRestUrl, wallet);
   } catch (e) {
     log.error(
       new Error(

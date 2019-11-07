@@ -28,6 +28,7 @@ const ConfirmModal = ({
   confirmText,
   cancelText,
   requiresDoubleConfirm,
+  disabled,
 }) => {
   const [canClickConfirm, setCanClickConfirm] = useState(
     !requiresDoubleConfirm,
@@ -88,7 +89,7 @@ const ConfirmModal = ({
           />
           <Button
             width="160px"
-            disabled={!canClickConfirm}
+            disabled={disabled || !canClickConfirm}
             onClick={onConfirm}
             color={requiresDoubleConfirm || alert ? 'white' : undefined}
             background={requiresDoubleConfirm || alert ? 'alert' : 'primary'}
@@ -109,6 +110,7 @@ ConfirmModal.defaultProps = {
   cancelText: 'Cancel',
   requiresDoubleConfirm: false,
   alert: false,
+  disabled: false,
 };
 
 ConfirmModal.propTypes = {
@@ -120,6 +122,7 @@ ConfirmModal.propTypes = {
   cancelText: PropTypes.string,
   requiresDoubleConfirm: PropTypes.bool,
   alert: PropTypes.bool,
+  disabled: PropTypes.bool,
 };
 
 export default ConfirmModal;
