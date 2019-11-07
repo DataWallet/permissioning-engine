@@ -92,7 +92,7 @@ export default function Integration({
           align="center"
           justify="between"
           pad={{horizontal: 'large', bottom: 'large', top: 'medium'}}
-          style={{position: 'relative'}}
+          style={{position: 'relative', minWidth: 600}}
         >
           {highlighted && <BgBox background="primary" fill />}
           <Image

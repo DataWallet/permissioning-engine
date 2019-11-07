@@ -14,14 +14,14 @@ function HubspotProvider({history}) {
   const {
     saving,
     canSave,
-    detailedSynced,
-    hubspotColumns,
-    customColumns,
+    synced,
+    hubspotProps,
+    customProps,
     useCases,
-    onSubmitSync,
-    onDeleteSync,
-    onSaveSync,
-    onCreateColumn,
+    onSubmitSynced,
+    onDeleteSynced,
+    onSaveSynced,
+    onCreateProp,
   } = Hubspot.useContainer();
 
   function goBack() {
@@ -29,14 +29,14 @@ function HubspotProvider({history}) {
   }
 
   function onSubmit(useCase, column, id) {
-    onSubmitSync(useCase, column, id);
+    onSubmitSynced(useCase, column, id);
     goBack();
   }
 
   return (
     <Permissions
       {...USER_PERMISSIONS_INTEGRATIONS.hubspot}
-      onSave={canSave ? onSaveSync : null}
+      onSave={canSave ? onSaveSynced : null}
       requestType
     >
       <Redirect
@@ -51,9 +51,9 @@ function HubspotProvider({history}) {
         path="/integrations/hubspot/sync"
         render={() => (
           <SyncPermissions
-            synced={detailedSynced}
+            synced={synced}
             disabled={saving}
-            onDelete={onDeleteSync}
+            onDelete={onDeleteSynced}
           />
         )}
       />
@@ -63,12 +63,12 @@ function HubspotProvider({history}) {
         render={({match}) => (
           <SyncPermissionsForm
             id={match.params.id}
-            synced={detailedSynced}
+            synced={synced}
             useCases={useCases}
-            hubspotColumns={hubspotColumns}
-            customColumns={customColumns}
+            hubspotProps={hubspotProps}
+            customProps={customProps}
             disabled={saving}
-            onCreateColumn={onCreateColumn}
+            onCreateProp={onCreateProp}
             onCancel={goBack}
             onSubmit={onSubmit}
           />

@@ -1,6 +1,5 @@
-import React, {useState, useEffect, useMemo} from 'react';
+import React, {useEffect, useState} from 'react';
 import PropTypes from 'prop-types';
-import values from 'lodash/values';
 import {withRouter} from 'react-router';
 import {Box} from 'grommet';
 
@@ -15,42 +14,43 @@ const SyncBaseId = `integrations.providers.hubspot.sync`;
 export function SyncPermissionsForm({
   id,
   synced,
-  hubspotColumns,
-  customColumns,
   useCases,
+  hubspotProps,
   onSubmit,
   onCancel,
-  onCreateColumn,
+  onCreateProp,
 }) {
-  const [selectedUseCase, selectUseCase] = useState(null);
-  const [selectedHubspotColumn, selectHubspotColumn] = useState(null);
+  const [useCase, setUseCase] = useState(null);
+  const [hubspotProp, setHubspotProp] = useState(null);
 
-  const useCaseOptions = useMemo(() => {
-    if (!useCases) return [];
-
-    return values(useCases).map(useCase => ({
-      value: useCase.id,
-      label: useCase.title,
-    }));
-  }, [useCases]);
-
-  const columnOptions = [...hubspotColumns, ...customColumns];
+  // the next 2 effects manage selecting the right option in both selects
+  // it's reset to null when we change id (= go to another page)
+  // so that we can select the options matching current settings for this id
+  // really not sure about all this
+  useEffect(() => {
+    setUseCase(null);
+    setHubspotProp(null);
+  }, [id]);
 
   useEffect(() => {
-    if (id && synced) {
-      const data = synced[id];
+    if (!id || !synced || !synced[id]) return;
 
-      const useCase = useCaseOptions.find(o => o.value === data.useCase);
-      const column = columnOptions.find(o => o.value === data.hubspotColumn);
+    const data = synced[id];
 
-      selectUseCase(useCase);
-      selectHubspotColumn(column);
+    if (!useCase) {
+      const foundUseCase = useCases.find(o => o.value === data.useCase);
+      setUseCase(foundUseCase);
     }
-  }, [id, synced, useCaseOptions, columnOptions]);
+
+    if (!hubspotProp) {
+      const foundHubspotProp = hubspotProps.find(o => o.value === data.hubspotProp); // prettier-ignore
+      setHubspotProp(foundHubspotProp);
+    }
+  }, [id, synced, useCase, useCases, hubspotProp, hubspotProps]);
 
   function onCreateOption(label) {
-    const column = onCreateColumn(label);
-    selectHubspotColumn(column);
+    const property = onCreateProp(label);
+    setHubspotProp(property);
   }
 
   return (
@@ -78,10 +78,8 @@ export function SyncPermissionsForm({
           margin={{left: 'auto', right: 'small'}}
         />
         <Button
-          disabled={!selectedUseCase || !selectedHubspotColumn}
-          onClick={() =>
-            onSubmit(selectedUseCase.value, selectedHubspotColumn.value, id)
-          }
+          disabled={!useCase || !hubspotProp}
+          onClick={() => onSubmit(useCase.value, hubspotProp.value, id)}
           primary
           label={
             <FormattedText
@@ -103,9 +101,9 @@ export function SyncPermissionsForm({
         <Select
           isSearchable
           placeholder="Pick a use-case"
-          value={selectedUseCase}
-          options={useCaseOptions}
-          onChange={selectUseCase}
+          value={useCase}
+          options={useCases}
+          onChange={setUseCase}
         />
       </Box>
       <Box
@@ -123,9 +121,9 @@ export function SyncPermissionsForm({
           isCreatable
           isSearchable
           placeholder="Pick a hubspot column"
-          value={selectedHubspotColumn}
-          options={columnOptions}
-          onChange={selectHubspotColumn}
+          value={hubspotProp}
+          options={hubspotProps}
+          onChange={setHubspotProp}
           onCreateOption={onCreateOption}
         />
       </Box>
@@ -152,19 +150,17 @@ const optionPropTypes = {
 SyncPermissionsForm.defaultProps = {
   synced: {},
   useCases: {},
-  hubspotColumns: [],
-  customColumns: [],
+  hubspotProps: [],
 };
 
 SyncPermissionsForm.propTypes = {
   id: PropTypes.string.isRequired,
   useCases: PropTypes.objectOf(PropTypes.shape(useCasesPropTypes)),
   synced: PropTypes.objectOf(PropTypes.shape(syncedPropTypes)),
-  hubspotColumns: PropTypes.arrayOf(PropTypes.shape(optionPropTypes)),
-  customColumns: PropTypes.arrayOf(PropTypes.shape(optionPropTypes)),
+  hubspotProps: PropTypes.arrayOf(PropTypes.shape(optionPropTypes)),
   onCancel: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
-  onCreateColumn: PropTypes.func.isRequired,
+  onCreateProp: PropTypes.func.isRequired,
 };
 
 // eslint-disable-next-line import/prefer-default-export
