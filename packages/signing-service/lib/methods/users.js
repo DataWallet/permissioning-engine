@@ -35,7 +35,7 @@ export async function addDataPointGroupRequestToUser(
     sender: adminData.cosmosAddress, // TODO: Receive a senderId and look for this Cosmos address in the DB
     user: userId,
   });
-  return sendSignedMessage(cosmosAction, wallet, opts.cosmoRestUrl);
+  return sendSignedMessage(cosmosAction, wallet, opts.cosmosRestUrl);
 }
 
 export async function getUserChoices(userId) {
@@ -63,7 +63,7 @@ export async function optOutFromUseCases(user, useCaseIds, opts) {
       sender: wallet.cosmosAddress,
     }),
   );
-  return sendSignedMessage(actions, wallet, opts.cosmoRestUrl);
+  return sendSignedMessage(actions, wallet, opts.cosmosRestUrl);
 }
 
 export async function optInToUseCases(user, useCaseIds) {
