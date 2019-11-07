@@ -7961,6 +7961,366 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
 </div>
 `;
 
+exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 bpUwUJ sc-cSHVUG cxLsfm"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 jBXyHg sc-kAzzGY jZBEAq"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "maxWidth": 650,
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 eHxQoX"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 GTGkM"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 ealhiy"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jnYpxO"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bLMUL"
+                    size="xxlarge"
+                  >
+                    Settings
+                  </span>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 eKifrB"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
+                      disabled={false}
+                      onClick={[Function]}
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 hAoqWS"
+                        >
+                          Save
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dJdOcH"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cQJFrj"
+                      size="large"
+                    >
+                      Company Information
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 HYOFc"
+                      style={
+                        Object {
+                          "position": "relative",
+                        }
+                      }
+                    >
+                      <span
+                        className="sc-jWBwVP fUexFz"
+                        disabled={false}
+                        value="Cheverolet"
+                      >
+                        Company name
+                      </span>
+                      <input
+                        autoComplete={null}
+                        className="sc-brqgnP cTrNUZ"
+                        disabled={false}
+                        name="name"
+                        onChange={[Function]}
+                        type="text"
+                        value="Cheverolet"
+                      />
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dJdOcH"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cQJFrj"
+                      size="large"
+                    >
+                      Contact Information
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eHyOUQ"
+                        style={
+                          Object {
+                            "position": "relative",
+                          }
+                        }
+                      >
+                        <span
+                          className="sc-jWBwVP fUexFz"
+                          disabled={false}
+                          value="800-822-1020"
+                        >
+                          Customer contact phone
+                        </span>
+                        <input
+                          autoComplete={null}
+                          className="sc-brqgnP cTrNUZ"
+                          disabled={false}
+                          name="phone"
+                          onChange={[Function]}
+                          type="text"
+                          value="800-822-1020"
+                        />
+                      </div>
+                      <div
+                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eHyOUQ"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 HYOFc"
+                          style={
+                            Object {
+                              "position": "relative",
+                            }
+                          }
+                        >
+                          <span
+                            className="sc-hzDkRC kUPcmf"
+                            value={true}
+                          >
+                            Customer service hours
+                          </span>
+                          <textarea
+                            className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-jhAzac iKNVZa"
+                            disabled={false}
+                            name="serviceHours"
+                            onBlur={[Function]}
+                            onChange={[Function]}
+                            onFocus={[Function]}
+                            onKeyDown={[Function]}
+                            value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dJdOcH"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 bdMWih"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cQJFrj"
+                      size="large"
+                    >
+                      Mailing address
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 HYOFc"
+                      style={
+                        Object {
+                          "position": "relative",
+                        }
+                      }
+                    >
+                      <span
+                        className="sc-jWBwVP fUexFz"
+                        disabled={false}
+                        value="P.O. Box 33136"
+                      >
+                        Street / PO Box Address
+                      </span>
+                      <input
+                        autoComplete={null}
+                        className="sc-brqgnP cTrNUZ"
+                        disabled={false}
+                        name="address"
+                        onChange={[Function]}
+                        type="text"
+                        value="P.O. Box 33136"
+                      />
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 HYOFc"
+                      style={
+                        Object {
+                          "position": "relative",
+                        }
+                      }
+                    >
+                      <span
+                        className="sc-jWBwVP fUexFz"
+                        disabled={false}
+                        value="Detroit"
+                      >
+                        City
+                      </span>
+                      <input
+                        autoComplete={null}
+                        className="sc-brqgnP cTrNUZ"
+                        disabled={false}
+                        name="city"
+                        onChange={[Function]}
+                        type="text"
+                        value="Detroit"
+                      />
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eHyOUQ"
+                        style={
+                          Object {
+                            "position": "relative",
+                          }
+                        }
+                      >
+                        <span
+                          className="sc-jWBwVP fUexFz"
+                          disabled={false}
+                          value="MI"
+                        >
+                          State
+                        </span>
+                        <input
+                          autoComplete={null}
+                          className="sc-brqgnP cTrNUZ"
+                          disabled={false}
+                          name="state"
+                          onChange={[Function]}
+                          type="text"
+                          value="MI"
+                        />
+                      </div>
+                      <div
+                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eHyOUQ"
+                        style={
+                          Object {
+                            "position": "relative",
+                          }
+                        }
+                      >
+                        <span
+                          className="sc-jWBwVP fUexFz"
+                          disabled={false}
+                          value="48323-5136"
+                        >
+                          ZIP
+                        </span>
+                        <input
+                          autoComplete={null}
+                          className="sc-brqgnP cTrNUZ"
+                          disabled={false}
+                          name="zip"
+                          onChange={[Function]}
+                          type="text"
+                          value="48323-5136"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
 exports[`Storyshots Screens/Admin/Configure Configure - Category details 1`] = `
 <div
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"

@@ -1,42 +1,40 @@
-import React from 'react';
-import {Box} from 'grommet';
-import Content from '@datawallet/ui/components/dashboard/content';
-import RoundedBox from '@datawallet/ui/components/rounded-box';
-import FormattedText from '@datawallet/ui/components/formatted-text';
+import React, {useState, useEffect} from 'react';
+import AccountSettings from '@datawallet/ui/screens/admin/account-settings';
+import Company from '../../state/company';
 
 function CompanyProfile() {
+  const {company, editSettings, fetching} = Company.useContainer();
+  const [form, setForm] = useState({
+    name: '',
+    phone: '',
+    serviceHours: '',
+    address: '',
+    city: '',
+    state: '',
+    zip: '',
+  });
+
+  useEffect(() => {
+    if (company) {
+      setForm(company.settings);
+    }
+  }, [company]);
+
+  const onInputChange = evt => {
+    setForm({...form, [evt.target.name]: evt.target.value});
+  };
+
+  const onSubmit = async () => {
+    await editSettings({settings: form});
+  };
+
   return (
-    <Content>
-      <RoundedBox
-        withShadow
-        containerBorder={{flex: 'grow'}}
-        contentBoxStyle={{
-          width: 'xlarge',
-          style: {minHeight: 'calc(100vh - 257px)'},
-          pad: {top: 'small'},
-        }}
-        headerRender={() => (
-          <Box
-            justify="between"
-            align="center"
-            direction="row"
-            pad={{vertical: '', left: 'large'}}
-          >
-            <FormattedText
-              weight={500}
-              size="xxlarge"
-              id="settings.company.title"
-              defaultMessage="Company Settings"
-            />
-          </Box>
-        )}
-        render={() => (
-          <Box flex={{shrink: 0}} pad="xlarge">
-            HERE BE DRAGONS
-          </Box>
-        )}
-      />
-    </Content>
+    <AccountSettings
+      onInputChange={onInputChange}
+      onSubmit={onSubmit}
+      fetching={fetching}
+      form={form}
+    />
   );
 }
 
