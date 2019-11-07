@@ -13,7 +13,7 @@ const mockGeneratedWallet = {
 
 test.serial('should generate a new wallet for new users', async t => {
   sinon.stub(wallet, 'getOne').returns(null);
-  sinon.stub(wallet, 'createWallet').returns(null);
+  sinon.stub(wallet, 'saveWallet').returns(null);
   sinon.stub(lunie, 'generateWallet').returns(mockGeneratedWallet);
   const sendSignedMessage = sinon.mock();
 
@@ -26,7 +26,7 @@ test.serial('should generate a new wallet for new users', async t => {
   );
 
   t.true(wallet.getOne.calledOnce);
-  t.true(wallet.createWallet.calledOnce);
+  t.true(wallet.saveWallet.calledOnce);
   t.true(lunie.generateWallet.calledOnce);
   t.true(sendSignedMessage.calledOnce);
 
@@ -45,7 +45,7 @@ test.serial('should return an existing wallet for existing users', async t => {
   };
 
   sinon.stub(wallet, 'getOne').returns(mockExistingWallet);
-  sinon.stub(wallet, 'createWallet').returns(null);
+  sinon.stub(wallet, 'saveWallet').returns(null);
   sinon.stub(lunie, 'generateWallet').returns({});
 
   const result = await walletMiddleware({
@@ -53,7 +53,7 @@ test.serial('should return an existing wallet for existing users', async t => {
   });
 
   t.true(wallet.getOne.calledOnce);
-  t.true(wallet.createWallet.notCalled);
+  t.true(wallet.saveWallet.notCalled);
   t.true(lunie.generateWallet.notCalled);
 
   t.deepEqual(result.wallet, mockExistingWallet);

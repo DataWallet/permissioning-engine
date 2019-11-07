@@ -1,4 +1,4 @@
-import {getOne as getWallet, createWallet} from '../../models/wallet';
+import {getOne as getWallet, saveWallet} from '../../models/wallet';
 import {generateWallet} from './lunie-wrapper';
 import {MsgSetUserIdentity} from './messages';
 import {adminData} from './send-signed-message';
@@ -17,7 +17,7 @@ export default async function walletMiddleware(
   }
 
   const newWallet = generateWallet();
-  await createWallet(
+  await saveWallet(
     userId,
     companyId,
     newWallet.cosmosAddress,
