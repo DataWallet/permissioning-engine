@@ -77,47 +77,43 @@ test('handlePublishedDraft', async t => {
 
   const getDataPointGroups = sinon
     .stub(dataPointGroupMethods, 'getDataPointGroups')
-    .returns({
-      dataPointGroups: [
-        {
-          dataPointGroup: dataPointGroup1Current,
-          dataSources: [dataSource1, dataSource2],
-        },
-        {
-          dataPointGroup: dataPointGroup2Current,
-          dataSources: [dataSource1, dataSource2],
-        },
-        {
-          dataPointGroup: dataPointGroup3Current,
-          dataSources: [],
-        },
-        {
-          dataPointGroup: dataPointGroup4Current,
-          dataSources: [],
-        },
-        {
-          dataPointGroup: dataPointGroup5Current,
-          dataSources: [dataSource2],
-        },
-      ],
-    });
+    .returns([
+      {
+        dataPointGroup: dataPointGroup1Current,
+        dataSources: [dataSource1, dataSource2],
+      },
+      {
+        dataPointGroup: dataPointGroup2Current,
+        dataSources: [dataSource1, dataSource2],
+      },
+      {
+        dataPointGroup: dataPointGroup3Current,
+        dataSources: [],
+      },
+      {
+        dataPointGroup: dataPointGroup4Current,
+        dataSources: [],
+      },
+      {
+        dataPointGroup: dataPointGroup5Current,
+        dataSources: [dataSource2],
+      },
+    ]);
 
-  const getUseCases = sinon.stub(useCaseMethods, 'getUseCases').returns({
-    useCases: [
-      {
-        useCase: useCase1Current,
-        dataPointGroups: [dataPointGroup1Current, dataPointGroup2Current],
-      },
-      {
-        useCase: useCase2Current,
-        dataPointGroups: [dataPointGroup3Current],
-      },
-      {
-        useCase: useCase3Current,
-        dataPointGroups: [dataPointGroup4Current, dataPointGroup5Current],
-      },
-    ],
-  });
+  const getUseCases = sinon.stub(useCaseMethods, 'getUseCases').returns([
+    {
+      useCase: useCase1Current,
+      dataPointGroups: [dataPointGroup1Current, dataPointGroup2Current],
+    },
+    {
+      useCase: useCase2Current,
+      dataPointGroups: [dataPointGroup3Current],
+    },
+    {
+      useCase: useCase3Current,
+      dataPointGroups: [dataPointGroup4Current, dataPointGroup5Current],
+    },
+  ]);
 
   const sendSignedMessage = sinon.mock().returns(Promise.resolve());
   const busSend = sinon.stub(bus, 'send').returns(Promise.resolve());
