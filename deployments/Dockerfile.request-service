@@ -22,4 +22,8 @@ RUN lerna bootstrap \
   --scope=cosmos-api \
   && /bin/node-prune
 
+FROM node:10-alpine
+
+COPY --from=0 /usr/src/app .
+
 CMD ["npm", "--prefix", "packages/request-service", "start"]
