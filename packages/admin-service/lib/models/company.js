@@ -63,6 +63,19 @@ export async function updatePersonalization(companyId, json) {
   return company(result.rows[0]);
 }
 
+export async function updateSettings(companyId, json) {
+  const result = await query(
+    `
+    UPDATE ${postgresSchema}companies
+    SET settings = $2
+    WHERE id = $1
+    RETURNING *
+  `,
+    [companyId, json],
+  );
+  return company(result.rows[0]);
+}
+
 export async function createCompany({name}) {
   const result = await query(
     `INSERT INTO ${postgresSchema}companies

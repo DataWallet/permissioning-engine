@@ -5,7 +5,11 @@ import {
   BRAND_S3_BUCKET,
   WELL_KNOWN_COMPANY_URLS,
 } from '@datawallet/constants/urls';
-import {findByUserId, updatePersonalization} from '../models/company';
+import {
+  findByUserId,
+  updatePersonalization,
+  updateSettings,
+} from '../models/company';
 import {getAllByCompany} from '../models/third-party-credentials';
 import {aws} from '../config';
 import jwtAuthenticate from '../utils/jwt-authenticate';
@@ -41,6 +45,10 @@ router
   .put('/personalization', async (req, res) => {
     // todo: some sanity checks on req.body
     const company = await updatePersonalization(req.user.companyId, req.body);
+    await res.status(200).json(company);
+  })
+  .put('/settings', async (req, res) => {
+    const company = await updateSettings(req.user.companyId, req.body);
     await res.status(200).json(company);
   })
   .post('/upload-asset', async (req, res) => {
