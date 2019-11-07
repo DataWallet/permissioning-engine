@@ -14,11 +14,9 @@ import useCaseRoutes from './services/use-cases/routes';
 import requestRoutes from './services/requests/routes';
 import * as config from './config';
 import * as strategies from './strategies';
-import {
-  newRequest as handleNewRequest,
-  updateRequest as handleUpdateRequest,
-  choiceChange as handleChoiceChange,
-} from './services/requests/handlers';
+import handleNewRequest from './services/requests/handlers/new-request';
+import handleUpdateRequest from './services/requests/handlers/update-request';
+import handleChoiceChange from './services/choices/handlers/change';
 import handlePublishedDraftSuccess from './services/use-case-categories/handlers/published-draft-success';
 import repositoryMiddlewareFactory from './repository/middleware/bus';
 

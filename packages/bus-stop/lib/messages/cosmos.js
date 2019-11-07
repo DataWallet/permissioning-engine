@@ -17,6 +17,13 @@ const cosmosUserChoiceChangeOkSchema = {
   allOf: [
     R.dissoc('additionalProperties', UserChoiceChange.schema),
     cosmosOkSchema,
+    {
+      type: 'object',
+      properties: {
+        useCaseName: {type: 'string'},
+      },
+      required: ['useCaseName'],
+    },
   ],
 };
 
