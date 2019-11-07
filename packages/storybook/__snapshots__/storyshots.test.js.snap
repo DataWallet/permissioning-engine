@@ -12086,9 +12086,6 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1
                       >
                         2
                       </span>
-                      <div
-                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jBAdbn"
-                      />
                       <svg
                         aria-label="FormNextLink"
                         className="StyledIcon-ofa7kd-0 iOkQrb"
@@ -12121,6 +12118,85 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1
                     <span
                       className="StyledText-sc-1sadyjn-0 lhoupx"
                     >
+                      Short description
+                      <i>
+                         (Unchanged)
+                      </i>
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 htTDPp"
+                      size="large"
+                    >
+                      eqrg
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fqSMuO"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 lhoupx"
+                    >
+                      Long description
+                      <i>
+                         (Unchanged)
+                      </i>
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 htTDPp"
+                      size="large"
+                    >
+                      qerg
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fqSMuO"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 lhoupx"
+                    >
+                      Data objects
+                      <i>
+                         (Unchanged)
+                      </i>
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 HYOFc"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                      />
+                      <div
+                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                      />
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fqSMuO"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 lhoupx"
+                    >
                       Default Opt settings
                     </span>
                     <div
@@ -12135,9 +12211,6 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1
                       >
                         Opt out
                       </span>
-                      <div
-                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jBAdbn"
-                      />
                       <svg
                         aria-label="FormNextLink"
                         className="StyledIcon-ofa7kd-0 iOkQrb"
@@ -12292,9 +12365,6 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1
                       >
                         0
                       </span>
-                      <div
-                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jBAdbn"
-                      />
                       <svg
                         aria-label="FormNextLink"
                         className="StyledIcon-ofa7kd-0 iOkQrb"
@@ -12318,16 +12388,6 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1
                       </span>
                     </div>
                   </div>
-                </div>
-                <div
-                  className="StyledBox-sc-13pk1d4-0 gyMATw"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 cQJFrj"
-                    size="large"
-                  >
-                    eqrg
-                  </span>
                 </div>
               </div>
             </div>

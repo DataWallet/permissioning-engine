@@ -91,13 +91,10 @@ export function useCaseDiff({
         const currentIndex = currentCategory.useCasesDisplayOrder.indexOf(
           prevUseCase.id,
         );
-        if (prevIndex !== currentIndex) {
-          return [prevIndex + 1, currentIndex + 1];
-        }
-        return [];
+        return [prevIndex + 1, currentIndex + 1];
       };
       const displayOrderIndex = displayOrderEdited();
-      if (edited || displayOrderIndex.length > 0) {
+      if (edited || displayOrderIndex[0] !== displayOrderIndex[1]) {
         diff.push({
           type: 'EDIT',
           edit: useCase,

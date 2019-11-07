@@ -13,7 +13,12 @@ import ConfirmModal from '../../../modals/confirm';
 const ListView = ({history: {push: redirect}, data, onRestoreClick}) => {
   const [confirm, setConfirmModalOpen] = useState(null);
   const [selectedVersionId, setSelectedVersionId] = useState(null);
-  const dataKeys = keys(data);
+  const dataKeys = keys(data).sort(
+    (a, b) =>
+      new Date(data[a].createdAt).getTime() -
+      new Date(data[b].createdAt).getTime(),
+  );
+
   if (dataKeys.length === 0) {
     return (
       <Box pad={{horizontal: 'large', vertical: 'large'}}>
@@ -21,13 +26,11 @@ const ListView = ({history: {push: redirect}, data, onRestoreClick}) => {
       </Box>
     );
   }
-  const sortedKeys = dataKeys.sort();
   return (
     <>
-      {sortedKeys
+      {dataKeys
         .slice()
         .reverse()
-        .sort((a, b) => data[b].current - data[a].current)
         .map((key, i) => {
           const dataObj = data[key];
           const menuItems = [
@@ -66,7 +69,7 @@ const ListView = ({history: {push: redirect}, data, onRestoreClick}) => {
                     <Box direction="row" gap="medium">
                       <Text weight={500} size="large">
                         Version{' '}
-                        {sortedKeys.findIndex(id => id === String(dataObj.id)) +
+                        {dataKeys.findIndex(id => id === String(dataObj.id)) +
                           1}
                       </Text>
                       {dataObj.current && (
