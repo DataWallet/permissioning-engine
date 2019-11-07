@@ -20,8 +20,17 @@
     "type": "git",
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
+  "ava": {
+    "require": [
+      "esm"
+    ],
+    "files": [
+      "__tests__/**/*.test.js"
+    ]
+  },
   "scripts": {
-    "test": "echo WARNING: no tests for @datawallet/data-upload-service",
+    "test": "ava",
+    "test:watch": "ava --watch",
     "dev": "DEBUG=data-upload-service:* nodemon --watch lib -r esm lib/index.js",
     "start": "DEBUG=data-upload-service:* node -r esm lib/index.js"
   },
@@ -45,6 +54,9 @@
     "node-fetch": "^2.6.0"
   },
   "devDependencies": {
-    "nodemon": "^1.19.1"
+    "ava": "^2.4.0",
+    "json-schema-faker": "^0.5.0-rc23",
+    "nodemon": "^1.19.1",
+    "sinon": "^7.5.0"
   }
 }

@@ -8,7 +8,7 @@ export const isLive =
 
 export const isDev = !isLive;
 
-export const isTest = process.env.TEST === 'true';
+export const isTest = process.env.NODE_ENV === 'test';
 
 export const isCI = process.env.CI === 'true';
 

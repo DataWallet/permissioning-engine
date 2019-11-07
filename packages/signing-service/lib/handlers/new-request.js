@@ -5,6 +5,7 @@ import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 
 import {MsgAddDataPointGroupRequestToUser} from '../services/cosmos/messages';
 import {sendSignedMessage} from '../services/cosmos/send-signed-message';
+import cosmosFetch from '../services/cosmos/cosmos-fetch';
 
 export default async function handleNewRequest(
   newRequestMessage,
@@ -53,9 +54,7 @@ export default async function handleNewRequest(
 
   let txData;
   try {
-    txData = await fetch(`${cluster.cosmosRestUrl}/txs/${txHash}`).then(x =>
-      x.json(),
-    );
+    txData = await cosmosFetch(cluster.cosmosRestUrl, `txs/${txHash}`);
   } catch (e) {
     log.error(e);
     return;
