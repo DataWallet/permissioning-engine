@@ -5,7 +5,6 @@ import Company from '../../state/company';
 function CompanyProfile() {
   const {company, editSettings, fetching} = Company.useContainer();
   const [form, setForm] = useState({
-    name: '',
     phone: '',
     serviceHours: '',
     address: '',
@@ -25,7 +24,9 @@ function CompanyProfile() {
   };
 
   const onSubmit = async () => {
-    await editSettings({settings: form});
+    await editSettings({
+      settings: {...form, name: company.name, id: company.id},
+    });
   };
 
   return (
@@ -33,6 +34,7 @@ function CompanyProfile() {
       onInputChange={onInputChange}
       onSubmit={onSubmit}
       fetching={fetching}
+      companyName={company && company.name}
       form={form}
     />
   );

@@ -6,7 +6,7 @@ import FormField from '../../../components/form-field';
 import TextArea from '../../../components/text-area';
 
 export default function Form({
-  name,
+  companyName,
   phone,
   serviceHours,
   address,
@@ -27,9 +27,8 @@ export default function Form({
         />
         <FormField
           placeholder="Company name"
-          value={name}
-          name="name"
-          disabled={fetching}
+          value={companyName}
+          disabled
           onChange={onInputChange}
         />
       </Box>
@@ -105,7 +104,7 @@ export default function Form({
 }
 
 Form.defaultProps = {
-  name: '',
+  companyName: '',
   phone: '',
   serviceHours: '',
   address: '',
@@ -115,7 +114,7 @@ Form.defaultProps = {
 };
 
 Form.propTypes = {
-  name: PropTypes.string,
+  companyName: PropTypes.string,
   phone: PropTypes.string,
   serviceHours: PropTypes.string,
   address: PropTypes.string,

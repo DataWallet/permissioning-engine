@@ -9,6 +9,7 @@ import Form from './form';
 
 export default function AccountSettings({
   form,
+  companyName,
   onInputChange,
   onSubmit,
   fetching,
@@ -39,7 +40,12 @@ export default function AccountSettings({
                 />
               </Box>
             </Box>
-            <Form {...form} onInputChange={onInputChange} fetching={fetching} />
+            <Form
+              companyName={companyName}
+              {...form}
+              onInputChange={onInputChange}
+              fetching={fetching}
+            />
           </Box>
         )}
         contentBoxStyle={{width: 'large'}}
@@ -48,11 +54,14 @@ export default function AccountSettings({
   );
 }
 
+AccountSettings.defaultProps = {
+  companyName: '',
+};
+
 AccountSettings.propTypes = {
   onInputChange: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
   form: PropTypes.shape({
-    name: PropTypes.string,
     phone: PropTypes.string,
     hours: PropTypes.string,
     address: PropTypes.string,
@@ -61,4 +70,5 @@ AccountSettings.propTypes = {
     zip: PropTypes.string,
   }).isRequired,
   fetching: PropTypes.bool.isRequired,
+  companyName: PropTypes.string,
 };

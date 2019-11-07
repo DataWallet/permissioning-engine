@@ -8061,20 +8061,20 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       }
                     >
                       <span
-                        className="sc-jWBwVP fUexFz"
-                        disabled={false}
-                        value="Cheverolet"
+                        className="sc-jWBwVP eCCUQE"
+                        disabled={true}
+                        value=""
                       >
                         Company name
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-brqgnP cTrNUZ"
-                        disabled={false}
-                        name="name"
+                        className="sc-brqgnP zxrNz"
+                        disabled={true}
+                        name=""
                         onChange={[Function]}
                         type="text"
-                        value="Cheverolet"
+                        value=""
                       />
                     </div>
                   </div>
