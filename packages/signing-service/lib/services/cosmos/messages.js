@@ -27,7 +27,7 @@ export const MsgAddUseCase = ({
 }) => ({
   type: 'permissions/AddUseCase',
   value: {
-    id: typeof id === 'string' ? id : id.toString(),
+    id,
     name,
     shortDescription,
     longDescription,
@@ -54,7 +54,7 @@ export const MsgUpdateUseCase = ({
 }) => ({
   type: 'permissions/UpdateUseCase',
   value: {
-    id: typeof id === 'string' ? id : id.toString(),
+    id,
     name,
     shortDescription,
     longDescription,
@@ -73,7 +73,7 @@ export const MsgUpdateUseCase = ({
 export const MsgRemoveUseCase = ({id, sender}) => ({
   type: 'permissions/RemoveUseCase',
   value: {
-    id: typeof id === 'string' ? id : id.toString(),
+    id,
     sender,
   },
 });
