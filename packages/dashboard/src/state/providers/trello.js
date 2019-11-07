@@ -71,7 +71,10 @@ export function useTrello() {
     fetchLists,
     boards,
     lists,
-    apiSettings: R.mergeRight(apiSettings.default, apiSettings.trello),
+    apiSettings: useCallback(
+      () => R.mergeRight(apiSettings.default, apiSettings.trello),
+      [apiSettings.default, apiSettings.trello],
+    ),
     saving: savingApiSettings,
   };
 }
