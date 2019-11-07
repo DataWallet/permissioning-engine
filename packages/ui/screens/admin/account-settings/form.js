@@ -14,6 +14,7 @@ export default function Form({
   state,
   zip,
   onInputChange,
+  fetching,
 }) {
   return (
     <Box gap="large">
@@ -28,6 +29,7 @@ export default function Form({
           placeholder="Company name"
           value={name}
           name="name"
+          disabled={fetching}
           onChange={onInputChange}
         />
       </Box>
@@ -43,6 +45,7 @@ export default function Form({
             placeholder="Customer contact phone"
             value={phone}
             name="phone"
+            disabled={fetching}
             onChange={onInputChange}
             flex={{grow: 1}}
           />
@@ -50,6 +53,7 @@ export default function Form({
             <TextArea
               placeholder="Customer service hours"
               value={serviceHours}
+              disabled={fetching}
               name="serviceHours"
               onChange={onInputChange}
             />
@@ -65,6 +69,7 @@ export default function Form({
         />
         <FormField
           placeholder="Street / PO Box Address"
+          disabled={fetching}
           value={address}
           name="address"
           onChange={onInputChange}
@@ -73,12 +78,14 @@ export default function Form({
           placeholder="City"
           value={city}
           name="city"
+          disabled={fetching}
           onChange={onInputChange}
         />
         <Box direction="row" gap="medium">
           <FormField
             placeholder="State"
             value={state}
+            disabled={fetching}
             name="state"
             onChange={onInputChange}
             flex={{grow: 1}}
@@ -87,6 +94,7 @@ export default function Form({
             placeholder="ZIP"
             value={zip}
             name="zip"
+            disabled={fetching}
             onChange={onInputChange}
             flex={{grow: 1}}
           />
@@ -115,4 +123,5 @@ Form.propTypes = {
   state: PropTypes.string,
   zip: PropTypes.string,
   onInputChange: PropTypes.func.isRequired,
+  fetching: PropTypes.bool.isRequired,
 };

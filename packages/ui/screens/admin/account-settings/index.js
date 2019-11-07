@@ -7,7 +7,12 @@ import Content from '../../../components/permissioning-app/content';
 import RoundedBox from '../../../components/rounded-box';
 import Form from './form';
 
-export default function AccountSettings({form, onInputChange, onSubmit}) {
+export default function AccountSettings({
+  form,
+  onInputChange,
+  onSubmit,
+  fetching,
+}) {
   return (
     <Content>
       <RoundedBox
@@ -34,7 +39,7 @@ export default function AccountSettings({form, onInputChange, onSubmit}) {
                 />
               </Box>
             </Box>
-            <Form {...form} onInputChange={onInputChange} />
+            <Form {...form} onInputChange={onInputChange} fetching={fetching} />
           </Box>
         )}
         contentBoxStyle={{width: 'large'}}
@@ -55,4 +60,5 @@ AccountSettings.propTypes = {
     state: PropTypes.string,
     zip: PropTypes.string,
   }).isRequired,
+  fetching: PropTypes.bool.isRequired,
 };
