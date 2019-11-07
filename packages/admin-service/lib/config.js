@@ -1,7 +1,6 @@
 import {readFileSync} from 'fs';
 import {resolve, join} from 'path';
 import dotenv from 'dotenv';
-import {isTest} from '@datawallet/constants/environment';
 
 dotenv.config({
   path: resolve(join(__dirname, '..', '.env')),
@@ -11,17 +10,14 @@ const {
   DASHBOARD_FRONT_END_URL,
 } = require('@datawallet/constants/urls'); // eslint-disable-line
 
-const JWT_ES512_PRIVATE_PEM_PATH = isTest
-  ? 'ecdsa-p521-private.pem'
-  : process.env.JWT_ES512_PRIVATE_PEM_PATH;
-const JWT_ES512_PUBLIC_PEM_PATH = isTest
-  ? 'ecdsa-p521-public.pem'
-  : process.env.JWT_ES512_PUBLIC_PEM_PATH;
-
 export const passport = {
   jwt: {
-    privateKey: readFileSync(join(__dirname, '..', JWT_ES512_PRIVATE_PEM_PATH)),
-    publicKey: readFileSync(join(__dirname, '..', JWT_ES512_PUBLIC_PEM_PATH)),
+    privateKey: readFileSync(
+      join(__dirname, '..', process.env.JWT_ES512_PRIVATE_PEM_PATH),
+    ),
+    publicKey: readFileSync(
+      join(__dirname, '..', process.env.JWT_ES512_PUBLIC_PEM_PATH),
+    ),
   },
   atlassian: {
     clientID: process.env.ATLASSIAN_CLIENT_ID,
