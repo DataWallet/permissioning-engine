@@ -51,11 +51,7 @@ export default async function handleNewRequest(
 
   let txData;
   try {
-<<<<<<< HEAD
-    txData = await cosmosFetch(cluster.cosmosRestUrl, `txs/${txHash}`);
-=======
     txData = await cosmosFetch(`txs/${txHash}`);
->>>>>>> [signing-service] feat: using injected sendSignedMessage and cosmosFetch
   } catch (e) {
     log.error(e);
     return;
