@@ -33,7 +33,7 @@ function parseCosmosUseCase({useCase, dataPointGroups}) {
   };
 }
 
-export function parseCosmosUseCasesResponse({useCases}) {
+export function parseCosmosUseCasesResponse(useCases) {
   return useCases.map(parseCosmosUseCase);
 }
 
@@ -67,7 +67,7 @@ function parseCosmosDataPointGroup({dataPointGroup, dataSources}) {
   };
 }
 
-export function parseCosmosDataPointGroupsResponse({dataPointGroups}) {
+export function parseCosmosDataPointGroupsResponse(dataPointGroups) {
   return dataPointGroups.map(parseCosmosDataPointGroup);
 }
 
