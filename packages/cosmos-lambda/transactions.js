@@ -3,6 +3,8 @@ const validMessages = [
   'permissions/AddUseCase',
   'permissions/UpdateUseCase',
   'permissions/AddDataPointGroupRequestToUser',
+  'permissions/OptInToUseCase',
+  'permissions/OptOutFromUseCase',
 ];
 
 const filterMessages = transaction => {
