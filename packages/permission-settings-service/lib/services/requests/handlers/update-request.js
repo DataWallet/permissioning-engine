@@ -30,10 +30,10 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
     userId,
   } = CosmosUpdateRequestStatusOK.parse(message);
 
-  const request = await getRequest(requestId);
+  let request = await getRequest(requestId);
 
   if (!request) {
-    await createRequest({
+    request = await createRequest({
       userId,
       status,
       action: ACTIONS.LOOKUP,
