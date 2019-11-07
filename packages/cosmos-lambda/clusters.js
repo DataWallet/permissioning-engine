@@ -24,21 +24,25 @@ async function handleNewCompany(message, {accept, reject}, {log}) {
     const config = await getConfig();
     config[companyId] = cosmosRestUrl;
     await updateConfig(config);
-  }
-  catch(e) {
-    log.error(e)
+  } catch (e) {
+    log.error(e);
   }
 }
 
+let closeReceiver = null;
+
 export default async function updateClusters() {
+  if (closeReceiver) {
+    return Promise.resolve();
+  }
+
   const handlers = {
     [TOPICS.NEW_COMPANY]: handleNewCompany,
   };
   const serviceName = 'cosmos-lambda';
-  const closeReceiver = await receiver({serviceName, handlers});
+  closeReceiver = await receiver({serviceName, handlers});
   return new Promise(resolve => {
     setTimeout(async () => {
-      await closeReceiver();
       resolve();
     }, 3000);
   });
