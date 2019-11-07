@@ -1,6 +1,5 @@
 {
   "npmClient": "yarn",
-  "npmClientArgs": ["--production"],
   "useWorkspaces": true,
   "packages": ["packages/*"],
   "version": "0.0.0"
