@@ -7,6 +7,8 @@ import FormattedText from '../../../components/formatted-text';
 import {DIFF_BOX_TYPES} from './constants';
 import CrossedText from './crossed-text';
 
+const Unchanged = () => <i>&bnsp;(Unchanged)</i>;
+
 const DiffBox = ({dataType, diff}) => {
   return (
     <Box
@@ -38,15 +40,18 @@ const DiffBox = ({dataType, diff}) => {
           >
             <Text weight={500} color="dark-2">
               Title
+              {diff.prevTitle === diff.title && <Unchanged />}
             </Text>
-            <CrossedText
-              wordBreak="break-all"
-              weight={500}
-              size="large"
-              color="dark-2"
-            >
-              {diff.prevTitle}
-            </CrossedText>
+            {diff.prevTitle !== diff.title && (
+              <CrossedText
+                wordBreak="break-all"
+                weight={500}
+                size="large"
+                color="dark-2"
+              >
+                {diff.prevTitle}
+              </CrossedText>
+            )}
             <Text
               wordBreak="break-all"
               weight={500}
@@ -62,15 +67,18 @@ const DiffBox = ({dataType, diff}) => {
           >
             <Text weight={500} color="dark-2">
               Description
+              {diff.prevDescription === diff.description && <Unchanged />}
             </Text>
-            <CrossedText
-              wordBreak="break-all"
-              weight={500}
-              size="large"
-              color="dark-2"
-            >
-              {diff.prevDescription}
-            </CrossedText>
+            {diff.prevDescription !== diff.description && (
+              <CrossedText
+                wordBreak="break-all"
+                weight={500}
+                size="large"
+                color="dark-2"
+              >
+                {diff.prevDescription}
+              </CrossedText>
+            )}
             <Text
               wordBreak="break-all"
               weight={500}
@@ -86,12 +94,19 @@ const DiffBox = ({dataType, diff}) => {
           >
             <Text weight={500} color="dark-2">
               Order
+              {diff.displayOrderIndex[0] === diff.displayOrderIndex[1] && (
+                <Unchanged />
+              )}
             </Text>
             <Box direction="row" gap="xsmall">
-              <CrossedText size="large" weight={500}>
-                {diff.displayOrderIndex[0]}
-              </CrossedText>
-              <FormNextLink size="medium" />
+              {diff.displayOrderIndex[0] !== diff.displayOrderIndex[1] && (
+                <>
+                  <CrossedText size="large" weight={500}>
+                    {diff.displayOrderIndex[0]}
+                  </CrossedText>
+                  <FormNextLink size="medium" />
+                </>
+              )}
               <Text size="large" weight={500}>
                 {diff.displayOrderIndex[1]}
               </Text>
@@ -99,7 +114,7 @@ const DiffBox = ({dataType, diff}) => {
           </Box>
         </Box>
       )}
-      {diff.type !== 'EDITED' && (
+      {diff.type !== 'EDIT' && (
         <Box
           background={DIFF_BOX_TYPES[diff.type].color}
           pad={{horizontal: 'medium', vertical: 'medium'}}

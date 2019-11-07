@@ -8,6 +8,8 @@ import FormattedText from '../../../components/formatted-text';
 import {DIFF_BOX_TYPES} from './constants';
 import CrossedText from './crossed-text';
 
+const Unchanged = () => <i>&nbsp;(Unchanged)</i>;
+
 const DataPointGroupsBox = ({prev, current}) => (
   <Box gap="small">
     <Box direction="row" gap="medium">
@@ -43,6 +45,8 @@ const UseCaseDiffBox = ({type, original, edit, displayOrderIndex}) => {
   const DPGIds = edit.dataPointGroups
     ? edit.dataPointGroups.map(dpg => dpg.id)
     : [];
+
+  const dpgDiff = difference(prevDPGIds, DPGIds);
   return (
     <Box
       round="small"
@@ -63,15 +67,16 @@ const UseCaseDiffBox = ({type, original, edit, displayOrderIndex}) => {
       </Box>
       {type === 'EDIT' && (
         <Box background={DIFF_BOX_TYPES[type].color} gap="small">
-          {original.title !== edit.title && (
-            <Box
-              pad={{horizontal: 'medium', vertical: 'medium'}}
-              border={{side: 'bottom', color: 'dark-4'}}
-              justify="between"
-            >
-              <Text weight={500} color="dark-2">
-                Title
-              </Text>
+          <Box
+            pad={{horizontal: 'medium', vertical: 'medium'}}
+            border={{side: 'bottom', color: 'dark-4'}}
+            justify="between"
+          >
+            <Text weight={500} color="dark-2">
+              Title
+              {original.title === edit.title && <i>(Unchanged)</i>}
+            </Text>
+            {original.title !== edit.title && (
               <CrossedText
                 wordBreak="break-all"
                 weight={500}
@@ -80,45 +85,51 @@ const UseCaseDiffBox = ({type, original, edit, displayOrderIndex}) => {
               >
                 {original.title}
               </CrossedText>
-              <Text
-                wordBreak="break-all"
-                weight={500}
-                size="large"
-                margin={{top: 'small'}}
-              >
-                {edit.title}
+            )}
+            <Text
+              wordBreak="break-all"
+              weight={500}
+              size="large"
+              margin={{top: 'small'}}
+            >
+              {edit.title}
+            </Text>
+          </Box>
+          <Box
+            pad={{horizontal: 'medium', vertical: 'medium'}}
+            border={{side: 'bottom', color: 'dark-4'}}
+            gap="small"
+          >
+            <Text weight={500} color="dark-2">
+              Order
+              {displayOrderIndex[0] === displayOrderIndex[1] && <Unchanged />}
+            </Text>
+            <Box direction="row" gap="xsmall">
+              {displayOrderIndex[0] !== displayOrderIndex[1] && (
+                <>
+                  <CrossedText size="large" weight={500}>
+                    {displayOrderIndex[0]}
+                  </CrossedText>
+                  <FormNextLink size="medium" />
+                </>
+              )}
+              <Text size="large" weight={500}>
+                {displayOrderIndex[1]}
               </Text>
             </Box>
-          )}
-          {displayOrderIndex[0] !== displayOrderIndex[1] && (
-            <Box
-              pad={{horizontal: 'medium', vertical: 'medium'}}
-              border={{side: 'bottom', color: 'dark-4'}}
-              gap="small"
-            >
-              <Text weight={500} color="dark-2">
-                Order
-              </Text>
-              <Box direction="row" gap="xsmall">
-                <CrossedText size="large" weight={500}>
-                  {displayOrderIndex[0]}
-                </CrossedText>
-                <FormNextLink size="medium" />
-                <Text size="large" weight={500}>
-                  {displayOrderIndex[1]}
-                </Text>
-              </Box>
-            </Box>
-          )}
-          {original.shortDescription !== edit.shortDescription && (
-            <Box
-              border={{side: 'bottom', color: 'dark-4'}}
-              pad={{horizontal: 'medium', vertical: 'medium'}}
-              gap="small"
-            >
-              <Text weight={500} color="dark-2">
-                Short description
-              </Text>
+          </Box>
+          <Box
+            border={{side: 'bottom', color: 'dark-4'}}
+            pad={{horizontal: 'medium', vertical: 'medium'}}
+            gap="small"
+          >
+            <Text weight={500} color="dark-2">
+              Short description
+              {original.shortDescription === edit.shortDescription && (
+                <Unchanged />
+              )}
+            </Text>
+            {original.shortDescription !== edit.shortDescription && (
               <CrossedText
                 wordBreak="break-all"
                 weight={500}
@@ -127,25 +138,28 @@ const UseCaseDiffBox = ({type, original, edit, displayOrderIndex}) => {
               >
                 {original.shortDescription}
               </CrossedText>
-              <Text
-                wordBreak="break-all"
-                weight={500}
-                size="large"
-                margin={{top: 'small'}}
-              >
-                {edit.shortDescription}
-              </Text>
-            </Box>
-          )}
-          {original.longDescription !== edit.longDescription && (
-            <Box
-              border={{side: 'bottom', color: 'dark-4'}}
-              pad={{horizontal: 'medium', vertical: 'medium'}}
-              gap="small"
+            )}
+            <Text
+              wordBreak="break-all"
+              weight={500}
+              size="large"
+              margin={{top: 'small'}}
             >
-              <Text weight={500} color="dark-2">
-                Long description
-              </Text>
+              {edit.shortDescription}
+            </Text>
+          </Box>
+          <Box
+            border={{side: 'bottom', color: 'dark-4'}}
+            pad={{horizontal: 'medium', vertical: 'medium'}}
+            gap="small"
+          >
+            <Text weight={500} color="dark-2">
+              Long description
+              {original.longDescription === edit.longDescription && (
+                <Unchanged />
+              )}
+            </Text>
+            {original.longDescription !== edit.longDescription && (
               <CrossedText
                 wordBreak="break-all"
                 weight={500}
@@ -154,51 +168,53 @@ const UseCaseDiffBox = ({type, original, edit, displayOrderIndex}) => {
               >
                 {original.longDescription}
               </CrossedText>
-              <Text
-                wordBreak="break-all"
-                weight={500}
-                size="large"
-                margin={{top: 'small'}}
-              >
-                {edit.longDescription}
-              </Text>
-            </Box>
-          )}
-          {difference(prevDPGIds, DPGIds).length > 0 && (
-            <Box
-              border={{side: 'bottom', color: 'dark-4'}}
-              pad={{horizontal: 'medium', vertical: 'medium'}}
-              gap="small"
+            )}
+            <Text
+              wordBreak="break-all"
+              weight={500}
+              size="large"
+              margin={{top: 'small'}}
             >
-              <Text weight={500} color="dark-2">
-                Data objects
+              {edit.longDescription}
+            </Text>
+          </Box>
+          <Box
+            border={{side: 'bottom', color: 'dark-4'}}
+            pad={{horizontal: 'medium', vertical: 'medium'}}
+            gap="small"
+          >
+            <Text weight={500} color="dark-2">
+              Data objects
+              {dpgDiff.length === 0 && <Unchanged />}
+            </Text>
+            <DataPointGroupsBox
+              prev={dpgDiff.length > 0 ? original.dataPointGroups : []}
+              current={edit.dataPointGroups}
+            />
+          </Box>
+          <Box
+            border={{side: 'bottom', color: 'dark-4'}}
+            pad={{horizontal: 'medium', vertical: 'medium'}}
+            gap="small"
+          >
+            <Text weight={500} color="dark-2">
+              Default Opt settings
+              {original.optInByDefault === edit.optInByDefault && <Unchanged />}
+            </Text>
+            <Box direction="row" gap="xsmall">
+              {original.optInByDefault !== edit.optInByDefault && (
+                <>
+                  <CrossedText size="large" weight={500}>
+                    {original.optInByDefault ? 'Opt in' : 'Opt out'}
+                  </CrossedText>
+                  <FormNextLink size="medium" />
+                </>
+              )}
+              <Text weight={500} size="large">
+                {edit.optInByDefault ? 'Opt in' : 'Opt out'}
               </Text>
-              <DataPointGroupsBox
-                prev={original.dataPointGroups}
-                current={edit.dataPointGroups}
-              />
             </Box>
-          )}
-          {original.optInByDefault !== edit.optInByDefault && (
-            <Box
-              border={{side: 'bottom', color: 'dark-4'}}
-              pad={{horizontal: 'medium', vertical: 'medium'}}
-              gap="small"
-            >
-              <Text weight={500} color="dark-2">
-                Default Opt settings
-              </Text>
-              <Box direction="row" gap="xsmall">
-                <CrossedText size="large" weight={500}>
-                  {original.optInByDefault ? 'Opt in' : 'Opt out'}
-                </CrossedText>
-                <FormNextLink size="medium" />
-                <Text weight={500} size="large">
-                  {edit.optInByDefault ? 'Opt in' : 'Opt out'}
-                </Text>
-              </Box>
-            </Box>
-          )}
+          </Box>
           {original.warningMessage !== edit.warningMessage && (
             <Box
               pad={{horizontal: 'medium', vertical: 'medium'}}
@@ -214,7 +230,7 @@ const UseCaseDiffBox = ({type, original, edit, displayOrderIndex}) => {
                 size="large"
                 color="dark-2"
               >
-                {original.warningMessage}
+                {original.warningMessage || <i>No warning</i>}
               </CrossedText>
               <Text
                 wordBreak="break-all"
@@ -241,7 +257,7 @@ const UseCaseDiffBox = ({type, original, edit, displayOrderIndex}) => {
                 size="large"
                 color="dark-2"
               >
-                {original.requiredMessage}
+                {original.requiredMessage || <i>Not previously required</i>}
               </CrossedText>
               <Text
                 wordBreak="break-all"
