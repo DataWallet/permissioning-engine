@@ -1,4 +1,4 @@
-import {isLive} from '@datawallet/constants/environment';
+import schemaConfig from './utils/schema-config';
 import validatorFactory from './utils/validator-factory';
 import TOPICS from '../topics';
 
@@ -14,7 +14,7 @@ const categorySchema = {
     },
   },
   required: ['id', 'name', 'description', 'useCasesDisplayOrder'],
-  additionalProperties: isLive,
+  additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
 const dataSourceSchema = {
@@ -25,7 +25,7 @@ const dataSourceSchema = {
     description: {type: 'string'},
   },
   required: ['id', 'name', 'description'],
-  additionalProperties: isLive,
+  additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
 const dataPointGroupSchema = {
@@ -41,7 +41,7 @@ const dataPointGroupSchema = {
     },
   },
   required: ['id', 'name', 'description', 'dataObjectId', 'dataSources'],
-  additionalProperties: isLive,
+  additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
 const useCaseSchema = {
@@ -71,7 +71,7 @@ const useCaseSchema = {
     'useCaseCategoryId',
     'dataPointGroups',
   ],
-  additionalProperties: isLive,
+  additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
 const displayOrderDefinitionSchema = {
@@ -91,7 +91,7 @@ const displayOrderDefinitionSchema = {
     },
   },
   required: ['dataSources', 'dataPointGroups', 'useCaseCategories'],
-  additionalProperties: isLive,
+  additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
 const draftSchema = {
@@ -124,7 +124,7 @@ const draftSchema = {
     'dataPointGroups',
     'dataDisplayOrder',
   ],
-  additionalProperties: isLive,
+  additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
 /**
