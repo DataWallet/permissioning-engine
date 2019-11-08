@@ -69,7 +69,10 @@ export default async function handleNewRequest(
     userId,
     companyId,
     requestId,
-    payload: {dataPointGroupIds, lookupData},
+    payload: {
+      dataPointGroupIds: dataPointGroupIds || [],
+      lookupData: lookupData || {},
+    },
     txDetails,
     correlationId,
   });

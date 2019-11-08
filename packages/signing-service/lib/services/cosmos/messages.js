@@ -208,7 +208,7 @@ export const MsgSetUserIdentity = ({user, address, disabled, sender}) => ({
 });
 
 /**
- * @typedef {{ user: string, dataPointGroupRequestId: string, dataPointGroupIds: [string], action: string, sender: string }} MsgAddDataPointGroupRequestToUserBody
+ * @typedef {{ user: string, dataPointGroupRequestId: string, dataPointGroupIds: string[], action: string, sender: string }} MsgAddDataPointGroupRequestToUserBody
  * @param { MsgAddDataPointGroupRequestToUserBody } param0
  * @returns {{ type: string, value: MsgAddDataPointGroupRequestToUserBody}}
  */

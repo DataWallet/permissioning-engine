@@ -2038,7 +2038,8 @@
         <div ng-hide="vm.fromEmail" class="text-center clearfix ng-isolate-scope" oc-track-link="Login:NoAccount"
           track-delay="true" track-type="o" prop10="login:link:sign up now">
           <!-- <h6 class="margin-bottom-none margin-top-md"><a class="white-text btn btn-link text-center underline cmsRich ng-scope" tabindex="6" translate="homepage_OC_createAccount" ui-sref="oc.main.signUp" data-cms-content-id="homepage_OC_createAccount" id="DATAWALLET-NO-ACCOUNT-LAUNCH">I want to request a data lookup without an account.</a></h6> -->
-          <a class="btn btn-primary white-text" id="DATAWALLET-NO-ACCOUNT-LAUNCH">Continue without an account</a>
+          <a class="btn btn-primary white-text" id="DATAWALLET-NO-ACCOUNT-LAUNCH" href="#datawallet-open">Continue
+            without an account</a>
         </div>
       </div>
       <div oc-track-link="Login:Terms" track-delay="true" track-type="o" prop10="login:link:terms and conditions"
@@ -2207,6 +2208,10 @@
     agentBtn.onclick = function () {
       var modal = document.getElementById('modal-agent');
       modal.classList.remove('hidden')
+    }
+
+    if (document.location.hash === '#datawallet-open') {
+      dwSDK('launch');
     }
 
   </script>

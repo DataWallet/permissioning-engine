@@ -13,7 +13,9 @@ export async function getUseCaseCategoryActivity(userId, useCaseId, fetch) {
   return response.json();
 }
 
-const findByUseCaseId = id => R.find(R.propEq('useCaseId', id));
+const findByUseCaseId = (id, path = []) =>
+  R.find(R.pathEq([...path, 'useCaseId'], id));
+
 export async function getUseCaseCategory(useCaseCategoryId, userId, fetch) {
   const [
     {useCases, ...category},
@@ -37,7 +39,7 @@ export async function getUseCaseCategory(useCaseCategoryId, userId, fetch) {
         )(choices),
         activity: R.defaultTo(
           {},
-          findByUseCaseId(useCase.id)(categoryActivity),
+          findByUseCaseId(useCase.id, ['payload'])(categoryActivity),
         ),
       }),
     ),

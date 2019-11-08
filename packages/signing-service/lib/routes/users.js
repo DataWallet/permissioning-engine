@@ -28,11 +28,11 @@ router.get(
     const {cosmosRestUrl} = await getCluster(companyId);
 
     try {
-      const response = await getUserChoices(
+      const choices = await getUserChoices(
         cosmosFetchFactory(cosmosRestUrl),
         userId,
       );
-      res.json(response.choices || []);
+      res.json(choices || []);
     } catch (e) {
       res.json([]);
     }
