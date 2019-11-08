@@ -93,6 +93,24 @@ export function useCompany() {
     [fetch, company],
   );
 
+  const editSettings = async ({settings}) => {
+    setFetching(true);
+    try {
+      const response = await fetch(`/companies/settings`, {
+        method: 'PUT',
+        body: JSON.stringify(R.mergeDeepRight(company.settings, settings)),
+      });
+      const result = await response.json();
+      if (response.ok) {
+        setCompany(result);
+      } else {
+        throw new Error(result);
+      }
+    } finally {
+      setFetching(false);
+    }
+  };
+
   return {
     company,
     fetching,
@@ -102,6 +120,7 @@ export function useCompany() {
     saveApiSettings,
     savingApiSettings,
     editPersonalization,
+    editSettings,
   };
 }
 

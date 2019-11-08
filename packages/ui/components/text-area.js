@@ -44,7 +44,7 @@ const TextArea = ({placeholder, value, name, onChange, error, disabled}) => {
   useEffect(() => {
     if (ref.current) {
       // base height + (fontsize * nlines)
-      ref.current.style.height = `${86 + 16 * countLines(ref.current)}px`;
+      ref.current.style.height = `${62 + 16 * countLines(ref.current)}px`;
     }
   }, [value]);
   return (
