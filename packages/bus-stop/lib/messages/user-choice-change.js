@@ -1,4 +1,4 @@
-import {isLive} from '@datawallet/constants/environment';
+import schemaConfig from './utils/schema-config';
 import TOPICS from '../topics';
 import validatorFactory from './utils/validator-factory';
 
@@ -11,7 +11,7 @@ const userChoiceChangeSchema = {
     userId: {type: 'string'},
   },
   required: ['companyId', 'optIn', 'useCaseId', 'userId'],
-  additionalProperties: isLive,
+  additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
 // eslint-disable-next-line import/prefer-default-export

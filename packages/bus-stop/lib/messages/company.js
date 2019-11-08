@@ -1,6 +1,6 @@
-import {isLive} from '@datawallet/constants/environment';
 import TOPICS from '../topics';
 import validatorFactory from './utils/validator-factory';
+import schemaConfig from './utils/schema-config';
 
 const {NEW_COMPANY} = TOPICS;
 
@@ -11,7 +11,7 @@ const newCompanySchema = {
     id: {type: 'string'},
   },
   required: ['cosmosRestUrl', 'id'],
-  additionalProperties: isLive,
+  additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
 // eslint-disable-next-line import/prefer-default-export

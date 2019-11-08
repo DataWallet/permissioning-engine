@@ -1,5 +1,5 @@
 import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
-import {isLive} from '@datawallet/constants/environment';
+import schemaConfig from './utils/schema-config';
 import TOPICS from '../topics';
 import validatorFactory from './utils/validator-factory';
 
@@ -29,7 +29,7 @@ const newRequestSchema = {
     userId: {type: 'string'},
   },
   required: ['companyId', 'payload', 'requestId', 'type', 'userId'],
-  additionalProperties: isLive,
+  additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
 export const NewRequest = {
@@ -105,7 +105,7 @@ const updateRequestStatusSchema = {
     userId: {type: 'string'},
   },
   required: ['companyId', 'requestId', 'status', 'userId'],
-  additionalProperties: isLive,
+  additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
 export const UpdateRequestStatus = {
