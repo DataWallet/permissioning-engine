@@ -51,19 +51,16 @@ export default function Requests({highlightedRequestId, requests}) {
             containerBorder={{
               border: {
                 color: 'primary',
-                style:
-                  highlightedRequestId === request.requestId
-                    ? 'solid'
-                    : 'hidden',
+                style: highlightedRequestId === request.id ? 'solid' : 'hidden',
               },
             }}
-            key={request.requestId}
+            key={request.id}
             headerRender={() => <RequestHeader {...request} />}
             headerPadding={{vertical: 'large', horizontal: 'large'}}
             render={() => <RequestData {...request} />}
             contentBackgroundColor="light-1"
             ref={
-              highlightedRequestId === request.requestId
+              highlightedRequestId === request.id
                 ? highlightedRequestElement
                 : undefined
             }

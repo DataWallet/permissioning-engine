@@ -1,5 +1,5 @@
 import React from 'react';
-import {func, bool, shape, string} from 'prop-types';
+import {func, bool, shape, string, node} from 'prop-types';
 import {Close} from 'grommet-icons';
 import {Box} from 'grommet';
 import styled from 'styled-components';
@@ -25,7 +25,7 @@ const CloseBtnContainer = styled(Box)`
 `;
 
 const RoundedBox = ({
-  ref,
+  forwardedRef,
   headerRender,
   render,
   contentBackgroundColor,
@@ -46,7 +46,7 @@ const RoundedBox = ({
       margin={{bottom: 'large'}}
       align="center"
       flex={{shrink: 0}}
-      ref={ref}
+      ref={forwardedRef}
       {...containerBoxStyle}
     >
       {withShadow && <Shadow />}
@@ -83,7 +83,7 @@ RoundedBox.defaultProps = {
   containerBoxStyle: null,
   modal: false,
   onDismiss: null,
-  ref: null,
+  forwardedRef: null,
 };
 
 RoundedBox.propTypes = {
@@ -97,9 +97,9 @@ RoundedBox.propTypes = {
   headerPadding: shape({pad: string}),
   modal: bool,
   onDismiss: func,
-  ref: func,
+  forwardedRef: node,
 };
 
 export default React.forwardRef((props, ref) => (
-  <RoundedBox ref={ref} {...props} />
+  <RoundedBox forwardedRef={ref} {...props} />
 ));
