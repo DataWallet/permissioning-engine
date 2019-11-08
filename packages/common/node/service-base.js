@@ -7,7 +7,8 @@ import cors from 'cors';
 import logger from 'morgan';
 import passport from 'passport';
 
-import {receiver} from '@datawallet/bus-stop';
+import {receiver, send} from '@datawallet/bus-stop';
+import {NewInternalError} from '@datawallet/bus-stop/lib/messages/internal';
 
 import errorHandler from './express-middleware/error-handler';
 import correlationIdTracking from './express-middleware/request-tracking';
@@ -113,13 +114,20 @@ export default async function createExpressApp({
               const result = await prev;
               return fn(message, delivery, result);
             }, Promise.resolve(null));
+            const end = Date.now() - start;
+            metricsLogger.timing(`bus_${topic}`, end);
+            handlerLogger.log.info(`Finished after ${end}ms\n`);
           } catch (e) {
             handlerLogger.log.error(e);
+            metricsLogger.count(`bus_${topic}_error`);
+            await send(
+              NewInternalError.serialize({
+                logs: handlerLogger.log.getLogs(),
+                originalMessage: message,
+                error: e.message,
+              }),
+            );
           }
-
-          const end = Date.now() - start;
-          metricsLogger.timing(`bus_${topic}`, end);
-          handlerLogger.log.info(`Finished after ${end}ms\n`);
         };
 
         return {
