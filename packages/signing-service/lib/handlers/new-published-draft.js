@@ -95,30 +95,19 @@ export function deleteDataSourceMessagesFromDiff(d) {
   return [...R.map(MsgRemoveDataSource, d.toDelete)];
 }
 
+export const extractNestedIds = (path, data) =>
+  R.pluck('id', R.path(path, data));
+
 export const dataPointGroupsToDataPointGroupIdsXDataSourceIds = R.chain(
-  R.pipe(
-    R.pick(['id', 'dataSources']),
-    R.evolve({
-      id: x => [x],
-      dataSources: R.map(R.prop('id')),
-    }),
-    R.toPairs,
-    R.map(R.last),
-    R.apply(R.xprod),
-  ),
+  dataPointGroup =>
+    R.xprod(
+      [dataPointGroup.id],
+      extractNestedIds(['dataSources'], dataPointGroup),
+    ),
 );
 
-export const useCasesToUseCaseIdsXDataPointGroupIds = R.chain(
-  R.pipe(
-    R.pick(['id', 'dataPointGroups']),
-    R.evolve({
-      id: x => [x],
-      dataPointGroups: R.map(R.prop('id')),
-    }),
-    R.toPairs,
-    R.map(R.last),
-    R.apply(R.xprod),
-  ),
+export const useCasesToUseCaseIdsXDataPointGroupIds = R.chain(useCase =>
+  R.xprod([useCase.id], extractNestedIds(['dataPointGroups'], useCase)),
 );
 
 const dataSourceToDataPointGroupTupleMessageFactory = factory => ([
