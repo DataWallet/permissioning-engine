@@ -65,7 +65,7 @@ export default async function createExpressApp({
   app.set('port', port);
 
   app.use(requestLogger);
-  app.use(bodyParser.json({strict: false}));
+  app.use(bodyParser.json({strict: false, limit: '1mb'}));
 
   const usesBus =
     busMessagesHandlers && Object.keys(busMessagesHandlers).length;
