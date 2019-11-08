@@ -1,5 +1,11 @@
 import React, {useState} from 'react';
-import {ResponsiveContext, Button, Box, Form, FormField, Text} from 'grommet';
+import {Box, Keyboard} from 'grommet';
+
+import RoundedBox from '@datawallet/ui/components/rounded-box';
+import FormField from '@datawallet/ui/components/form-field';
+import FormattedText from '@datawallet/ui/components/formatted-text';
+import Button from '@datawallet/ui/components/button';
+import AsyncButton from '@datawallet/ui/components/async-button';
 
 export default function Login({isAuthenticating, onLogin, error}) {
   const [email, setEmail] = useState('');
@@ -13,59 +19,82 @@ export default function Login({isAuthenticating, onLogin, error}) {
   }
 
   return (
-    <ResponsiveContext.Consumer>
-      {size => (
-        <Box
-          background="primary"
-          justify="center"
-          align="center"
-          height="100vh"
-          flex={{grow: 1}}
-        >
+    <Box justify="center" align="center" height="100vh" flex={{grow: 1}}>
+      <RoundedBox
+        contentBoxStyle={{width: '600px'}}
+        headerRender={() => (
           <Box
-            background="white"
-            elevation="small"
-            width={size === 'small' ? '100%' : '475px'}
-            fill={size === 'small'}
-            pad="medium"
+            pad={{horizontal: 'large', bottom: 'medium'}}
+            border={{side: 'bottom', color: 'light-2'}}
           >
-            <Form>
+            <FormattedText
+              id="auth.login.title"
+              defaultMessage="Welcome"
+              size="xxlarge"
+            />
+          </Box>
+        )}
+        render={() => (
+          <Keyboard onEnter={null}>
+            <Box pad={{horizontal: 'large', bottom: 'medium'}}>
               <Box gap="medium">
                 <FormField
                   name="email"
-                  label="Email"
+                  placeholder="Email"
                   onChange={e => setEmail(e.target.value)}
+                  value={email}
+                  autoComplete="username"
                 />
                 <FormField
                   name="password"
                   type="password"
-                  label="Password"
+                  placeholder="Password"
                   onChange={e => setPassword(e.target.value)}
+                  value={password}
+                  error={error}
+                  autoComplete="current-password"
                 />
               </Box>
               <Box
                 pad={{top: 'large', bottom: error ? 'small' : 'medium'}}
-                justify="center"
+                justify="between"
                 align="center"
+                direction="row"
               >
                 <Box>
-                  <Button
-                    disabled={isAuthenticating}
+                  <AsyncButton
+                    pending={isAuthenticating}
                     type="submit"
-                    label="Login"
+                    primary
+                    color="light-1"
+                    label={
+                      <FormattedText
+                        id="auth.login.btn"
+                        defaultMessage="Log in"
+                        color="light-1"
+                      />
+                    }
                     onClick={onButtonClick}
                   />
                 </Box>
+                <Button
+                  disabled={isAuthenticating}
+                  plain
+                  label={
+                    <FormattedText
+                      id="auth.login.btn"
+                      defaultMessage="Forgot password?"
+                      color="primary"
+                      size="large"
+                    />
+                  }
+                  onClick={null /* onForgotPasswordClick */}
+                />
               </Box>
-              {error && (
-                <Box pad={{bottom: 'small'}}>
-                  <Text color="status-critical">{error}</Text>
-                </Box>
-              )}
-            </Form>
-          </Box>
-        </Box>
-      )}
-    </ResponsiveContext.Consumer>
+            </Box>
+          </Keyboard>
+        )}
+      />
+    </Box>
   );
 }
