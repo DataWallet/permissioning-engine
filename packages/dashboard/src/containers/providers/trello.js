@@ -83,28 +83,25 @@ function TrelloProvider({match: {params}}) {
     if (selectedBoard && selectedBoard !== prevSelectedBoard) {
       fetchLists(selectedBoard);
     }
-  }, [selectedBoard, prevSelectedBoard, fetchLists]);
+  }, [fetchLists, selectedBoard, prevSelectedBoard]);
 
-  useEffect(
-    () => {
-      if (!apiSettings || !apiSettings[requestType]) {
-        setSelectedBoard(null);
-        setSelectedInitialList(null);
-        setSelectedFinalList(null);
-        setSelectedSuccessList(null);
-        setSelectedFailureList(null);
-        setSelectedErrorList(null);
-        return;
-      }
-      setSelectedBoard(apiSettings[requestType].selectedBoard);
-      setSelectedInitialList(apiSettings[requestType].selectedInitialList);
-      setSelectedFinalList(apiSettings[requestType].selectedFinalList);
-      setSelectedSuccessList(apiSettings[requestType].selectedSuccessList);
-      setSelectedFailureList(apiSettings[requestType].selectedFailureList);
-      setSelectedErrorList(apiSettings[requestType].selectedErrorList);
-    },
-    [apiSettings, requestType],
-  );
+  useEffect(() => {
+    if (!apiSettings || !apiSettings[requestType]) {
+      setSelectedBoard(null);
+      setSelectedInitialList(null);
+      setSelectedFinalList(null);
+      setSelectedSuccessList(null);
+      setSelectedFailureList(null);
+      setSelectedErrorList(null);
+      return;
+    }
+    setSelectedBoard(apiSettings[requestType].selectedBoard);
+    setSelectedInitialList(apiSettings[requestType].selectedInitialList);
+    setSelectedFinalList(apiSettings[requestType].selectedFinalList);
+    setSelectedSuccessList(apiSettings[requestType].selectedSuccessList);
+    setSelectedFailureList(apiSettings[requestType].selectedFailureList);
+    setSelectedErrorList(apiSettings[requestType].selectedErrorList);
+  }, [apiSettings, requestType]);
 
   if (!user) {
     return null;
@@ -151,9 +148,15 @@ function TrelloProvider({match: {params}}) {
           setSelectedSuccessList,
         );
       case 'failure':
-        return R.pipe(R.path(['value']), setSelectedFailureList);
+        return R.pipe(
+          R.path(['value']),
+          setSelectedFailureList,
+        );
       case 'error':
-        return R.pipe(R.path(['value']), setSelectedErrorList);
+        return R.pipe(
+          R.path(['value']),
+          setSelectedErrorList,
+        );
       default:
         throw Error(`no action defined for type ${type}`);
     }
@@ -169,7 +172,7 @@ function TrelloProvider({match: {params}}) {
     <DataRequest
       {...DATA_REQUESTS_INTEGRATIONS.trello}
       onSave={!canSave ? null : onSave}
-      requestType
+      requestType={requestType}
     >
       <Route
         path="/integrations/trello/:requestType?"

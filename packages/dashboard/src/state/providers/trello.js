@@ -1,4 +1,4 @@
-import {useState, useCallback} from 'react';
+import {useState, useCallback, useMemo} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import Authentication from '../authentication';
@@ -71,7 +71,7 @@ export function useTrello() {
     fetchLists,
     boards,
     lists,
-    apiSettings: useCallback(
+    apiSettings: useMemo(
       () => R.mergeRight(apiSettings.default, apiSettings.trello),
       [apiSettings.default, apiSettings.trello],
     ),
