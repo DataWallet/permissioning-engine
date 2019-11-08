@@ -8,7 +8,7 @@ import FormattedText from '../../../components/formatted-text';
 import {DIFF_BOX_TYPES} from './constants';
 import CrossedText from './crossed-text';
 
-const Unchanged = () => <i>&nbsp;(Unchanged)</i>;
+const Unchanged = () => <i> (Unchanged) </i>;
 
 const DataPointGroupsBox = ({prev, current}) => (
   <Box gap="small">
@@ -74,7 +74,7 @@ const UseCaseDiffBox = ({type, original, edit, displayOrderIndex}) => {
           >
             <Text weight={500} color="dark-2">
               Title
-              {original.title === edit.title && <i>(Unchanged)</i>}
+              {original.title === edit.title && <Unchanged />}
             </Text>
             {original.title !== edit.title && (
               <CrossedText

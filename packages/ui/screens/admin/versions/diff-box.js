@@ -7,7 +7,7 @@ import FormattedText from '../../../components/formatted-text';
 import {DIFF_BOX_TYPES} from './constants';
 import CrossedText from './crossed-text';
 
-const Unchanged = () => <i>&bnsp;(Unchanged)</i>;
+const Unchanged = () => <i> (Unchanged)</i>;
 
 const DiffBox = ({dataType, diff}) => {
   return (
