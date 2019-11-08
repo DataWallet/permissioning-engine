@@ -1,18 +1,19 @@
-import React, {useEffect, useRef} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import styled from 'styled-components';
 import {arrayOf, shape, string, number, func} from 'prop-types';
-import {Box, Button} from 'grommet';
+import {Box, Button, Markdown} from 'grommet';
 import {LinkPrevious} from 'grommet-icons';
 import ContentLoader from 'react-content-loader';
 import omit from 'lodash/omit';
-
 import {motion, useAnimation} from 'framer-motion';
+
 import RoundedBox from '../components/rounded-box';
 import Content from '../components/permissioning-app/content';
 import UseCase, {
   UseCasePlaceholder,
 } from '../components/permissioning-app/use-case';
 import FormattedText from '../components/formatted-text';
+import ConfirmModal from '../modals/confirm';
 
 const BackBox = styled.div`
   position: absolute;
@@ -135,6 +136,8 @@ export default function ManageDataDetails({
   onBackButtonClick,
 }) {
   const highlightedUseCaseElement = useRef(null);
+  const [useCaseModal, setUseCaseModal] = useState(null);
+
   useEffect(() => {
     if (!highlightedUseCaseElement.current) {
       return;
@@ -148,70 +151,104 @@ export default function ManageDataDetails({
   }, []);
 
   return (
-    <Content>
-      <BackBox>
-        <Button plain onClick={onBackButtonClick}>
-          <Box
-            background="light-1"
-            round="large"
-            pad={{horizontal: 'small', vertical: 'small'}}
-          >
-            <LinkPrevious size="medium" color="dark-1" />
-          </Box>
-        </Button>
-      </BackBox>
-      <RoundedBox
-        containerBorder={{width: '100%'}}
-        render={() => (
-          <Box pad={{horizontal: 'large', vertical: 'large'}}>
-            <FormattedText
-              id={title}
-              size="xxlarge"
-              weight={500}
-              margin={{bottom: 'xsmall'}}
-            />
-            <FormattedText
-              id={subtitle}
-              size="large"
-              weight={400}
-              color="dark-2"
-            />
-          </Box>
-        )}
-      />
-      <Box gap="medium">
-        {useCases.map(useCase => (
-          <RoundedBox
-            key={useCase.id}
-            ref={
-              highlightedUseCaseId === useCase.id
-                ? highlightedUseCaseElement
-                : undefined
-            }
-            containerBorder={{
-              border: {
-                color: 'primary',
-                style: highlightedUseCaseId === useCase.id ? 'solid' : 'hidden',
-              },
-            }}
-            render={() => (
-              <UseCase
-                name={useCase.name}
-                shortDescription={useCase.shortDescription}
-                description={useCase.longDescription}
-                dataPointGroups={useCase.dataPointGroups}
-                optedIn={useCase.optedIn}
-                fetching={useCase.fetching}
-                handleToggleChange={() => onToggle(useCase)}
-                txDetailsParams={useCase.txDetailsParams}
-                required={useCase.required}
-                warning={useCase.warning}
+    <>
+      <Content>
+        <BackBox>
+          <Button plain onClick={onBackButtonClick}>
+            <Box
+              background="light-1"
+              round="large"
+              pad={{horizontal: 'small', vertical: 'small'}}
+            >
+              <LinkPrevious size="medium" color="dark-1" />
+            </Box>
+          </Button>
+        </BackBox>
+        <RoundedBox
+          containerBorder={{width: '100%'}}
+          render={() => (
+            <Box pad={{horizontal: 'large', vertical: 'large'}}>
+              <FormattedText
+                id={title}
+                size="xxlarge"
+                weight={500}
+                margin={{bottom: 'xsmall'}}
               />
-            )}
-          />
-        ))}
-      </Box>
-    </Content>
+              <FormattedText
+                id={subtitle}
+                size="large"
+                weight={400}
+                color="dark-2"
+              />
+            </Box>
+          )}
+        />
+        <Box gap="medium">
+          {useCases.map(useCase => (
+            <RoundedBox
+              key={useCase.id}
+              ref={
+                highlightedUseCaseId === useCase.id
+                  ? highlightedUseCaseElement
+                  : undefined
+              }
+              containerBorder={{
+                border: {
+                  color: 'primary',
+                  style:
+                    highlightedUseCaseId === useCase.id ? 'solid' : 'hidden',
+                },
+              }}
+              render={() => (
+                <UseCase
+                  name={useCase.name}
+                  shortDescription={useCase.shortDescription}
+                  description={useCase.longDescription}
+                  dataPointGroups={useCase.dataPointGroups}
+                  optedIn={useCase.optedIn}
+                  fetching={useCase.fetching}
+                  handleToggleChange={() =>
+                    useCase.optedIn
+                      ? onToggle(useCase)
+                      : setUseCaseModal(useCase)
+                  }
+                  txDetailsParams={useCase.txDetailsParams}
+                  required={useCase.required}
+                  warning={useCase.warning}
+                />
+              )}
+            />
+          ))}
+        </Box>
+      </Content>
+      {useCaseModal && (
+        <ConfirmModal
+          confirmText="Opt-in"
+          cancelText="Nevermind"
+          onDismiss={() => setUseCaseModal(null)}
+          onConfirm={() => {
+            onToggle(useCaseModal);
+            setUseCaseModal(null);
+          }}
+          renderHeader={() => (
+            <FormattedText
+              size="xlarge"
+              weight="500"
+              margin={{bottom: 'small'}}
+              id="member-removal-modal-header"
+              defaultMessage="Important information"
+            />
+          )}
+          renderBody={() => (
+            <FormattedText
+              id="member-removal-modal-body"
+              defaultMessage={`You're about to **allow** us to use your data for ${useCaseModal.name}`}
+              as={Markdown}
+            />
+          )}
+        />
+      )}
+    </>
   );
 }
 
