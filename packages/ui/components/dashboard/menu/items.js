@@ -7,9 +7,6 @@ import MenuButton from './button';
 import FormattedText from '../../formatted-text';
 import ProfileButton from './profile-button';
 
-const ifSmall = (size, whenSmall, whenLarge) =>
-  size === 'small' ? whenSmall : whenLarge;
-
 const HelpBox = styled(Box)`
   transition: background ease 0.3s;
   &:hover {
@@ -18,38 +15,10 @@ const HelpBox = styled(Box)`
   }
 `;
 
-// eslint-disable-next-line react/prop-types
-const MenuItem = ({size, ...props}) => (
-  <Box
-    pad={{
-      horizontal: ifSmall(size, 'xlarge', '24px'),
-      vertical: ifSmall(size, 'large', '24px'),
-    }}
-    border={{side: 'bottom', color: 'light-2'}}
-    {...props}
-  />
-);
-const MenuItemBox = styled(MenuItem)`
-  @media only screen and (min-width: 576px) {
-    max-width: 240px;
-  }
-`;
-
 const MenuBox = styled(Box)`
   position: relative;
   width: 100%;
   z-index: 2;
-`;
-const MenuBoxInner = styled(Box)`
-  border-radius: 20px;
-  @media only screen and (max-width: 576px) {
-    ${MenuItemBox} {
-      border: none;
-    }
-  }
-  > :last-child > ${MenuItemBox} {
-    border: none;
-  }
 `;
 
 const Shadow = styled.div`
@@ -71,27 +40,19 @@ const Shadow = styled.div`
   }
 `;
 
-const activeClassName = 'active';
-const MenuLink = styled(NavLink).attrs({
-  activeClassName,
-})`
-  text-decoration: none;
-  color: ${props => props.theme.global.colors.text.dark};
-  width: 100%;
-  height: 100%;
-
-  &:first-child {
-    border-top-left-radius: 20px;
-    border-top-right-radius: 20px;
+const MenuLink = styled(NavLink)`
+  span {
+    color: ${props => props.theme.global.colors['dark-2']};
   }
-  &:last-child {
-    border-bottom-left-radius: 20px;
-    border-bottom-right-radius: 20px;
+  &.active {
+    span {
+      color: ${props => props.theme.global.colors['dark-1']};
+    }
   }
-  transition: background ease 0.3s;
   &:hover {
-    color: ${props => props.theme.global.colors['dark-1']};
-    background: ${props => props.theme.global.colors['light-2']};
+    span {
+      color: ${props => props.theme.global.colors['dark-1']};
+    }
   }
 `;
 export default function MenuItems({
@@ -147,61 +108,47 @@ export default function MenuItems({
               )}
             </Box>
           </Box>
-          <MenuBox margin={{bottom: 'large'}} flex={{shrink: 0}}>
-            <Shadow />
-            <MenuBoxInner background="light-1">
-              <MenuLink to="/data">
-                <MenuItemBox size={size}>
-                  <FormattedText
-                    id="menu.data"
-                    defaultMessage="Data & Permissions"
-                    size={size === 'small' ? 'large' : 'medium'}
-                  />
-                </MenuItemBox>
-              </MenuLink>
-              <MenuLink to="/integrations">
-                <MenuItemBox size={size}>
-                  <FormattedText
-                    id="menu.configure"
-                    defaultMessage="Integrations"
-                    size={size === 'small' ? 'large' : 'medium'}
-                  />
-                </MenuItemBox>
-              </MenuLink>
-              <MenuLink to="/branding">
-                <MenuItemBox size={size}>
-                  <FormattedText
-                    id="menu.brand"
-                    defaultMessage="Brand"
-                    size={size === 'small' ? 'large' : 'medium'}
-                  />
-                </MenuItemBox>
-              </MenuLink>
-              <MenuLink to="/team">
-                <MenuItemBox size={size}>
-                  <FormattedText
-                    id="menu.team"
-                    defaultMessage="Team"
-                    size={size === 'small' ? 'large' : 'medium'}
-                  />
-                </MenuItemBox>
-              </MenuLink>
-            </MenuBoxInner>
-          </MenuBox>
-          <MenuBox margin={{bottom: 'large'}} flex={{shrink: 0}}>
-            <Shadow />
-            <MenuBoxInner background="light-1">
-              <MenuLink to="/history/versions">
-                <MenuItemBox size={size}>
-                  <FormattedText
-                    id="menu.deploy"
-                    defaultMessage="Version History"
-                    size={size === 'small' ? 'large' : 'medium'}
-                  />
-                </MenuItemBox>
-              </MenuLink>
-            </MenuBoxInner>
-          </MenuBox>
+          <Box
+            round="medium"
+            gap="medium"
+            background="light-1"
+            pad={{left: 'medium', vertical: 'medium'}}
+            width="240px"
+          >
+            <MenuLink to="/reports">
+              <FormattedText id="menu.reports" defaultMessage="Reports" />
+            </MenuLink>
+            <MenuLink to="/permissions">
+              <FormattedText
+                id="menu.permissions"
+                defaultMessage="Permissions"
+              />
+            </MenuLink>
+            <MenuLink to="/data-objects">
+              <FormattedText id="menu.data" defaultMessage="Data objects" />
+            </MenuLink>
+            <MenuLink to="/data-sources">
+              <FormattedText id="menu.data" defaultMessage="Data sources" />
+            </MenuLink>
+            <MenuLink to="/integrations">
+              <FormattedText
+                id="menu.configure"
+                defaultMessage="Integrations"
+              />
+            </MenuLink>
+            <MenuLink to="/branding">
+              <FormattedText id="menu.brand" defaultMessage="Brand" />
+            </MenuLink>
+            <MenuLink to="/team">
+              <FormattedText id="menu.team" defaultMessage="Team" />
+            </MenuLink>
+            <MenuLink to="/history/versions">
+              <FormattedText
+                id="menu.deploy"
+                defaultMessage="Version History"
+              />
+            </MenuLink>
+          </Box>
         </Box>
         <Box
           margin={{horizontal: size === 'small' ? 'auto' : null}}
