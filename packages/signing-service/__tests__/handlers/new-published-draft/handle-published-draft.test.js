@@ -79,7 +79,7 @@ test('handlePublishedDraft', async t => {
   });
 
   const sendSignedMessage = sinon.mock().returns(Promise.resolve());
-  const busSend = sinon.stub(bus, 'send').returns(Promise.resolve());
+  const send = sinon.mock().returns(Promise.resolve());
 
   const accept = sinon.spy();
   const reject = sinon.spy();
@@ -89,7 +89,7 @@ test('handlePublishedDraft', async t => {
   await handleNewPublishedDraft(
     message,
     {accept, reject},
-    {log: {error: t.log}, sendSignedMessage},
+    {log: {error: t.log, debug: t.log}, sendSignedMessage, send},
   );
 
   const sender = 'cosmos1xrrz0ex7zsvqfg3twdjx9m3zjmk36fnqe4wpgu';
@@ -242,9 +242,6 @@ test('handlePublishedDraft', async t => {
   t.true(sendSignedMessage.called);
   t.deepEqual(expectedCosmosMessages, sendSignedMessage.getCall(0).args[0]);
 
-  t.true(busSend.called);
-  t.deepEqual(
-    PublishedDraftSuccess.serialize(draft),
-    busSend.getCall(0).args[0],
-  );
+  t.true(send.called);
+  t.deepEqual(PublishedDraftSuccess.serialize(draft), send.getCall(0).args[0]);
 });

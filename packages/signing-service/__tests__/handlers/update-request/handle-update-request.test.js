@@ -2,11 +2,8 @@ import test from 'ava';
 import jsf from 'json-schema-faker';
 import sinon from 'sinon';
 import {UpdateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
-import * as bus from '@datawallet/bus-stop';
 import handleUpdateRequest from '../../../lib/handlers/update-request';
 import * as sendSignedMessageModule from '../../../lib/services/cosmos/send-signed-message';
-import * as cosmosFetchModule from '../../../lib/services/cosmos/cosmos-fetch';
-import * as clusterModel from '../../../lib/models/cluster';
 
 test('valid message', async t => {
   const txHash = 'txHash';
@@ -27,24 +24,18 @@ test('valid message', async t => {
   };
   const cosmosFetch = sinon.mock().returns(Promise.resolve(txData));
 
-  const send = sinon.stub(bus, 'send').returns(Promise.resolve());
-
+  const send = sinon.stub().returns(Promise.resolve());
   const accept = sinon.stub();
   const reject = sinon.stub();
   const wallet = sendSignedMessageModule.adminData;
-  const cluster = {cosmosRestUrl: 'cosmosRestUrl'};
   const log = {error: t.log};
-
-  const getCluster = sinon
-    .stub(clusterModel, 'getOne')
-    .returns(Promise.resolve(cluster));
 
   const request = jsf.generate(UpdateRequestStatus.schema);
 
   await handleUpdateRequest(
     {body: request},
     {accept, reject},
-    {log, sendSignedMessage, cosmosFetch},
+    {log, sendSignedMessage, cosmosFetch, send},
   );
 
   const expectedCosmosMessage = {

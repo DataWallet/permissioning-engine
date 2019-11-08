@@ -2,10 +2,7 @@ import test from 'ava';
 import jsf from 'json-schema-faker';
 import sinon from 'sinon';
 import {NewRequest} from '@datawallet/bus-stop/lib/messages/request';
-import * as bus from '@datawallet/bus-stop';
 import handleNewRequest from '../../../lib/handlers/new-request';
-import * as sendSignedMessageModule from '../../../lib/services/cosmos/send-signed-message';
-import * as cosmosFetchModule from '../../../lib/services/cosmos/cosmos-fetch';
 
 test('valid message', async t => {
   const txHash = 'txHash';
@@ -26,12 +23,10 @@ test('valid message', async t => {
   };
   const cosmosFetch = sinon.mock().returns(Promise.resolve(txData));
 
-  const send = sinon.stub(bus, 'send').returns(Promise.resolve());
-
+  const send = sinon.stub().returns(Promise.resolve());
   const accept = sinon.stub();
   const reject = sinon.stub();
   const wallet = {cosmosAddress: 'sender'};
-  const cluster = {cosmosRestUrl: 'cosmosRestUrl'};
   const log = {error: t.log};
 
   const request = jsf.generate(NewRequest.schema);
@@ -39,7 +34,7 @@ test('valid message', async t => {
   await handleNewRequest(
     {body: request},
     {accept, reject},
-    {wallet, cosmosFetch, log, sendSignedMessage},
+    {wallet, cosmosFetch, log, sendSignedMessage, send},
   );
 
   const expectedCosmosMessage = {

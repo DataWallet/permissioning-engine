@@ -1,10 +1,7 @@
 import test from 'ava';
 import sinon from 'sinon';
-import * as bus from '@datawallet/bus-stop';
 import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
 import {CosmosUserChoiceChangeOk} from '@datawallet/bus-stop/lib/messages/cosmos';
-import * as cosmosService from '../../../lib/services/cosmos/send-signed-message';
-import * as cosmosFetch from '../../../lib/services/cosmos/cosmos-fetch';
 import handleUserChoiceChange, {
   getCosmosMessage,
 } from '../../../lib/handlers/user-choice-change';
@@ -66,9 +63,6 @@ test('handles a choice change', async t => {
   const wallet = {
     cosmosAddress: 'cosmosAddress',
   };
-  const cluster = {
-    cosmosRestUrl: 'cosmosRestUrl',
-  };
   const txHash = 'txHash';
 
   const sendSignedMessage = sinon.mock().returns(Promise.resolve(txHash));
@@ -103,7 +97,7 @@ test('handles a choice change', async t => {
   });
   cosmosFetch.onCall(1).returns({useCase: {name: useCaseName}});
 
-  const busSend = sinon.stub(bus, 'send').returns(Promise.resolve());
+  const send = sinon.stub().returns(Promise.resolve());
   const accept = sinon.spy();
   const reject = sinon.spy();
 
@@ -117,14 +111,14 @@ test('handles a choice change', async t => {
   await handleUserChoiceChange(
     message,
     {accept, reject},
-    {wallet, sendSignedMessage, cosmosFetch},
+    {wallet, sendSignedMessage, cosmosFetch, send},
   );
 
   t.true(sendSignedMessage.called);
   t.deepEqual(expectedCosmosMessage, sendSignedMessage.getCall(0).args[0]);
 
   t.true(accept.called);
-  t.true(busSend.called);
+  t.true(send.called);
   t.deepEqual(
     CosmosUserChoiceChangeOk.serialize({
       userId,
@@ -135,6 +129,6 @@ test('handles a choice change', async t => {
       optIn,
       txDetails: expectedTxDetails,
     }),
-    busSend.getCall(0).args[0],
+    send.getCall(0).args[0],
   );
 });
