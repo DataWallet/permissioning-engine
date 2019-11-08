@@ -6,7 +6,6 @@ import {
   NewPublishedDraft,
   PublishedDraftSuccess,
 } from '@datawallet/bus-stop/lib/messages/draft';
-import {send} from '@datawallet/bus-stop';
 import {getDataPointGroups} from '../methods/data-point-groups';
 import {getUseCases} from '../methods/use-cases';
 import {
@@ -155,7 +154,7 @@ export function addSenderToMessages(messages, sender) {
 export default async function handleNewPublishedDraft(
   message,
   {accept, reject},
-  {sendSignedMessage, cosmosFetch, log},
+  {sendSignedMessage, cosmosFetch, log, send},
 ) {
   const report = NewPublishedDraft.validate(message);
   if (report.hasErrors) {
@@ -182,6 +181,7 @@ export default async function handleNewPublishedDraft(
   const useCases = parseCosmosUseCasesResponse(useCasesResponse);
 
   const messages = createMessagesFromDraft({dataPointGroups, useCases}, draft);
+  log.debug(`diff generated ${messages.length} messages for cosmos`);
 
   try {
     if (messages.length > 0) {

@@ -13,6 +13,7 @@ import errorHandler from './express-middleware/error-handler';
 import correlationIdTracking from './express-middleware/request-tracking';
 
 import busLoggingMiddlewareFactory from './bus-middleware/log';
+import sendMiddlewareFactory from './bus-middleware/send';
 
 import metrics from './metrics';
 
@@ -93,15 +94,19 @@ export default async function createExpressApp({
     const wrappedHandlers = Object.entries(busMessagesHandlers).reduce(
       (accum, [topic, handler]) => {
         const addLogger = busLoggingMiddlewareFactory({serviceName, topic});
-        const handlers = Array.isArray(handler)
-          ? [addLogger, ...handler]
-          : [addLogger, handler];
 
         const wrappedHandler = async (message, delivery) => {
           const start = Date.now();
-          const {body, correlationId} = message;
 
-          const handlerLogger = addLogger({correlationId, body});
+          const handlerLogger = addLogger(message, delivery);
+          const loggerMiddlewareHack = (unused1, unused2, prevMiddlewares) => ({
+            ...prevMiddlewares,
+            log: handlerLogger.log,
+          });
+
+          const handlers = Array.isArray(handler)
+            ? [loggerMiddlewareHack, sendMiddlewareFactory, ...handler]
+            : [loggerMiddlewareHack, sendMiddlewareFactory, handler];
 
           try {
             await handlers.reduce(async (prev, fn) => {
