@@ -3,12 +3,13 @@ import {send} from '@datawallet/bus-stop';
 import {CosmosUserChoiceChangeOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
 
-import cosmosFetch from '../services/cosmos/cosmos-fetch';
 import {
   MsgOptInToUseCase,
   MsgOptOutFromUseCase,
 } from '../services/cosmos/messages';
-import {sendSignedMessage} from '../services/cosmos/send-signed-message';
+
+import {getTransaction} from '../methods/transactions';
+import {getUseCase} from '../methods/use-cases';
 
 export function getCosmosMessage({userId, useCaseId, sender, optIn}) {
   const message = optIn
@@ -28,7 +29,7 @@ export function getCosmosMessage({userId, useCaseId, sender, optIn}) {
 export default async function handleUserChoiceChange(
   {body, correlationId},
   {accept, reject},
-  {wallet, cluster, log},
+  {wallet, log, sendSignedMessage, cosmosFetch},
 ) {
   const report = UserChoiceChange.validate({body});
   if (report.hasErrors) {
@@ -52,7 +53,7 @@ export default async function handleUserChoiceChange(
 
   let txHash;
   try {
-    txHash = await sendSignedMessage(message, cluster.cosmosRestUrl, wallet);
+    txHash = await sendSignedMessage(message, wallet);
   } catch (e) {
     log.error(
       new Error(
@@ -64,7 +65,7 @@ export default async function handleUserChoiceChange(
 
   let txData;
   try {
-    txData = await cosmosFetch(cluster.cosmosRestUrl, `txs/${txHash}`);
+    txData = await getTransaction(cosmosFetch, txHash);
   } catch (e) {
     log.error(e);
     return;
@@ -81,10 +82,7 @@ export default async function handleUserChoiceChange(
   // settings service we don't have to send useCaseName
   let cosmosResult;
   try {
-    cosmosResult = await cosmosFetch(
-      cluster.cosmosRestUrl,
-      `permissions/use-cases/${useCaseId}`,
-    );
+    cosmosResult = await getUseCase(cosmosFetch, useCaseId);
   } catch (e) {
     log.error(e);
     return;

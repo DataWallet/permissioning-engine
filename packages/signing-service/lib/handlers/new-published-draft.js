@@ -19,10 +19,7 @@ import {
   MsgAddDataPointGroupToUseCase,
   MsgRemoveDataPointGroupFromUseCase,
 } from '../services/cosmos/messages';
-import {
-  adminData,
-  sendSignedMessage,
-} from '../services/cosmos/send-signed-message';
+import {adminData} from '../services/cosmos/send-signed-message';
 
 function parseCosmosUseCase({useCase, dataPointGroups}) {
   return {
@@ -158,7 +155,7 @@ export function addSenderToMessages(messages, sender) {
 export default async function handleNewPublishedDraft(
   message,
   {accept, reject},
-  {cluster, log},
+  {sendSignedMessage, cosmosFetch, log},
 ) {
   const report = NewPublishedDraft.validate(message);
   if (report.hasErrors) {
@@ -175,8 +172,8 @@ export default async function handleNewPublishedDraft(
   const draft = NewPublishedDraft.parse(message);
 
   const [dataPointGroupsResponse, useCasesResponse] = await Promise.all([
-    getDataPointGroups(cluster.cosmosRestUrl),
-    getUseCases(cluster.cosmosRestUrl),
+    getDataPointGroups(cosmosFetch),
+    getUseCases(cosmosFetch),
   ]);
 
   const dataPointGroups = parseCosmosDataPointGroupsResponse(
@@ -190,7 +187,6 @@ export default async function handleNewPublishedDraft(
     if (messages.length > 0) {
       await sendSignedMessage(
         addSenderToMessages(messages, adminData.cosmosAddress),
-        cluster.cosmosRestUrl,
       );
     }
     await send(PublishedDraftSuccess.serialize(draft));

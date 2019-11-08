@@ -1,7 +1,19 @@
 /**
- * @typedef {{ id: string, name: string, shortDescription: string, longDescription: string, required: string, warning: string. optInByDefault: bool, sender: string }} MsgAddUseCaseBody
- * @param { MsgAddUseCaseBody } param0
- * @returns {{ type: string, value: MsgAddUseCaseBody}}
+ * @typedef {{
+ *   id: string,
+ *   name: string,
+ *   shortDescription: string,
+ *   longDescription: string,
+ *   requiredMessage: string,
+ *   warningMessage: string,
+ *   optInByDefault: boolean,
+ *   sender: string
+ * }} CreateOrUpdateUseCase
+ */
+
+/**
+ * @param { CreateOrUpdateUseCase } param0
+ * @returns {{ type: string, value: CreateOrUpdateUseCase}}
  */
 export const MsgAddUseCase = ({
   id,
@@ -15,7 +27,7 @@ export const MsgAddUseCase = ({
 }) => ({
   type: 'permissions/AddUseCase',
   value: {
-    id: typeof id === 'string' ? id : id.toString(),
+    id,
     name,
     shortDescription,
     longDescription,
@@ -27,9 +39,8 @@ export const MsgAddUseCase = ({
 });
 
 /**
- * @typedef {{ id: string, name: string, shortDescription: string, longDescription: string, required: string, warning: string. optInByDefault: bool, sender: string }} MsgUpdateUseCaseBody
- * @param { MsgUpdateUseCaseBody } param0
- * @returns {{ type: string, value: MsgUpdateUseCaseBody}}
+ * @param { CreateOrUpdateUseCase } param0
+ * @returns {{ type: string, value: CreateOrUpdateUseCase }}
  */
 export const MsgUpdateUseCase = ({
   id,
@@ -43,7 +54,7 @@ export const MsgUpdateUseCase = ({
 }) => ({
   type: 'permissions/UpdateUseCase',
   value: {
-    id: typeof id === 'string' ? id : id.toString(),
+    id,
     name,
     shortDescription,
     longDescription,
@@ -62,15 +73,23 @@ export const MsgUpdateUseCase = ({
 export const MsgRemoveUseCase = ({id, sender}) => ({
   type: 'permissions/RemoveUseCase',
   value: {
-    id: typeof id === 'string' ? id : id.toString(),
+    id,
     sender,
   },
 });
 
 /**
- * @typedef {{ id: string, name: string, description: string, sender: string }} MsgAddDataPointGroupBody
- * @param { MsgAddDataPointGroupBody } param0
- * @returns {{ type: string, value: MsgAddDataPointGroupBody}}
+ * @typedef {{
+ *   id: string,
+ *   name: string,
+ *   description: string,
+ *   sender: string
+ * }} CreateOrUpdateDataPointGroup
+ */
+
+/**
+ * @param { CreateOrUpdateDataPointGroup } param0
+ * @returns {{ type: string, value: CreateOrUpdateDataPointGroup }}
  */
 export const MsgAddDataPointGroup = ({id, name, description, sender}) => ({
   type: 'permissions/AddDataPointGroup',
@@ -83,9 +102,8 @@ export const MsgAddDataPointGroup = ({id, name, description, sender}) => ({
 });
 
 /**
- * @typedef {{ id: string, name: string, description: string, sender: string }} MsgUpdateDataPointGroupBody
- * @param { MsgUpdateDataPointGroupBody } param0
- * @returns {{ type: string, value: MsgUpdateDataPointGroupBody}}
+ * @param { CreateOrUpdateDataPointGroup } param0
+ * @returns {{ type: string, value: CreateOrUpdateDataPointGroup }}
  */
 export const MsgUpdateDataPointGroup = ({id, name, description, sender}) => ({
   type: 'permissions/UpdateDataPointGroup',
@@ -175,7 +193,7 @@ export const MsgOptOutFromUseCase = ({user, useCaseId, sender}) => ({
 });
 
 /**
- * @typedef {{ user: string, address: string, disabled: bool, sender: string }} MsgSetUserIdentityBody
+ * @typedef {{ user: string, address: string, disabled: boolean, sender: string }} MsgSetUserIdentityBody
  * @param { MsgSetUserIdentityBody } param0
  * @returns {{ type: string, value: MsgSetUserIdentityBody}}
  */
@@ -190,7 +208,7 @@ export const MsgSetUserIdentity = ({user, address, disabled, sender}) => ({
 });
 
 /**
- * @typedef {{ user: string, dataPointGroupRequestId: string, dataPointGroupIds: []string, action: string, sender: string }} MsgAddDataPointGroupRequestToUserBody
+ * @typedef {{ user: string, dataPointGroupRequestId: string, dataPointGroupIds: [string], action: string, sender: string }} MsgAddDataPointGroupRequestToUserBody
  * @param { MsgAddDataPointGroupRequestToUserBody } param0
  * @returns {{ type: string, value: MsgAddDataPointGroupRequestToUserBody}}
  */
@@ -212,7 +230,7 @@ export const MsgAddDataPointGroupRequestToUser = ({
 });
 
 /**
- * @typedef {{ user: string, dataPointGroupRequestId: string, status: string, sender: string }} MsgUpdateUserDataPointGroupRequestBody
+ * @typedef {{ user: string, dataPointGroupRequestId: string, status: string, error: string, sender: string }} MsgUpdateUserDataPointGroupRequestBody
  * @param { MsgUpdateUserDataPointGroupRequestBody } param0
  * @returns {{ type: string, value: MsgUpdateUserDataPointGroupRequestBody}}
  */

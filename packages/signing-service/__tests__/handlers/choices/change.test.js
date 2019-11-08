@@ -71,9 +71,7 @@ test('handles a choice change', async t => {
   };
   const txHash = 'txHash';
 
-  const sendSignedMessage = sinon
-    .stub(cosmosService, 'sendSignedMessage')
-    .returns(Promise.resolve(txHash));
+  const sendSignedMessage = sinon.mock().returns(Promise.resolve(txHash));
 
   const expectedCosmosMessage = {
     type: 'permissions/OptInToUseCase',
@@ -94,19 +92,17 @@ test('handles a choice change', async t => {
     },
   };
 
-  sinon.stub(cosmosFetch, 'default').callsFake((_, url) => {
-    if (url === `permissions/use-cases/${useCaseId}`) {
-      return {useCase: {name: useCaseName}};
-    }
-    return {
-      height: 5,
-      tx: {
-        value: {
-          msg: [expectedCosmosMessage],
-        },
+  const cosmosFetch = sinon.stub();
+  cosmosFetch.onCall(0).returns({
+    height: 5,
+    tx: {
+      value: {
+        msg: [expectedCosmosMessage],
       },
-    };
+    },
   });
+  cosmosFetch.onCall(1).returns({useCase: {name: useCaseName}});
+
   const busSend = sinon.stub(bus, 'send').returns(Promise.resolve());
   const accept = sinon.spy();
   const reject = sinon.spy();
@@ -118,7 +114,11 @@ test('handles a choice change', async t => {
     correlationId,
     optIn,
   });
-  await handleUserChoiceChange(message, {accept, reject}, {wallet, cluster});
+  await handleUserChoiceChange(
+    message,
+    {accept, reject},
+    {wallet, sendSignedMessage, cosmosFetch},
+  );
 
   t.true(sendSignedMessage.called);
   t.deepEqual(expectedCosmosMessage, sendSignedMessage.getCall(0).args[0]);

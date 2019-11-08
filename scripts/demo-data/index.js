@@ -7,7 +7,7 @@ import {
   addAccountToRole,
 } from '../../packages/server/lib/services/rbac';
 import {
-  sendSignedMessage,
+  sendSignedMessageFactory,
   adminData,
 } from '../../packages/signing-service/lib/services/cosmos/send-signed-message';
 import {
@@ -67,6 +67,7 @@ async function main() {
     }
   }
 
+  const sendSignedMessage = sendSignedMessageFactory('http://localhost:1317');
   const dLog = `publishing draft`;
   await run(dLog, async () => {
     const messages = createMessagesFromDraft(
@@ -75,7 +76,6 @@ async function main() {
     );
     await sendSignedMessage(
       addSenderToMessages(messages, adminData.cosmosAddress),
-      'http://localhost:1317',
     );
   });
 }

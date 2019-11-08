@@ -161,6 +161,7 @@ export const CosmosUpdateRequestStatusOK = {
    *  downloadURL?: string,
    *  requestId: string,
    *  status: Status,
+   *  error: string,
    *  txDetails: {[x: string]: any}
    *  userId: string,
    * }} UpdateRequestStatus

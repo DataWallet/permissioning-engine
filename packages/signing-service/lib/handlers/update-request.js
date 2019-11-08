@@ -3,18 +3,14 @@ import {CosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/cos
 import {UpdateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 
-import {getOne as getCluster} from '../models/cluster';
-import cosmosFetch from '../services/cosmos/cosmos-fetch';
 import {MsgUpdateUserDataPointGroupRequest} from '../services/cosmos/messages';
-import {
-  adminData,
-  sendSignedMessage,
-} from '../services/cosmos/send-signed-message';
+import {adminData} from '../services/cosmos/send-signed-message';
+import {getTransaction} from '../methods/transactions';
 
 export default async function handleUpdateRequest(
   updateRequestMessage,
   {accept, reject},
-  {log},
+  {log, sendSignedMessage, cosmosFetch},
 ) {
   const report = UpdateRequestStatus.validate(updateRequestMessage);
 
@@ -37,8 +33,6 @@ export default async function handleUpdateRequest(
     userId,
   } = UpdateRequestStatus.parse(updateRequestMessage);
 
-  const {cosmosRestUrl} = await getCluster(companyId);
-
   const txHash = await sendSignedMessage(
     MsgUpdateUserDataPointGroupRequest({
       user: userId,
@@ -47,11 +41,10 @@ export default async function handleUpdateRequest(
       status,
       sender: adminData.cosmosAddress,
     }),
-    cosmosRestUrl,
     adminData,
   );
 
-  const txData = await cosmosFetch(cosmosRestUrl, `txs/${txHash}`);
+  const txData = await getTransaction(cosmosFetch, txHash);
 
   const msg = CosmosUpdateRequestStatusOK.serialize({
     companyId,

@@ -7,32 +7,39 @@ export const adminData = getNewWalletFromSeed(adminMnemonic);
 
 const cosmosInstances = {};
 
-// todo: pass wallet and rethink how we build messages with Sender
-export async function sendSignedMessage(
-  action,
-  cosmosRestUrl,
-  wallet = adminData,
-) {
-  if (!cosmosInstances[cosmosRestUrl]) {
-    cosmosInstances[cosmosRestUrl] = new Cosmos(cosmosRestUrl, 'engine');
+/**
+ * @param {*} cosmosRestUrl the cluster url to initialise sendSignedMessage with
+ */
+export function sendSignedMessageFactory(cosmosRestUrl) {
+  /**
+   * @param {*} message the message to send to cosmos
+   * @param {*} wallet the wallet to sign the tx with
+   * @returns {Promise<string>} the hash of the transaction
+   */
+  async function sendSignedMessage(message, wallet = adminData) {
+    if (!cosmosInstances[cosmosRestUrl]) {
+      cosmosInstances[cosmosRestUrl] = new Cosmos(cosmosRestUrl, 'engine');
+    }
+
+    const {cosmosAddress, publicKey, privateKey} = wallet;
+    const cosmosResult = await cosmosInstances[cosmosRestUrl].send(
+      cosmosAddress,
+      {gas: '5000000', memo: ''},
+      message,
+      signMsg => {
+        const signature = signWithPrivateKey(
+          signMsg,
+          Buffer.from(privateKey, 'hex'),
+        );
+        return {
+          signature,
+          publicKey: Buffer.from(publicKey, 'hex'),
+        };
+      },
+    );
+    await cosmosResult.included();
+    return cosmosResult.hash;
   }
 
-  const {cosmosAddress, publicKey, privateKey} = wallet;
-  const cosmosResult = await cosmosInstances[cosmosRestUrl].send(
-    cosmosAddress,
-    {gas: '5000000', memo: ''},
-    action,
-    signMsg => {
-      const signature = signWithPrivateKey(
-        signMsg,
-        Buffer.from(privateKey, 'hex'),
-      );
-      return {
-        signature,
-        publicKey: Buffer.from(publicKey, 'hex'),
-      };
-    },
-  );
-  await cosmosResult.included();
-  return cosmosResult.hash;
+  return sendSignedMessage;
 }

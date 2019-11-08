@@ -9,9 +9,7 @@ import * as cosmosFetchModule from '../../../lib/services/cosmos/cosmos-fetch';
 
 test('valid message', async t => {
   const txHash = 'txHash';
-  const sendSignedMessage = sinon
-    .stub(sendSignedMessageModule, 'sendSignedMessage')
-    .returns(Promise.resolve(txHash));
+  const sendSignedMessage = sinon.mock().returns(Promise.resolve(txHash));
 
   const txData = {
     height: 0,
@@ -26,9 +24,7 @@ test('valid message', async t => {
       },
     },
   };
-  const cosmosFetch = sinon
-    .stub(cosmosFetchModule, 'default')
-    .returns(Promise.resolve(txData));
+  const cosmosFetch = sinon.mock().returns(Promise.resolve(txData));
 
   const send = sinon.stub(bus, 'send').returns(Promise.resolve());
 
@@ -43,7 +39,7 @@ test('valid message', async t => {
   await handleNewRequest(
     {body: request},
     {accept, reject},
-    {wallet, cluster, log},
+    {wallet, cosmosFetch, log, sendSignedMessage},
   );
 
   const expectedCosmosMessage = {
@@ -59,13 +55,11 @@ test('valid message', async t => {
   const sendSignedMessageCall = sendSignedMessage.getCall(0);
   t.true(sendSignedMessage.called);
   t.deepEqual(expectedCosmosMessage, sendSignedMessageCall.args[0]);
-  t.is(cluster.cosmosRestUrl, sendSignedMessageCall.args[1]);
-  t.deepEqual(wallet, sendSignedMessageCall.args[2]);
+  t.deepEqual(wallet, sendSignedMessageCall.args[1]);
 
   const cosmosFetchCall = cosmosFetch.getCall(0);
   t.true(cosmosFetch.called);
-  t.is(cluster.cosmosRestUrl, cosmosFetchCall.args[0]);
-  t.is(`txs/${txHash}`, cosmosFetchCall.args[1]);
+  t.is(`txs/${txHash}`, cosmosFetchCall.args[0]);
 
   t.true(send.called);
 

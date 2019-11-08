@@ -4,13 +4,11 @@ import {NewRequest} from '@datawallet/bus-stop/lib/messages/request';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 
 import {MsgAddDataPointGroupRequestToUser} from '../services/cosmos/messages';
-import {sendSignedMessage} from '../services/cosmos/send-signed-message';
-import cosmosFetch from '../services/cosmos/cosmos-fetch';
 
 export default async function handleNewRequest(
   newRequestMessage,
   {accept, reject},
-  {wallet, cluster, log},
+  {wallet, sendSignedMessage, cosmosFetch, log},
 ) {
   const report = NewRequest.validate(newRequestMessage);
 
@@ -44,7 +42,6 @@ export default async function handleNewRequest(
         action: action || type,
         sender: wallet.cosmosAddress,
       }),
-      cluster.cosmosRestUrl,
       wallet,
     );
   } catch (e) {
@@ -54,7 +51,7 @@ export default async function handleNewRequest(
 
   let txData;
   try {
-    txData = await cosmosFetch(cluster.cosmosRestUrl, `txs/${txHash}`);
+    txData = await cosmosFetch(`txs/${txHash}`);
   } catch (e) {
     log.error(e);
     return;

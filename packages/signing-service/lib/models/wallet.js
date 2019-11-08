@@ -40,7 +40,7 @@ export const getAll = async () => {
   return result.rows.map(wallet);
 };
 
-export async function createWallet(
+export async function saveWallet(
   userId,
   companyId,
   cosmosAddress,
