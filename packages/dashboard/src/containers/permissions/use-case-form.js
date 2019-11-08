@@ -3,8 +3,8 @@ import {withRouter} from 'react-router';
 import Content from '@datawallet/ui/components/dashboard/content';
 import UseCaseForm from '@datawallet/ui/screens/admin/configure/create-use-case';
 import Back from '@datawallet/ui/components/back';
-import DataPointGroups from '../state/data-point-groups';
-import UseCaseContainer from '../state/use-cases';
+import DataPointGroups from '../../state/data-point-groups';
+import UseCaseContainer from '../../state/use-cases';
 
 function UseCase({
   match: {
@@ -69,7 +69,7 @@ function UseCase({
     if (form.id) {
       await editUseCase({...form, dataPointGroups: dpg});
       return redirect(
-        `/data/use-case-categories/${useCaseCategoryId}/use-cases`,
+        `/permissions/use-case-categories/${useCaseCategoryId}/use-cases`,
       );
     }
     await createUseCase({
@@ -77,12 +77,16 @@ function UseCase({
       useCaseCategoryId,
       dataPointGroups: dpg,
     });
-    return redirect(`/data/use-case-categories/${useCaseCategoryId}/use-cases`);
+    return redirect(
+      `/permissions/use-case-categories/${useCaseCategoryId}/use-cases`,
+    );
   };
 
   return (
     <Content>
-      <Back url={`/data/use-case-categories/${useCaseCategoryId}/use-cases`} />
+      <Back
+        url={`/permissions/use-case-categories/${useCaseCategoryId}/use-cases`}
+      />
 
       <UseCaseForm
         {...form}

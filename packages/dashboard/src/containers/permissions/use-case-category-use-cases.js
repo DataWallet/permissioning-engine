@@ -4,8 +4,8 @@ import Configure from '@datawallet/ui/screens/admin/configure';
 import Content from '@datawallet/ui/components/dashboard/content';
 import UseCase from '@datawallet/ui/components/dashboard/use-case';
 import Back from '@datawallet/ui/components/back';
-import UseCaseCategories from '../state/use-case-categories';
-import UseCaseState from '../state/use-cases';
+import UseCaseCategories from '../../state/use-case-categories';
+import UseCaseState from '../../state/use-cases';
 
 function UseCaseCategory({
   match: {
@@ -51,7 +51,7 @@ function UseCaseCategory({
 
   return (
     <Content>
-      <Back url="/data" />
+      <Back url="/permissions" />
       <Configure
         configBoxId={4}
         sectionTitle={selectedCategory && selectedCategory.title}
@@ -68,7 +68,7 @@ function UseCaseCategory({
         )}
         onDataEditClick={({id}) =>
           redirect(
-            `/data/use-case-categories/${selectedCategory &&
+            `/permissions/use-case-categories/${selectedCategory &&
               selectedCategory.id}/use-cases/form/${id}`,
           )
         }
@@ -77,14 +77,14 @@ function UseCaseCategory({
           selectedCategory ? selectedCategory.useCasesDisplayOrder : []
         }
         onSectionEditClick={() =>
-          redirect(`/data/use-case-categories/${selectedCategory.id}`)
+          redirect(`/permissions/use-case-categories/${selectedCategory.id}`)
         }
         translationId="use-case"
         addBtnConfig={{
           title: 'New use case',
           onClick: () =>
             redirect({
-              pathname: `/data/use-case-categories/${selectedCategory &&
+              pathname: `/permissions/use-case-categories/${selectedCategory &&
                 selectedCategory.id}/use-cases/form`,
             }),
         }}

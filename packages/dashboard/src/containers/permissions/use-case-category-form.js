@@ -4,7 +4,7 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import CategoryForm from '@datawallet/ui/screens/admin/configure/create-category';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
-import UseCaseCategories from '../state/use-case-categories';
+import UseCaseCategories from '../../state/use-case-categories';
 
 const DEFAULT_FORM = {id: null, title: '', description: ''};
 
@@ -33,10 +33,14 @@ function UseCaseCategoryFormContainer({
     const {id} = form;
     if (id) {
       await editCategory(form);
-      redirect(`/data/use-case-categories/${useCaseCategoryId}/use-cases`);
+      redirect(
+        `/permissions/use-case-categories/${useCaseCategoryId}/use-cases`,
+      );
     } else {
       const {id: newUseCaseCategoryId} = await createCategory(form);
-      redirect(`/data/use-case-categories/${newUseCaseCategoryId}/use-cases`);
+      redirect(
+        `/permissions/use-case-categories/${newUseCaseCategoryId}/use-cases`,
+      );
     }
   };
 
@@ -48,10 +52,10 @@ function UseCaseCategoryFormContainer({
     <Content>
       {useCaseCategoryId && (
         <Back
-          url={`/data/use-case-categories/${useCaseCategoryId}/use-cases`}
+          url={`/permissions/use-case-categories/${useCaseCategoryId}/use-cases`}
         />
       )}
-      {!useCaseCategoryId && <Back url="/data" />}
+      {!useCaseCategoryId && <Back url="/permissions" />}
       <RoundedBox
         render={() => (
           <CategoryForm
