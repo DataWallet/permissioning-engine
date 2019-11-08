@@ -10,6 +10,8 @@ import {
 import {useUser} from './user';
 import useFetch from '../utils/use-fetch';
 
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
 export function useUseCaseCategory() {
   const {userId, fetch} = useUser();
   const [category, setCategory] = useState(null);
@@ -37,6 +39,7 @@ export function useUseCaseCategory() {
     } else {
       await optInToUseCases(userId, [useCase.id], fetch);
     }
+    await sleep(6000);
     setCategory(R.assocPath(['useCases', useCase.id, 'fetching'], false));
     setUseCasesInProgress(
       R.filter(

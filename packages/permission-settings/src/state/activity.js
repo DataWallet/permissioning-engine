@@ -4,7 +4,7 @@ import {createContainer} from 'unstated-next';
 
 import {getActivity} from '../services/activity';
 import useFetch from '../utils/use-fetch';
-import {useUser} from './user';
+import User from './user';
 
 function parseDate(date) {
   return new Date(date).toLocaleString();
@@ -36,7 +36,7 @@ const parseActivity = R.compose(
 );
 
 export function useActivity() {
-  const {userId, fetch} = useUser();
+  const {userId, fetch} = User.useContainer();
   const [activity, setActivity] = useState(null);
 
   const fetcher = useCallback(() => getActivity(userId, fetch), [

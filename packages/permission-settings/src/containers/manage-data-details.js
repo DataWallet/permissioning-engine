@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import * as R from 'ramda';
 import ManageDataDetails, {
   ManageDataDetailsPlaceholder,
 } from '@datawallet/ui/screens/manage-data-details';
@@ -6,6 +7,7 @@ import Content from '@datawallet/ui/components/permissioning-app/content';
 import useDeferredValue from '@datawallet/ui/hooks/use-deferred-value';
 import {Button, Box, Heading} from 'grommet';
 import UseCaseCategory from '../state/use-case-category';
+import Activity from '../state/activity';
 
 function ManageDataDetailsDisplay({categoryId, useCaseId, onBackButtonClick}) {
   const {
@@ -15,6 +17,7 @@ function ManageDataDetailsDisplay({categoryId, useCaseId, onBackButtonClick}) {
     fetch,
     toggle,
   } = UseCaseCategory.useContainer();
+  const {fetch: fetchActivity} = Activity.useContainer();
   const [shouldDisplay, setShouldDisplay] = useState(
     category && category.id === categoryId,
   );
@@ -65,26 +68,28 @@ function ManageDataDetailsDisplay({categoryId, useCaseId, onBackButtonClick}) {
         ...u,
         fetching: u.fetching || useCasesInProgress.includes(u.id),
         txDetailsParams: {
-          blockChainMessage: u.activity.msg,
+          blockChainMessage: R.path(['activity', 'msg'], u),
           blockChainMessageParams: [
             {
-              description: u.activity.useCase,
+              description: R.path(['activity', 'payload', 'useCase'], u),
               name: 'useCaseId',
-              value: u.activity.useCaseId,
+              value: R.path(['activity', 'payload', 'useCaseId'], u),
             },
             {
               description: 'Your Blockchain ID',
               name: 'sender',
-              value: u.activity.sender,
+              value: R.path(['activity', 'txDetails', 'params', 'sender'], u),
             },
           ],
-          blockNumber: u.activity.blockNumber,
-          date: u.activity.date,
-          transactionHash: u.activity.txHash,
+          blockNumber: R.path(['activity', 'txDetails', 'blockNumber'], u),
+          date: R.path(['activity', 'date'], u),
+          transactionHash: R.path(['activity', 'txDetails', 'hash'], u),
         },
       }))}
       highlightedUseCaseId={useCaseId}
-      onToggle={id => toggle(id).then(() => fetch(categoryId))}
+      onToggle={id =>
+        toggle(id).then(() => Promise.all([fetch(categoryId), fetchActivity()]))
+      }
       onBackButtonClick={onBackButtonClick}
     />
   );

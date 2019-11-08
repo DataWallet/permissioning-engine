@@ -34,15 +34,16 @@ router.get(
     const category = await getCategory(req.params.categoryId);
     const categoryActivityList = activityList
       .filter(
-        activity =>
-          'useCaseId' in activity &&
-          category.useCaseIds.includes(activity.useCaseId),
+        ({payload}) =>
+          payload &&
+          payload.useCaseId &&
+          category.useCaseIds.includes(payload.useCaseId),
       )
       .sort((a, b) => b.date - a.date);
 
     const set = new Set();
     const mostRecentCategoryActivities = categoryActivityList.filter(
-      ({useCaseId}) => {
+      ({payload: {useCaseId}}) => {
         if (set.has(useCaseId)) {
           return false;
         }
@@ -53,7 +54,7 @@ router.get(
 
     const blockCategoryActivity = await Promise.all(
       mostRecentCategoryActivities.map(async activity => {
-        return fetch(`${COSMOS_REST_URL}/txs/${activity.txHash}`)
+        return fetch(`${COSMOS_REST_URL}/txs/${activity.txDetails.hash}`)
           .then(cosmosRes => cosmosRes.json())
           .then(response => {
             if (response.error) {
@@ -69,6 +70,7 @@ router.get(
           });
       }),
     );
+
     res.json(blockCategoryActivity);
   }),
 );
