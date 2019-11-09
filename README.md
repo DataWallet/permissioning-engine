@@ -29,6 +29,15 @@ Follow the rules in the [Permissioning Engine Blockchain](https://github.com/Dat
 
 ### Installing
 
+Comment out the line that calls `sendSignedMessage` in the file `scropts/demo-data/index.js`
+
+Use these commands to start the Cosmos node and create the initial roles:
+
+```sh
+make dev-cosmos
+make initialize-data
+```
+
 Use these 2 commands to run all the services and frontends:
 
 ```sh
