@@ -1,44 +1,44 @@
 # Permissioning Engine
 
-Hosted solution to allow an org's users to set permissions and make data requests with that org to a cosmos ledger.
+Hosted solution that allows an organization to get permission from their customers to use their data on a granular basis. Supported by a Cosmos ledger.
 
 ## Getting Started
 
 ### Prerequisites
 
-you will need
+Install
 
-- node 10.16
-- golang
+- Node.JS 10.16
+- Golang
 
-and the [Permissioning Engine Blockchian](https://github.com/DataWallet/permissioning-engine-blockchain) repo.
-
-```sh
-git clone git@github.com:DataWallet/permissioning-engine-blockchain.git
-make docker
-make dxzcli
-./dxzcli keys add gm --recover
-```
-
-then add an 8-digit password (e.g. 12345678)
-
-and seed:
-
-```
-grid swing chef extend cup online cable discover pair arrange siren wire rotate leaf record poet nerve disagree cinnamon noble gas six replace forest
-```
-
-and finally:
+Clone this repository, and initialize the Cosmos submodule:
 
 ```sh
-make initialize-data
+git clone --recursive git@github.com:DataWallet/permissioning-engine.git
+git submodule update --recursive --init
 ```
+
+Follow the Readme in the [Permissioning Engine Blockchain](https://github.com/DataWallet/permissioning-engine-blockchain) repository to import the Cosmos account.
 
 ### Installing
 
-Then to run the Permissioning Engine proper
+Use the following command to initialize the Cosmos blockchain and all services
 
 ```sh
-make dev-permission-settings &
-make dev-server
+make all-services-and-cosmos
 ```
+
+Then in a new terminal, run the following commands to create a test company and cluster, and then a dashboard user with your email address:
+
+```sh
+make create-test-company
+make create-dashboard-user
+```
+
+Finally, run the following command to run all FrontEnds:
+
+```sh
+make all-frontends
+```
+
+You should see in the terminal the URL for each FrontEnd. Important: don't forget to delete the browser's cache in the Development Tools if you ran a previous version of the Dashboard.
