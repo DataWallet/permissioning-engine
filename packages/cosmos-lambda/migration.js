@@ -40,20 +40,14 @@ const migrateCompany = async (companyId, cosmosRestUrl) => {
 
     const validBlocks = blocks
       .filter(block => block.transactions.length > 0)
-      .map(({transactions, ...block}) => {
-        if (transactions.length > 1) {
-          // remove this after a few clean runs
-          throw new Error(
-            `transaction arrary is malformed ${JSON.stringify(transactions)}`,
-          );
-        }
-        return {
-          ...block,
-          transactions: transactions[0].filter(message =>
-            validMessages.includes(message.type),
-          ),
-        };
-      })
+      .map(({transactions, ...block}) => ({
+        ...block,
+        transactions: transactions
+          .map(txs =>
+            txs.filter(message => validMessages.includes(message.type)),
+          )
+          .reduce((acc, txs) => acc.concat(txs), []),
+      }))
       .filter(block => block.transactions.length > 0);
 
     await Promise.all(
