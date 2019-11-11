@@ -1,4 +1,3 @@
-import {send} from '@datawallet/bus-stop';
 import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {NewRequest} from '@datawallet/bus-stop/lib/messages/request';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
@@ -8,7 +7,7 @@ import {MsgAddDataPointGroupRequestToUser} from '../services/cosmos/messages';
 export default async function handleNewRequest(
   newRequestMessage,
   {accept, reject},
-  {wallet, sendSignedMessage, cosmosFetch, log},
+  {wallet, sendSignedMessage, cosmosFetch, log, send},
 ) {
   const report = NewRequest.validate(newRequestMessage);
 

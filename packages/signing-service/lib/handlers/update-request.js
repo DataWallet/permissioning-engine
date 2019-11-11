@@ -1,4 +1,3 @@
-import {send} from '@datawallet/bus-stop';
 import {CosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {UpdateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
@@ -10,7 +9,7 @@ import {getTransaction} from '../methods/transactions';
 export default async function handleUpdateRequest(
   updateRequestMessage,
   {accept, reject},
-  {log, sendSignedMessage, cosmosFetch},
+  {log, sendSignedMessage, cosmosFetch, send},
 ) {
   const report = UpdateRequestStatus.validate(updateRequestMessage);
 

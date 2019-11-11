@@ -8,13 +8,18 @@ export default async function walletMiddleware(
   _unused,
   prevMiddlewares = {},
 ) {
+  const {log, sendSignedMessage} = prevMiddlewares;
+
   const wallet = await getWallet(userId);
   if (wallet) {
+    log.debug('found wallet for user');
     return {
       ...prevMiddlewares,
       wallet,
     };
   }
+
+  log.debug('generating new wallet for user');
 
   const newWallet = generateWallet();
   await saveWallet(
@@ -25,7 +30,6 @@ export default async function walletMiddleware(
     newWallet.privateKey,
   );
 
-  const {sendSignedMessage} = prevMiddlewares;
   await sendSignedMessage(
     MsgSetUserIdentity({
       user: userId,

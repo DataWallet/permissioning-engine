@@ -22,7 +22,7 @@ test.serial('should generate a new wallet for new users', async t => {
       body: {userId: 'userId', companyId: 'companyId'},
     },
     {},
-    {sendSignedMessage},
+    {sendSignedMessage, log: {debug: () => {}}},
   );
 
   t.true(wallet.getOne.calledOnce);
@@ -55,7 +55,7 @@ test.serial('should return an existing wallet for existing users', async t => {
       body: {userId: 'userId', companyId: 'companyId'},
     },
     {},
-    {sendSignedMessage},
+    {sendSignedMessage, log: {debug: () => {}}},
   );
 
   t.true(wallet.getOne.calledOnce);

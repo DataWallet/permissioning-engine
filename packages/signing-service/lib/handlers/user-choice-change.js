@@ -1,5 +1,4 @@
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
-import {send} from '@datawallet/bus-stop';
 import {CosmosUserChoiceChangeOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
 
@@ -29,7 +28,7 @@ export function getCosmosMessage({userId, useCaseId, sender, optIn}) {
 export default async function handleUserChoiceChange(
   {body, correlationId},
   {accept, reject},
-  {wallet, log, sendSignedMessage, cosmosFetch},
+  {wallet, log, sendSignedMessage, cosmosFetch, send},
 ) {
   const report = UserChoiceChange.validate({body});
   if (report.hasErrors) {
