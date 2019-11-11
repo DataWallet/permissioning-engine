@@ -1,0 +1,34 @@
+{
+  "name": "@datawallet/jon-snow",
+  "version": "0.0.0",
+  "description": "> TODO: description",
+  "author": "Alex Harley <alexbruceharley@gmail.com>",
+  "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
+  "license": "ISC",
+  "main": "lib/jon-snow.js",
+  "directories": {
+    "lib": "lib",
+    "test": "__tests__"
+  },
+  "files": [
+    "lib"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DataWallet/permissioning-engine.git"
+  },
+  "scripts": {
+    "dev": "DEBUG=jon-snow:* nodemon --watch lib -r esm lib/index.js",
+    "start": "DEBUG=jon-snow:* node -r esm lib/index.js",
+    "test": "echo \"No tests just yet\" && exit 0"
+  },
+  "bugs": {
+    "url": "https://github.com/DataWallet/permissioning-engine/issues"
+  },
+  "dependencies": {
+    "@datawallet/bus-stop": "^0.0.0",
+    "@datawallet/common": "^0.0.0",
+    "@datawallet/constants": "^0.0.0",
+    "debug": "^4.1.1"
+  }
+}
