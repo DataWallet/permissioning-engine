@@ -33,7 +33,7 @@ test('valid message', async t => {
 });
 
 test('invalid message', async t => {
-  const message = {body: {}};
+  const message = {};
 
   const accept = sinon.stub();
   const reject = sinon.stub();

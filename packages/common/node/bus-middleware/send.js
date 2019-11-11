@@ -6,7 +6,7 @@ import {send} from '@datawallet/bus-stop/lib/index';
  */
 export default function sendMiddlewareFactory(
   {correlationId},
-  unused2,
+  unused,
   prevMiddlewares,
 ) {
   const {log} = prevMiddlewares;

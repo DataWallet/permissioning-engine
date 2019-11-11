@@ -6,11 +6,10 @@ const {INTERNAL_ERROR} = TOPICS;
 const newInternalError = {
   type: 'object',
   properties: {
+    error: {type: 'string'},
     originalMessage: {type: 'string'},
     logs: {type: 'array'},
   },
-  // required: ['origin', 'payload', 'requestId', 'type', 'userId'],
-  // additionalProperties: isLive,
 };
 
 /**
