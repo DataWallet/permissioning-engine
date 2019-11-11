@@ -18,7 +18,7 @@
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
   "scripts": {
-    "test": "echo WARNING: no tests for @datawallet/dashboard",
+    "test": "jest --no-cache",
     "clean": "rm -r dist .cache || exit 0",
     "build:minified": "parcel build src/index.prod.html -o dist/index.html",
     "build:debug": "parcel build src/index.prod.html --no-minify",
