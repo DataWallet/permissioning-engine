@@ -1,7 +1,7 @@
 import Container from 'rhea';
 import debug from 'debug';
 
-import {isLive} from '@datawallet/constants/environment';
+import {isLive, isDev} from '@datawallet/constants/environment';
 
 import defaultConfig from './config';
 import TOPICS from './topics';
@@ -24,6 +24,31 @@ function validateTopic(topic) {
       `Invalid topic specified "${topic}". No one is broadcasting or listening on this topic.`,
     );
   }
+}
+
+let debugMap;
+function trimBody(body, topic) {
+  const originalKeys = Object.keys(body);
+  const trimmedKeys = originalKeys.filter(key => body[key] !== undefined);
+
+  if (originalKeys.length === trimmedKeys.length) {
+    return body;
+  }
+
+  const trimmedBody = trimmedKeys.reduce((acc, key) => {
+    acc[key] = body[key];
+    return acc;
+  }, {});
+
+  if (isDev) {
+    debugMap = debugMap || new Set();
+    if (!debugMap.has(topic)) {
+      debugMap.add(topic);
+      log(`Trimmed body for topic=${topic}`, {body, trimmedBody});
+    }
+  }
+
+  return trimmedBody;
 }
 
 let globalConnection = null;
@@ -169,8 +194,9 @@ export async function send({
         durable: 2,
       },
     });
+
     sender.on('sendable', () => {
-      sender.send({body, correlation_id: correlationId});
+      sender.send({body: trimBody(body, topic), correlation_id: correlationId});
       sender.close();
       sender.on(SenderEvents.senderClose, resolve);
     });
