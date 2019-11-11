@@ -2,6 +2,14 @@ import Ajv from 'ajv';
 
 const validatorFactory = schema => ({body}) => {
   const ajv = new Ajv({allErrors: true});
+  // TODO: fix this shite
+  Object.keys(body).forEach(key => {
+    if (body[key] === undefined) {
+      // eslint-disable-next-line no-param-reassign
+      delete body[key];
+    }
+  });
+
   const valid = ajv.validate(schema, body);
   if (!valid) {
     const {errors} = ajv;

@@ -308,6 +308,7 @@ webhooks.post(`/download-complete/:companyId`, async (req, res) => {
     UpdateRequestStatus.serialize({
       ...info,
       status: STATUSES.DOWNLOAD_READY,
+      downloadURL,
     }),
   );
 
