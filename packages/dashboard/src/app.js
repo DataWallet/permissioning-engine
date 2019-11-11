@@ -118,6 +118,7 @@ function App({intl}) {
               path="/settings/company"
               render={withLayout(CompanyProfile)}
             />
+            <Redirect from="/history" to="/history/versions" exact />
             <Route path="/history/:tab" render={withLayout(Versions)} />
             <Route exact path="/version-view/:id" render={View} />
             <Route

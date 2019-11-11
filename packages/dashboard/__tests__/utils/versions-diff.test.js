@@ -1,6 +1,41 @@
 import {useCaseDiff, itemsDiff} from '../../src/utils/versions-diff';
 
 describe('Versions diff', () => {
+  it('Use case diff should return only added , because no previous draft', () => {
+    const prevUseCases = [];
+
+    const currentUseCases = {
+      id1: {
+        id: 'id1',
+        title: 'name',
+        longDescription: 'longlonglonglonglonglonglonglonglonglonglong',
+        shortDescription: 'short',
+        dataPointGroups: [],
+        useCaseCategoryId: 'id3',
+      },
+      id2: {
+        id: 'id2',
+        title: 'name',
+        longDescription: 'longlonglonglonglonglonglonglonglonglonglong',
+        shortDescription: 'short',
+        dataPointGroups: [],
+        useCaseCategoryId: 'id3',
+      },
+    };
+
+    const diff = useCaseDiff({
+      prevUseCases,
+      useCases: currentUseCases,
+      prevUseCaseCategories: [],
+      useCaseCategories: {
+        id3: {id: 'id3', title: 'dsf', useCasesDisplayOrder: ['id1', 'id2']},
+      },
+    });
+
+    expect(diff.length).toEqual(2);
+    expect(diff[0].type).toEqual('ADDED');
+    expect(diff[1].type).toEqual('ADDED');
+  });
   it('Use case diff should return no changes', () => {
     const prevUseCases = [
       {
@@ -458,5 +493,32 @@ describe('Versions diff', () => {
     });
 
     expect(diff.length).toEqual(3);
+  });
+  it('items diff should return only added , because no previous draft', () => {
+    const prevItems = [];
+
+    const currentItems = {
+      id1: {
+        id: 'id1',
+        title: 'name1',
+        description: 'description',
+      },
+      id3: {
+        id: 'id3',
+        title: 'name3',
+        description: 'description3',
+      },
+    };
+
+    const diff = itemsDiff({
+      prevItems,
+      items: currentItems,
+      prevDataDisplayOrder: [],
+      dataDisplayOrder: ['id3', 'id1'],
+    });
+
+    expect(diff.length).toEqual(2);
+    expect(diff[0].type).toEqual('ADDED');
+    expect(diff[1].type).toEqual('ADDED');
   });
 });
