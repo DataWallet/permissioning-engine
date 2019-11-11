@@ -10088,92 +10088,84 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit section description
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 bpUwUJ sc-cSHVUG cxLsfm"
+      className="StyledBox-sc-13pk1d4-0 kaCgjj"
+      style={
+        Object {
+          "maxWidth": 650,
+          "position": "relative",
+        }
+      }
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 jBXyHg sc-kAzzGY jZBEAq"
+        className="sc-chPdSV cGvYXY"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 eHxQoX"
       >
         <div
-          className="StyledBox-sc-13pk1d4-0 kaCgjj"
-          style={
-            Object {
-              "maxWidth": 650,
-              "position": "relative",
-            }
-          }
+          className="StyledBox-sc-13pk1d4-0 cAWSBk"
         >
           <div
-            className="sc-chPdSV cGvYXY"
-          />
-          <div
-            className="StyledBox-sc-13pk1d4-0 eHxQoX"
+            className="StyledBox-sc-13pk1d4-0 kQjLSW"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 cAWSBk"
+              className="StyledBox-sc-13pk1d4-0 eYXzTq"
             >
+              <span
+                className="StyledText-sc-1sadyjn-0 bLMUL"
+                size="xxlarge"
+              />
               <div
-                className="StyledBox-sc-13pk1d4-0 kQjLSW"
+                className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
+                disabled={false}
+                onClick={[Function]}
               >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 eYXzTq"
+                <button
+                  className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                  onBlur={[Function]}
+                  onFocus={[Function]}
+                  onMouseOut={[Function]}
+                  onMouseOver={[Function]}
+                  type="button"
                 >
                   <span
-                    className="StyledText-sc-1sadyjn-0 bLMUL"
-                    size="xxlarge"
-                  />
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
-                    disabled={false}
-                    onClick={[Function]}
+                    className="StyledText-sc-1sadyjn-0 hAoqWS"
                   >
-                    <button
-                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
-                      onBlur={[Function]}
-                      onFocus={[Function]}
-                      onMouseOut={[Function]}
-                      onMouseOver={[Function]}
-                      type="button"
-                    >
-                      <span
-                        className="StyledText-sc-1sadyjn-0 hAoqWS"
-                      >
-                        Save
-                      </span>
-                    </button>
-                  </div>
-                </div>
+                    Save
+                  </span>
+                </button>
+              </div>
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 HYOFc"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 hXZEgL"
+              >
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  style={
+                    Object {
+                      "position": "relative",
+                    }
+                  }
                 >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 hXZEgL"
+                  <span
+                    className="sc-hzDkRC kUPcmf"
+                    value={true}
                   >
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 HYOFc"
-                      style={
-                        Object {
-                          "position": "relative",
-                        }
-                      }
-                    >
-                      <span
-                        className="sc-hzDkRC kUPcmf"
-                        value={true}
-                      >
-                        Description
-                      </span>
-                      <textarea
-                        className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-jhAzac iKNVZa"
-                        disabled={false}
-                        name="description"
-                        onBlur={[Function]}
-                        onChange={[Function]}
-                        onFocus={[Function]}
-                        onKeyDown={[Function]}
-                        value="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum"
-                      />
-                    </div>
-                  </div>
+                    Description
+                  </span>
+                  <textarea
+                    className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-jhAzac iKNVZa"
+                    disabled={false}
+                    name="description"
+                    onBlur={[Function]}
+                    onChange={[Function]}
+                    onFocus={[Function]}
+                    onKeyDown={[Function]}
+                    value="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum"
+                  />
                 </div>
               </div>
             </div>
