@@ -5,17 +5,18 @@ import {send} from '@datawallet/bus-stop/lib/index';
  * we want to send messages to the bus
  */
 export default function sendMiddlewareFactory(
-  unused1,
+  {correlationId},
   unused2,
   prevMiddlewares,
 ) {
   const {log} = prevMiddlewares;
 
-  const wrappedSend = args => {
-    const {body} = args;
+  const wrappedSend = message => {
+    const {body} = message;
     body.logs = log.getLogs();
     return send({
-      ...args,
+      ...message,
+      correlationId,
       body,
     });
   };
