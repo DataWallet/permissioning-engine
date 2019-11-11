@@ -13,6 +13,7 @@ function SectionFormContainer({
     params: {sectionId},
   },
   history: {push: redirect},
+  backURL,
 }) {
   const {company, editPersonalization} = Company.useContainer();
   const [sectionForm, setSectionForm] = useState({description: ''});
@@ -35,12 +36,12 @@ function SectionFormContainer({
     );
 
     editPersonalization({id: company.id, personalizations});
-    redirect('/data');
+    redirect(backURL);
   };
 
   return (
     <Content>
-      <Back url="/data" />
+      <Back url={backURL} />
       <SectionForm
         onInputChange={onInputChange}
         onSubmit={onSubmit}

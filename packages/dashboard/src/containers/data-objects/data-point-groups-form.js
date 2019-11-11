@@ -4,8 +4,8 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import DataObjectForm from '@datawallet/ui/screens/admin/configure/create-data-object';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
-import DataPointGroupsState from '../state/data-point-groups';
-import DataSourcesState from '../state/data-sources';
+import DataPointGroupsState from '../../state/data-point-groups';
+import DataSourcesState from '../../state/data-sources';
 
 const DEFAULT_FORM = {
   id: null,
@@ -64,7 +64,7 @@ function DataPointGroups({
       createDataPointGroups({...form, dataSources: ds});
     }
     resetForm();
-    redirect('/data');
+    redirect('/data-objects');
   };
 
   const handleInputChange = evt => {
@@ -73,7 +73,7 @@ function DataPointGroups({
 
   return (
     <Content>
-      <Back url="/data" />
+      <Back url="/data-objects" />
       <RoundedBox
         render={() => (
           <DataObjectForm

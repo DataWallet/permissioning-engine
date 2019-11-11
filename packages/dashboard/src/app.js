@@ -9,7 +9,9 @@ import Layout from '@datawallet/ui/components/dashboard/layout';
 import Integrations from './containers/integrations';
 import Login from './containers/auth/login';
 import Logout from './containers/auth/logout';
-import Configuration from './containers/configuration';
+import Permissions from './containers/permissions';
+import DataObjects from './containers/data-objects';
+import DataSources from './containers/data-sources';
 import Authentication from './state/authentication';
 import User from './state/user';
 import Theme from './state/theme';
@@ -96,8 +98,10 @@ function App({intl}) {
         )}
         {authenticated && user && (
           <Switch>
-            <Redirect from="/" to="/data" exact />
-            <Route path="/data" component={Configuration} />
+            <Redirect from="/" to="/permissions" exact />
+            <Route path="/permissions" component={Permissions} />
+            <Route path="/data-objects" component={DataObjects} />
+            <Route path="/data-sources" component={DataSources} />
             <Route path="/integrations" render={withLayout(Integrations)} />
             <Route exact path="/branding" render={withLayout(Branding)} />
             <Route exact path="/team" render={withLayout(ListMembers)} />

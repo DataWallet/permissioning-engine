@@ -4,7 +4,7 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import DataSourceForm from '@datawallet/ui/screens/admin/configure/create-data-source';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
-import DataSourcesState from '../state/data-sources';
+import DataSourcesState from '../../state/data-sources';
 
 const DEFAULT_FORM = {id: null, title: '', description: ''};
 
@@ -38,7 +38,7 @@ function DataSourceFormContainer({
       createDataSource(form);
     }
     resetForm();
-    redirect('/data');
+    redirect('/data-sources');
   };
 
   const handleInputChange = evt => {
@@ -47,7 +47,7 @@ function DataSourceFormContainer({
 
   return (
     <Content>
-      <Back url="/data" />
+      <Back url="/data-sources" />
       <RoundedBox
         render={() => (
           <DataSourceForm
