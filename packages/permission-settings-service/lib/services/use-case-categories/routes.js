@@ -29,7 +29,6 @@ router
         res.status(404).send();
         return;
       }
-
       const {name, description, useCaseIds} = category;
       const useCases = await Promise.all(
         useCaseIds.map(async useCaseId =>
@@ -40,10 +39,12 @@ router
         id: req.params.categoryId,
         name,
         description,
-        useCases: useCases.map(useCase => ({
-          ...useCase.useCase,
-          dataPointGroups: useCase.dataPointGroups,
-        })),
+        useCases: useCases
+          .filter(useCase => !useCase.Retired)
+          .map(useCase => ({
+            ...useCase.useCase,
+            dataPointGroups: useCase.dataPointGroups,
+          })),
       });
     }),
   );

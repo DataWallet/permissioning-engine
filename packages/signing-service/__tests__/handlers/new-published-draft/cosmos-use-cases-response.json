@@ -63,7 +63,7 @@
       "requiredMessage": "false",
       "shortDescription": "Desc1",
       "warningMessage": "",
-      "retired": false
+      "retired": true
     }
   }
 ]

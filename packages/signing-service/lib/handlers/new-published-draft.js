@@ -35,7 +35,7 @@ function parseCosmosUseCase({useCase, dataPointGroups}) {
 }
 
 export function parseCosmosUseCasesResponse(useCases) {
-  return useCases.map(parseCosmosUseCase);
+  return useCases.map(parseCosmosUseCase).filter(useCase => !useCase.retired);
 }
 
 export function diffDraft(current, draft) {
