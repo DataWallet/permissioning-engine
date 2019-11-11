@@ -1,31 +1,59 @@
 /* eslint-disable import/prefer-default-export */
 import {pick} from 'ramda';
 
-const cosmosUseCaseCategory = [
-  'id',
-  'name',
-  'description',
-  'useCasesDisplayOrder',
-];
-const cosmosUseCase = [
-  'id',
-  'name',
-  ' shortDescription',
-  ' longDescription',
-  ' optInByDefault',
-  ' warningMessage',
-  ' requiredMessage',
-  ' useCaseCategoryId',
-  ' dataPointGroups',
-];
-const cosmosDataSource = ['id', 'name', 'description'];
-const cosmosDataPointGroups = [
-  'id',
-  'name',
-  'description',
-  'dataObjectId',
-  'dataSources',
-];
+const cosmosUseCaseCategory = ({
+  id,
+  title,
+  description,
+  useCasesDisplayOrder,
+}) => ({
+  id,
+  description,
+  useCasesDisplayOrder,
+  name: title,
+});
+
+const cosmosUseCase = ({
+  id,
+  title,
+  shortDescription,
+  longDescription,
+  optInByDefault,
+  warningMessage,
+  requiredMessage,
+  useCaseCategoryId,
+  dataPointGroups,
+}) => ({
+  id,
+  shortDescription,
+  longDescription,
+  optInByDefault,
+  warningMessage,
+  requiredMessage,
+  useCaseCategoryId,
+  dataPointGroups,
+  name: title,
+});
+
+const cosmosDataSource = ({id, title, description}) => ({
+  id,
+  description,
+  name: title,
+});
+
+const cosmosDataPointGroups = ({
+  id,
+  title,
+  description,
+  dataObjectId,
+  dataSources,
+}) => ({
+  id,
+  description,
+  dataObjectId,
+  dataSources,
+  name: title,
+});
 const cosmosDataDisplayOrder = [
   'useCaseCategories',
   'dataSources',
@@ -40,12 +68,10 @@ export function draftTransformer(draft, displayOrder) {
   const {draftJson: json} = draft;
 
   return {
-    categories: json.categories.map(c => pick(cosmosUseCaseCategory, c)),
-    useCases: json.useCases.map(uc => pick(cosmosUseCase, uc)),
-    dataSources: json.dataSources.map(ds => pick(cosmosDataSource, ds)),
+    categories: json.categories.map(cosmosUseCaseCategory),
+    useCases: json.useCases.map(cosmosUseCase),
+    dataSources: json.dataSources.map(cosmosDataSource),
+    dataPointGroups: json.dataPointGroups.map(cosmosDataPointGroups),
     dataDisplayOrder: pick(cosmosDataDisplayOrder, displayOrder),
-    dataPointGroups: json.dataPointGroups.map(dpg =>
-      pick(cosmosDataPointGroups, dpg),
-    ),
   };
 }
