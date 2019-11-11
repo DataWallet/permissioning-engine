@@ -1,6 +1,7 @@
 import test from 'ava';
 import sinon from 'sinon';
 import * as winston from 'winston';
+import omit from 'lodash/omit';
 import logMiddlewareFactory from '../../node/bus-middleware/log';
 
 const mockLogger = () => {
@@ -14,11 +15,13 @@ const mockLogger = () => {
   });
 };
 
+const serviceName = 'service1';
+
 test('logger keeps track of logs and they are returned by getLogs', async t => {
   mockLogger();
 
   const logMiddleware = logMiddlewareFactory({
-    serviceName: 'service1',
+    serviceName,
     topic: 'my-topic',
   });
   const {log} = logMiddleware(
@@ -33,13 +36,15 @@ test('logger keeps track of logs and they are returned by getLogs', async t => {
   log.debug('hello');
   log.debug('there');
 
-  const logs = log.getLogs();
+  const logs = log.getLogs().map(l => omit(l, 'ts'));
   t.deepEqual(logs, [
     {
+      serviceName,
       level: 'debug',
       payload: ['hello'],
     },
     {
+      serviceName,
       level: 'debug',
       payload: ['there'],
     },
@@ -52,13 +57,16 @@ test('logs are concatenated from previous messages', async t => {
   mockLogger();
 
   const logMiddleware = logMiddlewareFactory({
-    serviceName: 'service1',
+    serviceName,
     topic: 'my-topic',
   });
   const {log} = logMiddleware(
     {
       correlationId: 'xxx',
-      body: {userId: 'yyy', logs: [{level: 'info', payload: ['wow']}]},
+      body: {
+        userId: 'yyy',
+        logs: [{serviceName: 'other-service', level: 'info', payload: ['wow']}],
+      },
     },
     {},
     {},
@@ -67,17 +75,20 @@ test('logs are concatenated from previous messages', async t => {
   log.debug('hello');
   log.debug('there');
 
-  const logs = log.getLogs();
+  const logs = log.getLogs().map(l => omit(l, 'ts'));
   t.deepEqual(logs, [
     {
+      serviceName: 'other-service',
       level: 'info',
       payload: ['wow'],
     },
     {
+      serviceName,
       level: 'debug',
       payload: ['hello'],
     },
     {
+      serviceName,
       level: 'debug',
       payload: ['there'],
     },

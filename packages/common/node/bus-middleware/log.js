@@ -91,6 +91,8 @@ const busLoggingMiddlewareFactory = ({serviceName, topic}) => {
         logs.push({
           level: method,
           payload: args,
+          ts: new Date().toISOString(),
+          serviceName,
         });
         oldFn(...args);
       };
