@@ -76,16 +76,13 @@ export default class Cosmos {
     const {sequence, account_number: accountNumber} = await this.get.account(
       senderAddress,
     );
-    // this.accounts[senderAddress] = {
-    //   // prevent downgrading a sequence number as we assume we send a transaction that hasn't affected the remote sequence number yet
-    //   sequence,
-    //   accountNumber,
-    // };
-
-    return {
+    this.accounts[senderAddress] = {
+      // prevent downgrading a sequence number as we assume we send a transaction that hasn't affected the remote sequence number yet
       sequence,
       accountNumber,
     };
+
+    return this.accounts[senderAddress];
   }
 
   /*
