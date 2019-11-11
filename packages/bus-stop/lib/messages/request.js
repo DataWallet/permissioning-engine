@@ -17,7 +17,7 @@ const newRequestSchema = {
           items: {type: 'string'},
           minItems: 1,
         },
-        lookupData: {type: 'object'},
+        lookupData: {type: ['object', 'null']},
       },
       required: ['dataPointGroupIds'],
     },
@@ -88,8 +88,8 @@ const updateRequestStatusSchema = {
   type: 'object',
   properties: {
     companyId: {type: 'string'},
-    downloadURL: {type: 'string'},
-    error: {type: 'string'},
+    downloadURL: {type: ['string', 'null']},
+    error: {type: ['string', 'null']},
     requestId: {type: 'string'},
     status: {
       type: 'string',
