@@ -38,7 +38,13 @@ function DeployContainer({history: {push: redirect}}) {
     dataDisplayOrder,
     fetchDataDisplayOrder,
   } = DataDisplayOrder.useContainer();
-  const {drafts, fetchDrafts, createDraft, restore} = DraftState.useContainer();
+  const {
+    drafts,
+    fetchDrafts,
+    createDraft,
+    restore,
+    fetching: fetchingDraft,
+  } = DraftState.useContainer();
   const [diff, setDiff] = useState(DEFAULT_DIFF);
   const [form, setForm] = useState(DEFAULT_FORM);
   const fetchEverything = useCallback(() => {
@@ -126,7 +132,7 @@ function DeployContainer({history: {push: redirect}}) {
     setForm({description: evt.target.value});
   };
 
-  const onDeploy = () => {
+  const onDeploy = async ({password}) => {
     const {description} = form;
     const draftJson = {
       categories: R.values(categories),
@@ -135,7 +141,8 @@ function DeployContainer({history: {push: redirect}}) {
       useCases: R.values(allUseCases).map(uc => ({...uc, name: uc.title})),
       dataDisplayOrder,
     };
-    createDraft({
+    await createDraft({
+      password,
       description,
       companyId: company.id,
       draftJson,
@@ -158,6 +165,7 @@ function DeployContainer({history: {push: redirect}}) {
         description={form.description}
         diff={diff}
         onDeployClick={onDeploy}
+        fetching={fetchingDraft}
       />
     ),
   };

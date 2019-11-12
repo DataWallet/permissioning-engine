@@ -6,6 +6,8 @@ import {getAll, create, restore} from '../models/draft';
 import {getAllByCompanyId} from '../models/data-display-order';
 import jwtAuthenticate from '../utils/jwt-authenticate';
 import {draftTransformer} from '../utils/transformers';
+import {verifyPassword, findUser} from '../models/user';
+import hasPermission from '../utils/has-permission';
 
 const router = Router();
 router
@@ -18,8 +20,21 @@ router
   )
   .post(
     '/',
+    hasPermission(['draft:deploy']),
     wrapRoute(async (req, res) => {
-      const draft = await create(req.body);
+      const {password: potentialPassword, ...rawDraft} = req.body;
+      const {password: realPassword} = await findUser({id: req.user.id});
+
+      if (!(await verifyPassword(realPassword, potentialPassword))) {
+        res.status(401).json({
+          code: 401,
+          error: 'Wrong password',
+        });
+      }
+
+      // TODO: add raw draft validation or generate the draft here instead
+
+      const draft = await create(rawDraft);
       const dataDisplayOrder = await getAllByCompanyId(req.user.companyId);
       await send(
         NewPublishedDraft.serialize({
@@ -33,7 +48,9 @@ router
   )
   .post(
     '/restore',
+    hasPermission(['draft:deploy']),
     wrapRoute(async (req, res) => {
+      // TODO: add password here too
       const draft = await restore({...req.body, companyId: req.user.companyId});
       const dataDisplayOrder = await getAllByCompanyId(req.user.companyId);
       await send(
