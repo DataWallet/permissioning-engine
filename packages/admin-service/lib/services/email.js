@@ -1,8 +1,11 @@
 import {readdirSync} from 'fs';
+import debug from 'debug';
 import {join, resolve} from 'path';
 import Email from 'email-templates';
 import {email as emailSecrets} from '../config';
 import {EMAIL_TYPES, updateSentAt} from '../models/user-emails-sent';
+
+const log = debug('admin-service:services:email');
 
 const FROM = 'noreply@datawallet.com';
 
@@ -25,6 +28,13 @@ const templates = readdirSync(join(__dirname, 'emails')).reduce(
   },
   {},
 );
+
+log(
+  `Loaded ${Object.keys(templates).length} email templates (${Object.keys(
+    templates,
+  ).join(', ')})`,
+);
+
 const email = new Email({
   message: {},
   views: {
@@ -41,8 +51,10 @@ const email = new Email({
     },
   },
   send: true, // USE THIS TO SEND IN DEV MODE
+  preview: false,
   transport,
 });
+
 /**
  *
  * @param {{
