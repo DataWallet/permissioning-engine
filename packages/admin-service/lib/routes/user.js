@@ -147,7 +147,9 @@ router
           code: 403,
           error: 'A user with the same email already exists',
         });
+        return;
       }
+
       res
         .status(500)
         .json({code: 500, error: isLive ? 'Internal server error' : e});

@@ -94,19 +94,14 @@ export function useAuthentication() {
   }, []);
 
   const getEmailWithToken = useCallback(async token => {
-    setAuthenticating(true);
-    try {
-      const response = await fetch(`auth/email/${token}`);
+    const response = await fetch(`auth/email/${token}`);
 
-      if (!response.ok) {
-        const {error} = await response.json();
-        throw new Error(error);
-      }
-      const email = await response.json();
-      return email;
-    } finally {
-      setAuthenticating(false);
+    if (!response.ok) {
+      const {error} = await response.json();
+      throw new Error(error);
     }
+    const email = await response.json();
+    return email;
   }, []);
 
   const resetPasswordWithToken = useCallback(async ({password, token}) => {
@@ -118,6 +113,37 @@ export function useAuthentication() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({password, token}),
+      });
+
+      if (!response.ok) {
+        const {error} = await response.json();
+        throw new Error(error);
+      }
+    } finally {
+      setAuthenticating(false);
+    }
+  }, []);
+
+  const getInfowithToken = useCallback(async token => {
+    const response = await fetch(`auth/info/${token}`);
+
+    if (!response.ok) {
+      const {error} = await response.json();
+      throw new Error(error);
+    }
+    const email = await response.json();
+    return email;
+  }, []);
+
+  const onJoinWithToken = useCallback(async ({token, password, name}) => {
+    setAuthenticating(true);
+    try {
+      const response = await fetch(`auth/join`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({password, token, name}),
       });
 
       if (!response.ok) {
@@ -160,6 +186,8 @@ export function useAuthentication() {
     requestEmailResetLink,
     getEmailWithToken,
     resetPasswordWithToken,
+    getInfowithToken,
+    onJoinWithToken,
   };
 }
 

@@ -32,8 +32,6 @@ export default function Reset({
       if (newPassword && newPassword === passwordRepeat) {
         try {
           await onResetPassword({password: newPassword, token: resetToken});
-          setNewPassword('');
-          setPasswordRepeat('');
           // TODO: replace this by redirect to login + show notification
           setToast(
             'Your password was reset successfully. You can now login with your new password',

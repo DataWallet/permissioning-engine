@@ -111,36 +111,33 @@ export async function getAllByCompanyId(companyId) {
 
 /**
  *
- * @param {{id: string}|{email: string}|{resetPwdToken: string}} selector
+ * @param {{id: string}|{email: string}|{resetPwdToken: string}|{confirmToken: string}} selector
  */
 export async function findUser(selector) {
   if ('id' in selector) {
     return getOne(selector.id);
   }
-  let result;
+
+  let where;
   if ('resetPwdToken' in selector) {
-    result = await query(
-      `
-      SELECT * FROM ${postgresSchema}users
-      LEFT JOIN ${postgresSchema}user_permissions
-      ON user_permissions.user_id = users.id
-      WHERE reset_pwd_token = $1
-      `,
-      [selector.resetPwdToken],
-    );
+    where = ['reset_pwd_token', selector.resetPwdToken];
+  } else if ('confirmToken' in selector) {
+    where = ['confirm_token', selector.confirmToken];
   } else if ('email' in selector) {
-    result = await query(
-      `
-      SELECT * FROM ${postgresSchema}users
-      LEFT JOIN ${postgresSchema}user_permissions
-      ON user_permissions.user_id = users.id
-      WHERE email = $1
-      `,
-      [selector.email],
-    );
+    where = ['email', selector.email];
   } else {
     throw new Error(`Invalid selector ${JSON.stringify(selector)}`);
   }
+
+  const result = await query(
+    `
+    SELECT * FROM ${postgresSchema}users
+    LEFT JOIN ${postgresSchema}user_permissions
+    ON user_permissions.user_id = users.id
+    WHERE ${where[0]} = $1
+    `,
+    [where[1]],
+  );
   return user(result.rows[0]);
 }
 
@@ -284,24 +281,43 @@ export async function deleteUser(userId, sql = query) {
  * @param {{
  * email?: string
  * password?: string
- * name? :string
+ * name?: string
+ * confirmToken?: string
+ * resetPwdToken?: string
+ * resetPwdExp?: Date
  * }} changes
  * @param {typeof query} sql
  */
-export async function updateUser(userId, {email, password, name}, sql = query) {
+export async function updateUser(
+  userId,
+  {email, password, name, confirmToken, resetPwdToken, resetPwdExp},
+  sql = query,
+) {
   const updates = [];
   const args = [userId];
   if (email) {
     updates.push(`email = $${args.length + 1}`);
     args.push(email);
   }
-  if (name) {
+  if (name !== undefined) {
     updates.push(`name = $${args.length + 1}`);
     args.push(name);
   }
-  if (password) {
+  if (password !== undefined) {
     updates.push(`password = $${args.length + 1}`);
     args.push(await saltPassword(password));
+  }
+  if (confirmToken !== undefined) {
+    updates.push(`confirm_token = $${args.length + 1}`);
+    args.push(confirmToken);
+  }
+  if (resetPwdToken !== undefined) {
+    updates.push(`reset_pwd_token = $${args.length + 1}`);
+    args.push(resetPwdToken);
+  }
+  if (resetPwdExp !== undefined) {
+    updates.push(`reset_pwd_exp = $${args.length + 1}`);
+    args.push(resetPwdExp);
   }
 
   await sql(
@@ -330,28 +346,6 @@ export async function requestPasswordResetToken(userId, sql = query) {
       RETURNING *
       `,
     [userId],
-  );
-
-  return user(result.rows[0]);
-}
-
-/**
- *
- * @param {string} userId
- * @param {string} password
- * @param {typeof query} sql
- */
-export async function resetPassword(userId, password, sql = query) {
-  const result = await sql(
-    `
-      UPDATE ${postgresSchema}users
-      SET
-        reset_pwd_token = NULL,
-        reset_pwd_exp = NULL,
-        password = $2
-      WHERE id = $1
-      `,
-    [userId, await saltPassword(password)],
   );
 
   return user(result.rows[0]);
