@@ -247,6 +247,11 @@ hr {
   margin: 20px 0;
 }
 
+.disclaimer {
+  color: #999999;
+  font-style: italic;
+}
+
 /* -------------------------------------
           RESPONSIVE AND MOBILE FRIENDLY STYLES
       ------------------------------------- */

@@ -2,12 +2,13 @@ import React, {useEffect} from 'react';
 import {Helmet} from 'react-helmet';
 import {Switch, Route, Redirect} from 'react-router-dom';
 
-import {Box, Heading} from 'grommet';
 import {injectIntl} from 'react-intl';
 import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Integrations from './containers/integrations';
 import Login from './containers/auth/login';
+import Forgot from './containers/auth/forgot';
+import Reset from './containers/auth/reset';
 import Logout from './containers/auth/logout';
 import Permissions from './containers/permissions';
 import DataObjects from './containers/data-objects';
@@ -34,6 +35,9 @@ function App({intl}) {
     authenticationError,
     login,
     logout,
+    requestEmailResetLink,
+    getEmailWithToken,
+    resetPasswordWithToken,
   } = Authentication.useContainer();
   const {user, fetchUser} = User.useContainer();
   const {company, fetchCompany} = Company.useContainer();
@@ -79,62 +83,69 @@ function App({intl}) {
           defaultMessage: 'CCPA Management Dashboard',
         })}
       />
-      <Switch>
-        {!authenticated && (
-          <>
-            <Route
-              exact
-              path="/"
-              render={() => (
-                <Login
-                  onLogin={login}
-                  isAuthenticating={authenticating}
-                  error={authenticationError}
-                />
-              )}
-            />
-            <Redirect to="/" />
-          </>
-        )}
-        {authenticated && user && (
-          <Switch>
-            <Redirect from="/" to="/permissions" exact />
-            <Route path="/permissions" component={Permissions} />
-            <Route path="/data-objects" component={DataObjects} />
-            <Route path="/data-sources" component={DataSources} />
-            <Route path="/integrations" render={withLayout(Integrations)} />
-            <Route exact path="/branding" render={withLayout(Branding)} />
-            <Route exact path="/team" render={withLayout(ListMembers)} />
-            <Route exact path="/team/new" component={InviteMember} />
-            <Route exact path="/team/edit/:userId" component={EditMember} />
-            <Redirect from="/settings" to="/settings/account" exact />
-            <Route
-              exact
-              path="/settings/account"
-              render={withLayout(Profile)}
-            />
-            <Route
-              exact
-              path="/settings/company"
-              render={withLayout(CompanyProfile)}
-            />
-            <Redirect from="/history" to="/history/versions" exact />
-            <Route path="/history/:tab" render={withLayout(Versions)} />
-            <Route exact path="/version-view/:id" render={View} />
-            <Route
-              path="/logout"
-              component={() => <Logout onLoad={logout} />}
-            />
-            <Route
-              render={withLayout(() => (
-                <Box alignContent="center" justify="center">
-                  <Heading textAlign="center">404 - Oh noes</Heading>
-                </Box>
-              ))}
-            />
-          </Switch>
-        )}
-      </Switch>
+      {!authenticated && (
+        <Switch>
+          <Route
+            exact
+            path="/login"
+            render={() => (
+              <Login
+                onLogin={login}
+                isAuthenticating={authenticating}
+                error={authenticationError}
+              />
+            )}
+          />
+          <Route
+            exact
+            path="/forgot"
+            render={() => (
+              <Forgot
+                onSendEmail={requestEmailResetLink}
+                isAuthenticating={authenticating}
+                error={authenticationError}
+              />
+            )}
+          />
+          ,
+          <Route
+            exact
+            path="/reset/:resetToken"
+            render={() => (
+              <Reset
+                getEmailWithResetToken={getEmailWithToken}
+                isAuthenticating={authenticating}
+                onResetPassword={resetPasswordWithToken}
+              />
+            )}
+          />
+          <Redirect from="*" to="/login" />
+        </Switch>
+      )}
+      {authenticated && user && (
+        <Switch>
+          <Route path="/permissions" component={Permissions} />
+          <Route path="/data-objects" component={DataObjects} />
+          <Route path="/data-sources" component={DataSources} />
+          <Route path="/integrations" render={withLayout(Integrations)} />
+          <Route exact path="/branding" render={withLayout(Branding)} />
+          <Route exact path="/team" render={withLayout(ListMembers)} />
+          <Route exact path="/team/new" component={InviteMember} />
+          <Route exact path="/team/edit/:userId" component={EditMember} />
+          <Redirect from="/settings" to="/settings/account" exact />
+          <Route exact path="/settings/account" render={withLayout(Profile)} />
+          <Route
+            exact
+            path="/settings/company"
+            render={withLayout(CompanyProfile)}
+          />
+          <Redirect from="/history" to="/history/versions" exact />
+          <Route path="/history/:tab" render={withLayout(Versions)} />
+          <Route exact path="/version-view/:id" render={View} />
+          <Route path="/logout" component={() => <Logout onLoad={logout} />} />
+          <Redirect from="*" to="/permissions" />
+        </Switch>
+      )}
     </Container>
   );
 }

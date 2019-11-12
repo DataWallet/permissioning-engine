@@ -35,7 +35,7 @@ const user = row => {
     email: row.email,
     companyId: row.company_id,
     resetPwdToken: row.reset_pwd_token,
-    resetPwdExp: row.reset_pwd_exp,
+    resetPwdExp: row.reset_pwd_exp ? new Date(row.reset_pwd_exp) : null,
     pending: Boolean(row.confirm_token),
     role: getRoleName(row.permissions || []),
     permissions: row.permissions || [],
@@ -111,14 +111,25 @@ export async function getAllByCompanyId(companyId) {
 
 /**
  *
- * @param {{id: string}|{email: string}} selector
+ * @param {{id: string}|{email: string}|{resetPwdToken: string}} selector
  */
 export async function findUser(selector) {
   if ('id' in selector) {
     return getOne(selector.id);
   }
-  if ('email' in selector) {
-    const result = await query(
+  let result;
+  if ('resetPwdToken' in selector) {
+    result = await query(
+      `
+      SELECT * FROM ${postgresSchema}users
+      LEFT JOIN ${postgresSchema}user_permissions
+      ON user_permissions.user_id = users.id
+      WHERE reset_pwd_token = $1
+      `,
+      [selector.resetPwdToken],
+    );
+  } else if ('email' in selector) {
+    result = await query(
       `
       SELECT * FROM ${postgresSchema}users
       LEFT JOIN ${postgresSchema}user_permissions
@@ -127,10 +138,10 @@ export async function findUser(selector) {
       `,
       [selector.email],
     );
-    return user(result.rows[0]);
+  } else {
+    throw new Error(`Invalid selector ${JSON.stringify(selector)}`);
   }
-
-  throw new Error(`Invalid selector ${JSON.stringify(selector)}`);
+  return user(result.rows[0]);
 }
 
 const UNSAFE_VALUES = Object.freeze(['password']);
@@ -301,4 +312,47 @@ export async function updateUser(userId, {email, password, name}, sql = query) {
     `,
     args,
   );
+}
+
+/**
+ *
+ * @param {string} userId
+ * @param {typeof query} sql
+ */
+export async function requestPasswordResetToken(userId, sql = query) {
+  const result = await sql(
+    `
+      UPDATE ${postgresSchema}users
+      SET
+        reset_pwd_token = gen_random_uuid(),
+        reset_pwd_exp = now() + '24 hours'
+      WHERE id = $1
+      RETURNING *
+      `,
+    [userId],
+  );
+
+  return user(result.rows[0]);
+}
+
+/**
+ *
+ * @param {string} userId
+ * @param {string} password
+ * @param {typeof query} sql
+ */
+export async function resetPassword(userId, password, sql = query) {
+  const result = await sql(
+    `
+      UPDATE ${postgresSchema}users
+      SET
+        reset_pwd_token = NULL,
+        reset_pwd_exp = NULL,
+        password = $2
+      WHERE id = $1
+      `,
+    [userId, await saltPassword(password)],
+  );
+
+  return user(result.rows[0]);
 }
