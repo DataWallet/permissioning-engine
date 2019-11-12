@@ -40,10 +40,12 @@ router
         id: req.params.categoryId,
         name,
         description,
-        useCases: useCases.map(useCase => ({
-          ...useCase.useCase,
-          dataPointGroups: useCase.dataPointGroups,
-        })),
+        useCases: useCases
+          .filter(useCase => !useCase.Retired)
+          .map(useCase => ({
+            ...useCase.useCase,
+            dataPointGroups: useCase.dataPointGroups,
+          })),
       });
     }),
   );

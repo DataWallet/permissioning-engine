@@ -56,24 +56,6 @@ test('parseCosmosUseCasesResponse', t => {
         },
       ],
     },
-    {
-      id: '3',
-      name: 'Gas Consumption',
-      shortDescription: 'Desc1',
-      longDescription: 'Long1',
-      requiredMessage: 'false',
-      warningMessage: '',
-      optInByDefault: true,
-      retired: false,
-      dataPointGroups: [
-        {
-          id: '2',
-          name: 'GM Onstar Services information',
-          description:
-            'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-        },
-      ],
-    },
   ];
 
   const parsed = parseCosmosUseCasesResponse(COSMOS_USE_CASES_RESPONSE);
