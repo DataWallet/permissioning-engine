@@ -152,13 +152,19 @@ function DeployContainer({history: {push: redirect}}) {
     redirect('/history/versions', {tab: 'versions'});
   };
 
-  const handleVersionRestore = async ({id}) => {
-    await restore({versionId: id});
+  const handleVersionRestore = async ({password, id}) => {
+    await restore({password, versionId: id});
     fetchEverything();
   };
 
   const Components = {
-    versions: <ListView data={drafts} onRestoreClick={handleVersionRestore} />,
+    versions: (
+      <ListView
+        data={drafts}
+        onRestoreClick={handleVersionRestore}
+        fetching={fetchingDraft}
+      />
+    ),
     deploy: (
       <Deploy
         onInputChange={onInputChange}

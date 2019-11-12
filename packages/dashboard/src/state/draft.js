@@ -47,12 +47,12 @@ export function useDraft() {
     }
   }
 
-  async function restore({versionId}) {
+  async function restore({password, versionId}) {
     setFetching(true);
     try {
       const response = await fetch(`/drafts/restore`, {
         method: 'POST',
-        body: JSON.stringify({versionId}),
+        body: JSON.stringify({versionId, password}),
       });
       const result = await response.json();
       if (response.ok) {
