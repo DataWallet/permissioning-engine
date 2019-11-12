@@ -27,11 +27,7 @@ const DEFAULT_DIFF = {
 };
 function DeployContainer({history: {push: redirect}}) {
   const {company} = Company.useContainer();
-  const {
-    allCategories,
-    categories,
-    fetchCategories,
-  } = UseCaseCategories.useContainer();
+  const {categories, fetchCategories} = UseCaseCategories.useContainer();
   const {allUseCases, fetchAllUseCases} = UseCaseState.useContainer();
   const {
     dataPointGroups,
@@ -62,11 +58,9 @@ function DeployContainer({history: {push: redirect}}) {
   useEffect(() => {
     if (company) {
       fetchDrafts({companyId: company.id});
-    }
-    if (!allCategories) {
       fetchEverything();
     }
-  }, [company, allCategories, fetchDrafts, fetchEverything]);
+  }, [company, fetchDrafts, fetchEverything]);
 
   useEffect(() => {
     const currentDraftId = R.keys(R.pickBy(d => d.current, drafts))[0];

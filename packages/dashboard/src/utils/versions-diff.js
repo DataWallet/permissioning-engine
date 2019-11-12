@@ -1,5 +1,16 @@
 import * as R from 'ramda';
 
+const displayOrderEdited = ({id, prevDataDisplayOrder, dataDisplayOrder}) => {
+  if (!prevDataDisplayOrder || !dataDisplayOrder) {
+    return [];
+  }
+  const prevIndex = prevDataDisplayOrder.indexOf(id);
+  const currentIndex = dataDisplayOrder.indexOf(id);
+  if (prevIndex !== currentIndex) {
+    return [prevIndex + 1, currentIndex + 1];
+  }
+  return [];
+};
 export function itemsDiff({
   prevItems,
   items,
@@ -12,15 +23,12 @@ export function itemsDiff({
     if (currentItem) {
       const edited =
         title !== currentItem.title || description !== currentItem.description;
-      const displayOrderEdited = () => {
-        const prevIndex = prevDataDisplayOrder.indexOf(id);
-        const currentIndex = dataDisplayOrder.indexOf(currentItem.id);
-        if (prevIndex !== currentIndex) {
-          return [prevIndex + 1, currentIndex + 1];
-        }
-        return [];
-      };
-      const displayOrderIndex = displayOrderEdited();
+      const displayOrderIndex = displayOrderEdited({
+        currentId: currentItem.id,
+        prevDataDisplayOrder,
+        dataDisplayOrder,
+        id,
+      });
       if (edited || displayOrderIndex.length > 0) {
         diff.push({
           type: 'EDIT',
@@ -50,7 +58,12 @@ export function itemsDiff({
   return diff.concat(addedItems);
 }
 
-function isUseCaseEdited({prevUseCase, useCase}) {
+function isUseCaseEdited({
+  prevUseCase,
+  useCase,
+  prevDataDisplayOrder,
+  dataDisplayOrder,
+}) {
   const prevUseCaseWithoutDPG = R.omit(['dataPointGroups'], prevUseCase);
   const keys = R.keys(prevUseCaseWithoutDPG);
   let edited = R.any(k => prevUseCaseWithoutDPG[k] !== useCase[k], keys);
@@ -58,12 +71,19 @@ function isUseCaseEdited({prevUseCase, useCase}) {
   const prevDPGIds = prevUseCase.dataPointGroups.map(dpg => dpg.id);
   const DPGIds = useCase.dataPointGroups.map(dpg => dpg.id);
 
+  const displayOrderIndex = displayOrderEdited({
+    id: prevUseCase.id,
+    prevDataDisplayOrder,
+    dataDisplayOrder,
+  });
+
   edited =
     edited ||
     prevDPGIds.length !== DPGIds.length ||
-    R.difference(prevDPGIds, DPGIds).length > 0;
+    R.difference(prevDPGIds, DPGIds).length > 0 ||
+    displayOrderIndex.length > 0;
 
-  return edited;
+  return {edited, displayOrderIndex};
 }
 
 export function useCaseDiff({
@@ -80,20 +100,12 @@ export function useCaseDiff({
       const prevCategory = prevUseCaseCategories.find(
         c => c.id === useCase.useCaseCategoryId,
       );
-      const edited = isUseCaseEdited({prevUseCase, useCase});
-      const displayOrderEdited = () => {
-        if (!prevCategory) {
-          return [];
-        }
-        const prevIndex = prevCategory.useCasesDisplayOrder.indexOf(
-          prevUseCase.id,
-        );
-        const currentIndex = currentCategory.useCasesDisplayOrder.indexOf(
-          prevUseCase.id,
-        );
-        return [prevIndex + 1, currentIndex + 1];
-      };
-      const displayOrderIndex = displayOrderEdited();
+      const {edited, displayOrderIndex} = isUseCaseEdited({
+        prevUseCase,
+        useCase,
+        prevDataDisplayOrder: prevCategory.useCasesDisplayOrder,
+        dataDisplayOrder: currentCategory.useCasesDisplayOrder,
+      });
       if (edited || displayOrderIndex[0] !== displayOrderIndex[1]) {
         diff.push({
           type: 'EDIT',

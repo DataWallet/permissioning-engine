@@ -142,7 +142,7 @@ export default function MenuItems({
             <MenuLink to="/team">
               <FormattedText id="menu.team" defaultMessage="Team" />
             </MenuLink>
-            <MenuLink to="/history/versions">
+            <MenuLink to="/history">
               <FormattedText
                 id="menu.deploy"
                 defaultMessage="Version History"
