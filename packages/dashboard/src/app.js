@@ -2,7 +2,6 @@ import React, {useEffect} from 'react';
 import {Helmet} from 'react-helmet';
 import {Switch, Route, Redirect} from 'react-router-dom';
 
-import {Box, Heading} from 'grommet';
 import {injectIntl} from 'react-intl';
 import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
@@ -125,7 +124,6 @@ function App({intl}) {
       )}
       {authenticated && user && (
         <Switch>
-          <Redirect from="/" to="/permissions" exact />
           <Route path="/permissions" component={Permissions} />
           <Route path="/data-objects" component={DataObjects} />
           <Route path="/data-sources" component={DataSources} />
@@ -145,13 +143,7 @@ function App({intl}) {
           <Route path="/history/:tab" render={withLayout(Versions)} />
           <Route exact path="/version-view/:id" render={View} />
           <Route path="/logout" component={() => <Logout onLoad={logout} />} />
-          <Route
-            render={withLayout(() => (
-              <Box alignContent="center" justify="center">
-                <Heading textAlign="center">404 - Oh noes</Heading>
-              </Box>
-            ))}
-          />
+          <Redirect from="*" to="/permissions" />
         </Switch>
       )}
     </Container>
