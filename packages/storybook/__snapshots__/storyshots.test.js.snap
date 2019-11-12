@@ -9272,7 +9272,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                 <span
                   className="StyledText-sc-1sadyjn-0 dKkNJs"
                 >
-                  Default set to Opt in
+                  Default set to Opted in
                 </span>
               </div>
             </div>
