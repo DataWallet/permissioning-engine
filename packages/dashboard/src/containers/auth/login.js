@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import {useHistory} from 'react-router-dom';
 import {Box, Keyboard} from 'grommet';
 
 import RoundedBox from '@datawallet/ui/components/rounded-box';
@@ -6,10 +7,12 @@ import FormField from '@datawallet/ui/components/form-field';
 import FormattedText from '@datawallet/ui/components/formatted-text';
 import Button from '@datawallet/ui/components/button';
 import AsyncButton from '@datawallet/ui/components/async-button';
+import {bool, func, string} from 'prop-types';
 
 export default function Login({isAuthenticating, onLogin, error}) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const {push: redirect} = useHistory();
 
   function onButtonClick(e) {
     e.preventDefault();
@@ -56,7 +59,7 @@ export default function Login({isAuthenticating, onLogin, error}) {
                 />
               </Box>
               <Box
-                pad={{top: 'large', bottom: error ? 'small' : 'medium'}}
+                pad={{top: 'large', bottom: 'medium'}}
                 justify="between"
                 align="center"
                 direction="row"
@@ -88,7 +91,7 @@ export default function Login({isAuthenticating, onLogin, error}) {
                       size="large"
                     />
                   }
-                  onClick={null /* onForgotPasswordClick */}
+                  onClick={() => redirect('/forgot')}
                 />
               </Box>
             </Box>
@@ -98,3 +101,13 @@ export default function Login({isAuthenticating, onLogin, error}) {
     </Box>
   );
 }
+
+Login.defaultProps = {
+  error: null,
+};
+
+Login.propTypes = {
+  isAuthenticating: bool.isRequired,
+  onLogin: func.isRequired,
+  error: string,
+};

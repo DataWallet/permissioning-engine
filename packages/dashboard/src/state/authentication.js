@@ -42,7 +42,7 @@ export function useAuthentication() {
     clearSession();
   }, []);
 
-  async function login({email, password}) {
+  const login = useCallback(async ({email, password}) => {
     setAuthenticating(true);
     try {
       const response = await fetch(`auth/login`, {
@@ -67,27 +67,86 @@ export function useAuthentication() {
     } finally {
       setAuthenticating(false);
     }
-  }
+  }, []);
 
-  function register() {
+  const register = useCallback(async () => {
     throw new Error('todo: register');
-  }
+  }, []);
 
-  function authenticatedFetch(url, options = {}) {
-    if (!session || !session.token) {
-      throw new Error('No session found');
+  const requestEmailResetLink = useCallback(async email => {
+    setAuthenticating(true);
+    try {
+      const response = await fetch(`auth/forgot`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({email}),
+      });
+
+      if (!response.ok) {
+        const {error} = await response.json();
+        throw new Error(error);
+      }
+    } finally {
+      setAuthenticating(false);
     }
+  }, []);
 
-    const {headers, ...rest} = options;
-    return fetch(url, {
-      headers: {
-        ...(headers || {}),
-        Authorization: `Bearer ${session.token}`,
-        'Content-Type': 'application/json',
-      },
-      ...rest,
-    });
-  }
+  const getEmailWithToken = useCallback(async token => {
+    setAuthenticating(true);
+    try {
+      const response = await fetch(`auth/email/${token}`);
+
+      if (!response.ok) {
+        const {error} = await response.json();
+        throw new Error(error);
+      }
+      const email = await response.json();
+      return email;
+    } finally {
+      setAuthenticating(false);
+    }
+  }, []);
+
+  const resetPasswordWithToken = useCallback(async ({password, token}) => {
+    setAuthenticating(true);
+    try {
+      const response = await fetch(`auth/reset`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({password, token}),
+      });
+
+      if (!response.ok) {
+        const {error} = await response.json();
+        throw new Error(error);
+      }
+    } finally {
+      setAuthenticating(false);
+    }
+  }, []);
+
+  const authenticatedFetch = useCallback(
+    (url, options = {}) => {
+      if (!session || !session.token) {
+        throw new Error('No session found');
+      }
+
+      const {headers, ...rest} = options;
+      return fetch(url, {
+        headers: {
+          ...(headers || {}),
+          Authorization: `Bearer ${session.token}`,
+          'Content-Type': 'application/json',
+        },
+        ...rest,
+      });
+    },
+    [session],
+  );
 
   return {
     session,
@@ -98,6 +157,9 @@ export function useAuthentication() {
     logout,
     register,
     fetch: authenticatedFetch,
+    requestEmailResetLink,
+    getEmailWithToken,
+    resetPasswordWithToken,
   };
 }
 
