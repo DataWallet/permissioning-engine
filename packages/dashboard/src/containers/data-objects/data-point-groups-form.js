@@ -27,7 +27,7 @@ function DataPointGroups({
     editDataPointGroups,
   } = DataPointGroupsState.useContainer();
 
-  const {dataSources} = DataSourcesState.useContainer();
+  const {dataSources, fetchDataSources} = DataSourcesState.useContainer();
 
   const [form, setForm] = useState(DEFAULT_FORM);
 
@@ -48,6 +48,10 @@ function DataPointGroups({
       : DEFAULT_FORM;
     setForm(filledForm);
   }, [dataPointGroups, dataPointGroupsId]);
+
+  useEffect(() => {
+    fetchDataSources();
+  });
 
   const handleSelectChange = values => {
     setForm({...form, selectedDataSources: values});

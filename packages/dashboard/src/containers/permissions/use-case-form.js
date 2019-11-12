@@ -18,7 +18,10 @@ function UseCase({
     editUseCase,
   } = UseCaseContainer.useContainer();
 
-  const {dataPointGroups} = DataPointGroups.useContainer();
+  const {
+    dataPointGroups,
+    fetchDataPointGroups,
+  } = DataPointGroups.useContainer();
 
   const [form, setForm] = useState({
     id: null,
@@ -44,6 +47,9 @@ function UseCase({
     };
     getUseCase();
   }, [fetchUseCase, useCaseId, useCaseCategoryId]);
+  useEffect(() => {
+    fetchDataPointGroups();
+  }, [fetchDataPointGroups]);
 
   const handleMessageChange = ({name, isMessageSet}) => {
     setForm({...form, [name]: isMessageSet ? form[name] : ''});
