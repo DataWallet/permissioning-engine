@@ -110,8 +110,12 @@ export function useHubspot() {
   const canSave = !savingApiSettings && hasChanged(apiSettings, synced);
 
   const onSaveSynced = useCallback(() => {
-    saveApiSettings('hubspot', {requestType: 'permissions', synced});
-  }, [saveApiSettings, synced]);
+    saveApiSettings('hubspot', {
+      requestType: 'permissions',
+      synced,
+      customProps,
+    });
+  }, [saveApiSettings, synced, customProps]);
 
   const onSubmitSynced = useCallback(
     (useCase, hubspotProp, id = nanoid(6)) => {
@@ -136,7 +140,7 @@ export function useHubspot() {
     label => {
       const column = {
         label,
-        value: snakeCase(label),
+        value: snakeCase(`dw_${label}`),
       };
 
       setCustomProps([...customProps, column]);

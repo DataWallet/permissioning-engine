@@ -1,5 +1,5 @@
 import {passport} from '../../config';
-import fetch from '../../utils/fetch-integration';
+import fetch from './fetch';
 import {
   updateToken,
   findByCompanyIdAndServiceName,
@@ -7,7 +7,7 @@ import {
 
 async function checkTokenValidity(accessToken) {
   const me = await fetch({
-    path: `https://api.hubapi.com/oauth/v1/access-tokens/${accessToken}`,
+    path: `/oauth/v1/access-tokens/${accessToken}`,
   });
 
   return me.status !== 'error';
@@ -15,7 +15,7 @@ async function checkTokenValidity(accessToken) {
 
 async function requestNewToken(refreshToken, companyId) {
   const tokenInfo = await fetch({
-    path: 'https://api.hubapi.com/oauth/v1/token',
+    path: '/oauth/v1/token',
     fetchOptions: {
       method: 'POST',
       headers: {
