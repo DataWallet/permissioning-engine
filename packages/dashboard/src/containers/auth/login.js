@@ -24,7 +24,7 @@ export default function Login({isAuthenticating, onLogin, error}) {
   return (
     <Box justify="center" align="center" height="100vh" flex={{grow: 1}}>
       <RoundedBox
-        contentBoxStyle={{width: '600px'}}
+        contentBoxStyle="large"
         headerRender={() => (
           <Box
             pad={{horizontal: 'large', bottom: 'medium'}}

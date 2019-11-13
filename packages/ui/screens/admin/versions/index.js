@@ -93,7 +93,7 @@ const Content = withRouter(({history, match, children}) => {
 export default function Deploy({children}) {
   return (
     <RoundedBox
-      contentBoxStyle={{width: '600px'}}
+      contentBoxStyle="large"
       headerPadding={{}}
       headerRender={() => <Header />}
       render={() => <Content>{children}</Content>}

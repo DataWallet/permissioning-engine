@@ -113,7 +113,7 @@ export default function View({version}) {
 
   return (
     <RoundedBox
-      contentBoxStyle={{width: '600px'}}
+      contentBoxStyle="large"
       headerPadding={{}}
       headerRender={() => (
         <Header current={version.current} createdAt={version.createdAt} />
