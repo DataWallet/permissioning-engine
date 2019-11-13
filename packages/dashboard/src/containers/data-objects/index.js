@@ -36,7 +36,10 @@ function DataObjects({history: {push: redirect}}) {
 
   const onDataDragEnd = ({dataKey, list}) => {
     editDataDisplayOrder({companyId: company.id, list, dataKey});
-    notify({message: 'Display order changed successfully!', type: 'SUCCESS'});
+    notify({
+      message: 'Display order changed successfully!',
+      type: 'SUCCESS',
+    });
   };
 
   return (

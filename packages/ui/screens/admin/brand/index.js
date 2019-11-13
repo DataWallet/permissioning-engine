@@ -201,7 +201,7 @@ export default function Brand({
       <RoundedBox
         render={() => <LogoSettings logo={logo} onLogoChange={onLogoChange} />}
         contentBoxStyle={{
-          width: 'large',
+          width: 'xlarge',
           pad: {vertical: 'large', horizontal: 'large'},
         }}
       />
@@ -215,7 +215,7 @@ export default function Brand({
           />
         )}
         contentBoxStyle={{
-          width: 'large',
+          width: 'xlarge',
           pad: {vertical: 'large', horizontal: 'large'},
         }}
       />
@@ -224,7 +224,7 @@ export default function Brand({
           <ColorSettings onColorChange={onColorChange} colors={colors} />
         )}
         contentBoxStyle={{
-          width: 'large',
+          width: 'xlarge',
         }}
       />
     </Content>

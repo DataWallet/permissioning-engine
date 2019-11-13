@@ -8,8 +8,8 @@ import Button from './button';
 
 const colors = {
   SUCCESS: '#2a742a',
-  ALERT: 'deleted',
-  DETAIL: 'edited',
+  ALERT: '#ca5055',
+  DETAIL: '#2a742a',
 };
 
 const DEFAULT_TIMEOUT = 5000;
@@ -35,28 +35,29 @@ export default function Notification({onDismiss, notifications}) {
   return (
     <Container>
       <AnimatePresence initial={false}>
-        {notifications.map((notification, index) => (
+        {notifications.map(({id, type, icon, message}, index) => (
           <motion.div
-            key={notification.id}
+            key={id}
             positionTransition
             initial={{opacity: 0, y: 50, scale: 0.3}}
             animate={{opacity: 1, y: 0, scale: 1}}
             exit={{opacity: 0, scale: 0.5, transition: {duration: 0.2}}}
           >
-            <Item
-              type={notification.type}
-              background={colors[notification.type]}
-            >
-              <Box justify="between" direction="row">
-                <Box pad={{horizontal: 'medium', vertical: 'medium'}}>
+            <Item type={type} background={colors[type]}>
+              <Box direction="row" justify="between">
+                {icon && (
+                  <Box pad={{vertical: 'medium', left: 'small'}}>{icon}</Box>
+                )}
+                <Box pad={{vertical: 'medium', left: 'small'}}>
                   <Text weight={500} color="light-1">
-                    {notification.message}
+                    {message}
                   </Text>
                 </Box>
-                <Box pad={{top: 'xsmall'}}>
+                <Box pad={{top: 'xsmall', horizontal: 'small'}}>
                   <Button
                     onClick={() => onDismiss({index})}
                     icon={<Close size="small" color="light-1" />}
+                    pad={{}}
                     plain
                   />
                 </Box>
@@ -80,6 +81,7 @@ Notification.propTypes = {
       id: PropTypes.number,
       message: PropTypes.string,
       type: PropTypes.string,
+      icon: PropTypes.Node,
     }),
   ),
 };
