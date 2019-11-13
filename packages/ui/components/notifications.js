@@ -17,6 +17,8 @@ const Container = styled(Box)`
   position: fixed;
   right: 0;
   top: 65px;
+  min-width: 22em;
+  max-width: 24em;
 `;
 
 const Item = styled(Box)`

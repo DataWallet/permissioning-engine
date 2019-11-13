@@ -43,7 +43,7 @@ function UseCaseCategory({
   const handleUseCaseToggleChange = ({useCaseId, checked, ...useCase}) => {
     editUseCase({id: useCaseId, optInByDefault: checked, ...useCase});
     notify({
-      message: 'Use case default opt in changed successfully!',
+      message: 'Use case default settings changed successfully!',
       type: 'SUCCESS',
     });
   };
@@ -79,7 +79,10 @@ function UseCaseCategory({
               selectedCategory.id}/use-cases/form/${id}`,
           )
         }
-        onDataDeleteClick={({id}) => deleteUseCase({id, useCaseCategoryId})}
+        onDataDeleteClick={({id}) => {
+          deleteUseCase({id, useCaseCategoryId});
+          notify({message: 'Use case deleted successfully!', type: 'SUCCESS'});
+        }}
         dataDisplayOrder={
           selectedCategory ? selectedCategory.useCasesDisplayOrder : []
         }
