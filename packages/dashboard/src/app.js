@@ -5,6 +5,7 @@ import {Switch, Route, Redirect} from 'react-router-dom';
 import {injectIntl} from 'react-intl';
 import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
+import Notification from '@datawallet/ui/components/notifications';
 import Integrations from './containers/integrations';
 import Login from './containers/auth/login';
 import Forgot from './containers/auth/forgot';
@@ -18,6 +19,7 @@ import Authentication from './state/authentication';
 import User from './state/user';
 import Theme from './state/theme';
 import Company from './state/company';
+import NotificationState from './state/notifications';
 
 import Branding from './containers/branding';
 import ListMembers from './containers/team/list-members';
@@ -44,6 +46,7 @@ function App({intl}) {
   } = Authentication.useContainer();
   const {user, fetchUser} = User.useContainer();
   const {company, fetchCompany} = Company.useContainer();
+  const {notifications, clear} = NotificationState.useContainer();
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
 
@@ -80,6 +83,9 @@ function App({intl}) {
       }}
       minBoxHeight="100vh"
     >
+      {notifications.length > 0 && (
+        <Notification notifications={notifications} onDismiss={clear} />
+      )}
       <Helmet
         title={intl.formatMessage({
           id: 'app.title',

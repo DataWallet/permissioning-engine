@@ -5,6 +5,7 @@ import CategoryForm from '@datawallet/ui/screens/admin/configure/create-category
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
 import UseCaseCategories from '../../state/use-case-categories';
+import Notification from '../../state/notifications';
 
 const DEFAULT_FORM = {id: null, title: '', description: ''};
 
@@ -20,6 +21,7 @@ function UseCaseCategoryFormContainer({
     editCategory,
     fetching,
   } = UseCaseCategories.useContainer();
+  const {notify} = Notification.useContainer();
 
   const [form, setForm] = useState(DEFAULT_FORM);
 
@@ -36,11 +38,19 @@ function UseCaseCategoryFormContainer({
       redirect(
         `/permissions/use-case-categories/${useCaseCategoryId}/use-cases`,
       );
+      notify({
+        message: 'Use case category edited successfully!',
+        type: 'SUCCESS',
+      });
     } else {
       const {id: newUseCaseCategoryId} = await createCategory(form);
       redirect(
         `/permissions/use-case-categories/${newUseCaseCategoryId}/use-cases`,
       );
+      notify({
+        message: 'Use case category added successfully!',
+        type: 'SUCCESS',
+      });
     }
   };
 

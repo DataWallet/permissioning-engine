@@ -10,6 +10,7 @@ import UseCaseCategories from '../../state/use-case-categories';
 import UseCaseCategoryUseCases from './use-case-category-use-cases';
 import DataDisplayOrder from '../../state/data-display-order';
 import User from '../../state/user';
+import Notification from '../../state/notifications';
 import Company from '../../state/company';
 import UseCaseFormContainer from './use-case-form';
 import UseCaseCategoryFormContainer from './use-case-category-form';
@@ -28,6 +29,7 @@ function Permissions({history: {push: redirect}}) {
     editDataDisplayOrder,
     fetchDataDisplayOrder,
   } = DataDisplayOrder.useContainer();
+  const {notify} = Notification.useContainer();
 
   useEffect(() => {
     fetchCategories();
@@ -36,6 +38,7 @@ function Permissions({history: {push: redirect}}) {
 
   const onDataDragEnd = ({dataKey, list}) => {
     editDataDisplayOrder({companyId: company.id, list, dataKey});
+    notify({message: 'Display order changed successfully!', type: 'SUCCESS'});
   };
 
   return (
@@ -71,7 +74,13 @@ function Permissions({history: {push: redirect}}) {
                 onDataEditClick={({id}) =>
                   redirect(`/permissions/use-case-categories/${id}/use-cases`)
                 }
-                onDataDeleteClick={({id}) => deleteCategory({id})}
+                onDataDeleteClick={({id}) => {
+                  deleteCategory({id});
+                  notify({
+                    message: 'Use case category deleted successfully!',
+                    type: 'SUCCESS',
+                  });
+                }}
                 sectionTitle="How we use your data"
                 sectionDescription={R.path(
                   ['personalization', 'sections', 0],

@@ -6,6 +6,7 @@ import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
 import DataPointGroupsState from '../../state/data-point-groups';
 import DataSourcesState from '../../state/data-sources';
+import Notification from '../../state/notifications';
 
 const DEFAULT_FORM = {
   id: null,
@@ -28,6 +29,7 @@ function DataPointGroups({
   } = DataPointGroupsState.useContainer();
 
   const {dataSources, fetchDataSources} = DataSourcesState.useContainer();
+  const {notify} = Notification.useContainer();
 
   const [form, setForm] = useState(DEFAULT_FORM);
 
@@ -64,8 +66,10 @@ function DataPointGroups({
       : [];
     if (id) {
       editDataPointGroups({...form, dataSources: ds});
+      notify({message: 'Data object edited successfully!', type: 'SUCCESS'});
     } else {
       createDataPointGroups({...form, dataSources: ds});
+      notify({message: 'Data object added successfully!', type: 'SUCCESS'});
     }
     resetForm();
     redirect('/data-objects');
