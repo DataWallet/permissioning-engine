@@ -60,7 +60,7 @@ export default function Reset({
   return (
     <Box justify="center" align="center" height="100vh" flex={{grow: 1}}>
       <RoundedBox
-        contentBoxStyle="large"
+        contentBoxStyle={{width: 'xlarge'}}
         headerRender={() => (
           <Box
             pad={{horizontal: 'large', bottom: 'medium'}}

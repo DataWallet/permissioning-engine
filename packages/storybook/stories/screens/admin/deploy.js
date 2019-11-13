@@ -94,7 +94,7 @@ storiesOf('Screens/Admin/Versions', module)
     return (
       <Container boxBackground="light-2" theme={theme}>
         <RoundedBox
-          contentBoxStyle="large"
+          contentBoxStyle={{width: 'xlarge'}}
           headerPadding={{}}
           render={() => (
             <DraftDiff
@@ -117,7 +117,7 @@ storiesOf('Screens/Admin/Versions', module)
     return (
       <Container boxBackground="light-2" theme={theme}>
         <RoundedBox
-          contentBoxStyle="large"
+          contentBoxStyle={{width: 'xlarge'}}
           headerPadding={{}}
           render={() => (
             <DraftDiff
