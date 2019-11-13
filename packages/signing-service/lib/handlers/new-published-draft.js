@@ -57,7 +57,7 @@ export function createAndUpdateUseCaseMessagesFromDiff(d) {
 }
 
 export function deleteUseCaseMessagesFromDiff(d) {
-  return [...R.map(MsgRemoveUseCase, d.toDelete)];
+  return R.map(MsgRemoveUseCase, d.toDelete);
 }
 
 function parseCosmosDataPointGroup({dataPointGroup, dataSources}) {
@@ -79,7 +79,7 @@ export function createAndUpdateDataPointGroupMessagesFromDiff(d) {
 }
 
 export function deleteDataPointGroupMessagesFromDiff(d) {
-  return [...R.map(MsgRemoveDataPointGroup, d.toDelete)];
+  return R.map(MsgRemoveDataPointGroup, d.toDelete);
 }
 
 export const parseCosmosDataSourcesResponse = R.identity;
@@ -92,7 +92,7 @@ export function createAndUpdateDataSourceMessagesFromDiff(d) {
 }
 
 export function deleteDataSourceMessagesFromDiff(d) {
-  return [...R.map(MsgRemoveDataSource, d.toDelete)];
+  return R.map(MsgRemoveDataSource, d.toDelete);
 }
 
 export const extractNestedIds = (path, data) =>
