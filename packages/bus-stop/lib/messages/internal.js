@@ -6,7 +6,13 @@ const {INTERNAL_ERROR} = TOPICS;
 const newInternalError = {
   type: 'object',
   properties: {
-    error: {type: 'string'},
+    error: {
+      type: 'object',
+      properties: {
+        message: {type: 'string'},
+        stack: {type: 'string'},
+      },
+    },
     originalMessage: {type: 'string'},
     logs: {type: 'array'},
   },
@@ -40,10 +46,11 @@ export const NewInternalError = {
     };
   },
 
-  parse: ({logs, originalMessage}) => {
+  parse: ({logs, originalMessage, error}) => {
     return {
       logs,
       originalMessage,
+      error,
     };
   },
 

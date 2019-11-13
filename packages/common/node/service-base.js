@@ -122,9 +122,13 @@ export default async function createExpressApp({
             metricsLogger.count(`bus_${topic}_error`);
             await send(
               NewInternalError.serialize({
+                correlationId: message.correlationId,
                 logs: handlerLogger.log.getLogs(),
                 originalMessage: message,
-                error: e.message,
+                error: {
+                  stack: e.stack,
+                  message: e.message,
+                },
               }),
             );
           }

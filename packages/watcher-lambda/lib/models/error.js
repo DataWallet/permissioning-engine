@@ -31,15 +31,23 @@ export const getOne = async correlationId => {
   return internalError(result.rows[0]);
 };
 
-export async function saveError(correlationId, logs, error) {
+export async function saveError({
+  correlationId,
+  logs,
+  originalMessage,
+  errorMessage,
+  errorStack,
+}) {
   await query(
     `INSERT INTO ${postgresSchema}internal_errors
-      (correlation_id, logs, error)
+      (correlation_id, logs, original_message, error_message, error_stack)
       VALUES (
         $1,
         $2,
-        $3
+        $3,
+        $4,
+        $5
       )`,
-    [correlationId, logs, error],
+    [correlationId, logs, originalMessage, errorMessage, errorStack],
   );
 }

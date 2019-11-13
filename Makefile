@@ -160,7 +160,7 @@ all-services: deps initialize-database
 		--scope=@datawallet/data-upload-service \
 		--scope=@datawallet/admin-service \
 		--scope=@datawallet/request-service \
-		--scope=@datawallet/jon-snow
+		--scope=@datawallet/watcher-lambda
 
 .PHONE: all-frontends
 all-frontends: deps

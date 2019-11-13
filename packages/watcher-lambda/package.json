@@ -1,11 +1,11 @@
 {
-  "name": "@datawallet/jon-snow",
+  "name": "@datawallet/watcher-lambda",
   "version": "0.0.0",
-  "description": "> TODO: description",
+  "description": "The watcher on the wall.",
   "author": "Alex Harley <alexbruceharley@gmail.com>",
   "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
   "license": "ISC",
-  "main": "lib/jon-snow.js",
+  "main": "lib/index.js",
   "directories": {
     "lib": "lib",
     "test": "__tests__"
@@ -18,8 +18,8 @@
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
   "scripts": {
-    "dev": "DEBUG=jon-snow:* nodemon --watch lib -r esm lib/index.js",
-    "start": "DEBUG=jon-snow:* node -r esm lib/index.js",
+    "dev": "DEBUG=watcher:* nodemon --watch lib -r esm bin/local.js",
+    "start": "DEBUG=watcher:* node -r esm bin/local.js",
     "test": "echo \"No tests just yet\" && exit 0"
   },
   "bugs": {
@@ -29,6 +29,7 @@
     "@datawallet/bus-stop": "^0.0.0",
     "@datawallet/common": "^0.0.0",
     "@datawallet/constants": "^0.0.0",
-    "debug": "^4.1.1"
+    "debug": "^4.1.1",
+    "esm": "^3.2.25"
   }
 }
