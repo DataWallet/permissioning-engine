@@ -51,7 +51,7 @@ function DataPointGroups({
 
   useEffect(() => {
     fetchDataSources();
-  });
+  }, [fetchDataSources]);
 
   const handleSelectChange = values => {
     setForm({...form, selectedDataSources: values});
