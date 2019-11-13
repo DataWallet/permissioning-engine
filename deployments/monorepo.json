@@ -96,7 +96,7 @@
       "Dockerfile": "deployments/Dockerfile.cluster_parser"
     },
     {
-      "name": "bus_messages_watcher",
+      "name": "tf_bus_messages_watcher",
       "source": ".",
       "buildArgs": {},
       "Dockerfile": "deployments/Dockerfile.watcher"

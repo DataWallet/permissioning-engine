@@ -1,7 +1,7 @@
 FROM node:10-alpine
 
 # Install C and wget
-RUN apk --no-cache add zip && \
+RUN apk --no-cache add zip curl && \
   npm install --quiet lerna -g && \
   curl -sfL https://install.goreleaser.com/github.com/tj/node-prune.sh | sh -s -- -b /bin/
 
