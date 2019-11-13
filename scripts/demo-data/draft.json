@@ -26,35 +26,77 @@
       "description": "Some of your data is required to create and fulfill contracts, such as device and payment information."
     }
   ],
+  "dataSources": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "name": "Facebook",
+      "description": "Includes contact information and preferences, devices used, and customer service records."
+    },
+
+    {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "name": "Instagram",
+      "description": "Includes demographics, promotions and marketing campaigns you've participated in, and info related to your usage of our websites and applications."
+    }
+  ],
   "dataPointGroups": [
     {
       "id": "00000000-0000-0000-0000-000000000000",
       "name": "Account information",
-      "description": "Includes contact information and preferences, devices used, and customer service records."
+      "description": "Includes contact information and preferences, devices used, and customer service records.",
+      "dataSources": [
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "name": "Facebook",
+          "description": "Includes contact information and preferences, devices used, and customer service records."
+        },
+
+        {
+          "id": "00000000-0000-0000-0000-000000000002",
+          "name": "Instagram",
+          "description": "Includes demographics, promotions and marketing campaigns you've participated in, and info related to your usage of our websites and applications."
+        }
+      ]
     },
 
     {
       "id": "00000000-0000-0000-0000-000000000001",
       "name": "Profile and Engagement",
-      "description": "Includes demographics, promotions and marketing campaigns you've participated in, and info related to your usage of our websites and applications."
+      "description": "Includes demographics, promotions and marketing campaigns you've participated in, and info related to your usage of our websites and applications.",
+      "dataSources": [
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "name": "Facebook",
+          "description": "Includes contact information and preferences, devices used, and customer service records."
+        },
+
+        {
+          "id": "00000000-0000-0000-0000-000000000002",
+          "name": "Instagram",
+          "description": "Includes demographics, promotions and marketing campaigns you've participated in, and info related to your usage of our websites and applications."
+        }
+      ]
     },
 
     {
       "id": "00000000-0000-0000-0000-000000000002",
       "name": "Product history",
-      "description": "Your purchases and downloads of Samba TV goods and services."
+      "description": "Your purchases and downloads of Samba TV goods and services.",
+      "dataSources": []
     },
 
     {
       "id": "00000000-0000-0000-0000-000000000003",
       "name": "Content Viewing History",
-      "description": "Data related to your Samba applications streaming history, including advertisements"
+      "description": "Data related to your Samba applications streaming history, including advertisements",
+      "dataSources": []
     },
 
     {
       "id": "00000000-0000-0000-0000-000000000004",
       "name": "Financial information",
-      "description": "Billing history and payment methods."
+      "description": "Billing history and payment methods.",
+      "dataSources": []
     }
   ],
   "useCases": [
