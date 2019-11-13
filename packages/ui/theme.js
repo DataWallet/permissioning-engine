@@ -40,6 +40,9 @@ const defaults = {
 
 export const datawalletTheme = {
   global: {
+    size: {
+      xlarge: '600px',
+    },
     brandSettings: {
       logo: REPLACEMENTS.logo,
       background: REPLACEMENTS.background,

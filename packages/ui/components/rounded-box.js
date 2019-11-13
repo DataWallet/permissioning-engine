@@ -41,7 +41,6 @@ const RoundedBox = ({
     <Box
       style={{
         position: 'relative',
-        maxWidth: 650 /* TODO: remove this shite */,
       }}
       margin={{bottom: 'large'}}
       align="center"
