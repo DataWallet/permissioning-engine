@@ -31,7 +31,7 @@ export default function ResetScreen({
             border={{side: 'bottom', color: 'light-2'}}
           >
             <FormattedText
-              id="auth.forgot.title"
+              id="auth.reset.title"
               defaultMessage="Reset your password"
               size="xxlarge"
             />
@@ -89,7 +89,7 @@ export default function ResetScreen({
                       color="light-1"
                       label={
                         <FormattedText
-                          id="auth.forgot.btn"
+                          id="auth.reset.btn"
                           defaultMessage="Reset password"
                           color="light-1"
                         />
@@ -102,7 +102,7 @@ export default function ResetScreen({
                     plain
                     label={
                       <FormattedText
-                        id="auth.forgot.btn"
+                        id="auth.reset.btn"
                         defaultMessage="Back to login"
                         color="primary"
                         size="large"

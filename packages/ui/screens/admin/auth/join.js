@@ -34,7 +34,7 @@ export default function JoinScreen({
             border={{side: 'bottom', color: 'light-2'}}
           >
             <FormattedText
-              id="auth.forgot.title"
+              id="auth.join.title"
               defaultMessage="Join {companyName}"
               values={{companyName}}
               size="xxlarge"
@@ -101,7 +101,7 @@ export default function JoinScreen({
                       color="light-1"
                       label={
                         <FormattedText
-                          id="auth.forgot.btn"
+                          id="auth.join.btn"
                           defaultMessage="Create account with {companyName}"
                           values={{companyName}}
                           color="light-1"
@@ -115,7 +115,7 @@ export default function JoinScreen({
                     plain
                     label={
                       <FormattedText
-                        id="auth.forgot.btn"
+                        id="auth.join.btn"
                         defaultMessage="Back to login"
                         color="primary"
                         size="large"
