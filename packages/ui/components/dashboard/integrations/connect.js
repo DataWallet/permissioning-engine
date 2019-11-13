@@ -9,6 +9,7 @@ import Button from '../../button';
 export default function Connect({name, srcSet, onConnect}) {
   return (
     <RoundedBox
+      contentBoxStyle={{width: 'xlarge'}}
       headerPadding={{horizontal: 'large', bottom: 'large', top: 'medium'}}
       headerRender={() => (
         <Box direction="row" align="center" justify="between" width="600px">
