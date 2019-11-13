@@ -1,13 +1,7 @@
 import React, {useState, useCallback, useEffect} from 'react';
 import {bool, func} from 'prop-types';
 import {useHistory, useParams} from 'react-router-dom';
-import {Box, Keyboard, Text} from 'grommet';
-
-import RoundedBox from '@datawallet/ui/components/rounded-box';
-import FormField from '@datawallet/ui/components/form-field';
-import FormattedText from '@datawallet/ui/components/formatted-text';
-import Button from '@datawallet/ui/components/button';
-import AsyncButton from '@datawallet/ui/components/async-button';
+import ResetScreen from '@datawallet/ui/screens/admin/auth/reset';
 
 export default function Reset({
   getEmailWithResetToken,
@@ -58,108 +52,19 @@ export default function Reset({
   }, [email, getEmailWithResetToken, redirect, resetToken]);
 
   return (
-    <Box justify="center" align="center" height="100vh" flex={{grow: 1}}>
-      <RoundedBox
-        contentBoxStyle={{width: 'xlarge'}}
-        headerRender={() => (
-          <Box
-            pad={{horizontal: 'large', bottom: 'medium'}}
-            border={{side: 'bottom', color: 'light-2'}}
-          >
-            <FormattedText
-              id="auth.forgot.title"
-              defaultMessage="Reset your password"
-              size="xxlarge"
-            />
-          </Box>
-        )}
-        render={() => (
-          <Keyboard onEnter={onButtonClick}>
-            <Box pad={{horizontal: 'large', bottom: 'medium'}}>
-              <Box gap="medium">
-                <FormField
-                  name="email"
-                  placeholder="Email"
-                  readOnly
-                  disabled
-                  autoComplete={false}
-                  value={email}
-                />
-                <FormField
-                  disabled={toast}
-                  name="newPassword"
-                  placeholder="New password"
-                  onChange={e => setNewPassword(e.target.value)}
-                  value={newPassword}
-                  autoComplete="new-password"
-                  type="password"
-                />
-                <FormField
-                  disabled={toast}
-                  name="passwordRepeat"
-                  placeholder="Repeat new password"
-                  onChange={e => setPasswordRepeat(e.target.value)}
-                  value={passwordRepeat}
-                  autoComplete="new-password"
-                  type="password"
-                  error={
-                    passwordRepeat && passwordRepeat !== newPassword
-                      ? 'Both passwords must be identical'
-                      : error
-                  }
-                />
-              </Box>
-              <Box>
-                <Box
-                  pad={{top: 'large', bottom: 'medium'}}
-                  justify="between"
-                  align="center"
-                  direction="row"
-                >
-                  <Box>
-                    <AsyncButton
-                      disabled={disabled}
-                      pending={isAuthenticating}
-                      type="submit"
-                      primary
-                      color="light-1"
-                      label={
-                        <FormattedText
-                          id="auth.forgot.btn"
-                          defaultMessage="Reset password"
-                          color="light-1"
-                        />
-                      }
-                      onClick={onButtonClick}
-                    />
-                  </Box>
-                  <Button
-                    disabled={isAuthenticating}
-                    plain
-                    label={
-                      <FormattedText
-                        id="auth.forgot.btn"
-                        defaultMessage="Back to login"
-                        color="primary"
-                        size="large"
-                      />
-                    }
-                    onClick={() => redirect('/login')}
-                  />
-                </Box>
-                {toast && (
-                  <Box pad={{top: 'large', bottom: 'medium'}}>
-                    <Text color="primary" size="medium">
-                      {toast}
-                    </Text>
-                  </Box>
-                )}
-              </Box>
-            </Box>
-          </Keyboard>
-        )}
-      />
-    </Box>
+    <ResetScreen
+      email={email}
+      newPassword={newPassword}
+      onNewPasswordChange={setNewPassword}
+      passwordRepeat={passwordRepeat}
+      onPasswordRepeatChange={setPasswordRepeat}
+      error={error}
+      toast={toast}
+      onButtonClick={onButtonClick}
+      onBackToLogin={() => redirect('/login')}
+      disabled={disabled}
+      isAuthenticating={isAuthenticating}
+    />
   );
 }
 
