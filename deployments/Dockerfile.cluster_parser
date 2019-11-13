@@ -2,7 +2,8 @@ FROM node:10-alpine
 
 # Install C and wget
 RUN apk --no-cache add zip && \
-  npm install --quiet lerna -g
+  npm install --quiet lerna -g && \
+  curl -sfL https://install.goreleaser.com/github.com/tj/node-prune.sh | sh -s -- -b /bin/
 
 
 WORKDIR /usr/src/app
@@ -18,7 +19,8 @@ RUN lerna bootstrap \
   --scope=@datawallet/cosmos-lambda \
   --scope=@datawallet/constants \
   --scope=@datawallet/common \
-  --scope=@datawallet/bus-stop
+  --scope=@datawallet/bus-stop \
+  && /bin/node-prune
 
 ARG OUTPUT_FILENAME
 
