@@ -32,8 +32,6 @@ export default function Reset({
       if (newPassword && newPassword === passwordRepeat) {
         try {
           await onResetPassword({password: newPassword, token: resetToken});
-          setNewPassword('');
-          setPasswordRepeat('');
           // TODO: replace this by redirect to login + show notification
           setToast(
             'Your password was reset successfully. You can now login with your new password',
@@ -62,7 +60,7 @@ export default function Reset({
   return (
     <Box justify="center" align="center" height="100vh" flex={{grow: 1}}>
       <RoundedBox
-        contentBoxStyle={{width: '600px'}}
+        contentBoxStyle="large"
         headerRender={() => (
           <Box
             pad={{horizontal: 'large', bottom: 'medium'}}

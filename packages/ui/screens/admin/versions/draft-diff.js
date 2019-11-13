@@ -1,7 +1,7 @@
 /* eslint-disable react/forbid-prop-types */
-import React from 'react';
+import React, {useState} from 'react';
 import PropTypes from 'prop-types';
-import {Box} from 'grommet';
+import {Box, Keyboard, Markdown} from 'grommet';
 import values from 'lodash';
 import PureDataComponent from '../../../components/pure-data-component';
 import Button from '../../../components/button';
@@ -9,14 +9,31 @@ import FormattedText from '../../../components/formatted-text';
 import TextArea from '../../../components/text-area';
 import UseCaseDiffBox from './use-case-diff-box';
 import DiffBox from './diff-box';
+import ConfirmModal from '../../../modals/confirm';
+import FormField from '../../../components/form-field';
 
 export default function Diff({
   description,
   diff,
   onInputChange,
   onDeployClick,
+  fetching,
 }) {
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [password, setPassword] = useState('');
+  const [deployError, setDeployError] = useState(null);
   const noChanges = values(diff).every(x => x.length === 0);
+
+  async function onDeploy() {
+    if (password) {
+      try {
+        await onDeployClick({password});
+        setShowConfirmModal(false);
+      } catch (e) {
+        setDeployError(e.message);
+      }
+    }
+  }
   return (
     <Box>
       <Box
@@ -54,7 +71,7 @@ export default function Diff({
                   color="light-1"
                 />
               }
-              onClick={onDeployClick}
+              onClick={() => setShowConfirmModal(true)}
             />
           </Box>
         </Box>
@@ -91,6 +108,46 @@ export default function Diff({
           ))}
         </PureDataComponent>
       </Box>
+      {showConfirmModal && (
+        <ConfirmModal
+          disabled={fetching || !password}
+          confirmText={fetching ? 'Deploying…' : 'Deploy'}
+          cancelText="Cancel"
+          onDismiss={() => setShowConfirmModal(false)}
+          onConfirm={onDeploy}
+          renderHeader={() => (
+            <FormattedText
+              size="xxlarge"
+              weight="500"
+              margin={{bottom: 'xsmall'}}
+              id="deploy-modal-header"
+              defaultMessage="Confirm with password"
+            />
+          )}
+          renderBody={() => (
+            <Keyboard onEnter={onDeploy}>
+              <Box gap="large">
+                <FormattedText
+                  color="dark-1"
+                  id="deploy-modal-body"
+                  defaultMessage={`As you're about to change important information, for your security we require you to re-enter your **current** password.`}
+                  as={Markdown}
+                />
+                <FormField
+                  disabled={fetching}
+                  value={password}
+                  placeholder="Current password"
+                  error={deployError}
+                  onChange={evt => setPassword(evt.target.value)}
+                  type="password"
+                  autoComplete="current-password"
+                  name="current-password"
+                />
+              </Box>
+            </Keyboard>
+          )}
+        />
+      )}
     </Box>
   );
 }
@@ -98,6 +155,7 @@ export default function Diff({
 Diff.defaultProps = {
   description: '',
   diff: {},
+  fetching: false,
 };
 
 Diff.propTypes = {
@@ -110,4 +168,5 @@ Diff.propTypes = {
   }),
   onInputChange: PropTypes.func.isRequired,
   onDeployClick: PropTypes.func.isRequired,
+  fetching: PropTypes.bool,
 };

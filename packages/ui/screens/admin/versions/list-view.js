@@ -2,17 +2,36 @@
 import React, {useState} from 'react';
 import PropTypes from 'prop-types';
 import {withRouter} from 'react-router';
-import {Box, Text} from 'grommet';
+import {Box, Text, Keyboard, Markdown} from 'grommet';
 import keys from 'lodash/keys';
 import DefaultPopoverMenu from '../../../components/popover-menu';
 import FormattedText from '../../../components/formatted-text';
 
 import ConfirmModal from '../../../modals/confirm';
+import FormField from '../../../components/form-field';
 
-// eslint-disable-next-line react/prop-types
-const ListView = ({history: {push: redirect}, data, onRestoreClick}) => {
+const ListView = ({
+  // eslint-disable-next-line react/prop-types
+  history: {push: redirect},
+  data,
+  onRestoreClick,
+  fetching,
+}) => {
   const [confirm, setConfirmModalOpen] = useState(null);
+  const [password, setPassword] = useState('');
+  const [deployError, setDeployError] = useState(null);
   const [selectedVersionId, setSelectedVersionId] = useState(null);
+
+  async function onRestoreDraft() {
+    if (password) {
+      try {
+        await onRestoreClick({id: selectedVersionId, password});
+        setConfirmModalOpen(null);
+      } catch (e) {
+        setDeployError(e.message);
+      }
+    }
+  }
   const dataKeys = keys(data).sort(
     (a, b) =>
       new Date(data[a].createdAt).getTime() -
@@ -99,10 +118,10 @@ const ListView = ({history: {push: redirect}, data, onRestoreClick}) => {
         })}
       {confirm && (
         <ConfirmModal
-          onConfirm={() => {
-            onRestoreClick({id: selectedVersionId});
-            setConfirmModalOpen(null);
-          }}
+          disabled={fetching || !password}
+          confirmText={fetching ? 'Restoring…' : 'Restore'}
+          cancelText="Cancel"
+          onConfirm={onRestoreDraft}
           renderHeader={() => (
             <Box>
               <FormattedText
@@ -115,16 +134,34 @@ const ListView = ({history: {push: redirect}, data, onRestoreClick}) => {
             </Box>
           )}
           renderBody={() => (
-            <Box>
-              <FormattedText
-                size="large"
-                weight="500"
-                color="dark-2"
-                margin={{bottom: 'xsmall'}}
-                id="warning-confirmation.subtitle"
-                defaultMessage="Any unsaved work will be lost!"
-              />
-            </Box>
+            <Keyboard onEnter={onRestoreDraft}>
+              <Box gap="large">
+                <FormattedText
+                  size="large"
+                  weight="500"
+                  color="dark-2"
+                  margin={{bottom: 'xsmall'}}
+                  id="warning-confirmation.subtitle"
+                  defaultMessage="Any unsaved work will be lost!"
+                />
+                <FormattedText
+                  color="dark-1"
+                  id="deploy-modal-body"
+                  defaultMessage={`As you're about to change important information, for your security we require you to re-enter your **current** password.`}
+                  as={Markdown}
+                />
+                <FormField
+                  disabled={fetching}
+                  value={password}
+                  placeholder="Current password"
+                  error={deployError}
+                  onChange={evt => setPassword(evt.target.value)}
+                  type="password"
+                  autoComplete="current-password"
+                  name="current-password"
+                />
+              </Box>
+            </Keyboard>
           )}
           onDismiss={() => setConfirmModalOpen(null)}
           alert
@@ -136,10 +173,13 @@ const ListView = ({history: {push: redirect}, data, onRestoreClick}) => {
 
 ListView.defaultProps = {
   data: {},
+  fetching: false,
 };
 
 ListView.propTypes = {
   data: PropTypes.object,
+  fetching: PropTypes.bool,
+  onRestoreClick: PropTypes.func.isRequired,
 };
 
 export default withRouter(ListView);

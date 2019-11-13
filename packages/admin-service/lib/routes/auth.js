@@ -1,6 +1,5 @@
 import {Router} from 'express';
 import passport from 'passport';
-import debugConfig from 'debug';
 import isAfter from 'date-fns/isAfter';
 import {isUUID} from 'validator';
 
@@ -9,15 +8,13 @@ import * as strategies from '../strategies';
 import {createJWT, verifyJWT} from '../strategies/jwt';
 import {server, passport as passportConfig} from '../config';
 import {
-  createUser,
   findUser,
   verifyPassword,
   requestPasswordResetToken,
-  resetPassword,
+  updateUser,
 } from '../models/user';
 import sendEmail from '../services/email';
-
-const debug = debugConfig('admin-service:routes:auth');
+import {findByUserId} from '../models/company';
 
 const router = Router();
 
@@ -57,17 +54,6 @@ Object.keys(strategies)
       },
     );
   });
-
-// TODO -> join
-router.post('/register', async (req, res) => {
-  try {
-    await createUser(req.body);
-    res.status(204).send();
-  } catch (err) {
-    debug(err);
-    res.status(500).json({code: 500, error: err.message});
-  }
-});
 
 router.post('/login', async (req, res) => {
   const {email, password} = req.body;
@@ -154,8 +140,13 @@ router.post('/reset', async (req, res) => {
     });
     return;
   }
-
-  await resetPassword(user.id, password);
+  await updateUser(user.id, {
+    password,
+    resetPwdToken: null,
+    resetPwdExp: null,
+    // set confirmToken since they received a resetPwd email
+    confirmToken: null,
+  });
   res.status(204).send();
 });
 
@@ -180,6 +171,70 @@ router.get('/email/:resetToken', async (req, res) => {
   }
 
   res.json(user.email);
+});
+
+router.get('/info/:confirmToken', async (req, res) => {
+  const {confirmToken} = req.params;
+  if (
+    !confirmToken ||
+    typeof confirmToken !== 'string' ||
+    !isUUID(confirmToken, '4')
+  ) {
+    res
+      .status(401)
+      .json({code: 401, error: `A valid invite token is required`});
+    return;
+  }
+
+  const user = await findUser({confirmToken});
+  if (!user) {
+    res.status(404).json({
+      code: 404,
+      error: `No user found with that token, did you already create an account with that token?`,
+    });
+    return;
+  }
+
+  const company = await findByUserId(user.id);
+  res.json({
+    email: user.email,
+    companyName: company.name,
+  });
+});
+
+router.post('/join', async (req, res) => {
+  const {token, password, name} = req.body;
+
+  if (!name || typeof name !== 'string') {
+    res.status(401).json({code: 401, error: 'Name is required'});
+    return;
+  }
+  if (!password || typeof password !== 'string') {
+    res.status(401).json({code: 401, error: 'Password is required'});
+    return;
+  }
+  if (!token || typeof token !== 'string' || !isUUID(token, '4')) {
+    res
+      .status(401)
+      .json({code: 401, error: `A valid invite token is required`});
+    return;
+  }
+
+  const user = await findUser({confirmToken: token});
+  if (!user) {
+    res.status(404).json({
+      code: 404,
+      error: `No user found with that token, did you already create an account with that token?`,
+    });
+    return;
+  }
+
+  await updateUser(user.id, {
+    password,
+    name,
+    confirmToken: null,
+  });
+  res.status(204).send();
 });
 
 router.get('/certs', async (req, res) => {

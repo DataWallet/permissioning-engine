@@ -9,6 +9,7 @@ import Integrations from './containers/integrations';
 import Login from './containers/auth/login';
 import Forgot from './containers/auth/forgot';
 import Reset from './containers/auth/reset';
+import Join from './containers/auth/join';
 import Logout from './containers/auth/logout';
 import Permissions from './containers/permissions';
 import DataObjects from './containers/data-objects';
@@ -38,6 +39,8 @@ function App({intl}) {
     requestEmailResetLink,
     getEmailWithToken,
     resetPasswordWithToken,
+    getInfoWithToken,
+    onJoinWithToken,
   } = Authentication.useContainer();
   const {user, fetchUser} = User.useContainer();
   const {company, fetchCompany} = Company.useContainer();
@@ -107,7 +110,6 @@ function App({intl}) {
               />
             )}
           />
-          ,
           <Route
             exact
             path="/reset/:resetToken"
@@ -116,6 +118,17 @@ function App({intl}) {
                 getEmailWithResetToken={getEmailWithToken}
                 isAuthenticating={authenticating}
                 onResetPassword={resetPasswordWithToken}
+              />
+            )}
+          />
+          <Route
+            exact
+            path="/join/:inviteToken"
+            render={() => (
+              <Join
+                getInfoWithInviteToken={getInfoWithToken}
+                isAuthenticating={authenticating}
+                onJoin={onJoinWithToken}
               />
             )}
           />

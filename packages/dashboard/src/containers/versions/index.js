@@ -38,7 +38,13 @@ function DeployContainer({history: {push: redirect}}) {
     dataDisplayOrder,
     fetchDataDisplayOrder,
   } = DataDisplayOrder.useContainer();
-  const {drafts, fetchDrafts, createDraft, restore} = DraftState.useContainer();
+  const {
+    drafts,
+    fetchDrafts,
+    createDraft,
+    restore,
+    fetching: fetchingDraft,
+  } = DraftState.useContainer();
   const [diff, setDiff] = useState(DEFAULT_DIFF);
   const [form, setForm] = useState(DEFAULT_FORM);
   const fetchEverything = useCallback(() => {
@@ -126,7 +132,7 @@ function DeployContainer({history: {push: redirect}}) {
     setForm({description: evt.target.value});
   };
 
-  const onDeploy = () => {
+  const onDeploy = async ({password}) => {
     const {description} = form;
     const draftJson = {
       categories: R.values(categories),
@@ -135,7 +141,8 @@ function DeployContainer({history: {push: redirect}}) {
       useCases: R.values(allUseCases).map(uc => ({...uc, name: uc.title})),
       dataDisplayOrder,
     };
-    createDraft({
+    await createDraft({
+      password,
       description,
       companyId: company.id,
       draftJson,
@@ -145,19 +152,26 @@ function DeployContainer({history: {push: redirect}}) {
     redirect('/history/versions', {tab: 'versions'});
   };
 
-  const handleVersionRestore = async ({id}) => {
-    await restore({versionId: id});
+  const handleVersionRestore = async ({password, id}) => {
+    await restore({password, versionId: id});
     fetchEverything();
   };
 
   const Components = {
-    versions: <ListView data={drafts} onRestoreClick={handleVersionRestore} />,
+    versions: (
+      <ListView
+        data={drafts}
+        onRestoreClick={handleVersionRestore}
+        fetching={fetchingDraft}
+      />
+    ),
     deploy: (
       <Deploy
         onInputChange={onInputChange}
         description={form.description}
         diff={diff}
         onDeployClick={onDeploy}
+        fetching={fetchingDraft}
       />
     ),
   };
