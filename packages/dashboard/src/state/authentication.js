@@ -124,7 +124,7 @@ export function useAuthentication() {
     }
   }, []);
 
-  const getInfowithToken = useCallback(async token => {
+  const getInfoWithToken = useCallback(async token => {
     const response = await fetch(`auth/info/${token}`);
 
     if (!response.ok) {
@@ -186,7 +186,7 @@ export function useAuthentication() {
     requestEmailResetLink,
     getEmailWithToken,
     resetPasswordWithToken,
-    getInfowithToken,
+    getInfoWithToken,
     onJoinWithToken,
   };
 }

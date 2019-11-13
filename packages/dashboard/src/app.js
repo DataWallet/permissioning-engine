@@ -39,7 +39,7 @@ function App({intl}) {
     requestEmailResetLink,
     getEmailWithToken,
     resetPasswordWithToken,
-    getInfowithToken,
+    getInfoWithToken,
     onJoinWithToken,
   } = Authentication.useContainer();
   const {user, fetchUser} = User.useContainer();
@@ -126,7 +126,7 @@ function App({intl}) {
             path="/join/:inviteToken"
             render={() => (
               <Join
-                getInfoWithInviteToken={getInfowithToken}
+                getInfoWithInviteToken={getInfoWithToken}
                 isAuthenticating={authenticating}
                 onJoin={onJoinWithToken}
               />
