@@ -159,7 +159,8 @@ all-services: deps initialize-database
 		--scope=@datawallet/permission-settings-service \
 		--scope=@datawallet/data-upload-service \
 		--scope=@datawallet/admin-service \
-		--scope=@datawallet/request-service
+		--scope=@datawallet/request-service \
+		--scope=@datawallet/watcher-lambda
 
 .PHONE: all-frontends
 all-frontends: deps

@@ -94,6 +94,12 @@
       "source": ".",
       "buildArgs": {},
       "Dockerfile": "deployments/Dockerfile.cluster_parser"
+    },
+    {
+      "name": "tf_bus_messages_watcher",
+      "source": ".",
+      "buildArgs": {},
+      "Dockerfile": "deployments/Dockerfile.watcher"
     }
   ]
 }
