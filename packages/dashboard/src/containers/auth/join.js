@@ -2,28 +2,25 @@ import React, {useState, useCallback, useEffect} from 'react';
 import {bool, func} from 'prop-types';
 import {useHistory, useParams} from 'react-router-dom';
 import JoinScreen from '@datawallet/ui/screens/admin/auth/join';
+import Notifications from '../../state/notifications';
 
 export default function Join({
   getInfoWithInviteToken,
   isAuthenticating,
   onJoin,
 }) {
+  const {notify} = Notifications.useContainer();
   const [email, setEmail] = useState('');
   const [companyName, setCompanyName] = useState('…');
   const [newPassword, setNewPassword] = useState('');
   const [passwordRepeat, setPasswordRepeat] = useState('');
   const [name, setName] = useState('');
   const [error, setError] = useState(null);
-  const [toast, setToast] = useState(null);
   const {push: redirect} = useHistory();
   const {inviteToken} = useParams();
 
   const disabled =
-    isAuthenticating ||
-    !newPassword ||
-    newPassword !== passwordRepeat ||
-    !name ||
-    toast;
+    isAuthenticating || !newPassword || newPassword !== passwordRepeat || !name;
 
   const onButtonClick = useCallback(
     async evt => {
@@ -32,16 +29,18 @@ export default function Join({
       if (name && newPassword && newPassword === passwordRepeat) {
         try {
           await onJoin({password: newPassword, token: inviteToken, name});
-          // TODO: replace this by redirect to login + show notification
-          setToast(
-            'Your account was created successfully. You can now login with your newly created credentials',
-          );
+          redirect('/login');
+          notify({
+            message:
+              'Your account was created successfully. You can now login with your newly created credentials',
+            type: 'SUCCESS',
+          });
         } catch (err) {
           setError(err.message);
         }
       }
     },
-    [inviteToken, name, newPassword, onJoin, passwordRepeat],
+    [inviteToken, name, newPassword, notify, onJoin, passwordRepeat, redirect],
   );
 
   useEffect(() => {
@@ -71,7 +70,6 @@ export default function Join({
       onChangePasswordRepeat={setPasswordRepeat}
       name={name}
       onChangeName={setName}
-      toast={toast}
       error={error}
       disabled={disabled}
       isAuthenticating={isAuthenticating}

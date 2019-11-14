@@ -15,6 +15,7 @@ const colors = {
 const DEFAULT_TIMEOUT = 5000;
 const Container = styled(Box)`
   position: fixed;
+  z-index: 100;
   right: 0;
   top: 65px;
   min-width: 22em;
@@ -29,11 +30,15 @@ const Item = styled(Box)`
 
 export default function Notification({onDismiss, notifications}) {
   useEffect(() => {
-    const dismiss = setTimeout(() => {
-      onDismiss({index: 0});
-    }, DEFAULT_TIMEOUT);
+    if (notifications.length === 0) {
+      return;
+    }
+
+    const dismiss = setTimeout(() => onDismiss({index: 0}), DEFAULT_TIMEOUT);
+    // eslint-disable-next-line consistent-return
     return () => clearTimeout(dismiss);
-  }, [notifications, onDismiss]);
+  }, [notifications.length, onDismiss]);
+
   return (
     <Container>
       <AnimatePresence initial={false}>
@@ -51,9 +56,13 @@ export default function Notification({onDismiss, notifications}) {
                   <Box pad={{vertical: 'medium', left: 'small'}}>{icon}</Box>
                 )}
                 <Box pad={{vertical: 'medium', left: 'small'}}>
-                  <Text weight={500} color="light-1">
-                    {message}
-                  </Text>
+                  {typeof message === 'string' ? (
+                    <Text weight={500} color="light-1">
+                      {message}
+                    </Text>
+                  ) : (
+                    message
+                  )}
                 </Box>
                 <Box pad={{top: 'xsmall', horizontal: 'small'}}>
                   <Button
@@ -81,9 +90,9 @@ Notification.propTypes = {
   notifications: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.number,
-      message: PropTypes.string,
+      message: PropTypes.node,
       type: PropTypes.string,
-      icon: PropTypes.Node,
+      icon: PropTypes.node,
     }),
   ),
 };

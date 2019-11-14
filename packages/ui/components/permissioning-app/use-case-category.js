@@ -38,7 +38,7 @@ const UseCaseCategory = ({name, description, id, isLast}) => {
         align="start"
         isLast={isLast}
       >
-        <Box>
+        <Box flex="grow">
           <TextBox margin={{vertical: 'small'}}>
             <Text size="large" weight={500}>
               {name}

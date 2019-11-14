@@ -66,7 +66,7 @@ const DataPointGroups = ({
           justify="between"
           align="start"
         >
-          <Box>
+          <Box flex="grow">
             <TextBox
               margin={{vertical: 'small'}}
               pad={{bottom: 'small', top: 'medium'}}
