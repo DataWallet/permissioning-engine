@@ -1,3 +1,3 @@
 const watcher = require('esm')(module)('./lib');
 
-exports.handler = watcher;
+exports.handler = () => watcher.default();
