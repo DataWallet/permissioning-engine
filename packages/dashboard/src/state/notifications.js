@@ -7,9 +7,12 @@ export function useNotifications() {
   const [notifications, setNotifications] = useState([]);
 
   /**
-   * @param {string} message
-   * @param {('SUCCESS'| 'ALERT' | 'DETAIL')} type
-   * @param {Node} icon
+   *
+   * @param {{
+   * icon?: import('react').ReactNode
+   * message: import('react').ReactNode
+   * type: 'SUCCESS'| 'ALERT' | 'DETAIL'
+   * }} param0
    */
   const notify = ({icon, message, type}) => {
     setNotifications([
@@ -21,12 +24,9 @@ export function useNotifications() {
   /**
    * @param {number} index
    */
-  const clear = useCallback(
-    ({index}) => {
-      setNotifications(R.remove(index, 1, notifications));
-    },
-    [notifications],
-  );
+  const clear = useCallback(({index}) => {
+    setNotifications(R.remove(index, 1));
+  }, []);
 
   return {
     notifications,

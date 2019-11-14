@@ -83,9 +83,7 @@ function App({intl}) {
       }}
       minBoxHeight="100vh"
     >
-      {notifications.length > 0 && (
-        <Notification notifications={notifications} onDismiss={clear} />
-      )}
+      <Notification notifications={notifications} onDismiss={clear} />
       <Helmet
         title={intl.formatMessage({
           id: 'app.title',

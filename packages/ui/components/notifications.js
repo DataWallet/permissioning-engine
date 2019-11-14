@@ -29,9 +29,12 @@ const Item = styled(Box)`
 
 export default function Notification({onDismiss, notifications}) {
   useEffect(() => {
-    const dismiss = setTimeout(() => {
-      onDismiss({index: 0});
-    }, DEFAULT_TIMEOUT);
+    if (notifications.length === 0) {
+      return;
+    }
+
+    const dismiss = setTimeout(() => onDismiss({index: 0}), DEFAULT_TIMEOUT);
+    // eslint-disable-next-line consistent-return
     return () => clearTimeout(dismiss);
   }, [notifications, onDismiss]);
   return (
