@@ -13,6 +13,7 @@ import createExpressApp from '@datawallet/common/node/service-base';
 import * as strategies from './strategies';
 import * as routes from './routes';
 import cosmosNewRequestOkHandler from './bus-handlers/cosmos-new-request-ok';
+import cosmosUserChoiceChangeOKHandler from './bus-handlers/cosmos-user-choice-change-ok';
 import cosmosPublishedDraftSuccessHandler from './bus-handlers/published-draft-success';
 
 const serviceName = 'admin-service';
@@ -24,6 +25,7 @@ createExpressApp({
   port: server.port,
   busMessagesHandlers: {
     [TOPICS.COSMOS_NEW_REQUEST_OK]: cosmosNewRequestOkHandler,
+    [TOPICS.COSMOS_USER_CHOICE_CHANGE_OK]: cosmosUserChoiceChangeOKHandler,
     [TOPICS.PUBLISHED_DRAFT_SUCCESS]: cosmosPublishedDraftSuccessHandler,
   },
   passportStrategies: strategies,

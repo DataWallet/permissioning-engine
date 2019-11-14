@@ -8,6 +8,28 @@ import fetch from '../reading-service-fetch';
 
 const router = Router();
 
+function userChoice(optIn) {
+  return wrapRoute(async (req, res) => {
+    const {userId} = req.params;
+    const {companyId, email} = req.user;
+    const useCaseIds = req.body;
+    await Promise.all(
+      useCaseIds.map(useCaseId =>
+        send(
+          UserChoiceChange.serialize({
+            companyId,
+            optIn,
+            useCaseId,
+            userId,
+            email,
+          }),
+        ),
+      ),
+    );
+    res.status(201).send();
+  });
+}
+
 router
   .use(passport.authenticate('jwt', {session: false}))
   .get(
@@ -23,46 +45,12 @@ router
   .post(
     '/:userId/opt-out-from-use-cases',
     passport.authenticate('jwt', {session: false}),
-    wrapRoute(async (req, res) => {
-      const {userId} = req.params;
-      const {companyId} = req.user;
-      const useCaseIds = req.body;
-      await Promise.all(
-        useCaseIds.map(useCaseId =>
-          send(
-            UserChoiceChange.serialize({
-              companyId,
-              optIn: false,
-              useCaseId,
-              userId,
-            }),
-          ),
-        ),
-      );
-      res.status(201).send();
-    }),
+    userChoice(false),
   )
   .post(
     '/:userId/opt-in-to-use-cases',
     passport.authenticate('jwt', {session: false}),
-    wrapRoute(async (req, res) => {
-      const {userId} = req.params;
-      const {companyId} = req.user;
-      const useCaseIds = req.body;
-      await Promise.all(
-        useCaseIds.map(useCaseId =>
-          send(
-            UserChoiceChange.serialize({
-              companyId,
-              optIn: true,
-              useCaseId,
-              userId,
-            }),
-          ),
-        ),
-      );
-      res.status(201).send();
-    }),
+    userChoice(true),
   );
 
 export default router;
