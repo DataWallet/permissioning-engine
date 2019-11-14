@@ -12,6 +12,7 @@ import DataDisplayOrder from '../../state/data-display-order';
 import User from '../../state/user';
 import Company from '../../state/company';
 import SectionFormContainer from '../section-form';
+import Notification from '../../state/notifications';
 
 function DataSources({history: {push: redirect}}) {
   const {user} = User.useContainer();
@@ -26,6 +27,7 @@ function DataSources({history: {push: redirect}}) {
     editDataDisplayOrder,
     fetchDataDisplayOrder,
   } = DataDisplayOrder.useContainer();
+  const {notify} = Notification.useContainer();
 
   useEffect(() => {
     fetchDataSources();
@@ -34,6 +36,7 @@ function DataSources({history: {push: redirect}}) {
 
   const onDataDragEnd = ({dataKey, list}) => {
     editDataDisplayOrder({companyId: company.id, list, dataKey});
+    notify({message: 'Display order changed successfully!', type: 'SUCCESS'});
   };
 
   return (
@@ -66,7 +69,13 @@ function DataSources({history: {push: redirect}}) {
                 dataKey="dataSources"
                 onSectionEditClick={() => redirect(`/data-sources/section/2`)}
                 onDataEditClick={({id}) => redirect(`/data-sources/form/${id}`)}
-                onDataDeleteClick={({id}) => deleteDataSource({id})}
+                onDataDeleteClick={({id}) => {
+                  deleteDataSource({id});
+                  notify({
+                    message: 'Data source deleted successfuly!',
+                    type: 'SUCCESS',
+                  });
+                }}
                 sectionTitle="Data sources"
                 sectionDescription={R.path(
                   ['personalization', 'sections', 2],

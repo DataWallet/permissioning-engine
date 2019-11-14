@@ -25,7 +25,7 @@ export default function Configure({
 }) {
   return (
     <RoundedBox
-      contentBoxStyle={{width: 'large', pad: {top: 'large'}}}
+      contentBoxStyle={{width: 'xlarge', pad: {top: 'large'}}}
       render={() => (
         <ConfigurationBox
           id={configBoxId}

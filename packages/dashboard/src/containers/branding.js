@@ -2,9 +2,11 @@ import React, {useState, useEffect} from 'react';
 import Brand from '@datawallet/ui/screens/admin/brand';
 import * as R from 'ramda';
 import Theme from '../state/theme';
+import Notification from '../state/notifications';
 
 export default function Branding() {
   const {theme, saveTheme, saveImage, uploadingImages} = Theme.useContainer();
+  const {notify} = Notification.useContainer();
 
   const [state, setState] = useState({
     primary: theme.global.colors.primary,
@@ -55,8 +57,17 @@ export default function Branding() {
     <Brand
       logo={theme.global.brandSettings.logo.image}
       backgroundImage={theme.global.brandSettings.background.image}
-      onLogoChange={file => saveImage('logoImage', file)}
-      onBackgroundImageChange={file => saveImage('backgroundImage', file)}
+      onLogoChange={file => {
+        saveImage('logoImage', file);
+        notify({message: 'Logo changed successfully!', type: 'SUCCESS'});
+      }}
+      onBackgroundImageChange={file => {
+        saveImage('backgroundImage', file);
+        notify({
+          message: 'Background image changed successfully!',
+          type: 'SUCCESS',
+        });
+      }}
       isLogoUploading={uploadingImages.logoImage}
       isBackgroundImageUpload={uploadingImages.backgroundImage}
       opacity={state.backgroundOpacity}

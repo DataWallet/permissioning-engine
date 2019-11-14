@@ -5,6 +5,7 @@ import DataSourceForm from '@datawallet/ui/screens/admin/configure/create-data-s
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
 import DataSourcesState from '../../state/data-sources';
+import Notification from '../../state/notifications';
 
 const DEFAULT_FORM = {id: null, title: '', description: ''};
 
@@ -26,6 +27,8 @@ function DataSourceFormContainer({
     setForm(DEFAULT_FORM);
   };
 
+  const {notify} = Notification.useContainer();
+
   useEffect(() => {
     setForm(dataSources[dataSourceId] || DEFAULT_FORM);
   }, [dataSources, dataSourceId]);
@@ -34,8 +37,10 @@ function DataSourceFormContainer({
     const {id} = form;
     if (id) {
       editDataSource(form);
+      notify({message: 'Data source edited successfully!', type: 'SUCCESS'});
     } else {
       createDataSource(form);
+      notify({message: 'Data source added successfully!', type: 'SUCCESS'});
     }
     resetForm();
     redirect('/data-sources');

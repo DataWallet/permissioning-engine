@@ -17,6 +17,7 @@ import DataPointGroups from '../../state/data-point-groups';
 import DataSources from '../../state/data-sources';
 import DataDisplayOrder from '../../state/data-display-order';
 import DraftState from '../../state/draft';
+import Notification from '../../state/notifications';
 
 const DEFAULT_FORM = {description: ''};
 const DEFAULT_DIFF = {
@@ -26,6 +27,7 @@ const DEFAULT_DIFF = {
   useCases: [],
 };
 function DeployContainer({history: {push: redirect}}) {
+  const {notify} = Notification.useContainer();
   const {company} = Company.useContainer();
   const {categories, fetchCategories} = UseCaseCategories.useContainer();
   const {allUseCases, fetchAllUseCases} = UseCaseState.useContainer();
@@ -150,11 +152,13 @@ function DeployContainer({history: {push: redirect}}) {
     });
     setForm(DEFAULT_FORM);
     redirect('/history/versions', {tab: 'versions'});
+    notify({message: 'Deployed successfully!', type: 'SUCCESS'});
   };
 
   const handleVersionRestore = async ({password, id}) => {
     await restore({password, versionId: id});
     fetchEverything();
+    notify({message: 'Version restored!', type: 'SUCCESS'});
   };
 
   const Components = {

@@ -12,6 +12,7 @@ import User from '../../state/user';
 import Company from '../../state/company';
 import DataPointGroupsContainer from './data-point-groups-form';
 import SectionFormContainer from '../section-form';
+import Notification from '../../state/notifications';
 
 function DataObjects({history: {push: redirect}}) {
   const {user} = User.useContainer();
@@ -26,6 +27,7 @@ function DataObjects({history: {push: redirect}}) {
     editDataDisplayOrder,
     fetchDataDisplayOrder,
   } = DataDisplayOrder.useContainer();
+  const {notify} = Notification.useContainer();
 
   useEffect(() => {
     fetchDataPointGroups();
@@ -34,6 +36,10 @@ function DataObjects({history: {push: redirect}}) {
 
   const onDataDragEnd = ({dataKey, list}) => {
     editDataDisplayOrder({companyId: company.id, list, dataKey});
+    notify({
+      message: 'Display order changed successfully!',
+      type: 'SUCCESS',
+    });
   };
 
   return (
@@ -65,7 +71,13 @@ function DataObjects({history: {push: redirect}}) {
                 onDataDragEnd={onDataDragEnd}
                 dataKey="dataPointGroups"
                 onDataEditClick={({id}) => redirect(`/data-objects/form/${id}`)}
-                onDataDeleteClick={({id}) => deleteDataPointGroups({id})}
+                onDataDeleteClick={({id}) => {
+                  deleteDataPointGroups({id});
+                  notify({
+                    message: 'Data object deleted successfuly!',
+                    type: 'SUCCESS',
+                  });
+                }}
                 sectionTitle="Your data"
                 onSectionEditClick={() => redirect(`/data-objects/section/1`)}
                 sectionDescription={R.path(

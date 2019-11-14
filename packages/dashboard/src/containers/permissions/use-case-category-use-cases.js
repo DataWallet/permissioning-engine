@@ -6,6 +6,7 @@ import UseCase from '@datawallet/ui/components/dashboard/use-case';
 import Back from '@datawallet/ui/components/back';
 import UseCaseCategories from '../../state/use-case-categories';
 import UseCaseState from '../../state/use-cases';
+import Notification from '../../state/notifications';
 
 function UseCaseCategory({
   match: {
@@ -27,6 +28,7 @@ function UseCaseCategory({
   } = UseCaseState.useContainer();
 
   const [selectedCategory, setSelectedCategory] = useState(null);
+  const {notify} = Notification.useContainer();
 
   useEffect(() => {
     setSelectedCategory(categories[useCaseCategoryId]);
@@ -40,6 +42,10 @@ function UseCaseCategory({
 
   const handleUseCaseToggleChange = ({useCaseId, checked, ...useCase}) => {
     editUseCase({id: useCaseId, optInByDefault: checked, ...useCase});
+    notify({
+      message: 'Use case default settings changed successfully!',
+      type: 'SUCCESS',
+    });
   };
 
   const onDataDragEnd = ({list}) => {
@@ -47,6 +53,7 @@ function UseCaseCategory({
       id: useCaseCategoryId,
       useCasesDisplayOrder: list,
     });
+    notify({message: 'Display order changed successfully!', type: 'SUCCESS'});
   };
 
   return (
@@ -72,7 +79,10 @@ function UseCaseCategory({
               selectedCategory.id}/use-cases/form/${id}`,
           )
         }
-        onDataDeleteClick={({id}) => deleteUseCase({id, useCaseCategoryId})}
+        onDataDeleteClick={({id}) => {
+          deleteUseCase({id, useCaseCategoryId});
+          notify({message: 'Use case deleted successfully!', type: 'SUCCESS'});
+        }}
         dataDisplayOrder={
           selectedCategory ? selectedCategory.useCasesDisplayOrder : []
         }

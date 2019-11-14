@@ -5,6 +5,7 @@ import UseCaseForm from '@datawallet/ui/screens/admin/configure/create-use-case'
 import Back from '@datawallet/ui/components/back';
 import DataPointGroups from '../../state/data-point-groups';
 import UseCaseContainer from '../../state/use-cases';
+import Notification from '../../state/notifications';
 
 function UseCase({
   match: {
@@ -17,6 +18,7 @@ function UseCase({
     createUseCase,
     editUseCase,
   } = UseCaseContainer.useContainer();
+  const {notify} = Notification.useContainer();
 
   const {
     dataPointGroups,
@@ -74,6 +76,7 @@ function UseCase({
 
     if (form.id) {
       await editUseCase({...form, dataPointGroups: dpg});
+      notify({message: 'Use case edited successfully!', type: 'SUCCESS'});
       return redirect(
         `/permissions/use-case-categories/${useCaseCategoryId}/use-cases`,
       );
@@ -83,6 +86,7 @@ function UseCase({
       useCaseCategoryId,
       dataPointGroups: dpg,
     });
+    notify({message: 'Use case added successfully!', type: 'SUCCESS'});
     return redirect(
       `/permissions/use-case-categories/${useCaseCategoryId}/use-cases`,
     );
