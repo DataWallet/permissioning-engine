@@ -1,8 +1,8 @@
 import {saveMessage} from '../models/message';
 
-export default function({log}) {
+export default function({log, topic}) {
   return async function allMessagesHandler({correlationId, body}, {accept}) {
-    log(`handling ${body.topic} message - ${correlationId}`);
+    log(`handling ${topic} message - ${correlationId}`);
     await saveMessage({correlationId, body});
     accept();
   };

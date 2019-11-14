@@ -1,8 +1,8 @@
 import {saveError} from '../models/error';
 
-export default function({log}) {
+export default function({log, topic}) {
   return async function errorHandler({correlationId, body}, {accept}) {
-    log(`handling ${body.topic} message - ${correlationId}`);
+    log(`handling ${topic} message - ${correlationId}`);
     const {
       logs,
       error: {message, stack},

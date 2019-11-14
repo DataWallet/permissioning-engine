@@ -29,10 +29,13 @@ export default async function watcher(timeout = 1000 * 60) {
     .reduce(
       (accum, key) => ({
         ...accum,
-        [TOPICS[key]]: allMessagesHandler,
+        [TOPICS[key]]: allMessagesHandler({log, topic: TOPICS[key]}),
       }),
       {
-        [TOPICS.INTERNAL_ERROR]: internalErrorHandler,
+        [TOPICS.INTERNAL_ERROR]: internalErrorHandler({
+          log,
+          topic: TOPICS.INTERNAL_ERROR,
+        }),
       },
     );
 
