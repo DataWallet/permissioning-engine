@@ -8,6 +8,7 @@ import values from 'lodash/values';
 import Authentication from '../authentication';
 import Company from '../company';
 import UseCases from '../use-cases';
+import Notifications from '../notifications';
 
 function hasChanged(apiSettings, synced) {
   const apiSynced = get(apiSettings, 'hubspot.permissions.synced', {});
@@ -73,6 +74,7 @@ export function useHubspot() {
   } = Company.useContainer();
 
   const {fetch} = Authentication.useContainer();
+  const {notify} = Notifications.useContainer();
   const {allUseCases, fetchAllUseCases} = UseCases.useContainer();
 
   const [synced, setSynced] = useState({});
@@ -109,13 +111,15 @@ export function useHubspot() {
 
   const canSave = !savingApiSettings && hasChanged(apiSettings, synced);
 
-  const onSaveSynced = useCallback(() => {
-    saveApiSettings('hubspot', {
+  const onSaveSynced = useCallback(async () => {
+    await saveApiSettings('hubspot', {
       requestType: 'permissions',
       synced,
       customProps,
     });
-  }, [saveApiSettings, synced, customProps]);
+
+    notify({message: 'Hubspot settings were successfully saved'});
+  }, [saveApiSettings, synced, notify, customProps]);
 
   const onSubmitSynced = useCallback(
     (useCase, hubspotProp, id = nanoid(6)) => {
