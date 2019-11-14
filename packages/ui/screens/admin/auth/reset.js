@@ -1,6 +1,6 @@
 import React from 'react';
 import {bool, func, string} from 'prop-types';
-import {Box, Keyboard, Text} from 'grommet';
+import {Box, Keyboard} from 'grommet';
 
 import RoundedBox from '../../../components/rounded-box';
 import FormField from '../../../components/form-field';
@@ -15,7 +15,6 @@ export default function ResetScreen({
   passwordRepeat,
   onPasswordRepeatChange,
   error,
-  toast,
   onButtonClick,
   onBackToLogin,
   disabled,
@@ -50,7 +49,6 @@ export default function ResetScreen({
                   value={email}
                 />
                 <FormField
-                  disabled={toast}
                   name="newPassword"
                   placeholder="New password"
                   onChange={e => onNewPasswordChange(e.target.value)}
@@ -59,7 +57,6 @@ export default function ResetScreen({
                   type="password"
                 />
                 <FormField
-                  disabled={toast}
                   name="passwordRepeat"
                   placeholder="Repeat new password"
                   onChange={e => onPasswordRepeatChange(e.target.value)}
@@ -111,13 +108,6 @@ export default function ResetScreen({
                     onClick={onBackToLogin}
                   />
                 </Box>
-                {toast && (
-                  <Box pad={{top: 'large', bottom: 'medium'}}>
-                    <Text color="primary" size="medium">
-                      {toast}
-                    </Text>
-                  </Box>
-                )}
               </Box>
             </Box>
           </Keyboard>
@@ -129,7 +119,6 @@ export default function ResetScreen({
 
 ResetScreen.defaultProps = {
   error: null,
-  toast: null,
 };
 
 ResetScreen.propTypes = {
@@ -139,7 +128,6 @@ ResetScreen.propTypes = {
   passwordRepeat: string.isRequired,
   onPasswordRepeatChange: func.isRequired,
   error: string,
-  toast: string,
   onButtonClick: func.isRequired,
   onBackToLogin: func.isRequired,
   disabled: bool.isRequired,

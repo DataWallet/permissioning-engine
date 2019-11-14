@@ -1,6 +1,6 @@
 import React from 'react';
 import {bool, func, string} from 'prop-types';
-import {Box, Keyboard, Text} from 'grommet';
+import {Box, Keyboard} from 'grommet';
 
 import RoundedBox from '../../../components/rounded-box';
 import FormField from '../../../components/form-field';
@@ -14,7 +14,6 @@ export default function ForgotScreen({
   email,
   onEmailChange,
   error,
-  toast,
   isAuthenticating,
 }) {
   return (
@@ -43,7 +42,6 @@ export default function ForgotScreen({
                 value={email}
                 autoComplete="username"
                 error={error}
-                disabled={toast}
               />
               <Box
                 pad={{top: 'large', bottom: 'medium'}}
@@ -68,7 +66,7 @@ export default function ForgotScreen({
                   />
                 </Box>
                 <Button
-                  disabled={isAuthenticating || toast}
+                  disabled={isAuthenticating}
                   plain
                   label={
                     <FormattedText
@@ -81,13 +79,6 @@ export default function ForgotScreen({
                   onClick={onBackToLogin}
                 />
               </Box>
-              {toast && (
-                <Box pad={{top: 'large', bottom: 'medium'}}>
-                  <Text color="primary" size="medium">
-                    {toast}
-                  </Text>
-                </Box>
-              )}
             </Box>
           </Keyboard>
         )}
@@ -98,7 +89,6 @@ export default function ForgotScreen({
 
 ForgotScreen.defaultProps = {
   error: null,
-  toast: null,
 };
 
 ForgotScreen.propTypes = {
@@ -107,6 +97,5 @@ ForgotScreen.propTypes = {
   email: string.isRequired,
   onEmailChange: func.isRequired,
   error: string,
-  toast: string,
   isAuthenticating: bool.isRequired,
 };

@@ -1,6 +1,6 @@
 import React from 'react';
 import {bool, func, string} from 'prop-types';
-import {Box, Keyboard, Text} from 'grommet';
+import {Box, Keyboard} from 'grommet';
 
 import RoundedBox from '../../../components/rounded-box';
 import FormField from '../../../components/form-field';
@@ -19,7 +19,6 @@ export default function JoinScreen({
   onChangePasswordRepeat,
   name,
   onChangeName,
-  toast,
   error,
   disabled,
   isAuthenticating,
@@ -54,7 +53,6 @@ export default function JoinScreen({
                   value={email}
                 />
                 <FormField
-                  disabled={toast}
                   name="name"
                   placeholder="Name"
                   onChange={e => onChangeName(e.target.value)}
@@ -62,7 +60,6 @@ export default function JoinScreen({
                   autoComplete="name"
                 />
                 <FormField
-                  disabled={toast}
                   name="newPassword"
                   placeholder="New password"
                   onChange={e => onChangeNewPassword(e.target.value)}
@@ -71,7 +68,6 @@ export default function JoinScreen({
                   type="password"
                 />
                 <FormField
-                  disabled={toast}
                   name="passwordRepeat"
                   placeholder="Repeat new password"
                   onChange={e => onChangePasswordRepeat(e.target.value)}
@@ -124,13 +120,6 @@ export default function JoinScreen({
                     onClick={onBackToLoginClick}
                   />
                 </Box>
-                {toast && (
-                  <Box pad={{top: 'large', bottom: 'medium'}}>
-                    <Text color="primary" size="medium">
-                      {toast}
-                    </Text>
-                  </Box>
-                )}
               </Box>
             </Box>
           </Keyboard>
@@ -141,7 +130,6 @@ export default function JoinScreen({
 }
 
 JoinScreen.defaultProps = {
-  toast: null,
   error: null,
 };
 
@@ -156,7 +144,6 @@ JoinScreen.propTypes = {
   onChangePasswordRepeat: func.isRequired,
   name: string.isRequired,
   onChangeName: func.isRequired,
-  toast: string,
   error: string,
   disabled: bool.isRequired,
   isAuthenticating: bool.isRequired,

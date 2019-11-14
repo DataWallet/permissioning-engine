@@ -2,11 +2,12 @@ import React, {useState, useCallback, useEffect} from 'react';
 import {bool, func} from 'prop-types';
 import {useHistory} from 'react-router-dom';
 import ForgotScreen from '@datawallet/ui/screens/admin/auth/forgot';
+import Notifications from '../../state/notifications';
 
 export default function Forgot({isAuthenticating, onSendEmail}) {
+  const {notify} = Notifications.useContainer();
   const [email, setEmail] = useState('');
   const [error, setError] = useState(null);
-  const [toast, setToast] = useState(null);
   const {push: redirect} = useHistory();
 
   const onButtonClick = useCallback(
@@ -16,16 +17,18 @@ export default function Forgot({isAuthenticating, onSendEmail}) {
       if (email) {
         try {
           await onSendEmail(email);
-          setToast(
-            "If your email exists in our database, and you've requested an email reset less than 24 hours ago, you should have received an email.",
-          );
+          redirect('/login');
+          notify({
+            type: 'SUCCESS',
+            message:
+              "If your email exists in our database, and you've requested an email reset less than 24 hours ago, you should have received an email.",
+          });
         } catch (err) {
           setError(err.message);
-          setToast(null);
         }
       }
     },
-    [email, onSendEmail],
+    [email, notify, onSendEmail, redirect],
   );
 
   useEffect(() => {
@@ -41,7 +44,6 @@ export default function Forgot({isAuthenticating, onSendEmail}) {
       email={email}
       onEmailChange={setEmail}
       error={error}
-      toast={toast}
       isAuthenticating={isAuthenticating}
     />
   );
