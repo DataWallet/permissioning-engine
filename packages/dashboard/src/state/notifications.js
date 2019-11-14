@@ -14,12 +14,11 @@ export function useNotifications() {
    * type: 'SUCCESS'| 'ALERT' | 'DETAIL'
    * }} param0
    */
-  const notify = ({icon, message, type}) => {
-    setNotifications([
-      ...notifications,
-      {id: uniqueId('notification-'), message, icon, type},
-    ]);
-  };
+  const notify = useCallback(({icon, message, type}) => {
+    setNotifications(
+      R.concat([{id: uniqueId('notification-'), message, icon, type}]),
+    );
+  }, []);
 
   /**
    * @param {number} index
