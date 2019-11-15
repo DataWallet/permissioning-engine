@@ -67,6 +67,8 @@ test('handlePublishedDraft', async t => {
       dataPointGroups: [],
       useCaseCategories: [],
     },
+    personalization: {},
+    settings: {},
   };
 
   //Get Current ----------------------------------------

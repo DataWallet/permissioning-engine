@@ -9,6 +9,7 @@ import TextArea from '../../../components/text-area';
 import UseCaseDiffBox from './use-case-diff-box';
 import DiffBox from './diff-box';
 import PersonalizationDiffBox from './personalization-diff-box';
+import CompanySettingsDiffBox from './company-settings-diff-box';
 import ConfirmModal from '../../../modals/confirm';
 import FormField from '../../../components/form-field';
 
@@ -120,6 +121,9 @@ export default function Diff({
             <PureDataComponent data={diff.personalization}>
               <PersonalizationDiffBox diff={diff.personalization} />
             </PureDataComponent>
+            <PureDataComponent data={diff.settings}>
+              <CompanySettingsDiffBox diff={diff.settings} />
+            </PureDataComponent>
           </>
         )}
       </Box>
@@ -182,6 +186,7 @@ Diff.propTypes = {
     dataPointGroups: PropTypes.array,
     dataSources: PropTypes.array,
     personalization: PropTypes.object,
+    settings: PropTypes.object,
   }),
   onInputChange: PropTypes.func.isRequired,
   onDeployClick: PropTypes.func.isRequired,

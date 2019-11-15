@@ -21,7 +21,16 @@ test('missing fields', t => {
   const report = NewPublishedDraft.validate({body});
 
   t.true(report.hasErrors);
-  t.is(report.errors.length, 5);
+  const mandatoryFields = [
+    'categories',
+    'useCases',
+    'dataSources',
+    'dataPointGroups',
+    'dataDisplayOrder',
+    'personalization',
+    'settings',
+  ];
+  t.is(report.errors.length, mandatoryFields.length);
 });
 
 test('valid schema', t => {

@@ -1,4 +1,4 @@
-import {itemsDiff, personalizationDiff} from '../../src/utils/versions-diff';
+import {itemsDiff, objectDiff} from '../../src/utils/versions-diff';
 
 describe('Versions - Personalization diff', () => {
   it('personalization diff should return no changes', () => {
@@ -36,9 +36,9 @@ describe('Versions - Personalization diff', () => {
       primary: '#F00',
     };
 
-    const diff = personalizationDiff({
-      prevPersonalization,
-      personalization: currentPersonalization,
+    const diff = objectDiff({
+      prevObject: prevPersonalization,
+      object: currentPersonalization,
     });
 
     expect(Object.keys(diff).length).toEqual(0);
@@ -79,9 +79,9 @@ describe('Versions - Personalization diff', () => {
       primary: '#F00',
     };
 
-    const diff = personalizationDiff({
-      prevPersonalization,
-      personalization: currentPersonalization,
+    const diff = objectDiff({
+      prevObject: prevPersonalization,
+      object: currentPersonalization,
     });
 
     expect(diff.original).toEqual(prevPersonalization);

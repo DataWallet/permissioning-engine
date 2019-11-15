@@ -4,7 +4,10 @@ import PropTypes from 'prop-types';
 export default class PureDataComponent extends React.Component {
   shouldComponentUpdate(prevProps) {
     const {data} = this.props;
-    return Boolean(prevProps.data && data && prevProps.data !== data);
+    if (!prevProps.data) {
+      return Boolean(data);
+    }
+    return Boolean(data && prevProps.data !== data);
   }
 
   render() {

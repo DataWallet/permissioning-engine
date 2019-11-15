@@ -138,12 +138,12 @@ export function useCaseDiff({
   return diff.concat(addedUseCases);
 }
 
-export function personalizationDiff({prevPersonalization, personalization}) {
-  if (!R.equals(prevPersonalization, personalization)) {
+export function objectDiff({prevObject, object}) {
+  if (!R.equals(prevObject, object)) {
     return {
       type: 'EDITED',
-      original: prevPersonalization,
-      edit: personalization,
+      original: prevObject,
+      edit: object,
     };
   }
   return {};

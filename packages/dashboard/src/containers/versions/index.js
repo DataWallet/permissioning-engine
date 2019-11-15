@@ -11,7 +11,7 @@ import Deploy from '@datawallet/ui/screens/admin/versions/draft-diff';
 import {
   itemsDiff,
   useCaseDiff as ucDiff,
-  personalizationDiff as companyPersonalizationDiff,
+  objectDiff,
 } from '../../utils/versions-diff';
 
 import Company from '../../state/company';
@@ -30,6 +30,7 @@ const DEFAULT_DIFF = {
   dataSources: [],
   useCases: [],
   personalization: {},
+  settings: {},
 };
 function DeployContainer({history: {push: redirect}}) {
   const {notify} = Notification.useContainer();
@@ -93,6 +94,7 @@ function DeployContainer({history: {push: redirect}}) {
       useCases: prevUseCases,
       dataDisplayOrder: prevDataDisplayOrder,
       personalization: prevPersonalization,
+      settings: prevSettings,
     } = currentDraft.draftJson || {};
 
     const categoriesDiff = itemsDiff({
@@ -129,9 +131,13 @@ function DeployContainer({history: {push: redirect}}) {
       useCaseCategories: categories,
       prevUseCaseCategories: prevCategories,
     });
-    const personalizationDiff = companyPersonalizationDiff({
-      prevPersonalization: prevPersonalization || {},
-      personalization: company && company.personalization,
+    const personalizationDiff = objectDiff({
+      prevObject: prevPersonalization || {},
+      object: company && company.personalization,
+    });
+    const settingsDiff = objectDiff({
+      prevObject: prevSettings || {},
+      object: company && company.settings,
     });
 
     setDiff({
@@ -140,6 +146,7 @@ function DeployContainer({history: {push: redirect}}) {
       dataSources: dataSourcesDiff,
       useCases: useCasesDiff,
       personalization: personalizationDiff,
+      settings: settingsDiff,
     });
   }, [
     drafts,
@@ -165,6 +172,7 @@ function DeployContainer({history: {push: redirect}}) {
       useCases: R.values(allUseCases).map(uc => ({...uc, name: uc.title})),
       dataDisplayOrder,
       personalization: company.personalization,
+      settings: company.settings,
     };
     await createDraft({
       password,
