@@ -118,6 +118,8 @@ export function useHubspot() {
       customProps,
     });
 
+    setCustomProps([]);
+
     notify({message: 'Hubspot settings were successfully saved'});
   }, [saveApiSettings, synced, notify, customProps]);
 
