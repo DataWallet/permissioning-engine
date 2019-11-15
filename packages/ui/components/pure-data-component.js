@@ -4,11 +4,23 @@ import PropTypes from 'prop-types';
 export default class PureDataComponent extends React.Component {
   shouldComponentUpdate(prevProps) {
     const {data} = this.props;
-    return prevProps.data && data && prevProps.data !== data;
+    return Boolean(prevProps.data && data && prevProps.data !== data);
   }
 
   render() {
-    const {children} = this.props;
+    const {children, data} = this.props;
+
+    let hasData = false;
+    if (Array.isArray(data)) {
+      hasData = data.length > 0;
+    } else if (typeof data === 'object' && data) {
+      hasData = Object.keys(data).length > 0;
+    } else {
+      hasData = Boolean(data);
+    }
+    if (!hasData) {
+      return null;
+    }
     return children;
   }
 }

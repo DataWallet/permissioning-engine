@@ -137,3 +137,14 @@ export function useCaseDiff({
 
   return diff.concat(addedUseCases);
 }
+
+export function personalizationDiff({prevPersonalization, personalization}) {
+  if (!R.equals(prevPersonalization, personalization)) {
+    return {
+      type: 'EDITED',
+      original: prevPersonalization,
+      edit: personalization,
+    };
+  }
+  return {};
+}
