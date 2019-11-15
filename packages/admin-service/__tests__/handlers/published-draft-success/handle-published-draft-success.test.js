@@ -15,10 +15,6 @@ test('valid message', async t => {
     personalization: 'cross the nayshun',
   };
 
-  const findById = sinon
-    .stub(companyModel, 'findById')
-    .returns(Promise.resolve(company));
-
   const uploadJSON = sinon
     .stub(uploadJSONModule, 'default')
     .returns(Promise.resolve());
@@ -27,10 +23,8 @@ test('valid message', async t => {
 
   await handlePublishedDraftSuccess({body}, {accept, reject}, {log});
 
-  const findByIdCall = findById.getCall(0);
-  t.is(body.companyId, findByIdCall.args[0]);
-
-  t.is(company.personalization, uploadJSON.getCall(0).args[0].json);
+  t.is(body.personalization, uploadJSON.getCall(0).args[0].json);
+  t.is(body.settings, uploadJSON.getCall(1).args[0].json);
 
   t.true(accept.called);
   t.false(reject.called);

@@ -2,6 +2,8 @@ import React, {useCallback, useState} from 'react';
 import PropTypes from 'prop-types';
 import {Box, Text, Image, RangeInput} from 'grommet';
 import {useDropzone} from 'react-dropzone';
+import styled, {keyframes} from 'styled-components';
+import {Update} from 'grommet-icons';
 import Confirm from '../../../modals/confirm';
 import Content from '../../../components/permissioning-app/content';
 import RoundedBox from '../../../components/rounded-box';
@@ -9,7 +11,30 @@ import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import ColorSettings from './colors';
 
-function ImageChanger({image, onImageChange}) {
+const Rotation = keyframes`
+  to {
+    transform: rotate(360deg);
+  }
+`;
+
+const RotatingUpdate = styled(Update)`
+  animation: ${Rotation} 5s linear infinite forwards;
+`;
+
+const UploadBox = styled(Box)`
+  position: relative;
+
+  div {
+    position: absolute;
+    width: 100%; /* border-width * 2 */
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: rgba(255, 255, 255, 0.7);
+  }
+`;
+
+function ImageChanger({image, onImageChange, isUploading}) {
   const onDrop = useCallback(
     async acceptedFiles => {
       const file = acceptedFiles[0];
@@ -27,13 +52,31 @@ function ImageChanger({image, onImageChange}) {
     <>
       <Box {...getRootProps()}>
         <input {...getInputProps()} />
-        <Box width="170px" height="104px" margin={{bottom: 'medium'}}>
+        <UploadBox
+          width="170px"
+          height="104px"
+          margin={{bottom: 'medium'}}
+          isUploading
+        >
           <Image
             fit="cover"
             src={image}
             style={{border: `1px solid #e3e3e8`, borderRadius: '5px'}}
           />
-        </Box>
+          <Box
+            round="xsmall"
+            align="center"
+            justify="center"
+            border={{
+              style: 'dashed',
+              color: isUploading ? 'primary' : 'transparent',
+              size: '4px',
+            }}
+            style={{opacity: isUploading ? 1 : 0}}
+          >
+            <RotatingUpdate size="large" color="primary" />
+          </Box>
+        </UploadBox>
         <Box round="small" height="3em" justify="center">
           <Button
             outline
@@ -90,13 +133,17 @@ function ImageChanger({image, onImageChange}) {
     </>
   );
 }
+ImageChanger.defaultProps = {
+  isUploading: false,
+};
 
 ImageChanger.propTypes = {
+  isUploading: PropTypes.bool,
   image: PropTypes.node.isRequired,
   onImageChange: PropTypes.func.isRequired,
 };
 
-function LogoSettings({logo, onLogoChange}) {
+function LogoSettings({logo, onLogoChange, isUploading}) {
   return (
     <Box direction="row" justify="between">
       <Box>
@@ -114,7 +161,11 @@ function LogoSettings({logo, onLogoChange}) {
         />
       </Box>
       <Box>
-        <ImageChanger image={logo} onImageChange={onLogoChange} />
+        <ImageChanger
+          image={logo}
+          onImageChange={onLogoChange}
+          isUploading={isUploading}
+        />
       </Box>
     </Box>
   );
@@ -130,6 +181,7 @@ function BackgroundSettings({
   onOpacityChange,
   backgroundImage,
   onBackgroundImageChange,
+  isUploading,
 }) {
   return (
     <Box direction="row" justify="between">
@@ -172,6 +224,7 @@ function BackgroundSettings({
         <ImageChanger
           image={backgroundImage}
           onImageChange={onBackgroundImageChange}
+          isUploading={isUploading}
         />
       </Box>
     </Box>
@@ -180,7 +233,7 @@ function BackgroundSettings({
 
 BackgroundSettings.propTypes = {
   backgroundImage: PropTypes.node.isRequired,
-
+  isUploading: PropTypes.bool.isRequired,
   opacity: PropTypes.number.isRequired,
   onOpacityChange: PropTypes.func.isRequired,
   onBackgroundImageChange: PropTypes.func.isRequired,
@@ -195,11 +248,19 @@ export default function Brand({
   onColorChange,
   onBackgroundImageChange,
   onLogoChange,
+  isUploadingLogo,
+  isUploadingBackground,
 }) {
   return (
     <Content>
       <RoundedBox
-        render={() => <LogoSettings logo={logo} onLogoChange={onLogoChange} />}
+        render={() => (
+          <LogoSettings
+            logo={logo}
+            onLogoChange={onLogoChange}
+            isUploading={isUploadingLogo}
+          />
+        )}
         contentBoxStyle={{
           width: 'xlarge',
           pad: {vertical: 'large', horizontal: 'large'},
@@ -212,6 +273,7 @@ export default function Brand({
             backgroundImage={backgroundImage}
             opacity={opacity}
             onOpacityChange={onOpacityChange}
+            isUploading={isUploadingBackground}
           />
         )}
         contentBoxStyle={{
@@ -235,4 +297,6 @@ Brand.propTypes = {
   ...BackgroundSettings.propTypes,
   ...LogoSettings.propTypes,
   ...ColorSettings.propTypes,
+  isUploadingLogo: PropTypes.bool.isRequired,
+  isUploadingBackground: PropTypes.bool.isRequired,
 };

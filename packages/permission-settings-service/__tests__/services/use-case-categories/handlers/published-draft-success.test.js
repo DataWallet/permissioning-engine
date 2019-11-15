@@ -143,6 +143,8 @@ test('handleUpdateUseCaseCategories', async t => {
       dataPointGroups: [],
       useCaseCategories: [],
     },
+    personalization: {},
+    settings: {},
   });
 
   const accept = sinon.spy();

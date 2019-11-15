@@ -8,7 +8,11 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import ListView from '@datawallet/ui/screens/admin/versions/list-view';
 import Deploy from '@datawallet/ui/screens/admin/versions/draft-diff';
 
-import {itemsDiff, useCaseDiff as ucDiff} from '../../utils/versions-diff';
+import {
+  itemsDiff,
+  useCaseDiff as ucDiff,
+  objectDiff,
+} from '../../utils/versions-diff';
 
 import Company from '../../state/company';
 import UseCaseState from '../../state/use-cases';
@@ -25,6 +29,8 @@ const DEFAULT_DIFF = {
   dataPointGroups: [],
   dataSources: [],
   useCases: [],
+  personalization: {},
+  settings: {},
 };
 function DeployContainer({history: {push: redirect}}) {
   const {notify} = Notification.useContainer();
@@ -49,12 +55,17 @@ function DeployContainer({history: {push: redirect}}) {
   } = DraftState.useContainer();
   const [diff, setDiff] = useState(DEFAULT_DIFF);
   const [form, setForm] = useState(DEFAULT_FORM);
-  const fetchEverything = useCallback(() => {
-    fetchCategories();
-    fetchAllUseCases();
-    fetchDataPointGroups();
-    fetchDataSources();
-    fetchDataDisplayOrder();
+  const [fetchingEverything, setFetchingEverything] = useState(true);
+  const fetchEverything = useCallback(async () => {
+    setFetchingEverything(true);
+    await Promise.all([
+      fetchCategories(),
+      fetchAllUseCases(),
+      fetchDataPointGroups(),
+      fetchDataSources(),
+      fetchDataDisplayOrder(),
+    ]);
+    setFetchingEverything(false);
   }, [
     fetchCategories,
     fetchAllUseCases,
@@ -71,6 +82,9 @@ function DeployContainer({history: {push: redirect}}) {
   }, [company, fetchDrafts, fetchEverything]);
 
   useEffect(() => {
+    if (fetchingEverything) {
+      return;
+    }
     const currentDraftId = R.keys(R.pickBy(d => d.current, drafts))[0];
     const currentDraft = drafts[currentDraftId] || {};
     const {
@@ -79,6 +93,8 @@ function DeployContainer({history: {push: redirect}}) {
       dataSources: prevDataSources,
       useCases: prevUseCases,
       dataDisplayOrder: prevDataDisplayOrder,
+      personalization: prevPersonalization,
+      settings: prevSettings,
     } = currentDraft.draftJson || {};
 
     const categoriesDiff = itemsDiff({
@@ -115,11 +131,22 @@ function DeployContainer({history: {push: redirect}}) {
       useCaseCategories: categories,
       prevUseCaseCategories: prevCategories,
     });
+    const personalizationDiff = objectDiff({
+      prevObject: prevPersonalization || {},
+      object: company && company.personalization,
+    });
+    const settingsDiff = objectDiff({
+      prevObject: prevSettings || {},
+      object: company && company.settings,
+    });
+
     setDiff({
       categories: categoriesDiff,
       dataPointGroups: dataPointGroupsDiff,
       dataSources: dataSourcesDiff,
       useCases: useCasesDiff,
+      personalization: personalizationDiff,
+      settings: settingsDiff,
     });
   }, [
     drafts,
@@ -128,6 +155,8 @@ function DeployContainer({history: {push: redirect}}) {
     dataSources,
     allUseCases,
     dataDisplayOrder,
+    company,
+    fetchingEverything,
   ]);
 
   const onInputChange = evt => {
@@ -142,6 +171,8 @@ function DeployContainer({history: {push: redirect}}) {
       dataPointGroups: R.values(dataPointGroups),
       useCases: R.values(allUseCases).map(uc => ({...uc, name: uc.title})),
       dataDisplayOrder,
+      personalization: company.personalization,
+      settings: company.settings,
     };
     await createDraft({
       password,
@@ -175,7 +206,8 @@ function DeployContainer({history: {push: redirect}}) {
         description={form.description}
         diff={diff}
         onDeployClick={onDeploy}
-        fetching={fetchingDraft}
+        deploying={fetchingDraft}
+        ready={!fetchingEverything}
       />
     ),
   };

@@ -6,6 +6,8 @@ import RoundedBox from '../../../components/rounded-box';
 import FormattedText from '../../../components/formatted-text';
 import UseCaseDiffBox from './use-case-diff-box';
 import DiffBox from './diff-box';
+import PersonalizationDiffBox from './personalization-diff-box';
+import CompanySettingsDiffBox from './company-settings-diff-box';
 
 const Header = ({current, createdAt}) => {
   return (
@@ -56,6 +58,8 @@ const Content = ({
   useCases,
   dataPointGroups,
   dataSources,
+  personalization,
+  settings,
 }) => {
   return (
     <Box>
@@ -87,6 +91,12 @@ const Content = ({
         {dataSources.map(ds => (
           <DiffBox dataType="data sources" diff={ds} />
         ))}
+        {Object.keys(personalization).length > 0 && (
+          <PersonalizationDiffBox diff={personalization} />
+        )}
+        {Object.keys(settings).length > 0 && (
+          <CompanySettingsDiffBox diff={settings} />
+        )}
       </Box>
     </Box>
   );
@@ -97,6 +107,8 @@ Content.defaultProps = {
   useCases: [],
   dataPointGroups: [],
   dataSources: [],
+  personalization: {},
+  settings: {},
   description: '',
 };
 
@@ -105,6 +117,8 @@ Content.propTypes = {
   categories: PropTypes.arrayOf(PropTypes.object),
   dataPointGroups: PropTypes.arrayOf(PropTypes.object),
   dataSources: PropTypes.arrayOf(PropTypes.object),
+  personalization: PropTypes.object,
+  settings: PropTypes.object,
   description: PropTypes.string,
 };
 

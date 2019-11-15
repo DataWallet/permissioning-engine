@@ -7,7 +7,6 @@ import {
   WELL_KNOWN_COMPANY_URLS,
 } from '@datawallet/constants/urls';
 import {aws} from '../config';
-import {findById} from '../models/company';
 
 const awsCredentials = isLive
   ? {}
@@ -34,21 +33,22 @@ export default async function cosmosPublishDraftSuccessHandler(
 
   accept();
 
-  const {companyId} = PublishedDraftSuccess.parse(message);
+  const {companyId, personalization, settings} = PublishedDraftSuccess.parse(
+    message,
+  );
 
-  const company = await findById(companyId);
   await Promise.all([
     uploadJSON({
       awsCredentials,
       Bucket: BRAND_S3_BUCKET,
       Key: WELL_KNOWN_COMPANY_URLS.personalization(companyId),
-      json: company.personalization,
+      json: personalization,
     }),
     uploadJSON({
       awsCredentials,
       Bucket: BRAND_S3_BUCKET,
       Key: WELL_KNOWN_COMPANY_URLS.publicData(companyId),
-      json: company.settings,
+      json: settings,
     }),
   ]);
 }

@@ -114,6 +114,8 @@ const draftSchema = {
       items: dataPointGroupSchema,
     },
     dataDisplayOrder: displayOrderDefinitionSchema,
+    personalization: {type: 'object'},
+    settings: {type: 'object'},
     userId: {type: 'string'},
     companyId: {type: 'string'},
   },
@@ -123,6 +125,8 @@ const draftSchema = {
     'dataSources',
     'dataPointGroups',
     'dataDisplayOrder',
+    'personalization',
+    'settings',
   ],
   additionalProperties: schemaConfig.allowAdditionalProperties,
 };
@@ -133,7 +137,17 @@ const draftSchema = {
  * @typedef {{id: string, name: string, shortDescription: string, longDescription: string, optInByDefault: boolean, warningMessage: string, requiredMessage: string, useCaseCategoryId: string, dataPointGroups: DataPointGroup[]}} UseCase
  * @typedef {{id: string, name: string, description: string}} DataSource
  * @typedef {{dataSources: string[], dataPointGroups: string[], useCaseCategories: string[]}} DisplayOrderDefinition
- * @typedef {{ categories: Category[], useCases: UseCase[], dataSources: DataSource[], dataPointGroups: DataPointGroup[] dataDisplayOrder: DisplayOrderDefinition, companyId: string }} Draft
+ * @typedef {{[x: string]: string|number|Json}} Json
+ * @typedef {{
+ * categories: Category[],
+ * useCases: UseCase[],
+ * dataSources: DataSource[],
+ * dataPointGroups: DataPointGroup[],
+ * dataDisplayOrder: DisplayOrderDefinition,
+ * companyId: string,
+ * personalization: Json
+ * settings: Json
+ * }} Draft
  *
  * @param {Draft} draft the draft
  * @returns {{ topic: TOPICS.NEW_PUBLISHED_DRAFT, body: Draft}}

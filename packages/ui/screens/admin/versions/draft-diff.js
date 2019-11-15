@@ -2,13 +2,14 @@
 import React, {useState} from 'react';
 import PropTypes from 'prop-types';
 import {Box, Keyboard, Markdown} from 'grommet';
-import values from 'lodash';
 import PureDataComponent from '../../../components/pure-data-component';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import TextArea from '../../../components/text-area';
 import UseCaseDiffBox from './use-case-diff-box';
 import DiffBox from './diff-box';
+import PersonalizationDiffBox from './personalization-diff-box';
+import CompanySettingsDiffBox from './company-settings-diff-box';
 import ConfirmModal from '../../../modals/confirm';
 import FormField from '../../../components/form-field';
 
@@ -17,12 +18,21 @@ export default function Diff({
   diff,
   onInputChange,
   onDeployClick,
-  fetching,
+  deploying,
+  ready,
 }) {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [password, setPassword] = useState('');
   const [deployError, setDeployError] = useState(null);
-  const noChanges = values(diff).every(x => x.length === 0);
+  const noChanges = Object.values(diff).every(x => {
+    if (Array.isArray(x)) {
+      return x.length === 0;
+    }
+    if (x && typeof x === 'object') {
+      return Object.keys(x).length === 0;
+    }
+    return Boolean(x);
+  });
 
   async function onDeploy() {
     if (password) {
@@ -45,12 +55,12 @@ export default function Diff({
           value={description}
           name="description"
           onChange={onInputChange}
-          disabled={noChanges}
+          disabled={noChanges || !ready}
         />
         <Box direction="row" justify="end" pad={{vertical: 'medium'}}>
           <Button
             plain
-            disabled={noChanges}
+            disabled={noChanges || !ready}
             label={
               <FormattedText
                 id="versions.cancel-btn"
@@ -63,7 +73,7 @@ export default function Diff({
           <Box width="small">
             <Button
               primary
-              disabled={noChanges}
+              disabled={noChanges || !ready}
               label={
                 <FormattedText
                   id="versions.deployemnt-btn"
@@ -83,35 +93,44 @@ export default function Diff({
           weight={500}
           size="xlarge"
         />
-        {noChanges && (
-          <Box pad={{vertical: 'medium'}}> There are no changes.</Box>
+        {ready && (
+          <>
+            {noChanges && (
+              <Box pad={{vertical: 'medium'}}> There are no changes.</Box>
+            )}
+            <PureDataComponent data={diff.useCases}>
+              {diff.useCases.map(c => (
+                <UseCaseDiffBox {...c} />
+              ))}
+            </PureDataComponent>
+            <PureDataComponent data={diff.categories}>
+              {diff.categories.map(c => (
+                <DiffBox dataType="use case category" diff={c} />
+              ))}
+            </PureDataComponent>
+            <PureDataComponent data={diff.dataPointGroups}>
+              {diff.dataPointGroups.map(c => (
+                <DiffBox dataType="data points group" diff={c} />
+              ))}
+            </PureDataComponent>
+            <PureDataComponent data={diff.dataSources}>
+              {diff.dataSources.map(c => (
+                <DiffBox dataType="data sources" diff={c} />
+              ))}
+            </PureDataComponent>
+            <PureDataComponent data={diff.personalization}>
+              <PersonalizationDiffBox diff={diff.personalization} />
+            </PureDataComponent>
+            <PureDataComponent data={diff.settings}>
+              <CompanySettingsDiffBox diff={diff.settings} />
+            </PureDataComponent>
+          </>
         )}
-
-        <PureDataComponent data={diff.useCases}>
-          {diff.useCases.map(c => (
-            <UseCaseDiffBox {...c} />
-          ))}
-        </PureDataComponent>
-        <PureDataComponent data={diff.categories}>
-          {diff.categories.map(c => (
-            <DiffBox dataType="use case category" diff={c} />
-          ))}
-        </PureDataComponent>
-        <PureDataComponent data={diff.dataPointGroups}>
-          {diff.dataPointGroups.map(c => (
-            <DiffBox dataType="data points group" diff={c} />
-          ))}
-        </PureDataComponent>
-        <PureDataComponent data={diff.dataSources}>
-          {diff.dataSources.map(c => (
-            <DiffBox dataType="data sources" diff={c} />
-          ))}
-        </PureDataComponent>
       </Box>
       {showConfirmModal && (
         <ConfirmModal
-          disabled={fetching || !password}
-          confirmText={fetching ? 'Deploying…' : 'Deploy'}
+          disabled={deploying || !password}
+          confirmText={deploying ? 'Deploying…' : 'Deploy'}
           cancelText="Cancel"
           onDismiss={() => setShowConfirmModal(false)}
           onConfirm={onDeploy}
@@ -134,7 +153,7 @@ export default function Diff({
                   as={Markdown}
                 />
                 <FormField
-                  disabled={fetching}
+                  disabled={deploying}
                   value={password}
                   placeholder="Current password"
                   error={deployError}
@@ -155,7 +174,8 @@ export default function Diff({
 Diff.defaultProps = {
   description: '',
   diff: {},
-  fetching: false,
+  deploying: false,
+  ready: false,
 };
 
 Diff.propTypes = {
@@ -165,8 +185,11 @@ Diff.propTypes = {
     categories: PropTypes.array,
     dataPointGroups: PropTypes.array,
     dataSources: PropTypes.array,
+    personalization: PropTypes.object,
+    settings: PropTypes.object,
   }),
   onInputChange: PropTypes.func.isRequired,
   onDeployClick: PropTypes.func.isRequired,
-  fetching: PropTypes.bool,
+  deploying: PropTypes.bool,
+  ready: PropTypes.bool,
 };

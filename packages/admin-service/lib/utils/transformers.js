@@ -73,5 +73,7 @@ export function draftTransformer(draft, displayOrder) {
     dataSources: json.dataSources.map(cosmosDataSource),
     dataPointGroups: json.dataPointGroups.map(cosmosDataPointGroups),
     dataDisplayOrder: pick(cosmosDataDisplayOrder, displayOrder),
+    personalization: json.personalization,
+    settings: json.settings,
   };
 }
