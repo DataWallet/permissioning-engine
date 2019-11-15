@@ -119,9 +119,10 @@ export function useHubspot() {
     });
 
     setCustomProps([]);
+    setHubspotProps([...customProps, ...hubspotProps]);
 
     notify({message: 'Hubspot settings were successfully saved'});
-  }, [saveApiSettings, synced, notify, customProps]);
+  }, [saveApiSettings, synced, notify, hubspotProps, customProps]);
 
   const onSubmitSynced = useCallback(
     (useCase, hubspotProp, id = nanoid(6)) => {

@@ -2,6 +2,9 @@ import {saveSettings as saveSettingsToDb} from '../../models/third-party-integra
 import fetch from './fetch';
 import getCredentials from './credentials';
 import manageProperties from './properties';
+import syncContact from './sync';
+
+export {syncContact};
 
 export const PROVIDER_NAME = 'hubspot';
 const VALID_REQUESTS = ['permissions'];

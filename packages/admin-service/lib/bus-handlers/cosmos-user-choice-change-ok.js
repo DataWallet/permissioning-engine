@@ -1,6 +1,8 @@
 import {CosmosUserChoiceChangeOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 
+import * as hubspot from '../providers/hubspot';
+
 export default async function cosmosUserChoiceChangeOKHandler(
   msg,
   {accept, reject},
@@ -18,9 +20,9 @@ export default async function cosmosUserChoiceChangeOKHandler(
     return;
   }
 
-  const {email} = CosmosUserChoiceChangeOk.parse(msg);
+  const data = CosmosUserChoiceChangeOk.parse(msg);
 
-  log.debug(`User email is: ${email}`);
+  await hubspot.syncContact(data);
 
   accept();
 }
