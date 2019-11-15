@@ -20,6 +20,7 @@ function SalesforceProvider({match: {params}}) {
     saving,
     statuses,
     apiSettings,
+    allApiSettings,
     saveChanges,
     fetchStatuses,
     fetchApiSettings,
@@ -136,7 +137,9 @@ function SalesforceProvider({match: {params}}) {
     <DataRequest
       {...DATA_REQUESTS_INTEGRATIONS.salesforce}
       onSave={!canSave ? null : onSave}
-      requestType
+      requestType={requestType}
+      apiName="salesforce"
+      apiSettings={allApiSettings}
     >
       <Route
         path="/integrations/salesforce/:requestType?"

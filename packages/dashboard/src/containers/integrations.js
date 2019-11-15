@@ -1,9 +1,10 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {Route, Redirect} from 'react-router-dom';
 import IntegrationContainer from '@datawallet/ui/components/dashboard/integrations/container';
 import Content from '@datawallet/ui/components/dashboard/content';
 import Connect from '@datawallet/ui/components/dashboard/integrations/connect';
 import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
+import capitalize from 'lodash/capitalize';
 import {
   DATA_REQUESTS_INTEGRATIONS,
   USER_PERMISSIONS_INTEGRATIONS,
@@ -24,21 +25,22 @@ import * as providers from './providers';
  */
 const availableConfigurations = [
   DATA_REQUESTS_INTEGRATIONS.webhooks,
-  DATA_REQUESTS_INTEGRATIONS.zendesk,
-  DATA_REQUESTS_INTEGRATIONS.atlassian,
   DATA_REQUESTS_INTEGRATIONS.salesforce,
   DATA_REQUESTS_INTEGRATIONS.trello,
-  DATA_REQUESTS_INTEGRATIONS.slack,
 ];
 const availablePermissionsConfigurations = [
   USER_PERMISSIONS_INTEGRATIONS.webhooks,
   USER_PERMISSIONS_INTEGRATIONS.hubspot,
-  USER_PERMISSIONS_INTEGRATIONS.salesforce,
+  // USER_PERMISSIONS_INTEGRATIONS.salesforce,
 ];
 
 export default function Integrations() {
   const {session} = Authentication.useContainer();
-  const {company} = Company.useContainer();
+  const {company, apiSettings, fetchApiSettings} = Company.useContainer();
+
+  useEffect(() => {
+    fetchApiSettings();
+  }, [fetchApiSettings]);
 
   return (
     <Content>
@@ -54,13 +56,13 @@ export default function Integrations() {
               docLink="https://example.com/todo"
               rows={availablePermissionsConfigurations.map(config => ({
                 ...config,
-                activeItems: [],
+                activeItems: Object.keys(apiSettings[config.apiName] || {}).map(
+                  x => `${capitalize(x)} Requests`,
+                ),
                 isConnected:
-                  config.apiName === 'hubspot' ||
-                  config.apiName === 'webhooks' ||
-                  (company &&
-                    company.activeThirdPartyAccounts &&
-                    company.activeThirdPartyAccounts.includes(config.apiName)),
+                  company &&
+                  company.activeThirdPartyAccounts &&
+                  company.activeThirdPartyAccounts.includes(config.apiName),
               }))}
             />
             <IntegrationContainer
@@ -71,15 +73,13 @@ export default function Integrations() {
               rows={availableConfigurations
                 .map(config => ({
                   ...config,
-                  activeItems: [],
+                  activeItems: Object.keys(
+                    apiSettings[config.apiName] || {},
+                  ).map(x => `${capitalize(x)} Requests`),
                   isConnected:
-                    config.apiName === 'zendesk' ||
-                    config.apiName === 'webhooks' ||
-                    (company &&
-                      company.activeThirdPartyAccounts &&
-                      company.activeThirdPartyAccounts.includes(
-                        config.apiName,
-                      )),
+                    company &&
+                    company.activeThirdPartyAccounts &&
+                    company.activeThirdPartyAccounts.includes(config.apiName),
                 }))
                 .sort((a, b) => Number(b.isConnected) - Number(a.isConnected))}
             />

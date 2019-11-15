@@ -25,6 +25,7 @@ function TrelloProvider({match: {params}}) {
     boards,
     lists,
     apiSettings,
+    allApiSettings,
     fetchApiSettings,
   } = Trello.useContainer();
 
@@ -173,6 +174,7 @@ function TrelloProvider({match: {params}}) {
       {...DATA_REQUESTS_INTEGRATIONS.trello}
       onSave={!canSave ? null : onSave}
       requestType={requestType}
+      apiSettings={allApiSettings}
     >
       <Route
         path="/integrations/trello/:requestType?"
