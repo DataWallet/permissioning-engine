@@ -85,7 +85,7 @@ export function useSyncedTheme() {
     [updateTheme],
   );
 
-  async function saveImage(type, file) {
+  function saveImage(type, file) {
     if (!file) {
       saveTheme({[type]: null});
     } else {
