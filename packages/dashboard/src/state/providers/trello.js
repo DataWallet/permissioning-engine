@@ -63,9 +63,7 @@ export function useTrello() {
   );
 
   return {
-    fetchApiSettings: useCallback(() => fetchApiSettings('trello'), [
-      fetchApiSettings,
-    ]),
+    fetchApiSettings,
     saveChanges,
     fetchBoards,
     fetchLists,
@@ -75,6 +73,7 @@ export function useTrello() {
       () => R.mergeRight(apiSettings.default, apiSettings.trello),
       [apiSettings.default, apiSettings.trello],
     ),
+    allApiSettings: apiSettings,
     saving: savingApiSettings,
   };
 }

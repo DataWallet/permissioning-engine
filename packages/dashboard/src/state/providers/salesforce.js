@@ -1,4 +1,4 @@
-import {useState, useCallback} from 'react';
+import {useState, useCallback, useMemo} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import Authentication from '../authentication';
@@ -45,13 +45,15 @@ export function useSalesforce() {
   }, [fetch]);
 
   return {
-    fetchApiSettings: useCallback(() => fetchApiSettings('salesforce'), [
-      fetchApiSettings,
-    ]),
+    fetchApiSettings,
     saveChanges,
     fetchStatuses,
     statuses,
-    apiSettings: R.mergeRight(apiSettings.default, apiSettings.salesforce),
+    apiSettings: useMemo(
+      () => R.mergeRight(apiSettings.default, apiSettings.salesforce),
+      [apiSettings.default, apiSettings.salesforce],
+    ),
+    allApiSettings: apiSettings,
     saving: savingApiSettings,
   };
 }

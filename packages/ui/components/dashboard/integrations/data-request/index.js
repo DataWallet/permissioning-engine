@@ -1,10 +1,12 @@
 import React, {useState} from 'react';
 import {withRouter} from 'react-router';
-import {Box, Image, Tabs, Tab} from 'grommet';
+import {Link} from 'react-router-dom';
+import {Box, Image, Tabs, Tab, Text} from 'grommet';
 import styled from 'styled-components';
-import {func} from 'prop-types';
+import {func, object} from 'prop-types';
 import clamp from 'lodash/clamp';
 import {ACTIONS} from '@datawallet/constants/cosmos';
+import capitalize from 'lodash/capitalize';
 import RoundedBox from '../../../rounded-box';
 import Row from '../row';
 import Button from '../../../button';
@@ -41,8 +43,21 @@ const BgBox = styled(Box)`
   right: 0;
 `;
 
+const Overlay = styled(Box)`
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 999;
+  & + div {
+    pointer-events: none;
+  }
+`;
+
 // eslint-disable-next-line react/prop-types
-function Body({children, history, apiName, match}) {
+function Body({children, history, match, apiSettings, apiName, displayName}) {
   const tabs = [
     [ACTIONS.DOWNLOAD, 'Download requests'],
     [ACTIONS.DELETE, 'Deletion requests'],
@@ -66,15 +81,63 @@ function Body({children, history, apiName, match}) {
   return (
     <Box border={{side: 'top', color: 'light-3'}}>
       <Tabs justify="start" activeIndex={activeIndex} onActive={onActive}>
-        {tabs.map(([action, title]) => (
-          <CustomTab
-            key={action}
-            plain
-            title={<Box pad={{top: 'medium'}}>{title}</Box>}
-          >
-            <Box border={{side: 'top', color: 'light-3'}}>{children}</Box>
-          </CustomTab>
-        ))}
+        {tabs.map(([action, title]) => {
+          const [isAlreadyActive] = Object.keys(apiSettings)
+            .filter(
+              providerName =>
+                providerName !== 'default' && providerName !== apiName,
+            )
+            .filter(providerName => Boolean(apiSettings[providerName][action]));
+
+          return (
+            <CustomTab
+              key={action}
+              plain
+              title={<Box pad={{top: 'medium'}}>{title}</Box>}
+            >
+              <Box
+                border={{side: 'top', color: 'light-3'}}
+                style={{position: 'relative'}}
+              >
+                {isAlreadyActive && (
+                  <Overlay
+                    align="center"
+                    round={{corner: 'bottom', size: '22px'}}
+                    pad={{vertical: 'xlarge', horizontal: '140px'}}
+                    gap="large"
+                  >
+                    <Text textAlign="center" style={{display: 'inline'}}>
+                      <FormattedText
+                        id="integrations-used-by-who"
+                        defaultMessage="This event is already in use by "
+                        color="light-1"
+                        size="xxlarge"
+                      />
+                      <Link to={`/integrations/${isAlreadyActive}/action`}>
+                        <Text
+                          color="primary"
+                          size="xxlarge"
+                          style={{textDecoration: 'underline'}}
+                        >
+                          {capitalize(isAlreadyActive)}
+                        </Text>
+                      </Link>
+                    </Text>
+                    <FormattedText
+                      id="integrations-used-by-help"
+                      defaultMessage="To use the event for {displayName}, please first remove it from the conflicting integration."
+                      values={{displayName}}
+                      textAlign="center"
+                      color="light-1"
+                      size="medium"
+                    />
+                  </Overlay>
+                )}
+                {children}
+              </Box>
+            </CustomTab>
+          );
+        })}
       </Tabs>
     </Box>
   );
@@ -85,8 +148,10 @@ export default function DataRequest({
   onSave,
   srcSet,
   apiName,
+  name,
   highlighted,
   children,
+  apiSettings,
 }) {
   return (
     <RoundedBox
@@ -126,12 +191,26 @@ export default function DataRequest({
           />
         </Box>
       )}
-      render={() => <RoutedBody apiName={apiName}>{children}</RoutedBody>}
+      render={() => (
+        <RoutedBody
+          displayName={name}
+          apiName={apiName}
+          apiSettings={apiSettings}
+        >
+          {children}
+        </RoutedBody>
+      )}
     />
   );
 }
 
+DataRequest.defaultProps = {
+  apiSettings: {},
+};
+
 DataRequest.propTypes = {
   ...Row.propTypes,
   onSave: func.isRequired,
+  // eslint-disable-next-line react/forbid-prop-types
+  apiSettings: object,
 };

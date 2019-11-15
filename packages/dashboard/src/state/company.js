@@ -21,13 +21,15 @@ export function useCompany() {
   });
 
   const fetchApiSettings = useCallback(
-    async provider => {
-      const response = await fetch(`/integrations/${provider}`);
+    async (provider = null) => {
+      const response = await fetch(
+        `/integrations${provider ? `/${provider}}` : ''}`,
+      );
       const json = await await response.json();
       setApiSettings(oldSettings =>
         json.reduce(
-          (acc, {action, settings}) =>
-            R.assocPath([provider, action], settings || {}, acc),
+          (acc, {action, settings, serviceName}) =>
+            R.assocPath([serviceName, action], settings || {}, acc),
           oldSettings,
         ),
       );

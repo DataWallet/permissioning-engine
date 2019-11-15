@@ -1,5 +1,6 @@
-import {useCallback} from 'react';
+import {useMemo} from 'react';
 import {createContainer} from 'unstated-next';
+import * as R from 'ramda';
 import Company from '../company';
 
 export function useWebhooks() {
@@ -18,10 +19,12 @@ export function useWebhooks() {
   }
 
   return {
-    fetchApiSettings: useCallback(() => fetchApiSettings('webhooks'), [
-      fetchApiSettings,
-    ]),
-    apiSettings: apiSettings.webhooks || apiSettings.default,
+    fetchApiSettings,
+    apiSettings: useMemo(
+      () => R.mergeRight(apiSettings.default, apiSettings.webhooks),
+      [apiSettings.default, apiSettings.webhooks],
+    ),
+    allApiSettings: apiSettings,
     saving: savingApiSettings,
     saveChanges,
   };

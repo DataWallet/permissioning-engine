@@ -25,7 +25,7 @@ function StoryContainer(props) {
   );
 }
 
-function StoryTrello({match}) {
+function StoryTrello({match, apiSettings}) {
   const boards = Array(10)
     .fill(0)
     .map((x, i) => ({label: `board${i + 1}`, value: `${i + 1}`}));
@@ -86,6 +86,7 @@ function StoryTrello({match}) {
       apiName="trello"
       srcSet={integrationImages.trello}
       onSave={action('save')}
+      apiSettings={apiSettings}
       baseURL=""
     >
       <Component
@@ -107,6 +108,31 @@ export default () => {
           <Route
             path="/integrations/trello/:requestType?"
             component={StoryTrello}
+          />
+          <Route
+            render={() => <Redirect to="/integrations/trello/download" />}
+          />
+        </Switch>
+      </MemoryRouter>
+    </StoryContainer>
+  );
+};
+
+export const DangAlreadyInUse = () => {
+  return (
+    <StoryContainer>
+      <MemoryRouter>
+        <Switch>
+          <Route
+            path="/integrations/trello/:requestType?"
+            component={props => (
+              <StoryTrello
+                {...props}
+                apiSettings={{
+                  salesforce: {download: true, lookup: true, delete: true},
+                }}
+              />
+            )}
           />
           <Route
             render={() => <Redirect to="/integrations/trello/download" />}

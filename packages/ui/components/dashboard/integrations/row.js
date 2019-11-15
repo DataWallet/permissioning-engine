@@ -8,7 +8,7 @@ import {Checkmark} from 'grommet-icons';
 const BgBox = styled(Box)`
   position: absolute;
   opacity: 0.1;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
 `;
 const RowBox = styled(Box)`
@@ -47,7 +47,7 @@ export default function Row({
 }) {
   return (
     <Link key={apiName} to={`${baseURL}/${apiName}`}>
-      <RowBox border={{side: 'top', color: 'light-3'}}>
+      <RowBox border={{side: 'top', color: 'light-3'}} fill="horizontal">
         {highlighted && <BgBox fill background="primary" />}
         <Box
           style={{opacity: isConnected ? 1 : 0.5}}

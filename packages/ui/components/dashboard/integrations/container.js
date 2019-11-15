@@ -28,7 +28,7 @@ export default function IntegrationContainer({
       headerPadding={{vertical: 'large', horizontal: 'large'}}
       contentBoxStyle={{width: 'xlarge'}}
       headerRender={() => (
-        <Box width="600px">
+        <Box fill="horizontal">
           <Text size="xxlarge" weight={500}>
             {title}
           </Text>

@@ -23,6 +23,7 @@ function WebhooksProvider({match: {params}}) {
   const {
     saving,
     apiSettings,
+    allApiSettings,
     saveChanges,
     fetchApiSettings,
   } = Webhooks.useContainer();
@@ -66,6 +67,8 @@ function WebhooksProvider({match: {params}}) {
     <DataRequest
       {...DATA_REQUESTS_INTEGRATIONS.webhooks}
       onSave={canSave ? () => saveChanges({requestType, url}) : null}
+      apiSettings={allApiSettings}
+      requestType={requestType}
     >
       <Route
         path="/integrations/webhooks/:requestType?"
