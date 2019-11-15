@@ -9,6 +9,7 @@ import {DIFF_BOX_TYPES} from './constants';
 import CrossedText from './crossed-text';
 
 const PersonalizationDiffBox = ({diff}) => {
+  const isNew = Object.keys(diff.original || {}).length === 0;
   return (
     <Box
       round="small"
@@ -25,10 +26,13 @@ const PersonalizationDiffBox = ({diff}) => {
           weight={500}
           size="large"
           id="versions.diff-box-text"
-          defaultMessage="Updated branding"
+          defaultMessage={`${isNew ? 'Deployed initial' : 'Updated'} branding`}
         />
       </Box>
-      <Box background={DIFF_BOX_TYPES.EDIT.color} gap="small">
+      <Box
+        background={DIFF_BOX_TYPES[isNew ? 'ADDED' : 'EDIT'].color}
+        gap="small"
+      >
         {['Permissions', 'Data objects', 'Data sources']
           .map(
             (text, index) =>
@@ -44,21 +48,24 @@ const PersonalizationDiffBox = ({diff}) => {
                   <Text weight={500} color="dark-2">
                     {text} Section Description
                   </Text>
-                  <CrossedText
-                    wordBreak="break-all"
-                    weight={500}
-                    size="large"
-                    color="dark-2"
-                  >
-                    {R.path(['original', 'sections', index], diff) || 'N/A'}
-                  </CrossedText>
+                  {R.path(['original', 'sections', index], diff) && (
+                    <CrossedText
+                      wordBreak="break-all"
+                      weight={500}
+                      size="large"
+                      color="dark-2"
+                    >
+                      {R.path(['original', 'sections', index], diff)}
+                    </CrossedText>
+                  )}
                   <Text
                     wordBreak="break-all"
                     weight={500}
                     size="large"
                     margin={{top: 'small'}}
                   >
-                    {R.path(['edit', 'sections', index], diff) || 'N/A'}
+                    {R.path(['edit', 'sections', index], diff) ||
+                      'No text available'}
                   </Text>
                 </Box>
               ),
@@ -81,19 +88,21 @@ const PersonalizationDiffBox = ({diff}) => {
               align="center"
               pad={{top: 'small'}}
             >
-              <Box
-                round="small"
-                background={R.path(['original', 'primary'], diff)}
-                width="35px"
-                disableReposition
-                height="35px"
-              />
-              <FormNextLink size="medium" />
+              {R.path(['original', 'primary'], diff) && (
+                <>
+                  <Box
+                    round="small"
+                    background={R.path(['original', 'primary'], diff)}
+                    width="35px"
+                    height="35px"
+                  />
+                  <FormNextLink size="medium" />
+                </>
+              )}
               <Box
                 round="small"
                 background={R.path(['edit', 'primary'], diff)}
                 width="35px"
-                disableReposition
                 height="35px"
               />
             </Box>
@@ -116,19 +125,24 @@ const PersonalizationDiffBox = ({diff}) => {
               align="center"
               pad={{top: 'small'}}
             >
-              <Box
-                round="small"
-                background={R.path(['original', 'background', 'color'], diff)}
-                width="35px"
-                disableReposition
-                height="35px"
-              />
-              <FormNextLink size="medium" />
+              {R.path(['original', 'background', 'color'], diff) && (
+                <>
+                  <Box
+                    round="small"
+                    background={R.path(
+                      ['original', 'background', 'color'],
+                      diff,
+                    )}
+                    width="35px"
+                    height="35px"
+                  />
+                  <FormNextLink size="medium" />
+                </>
+              )}
               <Box
                 round="small"
                 background={R.path(['edit', 'background', 'color'], diff)}
                 width="35px"
-                disableReposition
                 height="35px"
               />
             </Box>
@@ -145,15 +159,17 @@ const PersonalizationDiffBox = ({diff}) => {
             <Text weight={500} color="dark-2">
               Background image opacity
             </Text>
-            <CrossedText
-              wordBreak="break-all"
-              weight={500}
-              size="large"
-              color="dark-2"
-            >
-              {`${(R.path(['original', 'background', 'opacity'], diff) || 0) *
-                100}%`}
-            </CrossedText>
+            {!isNew && (
+              <CrossedText
+                wordBreak="break-all"
+                weight={500}
+                size="large"
+                color="dark-2"
+              >
+                {`${(R.path(['original', 'background', 'opacity'], diff) || 0) *
+                  100}%`}
+              </CrossedText>
+            )}
             <Text
               wordBreak="break-all"
               weight={500}
@@ -182,19 +198,22 @@ const PersonalizationDiffBox = ({diff}) => {
               align="center"
               pad={{top: 'small'}}
             >
-              <Box
-                round="xsmall"
-                background={{
-                  image: `url(${R.path(
-                    ['original', 'background', 'image'],
-                    diff,
-                  )})`,
-                }}
-                width="96px"
-                height="60px"
-                disableReposition
-              />
-              <FormNextLink size="medium" />
+              {R.path(['original', 'background', 'image'], diff) && (
+                <>
+                  <Box
+                    round="xsmall"
+                    background={{
+                      image: `url(${R.path(
+                        ['original', 'background', 'image'],
+                        diff,
+                      )})`,
+                    }}
+                    width="96px"
+                    height="60px"
+                  />
+                  <FormNextLink size="medium" />
+                </>
+              )}
               <Box
                 round="xsmall"
                 background={{
@@ -205,7 +224,6 @@ const PersonalizationDiffBox = ({diff}) => {
                 }}
                 width="96px"
                 height="60px"
-                disableReposition
               />
             </Box>
           </Box>
@@ -227,16 +245,22 @@ const PersonalizationDiffBox = ({diff}) => {
               align="center"
               pad={{top: 'small'}}
             >
-              <Box
-                round="xsmall"
-                background={{
-                  image: `url(${R.path(['original', 'logo', 'image'], diff)})`,
-                }}
-                width="96px"
-                height="60px"
-                disableReposition
-              />
-              <FormNextLink size="medium" />
+              {R.path(['original', 'logo', 'image'], diff) && (
+                <>
+                  <Box
+                    round="xsmall"
+                    background={{
+                      image: `url(${R.path(
+                        ['original', 'logo', 'image'],
+                        diff,
+                      )})`,
+                    }}
+                    width="96px"
+                    height="60px"
+                  />
+                  <FormNextLink size="medium" />
+                </>
+              )}
               <Box
                 round="xsmall"
                 background={{
@@ -244,7 +268,6 @@ const PersonalizationDiffBox = ({diff}) => {
                 }}
                 width="96px"
                 height="60px"
-                disableReposition
               />
             </Box>
           </Box>
@@ -255,7 +278,10 @@ const PersonalizationDiffBox = ({diff}) => {
 };
 
 PersonalizationDiffBox.propTypes = {
-  diff: PropTypes.shape({}).isRequired,
+  diff: PropTypes.shape({
+    original: PropTypes.object,
+    edit: PropTypes.object,
+  }).isRequired,
 };
 
 export default PersonalizationDiffBox;

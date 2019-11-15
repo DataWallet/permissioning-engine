@@ -53,11 +53,9 @@ const UseCaseDiffBox = ({type, original, edit, displayOrderIndex}) => {
       border={{color: 'light-5'}}
       width="xlarge"
       margin={{vertical: 'medium'}}
+      overflow="hidden"
     >
-      <Box
-        pad={{horizontal: 'medium', vertical: 'medium'}}
-        border={{side: 'bottom', color: 'light-2'}}
-      >
+      <Box pad={{horizontal: 'medium', vertical: 'medium'}}>
         <FormattedText
           weight={500}
           size="large"
