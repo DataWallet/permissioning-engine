@@ -44,7 +44,6 @@ test('addDataSourceToDataPointGroupMessagesForUpdatedDataPointGroups', t => {
       value: {
         dataPointGroupId: 'dg1',
         dataSourceId: 'ds4',
-        sender: undefined,
       },
     },
     {
@@ -52,7 +51,6 @@ test('addDataSourceToDataPointGroupMessagesForUpdatedDataPointGroups', t => {
       value: {
         dataPointGroupId: 'dg2',
         dataSourceId: 'ds5',
-        sender: undefined,
       },
     },
     {
@@ -60,7 +58,6 @@ test('addDataSourceToDataPointGroupMessagesForUpdatedDataPointGroups', t => {
       value: {
         dataPointGroupId: 'dg1',
         dataSourceId: 'ds3',
-        sender: undefined,
       },
     },
   ]);

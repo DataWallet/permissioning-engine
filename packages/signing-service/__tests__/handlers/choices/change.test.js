@@ -17,14 +17,12 @@ test('opt in produces correct cosmos message', t => {
       value: {
         user: userId,
         useCaseId,
-        sender,
       },
     },
     getCosmosMessage({
       userId,
       useCaseId,
       optIn: true,
-      sender,
     }),
   );
 });
@@ -40,14 +38,12 @@ test('opt out produces correct cosmos message', t => {
       value: {
         user: userId,
         useCaseId,
-        sender,
       },
     },
     getCosmosMessage({
       userId,
       useCaseId,
       optIn: false,
-      sender,
     }),
   );
 });
@@ -72,7 +68,6 @@ test('handles a choice change', async t => {
     value: {
       user: userId,
       useCaseId,
-      sender: wallet.cosmosAddress,
     },
   };
   const expectedTxDetails = {
@@ -82,7 +77,6 @@ test('handles a choice change', async t => {
     params: {
       user: userId,
       useCaseId,
-      sender: wallet.cosmosAddress,
     },
   };
 

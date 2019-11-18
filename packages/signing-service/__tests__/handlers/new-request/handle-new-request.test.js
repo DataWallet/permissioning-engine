@@ -43,7 +43,6 @@ test('valid message', async t => {
       action: request.type,
       dataPointGroupIds: request.payload.dataPointGroupIds,
       dataPointGroupRequestId: request.requestId,
-      sender: wallet.cosmosAddress,
       user: request.userId,
     },
   };

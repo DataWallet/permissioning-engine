@@ -25,15 +25,15 @@ test('createAndUpdateUseCaseMessagesFromDiff', t => {
   t.deepEqual(messages, [
     {
       type: 'permissions/AddUseCase',
-      value: {...omitDraftOnlyFields(useCase1), sender: undefined},
+      value: {...omitDraftOnlyFields(useCase1)},
     },
     {
       type: 'permissions/AddUseCase',
-      value: {...omitDraftOnlyFields(useCase4), sender: undefined},
+      value: {...omitDraftOnlyFields(useCase4)},
     },
     {
       type: 'permissions/UpdateUseCase',
-      value: {...omitDraftOnlyFields(useCase2), sender: undefined},
+      value: {...omitDraftOnlyFields(useCase2)},
     },
   ]);
 });
@@ -55,7 +55,7 @@ test('deleteUseCaseMessagesFromDiff', t => {
   t.deepEqual(messages, [
     {
       type: 'permissions/RemoveUseCase',
-      value: {id: '3', sender: undefined},
+      value: {id: '3'},
     },
   ]);
 });

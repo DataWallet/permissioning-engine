@@ -1,7 +1,7 @@
 import test from 'ava';
 import {addSenderToMessages} from '../../../lib/handlers/new-published-draft';
 
-test('addSenderToMessages', t => {
+test.skip('addSenderToMessages', t => {
   const msgsIn = [
     {
       type: 't1',
