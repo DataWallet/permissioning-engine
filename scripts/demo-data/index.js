@@ -63,9 +63,10 @@ async function main() {
       `select user_id from admin_service.user_permissions perms,
 			  admin_service.users users
 			  where 'draft:deploy' = any(perms.permissions)
-			    and users.company_id = 'a6715599-154d-4524-9595-63615ef1d34e'
+			    and users.company_id = $1
 			    and perms.user_id = users.id
 			  limit 1`,
+      [companyId],
     );
     if (rows.length === 0) {
       console.error('No user with draft:deploy permissions for this company');
