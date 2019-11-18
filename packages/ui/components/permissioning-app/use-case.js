@@ -178,6 +178,7 @@ const UseCase = ({
           justify="between"
           width="100vw"
           pad={{horizontal: 'large'}}
+          flex={{grow: 0, shrink: 0}}
         >
           <Box>
             <Text weight={500} size="xlarge" margin={{bottom: 'xsmall'}}>

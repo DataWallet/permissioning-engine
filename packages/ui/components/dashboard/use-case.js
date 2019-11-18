@@ -110,7 +110,7 @@ const UseCase = ({
                     )}
                   </Box>
                 </Box>
-                <Box gap="small" direction="row">
+                <Box gap="small" direction="row" flex={{shrink: 0, grow: 0}}>
                   <Box pad={{top: 'xsmall'}}>
                     <Toggle
                       checked={optInByDefault}
