@@ -10,7 +10,7 @@ const cosmosInstances = {};
 /**
  * @param {*} cosmosRestUrl the cluster url to initialise sendSignedMessage with
  */
-export function sendSignedMessageFactory(cosmosRestUrl) {
+export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
   /**
    * @param {*} message the message to send to cosmos
    * @param {*} wallet the wallet to sign the tx with
@@ -21,11 +21,21 @@ export function sendSignedMessageFactory(cosmosRestUrl) {
       cosmosInstances[cosmosRestUrl] = new Cosmos(cosmosRestUrl, 'engine');
     }
 
+    const messageArray = Array.isArray(message) ? message : [message];
+    const enrichedMessages = messageArray.map(({value, ...rest}) => ({
+      ...rest,
+      value: {
+        ...value,
+        companyId,
+        sender: wallet.cosmosAddress,
+      },
+    }));
+
     const {cosmosAddress, publicKey, privateKey} = wallet;
     const cosmosResult = await cosmosInstances[cosmosRestUrl].send(
       cosmosAddress,
       {gas: '5000000', memo: ''},
-      message,
+      enrichedMessages,
       signMsg => {
         const signature = signWithPrivateKey(
           signMsg,
