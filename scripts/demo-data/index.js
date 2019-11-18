@@ -1,14 +1,9 @@
 import {promises} from 'fs';
 import {join} from 'path';
 import chalk from 'chalk';
-import {
-  sendSignedMessageFactory,
-  adminData,
-} from '../../packages/signing-service/lib/services/cosmos/send-signed-message';
-import {
-  createMessagesFromDraft,
-  addSenderToMessages,
-} from '../../packages/signing-service/lib/handlers/new-published-draft';
+import {createMessagesFromDraft} from '../../packages/signing-service/lib/handlers/new-published-draft';
+import * as msgs from '../../packages/signing-service/lib/services/cosmos/messages';
+import {sendSignedMessageFactory} from '../../packages/signing-service/lib/services/cosmos/send-signed-message';
 
 const {readFile} = promises;
 
@@ -21,6 +16,10 @@ async function run(msg, cb) {
   else await cb;
   process.stdout.write(`${chalk.green('OK')} ${Date.now() - now}ms`);
 }
+
+const companyId = '00000000-0000-0000-0000-000000000000';
+const cosmosRestUrl = 'http://localhost:1317';
+const send = sendSignedMessageFactory({cosmosRestUrl, companyId});
 
 /**
  * 1. add use cases
@@ -37,16 +36,13 @@ async function main() {
     .then(b => b.toString())
     .then(s => JSON.parse(s));
 
-  const sendSignedMessage = sendSignedMessageFactory('http://localhost:1317');
   const dLog = `publishing draft`;
   await run(dLog, async () => {
     const messages = createMessagesFromDraft(
       {dataSources: [], dataPointGroups: [], useCases: []},
       draft,
     );
-    await sendSignedMessage(
-      addSenderToMessages(messages, adminData.cosmosAddress),
-    );
+    return send(messages);
   });
 }
 
