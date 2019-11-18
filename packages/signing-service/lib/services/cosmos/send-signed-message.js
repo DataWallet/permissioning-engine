@@ -21,17 +21,17 @@ export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
       cosmosInstances[cosmosRestUrl] = new Cosmos(cosmosRestUrl, 'engine');
     }
 
+    const {cosmosAddress, publicKey, privateKey} = wallet;
     const messageArray = Array.isArray(message) ? message : [message];
     const enrichedMessages = messageArray.map(({value, ...rest}) => ({
       ...rest,
       value: {
         ...value,
         companyId,
-        sender: wallet.cosmosAddress,
+        sender: cosmosAddress,
       },
     }));
 
-    const {cosmosAddress, publicKey, privateKey} = wallet;
     const cosmosResult = await cosmosInstances[cosmosRestUrl].send(
       cosmosAddress,
       {gas: '5000000', memo: ''},
