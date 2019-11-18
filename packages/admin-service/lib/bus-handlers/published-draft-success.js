@@ -43,12 +43,14 @@ export default async function cosmosPublishDraftSuccessHandler(
       Bucket: BRAND_S3_BUCKET,
       Key: WELL_KNOWN_COMPANY_URLS.personalization(companyId),
       json: personalization,
+      invalidate: true,
     }),
     uploadJSON({
       awsCredentials,
       Bucket: BRAND_S3_BUCKET,
       Key: WELL_KNOWN_COMPANY_URLS.publicData(companyId),
       json: settings,
+      invalidate: true,
     }),
   ]);
 }
