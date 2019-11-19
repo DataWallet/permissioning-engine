@@ -36,7 +36,7 @@ createExpressApp({
       handleNewRequest,
     ],
     [TOPICS.UPDATE_REQUEST_STATUS]: [clusterMiddleware, handleUpdateRequest],
-    [TOPICS.NEW_COMPANY]: [clusterMiddleware, handleNewCompany],
+    [TOPICS.NEW_COMPANY]: [handleNewCompany],
     [TOPICS.NEW_PUBLISHED_DRAFT]: [
       clusterMiddleware,
       walletMiddleware,

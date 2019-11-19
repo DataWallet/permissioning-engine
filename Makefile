@@ -42,9 +42,9 @@ db-import: dumps
 	@echo Importing DB...
 	$(psql_dev) $(db_name) < dumps/$(db_dump_file_name) > /dev/null
 
-.PHONY: create-test-cluster
-create-test-cluster: dumps
-	@$(psql_dev) -d postgres -c 'INSERT INTO ${signing_service_schema}.clusters("company_id","cosmos_rest_url") VALUES ("00000000-0000-0000-0000-000000000000", "http://localhost:1317");'
+.PHONY: create-test-company
+create-test-company:
+	node -r esm packages/admin-service/scripts/create_company "Datawallet" "http://localhost:1317"
 
 # -----------------------------------------------------------------------------
 # GENERAL
@@ -177,6 +177,7 @@ all-services-and-cosmos: deps
 	$(MAKE) clean-containers
 	cd packages/cosmos-blockchain && $(MAKE) docker-detach
 	sleep 15 # We wait so that the correct sequence number is returned for the cosmos address
+	node -r esm scripts/demo-roles
 	$(MAKE) initialize-data
 	$(MAKE) all-services
 
@@ -232,6 +233,7 @@ clean-containers:
 test-cosmos: deps clean-containers
 	cd packages/cosmos-blockchain && $(MAKE) docker-detach
 	sleep 15 # We wait so that the correct sequence number is returned for the cosmos address
+	node -r esm scripts/demo-roles
 	node -r esm scripts/demo-data
 	node -r esm scripts/test-cosmos
 	docker-compose down -v
