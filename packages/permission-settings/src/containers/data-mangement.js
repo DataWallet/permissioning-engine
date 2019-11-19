@@ -1,6 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import * as R from 'ramda';
-import ManageData from '@datawallet/ui/screens/manage-data';
+import DataMangement from '@datawallet/ui/screens/data-mangement';
 import Content from '@datawallet/ui/components/permissioning-app/content';
 import {Link} from 'react-router-dom';
 import {Box, Heading} from 'grommet';
@@ -8,29 +7,16 @@ import ConfirmModal from '@datawallet/ui/modals/confirm';
 import FormattedText from '@datawallet/ui/components/formatted-text';
 import UseCaseCategories from '../state/use-case-categories';
 import DataPointGroups from '../state/data-point-groups';
-import Requests from '../state/requests';
 import DeleteDataModalBody from './delete-data-modal-body';
 import Company from '../state/company';
 
-const requestsToProps = R.ifElse(
-  R.isNil,
-  R.always([]),
-  R.map(r => ({
-    heading: 'Preparing your data download',
-    requestedAt: r.DateTime,
-    status: r.Action,
-    title: 'Your data download progress',
-  })),
-);
-
-function ManageDataDisplay() {
+export default () => {
   const {
     categories,
     fetching,
     error,
     fetch: fetchCategories,
   } = UseCaseCategories.useContainer();
-  const {requests, fetch: fetchRequests} = Requests.useContainer();
   const {
     requestingDataPointGroups,
     dataPointGroups,
@@ -44,14 +30,13 @@ function ManageDataDisplay() {
 
   useEffect(() => {
     fetchCategories();
-    fetchRequests();
     fetchDataPointGroups();
-  }, [fetchCategories, fetchRequests, fetchDataPointGroups]);
+  }, [fetchCategories, fetchDataPointGroups]);
 
   if (fetching && !categories) {
     return (
       <Content>
-        <Link to="/data">Go back</Link>
+        <Link to="/permissions">Go back</Link>
         <Box alignContent="center" justify="center">
           <Heading textAlign="center">Loading...</Heading>
         </Box>
@@ -62,7 +47,7 @@ function ManageDataDisplay() {
   if (error) {
     return (
       <Content>
-        <Link to="/data">Go back</Link>
+        <Link to="/permissions">Go back</Link>
         <Box alignContent="center" justify="center">
           <Heading textAlign="center">Uh oh.</Heading>
           {process.env.NODE_ENV && (
@@ -78,21 +63,20 @@ function ManageDataDisplay() {
 
   return (
     <>
-      <ManageData
+      <DataMangement
         companyName={publicData.name}
         useCaseCategories={categories || []}
         dataPointGroups={dataPointGroups || []}
         onDataPointChange={onDataPointChange}
         onDeleteSelected={setWarningModalForIds}
-        onDownloadSelected={ids => onDownloadSelected(ids).then(fetchRequests)}
-        requests={requestsToProps(requests)}
+        onDownloadSelected={ids => onDownloadSelected(ids)}
         requestingDataPointGroups={requestingDataPointGroups}
       />
       {warningModalForIds && (
         <ConfirmModal
           onDismiss={() => setWarningModalForIds(null)}
           onConfirm={() => {
-            onDeleteSelected(warningModalForIds).then(fetchRequests);
+            onDeleteSelected(warningModalForIds);
             setWarningModalForIds(null);
           }}
           renderHeader={() => (
@@ -117,8 +101,4 @@ function ManageDataDisplay() {
       )}
     </>
   );
-}
-
-export default function ManageDataContainer() {
-  return <ManageDataDisplay />;
-}
+};

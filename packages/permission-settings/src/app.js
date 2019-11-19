@@ -13,8 +13,9 @@ import IdentityContainer from './containers/identity';
 import IdentityFormContainer from './containers/identity-form';
 import IdentityConfirmContainer from './containers/identity-confirm';
 import CheckPhoneContainer from './containers/check-phone';
-import ManageDataContainer from './containers/manage-data';
-import ManageDataDetailsContainer from './containers/manage-data-details';
+import Permissions from './containers/permissions';
+import UseCases from './containers/use-cases';
+import DataMangement from './containers/data-mangement';
 import RequestsContainer from './containers/requests';
 import Requests from './state/requests';
 import User from './state/user';
@@ -75,9 +76,10 @@ function App({intl}) {
         minBoxHeight="100vh"
       >
         <Switch>
-          <Redirect path="/" exact to="/data" />
+          <Redirect path="/" exact to="/permissions" />
+          <Route path="/data" exact render={withLayout(DataMangement)} />
 
-          <Route path="/data" exact render={withLayout(ManageDataContainer)} />
+          <Route path="/permissions" exact render={withLayout(Permissions)} />
 
           <Route
             exact
@@ -104,8 +106,8 @@ function App({intl}) {
           />
 
           <Route
-            path="/data/:categoryId/:useCaseId?"
-            render={ManageDataDetailsContainer}
+            path="/permissions/:categoryId/:useCaseId?"
+            render={UseCases}
           />
 
           <Route

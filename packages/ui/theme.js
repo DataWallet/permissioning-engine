@@ -58,6 +58,7 @@ export const datawalletTheme = {
       'light-3': '#F8F8F8',
       'light-4': '#707070',
       'light-5': '#E3E3E8',
+      'light-6': '#E6E6E6',
       'dark-1': '#000',
       'dark-2': '#8E8E93',
       'dark-3': '#C9C9C9',
