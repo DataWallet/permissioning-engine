@@ -14,6 +14,7 @@ import UseCase, {
 } from '../components/permissioning-app/use-case';
 import FormattedText from '../components/formatted-text';
 import ConfirmModal from '../modals/confirm';
+import UseCaseTabs from '../components/permissioning-app/use-cases-tabs';
 
 const BackBox = styled.div`
   position: absolute;
@@ -128,7 +129,6 @@ ManageDataDetailsPlaceholder.propTypes = {
 };
 
 export default function ManageDataDetails({
-  highlightedUseCaseId,
   onToggle,
   subtitle,
   title,
@@ -167,59 +167,27 @@ export default function ManageDataDetails({
         <RoundedBox
           containerBorder={{width: '100%'}}
           render={() => (
-            <Box pad={{horizontal: 'large', vertical: 'large'}}>
-              <FormattedText
-                id={title}
-                size="xxlarge"
-                weight={500}
-                margin={{bottom: 'xsmall'}}
-              />
-              <FormattedText
-                id={subtitle}
-                size="large"
-                weight={400}
-                color="dark-2"
-              />
+            <Box pad={{vertical: 'large'}} gap="large">
+              <Box pad={{horizontal: 'large'}}>
+                <FormattedText
+                  id={title}
+                  size="xxlarge"
+                  weight={500}
+                  margin={{bottom: 'xsmall'}}
+                />
+                <FormattedText
+                  id={subtitle}
+                  size="large"
+                  weight={400}
+                  color="dark-2"
+                />
+              </Box>
+              <Box border={{side: 'top', color: 'light-2'}}>
+                <UseCaseTabs onToggle={onToggle} useCases={useCases} />
+              </Box>
             </Box>
           )}
         />
-        <Box gap="medium">
-          {useCases.map(useCase => (
-            <RoundedBox
-              key={useCase.id}
-              ref={
-                highlightedUseCaseId === useCase.id
-                  ? highlightedUseCaseElement
-                  : undefined
-              }
-              containerBorder={{
-                border: {
-                  color: 'primary',
-                  style:
-                    highlightedUseCaseId === useCase.id ? 'solid' : 'hidden',
-                },
-              }}
-              render={() => (
-                <UseCase
-                  name={useCase.name}
-                  shortDescription={useCase.shortDescription}
-                  description={useCase.longDescription}
-                  dataPointGroups={useCase.dataPointGroups}
-                  optedIn={useCase.optedIn}
-                  fetching={useCase.fetching}
-                  handleToggleChange={() =>
-                    useCase.optedIn
-                      ? onToggle(useCase)
-                      : setUseCaseModal(useCase)
-                  }
-                  txDetailsParams={useCase.txDetailsParams}
-                  required={useCase.required}
-                  warning={useCase.warning}
-                />
-              )}
-            />
-          ))}
-        </Box>
       </Content>
       {useCaseModal && (
         <ConfirmModal
@@ -252,9 +220,7 @@ export default function ManageDataDetails({
   );
 }
 
-ManageDataDetails.defaultProps = {
-  highlightedUseCaseId: '',
-};
+ManageDataDetails.defaultProps = {};
 
 ManageDataDetails.propTypes = {
   title: string.isRequired,
@@ -262,6 +228,5 @@ ManageDataDetails.propTypes = {
   useCases: arrayOf(shape(omit(UseCase.propTypes, 'handleToggleChange')))
     .isRequired,
   onToggle: func.isRequired,
-  highlightedUseCaseId: string,
   onBackButtonClick: func.isRequired,
 };

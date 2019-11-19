@@ -6,19 +6,20 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 const TextBox = styled(Box)`
-  max-width: 70%;
+  max-width: 90%;
 `;
 
 const PlainLink = styled(Link)`
   text-decoration: none;
 `;
 const UseCaseCategoryBox = styled(Box)`
-  animation: 0.2s all;
+  transition: 0.2s all;
+  border-bottom: ${({isLast, theme}) =>
+    isLast ? 'none' : `1px solid ${theme.global.colors['light-6']}}`};
   &:hover {
-    background-color: ${props => props.theme.global.colors['light-2']};
+    background: ${({theme}) => theme.global.colors['light-3']};
   }
   &:last-child {
-    border: none;
     border-bottom-right-radius: ${({isLast}) => (isLast ? '22px' : 0)};
     border-bottom-left-radius: ${({isLast}) => (isLast ? '22px' : 0)};
   }
@@ -27,19 +28,18 @@ const UseCaseCategoryBox = styled(Box)`
 
 const UseCaseCategory = ({name, description, id, isLast}) => {
   return (
-    <PlainLink to={`/data/${id}`}>
+    <PlainLink to={`/permissions/${id}`}>
       <UseCaseCategoryBox
-        pad={{horizontal: 'large', vertical: 'medium'}}
+        pad={{horizontal: 'large', vertical: 'large'}}
         flex={{grow: 1}}
         direction="row"
-        border={{side: 'bottom', color: 'light-2'}}
-        background="light-3"
+        border={{side: 'bottom', color: 'light-6'}}
         justify="between"
         align="start"
         isLast={isLast}
       >
-        <Box flex="grow">
-          <TextBox margin={{vertical: 'small'}}>
+        <Box gap="small">
+          <TextBox>
             <Text size="large" weight={500}>
               {name}
             </Text>
@@ -48,7 +48,7 @@ const UseCaseCategory = ({name, description, id, isLast}) => {
             <Text color="dark-2">{description}</Text>
           </TextBox>
         </Box>
-        <Box pad={{top: 'small'}} flex={{shrink: 0}}>
+        <Box pad={{top: 'small'}}>
           <FormNext color="primary" />
         </Box>
       </UseCaseCategoryBox>
