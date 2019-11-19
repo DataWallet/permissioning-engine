@@ -85,7 +85,7 @@ const busLoggingMiddlewareFactory = ({serviceName, topic}) => {
     // wrap log object and intercept logs
     const methodsToWrap = ['error', 'warn', 'debug', 'info'];
     methodsToWrap.forEach(method => {
-      const oldFn = log[method];
+      const oldFn = log[method].bind(log);
       // eslint-disable-next-line no-param-reassign
       log[method] = (...args) => {
         logs.push({
