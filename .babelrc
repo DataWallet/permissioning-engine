@@ -4,6 +4,9 @@
         "@babel/preset-env"
     ],
     "plugins": [
+        ["babel-plugin-styled-components", {
+            "pure": true
+        }],
         "@babel/proposal-class-properties",
         "@babel/plugin-transform-runtime",
         "babel-plugin-ramda"

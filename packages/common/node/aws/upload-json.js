@@ -1,5 +1,6 @@
-import {S3, CloudFront} from 'aws-sdk';
+import {S3} from 'aws-sdk';
 import findDistribution from './find-distribution';
+import createInvalidation from './create-invalidation';
 
 /**
  *
@@ -40,21 +41,10 @@ export default async function uploadJSON({
     .promise();
 
   if (invalidate) {
-    const cf = new CloudFront();
     const distribution = await findDistribution(Bucket);
     if (!distribution) {
       throw new Error(`Failed to find distribution for bucket: ${Bucket}`);
     }
-
-    await cf.createInvalidation({
-      DistributionId: distribution.Id,
-      InvalidationBatch: {
-        CallerReference: `uploadJSON-${Date.now()}`,
-        Paths: {
-          Quantity: 1,
-          Items: [Key.startsWith('/') ? Key : `/${Key}`],
-        },
-      },
-    });
+    createInvalidation(distribution.Id, Key);
   }
 }
