@@ -80,7 +80,7 @@ function createProps(props, accessToken) {
           groupName: GROUP_NAME,
           type: 'enumeration',
           fieldType: 'booleancheckbox',
-          options: [{label: 'Yes', value: true}, {label: 'No', value: false}],
+          options: [{label: 'No', value: false}, {label: 'Yes', value: true}],
         },
       },
     }),
