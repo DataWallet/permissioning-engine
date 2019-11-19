@@ -178,7 +178,6 @@ all-services-and-cosmos: deps
 	cd packages/cosmos-blockchain && $(MAKE) docker-detach
 	sleep 15 # We wait so that the correct sequence number is returned for the cosmos address
 	node -r esm scripts/demo-roles
-	$(MAKE) initialize-data
 	$(MAKE) all-services
 
 # -----------------------------------------------------------------------------
