@@ -5,6 +5,7 @@ import {Box, Heading} from 'grommet';
 
 import Activity from '../state/activity';
 import DataPointGroups from '../state/data-point-groups';
+import Company from '../state/company';
 
 /**
  *
@@ -21,7 +22,7 @@ function findDataPointGroupName(dataPointGroups) {
   };
 }
 
-function makeDescription({activity, name, dataPointGroups}) {
+function makeDescription({activity, name, dataPointGroups, companyName}) {
   if (name === 'sender') {
     return 'Your Blockchain ID';
   }
@@ -42,10 +43,14 @@ function makeDescription({activity, name, dataPointGroups}) {
   if (name === 'user') {
     return 'Your user ID';
   }
+  if (name === 'companyId') {
+    return `Company ID of ${companyName}`;
+  }
   return null;
 }
 
 function ActivityDisplay() {
+  const {publicData} = Company.useContainer();
   const {
     fetch: fetchDataPointGroups,
     dataPointGroups,
@@ -98,6 +103,7 @@ function ActivityDisplay() {
                 name,
                 activity: a,
                 dataPointGroups,
+                companyName: (publicData || {}).name,
               }),
               name,
               value,
