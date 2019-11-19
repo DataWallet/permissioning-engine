@@ -19,7 +19,7 @@ async function run(msg, cb) {
   process.stdout.write(`${chalk.green('OK')} ${Date.now() - now}ms`);
 }
 
-const companyId = 'e215f76b-b89d-4fcf-86b7-1ae00d0ec318';
+const companyId = '00000000-0000-0000-0000-000000000000';
 const cosmosRestUrl = 'http://localhost:1317';
 const sendSignedMessage = sendSignedMessageFactory({cosmosRestUrl, companyId});
 
