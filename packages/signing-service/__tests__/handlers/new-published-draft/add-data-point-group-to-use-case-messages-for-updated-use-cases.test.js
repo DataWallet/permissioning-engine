@@ -52,7 +52,6 @@ test('addDataPointGroupToUseCaseMessagesForUpdatedUseCases', t => {
       value: {
         useCaseId: 'uc1',
         dataPointGroupId: 'dg4',
-        sender: undefined,
       },
     },
     {
@@ -60,7 +59,6 @@ test('addDataPointGroupToUseCaseMessagesForUpdatedUseCases', t => {
       value: {
         useCaseId: 'uc2',
         dataPointGroupId: 'dg5',
-        sender: undefined,
       },
     },
     {
@@ -68,7 +66,6 @@ test('addDataPointGroupToUseCaseMessagesForUpdatedUseCases', t => {
       value: {
         useCaseId: 'uc1',
         dataPointGroupId: 'dg3',
-        sender: undefined,
       },
     },
   ]);

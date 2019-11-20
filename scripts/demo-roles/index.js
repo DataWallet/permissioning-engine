@@ -1,11 +1,8 @@
 import {promises} from 'fs';
 import {join} from 'path';
 import chalk from 'chalk';
-import {
-  createRole,
-  setUserIdentity,
-  addAccountToRole,
-} from '../../packages/server/lib/services/rbac';
+import * as msgs from '../../packages/signing-service/lib/services/cosmos/messages';
+import {sendSignedMessageFactory} from '../../packages/signing-service/lib/services/cosmos/send-signed-message';
 
 const {readFile} = promises;
 
@@ -18,6 +15,10 @@ async function run(msg, cb) {
   else await cb;
   process.stdout.write(`${chalk.green('OK')} ${Date.now() - now}ms`);
 }
+
+const cosmosRestUrl = 'http://localhost:1317';
+const companyId = '00000000-0000-0000-0000-000000000000';
+const sendSignedMessage = sendSignedMessageFactory({cosmosRestUrl, companyId});
 
 /**
  * 1. add roles
@@ -34,19 +35,38 @@ async function main() {
   // create roles
   for (const role of roles) {
     const rLog = `adding ${role.name} role... `;
-    await run(rLog, createRole(role.name, role.description));
+    await run(
+      rLog,
+      sendSignedMessage(
+        msgs.MsgCreateRole({name: role.name, description: role.description}),
+      ),
+    );
   }
 
   // add users to roles
   for (const role of roles) {
     for (const account of role.accounts) {
       const uLog = `adding ${account.address} to ${role.name}...`;
-      await run(uLog, addAccountToRole(role.name, account.address));
+      await run(
+        uLog,
+        sendSignedMessage(
+          msgs.MsgAddAccountToRole({
+            role: role.name,
+            account: account.address,
+          }),
+        ),
+      );
 
       const iLog = `setting identity for ${account.address}...`;
       await run(
         iLog,
-        setUserIdentity(account.username, account.address, false),
+        sendSignedMessage(
+          msgs.MsgSetUserIdentity({
+            user: account.username,
+            address: account.address,
+            disabled: false,
+          }),
+        ),
       );
     }
   }

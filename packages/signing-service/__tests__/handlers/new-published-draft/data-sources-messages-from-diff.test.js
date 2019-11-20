@@ -27,21 +27,18 @@ test('createAndUpdateDataSourcesMessagesFromDiff', t => {
       type: 'permissions/AddDataSource',
       value: {
         ...omitDraftOnlyFieldsFromDataSources(dataSource1),
-        sender: undefined,
       },
     },
     {
       type: 'permissions/AddDataSource',
       value: {
         ...omitDraftOnlyFieldsFromDataSources(dataSource4),
-        sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateDataSource',
       value: {
         ...omitDraftOnlyFieldsFromDataSources(dataSource2),
-        sender: undefined,
       },
     },
   ]);
@@ -64,7 +61,7 @@ test('deleteDataSourcesMessagesFromDiff', t => {
   t.deepEqual(messages, [
     {
       type: 'permissions/RemoveDataSource',
-      value: {id: '3', sender: undefined},
+      value: {id: '3'},
     },
   ]);
 });

@@ -10,17 +10,15 @@ import {
 import {getTransaction} from '../methods/transactions';
 import {getUseCase} from '../methods/use-cases';
 
-export function getCosmosMessage({userId, useCaseId, sender, optIn}) {
+export function getCosmosMessage({userId, useCaseId, optIn}) {
   const message = optIn
     ? MsgOptInToUseCase({
         user: userId,
         useCaseId,
-        sender,
       })
     : MsgOptOutFromUseCase({
         user: userId,
         useCaseId,
-        sender,
       });
   return message;
 }
@@ -46,7 +44,6 @@ export default async function handleUserChoiceChange(
   const message = getCosmosMessage({
     userId,
     useCaseId,
-    sender: wallet.cosmosAddress,
     optIn,
   });
 

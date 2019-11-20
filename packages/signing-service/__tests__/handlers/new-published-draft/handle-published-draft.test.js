@@ -131,8 +131,6 @@ test('handlePublishedDraft', async t => {
     {log: {error: t.log, debug: t.log}, sendSignedMessage, send},
   );
 
-  const sender = 'cosmos1xrrz0ex7zsvqfg3twdjx9m3zjmk36fnqe4wpgu';
-
   const omitDraftOnlyFieldsFromUseCases = R.omit([
     'dataPointGroups',
     'useCaseCategoryId',
@@ -148,63 +146,54 @@ test('handlePublishedDraft', async t => {
       type: 'permissions/AddUseCase',
       value: {
         ...omitDraftOnlyFieldsFromUseCases(useCase4Draft),
-        sender,
       },
     },
     {
       type: 'permissions/UpdateUseCase',
       value: {
         ...omitDraftOnlyFieldsFromUseCases(useCase1Draft),
-        sender,
       },
     },
     {
       type: 'permissions/UpdateUseCase',
       value: {
         ...omitDraftOnlyFieldsFromUseCases(useCase3Draft),
-        sender,
       },
     },
     {
       type: 'permissions/AddDataPointGroup',
       value: {
         ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup6Draft),
-        sender,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
         ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup1Draft),
-        sender,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
         ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup4Draft),
-        sender,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
         ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup5Draft),
-        sender,
       },
     },
     {
       type: 'permissions/AddDataSource',
       value: {
         ...dataSource3,
-        sender: sender,
       },
     },
     {
       type: 'permissions/UpdateDataSource',
       value: {
         ...dataSource2,
-        sender: sender,
       },
     },
     {
@@ -212,7 +201,6 @@ test('handlePublishedDraft', async t => {
       value: {
         dataPointGroupId: 'dg4',
         useCaseId: 'uc4',
-        sender,
       },
     },
     {
@@ -220,7 +208,6 @@ test('handlePublishedDraft', async t => {
       value: {
         dataPointGroupId: 'dg5',
         useCaseId: 'uc4',
-        sender,
       },
     },
     {
@@ -228,7 +215,6 @@ test('handlePublishedDraft', async t => {
       value: {
         dataPointGroupId: 'dg6',
         useCaseId: 'uc1',
-        sender,
       },
     },
     {
@@ -236,7 +222,6 @@ test('handlePublishedDraft', async t => {
       value: {
         dataPointGroupId: 'dg6',
         useCaseId: 'uc3',
-        sender,
       },
     },
     {
@@ -244,7 +229,6 @@ test('handlePublishedDraft', async t => {
       value: {
         dataPointGroupId: 'dg2',
         useCaseId: 'uc1',
-        sender,
       },
     },
     {
@@ -252,7 +236,6 @@ test('handlePublishedDraft', async t => {
       value: {
         dataPointGroupId: 'dg4',
         useCaseId: 'uc3',
-        sender,
       },
     },
     {
@@ -260,7 +243,6 @@ test('handlePublishedDraft', async t => {
       value: {
         dataPointGroupId: 'dg5',
         useCaseId: 'uc3',
-        sender,
       },
     },
     {
@@ -268,7 +250,6 @@ test('handlePublishedDraft', async t => {
       value: {
         dataSourceId: 'ds2',
         dataPointGroupId: 'dg6',
-        sender: sender,
       },
     },
     {
@@ -276,7 +257,6 @@ test('handlePublishedDraft', async t => {
       value: {
         dataSourceId: 'ds3',
         dataPointGroupId: 'dg6',
-        sender: sender,
       },
     },
     {
@@ -284,7 +264,6 @@ test('handlePublishedDraft', async t => {
       value: {
         dataSourceId: 'ds3',
         dataPointGroupId: 'dg5',
-        sender: sender,
       },
     },
     {
@@ -292,7 +271,6 @@ test('handlePublishedDraft', async t => {
       value: {
         dataSourceId: 'ds1',
         dataPointGroupId: 'dg1',
-        sender: sender,
       },
     },
     {
@@ -300,35 +278,30 @@ test('handlePublishedDraft', async t => {
       value: {
         dataSourceId: 'ds2',
         dataPointGroupId: 'dg5',
-        sender: sender,
       },
     },
     {
       type: 'permissions/RemoveUseCase',
       value: {
         id: 'uc2',
-        sender,
       },
     },
     {
       type: 'permissions/RemoveDataPointGroup',
       value: {
         id: 'dg2',
-        sender,
       },
     },
     {
       type: 'permissions/RemoveDataPointGroup',
       value: {
         id: 'dg3',
-        sender,
       },
     },
     {
       type: 'permissions/RemoveDataSource',
       value: {
         id: 'ds1',
-        sender: sender,
       },
     },
   ];

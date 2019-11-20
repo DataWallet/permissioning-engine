@@ -14,7 +14,7 @@ const email = execSync('git config user.email')
   .toString('utf8')
   .trim();
 const password = 'password';
-const companyName = 'Datawallet';
+const companyName = process.env.COMPANY || 'Datawallet';
 const role = 'admin';
 
 const log = debug('admin-service:scripts');

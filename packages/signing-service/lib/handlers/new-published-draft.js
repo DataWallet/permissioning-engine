@@ -24,7 +24,6 @@ import {
   MsgAddDataSourceToDataPointGroup,
   MsgRemoveDataSourceFromDataPointGroup,
 } from '../services/cosmos/messages';
-import {adminData} from '../services/cosmos/send-signed-message';
 
 function parseCosmosUseCase({useCase, dataPointGroups}) {
   return {
@@ -249,10 +248,6 @@ export function createMessagesFromDraft(current, draft) {
   ];
 }
 
-export function addSenderToMessages(messages, sender) {
-  return R.map(R.assocPath(['value', 'sender'], sender), messages);
-}
-
 export default async function handleNewPublishedDraft(
   message,
   {accept, reject},
@@ -297,9 +292,7 @@ export default async function handleNewPublishedDraft(
 
   try {
     if (messages.length > 0) {
-      await sendSignedMessage(
-        addSenderToMessages(messages, adminData.cosmosAddress),
-      );
+      await sendSignedMessage(messages);
     }
     await send(PublishedDraftSuccess.serialize(draft));
   } catch (e) {

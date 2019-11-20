@@ -11,7 +11,9 @@ router.get(
   wrapRoute(async (req, res) => {
     const {companyId} = req.query;
     const {cosmosRestUrl} = await getCluster(companyId);
-    const response = await getUseCases(cosmosFetchFactory(cosmosRestUrl));
+    const response = await getUseCases(
+      cosmosFetchFactory({cosmosRestUrl, companyId}),
+    );
     res.json(response);
   }),
 );
@@ -23,7 +25,7 @@ router.get(
     const {cosmosRestUrl} = await getCluster(companyId);
     const {useCaseId} = req.params;
     const response = await getUseCase(
-      cosmosFetchFactory(cosmosRestUrl),
+      cosmosFetchFactory({cosmosRestUrl, companyId}),
       useCaseId,
     );
     res.json(response);

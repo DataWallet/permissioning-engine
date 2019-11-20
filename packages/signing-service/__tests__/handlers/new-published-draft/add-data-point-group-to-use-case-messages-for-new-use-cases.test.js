@@ -35,7 +35,6 @@ test('addDataPointGroupToUseCaseMessagesForNewUseCases', t => {
       value: {
         useCaseId: 'uc1',
         dataPointGroupId: 'dg1',
-        sender: undefined,
       },
     },
     {
@@ -43,7 +42,6 @@ test('addDataPointGroupToUseCaseMessagesForNewUseCases', t => {
       value: {
         useCaseId: 'uc1',
         dataPointGroupId: 'dg2',
-        sender: undefined,
       },
     },
     {
@@ -51,7 +49,6 @@ test('addDataPointGroupToUseCaseMessagesForNewUseCases', t => {
       value: {
         useCaseId: 'uc1',
         dataPointGroupId: 'dg3',
-        sender: undefined,
       },
     },
     {
@@ -59,7 +56,6 @@ test('addDataPointGroupToUseCaseMessagesForNewUseCases', t => {
       value: {
         useCaseId: 'uc2',
         dataPointGroupId: 'dg4',
-        sender: undefined,
       },
     },
     {
@@ -67,7 +63,6 @@ test('addDataPointGroupToUseCaseMessagesForNewUseCases', t => {
       value: {
         useCaseId: 'uc3',
         dataPointGroupId: 'dg5',
-        sender: undefined,
       },
     },
     {
@@ -75,7 +70,6 @@ test('addDataPointGroupToUseCaseMessagesForNewUseCases', t => {
       value: {
         useCaseId: 'uc3',
         dataPointGroupId: 'dg6',
-        sender: undefined,
       },
     },
   ]);

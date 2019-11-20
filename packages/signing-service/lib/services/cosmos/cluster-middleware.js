@@ -18,8 +18,12 @@ export default async function clusterMiddleware(
     throw new Error(errorMessage);
   }
 
-  const sendSignedMessage = sendSignedMessageFactory(cluster.cosmosRestUrl);
-  const cosmosFetch = cosmosFetchFactory(cluster.cosmosRestUrl);
+  const options = {
+    cosmosRestUrl: cluster.cosmosRestUrl,
+    companyId,
+  };
+  const sendSignedMessage = sendSignedMessageFactory(options);
+  const cosmosFetch = cosmosFetchFactory(options);
 
   return {
     ...prevMiddlewares,

@@ -98,63 +98,54 @@ test('createMessagesFromDraft', t => {
       type: 'permissions/AddUseCase',
       value: {
         ...R.omit(['dataPointGroups', 'useCaseCategoryId'], useCase4Draft),
-        sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateUseCase',
       value: {
         ...R.omit(['dataPointGroups', 'useCaseCategoryId'], useCase1Draft),
-        sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateUseCase',
       value: {
         ...R.omit(['dataPointGroups', 'useCaseCategoryId'], useCase3Draft),
-        sender: undefined,
       },
     },
     {
       type: 'permissions/AddDataPointGroup',
       value: {
         ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup6Draft),
-        sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
         ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup1Draft),
-        sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
         ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup4Draft),
-        sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
         ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup5Draft),
-        sender: undefined,
       },
     },
     {
       type: 'permissions/AddDataSource',
       value: {
         ...dataSource3,
-        sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateDataSource',
       value: {
         ...dataSource2,
-        sender: undefined,
       },
     },
     {
@@ -162,7 +153,6 @@ test('createMessagesFromDraft', t => {
       value: {
         dataPointGroupId: 'dg4',
         useCaseId: 'uc4',
-        sender: undefined,
       },
     },
     {
@@ -170,7 +160,6 @@ test('createMessagesFromDraft', t => {
       value: {
         dataPointGroupId: 'dg5',
         useCaseId: 'uc4',
-        sender: undefined,
       },
     },
     {
@@ -178,7 +167,6 @@ test('createMessagesFromDraft', t => {
       value: {
         dataPointGroupId: 'dg6',
         useCaseId: 'uc1',
-        sender: undefined,
       },
     },
     {
@@ -186,7 +174,6 @@ test('createMessagesFromDraft', t => {
       value: {
         dataPointGroupId: 'dg6',
         useCaseId: 'uc3',
-        sender: undefined,
       },
     },
     {
@@ -194,7 +181,6 @@ test('createMessagesFromDraft', t => {
       value: {
         dataPointGroupId: 'dg2',
         useCaseId: 'uc1',
-        sender: undefined,
       },
     },
     {
@@ -202,7 +188,6 @@ test('createMessagesFromDraft', t => {
       value: {
         dataPointGroupId: 'dg4',
         useCaseId: 'uc3',
-        sender: undefined,
       },
     },
     {
@@ -210,7 +195,6 @@ test('createMessagesFromDraft', t => {
       value: {
         dataPointGroupId: 'dg5',
         useCaseId: 'uc3',
-        sender: undefined,
       },
     },
     {
@@ -218,7 +202,6 @@ test('createMessagesFromDraft', t => {
       value: {
         dataSourceId: 'ds2',
         dataPointGroupId: 'dg6',
-        sender: undefined,
       },
     },
     {
@@ -226,7 +209,6 @@ test('createMessagesFromDraft', t => {
       value: {
         dataSourceId: 'ds3',
         dataPointGroupId: 'dg6',
-        sender: undefined,
       },
     },
     {
@@ -234,7 +216,6 @@ test('createMessagesFromDraft', t => {
       value: {
         dataSourceId: 'ds3',
         dataPointGroupId: 'dg5',
-        sender: undefined,
       },
     },
     {
@@ -242,7 +223,6 @@ test('createMessagesFromDraft', t => {
       value: {
         dataSourceId: 'ds1',
         dataPointGroupId: 'dg1',
-        sender: undefined,
       },
     },
     {
@@ -250,35 +230,30 @@ test('createMessagesFromDraft', t => {
       value: {
         dataSourceId: 'ds2',
         dataPointGroupId: 'dg5',
-        sender: undefined,
       },
     },
     {
       type: 'permissions/RemoveUseCase',
       value: {
         id: 'uc2',
-        sender: undefined,
       },
     },
     {
       type: 'permissions/RemoveDataPointGroup',
       value: {
         id: 'dg2',
-        sender: undefined,
       },
     },
     {
       type: 'permissions/RemoveDataPointGroup',
       value: {
         id: 'dg3',
-        sender: undefined,
       },
     },
     {
       type: 'permissions/RemoveDataSource',
       value: {
         id: 'ds1',
-        sender: undefined,
       },
     },
   ]);

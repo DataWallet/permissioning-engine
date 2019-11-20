@@ -1,0 +1,1 @@
+ALTER TABLE ${schema}clusters DROP CONSTRAINT clusters_cosmos_rest_url_key;

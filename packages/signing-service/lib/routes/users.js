@@ -13,7 +13,7 @@ router.get(
     const {companyId} = req.query;
     const {cosmosRestUrl} = await getCluster(companyId);
     const response = await getDataPointGroupRequests(
-      cosmosFetchFactory(cosmosRestUrl),
+      cosmosFetchFactory({cosmosRestUrl, companyId}),
       userId,
     );
     res.json(response);
@@ -29,7 +29,7 @@ router.get(
 
     try {
       const choices = await getUserChoices(
-        cosmosFetchFactory(cosmosRestUrl),
+        cosmosFetchFactory({cosmosRestUrl, companyId}),
         userId,
       );
       res.json(choices || []);

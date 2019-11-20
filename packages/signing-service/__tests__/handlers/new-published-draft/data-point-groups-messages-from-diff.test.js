@@ -30,21 +30,18 @@ test('createAndUpdateDataPointGroupsMessagesFromDiff', t => {
       type: 'permissions/AddDataPointGroup',
       value: {
         ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup1),
-        sender: undefined,
       },
     },
     {
       type: 'permissions/AddDataPointGroup',
       value: {
         ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup4),
-        sender: undefined,
       },
     },
     {
       type: 'permissions/UpdateDataPointGroup',
       value: {
         ...omitDraftOnlyFieldsFromDataPointGroups(dataPointGroup2),
-        sender: undefined,
       },
     },
   ]);
@@ -67,7 +64,7 @@ test('deleteDataPointGroupsMessagesFromDiff', t => {
   t.deepEqual(messages, [
     {
       type: 'permissions/RemoveDataPointGroup',
-      value: {id: '3', sender: undefined},
+      value: {id: '3'},
     },
   ]);
 });

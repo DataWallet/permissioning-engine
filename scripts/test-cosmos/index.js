@@ -1,28 +1,26 @@
 import chalk from 'chalk';
-import fetch from 'isomorphic-fetch';
+
+import cosmosFetchFactory from '../../packages/signing-service/lib/services/cosmos/cosmos-fetch';
 
 const assert = require('assert');
+
+const companyId = '00000000-0000-0000-0000-000000000000';
+const cosmosRestUrl = 'http://localhost:1317';
+const cosmosFetch = cosmosFetchFactory({cosmosRestUrl, companyId});
 
 async function main() {
   console.log(`\n${chalk.whiteBright('Running tests...')}\n`);
 
-  const {result: useCases} = await fetch(
-    'http://localhost:1317/permissions/use-cases',
-  ).then(x => x.json());
-
-  assert.equal(11, useCases.length);
+  const useCases = await cosmosFetch('permissions/use-cases');
+  assert.equal(useCases.length, 20);
   console.log(`There should be 11 usecases ${chalk.green('OK')}`);
 
-  const {result: dataPointGroups} = await fetch(
-    'http://localhost:1317/permissions/data-point-groups',
-  ).then(x => x.json());
-  assert.equal(5, dataPointGroups.length);
+  const dataPointGroups = await cosmosFetch('permissions/data-point-groups');
+  assert.equal(dataPointGroups.length, 8);
   console.log(`There should be 5 data point groups ${chalk.green('OK')}`);
 
-  const {result: dataSources} = await fetch(
-    'http://localhost:1317/permissions/data-sources',
-  ).then(x => x.json());
-  assert.equal(2, dataSources.length);
+  const dataSources = await cosmosFetch('permissions/data-sources');
+  assert.equal(dataSources.length, 1);
   console.log(`There should be 2 data sources ${chalk.green('OK')}`);
 
   console.log(`\n${chalk.whiteBright('Tests finished.')}\n`);

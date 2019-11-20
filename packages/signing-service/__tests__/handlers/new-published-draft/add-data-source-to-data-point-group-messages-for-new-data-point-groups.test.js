@@ -35,7 +35,6 @@ test('addDataSourceToDataPointGroupMessagesForNewDataPointGroups', t => {
       value: {
         dataPointGroupId: 'dg1',
         dataSourceId: 'ds1',
-        sender: undefined,
       },
     },
     {
@@ -43,7 +42,6 @@ test('addDataSourceToDataPointGroupMessagesForNewDataPointGroups', t => {
       value: {
         dataPointGroupId: 'dg1',
         dataSourceId: 'ds2',
-        sender: undefined,
       },
     },
     {
@@ -51,7 +49,6 @@ test('addDataSourceToDataPointGroupMessagesForNewDataPointGroups', t => {
       value: {
         dataPointGroupId: 'dg1',
         dataSourceId: 'ds3',
-        sender: undefined,
       },
     },
     {
@@ -59,7 +56,6 @@ test('addDataSourceToDataPointGroupMessagesForNewDataPointGroups', t => {
       value: {
         dataPointGroupId: 'dg2',
         dataSourceId: 'ds4',
-        sender: undefined,
       },
     },
     {
@@ -67,7 +63,6 @@ test('addDataSourceToDataPointGroupMessagesForNewDataPointGroups', t => {
       value: {
         dataPointGroupId: 'dg3',
         dataSourceId: 'ds5',
-        sender: undefined,
       },
     },
     {
@@ -75,7 +70,6 @@ test('addDataSourceToDataPointGroupMessagesForNewDataPointGroups', t => {
       value: {
         dataPointGroupId: 'dg3',
         dataSourceId: 'ds6',
-        sender: undefined,
       },
     },
   ]);
