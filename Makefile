@@ -16,6 +16,7 @@ pg_dump := $(pg_env) pg_dump $(pg_args)
 db_dump_file_name := db_dump.sql
 
 signing_service_schema := signing_service
+admin_service_schema := admin_service
 
 # -----------------------------------------------------------------------------
 # DB
@@ -44,7 +45,9 @@ db-import: dumps
 
 .PHONY: create-test-company
 create-test-company:
-	node -r esm packages/admin-service/scripts/create_company "Datawallet" "http://localhost:1317"
+	@echo Creating test company...
+	@$(psql_dev) -d postgres -c 'INSERT INTO ${admin_service_schema}companies (id, name) VALUES ("00000000-0000-0000-0000-000000000000", "Datawallet")'
+	@$(psql_dev) -d postgres -c 'INSERT INTO ${signing_service_schema}.clusters("company_id","cosmos_rest_url") VALUES ("00000000-0000-0000-0000-000000000000", "http://localhost:1317")'
 
 # -----------------------------------------------------------------------------
 # GENERAL
