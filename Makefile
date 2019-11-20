@@ -15,6 +15,9 @@ pg_dump := $(pg_env) pg_dump $(pg_args)
 
 db_dump_file_name := db_dump.sql
 
+signing_service_schema := signing_service
+admin_service_schema := admin_service
+
 # -----------------------------------------------------------------------------
 # DB
 .PHONY: initialize-database
@@ -39,6 +42,12 @@ db-import: dumps
 	@$(psql_dev) -d postgres -c 'CREATE DATABASE $(db_name)'
 	@echo Importing DB...
 	$(psql_dev) $(db_name) < dumps/$(db_dump_file_name) > /dev/null
+
+.PHONY: create-test-company
+create-test-company:
+	@echo Creating test company...
+	@$(psql_dev) -d postgres -c 'INSERT INTO ${admin_service_schema}companies (id, name) VALUES ("00000000-0000-0000-0000-000000000000", "Datawallet")'
+	@$(psql_dev) -d postgres -c 'INSERT INTO ${signing_service_schema}.clusters("company_id","cosmos_rest_url") VALUES ("00000000-0000-0000-0000-000000000000", "http://localhost:1317")'
 
 # -----------------------------------------------------------------------------
 # GENERAL
@@ -166,6 +175,13 @@ all-services: deps initialize-database
 all-frontends: deps
 	node -r esm development/server.js;
 
+.PHONE: all-services-and-cosmos
+all-services-and-cosmos: deps 
+	$(MAKE) clean-containers
+	cd packages/cosmos-blockchain && $(MAKE) docker-detach
+	sleep 15 # We wait so that the correct sequence number is returned for the cosmos address
+	node -r esm scripts/demo-roles
+	$(MAKE) all-services
 
 # -----------------------------------------------------------------------------
 # STORYBOOK
@@ -219,6 +235,7 @@ clean-containers:
 test-cosmos: deps clean-containers
 	cd packages/cosmos-blockchain && $(MAKE) docker-detach
 	sleep 15 # We wait so that the correct sequence number is returned for the cosmos address
+	node -r esm scripts/demo-roles
 	node -r esm scripts/demo-data
 	node -r esm scripts/test-cosmos
 	docker-compose down -v

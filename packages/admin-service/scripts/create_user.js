@@ -3,11 +3,8 @@ import '../lib/config';
 
 import {execSync} from 'child_process';
 import debug from 'debug';
-import {
-  ADMIN_SERVICE_URL,
-  DASHBOARD_FRONT_END_URL,
-} from '@datawallet/constants/urls';
-import {createUser} from '../lib/models/user';
+import {DASHBOARD_FRONT_END_URL} from '@datawallet/constants/urls';
+import {createUser, updateUser} from '../lib/models/user';
 import {forceClose} from '@datawallet/common/node/postgres/query';
 
 const name = execSync('git config user.name')
@@ -23,12 +20,15 @@ const role = 'admin';
 const log = debug('admin-service:scripts');
 
 async function main() {
-  await createUser({
+  const id = await createUser({
     companyName,
     email,
     name,
     password,
     role,
+  });
+  await updateUser(id, {
+    confirmToken: null,
   });
 }
 
