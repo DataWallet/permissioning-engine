@@ -234,10 +234,18 @@ clean-containers:
 
 .PHONY: test-cosmos
 test-cosmos: deps clean-containers
-	cd packages/cosmos-blockchain && $(MAKE) docker-detach
+	cd packages/cosmos-blockchain && docker-compose up -d cosmos_validator
+	sleep 10
+	cd packages/cosmos-blockchain && docker-compose up -d rest_server
+ifeq "${CI}" "true"
+	sleep 30 # We wait so that the correct sequence number is returned for the cosmos address
+endif
+	sleep 10
+
 	docker-compose up -d party_bus
-	sleep 15 # We wait so that the correct sequence number is returned for the cosmos address
+
 	node -r esm scripts/demo-roles
 	node -r esm scripts/demo-data
 	node -r esm scripts/test-cosmos
+	cd packages/cosmos-blockchain && docker-compose down -v
 	docker-compose down -v
