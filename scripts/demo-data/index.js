@@ -5,7 +5,6 @@ import {v4} from 'uuid';
 import {send} from '@datawallet/bus-stop';
 import {NewPublishedDraft} from '@datawallet/bus-stop/lib/messages/draft';
 import {query} from '@datawallet/common/node/postgres/query';
-import {sendSignedMessageFactory} from '../../packages/signing-service/lib/services/cosmos/send-signed-message';
 
 const {readFile} = promises;
 
@@ -20,8 +19,6 @@ async function run(msg, cb) {
 }
 
 const companyId = '00000000-0000-0000-0000-000000000000';
-const cosmosRestUrl = 'http://localhost:1317';
-const sendSignedMessage = sendSignedMessageFactory({cosmosRestUrl, companyId});
 
 // hacky way to generate new IDs everytime we want
 // to deploy a new draft
