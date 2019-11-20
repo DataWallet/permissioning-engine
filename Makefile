@@ -176,7 +176,7 @@ all-frontends: deps
 	node -r esm development/server.js;
 
 .PHONE: all-services-and-cosmos
-all-services-and-cosmos: deps 
+all-services-and-cosmos: deps
 	$(MAKE) clean-containers
 	cd packages/cosmos-blockchain && $(MAKE) docker-detach
 	sleep 15 # We wait so that the correct sequence number is returned for the cosmos address
@@ -220,6 +220,7 @@ ci: lint test test-cosmos integration-test
 
 .PHONY: initialize-data
 initialize-data: deps
+	node -r esm scripts/demo-roles
 	node -r esm scripts/demo-data
 
 .PHONY: check-ports

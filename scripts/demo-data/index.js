@@ -4,7 +4,9 @@ import chalk from 'chalk';
 import {v4} from 'uuid';
 import {send} from '@datawallet/bus-stop';
 import {NewPublishedDraft} from '@datawallet/bus-stop/lib/messages/draft';
-import {query} from '@datawallet/common/node/postgres/query';
+import {sendSignedMessageFactory} from '../../packages/signing-service/lib/services/cosmos/send-signed-message';
+import cosmosFetchFactory from '../../packages/signing-service/lib/services/cosmos/cosmos-fetch';
+import handleNewPublishedDraft from '../../packages/signing-service/lib/handlers/new-published-draft';
 
 const {readFile} = promises;
 
@@ -19,11 +21,13 @@ async function run(msg, cb) {
 }
 
 const companyId = '00000000-0000-0000-0000-000000000000';
+const cosmosRestUrl = 'http://localhost:1317';
+const sendSignedMessage = sendSignedMessageFactory({cosmosRestUrl, companyId});
+const cosmosFetch = cosmosFetchFactory({cosmosRestUrl, companyId});
 
 // hacky way to generate new IDs everytime we want
 // to deploy a new draft
 function getNewDraft(draft) {
-  // replace uuids with new ones
   const strDraft = JSON.stringify(draft);
   const regex = /(\{){0,1}[0-9a-fA-F]{8}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{12}(\}){0,1}/g;
   const uuids = strDraft.match(regex);
@@ -39,22 +43,6 @@ function getNewDraft(draft) {
   });
 
   return JSON.parse(newStrDraft);
-}
-
-async function getUserWithDraftDeployPermissions(companyId) {
-  const {rows} = await query(
-    `select user_id from admin_service.user_permissions perms,
-      admin_service.users users
-      where 'draft:deploy' = any(perms.permissions)
-        and users.company_id = $1
-        and perms.user_id = users.id
-      limit 1`,
-    [companyId],
-  );
-  if (rows.length === 0) {
-    return null;
-  }
-  return rows[0].user_id;
 }
 
 /**
@@ -75,18 +63,13 @@ async function main() {
   const dLog = `publishing draft`;
   await run(dLog, async () => {
     const newDraft = getNewDraft(draft);
-    const userId = await getUserWithDraftDeployPermissions(companyId);
-    if (!userId) {
-      console.error('No user with draft:deploy permissions for this company');
-      return;
-    }
-
-    await send(
+    await handleNewPublishedDraft(
       NewPublishedDraft.serialize({
         ...newDraft,
-        userId,
         companyId,
       }),
+      {accept: () => {}},
+      {sendSignedMessage, cosmosFetch, log: console, send},
     );
   });
 }

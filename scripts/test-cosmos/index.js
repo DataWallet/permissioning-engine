@@ -12,15 +12,15 @@ async function main() {
   console.log(`\n${chalk.whiteBright('Running tests...')}\n`);
 
   const useCases = await cosmosFetch('permissions/use-cases');
-  assert.equal(11, useCases.length);
+  assert.equal(useCases.length, 20);
   console.log(`There should be 11 usecases ${chalk.green('OK')}`);
 
   const dataPointGroups = await cosmosFetch('permissions/data-point-groups');
-  assert.equal(5, dataPointGroups.length);
+  assert.equal(dataPointGroups.length, 8);
   console.log(`There should be 5 data point groups ${chalk.green('OK')}`);
 
   const dataSources = await cosmosFetch('permissions/data-sources');
-  assert.equal(2, dataSources.length);
+  assert.equal(dataSources.length, 1);
   console.log(`There should be 2 data sources ${chalk.green('OK')}`);
 
   console.log(`\n${chalk.whiteBright('Tests finished.')}\n`);
