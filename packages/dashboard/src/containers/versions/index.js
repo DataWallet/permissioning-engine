@@ -164,6 +164,10 @@ function DeployContainer({history: {push: redirect}}) {
   };
 
   const onDeploy = async ({password}) => {
+    if (!password) {
+      return;
+    }
+
     const {description} = form;
     const draftJson = {
       categories: R.values(categories),
