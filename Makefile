@@ -235,6 +235,7 @@ clean-containers:
 .PHONY: test-cosmos
 test-cosmos: deps clean-containers
 	cd packages/cosmos-blockchain && $(MAKE) docker-detach
+	docker-compose up -d party_bus
 	sleep 15 # We wait so that the correct sequence number is returned for the cosmos address
 	node -r esm scripts/demo-roles
 	node -r esm scripts/demo-data
