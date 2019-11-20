@@ -35,7 +35,8 @@ export const CosmosUserChoiceChangeOk = {
    *  useCaseId: string,
    *  useCaseName: string,
    *  optIn: bool,
-   *  txDetails: {[x: string]: any}
+   *  txDetails: {[x: string]: any},
+   *  email: string,
    * }} NewChoiceChange
    *
    * @param { NewChoiceChange & {correlationId: string} } param0
@@ -50,6 +51,7 @@ export const CosmosUserChoiceChangeOk = {
     useCaseId,
     useCaseName,
     userId,
+    email,
   }) => {
     return {
       topic: TOPICS.COSMOS_USER_CHOICE_CHANGE_OK,
@@ -61,12 +63,13 @@ export const CosmosUserChoiceChangeOk = {
         useCaseId,
         useCaseName,
         userId,
+        email,
       },
     };
   },
   parse: ({
     correlationId,
-    body: {companyId, optIn, txDetails, useCaseId, useCaseName, userId},
+    body: {companyId, optIn, txDetails, useCaseId, useCaseName, userId, email},
   }) => ({
     companyId,
     correlationId,
@@ -75,6 +78,7 @@ export const CosmosUserChoiceChangeOk = {
     useCaseId,
     useCaseName,
     userId,
+    email,
   }),
   schema: cosmosUserChoiceChangeOkSchema,
   validate: validatorFactory(cosmosUserChoiceChangeOkSchema),

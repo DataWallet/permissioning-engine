@@ -35,12 +35,14 @@ export const ACTIONS = {
   DELETE: 'delete',
   DOWNLOAD: 'download',
   LOOKUP: 'lookup',
+  PERMISSIONS: 'permissions',
 };
 
 export const ACTION_NOUNS = {
   [ACTIONS.DELETE]: 'deletion',
   [ACTIONS.DOWNLOAD]: 'download',
   [ACTIONS.LOOKUP]: 'lookup',
+  [ACTIONS.PERMISSIONS]: 'permissions',
 };
 
 export const DUMMY_USER = {

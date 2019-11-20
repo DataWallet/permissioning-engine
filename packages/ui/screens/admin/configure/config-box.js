@@ -35,6 +35,7 @@ export default function ConfigurationBox({
   title,
   tipText,
   dataKey,
+  locked,
   dataComponent,
   onDataEditClick,
   onDataDeleteClick,
@@ -75,17 +76,19 @@ export default function ConfigurationBox({
       <Box margin={{bottom: 'large'}} pad={{horizontal: 'large', top: 'small'}}>
         <Box direction="row" justify="between">
           {title}
-          <EditBtn
-            outline
-            onClick={onSectionEditClick}
-            label={
-              <FormattedText
-                id="admin-configure.edit"
-                defaultMessage="Edit"
-                color="dark-2"
-              />
-            }
-          />
+          {!locked && (
+            <EditBtn
+              outline
+              onClick={onSectionEditClick}
+              label={
+                <FormattedText
+                  id="admin-configure.edit"
+                  defaultMessage="Edit"
+                  color="dark-2"
+                />
+              }
+            />
+          )}
         </Box>
         <Text size="large" color="dark-2" margin={{bottom: 'small'}}>
           {description}
@@ -161,11 +164,13 @@ export default function ConfigurationBox({
 ConfigurationBox.defaultProps = {
   data: null,
   description: null,
+  locked: false,
 };
 ConfigurationBox.propTypes = {
   id: PropTypes.number.isRequired,
   dataKey: PropTypes.string.isRequired,
   dataComponent: PropTypes.func.isRequired,
+  locked: PropTypes.bool,
   dataDisplayOrder: PropTypes.arrayOf(PropTypes.string).isRequired,
   onDataDragEnd: PropTypes.func.isRequired,
   onSectionEditClick: PropTypes.func.isRequired,

@@ -36,6 +36,7 @@ export default new JwtStrategy(
       done(null, {
         userId: jwtPayload.sub,
         companyId: jwtPayload.iss,
+        email: jwtPayload.email,
       });
     } catch (e) {
       done(e);

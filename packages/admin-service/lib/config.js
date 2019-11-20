@@ -31,6 +31,10 @@ export const passport = {
     clientID: process.env.TRELLO_CLIENT_ID,
     clientSecret: process.env.TRELLO_CLIENT_SECRET,
   },
+  hubspot: {
+    clientID: process.env.HUBSPOT_CLIENT_ID,
+    clientSecret: process.env.HUBSPOT_CLIENT_SECRET,
+  },
 };
 
 export const server = {

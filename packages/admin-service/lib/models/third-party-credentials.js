@@ -88,13 +88,25 @@ export async function saveCredentials({
   );
 }
 
-export async function updateToken({accessToken, companyId, serviceName}) {
-  await query(
+export function updateToken({
+  accessToken,
+  refreshToken,
+  companyId,
+  serviceName,
+}) {
+  const params = [accessToken, serviceName, companyId];
+
+  if (refreshToken) {
+    params.push(refreshToken);
+  }
+
+  return query(
     `
     UPDATE ${postgresSchema}third_party_credentials
-    SET access_token=$1
+    SET access_token=$1${refreshToken ? ',' : ''}
+      ${refreshToken ? 'refresh_token=$4' : ''}
     WHERE service_name=$2 AND company_id=$3
   `,
-    [accessToken, serviceName, companyId],
+    params,
   );
 }

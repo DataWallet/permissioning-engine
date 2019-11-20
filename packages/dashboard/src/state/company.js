@@ -9,6 +9,7 @@ const DEFAULT_SETTINGS = {
   [ACTIONS.DOWNLOAD]: {},
   [ACTIONS.DELETE]: {},
   [ACTIONS.LOOKUP]: {},
+  permissions: {},
 };
 export function useCompany() {
   const {fetch} = Authentication.useContainer();

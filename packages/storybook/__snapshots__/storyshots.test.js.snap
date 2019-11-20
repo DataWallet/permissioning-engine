@@ -8260,7 +8260,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-brqgnP cTrNUZ"
+                          className="sc-brqgnP WgVjY"
                           disabled={false}
                           name="phone"
                           onChange={[Function]}
@@ -8334,7 +8334,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-brqgnP cTrNUZ"
+                        className="sc-brqgnP WgVjY"
                         disabled={false}
                         name="address"
                         onChange={[Function]}
@@ -8362,7 +8362,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-brqgnP cTrNUZ"
+                        className="sc-brqgnP WgVjY"
                         disabled={false}
                         name="city"
                         onChange={[Function]}
@@ -8393,7 +8393,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-brqgnP cTrNUZ"
+                          className="sc-brqgnP WgVjY"
                           disabled={false}
                           name="state"
                           onChange={[Function]}
@@ -8421,7 +8421,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-brqgnP cTrNUZ"
+                          className="sc-brqgnP WgVjY"
                           disabled={false}
                           name="zip"
                           onChange={[Function]}
@@ -9645,7 +9645,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 eHxQoX"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 jVdYrP"
+              className="StyledBox-sc-13pk1d4-0 iimRsZ"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 HYOFc"

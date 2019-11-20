@@ -22,63 +22,68 @@ export default function Configure({
   tipText,
   addBtnConfig,
   onSectionEditClick,
+  locked,
+  plain,
 }) {
-  return (
-    <RoundedBox
-      contentBoxStyle={{width: 'xlarge', pad: {top: 'large'}}}
-      render={() => (
-        <ConfigurationBox
-          id={configBoxId}
-          data={data}
-          fetching={fetching}
-          onDataEditClick={onDataEditClick}
-          onDataDeleteClick={onDataDeleteClick}
-          onDataDragEnd={onDataDragEnd}
-          dataKey={dataKey}
-          dataComponent={dataComponent}
-          dataDisplayOrder={dataDisplayOrder}
-          onSectionEditClick={onSectionEditClick}
-          modalContent={modalContent}
-          addBtnConfig={{
-            label: (
-              <FormattedText
-                id={`admin-configure-{translationId}.addBtn`}
-                defaultMessage={addBtnConfig.title}
-                color="light-1"
-                weight={500}
-                size="large"
-              />
-            ),
-            ...addBtnConfig,
-          }}
-          tipText={
-            <FormattedText
-              id={`admin-configure-${translationId}.tip-text`}
-              defaultMessage={tipText}
-              color="dark-2"
-              weight={400}
-            />
-          }
-          title={
-            <FormattedText
-              id={`admin-configure-${translationId}.title`}
-              defaultMessage={sectionTitle}
-              weight={500}
-              size="xxlarge"
-              margin={{bottom: 'small'}}
-            />
-          }
-          description={sectionDescription}
+  const render = () => (
+    <ConfigurationBox
+      id={configBoxId}
+      data={data}
+      locked={locked}
+      fetching={fetching}
+      onDataEditClick={onDataEditClick}
+      onDataDeleteClick={onDataDeleteClick}
+      onDataDragEnd={onDataDragEnd}
+      dataKey={dataKey}
+      dataComponent={dataComponent}
+      dataDisplayOrder={dataDisplayOrder}
+      onSectionEditClick={onSectionEditClick}
+      modalContent={modalContent}
+      addBtnConfig={{
+        label: (
+          <FormattedText
+            id={`admin-configure-{translationId}.addBtn`}
+            defaultMessage={addBtnConfig.title}
+            color="light-1"
+            weight={500}
+            size="large"
+          />
+        ),
+        ...addBtnConfig,
+      }}
+      tipText={
+        <FormattedText
+          id={`admin-configure-${translationId}.tip-text`}
+          defaultMessage={tipText}
+          color="dark-2"
+          weight={400}
         />
-      )}
+      }
+      title={
+        <FormattedText
+          id={`admin-configure-${translationId}.title`}
+          defaultMessage={sectionTitle}
+          weight={500}
+          size="xxlarge"
+          margin={{bottom: 'small'}}
+        />
+      }
+      description={sectionDescription}
     />
   );
+
+  if (plain) return render();
+
+  return <RoundedBox contentBoxStyle={{pad: {top: 'large'}}} render={render} />;
 }
+
 Configure.defaultProps = {
   modalContent: null,
   data: null,
   addBtnConfig: null,
   sectionDescription: null,
+  locked: false,
+  plain: false,
 };
 
 Configure.propTypes = {
@@ -100,4 +105,6 @@ Configure.propTypes = {
     title: PropTypes.string.isRequired,
   }),
   tipText: PropTypes.string.isRequired,
+  locked: PropTypes.bool,
+  plain: PropTypes.bool,
 };
