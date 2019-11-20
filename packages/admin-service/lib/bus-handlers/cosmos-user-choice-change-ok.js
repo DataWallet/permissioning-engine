@@ -1,7 +1,8 @@
 import {CosmosUserChoiceChangeOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 
-import * as hubspot from '../providers/hubspot';
+import {runActionProviders} from '../providers';
 
 export default async function cosmosUserChoiceChangeOKHandler(
   msg,
@@ -22,7 +23,7 @@ export default async function cosmosUserChoiceChangeOKHandler(
 
   const data = CosmosUserChoiceChangeOk.parse(msg);
 
-  await hubspot.syncContact(data);
+  await runActionProviders(data.companyId, ACTIONS.PERMISSIONS, data);
 
   accept();
 }
