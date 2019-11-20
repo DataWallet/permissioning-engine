@@ -8,6 +8,24 @@ export const adminData = getNewWalletFromSeed(adminMnemonic);
 const cosmosInstances = {};
 
 /**
+ * Adds props to the `value` property of a cosmos message
+ *
+ * @param {any[]|any} message
+ * @param {[x: string]: string} props
+ * @returns {any[]}
+ */
+function enrichCosmosMessageWithProperties(message, props) {
+  const messageArray = Array.isArray(message) ? message : [message];
+  return messageArray.map(({value, ...rest}) => ({
+    ...rest,
+    value: {
+      ...value,
+      ...props,
+    },
+  }));
+}
+
+/**
  * @param {*} cosmosRestUrl the cluster url to initialise sendSignedMessage with
  */
 export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
@@ -22,20 +40,15 @@ export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
     }
 
     const {cosmosAddress, publicKey, privateKey} = wallet;
-    const messageArray = Array.isArray(message) ? message : [message];
-    const enrichedMessages = messageArray.map(({value, ...rest}) => ({
-      ...rest,
-      value: {
-        ...value,
-        companyId,
-        sender: cosmosAddress,
-      },
-    }));
+    const messages = enrichCosmosMessageWithProperties(message, {
+      companyId,
+      sender: cosmosAddress,
+    });
 
     const cosmosResult = await cosmosInstances[cosmosRestUrl].send(
       cosmosAddress,
       {gas: '5000000', memo: ''},
-      enrichedMessages,
+      messages,
       signMsg => {
         const signature = signWithPrivateKey(
           signMsg,
