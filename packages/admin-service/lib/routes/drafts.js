@@ -30,6 +30,7 @@ router
           code: 401,
           error: 'Wrong password',
         });
+        return;
       }
 
       // TODO: add raw draft validation or generate the draft here instead
@@ -58,6 +59,7 @@ router
           code: 401,
           error: 'Wrong password',
         });
+        return;
       }
 
       const draft = await restore({versionId, companyId: req.user.companyId});
