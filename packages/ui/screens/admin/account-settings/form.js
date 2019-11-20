@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import FormattedText from '../../../components/formatted-text';
 import FormField from '../../../components/form-field';
-import TextArea from '../../../components/text-area';
 
 export default function Form({
   companyName,
@@ -46,17 +45,16 @@ export default function Form({
             name="phone"
             disabled={fetching}
             onChange={onInputChange}
-            flex={{grow: 1}}
+            flex="grow"
           />
-          <Box flex={{grow: 1}}>
-            <TextArea
-              placeholder="Customer service hours"
-              value={serviceHours}
-              disabled={fetching}
-              name="serviceHours"
-              onChange={onInputChange}
-            />
-          </Box>
+          <FormField
+            placeholder="Customer service hours"
+            value={serviceHours}
+            disabled={fetching}
+            name="serviceHours"
+            onChange={onInputChange}
+            flex="grow"
+          />
         </Box>
       </Box>
       <Box gap="medium" pad={{top: 'large'}}>
