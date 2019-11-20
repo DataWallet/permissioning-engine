@@ -64,7 +64,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
         disabled={true}
-        onClick={[Function]}
+        onClick={null}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -87,7 +87,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 cQpePc sc-bwzfXH isAOSX"
         disabled={true}
-        onClick={[Function]}
+        onClick={null}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -156,7 +156,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 btZOKq sc-bwzfXH jNrsIw"
         disabled={true}
-        onClick={[Function]}
+        onClick={null}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -179,7 +179,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 gTxMM sc-bwzfXH isAOSX"
         disabled={true}
-        onClick={[Function]}
+        onClick={null}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -268,7 +268,7 @@ exports[`Storyshots Components/Button Async Buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
         disabled={true}
-        onClick={[Function]}
+        onClick={null}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -6484,7 +6484,7 @@ exports[`Storyshots Modals/Confirm Double Confirm 1`] = `
                     className="StyledBox-sc-13pk1d4-0 bVohSC sc-bwzfXH jNrsIw"
                     color="white"
                     disabled={true}
-                    onClick={[Function]}
+                    onClick={null}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -13024,7 +13024,7 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - Empty 1`] = `
                 <div
                   className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH jNrsIw"
                   disabled={true}
-                  onClick={[Function]}
+                  onClick={null}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -13048,7 +13048,7 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - Empty 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
                     disabled={true}
-                    onClick={[Function]}
+                    onClick={null}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -13178,7 +13178,7 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1
                 <div
                   className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH jNrsIw"
                   disabled={true}
-                  onClick={[Function]}
+                  onClick={null}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -13202,7 +13202,7 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1
                   <div
                     className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
                     disabled={true}
-                    onClick={[Function]}
+                    onClick={null}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -14301,7 +14301,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 jGLiwe sc-bwzfXH jNrsIw"
                     disabled={true}
-                    onClick={[Function]}
+                    onClick={null}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"

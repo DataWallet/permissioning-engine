@@ -71,7 +71,7 @@ const Button = ({
       justify="center"
       align="center"
       disabled={disabled}
-      onClick={onClick}
+      onClick={disabled ? null : onClick}
       {...props}
     >
       <Btn plain label={label} icon={icon} reverse={reverseIcon} />
