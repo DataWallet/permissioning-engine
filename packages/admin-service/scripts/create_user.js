@@ -4,7 +4,7 @@ import '../lib/config';
 import {execSync} from 'child_process';
 import debug from 'debug';
 import {DASHBOARD_FRONT_END_URL} from '@datawallet/constants/urls';
-import {createUser, updateUser} from '../lib/models/user';
+import {createUser, updateUser, findUser} from '../lib/models/user';
 import {forceClose} from '@datawallet/common/node/postgres/query';
 
 const name = execSync('git config user.name')
@@ -15,18 +15,19 @@ const email = execSync('git config user.email')
   .trim();
 const password = 'password';
 const companyName = process.env.COMPANY || 'Datawallet';
-const role = 'admin';
+const role = 'owner';
 
 const log = debug('admin-service:scripts');
 
 async function main() {
-  const id = await createUser({
+  await createUser({
     companyName,
     email,
     name,
     password,
     role,
   });
+  const {id} = await findUser({email});
   await updateUser(id, {
     confirmToken: null,
   });

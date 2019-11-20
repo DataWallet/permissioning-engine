@@ -43,10 +43,12 @@ export async function getAll({companyId}) {
 export async function create({companyId, draftJson, draftDiff, description}) {
   await query(
     `
-    UPDATE  ${postgresSchema}draft
+    UPDATE ${postgresSchema}draft
     SET current=false
     WHERE current=true
+    AND company_id = $1
     `,
+    [companyId],
   );
   const result = await query(
     `

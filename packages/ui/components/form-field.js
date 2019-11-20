@@ -26,8 +26,8 @@ const Input = styled.input`
   font-weight: 400;
   padding-top: 29px;
   padding-bottom: 16px;
-  padding-top: ${p => (p.value && p.placeholder ? '28px' : '20px')};
-  padding-bottom: ${p => (p.value && p.placeholder ? '12px' : '20px')};
+  padding-top: ${p => (p.value && p.hasPlaceholder ? '28px' : '20px')};
+  padding-bottom: ${p => (p.value && p.hasPlaceholder ? '12px' : '20px')};
   padding-left: 22px;
   padding-right: 24px;
   border: 2px solid
@@ -35,14 +35,15 @@ const Input = styled.input`
       p.error
         ? `${p.theme.global.colors.alert} !important`
         : p.theme.global.colors['light-5']};
-    border-color: ${p =>
-      p.disabled
-        ? p.theme.global.colors['light-3']
-        : p.theme.global.colors['light-5']}
+  border-color: ${p =>
+    p.disabled
+      ? p.theme.global.colors['light-3']
+      : p.theme.global.colors['light-5']};
   border-radius: 10px;
   outline: none;
 
-  &:focus, &:hover {
+  &:focus,
+  &:hover {
     border-color: ${p => !p.disabled && p.theme.global.colors.primary};
   }
 `;
@@ -82,6 +83,7 @@ const FormField = ({
         </Placeholder>
       )}
       <Input
+        hasPlaceholder={Boolean(placeholder)}
         disabled={disabled}
         type={type}
         name={name}

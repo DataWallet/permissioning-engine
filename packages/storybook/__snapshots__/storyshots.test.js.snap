@@ -64,7 +64,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
         disabled={true}
-        onClick={[Function]}
+        onClick={null}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -87,7 +87,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 cQpePc sc-bwzfXH isAOSX"
         disabled={true}
-        onClick={[Function]}
+        onClick={null}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -156,7 +156,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 btZOKq sc-bwzfXH jNrsIw"
         disabled={true}
-        onClick={[Function]}
+        onClick={null}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -179,7 +179,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 gTxMM sc-bwzfXH isAOSX"
         disabled={true}
-        onClick={[Function]}
+        onClick={null}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -268,7 +268,7 @@ exports[`Storyshots Components/Button Async Buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
         disabled={true}
-        onClick={[Function]}
+        onClick={null}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -6484,7 +6484,7 @@ exports[`Storyshots Modals/Confirm Double Confirm 1`] = `
                     className="StyledBox-sc-13pk1d4-0 bVohSC sc-bwzfXH jNrsIw"
                     color="white"
                     disabled={true}
-                    onClick={[Function]}
+                    onClick={null}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -8216,7 +8216,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-brqgnP zxrNz"
+                        className="sc-brqgnP AxQSi"
                         disabled={true}
                         name=""
                         onChange={[Function]}
@@ -8260,7 +8260,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-brqgnP WgVjY"
+                          className="sc-brqgnP fklrVL"
                           disabled={false}
                           name="phone"
                           onChange={[Function]}
@@ -8273,32 +8273,28 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       />
                       <div
                         className="StyledBox-sc-13pk1d4-0 eHyOUQ"
-                      >
-                        <div
-                          className="StyledBox-sc-13pk1d4-0 HYOFc"
-                          style={
-                            Object {
-                              "position": "relative",
-                            }
+                        style={
+                          Object {
+                            "position": "relative",
                           }
+                        }
+                      >
+                        <span
+                          className="sc-jWBwVP fUexFz"
+                          disabled={false}
+                          value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
                         >
-                          <span
-                            className="sc-fBuWsC gyjHvY"
-                            value={true}
-                          >
-                            Customer service hours
-                          </span>
-                          <textarea
-                            className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-fMiknA eGRMAG"
-                            disabled={false}
-                            name="serviceHours"
-                            onBlur={[Function]}
-                            onChange={[Function]}
-                            onFocus={[Function]}
-                            onKeyDown={[Function]}
-                            value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
-                          />
-                        </div>
+                          Customer service hours
+                        </span>
+                        <input
+                          autoComplete={null}
+                          className="sc-brqgnP fklrVL"
+                          disabled={false}
+                          name="serviceHours"
+                          onChange={[Function]}
+                          type="text"
+                          value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
+                        />
                       </div>
                     </div>
                   </div>
@@ -8334,7 +8330,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-brqgnP WgVjY"
+                        className="sc-brqgnP fklrVL"
                         disabled={false}
                         name="address"
                         onChange={[Function]}
@@ -8362,7 +8358,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-brqgnP WgVjY"
+                        className="sc-brqgnP fklrVL"
                         disabled={false}
                         name="city"
                         onChange={[Function]}
@@ -8393,7 +8389,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-brqgnP WgVjY"
+                          className="sc-brqgnP fklrVL"
                           disabled={false}
                           name="state"
                           onChange={[Function]}
@@ -8421,7 +8417,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-brqgnP WgVjY"
+                          className="sc-brqgnP fklrVL"
                           disabled={false}
                           name="zip"
                           onChange={[Function]}
@@ -8714,7 +8710,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create category 1`] = `
               </span>
               <input
                 autoComplete={null}
-                className="sc-brqgnP WgVjY"
+                className="sc-brqgnP kbjSFB"
                 disabled={false}
                 name="title"
                 onChange={[Function]}
@@ -8879,7 +8875,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
             </span>
             <input
               autoComplete={null}
-              className="sc-brqgnP WgVjY"
+              className="sc-brqgnP kbjSFB"
               disabled={false}
               name="title"
               type="text"
@@ -8905,7 +8901,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
             </span>
             <input
               autoComplete={null}
-              className="sc-brqgnP WgVjY"
+              className="sc-brqgnP kbjSFB"
               disabled={false}
               name="dataObjectId"
               type="text"
@@ -9166,7 +9162,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                 </span>
                 <input
                   autoComplete={null}
-                  className="sc-brqgnP WgVjY"
+                  className="sc-brqgnP kbjSFB"
                   disabled={false}
                   name="title"
                   onChange={[Function]}
@@ -9195,7 +9191,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                 </span>
                 <input
                   autoComplete={null}
-                  className="sc-brqgnP WgVjY"
+                  className="sc-brqgnP kbjSFB"
                   disabled={false}
                   name="shortDescription"
                   onChange={[Function]}
@@ -9496,7 +9492,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                   </span>
                   <input
                     autoComplete={null}
-                    className="sc-brqgnP zxrNz"
+                    className="sc-brqgnP AxQSi"
                     disabled={true}
                     name="warningMessage"
                     onChange={[Function]}
@@ -9568,7 +9564,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                   </span>
                   <input
                     autoComplete={null}
-                    className="sc-brqgnP zxrNz"
+                    className="sc-brqgnP AxQSi"
                     disabled={true}
                     name="requiredMessage"
                     onChange={[Function]}
@@ -9852,7 +9848,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit category 1`] = `
           </span>
           <input
             autoComplete={null}
-            className="sc-brqgnP WgVjY"
+            className="sc-brqgnP kbjSFB"
             disabled={false}
             name="title"
             type="text"
@@ -10013,7 +10009,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
             </span>
             <input
               autoComplete={null}
-              className="sc-brqgnP WgVjY"
+              className="sc-brqgnP kbjSFB"
               disabled={false}
               name="title"
               type="text"
@@ -10039,7 +10035,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
             </span>
             <input
               autoComplete={null}
-              className="sc-brqgnP WgVjY"
+              className="sc-brqgnP kbjSFB"
               disabled={false}
               name="dataObjectId"
               type="text"
@@ -13024,7 +13020,7 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - Empty 1`] = `
                 <div
                   className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH jNrsIw"
                   disabled={true}
-                  onClick={[Function]}
+                  onClick={null}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -13048,7 +13044,7 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - Empty 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
                     disabled={true}
-                    onClick={[Function]}
+                    onClick={null}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -13178,7 +13174,7 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1
                 <div
                   className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH jNrsIw"
                   disabled={true}
-                  onClick={[Function]}
+                  onClick={null}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -13202,7 +13198,7 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1
                   <div
                     className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
                     disabled={true}
-                    onClick={[Function]}
+                    onClick={null}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -14266,7 +14262,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                     </span>
                     <input
                       autoComplete={null}
-                      className="sc-brqgnP WgVjY"
+                      className="sc-brqgnP kbjSFB"
                       disabled={false}
                       name=""
                       onChange={[Function]}
@@ -14301,7 +14297,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 jGLiwe sc-bwzfXH jNrsIw"
                     disabled={true}
-                    onClick={[Function]}
+                    onClick={null}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -14565,7 +14561,7 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                   </span>
                   <input
                     autoComplete={null}
-                    className="sc-brqgnP EQSPa"
+                    className="sc-brqgnP qWWtf"
                     disabled={false}
                     name=""
                     onChange={[Function]}
@@ -14737,7 +14733,7 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                   </span>
                   <input
                     autoComplete={null}
-                    className="sc-brqgnP WgVjY"
+                    className="sc-brqgnP kbjSFB"
                     disabled={false}
                     name=""
                     onChange={[Function]}
@@ -14950,7 +14946,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                   </span>
                   <input
                     autoComplete={null}
-                    className="sc-brqgnP WgVjY"
+                    className="sc-brqgnP kbjSFB"
                     disabled={false}
                     name=""
                     onChange={[Function]}
@@ -15061,7 +15057,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                   </span>
                   <input
                     autoComplete={null}
-                    className="sc-brqgnP WgVjY"
+                    className="sc-brqgnP kbjSFB"
                     disabled={false}
                     name=""
                     onChange={[Function]}
@@ -15178,7 +15174,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-brqgnP WgVjY"
+                        className="sc-brqgnP kbjSFB"
                         disabled={false}
                         name=""
                         onChange={[Function]}
@@ -15203,7 +15199,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-brqgnP WgVjY"
+                        className="sc-brqgnP kbjSFB"
                         disabled={false}
                         name=""
                         onChange={[Function]}
@@ -15232,7 +15228,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-brqgnP WgVjY"
+                        className="sc-brqgnP kbjSFB"
                         disabled={false}
                         name=""
                         onChange={[Function]}
@@ -15257,7 +15253,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-brqgnP WgVjY"
+                        className="sc-brqgnP kbjSFB"
                         disabled={false}
                         name=""
                         onChange={[Function]}
