@@ -1,3 +1,4 @@
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import fetch from './fetch';
 import getCredentials from './credentials';
 import {getAllByCompanyIdAndServiceName} from '../../models/third-party-integrations';
@@ -27,7 +28,10 @@ async function getSyncSettings(companyId) {
     'hubspot',
   );
 
-  const actionSettings = allSettings.find(s => s.action === 'permissions');
+  const actionSettings = allSettings.find(
+    s => s.action === ACTIONS.PERMISSIONS,
+  );
+
   return actionSettings && actionSettings.settings;
 }
 

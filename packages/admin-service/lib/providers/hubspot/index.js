@@ -1,13 +1,16 @@
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import {saveSettings as saveSettingsToDb} from '../../models/third-party-integrations';
 import fetch from './fetch';
 import getCredentials from './credentials';
 import manageProperties from './properties';
 import syncContact from './sync';
 
-export {syncContact};
-
 export const PROVIDER_NAME = 'hubspot';
-const VALID_REQUESTS = ['permissions'];
+const VALID_REQUESTS = [ACTIONS.PERMISSIONS];
+
+export const ACTION_HANDLERS = {
+  [ACTIONS.PERMISSIONS]: syncContact,
+};
 
 export async function saveSettings({
   companyId,

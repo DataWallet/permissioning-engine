@@ -4,6 +4,7 @@ import nanoid from 'nanoid';
 import get from 'lodash/get';
 import snakeCase from 'lodash/snakeCase';
 import values from 'lodash/values';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 
 import Authentication from '../authentication';
 import Company from '../company';
@@ -113,7 +114,7 @@ export function useHubspot() {
 
   const onSaveSynced = useCallback(async () => {
     await saveApiSettings('hubspot', {
-      requestType: 'permissions',
+      requestType: ACTIONS.PERMISSIONS,
       synced,
       customProps,
     });
