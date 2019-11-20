@@ -122,7 +122,10 @@ export function useHubspot() {
     setCustomProps([]);
     setHubspotProps([...customProps, ...hubspotProps]);
 
-    notify({message: 'Hubspot settings were successfully saved'});
+    notify({
+      message: 'Hubspot settings were successfully saved',
+      type: 'SUCCESS',
+    });
   }, [saveApiSettings, synced, notify, hubspotProps, customProps]);
 
   const onSubmitSynced = useCallback(
