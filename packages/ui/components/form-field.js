@@ -73,6 +73,7 @@ const FormField = ({
   onRemove,
   disabled,
   autoComplete,
+  testId,
   ...props
 }) => (
   <>
@@ -91,6 +92,7 @@ const FormField = ({
         onChange={onChange}
         error={error}
         autoComplete={autoComplete}
+        data-test-id={testId}
       />
       {onRemove && <Remove onClick={onRemove} />}
     </Box>
@@ -113,6 +115,7 @@ FormField.propTypes = {
   name: PropTypes.string,
   disabled: PropTypes.bool,
   autoComplete: PropTypes.string,
+  testId: PropTypes.string.isRequired,
 };
 
 FormField.defaultProps = {

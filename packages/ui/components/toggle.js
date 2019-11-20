@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import {bool, func} from 'prop-types';
+import {bool, func, string} from 'prop-types';
 
 function cursorStyle({readOnly, disabled}) {
   if (readOnly) {
@@ -62,7 +62,13 @@ const CheckBox = styled.input.attrs(({readOnly, disabled}) => ({
   height: 22px;
 `;
 
-export default function Toggle({checked, onChange, disabled, readOnly}) {
+export default function Toggle({
+  checked,
+  onChange,
+  disabled,
+  readOnly,
+  testId,
+}) {
   return (
     <CheckBoxLabel checked={checked} disabled={disabled} readOnly={readOnly}>
       <CheckBox
@@ -71,6 +77,7 @@ export default function Toggle({checked, onChange, disabled, readOnly}) {
         disabled={disabled}
         readOnly={readOnly}
         onChange={event => (readOnly ? null : onChange(event.target.checked))}
+        data-test-id={testId}
       />
     </CheckBoxLabel>
   );
@@ -86,4 +93,5 @@ Toggle.propTypes = {
   disabled: bool,
   onChange: func.isRequired,
   readOnly: bool,
+  testId: string.isRequired,
 };
