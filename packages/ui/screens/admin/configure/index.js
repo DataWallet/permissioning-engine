@@ -74,7 +74,15 @@ export default function Configure({
 
   if (plain) return render();
 
-  return <RoundedBox contentBoxStyle={{pad: {top: 'large'}}} render={render} />;
+  return (
+    <RoundedBox
+      contentBoxStyle={{
+        width: 'xlarge',
+        pad: {top: 'large'},
+      }}
+      render={render}
+    />
+  );
 }
 
 Configure.defaultProps = {
