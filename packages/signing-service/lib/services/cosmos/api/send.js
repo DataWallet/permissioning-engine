@@ -17,15 +17,15 @@ function assertOk(res) {
 
   // Sometimes we get back failed transactions, which shows only by them having a `code` property
   if (res.code) {
-    const raw_log = JSON.parse(res.raw_log);
-    if (Array.isArray(raw_log)) {
-      const messages = raw_log
+    const rawLog = JSON.parse(res.raw_log);
+    if (Array.isArray(rawLog)) {
+      const messages = rawLog
         .filter(({log}) => log !== '')
         .map(({log}) => JSON.parse(log).message)
         .join(', ');
       throw new Error(messages);
     } else {
-      throw new Error(raw_log.message);
+      throw new Error(rawLog.message);
     }
   }
 
@@ -35,11 +35,38 @@ function assertOk(res) {
       const messages = rawLog.map(({log}) => log).join(', ');
       throw new Error(messages);
     } else {
-      throw new Error(raw_log.message);
+      throw new Error(rawLog.message);
     }
   }
 
   return res;
+}
+
+// attaches the request meta data to the message
+export function createStdTx({gas, gasPrices, memo}, messages) {
+  const fees = gasPrices
+    .map(({amount, denom}) => ({
+      amount: String(Math.round(amount * gas)),
+      denom,
+    }))
+    .filter(({amount}) => amount > 0);
+  return {
+    msg: Array.isArray(messages) ? messages : [messages],
+    fee: {
+      amount: fees.length > 0 ? fees : null,
+      gas,
+    },
+    signatures: null,
+    memo,
+  };
+}
+
+// adds the signature object to the tx
+function createSignedTransactionObject(tx, signature) {
+  return {
+    ...tx,
+    signatures: [signature],
+  };
 }
 
 export async function createSignedTransaction(
@@ -57,7 +84,8 @@ export async function createSignedTransaction(
     accountNumber,
     chainId,
   });
-  let signature, publicKey;
+  let signature;
+  let publicKey;
   try {
     ({signature, publicKey} = await signer(signMessage));
   } catch (err) {
@@ -109,24 +137,6 @@ export async function queryTxInclusion(
 
   assertOk(includedTx);
 }
-// attaches the request meta data to the message
-export function createStdTx({gas, gasPrices, memo}, messages) {
-  const fees = gasPrices
-    .map(({amount, denom}) => ({
-      amount: String(Math.round(amount * gas)),
-      denom,
-    }))
-    .filter(({amount}) => amount > 0);
-  return {
-    msg: Array.isArray(messages) ? messages : [messages],
-    fee: {
-      amount: fees.length > 0 ? fees : null,
-      gas,
-    },
-    signatures: null,
-    memo,
-  };
-}
 
 // the broadcast body consists of the signed tx and a return type
 // returnType can be block (inclusion in block), async (right away), sync (after checkTx has passed)
@@ -134,13 +144,6 @@ function createBroadcastBody(signedTx, returnType = `sync`) {
   return JSON.stringify({
     tx: signedTx,
     mode: returnType,
-  });
-}
-
-// adds the signature object to the tx
-function createSignedTransactionObject(tx, signature) {
-  return Object.assign({}, tx, {
-    signatures: [signature],
   });
 }
 
