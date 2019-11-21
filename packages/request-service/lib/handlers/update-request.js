@@ -24,6 +24,11 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
 
   const {requestId, status} = CosmosUpdateRequestStatusOK.parse(message);
   const request = await getRequest(requestId);
+  if (!request) {
+    log.error(`No request found with requestId ${requestId}`);
+    accept();
+    return;
+  }
   const email = request.emails[0].id;
 
   let body;
