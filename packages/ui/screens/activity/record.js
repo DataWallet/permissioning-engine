@@ -60,7 +60,7 @@ const ActivityRecord = ({
             </Box>
           </Box>
           <Text color="dark-2" margin={{top: 'xsmall'}}>
-            {date}
+            {date.toLocaleString()}
           </Text>
           {permissionModalVisible && (
             <TxDetailsModal

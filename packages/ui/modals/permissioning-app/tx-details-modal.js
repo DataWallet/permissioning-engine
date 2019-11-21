@@ -61,7 +61,7 @@ const TxDetailsModal = ({
               defaultMessage="Written"
               color="dark-2"
             />
-            <Text color="dark-2">{new Date(date).toLocaleString()}</Text>
+            <Text color="dark-2">{date.toLocaleString()}</Text>
           </Box>
         </Box>
         <CloseBtnContainer>
