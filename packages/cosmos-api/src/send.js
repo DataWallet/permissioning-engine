@@ -26,7 +26,7 @@ export default async function send(
   );
 
   // broadcast transaction with signatures included
-  const body = createBroadcastBody(signedTx, `sync`);
+  const body = createBroadcastBody(signedTx, `block`);
   const res = await fetchImplementation(`${cosmosRESTURL}/txs`, {
     method: `POST`,
     body,
@@ -37,7 +37,11 @@ export default async function send(
   return {
     hash: res.txhash,
     sequence,
-    included: () => queryTxInclusion(res.txhash, cosmosRESTURL),
+    // included: () => queryTxInclusion(res.txhash, cosmosRESTURL),
+    included: () =>
+      fetchImplementation(`${cosmosRESTURL}/txs/${res.txHash}`).then(x =>
+        x.json(),
+      ),
   };
 }
 
