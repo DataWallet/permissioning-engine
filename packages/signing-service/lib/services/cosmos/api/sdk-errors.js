@@ -1,5 +1,5 @@
 // convert an SDK error code into a meaningful text message
-export function getErrorMessage(code) {
+export default function getErrorMessage(code) {
   return (
     {
       1: `internal error`,

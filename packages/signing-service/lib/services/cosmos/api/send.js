@@ -1,48 +1,45 @@
-/* eslint-env browser */
-
+import fetch from 'isomorphic-fetch';
 import {createSignMessage, createSignature} from './signature';
-
-const fetchImplementation =
-  typeof fetch !== 'undefined' ? fetch : require('isomorphic-fetch');
 
 const DEFAULT_GAS_PRICE = [{amount: (2.5e-8).toFixed(9), denom: `uatom`}];
 
-export default async function send(
-  {gas, gasPrices = DEFAULT_GAS_PRICE, memo = ``},
-  messages,
-  signer,
-  cosmosRESTURL,
-  chainId,
-  accountNumber,
-  sequence,
-) {
-  const signedTx = await createSignedTransaction(
-    {gas, gasPrices: DEFAULT_GAS_PRICE, memo: ``},
-    messages,
-    signer,
-    chainId,
-    accountNumber,
-    sequence,
-  );
+// assert that a transaction was sent successful
+function assertOk(res) {
+  if (Array.isArray(res)) {
+    if (res.length === 0) throw new Error(`Error sending transaction`);
 
-  // broadcast transaction with signatures included
-  const body = createBroadcastBody(signedTx, `block`);
-  const res = await fetchImplementation(`${cosmosRESTURL}/txs`, {
-    method: `POST`,
-    body,
-  })
-    .then(res => res.json())
-    .then(assertOk);
+    res.forEach(assertOk);
+  }
 
-  return {
-    hash: res.txhash,
-    sequence,
-    // included: () => queryTxInclusion(res.txhash, cosmosRESTURL),
-    included: () =>
-      fetchImplementation(`${cosmosRESTURL}/txs/${res.txHash}`).then(x =>
-        x.json(),
-      ),
-  };
+  if (res.error) {
+    throw new Error(res.error);
+  }
+
+  // Sometimes we get back failed transactions, which shows only by them having a `code` property
+  if (res.code) {
+    const raw_log = JSON.parse(res.raw_log);
+    if (Array.isArray(raw_log)) {
+      const messages = raw_log
+        .filter(({log}) => log !== '')
+        .map(({log}) => JSON.parse(log).message)
+        .join(', ');
+      throw new Error(messages);
+    } else {
+      throw new Error(raw_log.message);
+    }
+  }
+
+  if (!res.txhash) {
+    const rawLog = JSON.parse(res.raw_log);
+    if (Array.isArray(rawLog)) {
+      const messages = rawLog.map(({log}) => log).join(', ');
+      throw new Error(messages);
+    } else {
+      throw new Error(raw_log.message);
+    }
+  }
+
+  return res;
 }
 
 export async function createSignedTransaction(
@@ -88,9 +85,9 @@ export async function queryTxInclusion(
   let includedTx;
   while (iterations-- > 0) {
     try {
-      includedTx = await fetchImplementation(
-        `${cosmosRESTURL}/txs/${txHash}`,
-      ).then(function(response) {
+      includedTx = await fetch(`${cosmosRESTURL}/txs/${txHash}`).then(function(
+        response,
+      ) {
         if (response.status >= 200 && response.status < 300) {
           return Promise.resolve(response.json());
         }
@@ -147,40 +144,36 @@ function createSignedTransactionObject(tx, signature) {
   });
 }
 
-// assert that a transaction was sent successful
-function assertOk(res) {
-  if (Array.isArray(res)) {
-    if (res.length === 0) throw new Error(`Error sending transaction`);
+export default async function send(
+  {gas, gasPrices = DEFAULT_GAS_PRICE, memo = ``},
+  messages,
+  signer,
+  cosmosRESTURL,
+  chainId,
+  accountNumber,
+  sequence,
+) {
+  const signedTx = await createSignedTransaction(
+    {gas, gasPrices, memo},
+    messages,
+    signer,
+    chainId,
+    accountNumber,
+    sequence,
+  );
 
-    res.forEach(assertOk);
-  }
+  // broadcast transaction with signatures included
+  const body = createBroadcastBody(signedTx, `block`);
+  const res = await fetch(`${cosmosRESTURL}/txs`, {
+    method: `POST`,
+    body,
+  })
+    .then(res => res.json())
+    .then(assertOk);
 
-  if (res.error) {
-    throw new Error(res.error);
-  }
-
-  // Sometimes we get back failed transactions, which shows only by them having a `code` property
-  if (res.code) {
-    const raw_log = JSON.parse(res.raw_log);
-    if (Array.isArray(raw_log)) {
-      const messages = raw_log
-        .filter(({log}) => log !== '')
-        .map(({log}) => JSON.parse(log).message);
-      throw new Error(messages);
-    } else {
-      throw new Error(raw_log.message);
-    }
-  }
-
-  if (!res.txhash) {
-    const raw_log = JSON.parse(res.raw_log);
-    if (Array.isArray(raw_log)) {
-      const messages = raw_log.map(({log}) => log);
-      throw new Error(messages);
-    } else {
-      throw new Error(raw_log.message);
-    }
-  }
-
-  return res;
+  return {
+    hash: res.txhash,
+    sequence,
+    included: () => queryTxInclusion(res.txhash, cosmosRESTURL),
+  };
 }

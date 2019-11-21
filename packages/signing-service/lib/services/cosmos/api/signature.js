@@ -1,3 +1,24 @@
+export function removeEmptyProperties(jsonTx) {
+  if (Array.isArray(jsonTx)) {
+    return jsonTx.map(removeEmptyProperties);
+  }
+
+  // string or number
+  if (typeof jsonTx !== `object`) {
+    return jsonTx;
+  }
+
+  const sorted = {};
+  Object.keys(jsonTx)
+    .sort()
+    .forEach(key => {
+      if (jsonTx[key] === undefined || jsonTx[key] === null) return;
+
+      sorted[key] = removeEmptyProperties(jsonTx[key]);
+    });
+  return sorted;
+}
+
 /*
 The SDK expects a certain message format to serialize and then sign.
 
@@ -39,25 +60,4 @@ export function createSignature(signature, sequence, accountNumber, publicKey) {
       value: publicKey.toString(`base64`),
     },
   };
-}
-
-export function removeEmptyProperties(jsonTx) {
-  if (Array.isArray(jsonTx)) {
-    return jsonTx.map(removeEmptyProperties);
-  }
-
-  // string or number
-  if (typeof jsonTx !== `object`) {
-    return jsonTx;
-  }
-
-  const sorted = {};
-  Object.keys(jsonTx)
-    .sort()
-    .forEach(key => {
-      if (jsonTx[key] === undefined || jsonTx[key] === null) return;
-
-      sorted[key] = removeEmptyProperties(jsonTx[key]);
-    });
-  return sorted;
 }
