@@ -20,6 +20,9 @@
   },
   "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
   "jest": {
+    "setupFiles": [
+      "<rootDir>/__mocks__/throw-on-prop-type-error.js"
+    ],
     "transformIgnorePatterns": [
       "/node_modules/(?!@datawallet/).*"
     ],
