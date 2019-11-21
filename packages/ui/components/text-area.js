@@ -39,7 +39,15 @@ const StyledTextArea = styled(GrommetTextArea)`
   }
 `;
 
-const TextArea = ({placeholder, value, name, onChange, error, disabled}) => {
+const TextArea = ({
+  placeholder,
+  value,
+  name,
+  onChange,
+  error,
+  disabled,
+  testId,
+}) => {
   const ref = useRef(null);
   useEffect(() => {
     if (ref.current) {
@@ -60,6 +68,7 @@ const TextArea = ({placeholder, value, name, onChange, error, disabled}) => {
           onChange={onChange}
           ref={ref}
           resize={false}
+          data-test-id={testId}
         />
         {error && typeof error === 'string' && (
           <Text color="red" margin={{left: 'small', top: 'small'}}>
@@ -78,6 +87,7 @@ TextArea.propTypes = {
   name: PropTypes.string.isRequired,
   onChange: PropTypes.func.isRequired,
   disabled: PropTypes.bool,
+  testId: PropTypes.string.isRequired,
 };
 
 TextArea.defaultProps = {

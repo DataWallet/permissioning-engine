@@ -29,6 +29,7 @@ const ConfirmModal = ({
   cancelText,
   requiresDoubleConfirm,
   disabled,
+  testId,
 }) => {
   const [canClickConfirm, setCanClickConfirm] = useState(
     !requiresDoubleConfirm,
@@ -51,7 +52,12 @@ const ConfirmModal = ({
       >
         {renderHeader()}
         <CloseBtnContainer>
-          <Button onClick={onDismiss} icon={<Close size="small" />} plain />
+          <Button
+            onClick={onDismiss}
+            icon={<Close size="small" />}
+            plain
+            testId={`${testId}-cancel-btn`}
+          />
         </CloseBtnContainer>
       </Box>
       <Box pad={{horizontal: 'large', bottom: 'small'}}>{renderBody()}</Box>
@@ -64,6 +70,7 @@ const ConfirmModal = ({
             <CheckBox
               checked={canClickConfirm}
               onChange={() => setCanClickConfirm(currentValue => !currentValue)}
+              data-test-id={`${testId}-confirm-checkbox`}
             />
             <FormattedText
               id="modal.confirm.double"
@@ -85,6 +92,7 @@ const ConfirmModal = ({
                 {cancelText}
               </Text>
             }
+            testId={`${testId}-cancel-btn`}
             onClick={onDismiss}
           />
           <Button
@@ -98,6 +106,7 @@ const ConfirmModal = ({
                 {confirmText}
               </Text>
             }
+            testId={`${testId}-confirm-btn`}
           />
         </Box>
       </Box>
@@ -123,6 +132,7 @@ ConfirmModal.propTypes = {
   requiresDoubleConfirm: PropTypes.bool,
   alert: PropTypes.bool,
   disabled: PropTypes.bool,
+  testId: PropTypes.string.isRequired,
 };
 
 export default ConfirmModal;
