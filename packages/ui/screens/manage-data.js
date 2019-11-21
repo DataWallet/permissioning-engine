@@ -46,7 +46,7 @@ export default function ManageData({useCaseCategories}) {
                   name={name}
                   description={description}
                   id={id}
-                  linkURL={`/permissions/${id}`}
+                  linkURL={`/permissions/${id}/optional`}
                   isLast={i === useCaseCategories.length - 1}
                 />
               ))}

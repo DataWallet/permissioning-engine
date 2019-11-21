@@ -1,15 +1,22 @@
 import React, {useEffect, useState} from 'react';
+import {withRouter} from 'react-router';
 import * as R from 'ramda';
 import ManageDataDetails, {
   ManageDataDetailsPlaceholder,
 } from '@datawallet/ui/screens/manage-data-details';
 import Content from '@datawallet/ui/components/permissioning-app/content';
+import Back from '@datawallet/ui/components/back';
+import RoundedBox from '@datawallet/ui/components/rounded-box';
 import useDeferredValue from '@datawallet/ui/hooks/use-deferred-value';
-import {Button, Box, Heading} from 'grommet';
+import {Box, Heading} from 'grommet';
 import UseCaseCategory from '../state/use-case-category';
 import Activity from '../state/activity';
 
-function ManageDataDetailsDisplay({categoryId, useCaseId, onBackButtonClick}) {
+function ManageDataDetailsContainer({
+  match: {
+    params: {categoryId, useCaseId},
+  },
+}) {
   const {
     category,
     useCasesInProgress,
@@ -31,17 +38,12 @@ function ManageDataDetailsDisplay({categoryId, useCaseId, onBackButtonClick}) {
   }, [shouldDisplay, hasAnimated]);
 
   if (!shouldDisplay) {
-    return (
-      <ManageDataDetailsPlaceholder onBackButtonClick={onBackButtonClick} />
-    );
+    return <ManageDataDetailsPlaceholder />;
   }
 
   if (error) {
     return (
       <Content>
-        <Button plain onClick={onBackButtonClick}>
-          Go back
-        </Button>
         <Box alignContent="center" justify="center">
           <Heading textAlign="center">Uh oh.</Heading>
           {process.env.NODE_ENV && (
@@ -61,51 +63,52 @@ function ManageDataDetailsDisplay({categoryId, useCaseId, onBackButtonClick}) {
     name: 'placeholder',
   };
   return (
-    <ManageDataDetails
-      title={name}
-      subtitle={description}
-      useCases={Object.values(useCases).map(u => ({
-        ...u,
-        fetching: u.fetching || useCasesInProgress.includes(u.id),
-        txDetailsParams: {
-          blockChainMessage: R.path(['activity', 'msg'], u),
-          blockChainMessageParams: [
-            {
-              description: R.path(['activity', 'payload', 'useCase'], u),
-              name: 'useCaseId',
-              value: R.path(['activity', 'payload', 'useCaseId'], u),
-            },
-            {
-              description: 'Your Blockchain ID',
-              name: 'sender',
-              value: R.path(['activity', 'txDetails', 'params', 'sender'], u),
-            },
-          ],
-          blockNumber: R.path(['activity', 'txDetails', 'blockNumber'], u),
-          date: R.path(['activity', 'date'], u),
-          transactionHash: R.path(['activity', 'txDetails', 'hash'], u),
-        },
-      }))}
-      highlightedUseCaseId={useCaseId}
-      onToggle={id =>
-        toggle(id).then(() => Promise.all([fetch(categoryId), fetchActivity()]))
-      }
-      onBackButtonClick={onBackButtonClick}
-    />
+    <Content>
+      <Back url="/permissions" />
+      <RoundedBox
+        render={() => (
+          <ManageDataDetails
+            title={name}
+            subtitle={description}
+            categoryId={categoryId}
+            useCases={Object.values(useCases).map(u => ({
+              ...u,
+              fetching: u.fetching || useCasesInProgress.includes(u.id),
+              txDetailsParams: {
+                blockChainMessage: R.path(['activity', 'msg'], u),
+                blockChainMessageParams: [
+                  {
+                    description: R.path(['activity', 'payload', 'useCase'], u),
+                    name: 'useCaseId',
+                    value: R.path(['activity', 'payload', 'useCaseId'], u),
+                  },
+                  {
+                    description: 'Your Blockchain ID',
+                    name: 'sender',
+                    value: R.path(
+                      ['activity', 'txDetails', 'params', 'sender'],
+                      u,
+                    ),
+                  },
+                ],
+                blockNumber: R.path(
+                  ['activity', 'txDetails', 'blockNumber'],
+                  u,
+                ),
+                date: R.path(['activity', 'date'], u),
+                transactionHash: R.path(['activity', 'txDetails', 'hash'], u),
+              },
+            }))}
+            highlightedUseCaseId={useCaseId}
+            onToggle={id =>
+              toggle(id).then(() =>
+                Promise.all([fetch(categoryId), fetchActivity()]),
+              )
+            }
+          />
+        )}
+      />
+    </Content>
   );
 }
-
-export default function ManageDataDetailsContainer({
-  history,
-  match: {
-    params: {categoryId, useCaseId},
-  },
-}) {
-  return (
-    <ManageDataDetailsDisplay
-      categoryId={categoryId}
-      useCaseId={useCaseId}
-      onBackButtonClick={() => history.goBack()}
-    />
-  );
-}
+export default withRouter(ManageDataDetailsContainer);

@@ -110,7 +110,7 @@ function App({intl}) {
           />
 
           <Route
-            path="/permissions/:categoryId/:useCaseId?"
+            path="/permissions/:categoryId/:tab/:useCaseId?"
             render={UseCases}
           />
 

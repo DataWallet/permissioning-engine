@@ -208,12 +208,9 @@ const UseCase = ({
               )}
             </Box>
           </Box>
-          <Toggle
-            disabled={fetching}
-            checked={optedIn}
-            onChange={onToggle}
-            readOnly={required}
-          />
+          {!required && (
+            <Toggle disabled={fetching} checked={optedIn} onChange={onToggle} />
+          )}
         </Box>
       </Box>
       <Box flex={{grow: 1}} pad={{bottom: 'medium'}}>

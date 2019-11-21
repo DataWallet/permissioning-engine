@@ -6,6 +6,7 @@ import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import {DUMMY_COMPANY_URL} from '@datawallet/constants/urls';
 import ConfirmModal from '@datawallet/ui/modals/confirm';
 import FormattedText from '@datawallet/ui/components/formatted-text';
+import {STATUSES} from '@datawallet/constants/cosmos';
 import DeleteDataModalBody from '../delete-data-modal-body';
 import Explore from './explore';
 import ExploreDetailContainer from './explore-detail';
@@ -14,6 +15,7 @@ import DeleteDataContainer from './delete-data';
 import DataPointGroups from '../../state/data-point-groups';
 import Company from '../../state/company';
 import User from '../../state/user';
+import Requests from '../../state/requests';
 
 //   TODO: move it to common
 let exitLink;
@@ -34,9 +36,13 @@ function DataManagementContainer() {
     fetch: fetchDataPointGroups,
   } = DataPointGroups.useContainer();
   const [warningModalForIds, setWarningModalForIds] = useState(null);
+  const {requests} = Requests.useContainer();
   const {publicData} = Company.useContainer();
   const {emails} = User.useContainer();
 
+  const pendingRequests = (requests || []).filter(
+    ({status}) => status === STATUSES.PENDING,
+  );
   useEffect(() => {
     fetchDataPointGroups();
   }, [fetchDataPointGroups]);
@@ -49,6 +55,7 @@ function DataManagementContainer() {
         render={() => (
           <Layout
             email={emails[0]}
+            pendingRequests={pendingRequests.length}
             onCloseApp={() => {
               window.location.href = exitLink;
             }}

@@ -32,10 +32,6 @@ const CloseBox = styled(Box)`
   }
 `;
 
-const PendingRequestsBadge = styled(Text)`
-  font-family: GT-America-Mono;
-`;
-
 // eslint-disable-next-line react/prop-types
 const MenuItem = ({size, ...props}) => (
   <Box
@@ -135,6 +131,10 @@ const MenuLink = styled(NavLink).attrs({
     }
   }
 `;
+const PendingRequestsBadge = styled(Text)`
+  font-family: GT-America-Mono;
+  color: ${props => props.theme.global.colors['light-1']} !important;
+`;
 export default function MenuItems({
   size,
   onCloseMenu = null,
@@ -193,27 +193,26 @@ export default function MenuItems({
             <Shadow />
             <MenuBoxInner background="light-1">
               <MenuLink to="/activity" onClick={onCloseMenu}>
-                <MenuItemBox size={size} direction="row" gap="small">
-                  <Box width="18px" height="17px">
-                    <HomeSvg color={globalTheme.colors.primary} />
-                  </Box>
+                <MenuItemBox size={size} direction="row" justify="between">
+                  <Box direction="row" gap="small">
+                    <Box width="18px" height="17px">
+                      <HomeSvg color={globalTheme.colors.primary} />
+                    </Box>
 
-                  <FormattedText
-                    id="menu.home"
-                    defaultMessage="Home"
-                    size={size === 'small' ? 'large' : 'medium'}
-                  />
+                    <FormattedText
+                      id="menu.home"
+                      defaultMessage="Home"
+                      size={size === 'small' ? 'large' : 'medium'}
+                    />
+                  </Box>
                   {pendingRequests > 0 && (
                     <Box
-                      background="dark-3"
+                      background="primary"
                       round
                       pad={{horizontal: '7px', top: '1.5px', bottom: '2.5px'}}
+                      align="end"
                     >
-                      <PendingRequestsBadge
-                        color="light-1"
-                        size="small"
-                        weight="bold"
-                      >
+                      <PendingRequestsBadge color="light-1" size="small">
                         {pendingRequests > 100 ? '100+' : pendingRequests}
                       </PendingRequestsBadge>
                     </Box>

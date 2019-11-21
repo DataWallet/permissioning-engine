@@ -133,7 +133,7 @@ export default function ManageDataDetails({
   subtitle,
   title,
   useCases,
-  onBackButtonClick,
+  categoryId,
 }) {
   const highlightedUseCaseElement = useRef(null);
   const [useCaseModal, setUseCaseModal] = useState(null);
@@ -152,43 +152,29 @@ export default function ManageDataDetails({
 
   return (
     <>
-      <Content>
-        <BackBox>
-          <Button plain onClick={onBackButtonClick}>
-            <Box
-              background="light-1"
-              round="large"
-              pad={{horizontal: 'small', vertical: 'small'}}
-            >
-              <LinkPrevious size="medium" color="dark-1" />
-            </Box>
-          </Button>
-        </BackBox>
-        <RoundedBox
-          containerBorder={{width: '100%'}}
-          render={() => (
-            <Box pad={{vertical: 'large'}} gap="large">
-              <Box pad={{horizontal: 'large'}}>
-                <FormattedText
-                  id={title}
-                  size="xxlarge"
-                  weight={500}
-                  margin={{bottom: 'xsmall'}}
-                />
-                <FormattedText
-                  id={subtitle}
-                  size="large"
-                  weight={400}
-                  color="dark-2"
-                />
-              </Box>
-              <Box border={{side: 'top', color: 'light-2'}}>
-                <UseCaseTabs onToggle={onToggle} useCases={useCases} />
-              </Box>
-            </Box>
-          )}
-        />
-      </Content>
+      <Box pad={{vertical: 'large'}} gap="large">
+        <Box pad={{horizontal: 'large'}}>
+          <FormattedText
+            id={title}
+            size="xxlarge"
+            weight={500}
+            margin={{bottom: 'xsmall'}}
+          />
+          <FormattedText
+            id={subtitle}
+            size="large"
+            weight={400}
+            color="dark-2"
+          />
+        </Box>
+        <Box border={{side: 'top', color: 'light-2'}}>
+          <UseCaseTabs
+            onToggle={onToggle}
+            useCases={useCases}
+            categoryId={categoryId}
+          />
+        </Box>
+      </Box>
       {useCaseModal && (
         <ConfirmModal
           confirmText="Opt-in"
@@ -224,9 +210,9 @@ ManageDataDetails.defaultProps = {};
 
 ManageDataDetails.propTypes = {
   title: string.isRequired,
+  categoryId: string.isRequired,
   subtitle: string.isRequired,
   useCases: arrayOf(shape(omit(UseCase.propTypes, 'handleToggleChange')))
     .isRequired,
   onToggle: func.isRequired,
-  onBackButtonClick: func.isRequired,
 };
