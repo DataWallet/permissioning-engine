@@ -27,7 +27,7 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
   const email = request.emails[0].id;
 
   let body;
-  if (status === STATUSES.DATA_FOUND) {
+  if (status === STATUSES.DATA_FOUND || status === STATUSES.DOWNLOAD_READY) {
     body = await dataEmail(
       `${permissionSettingsFrontendURL}/requests/${
         request.id

@@ -38,7 +38,6 @@ export default async function handleUpdateRequest(
       dataPointGroupRequestId: requestId,
       error,
       status,
-      sender: adminData.cosmosAddress,
     }),
     adminData,
   );

@@ -193,6 +193,7 @@ async function getInformation({companyId, action, body}) {
   );
 
   if (!isActionableRequest(body, actionableListIds)) {
+    log(`Not actionable`);
     return null;
   }
 
@@ -203,9 +204,15 @@ async function getInformation({companyId, action, body}) {
     listAfter: {id: listId},
   } = data;
   const {id: externalId} = card;
-  const {requestId, userId, correlationId} = await getPendingRequest(
-    externalId,
-  );
+
+  const pendingRequest = await getPendingRequest(externalId);
+  if (!pendingRequest) {
+    log(
+      `Trello card with externalId=${externalId} not found. Was it already processed?`,
+    );
+    return null;
+  }
+  const {requestId, userId, correlationId} = pendingRequest;
 
   const info = {
     previousListId,
@@ -300,6 +307,9 @@ webhooks.post(`/download-complete/:companyId`, async (req, res) => {
   if (info.listIdName === 'selectedFinalList') {
     downloadURL = await getDownloadURL(info);
     if (!downloadURL) {
+      log(
+        `Not downloadURL found for externalId=${info.externalId} and requestId=${info.requestId}`,
+      );
       return end();
     }
   }
@@ -367,6 +377,9 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
   if (info.listIdName === 'selectedSuccessList') {
     downloadURL = await getDownloadURL(info);
     if (!downloadURL) {
+      log(
+        `Not downloadURL found for externalId=${info.externalId} and requestId=${info.requestId}`,
+      );
       return end();
     }
   }

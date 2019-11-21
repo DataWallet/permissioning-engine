@@ -61,7 +61,7 @@ export const MsgUpdateUseCase = ({
 });
 
 /**
- * @typedef {{ id: string, sender: string }} MsgRemoveUseCaseBody
+ * @typedef {{ id: string }} MsgRemoveUseCaseBody
  * @param { MsgRemoveUseCaseBody } param0
  * @returns {{ type: string, value: MsgRemoveUseCaseBody}}
  */
@@ -107,7 +107,7 @@ export const MsgUpdateDataPointGroup = ({id, name, description}) => ({
 });
 
 /**
- * @typedef {{ id: string, sender: string }} MsgRemoveDataPointGroupBody
+ * @typedef {{ id: string }} MsgRemoveDataPointGroupBody
  * @param { MsgRemoveDataPointGroupBody } param0
  * @returns {{ type: string, value: MsgRemoveDataPointGroupBody}}
  */
@@ -226,7 +226,7 @@ export const MsgUpdateUserDataPointGroupRequest = ({
     user,
     dataPointGroupRequestId,
     status,
-    error,
+    error: error || '',
   },
 });
 
