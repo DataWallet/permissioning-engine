@@ -1,8 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
-import Checked from '../../svg/checked.svg';
-import UnChecked from '../../svg/unchecked.svg';
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import Content from '../../components/permissioning-app/content';
@@ -52,9 +50,6 @@ export default function DataPointGroupDetail({useCases, dataPointGroup}) {
                 .sort((a, b) => b.optedIn - a.optedIn)
                 .map(uc => (
                   <Box direction="row" gap="xsmall">
-                    <Box pad={{top: 'xsmall'}}>
-                      {uc.optedIn ? <Checked /> : <UnChecked />}
-                    </Box>
                     <Box>
                       {uc.optedIn ? (
                         <Text weight={500} size="large">
@@ -106,7 +101,7 @@ export default function DataPointGroupDetail({useCases, dataPointGroup}) {
 }
 
 DataPointGroupDetail.propTypes = {
-  useCases: PropTypes.arryOf(
+  useCases: PropTypes.arrayOf(
     PropTypes.shape({optedIn: PropTypes.bool, name: PropTypes.string}),
   ).isRequired,
   dataPointGroup: PropTypes.shape({

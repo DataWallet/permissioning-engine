@@ -10,9 +10,11 @@ import User from './user';
 import Company from './company';
 import Theme from './theme';
 import LocalSettings from './local-settings';
+import Notification from './notifications';
 
 const ALL_PROVIDERS = [
   Theme,
+  Notification,
   Company,
   Activity,
   DataPointGroups,

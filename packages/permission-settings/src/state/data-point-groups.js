@@ -98,10 +98,34 @@ export async function getUseCasesToBeDisabled({
   return useCases.filter(x => relevantUseCaseIds.includes(x.useCase.id));
 }
 
+const findByUseCaseId = (id, path = []) =>
+  R.find(R.pathEq([...path, 'useCaseId'], id));
+
+async function getUseCases({userId, fetch}) {
+  const [useCasesAndDataPointGroups, choices] = await Promise.all([
+    getAllUseCases(fetch),
+    getUserChoices(userId, fetch),
+  ]);
+  const useCases = useCasesAndDataPointGroups.map(
+    ({useCase, dataPointGroups}) => ({...useCase, dataPointGroups}),
+  );
+
+  return useCases.map(useCase =>
+    R.mergeRight(useCase, {
+      optedIn: R.pipe(
+        findByUseCaseId(useCase.id),
+        R.prop('optedIn'),
+        R.defaultTo(useCase.optInByDefault),
+      )(choices),
+    }),
+  );
+}
+
 export function useDataPointGroups() {
   const {userId, fetch} = useUser();
 
   const [dataPointGroups, setDataPointGroups] = useState([]);
+  const [useCases, setUseCases] = useState([]);
   const [requestingDataPointGroups, setRequesting] = useState(false);
   const [selectedDataPointGroups, setSelectedDataPointGroups] = useState(
     R.pipe(
@@ -109,12 +133,27 @@ export function useDataPointGroups() {
       R.pluck('id'),
     )(dataPointGroups),
   );
-
+  const useCasesFetcher = useCallback(
+    ({dataPointGroupId}) => getUseCases({dataPointGroupId, userId, fetch}),
+    [fetch, userId],
+  );
   const fetcher = useCallback(() => getDataPointGroups(fetch), [fetch]);
   const {error, fetch: fetchDataPointGroups, fetching} = useFetch(
     fetcher,
-    setDataPointGroups,
+    useCallback(payload => {
+      setDataPointGroups(
+        payload.map(({dataPointGroup, dataSources}) => ({
+          ...dataPointGroup,
+          dataSources,
+        })),
+      );
+    }, []),
   );
+  const {
+    error: useCasesError,
+    fetch: fetchUseCases,
+    fetching: fetchingUseCases,
+  } = useFetch(useCasesFetcher, setUseCases);
 
   const statefulRequest = async (action, dataPointGroupIds) => {
     setRequesting(true);
@@ -158,6 +197,10 @@ export function useDataPointGroups() {
     },
     onDownloadSelected: ids => statefulRequest(ACTIONS.DOWNLOAD, ids),
     onDeleteSelected: ids => statefulRequest(ACTIONS.DELETE, ids),
+    fetchUseCases,
+    useCases,
+    useCasesError,
+    fetchingUseCases,
   };
 }
 

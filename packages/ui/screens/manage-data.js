@@ -2,7 +2,7 @@ import React, {useContext} from 'react';
 import PropTypes from 'prop-types';
 import {Box, ThemeContext} from 'grommet';
 import RoundedBox from '../components/rounded-box';
-import UseCaseCategory from '../components/permissioning-app/use-case-category';
+import DataRow from '../components/permissioning-app/data-row';
 import PermissionSvg from '../svg/permission.svg';
 
 import Content from '../components/permissioning-app/content';
@@ -41,11 +41,12 @@ export default function ManageData({useCaseCategories}) {
             </Box>
             <Box>
               {useCaseCategories.map(({id, name, description}, i) => (
-                <UseCaseCategory
+                <DataRow
                   key={id}
                   name={name}
                   description={description}
                   id={id}
+                  linkURL={`/permissions/${id}`}
                   isLast={i === useCaseCategories.length - 1}
                 />
               ))}
@@ -59,6 +60,10 @@ export default function ManageData({useCaseCategories}) {
 
 ManageData.propTypes = {
   useCaseCategories: PropTypes.arrayOf(
-    PropTypes.shape(UseCaseCategory.propTypes),
+    PropTypes.shape({
+      name: PropTypes.string,
+      description: PropTypes.string,
+      id: PropTypes.string,
+    }),
   ).isRequired,
 };

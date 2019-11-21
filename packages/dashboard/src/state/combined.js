@@ -19,6 +19,7 @@ import Notification from './notifications';
 const INTEGRATION_PROVIDERS = [Webhooks, Trello, Salesforce, Hubspot];
 
 const ALL_PROVIDERS = [
+  Notification,
   Authentication,
   User,
   Company,
@@ -30,7 +31,6 @@ const ALL_PROVIDERS = [
   DataSources,
   Team,
   Draft,
-  Notification,
   ...INTEGRATION_PROVIDERS,
 ];
 

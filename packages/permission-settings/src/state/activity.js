@@ -17,7 +17,7 @@ function parseStatus(status) {
 function addLink(activity) {
   let href;
   if ('useCaseId' in activity) {
-    href = `/data/${activity.useCaseCategoryId}/${activity.useCaseId}`;
+    href = `/permissions/${activity.useCaseCategoryId}/${activity.useCaseId}`;
   } else {
     href = `/requests/${activity.requestId}`;
   }

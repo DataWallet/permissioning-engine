@@ -68,7 +68,7 @@ export async function optInToUseCases(user, useCaseIds, fetch) {
 }
 
 export async function getAllUseCases(fetch) {
-  const {useCases} = await fetch(`permissions/use-cases`, {
+  const useCases = await fetch(`permissions/use-cases`, {
     method: 'GET',
   }).then(res => res.json());
   return useCases;

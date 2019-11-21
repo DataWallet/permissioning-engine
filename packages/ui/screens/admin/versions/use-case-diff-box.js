@@ -6,7 +6,7 @@ import {Box, Text} from 'grommet';
 import {FormNextLink} from 'grommet-icons';
 import FormattedText from '../../../components/formatted-text';
 import {DIFF_BOX_TYPES} from './constants';
-import CrossedText from './crossed-text';
+import CrossedText from '../../../components/crossed-text';
 
 const Unchanged = () => <i> (Unchanged) </i>;
 
