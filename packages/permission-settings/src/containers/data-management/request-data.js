@@ -28,7 +28,8 @@ function RequestDataContainer() {
         companyName={publicData.name}
         dataPointGroups={dataPointGroups}
         onDataPointChange={onDataPointChange}
-        onDownloadSelected={ids => {
+        requestType="Download"
+        onSubmit={ids => {
           onDownloadSelected(ids).then(() =>
             notify({
               message: 'Download request submitted!',

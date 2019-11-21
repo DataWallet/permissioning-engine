@@ -10,6 +10,7 @@ import DeleteDataModalBody from '../delete-data-modal-body';
 import Explore from './explore';
 import ExploreDetailContainer from './explore-detail';
 import RequestDataContainer from './request-data';
+import DeleteDataContainer from './delete-data';
 import DataPointGroups from '../../state/data-point-groups';
 import Company from '../../state/company';
 import User from '../../state/user';
@@ -98,6 +99,7 @@ function DataManagementContainer() {
         exact
       />
       <Route path="/data/download" render={RequestDataContainer} exact />
+      <Route path="/data/delete" render={DeleteDataContainer} exact />
     </>
   );
 }

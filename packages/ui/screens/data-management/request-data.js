@@ -12,7 +12,8 @@ export default function RequestData({
   companyName,
   dataPointGroups,
   onDataPointChange,
-  onDownloadSelected,
+  onSubmit,
+  requestType,
   fetching,
 }) {
   const {global: globalTheme} = useContext(ThemeContext);
@@ -34,7 +35,8 @@ export default function RequestData({
               </Box>
               <FormattedText
                 id="explore.title"
-                defaultMessage="Request a copy of your data"
+                defaultMessage="{requestType} a copy of your data"
+                values={{requestType}}
                 size="xxlarge"
                 weight={500}
               />
@@ -90,13 +92,15 @@ export default function RequestData({
             >
               <Box width="136px">
                 <Button
-                  onClick={() => onDownloadSelected(selectedIds)}
+                  onClick={() => onSubmit(selectedIds)}
                   disabled={selectedIds.length === 0 || fetching}
-                  primary
+                  background={requestType === 'Download' ? 'primary' : 'alert'}
                   label={
                     <FormattedText
                       id="download.continue-btn"
-                      defaultMessage="Continue"
+                      defaultMessage={
+                        requestType === 'Download' ? 'Continue' : 'Delete'
+                      }
                       weight={500}
                       size="large"
                       color="light-1"
@@ -117,7 +121,7 @@ RequestData.defaultProps = {
 };
 RequestData.propTypes = {
   companyName: PropTypes.string,
-  onDownloadSelected: PropTypes.func.isRequired,
+  onSubmit: PropTypes.func.isRequired,
   onDataPointChange: PropTypes.func.isRequired,
   fetching: PropTypes.bool.isRequired,
   dataPointGroups: PropTypes.arrayOf(
@@ -128,4 +132,5 @@ RequestData.propTypes = {
       selected: PropTypes.bool.isRequired,
     }),
   ).isRequired,
+  requestType: PropTypes.string.isRequired,
 };
