@@ -1,4 +1,5 @@
 import React, {useContext} from 'react';
+import {NavLink} from 'react-router-dom';
 import styled from 'styled-components';
 import {Box, ThemeContext} from 'grommet';
 import {FormNext} from 'grommet-icons';
@@ -49,64 +50,68 @@ export default function DataMangement() {
                 weight={500}
               />
             </Box>
-            <StyledBox
-              pad={{horizontal: 'large', vertical: 'large'}}
-              flex={{grow: 1}}
-              direction="row"
-              gap="medium"
-              justify="between"
-              align="start"
-            >
-              <Box width="45px" height="45px">
-                <Explore color={globalTheme.colors.primary} />
-              </Box>
-              <Box gap="small" flex={{shrink: 2}}>
-                <FormattedText
-                  id="data-mangement.explore-title"
-                  defaultMessage="Explore your data"
-                  size="large"
-                  weight={500}
-                />
-                <FormattedText
-                  id="data-mangement.explore-description"
-                  defaultMessage="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
-                  weight={400}
-                  color="dark-2"
-                />
-              </Box>
-              <Box pad={{top: 'small'}} flex={{grow: 1}}>
-                <FormNext color="green-1" />
-              </Box>
-            </StyledBox>
-            <StyledBox
-              pad={{horizontal: 'large', vertical: 'large'}}
-              flex={{grow: 1}}
-              direction="row"
-              gap="medium"
-              justify="between"
-              align="start"
-            >
-              <Box width="40px" height="40px">
-                <Download color={globalTheme.colors.primary} />
-              </Box>
-              <Box gap="small" flex={{shrink: 2}}>
-                <FormattedText
-                  id="data-mangement.explore-title"
-                  defaultMessage="Request a copy of your data"
-                  size="large"
-                  weight={500}
-                />
-                <FormattedText
-                  id="data-mangement.explore-description"
-                  defaultMessage="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
-                  weight={400}
-                  color="dark-2"
-                />
-              </Box>
-              <Box pad={{top: 'small'}} flex={{grow: 1}}>
-                <FormNext color="green-1" />
-              </Box>
-            </StyledBox>
+            <NavLink to="/data/explore">
+              <StyledBox
+                pad={{horizontal: 'large', vertical: 'large'}}
+                flex={{grow: 1}}
+                direction="row"
+                gap="medium"
+                justify="between"
+                align="start"
+              >
+                <Box width="45px" height="45px">
+                  <Explore color={globalTheme.colors.primary} />
+                </Box>
+                <Box gap="small" flex={{shrink: 2}}>
+                  <FormattedText
+                    id="data-mangement.explore-title"
+                    defaultMessage="Explore your data"
+                    size="large"
+                    weight={500}
+                  />
+                  <FormattedText
+                    id="data-mangement.explore-description"
+                    defaultMessage="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
+                    weight={400}
+                    color="dark-2"
+                  />
+                </Box>
+                <Box pad={{top: 'small'}} flex={{grow: 1}}>
+                  <FormNext color="green-1" />
+                </Box>
+              </StyledBox>
+            </NavLink>
+            <NavLink to="/data/download">
+              <StyledBox
+                pad={{horizontal: 'large', vertical: 'large'}}
+                flex={{grow: 1}}
+                direction="row"
+                gap="medium"
+                justify="between"
+                align="start"
+              >
+                <Box width="40px" height="40px">
+                  <Download color={globalTheme.colors.primary} />
+                </Box>
+                <Box gap="small" flex={{shrink: 2}}>
+                  <FormattedText
+                    id="data-mangement.explore-title"
+                    defaultMessage="Request a copy of your data"
+                    size="large"
+                    weight={500}
+                  />
+                  <FormattedText
+                    id="data-mangement.explore-description"
+                    defaultMessage="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
+                    weight={400}
+                    color="dark-2"
+                  />
+                </Box>
+                <Box pad={{top: 'small'}} flex={{grow: 1}}>
+                  <FormNext color="green-1" />
+                </Box>
+              </StyledBox>
+            </NavLink>
             <StyledBox
               pad={{horizontal: 'large', vertical: 'large'}}
               flex={{grow: 1}}

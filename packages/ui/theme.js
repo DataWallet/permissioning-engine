@@ -63,6 +63,7 @@ export const datawalletTheme = {
       'dark-2': '#8E8E93',
       'dark-3': '#C9C9C9',
       'dark-4': '#E0E0E0',
+      'dark-disabled': '#D3D3D3',
       'blue-1': '#183043',
       alert: REPLACEMENTS.alert,
       added: '#EAFFE5',

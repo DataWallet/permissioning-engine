@@ -1,0 +1,121 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import {Box, Text} from 'grommet';
+import Checked from '../../svg/checked.svg';
+import UnChecked from '../../svg/unchecked.svg';
+import RoundedBox from '../../components/rounded-box';
+import FormattedText from '../../components/formatted-text';
+import Content from '../../components/permissioning-app/content';
+import CrossedText from '../../components/crossed-text';
+
+export default function DataPointGroupDetail({useCases, dataPointGroup}) {
+  return (
+    <Content>
+      <RoundedBox
+        contentBoxStyle={{width: 'xlarge'}}
+        render={() => (
+          <Box>
+            <Box
+              gap="small"
+              pad={{horizontal: 'large', vertical: 'large'}}
+              align="center"
+              border={{side: 'bottom', color: 'light-6'}}
+            >
+              <Text size="xxlarge" weight={500}>
+                {dataPointGroup.name}
+              </Text>
+              <Text color="dark-2" textAlign="center" size="large">
+                {dataPointGroup.description}
+              </Text>
+            </Box>
+            <Box
+              pad={{horizontal: 'large', vertical: 'large'}}
+              gap="small"
+              border={{side: 'bottom', color: 'light-6'}}
+            >
+              {useCases.length === 0 ? (
+                <FormattedText
+                  id="dpg-details.data-used"
+                  defaultMessage="There are no use cases attached to this data object."
+                  size="large"
+                  color="dark-2"
+                />
+              ) : (
+                <FormattedText
+                  id="dpg-details.data-used"
+                  defaultMessage="How we use your data"
+                  size="large"
+                  color="dark-2"
+                />
+              )}
+              {useCases
+                .sort((a, b) => b.optedIn - a.optedIn)
+                .map(uc => (
+                  <Box direction="row" gap="xsmall">
+                    <Box pad={{top: 'xsmall'}}>
+                      {uc.optedIn ? <Checked /> : <UnChecked />}
+                    </Box>
+                    <Box>
+                      {uc.optedIn ? (
+                        <Text weight={500} size="large">
+                          {uc.name}
+                        </Text>
+                      ) : (
+                        <CrossedText
+                          weight={500}
+                          size="large"
+                          color="dark-disabled"
+                        >
+                          {uc.name}
+                        </CrossedText>
+                      )}
+                    </Box>
+                  </Box>
+                ))}
+            </Box>
+            <Box pad={{horizontal: 'large', vertical: 'large'}} gap="small">
+              {dataPointGroup.dataSources ? (
+                <FormattedText
+                  id="dpg-details.data-used"
+                  defaultMessage="There are no data sources attached to this data object."
+                  size="large"
+                  color="dark-2"
+                />
+              ) : (
+                <FormattedText
+                  id="dpg-details.data-source"
+                  defaultMessage="Where we source your data"
+                  size="large"
+                  color="dark-2"
+                />
+              )}
+              {dataPointGroup.dataSources &&
+                dataPointGroup.dataSources.map(ds => (
+                  <Box key={ds.id} direction="row" gap="xsmall">
+                    <Text weight={500} size="large">
+                      {ds.name}
+                    </Text>
+                  </Box>
+                ))}
+            </Box>
+          </Box>
+        )}
+      />
+    </Content>
+  );
+}
+
+DataPointGroupDetail.propTypes = {
+  useCases: PropTypes.arryOf(
+    PropTypes.shape({optedIn: PropTypes.bool, name: PropTypes.string}),
+  ).isRequired,
+  dataPointGroup: PropTypes.shape({
+    id: PropTypes.string.isRequired,
+    name: PropTypes.string.isRequired,
+    description: PropTypes.string.isRequired,
+    selected: PropTypes.bool.isRequired,
+    dataSources: PropTypes.arrayOf(
+      PropTypes.shape({id: PropTypes.string, name: PropTypes.string}),
+    ),
+  }).isRequired,
+};

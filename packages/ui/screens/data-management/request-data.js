@@ -1,0 +1,131 @@
+import React, {useContext} from 'react';
+import PropTypes from 'prop-types';
+import {Box, ThemeContext, Text} from 'grommet';
+import DownloadSvg from '../../svg/download.svg';
+import RoundedBox from '../../components/rounded-box';
+import Button from '../../components/button';
+import Checkbox from '../../components/check-box';
+import FormattedText from '../../components/formatted-text';
+import Content from '../../components/permissioning-app/content';
+
+export default function RequestData({
+  companyName,
+  dataPointGroups,
+  onDataPointChange,
+  onDownloadSelected,
+  fetching,
+}) {
+  const {global: globalTheme} = useContext(ThemeContext);
+  const selectedIds = dataPointGroups.filter(x => x.selected).map(x => x.id);
+  return (
+    <Content>
+      <RoundedBox
+        contentBoxStyle={{width: 'xlarge'}}
+        render={() => (
+          <Box>
+            <Box
+              gap="small"
+              pad={{horizontal: 'large', vertical: 'large'}}
+              align="center"
+              border={{side: 'bottom', color: 'light-6'}}
+            >
+              <Box width="45px" height="45px" color="primary">
+                <DownloadSvg color={globalTheme.colors.primary} />
+              </Box>
+              <FormattedText
+                id="explore.title"
+                defaultMessage="Request a copy of your data"
+                size="xxlarge"
+                weight={500}
+              />
+              <FormattedText
+                id="explore.subtitle"
+                defaultMessage="Control how your data is used across the {companyName} company to power our services and other stuff that we do and all that."
+                size="large"
+                values={{companyName}}
+                color="dark-2"
+                textAlign="center"
+              />
+            </Box>
+            <Box>
+              {dataPointGroups.map(
+                ({id, name, description, selected}, index) => (
+                  <Box
+                    key={id}
+                    pad={{horizontal: 'large', vertical: 'large'}}
+                    direction="row"
+                    justify="between"
+                    border={{
+                      side: 'bottom',
+                      color: 'light-6',
+                      style:
+                        index === dataPointGroups.length - 1
+                          ? 'hidden'
+                          : 'solid',
+                    }}
+                  >
+                    <Box gap="small">
+                      <Text weight={500} size="xlarge">
+                        {name}
+                      </Text>
+                      <Text weight={400} color="dark-2">
+                        {description}
+                      </Text>
+                    </Box>
+                    <Box>
+                      <Checkbox
+                        onChange={() => onDataPointChange([id])}
+                        checked={selected}
+                        color={globalTheme.colors.primary}
+                      />
+                    </Box>
+                  </Box>
+                ),
+              )}
+            </Box>
+            <Box
+              align="end"
+              pad={{vertical: 'large', horizontal: 'large'}}
+              border={{side: 'top', color: 'light-6'}}
+            >
+              <Box width="136px">
+                <Button
+                  onClick={() => onDownloadSelected(selectedIds)}
+                  disabled={selectedIds.length === 0 || fetching}
+                  primary
+                  label={
+                    <FormattedText
+                      id="download.continue-btn"
+                      defaultMessage="Continue"
+                      weight={500}
+                      size="large"
+                      color="light-1"
+                    />
+                  }
+                />
+              </Box>
+            </Box>
+          </Box>
+        )}
+      />
+    </Content>
+  );
+}
+
+RequestData.defaultProps = {
+  companyName: '',
+};
+RequestData.propTypes = {
+  companyName: PropTypes.string,
+  onDownloadSelected: PropTypes.func.isRequired,
+  onDataPointChange: PropTypes.func.isRequired,
+  fetching: PropTypes.bool.isRequired,
+  dataPointGroups: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.string.isRequired,
+      name: PropTypes.string.isRequired,
+      description: PropTypes.string.isRequired,
+      selected: PropTypes.bool.isRequired,
+    }),
+  ).isRequired,
+};
