@@ -21,8 +21,6 @@ RUN lerna bootstrap \
   --scope=@datawallet/constants \
   --scope=@datawallet/common \
   --scope=@datawallet/bus-stop \
-  --scope=cosmos-api \
-  --scope=cosmos-keys \
   && /bin/node-prune
 
 FROM node:10-alpine

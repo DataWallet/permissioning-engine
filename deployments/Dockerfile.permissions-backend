@@ -13,16 +13,12 @@ COPY ./packages/permission-settings-service ./packages/permission-settings-servi
 COPY ./packages/bus-stop ./packages/bus-stop
 COPY ./packages/common ./packages/common
 COPY ./packages/constants ./packages/constants
-COPY ./packages/cosmos-api ./packages/cosmos-api
-COPY ./packages/cosmos-keys ./packages/cosmos-keys
 
 RUN lerna bootstrap \
   --scope=@datawallet/permission-settings-service \
   --scope=@datawallet/bus-stop \
   --scope=@datawallet/common \
   --scope=@datawallet/constants \
-  --scope=cosmos-api \
-  --scope=cosmos-keys \
   && /bin/node-prune
 
 FROM node:10-alpine
