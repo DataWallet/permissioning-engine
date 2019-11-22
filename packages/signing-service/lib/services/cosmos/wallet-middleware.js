@@ -1,7 +1,6 @@
 import {getOne as getWallet, saveWallet} from '../../models/wallet';
 import {generateWallet} from './lunie-wrapper';
-import {MsgSetUserIdentity} from './messages';
-import {adminData} from './send-signed-message';
+import {MsgSetUserIdentity, MsgSetDefaultChoices} from './messages';
 
 export default async function walletMiddleware(
   {body: {userId, companyId}},
@@ -30,14 +29,16 @@ export default async function walletMiddleware(
     newWallet.privateKey,
   );
 
-  await sendSignedMessage(
+  await sendSignedMessage([
     MsgSetUserIdentity({
       user: userId,
       address: newWallet.cosmosAddress,
       disabled: false,
-      sender: adminData.cosmosAddress,
     }),
-  );
+    MsgSetDefaultChoices({
+      userId,
+    }),
+  ]);
 
   return {
     ...prevMiddlewares,
