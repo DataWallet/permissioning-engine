@@ -4,7 +4,7 @@ import {action} from '@storybook/addon-actions';
 import Container from '@datawallet/ui/components/container';
 import {Box} from 'grommet';
 import {storiesOf} from '@storybook/react';
-import {ReactComponent as Reload} from '@datawallet/ui/svg/reload.svg';
+import Reload from '@datawallet/ui/svg/reload.svg';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import UseCaseCategory from '@datawallet/ui/components/permissioning-app/use-case-category';
 import PermissionRequest from '@datawallet/ui/components/permissioning-app/permission-request';

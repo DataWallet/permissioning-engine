@@ -20,7 +20,7 @@ module.exports = function overrideWebpackConfig({config}) {
 
   config.module.rules.push({
     test: /.svg$/,
-    use: ['@svgr/webpack', 'url-loader'],
+    use: ['@svgr/webpack'],
   });
 
   return config;
