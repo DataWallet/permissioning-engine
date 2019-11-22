@@ -74,7 +74,7 @@ export function useHubspot() {
     savingApiSettings,
   } = Company.useContainer();
 
-  const {fetch} = Authentication.useContainer();
+  const {fetch, authenticated} = Authentication.useContainer();
   const {notify} = Notifications.useContainer();
   const {allUseCases, fetchAllUseCases} = UseCases.useContainer();
 
@@ -83,18 +83,27 @@ export function useHubspot() {
   const [customProps, setCustomProps] = useState([]);
 
   useEffect(() => {
+    if (!authenticated) {
+      return;
+    }
     fetchApiSettings('hubspot');
-  }, [fetchApiSettings]);
+  }, [authenticated, fetchApiSettings]);
 
   useEffect(() => {
+    if (!authenticated) {
+      return;
+    }
     fetchAllUseCases();
-  }, [fetchAllUseCases]);
+  }, [authenticated, fetchAllUseCases]);
 
   useEffect(() => {
     setSynced(get(apiSettings, 'hubspot.permissions.synced', {}));
   }, [apiSettings]);
 
   useEffect(() => {
+    if (!authenticated) {
+      return;
+    }
     async function fetchHubspotProps() {
       const response = await fetch(`/integrations/hubspot/properties`);
       const json = await response.json();
@@ -108,7 +117,7 @@ export function useHubspot() {
     }
 
     fetchHubspotProps();
-  }, [fetch]);
+  }, [authenticated, fetch]);
 
   const canSave = !savingApiSettings && hasChanged(apiSettings, synced);
 
