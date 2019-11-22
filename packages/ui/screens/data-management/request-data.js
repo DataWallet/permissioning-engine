@@ -58,6 +58,16 @@ export default function RequestData({
               />
             </Box>
             <Box>
+              {dataPointGroups.length === 0 && (
+                <Box pad={{vertical: 'large', horizontal: 'large'}}>
+                  <FormattedText
+                    id="explore.no-data"
+                    defaultMessage="There are no data objects."
+                    size="large"
+                    color="dark-2"
+                  />
+                </Box>
+              )}
               {dataPointGroups.map(
                 ({id, name, description, selected}, index) => (
                   <Box

@@ -40,6 +40,16 @@ export default function Explore({companyName, dataPointGroups}) {
               />
             </Box>
             <Box>
+              {dataPointGroups.length === 0 && (
+                <Box pad={{vertical: 'large', horizontal: 'large'}}>
+                  <FormattedText
+                    id="explore.no-data"
+                    defaultMessage="There are no data objects."
+                    size="large"
+                    color="dark-2"
+                  />
+                </Box>
+              )}
               {(dataPointGroups || []).map((dpg, i) => (
                 <DataRow
                   key={dpg.id}
