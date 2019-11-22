@@ -135,7 +135,7 @@ export default async function send(
     method: `POST`,
     body,
   })
-    .then(res => res.json())
+    .then(x => x.json())
     .then(assertOk);
 
   return res.txhash;

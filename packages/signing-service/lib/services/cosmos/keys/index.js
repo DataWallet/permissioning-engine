@@ -1,4 +1,4 @@
-import {randomBytes, createHash} from 'crypto';
+import {randomBytes} from 'crypto';
 
 import * as bip39 from 'bip39';
 import * as bip32 from 'bip32';

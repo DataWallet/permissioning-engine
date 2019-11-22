@@ -1,42 +1,30 @@
 import send from './send';
 
-// request and retry
-function get(url, tries) {
-  while (tries) {
-    try {
-      return fetch(url).then(res => res.json());
-    } catch (err) {
-      if (--tries === 0) {
-        throw err;
-      }
-    }
-  }
-}
-
 export default class Cosmos {
-  constructor(cosmosRestUrl, chainId, {retries = 4}) {
+  constructor(cosmosRestUrl, chainId) {
     if (!chainId || !cosmosRestUrl) {
       throw new Error('missing cosmosRestUrl or chainID');
     }
 
     this.url = cosmosRestUrl;
     this.chainId = chainId;
-    this.retries = retries;
   }
 
   async getAccount(address) {
     const emptyAccount = {
-      sequence: `0`,
-      accountNumber: `0`,
+      sequence: 0,
+      accountNumber: 0,
     };
 
     try {
-      const res = await get(`${this.url}/auth/accounts/${address}`);
-      const {sequence, account_number} =
+      const res = await fetch(`${this.url}/auth/accounts/${address}`).then(x =>
+        x.json(),
+      );
+      const {sequence, account_number: accountNumber} =
         (res.result && res.result.value) || emptyAccount;
       return {
         sequence,
-        accountNumber: account_number,
+        accountNumber,
       };
     } catch (e) {
       if (
@@ -57,7 +45,7 @@ export default class Cosmos {
   async send(senderAddress, {gas, gasPrices, memo}, messages, signer) {
     const {sequence, accountNumber} = await this.getAccount(senderAddress);
 
-    const {hash, included} = await send(
+    return send(
       {gas, gasPrices, memo},
       messages,
       signer,
@@ -66,12 +54,6 @@ export default class Cosmos {
       accountNumber,
       sequence,
     );
-
-    return {
-      hash,
-      sequence,
-      included,
-    };
   }
 }
 
