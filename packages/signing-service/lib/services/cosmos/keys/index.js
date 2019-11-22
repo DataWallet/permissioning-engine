@@ -1,21 +1,21 @@
-import {randomBytes} from 'crypto';
+import {randomBytes, createHash} from 'crypto';
 
 import * as bip39 from 'bip39';
 import * as bip32 from 'bip32';
 import * as bech32 from 'bech32';
 import * as secp256k1 from 'secp256k1';
-import * as CryptoJS from 'crypto-js';
 
 const hdPathAtom = `m/44'/118'/0'/0/0`; // key controlling ATOM allocation
 
-// /**
-//  * @param {string} str the string to encode
-//  */
-// function sha256(str) {
-//   return createHash('sha256')
-//     .update(Buffer.from(str))
-//     .digest();
-// }
+/**
+ * @param {Buffer} buffer the buffer to hash
+ * @param {string} algorithm the algorithm to use
+ */
+function hash(buffer, algorithm) {
+  return createHash(algorithm)
+    .update(buffer)
+    .digest();
+}
 
 function deriveMasterKey(mnemonic) {
   // throws if mnemonic is invalid
@@ -45,8 +45,8 @@ function bech32ify(address, prefix) {
 
 // NOTE: this only works with a compressed public key (33 bytes)
 export function getCosmosAddress(publicKey) {
-  const message = CryptoJS.enc.Hex.parse(publicKey.toString('hex'));
-  const address = CryptoJS.RIPEMD160(CryptoJS.SHA256(message)).toString();
+  const message = Buffer.from(publicKey.toString('hex'), 'hex');
+  const address = hash(hash(message, 'sha256'), 'ripemd160').toString('hex');
   const cosmosAddress = bech32ify(address, `cosmos`);
 
   return cosmosAddress;
@@ -81,7 +81,7 @@ export function signWithPrivateKey(signMessage, privateKey) {
   const signMessageString =
     typeof signMessage === 'string' ? signMessage : JSON.stringify(signMessage);
   const signHash = Buffer.from(
-    CryptoJS.SHA256(signMessageString).toString(),
+    hash(signMessageString, 'sha256').toString('hex'),
     `hex`,
   );
   const {signature} = secp256k1.sign(signHash, privateKey);
