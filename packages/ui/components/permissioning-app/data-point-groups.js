@@ -83,6 +83,7 @@ const DataPointGroups = ({
               disabled={fetching}
               checked={dataPointGroup.selected}
               onChange={() => onChange([dataPointGroup.id])}
+              color="primary"
             />
           </Box>
         </Box>

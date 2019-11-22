@@ -445,6 +445,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                       <input
                         checked={true}
                         className="StyledCheckBox__StyledCheckBoxInput-sc-1dbk5ju-2 AeFgN"
+                        color="primary"
                         onBlur={[Function]}
                         onChange={[Function]}
                         onFocus={[Function]}
@@ -505,6 +506,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                       <input
                         checked={false}
                         className="StyledCheckBox__StyledCheckBoxInput-sc-1dbk5ju-2 AeFgN"
+                        color="primary"
                         onBlur={[Function]}
                         onChange={[Function]}
                         onFocus={[Function]}
@@ -553,6 +555,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                       <input
                         checked={false}
                         className="StyledCheckBox__StyledCheckBoxInput-sc-1dbk5ju-2 AeFgN"
+                        color="primary"
                         onBlur={[Function]}
                         onChange={[Function]}
                         onFocus={[Function]}
@@ -601,6 +604,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                       <input
                         checked={true}
                         className="StyledCheckBox__StyledCheckBoxInput-sc-1dbk5ju-2 AeFgN"
+                        color="primary"
                         onBlur={[Function]}
                         onChange={[Function]}
                         onFocus={[Function]}

@@ -5,6 +5,7 @@ import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import Content from '../../components/permissioning-app/content';
 import CrossedText from '../../components/crossed-text';
+import CheckBox from '../../components/check-box';
 
 export default function DataPointGroupDetail({useCases, dataPointGroup}) {
   return (
@@ -49,7 +50,18 @@ export default function DataPointGroupDetail({useCases, dataPointGroup}) {
               {useCases
                 .sort((a, b) => b.optedIn - a.optedIn)
                 .map(uc => (
-                  <Box direction="row" gap="xsmall">
+                  <Box
+                    direction="row"
+                    gap="small"
+                    align="center"
+                    justify="start"
+                  >
+                    <CheckBox
+                      checked={uc.optedIn}
+                      size="2em"
+                      color="primary"
+                      readOnly
+                    />
                     <Box>
                       {uc.optedIn ? (
                         <Text weight={500} size="large">

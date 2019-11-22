@@ -1,8 +1,57 @@
 import React, {useState} from 'react';
-import styled from 'styled-components';
+import styled, {keyframes, css} from 'styled-components';
 import {bool, func, string} from 'prop-types';
-import Checked from '../svg/checked.svg';
-import UnChecked from '../svg/unchecked.svg';
+import CheckedSVG from '../svg/checked.svg';
+import UnCheckedSVG from '../svg/unchecked.svg';
+
+const Ripple = keyframes`
+  0% {
+    transform: scale(.1);
+    fill: currentColor;
+  }
+  100% {
+    transform: scale(1);
+    fill: currentColor;
+  }
+`;
+
+const Check = keyframes`
+  0% {
+    stroke-dashoffset: 45
+  }
+  100% {
+    stroke-dashoffset: 90;
+  }
+`;
+
+const Checked = styled(CheckedSVG)`
+  ${props =>
+    props.playAnimation
+      ? css`
+          circle {
+            animation: ${Ripple} 0.15s ease-in-out;
+            transform-origin: center center;
+          }
+          path {
+            stroke-dashoffset: 45;
+            animation: ${Check} 0.3s ease-in-out forwards;
+            animation-delay: 0.16s;
+          }
+        `
+      : ''}
+`;
+
+const UnChecked = styled(UnCheckedSVG)`
+  ${props =>
+    props.playAnimation
+      ? css`
+          circle:first-child {
+            animation: ${Ripple} 0.3s ease-in-out reverse;
+            transform-origin: center center;
+          }
+        `
+      : ''}
+`;
 
 function cursorStyle({readOnly, disabled}) {
   if (readOnly) {
@@ -21,11 +70,18 @@ const CheckBoxLabel = styled.label.attrs(({readOnly, disabled}) => ({
   },
 }))`
   position: relative;
-  top: 0;
-  left: 0;
+  width: ${p => p.size};
+  height: ${p => p.size};
+
   svg {
-    width: 50px;
-    height: 50px;
+    color: ${props =>
+      props.theme.global.colors[props.color || 'primary'] ||
+      props.theme.global.colors.primary};
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
   }
 `;
 const StyledCheckBox = styled.input.attrs(({readOnly, disabled}) => ({
@@ -36,8 +92,8 @@ const StyledCheckBox = styled.input.attrs(({readOnly, disabled}) => ({
   opacity: 0;
   z-index: 1;
   border-radius: 11px;
-  width: 40px;
-  height: 40px;
+  width: 100%;
+  height: 100%;
 `;
 
 export default function CheckBox({
@@ -46,6 +102,7 @@ export default function CheckBox({
   onChange,
   disabled,
   readOnly,
+  size,
 }) {
   const [firstRun, setFirstRun] = useState(true);
   const handleChange = (...args) => {
@@ -54,25 +111,21 @@ export default function CheckBox({
   };
 
   return (
-    <CheckBoxLabel checked={checked} disabled={disabled} readOnly={readOnly}>
+    <CheckBoxLabel
+      checked={checked}
+      disabled={disabled}
+      readOnly={readOnly}
+      size={size}
+      color={color}
+    >
       <StyledCheckBox
         type="checkbox"
         disabled={disabled}
         readOnly={readOnly}
-        onChange={handleChange}
+        onChange={readOnly || disabled ? null : handleChange}
       />
-      {checked && (
-        <Checked
-          color={color}
-          className={firstRun ? 'checked_svg__preventAnimation' : ''}
-        />
-      )}
-      {!checked && (
-        <UnChecked
-          color={color}
-          className={firstRun ? 'unchecked_svg__preventAnimation' : ''}
-        />
-      )}
+      {checked && <Checked playAnimation={!firstRun} />}
+      {!checked && <UnChecked playAnimation={!firstRun} />}
     </CheckBoxLabel>
   );
 }
@@ -80,6 +133,7 @@ export default function CheckBox({
 CheckBox.defaultProps = {
   disabled: false,
   readOnly: false,
+  size: '50px',
 };
 
 CheckBox.propTypes = {
@@ -88,4 +142,5 @@ CheckBox.propTypes = {
   onChange: func.isRequired,
   readOnly: bool,
   color: string.isRequired,
+  size: string,
 };
