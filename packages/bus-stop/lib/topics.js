@@ -21,6 +21,10 @@ const TOPICS = {
   NEW_PUBLISHED_DRAFT: 'NewPublishedDraft',
   PUBLISHED_DRAFT_SUCCESS: 'PublishedDraftSuccess',
   PUBLISHED_DRAFT_ERROR: 'PublishedDraftError',
+
+  // roles
+  GRANT_DRAFT_DEPLOY_TO_USER: 'GrantDraftDeployToUser',
+  REVOKE_DRAFT_DEPLOY_FROM_USER: 'RevokeDraftDeployFromUser',
 };
 
 export default TOPICS;

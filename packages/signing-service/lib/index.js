@@ -14,6 +14,8 @@ import {
   updateRequest as handleUpdateRequest,
   newCompany as handleNewCompany,
   userChoiceChange as handleUserChoiceChange,
+  grantDraftDeployToUser as handleGrantDraftDeployToUser,
+  revokeDraftDeployFromUser as handleRevokeDraftDeployFromUser,
 } from './handlers';
 import handleNewPublishedDraft from './handlers/new-published-draft';
 
@@ -47,6 +49,8 @@ createExpressApp({
       walletMiddleware,
       handleUserChoiceChange,
     ],
+    [TOPICS.GRANT_DRAFT_DEPLOY_TO_USER]: [handleGrantDraftDeployToUser],
+    [TOPICS.REVOKE_DRAFT_DEPLOY_FROM_USER]: [handleRevokeDraftDeployFromUser],
   },
 })
   .then(app => {

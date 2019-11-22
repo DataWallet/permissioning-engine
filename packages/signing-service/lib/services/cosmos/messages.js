@@ -256,15 +256,30 @@ export const MsgCreateRole = ({name, description}) => ({
 });
 
 /**
- * @typedef {{ role: string, account: string }} MsgAddAccountToRoleBody
+ * @typedef {{ role: string, account: string, companyID: string }} MsgAddAccountToRoleBody
  * @param { MsgAddAccountToRoleBody } param0
  * @returns {{ type: string, value: MsgAddAccountToRoleBody}}
  */
-export const MsgAddAccountToRole = ({role, account}) => ({
+export const MsgAddAccountToRole = ({role, account, companyID}) => ({
   type: 'rbac/AddAccountToRole',
   value: {
     role,
     account,
+    companyID,
+  },
+});
+
+/**
+ * @typedef {{ role: string, account: string, companyID: string }} MsgRemoveAccountFromRoleBody
+ * @param { MsgRemoveAccountFromRoleBody } param0
+ * @returns {{ type: string, value: MsgRemoveAccountFromRoleBody}}
+ */
+export const MsgRemoveAccountFromRole = ({role, account, companyID}) => ({
+  type: 'rbac/RemoveAccountFromRole',
+  value: {
+    role,
+    account,
+    companyID,
   },
 });
 
