@@ -24,9 +24,11 @@ function ExploreDetailContainer({
     <>
       <Back url="/data/explore" />
       <DataPointGroupDetails
-        useCases={useCases.filter(uc =>
-          uc.dataPointGroups.some(dpg => dpg.id === dataPointGroupId),
-        )}
+        useCases={useCases
+          .filter(x => !x.retired)
+          .filter(uc =>
+            uc.dataPointGroups.some(dpg => dpg.id === dataPointGroupId),
+          )}
         dataPointGroup={
           dataPointGroups.find(dpg => dpg.id === dataPointGroupId) || {}
         }
