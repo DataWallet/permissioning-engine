@@ -1,7 +1,3 @@
-const path = require('path');
-
-const pathToInlineSvg = path.resolve(__dirname, '../../ui/svg');
-
 module.exports = function overrideWebpackConfig({config}) {
   config.module.rules.push({
     test: /\/stories\/.*\.js?$/,
@@ -20,7 +16,7 @@ module.exports = function overrideWebpackConfig({config}) {
   const fileLoaderRule = config.module.rules.find(rule =>
     rule.test.test('.svg'),
   );
-  fileLoaderRule.exclude = pathToInlineSvg;
+  fileLoaderRule.exclude = /\.svg$/;
 
   config.module.rules.push({
     test: /.svg$/,

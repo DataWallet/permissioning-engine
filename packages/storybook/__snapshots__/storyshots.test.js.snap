@@ -1344,7 +1344,11 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 xinhs"
-                    />
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
                     <div
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                     />
@@ -1378,7 +1382,11 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 xinhs"
-                  />
+                  >
+                    <test-file-stub
+                      color="#17A589"
+                    />
+                  </div>
                   <div
                     className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                   />
@@ -1402,7 +1410,11 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 xinhs"
-                  />
+                  >
+                    <test-file-stub
+                      color="#17A589"
+                    />
+                  </div>
                   <div
                     className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                   />
@@ -1565,7 +1577,11 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                     <div
                       className="StyledBox-sc-13pk1d4-0 ESSsM"
                       color="primary"
-                    />
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
                     <div
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
                     />
@@ -1958,7 +1974,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 xinhs"
-                    />
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
                     <div
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                     />
@@ -1992,7 +2012,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 xinhs"
-                  />
+                  >
+                    <test-file-stub
+                      color="#17A589"
+                    />
+                  </div>
                   <div
                     className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                   />
@@ -2016,7 +2040,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 xinhs"
-                  />
+                  >
+                    <test-file-stub
+                      color="#17A589"
+                    />
+                  </div>
                   <div
                     className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                   />
@@ -2179,7 +2207,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                     <div
                       className="StyledBox-sc-13pk1d4-0 ESSsM"
                       color="primary"
-                    />
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
                     <div
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
                     />
@@ -2572,7 +2604,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 xinhs"
-                    />
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
                     <div
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                     />
@@ -2606,7 +2642,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 xinhs"
-                  />
+                  >
+                    <test-file-stub
+                      color="#17A589"
+                    />
+                  </div>
                   <div
                     className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                   />
@@ -2630,7 +2670,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 xinhs"
-                  />
+                  >
+                    <test-file-stub
+                      color="#17A589"
+                    />
+                  </div>
                   <div
                     className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                   />
@@ -2793,7 +2837,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                     <div
                       className="StyledBox-sc-13pk1d4-0 ESSsM"
                       color="primary"
-                    />
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
                     <div
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
                     />
@@ -3186,7 +3234,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 xinhs"
-                    />
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
                     <div
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                     />
@@ -3220,7 +3272,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 xinhs"
-                  />
+                  >
+                    <test-file-stub
+                      color="#17A589"
+                    />
+                  </div>
                   <div
                     className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                   />
@@ -3244,7 +3300,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 xinhs"
-                  />
+                  >
+                    <test-file-stub
+                      color="#17A589"
+                    />
+                  </div>
                   <div
                     className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                   />
@@ -3407,7 +3467,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                     <div
                       className="StyledBox-sc-13pk1d4-0 ESSsM"
                       color="primary"
-                    />
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
                     <div
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
                     />
@@ -3800,7 +3864,11 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 xinhs"
-                    />
+                    >
+                      <test-file-stub
+                        color="turquoise"
+                      />
+                    </div>
                     <div
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                     />
@@ -3824,7 +3892,11 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 xinhs"
-                  />
+                  >
+                    <test-file-stub
+                      color="turquoise"
+                    />
+                  </div>
                   <div
                     className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                   />
@@ -3848,7 +3920,11 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 xinhs"
-                  />
+                  >
+                    <test-file-stub
+                      color="turquoise"
+                    />
+                  </div>
                   <div
                     className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
                   />
@@ -4011,7 +4087,11 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                     <div
                       className="StyledBox-sc-13pk1d4-0 ESSsM"
                       color="primary"
-                    />
+                    >
+                      <test-file-stub
+                        color="turquoise"
+                      />
+                    </div>
                     <div
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
                     />
