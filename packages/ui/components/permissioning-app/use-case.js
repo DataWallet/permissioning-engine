@@ -100,7 +100,6 @@ export function UseCasePlaceholder() {
         direction="row"
         pad={{vertical: '18px', horizontal: 'large'}}
         flex={{grow: 1}}
-        border={{side: 'top', color: 'light-2'}}
         height="74px"
         alignContent="start"
       >
@@ -150,6 +149,7 @@ const UseCase = ({
   shortDescription,
   required,
   warning,
+  isLast,
 }) => {
   const [showMore, setShowMore] = useState(false);
   const [permissionModalVisible, setPermissionModalVisibility] = useState(
@@ -171,21 +171,30 @@ const UseCase = ({
   }
 
   return (
-    <Box>
-      <Box direction="row" align="center" flex={{grow: 1}} pad={{top: 'large'}}>
+    <Box
+      background="light-1"
+      border={{
+        side: 'bottom',
+        color: 'light-2',
+        style: isLast ? 'hidden' : 'solid',
+      }}
+      pad={{horizontal: 'large', top: 'large'}}
+    >
+      <Box direction="row" align="center" flex={{grow: 1}}>
         <Box
           direction="row"
           justify="between"
           width="100vw"
-          pad={{horizontal: 'large'}}
           flex={{grow: 0, shrink: 0}}
         >
           <Box>
-            <Text weight={500} size="xlarge" margin={{bottom: 'xsmall'}}>
+            <Text weight={500} size="xlarge" margin={{bottom: 'small'}}>
               {name}
             </Text>
             <Box pad={{bottom: 'small'}}>
-              <Text color="dark-2">{shortDescription}</Text>
+              <Text color="dark-2" truncate>
+                {shortDescription}
+              </Text>
               {description && (
                 <Button
                   plain
@@ -199,35 +208,47 @@ const UseCase = ({
               )}
             </Box>
           </Box>
-          <Toggle
-            disabled={fetching}
-            checked={optedIn}
-            onChange={onToggle}
-            readOnly={required}
-          />
+          {!required && (
+            <Toggle disabled={fetching} checked={optedIn} onChange={onToggle} />
+          )}
         </Box>
       </Box>
-      <Box flex={{grow: 1}} pad={{bottom: 'medium', horizontal: 'large'}}>
+      <Box flex={{grow: 1}} pad={{bottom: 'medium'}}>
         <Collapsible open={showMore}>
           <Box pad={{vertical: 'small'}}>
-            <Markdown
-              components={{
-                p: {
-                  props: {size: 'medium', color: 'dark-2'},
-                },
-              }}
-            >
-              {description}
-            </Markdown>
+            <Text color="dark-2">{description}</Text>
           </Box>
         </Collapsible>
       </Box>
+      <Box
+        direction="row"
+        pad={{bottom: 'medium'}}
+        flex={{grow: 1}}
+        wrap
+        gap="small"
+      >
+        {(dataPointGroups || []).map(entry => (
+          <Box
+            key={entry.id}
+            align="center"
+            justify="center"
+            flex={{shrink: 0}}
+            background="light-2"
+            round="medium"
+          >
+            <Badge
+              type="label"
+              label={
+                <Text color="dark-2" size="small" weight={400}>
+                  {entry.name}
+                </Text>
+              }
+            />
+          </Box>
+        ))}
+      </Box>
       {(fetching || !isDefaultPermission) && (
-        <Box
-          direction="row"
-          justify="end"
-          margin={{right: 'large', bottom: 'medium'}}
-        >
+        <Box direction="row" justify="end" pad={{bottom: 'medium'}}>
           <Button
             reverse
             plain
@@ -260,35 +281,6 @@ const UseCase = ({
           />
         </Box>
       )}
-      <Box
-        direction="row"
-        pad={{horizontal: 'medium', vertical: 'medium'}}
-        flex={{grow: 1}}
-        border={{side: 'top', color: 'light-2'}}
-        wrap
-        gap="small"
-      >
-        {(dataPointGroups || []).map(entry => (
-          <Box
-            key={entry.id}
-            align="center"
-            justify="center"
-            flex={{shrink: 0}}
-            margin={{bottom: 'small'}}
-            background="light-2"
-            round="medium"
-          >
-            <Badge
-              type="label"
-              label={
-                <Text color="dark-2" size="small" weight={400}>
-                  {entry.name}
-                </Text>
-              }
-            />
-          </Box>
-        ))}
-      </Box>
       {permissionModalVisible && (
         <TxDetailsModal
           {...txDetailsParams}
@@ -354,6 +346,7 @@ UseCase.propTypes = {
   txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes),
   required: PropTypes.bool.isRequired,
   warning: PropTypes.string,
+  isLast: PropTypes.bool.isRequired,
 };
 
 export default UseCase;

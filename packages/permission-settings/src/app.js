@@ -7,18 +7,21 @@ import {injectIntl} from 'react-intl';
 import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import {STATUSES} from '@datawallet/constants/cosmos';
+import Notification from '@datawallet/ui/components/notifications';
 import {DUMMY_COMPANY_URL} from '@datawallet/constants/urls';
 import ActivityContainer from './containers/activity';
 import IdentityContainer from './containers/identity';
 import IdentityFormContainer from './containers/identity-form';
 import IdentityConfirmContainer from './containers/identity-confirm';
 import CheckPhoneContainer from './containers/check-phone';
-import ManageDataContainer from './containers/manage-data';
-import ManageDataDetailsContainer from './containers/manage-data-details';
+import Permissions from './containers/permissions';
+import UseCases from './containers/use-cases';
+import DataManagement from './containers/data-management';
 import RequestsContainer from './containers/requests';
 import Requests from './state/requests';
 import User from './state/user';
 import Theme from './state/theme';
+import NotificationState from './state/notifications';
 
 let exitLink;
 if (window.location !== window.parent.location) {
@@ -34,6 +37,7 @@ function App({intl}) {
   const {requests} = Requests.useContainer();
   const {emails} = User.useContainer();
   const {brandSettings} = theme.global;
+  const {notifications, clear} = NotificationState.useContainer();
 
   const withLayout = useCallback(
     Component => {
@@ -74,10 +78,12 @@ function App({intl}) {
         }}
         minBoxHeight="100vh"
       >
+        <Notification notifications={notifications} onDismiss={clear} />
         <Switch>
-          <Redirect path="/" exact to="/data" />
+          <Redirect path="/" exact to="/permissions" />
+          <Route path="/data" render={DataManagement} />
 
-          <Route path="/data" exact render={withLayout(ManageDataContainer)} />
+          <Route path="/permissions" exact render={withLayout(Permissions)} />
 
           <Route
             exact
@@ -104,8 +110,8 @@ function App({intl}) {
           />
 
           <Route
-            path="/data/:categoryId/:useCaseId?"
-            render={ManageDataDetailsContainer}
+            path="/permissions/:categoryId/:tab/:useCaseId?"
+            render={UseCases}
           />
 
           <Route

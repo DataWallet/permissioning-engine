@@ -16,8 +16,9 @@ async function run(msg, cb) {
   process.stdout.write(`${chalk.green('OK')} ${Date.now() - now}ms`);
 }
 
-const cosmosRestUrl = 'http://localhost:1317';
-const companyId = '00000000-0000-0000-0000-000000000000';
+const cosmosRestUrl = process.env.COSMOS_REST_URL || 'http://localhost:1317';
+const companyId =
+  process.env.COMPANY_ID || '00000000-0000-0000-0000-000000000000';
 const sendSignedMessage = sendSignedMessageFactory({cosmosRestUrl, companyId});
 
 /**

@@ -51,7 +51,7 @@ function ManageDataDisplay() {
   if (fetching && !categories) {
     return (
       <Content>
-        <Link to="/data">Go back</Link>
+        <Link to="/permissions">Go back</Link>
         <Box alignContent="center" justify="center">
           <Heading textAlign="center">Loading...</Heading>
         </Box>
@@ -62,7 +62,7 @@ function ManageDataDisplay() {
   if (error) {
     return (
       <Content>
-        <Link to="/data">Go back</Link>
+        <Link to="/permissions">Go back</Link>
         <Box alignContent="center" justify="center">
           <Heading textAlign="center">Uh oh.</Heading>
           {process.env.NODE_ENV && (

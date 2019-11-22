@@ -4,7 +4,6 @@ import {action} from '@storybook/addon-actions';
 import Container from '@datawallet/ui/components/container';
 import {Box} from 'grommet';
 import {storiesOf} from '@storybook/react';
-import {ReactComponent as Reload} from '@datawallet/ui/svg/reload.svg';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import UseCaseCategory from '@datawallet/ui/components/permissioning-app/use-case-category';
 import PermissionRequest from '@datawallet/ui/components/permissioning-app/permission-request';
@@ -138,7 +137,6 @@ storiesOf('Components/Permission Settings/Container', module)
                 heading="Preparing your data download"
                 requestedAt="12/08/2019 9:30 AM"
                 status="Your download can take up to 12 million days to process. Please be patient"
-                statusIcon={<Reload />}
               />
             );
           }}
@@ -150,16 +148,14 @@ storiesOf('Components/Permission Settings/Container', module)
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <RoundedBox
-          render={() => {
-            return (
-              <PermissionRequest
-                title="Your data deletion progress"
-                heading="Waiting for download"
-                requestedAt="12/08/2019 9:30 AM"
-                status="Currently waiting on download before completing deletion."
-              />
-            );
-          }}
+          render={() => (
+            <PermissionRequest
+              title="Your data deletion progress"
+              heading="Waiting for download"
+              requestedAt="12/08/2019 9:30 AM"
+              status="Currently waiting on download before completing deletion."
+            />
+          )}
         />
       </Box>
     </Container>

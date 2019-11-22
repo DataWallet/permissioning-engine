@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 124">
+    <defs>
+        <style>
+            @keyframes anim{0%{stroke-dashoffset:45}}@keyframes ripple{0%{transform:scale(.1)}}svg:not(.preventAnimation) .a{animation:ripple .15s ease-in-out;transform-origin:center center}svg:not(.checked_svg__preventAnimation) :last-child{stroke-dashoffset:45;animation:anim .3s ease-in-out forwards;animation-delay:.16s}
+        </style>
+    </defs>
+    <circle cx="62" cy="62" r="59" class="a" fill="currentColor"/>
+    <path stroke-dasharray="45" stroke-dashoffset="90" class="b" fill="none" stroke="#fff" stroke-width="6" d="M75 52L57.88 72.69 49.38 62"/>
+</svg>

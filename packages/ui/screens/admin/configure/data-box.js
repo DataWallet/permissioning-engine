@@ -94,6 +94,7 @@ export default function DataBox({
                       : null
                   }
                   direction="row"
+                  wrap
                   gap="small"
                 >
                   {dataSources.map(ds => (
@@ -105,7 +106,6 @@ export default function DataBox({
                       margin={{bottom: 'small'}}
                       background="light-2"
                       round="medium"
-                      width="xsmall"
                     >
                       <Badge
                         type="label"

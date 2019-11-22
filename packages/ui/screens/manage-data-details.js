@@ -14,6 +14,7 @@ import UseCase, {
 } from '../components/permissioning-app/use-case';
 import FormattedText from '../components/formatted-text';
 import ConfirmModal from '../modals/confirm';
+import UseCaseTabs from '../components/permissioning-app/use-cases-tabs';
 
 const BackBox = styled.div`
   position: absolute;
@@ -128,12 +129,11 @@ ManageDataDetailsPlaceholder.propTypes = {
 };
 
 export default function ManageDataDetails({
-  highlightedUseCaseId,
   onToggle,
   subtitle,
   title,
   useCases,
-  onBackButtonClick,
+  categoryId,
 }) {
   const highlightedUseCaseElement = useRef(null);
   const [useCaseModal, setUseCaseModal] = useState(null);
@@ -152,75 +152,29 @@ export default function ManageDataDetails({
 
   return (
     <>
-      <Content>
-        <BackBox>
-          <Button plain onClick={onBackButtonClick}>
-            <Box
-              background="light-1"
-              round="large"
-              pad={{horizontal: 'small', vertical: 'small'}}
-            >
-              <LinkPrevious size="medium" color="dark-1" />
-            </Box>
-          </Button>
-        </BackBox>
-        <RoundedBox
-          containerBorder={{width: '100%'}}
-          render={() => (
-            <Box pad={{horizontal: 'large', vertical: 'large'}}>
-              <FormattedText
-                id={title}
-                size="xxlarge"
-                weight={500}
-                margin={{bottom: 'xsmall'}}
-              />
-              <FormattedText
-                id={subtitle}
-                size="large"
-                weight={400}
-                color="dark-2"
-              />
-            </Box>
-          )}
-        />
-        <Box gap="medium">
-          {useCases.map(useCase => (
-            <RoundedBox
-              key={useCase.id}
-              ref={
-                highlightedUseCaseId === useCase.id
-                  ? highlightedUseCaseElement
-                  : undefined
-              }
-              containerBorder={{
-                border: {
-                  color: 'primary',
-                  style:
-                    highlightedUseCaseId === useCase.id ? 'solid' : 'hidden',
-                },
-              }}
-              render={() => (
-                <UseCase
-                  name={useCase.name}
-                  shortDescription={useCase.shortDescription}
-                  description={useCase.longDescription}
-                  dataPointGroups={useCase.dataPointGroups}
-                  optedIn={useCase.optedIn}
-                  fetching={useCase.fetching}
-                  handleToggleChange={() =>
-                    useCase.optedIn
-                      ? onToggle(useCase)
-                      : setUseCaseModal(useCase)
-                  }
-                  txDetailsParams={useCase.txDetailsParams}
-                  required={useCase.required}
-                  warning={useCase.warning}
-                />
-              )}
-            />
-          ))}
+      <Box pad={{vertical: 'large'}} gap="large">
+        <Box pad={{horizontal: 'large'}}>
+          <FormattedText
+            id={title}
+            size="xxlarge"
+            weight={500}
+            margin={{bottom: 'xsmall'}}
+          />
+          <FormattedText
+            id={subtitle}
+            size="large"
+            weight={400}
+            color="dark-2"
+          />
         </Box>
-      </Content>
+        <Box border={{side: 'top', color: 'light-2'}}>
+          <UseCaseTabs
+            onToggle={onToggle}
+            useCases={useCases}
+            categoryId={categoryId}
+          />
+        </Box>
+      </Box>
       {useCaseModal && (
         <ConfirmModal
           confirmText="Opt-in"
@@ -252,16 +206,13 @@ export default function ManageDataDetails({
   );
 }
 
-ManageDataDetails.defaultProps = {
-  highlightedUseCaseId: '',
-};
+ManageDataDetails.defaultProps = {};
 
 ManageDataDetails.propTypes = {
   title: string.isRequired,
+  categoryId: string.isRequired,
   subtitle: string.isRequired,
   useCases: arrayOf(shape(omit(UseCase.propTypes, 'handleToggleChange')))
     .isRequired,
   onToggle: func.isRequired,
-  highlightedUseCaseId: string,
-  onBackButtonClick: func.isRequired,
 };

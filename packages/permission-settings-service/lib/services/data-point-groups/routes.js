@@ -14,7 +14,7 @@ router.get(
     const response = await fetch(`data-point-groups`, {
       companyId,
     });
-    res.json(response.map(dpg => dpg.dataPointGroup));
+    res.json(response);
   }),
 );
 
