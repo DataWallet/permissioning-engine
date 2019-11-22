@@ -69,7 +69,7 @@ export default function DataPointGroupDetail({useCases, dataPointGroup}) {
                 ))}
             </Box>
             <Box pad={{horizontal: 'large', vertical: 'large'}} gap="small">
-              {dataPointGroup.dataSources ? (
+              {(dataPointGroup.dataSources || []).length === 0 ? (
                 <FormattedText
                   id="dpg-details.data-used"
                   defaultMessage="There are no data sources attached to this data object."
@@ -84,14 +84,13 @@ export default function DataPointGroupDetail({useCases, dataPointGroup}) {
                   color="dark-2"
                 />
               )}
-              {dataPointGroup.dataSources &&
-                dataPointGroup.dataSources.map(ds => (
-                  <Box key={ds.id} direction="row" gap="xsmall">
-                    <Text weight={500} size="large">
-                      {ds.name}
-                    </Text>
-                  </Box>
-                ))}
+              {(dataPointGroup.dataSources || []).map(ds => (
+                <Box key={ds.id} direction="row" gap="xsmall">
+                  <Text weight={500} size="large">
+                    {ds.name}
+                  </Text>
+                </Box>
+              ))}
             </Box>
           </Box>
         )}
