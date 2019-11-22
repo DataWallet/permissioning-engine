@@ -84,7 +84,7 @@ export default function RequestData({
                           : 'solid',
                     }}
                   >
-                    <Box gap="small">
+                    <Box gap="small" flex={{grow: 1, shrink: 1}} basis="0%">
                       <Text weight={500} size="xlarge">
                         {name}
                       </Text>
@@ -92,7 +92,7 @@ export default function RequestData({
                         {description}
                       </Text>
                     </Box>
-                    <Box>
+                    <Box justify="end">
                       <Checkbox
                         onChange={() => onDataPointChange([id])}
                         checked={selected}

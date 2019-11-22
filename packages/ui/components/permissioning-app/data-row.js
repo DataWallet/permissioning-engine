@@ -38,7 +38,7 @@ const DataRow = ({name, description, isLast, linkURL}) => {
         align="start"
         isLast={isLast}
       >
-        <Box gap="small">
+        <Box gap="small" flex={{grow: 1, shrink: 1}} basis="0%">
           <TextBox>
             <Text size="large" weight={500}>
               {name}
