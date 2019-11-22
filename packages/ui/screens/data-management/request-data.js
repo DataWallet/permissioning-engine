@@ -2,6 +2,7 @@ import React, {useContext} from 'react';
 import PropTypes from 'prop-types';
 import {Box, ThemeContext, Text} from 'grommet';
 import DownloadSvg from '../../svg/download.svg';
+import TrashSvg from '../../svg/trash.svg';
 import RoundedBox from '../../components/rounded-box';
 import Button from '../../components/button';
 import Checkbox from '../../components/check-box';
@@ -31,12 +32,19 @@ export default function RequestData({
               border={{side: 'bottom', color: 'light-6'}}
             >
               <Box width="45px" height="45px" color="primary">
-                <DownloadSvg color={globalTheme.colors.primary} />
+                {requestType === 'Download' ? (
+                  <DownloadSvg color={globalTheme.colors.primary} />
+                ) : (
+                  <TrashSvg color={globalTheme.colors.primary} />
+                )}
               </Box>
               <FormattedText
                 id="explore.title"
-                defaultMessage="{requestType} a copy of your data"
-                values={{requestType}}
+                defaultMessage={`${
+                  requestType === 'Download'
+                    ? 'Request a copy of your data'
+                    : 'Delete your data'
+                }`}
                 size="xxlarge"
                 weight={500}
               />

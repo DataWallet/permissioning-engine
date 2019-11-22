@@ -3,7 +3,7 @@ import {Checkmark} from 'grommet-icons';
 import Container from '@datawallet/ui/components/container';
 import {storiesOf} from '@storybook/react';
 import Rewards from '@datawallet/ui/screens/rewards';
-import BG from '@datawallet/ui/svg/img.png';
+import BG from '@datawallet/ui/images/img.png';
 import theme from '../../utils/theme';
 
 const dataSources = [

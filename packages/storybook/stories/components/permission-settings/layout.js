@@ -80,7 +80,7 @@ storiesOf('Components/Permission Settings/Layout', module)
   .addDecorator(StoryRouter({}, {initialEntries: [{pathname: '/data'}]}))
   .add('Default', () => (
     <Container boxBackground="light-2" theme={theme}>
-      <Layout onCloseApp={onCloseApp}>
+      <Layout pendingRequests={1} onCloseApp={onCloseApp}>
         <ManageData
           companyName="Storybook Corp"
           useCaseCategories={useCaseCategories}

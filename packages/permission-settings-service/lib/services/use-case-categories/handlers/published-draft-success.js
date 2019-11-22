@@ -45,16 +45,12 @@ export default async function handleUpdateUseCaseCategories(
   const draft = PublishedDraftSuccess.parse(message);
   const {companyId} = draft;
 
-  console.log({cat: draft.categories});
   const mapping = categoryIdsToUseCaseIdsMapping(draft.useCases);
   const byId = categoriesById(draft.categories);
-  console.log({byId});
 
   const dtos = mappingToCatogryDtos(mapping, byId);
-  console.log({dtos});
   try {
     await repository.deleteAll(companyId);
-    console.log('before', {companyId, dtos});
     await storeDtos(
       dtos.map(dto => ({
         ...dto,
@@ -62,7 +58,6 @@ export default async function handleUpdateUseCaseCategories(
       })),
       repository.create,
     );
-    console.log('after', {companyId, dtos});
   } catch (e) {
     log.error(e);
     return;
