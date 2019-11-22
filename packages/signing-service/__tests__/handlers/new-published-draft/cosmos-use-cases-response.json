@@ -4,12 +4,16 @@
       {
         "description": "Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.",
         "id": "1",
-        "name": "GM ID account and vehicle information"
+        "name": "GM ID account and vehicle information",
+        "externalID": "externalID1",
+        "ccpaPITag": "ccpaPITag"
       },
       {
         "description": "Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.",
         "id": "2",
-        "name": "GM Onstar Services information"
+        "name": "GM Onstar Services information",
+        "externalID": "externalID2",
+        "ccpaPITag": "ccpaPITag"
       }
     ],
     "useCase": {
@@ -28,12 +32,16 @@
       {
         "description": "Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.",
         "id": "1",
-        "name": "GM ID account and vehicle information"
+        "name": "GM ID account and vehicle information",
+        "externalID": "externalID1",
+        "ccpaPITag": "ccpaPITag"
       },
       {
         "description": "Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.",
         "id": "2",
-        "name": "GM Onstar Services information"
+        "name": "GM Onstar Services information",
+        "externalID": "externalID2",
+        "ccpaPITag": "ccpaPITag"
       }
     ],
     "useCase": {
@@ -52,7 +60,9 @@
       {
         "description": "Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.",
         "id": "2",
-        "name": "GM Onstar Services information"
+        "name": "GM Onstar Services information",
+        "externalID": "externalID2",
+        "ccpaPITag": "ccpaPITag"
       }
     ],
     "useCase": {

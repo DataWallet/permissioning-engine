@@ -34,13 +34,14 @@ const dataPointGroupSchema = {
     id: {type: 'string'},
     name: {type: 'string'},
     description: {type: 'string'},
-    dataObjectId: {type: 'string'},
+    externalID: {type: 'string'},
+    ccpaPITag: {type: 'string'},
     dataSources: {
       type: 'array',
       items: dataSourceSchema,
     },
   },
-  required: ['id', 'name', 'description', 'dataObjectId', 'dataSources'],
+  required: ['id', 'name', 'description', 'ccpaPITag', 'dataSources'],
   additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 

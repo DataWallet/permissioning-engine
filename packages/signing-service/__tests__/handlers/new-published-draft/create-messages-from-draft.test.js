@@ -15,7 +15,7 @@ test('createMessagesFromDraft', t => {
 
   const dataPointGroup1Current = dataPointGroupFactory('dg1');
   const dataPointGroup2Current = dataPointGroupFactory('dg2'); //Will be removed
-  const dataPointGroup3Current = dataPointGroupFactory('dg3'); //Will be remved
+  const dataPointGroup3Current = dataPointGroupFactory('dg3'); //Will be removed
   const dataPointGroup4Current = dataPointGroupFactory('dg4');
   const dataPointGroup5Current = dataPointGroupFactory('dg5');
 
@@ -88,10 +88,7 @@ test('createMessagesFromDraft', t => {
 
   const messages = createMessagesFromDraft(current, draft);
 
-  const omitDraftOnlyFieldsFromDataPointGroups = R.omit([
-    'dataObjectId',
-    'dataSources',
-  ]);
+  const omitDraftOnlyFieldsFromDataPointGroups = R.omit(['dataSources']);
 
   t.deepEqual(messages, [
     {

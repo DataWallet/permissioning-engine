@@ -3,7 +3,9 @@
     "dataPointGroup": {
       "id": "1",
       "name": "GM ID account and vehicle information",
-      "description": "Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
+      "description": "Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.",
+      "externalID": "externalID1",
+      "ccpaPITag": "ccpaPITag"
     },
     "dataSources": [
       {
@@ -17,7 +19,9 @@
     "dataPointGroup": {
       "id": "2",
       "name": "GM Onstar Services information",
-      "description": "Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
+      "description": "Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.",
+      "externalID": "externalID2",
+      "ccpaPITag": "ccpaPITag"
     },
     "dataSources": []
   },
@@ -25,7 +29,9 @@
     "dataPointGroup": {
       "id": "3",
       "name": "Vehicle Telemetry information",
-      "description": "Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
+      "description": "Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.",
+      "externalID": "externalID3",
+      "ccpaPITag": "ccpaPITag"
     },
     "dataSources": []
   }

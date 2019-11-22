@@ -13,6 +13,8 @@ test('parseCosmosDataPointGroupsResponse', t => {
       name: 'GM ID account and vehicle information',
       description:
         'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+      externalID: 'externalID1',
+      ccpaPITag: 'ccpaPITag',
       dataSources: [
         {
           id: '1',
@@ -27,6 +29,8 @@ test('parseCosmosDataPointGroupsResponse', t => {
       name: 'GM Onstar Services information',
       description:
         'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+      externalID: 'externalID2',
+      ccpaPITag: 'ccpaPITag',
       dataSources: [],
     },
     {
@@ -34,6 +38,8 @@ test('parseCosmosDataPointGroupsResponse', t => {
       name: 'Vehicle Telemetry information',
       description:
         'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+      externalID: 'externalID3',
+      ccpaPITag: 'ccpaPITag',
       dataSources: [],
     },
   ];
