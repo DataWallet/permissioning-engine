@@ -91,7 +91,6 @@ function DataObjects({history: {push: redirect}}) {
                 }}
                 tipText="Data objects are something maybe but you would put a database in a fish bowl."
               />
-              ;
             </Content>
           </Layout>
         )}

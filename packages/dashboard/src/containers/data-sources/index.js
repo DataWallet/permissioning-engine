@@ -88,7 +88,6 @@ function DataSources({history: {push: redirect}}) {
                 }}
                 tipText="Where do we get your data"
               />
-              ;
             </Content>
           </Layout>
         )}
