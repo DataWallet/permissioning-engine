@@ -93,7 +93,6 @@ function Permissions({history: {push: redirect}}) {
                 }}
                 tipText="Categories help organise your data permissions into recognisable groups for your users."
               />
-              ;
             </Content>
           </Layout>
         )}
