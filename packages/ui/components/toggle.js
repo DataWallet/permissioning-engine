@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
+import {transparentize} from 'polished';
 import {bool, func} from 'prop-types';
 
 function cursorStyle({readOnly, disabled}) {
@@ -17,7 +18,8 @@ const CheckBoxLabel = styled.label.attrs(
     style: {
       background: (() => {
         if (disabled) {
-          return theme.global.colors['dark-4'];
+          if (!checked) return theme.global.colors['dark-4'];
+          if (checked) return transparentize(0.5, theme.global.colors.primary);
         }
         if (checked) {
           return theme.global.colors.primary;
