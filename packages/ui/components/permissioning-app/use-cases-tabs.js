@@ -34,7 +34,7 @@ function UseCasesTabs({useCases, onToggle, match, history, categoryId}) {
     setFilteredUseCases(
       tabs[activeIndex] === 'core-services'
         ? useCases.filter(uc => uc.requiredMessage)
-        : useCases,
+        : useCases.filter(uc => !uc.requiredMessage),
     );
   }, [useCases, activeIndex]);
   const onActive = i => {
