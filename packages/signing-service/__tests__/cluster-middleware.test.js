@@ -6,7 +6,7 @@ import clusterMiddleware from '../lib/services/cosmos/cluster-middleware';
 import * as cluster from '../lib/models/cluster';
 import * as sendSignedMessageFactory from '../lib/services/cosmos/send-signed-message';
 import * as cosmosFetchFactory from '../lib/services/cosmos/cosmos-fetch';
-import * as Cosmos from '@lunie/cosmos-api/src';
+import * as Cosmos from '../lib/services/cosmos/api';
 
 test.serial('should throw when no cluster exists', async t => {
   sinon.stub(cluster, 'getOne').returns(null);

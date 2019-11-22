@@ -102,45 +102,9 @@ export async function createSignedTransaction(
   return signedTx;
 }
 
-// wait for inclusion of a tx in a block
-// Default waiting time: 60 * 3s = 180s
-export async function queryTxInclusion(
-  txHash,
-  cosmosRESTURL,
-  iterations = 60,
-  timeout = 3000,
-) {
-  let includedTx;
-  while (iterations-- > 0) {
-    try {
-      includedTx = await fetch(`${cosmosRESTURL}/txs/${txHash}`).then(function(
-        response,
-      ) {
-        if (response.status >= 200 && response.status < 300) {
-          return Promise.resolve(response.json());
-        }
-        const error = new Error(response.statusText || response.status);
-        error.response = response;
-        return Promise.reject(error);
-      });
-      break;
-    } catch (err) {
-      // tx wasn't included in a block yet
-      await new Promise(resolve => setTimeout(resolve, timeout));
-    }
-  }
-  if (iterations <= 0) {
-    throw new Error(
-      `The transaction was still not included in a block. We can't say for certain it will be included in the future.`,
-    );
-  }
-
-  assertOk(includedTx);
-}
-
 // the broadcast body consists of the signed tx and a return type
 // returnType can be block (inclusion in block), async (right away), sync (after checkTx has passed)
-function createBroadcastBody(signedTx, returnType = `sync`) {
+function createBroadcastBody(signedTx, returnType) {
   return JSON.stringify({
     tx: signedTx,
     mode: returnType,
@@ -166,7 +130,7 @@ export default async function send(
   );
 
   // broadcast transaction with signatures included
-  const body = createBroadcastBody(signedTx, `block`);
+  const body = createBroadcastBody(signedTx, 'block');
   const res = await fetch(`${cosmosRESTURL}/txs`, {
     method: `POST`,
     body,
@@ -174,9 +138,5 @@ export default async function send(
     .then(res => res.json())
     .then(assertOk);
 
-  return {
-    hash: res.txhash,
-    sequence,
-    included: () => queryTxInclusion(res.txhash, cosmosRESTURL),
-  };
+  return res.txhash;
 }

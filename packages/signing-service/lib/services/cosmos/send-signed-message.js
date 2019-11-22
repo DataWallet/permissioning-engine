@@ -45,7 +45,7 @@ export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
       sender: cosmosAddress,
     });
 
-    const cosmosResult = await cosmosInstances[cosmosRestUrl].send(
+    return cosmosInstances[cosmosRestUrl].send(
       cosmosAddress,
       {gas: '5000000', memo: ''},
       messages,
@@ -60,8 +60,6 @@ export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
         };
       },
     );
-    await cosmosResult.included();
-    return cosmosResult.hash;
   }
 
   return sendSignedMessage;
