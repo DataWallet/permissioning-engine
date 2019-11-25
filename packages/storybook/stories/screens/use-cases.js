@@ -10,6 +10,7 @@ import theme from '../../utils/theme';
 import StoryIntl from '../../utils/story-intl';
 
 const txDetailsParams = {
+  onDismiss: action('onDismiss'),
   blockChainMessage: 'AddOptedOutUseCaseToUser',
   blockChainMessageParams: [
     {
@@ -24,7 +25,8 @@ const txDetailsParams = {
     },
   ],
   blockNumber: '5513415',
-  date: '10:07 24/08/2019',
+  date: new Date(0 + new Date(0).getTimezoneOffset() * 60 * 1000),
+  explorerUrl: 'https://example.org',
   transactionHash:
     '22140E794F78B853E29C810F7FE59260B610E845D0315E82F68162DCB8DD9C81',
 };
@@ -35,6 +37,7 @@ const ModifiedByUserUseCase = () => {
   return (
     <Container boxBackground="light-2" theme={theme}>
       <ManageDataDetails
+        categoryId="storybook1"
         title="Some category title"
         subtitle="We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
         onToggle={() => {
@@ -126,6 +129,7 @@ storiesOf('Screens/Use Cases', module)
   .add('Default use cases', () => (
     <Container boxBackground="light-2" theme={theme}>
       <ManageDataDetails
+        categoryId="storybook1"
         title="Some category title"
         subtitle="We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
         onToggle={() => {}}
@@ -145,7 +149,7 @@ storiesOf('Screens/Use Cases', module)
             ],
             optedIn: false,
             fetching: false,
-            txDetailsParams: {},
+            txDetailsParams,
           },
           {
             name: 'Abs Metrics',
@@ -161,7 +165,7 @@ storiesOf('Screens/Use Cases', module)
             ],
             optedIn: true,
             fetching: false,
-            txDetailsParams: {},
+            txDetailsParams,
           },
         ]}
       />

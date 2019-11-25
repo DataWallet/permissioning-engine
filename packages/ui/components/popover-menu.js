@@ -97,7 +97,7 @@ PopoverMenu.propTypes = {
   position: PropTypes.oneOf([
     'top-right',
     'bottom-right',
-    'bototm-left',
+    'bottom-left',
     'top-left',
   ]).isRequired,
   height: PropTypes.string.isRequired,

@@ -86,13 +86,14 @@ const ExistingRequest = ({loading, error, onCancel, onContinue}) => {
 
 ExistingRequest.propTypes = {
   error: PropTypes.string,
-  loading: PropTypes.bool.isRequired,
+  loading: PropTypes.bool,
   onCancel: PropTypes.func.isRequired,
   onContinue: PropTypes.func.isRequired,
 };
 
 ExistingRequest.defaultProps = {
   error: null,
+  loading: false,
 };
 
 export default ExistingRequest;

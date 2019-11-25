@@ -77,7 +77,7 @@ export default function Rewards({
               />
               <Box
                 border={{side: 'horizontal', color: 'light-2'}}
-                direction="rows"
+                direction="row"
                 pad={{vertical: 'small'}}
               >
                 <Box margin={{right: 'medium'}}>
@@ -114,7 +114,7 @@ export default function Rewards({
                     background={readyToUse ? 'light-1' : 'primary'}
                     border={{
                       color: 'primary',
-                      style: readyToUse ? 'solid' : 'none',
+                      style: readyToUse ? 'solid' : 'hidden',
                       size: 'small',
                     }}
                     height={readyToUse ? '3.5em' : '4em'}

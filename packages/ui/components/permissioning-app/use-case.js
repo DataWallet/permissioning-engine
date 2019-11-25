@@ -237,7 +237,6 @@ const UseCase = ({
             round="medium"
           >
             <Badge
-              type="label"
               label={
                 <Text color="dark-2" size="small" weight={400}>
                   {entry.name}
@@ -275,7 +274,7 @@ const UseCase = ({
                   fill={globalTheme.colors.primary}
                 />
               ) : (
-                <BlockchainIcon fill={globalTheme.colors.primary} />
+                <BlockchainIcon fillColor={globalTheme.colors.primary} />
               )
             }
           />
@@ -327,6 +326,8 @@ UseCase.defaultProps = {
   fetching: false,
   txDetailsParams: {},
   warning: '',
+  required: '',
+  isLast: false,
 };
 
 UseCase.propTypes = {
@@ -344,9 +345,9 @@ UseCase.propTypes = {
   ).isRequired,
   fetching: PropTypes.bool,
   txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes),
-  required: PropTypes.bool.isRequired,
+  required: PropTypes.string,
   warning: PropTypes.string,
-  isLast: PropTypes.bool.isRequired,
+  isLast: PropTypes.bool,
 };
 
 export default UseCase;

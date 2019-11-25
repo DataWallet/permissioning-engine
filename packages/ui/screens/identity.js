@@ -128,7 +128,7 @@ Identity.propTypes = {
   emails: PropTypes.arrayOf(PropTypes.string).isRequired,
   phones: PropTypes.arrayOf(PropTypes.string).isRequired,
   onRequestForm: PropTypes.func.isRequired,
-  verified: PropTypes.string.isRequired,
+  verified: PropTypes.bool.isRequired,
   companyName: PropTypes.string.isRequired,
 };
 

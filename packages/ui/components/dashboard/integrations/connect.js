@@ -1,8 +1,7 @@
 import React from 'react';
 import {Box, Image, Text} from 'grommet';
-import {func} from 'prop-types';
+import {func, string, arrayOf} from 'prop-types';
 import RoundedBox from '../../rounded-box';
-import Row from './row';
 import FormattedText from '../../formatted-text';
 import Button from '../../button';
 
@@ -49,7 +48,12 @@ export default function Connect({name, srcSet, onConnect}) {
   );
 }
 
+Connect.defaultProps = {
+  srcSet: [],
+};
+
 Connect.propTypes = {
-  ...Row.propTypes,
+  name: string.isRequired,
+  srcSet: arrayOf(string),
   onConnect: func.isRequired,
 };

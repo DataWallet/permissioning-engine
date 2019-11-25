@@ -26,9 +26,13 @@ export default function StatusTag({background, icon, statusText, statusColor}) {
   );
 }
 
+StatusTag.defaultProps = {
+  icon: null,
+};
+
 StatusTag.propTypes = {
   background: PropTypes.string.isRequired,
-  icon: PropTypes.node.isRequired,
+  icon: PropTypes.node,
   statusText: PropTypes.string.isRequired,
   statusColor: PropTypes.string.isRequired,
 };

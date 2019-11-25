@@ -108,7 +108,6 @@ export default function DataBox({
                       round="medium"
                     >
                       <Badge
-                        type="label"
                         label={
                           <Text color="dark-2" size="small" weight={400}>
                             {ds.title}

@@ -107,9 +107,9 @@ const FormField = ({
 
 FormField.propTypes = {
   type: PropTypes.string,
-  placeholder: PropTypes.string,
+  placeholder: PropTypes.node,
   value: PropTypes.string.isRequired,
-  error: PropTypes.bool,
+  error: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]),
   onChange: PropTypes.func.isRequired,
   onRemove: PropTypes.func,
   name: PropTypes.string,

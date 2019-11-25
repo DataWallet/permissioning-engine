@@ -140,11 +140,15 @@ const DataPointGroups = ({
   );
 };
 
+DataPointGroups.defaultProps = {
+  fetching: false,
+};
+
 DataPointGroups.propTypes = {
   onChange: PropTypes.func.isRequired,
   onDownloadSelected: PropTypes.func.isRequired,
   onDeleteSelected: PropTypes.func.isRequired,
-  fetching: PropTypes.bool.isRequired,
+  fetching: PropTypes.bool,
   dataPointGroups: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.string.isRequired,

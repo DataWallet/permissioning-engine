@@ -230,10 +230,13 @@ function BackgroundSettings({
     </Box>
   );
 }
+BackgroundSettings.defaultProps = {
+  isUploading: false,
+};
 
 BackgroundSettings.propTypes = {
   backgroundImage: PropTypes.node.isRequired,
-  isUploading: PropTypes.bool.isRequired,
+  isUploading: PropTypes.bool,
   opacity: PropTypes.number.isRequired,
   onOpacityChange: PropTypes.func.isRequired,
   onBackgroundImageChange: PropTypes.func.isRequired,

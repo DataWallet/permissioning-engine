@@ -2,11 +2,12 @@ import React from 'react';
 import {STATUSES, ACTIONS} from '@datawallet/constants/cosmos';
 import Container from '@datawallet/ui/components/container';
 import {storiesOf} from '@storybook/react';
-import useTheme from '@datawallet/ui/use-theme';
 import addCustomTheme from '@datawallet/ui/theme';
 import Requests from '@datawallet/ui/screens/user-requests';
 
-const requestedTs = 0 + new Date(0).getTimezoneOffset() * 60 * 1000;
+const requestedTs = new Date(
+  0 + new Date(0).getTimezoneOffset() * 60 * 1000,
+).toISOString();
 const requests = [
   {
     status: STATUSES.PENDING,
@@ -20,7 +21,9 @@ const requests = [
   {
     status: STATUSES.NO_DATA_FOUND,
     requestedTs,
-    doneTs: new Date(24 * 60 * 60 * 1000).getTime(),
+    doneTs: new Date(
+      24 * 60 * 60 * 1000 + new Date(0).getTimezoneOffset() * 60 * 1000,
+    ).toISOString(),
     address: '244 *********, B******** *** 90210 CA USA',
     phone: '555 **** ***** 555',
     email: 'j*******s@springfieldpowerplant.com',
@@ -30,7 +33,9 @@ const requests = [
   {
     status: STATUSES.DATA_FOUND,
     requestedTs,
-    doneTs: new Date(24 * 60 * 60 * 1000).getTime(),
+    doneTs: new Date(
+      24 * 60 * 60 * 1000 + new Date(0).getTimezoneOffset() * 60 * 1000,
+    ).toISOString(),
     address: '244 *********, B******** *** 90210 CA USA',
     phone: '555 **** ***** 555',
     email: 'j*******s@springfieldpowerplant.com',
@@ -49,7 +54,9 @@ const requests = [
   {
     status: STATUSES.DOWNLOAD_READY,
     requestedTs,
-    doneTs: new Date(24 * 60 * 60 * 1000).getTime(),
+    doneTs: new Date(
+      24 * 60 * 60 * 1000 + new Date(0).getTimezoneOffset() * 60 * 1000,
+    ).toISOString(),
     address: '244 *********, B******** *** 90210 CA USA',
     phone: '555 **** ***** 555',
     email: 'j*******s@springfieldpowerplant.com',
@@ -89,7 +96,9 @@ const requests = [
   {
     status: STATUSES.DELETED,
     requestedTs,
-    doneTs: new Date(24 * 60 * 60 * 1000).getTime(),
+    doneTs: new Date(
+      24 * 60 * 60 * 1000 + new Date(0).getTimezoneOffset() * 60 * 1000,
+    ).toISOString(),
     address: '244 *********, B******** *** 90210 CA USA',
     phone: '555 **** ***** 555',
     email: 'j*******s@springfieldpowerplant.com',
@@ -99,13 +108,10 @@ const requests = [
 ];
 
 const RequestsScreenWithTheme = () => {
-  const theme = useTheme(() =>
-    Promise.resolve(
-      addCustomTheme({
-        primary: '#E5B340',
-      }),
-    ),
-  );
+  const theme = addCustomTheme({
+    primary: '#E5B340',
+  });
+
   return (
     <Container boxBackground="dark-2" theme={theme} gap="medium">
       <Requests requests={requests} />

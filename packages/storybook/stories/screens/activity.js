@@ -1,5 +1,6 @@
 import React from 'react';
 import StoryRouter from 'storybook-react-router';
+import {action} from '@storybook/addon-actions';
 import Container from '@datawallet/ui/components/container';
 import {storiesOf} from '@storybook/react';
 import Activity from '@datawallet/ui/screens/activity';
@@ -13,6 +14,7 @@ const activities = [
     status: 'Paused',
     href: '1',
     txDetailsParams: {
+      onDismiss: action('onDismiss'),
       blockChainMessage: 'message',
       blockChainMessageParams: [
         {
@@ -27,10 +29,11 @@ const activities = [
         },
       ],
       blockNumber: '1',
-      date: 'date',
+      date: new Date(0 + new Date(0).getTimezoneOffset() * 60 * 1000),
       explorerUrl: 'https://example.org',
       transactionHash: 'hash',
     },
+    dataPointGroups: [],
   },
   {
     id: 2,
@@ -39,6 +42,7 @@ const activities = [
     status: 'Requested',
     href: '2',
     txDetailsParams: {
+      onDismiss: action('onDismiss'),
       blockChainMessage: 'message',
       blockChainMessageParams: [
         {
@@ -53,10 +57,11 @@ const activities = [
         },
       ],
       blockNumber: '1',
-      date: 'date',
+      date: new Date(0 + new Date(0).getTimezoneOffset() * 60 * 1000),
       explorerUrl: 'https://example.org',
       transactionHash: 'hash',
     },
+    dataPointGroups: [],
   },
   {
     id: 3,
@@ -65,6 +70,7 @@ const activities = [
     status: 'Complete',
     href: '3',
     txDetailsParams: {
+      onDismiss: action('onDismiss'),
       blockChainMessage: 'message',
       blockChainMessageParams: [
         {
@@ -79,10 +85,11 @@ const activities = [
         },
       ],
       blockNumber: '1',
-      date: 'date',
+      date: new Date(0 + new Date(0).getTimezoneOffset() * 60 * 1000),
       explorerUrl: 'https://example.org',
       transactionHash: 'hash',
     },
+    dataPointGroups: [],
   },
   {
     id: 4,
@@ -91,6 +98,7 @@ const activities = [
     status: 'Paused',
     href: '4',
     txDetailsParams: {
+      onDismiss: action('onDismiss'),
       blockChainMessage: 'message',
       blockChainMessageParams: [
         {
@@ -105,10 +113,11 @@ const activities = [
         },
       ],
       blockNumber: '1',
-      date: 'date',
+      date: new Date(0 + new Date(0).getTimezoneOffset() * 60 * 1000),
       explorerUrl: 'https://example.org',
       transactionHash: 'hash',
     },
+    dataPointGroups: [],
   },
 ];
 

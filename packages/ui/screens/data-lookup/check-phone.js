@@ -95,9 +95,14 @@ const CheckPhone = ({error, loading, phone, onResend, onCancel, onConfirm}) => {
   );
 };
 
+CheckPhone.defaultProps = {
+  loading: false,
+  error: false,
+};
+
 CheckPhone.propTypes = {
-  error: PropTypes.bool.isRequired,
-  loading: PropTypes.bool.isRequired,
+  error: PropTypes.bool,
+  loading: PropTypes.bool,
   phone: PropTypes.string.isRequired,
   onResend: PropTypes.func.isRequired,
   onCancel: PropTypes.func.isRequired,
