@@ -13,8 +13,6 @@ COPY ./packages/signing-service ./packages/signing-service
 COPY ./packages/common ./packages/common
 COPY ./packages/constants ./packages/constants
 COPY ./packages/bus-stop ./packages/bus-stop
-COPY ./packages/cosmos-api ./packages/cosmos-api
-COPY ./packages/cosmos-keys ./packages/cosmos-keys
 
 RUN lerna bootstrap \
   --scope=@datawallet/signing-service \
