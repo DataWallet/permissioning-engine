@@ -164,7 +164,7 @@ const errorSchema = {
 
 /**
  * @typedef {{id: string, name: string, description: string, useCasesDisplayOrder: number[]}} Category
- * @typedef {{id: string, name: string, dataObjectId: string, description: string}} DataPointGroup
+ * @typedef {{id: string, name: string, externalId: string, description: string}} DataPointGroup
  * @typedef {{id: string, name: string, shortDescription: string, longDescription: string, optInByDefault: boolean, warningMessage: string, requiredMessage: string, useCaseCategoryId: string, dataPointGroups: DataPointGroup[]}} UseCase
  * @typedef {{id: string, name: string, description: string}} DataSource
  * @typedef {{dataSources: string[], dataPointGroups: string[], useCaseCategories: string[]}} DisplayOrderDefinition

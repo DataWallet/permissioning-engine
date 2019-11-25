@@ -10,7 +10,7 @@ import {expand, flatten} from '../utils/helpers';
  * title: string
  * name: string
  * description: string
- * dataObjectId: string
+ * externalId: string
  * dataSources:  dataSourcesModel[]
  * }} DataPointGroups
  *
@@ -25,7 +25,7 @@ export const dataPointGroups = row => {
     id: row.id,
     title: row.title,
     name: row.title,
-    dataObjectId: row.data_object_id,
+    externalId: row.external_id,
     description: row.description,
     dataSources: (row.data_sources || []).map(dataSourceModel),
   };
@@ -52,7 +52,7 @@ export async function getAll({companyId}) {
 export async function create({
   title,
   description,
-  dataObjectId,
+  externalId,
   companyId,
   dataSources,
 }) {
@@ -60,11 +60,11 @@ export async function create({
     const result = await transactionQuery(
       `
       INSERT INTO ${postgresSchema}data_point_groups
-      (title, description, data_object_id, company_id)
+      (title, description, external_id, company_id)
       VALUES ($1, $2, $3, $4)
       RETURNING *
       `,
-      [title, description, dataObjectId, companyId],
+      [title, description, externalId, companyId],
     );
 
     const dpg = dataPointGroups(result.rows[0]);

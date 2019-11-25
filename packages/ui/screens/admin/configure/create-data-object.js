@@ -12,7 +12,7 @@ export default function DataObjectForm({
   id,
   title,
   description,
-  dataObjectId,
+  externalId,
   onInputChange,
   selectedDataSources,
   onSelectChange,
@@ -66,8 +66,8 @@ export default function DataObjectForm({
           <FormField
             disabled={Boolean(id)}
             placeholder="Data Object ID"
-            value={dataObjectId}
-            name="dataObjectId"
+            value={externalId}
+            name="externalId"
             onChange={onInputChange}
           />
         </Box>
@@ -122,7 +122,7 @@ DataObjectForm.propTypes = {
   id: PropTypes.string,
   title: PropTypes.string,
   description: PropTypes.string,
-  dataObjectId: PropTypes.string,
+  externalId: PropTypes.string,
   onInputChange: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
   onSelectChange: PropTypes.func.isRequired,

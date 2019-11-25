@@ -45,12 +45,12 @@ const cosmosDataPointGroups = ({
   id,
   title,
   description,
-  dataObjectId,
+  externalId,
   dataSources,
 }) => ({
   id,
   description,
-  dataObjectId,
+  externalId,
   dataSources,
   name: title,
 });
