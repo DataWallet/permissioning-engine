@@ -5,16 +5,6 @@ import {IntlProvider} from 'react-intl';
 
 import '@datawallet/ui/css/base.css';
 
-const originalConsoleError = console.error;
-if (console.error === originalConsoleError) {
-  console.error = (...args) => {
-    if (args[0].indexOf('[React Intl]') === 0) {
-      return;
-    }
-    originalConsoleError.call(console, ...args);
-  };
-}
-
 const IntlProviderDecorator = storyFn => (
   <IntlProvider locale="en">{storyFn()}</IntlProvider>
 );

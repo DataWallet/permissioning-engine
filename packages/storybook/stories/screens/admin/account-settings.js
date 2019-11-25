@@ -15,17 +15,28 @@ const form = {
   zip: '48323-5136',
 };
 
-storiesOf('Screens/Admin/Account settings', module).add(
-  'Form - Default',
-  () => {
+storiesOf('Screens/Admin/Account settings', module)
+  .add('Form - Default', () => {
     return (
       <Container boxBackground="light-2" theme={theme}>
         <AccountSettings
           form={form}
           onInputChange={action('input')}
           onSubmit={action('submit')}
+          fetching={false}
         />
       </Container>
     );
-  },
-);
+  })
+  .add('Form - Fetching', () => {
+    return (
+      <Container boxBackground="light-2" theme={theme}>
+        <AccountSettings
+          form={form}
+          onInputChange={action('input')}
+          onSubmit={action('submit')}
+          fetching
+        />
+      </Container>
+    );
+  });

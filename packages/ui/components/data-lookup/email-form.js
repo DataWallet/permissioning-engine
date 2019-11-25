@@ -95,7 +95,9 @@ const EmailForm = ({emails, errors, setEmails}) => {
 
 EmailForm.propTypes = {
   emails: PropTypes.arrayOf(PropTypes.string).isRequired,
-  errors: PropTypes.arrayOf(PropTypes.bool).isRequired,
+  errors: PropTypes.arrayOf(
+    PropTypes.oneOfType([PropTypes.bool, PropTypes.string]),
+  ).isRequired,
   setEmails: PropTypes.func.isRequired,
 };
 

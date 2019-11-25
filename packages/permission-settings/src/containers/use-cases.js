@@ -95,7 +95,9 @@ function ManageDataDetailsContainer({
                   ['activity', 'txDetails', 'blockNumber'],
                   u,
                 ),
-                date: R.path(['activity', 'date'], u),
+                date: new Date(
+                  R.path(['activity', 'date'], u),
+                ).toLocaleString(),
                 transactionHash: R.path(['activity', 'txDetails', 'hash'], u),
               },
             }))}

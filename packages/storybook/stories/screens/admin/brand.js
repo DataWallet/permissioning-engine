@@ -1,6 +1,7 @@
 import React from 'react';
 import Container from '@datawallet/ui/components/container';
 import {storiesOf} from '@storybook/react';
+import {action} from '@storybook/addon-actions';
 import Brand from '@datawallet/ui/screens/admin/brand';
 import AcmeLogoImage from '@datawallet/ui/images/acme-logo.png';
 import * as R from 'ramda';
@@ -49,6 +50,10 @@ class BrandStory extends React.Component {
           onOpacityChange={evt => this.setOpacity(evt.target.value)}
           onColorChange={idx => color => this.setColor(color, idx)}
           colors={colors}
+          isUploadingBackground={false}
+          isUploadingLogo={false}
+          onBackgroundImageChange={action('onbgChange')}
+          onLogoChange={action('onlogoChange')}
         />
       </Container>
     );

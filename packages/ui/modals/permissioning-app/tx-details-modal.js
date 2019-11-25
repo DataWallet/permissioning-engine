@@ -52,7 +52,7 @@ const TxDetailsModal = ({
             id="permission-detail-modal.title"
             defaultMessage="Transaction written to Blockchain"
             size="xxlarge"
-            weight="500"
+            weight={500}
             margin={{bottom: 'xsmall'}}
           />
           <Box direction="row" gap="xsmall">
@@ -61,7 +61,7 @@ const TxDetailsModal = ({
               defaultMessage="Written"
               color="dark-2"
             />
-            <Text color="dark-2">{new Date(date).toLocaleString()}</Text>
+            <Text color="dark-2">{date.toLocaleString()}</Text>
           </Box>
         </Box>
         <CloseBtnContainer>
@@ -167,7 +167,7 @@ TxDetailsModal.propTypes = {
     }),
   ).isRequired,
   blockNumber: PropTypes.string.isRequired,
-  date: PropTypes.string.isRequired,
+  date: PropTypes.instanceOf(Date).isRequired,
   explorerUrl: PropTypes.string.isRequired,
   onDismiss: PropTypes.func.isRequired,
   transactionHash: PropTypes.string.isRequired,

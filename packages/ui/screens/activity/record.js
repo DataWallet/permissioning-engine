@@ -55,12 +55,12 @@ const ActivityRecord = ({
                 onClick={() =>
                   setPermissionModalVisibility(!permissionModalVisible)
                 }
-                icon={<BlockchainIcon fill={globalTheme.colors.primary} />}
+                icon={<BlockchainIcon fillColor={globalTheme.colors.primary} />}
               />
             </Box>
           </Box>
           <Text color="dark-2" margin={{top: 'xsmall'}}>
-            {date}
+            {date.toLocaleString()}
           </Text>
           {permissionModalVisible && (
             <TxDetailsModal

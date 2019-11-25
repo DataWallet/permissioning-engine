@@ -123,12 +123,13 @@ RequestForm.propTypes = {
   phones: PropTypes.arrayOf(PropTypes.string),
   submitting: PropTypes.bool.isRequired,
   onSubmit: PropTypes.func.isRequired,
-  submitError: PropTypes.string.isRequired,
+  submitError: PropTypes.string,
 };
 
 RequestForm.defaultProps = {
   emails: [''],
   phones: [''],
+  submitError: null,
 };
 
 export default RequestForm;

@@ -35,7 +35,7 @@ storiesOf('Screens/Admin/Integrations/User Permissions', module)
           baseURL="asdsad"
           subtitle="Get up to date user permissions for data uses."
           docLink="#"
-          rows={USER_PERMISSIONS_INTEGRATIONS}
+          rows={USER_PERMISSIONS_INTEGRATIONS.map(x => ({...x, baseURL: ''}))}
         />
       </StoryContainer>
     );
@@ -60,7 +60,7 @@ storiesOf('Screens/Admin/Integrations/Data Requests', module)
           title="Data Requests"
           subtitle="Stay on top of your users' data download, deletion, and lookup requests."
           docLink="#"
-          rows={DATA_REQUESTS_INTEGRATIONS}
+          rows={DATA_REQUESTS_INTEGRATIONS.map(x => ({...x, baseURL: ''}))}
         />
       </StoryContainer>
     );

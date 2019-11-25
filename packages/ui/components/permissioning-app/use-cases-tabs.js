@@ -159,7 +159,6 @@ UseCasesTabs.propTypes = {
       name: PropTypes.string.isRequired,
       description: PropTypes.string,
       shortDescription: PropTypes.string.isRequired,
-      handleToggleChange: PropTypes.func.isRequired,
       optedIn: PropTypes.bool.isRequired,
       dataPointGroups: PropTypes.arrayOf(
         PropTypes.shape({

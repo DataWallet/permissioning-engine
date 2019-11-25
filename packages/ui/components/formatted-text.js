@@ -1,4 +1,5 @@
 import React from 'react';
+import {string, objectOf} from 'prop-types';
 import {Text} from 'grommet';
 import {FormattedMessage} from 'react-intl';
 
@@ -21,7 +22,16 @@ export default function FormattedText({
   );
 }
 
+FormattedText.defaultProps = {
+  description: '',
+  defaultMessage: '',
+  values: {},
+};
+
 FormattedText.propTypes = {
-  ...FormattedMessage.propTypes,
+  id: string.isRequired,
+  description: string,
+  defaultMessage: string,
+  values: objectOf(string),
   ...Text.propTypes,
 };

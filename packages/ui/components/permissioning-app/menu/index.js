@@ -52,10 +52,11 @@ export default function Menu({pendingRequests, onCloseApp, email}) {
 
 Menu.defaultProps = {
   pendingRequests: 0,
+  email: null,
 };
 
 Menu.propTypes = {
   pendingRequests: number,
   onCloseApp: func.isRequired,
-  email: string.isRequired,
+  email: string,
 };

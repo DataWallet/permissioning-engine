@@ -1,6 +1,7 @@
 import React from 'react';
 import styled, {keyframes} from 'styled-components';
 import {Box} from 'grommet';
+import {bool, string} from 'prop-types';
 
 const Pulse = keyframes`
   0% {
@@ -27,7 +28,7 @@ const Icon = styled(Box)`
         width: 18px;
         height: 18px;
         path{
-          fill ${props => props.fill};
+          fill ${props => props.fillColor};
         }
     }
     svg g path{
@@ -57,6 +58,16 @@ const DatawalletIcon = props => (
   </Icon>
 );
 
+DatawalletIcon.defaultProps = {
+  loading: false,
+  fillColor: 'black',
+};
+DatawalletIcon.propTypes = {
+  ...Box.propTypes,
+  loading: bool,
+  fillColor: string,
+};
+
 const BlockchainIcon = props => (
   <Icon {...props}>
     <svg
@@ -80,5 +91,8 @@ const BlockchainIcon = props => (
     </svg>
   </Icon>
 );
+
+BlockchainIcon.defaultProps = DatawalletIcon.defaultProps;
+BlockchainIcon.propTypes = DatawalletIcon.propTypes;
 
 export {DatawalletIcon, BlockchainIcon};

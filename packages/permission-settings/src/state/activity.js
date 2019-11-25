@@ -7,7 +7,7 @@ import useFetch from '../utils/use-fetch';
 import User from './user';
 
 function parseDate(date) {
-  return new Date(date).toLocaleString();
+  return new Date(date);
 }
 
 function parseStatus(status) {

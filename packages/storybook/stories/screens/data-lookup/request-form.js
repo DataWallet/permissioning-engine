@@ -8,11 +8,20 @@ import theme from '../../../utils/theme';
 storiesOf('Screens/Data Lookup', module)
   .add('Request Form', () => (
     <Container boxBackground="light-1" theme={theme}>
-      <RequestForm onSubmit={action('submit')} />
+      <RequestForm onSubmit={action('submit')} submitting={false} />
     </Container>
   ))
   .add('Request Form - at least three data sources error', () => (
     <Container boxBackground="light-1" theme={theme}>
-      <RequestForm submitError="At least three data sources should be added" />
+      <RequestForm
+        submitError="At least three data sources should be added"
+        onSubmit={action('submit')}
+        submitting={false}
+      />
+    </Container>
+  ))
+  .add('Request Form - fetching', () => (
+    <Container boxBackground="light-1" theme={theme}>
+      <RequestForm onSubmit={action('submit')} submitting />
     </Container>
   ));

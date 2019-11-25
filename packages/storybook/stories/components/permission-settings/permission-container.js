@@ -179,6 +179,8 @@ storiesOf('Components/Permission Settings/Container', module)
           render={() => {
             return (
               <DataPointGroups
+                onDeleteSelected={action('onDeleteSelected')}
+                onDownloadSelected={action('onDownloadSelected')}
                 dataPointGroups={dataPointGroups}
                 onChange={onChange}
               />

@@ -5,25 +5,11 @@ import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import Configure from '@datawallet/ui/screens/admin/configure';
 import SectionForm from '@datawallet/ui/screens/admin/configure/section-form';
-import Category from '@datawallet/ui/screens/admin/configure/category';
 import CategoryForm from '@datawallet/ui/screens/admin/configure/create-category';
 import UseCaseForm from '@datawallet/ui/screens/admin/configure/create-use-case';
 import DataObjectForm from '@datawallet/ui/screens/admin/configure/create-data-object';
 import DataBox from '@datawallet/ui/screens/admin/configure/data-box';
 import theme from '../../../utils/theme';
-
-const useCases = [
-  {
-    name: 'Marketing and communications',
-    description:
-      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-  },
-  {
-    name: 'Marketing and communications',
-    description:
-      'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
-  },
-];
 
 const dataPointsGroup = [
   {
@@ -52,10 +38,11 @@ const CategoryFormStory = () => {
 
   return (
     <CategoryForm
-      name={name}
+      title={name}
       description={description}
+      onSubmit={action('onSubmit')}
       onInputChange={e =>
-        e.target.name === 'name'
+        e.target.name === 'title'
           ? setName(e.target.value)
           : setDescription(e.target.value)
       }
@@ -82,7 +69,9 @@ const UseCaseFormStory = () => {
 
   return (
     <UseCaseForm
-      name={name}
+      title={name}
+      onSubmit={action('onSubmit')}
+      onMessageChange={action('onMessageChange')}
       shortDescription={shortDescription}
       longDescription={longDescription}
       dataPointsGroup={dataPointsGroup}
@@ -109,7 +98,8 @@ const SectionFormStory = () => {
   return (
     <SectionForm
       onInputChange={e => setDescription(e.target.value)}
-      name="How we use your data"
+      onSubmit={action('onSubmitu')}
+      title="How we use your data"
       description={description}
     />
   );
@@ -132,6 +122,7 @@ storiesOf('Screens/Admin/Configure', module)
             dataKey="useCaseCategories"
             dataComponent={props => (
               <DataBox
+                id="storybook-id-1"
                 deleteConfirmationText="Are you sure you want to delete this use case?"
                 {...props}
               />
@@ -144,7 +135,7 @@ storiesOf('Screens/Admin/Configure', module)
             translationId="use-case-category"
             addBtnConfig={{
               title: 'New category',
-              onClick: () => action('add'),
+              onClick: action('addBtnConfig:onClick'),
             }}
             tipText="Categories help organise your data permissions into recognisable groups for your users."
           />
@@ -164,7 +155,11 @@ storiesOf('Screens/Admin/Configure', module)
   .add('Configure - Create data points group', () => {
     return (
       <Container boxBackground="light-2" theme={theme}>
-        <DataObjectForm />
+        <DataObjectForm
+          onInputChange={action('onInputChange')}
+          onSelectChange={action('onSelectChange')}
+          onSubmit={action('onSubmit')}
+        />
       </Container>
     );
   })
@@ -173,9 +168,10 @@ storiesOf('Screens/Admin/Configure', module)
       <Container boxBackground="light-2" theme={theme}>
         <CategoryForm
           mode="EDIT"
-          onSubmit={action('hi')}
-          name="Marketing and communication"
+          title="Marketing and communication"
           description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum"
+          onSubmit={action('onSubmit')}
+          onInputChange={action('onInputchange')}
         />
       </Container>
     );
@@ -184,9 +180,11 @@ storiesOf('Screens/Admin/Configure', module)
     return (
       <Container boxBackground="light-2" theme={theme}>
         <DataObjectForm
-          mode="EDIT"
-          name="Account Information"
+          title="Account Information"
           description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum"
+          onInputChange={action('onInputChange')}
+          onSelectChange={action('onSelectChange')}
+          onSubmit={action('onSubmit')}
         />
       </Container>
     );
@@ -195,13 +193,6 @@ storiesOf('Screens/Admin/Configure', module)
     return (
       <Container boxBackground="light-2" theme={theme}>
         <SectionFormStory />
-      </Container>
-    );
-  })
-  .add('Configure - Category details', () => {
-    return (
-      <Container boxBackground="light-2" theme={theme}>
-        <Category useCases={useCases} />
       </Container>
     );
   })

@@ -20,6 +20,9 @@
   },
   "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
   "jest": {
+    "setupFiles": [
+      "<rootDir>/__mocks__/throw-on-prop-type-error.js"
+    ],
     "transformIgnorePatterns": [
       "/node_modules/(?!@datawallet/).*"
     ],
@@ -39,9 +42,6 @@
     "@babel/core": "^7.4.5",
     "@babel/plugin-proposal-class-properties": "^7.4.4",
     "@babel/preset-env": "^7.4.5",
-    "@storybook/addon-storyshots": "^5.1.9",
-    "@storybook/addon-storysource": "^5.1.9",
-    "@storybook/addon-viewport": "^5.1.9",
     "@svgr/webpack": "^4.3.0",
     "babel-jest": "^24.8.0",
     "babel-loader": "^8.0.6",
@@ -53,9 +53,11 @@
     "@datawallet/constants": "^0.0.0",
     "@datawallet/no-account-app": "^0.0.0",
     "@datawallet/ui": "^0.0.0",
-    "@storybook/addon-actions": "^5.1.10",
-    "@storybook/addon-viewport": "^5.1.9",
-    "@storybook/react": "^5.1.9",
+    "@storybook/addon-storyshots": "^5.2.6",
+    "@storybook/addon-storysource": "^5.2.6",
+    "@storybook/addon-actions": "^5.2.6",
+    "@storybook/addon-viewport": "^5.2.6",
+    "@storybook/react": "^5.2.6",
     "grommet": "2.7.2",
     "grommet-icons": "^4.2.0",
     "ramda": "^0.26.1",
@@ -65,6 +67,6 @@
     "react-router": "^5.0.1",
     "react-router-dom": "^5.0.1",
     "react-test-renderer": "^16.8.6",
-    "storybook-react-router": "^1.0.5"
+    "storybook-react-router": "^1.0.8"
   }
 }

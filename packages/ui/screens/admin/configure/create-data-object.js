@@ -64,7 +64,7 @@ export default function DataObjectForm({
           pad={{horizontal: 'large', vertical: 'medium'}}
         >
           <FormField
-            disabled={id}
+            disabled={Boolean(id)}
             placeholder="Data Object ID"
             value={dataObjectId}
             name="dataObjectId"
@@ -112,16 +112,20 @@ const dataSourcesPropTypes = {
 DataObjectForm.defaultProps = {
   dataSources: {},
   selectedDataSources: [],
+  id: '',
+  title: '',
+  description: '',
+  dataObjectId: '',
 };
 
 DataObjectForm.propTypes = {
-  id: PropTypes.string.isRequired,
-  title: PropTypes.string.isRequired,
-  description: PropTypes.string.isRequired,
-  dataObjectId: PropTypes.string.isRequired,
+  id: PropTypes.string,
+  title: PropTypes.string,
+  description: PropTypes.string,
+  dataObjectId: PropTypes.string,
   onInputChange: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
   onSelectChange: PropTypes.func.isRequired,
-  dataSources: PropTypes.arrayOf(PropTypes.shape(dataSourcesPropTypes)),
+  dataSources: PropTypes.objectOf(PropTypes.shape(dataSourcesPropTypes)),
   selectedDataSources: PropTypes.arrayOf(PropTypes.shape(dataSourcesPropTypes)),
 };

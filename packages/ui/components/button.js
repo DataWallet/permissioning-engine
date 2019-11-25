@@ -50,6 +50,7 @@ const Button = ({
   plain,
   icon,
   reverseIcon,
+  testId,
   ...props
 }) => {
   let backgroundColor = primary ? 'primary' : 'light-2';
@@ -71,10 +72,16 @@ const Button = ({
       justify="center"
       align="center"
       disabled={disabled}
-      onClick={disabled ? null : onClick}
       {...props}
     >
-      <Btn plain label={label} icon={icon} reverse={reverseIcon} />
+      <Btn
+        plain
+        label={label}
+        icon={icon}
+        reverse={reverseIcon}
+        data-test-id={testId}
+        onClick={disabled ? null : onClick}
+      />
     </BtnContainer>
   );
 };
@@ -97,6 +104,7 @@ Button.propTypes = {
   plain: PropTypes.bool,
   icon: PropTypes.node,
   onClick: PropTypes.func,
+  testId: PropTypes.string.isRequired,
   ...GrommetButton.propTypes,
 };
 
