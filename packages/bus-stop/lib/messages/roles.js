@@ -18,13 +18,14 @@ export const GrantDraftDeployToUser = {
   /**
    * @typedef {{ userId: string, companyId: string }} GrantDraftDeployToUser
    *
-   * @param { GrantDraftDeployToUser } param0
+   * @param { GrantDraftDeployToUser & {correlationId: string} } param0
    *
-   * @returns {{topic: string, body: GrantDraftDeployToUser}}
+   * @returns {{topic: string, body: GrantDraftDeployToUser, correlationId: string}}
    */
-  serialize: ({userId, companyId}) => {
+  serialize: ({userId, correlationId, companyId}) => {
     return {
       topic: GRANT_DRAFT_DEPLOY_TO_USER,
+      correlationId,
       body: {
         userId,
         companyId,
@@ -32,8 +33,8 @@ export const GrantDraftDeployToUser = {
     };
   },
 
-  parse: ({body: {userId}}) => {
-    return {userId};
+  parse: ({correlationId, body: {userId, companyId}}) => {
+    return {userId, companyId, correlationId};
   },
 
   validate: validatorFactory(grantDraftDeployToUserSchema),
@@ -54,13 +55,14 @@ export const RevokeDraftDeployFromUser = {
   /**
    * @typedef {{ userId: string, companyId: string }} RevokeDraftDeployFromUser
    *
-   * @param { RevokeDraftDeployFromUser } param0
+   * @param { RevokeDraftDeployFromUser & {correlationId: string} } param0
    *
-   * @returns {{topic: string, body: RevokeDraftDeployFromUser}}
+   * @returns {{topic: string, body: RevokeDraftDeployFromUser, correlationId: string}}
    */
-  serialize: ({userId, companyId}) => {
+  serialize: ({userId, companyId, correlationId}) => {
     return {
       topic: REVOKE_DRAFT_DEPLOY_FROM_USER,
+      correlationId,
       body: {
         userId,
         companyId,
@@ -68,8 +70,8 @@ export const RevokeDraftDeployFromUser = {
     };
   },
 
-  parse: ({body: {userId}}) => {
-    return {userId};
+  parse: ({correlationId, body: {userId, companyId}}) => {
+    return {userId, companyId, correlationId};
   },
 
   validate: validatorFactory(revokeDraftDeployFromUserSchema),

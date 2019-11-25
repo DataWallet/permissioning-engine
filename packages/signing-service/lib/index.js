@@ -49,8 +49,14 @@ createExpressApp({
       walletMiddleware,
       handleUserChoiceChange,
     ],
-    [TOPICS.GRANT_DRAFT_DEPLOY_TO_USER]: [handleGrantDraftDeployToUser],
-    [TOPICS.REVOKE_DRAFT_DEPLOY_FROM_USER]: [handleRevokeDraftDeployFromUser],
+    [TOPICS.GRANT_DRAFT_DEPLOY_TO_USER]: [
+      clusterMiddleware,
+      handleGrantDraftDeployToUser,
+    ],
+    [TOPICS.REVOKE_DRAFT_DEPLOY_FROM_USER]: [
+      clusterMiddleware,
+      handleRevokeDraftDeployFromUser,
+    ],
   },
 })
   .then(app => {

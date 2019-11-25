@@ -1,14 +1,14 @@
 import {GrantDraftDeployToUser} from '@datawallet/bus-stop/lib/messages/roles';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {MsgAddAccountToRole} from '../services/cosmos/messages';
-import {adminData} from '../services/cosmos/send-signed-message';
+import {CosmosGrantDraftDeployToUserOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 
 const ADMIN_ROLE = 'Admin';
 
 export default async function grantDraftDeployToUser(
   message,
   {accept, reject},
-  {log, sendSignedMessage},
+  {wallet, sendSignedMessage, cosmosFetch, log, send},
 ) {
   const report = GrantDraftDeployToUser.validate(message);
   if (report.hasErrors) {
@@ -21,16 +21,53 @@ export default async function grantDraftDeployToUser(
     return;
   }
 
-  const {userId, companyId} = GrantDraftDeployToUser.parse(message);
-
-  await sendSignedMessage(
-    MsgAddAccountToRole({
-      role: ADMIN_ROLE,
-      account: userId,
-      companyID: companyId,
-    }),
-    adminData,
+  const {userId, companyId, correlationId} = GrantDraftDeployToUser.parse(
+    message,
   );
+
+  let txHash;
+  try {
+    txHash = await sendSignedMessage(
+      MsgAddAccountToRole({
+        role: ADMIN_ROLE,
+        account: userId,
+        companyID: companyId,
+      }),
+      wallet,
+    );
+  } catch (e) {
+    log.error(e);
+    return;
+  }
+
+  let txData;
+  try {
+    txData = await cosmosFetch(`txs/${txHash}`);
+  } catch (e) {
+    log.error(e);
+    return;
+  }
+
+  const txDetails = {
+    hash: txHash,
+    blockNumber: txData.height,
+    msg: txData.tx.value.msg[0].type,
+    params: txData.tx.value.msg[0].value,
+  };
+
+  const msg = CosmosGrantDraftDeployToUserOk.serialize({
+    userId,
+    companyId,
+    txDetails,
+    correlationId,
+  });
+
+  try {
+    await send(msg);
+  } catch (e) {
+    log.error(e);
+    return;
+  }
 
   accept();
 }
