@@ -5,8 +5,14 @@ import Container from '@datawallet/ui/components/container';
 import RequestForm from '@datawallet/ui/screens/data-lookup/request-form';
 import theme from '../../../utils/theme';
 
-storiesOf('Screens/Data Lookup', module).add('Request Form', () => (
-  <Container boxBackground="light-1" theme={theme}>
-    <RequestForm onSubmit={action('submit')} />
-  </Container>
-));
+storiesOf('Screens/Data Lookup', module)
+  .add('Request Form', () => (
+    <Container boxBackground="light-1" theme={theme}>
+      <RequestForm onSubmit={action('submit')} />
+    </Container>
+  ))
+  .add('Request Form - at least three data sources error', () => (
+    <Container boxBackground="light-1" theme={theme}>
+      <RequestForm submitError="At least three data sources should be added" />
+    </Container>
+  ));

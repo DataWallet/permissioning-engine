@@ -13479,6 +13479,532 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
 </div>
 `;
 
+exports[`Storyshots Screens/Data Lookup Request Form - at least three data sources error 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 iMmnHq"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 kaCgjj"
+        style={
+          Object {
+            "position": "relative",
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eHxQoX"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 cAWSBk"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 iYAKkG"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 ljHszR"
+                size="2em"
+              >
+                Request a Data Lookup
+              </span>
+              <span
+                className="StyledText-sc-1sadyjn-0 gytByv"
+                size="large"
+              >
+                If you think you might have data with us, you can ask us to take a look into our systems to check. If we find something we’ll give you options to download or delete your data.
+              </span>
+              <span
+                className="StyledText-sc-1sadyjn-0 byYBMa"
+                size="large"
+              >
+                We’ll automatically delete data gathered during this request within 24 hours of it being processed.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 kaCgjj"
+        style={
+          Object {
+            "position": "relative",
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eHxQoX"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 cAWSBk"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 dzKXCZ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 iYAKkG"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 dKhuWp"
+                  size="21px"
+                >
+                  Email Address
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 gQRgzj"
+                  size="14px"
+                >
+                  We need your email to check if we have data associated with it. You’ll need to verify each email address you send us.
+                </span>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 jIDUiH"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 jCtjeB"
+                  size="14px"
+                >
+                  Use your primary email to check in on the progress of your request.
+                </span>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  style={
+                    Object {
+                      "position": "relative",
+                    }
+                  }
+                >
+                  <span
+                    className="sc-jDwBTQ fCTKMb"
+                    disabled={false}
+                    value=""
+                  >
+                    Primary Email
+                  </span>
+                  <input
+                    autoComplete={null}
+                    className="sc-gPEVay gWDHYq"
+                    disabled={false}
+                    name=""
+                    onChange={[Function]}
+                    type="text"
+                    value=""
+                  />
+                </div>
+                <span
+                  className="StyledText-sc-1sadyjn-0 xtuBx"
+                >
+                  At least three data sources should be added
+                </span>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 iYAKkG"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 ecXqiZ"
+                  onClick={[Function]}
+                  style={
+                    Object {
+                      "cursor": "pointer",
+                    }
+                  }
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 dPrVIH"
+                  >
+                    <svg
+                      aria-label="Add"
+                      className="StyledIcon-ofa7kd-0 exnKMn"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M12,22 L12,2 M2,12 L22,12"
+                        fill="none"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 gwKugj"
+                  >
+                    Add another email
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 kaCgjj"
+        style={
+          Object {
+            "position": "relative",
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eHxQoX"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 cAWSBk"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 dzKXCZ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 iYAKkG"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 bVKFSc"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bDEmrL"
+                    size="21px"
+                  >
+                    Phone number
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 soHsX"
+                    size="21px"
+                  >
+                    (optional)
+                  </span>
+                </div>
+                <span
+                  className="StyledText-sc-1sadyjn-0 gQRgzj"
+                  size="14px"
+                >
+                  We need your phone number to check if we have data associated with it. You’ll need to verify each phone number you send us.
+                </span>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 jVXdZY"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  style={
+                    Object {
+                      "position": "relative",
+                    }
+                  }
+                >
+                  <span
+                    className="sc-jDwBTQ fCTKMb"
+                    disabled={false}
+                    value=""
+                  >
+                    +1 (555) 555-1234
+                  </span>
+                  <input
+                    autoComplete={null}
+                    className="sc-gPEVay eBBxDU"
+                    disabled={false}
+                    name=""
+                    onChange={[Function]}
+                    type="text"
+                    value=""
+                  />
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 jVXdZY"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 ecXqiZ"
+                  onClick={[Function]}
+                  style={
+                    Object {
+                      "cursor": "pointer",
+                    }
+                  }
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 dPrVIH"
+                  >
+                    <svg
+                      aria-label="Add"
+                      className="StyledIcon-ofa7kd-0 exnKMn"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M12,22 L12,2 M2,12 L22,12"
+                        fill="none"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 gwKugj"
+                  >
+                    Add another phone number
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 kaCgjj"
+        style={
+          Object {
+            "position": "relative",
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eHxQoX"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 cAWSBk"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 dzKXCZ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 iYAKkG"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 bVKFSc"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bDEmrL"
+                    size="21px"
+                  >
+                    Address
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 soHsX"
+                    size="21px"
+                  >
+                    (optional)
+                  </span>
+                </div>
+                <span
+                  className="StyledText-sc-1sadyjn-0 gQRgzj"
+                  size="14px"
+                >
+                  We’ll compare your verified contact details against the addresses you provide, to verify you are eligible to access the data.
+                </span>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 jVXdZY"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 dYcgVl sc-iRbamj ffkEry"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 HYOFc"
+                      style={
+                        Object {
+                          "position": "relative",
+                        }
+                      }
+                    >
+                      <span
+                        className="sc-jDwBTQ fCTKMb"
+                        disabled={false}
+                        value=""
+                      >
+                        Address line 1
+                      </span>
+                      <input
+                        autoComplete={null}
+                        className="sc-gPEVay eBBxDU"
+                        disabled={false}
+                        name=""
+                        onChange={[Function]}
+                        type="text"
+                        value=""
+                      />
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 HYOFc"
+                      style={
+                        Object {
+                          "position": "relative",
+                        }
+                      }
+                    >
+                      <span
+                        className="sc-jDwBTQ fCTKMb"
+                        disabled={false}
+                        value=""
+                      >
+                        Address line 2
+                      </span>
+                      <input
+                        autoComplete={null}
+                        className="sc-gPEVay eBBxDU"
+                        disabled={false}
+                        name=""
+                        onChange={[Function]}
+                        type="text"
+                        value=""
+                      />
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 jQxyBY"
+                      style={
+                        Object {
+                          "position": "relative",
+                        }
+                      }
+                    >
+                      <span
+                        className="sc-jDwBTQ fCTKMb"
+                        disabled={false}
+                        value=""
+                      >
+                        State
+                      </span>
+                      <input
+                        autoComplete={null}
+                        className="sc-gPEVay eBBxDU"
+                        disabled={false}
+                        name=""
+                        onChange={[Function]}
+                        type="text"
+                        value=""
+                      />
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 cbAIxl"
+                      style={
+                        Object {
+                          "position": "relative",
+                        }
+                      }
+                    >
+                      <span
+                        className="sc-jDwBTQ fCTKMb"
+                        disabled={false}
+                        value=""
+                      >
+                        Zip
+                      </span>
+                      <input
+                        autoComplete={null}
+                        className="sc-gPEVay eBBxDU"
+                        disabled={false}
+                        name=""
+                        onChange={[Function]}
+                        type="text"
+                        value=""
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 jVXdZY"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 ecXqiZ"
+                  onClick={[Function]}
+                  style={
+                    Object {
+                      "cursor": "pointer",
+                    }
+                  }
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 dPrVIH"
+                  >
+                    <svg
+                      aria-label="Add"
+                      className="StyledIcon-ofa7kd-0 exnKMn"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M12,22 L12,2 M2,12 L22,12"
+                        fill="none"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 gwKugj"
+                  >
+                    Add another address
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 BwhWM sc-bwzfXH jjMsVw"
+        disabled={false}
+        onClick={[Function]}
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+          onBlur={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
+          <span
+            className="StyledText-sc-1sadyjn-0 hAoqWS"
+          >
+            Continue
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
 exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
 <div
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
