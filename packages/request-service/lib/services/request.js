@@ -19,6 +19,17 @@ async function sendConfirmationEmail(user, {id, code}, callback) {
 }
 
 export default async function request(req, res) {
+  const {emails, addresses, phones} = req.body;
+
+  // ccpa requirement
+  if (emails.length + addresses.length + phones.length < 3) {
+    res.status(400).json({
+      error:
+        'At least three data points required before we can process your lookup request.',
+    });
+    return;
+  }
+
   try {
     const user = await createUser(req.body);
 
@@ -27,7 +38,7 @@ export default async function request(req, res) {
       // instead return the unique id associated with the request so we can move to the confirm page
       res.status(200).json({id: user.id});
     } else {
-      await sendConfirmationEmail(user, user.emails[0], req.query.callback);
+      await sendConfirmationEmail(user, emails[0], req.query.callback);
       res.status(200).send();
     }
   } catch (e) {
