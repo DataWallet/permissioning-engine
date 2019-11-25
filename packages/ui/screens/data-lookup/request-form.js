@@ -44,7 +44,7 @@ function validateAddress(address) {
   return hasEverything || hasNothing ? null : 'Address is missing fields';
 }
 
-const RequestForm = ({emails, phones, submitting, onSubmit}) => {
+const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
   const [formEmails, setEmails] = useState(emails);
   const [formPhones, setPhones] = useState(phones);
   const [addresses, setAddresses] = useState([{}]);
@@ -84,7 +84,7 @@ const RequestForm = ({emails, phones, submitting, onSubmit}) => {
 
       <EmailForm
         emails={formEmails}
-        errors={errors.emails}
+        errors={submitError ? [submitError] : errors.emails}
         setEmails={setEmails}
       />
 
@@ -123,6 +123,7 @@ RequestForm.propTypes = {
   phones: PropTypes.arrayOf(PropTypes.string),
   submitting: PropTypes.bool.isRequired,
   onSubmit: PropTypes.func.isRequired,
+  submitError: PropTypes.string.isRequired,
 };
 
 RequestForm.defaultProps = {

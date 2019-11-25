@@ -7,18 +7,27 @@ import {sendRequestForm} from '../services/data-lookup';
 
 const RequestFormContainer = ({history}) => {
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
 
   async function handleSubmit(formData) {
     setSubmitting(true);
-    await sendRequestForm(formData);
+    try {
+      await sendRequestForm(formData);
+      history.push('/check-email', {email: formData.emails[0]});
+    } catch (e) {
+      setSubmitError(e.message);
+    }
     setSubmitting(false);
-    history.push('/check-email', {email: formData.emails[0]});
   }
 
   return (
     <>
       <Back url="/" />
-      <RequestForm submitting={submitting} onSubmit={handleSubmit} />
+      <RequestForm
+        submitError={submitError}
+        submitting={submitting}
+        onSubmit={handleSubmit}
+      />
     </>
   );
 };
