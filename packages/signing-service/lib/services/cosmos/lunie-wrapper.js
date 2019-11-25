@@ -1,4 +1,4 @@
-import {getNewWallet} from '@lunie/cosmos-keys';
+import {getNewWallet} from './keys';
 
 /* eslint-disable import/prefer-default-export */
 export function generateWallet() {

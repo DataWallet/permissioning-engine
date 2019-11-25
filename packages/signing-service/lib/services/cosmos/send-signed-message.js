@@ -1,5 +1,5 @@
-import {signWithPrivateKey, getNewWalletFromSeed} from '@lunie/cosmos-keys';
-import Cosmos from '@lunie/cosmos-api/src';
+import {signWithPrivateKey, getNewWalletFromSeed} from './keys';
+import Cosmos from './api';
 
 const adminMnemonic =
   'grid swing chef extend cup online cable discover pair arrange siren wire rotate leaf record poet nerve disagree cinnamon noble gas six replace forest';
@@ -45,7 +45,7 @@ export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
       sender: cosmosAddress,
     });
 
-    const cosmosResult = await cosmosInstances[cosmosRestUrl].send(
+    return cosmosInstances[cosmosRestUrl].send(
       cosmosAddress,
       {gas: '5000000', memo: ''},
       messages,
@@ -60,8 +60,6 @@ export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
         };
       },
     );
-    await cosmosResult.included();
-    return cosmosResult.hash;
   }
 
   return sendSignedMessage;

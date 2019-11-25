@@ -33,8 +33,6 @@
     "@datawallet/bus-stop": "^0.0.0",
     "@datawallet/common": "^0.0.0",
     "@datawallet/constants": "^0.0.0",
-    "@lunie/cosmos-api": "^0.0.22-dw",
-    "@lunie/cosmos-keys": "^0.0.10-dw",
     "body-parser": "^1.19.0",
     "cookie-parser": "^1.4.4",
     "cors": "^2.8.5",
