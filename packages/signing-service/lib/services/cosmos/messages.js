@@ -191,6 +191,18 @@ export const MsgSetUserIdentity = ({user, address, disabled}) => ({
 });
 
 /**
+ * @typedef {{ userId: string }} MsgSetDefaultChoices
+ * @param { MsgSetDefaultChoices } param0
+ * @returns {{ type: string, value: MsgSetDefaultChoices }}
+ */
+export const MsgSetDefaultChoices = ({userId}) => ({
+  type: 'permissions/SetDefaultChoices',
+  value: {
+    userId,
+  },
+});
+
+/**
  * @typedef {{ user: string, dataPointGroupRequestId: string, dataPointGroupIds: string[], action: string }} MsgAddDataPointGroupRequestToUserBody
  * @param { MsgAddDataPointGroupRequestToUserBody } param0
  * @returns {{ type: string, value: MsgAddDataPointGroupRequestToUserBody}}
