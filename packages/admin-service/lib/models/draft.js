@@ -175,11 +175,12 @@ export async function restore({companyId, versionId}) {
       ],
     );
     const dataPointGroupsRows = dataPointGroups.map(
-      ({id, title, description, externalId}) => [
+      ({id, title, description, externalId, ccpaPITag}) => [
         id,
         title,
         description,
         externalId,
+        ccpaPITag,
         companyId,
       ],
     );
