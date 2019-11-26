@@ -1,7 +1,7 @@
 import {RevokeDraftDeployFromUser} from '@datawallet/bus-stop/lib/messages/roles';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {CosmosRevokeDraftDeployFromUserOk} from '@datawallet/bus-stop/lib/messages/cosmos';
-import {MsgAddAccountToRole} from '../services/cosmos/messages';
+import {MsgRemoveAccountFromRole} from '../services/cosmos/messages';
 
 const ADMIN_ROLE = 'admin';
 
@@ -28,7 +28,7 @@ export default async function revokeDraftDeployFromUser(
   let txHash;
   try {
     txHash = await sendSignedMessage(
-      MsgAddAccountToRole({
+      MsgRemoveAccountFromRole({
         role: ADMIN_ROLE,
         account: wallet.cosmosAddress,
       }),
