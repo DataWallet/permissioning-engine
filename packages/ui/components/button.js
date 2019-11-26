@@ -71,17 +71,12 @@ const Button = ({
       pad={{horizontal: 'medium'}}
       justify="center"
       align="center"
+      data-test-id={testId}
+      onClick={disabled ? null : onClick}
       disabled={disabled}
       {...props}
     >
-      <Btn
-        plain
-        label={label}
-        icon={icon}
-        reverse={reverseIcon}
-        data-test-id={testId}
-        onClick={disabled ? null : onClick}
-      />
+      <Btn plain label={label} icon={icon} reverse={reverseIcon} />
     </BtnContainer>
   );
 };

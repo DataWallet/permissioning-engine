@@ -18,6 +18,7 @@ import FormField from '@datawallet/ui/components/form-field';
 import AutoComplete from '@datawallet/ui/components/select';
 import Team from '../../state/team';
 import User from '../../state/user';
+import Notification from '../../state/notifications';
 
 const StyledLink = styled(Link)`
   color: ${props => props.theme.global.colors['dark-2']};
@@ -28,6 +29,7 @@ export default function EditMemberContainer({
   match: {
     params: {userId},
   },
+  history: {push: redirect},
 }) {
   const {
     members,
@@ -36,6 +38,7 @@ export default function EditMemberContainer({
     setPermissions: editMemberPermissions,
   } = Team.useContainer();
   const {user} = User.useContainer();
+  const {notify} = Notification.useContainer();
   useEffect(() => {
     if (members.length === 0 && !fetching) {
       fetchTeam();
@@ -92,7 +95,24 @@ export default function EditMemberContainer({
                 color="dark-1"
               />
               <Button
-                onClick={() => editMemberPermissions({id: userId, permissions})}
+                onClick={() => {
+                  editMemberPermissions({id: userId, permissions})
+                    .then(() => {
+                      notify({
+                        message:
+                          ROLE_NAMES[role] !== 'Custom'
+                            ? `${email} is now a ${ROLE_NAMES[role]}`
+                            : `${email} now has a ${ROLE_NAMES[role]} role.`,
+                      });
+                      redirect('/team');
+                    })
+                    .catch(e =>
+                      notify({
+                        message: e.message,
+                        type: 'ALERT',
+                      }),
+                    );
+                }}
                 disabled={
                   !permissions.length ||
                   R.equals(permissions, member.permissions)
