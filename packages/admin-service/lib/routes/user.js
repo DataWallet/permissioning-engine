@@ -125,7 +125,6 @@ router
     await setPermissions(userToBeEdited.id, newPermissions);
 
     const draftDeployPermissionName = 'draft:deploy';
-
     if (newPermissions.includes(draftDeployPermissionName)) {
       await send(
         GrantDraftDeployToUser.serialize({

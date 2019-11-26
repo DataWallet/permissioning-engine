@@ -1,9 +1,9 @@
 import {RevokeDraftDeployFromUser} from '@datawallet/bus-stop/lib/messages/roles';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
-import {MsgAddAccountToRole} from '../services/cosmos/messages';
 import {CosmosRevokeDraftDeployFromUserOk} from '@datawallet/bus-stop/lib/messages/cosmos';
+import {MsgAddAccountToRole} from '../services/cosmos/messages';
 
-const ADMIN_ROLE = 'Admin';
+const ADMIN_ROLE = 'admin';
 
 export default async function revokeDraftDeployFromUser(
   message,

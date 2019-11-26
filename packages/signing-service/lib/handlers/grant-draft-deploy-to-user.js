@@ -1,9 +1,9 @@
 import {GrantDraftDeployToUser} from '@datawallet/bus-stop/lib/messages/roles';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
-import {MsgAddAccountToRole} from '../services/cosmos/messages';
 import {CosmosGrantDraftDeployToUserOk} from '@datawallet/bus-stop/lib/messages/cosmos';
+import {MsgAddAccountToRole} from '../services/cosmos/messages';
 
-const ADMIN_ROLE = 'Admin';
+const ADMIN_ROLE = 'admin';
 
 export default async function grantDraftDeployToUser(
   message,
@@ -39,8 +39,6 @@ export default async function grantDraftDeployToUser(
     return;
   }
 
-  console.log({txHash});
-
   let txData;
   try {
     txData = await cosmosFetch(`txs/${txHash}`);
@@ -49,16 +47,12 @@ export default async function grantDraftDeployToUser(
     return;
   }
 
-  console.log({txData});
-
   const txDetails = {
     hash: txHash,
     blockNumber: txData.height,
     msg: txData.tx.value.msg[0].type,
     params: txData.tx.value.msg[0].value,
   };
-
-  console.log({txDetails});
 
   const msg = CosmosGrantDraftDeployToUserOk.serialize({
     userId,
