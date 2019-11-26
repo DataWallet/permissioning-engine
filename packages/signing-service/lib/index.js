@@ -51,10 +51,12 @@ createExpressApp({
     ],
     [TOPICS.GRANT_DRAFT_DEPLOY_TO_USER]: [
       clusterMiddleware,
+      walletMiddleware,
       handleGrantDraftDeployToUser,
     ],
     [TOPICS.REVOKE_DRAFT_DEPLOY_FROM_USER]: [
       clusterMiddleware,
+      walletMiddleware,
       handleRevokeDraftDeployFromUser,
     ],
   },

@@ -30,8 +30,7 @@ export default async function revokeDraftDeployFromUser(
     txHash = await sendSignedMessage(
       MsgAddAccountToRole({
         role: ADMIN_ROLE,
-        account: userId,
-        companyID: companyId,
+        account: wallet.cosmosAddress,
       }),
       wallet,
     );

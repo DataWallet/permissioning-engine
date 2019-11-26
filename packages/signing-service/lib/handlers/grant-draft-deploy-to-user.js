@@ -30,8 +30,7 @@ export default async function grantDraftDeployToUser(
     txHash = await sendSignedMessage(
       MsgAddAccountToRole({
         role: ADMIN_ROLE,
-        account: userId,
-        companyID: companyId,
+        account: wallet.cosmosAddress,
       }),
       wallet,
     );
@@ -39,6 +38,8 @@ export default async function grantDraftDeployToUser(
     log.error(e);
     return;
   }
+
+  console.log({txHash});
 
   let txData;
   try {
@@ -48,12 +49,16 @@ export default async function grantDraftDeployToUser(
     return;
   }
 
+  console.log({txData});
+
   const txDetails = {
     hash: txHash,
     blockNumber: txData.height,
     msg: txData.tx.value.msg[0].type,
     params: txData.tx.value.msg[0].value,
   };
+
+  console.log({txDetails});
 
   const msg = CosmosGrantDraftDeployToUserOk.serialize({
     userId,
