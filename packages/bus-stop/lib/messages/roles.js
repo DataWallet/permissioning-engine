@@ -22,7 +22,7 @@ export const GrantDraftDeployToUser = {
    *
    * @returns {{topic: string, body: GrantDraftDeployToUser, correlationId: string}}
    */
-  serialize: ({userId, correlationId, companyId}) => {
+  serialize: ({userId, companyId, correlationId}) => {
     return {
       topic: GRANT_DRAFT_DEPLOY_TO_USER,
       correlationId,
