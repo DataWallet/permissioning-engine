@@ -65,7 +65,7 @@ export default function DataObjectForm({
         >
           <FormField
             disabled={Boolean(id)}
-            placeholder="Data Object ID"
+            placeholder="External ID"
             value={externalId}
             name="externalId"
             onChange={onInputChange}
@@ -115,7 +115,7 @@ DataObjectForm.defaultProps = {
   id: '',
   title: '',
   description: '',
-  dataObjectId: '',
+  externalId: '',
 };
 
 DataObjectForm.propTypes = {

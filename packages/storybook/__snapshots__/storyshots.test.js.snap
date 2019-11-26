@@ -7733,7 +7733,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
               disabled={false}
               value=""
             >
-              Data Object ID
+              External ID
             </span>
             <input
               autoComplete={null}
@@ -9041,7 +9041,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
               disabled={false}
               value=""
             >
-              Data Object ID
+              External ID
             </span>
             <input
               autoComplete={null}
