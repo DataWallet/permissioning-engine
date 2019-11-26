@@ -13,6 +13,7 @@ const DEFAULT_FORM = {
   title: '',
   description: '',
   externalId: '',
+  ccpaPITag: '',
   selectedDataSources: [],
 };
 
