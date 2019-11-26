@@ -4,7 +4,7 @@ import {getAllByCompanyId} from '../models/third-party-integrations';
 
 import * as trello from './trello';
 import * as salesforce from './salesforce';
-import * as webhooks from './webhooks';
+import * as webhooks from './webhook';
 import * as hubspot from './hubspot';
 
 const providers = {trello, salesforce, webhooks, hubspot};
