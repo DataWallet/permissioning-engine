@@ -37,6 +37,7 @@ export function useSyncedTheme() {
     backgroundImage: false,
   });
   const [theme, setTheme] = useState(makeTheme(readLocalTheme()));
+  const [error, setError] = useState(null);
 
   const companyId = R.prop('id', company);
   const updateTheme = useCallback(
@@ -143,7 +144,7 @@ export function useSyncedTheme() {
           const cdnURL = url.replace(CDN_RE, 'https://$1');
           saveTheme({[type]: `${cdnURL}/${fields.key}`});
         } catch (e) {
-          // TODO: retry?
+          setError(e);
         } finally {
           setUploadingImages(R.assoc(type, false));
         }
@@ -162,6 +163,7 @@ export function useSyncedTheme() {
     saveTheme,
     saveImage,
     uploadingImages,
+    error,
   };
 }
 
