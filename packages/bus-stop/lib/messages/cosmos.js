@@ -222,7 +222,10 @@ export const CosmosUpdateRequestStatusOK = {
   validate: validatorFactory(cosmosUpdateRequestStatusOkSchema),
 };
 
-const {GRANT_DRAFT_DEPLOY_TO_USER, REVOKE_DRAFT_DEPLOY_FROM_USER} = TOPICS;
+const {
+  COSMOS_GRANT_DRAFT_DEPLOY_TO_USER_OK,
+  COSMOS_REVOKE_DRAFT_DEPLOY_FROM_USER_OK,
+} = TOPICS;
 
 const cosmosGrantDraftDeployToUserOkSchema = {
   allOf: [
@@ -245,7 +248,7 @@ export const CosmosGrantDraftDeployToUserOk = {
    */
   serialize: ({companyId, correlationId, txDetails, userId}) => {
     return {
-      topic: GRANT_DRAFT_DEPLOY_TO_USER,
+      topic: COSMOS_GRANT_DRAFT_DEPLOY_TO_USER_OK,
       correlationId,
       body: {
         companyId,
@@ -288,7 +291,7 @@ export const CosmosRevokeDraftDeployFromUserOk = {
    */
   serialize: ({companyId, correlationId, txDetails, userId}) => {
     return {
-      topic: REVOKE_DRAFT_DEPLOY_FROM_USER,
+      topic: COSMOS_REVOKE_DRAFT_DEPLOY_FROM_USER_OK,
       correlationId,
       body: {
         companyId,
