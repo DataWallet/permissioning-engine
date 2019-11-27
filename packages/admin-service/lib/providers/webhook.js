@@ -58,7 +58,7 @@ async function handleRequest({
   const jwtOptions = {
     algorithm: 'ES512',
   };
-  const webhookURL = `${DATA_UPLOAD_SERVICE_URL}/${requestId}`;
+  const dataUploadUrl = `${DATA_UPLOAD_SERVICE_URL}/${requestId}`;
 
   await createPendingRequest({
     externalId: v4(),
@@ -79,7 +79,7 @@ async function handleRequest({
       body: JSON.stringify({
         ...commonOptions,
         lookupData,
-        webhookURL,
+        dataUploadUrl,
         passthrough: jsonwebtoken.sign(commonOptions, privateKey, jwtOptions),
       }),
     });
@@ -95,7 +95,7 @@ async function handleRequest({
       },
       body: JSON.stringify({
         ...commonOptions,
-        webhookURL,
+        dataUploadUrl: action === ACTIONS.DELETE ? undefined : dataUploadUrl,
         dataPoints: allDataPoints.map(({name, dataObjectId}) => ({
           name,
           dataObjectId,
@@ -112,7 +112,7 @@ async function handleRequest({
     },
     body: JSON.stringify({
       ...commonOptions,
-      webhookURL,
+      dataUploadUrl,
       dataPoints: allDataPoints
         .filter(({id}) => dataPoints.indexOf(id) !== -1)
         .map(({name, dataObjectId}) => ({
@@ -127,4 +127,5 @@ async function handleRequest({
 export const ACTION_HANDLERS = {
   [ACTIONS.DOWNLOAD]: handleRequest,
   [ACTIONS.DELETE]: handleRequest,
+  [ACTIONS.LOOKUP]: handleRequest,
 };
