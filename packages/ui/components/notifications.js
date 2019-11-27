@@ -42,7 +42,7 @@ export default function Notification({onDismiss, notifications}) {
   return (
     <Container>
       <AnimatePresence initial={false}>
-        {notifications.map(({id, type, icon, message}, index) => (
+        {notifications.map(({id, type = 'SUCCESS', icon, message}, index) => (
           <motion.div
             key={id}
             positionTransition

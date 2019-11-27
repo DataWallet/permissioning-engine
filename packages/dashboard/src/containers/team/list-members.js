@@ -11,6 +11,7 @@ import FormattedText from '@datawallet/ui/components/formatted-text';
 import ConfirmModal from '@datawallet/ui/modals/confirm';
 import Team from '../../state/team';
 import User from '../../state/user';
+import Notification from '../../state/notifications';
 
 function ListMembersContainer({history: {push: redirect}}) {
   const {user} = User.useContainer();
@@ -22,6 +23,7 @@ function ListMembersContainer({history: {push: redirect}}) {
     deleteMember,
   } = Team.useContainer();
   const [removingUser, setRemovingUser] = useState(null);
+  const {notify} = Notification.useContainer();
 
   useEffect(() => {
     if (!fetching && !members.length) {
@@ -89,7 +91,22 @@ function ListMembersContainer({history: {push: redirect}}) {
                                 defaultMessage="Resend"
                               />
                             ),
-                            onClick: () => inviteMember({email, permissions}),
+                            onClick: () => {
+                              inviteMember({email, permissions})
+                                .then(() => {
+                                  notify({
+                                    message: 'Invitation resent successfully',
+                                    type: 'SUCCESS',
+                                  });
+                                  redirect('/team');
+                                })
+                                .catch(e =>
+                                  notify({
+                                    message: e.message,
+                                    type: 'ALERT',
+                                  }),
+                                );
+                            },
                           },
                           {
                             id: 'revoke',
@@ -141,8 +158,15 @@ function ListMembersContainer({history: {push: redirect}}) {
           cancelText="Keep them"
           onDismiss={() => setRemovingUser(null)}
           onConfirm={async () => {
-            await deleteMember({id: removingUser.id});
-            setRemovingUser(null);
+            deleteMember({id: removingUser.id})
+              .then(() => {
+                notify({
+                  message: 'User removed successfully!',
+                  type: 'SUCCESS',
+                });
+                setRemovingUser(null);
+              })
+              .catch(e => notify({message: e.message, type: 'ALERT'}));
           }}
           renderHeader={() => (
             <FormattedText

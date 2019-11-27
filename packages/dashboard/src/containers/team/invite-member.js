@@ -17,6 +17,7 @@ import FormattedText from '@datawallet/ui/components/formatted-text';
 import FormField from '@datawallet/ui/components/form-field';
 import AutoComplete from '@datawallet/ui/components//select';
 import Team from '../../state/team';
+import Notification from '../../state/notifications';
 
 const StyledLink = styled(Link)`
   color: ${props => props.theme.global.colors['dark-2']};
@@ -32,6 +33,7 @@ export default function InviteMemberContainer({history: {push: redirect}}) {
   const [emailError, setEmailError] = useState(null);
   const [role, setRole] = useState(DEFAULT_ROLE);
   const [permissions, setPermissions] = useState(DEFAULT_PERMISSIONS);
+  const {notify} = Notification.useContainer();
 
   useEffect(() => {
     if (role !== 'custom') {
@@ -69,11 +71,22 @@ export default function InviteMemberContainer({history: {push: redirect}}) {
               />
               <Button
                 disabled={emailError || !email || !permissions.length}
-                onClick={() =>
-                  inviteMember({email, permissions}).then(() =>
-                    redirect('/team'),
-                  )
-                }
+                onClick={() => {
+                  inviteMember({email, permissions})
+                    .then(() => {
+                      notify({
+                        message: 'Invitation sent successfully',
+                        type: 'SUCCESS',
+                      });
+                      redirect('/team');
+                    })
+                    .catch(e =>
+                      notify({
+                        message: e.message,
+                        type: 'ALERT',
+                      }),
+                    );
+                }}
                 primary
                 label={
                   <FormattedText

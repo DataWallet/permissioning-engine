@@ -18,11 +18,11 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
         disabled={false}
+        onClick={[Function]}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
           onBlur={[Function]}
-          onClick={[Function]}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -41,11 +41,11 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 cQpePc sc-bwzfXH fWiwzu"
         disabled={false}
+        onClick={[Function]}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
           onBlur={[Function]}
-          onClick={[Function]}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -64,11 +64,11 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
         disabled={true}
+        onClick={null}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
           onBlur={[Function]}
-          onClick={null}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -87,11 +87,11 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 cQpePc sc-bwzfXH isAOSX"
         disabled={true}
+        onClick={null}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
           onBlur={[Function]}
-          onClick={null}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -110,11 +110,11 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 btZOKq sc-bwzfXH bPNHik"
         disabled={false}
+        onClick={[Function]}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
           onBlur={[Function]}
-          onClick={[Function]}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -133,11 +133,11 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 gTxMM sc-bwzfXH bHtVNS"
         disabled={false}
+        onClick={[Function]}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
           onBlur={[Function]}
-          onClick={[Function]}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -156,11 +156,11 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 btZOKq sc-bwzfXH jNrsIw"
         disabled={true}
+        onClick={null}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
           onBlur={[Function]}
-          onClick={null}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -179,11 +179,11 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 gTxMM sc-bwzfXH isAOSX"
         disabled={true}
+        onClick={null}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
           onBlur={[Function]}
-          onClick={null}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -245,11 +245,11 @@ exports[`Storyshots Components/Button Async Buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
         disabled={false}
+        onClick={[Function]}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
           onBlur={[Function]}
-          onClick={[Function]}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -268,11 +268,11 @@ exports[`Storyshots Components/Button Async Buttons 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
         disabled={true}
+        onClick={null}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
           onBlur={[Function]}
-          onClick={null}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -392,11 +392,11 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 <div
                   className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -654,11 +654,11 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 <div
                   className="StyledBox-sc-13pk1d4-0 gTxMM sc-bwzfXH bHtVNS"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -678,11 +678,11 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 <div
                   className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -4474,13 +4474,13 @@ exports[`Storyshots Modals/Confirm Alert 1`] = `
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
+                    data-test-id="undefined-cancel-btn"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 ooFkS sc-bdVaJa kmMYJA"
-                      data-test-id="undefined-cancel-btn"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -4528,13 +4528,13 @@ exports[`Storyshots Modals/Confirm Alert 1`] = `
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 huPmvm sc-bwzfXH bHtVNS"
+                    data-test-id="undefined-cancel-btn"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
-                      data-test-id="undefined-cancel-btn"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -4551,13 +4551,13 @@ exports[`Storyshots Modals/Confirm Alert 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 bVohSC sc-bwzfXH eSLPHi"
                     color="white"
+                    data-test-id="undefined-confirm-btn"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
-                      data-test-id="undefined-confirm-btn"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -4662,13 +4662,13 @@ exports[`Storyshots Modals/Confirm Custom buttons 1`] = `
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
+                    data-test-id="undefined-cancel-btn"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 ooFkS sc-bdVaJa kmMYJA"
-                      data-test-id="undefined-cancel-btn"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -4716,13 +4716,13 @@ exports[`Storyshots Modals/Confirm Custom buttons 1`] = `
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 huPmvm sc-bwzfXH bHtVNS"
+                    data-test-id="undefined-cancel-btn"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
-                      data-test-id="undefined-cancel-btn"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -4738,13 +4738,13 @@ exports[`Storyshots Modals/Confirm Custom buttons 1`] = `
                   </div>
                   <div
                     className="StyledBox-sc-13pk1d4-0 cmWXih sc-bwzfXH iWFvjw"
+                    data-test-id="undefined-confirm-btn"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
-                      data-test-id="undefined-confirm-btn"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -4849,13 +4849,13 @@ exports[`Storyshots Modals/Confirm Default 1`] = `
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
+                    data-test-id="undefined-cancel-btn"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 ooFkS sc-bdVaJa kmMYJA"
-                      data-test-id="undefined-cancel-btn"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -4903,13 +4903,13 @@ exports[`Storyshots Modals/Confirm Default 1`] = `
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 huPmvm sc-bwzfXH bHtVNS"
+                    data-test-id="undefined-cancel-btn"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
-                      data-test-id="undefined-cancel-btn"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -4925,13 +4925,13 @@ exports[`Storyshots Modals/Confirm Default 1`] = `
                   </div>
                   <div
                     className="StyledBox-sc-13pk1d4-0 cmWXih sc-bwzfXH iWFvjw"
+                    data-test-id="undefined-confirm-btn"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
-                      data-test-id="undefined-confirm-btn"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -5036,13 +5036,13 @@ exports[`Storyshots Modals/Confirm Double Confirm 1`] = `
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
+                    data-test-id="undefined-cancel-btn"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 ooFkS sc-bdVaJa kmMYJA"
-                      data-test-id="undefined-cancel-btn"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -5126,13 +5126,13 @@ exports[`Storyshots Modals/Confirm Double Confirm 1`] = `
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 huPmvm sc-bwzfXH bHtVNS"
+                    data-test-id="undefined-cancel-btn"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
-                      data-test-id="undefined-cancel-btn"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -5149,13 +5149,13 @@ exports[`Storyshots Modals/Confirm Double Confirm 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 bVohSC sc-bwzfXH jNrsIw"
                     color="white"
+                    data-test-id="undefined-confirm-btn"
                     disabled={true}
+                    onClick={null}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
-                      data-test-id="undefined-confirm-btn"
                       onBlur={[Function]}
-                      onClick={null}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -5282,11 +5282,11 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 ooFkS sc-bdVaJa kmMYJA"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -5423,11 +5423,11 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
                 <div
                   className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -5618,11 +5618,11 @@ exports[`Storyshots Modals/Tx Details With Long Strings 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 ooFkS sc-bdVaJa kmMYJA"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -5759,11 +5759,11 @@ exports[`Storyshots Modals/Tx Details With Long Strings 1`] = `
                 <div
                   className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -6357,11 +6357,11 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       <div
                         className="StyledBox-sc-13pk1d4-0 gTxMM sc-bwzfXH bHtVNS"
                         disabled={false}
+                        onClick={[Function]}
                       >
                         <button
                           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                           onBlur={[Function]}
-                          onClick={[Function]}
                           onFocus={[Function]}
                           onMouseOut={[Function]}
                           onMouseOver={[Function]}
@@ -6382,11 +6382,11 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                     <div
                       className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -6546,11 +6546,11 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       <div
                         className="StyledBox-sc-13pk1d4-0 gTxMM sc-bwzfXH bHtVNS"
                         disabled={false}
+                        onClick={[Function]}
                       >
                         <button
                           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                           onBlur={[Function]}
-                          onClick={[Function]}
                           onFocus={[Function]}
                           onMouseOut={[Function]}
                           onMouseOver={[Function]}
@@ -6571,11 +6571,11 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                     <div
                       className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -6833,11 +6833,11 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                     <div
                       className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -7188,11 +7188,11 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                     <div
                       className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -7588,11 +7588,11 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create category 1`] = `
               <div
                 className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
                 disabled={false}
+                onClick={[Function]}
               >
                 <button
                   className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                   onBlur={[Function]}
-                  onClick={[Function]}
                   onFocus={[Function]}
                   onMouseOut={[Function]}
                   onMouseOver={[Function]}
@@ -7667,11 +7667,11 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
         <div
           className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
           disabled={false}
+          onClick={[Function]}
         >
           <button
             className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
             onBlur={[Function]}
-            onClick={[Function]}
             onFocus={[Function]}
             onMouseOut={[Function]}
             onMouseOver={[Function]}
@@ -7964,11 +7964,11 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
               <div
                 className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
                 disabled={false}
+                onClick={[Function]}
               >
                 <button
                   className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                   onBlur={[Function]}
-                  onClick={[Function]}
                   onFocus={[Function]}
                   onMouseOut={[Function]}
                   onMouseOver={[Function]}
@@ -8501,11 +8501,11 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                     <div
                       className="StyledBox-sc-13pk1d4-0 gTxMM sc-bwzfXH bHtVNS sc-fBuWsC lotiSJ"
                       disabled={false}
+                      onClick={[Function]}
                     >
                       <button
                         className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                         onBlur={[Function]}
-                        onClick={[Function]}
                         onFocus={[Function]}
                         onMouseOut={[Function]}
                         onMouseOver={[Function]}
@@ -8564,11 +8564,11 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                       <div
                         className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
                         disabled={false}
+                        onClick={[Function]}
                       >
                         <button
                           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                           onBlur={[Function]}
-                          onClick={[Function]}
                           onFocus={[Function]}
                           onMouseOut={[Function]}
                           onMouseOver={[Function]}
@@ -8642,11 +8642,11 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                         <div
                           className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
                           disabled={false}
+                          onClick={[Function]}
                         >
                           <button
                             className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                             onBlur={[Function]}
-                            onClick={[Function]}
                             onFocus={[Function]}
                             onMouseOut={[Function]}
                             onMouseOver={[Function]}
@@ -8722,11 +8722,11 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                         <div
                           className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
                           disabled={false}
+                          onClick={[Function]}
                         >
                           <button
                             className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                             onBlur={[Function]}
-                            onClick={[Function]}
                             onFocus={[Function]}
                             onMouseOut={[Function]}
                             onMouseOver={[Function]}
@@ -8898,11 +8898,11 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit category 1`] = `
           <div
             className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
             disabled={false}
+            onClick={[Function]}
           >
             <button
               className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
               onBlur={[Function]}
-              onClick={[Function]}
               onFocus={[Function]}
               onMouseOut={[Function]}
               onMouseOver={[Function]}
@@ -8975,11 +8975,11 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
         <div
           className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
           disabled={false}
+          onClick={[Function]}
         >
           <button
             className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
             onBlur={[Function]}
-            onClick={[Function]}
             onFocus={[Function]}
             onMouseOut={[Function]}
             onMouseOver={[Function]}
@@ -9272,11 +9272,11 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit section description
               <div
                 className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
                 disabled={false}
+                onClick={[Function]}
               >
                 <button
                   className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                   onBlur={[Function]}
-                  onClick={[Function]}
                   onFocus={[Function]}
                   onMouseOut={[Function]}
                   onMouseOver={[Function]}
@@ -9398,12 +9398,12 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Connection missing 
             <div
               className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
               disabled={false}
+              onClick={[Function]}
               size="large"
             >
               <button
                 className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                 onBlur={[Function]}
-                onClick={[Function]}
                 onFocus={[Function]}
                 onMouseOut={[Function]}
                 onMouseOver={[Function]}
@@ -10139,12 +10139,12 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
             <div
               className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
               disabled={false}
+              onClick={[Function]}
               size="large"
             >
               <button
                 className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                 onBlur={[Function]}
-                onClick={[Function]}
                 onFocus={[Function]}
                 onMouseOut={[Function]}
                 onMouseOver={[Function]}
@@ -10903,12 +10903,12 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
             <div
               className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
               disabled={false}
+              onClick={[Function]}
               size="large"
             >
               <button
                 className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                 onBlur={[Function]}
-                onClick={[Function]}
                 onFocus={[Function]}
                 onMouseOut={[Function]}
                 onMouseOver={[Function]}
@@ -12035,11 +12035,11 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - Empty 1`] = `
                 <div
                   className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH jNrsIw"
                   disabled={true}
+                  onClick={null}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                     onBlur={[Function]}
-                    onClick={null}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -12059,11 +12059,11 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - Empty 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
                     disabled={true}
+                    onClick={null}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                       onBlur={[Function]}
-                      onClick={null}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -12189,11 +12189,11 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1
                 <div
                   className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH jNrsIw"
                   disabled={true}
+                  onClick={null}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                     onBlur={[Function]}
-                    onClick={null}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -12213,11 +12213,11 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1
                   <div
                     className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
                     disabled={true}
+                    onClick={null}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                       onBlur={[Function]}
-                      onClick={null}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -12338,11 +12338,11 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
               <div
                 className="StyledBox-sc-13pk1d4-0 jiBgGV sc-bwzfXH bHtVNS"
                 disabled={false}
+                onClick={[Function]}
               >
                 <button
                   className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                   onBlur={[Function]}
-                  onClick={[Function]}
                   onFocus={[Function]}
                   onMouseOut={[Function]}
                   onMouseOver={[Function]}
@@ -12370,11 +12370,11 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 hkHuJq sc-bwzfXH jjMsVw"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -12400,11 +12400,11 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 jGLiwe sc-bwzfXH jjMsVw"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -12515,11 +12515,11 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
               <div
                 className="StyledBox-sc-13pk1d4-0 jiBgGV sc-bwzfXH bHtVNS"
                 disabled={false}
+                onClick={[Function]}
               >
                 <button
                   className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                   onBlur={[Function]}
-                  onClick={[Function]}
                   onFocus={[Function]}
                   onMouseOut={[Function]}
                   onMouseOver={[Function]}
@@ -12547,11 +12547,11 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 hkHuJq sc-bwzfXH jjMsVw"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -12577,11 +12577,11 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 jGLiwe sc-bwzfXH jjMsVw"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -12672,11 +12672,11 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
               <div
                 className="StyledBox-sc-13pk1d4-0 dEMaqB sc-bwzfXH jjMsVw"
                 disabled={false}
+                onClick={[Function]}
               >
                 <button
                   className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                   onBlur={[Function]}
-                  onClick={[Function]}
                   onFocus={[Function]}
                   onMouseOut={[Function]}
                   onMouseOver={[Function]}
@@ -12993,11 +12993,11 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 bjubTJ sc-bwzfXH iWFvjw"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -13117,11 +13117,11 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 bjubTJ sc-bwzfXH iWFvjw"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -13292,11 +13292,11 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 AjHta sc-bwzfXH bHtVNS"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -13312,11 +13312,11 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 jGLiwe sc-bwzfXH jNrsIw"
                     disabled={true}
+                    onClick={null}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                       onBlur={[Function]}
-                      onClick={null}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -13430,11 +13430,11 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                 <div
                   className="StyledBox-sc-13pk1d4-0 kCHbcv sc-bwzfXH jjMsVw"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -13451,11 +13451,11 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                   className="StyledBox-sc-13pk1d4-0 btZOKq sc-bwzfXH bPNHik"
                   color="dark-4"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -13603,11 +13603,11 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                 <div
                   className="StyledBox-sc-13pk1d4-0 AjHta sc-bwzfXH bHtVNS"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -13623,11 +13623,11 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                 <div
                   className="StyledBox-sc-13pk1d4-0 jGLiwe sc-bwzfXH jjMsVw"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -13775,11 +13775,11 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                 <div
                   className="StyledBox-sc-13pk1d4-0 AjHta sc-bwzfXH bHtVNS"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -13795,11 +13795,11 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                 <div
                   className="StyledBox-sc-13pk1d4-0 jGLiwe sc-bwzfXH jjMsVw"
                   disabled={false}
+                  onClick={[Function]}
                 >
                   <button
                     className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                     onBlur={[Function]}
-                    onClick={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
                     onMouseOver={[Function]}
@@ -14326,11 +14326,11 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
       <div
         className="StyledBox-sc-13pk1d4-0 BwhWM sc-bwzfXH jjMsVw"
         disabled={false}
+        onClick={[Function]}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
           onBlur={[Function]}
-          onClick={[Function]}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -14847,11 +14847,11 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 BwhWM sc-bwzfXH jNrsIw"
         disabled={true}
+        onClick={null}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
           onBlur={[Function]}
-          onClick={null}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -15368,11 +15368,11 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
       <div
         className="StyledBox-sc-13pk1d4-0 BwhWM sc-bwzfXH jjMsVw"
         disabled={false}
+        onClick={[Function]}
       >
         <button
           className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
           onBlur={[Function]}
-          onClick={[Function]}
           onFocus={[Function]}
           onMouseOut={[Function]}
           onMouseOver={[Function]}
@@ -15490,11 +15490,11 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 iIXOkV sc-bwzfXH jjMsVw"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -15600,11 +15600,11 @@ exports[`Storyshots Screens/Identity unverified 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
@@ -15816,11 +15816,11 @@ exports[`Storyshots Screens/Identity verified 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
                     disabled={false}
+                    onClick={[Function]}
                   >
                     <button
                       className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
                       onBlur={[Function]}
-                      onClick={[Function]}
                       onFocus={[Function]}
                       onMouseOut={[Function]}
                       onMouseOver={[Function]}
