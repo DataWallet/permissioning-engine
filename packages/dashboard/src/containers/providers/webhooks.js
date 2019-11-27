@@ -4,6 +4,7 @@ import {withRouter} from 'react-router-dom';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import {isURL} from 'validator';
 import * as R from 'ramda';
+import {isLive} from '@datawallet/constants/environment';
 import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
 import DataRequest from '@datawallet/ui/components/dashboard/integrations/data-request';
 import {
@@ -42,7 +43,7 @@ function WebhooksProvider({match: {params}}) {
   }, [apiSettings, requestType]);
 
   useEffect(() => {
-    const valid = !url || isURL(url);
+    const valid = !url || isURL(url, isLive ? null : {require_tld: false});
     setInputError(valid ? null : 'Not a valid URL');
   }, [url]);
 
@@ -56,11 +57,21 @@ function WebhooksProvider({match: {params}}) {
     [ACTIONS.LOOKUP]: LookupRequests,
   };
 
+  let payloadStr = '';
+  if (requestType === ACTIONS.LOOKUP) {
+    payloadStr = '"lookupData": <object[]>';
+  } else {
+    payloadStr = '"dataPoints": <object[]>';
+  }
+
   const PAYLOAD_EXAMPLE = `\`\`\`json
 {
-  "key1": <string>,
-  "key2": <integer>,
-  "signature": <string>
+  "requestId": <uuid>,
+  "correlationId": <uuid>,
+  "userId": <uuid>,
+  "action": "${requestType}",
+  ${payloadStr}
+  "passthrough": <string>
 }\`\`\``;
 
   return (
@@ -82,8 +93,8 @@ function WebhooksProvider({match: {params}}) {
           return (
             <Component
               companyName={company.name}
-              generatedSuccessURL={`${ADMIN_SERVICE_URL}/webhooks/todo`}
-              generatedFailureURL={`${ADMIN_SERVICE_URL}/webhooks/todo`}
+              generatedSuccessURL={`${ADMIN_SERVICE_URL}/webhooks/${company.id}`}
+              generatedFailureURL={`${ADMIN_SERVICE_URL}/webhooks/${company.id}`}
               userChosenURL={url}
               inputError={inputError}
               onChangeURL={setUrl}
