@@ -24,6 +24,7 @@ const Section = styled(Box).attrs(() => ({
 `;
 
 const DownloadBaseId = `integrations.providers.webhooks.download`;
+
 export function DownloadRequests({
   generatedSuccessURL,
   userChosenURL,
@@ -83,7 +84,7 @@ export function DownloadRequests({
           size="medium"
           color="dark-2"
           id={`${DownloadBaseId}.select-final-column-description`}
-          defaultMessage="`POST` this URL to indicate that the data is ready for the user to download. Datawallet will automatically notify the user and provide them with a link to their data file."
+          defaultMessage="`POST` this URL to indicate that the data is ready for the user to download. Datawallet will automatically notify the user and provide them with a link to their data file. Make sure to include the `passthrough` object that was sent originally otherwise the request will be rejected."
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
