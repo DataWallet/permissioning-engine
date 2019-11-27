@@ -53,6 +53,7 @@ async function handleRequest({
     requestId,
     correlationId,
     userId,
+    companyId,
   };
   const jwtOptions = {
     algorithm: 'ES512',
@@ -125,4 +126,5 @@ async function handleRequest({
 
 export const ACTION_HANDLERS = {
   [ACTIONS.DOWNLOAD]: handleRequest,
+  [ACTIONS.DELETE]: handleRequest,
 };
