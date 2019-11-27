@@ -65,7 +65,6 @@ export default function DataObjectForm({
           pad={{horizontal: 'large', vertical: 'medium'}}
         >
           <FormField
-            disabled={Boolean(id)}
             placeholder="External ID"
             value={externalId}
             name="externalId"
@@ -78,7 +77,6 @@ export default function DataObjectForm({
           pad={{horizontal: 'large', vertical: 'medium'}}
         >
           <FormField
-            disabled={Boolean(id)}
             placeholder="CCPA PI Tag"
             value={ccpaPITag}
             name="ccpaPITag"
