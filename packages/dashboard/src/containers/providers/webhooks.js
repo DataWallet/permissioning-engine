@@ -70,6 +70,7 @@ function WebhooksProvider({match: {params}}) {
   "correlationId": <uuid>,
   "userId": <uuid>,
   "action": "${requestType}",
+  "dataUploadUrl": <string>,
   ${payloadStr}
   "passthrough": <string>
 }\`\`\``;
