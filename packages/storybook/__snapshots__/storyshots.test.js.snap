@@ -6440,7 +6440,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 Olwon"
                     >
-                      PNG or JPG 480x300 works best
+                      PNG or JPG 1920x1080 works best
                     </span>
                   </div>
                   <div
@@ -15469,7 +15469,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                   className="StyledText-sc-1sadyjn-0 blZDcL"
                   size="large"
                 >
-                  A data lookup can take up to 45 days to complete. If we find data you’ll be able to choose to download a copy or request for us delete it.
+                  A data lookup can take up to 45 days to complete. If we find data you’ll be able to choose to download a copy or request for us to delete it
                 </span>
               </div>
             </div>
