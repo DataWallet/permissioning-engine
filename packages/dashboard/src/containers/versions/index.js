@@ -3,6 +3,8 @@ import {Route, Redirect} from 'react-router-dom';
 import {withRouter} from 'react-router';
 import * as R from 'ramda';
 
+import useInterval from '@datawallet/ui/hooks/use-interval';
+
 import Versions from '@datawallet/ui/screens/admin/versions';
 import Content from '@datawallet/ui/components/dashboard/content';
 import ListView from '@datawallet/ui/screens/admin/versions/list-view';
@@ -73,6 +75,7 @@ function DeployContainer({history: {push: redirect}}) {
     fetchDataSources,
     fetchDataDisplayOrder,
   ]);
+  useInterval(() => fetchDrafts({companyId: company.id}), 5000);
 
   useEffect(() => {
     if (company) {
@@ -187,13 +190,13 @@ function DeployContainer({history: {push: redirect}}) {
     });
     setForm(DEFAULT_FORM);
     redirect('/history/versions', {tab: 'versions'});
-    notify({message: 'Deployed successfully!', type: 'SUCCESS'});
+    notify({message: 'Deployment is in progress!', type: 'SUCCESS'});
   };
 
   const handleVersionRestore = async ({password, id}) => {
     await restore({password, versionId: id});
     fetchEverything();
-    notify({message: 'Version restored!', type: 'SUCCESS'});
+    notify({message: 'Version is being restored!', type: 'SUCCESS'});
   };
 
   const Components = {
