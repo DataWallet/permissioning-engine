@@ -5,6 +5,7 @@ import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {
   NewPublishedDraft,
   PublishedDraftSuccess,
+  PublishedDraftError,
 } from '@datawallet/bus-stop/lib/messages/draft';
 import {getDataSources} from '../methods/data-sources';
 import {getDataPointGroups} from '../methods/data-point-groups';
@@ -296,7 +297,7 @@ export default async function handleNewPublishedDraft(
     }
     await send(PublishedDraftSuccess.serialize(draft));
   } catch (e) {
-    log.error(e);
+    await send(PublishedDraftError.serialize({draft, error: e.message}));
     return;
   }
 
