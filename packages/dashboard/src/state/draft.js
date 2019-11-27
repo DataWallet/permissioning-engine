@@ -1,12 +1,18 @@
-import {useState, useCallback} from 'react';
+import {useState, useCallback, useEffect} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import Authentication from './authentication';
 
 export function useDraft() {
-  const {fetch} = Authentication.useContainer();
+  const {fetch, authenticated} = Authentication.useContainer();
   const [drafts, setDrafts] = useState({});
   const [fetching, setFetching] = useState(false);
+
+  useEffect(() => {
+    if (!authenticated && Object.keys(drafts).length) {
+      setDrafts({});
+    }
+  }, [authenticated, drafts]);
 
   const fetchDrafts = useCallback(async () => {
     setFetching(true);

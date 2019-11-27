@@ -1,13 +1,19 @@
-import {useState, useCallback} from 'react';
+import {useState, useCallback, useEffect} from 'react';
 import {createContainer} from 'unstated-next';
 import Authentication from './authentication';
 import Company from './company';
 
 export function useTeam() {
-  const {fetch} = Authentication.useContainer();
+  const {fetch, authenticated} = Authentication.useContainer();
   const {company} = Company.useContainer();
   const [members, setMembers] = useState([]);
   const [fetching, setFetching] = useState(false);
+
+  useEffect(() => {
+    if (!authenticated && members.length) {
+      setMembers([]);
+    }
+  }, [authenticated, members.length]);
 
   const fetchTeam = useCallback(async () => {
     if (!company || fetching) {

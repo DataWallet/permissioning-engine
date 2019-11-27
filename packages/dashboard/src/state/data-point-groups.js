@@ -1,4 +1,4 @@
-import {useState, useCallback} from 'react';
+import {useState, useCallback, useEffect} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import DataDisplayOrder from './data-display-order';
@@ -6,7 +6,7 @@ import Company from './company';
 import Authentication from './authentication';
 
 export function useDataPointGroups() {
-  const {fetch} = Authentication.useContainer();
+  const {fetch, authenticated} = Authentication.useContainer();
   const [dataPointGroups, setDataPointGroups] = useState({});
   const [allDataPointGroups, setAllDataPointGroups] = useState(null);
   const {
@@ -16,6 +16,13 @@ export function useDataPointGroups() {
   const [fetching, setFetching] = useState(false);
   const {company} = Company.useContainer();
   const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
+
+  useEffect(() => {
+    if (!authenticated && Object.keys(dataPointGroups).length) {
+      setDataPointGroups({});
+      setAllDataPointGroups(null);
+    }
+  }, [authenticated, dataPointGroups]);
 
   const fetchDataPointGroups = useCallback(async () => {
     const response = await fetch(`/data_point_groups`);

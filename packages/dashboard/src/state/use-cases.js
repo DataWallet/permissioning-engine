@@ -1,4 +1,4 @@
-import {useState, useCallback} from 'react';
+import {useState, useCallback, useEffect} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import UseCaseCategories from './use-case-categories';
@@ -9,11 +9,18 @@ export function useUseCase() {
     categories,
     editUseCasesDisplayOrder,
   } = UseCaseCategories.useContainer();
-  const {fetch} = Authentication.useContainer();
+  const {fetch, authenticated} = Authentication.useContainer();
   const [useCases, setUseCases] = useState({});
   const [allUseCases, setAllUseCases] = useState([]);
   const [useCase, setUseCase] = useState(null);
   const [fetching, setFetching] = useState(false);
+
+  useEffect(() => {
+    if (!authenticated && Object.keys(useCases).length) {
+      setUseCases({});
+      setAllUseCases(null);
+    }
+  }, [authenticated, useCases]);
 
   const fetchUseCase = useCallback(
     async ({id, useCaseCategoryId}) => {

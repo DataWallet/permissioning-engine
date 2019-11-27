@@ -1,4 +1,4 @@
-import {useState, useCallback} from 'react';
+import {useState, useCallback, useEffect} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import {ACTIONS} from '@datawallet/constants/cosmos';
@@ -12,7 +12,7 @@ const DEFAULT_SETTINGS = {
   permissions: {},
 };
 export function useCompany() {
-  const {fetch} = Authentication.useContainer();
+  const {fetch, authenticated} = Authentication.useContainer();
   const {user} = User.useContainer();
   const [company, setCompany] = useState(null);
   const [fetching, setFetching] = useState(false);
@@ -20,6 +20,15 @@ export function useCompany() {
   const [apiSettings, setApiSettings] = useState({
     default: DEFAULT_SETTINGS,
   });
+
+  useEffect(() => {
+    if (!authenticated && company) {
+      setCompany(null);
+      setApiSettings({
+        default: DEFAULT_SETTINGS,
+      });
+    }
+  }, [authenticated, company]);
 
   const fetchApiSettings = useCallback(
     async (provider = null) => {
@@ -55,7 +64,7 @@ export function useCompany() {
   );
 
   const fetchCompany = useCallback(async () => {
-    if (!user || fetching || company) {
+    if (!user || fetching || company || !authenticated) {
       return;
     }
     setFetching(true);
@@ -71,7 +80,7 @@ export function useCompany() {
     } finally {
       setFetching(false);
     }
-  }, [fetch, fetching, user, company]);
+  }, [fetch, fetching, user, company, authenticated]);
 
   const editPersonalization = useCallback(
     async ({personalizations}) => {
