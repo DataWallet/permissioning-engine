@@ -12,9 +12,13 @@ import {expand, flatten} from '../utils/helpers';
  * current: boolean
  * draftJson: {[x: string]: any}
  * draftDiff: {[x: string]: any}
+ * restoredAt: timestamp
+ * error: string
+ * txDetails: {[x: string]: any}
  * }} Draft
  * @returns {Draft}
  * */
+
 const draft = row => {
   if (!row) {
     return null;
@@ -27,6 +31,9 @@ const draft = row => {
     current: row.current,
     draftJson: row.draft_json,
     draftDiff: row.draft_diff,
+    restoredAt: row.restored_at,
+    error: row.error,
+    txDetails: row.tx_details,
   };
 };
 
@@ -40,7 +47,29 @@ export async function getAll({companyId}) {
   return result.rows.map(draft);
 }
 
-export async function create({companyId, draftJson, draftDiff, description}) {
+export async function updateCurrentDraft({
+  companyId,
+  txDetails,
+  restoredAt,
+  error,
+}) {
+  await query(
+    `
+    UPDATE ${postgresSchema}draft
+    SET tx_details=$1, restored_at=$2, error=$3
+    WHERE company_id = $4 AND current=true
+    `,
+    [txDetails, restoredAt, error, companyId],
+  );
+}
+
+export async function create({
+  userId,
+  companyId,
+  draftJson,
+  draftDiff,
+  description,
+}) {
   await query(
     `
     UPDATE ${postgresSchema}draft
@@ -53,11 +82,11 @@ export async function create({companyId, draftJson, draftDiff, description}) {
   const result = await query(
     `
     INSERT INTO ${postgresSchema}draft
-    (company_id, description, draft_json, draft_diff, current)
-    VALUES ($1, $2, $3, $4, true)
+    (company_id, description, draft_json, draft_diff,user_id, current)
+    VALUES ($1, $2, $3, $4, $5, true)
     RETURNING *
     `,
-    [companyId, description, draftJson, draftDiff],
+    [companyId, description, draftJson, draftDiff, userId],
   );
 
   return draft(result.rows[0]);
@@ -275,7 +304,7 @@ export async function restore({companyId, versionId}) {
       UPDATE  ${postgresSchema}draft
       SET current=false
       WHERE current=true
-      AND companyId = $1
+      AND company_id = $1
       `,
       [companyId],
     );

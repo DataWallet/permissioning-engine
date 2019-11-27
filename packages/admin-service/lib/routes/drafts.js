@@ -35,13 +35,14 @@ router
 
       // TODO: add raw draft validation or generate the draft here instead
 
-      const draft = await create(rawDraft);
+      const draft = await create({...rawDraft, userId: req.user.id});
       const dataDisplayOrder = await getAllByCompanyId(req.user.companyId);
       await send(
         NewPublishedDraft.serialize({
           ...draftTransformer(draft, dataDisplayOrder),
           userId: req.user.id,
           companyId: req.user.companyId,
+          draftId: String(draft.id),
         }),
       );
       res.json(draft);
@@ -69,6 +70,7 @@ router
           ...draftTransformer(draft, dataDisplayOrder),
           userId: req.user.id,
           companyId: req.user.companyId,
+          draftId: String(draft.id),
         }),
       );
 

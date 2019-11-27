@@ -2,6 +2,7 @@ import {PublishedDraftSuccess} from '@datawallet/bus-stop/lib/messages/draft';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import uploadJSON from '@datawallet/common/node/aws/upload-json';
 import {isLive} from '@datawallet/constants/environment';
+import {updateCurrentDraft} from '../models/draft';
 import {
   BRAND_S3_BUCKET,
   WELL_KNOWN_COMPANY_URLS,
@@ -33,9 +34,12 @@ export default async function cosmosPublishDraftSuccessHandler(
 
   accept();
 
-  const {companyId, personalization, settings} = PublishedDraftSuccess.parse(
-    message,
-  );
+  const {
+    companyId,
+    personalization,
+    settings,
+    txDetails,
+  } = PublishedDraftSuccess.parse(message);
 
   await Promise.all([
     uploadJSON({
@@ -53,4 +57,11 @@ export default async function cosmosPublishDraftSuccessHandler(
       invalidate: true,
     }),
   ]);
+
+  updateCurrentDraft({
+    companyId,
+    txDetails,
+    restoredAt: new Date().toLocaleDateString(),
+    error: null,
+  });
 }
