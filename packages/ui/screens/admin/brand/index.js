@@ -197,7 +197,7 @@ function BackgroundSettings({
           />
           <FormattedText
             id="admin-background-settings.subtitle"
-            defaultMessage="PNG or JPG 480x300 works best"
+            defaultMessage="PNG or JPG 1920x1080 works best"
             color="dark-2"
           />
         </Box>
