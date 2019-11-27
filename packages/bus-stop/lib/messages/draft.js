@@ -118,6 +118,7 @@ const draftSchema = {
     settings: {type: 'object'},
     userId: {type: 'string'},
     companyId: {type: 'string'},
+    draftId: {type: 'string'},
   },
   required: [
     'categories',
@@ -127,8 +128,18 @@ const draftSchema = {
     'dataDisplayOrder',
     'personalization',
     'settings',
+    'draftId',
   ],
   additionalProperties: schemaConfig.allowAdditionalProperties,
+};
+
+const errorSchema = {
+  type: 'object',
+  properties: {
+    draft: draftSchema,
+    error: {type: 'string'},
+  },
+  required: ['draft', 'error'],
 };
 
 /**
@@ -145,6 +156,7 @@ const draftSchema = {
  * dataPointGroups: DataPointGroup[],
  * dataDisplayOrder: DisplayOrderDefinition,
  * companyId: string,
+ * draftId: string,
  * personalization: Json
  * settings: Json
  * }} Draft
@@ -192,4 +204,23 @@ export const PublishedDraftSuccess = {
 
   schema: draftSchema,
   validate: validatorFactory(draftSchema),
+};
+
+export const PublishedDraftError = {
+  /**
+   * @param {{draft: Draft, error: string}} errors with the draft
+   * @returns {{ topic: TOPICS.PUBLISHED_DRAFT_ERROR, body: {draft: Draft, error: string}}}
+   */
+  serialize: ({draft, error}) => ({
+    topic: TOPICS.PUBLISHED_DRAFT_ERROR,
+    body: {draft, error},
+  }),
+  /**
+   * @param {{body: Buffer}} message the message
+   * @returns {{draft: Draft, error: string}}
+   */
+  parse: message => message.body,
+
+  schema: errorSchema,
+  validate: validatorFactory(errorSchema),
 };
