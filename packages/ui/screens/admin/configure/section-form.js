@@ -27,6 +27,7 @@ export default function SectionForm({
             </Text>
             <Button
               onClick={onSubmit}
+              disabled={!description}
               primary
               label={
                 <FormattedText
@@ -44,6 +45,7 @@ export default function SectionForm({
                 value={description}
                 name="description"
                 onChange={onInputChange}
+                error={description ? null : 'This field is required'}
               />
             </Box>
           </Box>
