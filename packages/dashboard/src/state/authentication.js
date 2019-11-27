@@ -167,6 +167,9 @@ export function useAuthentication() {
           ...(headers || {}),
           Authorization: `Bearer ${session.token}`,
           'Content-Type': 'application/json',
+          'Cache-Control': 'no-cache, no-store',
+          Expires: '0',
+          Pragma: 'no-cache',
         },
         ...rest,
       });
