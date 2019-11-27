@@ -66,12 +66,13 @@ export default function Branding() {
       isLogoUploading={uploadingImages.logoImage}
       isBackgroundImageUpload={uploadingImages.backgroundImage}
       opacity={state.backgroundOpacity}
-      onColorChange={idx => {
-        return color => setState(R.assoc(colors[idx].stateName, color.hex));
+      onColorChange={idx => color => {
+        const c = colors[idx];
+        setState(R.assoc(c.stateName, color.hex));
       }}
-      onOpacityChange={event =>
-        setState(R.assoc('backgroundOpacity', +event.target.value))
-      }
+      onOpacityChange={event => {
+        setState(R.assoc('backgroundOpacity', +event.target.value));
+      }}
       colors={colors}
     />
   );

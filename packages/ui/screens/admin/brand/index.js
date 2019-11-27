@@ -92,13 +92,14 @@ function ImageChanger({image, onImageChange, isUploading}) {
       </Box>
       <Box align="center" pad={{top: 'small'}}>
         <Button
-          onClick={() => setShowRemoveModal(true)}
+          onClick={image ? () => setShowRemoveModal(true) : null}
+          disabled={!image || isUploading}
           label={
             <FormattedText
               id="admin-logo-settings.remove-btn"
               defaultMessage="Remove image"
               weight={300}
-              color="primary"
+              color={image ? 'primary' : 'light-1'}
             />
           }
           plain
