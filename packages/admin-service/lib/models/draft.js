@@ -275,7 +275,9 @@ export async function restore({companyId, versionId}) {
       UPDATE  ${postgresSchema}draft
       SET current=false
       WHERE current=true
+      AND companyId = $1
       `,
+      [companyId],
     );
     const currentVersion = await transactionQuery(
       `
