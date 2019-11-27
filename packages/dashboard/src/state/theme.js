@@ -2,10 +2,12 @@ import {useState, useEffect, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import makeTheme from '@datawallet/ui/theme';
 import debounce from 'lodash/debounce';
+import capitalize from 'lodash/capitalize';
 import * as R from 'ramda';
 import {identicalImages} from '@datawallet/common/browser/file-utils';
 import {BRAND_S3_BUCKET} from '@datawallet/constants/urls';
 import Authentication from './authentication';
+import Notifications from './notifications';
 import Company from './company';
 
 const KEY = 'D.A.S.H.B.O.A.R.D/theme';
@@ -31,6 +33,7 @@ const debouncedUploadTheme = debounce(
 export function useSyncedTheme() {
   const {fetch: authenticatedFetch} = Authentication.useContainer();
   const {company, editPersonalization} = Company.useContainer();
+  const {notify} = Notifications.useContainer();
 
   const [uploadingImages, setUploadingImages] = useState({
     logoImage: false,
@@ -70,7 +73,7 @@ export function useSyncedTheme() {
         R.reject(
           R.pipe(
             R.last,
-            R.isNil,
+            R.equals(undefined),
           ),
         ),
         R.map(R.apply(R.assocPath)),
@@ -89,6 +92,10 @@ export function useSyncedTheme() {
   function saveImage(type, file) {
     if (!file) {
       saveTheme({[type]: null});
+      notify({
+        message: `${capitalize(type.split('Image')[0])} successfully removed!`,
+        type: 'SUCCESS',
+      });
     } else {
       setUploadingImages(R.assoc(type, file));
     }
@@ -143,8 +150,18 @@ export function useSyncedTheme() {
           const CDN_RE = new RegExp(`^https://.*?(${BRAND_S3_BUCKET})`);
           const cdnURL = url.replace(CDN_RE, 'https://$1');
           saveTheme({[type]: `${cdnURL}/${fields.key}`});
+          notify({
+            message: `${capitalize(
+              type.split('Image')[0],
+            )} successfully uploaded!`,
+            type: 'SUCCESS',
+          });
         } catch (e) {
           setError(e);
+          notify({
+            message: e.message,
+            type: 'ERROR',
+          });
         } finally {
           setUploadingImages(R.assoc(type, false));
         }
@@ -156,6 +173,7 @@ export function useSyncedTheme() {
     saveTheme,
     theme.global.brandSettings,
     uploadingImages,
+    notify,
   ]);
 
   return {
