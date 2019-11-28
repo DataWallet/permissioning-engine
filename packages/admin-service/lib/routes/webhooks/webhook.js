@@ -41,9 +41,11 @@ const awsCredentials = isLive
       secretAccessKey: aws.secretAccessKey,
     };
 
-const webhooksRouter = Router();
+const router = Router();
 
-webhooksRouter.use(verifyRequest).post('/:companyId', async (req, res) => {
+router.use(verifyRequest);
+
+router.post('/:companyId', async (req, res) => {
   const {action, companyId, requestId, userId, correlationId} = req.body;
 
   const request = await getPendingRequest(requestId);
@@ -56,6 +58,7 @@ webhooksRouter.use(verifyRequest).post('/:companyId', async (req, res) => {
   if (action === ACTIONS.DELETE) {
     await send(
       UpdateRequestStatus.serialize({
+        correlationId,
         companyId,
         requestId,
         status: STATUSES.DELETED,
@@ -111,4 +114,4 @@ webhooksRouter.use(verifyRequest).post('/:companyId', async (req, res) => {
   res.status(204).send();
 });
 
-export default webhooksRouter;
+export default router;
