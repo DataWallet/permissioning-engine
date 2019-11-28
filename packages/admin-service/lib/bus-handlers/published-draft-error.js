@@ -19,7 +19,6 @@ export default async function cosmosPublishDraftErrorHandler(
   }
 
   accept();
-
   const {draft, error} = PublishedDraftError.parse(message);
   await updateCurrentDraft({
     companyId: draft.companyId,
