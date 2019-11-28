@@ -2,11 +2,9 @@ import {useState, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import Authentication from './authentication';
-import Company from './company';
 
 export function useDraft() {
   const {fetch} = Authentication.useContainer();
-  const {company} = Company.useContainer();
   const [drafts, setDrafts] = useState({});
   const [fetching, setFetching] = useState(false);
 
@@ -35,7 +33,7 @@ export function useDraft() {
       });
       const result = await response.json();
       if (response.ok) {
-        await fetchDrafts({companyId: company.id});
+        await fetchDrafts();
       } else {
         throw new Error(result.error);
       }
@@ -53,7 +51,7 @@ export function useDraft() {
       });
       const result = await response.json();
       if (response.ok) {
-        await fetchDrafts({companyId: company.id});
+        await fetchDrafts();
       } else {
         throw new Error(result.error);
       }
