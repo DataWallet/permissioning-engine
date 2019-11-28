@@ -7,6 +7,7 @@ import {postgresSchema} from '../config';
  * requestId: string
  * companyId: string
  * userId: string
+ * publicKey: string
  * }} Request
  *
  * @returns {Request}
@@ -20,6 +21,7 @@ const request = row => {
     requestId: row.request_id,
     companyId: row.company_id,
     userId: row.user_id,
+    publicKey: row.public_key,
   };
 };
 
@@ -31,14 +33,14 @@ export const getOne = async requestId => {
   return request(result.rows[0]);
 };
 
-export const insertOne = async ({requestId, companyId, userId}) => {
+export const insertOne = async ({requestId, companyId, userId, publicKey}) => {
   await query(
     `
     INSERT INTO ${postgresSchema}requests
-    (request_id, company_id, user_id)
-    VALUES ($1, $2, $3)
+    (request_id, company_id, user_id, public_key)
+    VALUES ($1, $2, $3, $4)
     ON CONFLICT DO NOTHING
   `,
-    [requestId, companyId, userId],
+    [requestId, companyId, userId, publicKey],
   );
 };
