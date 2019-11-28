@@ -67,6 +67,16 @@ const ListView = ({
               },
             });
           }
+          const currentStatus = (() => {
+            if (dataObj.error) {
+              return {text: 'Errored', color: 'alert'};
+            }
+            if (dataObj.txDetails) {
+              return {text: 'Deployed', color: 'primary'};
+            }
+
+            return {text: 'Deploying', color: 'primary'};
+          })();
 
           return (
             <Box
@@ -92,8 +102,12 @@ const ListView = ({
                           1}
                       </Text>
                       {dataObj.current && (
-                        <Text color="primary" size="large" weight={500}>
-                          Deployed
+                        <Text
+                          color={currentStatus.color}
+                          size="large"
+                          weight={500}
+                        >
+                          {currentStatus.text}
                         </Text>
                       )}
                     </Box>
@@ -102,6 +116,11 @@ const ListView = ({
                         ? dataObj.description
                         : 'No deployment message'}
                     </Text>
+                    {dataObj.current && currentStatus.text === 'Errored' && (
+                      <Text color="alert" size="small">
+                        Something went wrong. Please contact support.
+                      </Text>
+                    )}
                   </Box>
                   <Box flex={{grow: 0, shrink: 0}} direction="row" gap="xlarge">
                     <Text color="dark-2" size="large">

@@ -134,17 +134,23 @@ test('handleUpdateUseCaseCategories', async t => {
   uc3.useCaseCategoryId = 'c2';
 
   const message = PublishedDraftSuccess.serialize({
-    categories: categoriesFactory(3),
-    useCases: [uc1, uc2, uc3],
-    dataSources: [],
-    dataPointGroups: [],
-    dataDisplayOrder: {
+    draft: {
+      draftId: 'test-id',
+      categories: categoriesFactory(3),
+      useCases: [uc1, uc2, uc3],
       dataSources: [],
       dataPointGroups: [],
-      useCaseCategories: [],
+      dataDisplayOrder: {
+        dataSources: [],
+        dataPointGroups: [],
+        useCaseCategories: [],
+      },
+      personalization: {},
+      settings: {},
     },
-    personalization: {},
-    settings: {},
+    txDetails: {
+      hash: 'anything',
+    },
   });
 
   const accept = sinon.spy();

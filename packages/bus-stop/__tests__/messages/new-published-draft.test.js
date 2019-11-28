@@ -29,6 +29,7 @@ test('missing fields', t => {
     'dataDisplayOrder',
     'personalization',
     'settings',
+    'draftId',
   ];
   t.is(report.errors.length, mandatoryFields.length);
 });

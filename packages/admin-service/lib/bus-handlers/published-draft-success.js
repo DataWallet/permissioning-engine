@@ -6,6 +6,7 @@ import {
   BRAND_S3_BUCKET,
   WELL_KNOWN_COMPANY_URLS,
 } from '@datawallet/constants/urls';
+import {updateDraft} from '../models/draft';
 import {aws} from '../config';
 
 const awsCredentials = isLive
@@ -33,9 +34,10 @@ export default async function cosmosPublishDraftSuccessHandler(
 
   accept();
 
-  const {companyId, personalization, settings} = PublishedDraftSuccess.parse(
-    message,
-  );
+  const {
+    draft: {companyId, personalization, settings, draftId},
+    txDetails,
+  } = PublishedDraftSuccess.parse(message);
 
   await Promise.all([
     uploadJSON({
@@ -53,4 +55,11 @@ export default async function cosmosPublishDraftSuccessHandler(
       invalidate: true,
     }),
   ]);
+
+  await updateDraft({
+    id: draftId,
+    txDetails,
+    restoredAt: new Date(),
+    error: null,
+  });
 }

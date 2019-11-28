@@ -67,6 +67,8 @@ async function main() {
       NewPublishedDraft.serialize({
         ...newDraft,
         companyId,
+        draftId: '0',
+        userId: '',
       }),
       {accept: () => {}},
       {sendSignedMessage, cosmosFetch, log: console, send},

@@ -2,32 +2,27 @@ import {useState, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import Authentication from './authentication';
-import Company from './company';
 
 export function useDraft() {
   const {fetch} = Authentication.useContainer();
-  const {company} = Company.useContainer();
   const [drafts, setDrafts] = useState({});
   const [fetching, setFetching] = useState(false);
 
-  const fetchDrafts = useCallback(
-    async ({companyId}) => {
-      setFetching(true);
-      try {
-        const response = await fetch(`/drafts/${companyId}`);
-        const result = await response.json();
-        if (response.ok) {
-          const objResult = R.mergeAll(result.map(d => ({[d.id]: d})));
-          setDrafts(objResult);
-        } else {
-          throw new Error(result.error);
-        }
-      } finally {
-        setFetching(false);
+  const fetchDrafts = useCallback(async () => {
+    setFetching(true);
+    try {
+      const response = await fetch(`/drafts`);
+      const result = await response.json();
+      if (response.ok) {
+        const objResult = R.mergeAll(result.map(d => ({[d.id]: d})));
+        setDrafts(objResult);
+      } else {
+        throw new Error(result.error);
       }
-    },
-    [fetch],
-  );
+    } finally {
+      setFetching(false);
+    }
+  }, [fetch]);
 
   async function createDraft(draft) {
     setFetching(true);
@@ -38,7 +33,7 @@ export function useDraft() {
       });
       const result = await response.json();
       if (response.ok) {
-        await fetchDrafts({companyId: company.id});
+        await fetchDrafts();
       } else {
         throw new Error(result.error);
       }
@@ -56,7 +51,7 @@ export function useDraft() {
       });
       const result = await response.json();
       if (response.ok) {
-        await fetchDrafts({companyId: company.id});
+        await fetchDrafts();
       } else {
         throw new Error(result.error);
       }

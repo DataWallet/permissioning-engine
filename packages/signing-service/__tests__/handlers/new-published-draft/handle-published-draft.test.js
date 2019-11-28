@@ -69,6 +69,7 @@ test('handlePublishedDraft', async t => {
     },
     personalization: {},
     settings: {},
+    draftId: 'test-id',
   };
 
   //Get Current ----------------------------------------
@@ -117,7 +118,7 @@ test('handlePublishedDraft', async t => {
     },
   ]);
 
-  const sendSignedMessage = sinon.mock().returns(Promise.resolve());
+  const sendSignedMessage = sinon.mock().returns(Promise.resolve('test-hash'));
   const send = sinon.mock().returns(Promise.resolve());
 
   const accept = sinon.spy();
@@ -318,5 +319,8 @@ test('handlePublishedDraft', async t => {
   t.deepEqual(expectedCosmosMessages, actualMessages);
 
   t.true(send.called);
-  t.deepEqual(PublishedDraftSuccess.serialize(draft), send.getCall(0).args[0]);
+  t.deepEqual(
+    PublishedDraftSuccess.serialize({draft, txDetails: {hash: 'test-hash'}}),
+    send.getCall(0).args[0],
+  );
 });
