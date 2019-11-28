@@ -25,10 +25,12 @@ jobs:
           node-version: '10.x'
       - name: install lerna
         run: npm install -g lerna
-      - name: npm install, build, and test
+      - name: yarn and bootstrap
         run: |
           yarn
           lerna bootstrap
+      - name: run tests
+        run: |
           make ${{ matrix.cmd }}
         env:
           CI: true
