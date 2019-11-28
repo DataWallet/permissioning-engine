@@ -66,6 +66,7 @@ export default async function handleNewRequest(
     userId,
     companyId,
     requestId,
+    publicKey: wallet.publicKey,
     payload: {
       dataPointGroupIds: dataPointGroupIds || [],
       lookupData: lookupData || {},
