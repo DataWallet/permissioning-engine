@@ -6,15 +6,16 @@ import {expand, flatten} from '../utils/helpers';
  *
  * @typedef {{
  * id: string
- * created_at: timestamp
+ * createdAt: Date
  * companyId: string
  * description: string
  * current: boolean
  * draftJson: {[x: string]: any}
  * draftDiff: {[x: string]: any}
- * restoredAt: timestamp
+ * restoredAt: Date
  * error: string
  * txDetails: {[x: string]: any}
+ * userId: string
  * }} Draft
  * @returns {Draft}
  * */
@@ -34,6 +35,8 @@ const draft = row => {
     restoredAt: row.restored_at,
     error: row.error,
     txDetails: row.tx_details,
+    companyId: row.company_id,
+    userId: row.user_id,
   };
 };
 
@@ -47,19 +50,14 @@ export async function getAll({companyId}) {
   return result.rows.map(draft);
 }
 
-export async function updateCurrentDraft({
-  companyId,
-  txDetails,
-  restoredAt,
-  error,
-}) {
+export async function updateDraft({id, txDetails, restoredAt, error}) {
   await query(
     `
     UPDATE ${postgresSchema}draft
     SET tx_details=$1, restored_at=$2, error=$3
-    WHERE company_id = $4 AND current=true
+    WHERE id = $4
     `,
-    [txDetails, restoredAt, error, companyId],
+    [txDetails, restoredAt, error, id],
   );
 }
 
@@ -153,7 +151,7 @@ export async function restore({companyId, versionId}) {
 
     const targetVersionRaw = await query(
       `
-        SELECT * 
+        SELECT *
         FROM ${postgresSchema}draft
         WHERE id=$1
       `,

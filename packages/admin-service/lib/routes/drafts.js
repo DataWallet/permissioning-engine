@@ -13,9 +13,9 @@ const router = Router();
 router
   .use(jwtAuthenticate)
   .get(
-    '/:companyId',
+    '/',
     wrapRoute(async (req, res) => {
-      res.json(await getAll({companyId: req.params.companyId}));
+      res.json(await getAll({companyId: req.user.companyId}));
     }),
   )
   .post(
@@ -35,15 +35,15 @@ router
 
       // TODO: add raw draft validation or generate the draft here instead
 
-      const draft = await create({...rawDraft, userId: req.user.id});
+      const draft = await create({
+        ...rawDraft,
+        userId: req.user.id,
+        companyId: req.user.companyId,
+      });
+
       const dataDisplayOrder = await getAllByCompanyId(req.user.companyId);
       await send(
-        NewPublishedDraft.serialize({
-          ...draftTransformer(draft, dataDisplayOrder),
-          userId: req.user.id,
-          companyId: req.user.companyId,
-          draftId: String(draft.id),
-        }),
+        NewPublishedDraft.serialize(draftTransformer(draft, dataDisplayOrder)),
       );
       res.json(draft);
     }),
@@ -66,12 +66,7 @@ router
       const draft = await restore({versionId, companyId: req.user.companyId});
       const dataDisplayOrder = await getAllByCompanyId(req.user.companyId);
       await send(
-        NewPublishedDraft.serialize({
-          ...draftTransformer(draft, dataDisplayOrder),
-          userId: req.user.id,
-          companyId: req.user.companyId,
-          draftId: String(draft.id),
-        }),
+        NewPublishedDraft.serialize(draftTransformer(draft, dataDisplayOrder)),
       );
 
       res.json(draft);

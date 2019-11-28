@@ -75,5 +75,8 @@ export function draftTransformer(draft, displayOrder) {
     dataDisplayOrder: pick(cosmosDataDisplayOrder, displayOrder),
     personalization: json.personalization,
     settings: json.settings,
+    draftId: draft.id,
+    companyId: draft.companyId,
+    userId: draft.userId,
   };
 }

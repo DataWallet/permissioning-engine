@@ -1,6 +1,6 @@
 import {PublishedDraftError} from '@datawallet/bus-stop/lib/messages/draft';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
-import {updateCurrentDraft} from '../models/draft';
+import {updateDraft} from '../models/draft';
 
 export default async function cosmosPublishDraftErrorHandler(
   message,
@@ -20,10 +20,10 @@ export default async function cosmosPublishDraftErrorHandler(
 
   accept();
   const {draft, error} = PublishedDraftError.parse(message);
-  await updateCurrentDraft({
-    companyId: draft.companyId,
+  await updateDraft({
+    id: draft.draftId,
     error,
     txDetails: null,
-    restoredAt: new Date().toLocaleDateString(),
+    restoredAt: new Date(),
   });
 }

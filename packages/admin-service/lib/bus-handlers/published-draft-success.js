@@ -2,11 +2,11 @@ import {PublishedDraftSuccess} from '@datawallet/bus-stop/lib/messages/draft';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import uploadJSON from '@datawallet/common/node/aws/upload-json';
 import {isLive} from '@datawallet/constants/environment';
-import {updateCurrentDraft} from '../models/draft';
 import {
   BRAND_S3_BUCKET,
   WELL_KNOWN_COMPANY_URLS,
 } from '@datawallet/constants/urls';
+import {updateDraft} from '../models/draft';
 import {aws} from '../config';
 
 const awsCredentials = isLive
@@ -35,9 +35,7 @@ export default async function cosmosPublishDraftSuccessHandler(
   accept();
 
   const {
-    companyId,
-    personalization,
-    settings,
+    draft: {companyId, personalization, settings, draftId},
     txDetails,
   } = PublishedDraftSuccess.parse(message);
 
@@ -58,10 +56,10 @@ export default async function cosmosPublishDraftSuccessHandler(
     }),
   ]);
 
-  updateCurrentDraft({
-    companyId,
+  await updateDraft({
+    id: draftId,
     txDetails,
-    restoredAt: new Date().toLocaleDateString(),
+    restoredAt: new Date(),
     error: null,
   });
 }

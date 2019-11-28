@@ -133,6 +133,24 @@ const draftSchema = {
   additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
+const cosmosPublishedSchema = {
+  type: 'object',
+  properties: {
+    draft: draftSchema,
+    txDetails: {
+      type: 'object',
+      properties: {
+        hash: {
+          type: 'string',
+        },
+      },
+      required: ['hash'],
+    },
+  },
+  required: ['draft', 'txDetails'],
+  additionalProperties: schemaConfig.allowAdditionalProperties,
+};
+
 const errorSchema = {
   type: 'object',
   properties: {
@@ -140,6 +158,7 @@ const errorSchema = {
     error: {type: 'string'},
   },
   required: ['draft', 'error'],
+  additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
 /**
@@ -157,43 +176,22 @@ const errorSchema = {
  * dataDisplayOrder: DisplayOrderDefinition,
  * companyId: string,
  * draftId: string,
+ * userId: string,
  * personalization: Json
  * settings: Json
  * }} Draft
  *
- * @param {Draft} draft the draft
- * @returns {{ topic: TOPICS.NEW_PUBLISHED_DRAFT, body: Draft}}
+ * @typedef {{hash?: string}} TxDetails
  */
-function newPublishedDraft(draft) {
-  return {
-    topic: TOPICS.NEW_PUBLISHED_DRAFT,
-    body: draft,
-  };
-}
-
-/**
- * @param {{body: Buffer}} message the message
- * @returns {Draft}
- */
-function parseNewPublishedDraft(message) {
-  return message.body;
-}
 
 // eslint-disable-next-line import/prefer-default-export
 export const NewPublishedDraft = {
-  serialize: newPublishedDraft,
-  parse: parseNewPublishedDraft,
-  schema: draftSchema,
-  validate: validatorFactory(draftSchema),
-};
-
-export const PublishedDraftSuccess = {
   /**
    * @param {Draft} draft the draft
-   * @returns {{ topic: TOPICS.PUBLISHED_DRAFT_SUCCESS, body: Draft}}
+   * @returns {{ topic: TOPICS.NEW_PUBLISHED_DRAFT, body: Draft}}
    */
   serialize: draft => ({
-    topic: TOPICS.PUBLISHED_DRAFT_SUCCESS,
+    topic: TOPICS.NEW_PUBLISHED_DRAFT,
     body: draft,
   }),
   /**
@@ -204,6 +202,28 @@ export const PublishedDraftSuccess = {
 
   schema: draftSchema,
   validate: validatorFactory(draftSchema),
+};
+
+export const PublishedDraftSuccess = {
+  /**
+   * @param {{draft: Draft, txDetails: TxDetails}} param0
+   * @returns {{ topic: TOPICS.PUBLISHED_DRAFT_SUCCESS, body: {draft: Draft, txDetails: TxDetails}}}
+   */
+  serialize: ({draft, txDetails}) => ({
+    topic: TOPICS.PUBLISHED_DRAFT_SUCCESS,
+    body: {
+      draft,
+      txDetails,
+    },
+  }),
+  /**
+   * @param {{body: Buffer}} message the message
+   * @returns {{draft: Draft, txDetails: TxDetails}}
+   */
+  parse: message => message.body,
+
+  schema: cosmosPublishedSchema,
+  validate: validatorFactory(cosmosPublishedSchema),
 };
 
 export const PublishedDraftError = {

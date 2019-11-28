@@ -75,11 +75,11 @@ function DeployContainer({history: {push: redirect}}) {
     fetchDataSources,
     fetchDataDisplayOrder,
   ]);
-  useInterval(() => fetchDrafts({companyId: company.id}), 5000);
+  useInterval(() => fetchDrafts(), 5000);
 
   useEffect(() => {
     if (company) {
-      fetchDrafts({companyId: company.id});
+      fetchDrafts();
       fetchEverything();
     }
   }, [company, fetchDrafts, fetchEverything]);

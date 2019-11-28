@@ -42,7 +42,7 @@ export default async function handleUpdateUseCaseCategories(
     return;
   }
 
-  const draft = PublishedDraftSuccess.parse(message);
+  const {draft} = PublishedDraftSuccess.parse(message);
   const {companyId} = draft;
 
   const mapping = categoryIdsToUseCaseIdsMapping(draft.useCases);

@@ -74,8 +74,6 @@ const Button = ({
       data-test-id={testId}
       onClick={disabled ? null : onClick}
       disabled={disabled}
-      data-test-id={testId}
-      onClick={disabled ? null : onClick}
       {...props}
     >
       <Btn plain label={label} icon={icon} reverse={reverseIcon} />

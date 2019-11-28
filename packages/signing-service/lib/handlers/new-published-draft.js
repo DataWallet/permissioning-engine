@@ -292,11 +292,15 @@ export default async function handleNewPublishedDraft(
   log.debug(`diff generated ${messages.length} messages for cosmos`);
 
   try {
+    const txDetails = {};
     if (messages.length > 0) {
-      await sendSignedMessage(messages);
+      txDetails.hash = await sendSignedMessage(messages);
+    } else {
+      txDetails.hash = 'No blockchain changes were necessary';
     }
-    await send(PublishedDraftSuccess.serialize(draft));
+    await send(PublishedDraftSuccess.serialize({draft, txDetails}));
   } catch (e) {
+    log.error(e);
     await send(PublishedDraftError.serialize({draft, error: e.message}));
     return;
   }
