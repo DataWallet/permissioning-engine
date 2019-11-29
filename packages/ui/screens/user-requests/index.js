@@ -8,7 +8,11 @@ import Content from '../../components/permissioning-app/content';
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 
-export default function Requests({highlightedRequestId, requests}) {
+export default function Requests({
+  highlightedRequestId,
+  requests,
+  onDownloadClick,
+}) {
   const highlightedRequestElement = useRef(null);
   useEffect(() => {
     if (!highlightedRequestElement.current) {
@@ -57,7 +61,9 @@ export default function Requests({highlightedRequestId, requests}) {
             key={request.id}
             headerRender={() => <RequestHeader {...request} />}
             headerPadding={{vertical: 'large', horizontal: 'large'}}
-            render={() => <RequestData {...request} />}
+            render={() => (
+              <RequestData {...request} onDownloadClick={onDownloadClick} />
+            )}
             contentBackgroundColor="light-1"
             ref={
               highlightedRequestId === request.id
@@ -76,6 +82,7 @@ Requests.defaultProps = {
 };
 
 Requests.propTypes = {
+  onDownloadClick: PropTypes.func.isRequired,
   highlightedRequestId: PropTypes.string,
   requests: PropTypes.arrayOf(
     PropTypes.shape({

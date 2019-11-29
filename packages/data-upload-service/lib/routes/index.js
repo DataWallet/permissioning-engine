@@ -45,7 +45,7 @@ router.get(
       });
       return;
     }
-    const {companyId} = request;
+    const {companyId, publicKey} = request;
 
     const info = await getS3FileInfo({
       awsCredentials,
@@ -64,6 +64,7 @@ router.get(
 
     res.json({
       companyId,
+      publicKey,
       ...publicFileInfo,
     });
   }),
@@ -81,12 +82,17 @@ router.post(
       return;
     }
     const SIGNED_URL_EXPIRY = 600; // 10 minutes
-    const {ContentLength, ContentType, sha512, lastModifiedAt} = req.body;
+    const {
+      ContentType,
+      sha512,
+      lastModifiedAt,
+      EncryptedContentLength,
+    } = req.body;
 
     const signedPost = await getSignedPost({
       awsCredentials,
       Bucket: DATA_UPLOAD_HOLDING_BUCKET,
-      ContentLength,
+      ContentLength: EncryptedContentLength,
       ContentType,
       Expires: SIGNED_URL_EXPIRY,
       Key: requestId,
