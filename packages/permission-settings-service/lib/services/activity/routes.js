@@ -1,10 +1,8 @@
 import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
-import {COSMOS_REST_URL} from '@datawallet/constants/urls';
+// import {COSMOS_REST_URL} from '@datawallet/constants/urls';
 
 import {getActivity} from './models/activity';
-
-import {getOne as getCategory} from '../use-case-categories/models/category';
 
 const router = Router();
 
@@ -30,48 +28,48 @@ router.get(
 router.get(
   '/:user/activity/category/:categoryId',
   wrapRoute(async (req, res) => {
-    const activityList = await getActivity(req.params.user);
-    const category = await getCategory(req.params.categoryId);
-    const categoryActivityList = activityList
-      .filter(
-        ({payload}) =>
-          payload &&
-          payload.useCaseId &&
-          category.useCaseIds.includes(payload.useCaseId),
-      )
-      .sort((a, b) => b.date - a.date);
+    // const activityList = await getActivity(req.params.user);
+    // const category = await getCategory(req.params.categoryId);
+    // const categoryActivityList = activityList
+    //   .filter(
+    //     ({payload}) =>
+    //       payload &&
+    //       payload.useCaseId &&
+    //       category.useCaseIds.includes(payload.useCaseId),
+    //   )
+    //   .sort((a, b) => b.date - a.date);
 
-    const set = new Set();
-    const mostRecentCategoryActivities = categoryActivityList.filter(
-      ({payload: {useCaseId}}) => {
-        if (set.has(useCaseId)) {
-          return false;
-        }
-        set.add(useCaseId);
-        return true;
-      },
-    );
+    // const set = new Set();
+    // const mostRecentCategoryActivities = categoryActivityList.filter(
+    //   ({payload: {useCaseId}}) => {
+    //     if (set.has(useCaseId)) {
+    //       return false;
+    //     }
+    //     set.add(useCaseId);
+    //     return true;
+    //   },
+    // );
 
-    const blockCategoryActivity = await Promise.all(
-      mostRecentCategoryActivities.map(async activity => {
-        return fetch(`${COSMOS_REST_URL}/txs/${activity.txDetails.hash}`)
-          .then(cosmosRes => cosmosRes.json())
-          .then(response => {
-            if (response.error) {
-              return {};
-            }
-            const {height} = response;
-            const msg = response.tx.value.msg[0].type;
-            return {
-              ...activity,
-              blockNumber: height,
-              msg,
-            };
-          });
-      }),
-    );
+    // const blockCategoryActivity = await Promise.all(
+    //   mostRecentCategoryActivities.map(async activity => {
+    //     return fetch(`${COSMOS_REST_URL}/txs/${activity.txDetails.hash}`)
+    //       .then(cosmosRes => cosmosRes.json())
+    //       .then(response => {
+    //         if (response.error) {
+    //           return {};
+    //         }
+    //         const {height} = response;
+    //         const msg = response.tx.value.msg[0].type;
+    //         return {
+    //           ...activity,
+    //           blockNumber: height,
+    //           msg,
+    //         };
+    //       });
+    //   }),
+    // );
 
-    res.json(blockCategoryActivity);
+    res.json([]);
   }),
 );
 
