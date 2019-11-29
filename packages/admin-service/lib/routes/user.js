@@ -6,10 +6,7 @@ import {
   ROLES,
 } from '@datawallet/common/utils/admin-dashboard-roles';
 import {DASHBOARD_FRONT_END_URL} from '@datawallet/constants/urls';
-import {
-  GrantDraftDeployToUser,
-  RevokeDraftDeployFromUser,
-} from '@datawallet/bus-stop/lib/messages/roles';
+import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
 import {send} from '@datawallet/bus-stop';
 import {isLive} from '@datawallet/constants/environment';
 import {
@@ -125,23 +122,15 @@ router
     await setPermissions(userToBeEdited.id, newPermissions);
 
     const draftDeployPermissionName = 'draft:deploy';
-    if (newPermissions.includes(draftDeployPermissionName)) {
-      await send(
-        GrantDraftDeployToUser.serialize({
-          userId: userToBeEdited.id,
-          companyId: userToBeEdited.companyId,
-          correlationId: req.traceId,
-        }),
-      );
-    } else {
-      await send(
-        RevokeDraftDeployFromUser.serialize({
-          userId: id,
-          companyId: userToBeEdited.companyId,
-          correlationId: req.traceId,
-        }),
-      );
-    }
+    const permission = newPermissions.includes(draftDeployPermissionName);
+    await send(
+      ChangeCanDeployDraft.serialize({
+        userId: userToBeEdited.id,
+        permission,
+        companyId: userToBeEdited.companyId,
+        correlationId: req.traceId,
+      }),
+    );
 
     res.status(204).send();
   })

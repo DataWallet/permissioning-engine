@@ -1,10 +1,7 @@
 import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {CosmosChangeCanDeployDraftOk} from '@datawallet/bus-stop/lib/messages/cosmos';
-import {
-  MsgAddAccountToRole,
-  MsgRemoveAccountFromRole,
-} from '../services/cosmos/messages';
+import {MsgSetAccountInRole} from '../services/cosmos/messages';
 
 const ADMIN_ROLE = 'admin';
 
@@ -32,20 +29,15 @@ export default async function changeCanDeployDraft(
   } = ChangeCanDeployDraft.parse(message);
 
   let txHash;
-  let cosmosMessage;
   try {
-    if (permission) {
-      cosmosMessage = MsgAddAccountToRole({
+    txHash = await sendSignedMessage(
+      MsgSetAccountInRole({
         role: ADMIN_ROLE,
         account: wallet.cosmosAddress,
-      });
-    } else {
-      cosmosMessage = MsgRemoveAccountFromRole({
-        role: ADMIN_ROLE,
-        account: wallet.cosmosAddress,
-      });
-    }
-    txHash = await sendSignedMessage(cosmosMessage, wallet);
+        hasRole: permission,
+      }),
+      wallet,
+    );
   } catch (e) {
     log.error(e);
     return;

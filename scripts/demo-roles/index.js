@@ -51,9 +51,10 @@ async function main() {
       await run(
         uLog,
         sendSignedMessage(
-          msgs.MsgAddAccountToRole({
+          msgs.MsgSetAccountInRole({
             role: role.name,
             account: account.address,
+            hasRole: true,
           }),
         ),
       );
