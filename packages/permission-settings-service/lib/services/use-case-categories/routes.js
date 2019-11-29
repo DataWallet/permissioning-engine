@@ -26,17 +26,19 @@ router
     wrapRoute(async (req, res) => {
       const {categoryId} = req.params;
       const {userId} = req.user;
-      const category = await getCategory(categoryId);
+
+      // TODO get category and use cases in one query
+      const [category, useCases] = await Promise.all([
+        getCategory(categoryId),
+        getUseCasesByCategoryId(categoryId, userId),
+      ]);
 
       if (category == null) {
         res.status(404).send();
         return;
       }
 
-      // TODO get category and use cases in one query
       const {name, description} = category;
-
-      const useCases = await getUseCasesByCategoryId(categoryId, userId);
 
       res.json({
         id: req.params.categoryId,
