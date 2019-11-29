@@ -1,4 +1,4 @@
-import {query} from '@datawallet/common/node/postgres/query';
+import {query as defaultQuery} from '@datawallet/common/node/postgres/query';
 
 import {postgresSchema} from '../../../config';
 
@@ -17,13 +17,10 @@ const category = row => {
   };
 };
 
-export async function create({
-  publicId,
-  versionId,
-  name,
-  description,
-  displayOrder,
-}) {
+export async function create(
+  {publicId, versionId, name, description, displayOrder},
+  query = defaultQuery,
+) {
   const result = await query(
     `INSERT INTO ${postgresSchema}use_case_categories
       (
@@ -45,7 +42,7 @@ export async function create({
   return category(result.rows[0]);
 }
 
-export async function getAll(companyId) {
+export async function getAll(companyId, query = defaultQuery) {
   const result = await query(
     `SELECT ucc.id,
             ucc.name,
@@ -65,7 +62,7 @@ export async function getAll(companyId) {
   return result.rows.map(category);
 }
 
-export async function getOne(categoryId) {
+export async function getOne(categoryId, query = defaultQuery) {
   const result = await query(
     `SELECT ucc.id,
             ucc.name,
@@ -79,7 +76,11 @@ export async function getOne(categoryId) {
   return category(result.rows[0]);
 }
 
-export async function update(id, {name, description, useCaseIds}) {
+export async function update(
+  id,
+  {name, description, useCaseIds},
+  query = defaultQuery,
+) {
   return query(
     `UPDATE ${postgresSchema}categories
       SET
@@ -91,7 +92,7 @@ export async function update(id, {name, description, useCaseIds}) {
   );
 }
 
-export async function deleteAll(companyId) {
+export async function deleteAll(companyId, query = defaultQuery) {
   return query(
     `DELETE FROM ${postgresSchema}categories
       WHERE company_id = $1`,

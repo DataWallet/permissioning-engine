@@ -1,4 +1,4 @@
-import {query} from '@datawallet/common/node/postgres/query';
+import {query as defaultQuery} from '@datawallet/common/node/postgres/query';
 
 import {postgresSchema} from '../../../config';
 
@@ -17,13 +17,10 @@ const dataSource = row => {
   };
 };
 
-export async function create({
-  publicId,
-  versionId,
-  name,
-  description,
-  displayOrder,
-}) {
+export async function create(
+  {publicId, versionId, name, description, displayOrder},
+  query = defaultQuery,
+) {
   const result = await query(
     `INSERT INTO ${postgresSchema}data_sources
       (
@@ -45,7 +42,10 @@ export async function create({
   return dataSource(result.rows[0]);
 }
 
-export async function addToDataPointGroup({dataPointGroupId, dataSourceId}) {
+export async function addToDataPointGroup(
+  {dataPointGroupId, dataSourceId},
+  query = defaultQuery,
+) {
   await query(
     `INSERT INTO ${postgresSchema}data_point_groups_data_sources
        (

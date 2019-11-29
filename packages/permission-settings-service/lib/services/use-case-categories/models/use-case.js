@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 
-import {query} from '@datawallet/common/node/postgres/query';
+import {query as defaultQuery} from '@datawallet/common/node/postgres/query';
 
 import {postgresSchema} from '../../../config';
 
@@ -29,18 +29,21 @@ const useCase = row => {
   };
 };
 
-export async function create({
-  publicId,
-  versionId,
-  categoryId,
-  name,
-  shortDescription,
-  longDescription,
-  defaultSetting,
-  warningMessage,
-  requiredMessage,
-  displayOrder,
-}) {
+export async function create(
+  {
+    publicId,
+    versionId,
+    categoryId,
+    name,
+    shortDescription,
+    longDescription,
+    defaultSetting,
+    warningMessage,
+    requiredMessage,
+    displayOrder,
+  },
+  query = defaultQuery,
+) {
   const result = await query(
     `INSERT INTO ${postgresSchema}use_cases
       (
@@ -83,7 +86,11 @@ export async function create({
   return useCase(result.rows[0]);
 }
 
-export async function getByCategoryId(categoryId, userId) {
+export async function getByCategoryId(
+  categoryId,
+  userId,
+  query = defaultQuery,
+) {
   const result = await query(
     `SELECT
        DISTINCT ON (uc.public_id)
@@ -143,7 +150,11 @@ export async function getByCategoryId(categoryId, userId) {
   return result.rows.map(useCase);
 }
 
-export async function update(id, {name, description, useCaseIds}) {
+export async function update(
+  id,
+  {name, description, useCaseIds},
+  query = defaultQuery,
+) {
   return query(
     `UPDATE ${postgresSchema}categories
       SET
@@ -155,7 +166,7 @@ export async function update(id, {name, description, useCaseIds}) {
   );
 }
 
-export async function deleteAll(companyId) {
+export async function deleteAll(companyId, query = defaultQuery) {
   return query(
     `DELETE FROM ${postgresSchema}categories
       WHERE company_id = $1`,

@@ -1,4 +1,4 @@
-import {query} from '@datawallet/common/node/postgres/query';
+import {query as defaultQuery} from '@datawallet/common/node/postgres/query';
 
 import {postgresSchema} from '../../../config';
 
@@ -13,7 +13,7 @@ const company = row => {
   };
 };
 
-export async function create({id}) {
+export async function create({id}, query = defaultQuery) {
   const result = await query(
     `INSERT INTO ${postgresSchema}companies
       (
@@ -27,7 +27,7 @@ export async function create({id}) {
   return company(result.rows[0]);
 }
 
-export async function getOne(id) {
+export async function getOne(id, query = defaultQuery) {
   const result = await query(
     `SELECT id, jwks
        FROM ${postgresSchema}companies
@@ -38,10 +38,10 @@ export async function getOne(id) {
   return company(result.rows[0]);
 }
 
-export async function createIfNotExists(id) {
-  const fromDb = await getOne(id);
+export async function createIfNotExists(id, query = defaultQuery) {
+  const fromDb = await getOne(id, query);
   if (!fromDb) {
-    return create({id});
+    return create({id}, query);
   }
   return fromDb;
 }

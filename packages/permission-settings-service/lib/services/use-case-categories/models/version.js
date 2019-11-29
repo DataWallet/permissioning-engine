@@ -1,4 +1,4 @@
-import {query} from '@datawallet/common/node/postgres/query';
+import {query as defaultQuery} from '@datawallet/common/node/postgres/query';
 
 import {postgresSchema} from '../../../config';
 
@@ -15,7 +15,7 @@ const version = row => {
 };
 
 // eslint-disable-next-line import/prefer-default-export
-export async function create({companyId}) {
+export async function create({companyId}, query = defaultQuery) {
   const result = await query(
     `INSERT INTO ${postgresSchema}versions
       (

@@ -35,6 +35,7 @@ router
 
       // TODO get category and use cases in one query
       const {name, description} = category;
+
       const useCases = await getUseCasesByCategoryId(categoryId, userId);
 
       res.json({

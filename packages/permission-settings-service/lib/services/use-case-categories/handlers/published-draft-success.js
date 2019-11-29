@@ -13,6 +13,7 @@ import {
   addToDataPointGroup as addDataSourceToDataPointGroup,
 } from '../models/data-source';
 import {createIfNotExists as createCompanyIfNotExists} from '../models/company';
+import {withTransaction} from '@datawallet/common/node/postgres/query';
 
 const extractNestedIds = (path, data) => R.pluck('id', R.path(path, data));
 
@@ -33,38 +34,25 @@ const byPublicId = R.pipe(
   R.map(R.head),
 );
 
-export default async function handleUpdateUseCaseCategories(
-  message,
-  {accept, reject},
-  {log},
-) {
-  const report = PublishedDraftSuccess.validate(message);
-  if (report.hasErrors) {
-    const errorMessage = `Invalid PublishedDraftSuccess message: ${report.toString()}`;
-    log.error(new Error(errorMessage));
-    reject({
-      condition: PRECONDITION_FAILED,
-      description: errorMessage,
-    });
-    return;
-  }
-
-  const {draft} = PublishedDraftSuccess.parse(message);
+async function addVersionFromDraft(draft, tx) {
   const {companyId} = draft;
 
-  await createCompanyIfNotExists(companyId);
-  const {id: versionId} = await createVersion({companyId});
+  await createCompanyIfNotExists(companyId, tx);
+  const {id: versionId} = await createVersion({companyId}, tx);
 
   const dataPointGroups = byPublicId(
     await Promise.all(
       draft.dataPointGroups.map((d, i) =>
-        createDataPointGroup({
-          publicId: d.id,
-          versionId,
-          name: d.name,
-          description: d.description,
-          displayOrder: i,
-        }),
+        createDataPointGroup(
+          {
+            publicId: d.id,
+            versionId,
+            name: d.name,
+            description: d.description,
+            displayOrder: i,
+          },
+          tx,
+        ),
       ),
     ),
   );
@@ -72,13 +60,16 @@ export default async function handleUpdateUseCaseCategories(
   const dataSources = byPublicId(
     await Promise.all(
       draft.dataSources.map((d, i) =>
-        createDataSource({
-          publicId: d.id,
-          versionId,
-          name: d.name,
-          description: d.description,
-          displayOrder: i,
-        }),
+        createDataSource(
+          {
+            publicId: d.id,
+            versionId,
+            name: d.name,
+            description: d.description,
+            displayOrder: i,
+          },
+          tx,
+        ),
       ),
     ),
   );
@@ -92,21 +83,24 @@ export default async function handleUpdateUseCaseCategories(
   )(draft.dataPointGroups);
 
   await Promise.all(
-    dataPointGroupsDataSourcesJoinTableEntries.map(
-      addDataSourceToDataPointGroup,
+    dataPointGroupsDataSourcesJoinTableEntries.map(e =>
+      addDataSourceToDataPointGroup(e, tx),
     ),
   );
 
   const categories = byPublicId(
     await Promise.all(
       draft.categories.map((c, i) =>
-        createCategory({
-          publicId: c.id,
-          versionId,
-          name: c.name,
-          description: c.description,
-          displayOrder: i,
-        }),
+        createCategory(
+          {
+            publicId: c.id,
+            versionId,
+            name: c.name,
+            description: c.description,
+            displayOrder: i,
+          },
+          tx,
+        ),
       ),
     ),
   );
@@ -137,7 +131,7 @@ export default async function handleUpdateUseCaseCategories(
   })(draft.useCases);
 
   const useCases = byPublicId(
-    await Promise.all(useCaseEntries.map(createUseCase)),
+    await Promise.all(useCaseEntries.map(uc => createUseCase(uc, tx))),
   );
 
   const dataPointGroupsUseCasesJoinTableEntries = R.pipe(
@@ -149,8 +143,33 @@ export default async function handleUpdateUseCaseCategories(
   )(draft.useCases);
 
   await Promise.all(
-    dataPointGroupsUseCasesJoinTableEntries.map(addDataPointGroupToUseCase),
+    dataPointGroupsUseCasesJoinTableEntries.map(e =>
+      addDataPointGroupToUseCase(e, tx),
+    ),
   );
+}
+
+export default async function handleUpdateUseCaseCategories(
+  message,
+  {accept, reject},
+  {log},
+) {
+  const report = PublishedDraftSuccess.validate(message);
+  if (report.hasErrors) {
+    const errorMessage = `Invalid PublishedDraftSuccess message: ${report.toString()}`;
+    log.error(new Error(errorMessage));
+    reject({
+      condition: PRECONDITION_FAILED,
+      description: errorMessage,
+    });
+    return;
+  }
+
+  const {draft} = PublishedDraftSuccess.parse(message);
+
+  withTransaction(async tx => {
+    await addVersionFromDraft(draft, tx);
+  });
 
   accept();
 }
