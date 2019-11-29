@@ -4,6 +4,7 @@ import TOPICS from '../topics';
 import {NewRequest, UpdateRequestStatus} from './request';
 import {UserChoiceChange} from './user-choice-change';
 import validatorFactory from './utils/validator-factory';
+import {ChangeCanDeployDraft} from './roles';
 
 const cosmosOkSchema = {
   type: 'object',
@@ -34,7 +35,7 @@ export const CosmosUserChoiceChangeOk = {
    *  companyId: string,
    *  useCaseId: string,
    *  useCaseName: string,
-   *  optIn: bool,
+   *  optIn: boolean,
    *  txDetails: {[x: string]: any},
    *  email: string,
    * }} NewChoiceChange
@@ -219,4 +220,55 @@ export const CosmosUpdateRequestStatusOK = {
 
   schema: cosmosUpdateRequestStatusOkSchema,
   validate: validatorFactory(cosmosUpdateRequestStatusOkSchema),
+};
+
+const {COSMOS_CHANGE_CAN_DEPLOY_DRAFT_OK} = TOPICS;
+
+const cosmosChangeCanDeployDraftOkSchema = {
+  allOf: [
+    R.dissoc('additionalProperties', ChangeCanDeployDraft.schema),
+    cosmosOkSchema,
+  ],
+};
+
+export const CosmosChangeCanDeployDraftOk = {
+  /**
+   * @typedef {{
+   *  userId: string,
+   *  permission: boolean,
+   *  companyId: string,
+   *  txDetails: {[x: string]: any}
+   * }} ChangeCanDeployDraft
+   *
+   * @param { ChangeCanDeployDraft & {correlationId: string} } param0
+   *
+   * @returns {{ topic: string, body: ChangeCanDeployDraft, correlationId:string}}
+   */
+  serialize: ({companyId, permission, correlationId, txDetails, userId}) => {
+    return {
+      topic: COSMOS_CHANGE_CAN_DEPLOY_DRAFT_OK,
+      correlationId,
+      body: {
+        companyId,
+        permission,
+        txDetails,
+        userId,
+      },
+    };
+  },
+
+  parse: ({
+    body: {companyId, permission, txDetails, userId},
+    correlationId,
+  }) => ({
+    companyId,
+    correlationId,
+    permission,
+    txDetails,
+    userId,
+  }),
+
+  validate: validatorFactory(cosmosChangeCanDeployDraftOkSchema),
+
+  schema: cosmosChangeCanDeployDraftOkSchema,
 };

@@ -256,15 +256,16 @@ export const MsgCreateRole = ({name, description}) => ({
 });
 
 /**
- * @typedef {{ role: string, account: string }} MsgAddAccountToRoleBody
- * @param { MsgAddAccountToRoleBody } param0
- * @returns {{ type: string, value: MsgAddAccountToRoleBody}}
+ * @typedef {{ role: string, account: string, hasRole: boolean }} MsgSetAccountInRoleBody
+ * @param { MsgSetAccountInRoleBody } param0
+ * @returns {{ type: string, value: MsgSetAccountInRoleBody}}
  */
-export const MsgAddAccountToRole = ({role, account}) => ({
-  type: 'rbac/AddAccountToRole',
+export const MsgSetAccountInRole = ({role, account, hasRole}) => ({
+  type: 'rbac/SetAccountInRole',
   value: {
     role,
     account,
+    hasRole,
   },
 });
 

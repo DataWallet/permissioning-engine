@@ -4,6 +4,8 @@ import isAfter from 'date-fns/isAfter';
 import {isUUID} from 'validator';
 
 import {DASHBOARD_FRONT_END_URL} from '@datawallet/constants/urls';
+import {PERMISSION_DRAFT_DEPLOY} from '@datawallet/common/utils/admin-dashboard-roles';
+import {send} from '@datawallet/bus-stop';
 import * as strategies from '../strategies';
 import {createJWT, verifyJWT} from '../strategies/jwt';
 import {server, passport as passportConfig} from '../config';
@@ -15,6 +17,8 @@ import {
 } from '../models/user';
 import sendEmail from '../services/email';
 import {findByUserId} from '../models/company';
+import {getPermissionsByUserId} from '../models/permissions';
+import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
 
 const router = Router();
 
@@ -147,6 +151,21 @@ router.post('/reset', async (req, res) => {
     // set confirmToken since they received a resetPwd email
     confirmToken: null,
   });
+
+  // user was never confirmed before via /join
+  if (user.confirmToken) {
+    const {permissions} = await getPermissionsByUserId(user.id);
+    const hasPermissionToDeploy = permissions.includes(PERMISSION_DRAFT_DEPLOY);
+    await send(
+      ChangeCanDeployDraft.serialize({
+        userId: user.id,
+        permission: hasPermissionToDeploy,
+        companyId: user.companyId,
+        correlationId: req.traceId,
+      }),
+    );
+  }
+
   res.status(204).send();
 });
 
@@ -234,6 +253,18 @@ router.post('/join', async (req, res) => {
     name,
     confirmToken: null,
   });
+
+  const {permissions} = await getPermissionsByUserId(user.id);
+  const hasPermissionToDeploy = permissions.includes(PERMISSION_DRAFT_DEPLOY);
+  await send(
+    ChangeCanDeployDraft.serialize({
+      userId: user.id,
+      permission: hasPermissionToDeploy,
+      companyId: user.companyId,
+      correlationId: req.traceId,
+    }),
+  );
+
   res.status(204).send();
 });
 

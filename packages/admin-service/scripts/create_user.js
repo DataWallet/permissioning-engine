@@ -6,6 +6,8 @@ import debug from 'debug';
 import {DASHBOARD_FRONT_END_URL} from '@datawallet/constants/urls';
 import {createUser, updateUser, findUser} from '../lib/models/user';
 import {forceClose} from '@datawallet/common/node/postgres/query';
+import {send} from '@datawallet/bus-stop';
+import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
 
 const name = execSync('git config user.name')
   .toString('utf8')
@@ -27,10 +29,20 @@ async function main() {
     password,
     role,
   });
-  const {id} = await findUser({email});
+  const {id, companyId} = await findUser({email});
   await updateUser(id, {
     confirmToken: null,
   });
+
+  const hasPermissionToDeploy = true;
+  await send(
+    ChangeCanDeployDraft.serialize({
+      userId: id,
+      permission: hasPermissionToDeploy,
+      companyId,
+      correlationId: 'cli:create_user:' + process.env.hostname,
+    }),
+  );
 }
 
 main()

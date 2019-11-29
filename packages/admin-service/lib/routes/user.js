@@ -4,16 +4,19 @@ import differenceInHours from 'date-fns/differenceInHours';
 import {
   PERMISSIONS,
   ROLES,
+  PERMISSION_DRAFT_DEPLOY,
 } from '@datawallet/common/utils/admin-dashboard-roles';
 import {DASHBOARD_FRONT_END_URL} from '@datawallet/constants/urls';
+import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
+import {send} from '@datawallet/bus-stop';
 import {isLive} from '@datawallet/constants/environment';
 import {
   findSafeUser,
   createUnverifiedUser,
   findUser,
   deleteUser,
-  verifyPassword,
   updateUser,
+  verifyPassword,
 } from '../models/user';
 import jwtAuthenticate from '../utils/jwt-authenticate';
 import hasPermission from '../utils/has-permission';
@@ -48,8 +51,23 @@ router
         .json({status: 400, error: "Can't delete yourself. Cheer up!"});
       return;
     }
+    if (userToBeDeleted.companyId !== req.user.companyId) {
+      res.status(400).json({
+        status: 400,
+        error: "Can't delete people from other companies. Mind your business!",
+      });
+      return;
+    }
 
-    await deleteUser(req.params.id);
+    await deleteUser(userToBeDeleted.id);
+    await send(
+      ChangeCanDeployDraft.serialize({
+        userId: userToBeDeleted.id,
+        permission: false,
+        companyId: userToBeDeleted.companyId,
+        correlationId: req.traceId,
+      }),
+    );
     res.status(204).send();
   })
   .post('/invite', hasPermission(['user:create']), async (req, res) => {
@@ -118,6 +136,18 @@ router
     }
 
     await setPermissions(userToBeEdited.id, newPermissions);
+    const hasPermissionToDeploy = newPermissions.includes(
+      PERMISSION_DRAFT_DEPLOY,
+    );
+    await send(
+      ChangeCanDeployDraft.serialize({
+        userId: userToBeEdited.id,
+        permission: hasPermissionToDeploy,
+        companyId: userToBeEdited.companyId,
+        correlationId: req.traceId,
+      }),
+    );
+
     res.status(204).send();
   })
   .put('/', async (req, res) => {
