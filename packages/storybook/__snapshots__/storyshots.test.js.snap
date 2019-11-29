@@ -7739,7 +7739,36 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
               autoComplete={null}
               className="sc-gPEVay eBBxDU"
               disabled={false}
-              name="dataObjectId"
+              name="externalId"
+              onChange={[Function]}
+              type="text"
+              value=""
+            />
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 inqpQN"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 HYOFc"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <span
+              className="sc-jDwBTQ fCTKMb"
+              disabled={false}
+              value=""
+            >
+              CCPA PI Tag
+            </span>
+            <input
+              autoComplete={null}
+              className="sc-gPEVay eBBxDU"
+              disabled={false}
+              name="ccpaPITag"
               onChange={[Function]}
               type="text"
               value=""
@@ -9047,7 +9076,36 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
               autoComplete={null}
               className="sc-gPEVay eBBxDU"
               disabled={false}
-              name="dataObjectId"
+              name="externalId"
+              onChange={[Function]}
+              type="text"
+              value=""
+            />
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 inqpQN"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 HYOFc"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <span
+              className="sc-jDwBTQ fCTKMb"
+              disabled={false}
+              value=""
+            >
+              CCPA PI Tag
+            </span>
+            <input
+              autoComplete={null}
+              className="sc-gPEVay eBBxDU"
+              disabled={false}
+              name="ccpaPITag"
               onChange={[Function]}
               type="text"
               value=""
