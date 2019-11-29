@@ -59,7 +59,7 @@ export default function CategoryForm({
         <Box width="small">
           <Button
             onClick={onSubmit}
-            disabled={fetching}
+            disabled={fetching || !title || !description}
             primary
             label={
               <FormattedText
