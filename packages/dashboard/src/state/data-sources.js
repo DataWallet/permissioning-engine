@@ -1,4 +1,4 @@
-import {useState, useCallback} from 'react';
+import {useState, useCallback, useEffect} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import Authentication from './authentication';
@@ -6,7 +6,7 @@ import DataDisplayOrder from './data-display-order';
 import Company from './company';
 
 export function useDataSources() {
-  const {fetch} = Authentication.useContainer();
+  const {fetch, authenticated} = Authentication.useContainer();
   const {
     dataDisplayOrder,
     editDataDisplayOrder,
@@ -16,6 +16,13 @@ export function useDataSources() {
   const [allDataSources, setAllDataSources] = useState(null);
   const [fetching, setFetching] = useState(false);
   const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
+
+  useEffect(() => {
+    if (!authenticated && Object.keys(dataSources).length) {
+      setDataSources({});
+      setAllDataSources(null);
+    }
+  }, [authenticated, dataSources]);
 
   const fetchDataSources = useCallback(async () => {
     const response = await fetch(`/data_sources`);

@@ -1,4 +1,4 @@
-import {useState, useCallback} from 'react';
+import {useState, useCallback, useEffect} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import DataDisplayOrder from './data-display-order';
@@ -6,7 +6,7 @@ import Company from './company';
 import Authentication from './authentication';
 
 export function useUseCaseCategory() {
-  const {fetch} = Authentication.useContainer();
+  const {fetch, authenticated} = Authentication.useContainer();
   const {
     dataDisplayOrder,
     editDataDisplayOrder,
@@ -16,6 +16,13 @@ export function useUseCaseCategory() {
   const [allCategories, setAllCategories] = useState(null);
   const [fetching, setFetching] = useState(false);
   const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
+
+  useEffect(() => {
+    if (!authenticated && Object.keys(categories).length) {
+      setCategories({});
+      setAllCategories(null);
+    }
+  }, [authenticated, categories]);
 
   const fetchCategories = useCallback(async () => {
     const response = await fetch(`/use_case_categories`);
