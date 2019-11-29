@@ -2,78 +2,43 @@ import TOPICS from '../topics';
 import validatorFactory from './utils/validator-factory';
 import schemaConfig from './utils/schema-config';
 
-const {GRANT_DRAFT_DEPLOY_TO_USER, REVOKE_DRAFT_DEPLOY_FROM_USER} = TOPICS;
+const {CHANGE_CAN_DEPLOY_DRAFT} = TOPICS;
 
-const grantDraftDeployToUserSchema = {
+const changeCanDeployDraftSchema = {
   type: 'object',
   properties: {
     userId: {type: 'string'},
+    permission: {type: 'boolean'},
   },
-  required: ['userId'],
+  required: ['userId', 'permission'],
   additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
 // eslint-disable-next-line import/prefer-default-export
-export const GrantDraftDeployToUser = {
+export const ChangeCanDeployDraft = {
   /**
-   * @typedef {{ userId: string, companyId: string }} GrantDraftDeployToUser
+   * @typedef {{ userId: string, permission: boolean, companyId: string }} ChangeCanDeployDraft
    *
-   * @param { GrantDraftDeployToUser & {correlationId: string} } param0
+   * @param { ChangeCanDeployDraft & {correlationId: string} } param0
    *
-   * @returns {{topic: string, body: GrantDraftDeployToUser, correlationId: string}}
+   * @returns {{topic: string, body: ChangeCanDeployDraft, correlationId: string}}
    */
-  serialize: ({userId, companyId, correlationId}) => {
+  serialize: ({userId, permission, companyId, correlationId}) => {
     return {
-      topic: GRANT_DRAFT_DEPLOY_TO_USER,
+      topic: CHANGE_CAN_DEPLOY_DRAFT,
       correlationId,
       body: {
         userId,
+        permission,
         companyId,
       },
     };
   },
 
-  parse: ({correlationId, body: {userId, companyId}}) => {
-    return {userId, companyId, correlationId};
+  parse: ({correlationId, body: {userId, permission, companyId}}) => {
+    return {userId, permission, companyId, correlationId};
   },
 
-  validate: validatorFactory(grantDraftDeployToUserSchema),
-  schema: grantDraftDeployToUserSchema,
-};
-
-const revokeDraftDeployFromUserSchema = {
-  type: 'object',
-  properties: {
-    userId: {type: 'string'},
-  },
-  required: ['userId'],
-  additionalProperties: schemaConfig.allowAdditionalProperties,
-};
-
-// eslint-disable-next-line import/prefer-default-export
-export const RevokeDraftDeployFromUser = {
-  /**
-   * @typedef {{ userId: string, companyId: string }} RevokeDraftDeployFromUser
-   *
-   * @param { RevokeDraftDeployFromUser & {correlationId: string} } param0
-   *
-   * @returns {{topic: string, body: RevokeDraftDeployFromUser, correlationId: string}}
-   */
-  serialize: ({userId, companyId, correlationId}) => {
-    return {
-      topic: REVOKE_DRAFT_DEPLOY_FROM_USER,
-      correlationId,
-      body: {
-        userId,
-        companyId,
-      },
-    };
-  },
-
-  parse: ({correlationId, body: {userId, companyId}}) => {
-    return {userId, companyId, correlationId};
-  },
-
-  validate: validatorFactory(revokeDraftDeployFromUserSchema),
-  schema: revokeDraftDeployFromUserSchema,
+  validate: validatorFactory(changeCanDeployDraftSchema),
+  schema: changeCanDeployDraftSchema,
 };

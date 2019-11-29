@@ -14,8 +14,7 @@ import {
   updateRequest as handleUpdateRequest,
   newCompany as handleNewCompany,
   userChoiceChange as handleUserChoiceChange,
-  grantDraftDeployToUser as handleGrantDraftDeployToUser,
-  revokeDraftDeployFromUser as handleRevokeDraftDeployFromUser,
+  changeCanDeployDraft as handleChangeCanDeployDraft,
 } from './handlers';
 import handleNewPublishedDraft from './handlers/new-published-draft';
 
@@ -49,15 +48,10 @@ createExpressApp({
       walletMiddleware,
       handleUserChoiceChange,
     ],
-    [TOPICS.GRANT_DRAFT_DEPLOY_TO_USER]: [
+    [TOPICS.CHANGE_CAN_DEPLOY_DRAFT]: [
       clusterMiddleware,
       walletMiddleware,
-      handleGrantDraftDeployToUser,
-    ],
-    [TOPICS.REVOKE_DRAFT_DEPLOY_FROM_USER]: [
-      clusterMiddleware,
-      walletMiddleware,
-      handleRevokeDraftDeployFromUser,
+      handleChangeCanDeployDraft,
     ],
   },
 })
