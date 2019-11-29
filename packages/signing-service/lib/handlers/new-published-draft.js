@@ -291,8 +291,6 @@ export default async function handleNewPublishedDraft(
 
   log.debug(`diff generated ${messages.length} messages for cosmos`);
 
-  console.log(JSON.stringify(messages));
-
   try {
     const txDetails = {};
     if (messages.length > 0) {
