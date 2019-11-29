@@ -34,25 +34,44 @@ export const ROLES_ORDER = {
   custom: 7,
 };
 
+export const PERMISSION_ADMIN_CREATE = 'admin:create';
+export const PERMISSION_ADMIN_DELETE = 'admin:delete';
+export const PERMISSION_DRAFT_DEPLOY = 'draft:deploy';
+export const PERMISSION_USER_CREATE = 'user:create';
+export const PERMISSION_USER_DELETE = 'user:delete';
+export const PERMISSION_CATEGORIES_EDIT = 'categories:edit';
+export const PERMISSION_USE_CASES_EDIT = 'use-cases:edit';
+export const PERMISSION_DATA_SOURCES_EDIT = 'data-sources:edit';
+export const PERMISSION_DATA_POINT_GROUPS_EDIT = 'data-point-groups:edit';
+export const PERMISSION_BRANDING_EDIT = 'branding:edit';
+export const PERMISSION_TRANSLATIONS_EDIT = 'translations:edit';
+export const PERMISSION_ANALYTICS_READ = 'analytics:read';
+export const PERMISSION_ANALYTICS_EDIT = 'analytics:edit';
+export const PERMISSION_USER_PREFERENCES_EDIT = 'user-preferences:edit';
+export const PERMISSION_DATA_REQUESTS_EDIT = 'data-requests:edit';
+export const PERMISSION_EMAILS_EDIT = 'emails:edit';
+
 export const PERMISSIONS = Object.freeze({
-  'admin:create': 'Can create a new admin user',
-  'admin:delete': 'Can delete an admin user',
-  'draft:deploy': 'Can deploy a draft and rollback to a past version',
-  'user:create': 'Can create a new user',
-  'user:delete': 'Can delete a non-admin user',
-  'categories:edit': 'Can edit categories',
-  'use-cases:edit': 'Can edit use cases',
-  'data-sources:edit': 'Can edit data sources',
-  'data-point-groups:edit': 'Can edit data objects',
-  'branding:edit': 'Can edit branding',
-  'translations:edit': 'Can edit translations',
-  'analytics:read': 'Can view analytics',
-  'analytics:edit': 'Can edit tracked analytics',
-  'user-preferences:edit':
+  [PERMISSION_ADMIN_CREATE]: 'Can create a new admin user',
+  [PERMISSION_ADMIN_DELETE]: 'Can delete an admin user',
+  [PERMISSION_DRAFT_DEPLOY]:
+    'Can deploy a draft and rollback to a past version',
+  [PERMISSION_USER_CREATE]: 'Can create a new user',
+  [PERMISSION_USER_DELETE]: 'Can delete a non-admin user',
+  [PERMISSION_CATEGORIES_EDIT]: 'Can edit categories',
+  [PERMISSION_USE_CASES_EDIT]: 'Can edit use cases',
+  [PERMISSION_DATA_SOURCES_EDIT]: 'Can edit data sources',
+  [PERMISSION_DATA_POINT_GROUPS_EDIT]: 'Can edit data objects',
+  [PERMISSION_BRANDING_EDIT]: 'Can edit branding',
+  [PERMISSION_TRANSLATIONS_EDIT]: 'Can edit translations',
+  [PERMISSION_ANALYTICS_READ]: 'Can view analytics',
+  [PERMISSION_ANALYTICS_EDIT]: 'Can edit tracked analytics',
+  [PERMISSION_USER_PREFERENCES_EDIT]:
     'Can edit the integration details of the user preferences propagation',
-  'data-requests:edit':
+  [PERMISSION_DATA_REQUESTS_EDIT]:
     'Can edit the integration details of the data-requests tickets',
-  'emails:edit': 'Can edit the integration details of emails and templates',
+  [PERMISSION_EMAILS_EDIT]:
+    'Can edit the integration details of emails and templates',
 });
 
 /**
