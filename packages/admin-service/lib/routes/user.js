@@ -4,6 +4,7 @@ import differenceInHours from 'date-fns/differenceInHours';
 import {
   PERMISSIONS,
   ROLES,
+  PERMISSION_DRAFT_DEPLOY,
 } from '@datawallet/common/utils/admin-dashboard-roles';
 import {DASHBOARD_FRONT_END_URL} from '@datawallet/constants/urls';
 import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
@@ -50,8 +51,23 @@ router
         .json({status: 400, error: "Can't delete yourself. Cheer up!"});
       return;
     }
+    if (userToBeDeleted.companyId !== req.user.companyId) {
+      res.status(400).json({
+        status: 400,
+        error: "Can't delete people from other companies. Mind your business!",
+      });
+      return;
+    }
 
-    await deleteUser(req.params.id);
+    await deleteUser(userToBeDeleted.id);
+    await send(
+      ChangeCanDeployDraft.serialize({
+        userId: userToBeDeleted.id,
+        permission: false,
+        companyId: userToBeDeleted.companyId,
+        correlationId: req.traceId,
+      }),
+    );
     res.status(204).send();
   })
   .post('/invite', hasPermission(['user:create']), async (req, res) => {
@@ -120,13 +136,13 @@ router
     }
 
     await setPermissions(userToBeEdited.id, newPermissions);
-
-    const draftDeployPermissionName = 'draft:deploy';
-    const permission = newPermissions.includes(draftDeployPermissionName);
+    const hasPermissionToDeploy = newPermissions.includes(
+      PERMISSION_DRAFT_DEPLOY,
+    );
     await send(
       ChangeCanDeployDraft.serialize({
         userId: userToBeEdited.id,
-        permission,
+        permission: hasPermissionToDeploy,
         companyId: userToBeEdited.companyId,
         correlationId: req.traceId,
       }),
