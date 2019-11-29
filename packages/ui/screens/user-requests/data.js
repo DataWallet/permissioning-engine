@@ -1,17 +1,20 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {Anchor, Box, Button, Text} from 'grommet';
+import {Box, Text} from 'grommet';
 import {STATUSES, ACTIONS} from '@datawallet/constants/cosmos';
 import FormattedText from '../../components/formatted-text';
+import Button from '../../components/button';
 
 export default function RequestData({
   address,
-  link,
   email,
   phone,
   status,
   action,
   error,
+  id,
+  onDownloadClick,
+  downloading,
 }) {
   const showData = error || action === ACTIONS.LOOKUP;
   const downloadReady = status === STATUSES.DOWNLOAD_READY;
@@ -119,24 +122,16 @@ export default function RequestData({
       )}
       {downloadReady && (
         <Box pad={{vertical: 'medium', horizontal: 'medium'}} align="end">
-          <Box
-            background="primary"
-            width="10em"
-            height="3.5em"
-            justify="center"
-            round="small"
-          >
+          <Box width="10em" height="3.5em">
             <Button
+              disabled={downloading}
+              onClick={() => onDownloadClick(id)}
+              primary
               label={
-                <Anchor
-                  href={link}
-                  label={
-                    <FormattedText
-                      id="requests.download"
-                      defaultMessage="Download"
-                      color="light-1"
-                    />
-                  }
+                <FormattedText
+                  id="requests.download"
+                  defaultMessage={downloading ? 'Downloading…' : 'Download'}
+                  color="light-1"
                 />
               }
             />
@@ -149,20 +144,23 @@ export default function RequestData({
 
 RequestData.defaultProps = {
   address: null,
-  link: null,
   error: null,
   email: null,
   phone: null,
   status: null,
   action: null,
+  id: null,
+  downloading: false,
 };
 
 RequestData.propTypes = {
   address: PropTypes.string,
-  link: PropTypes.string,
   error: PropTypes.string,
   email: PropTypes.string,
   phone: PropTypes.string,
   status: PropTypes.string,
   action: PropTypes.string,
+  id: PropTypes.string,
+  downloading: PropTypes.bool,
+  onDownloadClick: PropTypes.func.isRequired,
 };

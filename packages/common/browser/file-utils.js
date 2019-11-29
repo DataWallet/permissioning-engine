@@ -1,7 +1,23 @@
-import {SHA512, enc} from 'crypto-js';
+import toHex from './array-buffer-to-hex';
 
 const MB = 1024 * 1024;
 const CHUNK_SIZE = 32 * MB;
+
+/**
+ *
+ * @param {File} file
+ */
+export async function fileToBuffer(file) {
+  const reader = new FileReader();
+  const ab = await new Promise(resolve => {
+    reader.onloadend = () => {
+      resolve(Buffer.from(reader.result));
+    };
+    reader.readAsArrayBuffer(file);
+  });
+
+  return ab;
+}
 
 /**
  *
@@ -37,13 +53,23 @@ export async function identicalImages(imageUrl, localFile) {
  * @param {File} file
  */
 export async function getSHA512(file) {
-  const reader = new FileReader();
-  const ab = await new Promise(resolve => {
-    reader.onloadend = () => {
-      resolve(reader.result);
-    };
-    reader.readAsArrayBuffer(file);
-  });
+  const ab = await fileToBuffer(file);
+  const hashBuffer = await crypto.subtle.digest('SHA-512', ab);
+  return toHex(hashBuffer);
+}
 
-  return SHA512(ab).toString(enc.Hex);
+/**
+ * @param {Blob} blob
+ */
+export async function downloadBlob(blob, fileName) {
+  const temp = document.createElement('a');
+  temp.setAttribute('style', 'display: none !important;');
+  document.body.appendChild(temp);
+  const url = window.URL.createObjectURL(blob);
+  temp.setAttribute('href', url);
+  temp.setAttribute('download', fileName);
+  temp.click();
+
+  window.URL.revokeObjectURL(url);
+  document.body.removeChild(temp);
 }

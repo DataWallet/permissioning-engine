@@ -1,13 +1,15 @@
 import {createContainer} from 'unstated-next';
 import {useState, useCallback} from 'react';
+import {encrypt} from 'eciesjs';
 import {DATA_UPLOAD_SERVICE_URL} from '@datawallet/constants/urls';
-import {getSHA512} from '@datawallet/common/browser/file-utils';
+import {getSHA512, fileToBuffer} from '@datawallet/common/browser/file-utils';
 
 function useRequest() {
   const [request, setRequest] = useState(null);
   const [fetching, setFetching] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState(null);
+  const publicKey = request && request.publicKey;
 
   const fetchRequest = useCallback(async requestId => {
     setFetching(true);
@@ -28,46 +30,48 @@ function useRequest() {
   const uploadFile = useCallback(
     async (requestId, file) => {
       setUploading(true);
-      if (file instanceof File) {
-        const response = await fetch(
-          `${DATA_UPLOAD_SERVICE_URL}/${requestId}`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              ContentType: file.type,
-              ContentLength: file.size,
-              sha512: await getSHA512(file),
-              lastModifiedAt: file.lastModified,
-            }),
-          },
-        );
-        const {signedPost} = await response.json();
-        const {fields, url} = signedPost;
-        try {
-          const data = new FormData();
-          Object.keys(fields).forEach(field => {
-            data.append(field, fields[field]);
-          });
-          data.append('file', file);
-
-          await fetch(url, {
-            method: 'POST',
-            body: data,
-            mode: 'no-cors',
-          });
-        } catch (e) {
-          setError(e);
-        } finally {
-          setUploading(false);
-        }
-
-        await fetchRequest(requestId);
+      if (!(file instanceof File)) {
+        return;
       }
+
+      const encrypted = encrypt(publicKey, await fileToBuffer(file));
+
+      const response = await fetch(`${DATA_UPLOAD_SERVICE_URL}/${requestId}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          ContentType: file.type,
+          EncryptedContentLength: encrypted.byteLength,
+          sha512: await getSHA512(file),
+          lastModifiedAt: file.lastModified,
+        }),
+      });
+
+      const {signedPost} = await response.json();
+      const {fields, url} = signedPost;
+      try {
+        const data = new FormData();
+        Object.keys(fields).forEach(field => {
+          data.append(field, fields[field]);
+        });
+        data.append('file', new Blob([encrypted]));
+
+        await fetch(url, {
+          method: 'POST',
+          body: data,
+          mode: 'no-cors',
+        });
+      } catch (e) {
+        setError(e);
+      } finally {
+        setUploading(false);
+      }
+
+      await fetchRequest(requestId);
     },
-    [fetchRequest],
+    [fetchRequest, publicKey],
   );
 
   const removeFile = useCallback(
