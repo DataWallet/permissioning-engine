@@ -20,10 +20,7 @@ test('createAndUpdateDataPointGroupsMessagesFromDiff', t => {
 
   const messages = createAndUpdateDataPointGroupMessagesFromDiff(d);
 
-  const omitDraftOnlyFieldsFromDataPointGroups = R.omit([
-    'dataObjectId',
-    'dataSources',
-  ]);
+  const omitDraftOnlyFieldsFromDataPointGroups = R.omit(['dataSources']);
 
   t.deepEqual(messages, [
     {

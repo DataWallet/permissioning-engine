@@ -45,12 +45,14 @@ const cosmosDataPointGroups = ({
   id,
   title,
   description,
-  dataObjectId,
+  externalId,
+  ccpaPITag,
   dataSources,
 }) => ({
   id,
   description,
-  dataObjectId,
+  externalId,
+  ccpaPITag,
   dataSources,
   name: title,
 });

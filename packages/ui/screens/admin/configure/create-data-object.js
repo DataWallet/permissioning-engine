@@ -12,7 +12,8 @@ export default function DataObjectForm({
   id,
   title,
   description,
-  dataObjectId,
+  externalId,
+  ccpaPITag,
   onInputChange,
   selectedDataSources,
   onSelectChange,
@@ -64,10 +65,21 @@ export default function DataObjectForm({
           pad={{horizontal: 'large', vertical: 'medium'}}
         >
           <FormField
-            disabled={Boolean(id)}
-            placeholder="Data Object ID"
-            value={dataObjectId}
-            name="dataObjectId"
+            placeholder="External ID"
+            value={externalId}
+            name="externalId"
+            onChange={onInputChange}
+          />
+        </Box>
+        <Box
+          margin={{bottom: 'medium'}}
+          border={{side: 'bottom', color: 'light-2'}}
+          pad={{horizontal: 'large', vertical: 'medium'}}
+        >
+          <FormField
+            placeholder="CCPA PI Tag"
+            value={ccpaPITag}
+            name="ccpaPITag"
             onChange={onInputChange}
           />
         </Box>
@@ -115,14 +127,16 @@ DataObjectForm.defaultProps = {
   id: '',
   title: '',
   description: '',
-  dataObjectId: '',
+  externalId: '',
+  ccpaPITag: '',
 };
 
 DataObjectForm.propTypes = {
   id: PropTypes.string,
   title: PropTypes.string,
   description: PropTypes.string,
-  dataObjectId: PropTypes.string,
+  externalId: PropTypes.string,
+  ccpaPITag: PropTypes.string,
   onInputChange: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
   onSelectChange: PropTypes.func.isRequired,

@@ -1,7 +1,6 @@
 import test from 'ava';
 import * as R from 'ramda';
 import sinon from 'sinon';
-import * as bus from '@datawallet/bus-stop';
 import {
   NewPublishedDraft,
   PublishedDraftSuccess,
@@ -137,10 +136,7 @@ test('handlePublishedDraft', async t => {
     'useCaseCategoryId',
   ]);
 
-  const omitDraftOnlyFieldsFromDataPointGroups = R.omit([
-    'dataObjectId',
-    'dataSources',
-  ]);
+  const omitDraftOnlyFieldsFromDataPointGroups = R.omit(['dataSources']);
 
   const expectedCosmosMessages = [
     {

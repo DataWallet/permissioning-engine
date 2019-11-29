@@ -23,12 +23,16 @@ test('parseCosmosUseCasesResponse', t => {
           name: 'GM ID account and vehicle information',
           description:
             'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+          externalID: 'externalID1',
+          ccpaPITag: 'ccpaPITag',
         },
         {
           id: '2',
           name: 'GM Onstar Services information',
           description:
             'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+          externalID: 'externalID2',
+          ccpaPITag: 'ccpaPITag',
         },
       ],
     },
@@ -47,12 +51,16 @@ test('parseCosmosUseCasesResponse', t => {
           name: 'GM ID account and vehicle information',
           description:
             'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+          externalID: 'externalID1',
+          ccpaPITag: 'ccpaPITag',
         },
         {
           id: '2',
           name: 'GM Onstar Services information',
           description:
             'Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.',
+          externalID: 'externalID2',
+          ccpaPITag: 'ccpaPITag',
         },
       ],
     },

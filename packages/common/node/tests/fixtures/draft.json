@@ -22,7 +22,8 @@
       "warningMessage": "warning",
       "dataPointGroups": [
         {
-          "dataObjectId": "12331231232",
+          "externalId": "12331231232",
+          "ccpaPITag": "ccpaPITag",
           "description": "Billing history and payment methods.",
           "id": "1",
           "name": "Financial information",
@@ -47,7 +48,8 @@
       "warningMessage": "warning",
       "dataPointGroups": [
         {
-          "dataObjectId": "12431231232",
+          "externalId": "12431231232",
+          "ccpaPITag": "ccpaPITag",
           "description": "Billing history and payment methods.",
           "id": "1",
           "name": "Financial information",
@@ -74,7 +76,8 @@
       "id": "1",
       "name": "Name 1",
       "description": "Description 1",
-      "dataObjectId": "Data Object Id 1",
+      "externalId": "External Id 1",
+      "ccpaPITag": "ccpaPITag",
       "dataSources": [
         {
           "id": "1",
@@ -87,7 +90,8 @@
       "id": "5",
       "name": "Name 5",
       "description": "Description 5",
-      "dataObjectId": "Data Object Id 5",
+      "externalId": "External Id 5",
+      "ccpaPITag": "ccpaPITag",
       "dataSources": [
         {
           "id": "1",

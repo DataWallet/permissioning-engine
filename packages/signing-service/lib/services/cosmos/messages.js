@@ -77,6 +77,8 @@ export const MsgRemoveUseCase = ({id}) => ({
  *   id: string,
  *   name: string,
  *   description: string,
+ *   externalId: string,
+ *   ccpaPITag: string
  * }} CreateOrUpdateDataPointGroup
  */
 
@@ -84,12 +86,20 @@ export const MsgRemoveUseCase = ({id}) => ({
  * @param { CreateOrUpdateDataPointGroup } param0
  * @returns {{ type: string, value: CreateOrUpdateDataPointGroup }}
  */
-export const MsgAddDataPointGroup = ({id, name, description}) => ({
+export const MsgAddDataPointGroup = ({
+  id,
+  name,
+  description,
+  externalId,
+  ccpaPITag,
+}) => ({
   type: 'permissions/AddDataPointGroup',
   value: {
     id,
     name,
     description,
+    externalId,
+    ccpaPITag,
   },
 });
 
@@ -97,12 +107,20 @@ export const MsgAddDataPointGroup = ({id, name, description}) => ({
  * @param { CreateOrUpdateDataPointGroup } param0
  * @returns {{ type: string, value: CreateOrUpdateDataPointGroup }}
  */
-export const MsgUpdateDataPointGroup = ({id, name, description}) => ({
+export const MsgUpdateDataPointGroup = ({
+  id,
+  name,
+  description,
+  externalId,
+  ccpaPITag,
+}) => ({
   type: 'permissions/UpdateDataPointGroup',
   value: {
     id,
     name,
     description,
+    externalId,
+    ccpaPITag,
   },
 });
 

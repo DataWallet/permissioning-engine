@@ -34,13 +34,14 @@ const dataPointGroupSchema = {
     id: {type: 'string'},
     name: {type: 'string'},
     description: {type: 'string'},
-    dataObjectId: {type: 'string'},
+    externalId: {type: 'string'},
+    ccpaPITag: {type: 'string'},
     dataSources: {
       type: 'array',
       items: dataSourceSchema,
     },
   },
-  required: ['id', 'name', 'description', 'dataObjectId', 'dataSources'],
+  required: ['id', 'name', 'description', 'ccpaPITag', 'dataSources'],
   additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
@@ -163,7 +164,7 @@ const errorSchema = {
 
 /**
  * @typedef {{id: string, name: string, description: string, useCasesDisplayOrder: number[]}} Category
- * @typedef {{id: string, name: string, dataObjectId: string, description: string}} DataPointGroup
+ * @typedef {{id: string, name: string, externalId: string, ccpaPITag: string, description: string}} DataPointGroup
  * @typedef {{id: string, name: string, shortDescription: string, longDescription: string, optInByDefault: boolean, warningMessage: string, requiredMessage: string, useCaseCategoryId: string, dataPointGroups: DataPointGroup[]}} UseCase
  * @typedef {{id: string, name: string, description: string}} DataSource
  * @typedef {{dataSources: string[], dataPointGroups: string[], useCaseCategories: string[]}} DisplayOrderDefinition
