@@ -6,7 +6,8 @@ import {
   getAll as getCategories,
   getOne as getCategory,
 } from './models/category';
-import fetch from '../reading-service-fetch';
+
+import {getByCategoryId as getUseCasesByCategoryId} from './models/use-case';
 
 const router = Router();
 
@@ -23,29 +24,24 @@ router
   .get(
     '/:categoryId',
     wrapRoute(async (req, res) => {
-      const {companyId} = req.user;
-      const category = await getCategory(req.params.categoryId);
+      const {categoryId} = req.params;
+      const {userId} = req.user;
+      const category = await getCategory(categoryId);
+
       if (category == null) {
         res.status(404).send();
         return;
       }
 
-      const {name, description, useCaseIds} = category;
-      const useCases = await Promise.all(
-        useCaseIds.map(async useCaseId =>
-          fetch(`use-cases/${useCaseId}`, {companyId}),
-        ),
-      );
+      // TODO get category and use cases in one query
+      const {name, description} = category;
+      const useCases = await getUseCasesByCategoryId(categoryId, userId);
+
       res.json({
         id: req.params.categoryId,
         name,
         description,
-        useCases: useCases
-          .filter(useCase => !useCase.retired)
-          .map(useCase => ({
-            ...useCase.useCase,
-            dataPointGroups: useCase.dataPointGroups,
-          })),
+        useCases,
       });
     }),
   );

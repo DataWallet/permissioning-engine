@@ -4,8 +4,6 @@ import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {send} from '@datawallet/bus-stop';
 import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
 
-import fetch from '../reading-service-fetch';
-
 const router = Router();
 
 function userChoice(optIn) {
@@ -32,16 +30,6 @@ function userChoice(optIn) {
 
 router
   .use(passport.authenticate('jwt', {session: false}))
-  .get(
-    '/:user/choices',
-    wrapRoute(async (req, res) => {
-      const {companyId} = req.user;
-      const choices = await fetch(`users/${req.params.user}/choices`, {
-        companyId,
-      });
-      res.json(choices);
-    }),
-  )
   .post(
     '/:userId/opt-out-from-use-cases',
     passport.authenticate('jwt', {session: false}),

@@ -55,26 +55,7 @@ export function useUseCaseCategory() {
     userId,
     fetch,
   ]);
-  const onFetch = useCallback(
-    R.compose(
-      setCategory,
-      R.evolve({
-        useCases: R.reduce((acc, val) => {
-          const fetching = useCasesInProgress.includes(val.id);
-          return R.assoc(
-            val.id,
-            {
-              ...val,
-              fetching,
-              optedIn: fetching ? !val.optedIn : val.optedIn,
-            },
-            acc,
-          );
-        }, {}),
-      }),
-    ),
-    [useCasesInProgress],
-  );
+  const onFetch = useCallback(setCategory, [useCasesInProgress]);
 
   return {
     category,

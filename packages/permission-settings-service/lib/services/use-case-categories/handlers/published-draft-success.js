@@ -1,35 +1,42 @@
 import * as R from 'ramda';
 import {PublishedDraftSuccess} from '@datawallet/bus-stop/lib/messages/draft';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
+import {create as createCategory} from '../models/category';
+import {
+  create as createDataPointGroup,
+  addToUseCase as addDataPointGroupToUseCase,
+} from '../models/data-point-group';
+import {create as createUseCase} from '../models/use-case';
+import {create as createVersion} from '../models/version';
+import {
+  create as createDataSource,
+  addToDataPointGroup as addDataSourceToDataPointGroup,
+} from '../models/data-source';
+import {createIfNotExists as createCompanyIfNotExists} from '../models/company';
 
-export const categoryIdsToUseCaseIdsMapping = R.pipe(
-  R.map(R.pick(['id', 'useCaseCategoryId'])),
-  R.groupBy(R.prop('useCaseCategoryId')),
-  R.map(R.map(R.prop('id'))),
+const extractNestedIds = (path, data) => R.pluck('id', R.path(path, data));
+
+const useCasesToUseCaseIdsXDataPointGroupIds = R.chain(useCase =>
+  R.xprod([useCase.id], extractNestedIds(['dataPointGroups'], useCase)),
 );
 
-export const categoriesById = R.pipe(
-  R.groupBy(R.prop('id')),
+const dataPointGroupsToDataPointGroupIdsXDataSourceIds = R.chain(
+  dataPointGroup =>
+    R.xprod(
+      [dataPointGroup.id],
+      extractNestedIds(['dataSources'], dataPointGroup),
+    ),
+);
+
+const byPublicId = R.pipe(
+  R.groupBy(R.prop('publicId')),
   R.map(R.head),
 );
-
-export const mappingToCatogryDtos = (mapping, categories) =>
-  R.pipe(
-    R.toPairs,
-    R.map(([id, useCaseIds]) => ({
-      ...categories[id],
-      id,
-      useCaseIds,
-    })),
-  )(mapping);
-
-export const storeDtos = (dtos, setCategory) =>
-  Promise.all(R.map(dto => setCategory(dto), dtos));
 
 export default async function handleUpdateUseCaseCategories(
   message,
   {accept, reject},
-  {log, repository},
+  {log},
 ) {
   const report = PublishedDraftSuccess.validate(message);
   if (report.hasErrors) {
@@ -45,23 +52,105 @@ export default async function handleUpdateUseCaseCategories(
   const {draft} = PublishedDraftSuccess.parse(message);
   const {companyId} = draft;
 
-  const mapping = categoryIdsToUseCaseIdsMapping(draft.useCases);
-  const byId = categoriesById(draft.categories);
+  await createCompanyIfNotExists(companyId);
+  const {id: versionId} = await createVersion({companyId});
 
-  const dtos = mappingToCatogryDtos(mapping, byId);
-  try {
-    await repository.deleteAll(companyId);
-    await storeDtos(
-      dtos.map(dto => ({
-        ...dto,
-        companyId,
-      })),
-      repository.create,
+  const dataPointGroups = byPublicId(
+    await Promise.all(
+      draft.dataPointGroups.map((d, i) =>
+        createDataPointGroup({
+          publicId: d.id,
+          versionId,
+          name: d.name,
+          description: d.description,
+          displayOrder: i,
+        }),
+      ),
+    ),
+  );
+
+  const dataSources = byPublicId(
+    await Promise.all(
+      draft.dataSources.map((d, i) =>
+        createDataSource({
+          publicId: d.id,
+          versionId,
+          name: d.name,
+          description: d.description,
+          displayOrder: i,
+        }),
+      ),
+    ),
+  );
+
+  const dataPointGroupsDataSourcesJoinTableEntries = R.pipe(
+    dataPointGroupsToDataPointGroupIdsXDataSourceIds,
+    R.map(([dataPointGroupPublicId, dataSourcePublicId]) => ({
+      dataPointGroupId: dataPointGroups[dataPointGroupPublicId].id,
+      dataSourceId: dataSources[dataSourcePublicId].id,
+    })),
+  )(draft.dataPointGroups);
+
+  await Promise.all(
+    dataPointGroupsDataSourcesJoinTableEntries.map(
+      addDataSourceToDataPointGroup,
+    ),
+  );
+
+  const categories = byPublicId(
+    await Promise.all(
+      draft.categories.map((c, i) =>
+        createCategory({
+          publicId: c.id,
+          versionId,
+          name: c.name,
+          description: c.description,
+          displayOrder: i,
+        }),
+      ),
+    ),
+  );
+
+  const useCaseEntries = R.map(uc => {
+    const categoryFromDraft = R.find(
+      R.propEq('id', uc.useCaseCategoryId),
+      draft.categories,
     );
-  } catch (e) {
-    log.error(e);
-    return;
-  }
+
+    const displayOrder = R.findIndex(
+      R.equals(uc.id),
+      categoryFromDraft.useCasesDisplayOrder,
+    );
+
+    return {
+      publicId: uc.id,
+      versionId,
+      categoryId: categories[uc.useCaseCategoryId].id,
+      name: uc.name,
+      shortDescription: uc.shortDescription,
+      longDescription: uc.longDescription,
+      defaultSetting: uc.optInByDefault,
+      warningMessage: uc.warningMessage,
+      requiredMessage: uc.requiredMessage,
+      displayOrder,
+    };
+  })(draft.useCases);
+
+  const useCases = byPublicId(
+    await Promise.all(useCaseEntries.map(createUseCase)),
+  );
+
+  const dataPointGroupsUseCasesJoinTableEntries = R.pipe(
+    useCasesToUseCaseIdsXDataPointGroupIds,
+    R.map(([useCasePublicId, dataPointGroupPublicId]) => ({
+      useCaseId: useCases[useCasePublicId].id,
+      dataPointGroupId: dataPointGroups[dataPointGroupPublicId].id,
+    })),
+  )(draft.useCases);
+
+  await Promise.all(
+    dataPointGroupsUseCasesJoinTableEntries.map(addDataPointGroupToUseCase),
+  );
 
   accept();
 }

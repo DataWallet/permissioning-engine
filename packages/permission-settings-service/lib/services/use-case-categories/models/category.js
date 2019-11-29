@@ -2,16 +2,6 @@ import {query} from '@datawallet/common/node/postgres/query';
 
 import {postgresSchema} from '../../../config';
 
-/**
- * @param {*} row
- * @typedef {{
- *  id: string
- *  companyId: string
- *  name: string
- *  description: string
- *  useCaseIds: string[]
- * }}
- */
 const category = row => {
   if (!row) {
     return null;
@@ -19,22 +9,29 @@ const category = row => {
 
   return {
     id: row.id,
+    publicId: row.public_id,
+    versionId: row.version_id,
     name: row.name,
     description: row.description,
-    companyId: row.company_id,
-    useCaseIds: row.use_case_ids,
+    displayOrder: row.displayOrder,
   };
 };
 
-export async function create({id, companyId, name, description, useCaseIds}) {
+export async function create({
+  publicId,
+  versionId,
+  name,
+  description,
+  displayOrder,
+}) {
   const result = await query(
-    `INSERT INTO ${postgresSchema}categories
+    `INSERT INTO ${postgresSchema}use_case_categories
       (
-        id,
-        company_id,
+        public_id,
+        version_id,
         name,
         description,
-        use_case_ids
+        display_order
       ) VALUES (
         $1,
         $2,
@@ -42,7 +39,7 @@ export async function create({id, companyId, name, description, useCaseIds}) {
         $4,
         $5
       ) RETURNING *`,
-    [id, companyId, name, description, useCaseIds],
+    [publicId, versionId, name, description, displayOrder],
   );
 
   return category(result.rows[0]);
@@ -50,20 +47,38 @@ export async function create({id, companyId, name, description, useCaseIds}) {
 
 export async function getAll(companyId) {
   const result = await query(
-    `SELECT * FROM ${postgresSchema}categories WHERE company_id = $1`,
+    `SELECT ucc.id,
+            ucc.name,
+            ucc.description,
+            ucc.display_order
+       FROM ${postgresSchema}use_case_categories ucc
+      WHERE ucc.version_id = (
+        SELECT versions.id
+          FROM ${postgresSchema}versions
+          WHERE versions.company_id = $1
+          ORDER BY created_at DESC
+          LIMIT 1
+      )
+      ORDER BY display_order;`,
     [companyId],
   );
   return result.rows.map(category);
 }
 
-export async function getOne(id) {
+export async function getOne(categoryId) {
   const result = await query(
-    `SELECT * FROM ${postgresSchema}categories
-      WHERE id = $1`,
-    [id],
+    `SELECT ucc.id,
+            ucc.name,
+            ucc.description,
+            ucc.display_order
+       FROM ${postgresSchema}use_case_categories ucc
+      WHERE ucc.id = $1
+      ORDER BY display_order;`,
+    [categoryId],
   );
   return category(result.rows[0]);
 }
+
 export async function update(id, {name, description, useCaseIds}) {
   return query(
     `UPDATE ${postgresSchema}categories
