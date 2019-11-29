@@ -1,1 +1,0 @@
-ALTER TABLE ${schema}data_point_groups ADD COLUMN ccpa_pi_tag text NOT NULL;

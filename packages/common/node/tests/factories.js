@@ -14,7 +14,7 @@ export const dataPointGroupFactory = id => ({
   id,
   name: `Name ${id}`,
   description: `Description ${id}`,
-  externalID: `External ${id}`,
+  externalId: `External ${id}`,
   ccpaPITag: 'ccpaPITag',
   dataSources: [],
 });
