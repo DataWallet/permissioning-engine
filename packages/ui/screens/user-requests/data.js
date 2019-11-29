@@ -1,8 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {Box, Button, Text} from 'grommet';
+import {Box, Text} from 'grommet';
 import {STATUSES, ACTIONS} from '@datawallet/constants/cosmos';
 import FormattedText from '../../components/formatted-text';
+import Button from '../../components/button';
 
 export default function RequestData({
   address,
@@ -11,7 +12,9 @@ export default function RequestData({
   status,
   action,
   error,
+  id,
   onDownloadClick,
+  downloading,
 }) {
   const showData = error || action === ACTIONS.LOOKUP;
   const downloadReady = status === STATUSES.DOWNLOAD_READY;
@@ -119,18 +122,15 @@ export default function RequestData({
       )}
       {downloadReady && (
         <Box pad={{vertical: 'medium', horizontal: 'medium'}} align="end">
-          <Box
-            background="primary"
-            width="10em"
-            height="3.5em"
-            justify="center"
-            round="small"
-          >
+          <Box width="10em" height="3.5em">
             <Button
+              disabled={downloading}
+              onClick={() => onDownloadClick(id)}
+              primary
               label={
                 <FormattedText
                   id="requests.download"
-                  defaultMessage="Download"
+                  defaultMessage={downloading ? 'Downloading…' : 'Download'}
                   color="light-1"
                 />
               }
@@ -150,7 +150,8 @@ RequestData.defaultProps = {
   phone: null,
   status: null,
   action: null,
-  onDownloadClick: () => {},
+  id: null,
+  downloading: false,
 };
 
 RequestData.propTypes = {
@@ -160,5 +161,7 @@ RequestData.propTypes = {
   phone: PropTypes.string,
   status: PropTypes.string,
   action: PropTypes.string,
-  onDownloadClick: PropTypes.func,
+  id: PropTypes.string,
+  downloading: PropTypes.bool,
+  onDownloadClick: PropTypes.func.isRequired,
 };

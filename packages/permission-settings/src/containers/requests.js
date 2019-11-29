@@ -1,62 +1,19 @@
-import React, {useEffect} from 'react';
-import * as R from 'ramda';
+import React, {useEffect, useState} from 'react';
+import R from 'ramda';
 import {useParams} from 'react-router';
 import {Link} from 'react-router-dom';
 import {Box, Heading} from 'grommet';
+import {decrypt} from 'eciesjs';
 import Content from '@datawallet/ui/components/permissioning-app/content';
 import RequestsComponent from '@datawallet/ui/screens/user-requests';
 import useInterval from '@datawallet/ui/hooks/use-interval';
-import zip from '@datawallet/zip';
-
-import DataPointGroups from '../state/data-point-groups';
+import {downloadBlob} from '@datawallet/common/browser/file-utils';
+import {extension} from 'mime-types';
 import Requests from '../state/requests';
+import DataPointGroups from '../state/data-point-groups';
 
-function importBlob(fs, blob) {
-  return new Promise((resolve, reject) => {
-    fs.importBlob(blob, resolve, reject);
-  });
-}
-
-function exportBlob(fs) {
-  return new Promise((resolve, reject) => {
-    fs.exportBlob(resolve, R.identity, reject);
-  });
-}
-
-// TODO use the function from common once #229 is merged
-/**
- * @param {Blob} blob
- */
-export async function downloadBlob(blob, fileName) {
-  const temp = document.createElement('a');
-  temp.setAttribute('style', 'display: none !important;');
-  document.body.appendChild(temp);
-  const url = window.URL.createObjectURL(blob);
-  temp.setAttribute('href', url);
-  temp.setAttribute('download', fileName);
-  temp.click();
-
-  window.URL.revokeObjectURL(url);
-  document.body.removeChild(temp);
-}
-
-async function handleDownloadClick(request) {
-  const byPiTags = R.pipe(R.groupBy(R.prop('ccpaPiTag')))(
-    request.dataPointGroups,
-  );
-
-  const response = await fetch(request.link);
-  const blob = await response.blob();
-
-  zip.useWebWorkers = false;
-  const fs = new zip.fs.FS();
-
-  await importBlob(fs, blob);
-  fs.root.addText('ccpaCategories.json', JSON.stringify(byPiTags, null, 2));
-
-  const resultBlob = await exportBlob(fs);
-  downloadBlob(resultBlob, 'data-download.zip');
-}
+const privateKey =
+  'c4a90d426bb8ec584a3d72fb71602378b4b8faed9fd430cb9c5165bc264fffda';
 
 function RequestsDisplay({highlightedRequestId, categoryId}) {
   const {
@@ -65,25 +22,43 @@ function RequestsDisplay({highlightedRequestId, categoryId}) {
     fetching: fetchingRequests,
     requests,
   } = Requests.useContainer();
-
   const {
     error: errorDataPointGroups,
     fetch: fetchDataPointGroups,
     fetching: fetchingDataPointGroups,
-    dataPointGroups,
+    // dataPointGroups,
   } = DataPointGroups.useContainer();
-
+  const [downloadingFileList, setDownloadingFileList] = useState([]);
   useEffect(() => {
     fetchRequests();
     fetchDataPointGroups();
   }, [categoryId, fetchRequests, fetchDataPointGroups]);
-
   // TODO: remove me after the demo
   useInterval(fetchRequests, 5000);
 
+  async function onDownloadClick(id) {
+    setDownloadingFileList(R.pipe(R.concat([id]), R.uniq));
+
+    const request = requests.find(x => x.id === id);
+    const {link} = request;
+    const encryptedRequest = await window.fetch(link);
+    const encrypted = await encryptedRequest.arrayBuffer();
+    const decrypted = decrypt(privateKey, Buffer.from(encrypted));
+    const type = encryptedRequest.headers.get('Content-Type');
+    const blob = new Blob([decrypted], {
+      type,
+    });
+    await downloadBlob(
+      blob,
+      `${request.action}-${request.id}.${extension(type)}`,
+    );
+
+    setDownloadingFileList(R.pipe(R.reject(R.equals(id)), R.uniq));
+  }
+
   const fetching = fetchingRequests || fetchingDataPointGroups;
 
-  if (fetching && !(requests && dataPointGroups)) {
+  if (fetching && !requests) {
     return <div>Loading</div>;
   }
 
@@ -110,19 +85,13 @@ function RequestsDisplay({highlightedRequestId, categoryId}) {
     <RequestsComponent
       highlightedRequestId={highlightedRequestId}
       requests={R.pipe(
-        R.sortBy(request => -request.requestedTs),
         R.map(request => ({
           ...request,
-          onDownloadClick: () => {
-            handleDownloadClick({
-              ...request,
-              dataPointGroups: request.dataPointGroups.map(({id}) =>
-                R.find(R.propEq('id', id), dataPointGroups),
-              ),
-            });
-          },
+          downloading: downloadingFileList.includes(request.id),
         })),
+        R.sortBy(request => -request.requestedTs),
       )(requests || [])}
+      onDownloadClick={onDownloadClick}
     />
   );
 }
