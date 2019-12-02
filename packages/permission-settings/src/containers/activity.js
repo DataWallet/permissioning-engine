@@ -6,6 +6,7 @@ import {Box, Heading} from 'grommet';
 import Activity from '../state/activity';
 import Company from '../state/company';
 import DataPointGroups from '../state/data-point-groups';
+import User from '../state/user';
 
 /**
  *
@@ -51,6 +52,7 @@ function makeDescription({activity, name, dataPointGroups, companyName}) {
 
 function ActivityDisplay() {
   const {publicData} = Company.useContainer();
+  const {emails} = User.useContainer();
   const {
     fetch: fetchDataPointGroups,
     dataPointGroups,
@@ -95,6 +97,8 @@ function ActivityDisplay() {
 
   return (
     <ActivityScreen
+      email={emails[0]}
+      companyName={publicData.name}
       activities={(activity || []).map(a => {
         const txDetails = a.txDetails || {};
         return {
