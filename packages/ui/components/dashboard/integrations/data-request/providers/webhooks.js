@@ -88,7 +88,10 @@ export function DownloadRequests({
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <ClipboardField value={generatedSuccessURL} readOnly />
+          <ClipboardField
+            value={`${generatedSuccessURL}/download-ready`}
+            readOnly
+          />
         </Box>
       </Section>
     </Box>
@@ -171,7 +174,7 @@ export function DeletionRequests({
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <ClipboardField value={generatedSuccessURL} readOnly />
+          <ClipboardField value={`${generatedSuccessURL}/deleted`} readOnly />
         </Box>
       </Section>
     </Box>
@@ -247,7 +250,10 @@ export function LookupRequests({
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <ClipboardField value={generatedSuccessURL} readOnly />
+          <ClipboardField
+            value={`${generatedSuccessURL}/lookup-ready`}
+            readOnly
+          />
         </Box>
       </Section>
       <Section>
@@ -262,11 +268,14 @@ export function LookupRequests({
           size="medium"
           color="dark-2"
           id={`${LookupBaseId}.select-failure-column-description`}
-          defaultMessage={`\`POST\` this URL to indicate that the data has __not been found__. Datawallet will automatically notify the user.`}
+          defaultMessage={`\`POST\` this URL with an \`error\` property to indicate that the data has __not been found__. Datawallet will automatically notify the user.`}
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <ClipboardField value={generatedFailureURL} readOnly />
+          <ClipboardField
+            value={`${generatedFailureURL}/lookup-ready`}
+            readOnly
+          />
         </Box>
       </Section>
     </Box>

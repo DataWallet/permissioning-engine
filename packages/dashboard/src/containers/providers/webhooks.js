@@ -59,9 +59,13 @@ function WebhooksProvider({match: {params}}) {
 
   let payloadStr = '';
   if (requestType === ACTIONS.LOOKUP) {
-    payloadStr = '"lookupData": <object[]>';
-  } else {
-    payloadStr = '"dataPoints": <object[]>';
+    payloadStr = `
+  "lookupData": <object[]>,
+  "dataUploadUrl": <string>,`;
+  } else if (requestType === ACTIONS.DOWNLOAD) {
+    payloadStr = `
+  "dataPoints": <object[]>,
+  "dataUploadUrl": <string>,`;
   }
 
   const PAYLOAD_EXAMPLE = `\`\`\`json
@@ -69,9 +73,7 @@ function WebhooksProvider({match: {params}}) {
   "requestId": <uuid>,
   "correlationId": <uuid>,
   "userId": <uuid>,
-  "action": "${requestType}",
-  "dataUploadUrl": <string>,
-  ${payloadStr}
+  "action": "${requestType}",${payloadStr}
   "passthrough": <string>
 }\`\`\``;
 
@@ -94,8 +96,8 @@ function WebhooksProvider({match: {params}}) {
           return (
             <Component
               companyName={company.name}
-              generatedSuccessURL={`${ADMIN_SERVICE_URL}/webhooks/${company.id}`}
-              generatedFailureURL={`${ADMIN_SERVICE_URL}/webhooks/${company.id}`}
+              generatedSuccessURL={`${ADMIN_SERVICE_URL}/webhooks/custom/${company.id}`}
+              generatedFailureURL={`${ADMIN_SERVICE_URL}/webhooks/custom/${company.id}`}
               userChosenURL={url}
               inputError={inputError}
               onChangeURL={setUrl}
