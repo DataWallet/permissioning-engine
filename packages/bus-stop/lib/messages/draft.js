@@ -39,6 +39,7 @@ const dataPointGroupSchema = {
     dataSources: {
       type: 'array',
       items: dataSourceSchema,
+      minItems: 1,
     },
   },
   required: ['id', 'name', 'description', 'ccpaPITag', 'dataSources'],
@@ -59,6 +60,7 @@ const useCaseSchema = {
     dataPointGroups: {
       type: 'array',
       items: dataPointGroupSchema,
+      minItems: 1,
     },
   },
   required: [

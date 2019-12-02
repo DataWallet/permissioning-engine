@@ -1,5 +1,5 @@
 /* eslint-disable react/forbid-prop-types */
-import React from 'react';
+import React, {Children} from 'react';
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import {FormNextLink} from 'grommet-icons';
@@ -8,8 +8,25 @@ import {DIFF_BOX_TYPES} from './constants';
 import CrossedText from '../../../components/crossed-text';
 
 const Unchanged = () => <i> (Unchanged)</i>;
+const ErrorText = ({children}) =>
+  Children.map(children, child => (
+    <Text
+      wordBreak="break-all"
+      weight={500}
+      size="large"
+      color="alert"
+      margin={{top: 'small'}}
+    >
+      {child}
+    </Text>
+  ));
 
-const DiffBox = ({dataType, diff}) => {
+ErrorText.defaultProps = {
+  children: null,
+};
+
+const DiffBox = ({dataType, diff, errors}) => {
+  console.log({errors});
   return (
     <Box
       round="small"
@@ -40,6 +57,7 @@ const DiffBox = ({dataType, diff}) => {
               Title
               {diff.prevTitle === diff.title && <Unchanged />}
             </Text>
+            <ErrorText>{errors.title}</ErrorText>
             {diff.prevTitle !== diff.title && (
               <CrossedText
                 wordBreak="break-all"
@@ -77,6 +95,7 @@ const DiffBox = ({dataType, diff}) => {
                 {diff.prevDescription}
               </CrossedText>
             )}
+            <ErrorText>{errors.description}</ErrorText>
             <Text
               wordBreak="break-all"
               weight={500}
@@ -128,6 +147,10 @@ const DiffBox = ({dataType, diff}) => {
   );
 };
 
+DiffBox.defaultProps = {
+  errors: {},
+};
+
 DiffBox.propTypes = {
   dataType: PropTypes.string.isRequired,
   diff: PropTypes.shape({
@@ -138,6 +161,7 @@ DiffBox.propTypes = {
     displayOrderIndex: PropTypes.arrayOf(PropTypes.string),
     description: PropTypes.string,
   }).isRequired,
+  errors: PropTypes.objectOf(PropTypes.string),
 };
 
 export default DiffBox;

@@ -1,5 +1,7 @@
 import Ajv from 'ajv';
 
+// TODO: some custom error schema plugin (ajv-errors)
+
 const validatorFactory = schema => ({body}) => {
   const ajv = new Ajv({allErrors: true});
   if (body) {

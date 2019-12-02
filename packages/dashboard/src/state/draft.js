@@ -21,14 +21,16 @@ export function useDraft() {
       const result = await response.json();
       if (response.ok) {
         const objResult = R.mergeAll(result.map(d => ({[d.id]: d})));
-        setDrafts(objResult);
+        if (!R.equals(objResult, drafts)) {
+          setDrafts(objResult);
+        }
       } else {
         throw new Error(result.error);
       }
     } finally {
       setFetching(false);
     }
-  }, [fetch]);
+  }, [drafts, fetch]);
 
   async function createDraft(draft) {
     setFetching(true);
