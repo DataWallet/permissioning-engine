@@ -1,5 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {withRouter} from 'react-router';
+import * as R from 'ramda';
 import Content from '@datawallet/ui/components/dashboard/content';
 import DataObjectForm from '@datawallet/ui/screens/admin/configure/create-data-object';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
@@ -77,7 +78,7 @@ function DataPointGroups({
   };
 
   const handleInputChange = evt => {
-    setForm({...form, [evt.target.name]: evt.target.value});
+    setForm(R.mergeLeft({[evt.target.name]: evt.target.value}));
   };
 
   return (

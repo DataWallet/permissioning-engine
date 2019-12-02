@@ -55,11 +55,17 @@ export function useDataPointGroups() {
     }
   }
 
-  async function editDataPointGroups({id, title, description, dataSources}) {
+  async function editDataPointGroups({
+    id,
+    title,
+    description,
+    dataSources,
+    ccpaPITag,
+  }) {
     setFetching(true);
     const response = await fetch(`/data_point_groups/${id}`, {
       method: 'PUT',
-      body: JSON.stringify({title, description, dataSources}),
+      body: JSON.stringify({title, description, dataSources, ccpaPITag}),
     });
     const result = await response.json();
     setFetching(false);

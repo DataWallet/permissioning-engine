@@ -108,15 +108,15 @@ export async function create({
   });
 }
 
-export async function edit({id, title, description, dataSources}) {
+export async function edit({id, title, description, dataSources, ccpaPITag}) {
   await withTransaction(async transactionQuery => {
     await transactionQuery(
       `
     UPDATE ${postgresSchema}data_point_groups
-    SET title=$1, description=$2
-    WHERE id=$3
+    SET title=$1, description=$2, ccpa_pi_tag=$3
+    WHERE id=$4
     `,
-      [title, description, id],
+      [title, description, ccpaPITag, id],
     );
 
     await transactionQuery(
