@@ -43,7 +43,7 @@ export function useDataSources() {
     setFetching(true);
     const response = await fetch(`/data_sources`, {
       method: 'POST',
-      body: JSON.stringify(dataSource),
+      body: JSON.stringify(R.pickBy(Boolean, dataSource)),
     });
     const result = await response.json();
     setFetching(false);
@@ -59,7 +59,7 @@ export function useDataSources() {
     setFetching(true);
     const response = await fetch(`/data_sources/${id}`, {
       method: 'PUT',
-      body: JSON.stringify(dataSourceForm),
+      body: JSON.stringify(R.pickBy(Boolean, dataSourceForm)),
     });
     const dataSource = await response.json();
     setFetching(false);

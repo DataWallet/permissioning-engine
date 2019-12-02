@@ -77,7 +77,7 @@ export function useUseCase() {
       `/use_case_categories/${form.useCaseCategoryId}/use_cases`,
       {
         method: 'POST',
-        body: JSON.stringify(form),
+        body: JSON.stringify(R.pickBy(Boolean, form)),
       },
     );
     const result = await response.json();
@@ -104,7 +104,7 @@ export function useUseCase() {
       `/use_case_categories/${form.useCaseCategoryId}/use_cases/${id}`,
       {
         method: 'PUT',
-        body: JSON.stringify(form),
+        body: JSON.stringify(R.pickBy(Boolean, form)),
       },
     );
     const result = await response.json();

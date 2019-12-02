@@ -45,7 +45,9 @@ const dataPointGroupSchema = {
       type: 'string',
       errorMessage: 'A valid description is required.',
     },
-    externalId: {type: 'string'},
+    externalId: {
+      type: ['string', 'null'],
+    },
     ccpaPITag: {type: 'string', errorMessage: 'A valid CCPA Tag is required.'},
     dataSources: {
       type: 'array',
