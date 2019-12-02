@@ -4,6 +4,13 @@ import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 
 import fetch from '../reading-service-fetch';
 
+import {
+  getAll as getCategories,
+  getOne as getCategory,
+} from './models/category';
+
+import {getByCategoryId as getUseCasesByCategoryId} from './models/use-case';
+
 const router = Router();
 
 router
@@ -17,35 +24,38 @@ router
     }),
   )
   .get(
-    '/:useCaseId',
+    '/categories',
     wrapRoute(async (req, res) => {
       const {companyId} = req.user;
-      const response = await fetch(`use-cases/${req.params.useCaseId}`, {
-        companyId,
+      const categories = await getCategories(companyId);
+      res.json(categories);
+    }),
+  )
+  .get(
+    '/categories/:categoryId',
+    wrapRoute(async (req, res) => {
+      const {categoryId} = req.params;
+      const {userId} = req.user;
+
+      // TODO get category and use cases in one query
+      const [category, useCases] = await Promise.all([
+        getCategory(categoryId),
+        getUseCasesByCategoryId(categoryId, userId),
+      ]);
+
+      if (category == null) {
+        res.status(404).send();
+        return;
+      }
+
+      const {name, description} = category;
+
+      res.json({
+        id: req.params.categoryId,
+        name,
+        description,
+        useCases,
       });
-      res.json(response);
-    }),
-  )
-  .get(
-    '/:useCaseId/opted-out-users',
-    wrapRoute(async (req, res) => {
-      const {companyId} = req.user;
-      const users = await fetch(
-        `permissions/use-cases/${req.params.useCaseId}/opted-out-users`,
-        {companyId},
-      );
-      res.json(users);
-    }),
-  )
-  .get(
-    '/:useCaseId/opted-in-users',
-    wrapRoute(async (req, res) => {
-      const {companyId} = req.user;
-      const users = await fetch(
-        `permissions/use-cases/${req.params.useCaseId}/opted-in-users`,
-        {companyId},
-      );
-      res.json(users);
     }),
   );
 

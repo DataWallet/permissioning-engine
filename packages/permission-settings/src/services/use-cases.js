@@ -16,7 +16,7 @@ export async function getUseCaseCategoryActivity(userId, useCaseId, fetch) {
 export async function getUseCaseCategory(useCaseCategoryId, userId, fetch) {
   // TODO re-add activity
   const category = await fetch(
-    `permissions/categories/${useCaseCategoryId}`,
+    `permissions/use-cases/categories/${useCaseCategoryId}`,
   ).then(res => res.json());
 
   return R.evolve(
@@ -38,7 +38,7 @@ export async function getUseCaseCategory(useCaseCategoryId, userId, fetch) {
 }
 
 export async function getUseCaseCategories(fetch) {
-  const response = await fetch('permissions/categories');
+  const response = await fetch('permissions/use-cases/categories');
   const result = await response.json();
   return result;
 }

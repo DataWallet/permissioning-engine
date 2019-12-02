@@ -9,7 +9,6 @@ import TOPICS from '@datawallet/bus-stop/lib/topics';
 import activityRoutes from './services/activity/routes';
 import choicesRoutes from './services/choices/routes';
 import dataPointGroupsRoutes from './services/data-point-groups/routes';
-import useCaseCategoriesRoutes from './services/use-case-categories/routes';
 import useCaseRoutes from './services/use-cases/routes';
 import requestRoutes from './services/requests/routes';
 import * as config from './config';
@@ -17,7 +16,7 @@ import * as strategies from './strategies';
 import handleNewRequest from './services/requests/handlers/new-request';
 import handleUpdateRequest from './services/requests/handlers/update-request';
 import handleChoiceChange from './services/choices/handlers/change';
-import handlePublishedDraftSuccess from './services/use-case-categories/handlers/published-draft-success';
+import handlePublishedDraftSuccess from './services/use-cases/handlers/published-draft-success';
 import repositoryMiddlewareFactory from './repository/middleware/bus';
 
 const serviceName = 'permission-settings-service';
@@ -45,7 +44,6 @@ createExpressApp({
   passportStrategies: strategies,
 })
   .then(app => {
-    app.use('/permissions/categories', useCaseCategoriesRoutes);
     app.use('/permissions/data-point-groups', dataPointGroupsRoutes);
     app.use('/permissions/use-cases', useCaseRoutes);
 
