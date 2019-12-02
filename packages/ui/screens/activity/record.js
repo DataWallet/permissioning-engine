@@ -1,4 +1,5 @@
 import React, {useState, useContext} from 'react';
+import {formatDistanceToNow} from 'date-fns';
 import {Link} from 'react-router-dom';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
@@ -13,13 +14,13 @@ const PlainLink = styled(Link)`
 `;
 
 const ActivityRecord = ({
+  message,
+  icon,
   date,
   useCase,
   dataPointGroups,
-  status,
   href,
   txDetailsParams,
-  isLast,
 }) => {
   const {global: globalTheme} = useContext(ThemeContext);
   const [permissionModalVisible, setPermissionModalVisibility] = useState(
@@ -29,26 +30,23 @@ const ActivityRecord = ({
   return (
     <ResponsiveContext.Consumer>
       {size => (
-        <Box
-          pad={{horizontal: 'large', vertical: 'large'}}
-          border={isLast ? undefined : {side: 'bottom', color: 'light-2'}}
-        >
-          <Box direction="row" align="center" gap="medium">
-            <Box direction={size === 'small' ? 'column' : 'row'} gap="small">
-              <FormattedText
-                id="activity-record.status"
-                defaultMessage={status}
-                margin={{right: 'small'}}
-                weight={500}
-                size="large"
-              />
-              <PlainLink to={href}>
-                <Text color="primary" weight={500} size="large">
-                  {useCase || dataPointGroups.join(', ')}
-                </Text>
-              </PlainLink>
+        <Box>
+          <Box
+            direction={size === 'small' ? 'column' : 'row'}
+            gap="small"
+            align="center"
+          >
+            <Box width="40px" height="40px" margin={{right: 'small'}}>
+              {icon}
             </Box>
-            <Box align="end" flex="grow">
+            <FormattedText
+              id="activity-record.status"
+              defaultMessage={message}
+              color={globalTheme.colors.primary}
+              weight={500}
+              size="large"
+            />
+            <Box align="end" flex="grow" pad={{top: 'xsmall'}}>
               <Button
                 reverse
                 plain
@@ -58,10 +56,17 @@ const ActivityRecord = ({
                 icon={<BlockchainIcon fillColor={globalTheme.colors.primary} />}
               />
             </Box>
+            <Text color="dark-2" margin={{top: 'xsmall'}}>
+              {formatDistanceToNow(date)} ago
+            </Text>
           </Box>
-          <Text color="dark-2" margin={{top: 'xsmall'}}>
-            {date.toLocaleString()}
-          </Text>
+          <Box pad={{vertical: 'large'}}>
+            <PlainLink to={href}>
+              <Text color="dark-1" weight={500} size="large">
+                {useCase || dataPointGroups.join(', ')}
+              </Text>
+            </PlainLink>
+          </Box>
           {permissionModalVisible && (
             <TxDetailsModal
               {...txDetailsParams}
@@ -78,17 +83,17 @@ const ActivityRecord = ({
 ActivityRecord.defaultProps = {
   dataPointGroups: '',
   useCase: '',
-  isLast: false,
+  icon: null,
 };
 
 ActivityRecord.propTypes = {
   date: PropTypes.string.isRequired,
+  message: PropTypes.string.isRequired,
+  icon: PropTypes.node,
   href: PropTypes.string.isRequired,
-  status: PropTypes.string.isRequired,
   useCase: PropTypes.string,
   dataPointGroups: PropTypes.arrayOf(PropTypes.string),
   txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes).isRequired,
-  isLast: PropTypes.bool,
 };
 
 export default ActivityRecord;
