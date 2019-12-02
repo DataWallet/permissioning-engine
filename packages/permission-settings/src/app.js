@@ -1,6 +1,6 @@
 import React, {useCallback} from 'react';
 import {Helmet} from 'react-helmet';
-import {Switch, Route, Redirect} from 'react-router-dom';
+import {Switch, Route} from 'react-router-dom';
 
 import {Box, Heading} from 'grommet';
 import {injectIntl} from 'react-intl';
@@ -9,7 +9,7 @@ import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import {STATUSES} from '@datawallet/constants/cosmos';
 import Notification from '@datawallet/ui/components/notifications';
 import {DUMMY_COMPANY_URL} from '@datawallet/constants/urls';
-import ActivityContainer from './containers/activity';
+import HomeContainer from './containers/home';
 import IdentityContainer from './containers/identity';
 import IdentityFormContainer from './containers/identity-form';
 import IdentityConfirmContainer from './containers/identity-confirm';
@@ -80,7 +80,6 @@ function App({intl}) {
       >
         <Notification notifications={notifications} onDismiss={clear} />
         <Switch>
-          <Redirect path="/" exact to="/permissions" />
           <Route path="/data" render={DataManagement} />
 
           <Route path="/permissions" exact render={withLayout(Permissions)} />
@@ -103,7 +102,7 @@ function App({intl}) {
           />
 
           {/* <Route path="/earn" component={null} /> */}
-          <Route path="/activity" render={withLayout(ActivityContainer)} />
+          <Route path="/" render={HomeContainer} />
           <Route
             path="/requests/:requestId?"
             render={withLayout(RequestsContainer)}
