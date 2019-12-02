@@ -5,7 +5,7 @@ import debug from 'debug';
 import {send} from '@datawallet/bus-stop';
 import {UpdateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
 import getS3FileDownloadUrl from '@datawallet/common/node/aws/get-s3-file-download-url';
-import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
+import {STATUSES} from '@datawallet/constants/cosmos';
 import {DATA_UPLOAD_BUCKET} from '@datawallet/constants/urls';
 import {isLive} from '@datawallet/constants/environment';
 
@@ -73,60 +73,46 @@ const awsCredentials = isLive
 
 const router = Router();
 
-router.use(verifyRequest);
+router.use(verifyRequest).use(fetchPendingRequest);
 
-router.post('/:companyId', async (req, res) => {
-  const {action, companyId, requestId, userId, correlationId} = req.body;
-
-  const request = await getPendingRequest(requestId);
-  if (!request) {
-    log('Request not found. Was it already processed?');
-    res.status(404).json(`Unable to find request with id ${requestId}`);
-    return;
-  }
-
-  if (action === ACTIONS.DELETE) {
-    await send(
-      UpdateRequestStatus.serialize({
-        correlationId,
-        companyId,
-        requestId,
-        status: STATUSES.DELETED,
-        userId,
-      }),
-    );
-    await fulfillPendingRequest(requestId);
-    res.status(204).send();
-    return;
-  }
+/**
+ * @swagger
+ *'/{companyId}/lookup-ready':
+ *   post:
+ *     summary: Notify user that their lookup is ready
+ *     description: Notify Datawallet and your user that their data lookup is ready. If no file was uploaded then the user will be sent a "No data found" notification.
+ *     produces:
+ *       - application/json
+ *     consumes:
+ *       - application/json
+ *     parameters:
+ *       - name: companyId
+ *         description: the ID of your company in Datawallet
+ *         in: path
+ *         type: string
+ *         required: true
+ *       - name: "body"
+ *         in: body
+ *         description: the passthrough that was given to you from Datawallet on the initial request for the download.
+ *         required: true
+ *         schema:
+ *           $ref: '#/definitions/Request'
+ *     responses:
+ *       204:
+ *         description: Request succeeded
+ *       400:
+ *         description: Invalid passthrough received
+ *       404:
+ *         description: Invalid request ID received
+ */
+router.post('/:companyId/lookup-ready', async (req, res) => {
+  const {companyId, requestId, userId, correlationId} = req.body;
 
   const downloadURL = await getS3FileDownloadUrl({
     awsCredentials,
     Bucket: DATA_UPLOAD_BUCKET,
     Key: requestId,
   }).catch(() => {});
-
-  if (action === ACTIONS.DOWNLOAD) {
-    if (!downloadURL) {
-      log('No file found');
-      res.status(404).json('No file found');
-      return;
-    }
-    await send(
-      UpdateRequestStatus.serialize({
-        companyId,
-        downloadURL,
-        requestId,
-        status: STATUSES.DOWNLOAD_READY,
-        userId,
-        correlationId,
-        error: null,
-      }),
-    );
-    await fulfillPendingRequest(requestId);
-    res.status(204).send();
-    return;
-  }
 
   await send(
     UpdateRequestStatus.serialize({
@@ -141,6 +127,110 @@ router.post('/:companyId', async (req, res) => {
   );
   await fulfillPendingRequest(requestId);
 
+  res.status(204).send();
+});
+
+/**
+ * @swagger
+ *'/{companyId}/download-ready':
+ *   post:
+ *     summary: Notify user that their data download is ready
+ *     description: Notify Datawallet and your user that their data download is ready.
+ *     produces:
+ *       - application/json
+ *     consumes:
+ *       - application/json
+ *     parameters:
+ *       - name: companyId
+ *         description: the ID of your company in Datawallet
+ *         in: path
+ *         type: string
+ *         required: true
+ *       - name: "body"
+ *         in: body
+ *         description: the passthrough that was given to you from Datawallet on the initial request for the download.
+ *         required: true
+ *         schema:
+ *           $ref: '#/definitions/Request'
+ *     responses:
+ *       204:
+ *         description: Request succeeded
+ *       400:
+ *         description: Invalid passthrough received
+ *       404:
+ *         description: File not found or invalid request ID received
+ */
+router.post('/:companyId/download-ready', async (req, res) => {
+  const {companyId, requestId, userId, correlationId} = req.body;
+
+  const downloadURL = await getS3FileDownloadUrl({
+    awsCredentials,
+    Bucket: DATA_UPLOAD_BUCKET,
+    Key: requestId,
+  }).catch(() => {});
+
+  if (!downloadURL) {
+    log('No file found');
+    res.status(404).json('No file found');
+    return;
+  }
+  await send(
+    UpdateRequestStatus.serialize({
+      companyId,
+      downloadURL,
+      requestId,
+      status: STATUSES.DOWNLOAD_READY,
+      userId,
+      correlationId,
+      error: null,
+    }),
+  );
+  await fulfillPendingRequest(requestId);
+  res.status(204).send();
+});
+
+/**
+ * @swagger
+ *'/{companyId}/deleted':
+ *   post:
+ *     summary: Notify user that their data has been deleted
+ *     description: Notify Datawallet and your user that their data has been deleted.
+ *     produces:
+ *       - application/json
+ *     consumes:
+ *       - application/json
+ *     parameters:
+ *       - name: companyId
+ *         description: the ID of your company in Datawallet
+ *         in: path
+ *         type: string
+ *         required: true
+ *       - name: "body"
+ *         in: body
+ *         description: the passthrough that was given to you from Datawallet on the initial request for the download.
+ *         required: true
+ *         schema:
+ *           $ref: '#/definitions/Request'
+ *     responses:
+ *       204:
+ *         description: Request succeeded
+ *       400:
+ *         description: Invalid passthrough received
+ *       404:
+ *         description: Invalid request ID received
+ */
+router.post('/:companyId/deleted', async (req, res) => {
+  const {companyId, requestId, userId, correlationId} = req.body;
+  await send(
+    UpdateRequestStatus.serialize({
+      correlationId,
+      companyId,
+      requestId,
+      status: STATUSES.DELETED,
+      userId,
+    }),
+  );
+  await fulfillPendingRequest(requestId);
   res.status(204).send();
 });
 
