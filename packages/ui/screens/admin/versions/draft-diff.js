@@ -7,7 +7,9 @@ import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import TextArea from '../../../components/text-area';
 import UseCaseDiffBox from './use-case-diff-box';
-import DiffBox from './diff-box';
+import DefaultDiffBox from './default-diff-box';
+import DataPointsGroupDiffBox from './data-points-group-diff-box';
+import DataSourceDiffBox from './data-source-diff-box';
 import PersonalizationDiffBox from './personalization-diff-box';
 import CompanySettingsDiffBox from './company-settings-diff-box';
 import ConfirmModal from '../../../modals/confirm';
@@ -70,22 +72,13 @@ export default function Diff({
       setDraftErrors(
         result.errors.reduce(
           (acc, {dataPath, message}) => {
-            const parts = dataPath.split('.').filter(Boolean);
-            if (parts.length === 0 || parts.length > 2) {
+            const parts = dataPath.split('/').filter(Boolean);
+            if (parts.length === 0 || parts.length > 3) {
               // top level missing stuff ? settings, personalization, etc?
-              // console.log(message);
               return acc;
             }
 
-            const [topLevel, faultyProp] = parts;
-            const match = topLevel.match(/^(.+?)\[(\d+?)\]$/);
-            if (!match) {
-              // eslint-disable-next-line no-console
-              console.log('TODO: parse error?', parts);
-              return acc;
-            }
-
-            const [, objectName, index] = match;
+            const [objectName, index, faultyProp] = parts;
             const item = draftJson[objectName][index];
 
             if (!item || !item.id) {
@@ -131,7 +124,7 @@ export default function Diff({
           value={description}
           name="description"
           onChange={onInputChange}
-          disabled={noChanges || !ready}
+          disabled={noChanges || !ready || hasErrors}
         />
         <Box direction="row" justify="end" pad={{vertical: 'medium'}}>
           <Box width="small">
@@ -149,24 +142,24 @@ export default function Diff({
             />
           </Box>
         </Box>
-      </Box>
-      <Box pad={{vertical: 'medium', horizontal: 'medium'}}>
-        <Box direction="row" justify="between" align="center">
-          <FormattedText
-            id="versions.changes-title"
-            defaultMessage="Changes"
-            weight={500}
-            size="xlarge"
-          />
-          {hasErrors && (
+        {hasErrors && (
+          <Box>
             <FormattedText
               id="versions.changes-errors"
-              defaultMessage="Your draft contains some errors"
-              size="large"
+              defaultMessage="Your draft contains some errors that prevent you from deploying this new version."
+              size="medium"
               color="alert"
             />
-          )}
-        </Box>
+          </Box>
+        )}
+      </Box>
+      <Box pad={{vertical: 'medium', horizontal: 'medium'}}>
+        <FormattedText
+          id="versions.changes-title"
+          defaultMessage="Changes"
+          weight={500}
+          size="xlarge"
+        />
         {ready && (
           <>
             {noChanges && (
@@ -177,7 +170,10 @@ export default function Diff({
               errors={draftErrors.useCases}
             >
               {diff.useCases.map(c => (
-                <UseCaseDiffBox {...c} errors={draftErrors.useCases[c.id]} />
+                <UseCaseDiffBox
+                  {...c}
+                  errors={draftErrors.useCases[c.original.id]}
+                />
               ))}
             </PureDataComponent>
             <PureDataComponent
@@ -185,7 +181,7 @@ export default function Diff({
               errors={draftErrors.categories}
             >
               {diff.categories.map(c => (
-                <DiffBox
+                <DefaultDiffBox
                   dataType="use case category"
                   diff={c}
                   errors={draftErrors.categories[c.id]}
@@ -197,10 +193,10 @@ export default function Diff({
               errors={draftErrors.dataPointGroups}
             >
               {diff.dataPointGroups.map(c => (
-                <DiffBox
-                  dataType="data points group"
+                <DataPointsGroupDiffBox
                   diff={c}
                   errors={draftErrors.dataPointGroups[c.id]}
+                  dataSources={diff.dataSources}
                 />
               ))}
             </PureDataComponent>
@@ -209,8 +205,7 @@ export default function Diff({
               errors={draftErrors.dataSources}
             >
               {diff.dataSources.map(c => (
-                <DiffBox
-                  dataType="data sources"
+                <DataSourceDiffBox
                   diff={c}
                   errors={draftErrors.dataSources[c.id]}
                 />

@@ -6,11 +6,16 @@ const categorySchema = {
   type: 'object',
   properties: {
     id: {type: 'string'},
-    name: {type: 'string'},
-    description: {type: 'string'},
+    name: {type: 'string', errorMessage: 'A title is required.'},
+    description: {
+      type: 'string',
+      errorMessage: 'A valid description is required.',
+    },
     useCasesDisplayOrder: {
       type: 'array',
       items: {type: 'string'},
+      minItems: 1,
+      errorMessage: 'At least one (1) valid use case is required.',
     },
   },
   required: ['id', 'name', 'description', 'useCasesDisplayOrder'],
@@ -21,8 +26,11 @@ const dataSourceSchema = {
   type: 'object',
   properties: {
     id: {type: 'string'},
-    name: {type: 'string'},
-    description: {type: 'string'},
+    name: {type: 'string', errorMessage: 'A title is required.'},
+    description: {
+      type: 'string',
+      errorMessage: 'A valid description is required.',
+    },
   },
   required: ['id', 'name', 'description'],
   additionalProperties: schemaConfig.allowAdditionalProperties,
@@ -32,14 +40,18 @@ const dataPointGroupSchema = {
   type: 'object',
   properties: {
     id: {type: 'string'},
-    name: {type: 'string'},
-    description: {type: 'string'},
+    name: {type: 'string', errorMessage: 'A title is required.'},
+    description: {
+      type: 'string',
+      errorMessage: 'A valid description is required.',
+    },
     externalId: {type: 'string'},
-    ccpaPITag: {type: 'string'},
+    ccpaPITag: {type: 'string', errorMessage: 'A valid CCPA Tag is required.'},
     dataSources: {
       type: 'array',
       items: dataSourceSchema,
       minItems: 1,
+      errorMessage: 'At least one (1) valid data source is required.',
     },
   },
   required: ['id', 'name', 'description', 'ccpaPITag', 'dataSources'],
@@ -50,9 +62,15 @@ const useCaseSchema = {
   type: 'object',
   properties: {
     id: {type: 'string'},
-    name: {type: 'string'},
-    shortDescription: {type: 'string'},
-    longDescription: {type: 'string'},
+    name: {type: 'string', errorMessage: 'A valid title is required.'},
+    shortDescription: {
+      type: 'string',
+      errorMessage: 'A short description is required.',
+    },
+    longDescription: {
+      type: 'string',
+      errorMessage: 'A valid long description is required.',
+    },
     optInByDefault: {type: 'boolean'},
     warningMessage: {type: 'string'},
     requiredMessage: {type: 'string'},
@@ -61,6 +79,7 @@ const useCaseSchema = {
       type: 'array',
       items: dataPointGroupSchema,
       minItems: 1,
+      errorMessage: 'At least one (1) valid data object is required.',
     },
   },
   required: [
@@ -204,7 +223,7 @@ export const NewPublishedDraft = {
   parse: message => message.body,
 
   schema: draftSchema,
-  validate: validatorFactory(draftSchema),
+  validate: validatorFactory(draftSchema, {withErrorPlugin: true}),
 };
 
 export const PublishedDraftSuccess = {

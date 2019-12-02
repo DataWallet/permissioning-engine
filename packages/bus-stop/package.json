@@ -38,6 +38,7 @@
   "dependencies": {
     "@datawallet/constants": "*",
     "ajv": "^6.10.2",
+    "ajv-errors": "^1.0.1",
     "debug": "^4.1.1",
     "ramda": "^0.26.1",
     "rhea": "^1.0.10"

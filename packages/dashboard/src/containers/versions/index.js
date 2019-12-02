@@ -122,6 +122,7 @@ function DeployContainer({history: {push: redirect}}) {
       dataDisplayOrder: dataDisplayOrder
         ? dataDisplayOrder.dataPointGroups
         : [],
+      nestedListKey: 'dataSources',
     });
     const dataSourcesDiff = itemsDiff({
       prevItems: prevDataSources || [],
