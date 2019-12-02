@@ -22,16 +22,46 @@ export const jwtOptions = {
   algorithms: ['ES512'],
 };
 
+/**
+ * @swagger
+ * definitions:
+ *   Request:
+ *     type: object
+ *     properties:
+ *       passthrough:
+ *         type: string
+ *         required: true
+ *         example: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImp0aSI6ImQ5ZjBlMmIxLWY0YzUtNGY0YS05OTMwLWE3YTEwZDIzYzRkZiIsImlhdCI6MTU3NTI5ODE0MiwiZXhwIjoxNTc1MzAxNzQyfQ.KtoOyLgbfbQxVxcel5hNA8AOTjIjHaBHIkDlrkP8AKo
+ *       error:
+ *         type: string
+ *         example: We couldn't verify your address in our system, please try again.
+ *
+ */
+
 function verifyRequest(req, res, next) {
   try {
-    req.body = jsonwebtoken.verify(req.body.passthrough, publicKey, jwtOptions);
+    req.body = {
+      ...req.body,
+      ...jsonwebtoken.verify(req.body.passthrough, publicKey, jwtOptions),
+    };
     next();
   } catch (e) {
-    res
-      .status(400)
-      .json('Invalid passthrough')
-      .send();
+    res.status(400).json('Invalid passthrough');
   }
+}
+
+async function fetchPendingRequest(req, res, next) {
+  const {
+    body: {requestId, action},
+  } = req;
+  const request = await getPendingRequest(requestId);
+  if (!request || action !== request.metadata.action) {
+    log('Request not found. Was it already processed?');
+    res.status(404).json(`Unable to find request with id ${requestId}`);
+    return;
+  }
+
+  next();
 }
 
 const awsCredentials = isLive

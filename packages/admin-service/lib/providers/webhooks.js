@@ -67,6 +67,11 @@ async function handleRequest({
     userId,
     companyId,
     correlationId,
+    metadata: {
+      action,
+      dataPointGroupIds: dataPoints,
+      lookupData,
+    },
   });
 
   if (action === ACTIONS.LOOKUP) {
