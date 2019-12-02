@@ -3,6 +3,7 @@ import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {send} from '@datawallet/bus-stop';
 import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
+import {create} from './models/choice';
 
 const router = Router();
 
@@ -11,8 +12,16 @@ function userChoice(optIn) {
     const {userId} = req.params;
     const {companyId, email} = req.user;
     const useCaseIds = req.body;
-    await Promise.all(
-      useCaseIds.map(useCaseId =>
+    await Promise.all([
+      ...useCaseIds.map(useCasePublicId =>
+        create({
+          userId,
+          companyId,
+          useCasePublicId,
+          isOptedIn: optIn,
+        }),
+      ),
+      ...useCaseIds.map(useCaseId =>
         send(
           UserChoiceChange.serialize({
             companyId,
@@ -23,7 +32,7 @@ function userChoice(optIn) {
           }),
         ),
       ),
-    );
+    ]);
     res.status(201).send();
   });
 }

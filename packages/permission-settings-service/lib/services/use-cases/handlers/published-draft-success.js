@@ -1,6 +1,7 @@
 import * as R from 'ramda';
 import {PublishedDraftSuccess} from '@datawallet/bus-stop/lib/messages/draft';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
+import {withTransaction} from '@datawallet/common/node/postgres/query';
 import {create as createCategory} from '../models/category';
 import {
   create as createDataPointGroup,
@@ -13,7 +14,6 @@ import {
   addToDataPointGroup as addDataSourceToDataPointGroup,
 } from '../models/data-source';
 import {createIfNotExists as createCompanyIfNotExists} from '../models/company';
-import {withTransaction} from '@datawallet/common/node/postgres/query';
 
 const extractNestedIds = (path, data) => R.pluck('id', R.path(path, data));
 

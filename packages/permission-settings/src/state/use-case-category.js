@@ -35,9 +35,9 @@ export function useUseCaseCategory() {
       ),
     );
     if (useCase.optedIn) {
-      await optOutFromUseCases(userId, [useCase.id], fetch);
+      await optOutFromUseCases(userId, [useCase.publicId], fetch);
     } else {
-      await optInToUseCases(userId, [useCase.id], fetch);
+      await optInToUseCases(userId, [useCase.publicId], fetch);
     }
     await sleep(6000);
     setCategory(R.assocPath(['useCases', useCase.id, 'fetching'], false));

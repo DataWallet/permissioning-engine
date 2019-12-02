@@ -96,6 +96,7 @@ export async function getByCategoryId(
        DISTINCT ON (uc.public_id)
          c.id AS choice_id,
          uc.public_id,
+         uc.id,
          uc.name,
          uc.short_description,
          uc.long_description,
@@ -130,6 +131,7 @@ export async function getByCategoryId(
       GROUP BY
         c.id,
         uc.public_id,
+        uc.id,
         uc.name,
         uc.short_description,
         uc.long_description,
