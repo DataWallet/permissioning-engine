@@ -152,26 +152,53 @@ export async function getByCategoryId(
   return result.rows.map(useCase);
 }
 
-export async function update(
-  id,
-  {name, description, useCaseIds},
-  query = defaultQuery,
-) {
-  return query(
-    `UPDATE ${postgresSchema}categories
-      SET
-        name = $1,
-        description = $2,
-        useCaseIds = $3
-      WHERE id = $4`,
-    [name, description, useCaseIds, id],
-  );
-}
-
-export async function deleteAll(companyId, query = defaultQuery) {
-  return query(
-    `DELETE FROM ${postgresSchema}categories
-      WHERE company_id = $1`,
+export async function getByCompanyId(companyId, query = defaultQuery) {
+  const result = await query(
+    `SELECT
+       DISTINCT ON (uc.public_id)
+         uc.public_id,
+       uc.name,
+       uc.short_description,
+       uc.long_description,
+       uc.default_setting,
+       uc.warning_message,
+       uc.required_message,
+       uc.display_order,
+       jsonb_agg(
+         json_build_object(
+           'id', dpg.id,
+           'name', dpg.name
+         )
+       ) as data_point_groups
+       FROM
+           use_cases uc
+           JOIN use_case_categories ucc
+               ON (ucc.id = uc.category_id)
+           JOIN data_point_groups_use_cases dpguc
+               ON (dpguc.use_case_id = uc.id)
+           JOIN data_point_groups dpg
+               ON (dpg.id = dpguc.data_point_group_id)
+      WHERE ucc.version_id = (
+        SELECT versions.id
+          FROM versions
+         WHERE versions.company_id = $1'
+         ORDER BY created_at DESC
+         LIMIT 1
+      )
+      GROUP BY
+        uc.public_id,
+        uc.name,
+        uc.short_description,
+        uc.long_description,
+        uc.default_setting,
+        uc.warning_message,
+        uc.required_message,
+        uc.display_order
+      ORDER BY
+       uc.public_id,
+       uc.display_order;`,
     [companyId],
   );
+
+  return result.rows.map(useCase);
 }

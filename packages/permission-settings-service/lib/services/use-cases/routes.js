@@ -2,14 +2,15 @@ import {Router} from 'express';
 import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 
-import fetch from '../reading-service-fetch';
-
 import {
   getAll as getCategories,
   getOne as getCategory,
 } from './models/category';
 
-import {getByCategoryId as getUseCasesByCategoryId} from './models/use-case';
+import {
+  getByCategoryId as getUseCasesByCategoryId,
+  getByCompanyId as getUseCasesByCompanyId,
+} from './models/use-case';
 
 const router = Router();
 
@@ -19,8 +20,8 @@ router
     '/',
     wrapRoute(async (req, res) => {
       const {companyId} = req.user;
-      const response = await fetch('use-cases', {companyId});
-      res.json(response);
+      const useCases = await getUseCasesByCompanyId(companyId);
+      res.json(useCases);
     }),
   )
   .get(
