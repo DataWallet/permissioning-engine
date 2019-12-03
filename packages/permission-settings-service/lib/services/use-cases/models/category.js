@@ -1,6 +1,7 @@
 import {query as defaultQuery} from '@datawallet/common/node/postgres/query';
 
 import {postgresSchema} from '../../../config';
+import {useCase} from './use-case';
 
 const category = row => {
   if (!row) {
@@ -14,6 +15,7 @@ const category = row => {
     name: row.name,
     description: row.description,
     displayOrder: row.displayOrder,
+    useCases: (row.use_cases || []).map(useCase),
   };
 };
 
@@ -47,14 +49,23 @@ export async function getAll(companyId, query = defaultQuery) {
     `SELECT ucc.id,
             ucc.name,
             ucc.description,
-            ucc.display_order
-       FROM ${postgresSchema}use_case_categories ucc
+            ucc.display_order,
+            jsonb_agg(to_jsonb(uc)) as use_cases
+      FROM ${postgresSchema}use_case_categories ucc
+      JOIN ${postgresSchema}use_cases uc
+        ON ucc.id = uc.category_id
       WHERE ucc.version_id = (
         SELECT versions.id
           FROM ${postgresSchema}versions
           WHERE versions.company_id = $1
           ORDER BY created_at DESC
           LIMIT 1
+      )
+      GROUP BY (
+        ucc.id,
+        ucc.name,
+        ucc.description,
+        ucc.display_order
       )
       ORDER BY display_order;`,
     [companyId],
@@ -67,9 +78,18 @@ export async function getOne(categoryId, query = defaultQuery) {
     `SELECT ucc.id,
             ucc.name,
             ucc.description,
-            ucc.display_order
-       FROM ${postgresSchema}use_case_categories ucc
+            ucc.display_order,
+            jsonb_agg(uc.*) as use_cases
+      FROM ${postgresSchema}use_case_categories ucc
+      JOIN ${postgresSchema}use_cases uc
+        ON ucc.id = uc.category_id
       WHERE ucc.id = $1
+      GROUP BY (
+        ucc.id,
+        ucc.name,
+        ucc.description,
+        ucc.display_order
+      )
       ORDER BY display_order;`,
     [categoryId],
   );

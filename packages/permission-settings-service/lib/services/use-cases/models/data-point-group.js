@@ -4,7 +4,7 @@ import {transformTuplesToParamTokens} from '@datawallet/common/node/postgres/ins
 import {postgresSchema} from '../../../config';
 import {dataSource} from './data-source';
 
-const dataPointGroup = row => {
+export const dataPointGroup = row => {
   if (!row) {
     return null;
   }

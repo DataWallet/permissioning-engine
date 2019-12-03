@@ -1,7 +1,5 @@
 import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
-import {STATUSES} from '@datawallet/constants/cosmos';
-import {createActivityRow} from '../../activity/models/activity';
 
 export default async function handleNewRequest(
   message,
@@ -19,25 +17,11 @@ export default async function handleNewRequest(
     return;
   }
 
-  const {
-    requestId,
-    userId,
-    payload: {dataPointGroupIds},
-    type,
-    txDetails,
-  } = CosmosNewRequestOk.parse(message);
+  // eslint-disable-next-line no-unused-vars
+  const txData = CosmosNewRequestOk.parse(message);
 
   try {
-    await createActivityRow({
-      userId,
-      payload: {
-        dataPointGroupIds,
-        type,
-        requestId,
-        status: STATUSES.PENDING,
-      },
-      txDetails,
-    });
+    // TODO: DO SOMETHING WITH TX DATA
   } catch (e) {
     log.error(e);
     return;

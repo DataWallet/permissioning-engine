@@ -1,27 +1,39 @@
 import {Router} from 'express';
+import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
-// import {COSMOS_REST_URL} from '@datawallet/constants/urls';
 
-import {getActivity} from './models/activity';
+import {getRequests} from '../requests/models/request';
+import {getChoicesByUserId} from '../choices/models/choice';
 
 const router = Router();
+
+router.use(passport.authenticate('jwt', {session: false}));
 
 router.get(
   '/:user/activity',
   wrapRoute(async (req, res) => {
-    const activity = await getActivity(req.params.user);
-    const result = activity.map(a => ({
-      ...a.payload,
+    const [requests, choices] = await Promise.all([
+      getRequests({userId: req.params.user}),
+      getChoicesByUserId({userId: req.params.user}),
+    ]);
 
-      date: a.date,
-      action: a.payload.type,
-      dataPointGroups: a.payload.dataPointGroupIds,
-      sender: a.txDetails.params.sender,
-      txHash: a.txDetails.hash,
-      txDetails: a.txDetails,
-    }));
-
-    return res.json(result);
+    return res.json(
+      []
+        .concat(
+          requests.map(x => ({
+            ...x,
+            date: x.requestedTs,
+          })),
+          choices.map(x => ({
+            ...x,
+            date: x.createdAt,
+            status: x.isOptedIn ? 'resumed' : 'paused',
+          })),
+        )
+        .sort((a, b) => {
+          return b.date - a.date;
+        }),
+    );
   }),
 );
 

@@ -4,6 +4,7 @@ import {query, withTransaction} from '@datawallet/common/node/postgres/query';
 import {transformTuplesToParamTokens} from '@datawallet/common/node/postgres/insert';
 
 import {postgresSchema} from '../../../config';
+import {dataPointGroup} from '../../use-cases/models/data-point-group';
 
 /**
  * @typedef {import('@datawallet/constants/cosmos').Action} Action
@@ -33,7 +34,7 @@ const request = row => {
     status: row.status,
     requestedTs: row.requested_ts,
     doneTs: row.done_ts || null,
-    dataPointGroups: row.data_point_groups,
+    dataPointGroups: (row.data_point_groups || []).map(dataPointGroup),
     link: row.download_url,
     error: row.error,
   };
@@ -84,7 +85,7 @@ export async function createRequest({
   });
 }
 
-export async function getRequests(userId) {
+export async function getRequests({userId, limit = 100}) {
   const result = await query(
     `SELECT r.id,
             r.user_id,
@@ -109,8 +110,10 @@ export async function getRequests(userId) {
                r.done_ts,
                r.download_url,
                r.error
-      ORDER BY r.requested_ts DESC`,
-    [userId],
+      ORDER BY r.requested_ts DESC
+      LIMIT $2
+    `,
+    [userId, limit],
   );
   return result.rows.map(request);
 }

@@ -14,7 +14,7 @@ import Activity from '../state/activity';
 
 function ManageDataDetailsContainer({
   match: {
-    params: {categoryId, useCaseId},
+    params: {categoryId},
   },
 }) {
   const {
@@ -30,7 +30,10 @@ function ManageDataDetailsContainer({
   );
   const hasAnimated = useDeferredValue(false, true, 1000);
 
-  useEffect(() => fetch(categoryId), [categoryId, fetch]);
+  useEffect(() => {
+    fetch(categoryId);
+  }, [categoryId, fetch]);
+
   useEffect(() => {
     if (!shouldDisplay && hasAnimated) {
       setShouldDisplay(true);
@@ -101,7 +104,6 @@ function ManageDataDetailsContainer({
                 transactionHash: R.path(['activity', 'txDetails', 'hash'], u),
               },
             }))}
-            highlightedUseCaseId={useCaseId}
             onToggle={id =>
               toggle(id).then(() =>
                 Promise.all([fetch(categoryId), fetchActivity()]),

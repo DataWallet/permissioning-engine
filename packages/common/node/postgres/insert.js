@@ -1,7 +1,10 @@
 // expand([['val1', 'val2'], ['val3', 'val4'], ['val5', 'val6']]) returns "($1, $2), ($3, $4), ($5, $6)"
 // eslint-disable-next-line import/prefer-default-export
-export function transformTuplesToParamTokens(rows) {
-  let index = 0; // starts with $1
+export function transformTuplesToParamTokens(
+  rows,
+  {startAfter} = {startAfter: 0},
+) {
+  let index = startAfter; // starts with $1
   return rows
     .map(
       x =>

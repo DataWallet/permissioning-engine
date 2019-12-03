@@ -3,34 +3,33 @@ import {withRouter} from 'react-router';
 import DataPointGroupDetails from '@datawallet/ui/screens/data-management/data-point-groups-details';
 import Back from '@datawallet/ui/components/back';
 import DataPointGroups from '../../state/data-point-groups';
+import UseCases from '../../state/use-cases';
 
 function ExploreDetailContainer({
   match: {
     params: {dataPointGroupId},
   },
 }) {
+  const {useCases, fetch: fetchUseCases} = UseCases.useContainer();
   const {
     dataPointGroups,
     fetch: fetchDataPointGroups,
-    useCases,
-    fetchUseCases,
   } = DataPointGroups.useContainer();
+
   useEffect(() => {
     fetchDataPointGroups();
-    fetchUseCases({dataPointGroupId});
-  }, [fetchDataPointGroups, fetchUseCases, dataPointGroupId]);
+    fetchUseCases();
+  }, [fetchDataPointGroups, fetchUseCases]);
 
   return (
     <>
       <Back url="/data/explore" />
       <DataPointGroupDetails
-        useCases={useCases
-          .filter(x => !x.retired)
-          .filter(uc =>
-            uc.dataPointGroups.some(dpg => dpg.id === dataPointGroupId),
-          )}
+        useCases={useCases.filter(uc =>
+          uc.dataPointGroups.some(dpg => dpg.id === dataPointGroupId),
+        )}
         dataPointGroup={
-          dataPointGroups.find(dpg => dpg.id === dataPointGroupId) || {}
+          dataPointGroups.find(x => x.id === dataPointGroupId) || {}
         }
       />
     </>

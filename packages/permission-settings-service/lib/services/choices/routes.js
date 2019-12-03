@@ -3,7 +3,7 @@ import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {send} from '@datawallet/bus-stop';
 import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
-import {create} from './models/choice';
+import {createMany} from './models/choice';
 
 const router = Router();
 
@@ -11,22 +11,20 @@ function userChoice(optIn) {
   return wrapRoute(async (req, res) => {
     const {userId} = req.params;
     const {companyId, email} = req.user;
-    const useCaseIds = req.body;
+    const useCases = req.body;
     await Promise.all([
-      ...useCaseIds.map(useCasePublicId =>
-        create({
-          userId,
-          companyId,
-          useCasePublicId,
-          isOptedIn: optIn,
-        }),
-      ),
-      ...useCaseIds.map(useCaseId =>
+      createMany({
+        userId,
+        companyId,
+        useCases,
+        isOptedIn: optIn,
+      }),
+      ...useCases.map(({publicId}) =>
         send(
           UserChoiceChange.serialize({
             companyId,
             optIn,
-            useCaseId,
+            useCaseId: publicId,
             userId,
             email,
           }),

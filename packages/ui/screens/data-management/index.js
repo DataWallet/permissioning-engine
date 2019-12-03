@@ -26,7 +26,7 @@ const StyledBox = styled(Box)`
   cursor: pointer;
 `;
 
-export default function DataMangement() {
+export default function DataManagement() {
   const {global: globalTheme} = useContext(ThemeContext);
   return (
     <Content>
@@ -150,4 +150,4 @@ export default function DataMangement() {
     </Content>
   );
 }
-DataMangement.propTypes = {};
+DataManagement.propTypes = {};

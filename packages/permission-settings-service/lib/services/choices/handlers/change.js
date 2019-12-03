@@ -1,7 +1,5 @@
-import {USE_CASE_STATUSES} from '@datawallet/constants/cosmos';
 import {CosmosUserChoiceChangeOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
-import {createActivityRow} from '../../activity/models/activity';
 
 export default async function handleChoiceChange(
   message,
@@ -19,24 +17,11 @@ export default async function handleChoiceChange(
     return;
   }
 
-  const {
-    optIn,
-    txDetails,
-    useCaseId,
-    useCaseName,
-    userId,
-  } = CosmosUserChoiceChangeOk.parse(message);
+  // eslint-disable-next-line no-unused-vars
+  const txData = CosmosUserChoiceChangeOk.parse(message);
 
   try {
-    await createActivityRow({
-      userId,
-      payload: {
-        useCaseId,
-        useCase: useCaseName,
-        status: optIn ? USE_CASE_STATUSES.OPT_IN : USE_CASE_STATUSES.OPT_OUT,
-      },
-      txDetails,
-    });
+    // TODO: SAVE THE TX DATA SOMEWHERE
   } catch (e) {
     log.error(e);
     return;

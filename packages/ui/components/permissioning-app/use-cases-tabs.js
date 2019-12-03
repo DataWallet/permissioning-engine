@@ -22,11 +22,28 @@ const CustomTab = styled(Tab).attrs(({active}) => ({
   transition: 0.2s all;
 `;
 
-function UseCasesTabs({useCases, onToggle, match, history, categoryId}) {
+function UseCasesTabs({
+  useCases,
+  onToggle,
+  match: {
+    params: {tabOrUseCaseId},
+  },
+  history,
+  categoryId,
+}) {
   const [filteredUseCases, setFilteredUseCases] = useState([]);
   const [activeIndex, setActiveIndex] = useState(null);
 
-  const locationIndex = tabs.findIndex(tab => tab === match.params.tab);
+  let locationIndex = tabs.findIndex(tab => tab === tabOrUseCaseId);
+  if (tabOrUseCaseId && locationIndex === -1) {
+    const highlightedUseCase = useCases.find(
+      x => x.publicId === tabOrUseCaseId,
+    );
+    if (highlightedUseCase) {
+      locationIndex = highlightedUseCase.requiredMessage ? 1 : 0;
+    }
+  }
+
   useEffect(() => {
     setActiveIndex(locationIndex < 0 ? 0 : locationIndex);
   }, [locationIndex]);
@@ -95,6 +112,7 @@ function UseCasesTabs({useCases, onToggle, match, history, categoryId}) {
                   )}
                   {filteredUseCases.map((useCase, i) => (
                     <UseCase
+                      highlighted={tabOrUseCaseId === useCase.publicId}
                       name={useCase.name}
                       shortDescription={useCase.shortDescription}
                       description={useCase.longDescription}
@@ -152,6 +170,7 @@ function UseCasesTabs({useCases, onToggle, match, history, categoryId}) {
 UseCasesTabs.defaultProps = {
   useCases: [],
 };
+
 UseCasesTabs.propTypes = {
   onToggle: PropTypes.func.isRequired,
   useCases: PropTypes.arrayOf(

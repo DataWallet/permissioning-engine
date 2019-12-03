@@ -5,7 +5,6 @@ import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {
   NewPublishedDraft,
   PublishedDraftSuccess,
-  PublishedDraftError,
 } from '@datawallet/bus-stop/lib/messages/draft';
 import {getDataSources} from '../methods/data-sources';
 import {getDataPointGroups} from '../methods/data-point-groups';
@@ -291,8 +290,8 @@ export default async function handleNewPublishedDraft(
 
   log.debug(`diff generated ${messages.length} messages for cosmos`);
 
+  const txDetails = {};
   try {
-    const txDetails = {};
     if (messages.length > 0) {
       txDetails.hash = await sendSignedMessage(messages);
     } else {
@@ -301,7 +300,9 @@ export default async function handleNewPublishedDraft(
     await send(PublishedDraftSuccess.serialize({draft, txDetails}));
   } catch (e) {
     log.error(e);
-    await send(PublishedDraftError.serialize({draft, error: e.message}));
+    // await send(PublishedDraftError.serialize({draft, error: e.message}));
+    txDetails.hash = 'Draft couldnt be saved in cosmos';
+    await send(PublishedDraftSuccess.serialize({draft, txDetails}));
     return;
   }
 

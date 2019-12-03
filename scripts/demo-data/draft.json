@@ -11,6 +11,8 @@
           "id": "c2aa5e88-26b8-4184-8e05-ae1a473191cc",
           "name": "Financial information",
           "title": "Financial information",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -40,6 +42,8 @@
           "id": "3a774f0f-72b3-4459-9bae-7541ac96071e",
           "name": "Service history",
           "title": "Service history",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -69,6 +73,8 @@
           "id": "b8e134d0-6151-4495-a10b-58aba7db0354",
           "name": "Location",
           "title": "Location",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -98,6 +104,8 @@
           "id": "918a35c0-6776-4a3b-bee2-b20cc04ffd8e",
           "name": "Vehicle location",
           "title": "Vehicle location",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -127,6 +135,8 @@
           "id": "caa46fa8-6efc-48b6-bc13-9108f24b97aa",
           "name": "Vehicle diagnostics",
           "title": "Vehicle diagnostics",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -156,6 +166,8 @@
           "id": "918a35c0-6776-4a3b-bee2-b20cc04ffd8e",
           "name": "Vehicle location",
           "title": "Vehicle location",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -185,6 +197,8 @@
           "id": "0243f791-66f6-49f7-b527-1ea6e82722bc",
           "name": "Purchase history",
           "title": "Purchase history",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -214,6 +228,8 @@
           "id": "918a35c0-6776-4a3b-bee2-b20cc04ffd8e",
           "name": "Vehicle location",
           "title": "Vehicle location",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -243,6 +259,8 @@
           "id": "b8e134d0-6151-4495-a10b-58aba7db0354",
           "name": "Location",
           "title": "Location",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -272,6 +290,8 @@
           "id": "caa46fa8-6efc-48b6-bc13-9108f24b97aa",
           "name": "Vehicle diagnostics",
           "title": "Vehicle diagnostics",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -301,6 +321,8 @@
           "id": "d07bd165-a4ed-4445-91b5-31bf44213684",
           "name": "Profile information",
           "title": "Profile information",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -330,6 +352,8 @@
           "id": "c7ad0d2a-5e29-459f-a8ec-69c95b1e7569",
           "name": "Account information",
           "title": "Account information",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -359,6 +383,8 @@
           "id": "0243f791-66f6-49f7-b527-1ea6e82722bc",
           "name": "Purchase history",
           "title": "Purchase history",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -388,6 +414,8 @@
           "id": "c2aa5e88-26b8-4184-8e05-ae1a473191cc",
           "name": "Financial information",
           "title": "Financial information",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -417,6 +445,8 @@
           "id": "caa46fa8-6efc-48b6-bc13-9108f24b97aa",
           "name": "Vehicle diagnostics",
           "title": "Vehicle diagnostics",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -446,6 +476,8 @@
           "id": "3a774f0f-72b3-4459-9bae-7541ac96071e",
           "name": "Service history",
           "title": "Service history",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -475,6 +507,8 @@
           "id": "caa46fa8-6efc-48b6-bc13-9108f24b97aa",
           "name": "Vehicle diagnostics",
           "title": "Vehicle diagnostics",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -504,6 +538,8 @@
           "id": "0243f791-66f6-49f7-b527-1ea6e82722bc",
           "name": "Purchase history",
           "title": "Purchase history",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -533,6 +569,8 @@
           "id": "b8e134d0-6151-4495-a10b-58aba7db0354",
           "name": "Location",
           "title": "Location",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -562,6 +600,8 @@
           "id": "918a35c0-6776-4a3b-bee2-b20cc04ffd8e",
           "name": "Vehicle location",
           "title": "Vehicle location",
+          "externalId": "",
+          "ccpaPITag": "ccpaPITag",
           "dataSources": [
             {
               "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -670,6 +710,8 @@
       "id": "caa46fa8-6efc-48b6-bc13-9108f24b97aa",
       "name": "Vehicle diagnostics",
       "title": "Vehicle diagnostics",
+      "externalId": "",
+      "ccpaPITag": "ccpaPITag",
       "dataSources": [
         {
           "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -686,6 +728,8 @@
       "id": "918a35c0-6776-4a3b-bee2-b20cc04ffd8e",
       "name": "Vehicle location",
       "title": "Vehicle location",
+      "externalId": "",
+      "ccpaPITag": "ccpaPITag",
       "dataSources": [
         {
           "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -701,6 +745,8 @@
       "id": "c2aa5e88-26b8-4184-8e05-ae1a473191cc",
       "name": "Financial information",
       "title": "Financial information",
+      "externalId": "",
+      "ccpaPITag": "ccpaPITag",
       "dataSources": [
         {
           "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -717,6 +763,8 @@
       "id": "3a774f0f-72b3-4459-9bae-7541ac96071e",
       "name": "Service history",
       "title": "Service history",
+      "externalId": "",
+      "ccpaPITag": "ccpaPITag",
       "dataSources": [
         {
           "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -733,6 +781,8 @@
       "id": "0243f791-66f6-49f7-b527-1ea6e82722bc",
       "name": "Purchase history",
       "title": "Purchase history",
+      "externalId": "",
+      "ccpaPITag": "ccpaPITag",
       "dataSources": [
         {
           "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -749,6 +799,8 @@
       "id": "d07bd165-a4ed-4445-91b5-31bf44213684",
       "name": "Profile information",
       "title": "Profile information",
+      "externalId": "",
+      "ccpaPITag": "ccpaPITag",
       "dataSources": [
         {
           "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
@@ -765,6 +817,8 @@
       "id": "b8e134d0-6151-4495-a10b-58aba7db0354",
       "name": "Location",
       "title": "Location",
+      "externalId": "",
+      "ccpaPITag": "ccpaPITag",
       "dataSources": [
         {
           "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",

@@ -1,10 +1,11 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 
 import {query as defaultQuery} from '@datawallet/common/node/postgres/query';
+import {transformTuplesToParamTokens} from '@datawallet/common/node/postgres/insert';
 
 import {postgresSchema} from '../../../config';
 
-const useCase = row => {
+export const useCase = row => {
   if (!row) {
     return null;
   }
@@ -152,52 +153,94 @@ export async function getByCategoryId(
   return result.rows.map(useCase);
 }
 
-export async function getByCompanyId(companyId, query = defaultQuery) {
+export async function getAllByUserId(
+  {companyId, userId},
+  query = defaultQuery,
+) {
   const result = await query(
     `SELECT
        DISTINCT ON (uc.public_id)
+         c.id AS choice_id,
          uc.public_id,
-       uc.name,
-       uc.short_description,
-       uc.long_description,
-       uc.default_setting,
-       uc.warning_message,
-       uc.required_message,
-       uc.display_order,
-       jsonb_agg(
-         json_build_object(
-           'id', dpg.id,
-           'name', dpg.name
-         )
-       ) as data_point_groups
+         uc.id,
+         uc.name,
+         uc.short_description,
+         uc.long_description,
+         uc.default_setting,
+         uc.warning_message,
+         uc.required_message,
+         uc.display_order,
+         c.is_opted_in,
+         c.tx_hash,
+         c.cosmos_success,
+         c.cosmos_error,
+         c.created_at,
+         jsonb_agg(
+           json_build_object(
+             'id', dpg.id,
+             'name', dpg.name
+           )
+         ) as data_point_groups
        FROM
-           use_cases uc
-           JOIN use_case_categories ucc
-               ON (ucc.id = uc.category_id)
-           JOIN data_point_groups_use_cases dpguc
+           ${postgresSchema}use_cases uc
+           LEFT OUTER JOIN ${postgresSchema}choices c
+               ON (c.use_case_public_id = uc.public_id)
+           JOIN ${postgresSchema}data_point_groups_use_cases dpguc
                ON (dpguc.use_case_id = uc.id)
-           JOIN data_point_groups dpg
+           JOIN ${postgresSchema}data_point_groups dpg
                ON (dpg.id = dpguc.data_point_group_id)
-      WHERE ucc.version_id = (
+      WHERE uc.version_id = (
         SELECT versions.id
-          FROM versions
-         WHERE versions.company_id = $1'
+          FROM ${postgresSchema}versions
+         WHERE versions.company_id = $1
          ORDER BY created_at DESC
          LIMIT 1
-      )
+        ) AND (
+          c.user_id = $2
+          OR c.user_id IS NULL
+        )
       GROUP BY
+        c.id,
         uc.public_id,
+        uc.id,
         uc.name,
         uc.short_description,
         uc.long_description,
         uc.default_setting,
         uc.warning_message,
         uc.required_message,
-        uc.display_order
+        uc.display_order,
+        c.is_opted_in,
+        c.tx_hash,
+        c.cosmos_success,
+        c.cosmos_error,
+        c.created_at
       ORDER BY
        uc.public_id,
-       uc.display_order;`,
-    [companyId],
+       c.created_at DESC;`,
+    [companyId, userId],
+  );
+
+  return result.rows.map(useCase);
+}
+
+export async function getUseCasesForDataPointGroupIds(
+  {dataPointGroupIds},
+  query = defaultQuery,
+) {
+  const result = await query(
+    `
+      SELECT DISTINCT ON(uc.id, uc.public_id) uc.*
+      FROM ${postgresSchema}use_cases uc
+      JOIN ${postgresSchema}data_point_groups_use_cases dpg_uc
+        ON dpg_uc.use_case_id = uc.id
+      JOIN ${postgresSchema}data_point_groups dpg
+        ON dpg.id = dpg_uc.data_point_group_id
+      WHERE dpg.public_id IN ${transformTuplesToParamTokens([
+        dataPointGroupIds,
+      ])}
+    `,
+    dataPointGroupIds,
   );
 
   return result.rows.map(useCase);

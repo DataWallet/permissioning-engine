@@ -9,7 +9,7 @@ import {
 
 import {
   getByCategoryId as getUseCasesByCategoryId,
-  getByCompanyId as getUseCasesByCompanyId,
+  getAllByUserId as getAllUseCasesByUserId,
 } from './models/use-case';
 
 const router = Router();
@@ -19,8 +19,11 @@ router
   .get(
     '/',
     wrapRoute(async (req, res) => {
-      const {companyId} = req.user;
-      const useCases = await getUseCasesByCompanyId(companyId);
+      const {companyId, userId} = req.user;
+      const useCases = await getAllUseCasesByUserId({
+        companyId,
+        userId,
+      });
       res.json(useCases);
     }),
   )

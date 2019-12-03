@@ -4,62 +4,61 @@ import Content from '@datawallet/ui/components/permissioning-app/content';
 import {Box, Heading} from 'grommet';
 
 import Activity from '../state/activity';
-import DataPointGroups from '../state/data-point-groups';
-import Company from '../state/company';
+// import Company from '../state/company';
 
-/**
- *
- * @param {{id: string, name: string}[]} dataPointGroups
- * @returns {(string) => string}
- */
-function findDataPointGroupName(dataPointGroups) {
-  return id => {
-    const group = (dataPointGroups || []).find(x => x.publicId === id);
-    if (!group) {
-      return null;
-    }
-    return group.name;
-  };
-}
+// /**
+//  *
+//  * @param {{id: string, name: string}[]} dataPointGroups
+//  * @returns {(string) => string}
+//  */
+// function findDataPointGroupName(dataPointGroups) {
+//   return id => {
+//     const group = (dataPointGroups || []).find(x => x.publicId === id);
+//     if (!group) {
+//       return null;
+//     }
+//     return group.name;
+//   };
+// }
 
-function makeDescription({activity, name, dataPointGroups, companyName}) {
-  if (name === 'sender') {
-    return 'Your Blockchain ID';
-  }
-  if (name === 'useCaseId') {
-    return activity.useCase;
-  }
-  if (name === 'dataPointGroupIds') {
-    return activity.dataPointGroups
-      .map(findDataPointGroupName(dataPointGroups))
-      .join(', ');
-  }
-  if (name === 'dataPointGroupRequestId') {
-    return 'ID of your request';
-  }
-  if (name === 'action') {
-    return 'Your selected action';
-  }
-  if (name === 'user') {
-    return 'Your user ID';
-  }
-  if (name === 'companyId') {
-    return `Company ID of ${companyName}`;
-  }
-  return null;
-}
+// function makeDescription({activity, name, dataPointGroups, companyName}) {
+//   if (name === 'sender') {
+//     return 'Your Blockchain ID';
+//   }
+//   if (name === 'useCaseId') {
+//     return activity.useCase;
+//   }
+//   if (name === 'dataPointGroupIds') {
+//     return activity.dataPointGroups
+//       .map(findDataPointGroupName(dataPointGroups))
+//       .join(', ');
+//   }
+//   if (name === 'dataPointGroupRequestId') {
+//     return 'ID of your request';
+//   }
+//   if (name === 'action') {
+//     return 'Your selected action';
+//   }
+//   if (name === 'user') {
+//     return 'Your user ID';
+//   }
+//   if (name === 'companyId') {
+//     return `Company ID of ${companyName}`;
+//   }
+//   return null;
+// }
 
 function ActivityDisplay() {
-  const {publicData} = Company.useContainer();
+  // const {publicData} = Company.useContainer();
   const {
-    fetch: fetchDataPointGroups,
-    dataPointGroups,
-  } = DataPointGroups.useContainer();
-  const {error, fetch, fetching, activity} = Activity.useContainer();
+    error,
+    fetch: fetchActivity,
+    fetching,
+    activity,
+  } = Activity.useContainer();
   useEffect(() => {
-    fetch();
-    fetchDataPointGroups();
-  }, [fetch, fetchDataPointGroups]);
+    fetchActivity();
+  }, [fetchActivity]);
 
   if (fetching && !activity) {
     return (
@@ -91,30 +90,28 @@ function ActivityDisplay() {
     <ActivityScreen
       activities={(activity || []).map(a => ({
         ...a,
-        dataPointGroups: (a.dataPointGroups || []).map(
-          findDataPointGroupName(dataPointGroups),
-        ),
-        txDetailsParams: {
-          blockChainId: a.txDetails.sender,
-          blockChainMessage: a.txDetails.msg,
-          blockChainMessageParams: Object.entries(a.txDetails.params).map(
-            ([name, value]) => ({
-              description: makeDescription({
-                name,
-                activity: a,
-                dataPointGroups,
-                companyName: (publicData || {}).name,
-              }),
-              name,
-              value,
-            }),
-          ),
-          blockNumber: a.txDetails.blockNumber,
-          date: a.date,
-          transactionHash: a.txHash,
-          useCaseId: a.useCaseId,
-          useCaseName: a.useCase,
-        },
+        dataPointGroups: (a.dataPointGroups || []).map(dpg => dpg.name),
+        // txDetailsParams: {
+        //   blockChainId: a.txDetails.sender,
+        //   blockChainMessage: a.txDetails.msg,
+        //   blockChainMessageParams: Object.entries(a.txDetails.params).map(
+        //     ([name, value]) => ({
+        //       description: makeDescription({
+        //         name,
+        //         activity: a,
+        //         dataPointGroups,
+        //         companyName: (publicData || {}).name,
+        //       }),
+        //       name,
+        //       value,
+        //     }),
+        //   ),
+        //   blockNumber: a.txDetails.blockNumber,
+        //   date: a.date,
+        //   transactionHash: a.txHash,
+        //   useCaseId: a.useCaseId,
+        //   useCaseName: a.useCase,
+        // },
       }))}
     />
   );
