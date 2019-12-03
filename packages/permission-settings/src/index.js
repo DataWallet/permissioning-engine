@@ -25,6 +25,7 @@ prepareTranslationsMessages(translations).then(messages => {
       messages={messages[navigator.language]}
       locale={navigator.language}
       textComponent={Text}
+      onError={() => {}}
     >
       <Router>
         <CombinedProvider>

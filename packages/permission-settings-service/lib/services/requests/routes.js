@@ -5,7 +5,8 @@ import {send} from '@datawallet/bus-stop/lib';
 import {NewRequest} from '@datawallet/bus-stop/lib/messages/request';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 
-import {createRequest /* , getRequests */} from './models/request';
+import {createRequest, getRequests} from './models/request';
+import {getPublicIds} from '../use-cases/models/data-point-group';
 // import {SIGNING_SERVICE_URL} from '../../config';
 
 const router = Router();
@@ -17,24 +18,9 @@ router
     '/:user/data-point-group-requests',
     passport.authenticate('jwt', {session: false}),
     wrapRoute(async (req, res) => {
-      // const {userId, companyId} = req.user;
-
-      // const [requests, dataPointGroups] = await Promise.all([
-      //   getRequests(userId),
-      //   fetch(
-      //     `${SIGNING_SERVICE_URL}/data-point-groups?companyId=${companyId}`,
-      //   ).then(x => x.json()),
-      // ]);
-
-      // res.json(
-      //   requests.map(({dataPointGroupIds, ...request}) => ({
-      //     ...request,
-      //     dataPointGroups: dataPointGroups.filter(({id}) =>
-      //       dataPointGroupIds.includes(id),
-      //     ),
-      //   })),
-      // );
-      res.json([]);
+      const {userId} = req.user;
+      const requests = await getRequests(userId);
+      res.json(requests);
     }),
   )
   .post(
@@ -50,6 +36,8 @@ router
         dataPointGroupIds,
       });
 
+      const publicIds = await getPublicIds(dataPointGroupIds);
+
       await send(
         NewRequest.serialize({
           userId,
@@ -57,7 +45,7 @@ router
           requestId: request.id,
           type: action,
           payload: {
-            dataPointGroupIds,
+            dataPointGroupIds: publicIds,
           },
           correlationId: req.traceId,
         }),

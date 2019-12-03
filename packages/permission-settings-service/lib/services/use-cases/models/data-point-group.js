@@ -1,4 +1,5 @@
 import {query as defaultQuery} from '@datawallet/common/node/postgres/query';
+import {transformTuplesToParamTokens} from '@datawallet/common/node/postgres/insert';
 
 import {postgresSchema} from '../../../config';
 import {dataSource} from './data-source';
@@ -95,4 +96,16 @@ export async function getDataPointGroups({companyId}, query = defaultQuery) {
   );
 
   return result.rows.map(dataPointGroup);
+}
+
+export async function getPublicIds(ids, query = defaultQuery) {
+  const result = await query(
+    `SELECT dpg.public_id
+       FROM ${postgresSchema}data_point_groups dpg
+      WHERE dpg.id IN ${transformTuplesToParamTokens([ids])}
+      ORDER BY dpg.display_order`,
+    ids,
+  );
+
+  return result.rows.map(row => row.public_id);
 }
