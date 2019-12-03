@@ -232,7 +232,7 @@ export async function restore({companyId, versionId}) {
       await transactionQuery(
         `
         INSERT INTO ${postgresSchema}data_point_groups
-        (id, title, description, data_object_id, company_id)
+        (id, title, description, external_id, ccpa_pi_tag, company_id)
         VALUES ${expand(dataPointGroupsRows)}
        `,
         flatten(dataPointGroupsRows),
