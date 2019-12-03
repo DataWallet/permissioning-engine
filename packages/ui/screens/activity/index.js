@@ -5,6 +5,39 @@ import RoundedBox from '../../components/rounded-box';
 import Content from '../../components/permissioning-app/content';
 import FormattedText from '../../components/formatted-text';
 import ActivityRecord from './record';
+import Button from '../../components/button';
+
+const keys = ['action', 'dataPointGroups', 'useCase', 'status', 'txHash'];
+
+const buildCsv = activity => {
+  const headers = keys.map(a => `"${a}"`).join(',');
+  const getValues = record =>
+    keys.map(h => {
+      console.log(h, record[h]);
+      if (Array.isArray(record[h]) && record[h].length === 0) {
+        return null;
+      }
+
+      return record[h] ? JSON.stringify(record[h]) : null;
+    });
+
+  const csv = activity.reduce((accum, cur) => {
+    return `${accum}
+${getValues(cur)}`;
+  }, headers);
+  return csv;
+};
+
+const downloadActivity = activity => {
+  const csv = buildCsv(activity);
+
+  const blob = new Blob([csv], {type: 'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'DatawalletActivityDownload.csv';
+  a.click();
+};
 
 export default function Activity({activities}) {
   return (
@@ -35,6 +68,19 @@ export default function Activity({activities}) {
               {...activity}
             />
           ))
+        }
+      />
+      {/* <ButtonContainer width="15em"> */}
+      <Button
+        primary
+        onClick={() => downloadActivity(activities)}
+        reverseIcon
+        label={
+          <FormattedText
+            id="email.btn.outlook"
+            defaultMessage="Download activity data"
+            color="light-1"
+          />
         }
       />
     </Content>
