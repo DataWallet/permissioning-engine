@@ -5,11 +5,12 @@ import {Box, Text} from 'grommet';
 import {FormNextLink} from 'grommet-icons';
 import FormattedText from '../../../components/formatted-text';
 import {DIFF_BOX_TYPES} from './constants';
-import CrossedText from '../../../components/crossed-text';
+import CrossedText from './crossed-text';
+import ErrorText from './error-text';
 
 const Unchanged = () => <i> (Unchanged)</i>;
 
-const DiffBox = ({dataType, diff}) => {
+const DefaultDiffBox = ({dataType, diff, errors, children}) => {
   return (
     <Box
       round="small"
@@ -110,6 +111,7 @@ const DiffBox = ({dataType, diff}) => {
               </Text>
             </Box>
           </Box>
+          {children}
         </Box>
       )}
       {diff.type !== 'EDIT' && (
@@ -124,11 +126,31 @@ const DiffBox = ({dataType, diff}) => {
           </Text>
         </Box>
       )}
+      {Object.keys(errors).length > 0 && (
+        <Box
+          background={DIFF_BOX_TYPES.DELETE.color}
+          pad={{horizontal: 'medium', vertical: 'medium'}}
+          gap="small"
+          border={{side: 'bottom', color: 'dark-4'}}
+        >
+          <Text weight={500} color="dark-2">
+            Errors
+          </Text>
+          {Object.keys(errors).map(key => (
+            <ErrorText key={key}>{errors[key]}</ErrorText>
+          ))}
+        </Box>
+      )}
     </Box>
   );
 };
 
-DiffBox.propTypes = {
+DefaultDiffBox.defaultProps = {
+  errors: {},
+  children: null,
+};
+
+DefaultDiffBox.propTypes = {
   dataType: PropTypes.string.isRequired,
   diff: PropTypes.shape({
     type: PropTypes.string,
@@ -138,6 +160,8 @@ DiffBox.propTypes = {
     displayOrderIndex: PropTypes.arrayOf(PropTypes.string),
     description: PropTypes.string,
   }).isRequired,
+  errors: PropTypes.objectOf(PropTypes.string),
+  children: PropTypes.node,
 };
 
-export default DiffBox;
+export default DefaultDiffBox;

@@ -1,7 +1,14 @@
 import Ajv from 'ajv';
+import ajvErrorsPlugin from 'ajv-errors';
 
-const validatorFactory = schema => ({body}) => {
-  const ajv = new Ajv({allErrors: true});
+const validatorFactory = (
+  schema,
+  {withErrorPlugin} = {withErrorPlugin: false},
+) => ({body}) => {
+  const ajv = new Ajv({allErrors: true, jsonPointers: true});
+  if (withErrorPlugin) {
+    ajvErrorsPlugin(ajv);
+  }
   if (body) {
     Object.keys(body).forEach(key => {
       if (body[key] === undefined) {

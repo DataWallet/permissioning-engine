@@ -43,7 +43,7 @@ test('handlePublishedDraft', async t => {
   //Define Draft ----------------------------------------
 
   dataPointGroup1Draft.dataSources = [dataSource2];
-  dataPointGroup4Draft.dataSources = [];
+  dataPointGroup4Draft.dataSources = [dataSource2];
   dataPointGroup5Draft.dataSources = [dataSource3];
   dataPointGroup6Draft.dataSources = [dataSource2, dataSource3];
 
@@ -254,6 +254,13 @@ test('handlePublishedDraft', async t => {
       value: {
         dataSourceId: 'ds3',
         dataPointGroupId: 'dg6',
+      },
+    },
+    {
+      type: 'permissions/AddDataSourceToDataPointGroup',
+      value: {
+        dataSourceId: 'ds2',
+        dataPointGroupId: 'dg4',
       },
     },
     {

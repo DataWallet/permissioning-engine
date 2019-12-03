@@ -5,7 +5,9 @@ import {Box, Text} from 'grommet';
 import RoundedBox from '../../../components/rounded-box';
 import FormattedText from '../../../components/formatted-text';
 import UseCaseDiffBox from './use-case-diff-box';
-import DiffBox from './diff-box';
+import DefaultDiffBox from './default-diff-box';
+import DataPointsGroupDiffBox from './data-points-group-diff-box';
+import DataSourceDiffBox from './data-source-diff-box';
 import PersonalizationDiffBox from './personalization-diff-box';
 import CompanySettingsDiffBox from './company-settings-diff-box';
 
@@ -80,16 +82,16 @@ const Content = ({
           size="xlarge"
         />
         {categories.map(c => (
-          <DiffBox dataType="use case category" diff={c} />
+          <DefaultDiffBox dataType="use case category" diff={c} />
         ))}
         {useCases.map(c => (
           <UseCaseDiffBox {...c} />
         ))}
         {dataPointGroups.map(dpg => (
-          <DiffBox dataType="data points group" diff={dpg} />
+          <DataPointsGroupDiffBox diff={dpg} />
         ))}
         {dataSources.map(ds => (
-          <DiffBox dataType="data sources" diff={ds} />
+          <DataSourceDiffBox diff={ds} />
         ))}
         {Object.keys(personalization).length > 0 && (
           <PersonalizationDiffBox diff={personalization} />

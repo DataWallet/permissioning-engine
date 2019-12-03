@@ -43,7 +43,7 @@ export function useDataPointGroups() {
     setFetching(true);
     const response = await fetch(`/data_point_groups`, {
       method: 'POST',
-      body: JSON.stringify(dataPointGroup),
+      body: JSON.stringify(R.pickBy(Boolean, dataPointGroup)),
     });
     const result = await response.json();
     setFetching(false);
@@ -55,11 +55,19 @@ export function useDataPointGroups() {
     }
   }
 
-  async function editDataPointGroups({id, title, description, dataSources}) {
+  async function editDataPointGroups({
+    id,
+    title,
+    description,
+    dataSources,
+    ccpaPITag,
+  }) {
     setFetching(true);
     const response = await fetch(`/data_point_groups/${id}`, {
       method: 'PUT',
-      body: JSON.stringify({title, description, dataSources}),
+      body: JSON.stringify(
+        R.pickBy(Boolean, {title, description, dataSources, ccpaPITag}),
+      ),
     });
     const result = await response.json();
     setFetching(false);

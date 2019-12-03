@@ -2,10 +2,10 @@ import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {send} from '@datawallet/bus-stop';
 import {NewPublishedDraft} from '@datawallet/bus-stop/lib/messages/draft';
+import draftTransformer from '@datawallet/common/shared/admin-draft-transformer';
 import {getAll, create, restore} from '../models/draft';
 import {getAllByCompanyId} from '../models/data-display-order';
 import jwtAuthenticate from '../utils/jwt-authenticate';
-import {draftTransformer} from '../utils/transformers';
 import {verifyPassword, findUser} from '../models/user';
 import hasPermission from '../utils/has-permission';
 

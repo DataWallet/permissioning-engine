@@ -137,7 +137,7 @@ export default function ConfigurationBox({
         </Box>
       ) : (
         <DragDropContext onDragEnd={onDragEnd}>
-          <Droppable droppableId={id}>
+          <Droppable droppableId={String(id)}>
             {provided => (
               <Box ref={provided.innerRef} {...provided.droppableProps}>
                 {(dataDisplayOrder || []).map((dataId, index) => (

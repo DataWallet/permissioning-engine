@@ -7586,9 +7586,9 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create category 1`] = `
               className="StyledBox-sc-13pk1d4-0 eDCvtb"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
-                disabled={false}
-                onClick={[Function]}
+                className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
+                disabled={true}
+                onClick={null}
               >
                 <button
                   className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -7665,9 +7665,9 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
           New Data Object
         </span>
         <div
-          className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
-          disabled={false}
-          onClick={[Function]}
+          className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
+          disabled={true}
+          onClick={null}
         >
           <button
             className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -7991,9 +7991,9 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                 New Use Case
               </span>
               <div
-                className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
-                disabled={false}
-                onClick={[Function]}
+                className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
+                disabled={true}
+                onClick={null}
               >
                 <button
                   className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
@@ -8636,7 +8636,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                 <div
                   className="StyledBox-sc-13pk1d4-0 HYOFc"
                   data-rbd-droppable-context-id="0"
-                  data-rbd-droppable-id={1}
+                  data-rbd-droppable-id="1"
                 >
                   <div
                     aria-labelledby="rbd-lift-instruction-0"
@@ -9581,7 +9581,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                 className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
               />
               <a
-                className="sc-kvZOFW eJulWm"
+                className="sc-hqyNC ianhVS"
                 href="#"
               >
                 Data Requests
@@ -9598,10 +9598,10 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 jqArTD sc-hmzhuo buvYiR"
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-frDJqD MGZDY"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 gcCqDP sc-ksYbfQ jLQxKx"
+                className="StyledBox-sc-13pk1d4-0 gcCqDP sc-hmzhuo docEzq"
               />
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -9650,7 +9650,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 jqArTD sc-hmzhuo buvYiR"
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-frDJqD MGZDY"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dCzaMn"
@@ -9704,7 +9704,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 iLMAPM"
                 >
                   <button
-                    className="StyledButton-sc-323bzc-0 epjVxA sc-frDJqD jBKBXP"
+                    className="StyledButton-sc-323bzc-0 epjVxA sc-kvZOFW jCHJTW"
                     onBlur={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
@@ -9745,7 +9745,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 iLMAPM"
                 >
                   <button
-                    className="StyledButton-sc-323bzc-0 epjVxA sc-frDJqD jBKBXP"
+                    className="StyledButton-sc-323bzc-0 epjVxA sc-kvZOFW jCHJTW"
                     onBlur={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
@@ -9787,7 +9787,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 jqArTD sc-hmzhuo buvYiR"
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-frDJqD MGZDY"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dCzaMn"
@@ -9836,7 +9836,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 iLMAPM"
                 >
                   <button
-                    className="StyledButton-sc-323bzc-0 epjVxA sc-frDJqD jBKBXP"
+                    className="StyledButton-sc-323bzc-0 epjVxA sc-kvZOFW jCHJTW"
                     onBlur={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
@@ -9878,7 +9878,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 jqArTD sc-hmzhuo buvYiR"
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-frDJqD MGZDY"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -9927,7 +9927,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 jqArTD sc-hmzhuo buvYiR"
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-frDJqD MGZDY"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -9976,7 +9976,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 jqArTD sc-hmzhuo buvYiR"
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-frDJqD MGZDY"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10025,7 +10025,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 jqArTD sc-hmzhuo buvYiR"
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-frDJqD MGZDY"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10074,7 +10074,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 jqArTD sc-hmzhuo buvYiR"
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-frDJqD MGZDY"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -10237,7 +10237,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                 <button
                   aria-expanded={true}
                   aria-selected={true}
-                  className="StyledButton-sc-323bzc-0 lmKLHy sc-hqyNC gAgWrX"
+                  className="StyledButton-sc-323bzc-0 lmKLHy sc-jbKcbu dRsqJ"
                   onBlur={[Function]}
                   onClick={[Function]}
                   onFocus={[Function]}
@@ -10259,7 +10259,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                 <button
                   aria-expanded={false}
                   aria-selected={false}
-                  className="StyledButton-sc-323bzc-0 fKfDhT sc-hqyNC iglKqD"
+                  className="StyledButton-sc-323bzc-0 fKfDhT sc-jbKcbu dayWGb"
                   onBlur={[Function]}
                   onClick={[Function]}
                   onFocus={[Function]}
@@ -10281,7 +10281,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                 <button
                   aria-expanded={false}
                   aria-selected={false}
-                  className="StyledButton-sc-323bzc-0 fKfDhT sc-hqyNC iglKqD"
+                  className="StyledButton-sc-323bzc-0 fKfDhT sc-jbKcbu dayWGb"
                   onBlur={[Function]}
                   onClick={[Function]}
                   onFocus={[Function]}
@@ -10315,7 +10315,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                   }
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 jeqlLm sc-dNLxif fkVGwB"
+                    className="StyledBox-sc-13pk1d4-0 jeqlLm sc-jqCOkK eynyjq"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 fgMWSS"
@@ -10362,7 +10362,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                     className="StyledBox-sc-13pk1d4-0 HYOFc"
                   >
                     <div
-                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-uJMKN gqBGzR"
+                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-bbmXgH ewiMRN"
                     >
                       <span
                         className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -10491,7 +10491,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-uJMKN gqBGzR"
+                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-bbmXgH ewiMRN"
                     >
                       <span
                         className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -10620,7 +10620,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-uJMKN gqBGzR"
+                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-bbmXgH ewiMRN"
                     >
                       <span
                         className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -10749,7 +10749,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-uJMKN gqBGzR"
+                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-bbmXgH ewiMRN"
                     >
                       <span
                         className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -11001,7 +11001,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                 <button
                   aria-expanded={true}
                   aria-selected={true}
-                  className="StyledButton-sc-323bzc-0 lmKLHy sc-hqyNC gAgWrX"
+                  className="StyledButton-sc-323bzc-0 lmKLHy sc-jbKcbu dRsqJ"
                   onBlur={[Function]}
                   onClick={[Function]}
                   onFocus={[Function]}
@@ -11023,7 +11023,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                 <button
                   aria-expanded={false}
                   aria-selected={false}
-                  className="StyledButton-sc-323bzc-0 fKfDhT sc-hqyNC iglKqD"
+                  className="StyledButton-sc-323bzc-0 fKfDhT sc-jbKcbu dayWGb"
                   onBlur={[Function]}
                   onClick={[Function]}
                   onFocus={[Function]}
@@ -11045,7 +11045,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                 <button
                   aria-expanded={false}
                   aria-selected={false}
-                  className="StyledButton-sc-323bzc-0 fKfDhT sc-hqyNC iglKqD"
+                  className="StyledButton-sc-323bzc-0 fKfDhT sc-jbKcbu dayWGb"
                   onBlur={[Function]}
                   onClick={[Function]}
                   onFocus={[Function]}
@@ -11082,7 +11082,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                     className="StyledBox-sc-13pk1d4-0 HYOFc"
                   >
                     <div
-                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-uJMKN gqBGzR"
+                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-bbmXgH ewiMRN"
                     >
                       <span
                         className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -11211,7 +11211,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-uJMKN gqBGzR"
+                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-bbmXgH ewiMRN"
                     >
                       <span
                         className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -11340,7 +11340,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-uJMKN gqBGzR"
+                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-bbmXgH ewiMRN"
                     >
                       <span
                         className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -11469,7 +11469,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-uJMKN gqBGzR"
+                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-bbmXgH ewiMRN"
                     >
                       <span
                         className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -11686,7 +11686,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
                 className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
               />
               <a
-                className="sc-kvZOFW eJulWm"
+                className="sc-hqyNC ianhVS"
                 href="#"
               >
                 User Permissions
@@ -11703,10 +11703,10 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 jqArTD sc-hmzhuo buvYiR"
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-frDJqD MGZDY"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 gcCqDP sc-ksYbfQ jLQxKx"
+                className="StyledBox-sc-13pk1d4-0 gcCqDP sc-hmzhuo docEzq"
               />
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -11755,7 +11755,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 jqArTD sc-hmzhuo buvYiR"
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-frDJqD MGZDY"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -11809,7 +11809,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 jqArTD sc-hmzhuo buvYiR"
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-frDJqD MGZDY"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -11858,7 +11858,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 jqArTD sc-hmzhuo buvYiR"
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-frDJqD MGZDY"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -11907,7 +11907,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 jqArTD sc-hmzhuo buvYiR"
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-frDJqD MGZDY"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fQphaj"
@@ -12091,27 +12091,6 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - Empty 1`] = `
                 className="StyledBox-sc-13pk1d4-0 hezITe"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH jNrsIw"
-                  disabled={true}
-                  onClick={null}
-                >
-                  <button
-                    className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
-                    onBlur={[Function]}
-                    onFocus={[Function]}
-                    onMouseOut={[Function]}
-                    onMouseOver={[Function]}
-                    type="button"
-                  >
-                    <span
-                      className="StyledText-sc-1sadyjn-0 blZDcL"
-                      size="large"
-                    >
-                      Cancel
-                    </span>
-                  </button>
-                </div>
-                <div
                   className="StyledBox-sc-13pk1d4-0 eDCvtb"
                 >
                   <div
@@ -12244,27 +12223,6 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1
               <div
                 className="StyledBox-sc-13pk1d4-0 hezITe"
               >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH jNrsIw"
-                  disabled={true}
-                  onClick={null}
-                >
-                  <button
-                    className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
-                    onBlur={[Function]}
-                    onFocus={[Function]}
-                    onMouseOut={[Function]}
-                    onMouseOver={[Function]}
-                    type="button"
-                  >
-                    <span
-                      className="StyledText-sc-1sadyjn-0 blZDcL"
-                      size="large"
-                    >
-                      Cancel
-                    </span>
-                  </button>
-                </div>
                 <div
                   className="StyledBox-sc-13pk1d4-0 eDCvtb"
                 >

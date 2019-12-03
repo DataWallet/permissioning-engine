@@ -69,6 +69,7 @@ const TextArea = ({
           ref={ref}
           resize={false}
           data-test-id={testId}
+          error={Boolean(error)}
         />
         {error && typeof error === 'string' && (
           <Text color="red" margin={{left: 'small', top: 'small'}}>
@@ -83,7 +84,7 @@ const TextArea = ({
 TextArea.propTypes = {
   placeholder: PropTypes.string,
   value: PropTypes.string.isRequired,
-  error: PropTypes.bool,
+  error: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]),
   name: PropTypes.string.isRequired,
   onChange: PropTypes.func.isRequired,
   disabled: PropTypes.bool,

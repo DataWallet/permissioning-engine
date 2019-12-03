@@ -6,7 +6,8 @@ import {Box, Text} from 'grommet';
 import {FormNextLink} from 'grommet-icons';
 import FormattedText from '../../../components/formatted-text';
 import {DIFF_BOX_TYPES} from './constants';
-import CrossedText from '../../../components/crossed-text';
+import CrossedText from './crossed-text';
+import ErrorText from './error-text';
 
 const Unchanged = () => <i> (Unchanged) </i>;
 
@@ -38,7 +39,7 @@ DataPointGroupsBox.propTypes = {
   current: PropTypes.arrayOf(PropTypes.shape({title: PropTypes.string})),
 };
 
-const UseCaseDiffBox = ({type, original, edit, displayOrderIndex}) => {
+const UseCaseDiffBox = ({type, original, edit, displayOrderIndex, errors}) => {
   const prevDPGIds = original.dataPointGroups
     ? original.dataPointGroups.map(dpg => dpg.id)
     : [];
@@ -47,6 +48,7 @@ const UseCaseDiffBox = ({type, original, edit, displayOrderIndex}) => {
     : [];
 
   const dpgDiff = difference(prevDPGIds, DPGIds);
+
   return (
     <Box
       round="small"
@@ -281,8 +283,27 @@ const UseCaseDiffBox = ({type, original, edit, displayOrderIndex}) => {
           </Text>
         </Box>
       )}
+      {Object.keys(errors).length > 0 && (
+        <Box
+          background={DIFF_BOX_TYPES.DELETE.color}
+          pad={{horizontal: 'medium', vertical: 'medium'}}
+          gap="small"
+          border={{side: 'bottom', color: 'dark-4'}}
+        >
+          <Text weight={500} color="dark-2">
+            Errors
+          </Text>
+          {Object.keys(errors).map(key => (
+            <ErrorText key={key}>{errors[key]}</ErrorText>
+          ))}
+        </Box>
+      )}
     </Box>
   );
+};
+
+UseCaseDiffBox.defaultProps = {
+  errors: {},
 };
 
 UseCaseDiffBox.propTypes = {
@@ -290,6 +311,7 @@ UseCaseDiffBox.propTypes = {
   original: PropTypes.object.isRequired,
   edit: PropTypes.object.isRequired,
   displayOrderIndex: PropTypes.arrayOf(PropTypes.number).isRequired,
+  errors: PropTypes.objectOf(PropTypes.string),
 };
 
 export default UseCaseDiffBox;

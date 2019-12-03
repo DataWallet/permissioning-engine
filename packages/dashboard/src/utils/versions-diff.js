@@ -11,14 +11,16 @@ const displayOrderEdited = ({id, prevDataDisplayOrder, dataDisplayOrder}) => {
   }
   return [];
 };
+
 export function itemsDiff({
   prevItems,
   items,
   prevDataDisplayOrder,
   dataDisplayOrder,
+  nestedListKey = null,
 }) {
   const diff = [];
-  prevItems.map(({id, title, description}) => {
+  prevItems.map(({id, title, description, ...prevItem}) => {
     const currentItem = items[id];
     if (currentItem) {
       const edited =
@@ -29,7 +31,26 @@ export function itemsDiff({
         dataDisplayOrder,
         id,
       });
-      if (edited || displayOrderIndex.length > 0) {
+
+      let prevNestedList = [];
+      let nestedList = [];
+      let nestedListDiff = {};
+      if (nestedListKey) {
+        prevNestedList = R.pluck('id', prevItem[nestedListKey] || []);
+        nestedList = R.pluck('id', currentItem[nestedListKey] || []);
+        nestedListDiff = {
+          [`prev${nestedListKey.charAt(0).toUpperCase()}${nestedListKey.substr(
+            1,
+          )}`]: prevNestedList,
+          [nestedListKey]: nestedList,
+        };
+      }
+
+      const hasChangedDataSources =
+        prevNestedList.length !== nestedList.length ||
+        R.difference(prevNestedList, nestedList).length > 0;
+
+      if (edited || displayOrderIndex.length > 0 || hasChangedDataSources) {
         diff.push({
           type: 'EDIT',
           title: currentItem.title,
@@ -38,6 +59,7 @@ export function itemsDiff({
           prevDescription: description,
           displayOrderIndex,
           id,
+          ...nestedListDiff,
         });
       }
     } else {

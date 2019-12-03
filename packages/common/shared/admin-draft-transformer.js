@@ -1,4 +1,3 @@
-/* eslint-disable import/prefer-default-export */
 import {pick} from 'ramda';
 
 const cosmosUseCaseCategory = ({
@@ -63,10 +62,10 @@ const cosmosDataDisplayOrder = [
 ];
 
 /**
- * @param {import('../models/draft').Draft} draft
- * @param {import('../models/data-display-order').DataDisplayOrder} displayOrder
+ * @param {import('../../admin-service/lib/models/draft').Draft} draft
+ * @param {import('../../admin-service/lib/models/data-display-order').DataDisplayOrder} displayOrder
  */
-export function draftTransformer(draft, displayOrder) {
+export default function draftTransformer(draft, displayOrder) {
   const {draftJson: json} = draft;
 
   return {

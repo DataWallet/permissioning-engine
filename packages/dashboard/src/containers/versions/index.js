@@ -1,6 +1,7 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import {Route, Redirect} from 'react-router-dom';
 import {withRouter} from 'react-router';
+import draftTransformer from '@datawallet/common/shared/admin-draft-transformer';
 import * as R from 'ramda';
 
 import useInterval from '@datawallet/ui/hooks/use-interval';
@@ -34,6 +35,7 @@ const DEFAULT_DIFF = {
   personalization: {},
   settings: {},
 };
+const DEFAULT_DRAFT_JSON = {};
 function DeployContainer({history: {push: redirect}}) {
   const {notify} = Notification.useContainer();
   const {company} = Company.useContainer();
@@ -57,6 +59,7 @@ function DeployContainer({history: {push: redirect}}) {
   } = DraftState.useContainer();
   const [diff, setDiff] = useState(DEFAULT_DIFF);
   const [form, setForm] = useState(DEFAULT_FORM);
+  const [draftJson, setDraftJson] = useState(DEFAULT_DRAFT_JSON);
   const [fetchingEverything, setFetchingEverything] = useState(true);
   const fetchEverything = useCallback(async () => {
     setFetchingEverything(true);
@@ -119,6 +122,7 @@ function DeployContainer({history: {push: redirect}}) {
       dataDisplayOrder: dataDisplayOrder
         ? dataDisplayOrder.dataPointGroups
         : [],
+      nestedListKey: 'dataSources',
     });
     const dataSourcesDiff = itemsDiff({
       prevItems: prevDataSources || [],
@@ -143,15 +147,37 @@ function DeployContainer({history: {push: redirect}}) {
       object: company && company.settings,
     });
 
-    setDiff({
+    const newDiff = {
       categories: categoriesDiff,
       dataPointGroups: dataPointGroupsDiff,
       dataSources: dataSourcesDiff,
       useCases: useCasesDiff,
       personalization: personalizationDiff,
       settings: settingsDiff,
-    });
+    };
+    if (!R.equals(diff, newDiff) && Object.keys(newDiff).length) {
+      setDiff(newDiff);
+      setDraftJson(
+        draftTransformer(
+          {
+            draftJson: {
+              categories: R.values(categories),
+              useCases: R.values(allUseCases),
+              dataSources: R.values(dataSources),
+              dataPointGroups: R.values(dataPointGroups),
+              personalization: company.personalization,
+              settings: company.settings,
+            },
+            id: 'tempid',
+            userId: 'tempid',
+            companyId: 'tempid',
+          },
+          dataDisplayOrder,
+        ),
+      );
+    }
   }, [
+    diff,
     drafts,
     categories,
     dataPointGroups,
@@ -172,15 +198,6 @@ function DeployContainer({history: {push: redirect}}) {
     }
 
     const {description} = form;
-    const draftJson = {
-      categories: R.values(categories),
-      dataSources: R.values(dataSources),
-      dataPointGroups: R.values(dataPointGroups),
-      useCases: R.values(allUseCases).map(uc => ({...uc, name: uc.title})),
-      dataDisplayOrder,
-      personalization: company.personalization,
-      settings: company.settings,
-    };
     await createDraft({
       password,
       description,
@@ -212,6 +229,7 @@ function DeployContainer({history: {push: redirect}}) {
         onInputChange={onInputChange}
         description={form.description}
         diff={diff}
+        draftJson={draftJson}
         onDeployClick={onDeploy}
         deploying={fetchingDraft}
         ready={!fetchingEverything}
