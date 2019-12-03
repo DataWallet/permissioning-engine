@@ -2,7 +2,7 @@ import {query as defaultQuery} from '@datawallet/common/node/postgres/query';
 
 import {postgresSchema} from '../../../config';
 
-const dataSource = row => {
+export const dataSource = row => {
   if (!row) {
     return null;
   }

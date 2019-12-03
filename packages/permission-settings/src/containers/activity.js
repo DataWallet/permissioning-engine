@@ -14,7 +14,7 @@ import Company from '../state/company';
  */
 function findDataPointGroupName(dataPointGroups) {
   return id => {
-    const group = (dataPointGroups || []).find(x => x.id === id);
+    const group = (dataPointGroups || []).find(x => x.publicId === id);
     if (!group) {
       return null;
     }

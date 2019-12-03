@@ -1,6 +1,7 @@
 import {query as defaultQuery} from '@datawallet/common/node/postgres/query';
 
 import {postgresSchema} from '../../../config';
+import {dataSource} from './data-source';
 
 const dataPointGroup = row => {
   if (!row) {
@@ -14,6 +15,7 @@ const dataPointGroup = row => {
     name: row.name,
     description: row.description,
     displayOrder: row.displayOrder,
+    dataSources: (row.data_sources || []).map(dataSource),
   };
 };
 
@@ -57,4 +59,40 @@ export async function addToUseCase(
        )`,
     [useCaseId, dataPointGroupId],
   );
+}
+
+export async function getDataPointGroups({companyId}, query = defaultQuery) {
+  const result = await query(
+    `
+      SELECT dpg.id,
+            dpg.public_id,
+            dpg.name,
+            dpg.description,
+            dpg.display_order,
+            jsonb_agg(to_jsonb(ds)) as data_sources
+      FROM ${postgresSchema}data_point_groups dpg
+      JOIN ${postgresSchema}data_point_groups_data_sources dpg_ds
+        ON dpg.id = dpg_ds.data_point_group_id
+      JOIN ${postgresSchema}data_sources ds
+        ON ds.id = dpg_ds.data_source_id
+      WHERE dpg.version_id = (
+        SELECT versions.id
+          FROM ${postgresSchema}versions
+         WHERE versions.company_id = $1
+         ORDER BY created_at DESC
+         LIMIT 1
+      )
+      GROUP BY (
+        dpg.id,
+        dpg.public_id,
+        dpg.name,
+        dpg.description,
+        dpg.display_order
+      )
+      ORDER BY display_order
+    `,
+    [companyId],
+  );
+
+  return result.rows.map(dataPointGroup);
 }

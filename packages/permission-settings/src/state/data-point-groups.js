@@ -140,14 +140,7 @@ export function useDataPointGroups() {
   const fetcher = useCallback(() => getDataPointGroups(fetch), [fetch]);
   const {error, fetch: fetchDataPointGroups, fetching} = useFetch(
     fetcher,
-    useCallback(payload => {
-      setDataPointGroups(
-        payload.map(({dataPointGroup, dataSources}) => ({
-          ...dataPointGroup,
-          dataSources,
-        })),
-      );
-    }, []),
+    useCallback(payload => setDataPointGroups(payload), []),
   );
   const {
     error: useCasesError,
