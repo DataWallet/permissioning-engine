@@ -15,7 +15,7 @@ const categoryFactory = id => ({
   id: `c${id}`,
   name: `Name ${id}`,
   description: `Description ${id}`,
-  useCasesDisplayOrder: [],
+  useCasesDisplayOrder: ['uc1', 'uc2'],
 });
 const categoriesFactory = num => R.map(categoryFactory, R.range(1, num + 1));
 
@@ -32,14 +32,17 @@ test('categoryIdsToUseCaseIdsMapping', t => {
     {
       id: 'uc1',
       useCaseCategoryId: 'c1',
+      dataPointGroups: [{id: 'dpg1', name: 'Name 1', description: 'desc'}],
     },
     {
       id: 'uc2',
       useCaseCategoryId: 'c1',
+      dataPointGroups: [{id: 'dpg1', name: 'Name 1', description: 'desc'}],
     },
     {
       id: 'uc3',
       useCaseCategoryId: 'c2',
+      dataPointGroups: [{id: 'dpg1', name: 'Name 1', description: 'desc'}],
     },
   ];
 
@@ -184,7 +187,7 @@ test('handleUpdateUseCaseCategories', async t => {
     name: 'Name 1',
     description: 'Description 1',
     useCaseIds: ['uc1', 'uc2'],
-    useCasesDisplayOrder: [],
+    useCasesDisplayOrder: ['uc1', 'uc2'],
   });
 
   t.deepEqual(calls[1].args[0], {
@@ -193,6 +196,6 @@ test('handleUpdateUseCaseCategories', async t => {
     name: 'Name 2',
     description: 'Description 2',
     useCaseIds: ['uc3'],
-    useCasesDisplayOrder: [],
+    useCasesDisplayOrder: ['uc1', 'uc2'],
   });
 });

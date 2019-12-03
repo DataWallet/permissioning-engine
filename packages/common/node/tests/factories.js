@@ -7,7 +7,17 @@ export const useCaseFactory = (id, optInByDefault) => ({
   warningMessage: `Warning Message ${id}`,
   optInByDefault: Boolean(optInByDefault),
   useCaseCategoryId: `Use Case Category Id ${id}`,
-  dataPointGroups: [],
+  dataPointGroups: [
+    {
+      id: 'dpg1',
+      name: 'Data point group dpg1',
+      description: 'Description',
+      ccpaPITag: 'tag',
+      dataSources: [
+        {id: 'ds1', description: 'Description', name: 'Data source 1'},
+      ],
+    },
+  ],
 });
 
 export const dataPointGroupFactory = id => ({
