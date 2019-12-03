@@ -24,7 +24,7 @@
     "url": "git+https://github.com/DataWallet/user-facing.git"
   },
   "scripts": {
-    "dev": "DEBUG=permission-settings-service:* nodemon --watch lib -r esm lib/index.js",
+    "dev": "DEBUG=permission-settings-service:* nodemon --quiet --watch lib -r esm lib/index.js",
     "start": "DEBUG=permission-settings-service:* node -r esm lib/index.js",
     "test": "ava",
     "test:watch": "ava --watch"

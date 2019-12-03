@@ -33,7 +33,7 @@
     "test:watch": "ava --watch",
     "generate_key_pair": "sh ./scripts/generate_es512_key.sh",
     "create_user": "DEBUG=* node -r esm ./scripts/create_user.js",
-    "dev": "DEBUG=admin-service:* nodemon --watch lib -r esm lib/index.js",
+    "dev": "DEBUG=admin-service:* nodemon --quiet --watch lib -r esm lib/index.js",
     "start": "DEBUG=admin-service:* node -r esm lib/index.js"
   },
   "bugs": {

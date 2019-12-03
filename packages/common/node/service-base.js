@@ -4,7 +4,6 @@ import bodyParser from 'body-parser';
 import jsonwebtoken from 'jsonwebtoken';
 import debug from 'debug';
 import cors from 'cors';
-import logger from 'morgan';
 import passport from 'passport';
 
 import {receiver, send} from '@datawallet/bus-stop';
@@ -17,6 +16,10 @@ import busLoggingMiddlewareFactory from './bus-middleware/log';
 import sendMiddlewareFactory from './bus-middleware/send';
 
 import metrics from './metrics';
+
+/* using require to suppress deprecation warnings, see
+   https://github.com/expressjs/morgan/issues/190 */
+const logger = require('morgan');
 
 logger.token('user', req =>
   typeof req.user === 'object' && req.user

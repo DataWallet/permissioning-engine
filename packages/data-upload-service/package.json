@@ -31,7 +31,7 @@
   "scripts": {
     "test": "ava",
     "test:watch": "ava --watch",
-    "dev": "DEBUG=data-upload-service:* nodemon --watch lib -r esm lib/index.js",
+    "dev": "DEBUG=data-upload-service:* nodemon --quiet --watch lib -r esm lib/index.js",
     "start": "DEBUG=data-upload-service:* node -r esm lib/index.js"
   },
   "bugs": {
