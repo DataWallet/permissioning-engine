@@ -15,7 +15,13 @@ import {
 } from '../models/data-source';
 import {createIfNotExists as createCompanyIfNotExists} from '../models/company';
 
-const extractNestedIds = (path, data) => R.pluck('id', R.path(path, data));
+const extractNestedIds = (path, data) =>
+  R.map(item => {
+    if (typeof item === 'string') {
+      return item;
+    }
+    return R.pick('id', item);
+  }, R.path(path, data));
 
 const useCasesToUseCaseIdsXDataPointGroupIds = R.chain(useCase =>
   R.xprod([useCase.id], extractNestedIds(['dataPointGroups'], useCase)),

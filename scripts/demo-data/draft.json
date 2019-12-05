@@ -6,26 +6,7 @@
       "title": "Processing payment information",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "c2aa5e88-26b8-4184-8e05-ae1a473191cc",
-          "name": "Financial information",
-          "title": "Financial information",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "Billing history, payment methods, and credit scores.",
-          "externalId": "21465217485127964",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["c2aa5e88-26b8-4184-8e05-ae1a473191cc"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We use your contact and payment information in order to charge you for products/services and inform you of our actions.",
@@ -37,26 +18,7 @@
       "title": "Emergency Services",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "3a774f0f-72b3-4459-9bae-7541ac96071e",
-          "name": "Service history",
-          "title": "Service history",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "Logs of all services performed on your vehicle at ACME-associated shops.",
-          "externalId": "214624157487246",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["3a774f0f-72b3-4459-9bae-7541ac96071e"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We use and share your location, account, and vehicle diagnostic data with ACME to provide efficient emergency services.",
@@ -68,26 +30,7 @@
       "title": "Maintenance scheduling",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "b8e134d0-6151-4495-a10b-58aba7db0354",
-          "name": "Location",
-          "title": "Location",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "Your location from mobile and browsing",
-          "externalId": "1234",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["b8e134d0-6151-4495-a10b-58aba7db0354"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We use your vehicle diagnostics and service records to send you reminders to help you stay on the recommended maintenance schedule.",
@@ -99,26 +42,7 @@
       "title": "ACME Turn-by-Turn Navigation",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "918a35c0-6776-4a3b-bee2-b20cc04ffd8e",
-          "name": "Vehicle location",
-          "title": "Vehicle location",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "GPS data about your vehicle's location history",
-          "externalId": "123741276345128457",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["918a35c0-6776-4a3b-bee2-b20cc04ffd8e"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We use share your location data with ACME to provide GPS-guided navigation.",
@@ -130,26 +54,7 @@
       "title": "Safety",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "caa46fa8-6efc-48b6-bc13-9108f24b97aa",
-          "name": "Vehicle diagnostics",
-          "title": "Vehicle diagnostics",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "Data captured about your vehicles' various operating systems",
-          "externalId": "123456789058687",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["caa46fa8-6efc-48b6-bc13-9108f24b97aa"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We use your vehicle diagnostic, location, and service record to improve the safety and quality of our products and services.",
@@ -161,26 +66,7 @@
       "title": "Passive safety checks",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "918a35c0-6776-4a3b-bee2-b20cc04ffd8e",
-          "name": "Vehicle location",
-          "title": "Vehicle location",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "GPS data about your vehicle's location history",
-          "externalId": "123741276345128457",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["918a35c0-6776-4a3b-bee2-b20cc04ffd8e"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We use your vehicle diagnostics to scan for issues and potential issues, ensuring your vehicle is as safe as possible.",
@@ -192,26 +78,7 @@
       "title": "Fuel Use",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "0243f791-66f6-49f7-b527-1ea6e82722bc",
-          "name": "Purchase history",
-          "title": "Purchase history",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "Your purchases of vehicles, services, and other products with ACME.",
-          "externalId": "2152145128458126",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["0243f791-66f6-49f7-b527-1ea6e82722bc"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We use your vehicle diagnostics to provide tips to reduce fuel consumption and alerts when your running low.",
@@ -223,26 +90,7 @@
       "title": "Credit score",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "918a35c0-6776-4a3b-bee2-b20cc04ffd8e",
-          "name": "Vehicle location",
-          "title": "Vehicle location",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "GPS data about your vehicle's location history",
-          "externalId": "123741276345128457",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["918a35c0-6776-4a3b-bee2-b20cc04ffd8e"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We use your credit score to evaluate what interest rates, deals, and promotions you may be eligible for.",
@@ -254,26 +102,7 @@
       "title": "Performance",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "b8e134d0-6151-4495-a10b-58aba7db0354",
-          "name": "Location",
-          "title": "Location",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "Your location from mobile and browsing",
-          "externalId": "1234",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["b8e134d0-6151-4495-a10b-58aba7db0354"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We use your service record and vehicle's diagnostics data in our R and D about improving current products.",
@@ -285,26 +114,7 @@
       "title": "Sharing data with our payment processors",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "caa46fa8-6efc-48b6-bc13-9108f24b97aa",
-          "name": "Vehicle diagnostics",
-          "title": "Vehicle diagnostics",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "Data captured about your vehicles' various operating systems",
-          "externalId": "123456789058687",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["caa46fa8-6efc-48b6-bc13-9108f24b97aa"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We share your data with payment processors in order to execute your contracts with us.",
@@ -316,26 +126,7 @@
       "title": "Selling data to our data broker partners",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "d07bd165-a4ed-4445-91b5-31bf44213684",
-          "name": "Profile information",
-          "title": "Profile information",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "Includes demographics, what promotions and marketing campaigns you've participated in, and your usage of our websites and applications.",
-          "externalId": "21458214782164",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["d07bd165-a4ed-4445-91b5-31bf44213684"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We sell data to data broker partners as a part of our marketing program",
@@ -347,26 +138,7 @@
       "title": "Sharing data with our car services partners",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "c7ad0d2a-5e29-459f-a8ec-69c95b1e7569",
-          "name": "Account information",
-          "title": "Account information",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "Includes contact information and preferences, ACME Rewards data, and customer service records.",
-          "externalId": "123467789",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["c7ad0d2a-5e29-459f-a8ec-69c95b1e7569"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We share with car services partners in order to improve research and development.",
@@ -378,26 +150,7 @@
       "title": "Direct email campaigns",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "0243f791-66f6-49f7-b527-1ea6e82722bc",
-          "name": "Purchase history",
-          "title": "Purchase history",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "Your purchases of vehicles, services, and other products with ACME.",
-          "externalId": "2152145128458126",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["0243f791-66f6-49f7-b527-1ea6e82722bc"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We use contact, demographic, purchase, and engagement data to send you emails with customized and timely offers.",
@@ -409,26 +162,7 @@
       "title": "Programmatic ad targeting",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "c2aa5e88-26b8-4184-8e05-ae1a473191cc",
-          "name": "Financial information",
-          "title": "Financial information",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "Billing history, payment methods, and credit scores.",
-          "externalId": "21465217485127964",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["c2aa5e88-26b8-4184-8e05-ae1a473191cc"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We use device, location, demographic, purchase, and engagement data to present you with the most relevant online ads.",
@@ -440,26 +174,7 @@
       "title": "Paperless program",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "caa46fa8-6efc-48b6-bc13-9108f24b97aa",
-          "name": "Vehicle diagnostics",
-          "title": "Vehicle diagnostics",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "Data captured about your vehicles' various operating systems",
-          "externalId": "123456789058687",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["caa46fa8-6efc-48b6-bc13-9108f24b97aa"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "If enrolled in our paperless program, we send official mail to your chosen email account.",
@@ -471,26 +186,7 @@
       "title": "Automatic Crash Response",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "3a774f0f-72b3-4459-9bae-7541ac96071e",
-          "name": "Service history",
-          "title": "Service history",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "Logs of all services performed on your vehicle at ACME-associated shops.",
-          "externalId": "214624157487246",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["3a774f0f-72b3-4459-9bae-7541ac96071e"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We use and share your location, account, and vehicle diagnostic data with ACME to detect collisions, and may share data with emergency services if you're judged to need assistance.",
@@ -502,26 +198,7 @@
       "title": "New Products",
       "optInByDefault": false,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "caa46fa8-6efc-48b6-bc13-9108f24b97aa",
-          "name": "Vehicle diagnostics",
-          "title": "Vehicle diagnostics",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "Data captured about your vehicles' various operating systems",
-          "externalId": "123456789058687",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["caa46fa8-6efc-48b6-bc13-9108f24b97aa"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We use your service record and vehicle's diagnostics in our R and D of new products.",
@@ -533,26 +210,7 @@
       "title": "Roadside Assistance",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "0243f791-66f6-49f7-b527-1ea6e82722bc",
-          "name": "Purchase history",
-          "title": "Purchase history",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "Your purchases of vehicles, services, and other products with ACME.",
-          "externalId": "2152145128458126",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["0243f791-66f6-49f7-b527-1ea6e82722bc"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We use and share your location, account, and vehicle diagnostic data with ACME to provide efficient roadside assistance.",
@@ -564,26 +222,7 @@
       "title": "Crisis Assist",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "b8e134d0-6151-4495-a10b-58aba7db0354",
-          "name": "Location",
-          "title": "Location",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "Your location from mobile and browsing",
-          "externalId": "1234",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["b8e134d0-6151-4495-a10b-58aba7db0354"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We use and share your location data with ACME to provide location-based alerts and service during severe weather, natural disaster, other crises.",
@@ -595,26 +234,7 @@
       "title": "Stolen Vehicle Assistance",
       "optInByDefault": true,
       "warningMessage": "",
-      "dataPointGroups": [
-        {
-          "id": "918a35c0-6776-4a3b-bee2-b20cc04ffd8e",
-          "name": "Vehicle location",
-          "title": "Vehicle location",
-          "externalId": "",
-          "ccpaPITag": "ccpaPITag",
-          "dataSources": [
-            {
-              "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-              "name": "Acme Insights",
-              "title": "Acme Insights",
-              "description": "Acme Description"
-            }
-          ],
-          "description": "GPS data about your vehicle's location history",
-          "externalId": "123741276345128457",
-          "ccpaPITag": "tag"
-        }
-      ],
+      "dataPointGroups": ["918a35c0-6776-4a3b-bee2-b20cc04ffd8e"],
       "longDescription": "Lorem ipsum...",
       "requiredMessage": "",
       "shortDescription": "We use vehicle diagnostics and share your location data with ACME and law enforcement authorities to help reclaim a stolen vehicle.",
@@ -697,14 +317,7 @@
       ]
     }
   ],
-  "dataSources": [
-    {
-      "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-      "name": "Acme Insights",
-      "title": "Acme Insights",
-      "description": "todo"
-    }
-  ],
+  "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
   "dataPointGroups": [
     {
       "id": "caa46fa8-6efc-48b6-bc13-9108f24b97aa",
@@ -712,17 +325,8 @@
       "title": "Vehicle diagnostics",
       "externalId": "",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [
-        {
-          "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-          "name": "Acme Insights",
-          "title": "Acme Insights",
-          "description": "Acme Description"
-        }
-      ],
-      "description": "Data captured about your vehicles' various operating systems",
-      "externalId": "123456789058687",
-      "ccpaPITag": "tag"
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+      "description": "Data captured about your vehicles' various operating systems"
     },
     {
       "id": "918a35c0-6776-4a3b-bee2-b20cc04ffd8e",
@@ -730,16 +334,8 @@
       "title": "Vehicle location",
       "externalId": "",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [
-        {
-          "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-          "name": "Acme Insights",
-          "title": "Acme Insights",
-          "description": "Acme Description"
-        }
-      ],
-      "description": "GPS data about your vehicle's location history",
-      "ccpaPITag": "tag"
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+      "description": "GPS data about your vehicle's location history"
     },
     {
       "id": "c2aa5e88-26b8-4184-8e05-ae1a473191cc",
@@ -747,17 +343,8 @@
       "title": "Financial information",
       "externalId": "",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [
-        {
-          "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-          "name": "Acme Insights",
-          "title": "Acme Insights",
-          "description": "Acme Description"
-        }
-      ],
-      "description": "Billing history, payment methods, and credit scores.",
-      "externalId": "123741276345128457",
-      "ccpaPITag": "tag"
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+      "description": "Billing history, payment methods, and credit scores."
     },
     {
       "id": "3a774f0f-72b3-4459-9bae-7541ac96071e",
@@ -765,17 +352,8 @@
       "title": "Service history",
       "externalId": "",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [
-        {
-          "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-          "name": "Acme Insights",
-          "title": "Acme Insights",
-          "description": "Acme Description"
-        }
-      ],
-      "description": "Logs of all services performed on your vehicle at ACME-associated shops.",
-      "externalId": "214624157487246",
-      "ccpaPITag": "tag"
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+      "description": "Logs of all services performed on your vehicle at ACME-associated shops."
     },
     {
       "id": "0243f791-66f6-49f7-b527-1ea6e82722bc",
@@ -783,17 +361,8 @@
       "title": "Purchase history",
       "externalId": "",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [
-        {
-          "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-          "name": "Acme Insights",
-          "title": "Acme Insights",
-          "description": "Acme Description"
-        }
-      ],
-      "description": "Your purchases of vehicles, services, and other products with ACME.",
-      "externalId": "2152145128458126",
-      "ccpaPITag": "tag"
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+      "description": "Your purchases of vehicles, services, and other products with ACME."
     },
     {
       "id": "d07bd165-a4ed-4445-91b5-31bf44213684",
@@ -801,17 +370,8 @@
       "title": "Profile information",
       "externalId": "",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [
-        {
-          "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-          "name": "Acme Insights",
-          "title": "Acme Insights",
-          "description": "Acme Description"
-        }
-      ],
-      "description": "Includes demographics, what promotions and marketing campaigns you've participated in, and your usage of our websites and applications.",
-      "externalId": "21458214782164",
-      "ccpaPITag": "tag"
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+      "description": "Includes demographics, what promotions and marketing campaigns you've participated in, and your usage of our websites and applications."
     },
     {
       "id": "b8e134d0-6151-4495-a10b-58aba7db0354",
@@ -819,33 +379,17 @@
       "title": "Location",
       "externalId": "",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [
-        {
-          "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-          "name": "Acme Insights",
-          "title": "Acme Insights",
-          "description": "Acme Description"
-        }
-      ],
-      "description": "Your location from mobile and browsing",
-      "externalId": "1234",
-      "ccpaPITag": "tag"
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+      "description": "Your location from mobile and browsing"
     },
     {
       "id": "c7ad0d2a-5e29-459f-a8ec-69c95b1e7569",
       "name": "Account information",
       "title": "Account information",
-      "dataSources": [
-        {
-          "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
-          "name": "Acme Insights",
-          "title": "Acme Insights",
-          "description": "Acme Description"
-        }
-      ],
-      "description": "Includes contact information and preferences, ACME Rewards data, and customer service records.",
-      "externalId": "123467789",
-      "ccpaPITag": "tag"
+      "externalId": "",
+      "ccpaPITag": "ccpaPITag",
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+      "description": "Includes contact information and preferences, ACME Rewards data, and customer service records."
     }
   ],
   "dataDisplayOrder": {

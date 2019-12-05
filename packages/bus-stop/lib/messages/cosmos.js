@@ -18,13 +18,6 @@ const cosmosUserChoiceChangeOkSchema = {
   allOf: [
     R.dissoc('additionalProperties', UserChoiceChange.schema),
     cosmosOkSchema,
-    {
-      type: 'object',
-      properties: {
-        useCaseName: {type: 'string'},
-      },
-      required: ['useCaseName'],
-    },
   ],
 };
 
@@ -34,10 +27,10 @@ export const CosmosUserChoiceChangeOk = {
    *  userId: string,
    *  companyId: string,
    *  useCaseId: string,
-   *  useCaseName: string,
    *  optIn: boolean,
    *  txDetails: {[x: string]: any},
    *  email: string,
+   *  choiceId: string
    * }} NewChoiceChange
    *
    * @param { NewChoiceChange & {correlationId: string} } param0
@@ -50,7 +43,6 @@ export const CosmosUserChoiceChangeOk = {
     optIn,
     txDetails,
     useCaseId,
-    useCaseName,
     userId,
     email,
     choiceId,
@@ -63,7 +55,6 @@ export const CosmosUserChoiceChangeOk = {
         optIn,
         txDetails,
         useCaseId,
-        useCaseName,
         userId,
         email,
         choiceId,
@@ -72,23 +63,13 @@ export const CosmosUserChoiceChangeOk = {
   },
   parse: ({
     correlationId,
-    body: {
-      companyId,
-      optIn,
-      txDetails,
-      useCaseId,
-      useCaseName,
-      userId,
-      email,
-      choiceId,
-    },
+    body: {companyId, optIn, txDetails, useCaseId, userId, email, choiceId},
   }) => ({
     companyId,
     correlationId,
     optIn,
     txDetails,
     useCaseId,
-    useCaseName,
     userId,
     email,
     choiceId,

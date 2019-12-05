@@ -51,7 +51,7 @@ const dataPointGroupSchema = {
     ccpaPITag: {type: 'string', errorMessage: 'A valid CCPA Tag is required.'},
     dataSources: {
       type: 'array',
-      items: dataSourceSchema,
+      items: {type: 'string'},
       minItems: 1,
       errorMessage: 'At least one (1) valid data source is required.',
     },
@@ -79,7 +79,7 @@ const useCaseSchema = {
     useCaseCategoryId: {type: 'string'},
     dataPointGroups: {
       type: 'array',
-      items: dataPointGroupSchema,
+      items: {type: 'string'},
       minItems: 1,
       errorMessage: 'At least one (1) valid data object is required.',
     },
@@ -187,8 +187,8 @@ const errorSchema = {
 
 /**
  * @typedef {{id: string, name: string, description: string, useCasesDisplayOrder: number[]}} Category
- * @typedef {{id: string, name: string, externalId: string, ccpaPITag: string, description: string}} DataPointGroup
- * @typedef {{id: string, name: string, shortDescription: string, longDescription: string, optInByDefault: boolean, warningMessage: string, requiredMessage: string, useCaseCategoryId: string, dataPointGroups: DataPointGroup[]}} UseCase
+ * @typedef {{id: string, name: string, externalId: string, ccpaPITag: string, description: string, dataSources: string[]}} DataPointGroup
+ * @typedef {{id: string, name: string, shortDescription: string, longDescription: string, optInByDefault: boolean, warningMessage: string, requiredMessage: string, useCaseCategoryId: string, dataPointGroups: string[]}} UseCase
  * @typedef {{id: string, name: string, description: string}} DataSource
  * @typedef {{dataSources: string[], dataPointGroups: string[], useCaseCategories: string[]}} DisplayOrderDefinition
  * @typedef {{[x: string]: string|number|Json}} Json
