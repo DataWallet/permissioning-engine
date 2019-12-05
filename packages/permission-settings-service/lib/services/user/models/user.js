@@ -31,7 +31,7 @@ export function createIfNotExists({userId}) {
     const result = await query(
       `INSERT INTO ${postgresSchema}users
       (
-        user_id
+        id
       ) VALUES (
         $1
       ) RETURNING *`,
