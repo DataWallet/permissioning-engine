@@ -1,5 +1,6 @@
 /* eslint-disable camelcase */
 
+import activity from './activity';
 import auth from './auth';
 import user from './user';
 import integrations from './integrations';
@@ -13,6 +14,7 @@ import webhooks from './webhooks';
 import drafts from './drafts';
 
 export {
+  activity,
   auth,
   user,
   companies,

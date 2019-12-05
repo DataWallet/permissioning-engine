@@ -1,6 +1,7 @@
 import React from 'react';
 import Authentication from './authentication';
 import User from './user';
+import Activity from './activity';
 import Company from './company';
 import Theme from './theme';
 import Webhooks from './providers/webhooks';
@@ -21,6 +22,7 @@ const INTEGRATION_PROVIDERS = [Webhooks, Trello, Salesforce, Hubspot];
 const ALL_PROVIDERS = [
   Notification,
   Authentication,
+  Activity,
   User,
   Company,
   Theme,

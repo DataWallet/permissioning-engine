@@ -21,6 +21,7 @@ import Theme from './state/theme';
 import Company from './state/company';
 import NotificationState from './state/notifications';
 
+import Activity from './containers/activity';
 import Branding from './containers/branding';
 import ListMembers from './containers/team/list-members';
 import EditMember from './containers/team/edit-member';
@@ -146,6 +147,7 @@ function App({intl}) {
           <Route path="/data-objects" component={DataObjects} />
           <Route path="/data-sources" component={DataSources} />
           <Route path="/integrations" render={withLayout(Integrations)} />
+          <Route exact path="/activity" render={withLayout(Activity)} />
           <Route exact path="/branding" render={withLayout(Branding)} />
           <Route exact path="/team" render={withLayout(ListMembers)} />
           <Route exact path="/team/new" component={InviteMember} />
