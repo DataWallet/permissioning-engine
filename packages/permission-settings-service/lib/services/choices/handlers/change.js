@@ -1,5 +1,6 @@
 import {CosmosUserChoiceChangeOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
+import {updateTxDetails} from '../models/choice';
 
 export default async function handleChoiceChange(
   message,
@@ -17,11 +18,13 @@ export default async function handleChoiceChange(
     return;
   }
 
-  // eslint-disable-next-line no-unused-vars
-  const txData = CosmosUserChoiceChangeOk.parse(message);
+  const {choiceId, txDetails} = CosmosUserChoiceChangeOk.parse(message);
 
   try {
-    // TODO: SAVE THE TX DATA SOMEWHERE
+    await updateTxDetails({
+      choiceId,
+      txDetails,
+    });
   } catch (e) {
     log.error(e);
     return;

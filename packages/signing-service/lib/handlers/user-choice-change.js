@@ -39,7 +39,14 @@ export default async function handleUserChoiceChange(
     return;
   }
 
-  const {companyId, optIn, useCaseId, userId, email} = UserChoiceChange.parse({
+  const {
+    companyId,
+    optIn,
+    useCaseId,
+    userId,
+    email,
+    choiceId,
+  } = UserChoiceChange.parse({
     body,
   });
 
@@ -101,6 +108,7 @@ export default async function handleUserChoiceChange(
         useCaseName: name,
         userId,
         email,
+        choiceId,
       }),
     );
   } catch (e) {

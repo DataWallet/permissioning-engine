@@ -8,6 +8,7 @@ const userChoiceChangeSchema = {
     companyId: {type: 'string'},
     optIn: {type: 'boolean'},
     useCaseId: {type: 'string'},
+    choiceId: {type: 'string'},
     userId: {type: 'string'},
     email: {type: 'string'},
   },
@@ -24,7 +25,15 @@ export const UserChoiceChange = {
    *
    * @returns {{topic: TOPICS.USER_CHOICE_CHANGE, body: OptOutBody, correlationId: string}}
    */
-  serialize: ({userId, companyId, useCaseId, correlationId, optIn, email}) => {
+  serialize: ({
+    userId,
+    companyId,
+    useCaseId,
+    correlationId,
+    optIn,
+    email,
+    choiceId,
+  }) => {
     return {
       topic: TOPICS.USER_CHOICE_CHANGE,
       correlationId,
@@ -34,16 +43,18 @@ export const UserChoiceChange = {
         useCaseId,
         optIn,
         email,
+        choiceId,
       },
     };
   },
-  parse: ({body: {companyId, optIn, useCaseId, userId, email}}) => {
+  parse: ({body: {companyId, optIn, useCaseId, userId, email, choiceId}}) => {
     return {
       companyId,
       optIn,
       useCaseId,
       userId,
       email,
+      choiceId,
     };
   },
   schema: userChoiceChangeSchema,

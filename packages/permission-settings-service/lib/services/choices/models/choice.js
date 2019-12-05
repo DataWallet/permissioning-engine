@@ -10,10 +10,12 @@ const choice = row => ({
   userId: row.user_id,
   useCasePublicId: row.use_case_public_id,
   isOptedIn: row.is_opted_in,
-  txHash: row.tx_hash,
+  txDetails: row.tx_details,
   cosmosSuccess: row.cosmos_success,
   cosmosError: row.cosmos_error,
   createdAt: row.created_at,
+  blockHeight: row.block_height,
+  cosmosSender: row.cosmos_sender,
 });
 
 export async function createOne(
@@ -65,7 +67,7 @@ export async function createMany(
     flatten(choices),
   );
 
-  return choice(result.rows[0]);
+  return result.rows.map(choice);
 }
 
 export async function getChoicesByUserId(
@@ -109,4 +111,16 @@ export async function getChoicesByUserIdAndUseCasePublicId(
   );
 
   return result.rows.map(choice);
+}
+
+export async function updateTxDetails(
+  {choiceId, txDetails},
+  query = defaultQuery,
+) {
+  await query(
+    `UPDATE ${postgresSchema}choices
+        SET tx_details = $1
+      WHERE id = $2`,
+    [txDetails, choiceId],
+  );
 }

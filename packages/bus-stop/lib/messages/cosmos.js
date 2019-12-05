@@ -53,6 +53,7 @@ export const CosmosUserChoiceChangeOk = {
     useCaseName,
     userId,
     email,
+    choiceId,
   }) => {
     return {
       topic: TOPICS.COSMOS_USER_CHOICE_CHANGE_OK,
@@ -65,12 +66,22 @@ export const CosmosUserChoiceChangeOk = {
         useCaseName,
         userId,
         email,
+        choiceId,
       },
     };
   },
   parse: ({
     correlationId,
-    body: {companyId, optIn, txDetails, useCaseId, useCaseName, userId, email},
+    body: {
+      companyId,
+      optIn,
+      txDetails,
+      useCaseId,
+      useCaseName,
+      userId,
+      email,
+      choiceId,
+    },
   }) => ({
     companyId,
     correlationId,
@@ -80,6 +91,7 @@ export const CosmosUserChoiceChangeOk = {
     useCaseName,
     userId,
     email,
+    choiceId,
   }),
   schema: cosmosUserChoiceChangeOkSchema,
   validate: validatorFactory(cosmosUserChoiceChangeOkSchema),

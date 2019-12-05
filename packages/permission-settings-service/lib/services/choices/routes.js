@@ -12,25 +12,26 @@ function userChoice(optIn) {
     const {userId} = req.params;
     const {companyId, email} = req.user;
     const useCases = req.body;
-    await Promise.all([
-      createMany({
-        userId,
-        companyId,
-        useCases,
-        isOptedIn: optIn,
-      }),
-      ...useCases.map(({publicId}) =>
+    const choices = await createMany({
+      userId,
+      companyId,
+      useCases,
+      isOptedIn: optIn,
+    });
+    await Promise.all(
+      choices.map(choice =>
         send(
           UserChoiceChange.serialize({
-            companyId,
-            optIn,
-            useCaseId: publicId,
-            userId,
+            companyId: choice.companyId,
+            optIn: choice.isOptedIn,
+            useCaseId: choice.useCasePublicId,
+            userId: choice.userId,
             email,
+            choiceId: choice.id,
           }),
         ),
       ),
-    ]);
+    );
     res.status(201).send();
   });
 }

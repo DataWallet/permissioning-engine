@@ -157,7 +157,7 @@ const UseCase = ({
     false,
   );
   const [onConfirmCallback, setOnConfirmCallback] = useState(null);
-  const isDefaultPermission = !txDetailsParams.transactionHash;
+  const isDefaultPermission = !txDetailsParams.hash;
   const {global: globalTheme} = useContext(ThemeContext);
 
   function onToggle(toggled) {
