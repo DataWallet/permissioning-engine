@@ -64,7 +64,6 @@ export default async function handleUserChoiceChange(
         `Error while sending opt-in/out message to cosmos: ${e.message}`,
       ),
     );
-    return;
   }
 
   let txDetails = {txHash};
