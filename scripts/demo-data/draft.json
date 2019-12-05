@@ -317,7 +317,13 @@
       ]
     }
   ],
-  "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+  "dataSources": [
+    {
+      "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
+      "name": "ACME Insights",
+      "description": "Lorem Ipsum…"
+    }
+  ],
   "dataPointGroups": [
     {
       "id": "caa46fa8-6efc-48b6-bc13-9108f24b97aa",
