@@ -48,7 +48,10 @@ async function handleRequest({
     throw new Error('TODO: no settings found');
   }
 
+  const externalId = v4();
+
   const commonOptions = {
+    externalId,
     action,
     requestId,
     correlationId,
@@ -61,7 +64,7 @@ async function handleRequest({
   const dataUploadUrl = `${DATA_UPLOAD_SERVICE_URL}/${requestId}`;
 
   await createPendingRequest({
-    externalId: v4(),
+    externalId,
     serviceName: 'custom',
     requestId,
     userId,

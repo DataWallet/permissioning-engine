@@ -106,7 +106,7 @@ router.use(verifyRequest).use(fetchPendingRequest);
  *         description: Invalid request ID received
  */
 router.post('/:companyId/lookup-ready', async (req, res) => {
-  const {companyId, requestId, userId, correlationId} = req.body;
+  const {companyId, requestId, userId, correlationId, externalId} = req.body;
 
   const downloadURL = await getS3FileDownloadUrl({
     awsCredentials,
@@ -114,18 +114,20 @@ router.post('/:companyId/lookup-ready', async (req, res) => {
     Key: requestId,
   }).catch(() => {});
 
+  const status = downloadURL ? STATUSES.DOWNLOAD_READY : STATUSES.NO_DATA_FOUND;
+
   await send(
     UpdateRequestStatus.serialize({
       companyId,
       downloadURL,
       requestId,
-      status: downloadURL ? STATUSES.DOWNLOAD_READY : STATUSES.NO_DATA_FOUND,
+      status,
       userId,
       correlationId,
       error: null,
     }),
   );
-  await fulfillPendingRequest(requestId);
+  await fulfillPendingRequest({externalId, status});
 
   res.status(204).send();
 });
@@ -161,7 +163,7 @@ router.post('/:companyId/lookup-ready', async (req, res) => {
  *         description: File not found or invalid request ID received
  */
 router.post('/:companyId/download-ready', async (req, res) => {
-  const {companyId, requestId, userId, correlationId} = req.body;
+  const {companyId, requestId, userId, correlationId, externalId} = req.body;
 
   const downloadURL = await getS3FileDownloadUrl({
     awsCredentials,
@@ -174,18 +176,20 @@ router.post('/:companyId/download-ready', async (req, res) => {
     res.status(404).json('No file found');
     return;
   }
+
+  const status = STATUSES.DOWNLOAD_READY;
   await send(
     UpdateRequestStatus.serialize({
       companyId,
       downloadURL,
       requestId,
-      status: STATUSES.DOWNLOAD_READY,
+      status,
       userId,
       correlationId,
       error: null,
     }),
   );
-  await fulfillPendingRequest(requestId);
+  await fulfillPendingRequest({externalId, status});
   res.status(204).send();
 });
 
@@ -220,7 +224,8 @@ router.post('/:companyId/download-ready', async (req, res) => {
  *         description: Invalid request ID received
  */
 router.post('/:companyId/deleted', async (req, res) => {
-  const {companyId, requestId, userId, correlationId} = req.body;
+  const {companyId, requestId, userId, correlationId, externalId} = req.body;
+  const status = STATUSES.DELETED;
   await send(
     UpdateRequestStatus.serialize({
       correlationId,
@@ -230,7 +235,21 @@ router.post('/:companyId/deleted', async (req, res) => {
       userId,
     }),
   );
-  await fulfillPendingRequest(requestId);
+  await fulfillPendingRequest({externalId, status});
+  res.status(204).send();
+});
+
+router.post('/:companyId/changed', async (req, res) => {
+  const {
+    companyId,
+    requestId,
+    userId,
+    correlationId,
+    externalId,
+    useCaseId,
+  } = req.body;
+  const status = 'fulfilled';
+  await fulfillPendingRequest({externalId, status});
   res.status(204).send();
 });
 

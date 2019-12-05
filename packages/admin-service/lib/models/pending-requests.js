@@ -49,18 +49,30 @@ export async function get(externalId) {
   return pendingRequest(result.rows[0]);
 }
 
-export async function getByCompany({companyId, limit = 50, page = 0}) {
-  const result = await query(
-    `
-    SELECT *
-    FROM ${postgresSchema}pending_requests
-    WHERE company_id=$1
-    ORDER BY $2
-    LIMIT $3
-    OFFSET $4
-    `,
-    [companyId, 'created_at', limit, limit * page],
-  );
+export async function getWithFilters({
+  companyId,
+  userId,
+  limit = 50,
+  page = 0,
+}) {
+  let queryString = `SELECT *
+  FROM ${postgresSchema}pending_requests
+  WHERE company_id = $1`;
+  const values = [companyId];
+
+  if (userId) {
+    queryString += `AND user_id = $${values.length + 1}`;
+    values.push(userId);
+  }
+
+  queryString += `
+    LIMIT $${values.length + 1}`;
+  values.push(limit);
+  queryString += `
+    OFFSET $${values.length + 1}`;
+  values.push(limit * page);
+
+  const result = await query(queryString, values);
   return result.rows.map(pendingRequest);
 }
 
@@ -87,7 +99,7 @@ export async function create({
 }) {
   const result = await query(
     `INSERT INTO ${postgresSchema}pending_requests
-    (external_id, service_name, request_id, user_id, company_id, metadata, date, correlation_id)
+    (external_id, service_name, request_id, user_id, company_id, metadata, created_at, correlation_id)
     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
     RETURNING *
     `,

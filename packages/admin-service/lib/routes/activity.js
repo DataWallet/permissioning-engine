@@ -21,19 +21,19 @@ import {
 import jwtAuthenticate from '../utils/jwt-authenticate';
 import hasPermission from '../utils/has-permission';
 import {setPermissions} from '../models/permissions';
-import {getByCompany} from '../models/pending-requests';
+import {getWithFilters} from '../models/pending-requests';
 import {findById as getCompanyById} from '../models/company';
 import {getByUserIdAndType, EMAIL_TYPES} from '../models/user-emails-sent';
 import sendEmail from '../services/email';
 
 const router = Router();
+
 router.use(jwtAuthenticate).get('/', async (req, res) => {
   const {
     user: {companyId},
-    params: {limit, page},
   } = req;
-  const allActivity = await getByCompany({companyId, limit, page});
-  console.log(allActivity);
+  const {limit, page, userId} = req.query;
+  const allActivity = await getWithFilters({companyId, limit, page, userId});
   res.json(allActivity);
 });
 
