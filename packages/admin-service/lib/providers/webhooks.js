@@ -132,8 +132,65 @@ async function handleRequest({
   });
 }
 
+async function handlePermissionChange({
+  useCaseId,
+  optIn,
+  companyId,
+  userId,
+  correlationId,
+}) {
+  const allSettings = await getSettings(companyId, 'webhooks');
+
+  const settings = allSettings.find(s => s.action === ACTIONS.PERMISSIONS);
+  if (!settings) {
+    // todo what do we do?
+    throw new Error('TODO: no settings found');
+  }
+
+  const externalId = v4();
+  const requestId = v4();
+
+  const commonOptions = {
+    externalId,
+    optIn,
+    requestId,
+    correlationId,
+    userId,
+    companyId,
+  };
+  const jwtOptions = {
+    algorithm: 'ES512',
+  };
+
+  await createPendingRequest({
+    externalId,
+    serviceName: 'custom',
+    requestId,
+    userId,
+    companyId,
+    correlationId,
+    action: 'permission_change',
+    metadata: {
+      useCaseId,
+      optIn,
+    },
+  });
+
+  return fetch(settings.settings.url, {
+    method: 'post',
+    headers: {
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({
+      ...commonOptions,
+      passthrough: jsonwebtoken.sign(commonOptions, privateKey, jwtOptions),
+    }),
+  });
+}
+
 export const ACTION_HANDLERS = {
   [ACTIONS.DOWNLOAD]: handleRequest,
   [ACTIONS.DELETE]: handleRequest,
   [ACTIONS.LOOKUP]: handleRequest,
+  [ACTIONS.PERMISSIONS]: handlePermissionChange,
 };

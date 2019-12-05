@@ -11,6 +11,7 @@ import {
   DeletionRequests,
   LookupRequests,
   DownloadRequests,
+  Permissions,
 } from '@datawallet/ui/components/dashboard/integrations/data-request/providers/webhooks';
 import User from '../../state/user';
 import Company from '../../state/company';
@@ -55,6 +56,7 @@ function WebhooksProvider({match: {params}}) {
     [ACTIONS.DOWNLOAD]: DownloadRequests,
     [ACTIONS.DELETE]: DeletionRequests,
     [ACTIONS.LOOKUP]: LookupRequests,
+    [ACTIONS.PERMISSIONS]: Permissions,
   };
 
   let payloadStr = '';

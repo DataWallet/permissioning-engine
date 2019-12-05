@@ -239,7 +239,7 @@ export function LookupRequests({
           size="medium"
           weight={500}
           id={`${LookupBaseId}.select-success-column-title`}
-          defaultMessage="Copy the __data found__ url to ping back"
+          defaultMessage="Copy the url to ping back"
           as={Markdown}
         />
         <FormattedText
@@ -287,4 +287,75 @@ LookupRequests.propTypes = {
   ...DownloadRequests,
   generatedFailureURL: string.isRequired,
   companyName: string.isRequired,
+};
+
+const PermissionsBaseId = `integrations.providers.webhooks.permissions`;
+export function Permissions({
+  generatedSuccessURL,
+  userChosenURL,
+  onChangeURL,
+  payloadExample,
+  inputError,
+}) {
+  return (
+    <Box>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${DeletionBaseId}.select-board-title`}
+          defaultMessage="Setup __permission changes__ webhook"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${DeletionBaseId}.select-board-description`}
+          defaultMessage="Choose which URL you’d like us to `POST` permission changes to."
+          as={Markdown}
+        />
+        <Box pad={{top: 'medium'}}>
+          <FormField
+            placeholder={
+              userChosenURL ? 'Deletion requests' : 'http://example.com'
+            }
+            value={userChosenURL}
+            onChange={event => onChangeURL(event.target.value)}
+            error={inputError}
+          />
+        </Box>
+      </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${DeletionBaseId}.select-final-column-title`}
+          defaultMessage="Copy the url to ping back"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${DeletionBaseId}.select-final-column-description`}
+          defaultMessage="`POST` this URL to indicate that the permission change has been acknowledged."
+          as={Markdown}
+        />
+        <Box pad={{top: 'medium'}}>
+          <ClipboardField value={`${generatedSuccessURL}/changed`} readOnly />
+        </Box>
+      </Section>
+    </Box>
+  );
+}
+
+Permissions.defaultProps = {
+  inputError: null,
+};
+
+Permissions.propTypes = {
+  generatedSuccessURL: string.isRequired,
+  userChosenURL: string.isRequired,
+  onChangeURL: func.isRequired,
+  payloadExample: string.isRequired,
+  inputError: string,
 };
