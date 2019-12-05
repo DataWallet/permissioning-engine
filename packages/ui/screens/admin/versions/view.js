@@ -88,7 +88,7 @@ const Content = ({
           <UseCaseDiffBox {...c} />
         ))}
         {dataPointGroups.map(dpg => (
-          <DataPointsGroupDiffBox diff={dpg} />
+          <DataPointsGroupDiffBox diff={dpg} dataSources={dataSources} />
         ))}
         {dataSources.map(ds => (
           <DataSourceDiffBox diff={ds} />

@@ -2,6 +2,7 @@
 import React, {useState, useEffect} from 'react';
 import PropTypes from 'prop-types';
 import {Box, Keyboard, Markdown} from 'grommet';
+import draftTransformer from '@datawallet/common/shared/admin-draft-transformer';
 import PureDataComponent from '../../../components/pure-data-component';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
@@ -26,6 +27,7 @@ export default function Diff({
   description,
   diff,
   draftJson,
+  dataDisplayOrder,
   onInputChange,
   onDeployClick,
   deploying,
@@ -59,11 +61,23 @@ export default function Diff({
     if (!Object.keys(diff).length || !Object.keys(draftJson).length) {
       return;
     }
+
     async function validate() {
       const {NewPublishedDraft} = await import(
         '@datawallet/bus-stop/lib/messages/draft'
       );
-      const result = NewPublishedDraft.validate({body: draftJson});
+      const result = NewPublishedDraft.validate({
+        body: draftTransformer(
+          {
+            draftJson,
+            id: 'tempid',
+            companyId: 'tempid',
+            userId: 'tempid',
+          },
+          dataDisplayOrder,
+        ),
+      });
+
       if (!result.hasErrors) {
         setDraftErrors(DEFAULT_DRAFT_ERRORS);
         return;
@@ -107,7 +121,7 @@ export default function Diff({
       );
     }
     validate();
-  }, [diff, draftJson]);
+  }, [dataDisplayOrder, diff, draftJson]);
 
   const hasErrors = Object.keys(draftErrors).some(
     key => Object.keys(draftErrors[key]).length > 0,
@@ -270,6 +284,7 @@ Diff.defaultProps = {
   draftJson: {},
   deploying: false,
   ready: false,
+  dataDisplayOrder: {},
 };
 
 Diff.propTypes = {
@@ -289,6 +304,12 @@ Diff.propTypes = {
     dataSources: PropTypes.array,
     personalization: PropTypes.object,
     settings: PropTypes.object,
+  }),
+  dataDisplayOrder: PropTypes.shape({
+    useCases: PropTypes.array,
+    categories: PropTypes.array,
+    dataPointGroups: PropTypes.array,
+    dataSources: PropTypes.array,
   }),
   onInputChange: PropTypes.func.isRequired,
   onDeployClick: PropTypes.func.isRequired,

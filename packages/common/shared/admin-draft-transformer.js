@@ -15,18 +15,20 @@ const safeMapNestedItems = map(
 const cosmosUseCaseCategory = ({
   id,
   title,
+  name,
   description,
   useCasesDisplayOrder,
 }) => ({
   id,
   description,
   useCasesDisplayOrder,
-  name: title,
+  name: title || name,
 });
 
 const cosmosUseCase = ({
   id,
   title,
+  name,
   shortDescription,
   longDescription,
   optInByDefault,
@@ -43,18 +45,19 @@ const cosmosUseCase = ({
   requiredMessage,
   useCaseCategoryId,
   dataPointGroups: safeMapNestedItems(dataPointGroups),
-  name: title,
+  name: title || name,
 });
 
-const cosmosDataSource = ({id, title, description}) => ({
+const cosmosDataSource = ({id, title, name, description}) => ({
   id,
   description,
-  name: title,
+  name: title || name,
 });
 
 const cosmosDataPointGroups = ({
   id,
   title,
+  name,
   description,
   externalId,
   ccpaPITag,
@@ -65,7 +68,7 @@ const cosmosDataPointGroups = ({
   externalId,
   ccpaPITag,
   dataSources: safeMapNestedItems(dataSources),
-  name: title,
+  name: title || name,
 });
 const cosmosDataDisplayOrder = [
   'useCaseCategories',
