@@ -24,7 +24,7 @@ export function createIfNotExists({userId}) {
       [userId],
     );
 
-    if (existsResult) {
+    if (existsResult.rows[0]) {
       return user(existsResult.rows[0]);
     }
 
