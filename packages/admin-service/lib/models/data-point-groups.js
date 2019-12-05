@@ -67,7 +67,13 @@ export async function create({
       VALUES ($1, $2, $3, $4, $5)
       RETURNING *
       `,
-      [title, description, externalId, ccpaPITag, companyId],
+      [
+        title,
+        description || null, // prevent saving empty string
+        externalId || null, // prevent saving empty string
+        ccpaPITag || null, // prevent saving empty string
+        companyId,
+      ],
     );
 
     const dpg = dataPointGroups(result.rows[0]);
@@ -108,15 +114,28 @@ export async function create({
   });
 }
 
-export async function edit({id, title, description, dataSources, ccpaPITag}) {
+export async function edit({
+  id,
+  title,
+  description,
+  dataSources,
+  externalId,
+  ccpaPITag,
+}) {
   await withTransaction(async transactionQuery => {
     await transactionQuery(
       `
     UPDATE ${postgresSchema}data_point_groups
-    SET title=$1, description=$2, ccpa_pi_tag=$3
-    WHERE id=$4
+    SET title=$1, description=$2, external_id=$3, ccpa_pi_tag=$4
+    WHERE id=$5
     `,
-      [title, description, ccpaPITag, id],
+      [
+        title,
+        description || null, // prevent saving empty string
+        externalId || null, // prevent saving empty string
+        ccpaPITag || null, // prevent saving empty string,
+        id,
+      ],
     );
 
     await transactionQuery(

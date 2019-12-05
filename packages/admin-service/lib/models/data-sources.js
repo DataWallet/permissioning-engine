@@ -58,7 +58,11 @@ export async function create({title, description, companyId}) {
       VALUES ($1, $2, $3)
       RETURNING *
       `,
-      [title, description, companyId],
+      [
+        title,
+        description || null, // prevent saving empty string
+        companyId,
+      ],
     );
     const ds = dataSource(result.rows[0]);
     await transactionQuery(
@@ -81,7 +85,11 @@ export async function edit({id, title, description}) {
     WHERE id=$1
     RETURNING *
     `,
-    [id, title, description],
+    [
+      id,
+      title,
+      description || null, // prevent saving empty string
+    ],
   );
   return dataSource(result.rows[0]);
 }
