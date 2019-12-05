@@ -10,7 +10,9 @@ import {postgresSchema} from '../config';
  * userId: string
  * companyId: string
  * metadata: {[x: string]: string},
- * date: number
+ * createdAt: number
+ * updatedAt: number
+ * status: string
  * correlationId: string,
  * }} PendingRequest
  *
@@ -28,7 +30,9 @@ const pendingRequest = row => {
     userId: row.user_id,
     companyId: row.company_id,
     metadata: row.metadata,
-    date: row.date,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+    status: row.status,
     correlationId: row.correlation_id,
   };
 };
@@ -43,6 +47,21 @@ export async function get(externalId) {
     [externalId],
   );
   return pendingRequest(result.rows[0]);
+}
+
+export async function getByCompany({companyId, limit = 50, page = 0}) {
+  const result = await query(
+    `
+    SELECT *
+    FROM ${postgresSchema}pending_requests
+    WHERE company_id=$1
+    ORDER BY $2
+    LIMIT $3
+    OFFSET $4
+    `,
+    [companyId, 'created_at', limit, limit * page],
+  );
+  return result.rows.map(pendingRequest);
 }
 
 export async function getByRequestId(id) {
@@ -86,11 +105,12 @@ export async function create({
   return pendingRequest(result.rows[0]);
 }
 
-export async function fulfill(externalId) {
+export async function fulfill({externalId, status}) {
   await query(
-    `DELETE FROM ${postgresSchema}pending_requests
-    WHERE external_id = $1`,
-    [externalId],
+    `UPDATE ${postgresSchema}pending_requests
+    SET updated_at = $1, status = $2
+    WHERE external_id = $3`,
+    [new Date(), status, externalId],
   );
 }
 
