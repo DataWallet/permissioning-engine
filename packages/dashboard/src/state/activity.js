@@ -14,18 +14,28 @@ export function useActivity() {
     }
   }, [authenticated, activity]);
 
-  const fetchActivity = useCallback(async () => {
-    setFetching(true);
-    const response = await fetch(`/activity`);
-    const result = await response.json();
-    if (response.ok) {
+  const fetchActivity = useCallback(
+    async (params = {}) => {
+      setFetching(true);
+
+      const queryParams = Object.keys(params)
+        .map(key => `${key}=${params[key]}`)
+        .join('&');
+
+      const response = await fetch(
+        `/activity${queryParams ? `?${queryParams}` : ''}`,
+      );
+      const result = await response.json();
+      if (response.ok) {
+        setFetching(false);
+        setActivity(result);
+        return result;
+      }
       setFetching(false);
-      setActivity(result);
-      return result;
-    }
-    setFetching(false);
-    throw new Error(result.error);
-  }, [fetch]);
+      throw new Error(result.error);
+    },
+    [fetch],
+  );
 
   return {
     activity,
