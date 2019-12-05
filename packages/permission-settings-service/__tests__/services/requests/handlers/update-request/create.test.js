@@ -4,7 +4,6 @@ import sinon from 'sinon';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import {CosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/cosmos';
 import handleUpdateRequest from '../../../../../lib/services/requests/handlers/update-request';
-import * as activityModel from '../../../../../lib/services/activity/models/activity';
 import * as requestsModel from '../../../../../lib/services/requests/models/request';
 
 test('create new request', async t => {
@@ -27,10 +26,6 @@ test('create new request', async t => {
     .stub(requestsModel, 'createRequest')
     .returns(Promise.resolve(request));
 
-  const createActivityRow = sinon
-    .stub(activityModel, 'createActivityRow')
-    .returns(Promise.resolve());
-
   const body = jsf.generate(CosmosUpdateRequestStatusOK.schema);
 
   await handleUpdateRequest({body}, {accept, reject}, {log});
@@ -50,20 +45,6 @@ test('create new request', async t => {
   );
 
   t.false(updateRequest.called);
-
-  t.deepEqual(
-    {
-      userId: body.userId,
-      payload: {
-        dataPointGroupIds: request.dataPointGroupIds,
-        requestId: body.requestId,
-        status: body.status,
-        type: request.action,
-      },
-      txDetails: body.txDetails,
-    },
-    createActivityRow.getCall(0).args[0],
-  );
 
   t.true(accept.called);
   t.false(reject.called);
