@@ -35,10 +35,7 @@ const dataPointGroupsToDataPointGroupIdsXDataSourceIds = R.chain(
     ),
 );
 
-const byPublicId = R.pipe(
-  R.groupBy(R.prop('publicId')),
-  R.map(R.head),
-);
+const byPublicId = R.pipe(R.groupBy(R.prop('publicId')), R.map(R.head));
 
 async function addVersionFromDraft(draft, tx) {
   const {companyId} = draft;
@@ -54,6 +51,8 @@ async function addVersionFromDraft(draft, tx) {
             publicId: d.id,
             versionId,
             name: d.name,
+            ccpaPITag: d.ccpaPITag,
+            externalId: d.externalId,
             description: d.description,
             displayOrder: i,
           },

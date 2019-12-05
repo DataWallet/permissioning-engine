@@ -14,6 +14,8 @@ export const dataPointGroup = row => {
     publicId: row.public_id,
     versionId: row.version_id,
     name: row.name,
+    ccpaPiTag: row.ccpa_pi_tag,
+    externalId: row.external_id,
     description: row.description,
     displayOrder: row.displayOrder,
     dataSources: (row.data_sources || []).map(dataSource),
@@ -21,7 +23,7 @@ export const dataPointGroup = row => {
 };
 
 export async function create(
-  {publicId, versionId, name, description, displayOrder},
+  {publicId, versionId, name, description, ccpaPITag, externalId, displayOrder},
   query = defaultQuery,
 ) {
   const result = await query(
@@ -31,15 +33,27 @@ export async function create(
         version_id,
         name,
         description,
+        ccpa_pi_tag,
+        external_id,
         display_order
       ) VALUES (
         $1,
         $2,
         $3,
         $4,
-        $5
+        $5,
+        $6,
+        $7
       ) RETURNING *`,
-    [publicId, versionId, name, description, displayOrder],
+    [
+      publicId,
+      versionId,
+      name,
+      description,
+      ccpaPITag,
+      externalId,
+      displayOrder,
+    ],
   );
 
   return dataPointGroup(result.rows[0]);
@@ -69,6 +83,8 @@ export async function getDataPointGroups({companyId}, query = defaultQuery) {
             dpg.public_id,
             dpg.name,
             dpg.description,
+            dpg.ccpa_pi_tag,
+            dpg.external_id,
             dpg.display_order,
             jsonb_agg(to_jsonb(ds)) as data_sources
       FROM ${postgresSchema}data_point_groups dpg
