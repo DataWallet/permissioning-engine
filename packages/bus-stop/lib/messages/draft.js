@@ -47,6 +47,7 @@ const dataPointGroupSchema = {
     },
     externalId: {
       type: ['string', 'null'],
+      errorMessage: 'A valid external ID is required.',
     },
     ccpaPITag: {type: 'string', errorMessage: 'A valid CCPA Tag is required.'},
     dataSources: {
@@ -74,8 +75,12 @@ const useCaseSchema = {
       errorMessage: 'A valid long description is required.',
     },
     optInByDefault: {type: 'boolean'},
-    warningMessage: {type: 'string'},
-    requiredMessage: {type: 'string'},
+    warningMessage: {
+      type: ['string', 'null'],
+    },
+    requiredMessage: {
+      type: ['string', 'null'],
+    },
     useCaseCategoryId: {type: 'string'},
     dataPointGroups: {
       type: 'array',
