@@ -37,6 +37,7 @@ const request = row => {
     dataPointGroups: (row.data_point_groups || []).map(dataPointGroup),
     link: row.download_url,
     error: row.error,
+    txDetails: row.tx_details,
   };
 };
 
@@ -95,6 +96,7 @@ export async function getRequests({userId, limit = 100}) {
             r.done_ts,
             r.download_url,
             r.error,
+            r.tx_details,
             jsonb_agg(to_jsonb(dpg)) as data_point_groups
        FROM ${postgresSchema}requests r
               JOIN ${postgresSchema}data_point_groups_requests dpgr
@@ -141,5 +143,14 @@ export async function updateRequest(requestId, status, downloadUrl, error) {
         error = $4
       WHERE id = $5`,
     [new Date(), status, downloadUrl, error, requestId],
+  );
+}
+
+export async function updateTxDetails({requestId, txDetails}) {
+  await query(
+    `UPDATE ${postgresSchema}requests
+        SET tx_details = $1
+      WHERE id = $2`,
+    [txDetails, requestId],
   );
 }

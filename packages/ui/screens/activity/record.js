@@ -3,9 +3,9 @@ import {Link} from 'react-router-dom';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import {Box, Button, Text, ThemeContext, ResponsiveContext} from 'grommet';
-// import {BLOCKCHAIN_EXPLORER_URL} from '@datawallet/constants/urls';
+import {BLOCKCHAIN_EXPLORER_URL} from '@datawallet/constants/urls';
 import FormattedText from '../../components/formatted-text';
-// import TxDetailsModal from '../../modals/permissioning-app/tx-details-modal';
+import TxDetailsModal from '../../modals/permissioning-app/tx-details-modal';
 import {BlockchainIcon} from '../../components/permissioning-app/block-chain-icon';
 
 const PlainLink = styled(Link)`
@@ -13,12 +13,12 @@ const PlainLink = styled(Link)`
 `;
 
 const ActivityRecord = ({
-  // date,
+  date,
   useCase,
   dataPointGroups,
   status,
   href,
-  // txDetailsParams,
+  txDetailsParams,
   isLast,
 }) => {
   const {global: globalTheme} = useContext(ThemeContext);
@@ -60,15 +60,15 @@ const ActivityRecord = ({
             </Box>
           </Box>
           <Text color="dark-2" margin={{top: 'xsmall'}}>
-            {/* {date.toLocaleString()} */}
+            {date.toLocaleString()}
           </Text>
-          {/* {permissionModalVisible && (
+          {permissionModalVisible && (
             <TxDetailsModal
               {...txDetailsParams}
               explorerUrl={`${BLOCKCHAIN_EXPLORER_URL}/transaction/${txDetailsParams.transactionHash}`}
               onDismiss={() => setPermissionModalVisibility(false)}
             />
-          )} */}
+          )}
         </Box>
       )}
     </ResponsiveContext.Consumer>
@@ -82,12 +82,12 @@ ActivityRecord.defaultProps = {
 };
 
 ActivityRecord.propTypes = {
-  // date: PropTypes.string.isRequired,
+  date: PropTypes.string.isRequired,
   href: PropTypes.string.isRequired,
   status: PropTypes.string.isRequired,
   useCase: PropTypes.string,
   dataPointGroups: PropTypes.arrayOf(PropTypes.string),
-  // txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes).isRequired,
+  txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes).isRequired,
   isLast: PropTypes.bool,
 };
 

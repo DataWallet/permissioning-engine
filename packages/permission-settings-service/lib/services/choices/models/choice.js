@@ -76,7 +76,7 @@ export async function getChoicesByUserId(
 ) {
   const result = await query(
     `
-    SELECT *, uc.name as useCaseName
+    SELECT *, uc.name as useCaseName, c.id as id
     FROM ${postgresSchema}choices c
     INNER JOIN ${postgresSchema}use_cases uc
       ON uc.public_id = c.use_case_public_id

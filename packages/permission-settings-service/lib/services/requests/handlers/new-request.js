@@ -1,5 +1,6 @@
 import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
+import {updateTxDetails} from '../models/request';
 
 export default async function handleNewRequest(
   message,
@@ -17,11 +18,10 @@ export default async function handleNewRequest(
     return;
   }
 
-  // eslint-disable-next-line no-unused-vars
-  const txData = CosmosNewRequestOk.parse(message);
+  const {requestId, txDetails} = CosmosNewRequestOk.parse(message);
 
   try {
-    // TODO: DO SOMETHING WITH TX DATA
+    await updateTxDetails({requestId, txDetails});
   } catch (e) {
     log.error(e);
     return;
