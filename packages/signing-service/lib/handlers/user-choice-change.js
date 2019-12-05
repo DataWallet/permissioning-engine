@@ -8,7 +8,6 @@ import {
 } from '../services/cosmos/messages';
 
 import {getTransaction} from '../methods/transactions';
-import {getUseCase} from '../methods/use-cases';
 
 export function getCosmosMessage({userId, useCaseId, optIn}) {
   const message = optIn
@@ -68,34 +67,18 @@ export default async function handleUserChoiceChange(
     return;
   }
 
-  let txData;
+  let txDetails = {txHash};
   try {
-    txData = await getTransaction(cosmosFetch, txHash);
+    const txData = await getTransaction(cosmosFetch, txHash);
+    txDetails = {
+      hash: txHash,
+      blockNumber: txData.height,
+      msg: txData.tx.value.msg[0].type,
+      params: txData.tx.value.msg[0].value,
+    };
   } catch (e) {
     log.error(e);
-    return;
   }
-
-  const txDetails = {
-    hash: txHash,
-    blockNumber: txData.height,
-    msg: txData.tx.value.msg[0].type,
-    params: txData.tx.value.msg[0].value,
-  };
-
-  // todo: once we're saving the use cases in the permission
-  // settings service we don't have to send useCaseName
-  let cosmosResult;
-  try {
-    cosmosResult = await getUseCase(cosmosFetch, useCaseId);
-  } catch (e) {
-    log.error(e);
-    return;
-  }
-
-  const {
-    useCase: {name},
-  } = cosmosResult;
 
   try {
     await send(
@@ -105,7 +88,6 @@ export default async function handleUserChoiceChange(
         optIn,
         txDetails,
         useCaseId,
-        useCaseName: name,
         userId,
         email,
         choiceId,
@@ -113,7 +95,6 @@ export default async function handleUserChoiceChange(
     );
   } catch (e) {
     log.error(e);
-    return;
   }
 
   accept();

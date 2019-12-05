@@ -297,14 +297,12 @@ export default async function handleNewPublishedDraft(
     } else {
       txDetails.hash = 'No blockchain changes were necessary';
     }
-    await send(PublishedDraftSuccess.serialize({draft, txDetails}));
   } catch (e) {
     log.error(e);
-    // await send(PublishedDraftError.serialize({draft, error: e.message}));
     txDetails.hash = 'Draft couldnt be saved in cosmos';
-    await send(PublishedDraftSuccess.serialize({draft, txDetails}));
-    return;
   }
+
+  await send(PublishedDraftSuccess.serialize({draft, txDetails}));
 
   accept();
 }

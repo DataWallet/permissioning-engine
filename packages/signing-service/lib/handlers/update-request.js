@@ -32,17 +32,33 @@ export default async function handleUpdateRequest(
     userId,
   } = UpdateRequestStatus.parse(updateRequestMessage);
 
-  const txHash = await sendSignedMessage(
-    MsgUpdateUserDataPointGroupRequest({
-      user: userId,
-      dataPointGroupRequestId: requestId,
-      error,
-      status,
-    }),
-    adminData,
-  );
+  let txHash;
+  try {
+    txHash = await sendSignedMessage(
+      MsgUpdateUserDataPointGroupRequest({
+        user: userId,
+        dataPointGroupRequestId: requestId,
+        error,
+        status,
+      }),
+      adminData,
+    );
+  } catch (e) {
+    log.error(e);
+  }
 
-  const txData = await getTransaction(cosmosFetch, txHash);
+  let txDetails = {txHash};
+  try {
+    const txData = await getTransaction(cosmosFetch, txHash);
+    txDetails = {
+      hash: txHash,
+      blockNumber: txData.height,
+      msg: txData.tx.value.msg[0].type,
+      params: txData.tx.value.msg[0].value,
+    };
+  } catch (e) {
+    log.error(e);
+  }
 
   const msg = CosmosUpdateRequestStatusOK.serialize({
     companyId,
@@ -51,12 +67,7 @@ export default async function handleUpdateRequest(
     error,
     requestId,
     status,
-    txDetails: {
-      hash: txHash,
-      blockNumber: txData.height,
-      msg: txData.tx.value.msg[0].type,
-      params: txData.tx.value.msg[0].value,
-    },
+    txDetails,
     userId,
   });
 

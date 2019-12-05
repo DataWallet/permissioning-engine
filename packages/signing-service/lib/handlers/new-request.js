@@ -45,23 +45,21 @@ export default async function handleNewRequest(
     );
   } catch (e) {
     log.error(e);
-    return;
   }
 
   let txData;
+  let txDetails = {txHash};
   try {
     txData = await cosmosFetch(`txs/${txHash}`);
+    txDetails = {
+      hash: txHash,
+      blockNumber: txData.height,
+      msg: txData.tx.value.msg[0].type,
+      params: txData.tx.value.msg[0].value,
+    };
   } catch (e) {
     log.error(e);
-    return;
   }
-
-  const txDetails = {
-    hash: txHash,
-    blockNumber: txData.height,
-    msg: txData.tx.value.msg[0].type,
-    params: txData.tx.value.msg[0].value,
-  };
 
   const msg = CosmosNewRequestOk.serialize({
     type,
@@ -80,7 +78,6 @@ export default async function handleNewRequest(
     await send(msg);
   } catch (e) {
     log.error(e);
-    return;
   }
 
   accept();
