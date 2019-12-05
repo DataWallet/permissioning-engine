@@ -18,7 +18,7 @@
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
   "scripts": {
-    "dev": "DEBUG=watcher:* nodemon --watch lib -r esm bin/local.js",
+    "dev": "DEBUG=watcher:* nodemon --quiet --watch lib -r esm bin/local.js",
     "start": "DEBUG=watcher:* node -r esm bin/local.js",
     "test": "echo \"No tests just yet\" && exit 0"
   },

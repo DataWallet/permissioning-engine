@@ -5,7 +5,6 @@ import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {
   NewPublishedDraft,
   PublishedDraftSuccess,
-  PublishedDraftError,
 } from '@datawallet/bus-stop/lib/messages/draft';
 import {getDataSources} from '../methods/data-sources';
 import {getDataPointGroups} from '../methods/data-point-groups';
@@ -96,7 +95,12 @@ export function deleteDataSourceMessagesFromDiff(d) {
 }
 
 export const extractNestedIds = (path, data) =>
-  R.pluck('id', R.path(path, data));
+  R.map(item => {
+    if (typeof item === 'string') {
+      return item;
+    }
+    return R.prop('id', item);
+  }, R.path(path, data));
 
 export const dataPointGroupsToDataPointGroupIdsXDataSourceIds = R.chain(
   dataPointGroup =>
@@ -291,19 +295,19 @@ export default async function handleNewPublishedDraft(
 
   log.debug(`diff generated ${messages.length} messages for cosmos`);
 
+  const txDetails = {};
   try {
-    const txDetails = {};
     if (messages.length > 0) {
       txDetails.hash = await sendSignedMessage(messages);
     } else {
       txDetails.hash = 'No blockchain changes were necessary';
     }
-    await send(PublishedDraftSuccess.serialize({draft, txDetails}));
   } catch (e) {
     log.error(e);
-    await send(PublishedDraftError.serialize({draft, error: e.message}));
-    return;
+    txDetails.hash = 'Draft couldnt be saved in cosmos';
   }
+
+  await send(PublishedDraftSuccess.serialize({draft, txDetails}));
 
   accept();
 }

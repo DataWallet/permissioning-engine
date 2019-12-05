@@ -28,7 +28,7 @@
   "scripts": {
     "test": "ava",
     "test:watch": "ava --watch",
-    "dev": "DEBUG=request-service:* nodemon --watch lib -r esm lib/index.js",
+    "dev": "DEBUG=request-service:* nodemon --quiet --watch lib -r esm lib/index.js",
     "start": "DEBUG=request-service:* node -r esm lib/index.js"
   },
   "bugs": {

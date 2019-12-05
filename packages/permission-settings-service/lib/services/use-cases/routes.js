@@ -2,7 +2,15 @@ import {Router} from 'express';
 import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 
-import fetch from '../reading-service-fetch';
+import {
+  getAll as getCategories,
+  getOne as getCategory,
+} from './models/category';
+
+import {
+  getByCategoryId as getUseCasesByCategoryId,
+  getAllByUserId as getAllUseCasesByUserId,
+} from './models/use-case';
 
 const router = Router();
 
@@ -11,41 +19,47 @@ router
   .get(
     '/',
     wrapRoute(async (req, res) => {
-      const {companyId} = req.user;
-      const response = await fetch('use-cases', {companyId});
-      res.json(response);
-    }),
-  )
-  .get(
-    '/:useCaseId',
-    wrapRoute(async (req, res) => {
-      const {companyId} = req.user;
-      const response = await fetch(`use-cases/${req.params.useCaseId}`, {
+      const {companyId, userId} = req.user;
+      const useCases = await getAllUseCasesByUserId({
         companyId,
+        userId,
       });
-      res.json(response);
+      res.json(useCases);
     }),
   )
   .get(
-    '/:useCaseId/opted-out-users',
+    '/categories',
     wrapRoute(async (req, res) => {
       const {companyId} = req.user;
-      const users = await fetch(
-        `permissions/use-cases/${req.params.useCaseId}/opted-out-users`,
-        {companyId},
-      );
-      res.json(users);
+      const categories = await getCategories(companyId);
+      res.json(categories);
     }),
   )
   .get(
-    '/:useCaseId/opted-in-users',
+    '/categories/:categoryId',
     wrapRoute(async (req, res) => {
-      const {companyId} = req.user;
-      const users = await fetch(
-        `permissions/use-cases/${req.params.useCaseId}/opted-in-users`,
-        {companyId},
-      );
-      res.json(users);
+      const {categoryId} = req.params;
+      const {userId} = req.user;
+
+      // TODO get category and use cases in one query
+      const [category, useCases] = await Promise.all([
+        getCategory(categoryId),
+        getUseCasesByCategoryId(categoryId, userId),
+      ]);
+
+      if (category == null) {
+        res.status(404).send();
+        return;
+      }
+
+      const {name, description} = category;
+
+      res.json({
+        id: req.params.categoryId,
+        name,
+        description,
+        useCases,
+      });
     }),
   );
 

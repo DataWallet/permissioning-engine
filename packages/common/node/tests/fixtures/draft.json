@@ -20,22 +20,7 @@
       "shortDescription": "Short Description 1",
       "useCaseCategoryId": "1",
       "warningMessage": "warning",
-      "dataPointGroups": [
-        {
-          "externalId": "12331231232",
-          "ccpaPITag": "ccpaPITag",
-          "description": "Billing history and payment methods.",
-          "id": "1",
-          "name": "Financial information",
-          "dataSources": [
-            {
-              "id": "1",
-              "name": "ewrg",
-              "description": "erg"
-            }
-          ]
-        }
-      ]
+      "dataPointGroups": ["1"]
     },
     {
       "id": "4",
@@ -46,22 +31,7 @@
       "shortDescription": "Short Description 4",
       "useCaseCategoryId": "1",
       "warningMessage": "warning",
-      "dataPointGroups": [
-        {
-          "externalId": "12431231232",
-          "ccpaPITag": "ccpaPITag",
-          "description": "Billing history and payment methods.",
-          "id": "1",
-          "name": "Financial information",
-          "dataSources": [
-            {
-              "id": "1",
-              "name": "ewrg",
-              "description": "erg"
-            }
-          ]
-        }
-      ]
+      "dataPointGroups": ["1"]
     }
   ],
   "dataSources": [
@@ -78,13 +48,7 @@
       "description": "Description 1",
       "externalId": "External Id 1",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [
-        {
-          "id": "1",
-          "name": "ewrg",
-          "description": "erg"
-        }
-      ]
+      "dataSources": ["1"]
     },
     {
       "id": "5",
@@ -92,13 +56,7 @@
       "description": "Description 5",
       "externalId": "External Id 5",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [
-        {
-          "id": "1",
-          "name": "ewrg",
-          "description": "erg"
-        }
-      ]
+      "dataSources": ["1"]
     }
   ],
   "dataDisplayOrder": {

@@ -1,7 +1,6 @@
 import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
-import {STATUSES} from '@datawallet/constants/cosmos';
-import {createActivityRow} from '../../activity/models/activity';
+import {updateTxDetails} from '../models/request';
 
 export default async function handleNewRequest(
   message,
@@ -19,25 +18,10 @@ export default async function handleNewRequest(
     return;
   }
 
-  const {
-    requestId,
-    userId,
-    payload: {dataPointGroupIds},
-    type,
-    txDetails,
-  } = CosmosNewRequestOk.parse(message);
+  const {requestId, txDetails} = CosmosNewRequestOk.parse(message);
 
   try {
-    await createActivityRow({
-      userId,
-      payload: {
-        dataPointGroupIds,
-        type,
-        requestId,
-        status: STATUSES.PENDING,
-      },
-      txDetails,
-    });
+    await updateTxDetails({requestId, txDetails});
   } catch (e) {
     log.error(e);
     return;

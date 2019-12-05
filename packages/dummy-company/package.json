@@ -19,7 +19,7 @@
   },
   "scripts": {
     "start": "DEBUG=dummy-company:* node -r esm lib/bin/index.js",
-    "dev": "DEBUG=dummy-company:* nodemon --watch lib -r esm lib/bin/index.js"
+    "dev": "DEBUG=dummy-company:* nodemon --quiet --watch lib -r esm lib/bin/index.js"
   },
   "bugs": {
     "url": "https://github.com/DataWallet/permissioning-engine/issues"

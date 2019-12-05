@@ -1,18 +1,17 @@
 import test from 'ava';
 import jsf from 'json-schema-faker';
 import sinon from 'sinon';
-import {USE_CASE_STATUSES} from '@datawallet/constants/cosmos';
 import {CosmosUserChoiceChangeOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import handleChoiceChange from '../../../../lib/services/choices/handlers/change';
-import * as activityModel from '../../../../lib/services/activity/models/activity';
+import * as choicesModel from '../../../../lib/services/choices/models/choice';
 
 test('valid message', async t => {
   const accept = sinon.stub();
   const reject = sinon.stub();
   const log = {error: t.log};
 
-  const createActivityRow = sinon
-    .stub(activityModel, 'createActivityRow')
+  const updateTxDetails = sinon
+    .stub(choicesModel, 'updateTxDetails')
     .returns(Promise.resolve());
 
   const body = jsf.generate(CosmosUserChoiceChangeOk.schema);
@@ -21,17 +20,10 @@ test('valid message', async t => {
 
   t.deepEqual(
     {
-      userId: body.userId,
-      payload: {
-        useCase: body.useCaseName,
-        useCaseId: body.useCaseId,
-        status: body.optIn
-          ? USE_CASE_STATUSES.OPT_IN
-          : USE_CASE_STATUSES.OPT_OUT,
-      },
+      choiceId: body.choiceId,
       txDetails: body.txDetails,
     },
-    createActivityRow.getCall(0).args[0],
+    updateTxDetails.getCall(0).args[0],
   );
 
   t.true(accept.called);

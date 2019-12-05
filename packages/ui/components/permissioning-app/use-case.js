@@ -150,6 +150,7 @@ const UseCase = ({
   required,
   warning,
   isLast,
+  highlighted,
 }) => {
   const [showMore, setShowMore] = useState(false);
   const [permissionModalVisible, setPermissionModalVisibility] = useState(
@@ -172,151 +173,168 @@ const UseCase = ({
 
   return (
     <Box
-      background="light-1"
-      border={{
-        side: 'bottom',
-        color: 'light-2',
-        style: isLast ? 'hidden' : 'solid',
-      }}
-      pad={{horizontal: 'large', top: 'large'}}
+      border={
+        highlighted
+          ? {
+              side: 'left',
+              color: 'primary',
+              size: '2px',
+            }
+          : null
+      }
     >
-      <Box direction="row" align="center" flex={{grow: 1}}>
+      <Box
+        background="light-1"
+        border={{
+          side: 'bottom',
+          color: 'light-2',
+          style: isLast ? 'hidden' : 'solid',
+        }}
+        pad={{horizontal: 'large', top: 'large'}}
+      >
+        <Box direction="row" align="center" flex={{grow: 1}}>
+          <Box
+            direction="row"
+            justify="between"
+            width="100vw"
+            flex={{grow: 0, shrink: 0}}
+          >
+            <Box>
+              <Text weight={500} size="xlarge" margin={{bottom: 'small'}}>
+                {name}
+              </Text>
+              <Box pad={{bottom: 'small'}}>
+                <Text color="dark-2" truncate>
+                  {shortDescription}
+                </Text>
+                {description && (
+                  <Button
+                    plain
+                    onClick={() => setShowMore(!showMore)}
+                    label={
+                      <Text color="primary">
+                        {showMore ? 'Learn less' : 'Learn more'}
+                      </Text>
+                    }
+                  />
+                )}
+              </Box>
+            </Box>
+            {!required && (
+              <Toggle
+                disabled={fetching}
+                checked={optedIn}
+                onChange={onToggle}
+              />
+            )}
+          </Box>
+        </Box>
+        <Box flex={{grow: 1}} pad={{bottom: 'medium'}}>
+          <Collapsible open={showMore}>
+            <Box pad={{vertical: 'small'}}>
+              <Text color="dark-2">{description}</Text>
+            </Box>
+          </Collapsible>
+        </Box>
         <Box
           direction="row"
-          justify="between"
-          width="100vw"
-          flex={{grow: 0, shrink: 0}}
+          pad={{bottom: 'medium'}}
+          flex={{grow: 1}}
+          wrap
+          gap="small"
         >
-          <Box>
-            <Text weight={500} size="xlarge" margin={{bottom: 'small'}}>
-              {name}
-            </Text>
-            <Box pad={{bottom: 'small'}}>
-              <Text color="dark-2" truncate>
-                {shortDescription}
-              </Text>
-              {description && (
-                <Button
-                  plain
-                  onClick={() => setShowMore(!showMore)}
-                  label={
-                    <Text color="primary">
-                      {showMore ? 'Learn less' : 'Learn more'}
-                    </Text>
-                  }
-                />
-              )}
+          {(dataPointGroups || []).map(entry => (
+            <Box
+              key={entry.id}
+              align="center"
+              justify="center"
+              flex={{shrink: 0}}
+              background="light-2"
+              round="medium"
+              margin={{top: 'small'}}
+            >
+              <Badge
+                label={
+                  <Text color="dark-2" size="small" weight={400}>
+                    {entry.name}
+                  </Text>
+                }
+              />
             </Box>
-          </Box>
-          {!required && (
-            <Toggle disabled={fetching} checked={optedIn} onChange={onToggle} />
-          )}
+          ))}
         </Box>
-      </Box>
-      <Box flex={{grow: 1}} pad={{bottom: 'medium'}}>
-        <Collapsible open={showMore}>
-          <Box pad={{vertical: 'small'}}>
-            <Text color="dark-2">{description}</Text>
-          </Box>
-        </Collapsible>
-      </Box>
-      <Box
-        direction="row"
-        pad={{bottom: 'medium'}}
-        flex={{grow: 1}}
-        wrap
-        gap="small"
-      >
-        {(dataPointGroups || []).map(entry => (
-          <Box
-            key={entry.id}
-            align="center"
-            justify="center"
-            flex={{shrink: 0}}
-            background="light-2"
-            round="medium"
-          >
-            <Badge
+        {(fetching || !isDefaultPermission) && (
+          <Box direction="row" justify="end" pad={{bottom: 'medium'}}>
+            <Button
+              reverse
+              plain
+              onClick={() =>
+                setPermissionModalVisibility(!permissionModalVisible)
+              }
               label={
-                <Text color="dark-2" size="small" weight={400}>
-                  {entry.name}
-                </Text>
+                <Box direction="row" justify="end" align="center">
+                  <FormattedText
+                    id="use-case.status"
+                    defaultMessage={
+                      fetching ? 'Adding to Blockchain…' : 'Added to Blockchain'
+                    }
+                    color="dark-3"
+                    size="small"
+                    weight={400}
+                  />
+                </Box>
+              }
+              icon={
+                fetching ? (
+                  <DatawalletIcon
+                    loading={fetching}
+                    fill={globalTheme.colors.primary}
+                  />
+                ) : (
+                  <BlockchainIcon fillColor={globalTheme.colors.primary} />
+                )
               }
             />
           </Box>
-        ))}
-      </Box>
-      {(fetching || !isDefaultPermission) && (
-        <Box direction="row" justify="end" pad={{bottom: 'medium'}}>
-          <Button
-            reverse
-            plain
-            onClick={() =>
-              setPermissionModalVisibility(!permissionModalVisible)
-            }
-            label={
-              <Box direction="row" justify="end" align="center">
-                <FormattedText
-                  id="use-case.status"
-                  defaultMessage={
-                    fetching ? 'Adding to Blockchain…' : 'Added to Blockchain'
-                  }
-                  color="dark-3"
-                  size="small"
-                  weight={400}
-                />
-              </Box>
-            }
-            icon={
-              fetching ? (
-                <DatawalletIcon
-                  loading={fetching}
-                  fill={globalTheme.colors.primary}
-                />
-              ) : (
-                <BlockchainIcon fillColor={globalTheme.colors.primary} />
-              )
-            }
+        )}
+        {permissionModalVisible && (
+          <TxDetailsModal
+            {...txDetailsParams}
+            explorerUrl={`${BLOCKCHAIN_EXPLORER_URL}/transaction/${txDetailsParams.transactionHash}`}
+            onDismiss={() => setPermissionModalVisibility(false)}
           />
-        </Box>
-      )}
-      {permissionModalVisible && (
-        <TxDetailsModal
-          {...txDetailsParams}
-          explorerUrl={`${BLOCKCHAIN_EXPLORER_URL}/transaction/${txDetailsParams.transactionHash}`}
-          onDismiss={() => setPermissionModalVisibility(false)}
-        />
-      )}
-      {onConfirmCallback && (
-        <ConfirmModal
-          onConfirm={onConfirmCallback}
-          onDismiss={() => setOnConfirmCallback(null)}
-          renderHeader={() => (
-            <FormattedText
-              size="xxlarge"
-              weight="500"
-              margin={{bottom: 'xsmall'}}
-              id="warning"
-              defaultMessage="Warning!"
-            />
-          )}
-          renderBody={() => (
-            <Box pad={{bottom: 'small'}}>
-              <Markdown
-                components={{
-                  p: {
-                    props: {size: 'medium', color: 'dark-2'},
-                  },
-                }}
-              >
-                {warning}
-              </Markdown>
-            </Box>
-          )}
-          alert
-          confirmText="Turn off"
-        />
-      )}
+        )}
+        {onConfirmCallback && (
+          <ConfirmModal
+            onConfirm={onConfirmCallback}
+            onDismiss={() => setOnConfirmCallback(null)}
+            renderHeader={() => (
+              <FormattedText
+                size="xxlarge"
+                weight="500"
+                margin={{bottom: 'xsmall'}}
+                id="warning"
+                defaultMessage="Warning!"
+              />
+            )}
+            renderBody={() => (
+              <Box pad={{bottom: 'small'}}>
+                <Markdown
+                  components={{
+                    p: {
+                      props: {size: 'medium', color: 'dark-2'},
+                    },
+                  }}
+                >
+                  {warning}
+                </Markdown>
+              </Box>
+            )}
+            alert
+            confirmText="Turn off"
+          />
+        )}
+      </Box>
     </Box>
   );
 };
@@ -328,6 +346,7 @@ UseCase.defaultProps = {
   warning: '',
   required: '',
   isLast: false,
+  highlighted: false,
 };
 
 UseCase.propTypes = {
@@ -348,6 +367,7 @@ UseCase.propTypes = {
   required: PropTypes.string,
   warning: PropTypes.string,
   isLast: PropTypes.bool,
+  highlighted: PropTypes.bool,
 };
 
 export default UseCase;

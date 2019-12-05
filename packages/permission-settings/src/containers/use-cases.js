@@ -14,7 +14,7 @@ import Activity from '../state/activity';
 
 function ManageDataDetailsContainer({
   match: {
-    params: {categoryId, useCaseId},
+    params: {categoryId},
   },
 }) {
   const {
@@ -30,7 +30,10 @@ function ManageDataDetailsContainer({
   );
   const hasAnimated = useDeferredValue(false, true, 1000);
 
-  useEffect(() => fetch(categoryId), [categoryId, fetch]);
+  useEffect(() => {
+    fetch(categoryId);
+  }, [categoryId, fetch]);
+
   useEffect(() => {
     if (!shouldDisplay && hasAnimated) {
       setShouldDisplay(true);
@@ -75,33 +78,24 @@ function ManageDataDetailsContainer({
               ...u,
               fetching: u.fetching || useCasesInProgress.includes(u.id),
               txDetailsParams: {
-                blockChainMessage: R.path(['activity', 'msg'], u),
+                blockChainMessage: R.path(['txDetails', 'msg'], u),
                 blockChainMessageParams: [
                   {
-                    description: R.path(['activity', 'payload', 'useCase'], u),
+                    description: R.path(['name'], u),
                     name: 'useCaseId',
-                    value: R.path(['activity', 'payload', 'useCaseId'], u),
+                    value: R.path(['id'], u),
                   },
                   {
                     description: 'Your Blockchain ID',
                     name: 'sender',
-                    value: R.path(
-                      ['activity', 'txDetails', 'params', 'sender'],
-                      u,
-                    ),
+                    value: R.path(['txDetails', 'params', 'sender'], u),
                   },
                 ],
-                blockNumber: R.path(
-                  ['activity', 'txDetails', 'blockNumber'],
-                  u,
-                ),
-                date: new Date(
-                  R.path(['activity', 'date'], u),
-                ).toLocaleString(),
-                transactionHash: R.path(['activity', 'txDetails', 'hash'], u),
+                blockNumber: R.path(['txDetails', 'blockNumber'], u),
+                date: new Date(R.path(['createdAt'], u)).toLocaleString(),
+                transactionHash: R.path(['txDetails', 'hash'], u),
               },
             }))}
-            highlightedUseCaseId={useCaseId}
             onToggle={id =>
               toggle(id).then(() =>
                 Promise.all([fetch(categoryId), fetchActivity()]),

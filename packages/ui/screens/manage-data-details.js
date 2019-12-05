@@ -206,8 +206,6 @@ export default function ManageDataDetails({
   );
 }
 
-ManageDataDetails.defaultProps = {};
-
 ManageDataDetails.propTypes = {
   title: string.isRequired,
   categoryId: string.isRequired,

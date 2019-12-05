@@ -1,7 +1,7 @@
 import {useState, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 
-import {getRequests} from '../services/requests';
+import * as requestsService from '../services/requests';
 import useFetch from '../utils/use-fetch';
 import User from './user';
 
@@ -40,14 +40,28 @@ export function useRequests() {
     [setEmails, userId],
   );
 
-  const fetcher = useCallback(() => getRequests(userId, fetch), [
-    userId,
-    fetch,
-  ]);
+  const fetcher = useCallback(
+    () => requestsService.getRequests(userId, fetch),
+    [userId, fetch],
+  );
+
+  const createRequestFetcher = useCallback(
+    ({action, dataPointGroupIds}) =>
+      requestsService.createRequest(userId, action, dataPointGroupIds, fetch),
+    [userId, fetch],
+  );
+  const {
+    fetching: createRequestFetching,
+    error: createRequestError,
+    fetch: createRequest,
+  } = useFetch(createRequestFetcher);
 
   return {
     requests,
     ...useFetch(fetcher, onFetch),
+    createRequestFetching,
+    createRequestError,
+    createRequest,
   };
 }
 

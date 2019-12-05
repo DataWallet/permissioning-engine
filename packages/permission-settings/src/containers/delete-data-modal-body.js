@@ -1,8 +1,8 @@
 import React, {useState, useEffect} from 'react';
+import * as R from 'ramda';
 import {Box, Text, Collapsible} from 'grommet';
 import Button from '@datawallet/ui/components/button';
-import User from '../state/user';
-import {getUseCasesToBeDisabled} from '../state/data-point-groups';
+import UseCases from '../state/use-cases';
 
 function humanJoinArray(array) {
   return array.length === 0
@@ -14,24 +14,42 @@ function humanJoinArray(array) {
 }
 
 export default function DeleteDataModalBody({dataPointGroups}) {
-  const {userId, fetch} = User.useContainer();
+  const {useCases, fetch, fetching} = UseCases.useContainer();
   const [showMore, setShowMore] = useState(false);
-  const [useCases, setUseCases] = useState([]);
+
+  useEffect(() => {
+    fetch();
+  }, [fetch]);
 
   const dataPointGroupIds = dataPointGroups.map(x => x.id);
-  useEffect(() => {
-    function fetchUseCases() {
-      return getUseCasesToBeDisabled({
-        dataPointGroupIds,
-        userId,
-        full: true,
-        fetch,
-      }).then(useCasesWithGroups =>
-        setUseCases(useCasesWithGroups.map(({useCase}) => useCase)),
+  const relevantUseCases = useCases
+    .filter(uc => {
+      const useCaseDataPointGroupIds = uc.dataPointGroups.map(dpg => dpg.id);
+      return (
+        R.intersection(useCaseDataPointGroupIds, dataPointGroupIds).length > 0
       );
-    }
-    fetchUseCases();
-  }, [].concat(dataPointGroupIds, userId)); // eslint-disable-line react-hooks/exhaustive-deps
+    })
+    .filter(
+      uc =>
+        uc.isOptedIn === true ||
+        (uc.isOptedIn === null && uc.defaultSetting === true),
+    );
+
+  if (fetching) {
+    return null;
+  }
+
+  if (relevantUseCases.length === 0) {
+    return (
+      <Box>
+        <Text>
+          You are about to delete{' '}
+          <strong>{humanJoinArray(dataPointGroups.map(x => x.name))}</strong> .
+          This may affect your ability to use our product.
+        </Text>
+      </Box>
+    );
+  }
 
   return (
     <Box>
@@ -56,8 +74,10 @@ export default function DeleteDataModalBody({dataPointGroups}) {
       <Box flex={{grow: 1}} pad={{horizontal: 'medium'}}>
         <Collapsible open={showMore}>
           <Box direction="column" gap="small" pad={{bottom: 'medium'}}>
-            {useCases &&
-              useCases.map(x => x.name).map(name => <Text>&bull; {name}</Text>)}
+            {relevantUseCases &&
+              relevantUseCases
+                .map(x => x.name)
+                .map(name => <Text>&bull; {name}</Text>)}
           </Box>
         </Collapsible>
       </Box>

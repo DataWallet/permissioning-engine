@@ -1,8 +1,7 @@
 import {Router} from 'express';
 import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
-
-import fetch from '../reading-service-fetch';
+import {getDataPointGroups} from '../use-cases/models/data-point-group';
 
 const router = Router();
 
@@ -11,9 +10,7 @@ router.get(
   '/',
   wrapRoute(async (req, res) => {
     const {companyId} = req.user;
-    const response = await fetch(`data-point-groups`, {
-      companyId,
-    });
+    const response = await getDataPointGroups({companyId});
     res.json(response);
   }),
 );

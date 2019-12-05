@@ -7,7 +7,6 @@ import {
   createRequest,
   getRequest,
 } from '../models/request';
-import {createActivityRow} from '../../activity/models/activity';
 
 export default async function updateRequest(message, {accept, reject}, {log}) {
   const report = CosmosUpdateRequestStatusOK.validate(message);
@@ -26,7 +25,7 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
     error,
     requestId,
     status,
-    txDetails,
+    // txDetails,
     userId,
   } = CosmosUpdateRequestStatusOK.parse(message);
 
@@ -44,18 +43,6 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
   } else {
     await updateRequestRow(requestId, status, downloadURL, error);
   }
-
-  const {dataPointGroupIds, action: type} = request;
-  await createActivityRow({
-    userId,
-    payload: {
-      dataPointGroupIds,
-      type,
-      requestId,
-      status,
-    },
-    txDetails,
-  });
 
   accept();
 }

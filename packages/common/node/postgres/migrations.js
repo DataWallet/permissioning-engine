@@ -21,11 +21,9 @@ const updateLastMigrationAndClose = async ({
     );
   }
 
-  if (appliedMigrations === 0) {
-    logger(`${chalk.whiteBright('No migrations were applied')}\n`);
-  } else if (appliedMigrations === 1) {
+  if (appliedMigrations === 1) {
     logger(`${chalk.whiteBright('1 migration was applied')}\n`);
-  } else {
+  } else if (appliedMigrations > 1) {
     logger(
       `${chalk.whiteBright(`${appliedMigrations} migrations were applied`)}\n`,
     );
@@ -39,7 +37,6 @@ const migrate = async (schema, migrationsFolder, logger = console.log) => {
     );
   }
 
-  logger(`${chalk.cyan('Running migrations:')}\n`);
   const trimmedSchema = schema.split('.')[0];
 
   await query('CREATE EXTENSION IF NOT EXISTS citext WITH SCHEMA public');
@@ -62,12 +59,6 @@ const migrate = async (schema, migrationsFolder, logger = console.log) => {
     ? result.rows[0].last_completed_migration
     : 0;
   let migrationId = nextMigrationToRun;
-
-  logger(
-    `${chalk.whiteBright(
-      `Last applied migration was: ${nextMigrationToRun}`,
-    )}\n`,
-  );
 
   let appliedMigrations = 0;
 
@@ -96,12 +87,6 @@ const migrate = async (schema, migrationsFolder, logger = console.log) => {
       }
       logger(`Applying ${fileName}... ${chalk.green('OK')}\n`);
       appliedMigrations += 1;
-    } else {
-      logger(
-        `${chalk.yellow(
-          `Skipping ${fileName} as it was already applied...`,
-        )}\n`,
-      );
     }
   }
 

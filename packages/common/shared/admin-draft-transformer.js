@@ -1,4 +1,16 @@
-import {pick} from 'ramda';
+import {pick, map} from 'ramda';
+
+const safeMapNestedItems = map(
+  /**
+   * @param {string|{id: string}} item
+   */
+  item => {
+    if (typeof item === 'string') {
+      return item;
+    }
+    return item.id;
+  },
+);
 
 const cosmosUseCaseCategory = ({
   id,
@@ -30,7 +42,7 @@ const cosmosUseCase = ({
   warningMessage,
   requiredMessage,
   useCaseCategoryId,
-  dataPointGroups,
+  dataPointGroups: safeMapNestedItems(dataPointGroups),
   name: title,
 });
 
@@ -52,7 +64,7 @@ const cosmosDataPointGroups = ({
   description,
   externalId,
   ccpaPITag,
-  dataSources,
+  dataSources: safeMapNestedItems(dataSources),
   name: title,
 });
 const cosmosDataDisplayOrder = [

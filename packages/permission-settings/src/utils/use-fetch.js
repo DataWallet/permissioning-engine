@@ -1,13 +1,19 @@
 import {useState, useCallback} from 'react';
+import * as R from 'ramda';
 
-export default function useFetch(fetcher, onResponse) {
+/**
+ * @template T
+ * @param {(...any) => Promise<T>} fetcher
+ * @param {(arg0: T) => void} onResponse
+ */
+export default function useFetch(fetcher, onResponse = R.always(null)) {
   const [fetching, setFetching] = useState(false);
   const [error, setError] = useState(null);
 
   const fetch = useCallback(
     (...args) => {
       setFetching(true);
-      fetcher(...args)
+      return fetcher(...args)
         .then(res => {
           onResponse(res);
           setFetching(false);

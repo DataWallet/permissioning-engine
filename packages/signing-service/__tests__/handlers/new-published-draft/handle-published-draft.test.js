@@ -42,14 +42,20 @@ test('handlePublishedDraft', async t => {
 
   //Define Draft ----------------------------------------
 
-  dataPointGroup1Draft.dataSources = [dataSource2];
-  dataPointGroup4Draft.dataSources = [dataSource2];
-  dataPointGroup5Draft.dataSources = [dataSource3];
-  dataPointGroup6Draft.dataSources = [dataSource2, dataSource3];
+  dataPointGroup1Draft.dataSources = R.pluck('id', [dataSource2]);
+  dataPointGroup4Draft.dataSources = R.pluck('id', [dataSource2]);
+  dataPointGroup5Draft.dataSources = R.pluck('id', [dataSource3]);
+  dataPointGroup6Draft.dataSources = R.pluck('id', [dataSource2, dataSource3]);
 
-  useCase1Draft.dataPointGroups = [dataPointGroup1Draft, dataPointGroup6Draft];
-  useCase3Draft.dataPointGroups = [dataPointGroup6Draft];
-  useCase4Draft.dataPointGroups = [dataPointGroup4Draft, dataPointGroup5Draft];
+  useCase1Draft.dataPointGroups = R.pluck('id', [
+    dataPointGroup1Draft,
+    dataPointGroup6Draft,
+  ]);
+  useCase3Draft.dataPointGroups = R.pluck('id', [dataPointGroup6Draft]);
+  useCase4Draft.dataPointGroups = R.pluck('id', [
+    dataPointGroup4Draft,
+    dataPointGroup5Draft,
+  ]);
 
   const draft = {
     categories: [],
@@ -82,38 +88,44 @@ test('handlePublishedDraft', async t => {
     .returns([
       {
         dataPointGroup: dataPointGroup1Current,
-        dataSources: [dataSource1, dataSource2],
+        dataSources: R.pluck('id', [dataSource1, dataSource2]),
       },
       {
         dataPointGroup: dataPointGroup2Current,
-        dataSources: [dataSource1, dataSource2],
+        dataSources: R.pluck('id', [dataSource1, dataSource2]),
       },
       {
         dataPointGroup: dataPointGroup3Current,
-        dataSources: [],
+        dataSources: R.pluck('id', []),
       },
       {
         dataPointGroup: dataPointGroup4Current,
-        dataSources: [],
+        dataSources: R.pluck('id', []),
       },
       {
         dataPointGroup: dataPointGroup5Current,
-        dataSources: [dataSource2],
+        dataSources: R.pluck('id', [dataSource2]),
       },
     ]);
 
   const getUseCases = sinon.stub(useCaseMethods, 'getUseCases').returns([
     {
       useCase: useCase1Current,
-      dataPointGroups: [dataPointGroup1Current, dataPointGroup2Current],
+      dataPointGroups: R.pluck('id', [
+        dataPointGroup1Current,
+        dataPointGroup2Current,
+      ]),
     },
     {
       useCase: useCase2Current,
-      dataPointGroups: [dataPointGroup3Current],
+      dataPointGroups: R.pluck('id', [dataPointGroup3Current]),
     },
     {
       useCase: useCase3Current,
-      dataPointGroups: [dataPointGroup4Current, dataPointGroup5Current],
+      dataPointGroups: R.pluck('id', [
+        dataPointGroup4Current,
+        dataPointGroup5Current,
+      ]),
     },
   ]);
 

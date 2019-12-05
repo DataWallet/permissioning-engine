@@ -35,9 +35,17 @@ export function useUseCaseCategory() {
       ),
     );
     if (useCase.optedIn) {
-      await optOutFromUseCases(userId, [useCase.id], fetch);
+      await optOutFromUseCases(
+        userId,
+        [{publicId: useCase.publicId, id: useCase.id}],
+        fetch,
+      );
     } else {
-      await optInToUseCases(userId, [useCase.id], fetch);
+      await optInToUseCases(
+        userId,
+        [{publicId: useCase.publicId, id: useCase.id}],
+        fetch,
+      );
     }
     await sleep(6000);
     setCategory(R.assocPath(['useCases', useCase.id, 'fetching'], false));
@@ -55,26 +63,7 @@ export function useUseCaseCategory() {
     userId,
     fetch,
   ]);
-  const onFetch = useCallback(
-    R.compose(
-      setCategory,
-      R.evolve({
-        useCases: R.reduce((acc, val) => {
-          const fetching = useCasesInProgress.includes(val.id);
-          return R.assoc(
-            val.id,
-            {
-              ...val,
-              fetching,
-              optedIn: fetching ? !val.optedIn : val.optedIn,
-            },
-            acc,
-          );
-        }, {}),
-      }),
-    ),
-    [useCasesInProgress],
-  );
+  const onFetch = useCallback(setCategory, [useCasesInProgress]);
 
   return {
     category,

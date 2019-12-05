@@ -4,8 +4,8 @@ import Content from '@datawallet/ui/components/permissioning-app/content';
 import {Box, Heading} from 'grommet';
 
 import Activity from '../state/activity';
-import DataPointGroups from '../state/data-point-groups';
 import Company from '../state/company';
+import DataPointGroups from '../state/data-point-groups';
 
 /**
  *
@@ -14,7 +14,7 @@ import Company from '../state/company';
  */
 function findDataPointGroupName(dataPointGroups) {
   return id => {
-    const group = (dataPointGroups || []).find(x => x.id === id);
+    const group = (dataPointGroups || []).find(x => x.publicId === id);
     if (!group) {
       return null;
     }
@@ -55,11 +55,17 @@ function ActivityDisplay() {
     fetch: fetchDataPointGroups,
     dataPointGroups,
   } = DataPointGroups.useContainer();
-  const {error, fetch, fetching, activity} = Activity.useContainer();
+  const {
+    error,
+    fetch: fetchActivity,
+    fetching,
+    activity,
+  } = Activity.useContainer();
+
   useEffect(() => {
-    fetch();
+    fetchActivity();
     fetchDataPointGroups();
-  }, [fetch, fetchDataPointGroups]);
+  }, [fetchActivity, fetchDataPointGroups]);
 
   if (fetching && !activity) {
     return (
@@ -89,33 +95,34 @@ function ActivityDisplay() {
 
   return (
     <ActivityScreen
-      activities={(activity || []).map(a => ({
-        ...a,
-        dataPointGroups: (a.dataPointGroups || []).map(
-          findDataPointGroupName(dataPointGroups),
-        ),
-        txDetailsParams: {
-          blockChainId: a.txDetails.sender,
-          blockChainMessage: a.txDetails.msg,
-          blockChainMessageParams: Object.entries(a.txDetails.params).map(
-            ([name, value]) => ({
-              description: makeDescription({
+      activities={(activity || []).map(a => {
+        const txDetails = a.txDetails || {};
+        return {
+          ...a,
+          dataPointGroups: (a.dataPointGroups || []).map(dpg => dpg.name),
+          txDetailsParams: {
+            blockChainId: txDetails.sender,
+            blockChainMessage: txDetails.msg,
+            blockChainMessageParams: Object.entries(txDetails.params || []).map(
+              ([name, value]) => ({
+                description: makeDescription({
+                  name,
+                  activity: a,
+                  dataPointGroups,
+                  companyName: (publicData || {}).name,
+                }),
                 name,
-                activity: a,
-                dataPointGroups,
-                companyName: (publicData || {}).name,
+                value,
               }),
-              name,
-              value,
-            }),
-          ),
-          blockNumber: a.txDetails.blockNumber,
-          date: a.date,
-          transactionHash: a.txHash,
-          useCaseId: a.useCaseId,
-          useCaseName: a.useCase,
-        },
-      }))}
+            ),
+            blockNumber: txDetails.blockNumber,
+            date: a.date,
+            transactionHash: txDetails.hash,
+            useCaseId: a.useCaseId,
+            useCaseName: a.useCase,
+          },
+        };
+      })}
     />
   );
 }
