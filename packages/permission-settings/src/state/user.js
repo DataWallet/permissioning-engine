@@ -11,18 +11,32 @@ const data = jsonwebtoken.decode(token);
 export function useUser() {
   const [emails, setEmails] = useState([data.email]);
   const [phones, setPhones] = useState([data.phone]);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  const fetchWithBearer = useCallback((url, options = {}) => {
-    const {headers, ...rest} = options;
-    return fetch(`${BACK_END_URL}/${url}`, {
-      headers: {
-        ...(headers || {}),
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json',
-      },
-      ...rest,
-    });
-  }, []);
+  const fetchWithBearer = useCallback(
+    async (url, options = {}) => {
+      if (!isLoggedIn) {
+        await fetch(`${BACK_END_URL}/users/login`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
+        });
+        setIsLoggedIn(true);
+      }
+      const {headers, ...rest} = options;
+      return fetch(`${BACK_END_URL}/${url}`, {
+        headers: {
+          ...(headers || {}),
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        ...rest,
+      });
+    },
+    [isLoggedIn, setIsLoggedIn],
+  );
 
   return {
     idToken: token,

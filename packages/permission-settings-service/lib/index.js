@@ -11,6 +11,7 @@ import choicesRoutes from './services/choices/routes';
 import dataPointGroupsRoutes from './services/data-point-groups/routes';
 import useCaseRoutes from './services/use-cases/routes';
 import requestRoutes from './services/requests/routes';
+import userRoutes from './services/user/routes';
 import * as config from './config';
 import * as strategies from './strategies';
 import handleNewRequest from './services/requests/handlers/new-request';
@@ -46,6 +47,8 @@ createExpressApp({
   .then(app => {
     app.use('/permissions/data-point-groups', dataPointGroupsRoutes);
     app.use('/permissions/use-cases', useCaseRoutes);
+
+    app.use('/users', userRoutes);
 
     // TODO don't mount these under /users
     app.use('/users', activityRoutes);
