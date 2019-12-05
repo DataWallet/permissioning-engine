@@ -95,7 +95,12 @@ export function deleteDataSourceMessagesFromDiff(d) {
 }
 
 export const extractNestedIds = (path, data) =>
-  R.pluck('id', R.path(path, data));
+  R.map(item => {
+    if (typeof item === 'string') {
+      return item;
+    }
+    return R.prop('id', item);
+  }, R.path(path, data));
 
 export const dataPointGroupsToDataPointGroupIdsXDataSourceIds = R.chain(
   dataPointGroup =>
