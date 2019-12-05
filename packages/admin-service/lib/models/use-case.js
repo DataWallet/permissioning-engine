@@ -116,11 +116,11 @@ export async function create({
       `,
       [
         title,
-        shortDescription,
-        longDescription,
-        optInByDefault,
-        warningMessage,
-        requiredMessage,
+        shortDescription || null, // prevent saving empty string
+        longDescription || null, // prevent saving empty string
+        Boolean(optInByDefault),
+        warningMessage || null, // prevent saving empty string
+        requiredMessage || null, // prevent saving empty string
         useCaseCategoryId,
         companyId,
       ],
@@ -178,11 +178,11 @@ export async function edit({
       [
         id,
         title,
-        shortDescription,
-        longDescription,
-        optInByDefault,
-        warningMessage,
-        requiredMessage,
+        shortDescription || null, // prevent saving empty string
+        longDescription || null, // prevent saving empty string
+        Boolean(optInByDefault),
+        warningMessage || null, // prevent saving empty string
+        requiredMessage || null, // prevent saving empty string
       ],
     );
 

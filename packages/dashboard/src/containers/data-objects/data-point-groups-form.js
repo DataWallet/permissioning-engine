@@ -16,6 +16,9 @@ const DEFAULT_FORM = {
   externalId: '',
   ccpaPITag: '',
   selectedDataSources: [],
+  optInByDefault: false,
+  warningMessage: null,
+  requiredMessage: null,
 };
 
 function DataPointGroups({

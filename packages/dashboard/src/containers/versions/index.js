@@ -1,7 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import {Route, Redirect} from 'react-router-dom';
 import {withRouter} from 'react-router';
-import draftTransformer from '@datawallet/common/shared/admin-draft-transformer';
 import * as R from 'ramda';
 
 import useInterval from '@datawallet/ui/hooks/use-interval';
@@ -157,24 +156,14 @@ function DeployContainer({history: {push: redirect}}) {
     };
     if (!R.equals(diff, newDiff) && Object.keys(newDiff).length) {
       setDiff(newDiff);
-      setDraftJson(
-        draftTransformer(
-          {
-            draftJson: {
-              categories: R.values(categories),
-              useCases: R.values(allUseCases),
-              dataSources: R.values(dataSources),
-              dataPointGroups: R.values(dataPointGroups),
-              personalization: company.personalization,
-              settings: company.settings,
-            },
-            id: 'tempid',
-            userId: 'tempid',
-            companyId: 'tempid',
-          },
-          dataDisplayOrder,
-        ),
-      );
+      setDraftJson({
+        categories: R.values(categories),
+        useCases: R.values(allUseCases),
+        dataSources: R.values(dataSources),
+        dataPointGroups: R.values(dataPointGroups),
+        personalization: company.personalization,
+        settings: company.settings,
+      });
     }
   }, [
     diff,
@@ -230,6 +219,7 @@ function DeployContainer({history: {push: redirect}}) {
         description={form.description}
         diff={diff}
         draftJson={draftJson}
+        dataDisplayOrder={dataDisplayOrder}
         onDeployClick={onDeploy}
         deploying={fetchingDraft}
         ready={!fetchingEverything}
