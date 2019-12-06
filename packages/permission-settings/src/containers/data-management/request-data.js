@@ -55,12 +55,13 @@ function RequestDataContainer() {
         onDataPointChange={onDataPointChange}
         requestType="Download"
         onSubmit={() => {
-          onDownloadSelected().then(() =>
+          onDownloadSelected().then(() => {
+            setSelectedIds([]);
             notify({
               message: 'Download request submitted!',
               type: 'SUCCESS',
-            }),
-          );
+            });
+          });
         }}
       />
     </>

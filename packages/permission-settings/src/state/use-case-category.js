@@ -18,16 +18,13 @@ export function useUseCaseCategory() {
   const [useCasesInProgress, setUseCasesInProgress] = useState([]);
 
   async function toggle(useCase) {
-    setCategory(
-      R.evolve({
-        useCases: {
-          [useCase.id]: {
-            fetching: R.T,
-            optedIn: R.not,
-          },
-        },
-      }),
-    );
+    setCategory(({useCases, ...oldCategory}) => ({
+      ...oldCategory,
+      useCases: useCases.map(x =>
+        x.id === useCase.id ? {...x, fetching: true, optedIn: !x.optedIn} : x,
+      ),
+    }));
+
     setUseCasesInProgress(
       R.pipe(
         R.concat([useCase.id]),
@@ -48,7 +45,12 @@ export function useUseCaseCategory() {
       );
     }
     await sleep(6000);
-    setCategory(R.assocPath(['useCases', useCase.id, 'fetching'], false));
+    setCategory(({useCases, ...oldCategory}) => ({
+      ...oldCategory,
+      useCases: useCases.map(x =>
+        x.id === useCase.id ? {...x, fetching: false} : x,
+      ),
+    }));
     setUseCasesInProgress(
       R.filter(
         R.pipe(

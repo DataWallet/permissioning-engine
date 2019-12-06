@@ -67,12 +67,13 @@ function DeleteDataContainer() {
         <ConfirmModal
           onDismiss={() => setShowModal(false)}
           onConfirm={() => {
-            onDeleteSelected().then(() =>
+            onDeleteSelected().then(() => {
+              setSelectedIds([]);
               notify({
                 message: 'Delete request submitted!',
                 type: 'SUCCESS',
-              }),
-            );
+              });
+            });
             setShowModal(false);
           }}
           renderHeader={() => (
