@@ -51,7 +51,7 @@ export async function saveSettings({
  * requestId: string
  * companyId: string
  * userId: string
- * dataPoints: any[]
+ * dataPoints: string[]
  * lookupData?: {emails: string[], phones:[], addresses: any[]}
  * correlationId: string
  * }} param0
@@ -116,16 +116,15 @@ export async function openTask({
   }
 
   await createPendingRequest({
-    correlationId,
     externalId,
-    serviceName: PROVIDER_NAME,
     requestId,
-    companyId,
     userId,
+    companyId,
+    correlationId,
+    serviceName: PROVIDER_NAME,
+    dataPointGroupIds: dataPoints,
+    lookupData,
     metadata: {
-      action,
-      dataPointGroupIds: dataPoints,
-      lookupData,
       last_status: statuses.find(
         x => x.name === actionSettings.settings.initialStatus,
       ).id,

@@ -55,7 +55,7 @@ async function fetchPendingRequest(req, res, next) {
     body: {requestId, action},
   } = req;
   const request = await getPendingRequest(requestId);
-  if (!request || action !== request.metadata.action) {
+  if (!request) {
     log('Request not found. Was it already processed?');
     res.status(404).json(`Unable to find request with id ${requestId}`);
     return;

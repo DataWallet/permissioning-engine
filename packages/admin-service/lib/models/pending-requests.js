@@ -7,16 +7,21 @@ import {postgresSchema} from '../config';
 /**
  *
  * @typedef {{
- * externalId: number
- * serviceName: string
- * requestId: string
- * userId: string
- * companyId: string
- * metadata: {[x: string]: string},
- * createdAt: number
- * updatedAt: number
- * status: string
- * correlationId: string,
+ *  externalId: string,
+ *  requestId: string,
+ *  userId: string,
+ *  companyId: string,
+ *  correlationId: string,
+ *  serviceName: string,
+ *  useCaseId?: string,
+ *  optIn?: boolean,
+ *  action: string,
+ *  dataPointGroupIds?: [string],
+ *  lookupData?: {[x: string]: object},
+ *  metadata?: {[x: string]: string},
+ *  createdAt: number,
+ *  updatedAt?: number,
+ *  status: string
  * }} PendingRequest
  *
  * @returns {PendingRequest}
@@ -28,15 +33,20 @@ const pendingRequest = row => {
 
   return {
     externalId: row.external_id,
-    serviceName: row.service_name,
     requestId: row.request_id,
     userId: row.user_id,
     companyId: row.company_id,
+    correlationId: row.correlation_id,
+    serviceName: row.service_name,
+    useCaseId: row.use_case_id,
+    optIn: row.opt_in,
+    action: row.action,
+    dataPointGroupIds: row.data_point_group_ids,
+    lookupData: row.lookup_data,
     metadata: row.metadata,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     status: row.status,
-    correlationId: row.correlation_id,
   };
 };
 
@@ -102,30 +112,72 @@ export async function getByRequestId(id) {
   return pendingRequest(result.rows[0]);
 }
 
+/**
+ * @param {{
+ *  externalId: string,
+ *  requestId: string,
+ *  userId: string,
+ *  companyId: string,
+ *  correlationId: string,
+ *  serviceName: string,
+ *  useCaseId?: string,
+ *  optIn?: boolean,
+ *  action?: string,
+ *  dataPointGroupIds?: string[],
+ *  lookupData?: {[x: string]: object},
+ *  metadata?: {[x: string]: string},
+ * }} options
+ */
 export async function create({
   externalId,
-  serviceName,
   requestId,
   userId,
   companyId,
-  metadata = {},
   correlationId,
+  serviceName,
+  useCaseId,
+  optIn,
+  action,
+  dataPointGroupIds,
+  lookupData,
+  metadata,
 }) {
   const result = await query(
     `INSERT INTO ${postgresSchema}pending_requests
-    (external_id, service_name, request_id, user_id, company_id, metadata, created_at, correlation_id)
-    VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+    (
+      external_id,
+      request_id,
+      user_id,
+      company_id,
+      correlation_id,
+      service_name,
+      use_case_id,
+      opt_in,
+      action,
+      data_point_group_ids,
+      lookup_data,
+      metadata,
+      created_at,
+      status
+    )
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
     RETURNING *
     `,
     [
       externalId,
-      serviceName,
       requestId,
       userId,
       companyId,
+      correlationId,
+      serviceName,
+      useCaseId,
+      optIn,
+      action,
+      dataPointGroupIds,
+      lookupData,
       metadata,
       new Date(),
-      correlationId,
+      'pending',
     ],
   );
   return pendingRequest(result.rows[0]);

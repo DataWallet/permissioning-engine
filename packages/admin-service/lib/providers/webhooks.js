@@ -65,16 +65,13 @@ async function handleRequest({
 
   await createPendingRequest({
     externalId,
-    serviceName: 'custom',
     requestId,
     userId,
     companyId,
     correlationId,
-    metadata: {
-      action,
-      dataPointGroupIds: dataPoints,
-      lookupData,
-    },
+    serviceName: 'custom',
+    dataPointGroupIds: dataPoints,
+    lookupData,
   });
 
   if (action === ACTIONS.LOOKUP) {
@@ -153,6 +150,7 @@ async function handlePermissionChange({
   const commonOptions = {
     externalId,
     optIn,
+    useCaseId,
     requestId,
     correlationId,
     userId,
@@ -169,11 +167,8 @@ async function handlePermissionChange({
     userId,
     companyId,
     correlationId,
-    action: 'permission_change',
-    metadata: {
-      useCaseId,
-      optIn,
-    },
+    useCaseId,
+    optIn,
   });
 
   return fetch(settings.settings.url, {
