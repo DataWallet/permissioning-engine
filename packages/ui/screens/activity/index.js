@@ -5,7 +5,10 @@ import styled from 'styled-components';
 import {Box, Text, ThemeContext} from 'grommet';
 import KnowledgeSvg from '../../svg/knowledge.svg';
 import TapSvg from '../../svg/tap.svg';
+import TrashSvg from '../../svg/trash.svg';
+import DownloadSvg from '../../svg/download.svg';
 import PermissionSvg from '../../svg/permission.svg';
+import PausedSvg from '../../svg/paused.svg';
 import RoundedBox from '../../components/rounded-box';
 import Content from '../../components/permissioning-app/content';
 import FormattedText from '../../components/formatted-text';
@@ -23,16 +26,53 @@ const StyledLink = styled(Link)`
 
 export default function Activity({companyName, email, activities}) {
   const {global: globalTheme} = useContext(ThemeContext);
-  const activityStatusMessageMap = ({status, action}) => {
-    if (status === 'Resumed' || status === 'Paused') {
+  const activityStatusMessageMap = ({status, action, useCase}) => {
+    if (useCase) {
       return {
-        icon: <PermissionSvg color={globalTheme.colors.primary} />,
-        message: status,
+        message: `${useCase} ${status.toLowerCase()}`,
+        icon:
+          status === 'Paused' ? (
+            <PausedSvg color={globalTheme.colors['dark-3']} />
+          ) : (
+            <PermissionSvg color={globalTheme.colors.primary} />
+          ),
       };
     }
-    return {
-      message: `Requesting permission to ${action} data`,
+    const actionMap = {
+      delete: {
+        pending: {
+          message: 'You requested your data to be deleted',
+          icon: <TrashSvg color={globalTheme.colors['dark-3']} />,
+        },
+        deleted: {
+          message: 'Your data was deleted',
+          icon: <TrashSvg color={globalTheme.colors.success} />,
+        },
+        error: {
+          message: 'Your data could not be deleted',
+          icon: <TrashSvg color={globalTheme.colors.alert} />,
+        },
+      },
+      download: {
+        pending: {
+          message: 'You requested a data download',
+          icon: <DownloadSvg color={globalTheme.colors['dark-3']} />,
+        },
+        'download-ready': {
+          message: 'Your data download is ready',
+          icon: <DownloadSvg color={globalTheme.colors.success} />,
+        },
+        'no-data-found': {
+          message: 'Your requested a data could not be found',
+          icon: <DownloadSvg color={globalTheme.colors.error} />,
+        },
+        error: {
+          message: 'Your data download could not be processed',
+          icon: <DownloadSvg color={globalTheme.colors.error} />,
+        },
+      },
     };
+    return actionMap[action.toLowerCase()][status.toLowerCase()];
   };
   return (
     <Content>
@@ -50,10 +90,10 @@ export default function Activity({companyName, email, activities}) {
                 <FormattedText
                   id="home.title"
                   defaultMessage="Hello"
-                  size="xxlarge"
+                  size="xlarge"
                   weight="bold"
                 />
-                <Text size="xxlarge" weight="bold">
+                <Text size="xlarge" weight="bold">
                   {email}!
                 </Text>
               </Box>
@@ -61,10 +101,10 @@ export default function Activity({companyName, email, activities}) {
                 <FormattedText
                   id="home.title"
                   defaultMessage="Welcome to your "
-                  size="xxlarge"
+                  size="xlarge"
                   weight="bold"
                 />
-                <Text size="xxlarge" weight="bold">
+                <Text size="xlarge" weight="bold">
                   {companyName} Datawallet
                 </Text>
               </Box>
@@ -79,7 +119,7 @@ export default function Activity({companyName, email, activities}) {
                 <Box width="30px" height="30px">
                   <KnowledgeSvg color={globalTheme.colors.primary} />
                 </Box>
-                <StyledLink to="/learn">
+                <StyledLink to="/home/learn">
                   <FormattedText
                     id="landing.learn-more"
                     defaultMessage="Learn about your data rights"
@@ -91,7 +131,7 @@ export default function Activity({companyName, email, activities}) {
                 <Box width="30px" height="30px" color="primary">
                   <TapSvg color={globalTheme.colors.primary} />
                 </Box>
-                <StyledLink to="/contact">
+                <StyledLink to="/home/contact">
                   <FormattedText
                     id="landing.contact"
                     defaultMessage="Get in touch with us"
@@ -107,31 +147,27 @@ export default function Activity({companyName, email, activities}) {
         <RoundedBox
           contentBoxStyle={{width: 'xlarge'}}
           render={() => (
-            <Box pad={{horizontal: 'large', vertical: 'large'}} gap="small">
-              <FormattedText
-                id="home.activities"
-                defaultMessage="Recent activity"
-                size="large"
-                weight={500}
-              />
-            </Box>
-          )}
-        />
+            <Box>
+              <Box
+                border={{side: 'bottom', color: 'light-6'}}
+                pad={{horizontal: 'large', vertical: 'large'}}
+              >
+                <FormattedText
+                  id="home.activities"
+                  defaultMessage="Recent activity"
+                  size="large"
+                  weight={500}
+                />
+              </Box>
 
-        {activities &&
-          activities.map((activity, i) => {
-            const activityMap = activityStatusMessageMap({
-              status: activity.status,
-              action: activity.action,
-            });
-            return (
-              <RoundedBox
-                contentBoxStyle={{width: 'xlarge'}}
-                render={() => (
-                  <Box
-                    pad={{horizontal: 'large', vertical: 'large'}}
-                    gap="medium"
-                  >
+              {activities &&
+                activities.map((activity, i) => {
+                  const activityMap = activityStatusMessageMap({
+                    status: activity.status,
+                    action: activity.action,
+                    ...activity,
+                  });
+                  return (
                     <ActivityRecord
                       key={activity.id}
                       isLast={i === activities.length - 1}
@@ -139,11 +175,11 @@ export default function Activity({companyName, email, activities}) {
                       icon={activityMap.icon}
                       {...activity}
                     />
-                  </Box>
-                )}
-              />
-            );
-          })}
+                  );
+                })}
+            </Box>
+          )}
+        />
       </Box>
     </Content>
   );

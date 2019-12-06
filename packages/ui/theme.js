@@ -70,6 +70,9 @@ export const datawalletTheme = {
       deleted: '#FFE5E6',
       edited: '#EDEDED',
       primary: REPLACEMENTS.primary,
+      success: '#2a742a',
+      error: '#ca5055',
+      detail: '#2a742a',
       text: {
         dark: '#000',
         disabled: '#707070',
