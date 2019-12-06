@@ -136,17 +136,19 @@ ActivityRecord.defaultProps = {
   useCaseCategoryId: '',
   downloadUrl: '',
   icon: null,
+  message: '',
+  isLast: true,
 };
 
 ActivityRecord.propTypes = {
-  date: PropTypes.string.isRequired,
-  message: PropTypes.string.isRequired,
+  date: PropTypes.oneOfType([PropTypes.string, PropTypes.instanceOf(Date)])
+    .isRequired,
+  message: PropTypes.string,
   icon: PropTypes.node,
-  href: PropTypes.string.isRequired,
   useCaseCategoryId: PropTypes.string,
   dataPointGroups: PropTypes.arrayOf(PropTypes.object),
   txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes).isRequired,
-  isLast: PropTypes.bool.isRequired,
+  isLast: PropTypes.bool,
   downloadUrl: PropTypes.string,
 };
 

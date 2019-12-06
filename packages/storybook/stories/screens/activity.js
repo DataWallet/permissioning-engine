@@ -9,7 +9,7 @@ import theme from '../../utils/theme';
 const activities = [
   {
     id: 1,
-    date: '23/08/2019 13:17',
+    date: new Date('2019-12-06T09:29:55.936Z'),
     useCase: 'Direct Email Campaigns',
     status: 'Paused',
     href: '1',
@@ -37,7 +37,7 @@ const activities = [
   },
   {
     id: 2,
-    date: '23/08/2019 13:17',
+    date: new Date('2019-12-06T09:29:55.936Z'),
     useCase: 'Data Download',
     status: 'Requested',
     href: '2',
@@ -65,7 +65,7 @@ const activities = [
   },
   {
     id: 3,
-    date: '23/08/2019 13:17',
+    date: new Date('2019-12-06T09:29:55.936Z'),
     useCase: 'Data Deletion',
     status: 'Complete',
     href: '3',
@@ -93,7 +93,7 @@ const activities = [
   },
   {
     id: 4,
-    date: '23/08/2019 13:17',
+    date: new Date('2019-12-06T09:29:55.936Z'),
     useCase: 'Direct Email Campaigns',
     status: 'Paused',
     href: '4',
@@ -125,6 +125,10 @@ storiesOf('Screens/Activity', module)
   .addDecorator(StoryRouter())
   .add('Default', () => (
     <Container boxBackground="dark-2" theme={theme}>
-      <Activity activities={activities} />
+      <Activity
+        email="asdasds@assd.com"
+        companyName="asdassd"
+        activities={activities}
+      />
     </Container>
   ));
