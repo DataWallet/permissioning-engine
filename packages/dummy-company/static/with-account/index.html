@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- saved from url=(0032)https://my.chevrolet.com/account -->
+<!-- saved from url=(0032) -->
 <html xmlns:ng="http://angularjs.org" lang="en"
   data-useragent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/74.0.3729.169 Safari/537.36"
   data-platform="MacIntel">
@@ -122,8 +122,8 @@
         <div ng-if="hideNavBar" data-oc-layout-header="" class="ng-scope">
           <div class="top-nav-container top-nav-shadow"></div>
           <div class="top-nav-container">
-            <a class="skip-main cmsRich ng-scope" href="https://my.chevrolet.com/account#content"
-              data-translate="skip_to_main_content" data-cms-content-id="skip_to_main_content">Skip to main content</a>
+            <a class="skip-main cmsRich ng-scope" href="#content" data-translate="skip_to_main_content"
+              data-cms-content-id="skip_to_main_content">Skip to main content</a>
             <div class="hamburger-menu" id="mobile-sideNav">
               <button type="button" class="hamburger collapsed ng-isolate-scope" id="hamburger-button"
                 data-toggle="collapse" data-target="#mobile-menu" aria-expanded="false" data-ng-click="scrollToTop()"
@@ -136,103 +136,16 @@
             <div class="brand" data-ng-switch="auth.isAuthenticated" data-oc-layout-header-brand-logo="">
               <!-- ngSwitchWhen: true --><a data-ng-switch-when="true" data-ui-sref="oc.main.vehicleProfile"
                 data-gm-track-link="header:button:brand-logo" data-track-delay="true" data-track-type="o"
-                data-prop10="header:button:chevrolet-logo" class="ng-scope ng-isolate-scope"
-                href="https://my.chevrolet.com/myvehicle">
+                data-prop10="header:button:chevrolet-logo" class="ng-scope ng-isolate-scope" href="#">
                 <img data-translate="" data-translate-attr-src="logo_hd" data-translate-attr-alt="home_ownerCenter"
-                  class="cmsRich ng-scope" data-cms-content-id="" src="../io_car_no_bg.svg" alt="Chevrolet Owner Center"
+                  class="cmsRich ng-scope" data-cms-content-id="" src="../io_car_no_bg.svg" alt="IO Cars Center"
                   style="height: 100%">
               </a><!-- end ngSwitchWhen: -->
               <!-- ngSwitchWhen: false -->
             </div>
             <div
               data-ng-class="{&#39;center-container&#39;: !vm.activeVehicle, &#39;vehicle-container&#39;: vm.activeVehicle}"
-              data-oc-layout-header-vehicle-picker="" class="ng-isolate-scope vehicle-container">
-
-              <!-- No active vehicle -->
-              <!-- ngIf: !vm.activeVehicle -->
-
-              <!-- Unauthorized Active Vehicle -->
-              <!-- ngIf: !vm.loggedIn && vm.activeVehicle -->
-
-              <!-- Authorized Active Vehicle -->
-              <!-- ngIf: (auth.loggedIn() || appini === 'true') && vm.activeVehicle --><span class="dropdown ng-scope"
-                uib-dropdown="" on-toggle="vm.toggle(open)"
-                data-ng-if="(auth.loggedIn() || appini === &#39;true&#39;) &amp;&amp; vm.activeVehicle"
-                auto-close="outsideClick" is-open="vm.open" data-ng-hide="!garageLoaded">
-                <div class="vehicle-current">
-                  <a uib-dropdown-toggle="" data-gm-track-link="header:image:activeVehicle" data-track-delay="true"
-                    data-track-type="o" data-prop10="header:image:Your 2016 Chevrolet Colorado"
-                    class="ng-isolate-scope dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-                    <img role="presentation"
-                      data-ng-src="https://media.chromedata.com/MediaGallery/media/Mjk4NTQ2Xk1lZGlhIEdhbGxlcnk/1pPliZDXpoMKnnFvdgXWizNoP1rn-y-x0sts5qenHHSvPnJmt7Rd1RI0Km57HCiixr13zqwJM7s/cc_2016CHT350005_01_640_GBA.png"
-                      alt="" aria-hidden="true" src="../racing-car.jpg">
-                    <div data-ng-class="{&#39;dropup&#39;: vm.open}">
-                      <span class="active-vehicle-name cmsRich ng-scope"
-                        data-translate="vehiclepicker_activeVehicle_label" data-translate-values="vm.activeVehicle"
-                        data-cms-content-id="vehiclepicker_activeVehicle_label">My Racing Car</span>
-                      <span class="caret"></span>
-                    </div>
-                  </a>
-                </div>
-
-                <div class="dropdown-container uib-dropdown-menu dropdown-menu" data-ng-hide="!garageLoaded">
-                  <div class="title">
-                    <!-- ngIf: vm.vehiclesCount > 1 -->
-                    <!-- ngIf: vm.vehiclesCount  === 1 --><span class="h5 cmsRich ng-scope"
-                      data-ng-if="vm.vehiclesCount  === 1" data-translate="topNav_miniGarage_title"
-                      data-cms-content-id="topNav_miniGarage_title">Your Vehicle</span>
-                    <!-- end ngIf: vm.vehiclesCount  === 1 -->
-                    <a class="icon-ui-close" id="closeButton" href="https://my.chevrolet.com/account"
-                      ng-click="vm.open=false"><span data-translate="default_close_text"
-                        class="sr-only cmsRich ng-scope" data-cms-content-id="default_close_text">Close</span></a>
-                  </div>
-                  <div class="content-container">
-                    <ul class="content">
-                      <!-- ngRepeat: vehicle in vm.vehicles | orderBy:['-_active','_uiCacheLastUpdateDate','_currentMake', 'make', '-year', 'model'] -->
-                      <li
-                        data-ng-repeat="vehicle in vm.vehicles | orderBy:[&#39;-_active&#39;,&#39;_uiCacheLastUpdateDate&#39;,&#39;_currentMake&#39;, &#39;make&#39;, &#39;-year&#39;, &#39;model&#39;]"
-                        class="vehicle ng-scope" ng-hide="$index &gt; 2">
-
-                        <!-- View vehicle profile -->
-                        <a data-ng-click="vm.changeActiveVehicle(vehicle)"
-                          data-ng-class="{&#39;active&#39;:vm.activeVehicle.vehicle_id === vehicle.vehicle_id}"
-                          data-gm-track-link="header:minigarage:viewVehicle" data-track-delay="true" data-track-type="o"
-                          data-prop10="header:minigarage:view vehicle - 2016 Chevrolet Colorado"
-                          class="ng-isolate-scope active">
-                          <img
-                            ng-src="https://media.chromedata.com/MediaGallery/media/Mjk4NTQ2Xk1lZGlhIEdhbGxlcnk/1pPliZDXpoMKnnFvdgXWizNoP1rn-y-x0sts5qenHHSvPnJmt7Rd1RI0Km57HCiixr13zqwJM7s/cc_2016CHT350005_01_640_GBA.png"
-                            alt="" role="presentation" aria-hidden="true"
-                            src="./index_files/cc_2016CHT350005_01_640_GBA.png">
-                          <p data-translate="vehiclepicker_activeVehicle_label" data-translate-values="vehicle"
-                            class="cmsRich ng-scope" data-cms-content-id="vehiclepicker_activeVehicle_label">My
-                            Racing Car</p>
-                          <p data-ng-show="vehicle.vin" class="ng-binding ng-hide"><span
-                              data-translate="garage_label_vin" class="cmsRich ng-scope"
-                              data-cms-content-id="garage_label_vin">VIN:</span> </p>
-                        </a>
-                      </li>
-                      <!-- end ngRepeat: vehicle in vm.vehicles | orderBy:['-_active','_uiCacheLastUpdateDate','_currentMake', 'make', '-year', 'model'] -->
-                    </ul>
-                    <div class="actions inline-buttons">
-                      <button type="button" class="btn btn-secondary ng-isolate-scope ng-binding"
-                        data-ng-click="vm.viewAllVehicles()" data-gm-track-link="header:minigarage:ViewAllVehicles"
-                        data-track-delay="true" data-track-type="o" data-prop10="header:minigarage:View all Vehicles">
-                        <span data-translate="topNav_miniGarage_viewAllLink1" class="cmsRich ng-scope"
-                          data-cms-content-id="topNav_miniGarage_viewAllLink1">View all</span> (1)
-                      </button>
-
-                      <!-- Add vehicle -->
-                      <button type="button" class="btn btn-primary ng-isolate-scope" data-ng-click="vm.addVehicle()"
-                        data-gm-track-link="header:minigarage:AddVehicle" data-track-delay="true" data-track-type="o"
-                        data-prop10="header:minigarage:add vehicle">
-                        <span aria-hidden="true" class="icon-ui-adddot"></span>
-                        <span data-translate="topNav_miniGarage_addVehicleBtn" class="cmsRich ng-scope"
-                          data-cms-content-id="topNav_miniGarage_addVehicleBtn">Add Vehicle</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </span><!-- end ngIf: (auth.loggedIn() || appini === 'true') && vm.activeVehicle -->
+              data-oc-layout-header-vehicle-picker="" class="ng-isolate-scope vehicle-container" style="border: none;">
             </div>
             <div class="top-right-menu-items-container">
               <!-- Items always rendered in header regardless of screen size -->
@@ -257,9 +170,8 @@
                       <li class="title">
                         <span class="h5 cmsRich ng-scope" data-translate="navigation_languagepicker_ownercenter"
                           data-cms-content-id="navigation_languagepicker_ownercenter"></span>
-                        <a class="icon-ui-close" href="https://my.chevrolet.com/account"><span
-                            data-translate="default_close_text" class="sr-only cmsRich ng-scope"
-                            data-cms-content-id="default_close_text">Close</span></a>
+                        <a class="icon-ui-close" href=""><span data-translate="default_close_text"
+                            class="sr-only cmsRich ng-scope" data-cms-content-id="default_close_text">Close</span></a>
                       </li>
                       <li class="inline-buttons margin-bottom-none">
                         <!-- ngRepeat: (key, value) in vm.locales -->
@@ -267,7 +179,7 @@
                           class="padding-bottom-medium inline-button-container ng-scope ng-isolate-scope"
                           data-oc-track-link="header:button:English" data-track-delay="false" data-track-type="o"
                           data-prop10="header:button:English">
-                          <a href="https://my.chevrolet.com/account#" class="btn btn-secondary ng-binding disabled"
+                          <a href="#" class="btn btn-secondary ng-binding disabled"
                             data-ng-class="{&#39;disabled&#39;: vm.current.locale === key}"
                             data-ng-click="vm.changeLocale(key,value)">English</a>
                         </div><!-- end ngRepeat: (key, value) in vm.locales -->
@@ -307,10 +219,10 @@
                       <div class="title">
                         <span class="h5 cmsRich ng-scope" data-translate="navigation_search_label"
                           data-cms-content-id="navigation_search_label">Search</span>
-                        <a class="icon-ui-close ng-isolate-scope" href="https://my.chevrolet.com/account"
-                          data-gm-track-link="header:button:search" data-track-delay="true" data-track-type="o"
-                          data-prop10="header:button:search"><span data-translate="default_close_text"
-                            class="sr-only cmsRich ng-scope" data-cms-content-id="default_close_text">Close</span></a>
+                        <a class="icon-ui-close ng-isolate-scope" href="" data-gm-track-link="header:button:search"
+                          data-track-delay="true" data-track-type="o" data-prop10="header:button:search"><span
+                            data-translate="default_close_text" class="sr-only cmsRich ng-scope"
+                            data-cms-content-id="default_close_text">Close</span></a>
                       </div>
 
                       <ul class="content">
@@ -354,10 +266,10 @@
                     <div class="title">
                       <span class="h5 cmsRich ng-scope" data-translate="topNav_notifications_tabLabel"
                         data-cms-content-id="topNav_notifications_tabLabel">Notifications</span>
-                      <a class="icon-ui-close ng-isolate-scope" href="https://my.chevrolet.com/account"
-                        data-gm-track-link="header:button:notifications" data-track-delay="true" data-track-type="o"
-                        data-prop10="header:button:notifications"><span data-translate="default_close_text"
-                          class="sr-only cmsRich ng-scope" data-cms-content-id="default_close_text">Close</span></a>
+                      <a class="icon-ui-close ng-isolate-scope" href="" data-gm-track-link="header:button:notifications"
+                        data-track-delay="true" data-track-type="o" data-prop10="header:button:notifications"><span
+                          data-translate="default_close_text" class="sr-only cmsRich ng-scope"
+                          data-cms-content-id="default_close_text">Close</span></a>
                     </div>
                     <!-- ngIf: notifications.length === 0 -->
                     <ul class="content ng-scope" ng-if="notifications.length === 0">
@@ -473,7 +385,7 @@
                         data-translate="navigation_vehicle_account_label"
                         data-ng-click="track(navItem.tracking.category, navItem.tracking.childName, navItem.tracking.brand)"
                         data-ui-sref="oc.main.myAccount.template" class="cmsRich ng-scope current"
-                        data-cms-content-id="{{navItem.cmskey}}" href="https://my.chevrolet.com/account">Account and
+                        data-cms-content-id="{{navItem.cmskey}}" href="">Account and
                         Payments</a><!-- end ngIf: navItem.route && !navItem.retryAssociation -->
 
                       <!-- ngIf: navItem.url -->
@@ -1048,10 +960,10 @@
                   <div class="title">
                     <span class="h5 cmsRich ng-scope" data-translate="navigation_search_label"
                       data-cms-content-id="navigation_search_label">Search</span>
-                    <a class="icon-ui-close ng-isolate-scope" href="https://my.chevrolet.com/account"
-                      data-gm-track-link="header:button:search" data-track-delay="true" data-track-type="o"
-                      data-prop10="header:button:search"><span data-translate="default_close_text"
-                        class="sr-only cmsRich ng-scope" data-cms-content-id="default_close_text">Close</span></a>
+                    <a class="icon-ui-close ng-isolate-scope" href="" data-gm-track-link="header:button:search"
+                      data-track-delay="true" data-track-type="o" data-prop10="header:button:search"><span
+                        data-translate="default_close_text" class="sr-only cmsRich ng-scope"
+                        data-cms-content-id="default_close_text">Close</span></a>
                   </div>
 
                   <ul class="content">
@@ -1098,9 +1010,8 @@
                   <li class="title">
                     <span class="h5 cmsRich ng-scope" data-translate="navigation_languagepicker_ownercenter"
                       data-cms-content-id="navigation_languagepicker_ownercenter"></span>
-                    <a class="icon-ui-close" href="https://my.chevrolet.com/account"><span
-                        data-translate="default_close_text" class="sr-only cmsRich ng-scope"
-                        data-cms-content-id="default_close_text">Close</span></a>
+                    <a class="icon-ui-close" href=""><span data-translate="default_close_text"
+                        class="sr-only cmsRich ng-scope" data-cms-content-id="default_close_text">Close</span></a>
                   </li>
                   <li class="inline-buttons margin-bottom-none">
                     <!-- ngRepeat: (key, value) in vm.locales -->
@@ -1108,7 +1019,7 @@
                       class="padding-bottom-medium inline-button-container ng-scope ng-isolate-scope"
                       data-oc-track-link="header:button:English" data-track-delay="false" data-track-type="o"
                       data-prop10="header:button:English">
-                      <a href="https://my.chevrolet.com/account#" class="btn btn-secondary ng-binding disabled"
+                      <a href="#" class="btn btn-secondary ng-binding disabled"
                         data-ng-class="{&#39;disabled&#39;: vm.current.locale === key}"
                         data-ng-click="vm.changeLocale(key,value)">English</a>
                     </div><!-- end ngRepeat: (key, value) in vm.locales -->
@@ -1190,7 +1101,7 @@
                         data-translate="navigation_vehicle_account_label"
                         data-ng-click="track(navItem.tracking.category, navItem.tracking.childName, navItem.tracking.brand)"
                         data-ui-sref="oc.main.myAccount.template" class="cmsRich ng-scope current"
-                        data-cms-content-id="{{navItem.cmskey}}" href="https://my.chevrolet.com/account">Account and
+                        data-cms-content-id="{{navItem.cmskey}}" href="">Account and
                         Payments</a><!-- end ngIf: navItem.route && !navItem.retryAssociation -->
 
                       <!-- ngIf: navItem.url -->
@@ -2253,9 +2164,8 @@
                 <li data-ng-hide="footerCtrl.noPreferred" class="ng-hide">
                   <span data-gm-track-link="Footer:PreferredDealer" data-track-delay="true" data-track-type="o"
                     data-prop10="footer:link:your preferred service dealer" class="ng-isolate-scope">
-                    <a href="https://my.chevrolet.com/account#" class="btn btn-link cmsRich ng-scope" aria-hidden="true"
-                      data-toggle="modal" data-target="#preferredDealerModal"
-                      data-translate="globalFooter_preferredDealer_text"
+                    <a href="#" class="btn btn-link cmsRich ng-scope" aria-hidden="true" data-toggle="modal"
+                      data-target="#preferredDealerModal" data-translate="globalFooter_preferredDealer_text"
                       data-cms-content-id="globalFooter_preferredDealer_text">Your Preferred Service Dealer</a>
                   </span>
                 </li>
@@ -2263,9 +2173,8 @@
                 <li data-ng-show="footerCtrl.noPreferred">
                   <span data-gm-track-link="Footer:FindADealer" data-track-delay="true" data-track-type="o"
                     data-prop10="footer:link:find a dealer" class="ng-isolate-scope">
-                    <a href="https://my.chevrolet.com/account#" class="btn btn-link cmsRich ng-scope"
-                      data-toggle="modal" data-target="#locateDealerModal"
-                      data-translate="globalFooter_locateDealer_text"
+                    <a href="#" class="btn btn-link cmsRich ng-scope" data-toggle="modal"
+                      data-target="#locateDealerModal" data-translate="globalFooter_locateDealer_text"
                       data-cms-content-id="globalFooter_locateDealer_text">Locate A Dealer</a>
                   </span>
                 </li>
@@ -2347,11 +2256,11 @@
               <div class="brand-logo">
                 <span data-gm-track-link="Footer:ExploreBrand" data-track-delay="true" data-track-type="e"
                   data-prop10="footer:link:Chevrolet - explore brand" class="ng-isolate-scope">
-                  <a href="http://www.chevrolet.com/">
+                  <a href="#">
                     <img data-translate="" data-translate-attr-src="footer_logo_hd"
                       data-translate-attr-alt="brandUrlStub_text" class="footer-logo-Chevrolet" role="presentation"
-                      aria-hidden="true" data-cms-content-id="" src="../io_car_no_bg.svg" alt="Chevrolet.com"
-                      style="width: 85px; height: 24px;">
+                      aria-hidden="true" data-cms-content-id="" src="../io_car_no_bg.svg" alt="io_cars.com"
+                      style="position: absolute;bottom: -50px;right: 0;height: 80px;">
                   </a>
                 </span>
               </div>
