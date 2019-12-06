@@ -1,6 +1,6 @@
 import React, {useCallback} from 'react';
 import {Helmet} from 'react-helmet';
-import {Switch, Route} from 'react-router-dom';
+import {Switch, Route, Redirect} from 'react-router-dom';
 
 import {Box, Heading} from 'grommet';
 import {injectIntl} from 'react-intl';
@@ -80,6 +80,8 @@ function App({intl}) {
       >
         <Notification notifications={notifications} onDismiss={clear} />
         <Switch>
+          <Redirect path="/" exact to="/home" />
+
           <Route path="/data" render={DataManagement} />
 
           <Route path="/permissions" exact render={withLayout(Permissions)} />
