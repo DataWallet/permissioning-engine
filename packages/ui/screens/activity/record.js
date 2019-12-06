@@ -30,7 +30,7 @@ const StyledAnchor = styled(Anchor)`
     color: inherit;
   }
   cursor: ${props =>
-    props.downloadUrl || props.useCaseCategoryId ? 'pointer' : 'initial'};
+    props.downloadUrl || props.useCaseCategoryId ? 'pointer' : 'default'};
 `;
 
 const ActivityRecord = ({
@@ -48,6 +48,13 @@ const ActivityRecord = ({
     false,
   );
 
+  let anchorHref = '#';
+  if (downloadUrl) {
+    anchorHref = downloadUrl;
+  }
+  if (useCaseCategoryId) {
+    anchorHref = `/permissions/${useCaseCategoryId}#backTo=/home`;
+  }
   return (
     <Box
       border={{
@@ -58,7 +65,7 @@ const ActivityRecord = ({
       pad={{vertical: 'large'}}
     >
       <StyledAnchor
-        href={downloadUrl || `/permissions/${useCaseCategoryId}#backTo=/home`}
+        href={anchorHref}
         target={downloadUrl ? '_blank' : '_self'}
         downloadUrl={downloadUrl}
         useCaseCategoryId={useCaseCategoryId}
