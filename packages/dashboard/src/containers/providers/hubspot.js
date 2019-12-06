@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 
 import {Route, Redirect} from 'react-router';
 import {withRouter} from 'react-router-dom';
@@ -22,7 +22,22 @@ function HubspotProvider({history}) {
     onDeleteSynced,
     onSaveSynced,
     onCreateProp,
+    fetchApiSettings,
+    fetchAllUseCases,
+    fetchHubspotProps,
   } = Hubspot.useContainer();
+
+  useEffect(() => {
+    fetchApiSettings('hubspot');
+  }, [fetchApiSettings]);
+
+  useEffect(() => {
+    fetchAllUseCases();
+  }, [fetchAllUseCases]);
+
+  useEffect(() => {
+    fetchHubspotProps();
+  }, [fetchHubspotProps]);
 
   function goBack() {
     history.push('/integrations/hubspot/sync');
