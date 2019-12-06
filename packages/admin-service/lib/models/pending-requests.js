@@ -1,3 +1,6 @@
+import snakeCase from 'lodash/snakecase';
+import {string as escapeString} from 'pg-escape';
+
 import {query} from '@datawallet/common/node/postgres/query';
 import {postgresSchema} from '../config';
 
@@ -49,20 +52,31 @@ export async function get(externalId) {
   return pendingRequest(result.rows[0]);
 }
 
+function toRowName(property) {
+  return escapeString(snakeCase(property));
+}
 export async function getWithFilters({
   companyId,
   userId,
   limit = 50,
   page = 0,
+  sort,
+  desc,
 }) {
   let queryString = `SELECT *
-  FROM ${postgresSchema}pending_requests
-  WHERE company_id = $1`;
+    FROM ${postgresSchema}pending_requests
+    WHERE company_id = $1`;
   const values = [companyId];
 
   if (userId) {
-    queryString += `AND user_id = $${values.length + 1}`;
+    queryString += `
+      AND user_id = $${values.length + 1}`;
     values.push(userId);
+  }
+
+  if (sort) {
+    queryString += `
+      ORDER BY ${toRowName(sort)} ${desc ? 'DESC' : 'ASC'}`;
   }
 
   queryString += `
