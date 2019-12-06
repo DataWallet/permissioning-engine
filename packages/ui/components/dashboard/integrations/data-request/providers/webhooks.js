@@ -289,12 +289,10 @@ LookupRequests.propTypes = {
   companyName: string.isRequired,
 };
 
-const PermissionsBaseId = `integrations.providers.webhooks.permissions`;
 export function Permissions({
   generatedSuccessURL,
   userChosenURL,
   onChangeURL,
-  payloadExample,
   inputError,
 }) {
   return (
@@ -356,6 +354,5 @@ Permissions.propTypes = {
   generatedSuccessURL: string.isRequired,
   userChosenURL: string.isRequired,
   onChangeURL: func.isRequired,
-  payloadExample: string.isRequired,
   inputError: string,
 };

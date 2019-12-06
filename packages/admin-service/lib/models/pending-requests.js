@@ -1,4 +1,4 @@
-import snakeCase from 'lodash/snakecase';
+import snakeCase from 'lodash/snakeCase';
 import {string as escapeString} from 'pg-escape';
 
 import {query} from '@datawallet/common/node/postgres/query';

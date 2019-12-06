@@ -11,7 +11,6 @@ import {
   DeletionRequests,
   LookupRequests,
   DownloadRequests,
-  Permissions,
 } from '@datawallet/ui/components/dashboard/integrations/data-request/providers/webhooks';
 import User from '../../state/user';
 import Company from '../../state/company';

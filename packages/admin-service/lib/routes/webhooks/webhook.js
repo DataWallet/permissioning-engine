@@ -52,7 +52,7 @@ function verifyRequest(req, res, next) {
 
 async function fetchPendingRequest(req, res, next) {
   const {
-    body: {requestId, action},
+    body: {requestId},
   } = req;
   const request = await getPendingRequest(requestId);
   if (!request) {
@@ -240,14 +240,7 @@ router.post('/:companyId/deleted', async (req, res) => {
 });
 
 router.post('/:companyId/changed', async (req, res) => {
-  const {
-    companyId,
-    requestId,
-    userId,
-    correlationId,
-    externalId,
-    useCaseId,
-  } = req.body;
+  const {externalId} = req.body;
   const status = 'fulfilled';
   await fulfillPendingRequest({externalId, status});
   res.status(204).send();

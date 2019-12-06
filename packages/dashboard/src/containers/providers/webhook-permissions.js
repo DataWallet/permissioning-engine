@@ -1,7 +1,6 @@
 import React, {useState, useEffect} from 'react';
-import {Route, Redirect} from 'react-router';
+import {Route} from 'react-router';
 import {withRouter} from 'react-router-dom';
-import {ACTIONS} from '@datawallet/constants/cosmos';
 import {isURL} from 'validator';
 import * as R from 'ramda';
 import styled from 'styled-components';
@@ -28,14 +27,13 @@ const BgBox = styled(Box)`
   right: 0;
 `;
 
-function WebhooksProvider({match: {params}}) {
+function WebhooksProvider() {
   const requestType = 'permissions';
   const {user} = User.useContainer();
   const {company} = Company.useContainer();
   const {
     saving,
     apiSettings,
-    allApiSettings,
     saveChanges,
     fetchApiSettings,
   } = Webhooks.useContainer();
@@ -80,7 +78,7 @@ function WebhooksProvider({match: {params}}) {
   return (
     <Route
       path="/integrations/permissions/webhooks"
-      render={({match}) => {
+      render={() => {
         return (
           <RoundedBox
             contentBoxStyle={{width: 'xlarge'}}
@@ -97,7 +95,7 @@ function WebhooksProvider({match: {params}}) {
                 {highlighted && <BgBox background="primary" fill />}
                 <Image
                   srcSet={srcSet
-                    .map((url, index) => `${url} ${index + 1}x`)
+                    .map((srcUrl, index) => `${srcUrl} ${index + 1}x`)
                     .join(', ')}
                   height={80}
                   width={180}

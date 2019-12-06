@@ -1,6 +1,5 @@
 import {useState, useCallback, useEffect} from 'react';
 import {createContainer} from 'unstated-next';
-import * as R from 'ramda';
 import Authentication from './authentication';
 
 export function useActivity() {

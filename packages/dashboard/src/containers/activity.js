@@ -9,12 +9,12 @@ import {
   InfiniteScroll,
 } from 'grommet';
 import {Ascend, Descend} from 'grommet-icons';
-import Activity from '../state/activity';
 import Content from '@datawallet/ui/components/dashboard/content';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import FormField from '@datawallet/ui/components/form-field';
 import Button from '@datawallet/ui/components/button';
 import FormattedText from '@datawallet/ui/components/formatted-text';
+import Activity from '../state/activity';
 
 function SortableHeader({name, sort, desc, displayName, onClick}) {
   const direction = desc ? Descend : Ascend;
@@ -26,16 +26,16 @@ function SortableHeader({name, sort, desc, displayName, onClick}) {
         plain
         onClick={onClick(name)}
         label={displayName}
-        icon={<Icon size="small"></Icon>}
+        icon={<Icon size="small" />}
         reverseIcon
-      ></Button>
+      />
     </TableCell>
   );
 }
 
 function ActivityContainer() {
   const {activity, fetchActivity, fetching} = Activity.useContainer();
-  const [searchParameters, setSearchParameters] = useState({
+  const [searchParams, setsearchParams] = useState({
     userId: '',
     sort: 'createdAt',
     desc: true,
@@ -43,26 +43,26 @@ function ActivityContainer() {
 
   useEffect(() => {
     fetchActivity({
-      sort: searchParameters.sort,
-      desc: searchParameters.desc,
+      sort: searchParams.sort,
+      desc: searchParams.desc,
     });
-  }, [fetchActivity, searchParameters.sort, searchParameters.desc]);
+  }, [fetchActivity, searchParams.sort, searchParams.desc]);
 
   const onInputChange = evt => {
-    setSearchParameters(searchParameters => ({
-      ...searchParameters,
+    setsearchParams(params => ({
+      ...params,
       userId: evt.target.value,
     }));
   };
-  const onClick = evt => {
-    fetchActivity(searchParameters);
+  const onClick = () => {
+    fetchActivity(searchParams);
   };
 
-  const onHeaderClick = type => evt => {
-    setSearchParameters(searchParameters => ({
-      ...searchParameters,
+  const onHeaderClick = type => () => {
+    setsearchParams(params => ({
+      ...params,
       sort: type,
-      desc: searchParameters.sort === type ? !searchParameters.desc : true,
+      desc: params.sort === type ? !params.desc : true,
     }));
   };
 
@@ -77,18 +77,18 @@ function ActivityContainer() {
             <Box direction="row" justify="between">
               <FormField
                 placeholder="User ID"
-                value={searchParameters.userId}
+                value={searchParams.userId}
                 name="User ID"
                 onChange={onInputChange}
               />
               <Button
-                disabled={!searchParameters.userId}
+                disabled={!searchParams.userId}
                 onClick={onClick}
                 primary
                 label={
                   <FormattedText
                     id="activity-search"
-                    defaultMessage={'Search'}
+                    defaultMessage="Search"
                     color="light-1"
                   />
                 }
@@ -101,43 +101,39 @@ function ActivityContainer() {
                     name="userId"
                     displayName="User ID"
                     onClick={onHeaderClick}
-                    {...searchParameters}
-                  ></SortableHeader>
+                    {...searchParams}
+                  />
                   <SortableHeader
                     name="createdAt"
                     displayName="Date Created"
                     onClick={onHeaderClick}
-                    {...searchParameters}
-                  ></SortableHeader>
+                    {...searchParams}
+                  />
                   <SortableHeader
                     name="action"
                     displayName="Action"
                     onClick={onHeaderClick}
-                    {...searchParameters}
-                  ></SortableHeader>
+                    {...searchParams}
+                  />
                   <SortableHeader
                     name="updatedAt"
                     displayName="Updated At"
                     onClick={onHeaderClick}
-                    {...searchParameters}
-                  ></SortableHeader>
+                    {...searchParams}
+                  />
                   <SortableHeader
                     name="status"
                     displayName="status"
                     onClick={onHeaderClick}
-                    {...searchParameters}
-                  ></SortableHeader>
+                    {...searchParams}
+                  />
                 </TableRow>
               </TableHeader>
               <TableBody>
-                <InfiniteScroll
-                  items={activity}
-                  onMore={() => console.log('onMore', arguments)}
-                  step={5}
-                >
+                <InfiniteScroll items={activity} onMore={() => {}} step={5}>
                   {a => {
                     if (fetching) {
-                      return <div></div>;
+                      return <div />;
                     }
 
                     let action;
@@ -166,11 +162,9 @@ function ActivityContainer() {
             </Table>
           </Box>
         )}
-      ></RoundedBox>
+      />
     </Content>
   );
-
-  return <Content></Content>;
 }
 
 export default ActivityContainer;
