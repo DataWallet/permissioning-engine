@@ -48,7 +48,7 @@ export default async function handleNewRequest(
   }
 
   let txData;
-  let txDetails = {txHash};
+  let txDetails = {hash: txHash};
   try {
     txData = await cosmosFetch(`txs/${txHash}`);
     txDetails = {
