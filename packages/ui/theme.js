@@ -42,6 +42,7 @@ export const datawalletTheme = {
   global: {
     size: {
       xlarge: '600px',
+      xxlarge: 'calc(100% - 108px)',
     },
     brandSettings: {
       logo: REPLACEMENTS.logo,

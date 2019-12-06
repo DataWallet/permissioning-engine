@@ -10,7 +10,7 @@ export function useActivity() {
 
   useEffect(() => {
     if (!authenticated && Object.keys(activity).length) {
-      setActivity(null);
+      setActivity([]);
     }
   }, [authenticated, activity]);
 
@@ -21,7 +21,6 @@ export function useActivity() {
       const queryParams = Object.keys(params)
         .map(key => `${key}=${params[key]}`)
         .join('&');
-
       const response = await fetch(
         `/activity${queryParams ? `?${queryParams}` : ''}`,
       );
@@ -40,6 +39,7 @@ export function useActivity() {
   return {
     activity,
     fetchActivity,
+    fetching,
   };
 }
 

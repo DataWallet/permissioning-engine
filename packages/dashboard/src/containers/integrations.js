@@ -56,9 +56,9 @@ export default function Integrations() {
               docLink="https://example.com/todo"
               rows={availablePermissionsConfigurations.map(config => ({
                 ...config,
-                activeItems: Object.keys(apiSettings[config.apiName] || {}).map(
-                  x => `${capitalize(x)} Requests`,
-                ),
+                // activeItems: Object.keys(apiSettings[config.apiName] || {}).map(
+                //   x => `${capitalize(x)} Requests`,
+                // ),
                 isConnected:
                   company &&
                   company.activeThirdPartyAccounts &&
