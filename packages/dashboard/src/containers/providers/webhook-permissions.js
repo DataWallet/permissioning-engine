@@ -7,7 +7,6 @@ import * as R from 'ramda';
 import styled from 'styled-components';
 import {isLive} from '@datawallet/constants/environment';
 import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
-import DataRequest from '@datawallet/ui/components/dashboard/integrations/data-request';
 import {Permissions} from '@datawallet/ui/components/dashboard/integrations/data-request/providers/webhooks';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import FormattedText from '@datawallet/ui/components/formatted-text';
@@ -65,23 +64,14 @@ function WebhooksProvider({match: {params}}) {
     return null;
   }
 
-  let payloadStr = '';
-  if (requestType === ACTIONS.LOOKUP) {
-    payloadStr = `
-  "lookupData": <object[]>,
-  "dataUploadUrl": <string>,`;
-  } else if (requestType === ACTIONS.DOWNLOAD) {
-    payloadStr = `
-  "dataPoints": <object[]>,
-  "dataUploadUrl": <string>,`;
-  }
-
   const PAYLOAD_EXAMPLE = `\`\`\`json
 {
   "requestId": <uuid>,
+  "externalId": <uuid>,
+  "optIn": <Boolean>,
+  "useCaseId": <Boolean>,
   "correlationId": <uuid>,
   "userId": <uuid>,
-  "action": "${requestType}",${payloadStr}
   "passthrough": <string>
 }\`\`\``;
 

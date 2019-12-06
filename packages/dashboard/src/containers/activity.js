@@ -1,9 +1,6 @@
 import React, {useState, useEffect} from 'react';
-import {withRouter} from 'react-router';
 import {
   Box,
-  Grid,
-  Text,
   Table,
   TableHeader,
   TableRow,
@@ -12,12 +9,9 @@ import {
   InfiniteScroll,
 } from 'grommet';
 import {Ascend, Descend} from 'grommet-icons';
-import Brand from '@datawallet/ui/screens/admin/brand';
-import * as R from 'ramda';
 import Activity from '../state/activity';
 import Content from '@datawallet/ui/components/dashboard/content';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
-import TextArea from '@datawallet/ui/components/text-area';
 import FormField from '@datawallet/ui/components/form-field';
 import Button from '@datawallet/ui/components/button';
 import FormattedText from '@datawallet/ui/components/formatted-text';
@@ -48,7 +42,6 @@ function ActivityContainer() {
   });
 
   useEffect(() => {
-    console.log('useEffect', searchParameters);
     fetchActivity({
       sort: searchParameters.sort,
       desc: searchParameters.desc,
@@ -73,8 +66,6 @@ function ActivityContainer() {
     }));
   };
 
-  console.log(searchParameters);
-
   return (
     <Content>
       <RoundedBox
@@ -82,10 +73,7 @@ function ActivityContainer() {
         containerBorder={{fill: 'vertical'}}
         contentBoxStyle={{fill: 'vertical', width: 'xxlarge'}}
         render={() => (
-          <Box
-            pad={{horizontal: 'large'}}
-            // border={{color: 'light-2', side: 'top'}}
-          >
+          <Box pad={{horizontal: 'large'}}>
             <Box direction="row" justify="between">
               <FormField
                 placeholder="User ID"
@@ -149,20 +137,18 @@ function ActivityContainer() {
                 >
                   {a => {
                     if (fetching) {
-                      // todo: grommet not properly unmounting things
-                      // return <></>;
+                      return <div></div>;
                     }
 
                     let action;
-                    if (
-                      a.metadata.action === 'download' ||
-                      a.metadata.action === 'delete'
-                    ) {
-                      action = `${a.metadata.action} ${a.metadata.dataPointGroupIds.length} data points`;
-                    } else if (a.metadata.optIn !== undefined) {
+                    if (a.useCaseId && a.optIn !== undefined) {
                       action = `${
-                        a.metadata.optIn ? 'opted in to' : 'opted out of'
-                      } use case ${a.metadata.useCaseId}`;
+                        a.optIn ? 'opted into' : 'opted out of'
+                      } use case ${a.useCaseId}`;
+                    } else if (a.dataPointGroupIds) {
+                      action = `requested to ${a.action} ${a.dataPointGroupIds.length} data points`;
+                    } else if (a.lookupData) {
+                      action = `requested a lookup of their data`;
                     }
 
                     return (
@@ -171,7 +157,7 @@ function ActivityContainer() {
                         <TableCell>{a.createdAt}</TableCell>
                         <TableCell>{action}</TableCell>
                         <TableCell>{a.updatedAt}</TableCell>
-                        <TableCell>{a.status || 'Pending'}</TableCell>
+                        <TableCell>{a.status}</TableCell>
                       </TableRow>
                     );
                   }}
