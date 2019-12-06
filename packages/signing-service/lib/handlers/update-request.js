@@ -47,7 +47,7 @@ export default async function handleUpdateRequest(
     log.error(e);
   }
 
-  let txDetails = {txHash};
+  let txDetails = {hash: txHash};
   try {
     const txData = await getTransaction(cosmosFetch, txHash);
     txDetails = {
