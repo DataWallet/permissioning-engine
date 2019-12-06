@@ -56,7 +56,6 @@ function WebhooksProvider({match: {params}}) {
     [ACTIONS.DOWNLOAD]: DownloadRequests,
     [ACTIONS.DELETE]: DeletionRequests,
     [ACTIONS.LOOKUP]: LookupRequests,
-    [ACTIONS.PERMISSIONS]: Permissions,
   };
 
   let payloadStr = '';
@@ -87,12 +86,14 @@ function WebhooksProvider({match: {params}}) {
       requestType={requestType}
     >
       <Route
-        path="/integrations/webhooks/:requestType?"
+        path="/integrations/requests/webhooks/:requestType?"
         render={({match}) => {
           const Component = Components[match.params.requestType];
           if (!Component) {
             return (
-              <Redirect to={`/integrations/webhooks/${ACTIONS.DOWNLOAD}`} />
+              <Redirect
+                to={`/integrations/requests/webhooks/${ACTIONS.DOWNLOAD}`}
+              />
             );
           }
           return (

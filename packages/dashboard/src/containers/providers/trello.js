@@ -177,11 +177,11 @@ function TrelloProvider({match: {params}}) {
       apiSettings={allApiSettings}
     >
       <Route
-        path="/integrations/trello/:requestType?"
+        path="/integrations/requests/trello/:requestType?"
         render={({match}) => {
           const Component = Components[match.params.requestType];
           if (!Component) {
-            return <Redirect to={`/integrations/trello/${ACTIONS.DOWNLOAD}`} />;
+            return <Redirect to={`/integrations/requests/trello/${ACTIONS.DOWNLOAD}`} />;
           }
           return (
             <Component

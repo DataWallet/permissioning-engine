@@ -74,8 +74,11 @@ function Body({children, history, match, apiSettings, apiName, displayName}) {
 
   function onActive(i) {
     setActiveIndex(i);
+    const {
+      params: {integrationType},
+    } = match;
     // eslint-disable-next-line react/prop-types
-    history.push(`/integrations/${apiName}/${tabs[i][0]}`);
+    history.push(`/integrations/${integrationType}/${apiName}/${tabs[i][0]}`);
   }
 
   return (

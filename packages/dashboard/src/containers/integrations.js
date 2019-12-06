@@ -11,7 +11,7 @@ import {
 } from '../utils/integrations';
 import Company from '../state/company';
 import Authentication from '../state/authentication';
-import * as providers from './providers';
+import * as integrationTypes from './providers';
 
 /**
  * @type {{
@@ -50,7 +50,7 @@ export default function Integrations() {
         render={() => (
           <>
             <IntegrationContainer
-              baseURL="/integrations"
+              baseURL="/integrations/permissions"
               title="User Permissions"
               subtitle="Get up to date user permissions for data uses."
               docLink="https://example.com/todo"
@@ -66,7 +66,7 @@ export default function Integrations() {
               }))}
             />
             <IntegrationContainer
-              baseURL="/integrations"
+              baseURL="/integrations/requests"
               title="Data Requests"
               subtitle="Stay on top of your users' data download, deletion, and lookup requests."
               docLink="https://example.com/todo"
@@ -86,12 +86,12 @@ export default function Integrations() {
           </>
         )}
       />
-      <Route path="/integrations/:integration/:requestType?">
+      <Route path="/integrations/:integrationType/:integration/:requestType?">
         {({match}) => {
           if (!company || !match) {
             return null;
           }
-          const {integration, requestType} = match.params;
+          const {integration, requestType, integrationType} = match.params;
           const isIntegration = config => config.apiName === integration;
 
           const config =
@@ -120,11 +120,13 @@ export default function Integrations() {
             !company.activeThirdPartyAccounts.includes(integration)
           ) {
             return (
-              <Redirect to={`/integrations/${integration}/${CONNECT_PATH}`} />
+              <Redirect
+                to={`/integrations/${integrationType}/${integration}/${CONNECT_PATH}`}
+              />
             );
           }
 
-          const Container = providers[config.apiName];
+          const Container = integrationTypes[integrationType][config.apiName];
           if (!Container) {
             throw new Error(`No container for provider ${config.apiName} yet`);
           }
