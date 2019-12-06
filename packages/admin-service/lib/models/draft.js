@@ -116,38 +116,36 @@ async function updateDataDisplayOrder({
   });
 }
 
-async function clean({companyId}) {
-  return withTransaction(async transactionQuery => {
-    await transactionQuery(
-      `
+async function clean({companyId}, transactionQuery) {
+  await transactionQuery(
+    `
     DELETE FROM ${postgresSchema}use_case_categories WHERE company_id=$1;
     `,
-      [companyId],
-    );
-    await transactionQuery(
-      `
+    [companyId],
+  );
+  await transactionQuery(
+    `
     DELETE FROM ${postgresSchema}use_case WHERE company_id=$1;
     `,
-      [companyId],
-    );
-    await transactionQuery(
-      `
+    [companyId],
+  );
+  await transactionQuery(
+    `
     DELETE FROM ${postgresSchema}data_point_groups WHERE company_id=$1;
     `,
-      [companyId],
-    );
-    await transactionQuery(
-      `
+    [companyId],
+  );
+  await transactionQuery(
+    `
     DELETE FROM ${postgresSchema}data_sources WHERE company_id=$1;
     `,
-      [companyId],
-    );
-  });
+    [companyId],
+  );
 }
 
 export async function restore({companyId, versionId}) {
   return withTransaction(async transactionQuery => {
-    await clean({companyId});
+    await clean({companyId}, transactionQuery);
 
     const targetVersionRaw = await query(
       `
@@ -228,17 +226,6 @@ export async function restore({companyId, versionId}) {
       );
     }
 
-    if (dataPointGroupsRows.length) {
-      await transactionQuery(
-        `
-        INSERT INTO ${postgresSchema}data_point_groups
-        (id, title, description, external_id, ccpa_pi_tag, company_id)
-        VALUES ${expand(dataPointGroupsRows)}
-       `,
-        flatten(dataPointGroupsRows),
-      );
-    }
-
     if (dataSourcesRows.length) {
       await transactionQuery(
         `
@@ -248,6 +235,36 @@ export async function restore({companyId, versionId}) {
        `,
         flatten(dataSourcesRows),
       );
+    }
+
+    if (dataPointGroupsRows.length) {
+      await transactionQuery(
+        `
+        INSERT INTO ${postgresSchema}data_point_groups
+        (id, title, description, external_id, ccpa_pi_tag, company_id)
+        VALUES ${expand(dataPointGroupsRows)}
+       `,
+        flatten(dataPointGroupsRows),
+      );
+
+      const joinedRows = [];
+      dataPointGroups
+        .filter(x => x.dataSources && x.dataSources.length)
+        .forEach(({id, dataSources: dss}) => {
+          dss.forEach(ds => {
+            joinedRows.push([id, ds.id]);
+          });
+        });
+      if (joinedRows.length) {
+        await transactionQuery(
+          `
+          INSERT INTO ${postgresSchema}data_point_groups_data_sources
+          (data_point_group_id, data_source_id)
+          VALUES ${expand(joinedRows)}
+        `,
+          flatten(joinedRows),
+        );
+      }
     }
 
     if (useCasesRows.length) {
@@ -269,24 +286,23 @@ export async function restore({companyId, versionId}) {
       `,
         flatten(useCasesRows),
       );
-      const dpgRows = [];
-      useCases.map(uc => {
-        if (uc.dataPointGroups.length) {
-          dataPointGroups.map(dpg => {
-            dpgRows.push([uc.id, dpg.id]);
-            return undefined;
+
+      const joinedRows = [];
+      useCases
+        .filter(x => x.dataPointGroups && x.dataPointGroups.length)
+        .forEach(({id, dataPointGroups: dpgs}) => {
+          dpgs.forEach(dpg => {
+            joinedRows.push([id, dpg.id]);
           });
-        }
-        return undefined;
-      });
-      if (dpgRows.length) {
+        });
+      if (joinedRows.length) {
         await transactionQuery(
           `
       INSERT INTO ${postgresSchema}use_case_data_point_groups
       (use_case_id, data_point_groups_id)
-      VALUES ${expand(dpgRows)}
+      VALUES ${expand(joinedRows)}
       `,
-          flatten(dpgRows),
+          flatten(joinedRows),
         );
       }
     }
