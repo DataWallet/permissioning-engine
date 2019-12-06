@@ -126,24 +126,21 @@ function Home() {
         companyName={publicData.name}
         activities={(activity || []).map(a => ({
           ...a,
-          dataPointGroups: (a.dataPointGroups || []).map(
-            findDataPointGroupName(dataPointGroups),
-          ),
           txDetailsParams: {
             blockChainId: a.txDetails.sender,
             blockChainMessage: a.txDetails.msg,
-            blockChainMessageParams: Object.entries(a.txDetails.params).map(
-              ([name, value]) => ({
-                description: makeDescription({
-                  name,
-                  activity: a,
-                  dataPointGroups,
-                  companyName: (publicData || {}).name,
-                }),
+            blockChainMessageParams: Object.entries(
+              a.txDetails.params || {},
+            ).map(([name, value]) => ({
+              description: makeDescription({
                 name,
-                value,
+                activity: a,
+                dataPointGroups,
+                companyName: (publicData || {}).name,
               }),
-            ),
+              name,
+              value,
+            })),
             blockNumber: a.txDetails.blockNumber,
             date: a.date,
             transactionHash: a.txHash,
@@ -159,18 +156,18 @@ function Home() {
 export default function HomeContainer() {
   return (
     <>
-      <Route exact path="/" render={() => <Home />} />
+      <Route exact path="/home" render={() => <Home />} />
       <Route
-        path="/learn"
+        path="/home/learn"
         render={() => (
           <>
-            <Back url="/" />
+            <Back url="/home" />
             <LearnMore />
           </>
         )}
         exact
       />
-      <Route path="/contact" render={() => <ContactUsContainer />} exact />
+      <Route path="/home/contact" render={() => <ContactUsContainer />} exact />
     </>
   );
 }

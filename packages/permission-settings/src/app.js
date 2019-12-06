@@ -101,8 +101,7 @@ function App({intl}) {
             render={CheckPhoneContainer}
           />
 
-          {/* <Route path="/earn" component={null} /> */}
-          <Route path="/" render={HomeContainer} />
+          <Route path="/home" render={HomeContainer} />
           <Route
             path="/requests/:requestId?"
             render={withLayout(RequestsContainer)}

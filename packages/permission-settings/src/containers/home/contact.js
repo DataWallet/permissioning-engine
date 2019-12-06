@@ -9,7 +9,7 @@ function ContactUsContainer() {
 
   return (
     <>
-      <Back url="/" />
+      <Back url="/home" />
       <ContactUs companyData={publicData} />
     </>
   );

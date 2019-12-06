@@ -16,6 +16,7 @@ function ManageDataDetailsContainer({
   match: {
     params: {categoryId},
   },
+  location: {hash},
 }) {
   const {
     category,
@@ -67,7 +68,7 @@ function ManageDataDetailsContainer({
   };
   return (
     <Content>
-      <Back url="/permissions" />
+      <Back url={hash ? hash.split('=')[1] : '/permissions'} />
       <RoundedBox
         render={() => (
           <ManageDataDetails
