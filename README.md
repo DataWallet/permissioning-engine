@@ -18,8 +18,6 @@ git clone --recursive git@github.com:DataWallet/permissioning-engine.git
 git submodule update --recursive --init
 ```
 
-Follow the Readme in the [Permissioning Engine Blockchain](https://github.com/DataWallet/permissioning-engine-blockchain) repository to import the Cosmos account.
-
 ### Installing
 
 Use the following command to initialize the Cosmos blockchain and all services
