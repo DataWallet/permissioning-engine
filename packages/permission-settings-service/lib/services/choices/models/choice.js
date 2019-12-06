@@ -81,6 +81,7 @@ export async function getChoicesByUserId(
     INNER JOIN ${postgresSchema}use_cases uc
       ON uc.public_id = c.use_case_public_id
     WHERE c.user_id = $1
+    ORDER BY c.created_at DESC
     LIMIT $2
     `,
     [userId, limit],
