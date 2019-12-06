@@ -31,7 +31,7 @@ router.get(
           })),
         )
         .sort((a, b) => {
-          return b.date - a.date;
+          return a.date - b.date;
         }),
     );
   }),

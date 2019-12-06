@@ -24,11 +24,12 @@ export const USE_CASE_STATUSES = {
 };
 
 /**
- * @typedef {'download'|'delete'|'lookup'} Action
+ * @typedef {'download'|'delete'|'lookup'|'permissions'} Action
  * @type {{
  * DELETE: 'delete'
  * DOWNLOAD: 'download'
  * LOOKUP: 'lookup'
+ * PERMISSIONS: 'permissions'
  * }} ACTIONS
  */
 export const ACTIONS = {

@@ -163,6 +163,7 @@ function DeployContainer({history: {push: redirect}}) {
         dataPointGroups: R.values(dataPointGroups),
         personalization: company.personalization,
         settings: company.settings,
+        dataDisplayOrder,
       });
     }
   }, [
