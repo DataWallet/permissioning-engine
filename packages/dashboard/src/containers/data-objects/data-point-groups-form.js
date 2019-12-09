@@ -45,7 +45,6 @@ function DataPointGroups({
 
   useEffect(() => {
     const dpg = dataPointGroups[dataPointGroupsId];
-    console.log(dpg);
     const filledForm = dpg
       ? {
           ...dpg,
@@ -53,12 +52,10 @@ function DataPointGroups({
             value: ds.id,
             label: ds.title,
           })),
-          ccpaPITag: [
-            {
-              value: dpg.ccpaPITag,
-              label: dpg.ccpaPITag,
-            },
-          ],
+          ccpaPITag: {
+            value: dpg.ccpaPITag,
+            label: dpg.ccpaPITag,
+          },
         }
       : DEFAULT_FORM;
     setForm(filledForm);
@@ -83,7 +80,7 @@ function DataPointGroups({
       ? selectedDataSources.map(d => ({id: d.value}))
       : [];
 
-    const tag = ccpaPITag[0] ? ccpaPITag[0].value : null;
+    const tag = ccpaPITag ? ccpaPITag.value : null;
 
     if (id) {
       editDataPointGroups({...form, dataSources: ds, ccpaPITag: tag});

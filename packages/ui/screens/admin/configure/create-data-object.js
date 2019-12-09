@@ -106,7 +106,6 @@ export default function DataObjectForm({
             pad={{horizontal: 'large', vertical: 'medium'}}
           >
             <Select
-              isMulti
               isSearchable
               placeholder="CCPA PI Tag"
               name="ccpaPITag"
