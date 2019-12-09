@@ -86,22 +86,25 @@ AddressFields.defaultProps = {
   onRemove: null,
 };
 
-const AddressForm = ({addresses, errors, setAddresses}) => {
+const AddressForm = ({addresses, errors, setAddresses, readOnly}) => {
   function addAddress() {
-    setAddresses([...addresses, {}]);
+    setAddresses(prevAddresses => prevAddresses.concat({}));
   }
 
   function removeAddress(index) {
-    setAddresses(addresses.filter((_, i) => i !== index));
+    setAddresses(prevAddresses => prevAddresses.filter((_, i) => i !== index));
   }
 
   function changeAddress(index) {
     return key => e => {
-      const changedList = [...addresses];
-      const changedAddress = {...changedList[index]};
-      changedAddress[key] = e.target.value;
-      changedList[index] = changedAddress;
-      setAddresses(changedList);
+      const {value} = e.target;
+      setAddresses(prevAddresses => {
+        const changedList = prevAddresses.slice();
+        const changedAddress = {...changedList[index]};
+        changedList[index] = changedAddress;
+        changedAddress[key] = value;
+        return changedList;
+      });
     };
   }
 
@@ -110,46 +113,50 @@ const AddressForm = ({addresses, errors, setAddresses}) => {
       withShadow={false}
       render={() => (
         <Box width="606px">
-          <Box pad="large">
-            <Box direction="row" align="center" margin={{bottom: 'small'}}>
+          {readOnly.length === 0 && (
+            <Box pad="large">
+              <Box direction="row" align="center" margin={{bottom: 'small'}}>
+                <FormattedText
+                  id="address.title"
+                  defaultMessage="Address"
+                  size="21px"
+                  weight="bold"
+                />
+                <FormattedText
+                  id="address.optional"
+                  defaultMessage="(optional)"
+                  size="21px"
+                  color="dark-2"
+                  weight="bold"
+                  margin={{left: 'small'}}
+                />
+              </Box>
+
               <FormattedText
-                id="address.title"
-                defaultMessage="Address"
-                size="21px"
-                weight="bold"
-              />
-              <FormattedText
-                id="address.optional"
-                defaultMessage="(optional)"
-                size="21px"
+                id="address.subtitle"
+                defaultMessage="We’ll compare your verified contact details against the addresses you provide, to verify you are eligible to access the data."
+                size="14px"
                 color="dark-2"
-                weight="bold"
-                margin={{left: 'small'}}
               />
             </Box>
+          )}
 
-            <FormattedText
-              id="address.subtitle"
-              defaultMessage="We’ll compare your verified contact details against the addresses you provide, to verify you are eligible to access the data."
-              size="14px"
-              color="dark-2"
-            />
-          </Box>
-
-          {addresses.map((address, i) => (
-            <Box
-              key={`address-${i + 1}`}
-              pad="large"
-              border={{side: 'top', color: 'dark-4'}}
-            >
-              <AddressFields
-                address={address}
-                error={errors[i]}
-                changeAddress={changeAddress(i)}
-                onRemove={i > 0 ? () => removeAddress(i) : null}
-              />
-            </Box>
-          ))}
+          {addresses.map((address, i) =>
+            i < readOnly.length ? null : (
+              <Box
+                key={`address-${i + 1}`}
+                pad="large"
+                border={{side: 'top', color: 'dark-4'}}
+              >
+                <AddressFields
+                  address={address}
+                  error={errors[i]}
+                  changeAddress={changeAddress(i)}
+                  onRemove={i > 0 ? () => removeAddress(i) : null}
+                />
+              </Box>
+            ),
+          )}
 
           <Box pad="large" border={{side: 'top', color: 'dark-4'}}>
             <Add onClick={addAddress} label="Add another address" />
@@ -160,10 +167,16 @@ const AddressForm = ({addresses, errors, setAddresses}) => {
   );
 };
 
+AddressForm.defaultProps = {
+  errors: [],
+  readOnly: [],
+};
+
 AddressForm.propTypes = {
   addresses: PropTypes.arrayOf(addressType).isRequired,
-  errors: PropTypes.arrayOf(PropTypes.bool).isRequired,
+  errors: PropTypes.arrayOf(PropTypes.bool),
   setAddresses: PropTypes.func.isRequired,
+  readOnly: PropTypes.arrayOf(PropTypes.string),
 };
 
 export default AddressForm;

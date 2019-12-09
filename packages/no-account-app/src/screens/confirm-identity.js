@@ -1,10 +1,12 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
 import ConfirmIdentity from '@datawallet/ui/screens/data-lookup/confirm-identity';
 
 import {
   retrieveUserData,
   askEmailVerification,
   removeUserIdentity,
+  updateUserIdentity,
+  startLookupProcess,
 } from '../services/data-lookup';
 
 const ConfirmIdentityContainer = ({history, match}) => {
@@ -12,17 +14,21 @@ const ConfirmIdentityContainer = ({history, match}) => {
 
   const [emails, setEmails] = useState([]);
   const [phones, setPhones] = useState([]);
+  const [addresses, setAddresses] = useState([]);
+
+  const fetchUser = useCallback(async () => {
+    const user = await retrieveUserData(id);
+
+    setEmails(user.emails);
+    setPhones(user.phones);
+    setAddresses(user.addresses);
+  }, [id]);
 
   useEffect(() => {
-    async function setUser() {
-      const user = await retrieveUserData(id);
-
-      setEmails(user.emails);
-      setPhones(user.phones);
+    if (id) {
+      fetchUser();
     }
-
-    setUser();
-  }, [id]);
+  }, [fetchUser, id]);
 
   // go to phone code confirmation
   function onConfirmPhone(uid, phone) {
@@ -41,16 +47,28 @@ const ConfirmIdentityContainer = ({history, match}) => {
     setPhones(phones.filter(p => p.id !== phone));
   }
 
+  async function onAddNewData(newData) {
+    await updateUserIdentity(id, newData);
+    await fetchUser();
+  }
+
+  async function onContinue() {
+    await startLookupProcess(id);
+    history.push('/wait');
+  }
+
   return (
     <ConfirmIdentity
       id={id}
       emails={emails}
       phones={phones}
-      onContinue={() => history.push('/wait')}
+      addresses={addresses}
+      onContinue={onContinue}
       onConfirmEmail={askEmailVerification}
       onConfirmPhone={onConfirmPhone}
       onRemoveEmail={onRemoveEmail}
       onRemovePhone={onRemovePhone}
+      onAddNewData={onAddNewData}
     />
   );
 };

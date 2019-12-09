@@ -36,9 +36,9 @@ function get(endpoint, params) {
   });
 }
 
-function post(endpoint, data) {
+function jsonRequest(endpoint, data, method) {
   return fetch(SERVICE_URL + endpoint, {
-    method: 'POST',
+    method,
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify(data),
   }).then(async res => {
@@ -53,6 +53,9 @@ function post(endpoint, data) {
       : res;
   });
 }
+
+const post = (endpoint, data) => jsonRequest(endpoint, data, 'POST');
+const put = (endpoint, data) => jsonRequest(endpoint, data, 'PUT');
 
 export function sendRequestForm(formData, callback = CONFIRM_URL) {
   formData.companyId = companyId; // eslint-disable-line
@@ -75,10 +78,18 @@ export function retrieveUserData(id) {
   return get('/retrieve', {id});
 }
 
-export function askDataResults(id) {
-  return post('/data', {id});
+export function askDataResults(userId) {
+  return post('/check-existing', {userId});
 }
 
 export function removeUserIdentity(id, identity) {
   return post('/remove', {id, ...identity});
+}
+
+export function updateUserIdentity(userId, newData) {
+  return put('/request', {userId, ...newData});
+}
+
+export function startLookupProcess(userId) {
+  return post('/start-lookup-process', {userId});
 }

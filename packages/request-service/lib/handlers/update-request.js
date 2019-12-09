@@ -6,32 +6,24 @@ import {FRONT_END_URL as permissionSettingsFrontendURL} from '@datawallet/consta
 import {STATUSES} from '@datawallet/constants/cosmos';
 import {gmFakePrivateKey} from '@datawallet/common/utils/keys';
 
-import {getUser as getRequest} from '../models/user';
+import {getUser as getRequest, updateUserColumn} from '../models/user';
 import sendEmail from '../helpers/email';
-import {dataEmail, noDataEmail, errorEmail} from '../helpers/templates';
+import {
+  dataEmail,
+  noDataEmail,
+  errorEmail,
+  pendingEmail,
+} from '../helpers/templates';
 
-export default async function updateRequest(message, {accept, reject}, {log}) {
-  const report = CosmosUpdateRequestStatusOK.validate(message);
-  if (report.hasErrors) {
-    const errorMessage = `Invalid CosmosUpdateRequestStatusOK message: ${report.toString()}`;
-    log.error(new Error(errorMessage));
-    reject({
-      condition: PRECONDITION_FAILED,
-      description: errorMessage,
-    });
-    return;
-  }
-
-  const {requestId, status} = CosmosUpdateRequestStatusOK.parse(message);
-  const request = await getRequest(requestId);
-  if (!request) {
-    log.error(`No request found with requestId ${requestId}`);
-    accept();
-    return;
-  }
-  const email = request.emails[0].id;
-
+/**
+ *
+ * @param {import('../models/user').User} request
+ */
+export async function sendRelevantEmail(request) {
+  const {emails, requestStatus: status} = request;
+  const email = emails[0].id;
   let body;
+
   if (status === STATUSES.DATA_FOUND || status === STATUSES.DOWNLOAD_READY) {
     body = await dataEmail(
       `${permissionSettingsFrontendURL}/requests/${
@@ -70,6 +62,8 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
       request.date,
       request.companyId,
     );
+  } else if (status === STATUSES.PENDING) {
+    body = await pendingEmail(request.date, request.companyId);
   } else {
     body = await noDataEmail(request.date, request.companyId);
   }
@@ -79,6 +73,35 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
     subject: 'Your data lookup',
     body,
   });
+}
+
+export default async function updateRequest(message, {accept, reject}, {log}) {
+  const report = CosmosUpdateRequestStatusOK.validate(message);
+  if (report.hasErrors) {
+    const errorMessage = `Invalid CosmosUpdateRequestStatusOK message: ${report.toString()}`;
+    log.error(new Error(errorMessage));
+    reject({
+      condition: PRECONDITION_FAILED,
+      description: errorMessage,
+    });
+    return;
+  }
+
+  const {requestId, status} = CosmosUpdateRequestStatusOK.parse(message);
+  let request = await getRequest(requestId);
+  if (!request) {
+    log.error(`No request found with requestId ${requestId}`);
+    accept();
+    return;
+  }
+
+  request = await updateUserColumn(
+    requestId,
+    'request_fulfillment_status',
+    status,
+  );
+
+  await sendRelevantEmail(request);
 
   accept();
 }

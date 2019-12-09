@@ -4,6 +4,7 @@ import getPublicData from '../helpers/company-data';
 import {url} from '../config';
 import {createUser} from '../models/user';
 import sendEmail from '../helpers/email';
+import isAddress from '../helpers/address';
 import {confirmEmail} from '../helpers/templates';
 
 const log = debug('request-service:request');
@@ -20,20 +21,34 @@ async function sendConfirmationEmail(user, {id, code}, callback) {
 }
 
 export default async function request(req, res) {
-  const {emails: allEmails, addresses, phones} = req.body;
-  const emails = uniq(allEmails);
+  const {
+    emails: allEmails,
+    addresses: allAddresses,
+    phones: allPhones,
+    companyId,
+  } = req.body;
+  const emails = uniq(allEmails).filter(Boolean);
+  const addresses = allAddresses.filter(isAddress);
+  const phones = allPhones.filter(Boolean);
 
   // ccpa requirement
+  // TODO change this number to 2when we enable partial data lookups
   if (emails.length + addresses.length + phones.length < 3) {
     res.status(400).json({
       error:
+        // TODO change this to two when we enable partial data lookups
         'At least three data points required before we can process your lookup request.',
     });
     return;
   }
 
   try {
-    const user = await createUser(req.body);
+    const user = await createUser({
+      companyId,
+      emails,
+      addresses,
+      phones,
+    });
 
     if (req.body.account) {
       // do not send the first email when triggering the request from the account flow

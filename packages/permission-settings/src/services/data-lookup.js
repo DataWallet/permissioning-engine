@@ -64,3 +64,7 @@ export function askDataResults(id) {
 export function removeUserIdentity(id, identity) {
   return post('/remove', {id, ...identity});
 }
+
+export function startLookupProcess(id) {
+  return post('/start-lookup-process', {id});
+}

@@ -1,19 +1,8 @@
 import debug from 'debug';
 
-import {send} from '@datawallet/bus-stop';
-import {NewRequest} from '@datawallet/bus-stop/lib/messages/request';
-import {ACTIONS} from '@datawallet/constants/cosmos';
-
 import {getUser, CONFIRMED, updateUserColumn} from '../models/user';
 
 const log = debug('request-service:confirm');
-
-function isFullyConfirmed(user) {
-  const areEmailsConfirmed = user.emails.every(e => e.status === CONFIRMED);
-  const arePhonesConfirmed = user.phones.every(p => p.status === CONFIRMED);
-
-  return areEmailsConfirmed && arePhonesConfirmed;
-}
 
 function updateIdentity(userData, identity, code) {
   const update = [...userData];
@@ -45,40 +34,19 @@ export default async function confirm(req, res) {
   const callback = req.body.callback || req.query.callback;
 
   try {
-    let user = await getUser(id);
+    const user = await getUser(id);
 
     if (email) {
-      user = await updateUserColumn(
+      await updateUserColumn(
         id,
         'emails',
         updateIdentity(user.emails, email, code),
       );
     } else if (phone) {
-      user = await updateUserColumn(
+      await updateUserColumn(
         id,
         'phones',
         updateIdentity(user.phones, phone, code),
-      );
-    }
-
-    if (isFullyConfirmed(user)) {
-      user = await updateUserColumn(id, 'status', CONFIRMED);
-      await send(
-        NewRequest.serialize({
-          type: ACTIONS.LOOKUP,
-          requestId: user.id, // todo: maybe change user table to pending_requests or just requests
-          userId: user.id,
-          companyId: user.companyId,
-          payload: {
-            dataPointGroupIds: ['*'],
-            lookupData: {
-              emails: user.emails.map(x => x.id),
-              phones: user.phones.map(x => x.id),
-              addresses: user.addresses,
-            },
-          },
-          correlationId: req.traceId,
-        }),
       );
     }
 

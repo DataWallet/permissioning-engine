@@ -74,6 +74,7 @@ const FormField = ({
   disabled,
   autoComplete,
   testId,
+  readOnly,
   ...props
 }) => (
   <>
@@ -85,7 +86,7 @@ const FormField = ({
       )}
       <Input
         hasPlaceholder={Boolean(placeholder)}
-        disabled={disabled}
+        disabled={disabled || readOnly}
         type={type}
         name={name}
         value={value}
@@ -93,6 +94,7 @@ const FormField = ({
         error={error}
         autoComplete={autoComplete}
         data-test-id={testId}
+        readOnly={readOnly}
       />
       {onRemove && <Remove onClick={onRemove} />}
     </Box>
@@ -114,6 +116,7 @@ FormField.propTypes = {
   onRemove: PropTypes.func,
   name: PropTypes.string,
   disabled: PropTypes.bool,
+  readOnly: PropTypes.bool,
   autoComplete: PropTypes.string,
   testId: PropTypes.string.isRequired,
 };
@@ -122,6 +125,7 @@ FormField.defaultProps = {
   placeholder: null,
   name: '',
   disabled: false,
+  readOnly: false,
   error: false,
   type: 'text',
   onRemove: null,
