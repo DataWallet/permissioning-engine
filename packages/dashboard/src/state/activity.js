@@ -26,7 +26,11 @@ export function useActivity() {
       const result = await response.json();
       if (response.ok) {
         setFetching(false);
-        setActivity(result);
+
+        setActivity(prevActivity => {
+          const newActivity = [...prevActivity, ...result];
+          return newActivity;
+        });
         return result;
       }
       setFetching(false);
@@ -35,10 +39,15 @@ export function useActivity() {
     [fetch],
   );
 
+  const clearActivity = () => {
+    setActivity([]);
+  };
+
   return {
     activity,
     fetchActivity,
     fetching,
+    clearActivity,
   };
 }
 

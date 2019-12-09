@@ -37,54 +37,71 @@ function StyledRow({columns}) {
   return (
     <TableRow>
       <TableCell>
-        <p style={{'white-space': 'nowrap'}}>{columns[0]}</p>
+        <p style={{whiteSpace: 'nowrap'}}>{columns[0]}</p>
       </TableCell>
       <TableCell>
-        <p style={{'white-space': 'nowrap'}}>{columns[1]}</p>
+        <p style={{whiteSpace: 'nowrap'}}>{columns[1]}</p>
       </TableCell>
       <TableCell>
-        <p style={{'white-space': 'nowrap'}}>{columns[2]}</p>
+        <p style={{whiteSpace: 'nowrap'}}>{columns[2]}</p>
       </TableCell>
       <TableCell>
-        <p style={{'white-space': 'nowrap'}}>{columns[3]}</p>
+        <p style={{whiteSpace: 'nowrap'}}>{columns[3]}</p>
       </TableCell>
       <TableCell>
-        <p style={{'white-space': 'nowrap'}}>{columns[4]}</p>
+        <p style={{whiteSpace: 'nowrap'}}>{columns[4]}</p>
       </TableCell>
     </TableRow>
   );
 }
 
+const defaultSearchParams = {
+  userId: '',
+  sort: 'createdAt',
+  desc: true,
+  page: 0,
+  limit: 10,
+};
+
 function ActivityContainer() {
-  const {activity, fetchActivity, fetching} = Activity.useContainer();
-  const [searchParams, setsearchParams] = useState({
-    userId: '',
-    sort: 'createdAt',
-    desc: true,
-  });
+  const {
+    activity,
+    fetchActivity,
+    clearActivity,
+    fetching,
+  } = Activity.useContainer();
+  const [searchParams, setSearchParams] = useState(defaultSearchParams);
+  const step = 5;
 
   useEffect(() => {
-    fetchActivity({
-      sort: searchParams.sort,
-      desc: searchParams.desc,
-    });
-  }, [fetchActivity, searchParams.sort, searchParams.desc]);
+    fetchActivity(searchParams);
+  }, [fetchActivity, searchParams]);
 
   const onInputChange = evt => {
-    setsearchParams(params => ({
-      ...params,
+    clearActivity();
+    setSearchParams({
+      ...defaultSearchParams,
       userId: evt.target.value,
-    }));
+    });
   };
   const onClick = () => {
+    clearActivity();
     fetchActivity(searchParams);
   };
 
   const onHeaderClick = type => () => {
-    setsearchParams(params => ({
-      ...params,
+    clearActivity();
+    setSearchParams(params => ({
+      ...defaultSearchParams,
       sort: type,
       desc: params.sort === type ? !params.desc : true,
+    }));
+  };
+
+  const onMore = () => {
+    setSearchParams(params => ({
+      ...params,
+      page: params.page + 1,
     }));
   };
 
@@ -161,7 +178,7 @@ function ActivityContainer() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                <InfiniteScroll items={activity} onMore={() => {}} step={5}>
+                <InfiniteScroll items={activity} onMore={onMore} step={step}>
                   {a => {
                     if (fetching) {
                       return <div />;
