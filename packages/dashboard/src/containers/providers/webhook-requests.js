@@ -14,6 +14,7 @@ import {
 } from '@datawallet/ui/components/dashboard/integrations/data-request/providers/webhooks';
 import User from '../../state/user';
 import Company from '../../state/company';
+import Notification from '../../state/notifications';
 import Webhooks from '../../state/providers/webhooks';
 import {DATA_REQUESTS_INTEGRATIONS} from '../../utils/integrations';
 
@@ -21,6 +22,7 @@ function WebhooksProvider({match: {params}}) {
   const {requestType} = params;
   const {user} = User.useContainer();
   const {company} = Company.useContainer();
+  const {notify} = Notification.useContainer();
   const {
     saving,
     apiSettings,
@@ -32,7 +34,10 @@ function WebhooksProvider({match: {params}}) {
   const [inputError, setInputError] = useState(null);
 
   const canSave =
-    !saving && url && url !== R.path([requestType, 'url'], apiSettings);
+    !saving &&
+    url &&
+    url !== R.path([requestType, 'url'], apiSettings) &&
+    !inputError;
 
   useEffect(() => {
     fetchApiSettings();
@@ -80,7 +85,17 @@ function WebhooksProvider({match: {params}}) {
   return (
     <DataRequest
       {...DATA_REQUESTS_INTEGRATIONS.webhooks}
-      onSave={canSave ? () => saveChanges({requestType, url}) : null}
+      onSave={
+        canSave
+          ? () =>
+              saveChanges({requestType, url}).then(() =>
+                notify({
+                  message: 'Webhook configuration updated succesfully!',
+                  type: 'SUCCESS',
+                }),
+              )
+          : null
+      }
       apiSettings={allApiSettings}
       requestType={requestType}
     >

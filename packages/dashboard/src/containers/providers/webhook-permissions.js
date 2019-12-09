@@ -12,6 +12,7 @@ import Button from '@datawallet/ui/components/button';
 import {Box, Image} from 'grommet';
 import User from '../../state/user';
 import Company from '../../state/company';
+import Notification from '../../state/notifications';
 import Webhooks from '../../state/providers/webhooks';
 import {USER_PERMISSIONS_INTEGRATIONS} from '../../utils/integrations';
 
@@ -36,13 +37,17 @@ function WebhooksProvider() {
     saveChanges,
     fetchApiSettings,
   } = Webhooks.useContainer();
+  const {notify} = Notification.useContainer();
   const [url, setUrl] = useState('');
   const [inputError, setInputError] = useState(null);
 
   const {highlighted, srcSet} = USER_PERMISSIONS_INTEGRATIONS.webhooks;
 
   const canSave =
-    !saving && url && url !== R.path([requestType, 'url'], apiSettings);
+    !saving &&
+    url &&
+    url !== R.path([requestType, 'url'], apiSettings) &&
+    !inputError;
 
   useEffect(() => {
     fetchApiSettings();
@@ -71,7 +76,15 @@ function WebhooksProvider() {
   "passthrough": <string>
 }\`\`\``;
 
-  const onSave = canSave ? () => saveChanges({requestType, url}) : null;
+  const onSave = canSave
+    ? () =>
+        saveChanges({requestType, url}).then(() =>
+          notify({
+            message: 'Webhook configuration updated successfully!',
+            type: 'SUCCESS',
+          }),
+        )
+    : null;
 
   return (
     <Route
