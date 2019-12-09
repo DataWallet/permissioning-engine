@@ -7,6 +7,7 @@ import RequestsComponent from '@datawallet/ui/screens/user-requests';
 import useInterval from '@datawallet/ui/hooks/use-interval';
 import zip from '@datawallet/zip';
 
+import DataPointGroups from '../state/data-point-groups';
 import Requests from '../state/requests';
 
 function importBlob(fs, blob) {
@@ -57,16 +58,35 @@ async function handleDownloadClick(request) {
 }
 
 function RequestsDisplay({highlightedRequestId, categoryId}) {
-  const {error, fetch, fetching, requests} = Requests.useContainer();
-  useEffect(() => {
-    fetch();
-  }, [categoryId, fetch]);
-  // TODO: remove me after the demo
-  useInterval(fetch, 5000);
+  const {
+    error: errorRequests,
+    fetch: fetchRequests,
+    fetching: fetchingRequests,
+    requests,
+  } = Requests.useContainer();
 
-  if (fetching && !requests) {
+  const {
+    error: errorDataPointGroups,
+    fetch: fetchDataPointGroups,
+    fetching: fetchingDataPointGroups,
+    dataPointGroups,
+  } = DataPointGroups.useContainer();
+
+  useEffect(() => {
+    fetchRequests();
+    fetchDataPointGroups();
+  }, [categoryId, fetchRequests, fetchDataPointGroups]);
+
+  // TODO: remove me after the demo
+  useInterval(fetchRequests, 5000);
+
+  const fetching = fetchingRequests || fetchingDataPointGroups;
+
+  if (fetching && !(requests && dataPointGroups)) {
     return <div>Loading</div>;
   }
+
+  const error = errorRequests || errorDataPointGroups;
 
   if (error) {
     return (
@@ -93,7 +113,12 @@ function RequestsDisplay({highlightedRequestId, categoryId}) {
         R.map(request => ({
           ...request,
           onDownloadClick: () => {
-            handleDownloadClick(request);
+            handleDownloadClick({
+              ...request,
+              dataPointGroups: request.dataPointGroups.map(({id}) =>
+                R.find(R.propEq('id', id), dataPointGroups),
+              ),
+            });
           },
         })),
       )(requests || [])}
