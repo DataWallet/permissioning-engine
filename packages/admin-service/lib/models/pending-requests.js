@@ -68,8 +68,8 @@ function toRowName(property) {
 export async function getWithFilters({
   companyId,
   userId,
-  limit = 50,
-  page = 0,
+  limit,
+  page,
   sort,
   desc,
 }) {
@@ -89,12 +89,14 @@ export async function getWithFilters({
       ORDER BY ${toRowName(sort)} ${desc ? 'DESC' : 'ASC'}`;
   }
 
-  queryString += `
-    LIMIT $${values.length + 1}`;
-  values.push(limit);
-  queryString += `
-    OFFSET $${values.length + 1}`;
-  values.push(limit * page);
+  if (page && limit) {
+    queryString += `
+      LIMIT $${values.length + 1}`;
+    values.push(limit);
+    queryString += `
+      OFFSET $${values.length + 1}`;
+    values.push(limit * page);
+  }
 
   const result = await query(queryString, values);
   return result.rows.map(pendingRequest);
