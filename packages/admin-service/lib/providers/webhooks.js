@@ -72,6 +72,7 @@ async function handleRequest({
     serviceName: 'custom',
     dataPointGroupIds: dataPoints,
     lookupData,
+    action,
   });
 
   if (action === ACTIONS.LOOKUP) {
@@ -144,26 +145,10 @@ async function handlePermissionChange({
     throw new Error('TODO: no settings found');
   }
 
-  const externalId = v4();
-  const requestId = v4();
-
-  const commonOptions = {
-    externalId,
-    optIn,
-    useCaseId,
-    requestId,
-    correlationId,
-    userId,
-    companyId,
-  };
-  const jwtOptions = {
-    algorithm: 'ES512',
-  };
-
   await createPendingRequest({
-    externalId,
+    externalId: v4(),
     serviceName: 'custom',
-    requestId,
+    requestId: v4(),
     userId,
     companyId,
     correlationId,
@@ -171,14 +156,24 @@ async function handlePermissionChange({
     optIn,
   });
 
+  const payload = {
+    optIn,
+    useCaseId,
+    correlationId,
+    userId,
+    companyId,
+  };
+  const jwtOptions = {
+    algorithm: 'ES512',
+  };
   return fetch(settings.settings.url, {
     method: 'post',
     headers: {
       'content-type': 'application/json',
     },
     body: JSON.stringify({
-      ...commonOptions,
-      passthrough: jsonwebtoken.sign(commonOptions, privateKey, jwtOptions),
+      ...payload,
+      passthrough: jsonwebtoken.sign(payload, privateKey, jwtOptions),
     }),
   });
 }

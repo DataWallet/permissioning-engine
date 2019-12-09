@@ -239,11 +239,4 @@ router.post('/:companyId/deleted', async (req, res) => {
   res.status(204).send();
 });
 
-router.post('/:companyId/changed', async (req, res) => {
-  const {externalId} = req.body;
-  const status = 'fulfilled';
-  await fulfillPendingRequest({externalId, status});
-  res.status(204).send();
-});
-
 export default router;

@@ -5,7 +5,6 @@ import {isURL} from 'validator';
 import * as R from 'ramda';
 import styled from 'styled-components';
 import {isLive} from '@datawallet/constants/environment';
-import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
 import {Permissions} from '@datawallet/ui/components/dashboard/integrations/data-request/providers/webhooks';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import FormattedText from '@datawallet/ui/components/formatted-text';
@@ -64,12 +63,11 @@ function WebhooksProvider() {
 
   const PAYLOAD_EXAMPLE = `\`\`\`json
 {
-  "requestId": <uuid>,
-  "externalId": <uuid>,
   "optIn": <Boolean>,
   "useCaseId": <Boolean>,
   "correlationId": <uuid>,
   "userId": <uuid>,
+  "companyId": <uuid>,
   "passthrough": <string>
 }\`\`\``;
 
@@ -121,8 +119,6 @@ function WebhooksProvider() {
               <Box>
                 <Permissions
                   companyName={company.name}
-                  generatedSuccessURL={`${ADMIN_SERVICE_URL}/webhooks/custom/${company.id}`}
-                  generatedFailureURL={`${ADMIN_SERVICE_URL}/webhooks/custom/${company.id}`}
                   userChosenURL={url}
                   inputError={inputError}
                   onChangeURL={setUrl}

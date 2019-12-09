@@ -290,10 +290,10 @@ LookupRequests.propTypes = {
 };
 
 export function Permissions({
-  generatedSuccessURL,
   userChosenURL,
   onChangeURL,
   inputError,
+  payloadExample,
 }) {
   return (
     <Box>
@@ -327,19 +327,12 @@ export function Permissions({
         <FormattedText
           size="medium"
           weight={500}
-          id={`${DeletionBaseId}.select-final-column-title`}
-          defaultMessage="Copy the url to ping back"
-          as={Markdown}
-        />
-        <FormattedText
-          size="medium"
-          color="dark-2"
-          id={`${DeletionBaseId}.select-final-column-description`}
-          defaultMessage="`POST` this URL to indicate that the permission change has been acknowledged."
+          id={`${LookupBaseId}.select-initial-column-title`}
+          defaultMessage="This is the payload that will be sent to your chosen URL"
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <ClipboardField value={`${generatedSuccessURL}/changed`} readOnly />
+          <CodeSnippet code={payloadExample} />
         </Box>
       </Section>
     </Box>
@@ -351,8 +344,8 @@ Permissions.defaultProps = {
 };
 
 Permissions.propTypes = {
-  generatedSuccessURL: string.isRequired,
   userChosenURL: string.isRequired,
+  payloadExample: string.isRequired,
   onChangeURL: func.isRequired,
   inputError: string,
 };

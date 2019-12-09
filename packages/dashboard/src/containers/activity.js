@@ -33,6 +33,28 @@ function SortableHeader({name, sort, desc, displayName, onClick}) {
   );
 }
 
+function StyledRow({columns}) {
+  return (
+    <TableRow>
+      <TableCell>
+        <p style={{'white-space': 'nowrap'}}>{columns[0]}</p>
+      </TableCell>
+      <TableCell>
+        <p style={{'white-space': 'nowrap'}}>{columns[1]}</p>
+      </TableCell>
+      <TableCell>
+        <p style={{'white-space': 'nowrap'}}>{columns[2]}</p>
+      </TableCell>
+      <TableCell>
+        <p style={{'white-space': 'nowrap'}}>{columns[3]}</p>
+      </TableCell>
+      <TableCell>
+        <p style={{'white-space': 'nowrap'}}>{columns[4]}</p>
+      </TableCell>
+    </TableRow>
+  );
+}
+
 function ActivityContainer() {
   const {activity, fetchActivity, fetching} = Activity.useContainer();
   const [searchParams, setsearchParams] = useState({
@@ -71,29 +93,38 @@ function ActivityContainer() {
       <RoundedBox
         containerBoxStyle={{fill: 'vertical'}}
         containerBorder={{fill: 'vertical'}}
-        contentBoxStyle={{fill: 'vertical', width: 'xxlarge'}}
+        contentBoxStyle={{
+          fill: 'vertical',
+          width: 'xxlarge',
+          overflow: {
+            horizontal: 'scroll',
+          },
+        }}
+        headerRender={() => (
+          <Box direction="row" justify="around">
+            <FormField
+              placeholder="User ID"
+              value={searchParams.userId}
+              name="User ID"
+              onChange={onInputChange}
+              width="25em"
+            />
+            <Button
+              disabled={!searchParams.userId}
+              onClick={onClick}
+              primary
+              label={
+                <FormattedText
+                  id="activity-search"
+                  defaultMessage="Search"
+                  color="light-1"
+                />
+              }
+            />
+          </Box>
+        )}
         render={() => (
           <Box pad={{horizontal: 'large'}}>
-            <Box direction="row" justify="between">
-              <FormField
-                placeholder="User ID"
-                value={searchParams.userId}
-                name="User ID"
-                onChange={onInputChange}
-              />
-              <Button
-                disabled={!searchParams.userId}
-                onClick={onClick}
-                primary
-                label={
-                  <FormattedText
-                    id="activity-search"
-                    defaultMessage="Search"
-                    color="light-1"
-                  />
-                }
-              />
-            </Box>
             <Table>
               <TableHeader>
                 <TableRow>
@@ -135,26 +166,46 @@ function ActivityContainer() {
                     if (fetching) {
                       return <div />;
                     }
-
-                    let action;
                     if (a.useCaseId && a.optIn !== undefined) {
-                      action = `${
-                        a.optIn ? 'opted into' : 'opted out of'
-                      } use case ${a.useCaseId}`;
-                    } else if (a.dataPointGroupIds) {
-                      action = `requested to ${a.action} ${a.dataPointGroupIds.length} data points`;
-                    } else if (a.lookupData) {
-                      action = `requested a lookup of their data`;
+                      return (
+                        <StyledRow
+                          columns={[
+                            a.userId,
+                            a.createdAt,
+                            `${
+                              a.optIn ? 'opted into' : 'opted out of'
+                            } use case ${a.useCaseId}`,
+                            a.updatedAt,
+                            null,
+                          ]}
+                        />
+                      );
+                    }
+
+                    if (a.dataPointGroupIds) {
+                      return (
+                        <StyledRow
+                          columns={[
+                            a.userId,
+                            a.createdAt,
+                            `requested to ${a.action} ${a.dataPointGroupIds.length} data points`,
+                            a.updatedAt,
+                            a.status,
+                          ]}
+                        />
+                      );
                     }
 
                     return (
-                      <TableRow>
-                        <TableCell>{a.userId}</TableCell>
-                        <TableCell>{a.createdAt}</TableCell>
-                        <TableCell>{action}</TableCell>
-                        <TableCell>{a.updatedAt}</TableCell>
-                        <TableCell>{a.status}</TableCell>
-                      </TableRow>
+                      <StyledRow
+                        columns={[
+                          a.userId,
+                          a.createdAt,
+                          `requested a lookup of their data`,
+                          a.updatedAt,
+                          a.status,
+                        ]}
+                      />
                     );
                   }}
                 </InfiniteScroll>
