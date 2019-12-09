@@ -67,21 +67,16 @@ function StyledRow({columns, index}) {
 
 class ActivityTable extends React.Component {
   shouldComponentUpdate(nextProps) {
+    const {desc, sort, activity} = this.props;
     return (
-      nextProps.desc !== this.props.desc ||
-      nextProps.sort !== this.props.sort ||
-      nextProps.activity !== this.props.activity
+      nextProps.desc !== desc ||
+      nextProps.sort !== sort ||
+      nextProps.activity !== activity
     );
   }
+
   render() {
-    const {
-      onHeaderClick,
-      onDownloadClick,
-      desc,
-      sort,
-      activity,
-      onMore,
-    } = this.props;
+    const {onHeaderClick, desc, sort, activity, onMore} = this.props;
     return (
       <Box height="100%" overflow={{vertical: 'scroll'}}>
         <Table>
@@ -229,42 +224,44 @@ function ActivityContainer() {
     activity,
     fetchActivity,
     clearActivity,
-    fetching,
+    downloadActivity,
   } = Activity.useContainer();
   const [searchParams, setSearchParams] = useState(defaultSearchParams);
-  const step = 5;
+  const [userId, setUserId] = useState('');
 
   useEffect(() => {
     fetchActivity(searchParams);
   }, [fetchActivity, searchParams]);
 
-  const onInputChange = evt => {
+  const onInputChange = useCallback(evt => setUserId(evt.target.value), []);
+
+  const onClick = useCallback(() => {
     clearActivity();
     setSearchParams({
       ...defaultSearchParams,
-      userId: evt.target.value,
+      userId,
     });
-  };
-  const onClick = () => {
-    clearActivity();
-    fetchActivity(searchParams);
-  };
+  }, [userId, clearActivity]);
 
-  const onHeaderClick = type => () => {
-    clearActivity();
-    setSearchParams(params => ({
-      ...defaultSearchParams,
-      sort: type,
-      desc: params.sort === type ? !params.desc : true,
-    }));
-  };
+  const onHeaderClick = useCallback(
+    type => () => {
+      clearActivity();
+      setSearchParams(params => ({
+        ...params,
+        page: 0,
+        sort: type,
+        desc: params.sort === type ? !params.desc : true,
+      }));
+    },
+    [clearActivity],
+  );
 
-  const onMore = () => {
+  const onMore = useCallback(() => {
     setSearchParams(params => ({
       ...params,
       page: params.page + 1,
     }));
-  };
+  }, []);
 
   return (
     <Content>
@@ -273,23 +270,27 @@ function ActivityContainer() {
         containerBorder={{fill: 'vertical'}}
         contentBoxStyle={{
           fill: 'vertical',
-          width: 'xxlarge',
-          overflow: {
-            horizontal: 'scroll',
-          },
         }}
         headerRender={() => (
-          <Box direction="row" justify="around">
+          <Box
+            direction="row"
+            justify="start"
+            align="center"
+            gap="medium"
+            pad={{horizontal: 'medium'}}
+          >
             <FormField
               placeholder="User ID"
-              value={searchParams.userId}
+              value={userId}
               name="User ID"
               onChange={onInputChange}
               width="30em"
             />
             <Button
-              disabled={!searchParams.userId}
+              disabled={!userId}
               onClick={onClick}
+              icon={<FormSearch size="medium" />}
+              reverseIcon
               primary
               label={
                 <FormattedText
@@ -298,100 +299,42 @@ function ActivityContainer() {
                   color="light-1"
                 />
               }
+              fill="vertical"
             />
           </Box>
         )}
         render={() => (
-          <Box pad={{horizontal: 'large'}}>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <SortableHeader
-                    name="userId"
-                    displayName="User ID"
-                    onClick={onHeaderClick}
-                    {...searchParams}
+          <Box>
+            <ActivityTable
+              onHeaderClick={onHeaderClick}
+              onDownloadClick={onDownloadClick}
+              sort={searchParams.sort}
+              desc={searchParams.desc}
+              activity={activity}
+              onMore={onMore}
+            />
+            <Box
+              direction="row"
+              justify="end"
+              pad={{vertical: 'medium', right: 'medium'}}
+            >
+              <Button
+                onClick={async () => {
+                  const allActivity = await downloadActivity({
+                    userId,
+                  });
+                  onDownloadClick(allActivity);
+                }}
+                primary
+                label={
+                  <FormattedText
+                    id="download-report"
+                    defaultMessage="Download"
+                    color="light-1"
                   />
-                  <SortableHeader
-                    name="createdAt"
-                    displayName="Date Created"
-                    onClick={onHeaderClick}
-                    {...searchParams}
-                  />
-                  <SortableHeader
-                    name="action"
-                    displayName="Action"
-                    onClick={onHeaderClick}
-                    {...searchParams}
-                  />
-                  <SortableHeader
-                    name="updatedAt"
-                    displayName="Updated At"
-                    onClick={onHeaderClick}
-                    {...searchParams}
-                  />
-                  <SortableHeader
-                    name="status"
-                    displayName="status"
-                    onClick={onHeaderClick}
-                    {...searchParams}
-                  />
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <InfiniteScroll items={activity} onMore={onMore} step={step}>
-                  {(a, index) => {
-                    if (fetching) {
-                      return <div />;
-                    }
-                    if (a.useCaseId && a.optIn !== undefined) {
-                      return (
-                        <StyledRow
-                          columns={[
-                            a.userId,
-                            a.createdAt,
-                            `${
-                              a.optIn ? 'opted into' : 'opted out of'
-                            } use case ${a.useCaseId}`,
-                            a.updatedAt,
-                            null,
-                          ]}
-                          index={index}
-                        />
-                      );
-                    }
-
-                    if (a.dataPointGroupIds) {
-                      return (
-                        <StyledRow
-                          columns={[
-                            a.userId,
-                            a.createdAt,
-                            `requested to ${a.action} ${a.dataPointGroupIds.length} data points`,
-                            a.updatedAt,
-                            a.status,
-                          ]}
-                          index={index}
-                        />
-                      );
-                    }
-
-                    return (
-                      <StyledRow
-                        columns={[
-                          a.userId,
-                          a.createdAt,
-                          `requested a lookup of their data`,
-                          a.updatedAt,
-                          a.status,
-                        ]}
-                        index={index}
-                      />
-                    );
-                  }}
-                </InfiniteScroll>
-              </TableBody>
-            </Table>
+                }
+              />
+            </Box>
           </Box>
         )}
       />
