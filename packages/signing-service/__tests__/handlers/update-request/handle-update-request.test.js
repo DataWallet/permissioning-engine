@@ -39,10 +39,10 @@ test('valid message', async t => {
   );
 
   const expectedCosmosMessage = {
-    type: 'permissions/UpdateUserDataPointGroupRequest',
+    type: 'permissions/UpdateRequest',
     value: {
       error: request.error || '',
-      dataPointGroupRequestId: request.requestId,
+      requestId: request.requestId,
       status: request.status,
       user: request.userId,
     },
