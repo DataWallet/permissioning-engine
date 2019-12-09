@@ -5,6 +5,7 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import DataObjectForm from '@datawallet/ui/screens/admin/configure/create-data-object';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
+import {CCPA_PI_TAGS} from '@datawallet/constants/ccpa';
 import DataPointGroupsState from '../../state/data-point-groups';
 import DataSourcesState from '../../state/data-sources';
 import Notification from '../../state/notifications';
@@ -14,7 +15,7 @@ const DEFAULT_FORM = {
   title: '',
   description: '',
   externalId: '',
-  ccpaPITag: '',
+  ccpaPITag: [],
   selectedDataSources: [],
   optInByDefault: false,
   warningMessage: null,
@@ -44,6 +45,7 @@ function DataPointGroups({
 
   useEffect(() => {
     const dpg = dataPointGroups[dataPointGroupsId];
+    console.log(dpg);
     const filledForm = dpg
       ? {
           ...dpg,
@@ -51,6 +53,12 @@ function DataPointGroups({
             value: ds.id,
             label: ds.title,
           })),
+          ccpaPITag: [
+            {
+              value: dpg.ccpaPITag,
+              label: dpg.ccpaPITag,
+            },
+          ],
         }
       : DEFAULT_FORM;
     setForm(filledForm);
@@ -60,20 +68,28 @@ function DataPointGroups({
     fetchDataSources();
   }, [fetchDataSources]);
 
-  const handleSelectChange = values => {
-    setForm({...form, selectedDataSources: values});
+  const handleSelectChange = (values, {name}) => {
+    setForm(
+      R.mergeLeft({
+        [name]: values,
+      }),
+    );
   };
 
   const onSubmitDataPointGroups = () => {
-    const {id, selectedDataSources} = form;
+    const {id, selectedDataSources, ccpaPITag} = form;
+
     const ds = selectedDataSources
       ? selectedDataSources.map(d => ({id: d.value}))
       : [];
+
+    const tag = ccpaPITag[0] ? ccpaPITag[0].value : null;
+
     if (id) {
-      editDataPointGroups({...form, dataSources: ds});
+      editDataPointGroups({...form, dataSources: ds, ccpaPITag: tag});
       notify({message: 'Data object edited successfully!', type: 'SUCCESS'});
     } else {
-      createDataPointGroups({...form, dataSources: ds});
+      createDataPointGroups({...form, dataSources: ds, ccpaPITag: tag});
       notify({message: 'Data object added successfully!', type: 'SUCCESS'});
     }
     resetForm();
@@ -95,6 +111,7 @@ function DataPointGroups({
             onInputChange={handleInputChange}
             onSelectChange={handleSelectChange}
             dataSources={dataSources}
+            ccpaPITags={CCPA_PI_TAGS}
           />
         )}
       />

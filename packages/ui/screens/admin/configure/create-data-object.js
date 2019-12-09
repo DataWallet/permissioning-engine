@@ -19,6 +19,7 @@ export default function DataObjectForm({
   selectedDataSources,
   onSelectChange,
   dataSources,
+  ccpaPITags,
   onSubmit,
 }) {
   const [showModal, setShowModal] = useState(null);
@@ -104,11 +105,20 @@ export default function DataObjectForm({
             border={{side: 'bottom', color: 'light-2'}}
             pad={{horizontal: 'large', vertical: 'medium'}}
           >
-            <FormField
+            <Select
+              isMulti
+              isSearchable
               placeholder="CCPA PI Tag"
-              value={ccpaPITag}
               name="ccpaPITag"
-              onChange={onInputChange}
+              onChange={onSelectChange}
+              value={ccpaPITag}
+              options={
+                ccpaPITags &&
+                ccpaPITags.map(tag => ({
+                  value: tag,
+                  label: tag,
+                }))
+              }
             />
           </Box>
           <Box
@@ -127,7 +137,7 @@ export default function DataObjectForm({
               isMulti
               isSearchable
               placeholder="Choose data sources"
-              name="dataSources"
+              name="selectedDataSources"
               onChange={onSelectChange}
               value={selectedDataSources}
               options={
@@ -187,6 +197,7 @@ DataObjectForm.defaultProps = {
   description: '',
   externalId: '',
   ccpaPITag: '',
+  ccpaPITags: [],
 };
 
 DataObjectForm.propTypes = {
@@ -199,5 +210,6 @@ DataObjectForm.propTypes = {
   onSubmit: PropTypes.func.isRequired,
   onSelectChange: PropTypes.func.isRequired,
   dataSources: PropTypes.objectOf(PropTypes.shape(dataSourcesPropTypes)),
+  ccpaPITags: PropTypes.arrayOf(PropTypes.string),
   selectedDataSources: PropTypes.arrayOf(PropTypes.shape(dataSourcesPropTypes)),
 };
