@@ -13,10 +13,8 @@ export function useActivity() {
     }
   }, [authenticated, activity]);
 
-  const fetchActivity = useCallback(
+  const downloadActivity = useCallback(
     async (params = {}) => {
-      setFetching(true);
-
       const queryParams = Object.keys(params)
         .map(key => `${key}=${params[key]}`)
         .join('&');
@@ -25,29 +23,39 @@ export function useActivity() {
       );
       const result = await response.json();
       if (response.ok) {
-        setFetching(false);
-
-        setActivity(prevActivity => {
-          const newActivity = [...prevActivity, ...result];
-          return newActivity;
-        });
         return result;
       }
-      setFetching(false);
       throw new Error(result.error);
     },
     [fetch],
   );
 
-  const clearActivity = () => {
+  const fetchActivity = useCallback(
+    async params => {
+      setFetching(true);
+
+      try {
+        const result = await downloadActivity(params);
+        setActivity(prevActivity => prevActivity.concat(result));
+      } catch (e) {
+        throw new Error(e.message);
+      } finally {
+        setFetching(false);
+      }
+    },
+    [fetch, downloadActivity],
+  );
+
+  const clearActivity = useCallback(() => {
     setActivity([]);
-  };
+  }, []);
 
   return {
     activity,
     fetchActivity,
     fetching,
     clearActivity,
+    downloadActivity,
   };
 }
 
