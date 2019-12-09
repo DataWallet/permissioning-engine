@@ -1,32 +1,4 @@
 /**
- * @typedef {{ user: string, useCaseId: string, optedIn: boolean }} MsgChangeUserChoiceBody
- * @param { MsgChangeUserChoiceBody } param0
- * @returns {{ type: string, value: MsgChangeUserChoiceBody}}
- */
-export const MsgChangeUserChoice = ({user, useCaseId, optedIn}) => ({
-  type: 'permissions/ChangeUserChoice',
-  value: {
-    user,
-    useCaseId,
-    optedIn,
-  },
-});
-
-/**
- * @typedef {{ user: string, address: string, disabled: boolean }} MsgSetUserIdentityBody
- * @param { MsgSetUserIdentityBody } param0
- * @returns {{ type: string, value: MsgSetUserIdentityBody}}
- */
-export const MsgSetUserIdentity = ({user, address, disabled}) => ({
-  type: 'identity/SetUserIdentity',
-  value: {
-    user,
-    address,
-    disabled,
-  },
-});
-
-/**
  * @typedef {{ useCaseId: string, optedIn: boolean }} Choice
  * @typedef {{ userId: string, choices: Choice[] }} MsgSetDefaultChoices
  * @param { MsgSetDefaultChoices } param0
@@ -41,13 +13,27 @@ export const MsgSetDefaultChoices = ({userId, choices}) => ({
 });
 
 /**
- * @typedef {{ user: string, dataPointGroupRequestId: string, dataPointGroupIds: string[], action: string }} MsgNewRequestBody
+ * @typedef {{ user: string, useCaseId: string, optedIn: boolean }} MsgChangeUserChoiceBody
+ * @param { MsgChangeUserChoiceBody } param0
+ * @returns {{ type: string, value: MsgChangeUserChoiceBody}}
+ */
+export const MsgChangeUserChoice = ({user, useCaseId, optedIn}) => ({
+  type: 'permissions/ChangeUserChoice',
+  value: {
+    user,
+    useCaseId,
+    optedIn,
+  },
+});
+
+/**
+ * @typedef {{ user: string, requestId: string, dataPointGroupIds: string[], action: string }} MsgNewRequestBody
  * @param { MsgNewRequestBody } param0
  * @returns {{ type: string, value: MsgNewRequestBody}}
  */
 export const MsgNewRequest = ({
   user,
-  dataPointGroupRequestId,
+  requestId,
   dataPointGroupIds,
   action,
 }) => ({
@@ -55,28 +41,37 @@ export const MsgNewRequest = ({
   value: {
     action,
     dataPointGroupIds,
-    dataPointGroupRequestId,
+    requestId,
     user,
   },
 });
 
 /**
- * @typedef {{ user: string, dataPointGroupRequestId: string, status: string, error: string }} MsgUpdateRequestBody
+ * @typedef {{ user: string, requestId: string, status: string, error: string }} MsgUpdateRequestBody
  * @param { MsgUpdateRequestBody } param0
  * @returns {{ type: string, value: MsgUpdateRequestBody}}
  */
-export const MsgUpdateRequest = ({
-  user,
-  dataPointGroupRequestId,
-  status,
-  error,
-}) => ({
+export const MsgUpdateRequest = ({user, requestId, status, error}) => ({
   type: 'permissions/UpdateRequest',
   value: {
     user,
-    dataPointGroupRequestId,
+    requestId,
     status,
     error: error || '',
+  },
+});
+
+/**
+ * @typedef {{ user: string, address: string, disabled: boolean }} MsgSetUserIdentityBody
+ * @param { MsgSetUserIdentityBody } param0
+ * @returns {{ type: string, value: MsgSetUserIdentityBody}}
+ */
+export const MsgSetUserIdentity = ({user, address, disabled}) => ({
+  type: 'identity/SetUserIdentity',
+  value: {
+    user,
+    address,
+    disabled,
   },
 });
 

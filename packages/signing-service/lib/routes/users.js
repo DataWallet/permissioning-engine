@@ -1,18 +1,18 @@
 import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import cosmosFetchFactory from '../services/cosmos/cosmos-fetch';
-import {getUserChoices, getDataPointGroupRequests} from '../methods/users';
+import {getUserChoices, getRequests} from '../methods/users';
 import {getOne as getCluster} from '../models/cluster';
 
 const router = Router();
 
 router.get(
-  '/:userId/data-point-group-requests',
+  '/:userId/requests',
   wrapRoute(async (req, res) => {
     const {userId} = req.params;
     const {companyId} = req.query;
     const {cosmosRestUrl} = await getCluster(companyId);
-    const response = await getDataPointGroupRequests(
+    const response = await getRequests(
       cosmosFetchFactory({cosmosRestUrl, companyId}),
       userId,
     );
