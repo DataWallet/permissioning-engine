@@ -44,18 +44,24 @@ const CheckPhone = ({error, loading, phone, onResend, onCancel, onConfirm}) => {
                 error={error}
                 onChange={e => setCode(e.target.value)}
               />
-
-              <Text
-                color={loading ? 'dark-2' : 'primary'}
-                onClick={onResend}
-                margin={{left: 'small', top: 'medium'}}
-                style={{
-                  cursor: 'pointer',
-                  pointerEvents: loading ? 'none' : 'initial',
-                }}
-              >
-                Resend code
-              </Text>
+              <Box pad={{top: 'small'}} align="start">
+                <Button
+                  plain
+                  onClick={onResend}
+                  label={
+                    <Text
+                      color={loading ? 'dark-2' : 'primary'}
+                      onClick={onResend}
+                      style={{
+                        cursor: 'pointer',
+                        pointerEvents: loading ? 'none' : 'initial',
+                      }}
+                    >
+                      {loading ? 'Sending…' : 'Resend code'}
+                    </Text>
+                  }
+                />
+              </Box>
             </Box>
 
             <Box direction="row" justify="end" pad="large">
