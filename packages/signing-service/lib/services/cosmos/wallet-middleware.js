@@ -1,6 +1,6 @@
 import {getOne as getWallet, saveWallet} from '../../models/wallet';
 import {generateWallet} from './lunie-wrapper';
-import {MsgSetUserIdentity, MsgSetDefaultChoices} from './messages';
+import {MsgSetUserIdentity} from './messages';
 
 export default async function walletMiddleware(
   {body: {userId, companyId}},
@@ -35,9 +35,11 @@ export default async function walletMiddleware(
       address: newWallet.cosmosAddress,
       disabled: false,
     }),
-    MsgSetDefaultChoices({
-      userId,
-    }),
+    // TODO: Get the use cases with their defaults from the bus, after being sent by the AdminService
+    // MsgSetDefaultChoices({
+    //   userId,
+    //   [{useCaseId: 1, optedIn: true}], //choices
+    // }),
   ]);
 
   return {

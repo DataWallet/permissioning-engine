@@ -13,10 +13,11 @@ test('opt in produces correct cosmos message', t => {
 
   t.deepEqual(
     {
-      type: 'permissions/OptInToUseCase',
+      type: 'permissions/ChangeUserChoice',
       value: {
         user: userId,
         useCaseId,
+        optedIn: true,
       },
     },
     getCosmosMessage({
@@ -34,10 +35,11 @@ test('opt out produces correct cosmos message', t => {
 
   t.deepEqual(
     {
-      type: 'permissions/OptOutFromUseCase',
+      type: 'permissions/ChangeUserChoice',
       value: {
         user: userId,
         useCaseId,
+        optedIn: false,
       },
     },
     getCosmosMessage({
@@ -64,19 +66,21 @@ test('handles a choice change', async t => {
   const sendSignedMessage = sinon.mock().returns(Promise.resolve(txHash));
 
   const expectedCosmosMessage = {
-    type: 'permissions/OptInToUseCase',
+    type: 'permissions/ChangeUserChoice',
     value: {
       user: userId,
       useCaseId,
+      optedIn: true,
     },
   };
   const expectedTxDetails = {
     hash: txHash,
     blockNumber: 5,
-    msg: 'permissions/OptInToUseCase',
+    msg: 'permissions/ChangeUserChoice',
     params: {
       user: userId,
       useCaseId,
+      optedIn: true,
     },
   };
 
