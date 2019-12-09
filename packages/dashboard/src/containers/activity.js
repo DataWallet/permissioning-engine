@@ -107,7 +107,7 @@ function ActivityContainer() {
               value={searchParams.userId}
               name="User ID"
               onChange={onInputChange}
-              width="25em"
+              width="30em"
             />
             <Button
               disabled={!searchParams.userId}
