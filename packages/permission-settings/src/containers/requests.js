@@ -5,8 +5,56 @@ import {Box, Heading} from 'grommet';
 import Content from '@datawallet/ui/components/permissioning-app/content';
 import RequestsComponent from '@datawallet/ui/screens/user-requests';
 import useInterval from '@datawallet/ui/hooks/use-interval';
+import zip from '@datawallet/zip';
 
 import Requests from '../state/requests';
+
+function importBlob(fs, blob) {
+  return new Promise((resolve, reject) => {
+    fs.importBlob(blob, resolve, reject);
+  });
+}
+
+function exportBlob(fs) {
+  return new Promise((resolve, reject) => {
+    fs.exportBlob(resolve, R.identity, reject);
+  });
+}
+
+// TODO use the function from common once #229 is merged
+/**
+ * @param {Blob} blob
+ */
+export async function downloadBlob(blob, fileName) {
+  const temp = document.createElement('a');
+  temp.setAttribute('style', 'display: none !important;');
+  document.body.appendChild(temp);
+  const url = window.URL.createObjectURL(blob);
+  temp.setAttribute('href', url);
+  temp.setAttribute('download', fileName);
+  temp.click();
+
+  window.URL.revokeObjectURL(url);
+  document.body.removeChild(temp);
+}
+
+async function handleDownloadClick(request) {
+  const byPiTags = R.pipe(R.groupBy(R.prop('ccpaPiTag')))(
+    request.dataPointGroups,
+  );
+
+  const response = await fetch(request.link);
+  const blob = await response.blob();
+
+  zip.useWebWorkers = false;
+  const fs = new zip.fs.FS();
+
+  await importBlob(fs, blob);
+  fs.root.addText('ccpaCategories.json', JSON.stringify(byPiTags, null, 2));
+
+  const resultBlob = await exportBlob(fs);
+  downloadBlob(resultBlob, 'data-download.zip');
+}
 
 function RequestsDisplay({highlightedRequestId, categoryId}) {
   const {error, fetch, fetching, requests} = Requests.useContainer();
@@ -40,7 +88,15 @@ function RequestsDisplay({highlightedRequestId, categoryId}) {
   return (
     <RequestsComponent
       highlightedRequestId={highlightedRequestId}
-      requests={R.sortBy(request => -request.requestedTs, requests || [])}
+      requests={R.pipe(
+        R.sortBy(request => -request.requestedTs),
+        R.map(request => ({
+          ...request,
+          onDownloadClick: () => {
+            handleDownloadClick(request);
+          },
+        })),
+      )(requests || [])}
     />
   );
 }

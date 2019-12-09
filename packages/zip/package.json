@@ -1,0 +1,22 @@
+{
+  "name": "@datawallet/zip",
+  "version": "1.1.0",
+  "description": "JavaScript library to zip and unzip files",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/gildas-lormeau/zip.js.git"
+  },
+  "keywords": [
+    "zip",
+    "unzip",
+    "browser",
+    "fs"
+  ],
+  "author": "Gildas Lormeau",
+  "license": "BSD-2"
+}
