@@ -33,9 +33,11 @@ function SortableHeader({name, sort, desc, displayName, onClick}) {
   );
 }
 
-function StyledRow({columns}) {
+function StyledRow({columns, index}) {
+  const backgroundColor = index % 2 === 1 ? '#ddd' : '#fff';
+
   return (
-    <TableRow>
+    <TableRow style={{backgroundColor}}>
       <TableCell>
         <p style={{whiteSpace: 'nowrap'}}>{columns[0]}</p>
       </TableCell>
@@ -179,7 +181,7 @@ function ActivityContainer() {
               </TableHeader>
               <TableBody>
                 <InfiniteScroll items={activity} onMore={onMore} step={step}>
-                  {a => {
+                  {(a, index) => {
                     if (fetching) {
                       return <div />;
                     }
@@ -195,6 +197,7 @@ function ActivityContainer() {
                             a.updatedAt,
                             null,
                           ]}
+                          index={index}
                         />
                       );
                     }
@@ -209,6 +212,7 @@ function ActivityContainer() {
                             a.updatedAt,
                             a.status,
                           ]}
+                          index={index}
                         />
                       );
                     }
@@ -222,6 +226,7 @@ function ActivityContainer() {
                           a.updatedAt,
                           a.status,
                         ]}
+                        index={index}
                       />
                     );
                   }}
