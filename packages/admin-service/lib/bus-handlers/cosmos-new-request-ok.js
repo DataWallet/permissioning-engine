@@ -3,6 +3,7 @@ import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 
 import {runActionProviders} from '../providers';
 import {createRequest} from '../models/user-activity';
+import {getAll} from '../models/data-point-groups';
 
 export default async function cosmosNewRequestOkHandler(
   msg,
@@ -38,11 +39,19 @@ export default async function cosmosNewRequestOkHandler(
     lookupData: payload.lookupData,
   });
 
+  let dataPoints = [];
+  if (Array.isArray(payload.dataPointGroupIds)) {
+    const allDataPointGroups = await getAll({companyId});
+    dataPoints = allDataPointGroups.filter(x =>
+      payload.dataPointGroupIds.includes(x.id),
+    );
+  }
+
   try {
     await runActionProviders(companyId, type, {
       companyId,
       correlationId,
-      dataPoints: payload.dataPointGroupIds,
+      dataPoints,
       lookupData: payload.lookupData,
       requestId,
       action: type,

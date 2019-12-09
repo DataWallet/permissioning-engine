@@ -51,7 +51,7 @@ export async function saveSettings({
  * requestId: string
  * companyId: string
  * userId: string
- * dataPoints: string[]
+ * dataPoints: import('../../models/data-point-groups').DataPointGroups[]
  * lookupData?: {emails: string[], phones:[], addresses: any[]}
  * correlationId: string
  * }} param0
@@ -122,7 +122,7 @@ export async function openTask({
     companyId,
     correlationId,
     serviceName: PROVIDER_NAME,
-    dataPointGroupIds: dataPoints,
+    dataPointGroupIds: dataPoints.map(x => x.id),
     lookupData,
     metadata: {
       last_status: statuses.find(

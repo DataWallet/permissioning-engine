@@ -31,6 +31,18 @@ export async function saveSettings({userId, requestType, url}) {
   });
 }
 
+/**
+ *
+ * @param {{
+ * action: import('@datawallet/constants/cosmos').Action
+ * requestId: string
+ * companyId: string
+ * userId: string
+ * dataPoints: import('../models/data-point-groups').DataPointGroups[]
+ * lookupData?: {emails: string[], phones:[], addresses: any[]}
+ * correlationId: string
+ * }} param0
+ */
 async function handleRequest({
   action,
   companyId,
@@ -58,6 +70,7 @@ async function handleRequest({
     correlationId,
     userId,
     companyId,
+    dataPoints,
   };
   const jwtOptions = {
     algorithm: 'ES512',
@@ -71,7 +84,7 @@ async function handleRequest({
     companyId,
     correlationId,
     serviceName: 'custom',
-    dataPointGroupIds: dataPoints,
+    dataPointGroupIds: dataPoints.map(x => x.id),
     lookupData,
     action,
   });

@@ -1,10 +1,8 @@
 ### The user with id `{{userId}}` has requested a data download for the following endpoints:
 
-Here's a summary of the data they provided to help you find them:
+Here's a summary of the data they requested to download:
 
-```
-{{lookupData}}
-```
+{{dataPoints}}
 
 When data has been found and gathered please use the following link to upload it:
 {{uploadLink}}

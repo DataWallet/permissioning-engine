@@ -21,14 +21,6 @@ export async function buildDescription({
 }) {
   const noun = ACTION_NOUNS[action];
 
-  // todo
-  // const allDataPointGroups = await getDataPointGroups();
-  const dataPointNames = dataPoints.map(({id}) =>
-    // todo
-    // allDataPointGroups.find(x => x.id === id),
-    ({id, name: 'TODO: fetch name'}),
-  );
-
   const ticketDescription = await renderTemplate(`salesforce-task-${noun}`, {
     userId,
     lookupData:
@@ -36,9 +28,15 @@ export async function buildDescription({
         ? JSON.stringify(lookupData, null, 2)
         : '',
     uploadLink: `${DATA_UPLOAD_FRONT_END_URL}/${requestId}`,
-    dataPointNames: dataPointNames
-      .map(({name, id}) => `- **${name}** (\`${id}\`)`)
-      .join('\n'),
+    dataPoints: dataPoints
+      .map(
+        ({name, externalId, id}) =>
+          `
+- **${name}**
+  - Data Object ID in your systems: \`${externalId}\`
+  - Datawallet Data Object ID: \`${id}\``,
+      )
+      .join(''),
     now: new Date().toUTCString(),
   });
 
