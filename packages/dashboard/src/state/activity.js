@@ -43,7 +43,7 @@ export function useActivity() {
         setFetching(false);
       }
     },
-    [fetch, downloadActivity],
+    [downloadActivity],
   );
 
   const clearActivity = useCallback(() => {
