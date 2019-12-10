@@ -22,7 +22,7 @@ function Privacy() {
 
   const onSubmit = async () => {
     await editSettings({
-      settings: {...form, name: company.name, id: company.id},
+      settings: {...form},
     });
     notify({message: 'Privacy policy updated successfully!'});
   };
