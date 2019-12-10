@@ -38,6 +38,7 @@ const request = row => {
     link: row.download_url,
     error: row.error,
     txDetails: row.tx_details,
+    downloadUrl: row.download_url,
   };
 };
 

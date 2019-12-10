@@ -192,7 +192,7 @@ export default function MenuItems({
           <MenuBox margin={{bottom: 'large'}} flex={{shrink: 0}}>
             <Shadow />
             <MenuBoxInner background="light-1">
-              <MenuLink to="/activity" onClick={onCloseMenu}>
+              <MenuLink to="/home" onClick={onCloseMenu}>
                 <MenuItemBox size={size} direction="row" justify="between">
                   <Box direction="row" gap="small">
                     <Box width="18px" height="17px">

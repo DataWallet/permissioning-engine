@@ -9,7 +9,7 @@ import Layout from '@datawallet/ui/components/permissioning-app/layout';
 import {STATUSES} from '@datawallet/constants/cosmos';
 import Notification from '@datawallet/ui/components/notifications';
 import {DUMMY_COMPANY_URL} from '@datawallet/constants/urls';
-import ActivityContainer from './containers/activity';
+import HomeContainer from './containers/home';
 import IdentityContainer from './containers/identity';
 import IdentityFormContainer from './containers/identity-form';
 import IdentityConfirmContainer from './containers/identity-confirm';
@@ -80,7 +80,8 @@ function App({intl}) {
       >
         <Notification notifications={notifications} onDismiss={clear} />
         <Switch>
-          <Redirect path="/" exact to="/permissions" />
+          <Redirect path="/" exact to="/home" />
+
           <Route path="/data" render={DataManagement} />
 
           <Route path="/permissions" exact render={withLayout(Permissions)} />
@@ -102,14 +103,14 @@ function App({intl}) {
             render={CheckPhoneContainer}
           />
 
-          {/* <Route path="/earn" component={null} /> */}
-          <Route path="/activity" render={withLayout(ActivityContainer)} />
+          <Route path="/home" render={HomeContainer} />
           <Route
             path="/requests/:requestId?"
             render={withLayout(RequestsContainer)}
           />
 
           <Route
+            exact
             path="/permissions/:categoryId/:tabOrUseCaseId?"
             render={UseCases}
           />

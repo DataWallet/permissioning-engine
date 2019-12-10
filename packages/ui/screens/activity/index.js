@@ -1,42 +1,223 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import PropTypes from 'prop-types';
-import {Box} from 'grommet';
+import {Link} from 'react-router-dom';
+import styled from 'styled-components';
+import {Box, Text, ThemeContext} from 'grommet';
+import KnowledgeSvg from '../../svg/knowledge.svg';
+import TapSvg from '../../svg/tap.svg';
+import TrashSvg from '../../svg/trash.svg';
+import DownloadSvg from '../../svg/download.svg';
+import PermissionSvg from '../../svg/permission.svg';
+import PausedSvg from '../../svg/paused.svg';
 import RoundedBox from '../../components/rounded-box';
 import Content from '../../components/permissioning-app/content';
 import FormattedText from '../../components/formatted-text';
 import ActivityRecord from './record';
 
-export default function Activity({activities}) {
+const StyledLink = styled(Link)`
+  transition: all 0.2s;
+  &:hover {
+    span {
+      transition: all 0.2s;
+      color: ${props => props.theme.global.colors['dark-1']};
+    }
+  }
+`;
+
+const ACTION_MAP = {
+  delete: {
+    pending: {
+      message: 'You requested your data to be deleted',
+      icon: globalTheme => <TrashSvg color={globalTheme.colors['dark-3']} />,
+      description:
+        'Please allow 45 days for your data to be completely removed.',
+    },
+    deleted: {
+      message: 'Your data was deleted',
+      icon: globalTheme => <TrashSvg color={globalTheme.colors.success} />,
+      description: 'Access to this data is no longer possible by anyone.',
+    },
+    error: {
+      message: 'Your data could not be deleted',
+      icon: globalTheme => <TrashSvg color={globalTheme.colors.alert} />,
+      description: '',
+    },
+  },
+  download: {
+    pending: {
+      message: 'You requested a data download',
+      icon: globalTheme => <DownloadSvg color={globalTheme.colors['dark-3']} />,
+      description: 'Please allow up to 45 days for processing this request.',
+    },
+    'download-ready': {
+      message: 'Your data download is ready',
+      icon: globalTheme => <DownloadSvg color={globalTheme.colors.success} />,
+      description: '',
+    },
+    'no-data-found': {
+      message: 'Your requested data could not be found',
+      icon: globalTheme => <DownloadSvg color={globalTheme.colors.error} />,
+      description: 'There are no data found on our records.',
+    },
+    error: {
+      message: 'Your data download could not be processed',
+      icon: globalTheme => <DownloadSvg color={globalTheme.colors.error} />,
+      description: '',
+    },
+  },
+  lookup: {
+    pending: {
+      message: 'You requested a data lookup',
+      icon: globalTheme => <DownloadSvg color={globalTheme.colors['dark-3']} />,
+      description: 'Please allow up to 45 days for processing this request.',
+    },
+    'download-ready': {
+      message: 'Your data lookup is ready',
+      icon: globalTheme => <DownloadSvg color={globalTheme.colors.success} />,
+      description: '',
+    },
+    'no-data-found': {
+      message: 'Your requested data could not be found',
+      icon: globalTheme => <DownloadSvg color={globalTheme.colors.error} />,
+      description: 'There are no data found on our records.',
+    },
+    error: {
+      message: 'Your data lookup could not be processed',
+      icon: globalTheme => <DownloadSvg color={globalTheme.colors.error} />,
+      description: '',
+    },
+  },
+};
+
+export default function Activity({companyName, email, activities}) {
+  const {global: globalTheme} = useContext(ThemeContext);
+  const activityStatusMessageMap = ({status, action, useCase}) => {
+    if (useCase) {
+      return {
+        message: `${useCase} ${status.toLowerCase()}`,
+        icon:
+          status === 'Paused' ? (
+            <PausedSvg color={globalTheme.colors['dark-3']} />
+          ) : (
+            <PermissionSvg color={globalTheme.colors.primary} />
+          ),
+      };
+    }
+
+    return ACTION_MAP[action.toLowerCase()][status.toLowerCase()];
+  };
   return (
     <Content>
       <RoundedBox
-        headerRender={() => (
-          <Box pad={{horizontal: 'large'}}>
-            <FormattedText
-              id="activity.title"
-              defaultMessage="Your Activity"
-              margin={{bottom: 'small'}}
-              size="xxlarge"
-              weight={500}
-            />
-            <FormattedText
-              id="activity.subtitle"
-              defaultMessage="Includes your data use settings, data sharing, data download and deletion requests."
-              size="large"
-              color="dark-2"
-            />
+        contentBoxStyle={{width: 'xlarge'}}
+        render={() => (
+          <Box>
+            <Box
+              pad={{horizontal: 'large', vertical: 'large'}}
+              border={{side: 'bottom', color: 'light-6'}}
+              align="center"
+              gap="small"
+            >
+              <Box gap="small" direction="row">
+                <FormattedText
+                  id="home.title"
+                  defaultMessage="Hello"
+                  size="xlarge"
+                  weight="bold"
+                />
+                <Text size="xlarge" weight="bold">
+                  {email}!
+                </Text>
+              </Box>
+              <Box gap="small" direction="row">
+                <FormattedText
+                  id="home.title"
+                  defaultMessage="Welcome to your "
+                  size="xlarge"
+                  weight="bold"
+                />
+                <Text size="xlarge" weight="bold">
+                  {companyName} Datawallet
+                </Text>
+              </Box>
+            </Box>
+            <Box
+              pad={{vertical: 'medium'}}
+              justify="center"
+              direction="row"
+              gap="large"
+            >
+              <Box direction="row" align="center">
+                <Box width="30px" height="30px">
+                  <KnowledgeSvg color={globalTheme.colors.primary} />
+                </Box>
+                <StyledLink to="/home/learn">
+                  <FormattedText
+                    id="landing.learn-more"
+                    defaultMessage="Learn about your data rights"
+                    color="dark-2"
+                  />
+                </StyledLink>
+              </Box>
+              <Box direction="row" align="center">
+                <Box width="30px" height="30px" color="primary">
+                  <TapSvg color={globalTheme.colors.primary} />
+                </Box>
+                <StyledLink to="/home/contact">
+                  <FormattedText
+                    id="landing.contact"
+                    defaultMessage="Get in touch with us"
+                    color="dark-2"
+                  />
+                </StyledLink>
+              </Box>
+            </Box>
           </Box>
         )}
-        render={() =>
-          activities.map((activity, i) => (
-            <ActivityRecord
-              key={activity.id}
-              isLast={i === activities.length - 1}
-              {...activity}
-            />
-          ))
-        }
       />
+      <Box>
+        <RoundedBox
+          contentBoxStyle={{width: 'xlarge'}}
+          render={() => (
+            <Box>
+              <Box
+                border={{side: 'bottom', color: 'light-6'}}
+                pad={{horizontal: 'large', vertical: 'large'}}
+              >
+                <FormattedText
+                  id="home.activities"
+                  defaultMessage="Recent activity"
+                  size="large"
+                  weight={500}
+                />
+              </Box>
+
+              {activities &&
+                activities.map((activity, i) => {
+                  const activityMap = activityStatusMessageMap({
+                    status: activity.status,
+                    action: activity.action,
+                    ...activity,
+                  });
+                  return (
+                    <ActivityRecord
+                      key={activity.id}
+                      isLast={i === activities.length - 1}
+                      message={activityMap.message}
+                      description={activityMap.description}
+                      icon={
+                        typeof activityMap.icon === 'function'
+                          ? activityMap.icon(globalTheme)
+                          : activityMap.icon
+                      }
+                      {...activity}
+                    />
+                  );
+                })}
+            </Box>
+          )}
+        />
+      </Box>
     </Content>
   );
 }
@@ -47,4 +228,6 @@ Activity.defaultProps = {
 
 Activity.propTypes = {
   activities: PropTypes.arrayOf(PropTypes.shape(ActivityRecord.propTypes)),
+  email: PropTypes.string.isRequired,
+  companyName: PropTypes.string.isRequired,
 };

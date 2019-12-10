@@ -9,6 +9,7 @@ function ExploreDetailContainer({
   match: {
     params: {dataPointGroupId},
   },
+  location: {hash},
 }) {
   const {useCases, fetch: fetchUseCases} = UseCases.useContainer();
   const {
@@ -23,7 +24,7 @@ function ExploreDetailContainer({
 
   return (
     <>
-      <Back url="/data/explore" />
+      <Back url={hash ? hash.split('=')[1] : '/data/explore'} />
       <DataPointGroupDetails
         useCases={useCases
           .filter(uc =>
