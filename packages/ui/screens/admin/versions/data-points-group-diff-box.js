@@ -37,20 +37,73 @@ DataSourcesBox.propTypes = {
 };
 
 const DataPointsGroupDiffBox = ({diff, errors, dataSources}) => {
-  const prevDataSources = (diff.prevDataSources || []).map(id =>
-    dataSources.find(x => x.id === id),
-  );
-  const currentDataSources = (diff.dataSources || []).map(id =>
-    dataSources.find(x => x.id === id),
-  );
+  const prevDataSources = (diff.prevDataSources || [])
+    .map(id => dataSources.find(x => x.id === id))
+    .filter(Boolean);
+  const currentDataSources = (diff.dataSources || [])
+    .map(id => dataSources.find(x => x.id === id))
+    .filter(Boolean);
 
   const dsDiff = R.difference(
     diff.prevDataSources || [],
     diff.dataSources || [],
   );
-
   return (
     <DefaultDiffBox dataType="data object" diff={diff} errors={errors}>
+      <Box
+        pad={{horizontal: 'medium', vertical: 'medium'}}
+        border={{side: 'bottom', color: 'dark-4'}}
+      >
+        <Text weight={500} color="dark-2">
+          CCPA PI Tag
+          {diff.prevCcpaPITag === diff.ccpaPITag && <Unchanged />}
+        </Text>
+        {diff.prevCcpaPITag !== diff.ccpaPITag && (
+          <CrossedText
+            wordBreak="break-all"
+            weight={500}
+            size="large"
+            color="dark-2"
+          >
+            {diff.prevCcpaPITag}
+          </CrossedText>
+        )}
+        <Text
+          wordBreak="break-all"
+          weight={500}
+          size="large"
+          margin={{top: 'small'}}
+        >
+          {diff.ccpaPITag}
+        </Text>
+      </Box>
+      <Box
+        pad={{horizontal: 'medium', vertical: 'medium'}}
+        border={{side: 'bottom', color: 'dark-4'}}
+      >
+        <Text weight={500} color="dark-2">
+          External ID
+          {diff.prevExternalId === diff.externalId && <Unchanged />}
+        </Text>
+        {diff.prevExternalId !== diff.externalId && (
+          <CrossedText
+            wordBreak="break-all"
+            weight={500}
+            size="large"
+            color="dark-2"
+          >
+            {diff.prevExternalId}
+          </CrossedText>
+        )}
+        <Text
+          wordBreak="break-all"
+          weight={500}
+          size="large"
+          margin={{top: 'small'}}
+        >
+          {diff.externalId}
+        </Text>
+      </Box>
       <Box
         border={{side: 'bottom', color: 'dark-4'}}
         pad={{horizontal: 'medium', vertical: 'medium'}}
@@ -83,6 +136,10 @@ DataPointsGroupDiffBox.propTypes = {
     description: PropTypes.string,
     dataSources: PropTypes.arrayOf(PropTypes.string),
     prevDataSources: PropTypes.arrayOf(PropTypes.string),
+    ccpaPITag: PropTypes.string,
+    prevCcpaPITag: PropTypes.string,
+    externalId: PropTypes.string,
+    prevExternalId: PropTypes.string,
   }).isRequired,
   dataSources: PropTypes.arrayOf(
     PropTypes.shape({

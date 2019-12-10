@@ -6,3 +6,4 @@ packages/cosmos-api
 packages/cosmos-keys
 packages/dummy-company/static
 packages/samba-tv
+packages/zip/legacy-zip.js

@@ -35,6 +35,7 @@
     "@datawallet/constants": "^0.0.0",
     "@datawallet/intl": "*",
     "@datawallet/ui": "*",
+    "@datawallet/zip": "^1.1.0",
     "@svgr/parcel-plugin-svgr": "^4.3.2",
     "grommet": "2.7.2",
     "grommet-icons": "^4.2.0",

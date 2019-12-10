@@ -1,17 +1,17 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {Anchor, Box, Button, Text} from 'grommet';
+import {Box, Button, Text} from 'grommet';
 import {STATUSES, ACTIONS} from '@datawallet/constants/cosmos';
 import FormattedText from '../../components/formatted-text';
 
 export default function RequestData({
   address,
-  link,
   email,
   phone,
   status,
   action,
   error,
+  onDownloadClick,
 }) {
   const showData = error || action === ACTIONS.LOOKUP;
   const downloadReady = status === STATUSES.DOWNLOAD_READY;
@@ -128,17 +128,13 @@ export default function RequestData({
           >
             <Button
               label={
-                <Anchor
-                  href={link}
-                  label={
-                    <FormattedText
-                      id="requests.download"
-                      defaultMessage="Download"
-                      color="light-1"
-                    />
-                  }
+                <FormattedText
+                  id="requests.download"
+                  defaultMessage="Download"
+                  color="light-1"
                 />
               }
+              onClick={onDownloadClick}
             />
           </Box>
         </Box>
@@ -149,20 +145,20 @@ export default function RequestData({
 
 RequestData.defaultProps = {
   address: null,
-  link: null,
   error: null,
   email: null,
   phone: null,
   status: null,
   action: null,
+  onDownloadClick: () => {},
 };
 
 RequestData.propTypes = {
   address: PropTypes.string,
-  link: PropTypes.string,
   error: PropTypes.string,
   email: PropTypes.string,
   phone: PropTypes.string,
   status: PropTypes.string,
   action: PropTypes.string,
+  onDownloadClick: PropTypes.func,
 };

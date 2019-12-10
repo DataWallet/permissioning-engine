@@ -20,58 +20,68 @@ export function itemsDiff({
   nestedListKey = null,
 }) {
   const diff = [];
-  prevItems.map(({id, title, description, ...prevItem}) => {
-    const currentItem = items[id];
-    if (currentItem) {
-      const edited =
-        title !== currentItem.title || description !== currentItem.description;
-      const displayOrderIndex = displayOrderEdited({
-        currentId: currentItem.id,
-        prevDataDisplayOrder,
-        dataDisplayOrder,
-        id,
-      });
+  prevItems.map(
+    ({id, title, description, ccpaPITag, externalId, ...prevItem}) => {
+      const currentItem = items[id];
+      if (currentItem) {
+        const edited =
+          title !== currentItem.title ||
+          description !== currentItem.description ||
+          ccpaPITag !== currentItem.ccpaPITag ||
+          externalId !== currentItem.externalId;
 
-      let prevNestedList = [];
-      let nestedList = [];
-      let nestedListDiff = {};
-      if (nestedListKey) {
-        prevNestedList = R.pluck('id', prevItem[nestedListKey] || []);
-        nestedList = R.pluck('id', currentItem[nestedListKey] || []);
-        nestedListDiff = {
-          [`prev${nestedListKey.charAt(0).toUpperCase()}${nestedListKey.substr(
-            1,
-          )}`]: prevNestedList,
-          [nestedListKey]: nestedList,
-        };
-      }
-
-      const hasChangedDataSources =
-        prevNestedList.length !== nestedList.length ||
-        R.difference(prevNestedList, nestedList).length > 0;
-
-      if (edited || displayOrderIndex.length > 0 || hasChangedDataSources) {
-        diff.push({
-          type: 'EDIT',
-          title: currentItem.title,
-          description: currentItem.description,
-          prevTitle: title,
-          prevDescription: description,
-          displayOrderIndex,
+        const displayOrderIndex = displayOrderEdited({
+          currentId: currentItem.id,
+          prevDataDisplayOrder,
+          dataDisplayOrder,
           id,
-          ...nestedListDiff,
+        });
+
+        let prevNestedList = [];
+        let nestedList = [];
+        let nestedListDiff = {};
+        if (nestedListKey) {
+          prevNestedList = R.pluck('id', prevItem[nestedListKey] || []);
+          nestedList = R.pluck('id', currentItem[nestedListKey] || []);
+          nestedListDiff = {
+            [`prev${nestedListKey
+              .charAt(0)
+              .toUpperCase()}${nestedListKey.substr(1)}`]: prevNestedList,
+            [nestedListKey]: nestedList,
+          };
+        }
+
+        const hasChangedDataSources =
+          prevNestedList.length !== nestedList.length ||
+          R.difference(prevNestedList, nestedList).length > 0;
+
+        if (edited || displayOrderIndex.length > 0 || hasChangedDataSources) {
+          diff.push({
+            type: 'EDIT',
+            title: currentItem.title,
+            description: currentItem.description,
+            prevTitle: title,
+            prevDescription: description,
+            ccpaPITag: currentItem.ccpaPITag,
+            externalId: currentItem.externalId,
+            prevCcpaPITag: ccpaPITag,
+            prevExternalId: externalId,
+            displayOrderIndex,
+            id,
+            ...nestedListDiff,
+          });
+        }
+      } else {
+        diff.push({
+          type: 'DELETE',
+          title,
+          description,
+          id,
         });
       }
-    } else {
-      diff.push({
-        type: 'DELETE',
-        title,
-        description,
-        id,
-      });
-    }
-    return undefined;
-  });
+      return undefined;
+    },
+  );
 
   const addedItemIds = R.difference(R.keys(items), R.map(c => c.id, prevItems));
 
