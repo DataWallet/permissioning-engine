@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {Helmet} from 'react-helmet';
 import {Switch, Route, Redirect} from 'react-router-dom';
 
@@ -6,6 +6,7 @@ import {injectIntl} from 'react-intl';
 import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Notification from '@datawallet/ui/components/notifications';
+import WelcomeModal from '@datawallet/ui/modals/dashboard/first-login';
 import Integrations from './containers/integrations';
 import Login from './containers/auth/login';
 import Forgot from './containers/auth/forgot';
@@ -51,6 +52,11 @@ function App({intl}) {
   const {notifications, clear} = NotificationState.useContainer();
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
+
+  const [showWelcomeModal, setShowWelcomeModal] = useState(false);
+  const onLogin = (...args) => {
+    login(...args).then(() => setShowWelcomeModal(true));
+  };
 
   useEffect(() => {
     if (authenticated) {
@@ -99,7 +105,7 @@ function App({intl}) {
             path="/login"
             render={() => (
               <Login
-                onLogin={login}
+                onLogin={onLogin}
                 isAuthenticating={authenticating}
                 error={authenticationError}
               />
@@ -140,6 +146,12 @@ function App({intl}) {
           />
           <Redirect from="*" to="/login" />
         </Switch>
+      )}
+      {showWelcomeModal && authenticated && (
+        <WelcomeModal
+          companyName="Acme"
+          onDismiss={() => setShowWelcomeModal(false)}
+        />
       )}
       {authenticated && user && (
         <Switch>
