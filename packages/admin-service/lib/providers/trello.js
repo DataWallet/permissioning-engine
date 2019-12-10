@@ -422,3 +422,9 @@ export async function openTicket({
     lookupData,
   });
 }
+
+export const getActionHandlers = () => ({
+  [ACTIONS.DOWNLOAD]: openTicket,
+  [ACTIONS.DELETE]: openTicket,
+  [ACTIONS.LOOKUP]: openTicket,
+});

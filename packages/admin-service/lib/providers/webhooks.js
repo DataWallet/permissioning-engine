@@ -178,9 +178,9 @@ async function handlePermissionChange({
   });
 }
 
-export const ACTION_HANDLERS = {
+export const getActionHandlers = () => ({
   [ACTIONS.DOWNLOAD]: handleRequest,
   [ACTIONS.DELETE]: handleRequest,
   [ACTIONS.LOOKUP]: handleRequest,
   [ACTIONS.PERMISSIONS]: handlePermissionChange,
-};
+});

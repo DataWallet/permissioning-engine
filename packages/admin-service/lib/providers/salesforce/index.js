@@ -131,3 +131,9 @@ export async function openTask({
     },
   });
 }
+
+export const getActionHandlers = () => ({
+  [ACTIONS.DOWNLOAD]: openTask,
+  [ACTIONS.DELETE]: openTask,
+  [ACTIONS.LOOKUP]: openTask,
+});

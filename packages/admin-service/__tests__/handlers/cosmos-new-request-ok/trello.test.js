@@ -3,7 +3,8 @@ import jsf from 'json-schema-faker';
 import sinon from 'sinon';
 import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import * as thirdPartyIntegrationsModel from '../../../lib/models/third-party-integrations';
-import handleCosmosNewRequestOk from '../../../lib/bus-handlers/cosmos-new-request-ok';
+import * as trello from '../../../lib/providers/trello';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 
 test('trello', async t => {
   const accept = sinon.stub();
@@ -21,19 +22,21 @@ test('trello', async t => {
     .stub(thirdPartyIntegrationsModel, 'getAllByCompanyId')
     .returns(Promise.resolve([integration]));
 
-  const openTicket = sinon.stub().returns(Promise.resolve());
+  const openTicketMock = sinon.mock();
+  sinon.stub(trello, 'getActionHandlers').returns({
+    [ACTIONS.DELETE]: openTicketMock,
+    [ACTIONS.LOOKUP]: openTicketMock,
+    [ACTIONS.DOWNLOAD]: openTicketMock,
+  });
 
-  await handleCosmosNewRequestOk(
-    {body},
-    {accept, reject},
-    {log},
-    {trello: openTicket},
-  );
+  const handleCosmosNewRequestOk = require('../../../lib/bus-handlers/cosmos-new-request-ok')
+    .default;
+  await handleCosmosNewRequestOk({body}, {accept, reject}, {log});
 
   const getAllByCompanyIdCall = getAllByCompanyId.getCall(0);
   t.is(body.companyId, getAllByCompanyIdCall.args[0]);
 
-  const openTicketCall = openTicket.getCall(0);
+  const openTicketCall = openTicketMock.getCall(0);
   t.deepEqual(
     {
       action: body.type,
