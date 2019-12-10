@@ -43,32 +43,41 @@ export default function Activity({companyName, email, activities}) {
         pending: {
           message: 'You requested your data to be deleted',
           icon: <TrashSvg color={globalTheme.colors['dark-3']} />,
+          description:
+            'Please allow 30 days for your data to be completely removed.',
         },
         deleted: {
           message: 'Your data was deleted',
           icon: <TrashSvg color={globalTheme.colors.success} />,
+          description: 'Access to this data is no longer possible by anyone.',
         },
         error: {
           message: 'Your data could not be deleted',
           icon: <TrashSvg color={globalTheme.colors.alert} />,
+          description: '',
         },
       },
       download: {
         pending: {
           message: 'You requested a data download',
           icon: <DownloadSvg color={globalTheme.colors['dark-3']} />,
+          description:
+            'Please allow up to 30 days for processing this request.',
         },
         'download-ready': {
           message: 'Your data download is ready',
           icon: <DownloadSvg color={globalTheme.colors.success} />,
+          description: '',
         },
         'no-data-found': {
           message: 'Your requested a data could not be found',
           icon: <DownloadSvg color={globalTheme.colors.error} />,
+          description: 'There are no data found on our records.',
         },
         error: {
           message: 'Your data download could not be processed',
           icon: <DownloadSvg color={globalTheme.colors.error} />,
+          description: '',
         },
       },
     };
@@ -172,6 +181,7 @@ export default function Activity({companyName, email, activities}) {
                       key={activity.id}
                       isLast={i === activities.length - 1}
                       message={activityMap.message}
+                      description={activityMap.description}
                       icon={activityMap.icon}
                       {...activity}
                     />

@@ -10,6 +10,7 @@ const activities = [
   {
     id: 1,
     date: new Date('2019-12-06T09:29:55.936Z'),
+    requestedTs: new Date('2019-12-06T09:29:55.936Z'),
     useCase: 'Direct Email Campaigns',
     status: 'Paused',
     href: '1',
@@ -38,6 +39,7 @@ const activities = [
   {
     id: 2,
     date: new Date('2019-12-06T09:29:55.936Z'),
+    requestedTs: new Date('2019-12-06T09:29:55.936Z'),
     useCase: 'Data Download',
     status: 'Requested',
     href: '2',
@@ -66,6 +68,7 @@ const activities = [
   {
     id: 3,
     date: new Date('2019-12-06T09:29:55.936Z'),
+    requestedTs: new Date('2019-12-06T09:29:55.936Z'),
     useCase: 'Data Deletion',
     status: 'Complete',
     href: '3',
@@ -94,6 +97,7 @@ const activities = [
   {
     id: 4,
     date: new Date('2019-12-06T09:29:55.936Z'),
+    requestedTs: new Date('2019-12-06T09:29:55.936Z'),
     useCase: 'Direct Email Campaigns',
     status: 'Paused',
     href: '4',

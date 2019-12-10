@@ -110,6 +110,7 @@ function App({intl}) {
           />
 
           <Route
+            exact
             path="/permissions/:categoryId/:tabOrUseCaseId?"
             render={UseCases}
           />

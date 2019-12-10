@@ -1,13 +1,20 @@
 import React, {useState, useContext} from 'react';
-import {formatDistanceToNow} from 'date-fns';
 import {Link} from 'react-router-dom';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import {Anchor, Box, Button, Text, ThemeContext} from 'grommet';
+import {
+  Anchor,
+  Box,
+  Button as GrommetButton,
+  Text,
+  ThemeContext,
+} from 'grommet';
 import {BLOCKCHAIN_EXPLORER_URL} from '@datawallet/constants/urls';
 import FormattedText from '../../components/formatted-text';
+import Button from '../../components/button';
 import TxDetailsModal from '../../modals/permissioning-app/tx-details-modal';
 import {BlockchainIcon} from '../../components/permissioning-app/block-chain-icon';
+import DownloadSvg from '../../svg/download.svg';
 
 const PlainLink = styled(Link)`
   text-decoration: none;
@@ -19,25 +26,13 @@ const HoverText = styled(Text)`
     transition: 0.2s all;
   }
 `;
-const StyledText = styled(FormattedText)`
-  text-decoration: underline;
-`;
-const StyledAnchor = styled(Anchor)`
-  text-decoration: none;
-  width: 100%;
-  color: inherit;
-  &:hover {
-    color: inherit;
-  }
-  cursor: ${props =>
-    props.downloadUrl || props.useCaseCategoryId ? 'pointer' : 'default'};
-`;
 
 const ActivityRecord = ({
   message,
   icon,
+  description,
+  requestedTs,
   date,
-  useCaseCategoryId,
   dataPointGroups,
   txDetailsParams,
   isLast,
@@ -48,13 +43,6 @@ const ActivityRecord = ({
     false,
   );
 
-  let anchorHref = '#';
-  if (downloadUrl) {
-    anchorHref = downloadUrl;
-  }
-  if (useCaseCategoryId) {
-    anchorHref = `/permissions/${useCaseCategoryId}#backTo=/home`;
-  }
   return (
     <Box
       border={{
@@ -64,33 +52,68 @@ const ActivityRecord = ({
       }}
       pad={{vertical: 'large'}}
     >
-      <StyledAnchor
-        href={anchorHref}
-        target={downloadUrl ? '_blank' : '_self'}
-        downloadUrl={downloadUrl}
-        useCaseCategoryId={useCaseCategoryId}
-      >
-        <Box pad={{horizontal: 'large'}} width="100%" direction="row">
-          <Box width="25px" height="25px" margin={{right: 'small'}}>
-            {icon}
-          </Box>
-          {downloadUrl || useCaseCategoryId ? (
-            <StyledText
-              id="activity-record.status"
-              defaultMessage={message}
-              weight={500}
-              size="large"
-            />
-          ) : (
+      {downloadUrl && (
+        <Box pad={{horizontal: 'large'}} direction="column" gap="small">
+          <Box direction="row">
+            <Box width="25px" height="25px" margin={{right: 'small'}}>
+              {icon}
+            </Box>
             <FormattedText
               id="activity-record.status"
               defaultMessage={message}
               weight={500}
               size="large"
             />
-          )}
-          <Box align="end" flex="grow" pad={{top: 'xsmall'}}>
+          </Box>
+          <Box pad={{horizontal: 'large'}}>
+            <Text color="dark-2">{date.toLocaleDateString()}</Text>
+          </Box>
+          <Box pad={{horizontal: 'large'}} width="280px">
             <Button
+              icon={<DownloadSvg color={globalTheme.colors['light-1']} />}
+              primary
+              label={
+                <Anchor href={downloadUrl} target="_blank">
+                  <FormattedText
+                    id="activity-record.download"
+                    defaultMessage="Download your data file"
+                    color="light-1"
+                  />
+                </Anchor>
+              }
+            />
+          </Box>
+          <Box pad={{horizontal: 'large'}} gap="small" direction="row">
+            <Text color="dark-2" margin={{top: 'xsmall'}}>
+              This file was requested on
+            </Text>
+            <Text color="dark-2" margin={{top: 'xsmall'}}>
+              {new Date(requestedTs).toLocaleDateString()}
+            </Text>
+          </Box>
+        </Box>
+      )}
+      {!downloadUrl && (
+        <Box pad={{horizontal: 'large'}} direction="row">
+          <Box width="25px" height="25px" margin={{right: 'small'}}>
+            {icon}
+          </Box>
+          <Box gap="small">
+            <FormattedText
+              id="activity-record.status"
+              defaultMessage={message}
+              weight={500}
+              size="large"
+            />
+            <Text color="dark-2" margin={{top: 'xsmall'}}>
+              {date.toLocaleDateString()}
+            </Text>
+            <Box>
+              <Text color="dark-2">{description}</Text>
+            </Box>
+          </Box>
+          <Box align="end" flex="grow" pad={{top: 'xsmall'}}>
+            <GrommetButton
               reverse
               plain
               onClick={() =>
@@ -99,13 +122,14 @@ const ActivityRecord = ({
               icon={<BlockchainIcon fillColor={globalTheme.colors.primary} />}
             />
           </Box>
-          <Text color="dark-2" margin={{top: 'xsmall'}}>
-            {formatDistanceToNow(date)} ago
-          </Text>
         </Box>
-      </StyledAnchor>
-      {dataPointGroups && dataPointGroups.length > 0 && (
-        <Box pad={{horizontal: 'xlarge'}} direction="row" gap="medium">
+      )}
+      {!downloadUrl && dataPointGroups && dataPointGroups.length > 0 && (
+        <Box
+          pad={{horizontal: 'xlarge', top: 'small'}}
+          direction="row"
+          gap="medium"
+        >
           {dataPointGroups.map(dpg => (
             <PlainLink
               to={{
@@ -133,19 +157,23 @@ const ActivityRecord = ({
 
 ActivityRecord.defaultProps = {
   dataPointGroups: [],
-  useCaseCategoryId: '',
   downloadUrl: '',
   icon: null,
   message: '',
+  description: '',
   isLast: true,
 };
 
 ActivityRecord.propTypes = {
   date: PropTypes.oneOfType([PropTypes.string, PropTypes.instanceOf(Date)])
     .isRequired,
+  requestedTs: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.instanceOf(Date),
+  ]).isRequired,
   message: PropTypes.string,
+  description: PropTypes.string,
   icon: PropTypes.node,
-  useCaseCategoryId: PropTypes.string,
   dataPointGroups: PropTypes.arrayOf(PropTypes.object),
   txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes).isRequired,
   isLast: PropTypes.bool,
