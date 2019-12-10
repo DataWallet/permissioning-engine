@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect} from 'react';
 import {Helmet} from 'react-helmet';
 import {Switch, Route, Redirect} from 'react-router-dom';
 
@@ -46,17 +46,14 @@ function App({intl}) {
     resetPasswordWithToken,
     getInfoWithToken,
     onJoinWithToken,
+    firstLogin,
+    setFirstLogin,
   } = Authentication.useContainer();
   const {user, fetchUser} = User.useContainer();
   const {company, fetchCompany} = Company.useContainer();
   const {notifications, clear} = NotificationState.useContainer();
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
-
-  const [showWelcomeModal, setShowWelcomeModal] = useState(false);
-  const onLogin = (...args) => {
-    login(...args).then(() => setShowWelcomeModal(true));
-  };
 
   useEffect(() => {
     if (authenticated) {
@@ -105,7 +102,7 @@ function App({intl}) {
             path="/login"
             render={() => (
               <Login
-                onLogin={onLogin}
+                onLogin={login}
                 isAuthenticating={authenticating}
                 error={authenticationError}
               />
@@ -147,10 +144,10 @@ function App({intl}) {
           <Redirect from="*" to="/login" />
         </Switch>
       )}
-      {showWelcomeModal && authenticated && (
+      {firstLogin && authenticated && (
         <WelcomeModal
           companyName="Acme"
-          onDismiss={() => setShowWelcomeModal(false)}
+          onDismiss={() => setFirstLogin(false)}
         />
       )}
       {authenticated && user && (

@@ -36,6 +36,7 @@ const WelcomeModal = ({companyName, onDismiss}) => {
     to: PropTypes.string.isRequired,
     message: PropTypes.string.isRequired,
   };
+
   return (
     <StyledLayer
       margin={{
