@@ -15,7 +15,7 @@ const DEFAULT_FORM = {
   title: '',
   description: '',
   externalId: '',
-  ccpaPITag: [],
+  ccpaPITag: '',
   selectedDataSources: [],
   optInByDefault: false,
   warningMessage: null,
