@@ -32,7 +32,7 @@ const ActivityRecord = ({
   icon,
   description,
   requestedTs,
-  date,
+  doneTs,
   dataPointGroups,
   txDetailsParams,
   isLast,
@@ -66,7 +66,7 @@ const ActivityRecord = ({
             />
           </Box>
           <Box pad={{horizontal: 'large'}}>
-            <Text color="dark-2">{date.toLocaleDateString()}</Text>
+            <Text color="dark-2">{new Date(doneTs).toLocaleDateString()}</Text>
           </Box>
           <Box pad={{horizontal: 'large'}} width="280px">
             <Button
@@ -105,9 +105,13 @@ const ActivityRecord = ({
               weight={500}
               size="large"
             />
-            <Text color="dark-2" margin={{top: 'xsmall'}}>
-              {date.toLocaleDateString()}
-            </Text>
+            {doneTs && (
+              <Box pad={{horizontal: 'large'}}>
+                <Text color="dark-2">
+                  {new Date(doneTs).toLocaleDateString()}
+                </Text>
+              </Box>
+            )}
             <Box>
               <Text color="dark-2">{description}</Text>
             </Box>
@@ -162,11 +166,11 @@ ActivityRecord.defaultProps = {
   message: '',
   description: '',
   isLast: true,
+  doneTs: null,
 };
 
 ActivityRecord.propTypes = {
-  date: PropTypes.oneOfType([PropTypes.string, PropTypes.instanceOf(Date)])
-    .isRequired,
+  doneTs: PropTypes.oneOfType([PropTypes.string, PropTypes.instanceOf(Date)]),
   requestedTs: PropTypes.oneOfType([
     PropTypes.string,
     PropTypes.instanceOf(Date),

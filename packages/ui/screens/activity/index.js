@@ -24,6 +24,71 @@ const StyledLink = styled(Link)`
   }
 `;
 
+const ACTION_MAP = {
+  delete: {
+    pending: {
+      message: 'You requested your data to be deleted',
+      icon: globalTheme => <TrashSvg color={globalTheme.colors['dark-3']} />,
+      description:
+        'Please allow 45 days for your data to be completely removed.',
+    },
+    deleted: {
+      message: 'Your data was deleted',
+      icon: globalTheme => <TrashSvg color={globalTheme.colors.success} />,
+      description: 'Access to this data is no longer possible by anyone.',
+    },
+    error: {
+      message: 'Your data could not be deleted',
+      icon: globalTheme => <TrashSvg color={globalTheme.colors.alert} />,
+      description: '',
+    },
+  },
+  download: {
+    pending: {
+      message: 'You requested a data download',
+      icon: globalTheme => <DownloadSvg color={globalTheme.colors['dark-3']} />,
+      description: 'Please allow up to 45 days for processing this request.',
+    },
+    'download-ready': {
+      message: 'Your data download is ready',
+      icon: globalTheme => <DownloadSvg color={globalTheme.colors.success} />,
+      description: '',
+    },
+    'no-data-found': {
+      message: 'Your requested data could not be found',
+      icon: globalTheme => <DownloadSvg color={globalTheme.colors.error} />,
+      description: 'There are no data found on our records.',
+    },
+    error: {
+      message: 'Your data download could not be processed',
+      icon: globalTheme => <DownloadSvg color={globalTheme.colors.error} />,
+      description: '',
+    },
+  },
+  lookup: {
+    pending: {
+      message: 'You requested a data lookup',
+      icon: globalTheme => <DownloadSvg color={globalTheme.colors['dark-3']} />,
+      description: 'Please allow up to 45 days for processing this request.',
+    },
+    'download-ready': {
+      message: 'Your data lookup is ready',
+      icon: globalTheme => <DownloadSvg color={globalTheme.colors.success} />,
+      description: '',
+    },
+    'no-data-found': {
+      message: 'Your requested data could not be found',
+      icon: globalTheme => <DownloadSvg color={globalTheme.colors.error} />,
+      description: 'There are no data found on our records.',
+    },
+    error: {
+      message: 'Your data lookup could not be processed',
+      icon: globalTheme => <DownloadSvg color={globalTheme.colors.error} />,
+      description: '',
+    },
+  },
+};
+
 export default function Activity({companyName, email, activities}) {
   const {global: globalTheme} = useContext(ThemeContext);
   const activityStatusMessageMap = ({status, action, useCase}) => {
@@ -38,50 +103,8 @@ export default function Activity({companyName, email, activities}) {
           ),
       };
     }
-    const actionMap = {
-      delete: {
-        pending: {
-          message: 'You requested your data to be deleted',
-          icon: <TrashSvg color={globalTheme.colors['dark-3']} />,
-          description:
-            'Please allow 30 days for your data to be completely removed.',
-        },
-        deleted: {
-          message: 'Your data was deleted',
-          icon: <TrashSvg color={globalTheme.colors.success} />,
-          description: 'Access to this data is no longer possible by anyone.',
-        },
-        error: {
-          message: 'Your data could not be deleted',
-          icon: <TrashSvg color={globalTheme.colors.alert} />,
-          description: '',
-        },
-      },
-      download: {
-        pending: {
-          message: 'You requested a data download',
-          icon: <DownloadSvg color={globalTheme.colors['dark-3']} />,
-          description:
-            'Please allow up to 30 days for processing this request.',
-        },
-        'download-ready': {
-          message: 'Your data download is ready',
-          icon: <DownloadSvg color={globalTheme.colors.success} />,
-          description: '',
-        },
-        'no-data-found': {
-          message: 'Your requested a data could not be found',
-          icon: <DownloadSvg color={globalTheme.colors.error} />,
-          description: 'There are no data found on our records.',
-        },
-        error: {
-          message: 'Your data download could not be processed',
-          icon: <DownloadSvg color={globalTheme.colors.error} />,
-          description: '',
-        },
-      },
-    };
-    return actionMap[action.toLowerCase()][status.toLowerCase()];
+
+    return ACTION_MAP[action.toLowerCase()][status.toLowerCase()];
   };
   return (
     <Content>
@@ -182,7 +205,11 @@ export default function Activity({companyName, email, activities}) {
                       isLast={i === activities.length - 1}
                       message={activityMap.message}
                       description={activityMap.description}
-                      icon={activityMap.icon}
+                      icon={
+                        typeof activityMap.icon === 'function'
+                          ? activityMap.icon(globalTheme)
+                          : activityMap.icon
+                      }
                       {...activity}
                     />
                   );
