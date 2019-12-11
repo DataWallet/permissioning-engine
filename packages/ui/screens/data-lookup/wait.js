@@ -35,7 +35,7 @@ const Wait = ({companyName}) => {
 
             <FormattedText
               id="wait.subtitle"
-              defaultMessage="A data lookup can take up to 45 days to complete. If we find data you’ll be able to choose to download a copy or request for us to delete it"
+              defaultMessage="A data lookup can take up to 45 days to complete. If we find data you’ll be able to choose to download a copy or request for us to delete it."
               size="large"
               color="dark-2"
             />

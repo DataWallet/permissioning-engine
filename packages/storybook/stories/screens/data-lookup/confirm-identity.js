@@ -30,6 +30,11 @@ const phonesDone = [
   {id: '0987654321', status: CONFIRMED},
 ];
 
+const addresses = [
+  {line1: 'Fart St. 69', state: 'NY', zip: '1000'},
+  {line1: 'Under the bridge', state: 'NY', zip: '1000'},
+];
+
 storiesOf('Screens/Data Lookup', module)
   .add('Confirm Identity', () => (
     <Container boxBackground="light-1" theme={theme}>
@@ -37,11 +42,13 @@ storiesOf('Screens/Data Lookup', module)
         id="aaaaa"
         emails={emails}
         phones={phones}
+        addresses={[]}
         onContinue={action('continue')}
         onConfirmEmail={action('confirm email')}
         onConfirmPhone={action('confirm phone')}
         onRemoveEmail={action('remove email')}
         onRemovePhone={action('remove phone')}
+        onAddNewData={action('add new data')}
       />
     </Container>
   ))
@@ -51,11 +58,13 @@ storiesOf('Screens/Data Lookup', module)
         id="aaaaa"
         emails={emailsDone}
         phones={phonesDone}
+        addresses={addresses}
         onContinue={action('continue')}
         onConfirmEmail={action('confirm email')}
         onConfirmPhone={action('confirm phone')}
         onRemoveEmail={action('remove email')}
         onRemovePhone={action('remove phone')}
+        onAddNewData={action('add new data')}
       />
     </Container>
   ));

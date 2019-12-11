@@ -153,6 +153,7 @@ const ConfirmIdentity = ({
                 align="center"
               >
                 <CheckBox
+                  color="primary"
                   checked={signed}
                   onChange={() => setSigned(currentValue => !currentValue)}
                 />
