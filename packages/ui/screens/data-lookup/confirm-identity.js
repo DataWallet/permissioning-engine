@@ -18,6 +18,7 @@ import EmailForm from '../../components/data-lookup/email-form';
 import PhoneForm from '../../components/data-lookup/phone-form';
 import AddressForm from '../../components/data-lookup/address-form';
 import usePrevious from '../../hooks/use-previous';
+import CheckBox from '../../components/check-box';
 
 export const CONFIRMED = 'confirmed';
 
@@ -92,6 +93,7 @@ const ConfirmIdentity = ({
   const [newEmails, setNewEmails] = useState(oldEmails.concat(['']));
   const [newPhones, setNewPhones] = useState(oldPhones.concat(['']));
   const [newAddresses, setNewAddresses] = useState(oldAddresses.concat([{}]));
+  const [signed, setSigned] = useState(false);
 
   useEffect(() => {
     if (showModalFor && showModalFor !== prevShowModalFor) {
@@ -110,6 +112,18 @@ const ConfirmIdentity = ({
     setShowModalFor(null);
   }
 
+  let message =
+    'To continue your data lookup please confirm all contact details below';
+  if (isReady) {
+    if (signed) {
+      message =
+        'Looks good! Press continue to start the lookup process. It can take up to 45 days.';
+    } else {
+      message =
+        'Almost there! Please read and check the box in order to start the lookup process.';
+    }
+  }
+
   return (
     <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
       <RoundedBox
@@ -118,11 +132,7 @@ const ConfirmIdentity = ({
           <Box pad={{horizontal: 'large'}}>
             <FormattedText
               id="confirm.title"
-              defaultMessage={
-                isReady
-                  ? 'Looks good! Next we’ll start the lookup process. It can take up to 45 days.'
-                  : 'To continue your data lookup please confirm all contact details below'
-              }
+              defaultMessage={message}
               margin={{bottom: 'medium'}}
               size="2em"
               weight="bold"
@@ -135,10 +145,27 @@ const ConfirmIdentity = ({
                 color="primary"
               />
             )}
+            {isReady && (
+              <Box
+                direction="row"
+                pad={{vertical: 'medium'}}
+                gap="medium"
+                align="center"
+              >
+                <CheckBox
+                  checked={signed}
+                  onChange={() => setSigned(currentValue => !currentValue)}
+                />
+                <FormattedText
+                  id="modal.confirm.double"
+                  defaultMessage="I hereby declare under penalty of perjury that I am the consumer, whose personal information is subject of the request."
+                />
+              </Box>
+            )}
             <Button
               primary
-              disabled={!isReady}
-              onClick={isReady ? onContinue : null}
+              disabled={!isReady || !signed}
+              onClick={isReady && signed ? onContinue : null}
               width="112px"
               label={
                 <FormattedText
