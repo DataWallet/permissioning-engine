@@ -1,9 +1,18 @@
 import test from 'ava';
+import {v4 as uuid} from 'uuid';
 import * as R from 'ramda';
 import * as sinon from 'sinon';
 import {PublishedDraftSuccess} from '@datawallet/bus-stop/lib/messages/draft';
 import {useCaseFactory} from '@datawallet/common/node/tests/factories';
 
+import * as Query from '@datawallet/common/node/postgres/query';
+
+import * as Category from '../../../../lib/services/use-cases/models/category';
+import * as DataPointGroup from '../../../../lib/services/use-cases/models/data-point-group';
+import * as UseCase from '../../../../lib/services/use-cases/models/use-case';
+import * as Version from '../../../../lib/services/use-cases/models/version';
+import * as DataSource from '../../../../lib/services/use-cases/models/data-source';
+import * as Company from '../../../../lib/services/use-cases/models/company';
 import handleUpdateUseCaseCategories from '../../../../lib/services/use-cases/handlers/published-draft-success';
 
 const categoryFactory = id => ({
@@ -13,6 +22,12 @@ const categoryFactory = id => ({
   useCasesDisplayOrder: ['uc1', 'uc2'],
 });
 const categoriesFactory = num => R.map(categoryFactory, R.range(1, num + 1));
+
+const withRandomId = (extra = {}) => ({
+  id: uuid(),
+  publicId: extra.id,
+  ...extra,
+});
 
 // TODO add spies for the model fns
 test('handleUpdateUseCaseCategories', async t => {
@@ -25,13 +40,42 @@ test('handleUpdateUseCaseCategories', async t => {
   const uc3 = useCaseFactory('uc3');
   uc3.useCaseCategoryId = 'c2';
 
+  sinon.stub(Query, 'withTransaction').callsArg(0);
+
+  const createCategory = sinon.stub(Category, 'create').callsFake(withRandomId);
+  const createDataPointGroup = sinon
+    .stub(DataPointGroup, 'create')
+    .callsFake(withRandomId);
+  const createUseCase = sinon.stub(UseCase, 'create').callsFake(withRandomId);
+  const createVersion = sinon.stub(Version, 'create').callsFake(withRandomId);
+  const createDataSource = sinon
+    .stub(DataSource, 'create')
+    .callsFake(withRandomId);
+  const addToUseCase = sinon
+    .stub(DataPointGroup, 'addToUseCase')
+    .callsFake(withRandomId);
+  const addToDataPointGroup = sinon
+    .stub(DataSource, 'addToDataPointGroup')
+    .callsFake(withRandomId);
+  const createIfNotExists = sinon
+    .stub(Company, 'createIfNotExists')
+    .callsFake(withRandomId);
+
   const message = PublishedDraftSuccess.serialize({
     draft: {
       draftId: 'test-id',
       categories: categoriesFactory(3),
       useCases: [uc1, uc2, uc3],
-      dataSources: [],
-      dataPointGroups: [],
+      dataSources: [{id: 'ds1', name: 'ds1', description: 'ds1 desc'}],
+      dataPointGroups: [
+        {
+          id: 'dpg1',
+          name: 'dpg1',
+          description: 'dpg1 desc',
+          ccpaPITag: 'any',
+          dataSources: ['ds1'],
+        },
+      ],
       dataDisplayOrder: {
         dataSources: [],
         dataPointGroups: [],
@@ -55,6 +99,15 @@ test('handleUpdateUseCaseCategories', async t => {
       log: {error: t.log, info: t.log},
     },
   );
+
+  t.is(createCategory.callCount, 3);
+  t.is(createDataPointGroup.callCount, 1);
+  t.is(createUseCase.callCount, 3);
+  t.is(createVersion.callCount, 1);
+  t.is(createDataSource.callCount, 1);
+  t.is(addToUseCase.callCount, 3);
+  t.is(addToDataPointGroup.callCount, 1);
+  t.is(createIfNotExists.callCount, 1);
 
   t.true(accept.called);
   t.false(reject.called);
