@@ -78,8 +78,8 @@ export function retrieveUserData(id) {
   return get('/retrieve', {id});
 }
 
-export function askDataResults(userId) {
-  return post('/check-existing', {userId});
+export function askDataResults(email) {
+  return post('/check-existing', {email});
 }
 
 export function removeUserIdentity(id, identity) {
