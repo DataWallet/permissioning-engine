@@ -1,0 +1,19 @@
+import debug from 'debug';
+import {getUserByEmail, CONFIRMED} from '../models/user';
+import {sendRelevantEmail} from '../handlers/update-request';
+
+const log = debug('request-service:request');
+
+export default async function checkExisting(req, res) {
+  const {email} = req.body;
+  res.status(201).send();
+
+  try {
+    const user = await getUserByEmail(email);
+    if (user && user.status === CONFIRMED) {
+      await sendRelevantEmail(user);
+    }
+  } catch (e) {
+    log(`error: ${e.message}`);
+  }
+}

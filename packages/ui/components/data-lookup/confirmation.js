@@ -15,6 +15,7 @@ const Checked = ({checked}) => (
     align="center"
     justify="center"
     border={{size: checked ? '0' : '2px', color: 'dark-4'}}
+    flex={{grow: 0, shrink: 0}}
   >
     {checked && <Checkmark size="small" color="white" />}
   </Box>
@@ -136,4 +137,27 @@ PhoneConfirmation.propTypes = {
   confirmed: PropTypes.bool.isRequired,
   onConfirm: PropTypes.func.isRequired,
   onRemove: PropTypes.func.isRequired,
+};
+
+export const AddressConfirmation = ({address}) => {
+  const text = `${address.line1}, ${address.line2}, ${address.state}, ${address.zip}`;
+  return (
+    <Row confirmed>
+      <Box direction="row" align="center" height="32px">
+        <Checked checked />
+        <Text margin={{left: 'medium'}} truncate>
+          {text}
+        </Text>
+      </Box>
+    </Row>
+  );
+};
+
+AddressConfirmation.propTypes = {
+  address: PropTypes.shape({
+    line1: PropTypes.string,
+    line2: PropTypes.string,
+    state: PropTypes.string,
+    zip: PropTypes.string,
+  }).isRequired,
 };

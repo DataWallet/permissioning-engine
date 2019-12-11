@@ -23,6 +23,18 @@ test('data found', async t => {
     .stub(userModel, 'getUser')
     .returns(Promise.resolve(request));
 
+  const updateUserColumn = sinon
+    .stub(userModel, 'updateUserColumn')
+    .callsFake((requestId, column, status) => {
+      t.is(column, 'request_fulfillment_status');
+      t.is(status, STATUSES.DATA_FOUND);
+
+      return Promise.resolve({
+        ...request,
+        requestStatus: STATUSES.DATA_FOUND,
+      });
+    });
+
   const sendEmail = sinon
     .stub(emailModule, 'default')
     .returns(Promise.resolve());
@@ -50,6 +62,7 @@ test('data found', async t => {
   const getRequestCall = getRequest.getCall(0);
   t.is(body.requestId, getRequestCall.args[0]);
 
+  t.true(updateUserColumn.called);
   t.true(dataEmail.called);
   t.false(errorEmail.called);
   t.false(noDataEmail.called);

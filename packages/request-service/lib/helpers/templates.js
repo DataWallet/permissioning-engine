@@ -130,3 +130,36 @@ export const errorEmail = async (link, date, companyId) => {
     </div>
   `;
 };
+
+export const pendingEmail = async (link, date, companyId) => {
+  const start = format(date, DATE_FORMAT);
+  const {name} = await getPublicData(companyId);
+
+  return `
+    <div style="${styles.screen}">
+      <div style="${styles.container}">
+        <img src="${await getLogoImage(companyId)}" style="${styles.logo}" />
+
+        <span style="${styles.title}">
+          Your data lookup
+        </span>
+
+        <span style="${styles.text} margin-bottom: 32px;">
+          The data lookup you requested on ${start} is not yet complete. You will receive another email as soon as this status changes.
+        </span>
+
+        <span style="${styles.text}">
+          Sincerely,
+        </span>
+
+        <span style="${styles.text} margin-bottom: 32px;">
+          ${name} Support
+        </span>
+
+        <a href="${link}" style="${styles.button}">
+          Manage your data
+        </a>
+      </div>
+    </div>
+  `;
+};

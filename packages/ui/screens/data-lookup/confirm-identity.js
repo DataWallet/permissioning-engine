@@ -1,7 +1,8 @@
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 
+import {Add} from 'grommet-icons';
 import RoundedBox from '../../components/rounded-box';
 import Button from '../../components/button';
 import FormattedText from '../../components/formatted-text';
@@ -9,9 +10,51 @@ import FormattedText from '../../components/formatted-text';
 import {
   EmailConfirmation,
   PhoneConfirmation,
+  AddressConfirmation,
 } from '../../components/data-lookup/confirmation';
+import {PopoverMenu} from '../../components/popover-menu';
+import DefaultModal from '../../modals/default-modal';
+import EmailForm from '../../components/data-lookup/email-form';
+import PhoneForm from '../../components/data-lookup/phone-form';
+import AddressForm from '../../components/data-lookup/address-form';
+import usePrevious from '../../hooks/use-previous';
+import CheckBox from '../../components/check-box';
 
 export const CONFIRMED = 'confirmed';
+
+const AddMore = ({items}) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  return (
+    <PopoverMenu
+      closeMenu={() => setMenuOpen(false)}
+      items={items}
+      menuOpen={menuOpen}
+      position="top-left"
+      height="30px"
+      width="51px"
+    >
+      <Box
+        background="primary"
+        width="48px"
+        height="48px"
+        round="50%"
+        align="center"
+        justify="center"
+        flex={{grow: 0, shrink: 0}}
+        style={{cursor: 'pointer', opacity: menuOpen ? 0.5 : 1}}
+        onClick={() => setMenuOpen(true)}
+      >
+        <Add size="medium" color="white" />
+      </Box>
+    </PopoverMenu>
+  );
+};
+AddMore.defaultProps = {
+  items: [],
+};
+AddMore.propTypes = {
+  items: PopoverMenu.propTypes.items,
+};
 
 function isFullyConfirmed(emails, phones) {
   const areEmailsConfirmed =
@@ -26,13 +69,60 @@ const ConfirmIdentity = ({
   id,
   emails,
   phones,
+  addresses,
   onContinue,
   onConfirmEmail,
   onConfirmPhone,
   onRemoveEmail,
   onRemovePhone,
+  onAddNewData,
 }) => {
-  const isReady = isFullyConfirmed(emails, phones);
+  const confirmed = isFullyConfirmed(emails, phones);
+
+  const nDataPoints = emails.length + phones.length + addresses.length;
+  // TODO change this to 2 when we enable partial data lookups
+  const MIN_DATA_POINTS = 3;
+  const isReady = nDataPoints >= MIN_DATA_POINTS && confirmed;
+  const showWarning = nDataPoints < MIN_DATA_POINTS;
+
+  const [showModalFor, setShowModalFor] = useState(null);
+  const prevShowModalFor = usePrevious(showModalFor);
+  const oldEmails = emails.map(x => x.id);
+  const oldPhones = phones.map(x => x.id);
+  const oldAddresses = addresses;
+  const [newEmails, setNewEmails] = useState(oldEmails.concat(['']));
+  const [newPhones, setNewPhones] = useState(oldPhones.concat(['']));
+  const [newAddresses, setNewAddresses] = useState(oldAddresses.concat([{}]));
+  const [signed, setSigned] = useState(false);
+
+  useEffect(() => {
+    if (showModalFor && showModalFor !== prevShowModalFor) {
+      setNewEmails(oldEmails.concat(['']));
+      setNewPhones(oldPhones.concat(['']));
+      setNewAddresses(oldAddresses.concat([{}]));
+    }
+  }, [oldAddresses, oldEmails, oldPhones, prevShowModalFor, showModalFor]);
+
+  async function onConfirmAdd() {
+    await onAddNewData({
+      emails: newEmails,
+      phones: newPhones,
+      addresses: newAddresses,
+    });
+    setShowModalFor(null);
+  }
+
+  let message =
+    'To continue your data lookup please confirm all contact details below';
+  if (isReady) {
+    if (signed) {
+      message =
+        'Looks good! Press continue to start the lookup process. It can take up to 45 days.';
+    } else {
+      message =
+        'Almost there! Please read and check the box in order to start the lookup process.';
+    }
+  }
 
   return (
     <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
@@ -42,29 +132,50 @@ const ConfirmIdentity = ({
           <Box pad={{horizontal: 'large'}}>
             <FormattedText
               id="confirm.title"
-              defaultMessage={
-                isReady
-                  ? 'Looks good! Next we’ll start the lookup process. It can take up to 45 days.'
-                  : 'To continue your data lookup please confirm all contact details below'
-              }
+              defaultMessage={message}
               margin={{bottom: 'medium'}}
               size="2em"
               weight="bold"
             />
-            {isReady && (
-              <Button
-                primary
-                onClick={onContinue}
-                width="112px"
-                label={
-                  <FormattedText
-                    id="confirm.btn.continue"
-                    defaultMessage="Continue"
-                    color="light-1"
-                  />
-                }
+            {showWarning && (
+              <FormattedText
+                id="confirm.warning"
+                defaultMessage={`In order to start a lookup, please provide at least ${MIN_DATA_POINTS} identifyable pieces of information about yourself – AKA data points – by clicking the + button below.`}
+                margin={{bottom: 'medium'}}
+                color="primary"
               />
             )}
+            {isReady && (
+              <Box
+                direction="row"
+                pad={{vertical: 'medium'}}
+                gap="medium"
+                align="center"
+              >
+                <CheckBox
+                  color="primary"
+                  checked={signed}
+                  onChange={() => setSigned(currentValue => !currentValue)}
+                />
+                <FormattedText
+                  id="modal.confirm.double"
+                  defaultMessage="I hereby declare under penalty of perjury that I am the consumer, whose personal information is subject of the request."
+                />
+              </Box>
+            )}
+            <Button
+              primary
+              disabled={!isReady || !signed}
+              onClick={isReady && signed ? onContinue : null}
+              width="112px"
+              label={
+                <FormattedText
+                  id="confirm.btn.continue"
+                  defaultMessage="Continue"
+                  color="light-1"
+                />
+              }
+            />
           </Box>
         )}
         render={() => (
@@ -87,9 +198,99 @@ const ConfirmIdentity = ({
                 onRemove={() => onRemovePhone(id, phone)}
               />
             ))}
+            {addresses.map((address, i) => (
+              // eslint-disable-next-line react/no-array-index-key
+              <AddressConfirmation key={i} address={address} />
+            ))}
           </Box>
         )}
       />
+      <Box align="end">
+        <AddMore
+          items={[
+            {
+              id: 'add-email',
+              label: (
+                <FormattedText
+                  id="confirm-identity.add-more.email"
+                  defaultMessage="Add email"
+                />
+              ),
+              onClick: () => setShowModalFor('email'),
+            },
+            {
+              id: 'add-phone',
+              label: (
+                <FormattedText
+                  id="confirm-identity.add-more.phone"
+                  defaultMessage="Add phone number"
+                />
+              ),
+              onClick: () => setShowModalFor('phone'),
+            },
+            {
+              id: 'add-address',
+              label: (
+                <FormattedText
+                  id="confirm-identity.add-more.address"
+                  defaultMessage="Add address"
+                />
+              ),
+              onClick: () => setShowModalFor('address'),
+            },
+          ]}
+        />
+      </Box>
+      {showModalFor && (
+        <DefaultModal
+          confirmText="Add"
+          cancelText="Cancel"
+          onConfirm={() => onConfirmAdd()}
+          onDismiss={() => setShowModalFor(null)}
+          renderHeader={() => (
+            <FormattedText
+              id="confirm.title"
+              defaultMessage={`Add a new ${showModalFor} entry to your data lookup`}
+              margin={{bottom: 'medium'}}
+              size="2em"
+              weight="bold"
+            />
+          )}
+          renderBody={() => {
+            if (showModalFor === 'email') {
+              return (
+                <EmailForm
+                  emails={newEmails}
+                  errors={[]}
+                  readOnly={oldEmails}
+                  setEmails={setNewEmails}
+                />
+              );
+            }
+            if (showModalFor === 'phone') {
+              return (
+                <PhoneForm
+                  phones={newPhones}
+                  errors={[]}
+                  readOnly={oldPhones}
+                  setPhones={setNewPhones}
+                />
+              );
+            }
+            if (showModalFor === 'address') {
+              return (
+                <AddressForm
+                  addresses={newAddresses}
+                  errors={[]}
+                  readOnly={oldAddresses}
+                  setAddresses={setNewAddresses}
+                />
+              );
+            }
+            return null;
+          }}
+        />
+      )}
     </Box>
   );
 };
@@ -108,11 +309,20 @@ ConfirmIdentity.propTypes = {
       status: PropTypes.string,
     }),
   ).isRequired,
+  addresses: PropTypes.arrayOf(
+    PropTypes.shape({
+      line1: PropTypes.string,
+      line2: PropTypes.string,
+      state: PropTypes.string,
+      zip: PropTypes.string,
+    }),
+  ).isRequired,
   onContinue: PropTypes.func.isRequired,
   onConfirmEmail: PropTypes.func.isRequired,
   onConfirmPhone: PropTypes.func.isRequired,
   onRemoveEmail: PropTypes.func.isRequired,
   onRemovePhone: PropTypes.func.isRequired,
+  onAddNewData: PropTypes.func.isRequired,
 };
 
 export default ConfirmIdentity;

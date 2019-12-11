@@ -9,6 +9,16 @@ storiesOf('Screens/Data Lookup', module).add('Home', () => (
   <Container boxBackground="light-1" theme={theme}>
     <Home
       companyName="Storybook Corp"
+      companyContactInfo={{
+        phone: '800-222-1020',
+        serviceHours: 'Mon–Sat, 8 a.m.–9 p.m. (EST)',
+      }}
+      companySettings={{
+        address: 'P.O. Box 33136',
+        city: 'Detroit',
+        state: 'MI',
+        zip: '48323-5136',
+      }}
       onExisting={action('existing')}
       onRequestForm={action('request-form')}
     />

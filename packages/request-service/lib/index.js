@@ -9,10 +9,13 @@ import TOPICS from '@datawallet/bus-stop/lib/topics';
 
 import {port, postgresSchema} from './config';
 import requestService from './services/request';
+import updateRequest from './services/update-request';
 import retrieveService from './services/retrieve';
 import confirmService from './services/confirm';
+import startLookupProcess from './services/start-process';
 import verifyService from './services/verify';
 import removeService from './services/remove';
+import checkExisting from './services/check-existing';
 
 import {updateRequest as handleUpdateRequest} from './handlers';
 
@@ -36,11 +39,14 @@ createExpressApp({
     const router = Router();
 
     router.post('/request', requestService);
+    router.put('/request', updateRequest);
     router.get('/retrieve', retrieveService);
     router.post('/confirm', confirmService);
     router.get('/confirm', confirmService);
     router.post('/verify', verifyService);
     router.post('/remove', removeService);
+    router.post('/start-lookup-process', startLookupProcess);
+    router.post('/check-existing', checkExisting);
 
     app.use('/data-lookup', router);
   })

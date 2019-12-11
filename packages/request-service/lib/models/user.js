@@ -2,6 +2,7 @@ import {createHash} from 'crypto';
 
 import {query} from '@datawallet/common/node/postgres/query';
 
+import {STATUSES} from '@datawallet/constants/cosmos';
 import {postgresSchema} from '../config';
 import generateCode from '../helpers/code';
 
@@ -43,6 +44,7 @@ function createIdentity(id) {
  *  emails: [Identity]
  *  phones: [Identity]
  *  addresses: [string]
+ * requestStatus: string
  * }} User
  *
  * @returns {User}
@@ -60,6 +62,7 @@ const userDto = row => {
     emails: row.emails,
     phones: row.phones,
     addresses: row.addresses,
+    requestStatus: row.request_fulfillment_status,
   };
 };
 
@@ -104,14 +107,16 @@ export async function createUser({companyId, emails, phones, addresses}) {
         date,
         emails,
         phones,
-        addresses
+        addresses,
+        request_fulfillment_status
       ) VALUES (
         $1,
         $2,
         $3,
         $4,
         $5,
-        $6
+        $6,
+        $7
       ) RETURNING *`,
     [
       companyId,
@@ -120,6 +125,7 @@ export async function createUser({companyId, emails, phones, addresses}) {
       emails.map(createIdentity),
       phones.map(createIdentity),
       addresses,
+      STATUSES.PENDING,
     ],
   );
 
@@ -133,6 +139,20 @@ export async function updateUserColumn(id, columnName, value) {
       WHERE id = $2
       RETURNING *`,
     [value, id],
+  );
+  return userDto(result.rows[0]);
+}
+
+export async function appendIdentities(id, {emails, phones, addresses}) {
+  const result = await query(
+    `UPDATE ${postgresSchema}users
+      SET
+        emails = emails || $2,
+        phones = phones || $3,
+        addresses = addresses || $4
+      WHERE id = $1
+      RETURNING *`,
+    [id, emails.map(createIdentity), phones.map(createIdentity), addresses],
   );
   return userDto(result.rows[0]);
 }

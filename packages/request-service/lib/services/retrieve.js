@@ -1,4 +1,5 @@
 import debug from 'debug';
+import omit from 'lodash/omit';
 import {getUser} from '../models/user';
 
 const log = debug('request-service:retrieve');
@@ -14,7 +15,16 @@ export default async function retrieve(req, res) {
 
     log(`user ${id} found`);
 
-    res.status(200).json(user);
+    const {addresses, companyId, date, phones, status, emails} = user;
+    res.status(200).json({
+      id,
+      companyId,
+      date,
+      status,
+      addresses,
+      emails: emails.map(p => omit(p, 'code')),
+      phones: phones.map(p => omit(p, 'code')),
+    });
   } catch (e) {
     log(`error: ${e.message}`);
     res.status(500).json({error: e.message});

@@ -5,12 +5,23 @@ import Company from '../state/company';
 
 const HomeContainer = ({history}) => {
   const {publicData} = Company.useContainer();
+  const {name, address, city, state, phone, serviceHours, zip} = publicData;
 
   return (
     <>
       <Exit />
       <Home
-        companyName={publicData.name}
+        companyName={name}
+        companySettings={{
+          address,
+          city,
+          state,
+          zip,
+        }}
+        companyContactInfo={{
+          phone,
+          serviceHours,
+        }}
         onRequestForm={() => history.push('/request-form')}
         onExisting={() => history.push('/existing')}
       />

@@ -1,12 +1,45 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {Box} from 'grommet';
+import {Box, Text} from 'grommet';
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 import LogoBox from '../../components/data-lookup/logo-box';
 
-const Home = ({companyName, onRequestForm, onExisting}) => {
+function ContactSection({id, defaultMessage, rows}) {
+  return (
+    <Box basis="50%" wrap>
+      <FormattedText
+        id={id}
+        defaultMessage={defaultMessage}
+        size="large"
+        color="dark-1"
+        weight={500}
+        margin={{bottom: 'small'}}
+      />
+      {rows.map((row, i) => (
+        // eslint-disable-next-line react/no-array-index-key
+        <Text key={i} color="dark-2" wordBreak="break-all">
+          {row}
+        </Text>
+      ))}
+    </Box>
+  );
+}
+
+ContactSection.propTypes = {
+  id: PropTypes.string.isRequired,
+  defaultMessage: PropTypes.string.isRequired,
+  rows: PropTypes.arrayOf(PropTypes.string).isRequired,
+};
+
+const Home = ({
+  companyName,
+  onRequestForm,
+  onExisting,
+  companySettings,
+  companyContactInfo,
+}) => {
   return (
     <LogoBox>
       <RoundedBox
@@ -64,6 +97,32 @@ const Home = ({companyName, onRequestForm, onExisting}) => {
           </Box>
         )}
       />
+      <Box>
+        <RoundedBox
+          withShadow={false}
+          render={() => (
+            <Box pad="large" direction="row" width="100vh">
+              <ContactSection
+                id="home.write-to-us"
+                defaultMessage="Write to us"
+                rows={[
+                  companyName,
+                  companySettings.address,
+                  `${companySettings.city}, ${companySettings.state} ${companySettings.zip}`,
+                ]}
+              />
+              <ContactSection
+                id="home.call-us"
+                defaultMessage="Call us"
+                rows={[
+                  companyContactInfo.phone,
+                  companyContactInfo.serviceHours,
+                ]}
+              />
+            </Box>
+          )}
+        />
+      </Box>
     </LogoBox>
   );
 };
@@ -72,6 +131,16 @@ Home.propTypes = {
   onRequestForm: PropTypes.func.isRequired,
   onExisting: PropTypes.func.isRequired,
   companyName: PropTypes.string.isRequired,
+  companySettings: PropTypes.shape({
+    address: PropTypes.string,
+    city: PropTypes.string,
+    state: PropTypes.string,
+    zip: PropTypes.string,
+  }).isRequired,
+  companyContactInfo: PropTypes.shape({
+    phone: PropTypes.string,
+    serviceHours: PropTypes.string,
+  }).isRequired,
 };
 
 export default Home;
