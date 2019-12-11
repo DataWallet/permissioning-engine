@@ -12,7 +12,7 @@ function Privacy() {
 
   useEffect(() => {
     if (company) {
-      setForm(company.settings);
+      setForm({privacy: company.settings.privacy});
     }
   }, [company]);
 
