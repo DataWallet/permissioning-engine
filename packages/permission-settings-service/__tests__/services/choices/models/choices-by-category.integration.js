@@ -14,10 +14,14 @@ import * as useCase from '../../../../lib/services/use-cases/models/use-case';
 import * as user from '../../../../lib/services/user/models/user';
 
 test('choices by category', async t => {
-  await migrate(
-    postgresSchema,
-    path.resolve(path.join(process.cwd(), 'lib', 'database', 'migrations')),
-  );
+  try {
+    await migrate(
+      postgresSchema,
+      path.resolve(path.join(process.cwd(), 'lib', 'database', 'migrations')),
+    );
+  } catch (e) {
+    t.log('skipping migration');
+  }
 
   const companyId1 = uuid();
   const companyId2 = uuid();
