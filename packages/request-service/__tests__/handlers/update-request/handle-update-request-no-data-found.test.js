@@ -22,7 +22,17 @@ test('no data found', async t => {
   const getRequest = sinon
     .stub(userModel, 'getUser')
     .returns(Promise.resolve(request));
+  const updateUserColumn = sinon
+    .stub(userModel, 'updateUserColumn')
+    .callsFake((requestId, column, status) => {
+      t.is(column, 'request_fulfillment_status');
+      t.is(status, STATUSES.NO_DATA_FOUND);
 
+      return Promise.resolve({
+        ...request,
+        requestStatus: STATUSES.NO_DATA_FOUND,
+      });
+    });
   const sendEmail = sinon
     .stub(emailModule, 'default')
     .returns(Promise.resolve());
@@ -52,6 +62,7 @@ test('no data found', async t => {
 
   t.false(dataEmail.called);
   t.false(errorEmail.called);
+  t.true(updateUserColumn.called);
   t.true(noDataEmail.called);
 
   t.true(sendEmail.called);
