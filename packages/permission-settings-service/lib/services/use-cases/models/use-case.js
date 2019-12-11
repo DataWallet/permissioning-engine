@@ -197,6 +197,7 @@ export async function getAllByUserId(
          WHERE versions.company_id = $1
          ORDER BY created_at DESC
          LIMIT 1
+      )
       GROUP BY
         c.id,
         uc.public_id,
