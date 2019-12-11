@@ -56,7 +56,8 @@ test: deps
 	lerna run --stream test
 
 integration-test: deps
-	docker-compose up -d party_bus
+	docker-compose up -d
+	sleep 3
 	lerna run --stream integration-test
 	docker-compose down -v
 

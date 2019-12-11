@@ -35,7 +35,10 @@ const dataPointGroupsToDataPointGroupIdsXDataSourceIds = R.chain(
     ),
 );
 
-const byPublicId = R.pipe(R.groupBy(R.prop('publicId')), R.map(R.head));
+const byPublicId = R.pipe(
+  R.groupBy(R.prop('publicId')),
+  R.map(R.head),
+);
 
 async function addVersionFromDraft(draft, tx) {
   const {companyId} = draft;
@@ -154,7 +157,7 @@ async function addVersionFromDraft(draft, tx) {
   );
 }
 
-export default async function handleUpdateUseCaseCategories(
+export default async function handlePublishedDraftSuccess(
   message,
   {accept, reject},
   {log},
@@ -172,7 +175,7 @@ export default async function handleUpdateUseCaseCategories(
 
   const {draft} = PublishedDraftSuccess.parse(message);
 
-  withTransaction(async tx => {
+  await withTransaction(async tx => {
     await addVersionFromDraft(draft, tx);
   });
 
