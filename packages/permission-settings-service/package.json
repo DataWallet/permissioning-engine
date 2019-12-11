@@ -25,6 +25,7 @@
   },
   "scripts": {
     "dev": "DEBUG=permission-settings-service:* nodemon --quiet --watch lib -r esm lib/index.js",
+    "integration-test": "ava __tests__/**/*.integration.js",
     "start": "DEBUG=permission-settings-service:* node -r esm lib/index.js",
     "test": "ava",
     "test:watch": "ava --watch"
@@ -47,7 +48,8 @@
     "passport": "^0.4.0",
     "passport-jwt": "^4.0.0",
     "ramda": "^0.26.1",
-    "redis": "^2.8.0"
+    "redis": "^2.8.0",
+    "uuid": "^3.3.3"
   },
   "devDependencies": {
     "@types/sinon": "^7.5.0",

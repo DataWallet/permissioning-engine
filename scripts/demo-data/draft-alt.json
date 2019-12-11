@@ -1,0 +1,161 @@
+{
+  "settings": {
+    "id": "2847c287-f0f1-4c62-a395-00035ab77b5f",
+    "zip": "10000",
+    "city": "Metropolis",
+    "name": "DK Demo Env 1",
+    "phone": "000000000000",
+    "state": "NY",
+    "address": "344 Clinton St., Apt. 3B",
+    "serviceHours": "24/7"
+  },
+  "useCases": [
+    {
+      "id": "3774b15d-6ef2-4b7c-8b77-22b8c43ab5a4",
+      "name": "Data Sharing",
+      "title": "Data Sharing",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": [
+        "cc038f02-10b0-445a-8fd6-cac569771578",
+        "63f630e1-615b-41d2-afa3-e065d3eb4cc3",
+        "e473b0fa-3b0c-4997-b03c-2de7e15f88c3",
+        "dec8b42c-66de-45c6-8249-5d491fc3c918"
+      ],
+      "longDescription": "Vendors contracted by us to service your account: Retailers, Credit Card Companies, Credit Reporting Companies, Rental Databases, Banks, Government Agencies, Homeowners Associations, and Property Purchasers.",
+      "requiredMessage": "We can only provide the services if we are allowed to share your data with the listed service providers. ",
+      "shortDescription": "We do share some data in order to provide you with our services. ",
+      "useCaseCategoryId": "190a0942-5274-429e-9c8b-14e058406f70"
+    },
+    {
+      "id": "51aa99a8-8fc5-43eb-bf9f-2933072b69fb",
+      "name": "Our Privacy Policy",
+      "title": "Our Privacy Policy",
+      "optInByDefault": true,
+      "warningMessage": "If you decline acceptance of our privacy policy, it will affect our ability to work with you. ",
+      "dataPointGroups": [
+        "cc038f02-10b0-445a-8fd6-cac569771578",
+        "63f630e1-615b-41d2-afa3-e065d3eb4cc3",
+        "e473b0fa-3b0c-4997-b03c-2de7e15f88c3",
+        "dec8b42c-66de-45c6-8249-5d491fc3c918"
+      ],
+      "longDescription": "American Homes 4 Rent Website Privacy Policy  \nVERSION DATE: October 1, 2019 \n\nOur Commitment to Privacy We respect the privacy of your information. We provide this explanation about our general and online information practices as a show of our commitment to protect your privacy. \nWe do not sell, rent, or share personally-identifiable information collected during your use of our Website, except as described herein in this Privacy Policy. \nThe Information We Collect The customer information we collect is categorized as follows in accordance with the California Online Privacy Act:\nApplication Information - information that you provide to us through our Website and through other means. Examples include your name, age, physical address, zip code, phone numbers, email address, social security number, driver’s license number, government ID, etc.\nTransaction and Experience Information - information about your transactions with us, as well as information about our communications with you. Examples include your account history, geolocation data, your requests for information and our responses.\nInformation from Outside Sources - information from outside sources regarding your credit, background and other relationships. Examples include your employment history, and public record information. \n \nWe need this information to provide the goods and services that you request and to let you know of additional goods and services about which you might be interested. We also use this information to customize your experience using our Website. ",
+      "requiredMessage": "",
+      "shortDescription": "A disclosure of the data we collect and how we use your data. ",
+      "useCaseCategoryId": "582c8cd3-56fa-49d8-96ad-1b6464127cfd"
+    }
+  ],
+  "categories": [
+    {
+      "id": "190a0942-5274-429e-9c8b-14e058406f70",
+      "name": "Data Sharing",
+      "title": "Data Sharing",
+      "description": "Notification of Data Sharing Policies.\nWe do not sell any of your data with any outside parties, ever! ",
+      "useCasesDisplayOrder": ["3774b15d-6ef2-4b7c-8b77-22b8c43ab5a4"]
+    },
+    {
+      "id": "582c8cd3-56fa-49d8-96ad-1b6464127cfd",
+      "name": "Renter Services",
+      "title": "Renter Services",
+      "description": "How we use your data to better serve you. ",
+      "useCasesDisplayOrder": ["51aa99a8-8fc5-43eb-bf9f-2933072b69fb"]
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "538a5d90-8a7a-4900-8d14-076149edf880",
+      "name": "Rental Prospect App",
+      "title": "Rental Prospect App",
+      "description": "Information we gather via the web app for the purpose of viewing a rental property"
+    },
+    {
+      "id": "63ccd2f6-9217-4d77-a827-8c2f5a0b9d75",
+      "name": "Renter applicaiton",
+      "title": "Renter applicaiton",
+      "description": "Information gathered during the rental application process. "
+    },
+    {
+      "id": "6a1d9470-f3ef-4f0f-a782-8fc9be6ae6ed",
+      "name": "Service Request ",
+      "title": "Service Request ",
+      "description": "Information gathered during the service request process. "
+    }
+  ],
+  "dataPointGroups": [
+    {
+      "id": "cc038f02-10b0-445a-8fd6-cac569771578",
+      "name": "Name and Address",
+      "title": "Name and Address",
+      "ccpaPITag": "PI0001",
+      "externalId": null,
+      "dataSources": ["63ccd2f6-9217-4d77-a827-8c2f5a0b9d75"],
+      "description": "Name and Address of Current Residence"
+    },
+    {
+      "id": "63f630e1-615b-41d2-afa3-e065d3eb4cc3",
+      "name": "Credit Informaiton",
+      "title": "Credit Informaiton",
+      "ccpaPITag": "Pi0002",
+      "externalId": null,
+      "dataSources": ["63ccd2f6-9217-4d77-a827-8c2f5a0b9d75"],
+      "description": "Employment, Banking and Credit History"
+    },
+    {
+      "id": "e473b0fa-3b0c-4997-b03c-2de7e15f88c3",
+      "name": "Service Request Data",
+      "title": "Service Request Data",
+      "ccpaPITag": "PI0003",
+      "externalId": null,
+      "dataSources": [
+        "538a5d90-8a7a-4900-8d14-076149edf880",
+        "63ccd2f6-9217-4d77-a827-8c2f5a0b9d75",
+        "6a1d9470-f3ef-4f0f-a782-8fc9be6ae6ed"
+      ],
+      "description": "Cell number, payment information"
+    },
+    {
+      "id": "dec8b42c-66de-45c6-8249-5d491fc3c918",
+      "name": "Location",
+      "title": "Location",
+      "ccpaPITag": "PI0004",
+      "externalId": null,
+      "dataSources": ["63ccd2f6-9217-4d77-a827-8c2f5a0b9d75"],
+      "description": "Location based on Browser"
+    }
+  ],
+  "personalization": {
+    "logo": {
+      "image": "https://branding.datawallet.com/2847c287-f0f1-4c62-a395-00035ab77b5f/logoImage-1574759303585"
+    },
+    "primary": "#8ed1fc",
+    "sections": {
+      "0": "Info on how we use your data",
+      "1": "What Data we store for you.  ",
+      "2": "A list of the places we get your data"
+    },
+    "background": {
+      "color": "#0d0d0d",
+      "image": "https://branding.datawallet.com/2847c287-f0f1-4c62-a395-00035ab77b5f/backgroundImage-1574716330729",
+      "opacity": 0.7
+    }
+  },
+  "dataDisplayOrder": {
+    "id": "a33fdff8-77e3-469a-8b76-8e4aa0903d95",
+    "companyId": "2847c287-f0f1-4c62-a395-00035ab77b5f",
+    "dataSources": [
+      "538a5d90-8a7a-4900-8d14-076149edf880",
+      "63ccd2f6-9217-4d77-a827-8c2f5a0b9d75",
+      "6a1d9470-f3ef-4f0f-a782-8fc9be6ae6ed"
+    ],
+    "dataPointGroups": [
+      "cc038f02-10b0-445a-8fd6-cac569771578",
+      "63f630e1-615b-41d2-afa3-e065d3eb4cc3",
+      "e473b0fa-3b0c-4997-b03c-2de7e15f88c3",
+      "dec8b42c-66de-45c6-8249-5d491fc3c918"
+    ],
+    "useCaseCategories": [
+      "190a0942-5274-429e-9c8b-14e058406f70",
+      "582c8cd3-56fa-49d8-96ad-1b6464127cfd"
+    ]
+  }
+}
