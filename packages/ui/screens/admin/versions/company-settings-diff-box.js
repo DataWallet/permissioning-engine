@@ -41,6 +41,7 @@ const CompanySettingsDiffBox = ({diff}) => {
           ['city', 'City'],
           ['state', 'State'],
           ['zip', 'ZIP'],
+          ['privacy', 'Privacy policy'],
         ]
           .map(
             ([key, displayName]) =>
@@ -56,24 +57,38 @@ const CompanySettingsDiffBox = ({diff}) => {
                   <Text weight={500} color="dark-2">
                     {displayName}
                   </Text>
-                  {R.path(['original', key], diff) && (
-                    <CrossedText
+                  {key === 'privacy' && (
+                    <Text
                       wordBreak="break-all"
-                      weight={500}
                       size="large"
-                      color="dark-2"
+                      weight={500}
+                      margin={{top: 'small'}}
                     >
-                      {R.path(['original', key], diff)}
-                    </CrossedText>
+                      Changed copy of the privacy policy.
+                    </Text>
                   )}
-                  <Text
-                    wordBreak="break-all"
-                    weight={500}
-                    size="large"
-                    margin={{top: 'small'}}
-                  >
-                    {R.path(['edit', key], diff) || 'No text available'}
-                  </Text>
+                  {key !== 'privacy' && (
+                    <>
+                      {R.path(['original', key], diff) && (
+                        <CrossedText
+                          wordBreak="break-all"
+                          weight={500}
+                          size="large"
+                          color="dark-2"
+                        >
+                          {R.path(['original', key], diff)}
+                        </CrossedText>
+                      )}
+                      <Text
+                        wordBreak="break-all"
+                        weight={500}
+                        size="large"
+                        margin={{top: 'small'}}
+                      >
+                        {R.path(['edit', key], diff) || 'No text available'}
+                      </Text>
+                    </>
+                  )}
                 </Box>
               ),
           )

@@ -71,6 +71,16 @@ function ProfileButton({email, companyName, history: {push: redirect}}) {
               onClick: () => redirect('/settings/company'),
             },
             {
+              id: 'privacy-settings',
+              label: (
+                <FormattedText
+                  id="menu.profile-button.privacy-settings"
+                  defaultMessage="Privacy Settings"
+                />
+              ),
+              onClick: () => redirect('/settings/privacy'),
+            },
+            {
               id: 'logout',
               label: (
                 <FormattedText

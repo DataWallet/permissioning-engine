@@ -27,6 +27,7 @@ import EditMember from './containers/team/edit-member';
 import InviteMember from './containers/team/invite-member';
 import Profile from './containers/settings/profile';
 import CompanyProfile from './containers/settings/company';
+import Privacy from './containers/settings/privacy';
 import View from './containers/versions/view';
 
 import Versions from './containers/versions';
@@ -151,6 +152,7 @@ function App({intl}) {
           <Route exact path="/team/edit/:userId" component={EditMember} />
           <Redirect from="/settings" to="/settings/account" exact />
           <Route exact path="/settings/account" render={withLayout(Profile)} />
+          <Route exact path="/settings/privacy" render={withLayout(Privacy)} />
           <Route
             exact
             path="/settings/company"

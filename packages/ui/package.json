@@ -41,10 +41,12 @@
     "react-dom": "^16.8.6",
     "react-dropzone": "^10.1.8",
     "react-intl": "^2.9.0",
+    "react-mde": "^7.8.0",
     "react-router": "^5.0.1",
     "react-router-dom": "^5.0.1",
     "react-select": "^3.0.4",
     "react-toggle": "^4.0.2",
+    "showdown": "^1.9.1",
     "styled-components": "^4.3.2",
     "validator": "^11.1.0"
   },

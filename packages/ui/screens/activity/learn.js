@@ -1,43 +1,66 @@
 import React from 'react';
-import {Box} from 'grommet';
+import PropTypes from 'prop-types';
+import {Box, Markdown} from 'grommet';
+import styled from 'styled-components';
 
 import RoundedBox from '../../components/rounded-box';
 import Content from '../../components/permissioning-app/content';
 import FormattedText from '../../components/formatted-text';
 
-const LearnMore = () => {
+const StyledBox = styled(Box)`
+  h1 {
+    margin-top: 0px;
+  }
+  li,
+  ol,
+  p {
+    font-size: 18px;
+  }
+  p {
+    max-width: none;
+  }
+  div {
+    width: 100%;
+  }
+`;
+const LearnMore = ({privacyRights}) => {
   return (
     <Content>
       <RoundedBox
         render={() => (
           <Box>
             <Box
-              pad={{horizontal: 'large', vertical: 'large'}}
               border={{side: 'bottom', color: 'light-6'}}
               align="center"
               gap="small"
+              pad={{horizontal: 'large', vertical: 'large'}}
             >
-              <Box gap="small" direction="row">
-                <FormattedText
-                  id="learn.title"
-                  defaultMessage="Your data rights"
-                  size="xlarge"
-                  weight="bold"
-                />
-              </Box>
-              <Box gap="small" direction="row">
-                <FormattedText
-                  id="learn.description"
-                  defaultMessage="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
-                  size="large"
-                />
-              </Box>
+              <FormattedText
+                id="learn.title"
+                defaultMessage="Your data rights"
+                size="xlarge"
+                weight="bold"
+              />
             </Box>
+            <StyledBox
+              pad={{horizontal: 'large', vertical: 'medium'}}
+              gap="small"
+              direction="row"
+            >
+              <Markdown>{privacyRights}</Markdown>
+            </StyledBox>
           </Box>
         )}
       />
     </Content>
   );
+};
+LearnMore.defaultProps = {
+  privacyRights: '',
+};
+
+LearnMore.propTypes = {
+  privacyRights: PropTypes.string,
 };
 
 export default LearnMore;
