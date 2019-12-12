@@ -289,7 +289,7 @@ function ActivityContainer() {
             <Button
               disabled={!userId}
               onClick={onClick}
-              icon={<FormSearch size="medium" />}
+              icon={<FormSearch size="medium" color="light-1" />}
               reverseIcon
               primary
               label={
