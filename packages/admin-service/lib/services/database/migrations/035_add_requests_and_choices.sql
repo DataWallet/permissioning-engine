@@ -23,4 +23,3 @@ CREATE TABLE ${schema}user_choices (
   error text,
   metadata jsonb
 );
-

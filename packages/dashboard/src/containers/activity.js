@@ -111,8 +111,8 @@ class ActivityTable extends React.Component {
                 desc={desc}
               />
               <SortableHeader
-                name="status"
-                displayName="status"
+                name="error"
+                displayName="Error"
                 onClick={onHeaderClick}
                 sort={sort}
                 desc={desc}
