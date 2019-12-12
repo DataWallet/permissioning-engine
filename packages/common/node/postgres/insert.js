@@ -1,3 +1,6 @@
+import snakeCase from 'lodash/snakeCase';
+import R from 'ramda';
+
 // expand([['val1', 'val2'], ['val3', 'val4'], ['val5', 'val6']]) returns "($1, $2), ($3, $4), ($5, $6)"
 // eslint-disable-next-line import/prefer-default-export
 export function transformTuplesToParamTokens(
@@ -15,4 +18,23 @@ export function transformTuplesToParamTokens(
           .join(', ')})`,
     )
     .join(', ');
+}
+
+export function insert(tableName, obj, returning = true) {
+  const keys = R.keys(obj);
+  const columnNames = R.map(snakeCase, keys);
+  const placeHolders = R.pipe(
+    R.range(0),
+    R.map(x => `$${x + 1}`),
+  )(keys.length);
+
+  let query = `INSERT INTO ${tableName} (${columnNames.join(
+    ',',
+  )}) VALUES (${placeHolders.join(',')})`;
+
+  if (returning) {
+    query += ' RETURNING *';
+  }
+
+  return [query, Object.values(obj)];
 }

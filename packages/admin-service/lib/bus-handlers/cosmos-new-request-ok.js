@@ -2,6 +2,7 @@ import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 
 import {runActionProviders} from '../providers';
+import {createRequest} from '../models/user-activity';
 
 export default async function cosmosNewRequestOkHandler(
   msg,
@@ -27,6 +28,15 @@ export default async function cosmosNewRequestOkHandler(
     type,
     userId,
   } = CosmosNewRequestOk.parse(msg);
+
+  await createRequest({
+    userId,
+    companyId,
+    correlationId,
+    action: type,
+    dataPointGroupIds: payload.dataPointGroupIds,
+    lookupData: payload.lookupData,
+  });
 
   try {
     await runActionProviders(companyId, type, {

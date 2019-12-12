@@ -3,6 +3,7 @@ import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 
 import {runActionProviders} from '../providers';
+import {createChoice} from '../models/user-activity';
 
 export default async function cosmosUserChoiceChangeOKHandler(
   msg,
@@ -21,9 +22,35 @@ export default async function cosmosUserChoiceChangeOKHandler(
     return;
   }
 
-  const data = CosmosUserChoiceChangeOk.parse(msg);
+  const {
+    companyId,
+    correlationId,
+    optIn,
+    txDetails,
+    useCaseId,
+    userId,
+    email,
+    choiceId,
+  } = CosmosUserChoiceChangeOk.parse(msg);
 
-  await runActionProviders(data.companyId, ACTIONS.PERMISSIONS, data);
+  await createChoice({
+    userId,
+    companyId,
+    correlationId,
+    useCaseId,
+    optIn,
+  });
+
+  await runActionProviders(data.companyId, ACTIONS.PERMISSIONS, {
+    companyId,
+    correlationId,
+    optIn,
+    txDetails,
+    useCaseId,
+    userId,
+    email,
+    choiceId,
+  });
 
   accept();
 }

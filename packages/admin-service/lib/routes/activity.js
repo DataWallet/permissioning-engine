@@ -1,6 +1,6 @@
 import {Router} from 'express';
 import jwtAuthenticate from '../utils/jwt-authenticate';
-import {getWithFilters} from '../models/pending-requests';
+import {getUserActivity} from '../models/user-activity';
 
 const router = Router();
 
@@ -9,7 +9,7 @@ router.use(jwtAuthenticate).get('/', async (req, res) => {
     user: {companyId},
   } = req;
   const {limit, page, userId, sort, desc} = req.query;
-  const allActivity = await getWithFilters({
+  const allActivity = await getUserActivity({
     companyId,
     limit,
     page,
@@ -17,6 +17,7 @@ router.use(jwtAuthenticate).get('/', async (req, res) => {
     sort,
     desc: desc === 'true',
   });
+  console.log('> ', allActivity);
   res.json(allActivity);
 });
 
