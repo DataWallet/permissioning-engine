@@ -173,10 +173,9 @@ async function setupWebhook({
   callbackURL,
   accessToken,
 }) {
-  const existingWebhook = (await findAllByCompanyIdAndServiceName(
-    companyId,
-    PROVIDER_NAME,
-  )).find(x => x.action === action);
+  const existingWebhook = (
+    await findAllByCompanyIdAndServiceName(companyId, PROVIDER_NAME)
+  ).find(x => x.action === action);
   let webhookId;
   const params = {
     idModel: boardId,
@@ -344,7 +343,7 @@ function createCard({accessToken, idList, name, desc, due}) {
  * requestId: string
  * companyId: string
  * userId: string
- * dataPoints: string[]
+ * dataPoints: import('../models/data-point-groups').DataPointGroups[]
  * lookupData?: {emails: string[], phones:[], addresses: any[]}
  * correlationId: string
  * }} param0
@@ -373,14 +372,6 @@ export async function openTicket({
     throw new Error('TODO: no settings found');
   }
 
-  // todo
-  // const allDataPointGroups = await getDataPointGroups();
-  const dataPointNames = dataPoints.map(({id}) =>
-    // todo
-    // allDataPointGroups.find(x => x.id === id),
-    ({id, name: 'TODO: fetch name'}),
-  );
-
   const noun = ACTION_NOUNS[action];
   const ticketName = `${TICKET_PREFIX}${requestId}`;
   const ticketDescription = await renderTemplate(`trello-card-${noun}`, {
@@ -390,9 +381,15 @@ export async function openTicket({
         ? JSON.stringify(lookupData, null, 2)
         : '',
     uploadLink: `${DATA_UPLOAD_FRONT_END_URL}/${requestId}`,
-    dataPointNames: dataPointNames
-      .map(({name, id}) => `- **${name}** (\`${id}\`)`)
-      .join('\n'),
+    dataPoints: dataPoints
+      .map(
+        ({name, externalId, id}) =>
+          `
+- **${name}**
+  - Data Object ID in _your_ systems: \`${externalId}\`
+  - Datawallet Data Object ID: \`${id}\``,
+      )
+      .join(''),
     now: new Date().toUTCString(),
   });
 
@@ -418,7 +415,7 @@ export async function openTicket({
     correlationId,
     serviceName: PROVIDER_NAME,
     action,
-    dataPointGroupIds: dataPoints,
+    dataPointGroupIds: dataPoints.map(x => x.id),
     lookupData,
   });
 }
