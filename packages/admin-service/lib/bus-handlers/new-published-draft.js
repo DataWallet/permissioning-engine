@@ -1,4 +1,4 @@
-import {PublishedDraftSuccess} from '@datawallet/bus-stop/lib/messages/draft';
+import {NewPublishedDraft} from '@datawallet/bus-stop/lib/messages/draft';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import uploadJSON from '@datawallet/common/node/aws/upload-json';
 import {isLive} from '@datawallet/constants/environment';
@@ -16,14 +16,14 @@ const awsCredentials = isLive
       secretAccessKey: aws.secretAccessKey,
     };
 
-export default async function cosmosPublishDraftSuccessHandler(
+export default async function cosmosNewPublishedDraftHandler(
   message,
   {accept, reject},
   {log},
 ) {
-  const report = PublishedDraftSuccess.validate(message);
+  const report = NewPublishedDraft.validate(message);
   if (report.hasErrors) {
-    const errorMessage = `Invalid PublishedDraftSuccess message: ${report.toString()}`;
+    const errorMessage = `Invalid NewPublishedDraft message: ${report.toString()}`;
     log.error(new Error(errorMessage));
     reject({
       condition: PRECONDITION_FAILED,
@@ -37,7 +37,7 @@ export default async function cosmosPublishDraftSuccessHandler(
   const {
     draft: {companyId, personalization, settings, draftId},
     txDetails,
-  } = PublishedDraftSuccess.parse(message);
+  } = NewPublishedDraft.parse(message);
 
   await Promise.all([
     uploadJSON({

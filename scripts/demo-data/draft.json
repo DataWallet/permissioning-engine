@@ -1,0 +1,456 @@
+// 20191212113954
+// https://raw.githubusercontent.com/DataWallet/permissioning-engine/master/scripts/demo-data/draft.json?token=ABQ4RFMU3SDFKX2HKLMYQRK57NJXQ
+
+{
+  "useCases": [
+    {
+      "id": "75028ec7-b3df-4480-ba51-f618b448548d",
+      "name": "Processing payment information",
+      "title": "Processing payment information",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["c2aa5e88-26b8-4184-8e05-ae1a473191cc"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We use your contact and payment information in order to charge you for products/services and inform you of our actions.",
+      "useCaseCategoryId": "53487c99-39c1-4f79-aea6-e352d9828a26"
+    },
+    {
+      "id": "042c61f5-f84e-4dc5-b419-2bdc8c458fe0",
+      "name": "Emergency Services",
+      "title": "Emergency Services",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["3a774f0f-72b3-4459-9bae-7541ac96071e"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We use and share your location, account, and vehicle diagnostic data with ACME to provide efficient emergency services.",
+      "useCaseCategoryId": "65554037-76c4-4319-a521-1f83ee672a50"
+    },
+    {
+      "id": "5f7acee8-2ebd-47e7-a791-64273e57da55",
+      "name": "Maintenance scheduling",
+      "title": "Maintenance scheduling",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["b8e134d0-6151-4495-a10b-58aba7db0354"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We use your vehicle diagnostics and service records to send you reminders to help you stay on the recommended maintenance schedule.",
+      "useCaseCategoryId": "1922adbb-8011-4060-86e6-54edd0005c48"
+    },
+    {
+      "id": "40461da5-4fd7-4076-ace5-12d94c7cdc30",
+      "name": "ACME Turn-by-Turn Navigation",
+      "title": "ACME Turn-by-Turn Navigation",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["918a35c0-6776-4a3b-bee2-b20cc04ffd8e"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We use share your location data with ACME to provide GPS-guided navigation.",
+      "useCaseCategoryId": "312bdc31-5037-42d4-b4b3-f4a5b6b06b26"
+    },
+    {
+      "id": "df453858-861d-4088-abdc-3dcd59f39be3",
+      "name": "Safety",
+      "title": "Safety",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["caa46fa8-6efc-48b6-bc13-9108f24b97aa"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We use your vehicle diagnostic, location, and service record to improve the safety and quality of our products and services.",
+      "useCaseCategoryId": "289b3a63-d901-47b6-84bd-64455d8363e6"
+    },
+    {
+      "id": "ee22be89-9e89-4d6d-b878-deb05ab352c4",
+      "name": "Passive safety checks",
+      "title": "Passive safety checks",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["918a35c0-6776-4a3b-bee2-b20cc04ffd8e"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We use your vehicle diagnostics to scan for issues and potential issues, ensuring your vehicle is as safe as possible.",
+      "useCaseCategoryId": "1922adbb-8011-4060-86e6-54edd0005c48"
+    },
+    {
+      "id": "555c2c2c-6144-4131-8e68-66e57782b716",
+      "name": "Fuel Use",
+      "title": "Fuel Use",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["0243f791-66f6-49f7-b527-1ea6e82722bc"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We use your vehicle diagnostics to provide tips to reduce fuel consumption and alerts when your running low.",
+      "useCaseCategoryId": "1922adbb-8011-4060-86e6-54edd0005c48"
+    },
+    {
+      "id": "f56401f9-bdb8-41f6-b3ea-3165608ad053",
+      "name": "Credit score",
+      "title": "Credit score",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["918a35c0-6776-4a3b-bee2-b20cc04ffd8e"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We use your credit score to evaluate what interest rates, deals, and promotions you may be eligible for.",
+      "useCaseCategoryId": "53487c99-39c1-4f79-aea6-e352d9828a26"
+    },
+    {
+      "id": "c697b474-8e8a-4e7b-9861-cd747dd6acb6",
+      "name": "Performance",
+      "title": "Performance",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["b8e134d0-6151-4495-a10b-58aba7db0354"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We use your service record and vehicle's diagnostics data in our R and D about improving current products.",
+      "useCaseCategoryId": "289b3a63-d901-47b6-84bd-64455d8363e6"
+    },
+    {
+      "id": "6734729e-400f-4b8d-8d8c-cc2e822058db",
+      "name": "Sharing data with our payment processors",
+      "title": "Sharing data with our payment processors",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["caa46fa8-6efc-48b6-bc13-9108f24b97aa"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We share your data with payment processors in order to execute your contracts with us.",
+      "useCaseCategoryId": "ea797d97-7fea-488d-a444-07a7c3e80e6e"
+    },
+    {
+      "id": "3f149986-5b72-4203-8ecf-9a3a23fe95e4",
+      "name": "Selling data to our data broker partners",
+      "title": "Selling data to our data broker partners",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["d07bd165-a4ed-4445-91b5-31bf44213684"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We sell data to data broker partners as a part of our marketing program",
+      "useCaseCategoryId": "ea797d97-7fea-488d-a444-07a7c3e80e6e"
+    },
+    {
+      "id": "0c5fb302-4905-49a2-aeb0-7e1ba54c1fe4",
+      "name": "Sharing data with our car services partners",
+      "title": "Sharing data with our car services partners",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["c7ad0d2a-5e29-459f-a8ec-69c95b1e7569"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We share with car services partners in order to improve research and development.",
+      "useCaseCategoryId": "ea797d97-7fea-488d-a444-07a7c3e80e6e"
+    },
+    {
+      "id": "02c792ea-2e35-40ad-b5eb-a6e7b2c979fd",
+      "name": "Direct email campaigns",
+      "title": "Direct email campaigns",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["0243f791-66f6-49f7-b527-1ea6e82722bc"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We use contact, demographic, purchase, and engagement data to send you emails with customized and timely offers.",
+      "useCaseCategoryId": "92a5ae32-f1fa-49d2-9cd2-2911b86b15dc"
+    },
+    {
+      "id": "2ca84ba3-dc34-43d1-be99-2b0fd9613f7e",
+      "name": "Programmatic ad targeting",
+      "title": "Programmatic ad targeting",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["c2aa5e88-26b8-4184-8e05-ae1a473191cc"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We use device, location, demographic, purchase, and engagement data to present you with the most relevant online ads.",
+      "useCaseCategoryId": "92a5ae32-f1fa-49d2-9cd2-2911b86b15dc"
+    },
+    {
+      "id": "a5149a80-a9f5-4cea-b8a1-ecc9a5bb991b",
+      "name": "Paperless program",
+      "title": "Paperless program",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["caa46fa8-6efc-48b6-bc13-9108f24b97aa"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "If enrolled in our paperless program, we send official mail to your chosen email account.",
+      "useCaseCategoryId": "92a5ae32-f1fa-49d2-9cd2-2911b86b15dc"
+    },
+    {
+      "id": "e800bbe8-0887-4d9d-bae0-d4ef56d4bf47",
+      "name": "Automatic Crash Response",
+      "title": "Automatic Crash Response",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["3a774f0f-72b3-4459-9bae-7541ac96071e"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We use and share your location, account, and vehicle diagnostic data with ACME to detect collisions, and may share data with emergency services if you're judged to need assistance.",
+      "useCaseCategoryId": "65554037-76c4-4319-a521-1f83ee672a50"
+    },
+    {
+      "id": "d508acd5-941d-4e10-ad04-d42617a79443",
+      "name": "New Products",
+      "title": "New Products",
+      "optInByDefault": false,
+      "warningMessage": "",
+      "dataPointGroups": ["caa46fa8-6efc-48b6-bc13-9108f24b97aa"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We use your service record and vehicle's diagnostics in our R and D of new products.",
+      "useCaseCategoryId": "289b3a63-d901-47b6-84bd-64455d8363e6"
+    },
+    {
+      "id": "0e57443b-b4de-4c65-9092-f1fef55b5259",
+      "name": "Roadside Assistance",
+      "title": "Roadside Assistance",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["0243f791-66f6-49f7-b527-1ea6e82722bc"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We use and share your location, account, and vehicle diagnostic data with ACME to provide efficient roadside assistance.",
+      "useCaseCategoryId": "65554037-76c4-4319-a521-1f83ee672a50"
+    },
+    {
+      "id": "d957838b-6d3a-48f5-a5fa-f9715b13039b",
+      "name": "Crisis Assist",
+      "title": "Crisis Assist",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["b8e134d0-6151-4495-a10b-58aba7db0354"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We use and share your location data with ACME to provide location-based alerts and service during severe weather, natural disaster, other crises.",
+      "useCaseCategoryId": "65554037-76c4-4319-a521-1f83ee672a50"
+    },
+    {
+      "id": "a81148ec-7cc4-4d90-bd64-0e33bc5dd352",
+      "name": "Stolen Vehicle Assistance",
+      "title": "Stolen Vehicle Assistance",
+      "optInByDefault": true,
+      "warningMessage": "",
+      "dataPointGroups": ["918a35c0-6776-4a3b-bee2-b20cc04ffd8e"],
+      "longDescription": "Lorem ipsum...",
+      "requiredMessage": "",
+      "shortDescription": "We use vehicle diagnostics and share your location data with ACME and law enforcement authorities to help reclaim a stolen vehicle.",
+      "useCaseCategoryId": "65554037-76c4-4319-a521-1f83ee672a50"
+    }
+  ],
+  "categories": [
+    {
+      "id": "53487c99-39c1-4f79-aea6-e352d9828a26",
+      "name": "Contract fulfillment",
+      "title": "Contract fulfillment",
+      "description": "Some of your data is required to create and fulfill contracts, such as payment information and credit scores.",
+      "useCasesDisplayOrder": [
+        "75028ec7-b3df-4480-ba51-f618b448548d",
+        "f56401f9-bdb8-41f6-b3ea-3165608ad053"
+      ]
+    },
+    {
+      "id": "ea797d97-7fea-488d-a444-07a7c3e80e6e",
+      "name": "Sharing data with partners",
+      "title": "Sharing data with partners",
+      "description": "We share data with trusted partners to provide specialized services.",
+      "useCasesDisplayOrder": [
+        "6734729e-400f-4b8d-8d8c-cc2e822058db",
+        "3f149986-5b72-4203-8ecf-9a3a23fe95e4",
+        "0c5fb302-4905-49a2-aeb0-7e1ba54c1fe4"
+      ]
+    },
+    {
+      "id": "65554037-76c4-4319-a521-1f83ee672a50",
+      "name": "Emergency services",
+      "title": "Emergency services",
+      "description": "We use data from your car and profile and share it with ACME to provide features such as roadside assistance and emergency services.",
+      "useCasesDisplayOrder": [
+        "042c61f5-f84e-4dc5-b419-2bdc8c458fe0",
+        "e800bbe8-0887-4d9d-bae0-d4ef56d4bf47",
+        "0e57443b-b4de-4c65-9092-f1fef55b5259",
+        "d957838b-6d3a-48f5-a5fa-f9715b13039b",
+        "a81148ec-7cc4-4d90-bd64-0e33bc5dd352"
+      ]
+    },
+    {
+      "id": "92a5ae32-f1fa-49d2-9cd2-2911b86b15dc",
+      "name": "Marketing and communications",
+      "title": "Marketing and communications",
+      "description": "We use data to contact you and send the most relevant information and promotions.",
+      "useCasesDisplayOrder": [
+        "02c792ea-2e35-40ad-b5eb-a6e7b2c979fd",
+        "2ca84ba3-dc34-43d1-be99-2b0fd9613f7e",
+        "a5149a80-a9f5-4cea-b8a1-ecc9a5bb991b"
+      ]
+    },
+    {
+      "id": "312bdc31-5037-42d4-b4b3-f4a5b6b06b26",
+      "name": "Navigation",
+      "title": "Navigation",
+      "description": "We use data from your car, including location, sensor feeds, and diagnostics to provide navigation help and automated driving features.",
+      "useCasesDisplayOrder": ["40461da5-4fd7-4076-ace5-12d94c7cdc30"]
+    },
+    {
+      "id": "1922adbb-8011-4060-86e6-54edd0005c48",
+      "name": "Vehicle Diagnostics",
+      "title": "Vehicle Diagnostics",
+      "description": "We use your location for useful things",
+      "useCasesDisplayOrder": [
+        "5f7acee8-2ebd-47e7-a791-64273e57da55",
+        "ee22be89-9e89-4d6d-b878-deb05ab352c4",
+        "555c2c2c-6144-4131-8e68-66e57782b716"
+      ]
+    },
+    {
+      "id": "289b3a63-d901-47b6-84bd-64455d8363e6",
+      "name": "Engineering and product improvement",
+      "title": "Engineering and product improvement",
+      "description": "We use data from your car's diagnostic sensors to inform our research and development of new and improved products/services.",
+      "useCasesDisplayOrder": [
+        "df453858-861d-4088-abdc-3dcd59f39be3",
+        "c697b474-8e8a-4e7b-9861-cd747dd6acb6",
+        "d508acd5-941d-4e10-ad04-d42617a79443"
+      ]
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f",
+      "name": "ACME Insights",
+      "description": "Lorem Ipsum…"
+    }
+  ],
+  "dataPointGroups": [
+    {
+      "id": "caa46fa8-6efc-48b6-bc13-9108f24b97aa",
+      "name": "Vehicle diagnostics",
+      "title": "Vehicle diagnostics",
+      "externalId": "",
+      "ccpaPITag": "ccpaPITag",
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+      "description": "Data captured about your vehicles' various operating systems"
+    },
+    {
+      "id": "918a35c0-6776-4a3b-bee2-b20cc04ffd8e",
+      "name": "Vehicle location",
+      "title": "Vehicle location",
+      "externalId": "",
+      "ccpaPITag": "ccpaPITag",
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+      "description": "GPS data about your vehicle's location history"
+    },
+    {
+      "id": "c2aa5e88-26b8-4184-8e05-ae1a473191cc",
+      "name": "Financial information",
+      "title": "Financial information",
+      "externalId": "",
+      "ccpaPITag": "ccpaPITag",
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+      "description": "Billing history, payment methods, and credit scores."
+    },
+    {
+      "id": "3a774f0f-72b3-4459-9bae-7541ac96071e",
+      "name": "Service history",
+      "title": "Service history",
+      "externalId": "",
+      "ccpaPITag": "ccpaPITag",
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+      "description": "Logs of all services performed on your vehicle at ACME-associated shops."
+    },
+    {
+      "id": "0243f791-66f6-49f7-b527-1ea6e82722bc",
+      "name": "Purchase history",
+      "title": "Purchase history",
+      "externalId": "",
+      "ccpaPITag": "ccpaPITag",
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+      "description": "Your purchases of vehicles, services, and other products with ACME."
+    },
+    {
+      "id": "d07bd165-a4ed-4445-91b5-31bf44213684",
+      "name": "Profile information",
+      "title": "Profile information",
+      "externalId": "",
+      "ccpaPITag": "ccpaPITag",
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+      "description": "Includes demographics, what promotions and marketing campaigns you've participated in, and your usage of our websites and applications."
+    },
+    {
+      "id": "b8e134d0-6151-4495-a10b-58aba7db0354",
+      "name": "Location",
+      "title": "Location",
+      "externalId": "",
+      "ccpaPITag": "ccpaPITag",
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+      "description": "Your location from mobile and browsing"
+    },
+    {
+      "id": "c7ad0d2a-5e29-459f-a8ec-69c95b1e7569",
+      "name": "Account information",
+      "title": "Account information",
+      "externalId": "",
+      "ccpaPITag": "ccpaPITag",
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+      "description": "Includes contact information and preferences, ACME Rewards data, and customer service records."
+    }
+  ],
+  "dataDisplayOrder": {
+    "id": "49172066-35e7-4a54-b351-40cf31897da6",
+    "companyId": "962618f9-8d12-4647-9cac-3314eb7eb257",
+    "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
+    "dataPointGroups": [
+      "c7ad0d2a-5e29-459f-a8ec-69c95b1e7569",
+      "caa46fa8-6efc-48b6-bc13-9108f24b97aa",
+      "918a35c0-6776-4a3b-bee2-b20cc04ffd8e",
+      "c2aa5e88-26b8-4184-8e05-ae1a473191cc",
+      "3a774f0f-72b3-4459-9bae-7541ac96071e",
+      "0243f791-66f6-49f7-b527-1ea6e82722bc",
+      "d07bd165-a4ed-4445-91b5-31bf44213684",
+      "b8e134d0-6151-4495-a10b-58aba7db0354"
+    ],
+    "useCaseCategories": [
+      "312bdc31-5037-42d4-b4b3-f4a5b6b06b26",
+      "e9b7d617-9383-4d62-8905-b601c4a6886e",
+      "289b3a63-d901-47b6-84bd-64455d8363e6",
+      "9b5b3a46-7f76-4191-9ed2-ce87862a8633",
+      "53487c99-39c1-4f79-aea6-e352d9828a26",
+      "ea797d97-7fea-488d-a444-07a7c3e80e6e",
+      "92a5ae32-f1fa-49d2-9cd2-2911b86b15dc",
+      "65554037-76c4-4319-a521-1f83ee672a50",
+      "1922adbb-8011-4060-86e6-54edd0005c48"
+    ]
+  },
+  "settings": {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "zip": "10011",
+    "city": "New Yorkshire",
+    "name": "Datawallet",
+    "phone": "+33600000000",
+    "state": "NY",
+    "address": "Fart St.",
+    "serviceHours": "24/7"
+  },
+  "personalization": {
+    "logo": {
+      "image": "https://branding.pnyks.com/00000000-0000-0000-0000-000000000000/logoImage-1573823491092"
+    },
+    "primary": "#00d084",
+    "sections": {
+      "0": "We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below.",
+      "1": "Some desc.",
+      "2": "Hello there, Obiwan Kenobi"
+    },
+    "background": {
+      "color": "#272262",
+      "image": "https://branding.pnyks.com/00000000-0000-0000-0000-000000000000/backgroundImage-1573823505744",
+      "opacity": 0.2
+    }
+  }
+}

@@ -16,6 +16,7 @@ import {
   userChoiceChange as handleUserChoiceChange,
   changeCanDeployDraft as handleChangeCanDeployDraft,
 } from './handlers';
+import handleNewPublishedDraft from './handlers/new-published-draft';
 
 const serviceName = 'signing-service';
 const log = debugConfig(`${serviceName}:index`);
@@ -37,6 +38,11 @@ createExpressApp({
     ],
     [TOPICS.UPDATE_REQUEST_STATUS]: [clusterMiddleware, handleUpdateRequest],
     [TOPICS.NEW_COMPANY]: [handleNewCompany],
+    [TOPICS.NEW_PUBLISHED_DRAFT]: [
+      clusterMiddleware,
+      walletMiddleware,
+      handleNewPublishedDraft,
+    ],
     [TOPICS.USER_CHOICE_CHANGE]: [
       clusterMiddleware,
       walletMiddleware,

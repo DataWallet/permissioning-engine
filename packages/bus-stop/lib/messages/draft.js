@@ -235,19 +235,18 @@ export const NewPublishedDraft = {
 
 export const PublishedDraftSuccess = {
   /**
-   * @param {{draft: Draft, txDetails: TxDetails}} param0
-   * @returns {{ topic: TOPICS.PUBLISHED_DRAFT_SUCCESS, body: {draft: Draft, txDetails: TxDetails}}}
+   * @param {{draft: Draft}} param0
+   * @returns {{ topic: TOPICS.PUBLISHED_DRAFT_SUCCESS, body: {draft: Draft}}}
    */
-  serialize: ({draft, txDetails}) => ({
+  serialize: ({draft}) => ({
     topic: TOPICS.PUBLISHED_DRAFT_SUCCESS,
     body: {
       draft,
-      txDetails,
     },
   }),
   /**
    * @param {{body: Buffer}} message the message
-   * @returns {{draft: Draft, txDetails: TxDetails}}
+   * @returns {{draft: Draft}}
    */
   parse: message => message.body,
 
