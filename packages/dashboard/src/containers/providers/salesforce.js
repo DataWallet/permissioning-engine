@@ -142,12 +142,14 @@ function SalesforceProvider({match: {params}}) {
       apiSettings={allApiSettings}
     >
       <Route
-        path="/integrations/salesforce/:requestType?"
+        path="/integrations/requests/salesforce/:requestType?"
         render={({match}) => {
           const Component = Components[match.params.requestType];
           if (!Component) {
             return (
-              <Redirect to={`/integrations/salesforce/${ACTIONS.DOWNLOAD}`} />
+              <Redirect
+                to={`/integrations/requests/salesforce/${ACTIONS.DOWNLOAD}`}
+              />
             );
           }
           return (

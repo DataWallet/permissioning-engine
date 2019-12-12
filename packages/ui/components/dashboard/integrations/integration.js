@@ -71,7 +71,7 @@ function Body({children, tabs = [], history, match, apiSettings, apiName, displa
   function onActive(i) {
     setActiveIndex(i);
     // eslint-disable-next-line react/prop-types
-    history.push(`/integrations/${apiName}/${tabs[i][0]}`);
+    history.push(`/integrations/permissions/${apiName}/${tabs[i][0]}`);
   }
 
   return (
@@ -109,7 +109,7 @@ function Body({children, tabs = [], history, match, apiSettings, apiName, displa
                         color="light-1"
                         size="xxlarge"
                       />
-                      <Link to={`/integrations/${isAlreadyActive}/action`}>
+                      <Link to={`/integrations/permissions/${isAlreadyActive}/${action}`}>
                         <Text
                           color="primary"
                           size="xxlarge"

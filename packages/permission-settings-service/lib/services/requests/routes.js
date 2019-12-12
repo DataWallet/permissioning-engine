@@ -71,12 +71,15 @@ router
           return hasNoChoice && uc.defaultSetting === true;
         });
 
-        await createMany({
-          userId,
-          companyId,
-          isOptedIn: false,
-          useCases: relevantUseCases,
-        });
+        if (relevantUseCases.length > 0) {
+          await createMany({
+            userId,
+            companyId,
+            isOptedIn: false,
+            useCases: relevantUseCases,
+          });
+          // TODO: opt out user on chain
+        }
       }
 
       await send(

@@ -7322,10 +7322,10 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create category 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 jIKFRv sc-kgAjT AdTFi"
+      className="StyledBox-sc-13pk1d4-0 fUUywO sc-kgAjT AdTFi"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 jBXyHg sc-cJSrbW fBviFg"
+        className="StyledBox-sc-13pk1d4-0 jBXyHg sc-cJSrbW kkGZeB"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 kQjLSW"
@@ -8399,10 +8399,10 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 jIKFRv sc-kgAjT AdTFi"
+      className="StyledBox-sc-13pk1d4-0 fUUywO sc-kgAjT AdTFi"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 jBXyHg sc-cJSrbW fBviFg"
+        className="StyledBox-sc-13pk1d4-0 jBXyHg sc-cJSrbW kkGZeB"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 kaCgjj"
@@ -10327,7 +10327,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                         This event is already in use by 
                       </span>
                       <a
-                        href="/integrations/salesforce/action"
+                        href="/integrations/undefined/salesforce/download"
                         onClick={[Function]}
                       >
                         <span

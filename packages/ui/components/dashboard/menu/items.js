@@ -148,6 +148,9 @@ export default function MenuItems({
                 defaultMessage="Version History"
               />
             </MenuLink>
+            <MenuLink to="/activity">
+              <FormattedText id="menu.activity" defaultMessage="Activity" />
+            </MenuLink>
           </Box>
         </Box>
         <Box

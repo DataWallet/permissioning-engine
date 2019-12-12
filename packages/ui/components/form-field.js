@@ -75,6 +75,7 @@ const FormField = ({
   autoComplete,
   testId,
   readOnly,
+  inputProps,
   ...props
 }) => (
   <>
@@ -95,6 +96,7 @@ const FormField = ({
         autoComplete={autoComplete}
         data-test-id={testId}
         readOnly={readOnly}
+        {...inputProps}
       />
       {onRemove && <Remove onClick={onRemove} />}
     </Box>
@@ -119,6 +121,7 @@ FormField.propTypes = {
   readOnly: PropTypes.bool,
   autoComplete: PropTypes.string,
   testId: PropTypes.string.isRequired,
+  inputProps: PropTypes.shape({}),
 };
 
 FormField.defaultProps = {
@@ -130,6 +133,7 @@ FormField.defaultProps = {
   type: 'text',
   onRemove: null,
   autoComplete: null,
+  inputProps: {},
 };
 
 export default FormField;

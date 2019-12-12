@@ -58,6 +58,11 @@ const Overlay = styled(Box)`
 
 // eslint-disable-next-line react/prop-types
 function Body({children, history, match, apiSettings, apiName, displayName}) {
+  const {
+    // eslint-disable-next-line react/prop-types
+    params: {integrationType},
+  } = match;
+
   const tabs = [
     [ACTIONS.DOWNLOAD, 'Download requests'],
     [ACTIONS.DELETE, 'Deletion requests'],
@@ -75,7 +80,7 @@ function Body({children, history, match, apiSettings, apiName, displayName}) {
   function onActive(i) {
     setActiveIndex(i);
     // eslint-disable-next-line react/prop-types
-    history.push(`/integrations/${apiName}/${tabs[i][0]}`);
+    history.push(`/integrations/${integrationType}/${apiName}/${tabs[i][0]}`);
   }
 
   return (
@@ -113,7 +118,9 @@ function Body({children, history, match, apiSettings, apiName, displayName}) {
                         color="light-1"
                         size="xxlarge"
                       />
-                      <Link to={`/integrations/${isAlreadyActive}/action`}>
+                      <Link
+                        to={`/integrations/${integrationType}/${isAlreadyActive}/${action}`}
+                      >
                         <Text
                           color="primary"
                           size="xxlarge"

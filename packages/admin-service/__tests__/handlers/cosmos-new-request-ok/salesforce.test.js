@@ -3,35 +3,41 @@ import jsf from 'json-schema-faker';
 import sinon from 'sinon';
 import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import * as thirdPartyIntegrationsModel from '../../../lib/models/third-party-integrations';
-import handleCosmosNewRequestOk from '../../../lib/bus-handlers/cosmos-new-request-ok';
+import * as salesforce from '../../../lib/providers/salesforce';
+import {ACTIONS} from '@datawallet/constants/cosmos';
+import * as UserActivity from '../../../lib/models/user-activity';
 
 test('salesforce', async t => {
   const accept = sinon.stub();
   const reject = sinon.stub();
   const log = {error: t.log};
 
+  sinon.stub(UserActivity, 'createRequest').resolves(null);
+
+  const body = jsf.generate(CosmosNewRequestOk.schema);
+
   const integration = {
+    action: body.type,
     serviceName: 'salesforce',
   };
   const getAllByCompanyId = sinon
     .stub(thirdPartyIntegrationsModel, 'getAllByCompanyId')
     .returns(Promise.resolve([integration]));
+  const openTaskMock = sinon.mock();
+  sinon.stub(salesforce, 'getActionHandlers').returns({
+    [ACTIONS.DELETE]: openTaskMock,
+    [ACTIONS.LOOKUP]: openTaskMock,
+    [ACTIONS.DOWNLOAD]: openTaskMock,
+  });
 
-  const openTask = sinon.stub().returns(Promise.resolve());
-
-  const body = jsf.generate(CosmosNewRequestOk.schema);
-
-  await handleCosmosNewRequestOk(
-    {body},
-    {accept, reject},
-    {log},
-    {salesforce: openTask},
-  );
+  const handleCosmosNewRequestOk = require('../../../lib/bus-handlers/cosmos-new-request-ok')
+    .default;
+  await handleCosmosNewRequestOk({body}, {accept, reject}, {log});
 
   const getAllByCompanyIdCall = getAllByCompanyId.getCall(0);
   t.is(body.companyId, getAllByCompanyIdCall.args[0]);
 
-  const openTaskCall = openTask.getCall(0);
+  const openTaskCall = openTaskMock.getCall(0);
   t.deepEqual(
     {
       action: body.type,

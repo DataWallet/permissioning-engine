@@ -8,9 +8,9 @@ import syncContact from './sync';
 export const PROVIDER_NAME = 'hubspot';
 const VALID_REQUESTS = [ACTIONS.PERMISSIONS];
 
-export const ACTION_HANDLERS = {
+export const getActionHandlers = () => ({
   [ACTIONS.PERMISSIONS]: syncContact,
-};
+});
 
 export async function saveSettings({
   companyId,

@@ -24,6 +24,7 @@ const Section = styled(Box).attrs(() => ({
 `;
 
 const DownloadBaseId = `integrations.providers.webhooks.download`;
+
 export function DownloadRequests({
   generatedSuccessURL,
   userChosenURL,
@@ -83,11 +84,14 @@ export function DownloadRequests({
           size="medium"
           color="dark-2"
           id={`${DownloadBaseId}.select-final-column-description`}
-          defaultMessage="`POST` this URL to indicate that the data is ready for the user to download. Datawallet will automatically notify the user and provide them with a link to their data file."
+          defaultMessage="`POST` this URL to indicate that the data is ready for the user to download. Datawallet will automatically notify the user and provide them with a link to their data file. Make sure to include the `passthrough` object that was sent originally otherwise the request will be rejected."
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <ClipboardField value={generatedSuccessURL} readOnly />
+          <ClipboardField
+            value={`${generatedSuccessURL}/download-ready`}
+            readOnly
+          />
         </Box>
       </Section>
     </Box>
@@ -170,7 +174,7 @@ export function DeletionRequests({
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <ClipboardField value={generatedSuccessURL} readOnly />
+          <ClipboardField value={`${generatedSuccessURL}/deleted`} readOnly />
         </Box>
       </Section>
     </Box>
@@ -235,7 +239,7 @@ export function LookupRequests({
           size="medium"
           weight={500}
           id={`${LookupBaseId}.select-success-column-title`}
-          defaultMessage="Copy the __data found__ url to ping back"
+          defaultMessage="Copy the url to ping back"
           as={Markdown}
         />
         <FormattedText
@@ -246,7 +250,10 @@ export function LookupRequests({
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <ClipboardField value={generatedSuccessURL} readOnly />
+          <ClipboardField
+            value={`${generatedSuccessURL}/lookup-ready`}
+            readOnly
+          />
         </Box>
       </Section>
       <Section>
@@ -261,11 +268,14 @@ export function LookupRequests({
           size="medium"
           color="dark-2"
           id={`${LookupBaseId}.select-failure-column-description`}
-          defaultMessage={`\`POST\` this URL to indicate that the data has __not been found__. Datawallet will automatically notify the user.`}
+          defaultMessage={`\`POST\` this URL with an \`error\` property to indicate that the data has __not been found__. Datawallet will automatically notify the user.`}
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <ClipboardField value={generatedFailureURL} readOnly />
+          <ClipboardField
+            value={`${generatedFailureURL}/lookup-ready`}
+            readOnly
+          />
         </Box>
       </Section>
     </Box>
@@ -277,4 +287,86 @@ LookupRequests.propTypes = {
   ...DownloadRequests,
   generatedFailureURL: string.isRequired,
   companyName: string.isRequired,
+};
+
+export function Permissions({
+  userChosenURL,
+  onChangeURL,
+  inputError,
+  payloadExample,
+  responseURL,
+}) {
+  return (
+    <Box>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${DeletionBaseId}.select-board-title`}
+          defaultMessage="Setup __permission changes__ webhook"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${DeletionBaseId}.select-board-description`}
+          defaultMessage="Choose which URL you’d like us to `POST` permission changes to."
+          as={Markdown}
+        />
+        <Box pad={{top: 'medium'}}>
+          <FormField
+            placeholder={
+              userChosenURL ? 'Deletion requests' : 'http://example.com'
+            }
+            value={userChosenURL}
+            onChange={event => onChangeURL(event.target.value)}
+            error={inputError}
+          />
+        </Box>
+      </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${LookupBaseId}.select-initial-column-title`}
+          defaultMessage="This is the payload that will be sent to your chosen URL"
+          as={Markdown}
+        />
+        <Box pad={{top: 'medium'}}>
+          <CodeSnippet code={payloadExample} />
+        </Box>
+      </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${LookupBaseId}.select-success-column-title`}
+          defaultMessage="Copy the url to ping back"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${LookupBaseId}.select-success-column-description`}
+          defaultMessage={`\`POST\` this URL to indicate that the users permission change has been enforced.`}
+          as={Markdown}
+        />
+        <Box pad={{top: 'medium'}}>
+          <ClipboardField value={`${responseURL}/changed`} readOnly />
+        </Box>
+      </Section>
+    </Box>
+  );
+}
+
+Permissions.defaultProps = {
+  inputError: null,
+};
+
+Permissions.propTypes = {
+  userChosenURL: string.isRequired,
+  payloadExample: string.isRequired,
+  onChangeURL: func.isRequired,
+  inputError: string,
+  responseURL: string.isRequired,
 };

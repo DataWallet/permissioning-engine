@@ -289,19 +289,21 @@ ${new Date().toUTCString()}
     }
   }
 
+  const status =
+    task.status === settings.successStatus
+      ? STATUSES.DOWNLOAD_READY
+      : STATUSES.NO_DATA_FOUND;
+
   await send(
     UpdateRequestStatus.serialize({
       correlationId,
       userId,
       requestId,
       companyId,
-      status:
-        task.status === settings.successStatus
-          ? STATUSES.DOWNLOAD_READY
-          : STATUSES.NO_DATA_FOUND,
+      status,
       downloadURL,
     }),
   );
 
-  await fulfillPendingRequest(externalId);
+  await fulfillPendingRequest({externalId, status});
 }

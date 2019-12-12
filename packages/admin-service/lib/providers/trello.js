@@ -344,7 +344,7 @@ function createCard({accessToken, idList, name, desc, due}) {
  * requestId: string
  * companyId: string
  * userId: string
- * dataPoints: any[]
+ * dataPoints: string[]
  * lookupData?: {emails: string[], phones:[], addresses: any[]}
  * correlationId: string
  * }} param0
@@ -411,16 +411,20 @@ export async function openTicket({
   });
 
   await createPendingRequest({
-    correlationId,
     externalId,
-    serviceName: PROVIDER_NAME,
     requestId,
-    companyId,
     userId,
-    metadata: {
-      action,
-      dataPointGroupIds: dataPoints,
-      lookupData,
-    },
+    companyId,
+    correlationId,
+    serviceName: PROVIDER_NAME,
+    action,
+    dataPointGroupIds: dataPoints,
+    lookupData,
   });
 }
+
+export const getActionHandlers = () => ({
+  [ACTIONS.DOWNLOAD]: openTicket,
+  [ACTIONS.DELETE]: openTicket,
+  [ACTIONS.LOOKUP]: openTicket,
+});

@@ -4,6 +4,7 @@ import {withRouter} from 'react-router-dom';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import {isURL} from 'validator';
 import * as R from 'ramda';
+import {isLive} from '@datawallet/constants/environment';
 import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
 import DataRequest from '@datawallet/ui/components/dashboard/integrations/data-request';
 import {
@@ -13,6 +14,7 @@ import {
 } from '@datawallet/ui/components/dashboard/integrations/data-request/providers/webhooks';
 import User from '../../state/user';
 import Company from '../../state/company';
+import Notification from '../../state/notifications';
 import Webhooks from '../../state/providers/webhooks';
 import {DATA_REQUESTS_INTEGRATIONS} from '../../utils/integrations';
 
@@ -20,6 +22,7 @@ function WebhooksProvider({match: {params}}) {
   const {requestType} = params;
   const {user} = User.useContainer();
   const {company} = Company.useContainer();
+  const {notify} = Notification.useContainer();
   const {
     saving,
     apiSettings,
@@ -31,7 +34,10 @@ function WebhooksProvider({match: {params}}) {
   const [inputError, setInputError] = useState(null);
 
   const canSave =
-    !saving && url && url !== R.path([requestType, 'url'], apiSettings);
+    !saving &&
+    url &&
+    url !== R.path([requestType, 'url'], apiSettings) &&
+    !inputError;
 
   useEffect(() => {
     fetchApiSettings();
@@ -42,7 +48,7 @@ function WebhooksProvider({match: {params}}) {
   }, [apiSettings, requestType]);
 
   useEffect(() => {
-    const valid = !url || isURL(url);
+    const valid = !url || isURL(url, isLive ? null : {require_tld: false});
     setInputError(valid ? null : 'Not a valid URL');
   }, [url]);
 
@@ -56,34 +62,59 @@ function WebhooksProvider({match: {params}}) {
     [ACTIONS.LOOKUP]: LookupRequests,
   };
 
+  let payloadStr = '';
+  if (requestType === ACTIONS.LOOKUP) {
+    payloadStr += `
+  "lookupData": <object[]>,
+  "dataUploadUrl": <string>,`;
+  } else if (requestType === ACTIONS.DOWNLOAD) {
+    payloadStr += `
+  "dataPoints": <object[]>,
+  "dataUploadUrl": <string>,`;
+  }
+
   const PAYLOAD_EXAMPLE = `\`\`\`json
 {
-  "key1": <string>,
-  "key2": <integer>,
-  "signature": <string>
+  "requestId": <uuid>,
+  "correlationId": <uuid>,
+  "userId": <uuid>,
+  "action": "${requestType}",${payloadStr}
+  "passthrough": <string>
 }\`\`\``;
 
   return (
     <DataRequest
       {...DATA_REQUESTS_INTEGRATIONS.webhooks}
-      onSave={canSave ? () => saveChanges({requestType, url}) : null}
+      onSave={
+        canSave
+          ? () =>
+              saveChanges({requestType, url}).then(() =>
+                notify({
+                  message: 'Webhook configuration updated succesfully!',
+                  type: 'SUCCESS',
+                }),
+              )
+          : null
+      }
       apiSettings={allApiSettings}
       requestType={requestType}
     >
       <Route
-        path="/integrations/webhooks/:requestType?"
+        path="/integrations/requests/webhooks/:requestType?"
         render={({match}) => {
           const Component = Components[match.params.requestType];
           if (!Component) {
             return (
-              <Redirect to={`/integrations/webhooks/${ACTIONS.DOWNLOAD}`} />
+              <Redirect
+                to={`/integrations/requests/webhooks/${ACTIONS.DOWNLOAD}`}
+              />
             );
           }
           return (
             <Component
               companyName={company.name}
-              generatedSuccessURL={`${ADMIN_SERVICE_URL}/webhooks/todo`}
-              generatedFailureURL={`${ADMIN_SERVICE_URL}/webhooks/todo`}
+              generatedSuccessURL={`${ADMIN_SERVICE_URL}/webhooks/custom/${company.id}`}
+              generatedFailureURL={`${ADMIN_SERVICE_URL}/webhooks/custom/${company.id}`}
               userChosenURL={url}
               inputError={inputError}
               onChangeURL={setUrl}

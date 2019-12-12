@@ -28,6 +28,7 @@ function userChoice(optIn) {
             userId: choice.userId,
             email,
             choiceId: choice.id,
+            correlationId: req.traceId,
           }),
         ),
       ),

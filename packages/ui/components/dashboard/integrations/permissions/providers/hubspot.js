@@ -181,7 +181,9 @@ export const SyncPermissions = withRouter(({synced, history, onDelete}) => {
           />
         )}
         onDataEditClick={({id}) =>
-          history.push(`/integrations/hubspot/sync/permission/${id}`)
+          history.push(
+            `/integrations/permissions/hubspot/sync/permission/${id}`,
+          )
         }
         onDataDeleteClick={({id}) => onDelete(id)}
         translationId={SyncBaseId}
@@ -190,7 +192,8 @@ export const SyncPermissions = withRouter(({synced, history, onDelete}) => {
         tipText="Match one of your use cases with a Hubspot contact property"
         addBtnConfig={{
           title: 'Add sync',
-          onClick: () => history.push(`/integrations/hubspot/sync/permission`),
+          onClick: () =>
+            history.push(`/integrations/permissions/hubspot/sync/permission`),
         }}
       />
     </Box>
