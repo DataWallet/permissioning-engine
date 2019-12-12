@@ -17,7 +17,6 @@ router.use(jwtAuthenticate).get('/', async (req, res) => {
     sort,
     desc: desc === 'true',
   });
-  console.log('> ', allActivity);
   res.json(allActivity);
 });
 

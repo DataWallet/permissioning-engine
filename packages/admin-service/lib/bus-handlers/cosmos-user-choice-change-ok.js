@@ -41,7 +41,7 @@ export default async function cosmosUserChoiceChangeOKHandler(
     optIn,
   });
 
-  await runActionProviders(data.companyId, ACTIONS.PERMISSIONS, {
+  await runActionProviders(companyId, ACTIONS.PERMISSIONS, {
     companyId,
     correlationId,
     optIn,

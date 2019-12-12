@@ -122,6 +122,7 @@ router.post('/:companyId/lookup-ready', async (req, res) => {
     Key: requestId,
   }).catch(() => {});
 
+  // eslint-disable-next-line no-nested-ternary
   const status = error
     ? STATUSES.ERROR
     : downloadURL
