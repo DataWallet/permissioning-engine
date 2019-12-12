@@ -1,222 +1,23 @@
 import React, {useState, useEffect, useCallback} from 'react';
-import {
-  Box,
-  Table,
-  TableHeader,
-  TableRow,
-  TableCell,
-  TableBody,
-  Text,
-  InfiniteScroll,
-} from 'grommet';
-import styled from 'styled-components';
-import {Ascend, Descend, FormSearch} from 'grommet-icons';
+import {useLocation} from 'react-router-dom';
+import {Box} from 'grommet';
+import {Search, Refresh} from 'grommet-icons';
 import Content from '@datawallet/ui/components/dashboard/content';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import FormField from '@datawallet/ui/components/form-field';
 import Button from '@datawallet/ui/components/button';
 import FormattedText from '@datawallet/ui/components/formatted-text';
+import ActivityTable from '@datawallet/ui/components/dashboard/activity/activity-table';
+import {isUUID} from 'validator';
 import Activity from '../state/activity';
+import createActivityDownload from '../utils/activity';
 
-function SortableHeader({name, sort, desc, displayName, onClick}) {
-  const direction = desc ? Descend : Ascend;
-  const Icon = sort === name ? direction : () => null;
-
-  return (
-    <TableCell>
-      <Button
-        plain
-        onClick={onClick(name)}
-        label={displayName}
-        icon={<Icon size="small" />}
-        reverseIcon
-      />
-    </TableCell>
-  );
-}
-
-const StyledTableRow = styled(TableRow).attrs(props => ({
-  style: {
-    backgroundColor: props.theme.global.colors[props.background],
-  },
-}))``;
-
-function StyledRow({columns, index}) {
-  const backgroundColor = index % 2 === 1 ? 'light-2' : 'light-1';
-
-  return (
-    <StyledTableRow background={backgroundColor}>
-      <TableCell>
-        <Text style={{whiteSpace: 'nowrap'}}>{columns[0]}</Text>
-      </TableCell>
-      <TableCell>
-        <Text style={{whiteSpace: 'nowrap'}}>{columns[1]}</Text>
-      </TableCell>
-      <TableCell>
-        <Text style={{whiteSpace: 'nowrap'}}>{columns[2]}</Text>
-      </TableCell>
-      <TableCell>
-        <Text style={{whiteSpace: 'nowrap'}}>{columns[3]}</Text>
-      </TableCell>
-      <TableCell>
-        <Text style={{whiteSpace: 'nowrap'}}>{columns[4]}</Text>
-      </TableCell>
-    </StyledTableRow>
-  );
-}
-
-class ActivityTable extends React.Component {
-  shouldComponentUpdate(nextProps) {
-    const {desc, sort, activity} = this.props;
-    return (
-      nextProps.desc !== desc ||
-      nextProps.sort !== sort ||
-      nextProps.activity !== activity
-    );
-  }
-
-  render() {
-    const {onHeaderClick, desc, sort, activity, onMore} = this.props;
-    return (
-      <Box height="100%" overflow={{vertical: 'scroll'}}>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <SortableHeader
-                name="userId"
-                displayName="User ID"
-                onClick={onHeaderClick}
-                sort={sort}
-                desc={desc}
-              />
-              <SortableHeader
-                name="createdAt"
-                displayName="Date Created"
-                onClick={onHeaderClick}
-                sort={sort}
-                desc={desc}
-              />
-              <SortableHeader
-                name="action"
-                displayName="Action"
-                onClick={onHeaderClick}
-                sort={sort}
-                desc={desc}
-              />
-              <SortableHeader
-                name="updatedAt"
-                displayName="Updated At"
-                onClick={onHeaderClick}
-                sort={sort}
-                desc={desc}
-              />
-              <SortableHeader
-                name="error"
-                displayName="Error"
-                onClick={onHeaderClick}
-                sort={sort}
-                desc={desc}
-              />
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            <InfiniteScroll items={activity} onMore={onMore} step={10}>
-              {(a, index) => {
-                const date = new Date(a.createdAt).toLocaleString();
-
-                if (a.useCaseId && a.optIn !== undefined) {
-                  return (
-                    <StyledRow
-                      key={index}
-                      columns={[
-                        a.userId,
-                        date,
-                        `${a.optIn ? 'opted into' : 'opted out of'} use case ${
-                          a.useCaseId
-                        }`,
-                        a.updatedAt,
-                        a.error,
-                      ]}
-                      index={index}
-                    />
-                  );
-                }
-
-                if (a.dataPointGroupIds) {
-                  return (
-                    <StyledRow
-                      key={index}
-                      columns={[
-                        a.userId,
-                        date,
-                        `requested to ${a.action} ${a.dataPointGroupIds.length} data points`,
-                        a.updatedAt,
-                        a.error,
-                      ]}
-                      index={index}
-                    />
-                  );
-                }
-
-                return (
-                  <StyledRow
-                    key={index}
-                    columns={[
-                      a.userId,
-                      date,
-                      `requested a lookup of their data`,
-                      a.updatedAt,
-                      a.error,
-                    ]}
-                    index={index}
-                  />
-                );
-              }}
-            </InfiniteScroll>
-          </TableBody>
-        </Table>
-      </Box>
-    );
-  }
-}
-
-const defaultSearchParams = {
+const DEFAULT_SEARCH_PARAMS = {
   userId: '',
   sort: 'createdAt',
   desc: true,
   page: 0,
   limit: 100,
-};
-
-const keys = ['userId', 'createdAt', 'action', 'status', 'updatedAt'];
-
-const buildCsv = activity => {
-  const headers = keys.map(a => `"${a}"`).join(',');
-  const getValues = record =>
-    keys.map(h => {
-      if (Array.isArray(record[h]) && record[h].length === 0) {
-        return null;
-      }
-
-      return record[h] ? JSON.stringify(record[h]) : null;
-    });
-
-  const csv = activity.reduce((accum, cur) => {
-    return `${accum}
-${getValues(cur)}`;
-  }, headers);
-  return csv;
-};
-
-const onDownloadClick = activity => {
-  const csv = buildCsv(activity);
-
-  const blob = new Blob([csv], {type: 'text/csv'});
-  const objectUrl = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = objectUrl;
-  a.download = 'DatawalletActivityDownload.csv';
-  a.click();
 };
 
 function ActivityContainer() {
@@ -225,20 +26,33 @@ function ActivityContainer() {
     fetchActivity,
     clearActivity,
     downloadActivity,
+    fetching,
   } = Activity.useContainer();
-  const [searchParams, setSearchParams] = useState(defaultSearchParams);
+  const location = useLocation();
+  const [searchParams, setSearchParams] = useState(DEFAULT_SEARCH_PARAMS);
   const [userId, setUserId] = useState('');
 
   useEffect(() => {
     fetchActivity(searchParams);
   }, [fetchActivity, searchParams]);
 
+  // clear activity when navigating out
+  useEffect(() => {
+    return () => {
+      clearActivity();
+    };
+  }, [clearActivity, location]);
+
   const onInputChange = useCallback(evt => setUserId(evt.target.value), []);
 
+  const onResetClick = useCallback(() => {
+    clearActivity();
+    setSearchParams({...DEFAULT_SEARCH_PARAMS});
+  }, [clearActivity]);
   const onClick = useCallback(() => {
     clearActivity();
     setSearchParams({
-      ...defaultSearchParams,
+      ...DEFAULT_SEARCH_PARAMS,
       userId,
     });
   }, [userId, clearActivity]);
@@ -263,6 +77,8 @@ function ActivityContainer() {
     }));
   }, []);
 
+  const hasInputError = userId && !isUUID(userId);
+
   return (
     <Content>
       <RoundedBox
@@ -274,44 +90,63 @@ function ActivityContainer() {
         headerRender={() => (
           <Box
             direction="row"
-            justify="start"
+            justify="between"
             align="center"
-            gap="medium"
+            gap="large"
             pad={{horizontal: 'medium'}}
           >
-            <FormField
-              placeholder="User ID"
-              value={userId}
-              name="User ID"
-              onChange={onInputChange}
-              width="30em"
-            />
-            <Button
-              disabled={!userId}
-              onClick={onClick}
-              icon={<FormSearch size="medium" color="light-1" />}
-              reverseIcon
-              primary
-              label={
-                <FormattedText
-                  id="activity-search"
-                  defaultMessage="Search"
-                  color="light-1"
+            <Box>
+              <Button
+                disabled={fetching}
+                onClick={onResetClick}
+                reverseIcon
+                plain
+                label={<Refresh size="medium" color="primary" />}
+              />
+            </Box>
+            <Box direction="row" align="stretch">
+              <Box flex={{shrink: 0}}>
+                <FormField
+                  placeholder="User ID"
+                  value={userId}
+                  name="User ID"
+                  onChange={onInputChange}
+                  width="30em"
+                  error={
+                    userId && !isUUID(userId) ? 'Not a valid User ID' : null
+                  }
+                  inputProps={{
+                    style: {
+                      borderTopRightRadius: 'initial',
+                      borderBottomRightRadius: 'initial',
+                    },
+                  }}
                 />
-              }
-              fill="vertical"
-            />
+              </Box>
+              <Button
+                disabled={!userId || hasInputError || fetching}
+                onClick={onClick}
+                reverseIcon
+                primary
+                label={<Search size="medium" color="light-1" />}
+                style={{
+                  height: '62px',
+                  borderTopLeftRadius: 'initial',
+                  borderBottomLeftRadius: 'initial',
+                }}
+              />
+            </Box>
           </Box>
         )}
         render={() => (
           <Box>
             <ActivityTable
               onHeaderClick={onHeaderClick}
-              onDownloadClick={onDownloadClick}
               sort={searchParams.sort}
               desc={searchParams.desc}
               activity={activity}
               onMore={onMore}
+              step={DEFAULT_SEARCH_PARAMS.limit - 1}
             />
             <Box
               direction="row"
@@ -323,7 +158,7 @@ function ActivityContainer() {
                   const allActivity = await downloadActivity({
                     userId,
                   });
-                  onDownloadClick(allActivity);
+                  createActivityDownload(allActivity);
                 }}
                 primary
                 label={
