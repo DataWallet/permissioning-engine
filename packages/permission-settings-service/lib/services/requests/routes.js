@@ -78,7 +78,7 @@ router
             isOptedIn: false,
             useCases: relevantUseCases,
           });
-          // todo: opt out user on chain
+          // TODO: opt out user on chain
         }
       }
 

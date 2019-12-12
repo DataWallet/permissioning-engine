@@ -64,11 +64,11 @@ function WebhooksProvider({match: {params}}) {
 
   let payloadStr = '';
   if (requestType === ACTIONS.LOOKUP) {
-    payloadStr = `
+    payloadStr += `
   "lookupData": <object[]>,
   "dataUploadUrl": <string>,`;
   } else if (requestType === ACTIONS.DOWNLOAD) {
-    payloadStr = `
+    payloadStr += `
   "dataPoints": <object[]>,
   "dataUploadUrl": <string>,`;
   }

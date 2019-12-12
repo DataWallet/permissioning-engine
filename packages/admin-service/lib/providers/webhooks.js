@@ -1,6 +1,6 @@
 import jsonwebtoken from 'jsonwebtoken';
 import fetch from 'isomorphic-fetch';
-import {v4} from 'uuid';
+import {v4 as UUIDV4} from 'uuid';
 
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import {DATA_UPLOAD_SERVICE_URL} from '@datawallet/constants/urls';
@@ -42,13 +42,14 @@ async function handleRequest({
 }) {
   const allSettings = await getSettings(companyId, 'webhooks');
 
-  const settings = allSettings.find(s => s.action === action);
-  if (!settings) {
+  const providerSettings = allSettings.find(s => s.action === action);
+  if (!providerSettings) {
     // todo what do we do?
     throw new Error('TODO: no settings found');
   }
+  const {settings} = providerSettings;
 
-  const externalId = v4();
+  const externalId = UUIDV4();
 
   const commonOptions = {
     externalId,
@@ -77,7 +78,7 @@ async function handleRequest({
 
   if (action === ACTIONS.LOOKUP) {
     // todo: url for all types of request is currently the same
-    return fetch(settings.settings.url, {
+    return fetch(settings.url, {
       method: 'post',
       headers: {
         'content-type': 'application/json',
@@ -94,7 +95,7 @@ async function handleRequest({
   const allDataPoints = await getAll({companyId});
 
   if (dataPoints.length === 1 && dataPoints[0] === '*') {
-    return fetch(settings.settings.url, {
+    return fetch(settings.url, {
       method: 'post',
       headers: {
         'content-type': 'application/json',
@@ -111,7 +112,7 @@ async function handleRequest({
     });
   }
 
-  return fetch(settings.settings.url, {
+  return fetch(settings.url, {
     method: 'post',
     headers: {
       'content-type': 'application/json',
@@ -139,14 +140,17 @@ async function handlePermissionChange({
 }) {
   const allSettings = await getSettings(companyId, 'webhooks');
 
-  const settings = allSettings.find(s => s.action === ACTIONS.PERMISSIONS);
-  if (!settings) {
-    // todo what do we do?
+  const providerSettings = allSettings.find(
+    s => s.action === ACTIONS.PERMISSIONS,
+  );
+  if (!providerSettings) {
+    // TODO what do we do?
     throw new Error('TODO: no settings found');
   }
+  const {settings} = providerSettings;
 
-  const externalId = v4();
-  const requestId = v4();
+  const externalId = UUIDV4();
+  const requestId = UUIDV4();
 
   await createPendingRequest({
     externalId,
@@ -171,7 +175,7 @@ async function handlePermissionChange({
   const jwtOptions = {
     algorithm: 'ES512',
   };
-  return fetch(settings.settings.url, {
+  return fetch(settings.url, {
     method: 'post',
     headers: {
       'content-type': 'application/json',
