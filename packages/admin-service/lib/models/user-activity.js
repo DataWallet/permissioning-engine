@@ -100,8 +100,10 @@ export async function getUserActivity({
     FROM ${postgresSchema}user_choices c
       FULL OUTER JOIN ${postgresSchema}user_requests r
       ON c.correlation_id = r.correlation_id
-    WHERE c.company_id = $1
-      OR r.company_id = $1`;
+    WHERE COALESCE (
+      c.company_id,
+      r.company_id
+    ) = $1`;
   const values = [companyId];
 
   if (userId) {
@@ -112,7 +114,10 @@ export async function getUserActivity({
 
   if (sort) {
     queryString += `
-      ORDER BY r.${escapeString(snakeCase(sort))} ${desc ? 'DESC' : 'ASC'}`;
+      ORDER BY COALESCE (
+        r.${escapeString(snakeCase(sort))},
+        c.${escapeString(snakeCase(sort))}
+      ) ${desc ? 'DESC' : 'ASC'}`;
   }
 
   queryString += `
