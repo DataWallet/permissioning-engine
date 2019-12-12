@@ -1,4 +1,4 @@
-CREATE TABLE ${schema}user_requests (
+CREATE TABLE ${schema}customer_requests (
   correlation_id uuid PRIMARY KEY,
   user_id uuid NOT NULL,
   company_id uuid NOT NULL REFERENCES ${schema}companies(id),
@@ -12,7 +12,7 @@ CREATE TABLE ${schema}user_requests (
   metadata jsonb
 );
 
-CREATE TABLE ${schema}user_choices (
+CREATE TABLE ${schema}customer_choices (
   correlation_id uuid PRIMARY KEY,
   user_id uuid NOT NULL,
   company_id uuid NOT NULL REFERENCES ${schema}companies(id),

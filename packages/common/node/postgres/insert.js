@@ -36,5 +36,8 @@ export function insert(tableName, obj, returning = true) {
     query += ' RETURNING *';
   }
 
-  return [query, Object.values(obj)];
+  return {
+    queryString: query,
+    values: Object.values(obj),
+  };
 }

@@ -3,26 +3,28 @@ import {string as escapeString} from 'pg-escape';
 
 import {query} from '@datawallet/common/node/postgres/query';
 import {insert} from '@datawallet/common/node/postgres/insert';
+import {STATUSES} from '@datawallet/constants/cosmos';
 import {postgresSchema} from '../config';
 
 /**
  *
  * @typedef {{
- *  userId: string,
- *  companyId: string,
- *  correlationId: string,
- *  action: string,
- *  dataPointGroupIds?: [string],
- *  lookupData?: {[x: string]: object},
- *  metadata?: {[x: string]: string},
- *  createdAt: number,
- *  updatedAt?: number,
+ *  userId: string
+ *  companyId: string
+ *  correlationId: string
+ *  action: string
+ *  status: import('@datawallet/constants/cosmos').Status
+ *  dataPointGroupIds?: string[]
+ *  lookupData?: {[x: string]: object}
+ *  metadata?: {[x: string]: string}
+ *  createdAt: number
+ *  updatedAt?: number
  *  error?: string
- * }} UserRequest
+ * }} CustomerRequest
  *
- * @returns {UserRequest}
+ * @returns {CustomerRequest}
  */
-const userRequest = row => {
+const customerRequest = row => {
   if (!row) {
     return null;
   }
@@ -32,6 +34,7 @@ const userRequest = row => {
     companyId: row.company_id,
     correlationId: row.correlation_id,
     action: row.action,
+    status: row.status,
     dataPointGroupIds: row.data_point_group_ids,
     lookupData: row.lookup_data,
     metadata: row.metadata,
@@ -53,11 +56,11 @@ const userRequest = row => {
  *  createdAt: number,
  *  updatedAt?: number,
  *  error?: string,
- * }} UserChoice
+ * }} CustomerChoice
  *
- * @returns {UserChoice}
+ * @returns {CustomerChoice}
  */
-const userChoice = row => {
+const customerChoice = row => {
   if (!row) {
     return null;
   }
@@ -95,10 +98,11 @@ export async function getUserActivity({
       r.action,
       r.data_point_group_ids,
       r.lookup_data,
+      r.status,
       c.use_case_id,
       c.opt_in
-    FROM ${postgresSchema}user_choices c
-      FULL OUTER JOIN ${postgresSchema}user_requests r
+    FROM ${postgresSchema}customer_choices c
+      FULL OUTER JOIN ${postgresSchema}customer_requests r
       ON c.correlation_id = r.correlation_id
     WHERE COALESCE (
       c.company_id,
@@ -108,7 +112,10 @@ export async function getUserActivity({
 
   if (userId) {
     queryString += `
-      AND user_id = $${values.length + 1}`;
+      AND (
+        c.user_id = $${values.length + 1}
+        OR r.user_id = $${values.length + 1}
+      )`;
     values.push(userId);
   }
 
@@ -129,7 +136,7 @@ export async function getUserActivity({
 
   const result = await query(queryString, values);
   return result.rows.map(row =>
-    row.c_use_case_id ? userChoice(row) : userRequest(row),
+    row.use_case_id ? customerChoice(row) : customerRequest(row),
   );
 }
 
@@ -153,7 +160,7 @@ export async function createRequest({
   lookupData,
   metadata = {},
 }) {
-  const [queryString, values] = insert(`${postgresSchema}user_requests`, {
+  const {queryString, values} = insert(`${postgresSchema}customer_requests`, {
     userId,
     companyId,
     correlationId,
@@ -161,10 +168,11 @@ export async function createRequest({
     dataPointGroupIds,
     lookupData,
     metadata,
+    status: STATUSES.PENDING,
     createdAt: new Date(),
   });
   const result = await query(queryString, values);
-  return userRequest(result.rows[0]);
+  return customerRequest(result.rows[0]);
 }
 
 /**
@@ -185,7 +193,7 @@ export async function createChoice({
   optIn,
   metadata = {},
 }) {
-  const [queryString, values] = insert(`${postgresSchema}user_choices`, {
+  const {queryString, values} = insert(`${postgresSchema}customer_choices`, {
     userId,
     companyId,
     correlationId,
@@ -195,12 +203,12 @@ export async function createChoice({
     createdAt: new Date(),
   });
   const result = await query(queryString, values);
-  return userChoice(result.rows[0]);
+  return customerChoice(result.rows[0]);
 }
 
 export async function updateChoice({correlationId, error, metadata}) {
   await query(
-    `UPDATE ${postgresSchema}user_choices
+    `UPDATE ${postgresSchema}customer_choices
     SET updated_at = $1, error = $2, metadata = $3
     WHERE correlation_id = $4`,
     [new Date(), error, metadata, correlationId],
@@ -209,7 +217,7 @@ export async function updateChoice({correlationId, error, metadata}) {
 
 export async function updateRequest({correlationId, status, error, metadata}) {
   await query(
-    `UPDATE ${postgresSchema}user_requests
+    `UPDATE ${postgresSchema}customer_requests
     SET updated_at = $1, error = $2, metadata = $3, status = $4
     WHERE correlation_id = $5`,
     [new Date(), error, metadata, status, correlationId],
