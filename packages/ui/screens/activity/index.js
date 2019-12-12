@@ -197,6 +197,17 @@ export default function Activity({companyName, email, activities}) {
                   weight={500}
                 />
               </Box>
+              {!activities ||
+                (!activities.length && (
+                  <Box pad={{horizontal: 'large', vertical: 'large'}}>
+                    <FormattedText
+                      id="home.no-activies"
+                      defaultMessage="No recent activity."
+                      color="dark-2"
+                      size="medium"
+                    />
+                  </Box>
+                ))}
 
               {activities &&
                 activities.map((activity, i) => {
