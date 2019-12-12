@@ -6,15 +6,19 @@ import * as thirdPartyIntegrationsModel from '../../../lib/models/third-party-in
 import * as salesforce from '../../../lib/providers/salesforce';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import * as UserActivity from '../../../lib/models/user-activity';
+import * as DataPointGroups from '../../../lib/models/data-point-groups';
 
 test('salesforce', async t => {
   const accept = sinon.stub();
   const reject = sinon.stub();
   const log = {error: t.log};
 
-  sinon.stub(UserActivity, 'createRequest').resolves(null);
-
   const body = jsf.generate(CosmosNewRequestOk.schema);
+
+  sinon.stub(UserActivity, 'createRequest').resolves(null);
+  sinon
+    .stub(DataPointGroups, 'getAll')
+    .resolves(body.payload.dataPointGroupIds.map(id => ({id})));
 
   const integration = {
     action: body.type,
@@ -43,7 +47,7 @@ test('salesforce', async t => {
       action: body.type,
       companyId: body.companyId,
       correlationId: undefined,
-      dataPoints: body.payload.dataPointGroupIds,
+      dataPoints: body.payload.dataPointGroupIds.map(id => ({id})),
       lookupData: body.payload.lookupData,
       requestId: body.requestId,
       userId: body.userId,
