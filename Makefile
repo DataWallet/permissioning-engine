@@ -244,6 +244,6 @@ endif
 	cd packages/cosmos-blockchain && docker-compose down -v
 	docker-compose down -v
 
-.PHONE: create-test-draft
+.PHONY: create-test-draft
 create-test-draft: deps
 	node -r esm scripts/demo-data

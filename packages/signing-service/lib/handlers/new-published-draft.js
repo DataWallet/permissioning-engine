@@ -23,8 +23,8 @@ export default async function handleNewPublishedDraft(
   }
 
   const draft = NewPublishedDraft.parse(message);
-
-  await send(PublishedDraftSuccess.serialize({draft}));
+  const txDetails = {hash: 'No blockchain changes were necessary'};
+  await send(PublishedDraftSuccess.serialize({draft, txDetails}));
 
   accept();
 }
