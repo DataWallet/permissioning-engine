@@ -91,10 +91,10 @@ const ACTION_MAP = {
 
 export default function Activity({companyName, email, activities}) {
   const {global: globalTheme} = useContext(ThemeContext);
-  const activityStatusMessageMap = ({status, action, useCase}) => {
-    if (useCase) {
+  const activityStatusMessageMap = ({status, action, useCaseName}) => {
+    if (useCaseName && status) {
       return {
-        message: `${useCase} ${status.toLowerCase()}`,
+        message: `${useCaseName} ${status.toLowerCase()}`,
         icon:
           status === 'Paused' ? (
             <PausedSvg color={globalTheme.colors['dark-3']} />
@@ -103,9 +103,15 @@ export default function Activity({companyName, email, activities}) {
           ),
       };
     }
+    if (!action || !status) {
+      // NOTE: if something is fucked, let's not crash
+      // this doesnt happen anymore but better be safe than sorry
+      return null;
+    }
 
     return ACTION_MAP[action.toLowerCase()][status.toLowerCase()];
   };
+
   return (
     <Content>
       <RoundedBox
@@ -199,6 +205,9 @@ export default function Activity({companyName, email, activities}) {
                     action: activity.action,
                     ...activity,
                   });
+
+                  if (!activityMap) return null;
+
                   return (
                     <ActivityRecord
                       key={activity.id}

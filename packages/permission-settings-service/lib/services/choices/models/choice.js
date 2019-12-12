@@ -76,7 +76,7 @@ export async function getChoicesByUserId(
 ) {
   const result = await query(
     `
-    SELECT *, uc.name as useCaseName, c.id as id
+    SELECT *, uc.name as use_case_name, c.id as id
     FROM ${postgresSchema}choices c
     INNER JOIN ${postgresSchema}use_cases uc
       ON uc.id = c.use_case_id
@@ -89,7 +89,7 @@ export async function getChoicesByUserId(
 
   return result.rows.map(row => ({
     ...choice(row),
-    useCaseName: row.useCaseName,
+    useCaseName: row.use_case_name,
   }));
 }
 
