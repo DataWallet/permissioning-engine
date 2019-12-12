@@ -135,7 +135,7 @@ class ActivityTable extends React.Component {
                           a.useCaseId
                         }`,
                         a.updatedAt,
-                        null,
+                        a.error,
                       ]}
                       index={index}
                     />
@@ -151,7 +151,7 @@ class ActivityTable extends React.Component {
                         date,
                         `requested to ${a.action} ${a.dataPointGroupIds.length} data points`,
                         a.updatedAt,
-                        a.status,
+                        a.error,
                       ]}
                       index={index}
                     />
@@ -166,7 +166,7 @@ class ActivityTable extends React.Component {
                       date,
                       `requested a lookup of their data`,
                       a.updatedAt,
-                      a.status,
+                      a.error,
                     ]}
                     index={index}
                   />

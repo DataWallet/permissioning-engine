@@ -5,7 +5,7 @@ import debug from 'debug';
 import {send} from '@datawallet/bus-stop';
 import {UpdateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
 import getS3FileDownloadUrl from '@datawallet/common/node/aws/get-s3-file-download-url';
-import {STATUSES} from '@datawallet/constants/cosmos';
+import {STATUSES, USE_CASE_STATUSES} from '@datawallet/constants/cosmos';
 import {DATA_UPLOAD_BUCKET} from '@datawallet/constants/urls';
 import {isLive} from '@datawallet/constants/environment';
 
@@ -192,11 +192,11 @@ router.post('/:companyId/download-ready', async (req, res) => {
     Key: requestId,
   }).catch(() => {});
 
-  if (!downloadURL) {
-    log('No file found');
-    res.status(404).json('No file found');
-    return;
-  }
+  // if (!downloadURL) {
+  //   log('No file found');
+  //   res.status(404).json('No file found');
+  //   return;
+  // }
 
   const status = error ? STATUSES.ERROR : STATUSES.DOWNLOAD_READY;
   await send(
@@ -264,6 +264,50 @@ router.post('/:companyId/deleted', async (req, res) => {
       userId,
     }),
   );
+  await fulfillPendingRequest({externalId, status});
+  await updateRequest({correlationId, error, status});
+  res.status(204).send();
+});
+
+/**
+ * @swagger
+ *'/{companyId}/deleted':
+ *   post:
+ *     summary: Confirm that the users that permission change has taken place
+ *     produces:
+ *       - application/json
+ *     consumes:
+ *       - application/json
+ *     parameters:
+ *       - name: companyId
+ *         description: the ID of your company in Datawallet
+ *         in: path
+ *         type: string
+ *         required: true
+ *       - name: "body"
+ *         in: body
+ *         description: the passthrough that was given to you from Datawallet on the initial request for the download.
+ *         required: true
+ *         schema:
+ *           $ref: '#/definitions/Request'
+ *     responses:
+ *       204:
+ *         description: Permission change succeeded succeeded
+ *       400:
+ *         description: Invalid passthrough received
+ *       404:
+ *         description: Invalid request ID received
+ */
+router.post('/:companyId/changed', async (req, res) => {
+  const {externalId, correlationId, optIn, error} = req.body;
+
+  // eslint-disable-next-line no-nested-ternary
+  const status = error
+    ? STATUSES.ERROR
+    : optIn
+    ? USE_CASE_STATUSES.OPT_IN
+    : USE_CASE_STATUSES.OPT_OUT;
+
   await fulfillPendingRequest({externalId, status});
   await updateRequest({correlationId, error, status});
   res.status(204).send();

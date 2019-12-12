@@ -5,6 +5,7 @@ import {isURL} from 'validator';
 import * as R from 'ramda';
 import styled from 'styled-components';
 import {isLive} from '@datawallet/constants/environment';
+import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
 import {Permissions} from '@datawallet/ui/components/dashboard/integrations/data-request/providers/webhooks';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import FormattedText from '@datawallet/ui/components/formatted-text';
@@ -136,6 +137,7 @@ function WebhooksProvider() {
                   inputError={inputError}
                   onChangeURL={setUrl}
                   payloadExample={PAYLOAD_EXAMPLE}
+                  responseURL={`${ADMIN_SERVICE_URL}/webhooks/custom/${company.id}`}
                 />
               </Box>
             )}

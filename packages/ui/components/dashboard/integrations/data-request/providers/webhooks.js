@@ -294,6 +294,7 @@ export function Permissions({
   onChangeURL,
   inputError,
   payloadExample,
+  responseURL,
 }) {
   return (
     <Box>
@@ -335,6 +336,25 @@ export function Permissions({
           <CodeSnippet code={payloadExample} />
         </Box>
       </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${LookupBaseId}.select-success-column-title`}
+          defaultMessage="Copy the url to ping back"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${LookupBaseId}.select-success-column-description`}
+          defaultMessage={`\`POST\` this URL to indicate that the users permission change has been enforced.`}
+          as={Markdown}
+        />
+        <Box pad={{top: 'medium'}}>
+          <ClipboardField value={`${responseURL}/changed`} readOnly />
+        </Box>
+      </Section>
     </Box>
   );
 }
@@ -348,4 +368,5 @@ Permissions.propTypes = {
   payloadExample: string.isRequired,
   onChangeURL: func.isRequired,
   inputError: string,
+  responseURL: string.isRequired,
 };

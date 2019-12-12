@@ -145,10 +145,13 @@ async function handlePermissionChange({
     throw new Error('TODO: no settings found');
   }
 
+  const externalId = v4();
+  const requestId = v4();
+
   await createPendingRequest({
-    externalId: v4(),
+    externalId,
+    requestId,
     serviceName: 'custom',
-    requestId: v4(),
     userId,
     companyId,
     correlationId,
@@ -162,6 +165,8 @@ async function handlePermissionChange({
     correlationId,
     userId,
     companyId,
+    externalId,
+    requestId,
   };
   const jwtOptions = {
     algorithm: 'ES512',
