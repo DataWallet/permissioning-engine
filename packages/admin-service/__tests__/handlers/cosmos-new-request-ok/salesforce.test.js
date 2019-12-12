@@ -5,11 +5,14 @@ import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import * as thirdPartyIntegrationsModel from '../../../lib/models/third-party-integrations';
 import * as salesforce from '../../../lib/providers/salesforce';
 import {ACTIONS} from '@datawallet/constants/cosmos';
+import * as UserActivity from '../../../lib/models/user-activity';
 
 test('salesforce', async t => {
   const accept = sinon.stub();
   const reject = sinon.stub();
   const log = {error: t.log};
+
+  sinon.stub(UserActivity, 'createRequest').resolves(null);
 
   const body = jsf.generate(CosmosNewRequestOk.schema);
 
