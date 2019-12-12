@@ -3,7 +3,7 @@ import {Link} from 'react-router-dom';
 import PropTypes from 'prop-types';
 import {Text, Box, Layer} from 'grommet';
 import styled from 'styled-components';
-import {Close} from 'grommet-icons';
+import {Checkmark, Close} from 'grommet-icons';
 import Button from '../../components/button';
 import FormattedText from '../../components/formatted-text';
 
@@ -79,6 +79,22 @@ const WelcomeModal = ({companyName, onDismiss}) => {
           your favourite tools in{' '}
           <UnderlinedLink to="/integrations" message="Integrations" />.
         </Text>
+      </Box>
+      <Box pad="small">
+        <Button
+          label={
+            <FormattedText
+              id="dismiss-modal-button"
+              defaultMessage="Got it!"
+              color="light-1"
+            />
+          }
+          icon={<Checkmark size="small" />}
+          reverseIcon
+          onClick={onDismiss}
+          pad="small"
+          primary
+        />
       </Box>
     </StyledLayer>
   );
