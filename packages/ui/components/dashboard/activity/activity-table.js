@@ -53,7 +53,13 @@ export default class ActivityTable extends React.Component {
                 desc={desc}
               />
               <ActivityHeader name="action" displayName="Action" />
-              <ActivityHeader name="updatedAt" displayName="Updated At" />
+              <ActivityHeader
+                name="updatedAt"
+                displayName="Updated At"
+                onClick={onHeaderClick}
+                sort={sort}
+                desc={desc}
+              />
               <ActivityHeader name="error" displayName="Error" />
             </TableRow>
           </TableHeader>

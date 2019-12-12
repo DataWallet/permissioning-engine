@@ -86,45 +86,50 @@ export async function getUserActivity({
   sort,
   desc,
 }) {
+  const values = [companyId];
+
   let queryString = `
     SELECT
-      COALESCE (r.correlation_id, c.correlation_id) AS correlation_id,
-      COALESCE (r.user_id, c.user_id) AS user_id,
-      COALESCE (r.company_id, c.company_id) AS company_id,
-      COALESCE (r.created_at, c.created_at) AS created_at,
-      COALESCE (r.updated_at, c.created_at) AS updated_at,
-      COALESCE (r.error, c.error) AS error,
-      COALESCE (r.metadata, c.metadata) AS metadata,
+      c.correlation_id,
+      c.user_id,
+      c.company_id,
+      c.created_at,
+      c.updated_at,
+      c.error,
+      c.metadata,
+      NULL as action,
+      NULL as data_point_group_ids,
+      NULL as lookup_data,
+      c.use_case_id,
+      c.opt_in
+      FROM admin_service.customer_choices c
+      WHERE c.company_id = $1
+      ${userId ? `AND c.user_id = $${values.length + 1}` : ''}
+    UNION ALL
+      SELECT
+      r.correlation_id,
+      r.user_id,
+      r.company_id,
+      r.created_at,
+      r.updated_at,
+      r.error,
+      r.metadata,
       r.action,
       r.data_point_group_ids,
       r.lookup_data,
-      r.status,
-      c.use_case_id,
-      c.opt_in
-    FROM ${postgresSchema}customer_choices c
-      FULL OUTER JOIN ${postgresSchema}customer_requests r
-      ON c.correlation_id = r.correlation_id
-    WHERE COALESCE (
-      c.company_id,
-      r.company_id
-    ) = $1`;
-  const values = [companyId];
-
+      NULL as use_case_id,
+      NULL as opt_in
+      FROM admin_service.customer_requests r
+      WHERE r.company_id = $1
+      ${userId ? `AND r.user_id = $${values.length + 1}` : ''}
+`;
   if (userId) {
-    queryString += `
-      AND (
-        c.user_id = $${values.length + 1}
-        OR r.user_id = $${values.length + 1}
-      )`;
     values.push(userId);
   }
 
   if (sort) {
     queryString += `
-      ORDER BY COALESCE (
-        r.${escapeString(snakeCase(sort))},
-        c.${escapeString(snakeCase(sort))}
-      ) ${desc ? 'DESC' : 'ASC'}`;
+      ORDER BY ${escapeString(snakeCase(sort))} ${desc ? 'DESC' : 'ASC'}`;
   }
 
   queryString += `
