@@ -62,6 +62,8 @@ const cosmosDataPointGroups = ({
   externalId,
   ccpaPITag,
   requiredMessage,
+  buyers,
+  shares,
   dataSources,
 }) => ({
   id,
@@ -69,6 +71,8 @@ const cosmosDataPointGroups = ({
   externalId,
   ccpaPITag,
   requiredMessage,
+  buyers,
+  shares,
   dataSources: safeMapNestedItems(dataSources),
   name: title || name,
 });
