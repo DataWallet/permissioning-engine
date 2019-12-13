@@ -53,6 +53,8 @@ const dataPointGroupSchema = {
     requiredMessage: {
       type: ['string', 'null'],
     },
+    buyers: {type: 'array', items: {type: 'string'}},
+    shares: {type: 'array', items: {type: 'string'}},
     dataSources: {
       type: 'array',
       items: {type: 'string'},
