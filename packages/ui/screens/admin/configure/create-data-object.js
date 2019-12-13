@@ -7,6 +7,7 @@ import FormattedText from '../../../components/formatted-text';
 import FormField from '../../../components/form-field';
 import TextArea from '../../../components/text-area';
 import Select from '../../../components/select';
+import Toggle from '../../../components/toggle';
 import ConfirmModal from '../../../modals/confirm';
 
 export default function DataObjectForm({
@@ -16,16 +17,22 @@ export default function DataObjectForm({
   externalId,
   ccpaPITag,
   requiredMessage,
+  buyers,
+  shares,
   onInputChange,
   onRequiredChecked,
   selectedDataSources,
   onSelectChange,
+  resetSelect,
   dataSources,
   ccpaPITags,
+  thirdPartyCategories,
   onSubmit,
 }) {
   const [showModal, setShowModal] = useState(null);
   const [requiredMessageSelected, setRequiredMessage] = useState(false);
+  const [isSold, setIsSold] = useState(false);
+  const [isShared, setIsShared] = useState(false);
   const validators = [
     [title, Boolean, 'Title'],
     [externalId, Boolean, 'External ID'],
@@ -45,6 +52,11 @@ export default function DataObjectForm({
   useEffect(() => {
     setRequiredMessage(Boolean(requiredMessage));
   }, [requiredMessage]);
+
+  useEffect(() => {
+    setIsSold(buyers.length > 0);
+    setIsShared(shares.length > 0);
+  }, [shares, buyers]);
 
   function onClick() {
     const reasons = validators
@@ -164,6 +176,100 @@ export default function DataObjectForm({
               }
             />
           </Box>
+          <Box
+            margin={{bottom: 'medium'}}
+            pad={{horizontal: 'large', vertical: 'medium'}}
+            gap="xsmall"
+          >
+            <Box direction="row" justify="between" pad={{bottom: 'medium'}}>
+              <FormattedText
+                size="xlarge"
+                weight={500}
+                margin={{bottom: 'xsmall'}}
+                id="data-point-groups-form.sell"
+                defaultMessage="Do you sell this data?"
+              />
+              <Toggle
+                checked={isSold}
+                onChange={checked => {
+                  setIsSold(checked);
+                  if (!checked) {
+                    resetSelect({name: 'buyers'});
+                  }
+                }}
+              />
+            </Box>
+            <FormattedText
+              size="large"
+              weight={500}
+              margin={{bottom: 'xsmall'}}
+              id="data-point-groups-form.category"
+              defaultMessage="What business categories is it sold to?"
+            />
+            <Select
+              isMulti
+              isSearchable
+              placeholder="Sold to"
+              name="buyers"
+              onChange={onSelectChange}
+              value={buyers}
+              isDisabled={!isSold}
+              options={
+                thirdPartyCategories &&
+                thirdPartyCategories.map(tag => ({
+                  value: tag,
+                  label: tag,
+                }))
+              }
+            />
+          </Box>
+          <Box
+            margin={{bottom: 'medium'}}
+            pad={{horizontal: 'large', vertical: 'medium'}}
+            gap="xsmall"
+          >
+            <Box direction="row" justify="between" pad={{bottom: 'medium'}}>
+              <FormattedText
+                size="xlarge"
+                weight={500}
+                margin={{bottom: 'xsmall'}}
+                id="data-point-groups-form.share"
+                defaultMessage="Is this data shared with service providers ?"
+              />
+              <Toggle
+                checked={isShared}
+                onChange={checked => {
+                  setIsShared(checked);
+                  if (!checked) {
+                    resetSelect({name: 'shares'});
+                  }
+                }}
+              />
+            </Box>
+            <FormattedText
+              size="large"
+              weight={500}
+              margin={{bottom: 'xsmall'}}
+              id="data-point-groups-form.category"
+              defaultMessage="What business categories is it sold to?"
+            />
+            <Select
+              isMulti
+              isSearchable
+              placeholder="Shared with"
+              name="shares"
+              onChange={onSelectChange}
+              isDisabled={!isShared}
+              value={shares}
+              options={
+                thirdPartyCategories &&
+                thirdPartyCategories.map(tag => ({
+                  value: tag,
+                  label: tag,
+                }))
+              }
+            />
+          </Box>
         </Box>
         <Box pad={{horizontal: 'large', vertical: 'large'}} justify="between">
           <Box direction="row" gap="small">
@@ -206,7 +312,7 @@ export default function DataObjectForm({
           renderHeader={() => (
             <FormattedText
               size="xxlarge"
-              weight="500"
+              weight={500}
               margin={{bottom: 'xsmall'}}
               id="use-case-form-modal-header"
               defaultMessage="Missing fields"
@@ -245,6 +351,9 @@ DataObjectForm.defaultProps = {
   ccpaPITag: '',
   ccpaPITags: [],
   requiredMessage: '',
+  thirdPartyCategories: [],
+  shares: [],
+  buyers: [],
 };
 
 DataObjectForm.propTypes = {
@@ -254,10 +363,14 @@ DataObjectForm.propTypes = {
   externalId: PropTypes.string,
   requiredMessage: PropTypes.string,
   ccpaPITag: PropTypes.string,
+  buyers: PropTypes.arrayOf(PropTypes.string),
+  shares: PropTypes.arrayOf(PropTypes.string),
+  thirdPartyCategories: PropTypes.arrayOf(PropTypes.string),
   onInputChange: PropTypes.func.isRequired,
   onRequiredChecked: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
   onSelectChange: PropTypes.func.isRequired,
+  resetSelect: PropTypes.func.isRequired,
   dataSources: PropTypes.objectOf(PropTypes.shape(dataSourcesPropTypes)),
   ccpaPITags: PropTypes.arrayOf(PropTypes.string),
   selectedDataSources: PropTypes.arrayOf(PropTypes.shape(dataSourcesPropTypes)),
