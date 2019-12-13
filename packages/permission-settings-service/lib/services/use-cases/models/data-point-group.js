@@ -16,6 +16,8 @@ export const dataPointGroup = row => {
     name: row.name,
     ccpaPiTag: row.ccpa_pi_tag,
     requiredMessage: row.required_message,
+    buyers: row.buyers,
+    shares: row.shares,
     externalId: row.external_id,
     description: row.description,
     displayOrder: row.displayOrder,
@@ -33,6 +35,8 @@ export async function create(
     externalId,
     displayOrder,
     requiredMessage,
+    buyers,
+    shares,
   },
   query = defaultQuery,
 ) {
@@ -46,7 +50,9 @@ export async function create(
         ccpa_pi_tag,
         external_id,
         display_order,
-      required_message 
+        required_message,
+        buyers,
+        shares
       ) VALUES (
         $1,
         $2,
@@ -56,6 +62,8 @@ export async function create(
         $6,
         $7,
         $8
+        $9,
+        $10
       ) RETURNING *`,
     [
       publicId,
@@ -66,6 +74,8 @@ export async function create(
       externalId,
       displayOrder,
       requiredMessage,
+      buyers,
+      shares,
     ],
   );
 
@@ -98,6 +108,8 @@ export async function getDataPointGroups({companyId}, query = defaultQuery) {
             dpg.description,
             dpg.ccpa_pi_tag,
             dpg.external_id,
+            dpg.buyers,
+            dpg.shares,
             dpg.display_order,
             dpg.required_message,
             jsonb_agg(to_jsonb(ds)) as data_sources

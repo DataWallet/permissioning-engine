@@ -35,10 +35,7 @@ const dataPointGroupsToDataPointGroupIdsXDataSourceIds = R.chain(
     ),
 );
 
-const byPublicId = R.pipe(
-  R.groupBy(R.prop('publicId')),
-  R.map(R.head),
-);
+const byPublicId = R.pipe(R.groupBy(R.prop('publicId')), R.map(R.head));
 
 async function addVersionFromDraft(draft, tx) {
   const {companyId} = draft;
@@ -48,21 +45,23 @@ async function addVersionFromDraft(draft, tx) {
 
   const dataPointGroups = byPublicId(
     await Promise.all(
-      draft.dataPointGroups.map((d, i) =>
-        createDataPointGroup(
+      draft.dataPointGroups.map((d, i) => {
+        return createDataPointGroup(
           {
             publicId: d.id,
             versionId,
             name: d.name,
             ccpaPITag: d.ccpaPITag,
             requiredMessage: d.requiredMessage,
+            buyers: d.buyers,
+            shares: d.shares,
             externalId: d.externalId,
             description: d.description,
             displayOrder: i,
           },
           tx,
-        ),
-      ),
+        );
+      }),
     ),
   );
 
