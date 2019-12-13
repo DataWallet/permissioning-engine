@@ -5,7 +5,7 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import DataObjectForm from '@datawallet/ui/screens/admin/configure/create-data-object';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
-import {CCPA_PI_TAGS} from '@datawallet/constants/ccpa';
+import {CCPA_PI_TAGS, THIRD_PARTY_CATEGORIES} from '@datawallet/constants/ccpa';
 import DataPointGroupsState from '../../state/data-point-groups';
 import DataSourcesState from '../../state/data-sources';
 import Notification from '../../state/notifications';
@@ -16,6 +16,8 @@ const DEFAULT_FORM = {
   description: '',
   externalId: '',
   ccpaPITag: '',
+  buyers: [],
+  shares: [],
   selectedDataSources: [],
   optInByDefault: false,
   warningMessage: null,
@@ -56,6 +58,14 @@ function DataPointGroups({
             value: dpg.ccpaPITag,
             label: dpg.ccpaPITag,
           },
+          buyers: (dpg.buyers || []).map(tag => ({
+            value: tag,
+            label: tag,
+          })),
+          shares: (dpg.shares || []).map(tag => ({
+            value: tag,
+            label: tag,
+          })),
         }
       : DEFAULT_FORM;
     setForm(filledForm);
@@ -65,6 +75,13 @@ function DataPointGroups({
     fetchDataSources();
   }, [fetchDataSources]);
 
+  const resetSelect = ({name}) => {
+    setForm(
+      R.mergeLeft({
+        [name]: [],
+      }),
+    );
+  };
   const handleSelectChange = (values, {name}) => {
     setForm(
       R.mergeLeft({
@@ -74,15 +91,25 @@ function DataPointGroups({
   };
 
   const onSubmitDataPointGroups = () => {
-    const {id, selectedDataSources, ccpaPITag} = form;
+    const {id, selectedDataSources, ccpaPITag, shares, buyers} = form;
 
     const ds = selectedDataSources
       ? selectedDataSources.map(d => ({id: d.value}))
       : [];
 
+    const buyersArr = buyers ? buyers.map(d => d.value) : [];
+
+    const sharesArr = shares ? shares.map(d => d.value) : [];
+
     const tag = ccpaPITag ? ccpaPITag.value : null;
 
-    const data = {...form, dataSources: ds, ccpaPITag: tag};
+    const data = {
+      ...form,
+      dataSources: ds,
+      ccpaPITag: tag,
+      shares: sharesArr,
+      buyers: buyersArr,
+    };
     if (id) {
       editDataPointGroups(data);
       notify({message: 'Data object edited successfully!', type: 'SUCCESS'});
@@ -112,7 +139,9 @@ function DataPointGroups({
             onInputChange={handleInputChange}
             onRequiredChecked={onRequiredChecked}
             onSelectChange={handleSelectChange}
+            resetSelect={resetSelect}
             dataSources={dataSources}
+            thirdPartyCategories={THIRD_PARTY_CATEGORIES}
             ccpaPITags={CCPA_PI_TAGS}
           />
         )}
