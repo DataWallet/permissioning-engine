@@ -19,6 +19,7 @@ import UseCases from './containers/use-cases';
 import DataManagement from './containers/data-management';
 import RequestsContainer from './containers/requests';
 import Requests from './state/requests';
+import UseCaseCategories from './state/use-case-categories';
 import User from './state/user';
 import Theme from './state/theme';
 import NotificationState from './state/notifications';
@@ -35,6 +36,7 @@ if (window.location !== window.parent.location) {
 function App({intl}) {
   const {theme} = Theme.useContainer();
   const {requests} = Requests.useContainer();
+  const {categories} = UseCaseCategories.useContainer();
   const {emails} = User.useContainer();
   const {brandSettings} = theme.global;
   const {notifications, clear} = NotificationState.useContainer();
@@ -49,6 +51,7 @@ function App({intl}) {
           <Layout
             email={emails[0]}
             pendingRequests={pendingRequests.length}
+            useCaseCategories={categories ? categories.length : 0}
             onCloseApp={() => {
               window.location.href = exitLink;
             }}

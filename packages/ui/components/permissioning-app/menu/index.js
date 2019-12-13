@@ -6,7 +6,12 @@ import MenuButton from './button';
 import MenuItems from './items';
 
 let first = true;
-export default function Menu({pendingRequests, onCloseApp, email}) {
+export default function Menu({
+  pendingRequests,
+  useCaseCategories,
+  onCloseApp,
+  email,
+}) {
   const [isOpen, setIsOpen] = useState(first);
   useEffect(() => {
     first = false;
@@ -30,6 +35,7 @@ export default function Menu({pendingRequests, onCloseApp, email}) {
               >
                 <MenuItems
                   pendingRequests={2}
+                  useCaseCategories={2}
                   size={size}
                   onCloseMenu={() => setIsOpen(false)}
                   onCloseApp={onCloseApp}
@@ -40,6 +46,7 @@ export default function Menu({pendingRequests, onCloseApp, email}) {
         ) : (
           <MenuItems
             pendingRequests={pendingRequests}
+            useCaseCategories={useCaseCategories}
             size={size}
             onCloseApp={onCloseApp}
             email={email}
@@ -52,11 +59,13 @@ export default function Menu({pendingRequests, onCloseApp, email}) {
 
 Menu.defaultProps = {
   pendingRequests: 0,
+  useCaseCategories: 0,
   email: null,
 };
 
 Menu.propTypes = {
   pendingRequests: number,
+  useCaseCategories: number,
   onCloseApp: func.isRequired,
   email: string,
 };
