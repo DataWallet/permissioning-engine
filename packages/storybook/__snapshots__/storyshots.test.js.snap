@@ -1394,33 +1394,6 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                 </div>
               </a>
               <a
-                aria-current={null}
-                className="sc-fjdhpX cEofNR"
-                href="/permissions"
-                onClick={[Function]}
-              >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 bSvTtI sc-iwsKbI jiAmbT"
-                >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 xinhs"
-                  >
-                    <test-file-stub
-                      color="#17A589"
-                    />
-                  </div>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Personalization & control
-                  </span>
-                </div>
-              </a>
-              <a
                 aria-current="page"
                 className="sc-fjdhpX cEofNR active"
                 href="/data"
@@ -1618,7 +1591,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       className="StyledText-sc-1sadyjn-0 FXsMb"
                       size="large"
                     >
-                      Control how your data is used across the Starbucks company to power our services and other stuff that we do and all that.
+                      Control how your data is used across the Storybook Corp company to power our services and other stuff that we do and all that.
                     </span>
                   </div>
                   <div
@@ -2022,33 +1995,6 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                 </div>
               </a>
               <a
-                aria-current={null}
-                className="sc-fjdhpX cEofNR"
-                href="/permissions"
-                onClick={[Function]}
-              >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 bSvTtI sc-iwsKbI jiAmbT"
-                >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 xinhs"
-                  >
-                    <test-file-stub
-                      color="#17A589"
-                    />
-                  </div>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Personalization & control
-                  </span>
-                </div>
-              </a>
-              <a
                 aria-current="page"
                 className="sc-fjdhpX cEofNR active"
                 href="/data"
@@ -2246,7 +2192,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       className="StyledText-sc-1sadyjn-0 FXsMb"
                       size="large"
                     >
-                      Control how your data is used across the Starbucks company to power our services and other stuff that we do and all that.
+                      Control how your data is used across the Storybook Corp company to power our services and other stuff that we do and all that.
                     </span>
                   </div>
                   <div
@@ -2650,33 +2596,6 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                 </div>
               </a>
               <a
-                aria-current={null}
-                className="sc-fjdhpX cEofNR"
-                href="/permissions"
-                onClick={[Function]}
-              >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 bSvTtI sc-iwsKbI jiAmbT"
-                >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 xinhs"
-                  >
-                    <test-file-stub
-                      color="#17A589"
-                    />
-                  </div>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Personalization & control
-                  </span>
-                </div>
-              </a>
-              <a
                 aria-current="page"
                 className="sc-fjdhpX cEofNR active"
                 href="/data"
@@ -2874,7 +2793,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       className="StyledText-sc-1sadyjn-0 FXsMb"
                       size="large"
                     >
-                      Control how your data is used across the Starbucks company to power our services and other stuff that we do and all that.
+                      Control how your data is used across the Storybook Corp company to power our services and other stuff that we do and all that.
                     </span>
                   </div>
                   <div
@@ -3278,33 +3197,6 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                 </div>
               </a>
               <a
-                aria-current={null}
-                className="sc-fjdhpX cEofNR"
-                href="/permissions"
-                onClick={[Function]}
-              >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 bSvTtI sc-iwsKbI jiAmbT"
-                >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 xinhs"
-                  >
-                    <test-file-stub
-                      color="#17A589"
-                    />
-                  </div>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Personalization & control
-                  </span>
-                </div>
-              </a>
-              <a
                 aria-current="page"
                 className="sc-fjdhpX cEofNR active"
                 href="/data"
@@ -3502,7 +3394,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       className="StyledText-sc-1sadyjn-0 FXsMb"
                       size="large"
                     >
-                      Control how your data is used across the Starbucks company to power our services and other stuff that we do and all that.
+                      Control how your data is used across the Storybook Corp company to power our services and other stuff that we do and all that.
                     </span>
                   </div>
                   <div
@@ -3896,33 +3788,6 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                 </div>
               </a>
               <a
-                aria-current={null}
-                className="sc-fjdhpX kARgHG"
-                href="/permissions"
-                onClick={[Function]}
-              >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 bSvTtI sc-iwsKbI jiAmbT"
-                >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 xinhs"
-                  >
-                    <test-file-stub
-                      color="turquoise"
-                    />
-                  </div>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
-                  />
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
-                    size="medium"
-                  >
-                    Personalization & control
-                  </span>
-                </div>
-              </a>
-              <a
                 aria-current="page"
                 className="sc-fjdhpX kARgHG active"
                 href="/data"
@@ -4120,7 +3985,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       className="StyledText-sc-1sadyjn-0 FXsMb"
                       size="large"
                     >
-                      Control how your data is used across the Starbucks company to power our services and other stuff that we do and all that.
+                      Control how your data is used across the Storybook Corp company to power our services and other stuff that we do and all that.
                     </span>
                   </div>
                   <div
