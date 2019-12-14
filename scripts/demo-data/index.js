@@ -4,6 +4,7 @@ import chalk from 'chalk';
 import {v4} from 'uuid';
 import {createAndSendDraft} from '../../packages/admin-service/lib/utils/drafts';
 import {getAllByCompanyId} from '../../packages/admin-service/lib/models/user';
+import {restore} from '../../packages/admin-service/lib/models/draft';
 
 const {readFile} = promises;
 
@@ -68,10 +69,13 @@ async function main() {
       description: description,
     };
 
-    await createAndSendDraft(draftWithDescription, {
+    const storedDraft = await createAndSendDraft(draftWithDescription, {
       id: userId,
       companyId: companyId,
     });
+
+    const versionId = storedDraft.id;
+    await restore({versionId, companyId});
   });
 }
 
