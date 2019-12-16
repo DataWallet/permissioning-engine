@@ -12,30 +12,69 @@ const StyledLayer = styled(Layer)`
   position: relative;
   max-width: 600px;
 `;
-const CloseBtnContainer = styled(Box)`
-  position: absolute;
-  top: 0px;
-  right: 10px;
-`;
 
 const WelcomeModal = ({companyName, onDismiss}) => {
-  const UnderlinedLink = ({to, message}) => {
+  const PrimaryLink = ({to, message}) => {
     return (
       <Link to={to} onClick={onDismiss}>
-        <Text
-          color="primary"
-          size="large"
-          style={{textDecoration: 'underline'}}
-        >
+        <Text color="primary" size="large">
           {message}
         </Text>
       </Link>
     );
   };
-  UnderlinedLink.propTypes = {
+  PrimaryLink.propTypes = {
     to: PropTypes.string.isRequired,
     message: PropTypes.string.isRequired,
   };
+
+  const ModalText = () => (
+    <div>
+      <FormattedText
+        id="welcome-mesage-1"
+        defaultMessage="Here you will be able to setup your compliance tools. "
+        size="large"
+      />
+      <FormattedText
+        id="welcome-mesage-2"
+        defaultMessage="We would advise you
+      to start with "
+        size="large"
+      />
+      <PrimaryLink to="/permissions" message="Permissions" />
+      <FormattedText
+        id="welcome-mesage-3"
+        defaultMessage=", then "
+        size="large"
+      />
+      <PrimaryLink to="/data-sources" message="Data Sources" />
+      <FormattedText
+        id="welcome-mesage-4"
+        defaultMessage=" and finally "
+        size="large"
+      />
+      <PrimaryLink to="/data-objects" message="Data Objects" />
+      <FormattedText
+        id="welcome-mesage-5"
+        defaultMessage=". You can choose the branding that your users will see in "
+        size="large"
+      />
+      <PrimaryLink to="/branding" message="Branding" />
+      <FormattedText
+        id="welcome-mesage-6"
+        defaultMessage=", invite people to your team and choose their roles in "
+        size="large"
+      />
+      <PrimaryLink to="/team" message="Team" />
+      <FormattedText
+        id="welcome-mesage-7"
+        defaultMessage=" and setup integrations to your favourite tools in "
+        size="large"
+      />
+      <PrimaryLink to="/integrations" message="Integrations" />
+      <FormattedText id="welcome-mesage-8" defaultMessage="." size="large" />
+    </div>
+  );
 
   return (
     <StyledLayer
@@ -46,41 +85,28 @@ const WelcomeModal = ({companyName, onDismiss}) => {
       onClickOutside={onDismiss}
       position="top"
     >
-      <Box
-        pad={{horizontal: 'large', top: 'large', bottom: 'medium'}}
-        direction="row"
-        justify="between"
-        flex={{shrink: 0}}
-      >
-        <Box>
+      <Box direction="column" flex={{shrink: 0}}>
+        <Button
+          onClick={onDismiss}
+          icon={<Close size="small" />}
+          plain
+          align="end"
+        />
+        <Box pad={{horizontal: 'large'}}>
           <FormattedText
             id="permission-detail-modal.title"
-            defaultMessage={`Welcome to your ${companyName} admin dashboard`}
+            defaultMessage="Welcome to your {companyName} admin dashboard"
             size="xxlarge"
             weight={500}
+            values={{companyName}}
             margin={{bottom: 'xsmall'}}
           />
         </Box>
-        <CloseBtnContainer>
-          <Button onClick={onDismiss} icon={<Close size="small" />} plain />
-        </CloseBtnContainer>
       </Box>
-      <Box pad="medium">
-        <Text id="welcome-message" size="large">
-          Here you will be able to setup your compliance tools. We would advise
-          you to start with{' '}
-          <UnderlinedLink to="/data-sources" message="Data Sources" /> then{' '}
-          <UnderlinedLink to="/data-objects" message="Data Objects" /> and
-          finally <UnderlinedLink to="/permissions" message="Permissions" />.
-          You can choose the branding that your users will see in{' '}
-          <UnderlinedLink to="/branding" message="Branding" />, invite people to
-          your team and choose their roles in{' '}
-          <UnderlinedLink to="/team" message="Team" /> and setup integrations to
-          your favourite tools in{' '}
-          <UnderlinedLink to="/integrations" message="Integrations" />.
-        </Text>
+      <Box pad="large">
+        <ModalText />
       </Box>
-      <Box pad="small">
+      <Box pad="large">
         <Button
           label={
             <FormattedText
@@ -89,7 +115,7 @@ const WelcomeModal = ({companyName, onDismiss}) => {
               color="light-1"
             />
           }
-          icon={<Checkmark size="small" />}
+          icon={<Checkmark color="light-1" size="small" />}
           reverseIcon
           onClick={onDismiss}
           pad="small"

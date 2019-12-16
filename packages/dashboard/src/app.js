@@ -144,9 +144,9 @@ function App({intl}) {
           <Redirect from="*" to="/login" />
         </Switch>
       )}
-      {firstLogin && authenticated && (
+      {firstLogin && authenticated && company && (
         <WelcomeModal
-          companyName="Acme"
+          companyName={company.name}
           onDismiss={() => setFirstLogin(false)}
         />
       )}
