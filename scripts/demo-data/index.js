@@ -38,7 +38,27 @@ function getNewDraft(draft) {
     newStrDraft = newStrDraft.replace(new RegExp(uuid, 'g'), v4());
   });
 
-  return JSON.parse(newStrDraft);
+  return transformFlatDraftIntoNested(JSON.parse(newStrDraft));
+}
+
+function transformFlatDraftIntoNested(flatDraft) {
+  flatDraft.dataPointGroups = flatDraft.dataPointGroups.map(
+    ({dataSources, ...dpg}) => ({
+      ...dpg,
+      dataSources: dataSources.map(dsId =>
+        flatDraft.dataSources.find(({id}) => id === dsId),
+      ),
+    }),
+  );
+
+  flatDraft.useCases = flatDraft.useCases.map(({dataPointGroups, ...uc}) => ({
+    ...uc,
+    dataPointGroups: dataPointGroups.map(dpgId =>
+      flatDraft.dataPointGroups.find(({id}) => id === dpgId),
+    ),
+  }));
+
+  return flatDraft;
 }
 
 /**

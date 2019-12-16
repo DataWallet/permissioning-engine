@@ -332,7 +332,7 @@
       "title": "Vehicle diagnostics",
       "externalId": "",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [{"id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f"}],
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
       "description": "Data captured about your vehicles' various operating systems"
     },
     {
@@ -341,7 +341,7 @@
       "title": "Vehicle location",
       "externalId": "",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [{"id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f"}],
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
       "description": "GPS data about your vehicle's location history"
     },
     {
@@ -350,7 +350,7 @@
       "title": "Financial information",
       "externalId": "",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [{"id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f"}],
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
       "description": "Billing history, payment methods, and credit scores."
     },
     {
@@ -359,7 +359,7 @@
       "title": "Service history",
       "externalId": "",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [{"id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f"}],
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
       "description": "Logs of all services performed on your vehicle at ACME-associated shops."
     },
     {
@@ -368,7 +368,7 @@
       "title": "Purchase history",
       "externalId": "",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [{"id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f"}],
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
       "description": "Your purchases of vehicles, services, and other products with ACME."
     },
     {
@@ -377,7 +377,7 @@
       "title": "Profile information",
       "externalId": "",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [{"id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f"}],
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
       "description": "Includes demographics, what promotions and marketing campaigns you've participated in, and your usage of our websites and applications."
     },
     {
@@ -386,7 +386,7 @@
       "title": "Location",
       "externalId": "",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [{"id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f"}],
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
       "description": "Your location from mobile and browsing"
     },
     {
@@ -395,7 +395,7 @@
       "title": "Account information",
       "externalId": "",
       "ccpaPITag": "ccpaPITag",
-      "dataSources": [{"id": "564ab211-0a92-4d6e-acfe-26f0d0369d0f"}],
+      "dataSources": ["564ab211-0a92-4d6e-acfe-26f0d0369d0f"],
       "description": "Includes contact information and preferences, ACME Rewards data, and customer service records."
     }
   ],
