@@ -8,7 +8,7 @@ import PermissionSvg from '../svg/permission.svg';
 import Content from '../components/permissioning-app/content';
 import FormattedText from '../components/formatted-text';
 
-export default function ManageData({useCaseCategories}) {
+export default function ManageData({useCaseCategories, companyName}) {
   const {global: globalTheme} = useContext(ThemeContext);
   return (
     <Content>
@@ -33,7 +33,8 @@ export default function ManageData({useCaseCategories}) {
               />
               <FormattedText
                 id="manage-data.subtitle"
-                defaultMessage="Control how your data is used across the Starbucks company to power our services and other stuff that we do and all that."
+                defaultMessage="Control how your data is used across the {companyName} company to power our services and other stuff that we do and all that."
+                values={{companyName}}
                 size="large"
                 color="dark-2"
                 textAlign="center"
@@ -66,4 +67,5 @@ ManageData.propTypes = {
       id: PropTypes.string,
     }),
   ).isRequired,
+  companyName: PropTypes.string.isRequired,
 };

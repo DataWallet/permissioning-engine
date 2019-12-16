@@ -140,6 +140,7 @@ export default function MenuItems({
   onCloseMenu = null,
   onCloseApp,
   pendingRequests,
+  useCaseCategories,
   email,
 }) {
   const {global: globalTheme} = useContext(ThemeContext);
@@ -219,18 +220,20 @@ export default function MenuItems({
                   )}
                 </MenuItemBox>
               </MenuLink>
-              <MenuLink to="/permissions" onClick={onCloseMenu}>
-                <MenuItemBox size={size} direction="row" gap="small">
-                  <Box width="18px" height="17px">
-                    <PermissionSvg color={globalTheme.colors.primary} />
-                  </Box>
-                  <FormattedText
-                    id="menu.manage-data"
-                    defaultMessage="Personalization & control"
-                    size={size === 'small' ? 'large' : 'medium'}
-                  />
-                </MenuItemBox>
-              </MenuLink>
+              {useCaseCategories > 0 && (
+                <MenuLink to="/permissions" onClick={onCloseMenu}>
+                  <MenuItemBox size={size} direction="row" gap="small">
+                    <Box width="18px" height="17px">
+                      <PermissionSvg color={globalTheme.colors.primary} />
+                    </Box>
+                    <FormattedText
+                      id="menu.manage-data"
+                      defaultMessage="Personalization & control"
+                      size={size === 'small' ? 'large' : 'medium'}
+                    />
+                  </MenuItemBox>
+                </MenuLink>
+              )}
               <MenuLink to="/data" onClick={onCloseMenu}>
                 <MenuItemBox size={size} direction="row" gap="small">
                   <Box width="18px" height="17px">
@@ -369,6 +372,7 @@ export default function MenuItems({
 
 MenuItems.defaultProps = {
   pendingRequests: 0,
+  useCaseCategories: 0,
   onCloseMenu: () => {},
   email: '',
 };
@@ -378,5 +382,6 @@ MenuItems.propTypes = {
   onCloseMenu: func,
   onCloseApp: func.isRequired,
   pendingRequests: number,
+  useCaseCategories: number,
   email: string,
 };
