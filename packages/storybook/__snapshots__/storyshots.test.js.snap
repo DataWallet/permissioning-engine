@@ -8855,6 +8855,318 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
             </div>
           </div>
         </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 cozAcf"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kgAzwU"
+          >
+            <span
+              className="StyledText-sc-1sadyjn-0 fhfAWv"
+              size="xlarge"
+            >
+              Do you sell this data?
+            </span>
+            <label
+              checked={false}
+              className="sc-kEYyzF irZBxq"
+              disabled={false}
+              readOnly={false}
+              style={
+                Object {
+                  "background": "#C9C9C9",
+                  "cursor": "pointer",
+                  "opacity": 1,
+                }
+              }
+            >
+              <input
+                checked={false}
+                className="sc-kkGfuU bLJjki"
+                disabled={false}
+                onChange={[Function]}
+                readOnly={false}
+                style={
+                  Object {
+                    "cursor": "pointer",
+                  }
+                }
+                type="checkbox"
+              />
+            </label>
+          </div>
+          <div
+            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
+          />
+          <span
+            className="StyledText-sc-1sadyjn-0 ckwEMJ"
+            size="large"
+          >
+            What business categories is it sold to?
+          </span>
+          <div
+            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
+          />
+          <div
+            className=" css-14jk2my-container"
+            onKeyDown={[Function]}
+          >
+            <div
+              className=" css-1sr7dlk-control"
+              onMouseDown={[Function]}
+              onTouchEnd={[Function]}
+            >
+              <div
+                className=" css-1hwfws3"
+              >
+                <div
+                  className=" css-1wa3eu0-placeholder"
+                >
+                  Sold to
+                </div>
+                <div
+                  className="css-b8ldur-Input"
+                >
+                  <div
+                    className=""
+                    style={
+                      Object {
+                        "display": "inline-block",
+                      }
+                    }
+                  >
+                    <input
+                      aria-autocomplete="list"
+                      autoCapitalize="none"
+                      autoComplete="off"
+                      autoCorrect="off"
+                      disabled={true}
+                      id="react-select-4-input"
+                      onBlur={[Function]}
+                      onChange={[Function]}
+                      onFocus={[Function]}
+                      spellCheck="false"
+                      style={
+                        Object {
+                          "background": 0,
+                          "border": 0,
+                          "boxSizing": "content-box",
+                          "color": "inherit",
+                          "fontSize": "inherit",
+                          "label": "input",
+                          "opacity": 1,
+                          "outline": 0,
+                          "padding": 0,
+                          "width": "1px",
+                        }
+                      }
+                      tabIndex="0"
+                      type="text"
+                      value=""
+                    />
+                    <div
+                      style={
+                        Object {
+                          "height": 0,
+                          "left": 0,
+                          "overflow": "scroll",
+                          "position": "absolute",
+                          "top": 0,
+                          "visibility": "hidden",
+                          "whiteSpace": "pre",
+                        }
+                      }
+                    >
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                className=" css-1hb7zxy-IndicatorsContainer"
+              >
+                <span
+                  className=" css-109onse-indicatorSeparator"
+                />
+                <div
+                  aria-hidden="true"
+                  className=" css-tlfecz-indicatorContainer"
+                  onMouseDown={[Function]}
+                  onTouchEnd={[Function]}
+                >
+                  <svg
+                    aria-hidden="true"
+                    className="css-6q0nyr-Svg"
+                    focusable="false"
+                    height={20}
+                    viewBox="0 0 20 20"
+                    width={20}
+                  >
+                    <path
+                      d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 cozAcf"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kgAzwU"
+          >
+            <span
+              className="StyledText-sc-1sadyjn-0 fhfAWv"
+              size="xlarge"
+            >
+              Is this data shared with service providers ?
+            </span>
+            <label
+              checked={false}
+              className="sc-kEYyzF irZBxq"
+              disabled={false}
+              readOnly={false}
+              style={
+                Object {
+                  "background": "#C9C9C9",
+                  "cursor": "pointer",
+                  "opacity": 1,
+                }
+              }
+            >
+              <input
+                checked={false}
+                className="sc-kkGfuU bLJjki"
+                disabled={false}
+                onChange={[Function]}
+                readOnly={false}
+                style={
+                  Object {
+                    "cursor": "pointer",
+                  }
+                }
+                type="checkbox"
+              />
+            </label>
+          </div>
+          <div
+            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
+          />
+          <span
+            className="StyledText-sc-1sadyjn-0 ckwEMJ"
+            size="large"
+          >
+            What business categories is it sold to?
+          </span>
+          <div
+            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
+          />
+          <div
+            className=" css-14jk2my-container"
+            onKeyDown={[Function]}
+          >
+            <div
+              className=" css-1sr7dlk-control"
+              onMouseDown={[Function]}
+              onTouchEnd={[Function]}
+            >
+              <div
+                className=" css-1hwfws3"
+              >
+                <div
+                  className=" css-1wa3eu0-placeholder"
+                >
+                  Shared with
+                </div>
+                <div
+                  className="css-b8ldur-Input"
+                >
+                  <div
+                    className=""
+                    style={
+                      Object {
+                        "display": "inline-block",
+                      }
+                    }
+                  >
+                    <input
+                      aria-autocomplete="list"
+                      autoCapitalize="none"
+                      autoComplete="off"
+                      autoCorrect="off"
+                      disabled={true}
+                      id="react-select-5-input"
+                      onBlur={[Function]}
+                      onChange={[Function]}
+                      onFocus={[Function]}
+                      spellCheck="false"
+                      style={
+                        Object {
+                          "background": 0,
+                          "border": 0,
+                          "boxSizing": "content-box",
+                          "color": "inherit",
+                          "fontSize": "inherit",
+                          "label": "input",
+                          "opacity": 1,
+                          "outline": 0,
+                          "padding": 0,
+                          "width": "1px",
+                        }
+                      }
+                      tabIndex="0"
+                      type="text"
+                      value=""
+                    />
+                    <div
+                      style={
+                        Object {
+                          "height": 0,
+                          "left": 0,
+                          "overflow": "scroll",
+                          "position": "absolute",
+                          "top": 0,
+                          "visibility": "hidden",
+                          "whiteSpace": "pre",
+                        }
+                      }
+                    >
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                className=" css-1hb7zxy-IndicatorsContainer"
+              >
+                <span
+                  className=" css-109onse-indicatorSeparator"
+                />
+                <div
+                  aria-hidden="true"
+                  className=" css-tlfecz-indicatorContainer"
+                  onMouseDown={[Function]}
+                  onTouchEnd={[Function]}
+                >
+                  <svg
+                    aria-hidden="true"
+                    className="css-6q0nyr-Svg"
+                    focusable="false"
+                    height={20}
+                    viewBox="0 0 20 20"
+                    width={20}
+                  >
+                    <path
+                      d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
       <div
         className="StyledBox-sc-13pk1d4-0 CCnOd"
@@ -9239,7 +9551,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                             autoComplete="off"
                             autoCorrect="off"
                             disabled={false}
-                            id="react-select-6-input"
+                            id="react-select-10-input"
                             onBlur={[Function]}
                             onChange={[Function]}
                             onFocus={[Function]}
@@ -10166,7 +10478,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
                       autoComplete="off"
                       autoCorrect="off"
                       disabled={false}
-                      id="react-select-4-input"
+                      id="react-select-6-input"
                       onBlur={[Function]}
                       onChange={[Function]}
                       onFocus={[Function]}
@@ -10307,7 +10619,169 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
                       autoComplete="off"
                       autoCorrect="off"
                       disabled={false}
-                      id="react-select-5-input"
+                      id="react-select-7-input"
+                      onBlur={[Function]}
+                      onChange={[Function]}
+                      onFocus={[Function]}
+                      spellCheck="false"
+                      style={
+                        Object {
+                          "background": 0,
+                          "border": 0,
+                          "boxSizing": "content-box",
+                          "color": "inherit",
+                          "fontSize": "inherit",
+                          "label": "input",
+                          "opacity": 1,
+                          "outline": 0,
+                          "padding": 0,
+                          "width": "1px",
+                        }
+                      }
+                      tabIndex="0"
+                      type="text"
+                      value=""
+                    />
+                    <div
+                      style={
+                        Object {
+                          "height": 0,
+                          "left": 0,
+                          "overflow": "scroll",
+                          "position": "absolute",
+                          "top": 0,
+                          "visibility": "hidden",
+                          "whiteSpace": "pre",
+                        }
+                      }
+                    >
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                className=" css-1hb7zxy-IndicatorsContainer"
+              >
+                <span
+                  className=" css-109onse-indicatorSeparator"
+                />
+                <div
+                  aria-hidden="true"
+                  className=" css-tlfecz-indicatorContainer"
+                  onMouseDown={[Function]}
+                  onTouchEnd={[Function]}
+                >
+                  <svg
+                    aria-hidden="true"
+                    className="css-6q0nyr-Svg"
+                    focusable="false"
+                    height={20}
+                    viewBox="0 0 20 20"
+                    width={20}
+                  >
+                    <path
+                      d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div>
+              <input
+                name="selectedDataSources"
+                type="hidden"
+              />
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 cozAcf"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kgAzwU"
+          >
+            <span
+              className="StyledText-sc-1sadyjn-0 fhfAWv"
+              size="xlarge"
+            >
+              Do you sell this data?
+            </span>
+            <label
+              checked={false}
+              className="sc-kEYyzF irZBxq"
+              disabled={false}
+              readOnly={false}
+              style={
+                Object {
+                  "background": "#C9C9C9",
+                  "cursor": "pointer",
+                  "opacity": 1,
+                }
+              }
+            >
+              <input
+                checked={false}
+                className="sc-kkGfuU bLJjki"
+                disabled={false}
+                onChange={[Function]}
+                readOnly={false}
+                style={
+                  Object {
+                    "cursor": "pointer",
+                  }
+                }
+                type="checkbox"
+              />
+            </label>
+          </div>
+          <div
+            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
+          />
+          <span
+            className="StyledText-sc-1sadyjn-0 ckwEMJ"
+            size="large"
+          >
+            What business categories is it sold to?
+          </span>
+          <div
+            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
+          />
+          <div
+            className=" css-14jk2my-container"
+            onKeyDown={[Function]}
+          >
+            <div
+              className=" css-1sr7dlk-control"
+              onMouseDown={[Function]}
+              onTouchEnd={[Function]}
+            >
+              <div
+                className=" css-1hwfws3"
+              >
+                <div
+                  className=" css-1wa3eu0-placeholder"
+                >
+                  Sold to
+                </div>
+                <div
+                  className="css-b8ldur-Input"
+                >
+                  <div
+                    className=""
+                    style={
+                      Object {
+                        "display": "inline-block",
+                      }
+                    }
+                  >
+                    <input
+                      aria-autocomplete="list"
+                      autoCapitalize="none"
+                      autoComplete="off"
+                      autoCorrect="off"
+                      disabled={true}
+                      id="react-select-8-input"
                       onBlur={[Function]}
                       onChange={[Function]}
                       onFocus={[Function]}
@@ -10375,11 +10849,161 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
                 </div>
               </div>
             </div>
-            <div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 cozAcf"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kgAzwU"
+          >
+            <span
+              className="StyledText-sc-1sadyjn-0 fhfAWv"
+              size="xlarge"
+            >
+              Is this data shared with service providers ?
+            </span>
+            <label
+              checked={false}
+              className="sc-kEYyzF irZBxq"
+              disabled={false}
+              readOnly={false}
+              style={
+                Object {
+                  "background": "#C9C9C9",
+                  "cursor": "pointer",
+                  "opacity": 1,
+                }
+              }
+            >
               <input
-                name="selectedDataSources"
-                type="hidden"
+                checked={false}
+                className="sc-kkGfuU bLJjki"
+                disabled={false}
+                onChange={[Function]}
+                readOnly={false}
+                style={
+                  Object {
+                    "cursor": "pointer",
+                  }
+                }
+                type="checkbox"
               />
+            </label>
+          </div>
+          <div
+            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
+          />
+          <span
+            className="StyledText-sc-1sadyjn-0 ckwEMJ"
+            size="large"
+          >
+            What business categories is it sold to?
+          </span>
+          <div
+            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
+          />
+          <div
+            className=" css-14jk2my-container"
+            onKeyDown={[Function]}
+          >
+            <div
+              className=" css-1sr7dlk-control"
+              onMouseDown={[Function]}
+              onTouchEnd={[Function]}
+            >
+              <div
+                className=" css-1hwfws3"
+              >
+                <div
+                  className=" css-1wa3eu0-placeholder"
+                >
+                  Shared with
+                </div>
+                <div
+                  className="css-b8ldur-Input"
+                >
+                  <div
+                    className=""
+                    style={
+                      Object {
+                        "display": "inline-block",
+                      }
+                    }
+                  >
+                    <input
+                      aria-autocomplete="list"
+                      autoCapitalize="none"
+                      autoComplete="off"
+                      autoCorrect="off"
+                      disabled={true}
+                      id="react-select-9-input"
+                      onBlur={[Function]}
+                      onChange={[Function]}
+                      onFocus={[Function]}
+                      spellCheck="false"
+                      style={
+                        Object {
+                          "background": 0,
+                          "border": 0,
+                          "boxSizing": "content-box",
+                          "color": "inherit",
+                          "fontSize": "inherit",
+                          "label": "input",
+                          "opacity": 1,
+                          "outline": 0,
+                          "padding": 0,
+                          "width": "1px",
+                        }
+                      }
+                      tabIndex="0"
+                      type="text"
+                      value=""
+                    />
+                    <div
+                      style={
+                        Object {
+                          "height": 0,
+                          "left": 0,
+                          "overflow": "scroll",
+                          "position": "absolute",
+                          "top": 0,
+                          "visibility": "hidden",
+                          "whiteSpace": "pre",
+                        }
+                      }
+                    >
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                className=" css-1hb7zxy-IndicatorsContainer"
+              >
+                <span
+                  className=" css-109onse-indicatorSeparator"
+                />
+                <div
+                  aria-hidden="true"
+                  className=" css-tlfecz-indicatorContainer"
+                  onMouseDown={[Function]}
+                  onTouchEnd={[Function]}
+                >
+                  <svg
+                    aria-hidden="true"
+                    className="css-6q0nyr-Svg"
+                    focusable="false"
+                    height={20}
+                    viewBox="0 0 20 20"
+                    width={20}
+                  >
+                    <path
+                      d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                    />
+                  </svg>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -11611,6 +12235,708 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                                     autoComplete="off"
                                     autoCorrect="off"
                                     disabled={false}
+                                    id="react-select-15-input"
+                                    onBlur={[Function]}
+                                    onChange={[Function]}
+                                    onFocus={[Function]}
+                                    spellCheck="false"
+                                    style={
+                                      Object {
+                                        "background": 0,
+                                        "border": 0,
+                                        "boxSizing": "content-box",
+                                        "color": "inherit",
+                                        "fontSize": "inherit",
+                                        "label": "input",
+                                        "opacity": 1,
+                                        "outline": 0,
+                                        "padding": 0,
+                                        "width": "1px",
+                                      }
+                                    }
+                                    tabIndex="0"
+                                    type="text"
+                                    value=""
+                                  />
+                                  <div
+                                    style={
+                                      Object {
+                                        "height": 0,
+                                        "left": 0,
+                                        "overflow": "scroll",
+                                        "position": "absolute",
+                                        "top": 0,
+                                        "visibility": "hidden",
+                                        "whiteSpace": "pre",
+                                      }
+                                    }
+                                  >
+                                    
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div
+                              className=" css-1hb7zxy-IndicatorsContainer"
+                            >
+                              <span
+                                className=" css-1okebmr-indicatorSeparator"
+                              />
+                              <div
+                                aria-hidden="true"
+                                className=" css-tlfecz-indicatorContainer"
+                                onMouseDown={[Function]}
+                                onTouchEnd={[Function]}
+                              >
+                                <svg
+                                  aria-hidden="true"
+                                  className="css-6q0nyr-Svg"
+                                  focusable="false"
+                                  height={20}
+                                  viewBox="0 0 20 20"
+                                  width={20}
+                                >
+                                  <path
+                                    d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                                  />
+                                </svg>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-feJyhm kXvxrV"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 kItbIo"
+                        level={1}
+                        size="medium"
+                        weight={500}
+                      >
+                        Choose a 
+                        <strong>
+                          start
+                        </strong>
+                         column
+                      </span>
+                      <span
+                        className="StyledText-sc-1sadyjn-0 Olwon"
+                        size="medium"
+                      >
+                        Your download request tickets will be sent directly to this column. (ie backlog).
+                      </span>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eSLBeF"
+                      >
+                        <div
+                          className=" css-14jk2my-container"
+                          onKeyDown={[Function]}
+                        >
+                          <div
+                            className=" css-1sr7dlk-control"
+                            onMouseDown={[Function]}
+                            onTouchEnd={[Function]}
+                          >
+                            <div
+                              className=" css-1hwfws3"
+                            >
+                              <div
+                                className=" css-1wa3eu0-placeholder"
+                              >
+                                Select...
+                              </div>
+                              <div
+                                className="css-b8ldur-Input"
+                              >
+                                <div
+                                  className=""
+                                  style={
+                                    Object {
+                                      "display": "inline-block",
+                                    }
+                                  }
+                                >
+                                  <input
+                                    aria-autocomplete="list"
+                                    autoCapitalize="none"
+                                    autoComplete="off"
+                                    autoCorrect="off"
+                                    disabled={true}
+                                    id="react-select-16-input"
+                                    onBlur={[Function]}
+                                    onChange={[Function]}
+                                    onFocus={[Function]}
+                                    spellCheck="false"
+                                    style={
+                                      Object {
+                                        "background": 0,
+                                        "border": 0,
+                                        "boxSizing": "content-box",
+                                        "color": "inherit",
+                                        "fontSize": "inherit",
+                                        "label": "input",
+                                        "opacity": 1,
+                                        "outline": 0,
+                                        "padding": 0,
+                                        "width": "1px",
+                                      }
+                                    }
+                                    tabIndex="0"
+                                    type="text"
+                                    value=""
+                                  />
+                                  <div
+                                    style={
+                                      Object {
+                                        "height": 0,
+                                        "left": 0,
+                                        "overflow": "scroll",
+                                        "position": "absolute",
+                                        "top": 0,
+                                        "visibility": "hidden",
+                                        "whiteSpace": "pre",
+                                      }
+                                    }
+                                  >
+                                    
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div
+                              className=" css-1hb7zxy-IndicatorsContainer"
+                            >
+                              <span
+                                className=" css-109onse-indicatorSeparator"
+                              />
+                              <div
+                                aria-hidden="true"
+                                className=" css-tlfecz-indicatorContainer"
+                                onMouseDown={[Function]}
+                                onTouchEnd={[Function]}
+                              >
+                                <svg
+                                  aria-hidden="true"
+                                  className="css-6q0nyr-Svg"
+                                  focusable="false"
+                                  height={20}
+                                  viewBox="0 0 20 20"
+                                  width={20}
+                                >
+                                  <path
+                                    d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                                  />
+                                </svg>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-feJyhm kXvxrV"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 kItbIo"
+                        level={1}
+                        size="medium"
+                        weight={500}
+                      >
+                        Choose a 
+                        <strong>
+                          data ready
+                        </strong>
+                         to download column
+                      </span>
+                      <span
+                        className="StyledText-sc-1sadyjn-0 Olwon"
+                        size="medium"
+                      >
+                        Use this column to place tickets when data is ready to download. Place their data file on the ticket as an attachment. Datawallet will automatically notify the user and provide them with a link to their data file.
+                      </span>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eSLBeF"
+                      >
+                        <div
+                          className=" css-14jk2my-container"
+                          onKeyDown={[Function]}
+                        >
+                          <div
+                            className=" css-1sr7dlk-control"
+                            onMouseDown={[Function]}
+                            onTouchEnd={[Function]}
+                          >
+                            <div
+                              className=" css-1hwfws3"
+                            >
+                              <div
+                                className=" css-1wa3eu0-placeholder"
+                              >
+                                Select...
+                              </div>
+                              <div
+                                className="css-b8ldur-Input"
+                              >
+                                <div
+                                  className=""
+                                  style={
+                                    Object {
+                                      "display": "inline-block",
+                                    }
+                                  }
+                                >
+                                  <input
+                                    aria-autocomplete="list"
+                                    autoCapitalize="none"
+                                    autoComplete="off"
+                                    autoCorrect="off"
+                                    disabled={true}
+                                    id="react-select-17-input"
+                                    onBlur={[Function]}
+                                    onChange={[Function]}
+                                    onFocus={[Function]}
+                                    spellCheck="false"
+                                    style={
+                                      Object {
+                                        "background": 0,
+                                        "border": 0,
+                                        "boxSizing": "content-box",
+                                        "color": "inherit",
+                                        "fontSize": "inherit",
+                                        "label": "input",
+                                        "opacity": 1,
+                                        "outline": 0,
+                                        "padding": 0,
+                                        "width": "1px",
+                                      }
+                                    }
+                                    tabIndex="0"
+                                    type="text"
+                                    value=""
+                                  />
+                                  <div
+                                    style={
+                                      Object {
+                                        "height": 0,
+                                        "left": 0,
+                                        "overflow": "scroll",
+                                        "position": "absolute",
+                                        "top": 0,
+                                        "visibility": "hidden",
+                                        "whiteSpace": "pre",
+                                      }
+                                    }
+                                  >
+                                    
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div
+                              className=" css-1hb7zxy-IndicatorsContainer"
+                            >
+                              <span
+                                className=" css-109onse-indicatorSeparator"
+                              />
+                              <div
+                                aria-hidden="true"
+                                className=" css-tlfecz-indicatorContainer"
+                                onMouseDown={[Function]}
+                                onTouchEnd={[Function]}
+                              >
+                                <svg
+                                  aria-hidden="true"
+                                  className="css-6q0nyr-Svg"
+                                  focusable="false"
+                                  height={20}
+                                  viewBox="0 0 20 20"
+                                  width={20}
+                                >
+                                  <path
+                                    d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                                  />
+                                </svg>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-feJyhm kXvxrV"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 kItbIo"
+                        level={1}
+                        size="medium"
+                        weight={500}
+                      >
+                        Choose a 
+                        <strong>
+                          woopsie doopsie
+                        </strong>
+                         column
+                      </span>
+                      <span
+                        className="StyledText-sc-1sadyjn-0 Olwon"
+                        size="medium"
+                      >
+                        If you're unable to fulfill the download request for any reason, drag'n drop the card here
+                      </span>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eSLBeF"
+                      >
+                        <div
+                          className=" css-14jk2my-container"
+                          onKeyDown={[Function]}
+                        >
+                          <div
+                            className=" css-1sr7dlk-control"
+                            onMouseDown={[Function]}
+                            onTouchEnd={[Function]}
+                          >
+                            <div
+                              className=" css-1hwfws3"
+                            >
+                              <div
+                                className=" css-1wa3eu0-placeholder"
+                              >
+                                Select...
+                              </div>
+                              <div
+                                className="css-b8ldur-Input"
+                              >
+                                <div
+                                  className=""
+                                  style={
+                                    Object {
+                                      "display": "inline-block",
+                                    }
+                                  }
+                                >
+                                  <input
+                                    aria-autocomplete="list"
+                                    autoCapitalize="none"
+                                    autoComplete="off"
+                                    autoCorrect="off"
+                                    disabled={true}
+                                    id="react-select-18-input"
+                                    onBlur={[Function]}
+                                    onChange={[Function]}
+                                    onFocus={[Function]}
+                                    spellCheck="false"
+                                    style={
+                                      Object {
+                                        "background": 0,
+                                        "border": 0,
+                                        "boxSizing": "content-box",
+                                        "color": "inherit",
+                                        "fontSize": "inherit",
+                                        "label": "input",
+                                        "opacity": 1,
+                                        "outline": 0,
+                                        "padding": 0,
+                                        "width": "1px",
+                                      }
+                                    }
+                                    tabIndex="0"
+                                    type="text"
+                                    value=""
+                                  />
+                                  <div
+                                    style={
+                                      Object {
+                                        "height": 0,
+                                        "left": 0,
+                                        "overflow": "scroll",
+                                        "position": "absolute",
+                                        "top": 0,
+                                        "visibility": "hidden",
+                                        "whiteSpace": "pre",
+                                      }
+                                    }
+                                  >
+                                    
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div
+                              className=" css-1hb7zxy-IndicatorsContainer"
+                            >
+                              <span
+                                className=" css-109onse-indicatorSeparator"
+                              />
+                              <div
+                                aria-hidden="true"
+                                className=" css-tlfecz-indicatorContainer"
+                                onMouseDown={[Function]}
+                                onTouchEnd={[Function]}
+                              >
+                                <svg
+                                  aria-hidden="true"
+                                  className="css-6q0nyr-Svg"
+                                  focusable="false"
+                                  height={20}
+                                  viewBox="0 0 20 20"
+                                  width={20}
+                                >
+                                  <path
+                                    d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                                  />
+                                </svg>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 bdSqBW"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 kaCgjj"
+      style={
+        Object {
+          "position": "relative",
+        }
+      }
+    >
+      <div
+        className="sc-chPdSV cGvYXY"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 eHxQoX"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 ewVXiO"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 czQBeH"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <img
+              className="StyledImage-ey4zx9-0 fmkmCl"
+              height={80}
+              srcSet="test-file-stub 1x, test-file-stub 2x"
+              width={180}
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH hvwReb"
+              disabled={false}
+              onClick={[Function]}
+              size="large"
+            >
+              <button
+                className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                disabled={false}
+                href={null}
+                onBlur={[Function]}
+                onFocus={[Function]}
+                onMouseOut={[Function]}
+                onMouseOver={[Function]}
+                rel={null}
+                target={null}
+                type="button"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 iOpryy"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 koqYsm"
+                  >
+                    Save
+                  </span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 JkMtH"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 dgOFIr"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 HYOFc StyledTabs-a4fwxl-2 jBsJwq"
+              role="tablist"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 bsAABS StyledTabs__StyledTabsHeader-a4fwxl-0 cjlqAH"
+              >
+                <button
+                  aria-expanded={true}
+                  aria-selected={true}
+                  className="StyledButton-sc-323bzc-0 lmKLHy sc-hEsumM cUQeUD"
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onMouseOut={[Function]}
+                  onMouseOver={[Function]}
+                  role="tab"
+                  type="button"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc StyledTab-sc-1nnwnsb-0 gkAZWh"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 eSLBeF"
+                    >
+                      Download requests
+                    </div>
+                  </div>
+                </button>
+                <button
+                  aria-expanded={false}
+                  aria-selected={false}
+                  className="StyledButton-sc-323bzc-0 fKfDhT sc-hEsumM gNqXJM"
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onMouseOut={[Function]}
+                  onMouseOver={[Function]}
+                  role="tab"
+                  type="button"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc StyledTab-sc-1nnwnsb-0 gkAZWh"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 eSLBeF"
+                    >
+                      Deletion requests
+                    </div>
+                  </div>
+                </button>
+              </div>
+              <div
+                aria-label="1 Tab Contents"
+                className="StyledTabs__StyledTabPanel-a4fwxl-1 lchlbl"
+                role="tabpanel"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 dgOFIr"
+                  style={
+                    Object {
+                      "position": "relative",
+                    }
+                  }
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-feJyhm kXvxrV"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 kItbIo"
+                        level={1}
+                        size="medium"
+                        weight={500}
+                      >
+                        Send 
+                        <strong>
+                          download requests
+                        </strong>
+                         to board
+                      </span>
+                      <span
+                        className="StyledText-sc-1sadyjn-0 Olwon"
+                        size="medium"
+                      >
+                        Choose which Trello board you’d like to send Download Requests to.
+                      </span>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eSLBeF"
+                      >
+                        <div
+                          className=" css-2b097c-container"
+                          onKeyDown={[Function]}
+                        >
+                          <div
+                            className=" css-1qojwip-control"
+                            onMouseDown={[Function]}
+                            onTouchEnd={[Function]}
+                          >
+                            <div
+                              className=" css-1hwfws3"
+                            >
+                              <div
+                                className=" css-1wa3eu0-placeholder"
+                              >
+                                Select...
+                              </div>
+                              <div
+                                className="css-b8ldur-Input"
+                              >
+                                <div
+                                  className=""
+                                  style={
+                                    Object {
+                                      "display": "inline-block",
+                                    }
+                                  }
+                                >
+                                  <input
+                                    aria-autocomplete="list"
+                                    autoCapitalize="none"
+                                    autoComplete="off"
+                                    autoCorrect="off"
+                                    disabled={false}
                                     id="react-select-11-input"
                                     onBlur={[Function]}
                                     onChange={[Function]}
@@ -11999,708 +13325,6 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                                     autoCorrect="off"
                                     disabled={true}
                                     id="react-select-14-input"
-                                    onBlur={[Function]}
-                                    onChange={[Function]}
-                                    onFocus={[Function]}
-                                    spellCheck="false"
-                                    style={
-                                      Object {
-                                        "background": 0,
-                                        "border": 0,
-                                        "boxSizing": "content-box",
-                                        "color": "inherit",
-                                        "fontSize": "inherit",
-                                        "label": "input",
-                                        "opacity": 1,
-                                        "outline": 0,
-                                        "padding": 0,
-                                        "width": "1px",
-                                      }
-                                    }
-                                    tabIndex="0"
-                                    type="text"
-                                    value=""
-                                  />
-                                  <div
-                                    style={
-                                      Object {
-                                        "height": 0,
-                                        "left": 0,
-                                        "overflow": "scroll",
-                                        "position": "absolute",
-                                        "top": 0,
-                                        "visibility": "hidden",
-                                        "whiteSpace": "pre",
-                                      }
-                                    }
-                                  >
-                                    
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                            <div
-                              className=" css-1hb7zxy-IndicatorsContainer"
-                            >
-                              <span
-                                className=" css-109onse-indicatorSeparator"
-                              />
-                              <div
-                                aria-hidden="true"
-                                className=" css-tlfecz-indicatorContainer"
-                                onMouseDown={[Function]}
-                                onTouchEnd={[Function]}
-                              >
-                                <svg
-                                  aria-hidden="true"
-                                  className="css-6q0nyr-Svg"
-                                  focusable="false"
-                                  height={20}
-                                  viewBox="0 0 20 20"
-                                  width={20}
-                                >
-                                  <path
-                                    d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
-                                  />
-                                </svg>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-   
-  <div
-    className="StyledBox-sc-13pk1d4-0 jLYmtr"
-    style={
-      Object {
-        "height": "100vh",
-        "left": 0,
-        "pointerEvents": "none",
-        "position": "fixed",
-        "top": 0,
-        "width": "100vw",
-        "zIndex": -1,
-      }
-    }
-  >
-    <img
-      className="StyledImage-ey4zx9-0 fIJtXv"
-      style={
-        Object {
-          "height": "100vh",
-          "opacity": 1,
-          "width": "100vw",
-        }
-      }
-    />
-  </div>
-</div>
-`;
-
-exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`] = `
-<div
-  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
->
-  <div
-    className="StyledBox-sc-13pk1d4-0 bdSqBW"
-    style={
-      Object {
-        "minHeight": "100vh",
-      }
-    }
-  >
-    <div
-      className="StyledBox-sc-13pk1d4-0 kaCgjj"
-      style={
-        Object {
-          "position": "relative",
-        }
-      }
-    >
-      <div
-        className="sc-chPdSV cGvYXY"
-      />
-      <div
-        className="StyledBox-sc-13pk1d4-0 eHxQoX"
-      >
-        <div
-          className="StyledBox-sc-13pk1d4-0 ewVXiO"
-        >
-          <div
-            className="StyledBox-sc-13pk1d4-0 czQBeH"
-            style={
-              Object {
-                "position": "relative",
-              }
-            }
-          >
-            <img
-              className="StyledImage-ey4zx9-0 fmkmCl"
-              height={80}
-              srcSet="test-file-stub 1x, test-file-stub 2x"
-              width={180}
-            />
-            <div
-              className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH hvwReb"
-              disabled={false}
-              onClick={[Function]}
-              size="large"
-            >
-              <button
-                className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
-                disabled={false}
-                href={null}
-                onBlur={[Function]}
-                onFocus={[Function]}
-                onMouseOut={[Function]}
-                onMouseOver={[Function]}
-                rel={null}
-                target={null}
-                type="button"
-              >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 iOpryy"
-                >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 koqYsm"
-                  >
-                    Save
-                  </span>
-                </div>
-              </button>
-            </div>
-          </div>
-        </div>
-        <div
-          className="StyledBox-sc-13pk1d4-0 JkMtH"
-        >
-          <div
-            className="StyledBox-sc-13pk1d4-0 dgOFIr"
-          >
-            <div
-              className="StyledBox-sc-13pk1d4-0 HYOFc StyledTabs-a4fwxl-2 jBsJwq"
-              role="tablist"
-            >
-              <div
-                className="StyledBox-sc-13pk1d4-0 bsAABS StyledTabs__StyledTabsHeader-a4fwxl-0 cjlqAH"
-              >
-                <button
-                  aria-expanded={true}
-                  aria-selected={true}
-                  className="StyledButton-sc-323bzc-0 lmKLHy sc-hEsumM cUQeUD"
-                  onBlur={[Function]}
-                  onClick={[Function]}
-                  onFocus={[Function]}
-                  onMouseOut={[Function]}
-                  onMouseOver={[Function]}
-                  role="tab"
-                  type="button"
-                >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 HYOFc StyledTab-sc-1nnwnsb-0 gkAZWh"
-                  >
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 eSLBeF"
-                    >
-                      Download requests
-                    </div>
-                  </div>
-                </button>
-                <button
-                  aria-expanded={false}
-                  aria-selected={false}
-                  className="StyledButton-sc-323bzc-0 fKfDhT sc-hEsumM gNqXJM"
-                  onBlur={[Function]}
-                  onClick={[Function]}
-                  onFocus={[Function]}
-                  onMouseOut={[Function]}
-                  onMouseOver={[Function]}
-                  role="tab"
-                  type="button"
-                >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 HYOFc StyledTab-sc-1nnwnsb-0 gkAZWh"
-                  >
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 eSLBeF"
-                    >
-                      Deletion requests
-                    </div>
-                  </div>
-                </button>
-              </div>
-              <div
-                aria-label="1 Tab Contents"
-                className="StyledTabs__StyledTabPanel-a4fwxl-1 lchlbl"
-                role="tabpanel"
-              >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 dgOFIr"
-                  style={
-                    Object {
-                      "position": "relative",
-                    }
-                  }
-                >
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 HYOFc"
-                  >
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-feJyhm kXvxrV"
-                    >
-                      <span
-                        className="StyledText-sc-1sadyjn-0 kItbIo"
-                        level={1}
-                        size="medium"
-                        weight={500}
-                      >
-                        Send 
-                        <strong>
-                          download requests
-                        </strong>
-                         to board
-                      </span>
-                      <span
-                        className="StyledText-sc-1sadyjn-0 Olwon"
-                        size="medium"
-                      >
-                        Choose which Trello board you’d like to send Download Requests to.
-                      </span>
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 eSLBeF"
-                      >
-                        <div
-                          className=" css-2b097c-container"
-                          onKeyDown={[Function]}
-                        >
-                          <div
-                            className=" css-1qojwip-control"
-                            onMouseDown={[Function]}
-                            onTouchEnd={[Function]}
-                          >
-                            <div
-                              className=" css-1hwfws3"
-                            >
-                              <div
-                                className=" css-1wa3eu0-placeholder"
-                              >
-                                Select...
-                              </div>
-                              <div
-                                className="css-b8ldur-Input"
-                              >
-                                <div
-                                  className=""
-                                  style={
-                                    Object {
-                                      "display": "inline-block",
-                                    }
-                                  }
-                                >
-                                  <input
-                                    aria-autocomplete="list"
-                                    autoCapitalize="none"
-                                    autoComplete="off"
-                                    autoCorrect="off"
-                                    disabled={false}
-                                    id="react-select-7-input"
-                                    onBlur={[Function]}
-                                    onChange={[Function]}
-                                    onFocus={[Function]}
-                                    spellCheck="false"
-                                    style={
-                                      Object {
-                                        "background": 0,
-                                        "border": 0,
-                                        "boxSizing": "content-box",
-                                        "color": "inherit",
-                                        "fontSize": "inherit",
-                                        "label": "input",
-                                        "opacity": 1,
-                                        "outline": 0,
-                                        "padding": 0,
-                                        "width": "1px",
-                                      }
-                                    }
-                                    tabIndex="0"
-                                    type="text"
-                                    value=""
-                                  />
-                                  <div
-                                    style={
-                                      Object {
-                                        "height": 0,
-                                        "left": 0,
-                                        "overflow": "scroll",
-                                        "position": "absolute",
-                                        "top": 0,
-                                        "visibility": "hidden",
-                                        "whiteSpace": "pre",
-                                      }
-                                    }
-                                  >
-                                    
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                            <div
-                              className=" css-1hb7zxy-IndicatorsContainer"
-                            >
-                              <span
-                                className=" css-1okebmr-indicatorSeparator"
-                              />
-                              <div
-                                aria-hidden="true"
-                                className=" css-tlfecz-indicatorContainer"
-                                onMouseDown={[Function]}
-                                onTouchEnd={[Function]}
-                              >
-                                <svg
-                                  aria-hidden="true"
-                                  className="css-6q0nyr-Svg"
-                                  focusable="false"
-                                  height={20}
-                                  viewBox="0 0 20 20"
-                                  width={20}
-                                >
-                                  <path
-                                    d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
-                                  />
-                                </svg>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-feJyhm kXvxrV"
-                    >
-                      <span
-                        className="StyledText-sc-1sadyjn-0 kItbIo"
-                        level={1}
-                        size="medium"
-                        weight={500}
-                      >
-                        Choose a 
-                        <strong>
-                          start
-                        </strong>
-                         column
-                      </span>
-                      <span
-                        className="StyledText-sc-1sadyjn-0 Olwon"
-                        size="medium"
-                      >
-                        Your download request tickets will be sent directly to this column. (ie backlog).
-                      </span>
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 eSLBeF"
-                      >
-                        <div
-                          className=" css-14jk2my-container"
-                          onKeyDown={[Function]}
-                        >
-                          <div
-                            className=" css-1sr7dlk-control"
-                            onMouseDown={[Function]}
-                            onTouchEnd={[Function]}
-                          >
-                            <div
-                              className=" css-1hwfws3"
-                            >
-                              <div
-                                className=" css-1wa3eu0-placeholder"
-                              >
-                                Select...
-                              </div>
-                              <div
-                                className="css-b8ldur-Input"
-                              >
-                                <div
-                                  className=""
-                                  style={
-                                    Object {
-                                      "display": "inline-block",
-                                    }
-                                  }
-                                >
-                                  <input
-                                    aria-autocomplete="list"
-                                    autoCapitalize="none"
-                                    autoComplete="off"
-                                    autoCorrect="off"
-                                    disabled={true}
-                                    id="react-select-8-input"
-                                    onBlur={[Function]}
-                                    onChange={[Function]}
-                                    onFocus={[Function]}
-                                    spellCheck="false"
-                                    style={
-                                      Object {
-                                        "background": 0,
-                                        "border": 0,
-                                        "boxSizing": "content-box",
-                                        "color": "inherit",
-                                        "fontSize": "inherit",
-                                        "label": "input",
-                                        "opacity": 1,
-                                        "outline": 0,
-                                        "padding": 0,
-                                        "width": "1px",
-                                      }
-                                    }
-                                    tabIndex="0"
-                                    type="text"
-                                    value=""
-                                  />
-                                  <div
-                                    style={
-                                      Object {
-                                        "height": 0,
-                                        "left": 0,
-                                        "overflow": "scroll",
-                                        "position": "absolute",
-                                        "top": 0,
-                                        "visibility": "hidden",
-                                        "whiteSpace": "pre",
-                                      }
-                                    }
-                                  >
-                                    
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                            <div
-                              className=" css-1hb7zxy-IndicatorsContainer"
-                            >
-                              <span
-                                className=" css-109onse-indicatorSeparator"
-                              />
-                              <div
-                                aria-hidden="true"
-                                className=" css-tlfecz-indicatorContainer"
-                                onMouseDown={[Function]}
-                                onTouchEnd={[Function]}
-                              >
-                                <svg
-                                  aria-hidden="true"
-                                  className="css-6q0nyr-Svg"
-                                  focusable="false"
-                                  height={20}
-                                  viewBox="0 0 20 20"
-                                  width={20}
-                                >
-                                  <path
-                                    d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
-                                  />
-                                </svg>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-feJyhm kXvxrV"
-                    >
-                      <span
-                        className="StyledText-sc-1sadyjn-0 kItbIo"
-                        level={1}
-                        size="medium"
-                        weight={500}
-                      >
-                        Choose a 
-                        <strong>
-                          data ready
-                        </strong>
-                         to download column
-                      </span>
-                      <span
-                        className="StyledText-sc-1sadyjn-0 Olwon"
-                        size="medium"
-                      >
-                        Use this column to place tickets when data is ready to download. Place their data file on the ticket as an attachment. Datawallet will automatically notify the user and provide them with a link to their data file.
-                      </span>
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 eSLBeF"
-                      >
-                        <div
-                          className=" css-14jk2my-container"
-                          onKeyDown={[Function]}
-                        >
-                          <div
-                            className=" css-1sr7dlk-control"
-                            onMouseDown={[Function]}
-                            onTouchEnd={[Function]}
-                          >
-                            <div
-                              className=" css-1hwfws3"
-                            >
-                              <div
-                                className=" css-1wa3eu0-placeholder"
-                              >
-                                Select...
-                              </div>
-                              <div
-                                className="css-b8ldur-Input"
-                              >
-                                <div
-                                  className=""
-                                  style={
-                                    Object {
-                                      "display": "inline-block",
-                                    }
-                                  }
-                                >
-                                  <input
-                                    aria-autocomplete="list"
-                                    autoCapitalize="none"
-                                    autoComplete="off"
-                                    autoCorrect="off"
-                                    disabled={true}
-                                    id="react-select-9-input"
-                                    onBlur={[Function]}
-                                    onChange={[Function]}
-                                    onFocus={[Function]}
-                                    spellCheck="false"
-                                    style={
-                                      Object {
-                                        "background": 0,
-                                        "border": 0,
-                                        "boxSizing": "content-box",
-                                        "color": "inherit",
-                                        "fontSize": "inherit",
-                                        "label": "input",
-                                        "opacity": 1,
-                                        "outline": 0,
-                                        "padding": 0,
-                                        "width": "1px",
-                                      }
-                                    }
-                                    tabIndex="0"
-                                    type="text"
-                                    value=""
-                                  />
-                                  <div
-                                    style={
-                                      Object {
-                                        "height": 0,
-                                        "left": 0,
-                                        "overflow": "scroll",
-                                        "position": "absolute",
-                                        "top": 0,
-                                        "visibility": "hidden",
-                                        "whiteSpace": "pre",
-                                      }
-                                    }
-                                  >
-                                    
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                            <div
-                              className=" css-1hb7zxy-IndicatorsContainer"
-                            >
-                              <span
-                                className=" css-109onse-indicatorSeparator"
-                              />
-                              <div
-                                aria-hidden="true"
-                                className=" css-tlfecz-indicatorContainer"
-                                onMouseDown={[Function]}
-                                onTouchEnd={[Function]}
-                              >
-                                <svg
-                                  aria-hidden="true"
-                                  className="css-6q0nyr-Svg"
-                                  focusable="false"
-                                  height={20}
-                                  viewBox="0 0 20 20"
-                                  width={20}
-                                >
-                                  <path
-                                    d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
-                                  />
-                                </svg>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 jCaOiO sc-feJyhm kXvxrV"
-                    >
-                      <span
-                        className="StyledText-sc-1sadyjn-0 kItbIo"
-                        level={1}
-                        size="medium"
-                        weight={500}
-                      >
-                        Choose a 
-                        <strong>
-                          woopsie doopsie
-                        </strong>
-                         column
-                      </span>
-                      <span
-                        className="StyledText-sc-1sadyjn-0 Olwon"
-                        size="medium"
-                      >
-                        If you're unable to fulfill the download request for any reason, drag'n drop the card here
-                      </span>
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 eSLBeF"
-                      >
-                        <div
-                          className=" css-14jk2my-container"
-                          onKeyDown={[Function]}
-                        >
-                          <div
-                            className=" css-1sr7dlk-control"
-                            onMouseDown={[Function]}
-                            onTouchEnd={[Function]}
-                          >
-                            <div
-                              className=" css-1hwfws3"
-                            >
-                              <div
-                                className=" css-1wa3eu0-placeholder"
-                              >
-                                Select...
-                              </div>
-                              <div
-                                className="css-b8ldur-Input"
-                              >
-                                <div
-                                  className=""
-                                  style={
-                                    Object {
-                                      "display": "inline-block",
-                                    }
-                                  }
-                                >
-                                  <input
-                                    aria-autocomplete="list"
-                                    autoCapitalize="none"
-                                    autoComplete="off"
-                                    autoCorrect="off"
-                                    disabled={true}
-                                    id="react-select-10-input"
                                     onBlur={[Function]}
                                     onChange={[Function]}
                                     onFocus={[Function]}

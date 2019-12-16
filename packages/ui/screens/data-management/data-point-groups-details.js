@@ -80,7 +80,11 @@ export default function DataPointGroupDetail({useCases, dataPointGroup}) {
                   </Box>
                 ))}
             </Box>
-            <Box pad={{horizontal: 'large', vertical: 'large'}} gap="small">
+            <Box
+              pad={{horizontal: 'large', vertical: 'large'}}
+              gap="small"
+              border={{side: 'bottom', color: 'light-6'}}
+            >
               {(dataPointGroup.dataSources || []).length === 0 ? (
                 <FormattedText
                   id="dpg-details.data-used"
@@ -104,13 +108,64 @@ export default function DataPointGroupDetail({useCases, dataPointGroup}) {
                 </Box>
               ))}
             </Box>
+            <Box
+              pad={{horizontal: 'large', vertical: 'large'}}
+              gap="small"
+              border={{side: 'bottom', color: 'light-6'}}
+            >
+              {(dataPointGroup.shares || []).length === 0 ? (
+                <FormattedText
+                  id="dpg-details.no-data-shares"
+                  defaultMessage="We do not share your data with anyone."
+                  size="large"
+                  color="dark-2"
+                />
+              ) : (
+                <FormattedText
+                  id="dpg-details.data-shares"
+                  defaultMessage="Who we share this data with"
+                  size="large"
+                  color="dark-2"
+                />
+              )}
+              {(dataPointGroup.shares || []).map(name => (
+                <Box key={name} direction="row" gap="xsmall">
+                  <Text weight={500} size="large">
+                    {name}
+                  </Text>
+                </Box>
+              ))}
+            </Box>
+            <Box pad={{horizontal: 'large', vertical: 'large'}} gap="small">
+              {(dataPointGroup.buyers || []).length === 0 ? (
+                <FormattedText
+                  id="dpg-details.no-data-sold"
+                  defaultMessage="We do not sell your data to anyone."
+                  size="large"
+                  color="dark-2"
+                />
+              ) : (
+                <FormattedText
+                  id="dpg-details.data-shared"
+                  defaultMessage="Who we sell this data to"
+                  size="large"
+                  color="dark-2"
+                />
+              )}
+              {(dataPointGroup.buyers || []).map(name => (
+                <Box key={name} direction="row" gap="xsmall">
+                  <Text weight={500} size="large">
+                    {name}
+                  </Text>
+                </Box>
+              ))}
+            </Box>
           </Box>
         )}
       />
     </Content>
   );
 }
-
 DataPointGroupDetail.propTypes = {
   useCases: PropTypes.arrayOf(
     PropTypes.shape({optedIn: PropTypes.bool, name: PropTypes.string}),
@@ -120,6 +175,8 @@ DataPointGroupDetail.propTypes = {
     name: PropTypes.string.isRequired,
     description: PropTypes.string.isRequired,
     selected: PropTypes.bool.isRequired,
+    buyers: PropTypes.arrayOf(PropTypes.string),
+    shares: PropTypes.arrayOf(PropTypes.string),
     dataSources: PropTypes.arrayOf(
       PropTypes.shape({id: PropTypes.string, name: PropTypes.string}),
     ),
