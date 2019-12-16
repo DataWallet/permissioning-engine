@@ -24,7 +24,7 @@ const thirdPartyIntegration = row => {
     action: row.action,
     settings: row.settings,
     createdAt: new Date(row.created_at),
-    updatedAt: new Date(row.updated_at),
+    updatedAt: row.updated_at ? new Date(row.updated_at) : null,
   };
 };
 
@@ -60,5 +60,18 @@ export async function saveSettings({companyId, serviceName, action, settings}) {
     SET settings = $4, updated_at = NOW()
   `,
     [companyId, serviceName, action, settings],
+  );
+}
+
+export async function removeSettings({companyId, serviceName, action}) {
+  await query(
+    `
+    DELETE FROM ${postgresSchema}third_party_integrations
+    WHERE
+      company_id = $1
+      AND service_name = $2
+      AND action = $3
+  `,
+    [companyId, serviceName, action],
   );
 }

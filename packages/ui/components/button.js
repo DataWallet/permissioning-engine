@@ -12,14 +12,10 @@ const BtnContainer = styled(Box)`
   text-align: center;
   cursor: ${props => (!props.disabled ? 'pointer' : 'default')};
   opacity: ${props => (props.disabled ? 0.65 : 1)};
-  > div {
-    padding: ${props => (props.outline ? '1px' : 0)};
-  }
+  padding: ${props => (props.outline ? '1px 19px' : '0 18px')};
   &:hover {
+    padding: 0 18px;
     border-width: ${props => (props.outline ? '2px' : 0)};
-    > div {
-      padding: 0px;
-    }
     background-color: ${props =>
       !props.disabled &&
       darken(
@@ -68,7 +64,6 @@ const Button = ({
       }}
       round="small"
       height="3.5em"
-      pad={{horizontal: 'medium'}}
       justify="center"
       align="center"
       data-test-id={testId}

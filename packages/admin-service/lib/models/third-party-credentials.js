@@ -28,7 +28,7 @@ const thirdPartyCredential = row => {
     companyId: row.company_id,
     serviceName: row.service_name,
     createdAt: new Date(row.created_at),
-    updatedAt: new Date(row.updated_at),
+    updatedAt: row.updated_at ? new Date(row.updated_at) : null,
   };
 };
 

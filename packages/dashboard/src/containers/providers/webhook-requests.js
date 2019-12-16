@@ -29,6 +29,7 @@ function WebhooksProvider({match: {params}}) {
     allApiSettings,
     saveChanges,
     fetchApiSettings,
+    removeApiSettings,
   } = Webhooks.useContainer();
   const [url, setUrl] = useState('');
   const [inputError, setInputError] = useState(null);
@@ -98,6 +99,9 @@ function WebhooksProvider({match: {params}}) {
       }
       apiSettings={allApiSettings}
       requestType={requestType}
+      onRemoveIntegration={({provider, action}) =>
+        removeApiSettings({provider, action})
+      }
     >
       <Route
         path="/integrations/requests/webhooks/:requestType?"

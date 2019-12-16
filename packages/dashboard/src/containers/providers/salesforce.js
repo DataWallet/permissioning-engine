@@ -22,6 +22,7 @@ function SalesforceProvider({match: {params}}) {
     apiSettings,
     allApiSettings,
     saveChanges,
+    removeApiSettings,
     fetchStatuses,
     fetchApiSettings,
   } = Salesforce.useContainer();
@@ -140,6 +141,9 @@ function SalesforceProvider({match: {params}}) {
       requestType={requestType}
       apiName="salesforce"
       apiSettings={allApiSettings}
+      onRemoveIntegration={({provider, action}) =>
+        removeApiSettings({provider, action})
+      }
     >
       <Route
         path="/integrations/requests/salesforce/:requestType?"

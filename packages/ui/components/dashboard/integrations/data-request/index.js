@@ -1,16 +1,18 @@
 import React, {useState} from 'react';
+import PropTypes from 'prop-types';
 import {withRouter} from 'react-router';
 import {Link} from 'react-router-dom';
 import {Box, Image, Tabs, Tab, Text} from 'grommet';
 import styled from 'styled-components';
-import {func, object} from 'prop-types';
+
 import clamp from 'lodash/clamp';
-import {ACTIONS} from '@datawallet/constants/cosmos';
+import {ACTIONS, ACTION_NOUNS} from '@datawallet/constants/cosmos';
 import capitalize from 'lodash/capitalize';
 import RoundedBox from '../../../rounded-box';
 import Row from '../row';
 import Button from '../../../button';
 import FormattedText from '../../../formatted-text';
+import ConfirmModal from '../../../../modals/confirm';
 
 const CustomTab = styled(Tab).attrs(({active}) => ({
   color: active ? 'primary' : 'dark-2',
@@ -56,10 +58,16 @@ const Overlay = styled(Box)`
   }
 `;
 
-// eslint-disable-next-line react/prop-types
-function Body({children, history, match, apiSettings, apiName, displayName}) {
+function Body({
+  children,
+  history,
+  match,
+  apiSettings,
+  apiName,
+  displayName,
+  onRemoveIntegration,
+}) {
   const {
-    // eslint-disable-next-line react/prop-types
     params: {integrationType},
   } = match;
 
@@ -71,7 +79,6 @@ function Body({children, history, match, apiSettings, apiName, displayName}) {
   ];
 
   const locationIndex = tabs.findIndex(
-    // eslint-disable-next-line react/prop-types
     ([action]) => action === match.params.requestType,
   );
   const [activeIndex, setActiveIndex] = useState(
@@ -80,7 +87,6 @@ function Body({children, history, match, apiSettings, apiName, displayName}) {
 
   function onActive(i) {
     setActiveIndex(i);
-    // eslint-disable-next-line react/prop-types
     history.push(`/integrations/${integrationType}/${apiName}/${tabs[i][0]}`);
   }
 
@@ -88,13 +94,14 @@ function Body({children, history, match, apiSettings, apiName, displayName}) {
     <Box border={{side: 'top', color: 'light-3'}}>
       <Tabs justify="start" activeIndex={activeIndex} onActive={onActive}>
         {tabs.map(([action, title]) => {
-          const [isAlreadyActive] = Object.keys(apiSettings)
+          const isAlreadyActiveByOther = Object.keys(apiSettings)
             .filter(
               providerName =>
                 providerName !== 'default' && providerName !== apiName,
             )
-            .filter(providerName => Boolean(apiSettings[providerName][action]));
+            .find(providerName => Boolean(apiSettings[providerName][action]));
 
+          const activeIntegration = apiSettings[apiName][action];
           return (
             <CustomTab
               key={action}
@@ -105,7 +112,45 @@ function Body({children, history, match, apiSettings, apiName, displayName}) {
                 border={{side: 'top', color: 'light-3'}}
                 style={{position: 'relative'}}
               >
-                {isAlreadyActive && (
+                {activeIntegration && (
+                  <Box style={{position: 'relative'}}>
+                    <BgBox background="primary" fill />
+                    <Box
+                      pad="medium"
+                      justify="between"
+                      align="center"
+                      direction="row"
+                    >
+                      <FormattedText
+                        id="integrations-connected-on"
+                        defaultMessage="Connected {date}"
+                        color="dark-2"
+                        size="medium"
+                        values={{
+                          date: new Date(
+                            activeIntegration.createdAt,
+                          ).toLocaleString(),
+                        }}
+                      />
+                      <Box>
+                        <Button
+                          onClick={() =>
+                            onRemoveIntegration({provider: apiName, action})
+                          }
+                          outline
+                          label={
+                            <FormattedText
+                              id="integrations-remove"
+                              defaultMessage="Remove integration"
+                              color="dark-2"
+                            />
+                          }
+                        />
+                      </Box>
+                    </Box>
+                  </Box>
+                )}
+                {isAlreadyActiveByOther && (
                   <Overlay
                     align="center"
                     round={{corner: 'bottom', size: '22px'}}
@@ -120,14 +165,14 @@ function Body({children, history, match, apiSettings, apiName, displayName}) {
                         size="xxlarge"
                       />
                       <Link
-                        to={`/integrations/${integrationType}/${isAlreadyActive}/${action}`}
+                        to={`/integrations/${integrationType}/${isAlreadyActiveByOther}/${action}`}
                       >
                         <Text
                           color="primary"
                           size="xxlarge"
                           style={{textDecoration: 'underline'}}
                         >
-                          {capitalize(isAlreadyActive)}
+                          {capitalize(isAlreadyActiveByOther)}
                         </Text>
                       </Link>
                     </Text>
@@ -152,6 +197,24 @@ function Body({children, history, match, apiSettings, apiName, displayName}) {
 }
 const RoutedBody = withRouter(Body);
 
+Body.propTypes = {
+  children: PropTypes.node.isRequired,
+  history: PropTypes.shape({
+    push: PropTypes.func,
+  }).isRequired,
+  match: PropTypes.shape({
+    params: PropTypes.shape({
+      integrationType: PropTypes.string,
+      requestType: PropTypes.string,
+    }),
+  }).isRequired,
+  // eslint-disable-next-line react/forbid-prop-types
+  apiSettings: PropTypes.object.isRequired,
+  apiName: PropTypes.string.isRequired,
+  displayName: PropTypes.string.isRequired,
+  onRemoveIntegration: PropTypes.func.isRequired,
+};
+
 export default function DataRequest({
   onSave,
   srcSet,
@@ -160,55 +223,103 @@ export default function DataRequest({
   highlighted,
   children,
   apiSettings,
+  onRemoveIntegration,
 }) {
+  const [modalShownFor, setShowModalFor] = useState(null);
+  const [removing, setRemoving] = useState(false);
+  function onClickRemove({provider, action}) {
+    setShowModalFor({provider, action});
+  }
+
   return (
-    <RoundedBox
-      contentBoxStyle={{width: 'xlarge'}}
-      headerPadding={{vertical: '0px', horizontal: '0px'}}
-      headerRender={() => (
-        <Box
-          direction="row"
-          align="center"
-          justify="between"
-          width="600px"
-          pad={{horizontal: 'large', bottom: 'large', top: 'medium'}}
-          style={{position: 'relative'}}
-        >
-          {highlighted && <BgBox background="primary" fill />}
-          <Image
-            srcSet={srcSet
-              .map((url, index) => `${url} ${index + 1}x`)
-              .join(', ')}
-            height={80}
-            width={180}
-          />
-          <Button
-            size="large"
-            primary
-            onClick={onSave}
-            disabled={!onSave}
-            label={
-              <Box pad={{horizontal: 'medium'}}>
-                <FormattedText
-                  id="integrations.data-request.save"
-                  defaultMessage="Save"
-                  color="white"
-                />
-              </Box>
-            }
-          />
-        </Box>
+    <>
+      <RoundedBox
+        contentBoxStyle={{width: 'xlarge'}}
+        headerPadding={{vertical: '0px', horizontal: '0px'}}
+        headerRender={() => (
+          <Box
+            direction="row"
+            align="center"
+            justify="between"
+            width="600px"
+            pad={{horizontal: 'large', bottom: 'large', top: 'medium'}}
+            style={{position: 'relative'}}
+          >
+            {highlighted && <BgBox background="primary" fill />}
+            <Image
+              srcSet={srcSet
+                .map((url, index) => `${url} ${index + 1}x`)
+                .join(', ')}
+              height={80}
+              width={180}
+            />
+            <Button
+              size="large"
+              primary
+              onClick={onSave}
+              disabled={!onSave}
+              label={
+                <Box pad={{horizontal: 'medium'}}>
+                  <FormattedText
+                    id="integrations.data-request.save"
+                    defaultMessage="Save"
+                    color="white"
+                  />
+                </Box>
+              }
+            />
+          </Box>
+        )}
+        render={() => (
+          <RoutedBody
+            displayName={name}
+            apiName={apiName}
+            apiSettings={apiSettings}
+            onRemoveIntegration={onClickRemove}
+          >
+            {children}
+          </RoutedBody>
+        )}
+      />
+      {modalShownFor && (
+        <ConfirmModal
+          alert
+          disabled={removing}
+          onDismiss={() => setShowModalFor(null)}
+          onConfirm={async () => {
+            setRemoving(true);
+            await onRemoveIntegration(modalShownFor);
+            setShowModalFor(null);
+            setRemoving(false);
+          }}
+          renderHeader={() => (
+            <Box pad={{bottom: 'medium'}}>
+              <FormattedText
+                id="remove-integration-modal-header"
+                defaultMessage="Remove {name} for {type} requests"
+                values={{
+                  name: modalShownFor.provider,
+                  type: ACTION_NOUNS[modalShownFor.action],
+                }}
+                size="xlarge"
+              />
+            </Box>
+          )}
+          renderBody={() => (
+            <FormattedText
+              id="remove-integration-modal-body"
+              defaultMessage="You are about to remove the {name} integration for {type}, continue?"
+              values={{
+                name: modalShownFor.provider,
+                type: ACTION_NOUNS[modalShownFor.action],
+              }}
+            />
+          )}
+          confirmText="Remove"
+          cancelText="Keep"
+        />
       )}
-      render={() => (
-        <RoutedBody
-          displayName={name}
-          apiName={apiName}
-          apiSettings={apiSettings}
-        >
-          {children}
-        </RoutedBody>
-      )}
-    />
+    </>
   );
 }
 
@@ -218,7 +329,7 @@ DataRequest.defaultProps = {
 
 DataRequest.propTypes = {
   ...Row.propTypes,
-  onSave: func.isRequired,
+  onSave: PropTypes.func.isRequired,
   // eslint-disable-next-line react/forbid-prop-types
-  apiSettings: object,
+  apiSettings: PropTypes.object,
 };

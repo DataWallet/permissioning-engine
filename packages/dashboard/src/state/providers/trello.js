@@ -13,6 +13,7 @@ export function useTrello() {
     fetchApiSettings,
     saveApiSettings,
     savingApiSettings,
+    removeApiSettings,
   } = Company.useContainer();
 
   const [boards, setBoards] = useState(null);
@@ -79,6 +80,7 @@ export function useTrello() {
   );
 
   return {
+    removeApiSettings,
     fetchApiSettings,
     saveChanges,
     fetchBoards,

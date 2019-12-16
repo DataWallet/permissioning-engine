@@ -33,13 +33,21 @@ export function useCompany() {
   const fetchApiSettings = useCallback(
     async (provider = null) => {
       const response = await fetch(
-        `/integrations${provider ? `/${provider}}` : ''}`,
+        `/integrations${provider ? `/${provider}` : ''}`,
       );
       const json = await await response.json();
       setApiSettings(oldSettings =>
         json.reduce(
-          (acc, {action, settings, serviceName}) =>
-            R.assocPath([serviceName, action], settings || {}, acc),
+          (acc, {action, settings, serviceName, createdAt, updatedAt}) =>
+            R.assocPath(
+              [serviceName, action],
+              {
+                ...(settings || {}),
+                createdAt,
+                updatedAt,
+              },
+              acc,
+            ),
           oldSettings,
         ),
       );
@@ -129,6 +137,21 @@ export function useCompany() {
     }
   };
 
+  const removeApiSettings = useCallback(
+    async ({provider, action}) => {
+      try {
+        setSavingApiSettings(true);
+        await fetch(`/integrations/${provider}/${action}`, {
+          method: 'DELETE',
+        });
+        setApiSettings(R.assocPath([provider, action], null));
+      } finally {
+        setSavingApiSettings(false);
+      }
+    },
+    [fetch],
+  );
+
   return {
     company,
     fetching,
@@ -136,6 +159,7 @@ export function useCompany() {
     apiSettings,
     fetchApiSettings,
     saveApiSettings,
+    removeApiSettings,
     savingApiSettings,
     editPersonalization,
     editSettings,

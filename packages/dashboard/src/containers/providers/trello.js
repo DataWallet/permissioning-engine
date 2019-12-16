@@ -27,6 +27,7 @@ function TrelloProvider({match: {params}}) {
     apiSettings,
     allApiSettings,
     fetchApiSettings,
+    removeApiSettings,
   } = Trello.useContainer();
 
   const [selectedBoard, setSelectedBoard] = useState(null);
@@ -157,6 +158,9 @@ function TrelloProvider({match: {params}}) {
       onSave={!canSave ? null : onSave}
       requestType={requestType}
       apiSettings={allApiSettings}
+      onRemoveIntegration={({provider, action}) =>
+        removeApiSettings({provider, action})
+      }
     >
       <Route
         path="/integrations/requests/trello/:requestType?"

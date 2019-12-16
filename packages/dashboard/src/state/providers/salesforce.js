@@ -11,6 +11,7 @@ export function useSalesforce() {
     fetchApiSettings,
     saveApiSettings,
     savingApiSettings,
+    removeApiSettings,
   } = Company.useContainer();
 
   const [statuses, setStatuses] = useState(null);
@@ -45,6 +46,7 @@ export function useSalesforce() {
   }, [fetch]);
 
   return {
+    removeApiSettings,
     fetchApiSettings,
     saveChanges,
     fetchStatuses,

@@ -9,6 +9,7 @@ export function useWebhooks() {
     fetchApiSettings,
     saveApiSettings,
     savingApiSettings,
+    removeApiSettings,
   } = Company.useContainer();
 
   async function saveChanges({requestType, url}) {
@@ -19,6 +20,7 @@ export function useWebhooks() {
   }
 
   return {
+    removeApiSettings,
     fetchApiSettings,
     apiSettings: useMemo(
       () => R.mergeRight(apiSettings.default, apiSettings.webhooks),
