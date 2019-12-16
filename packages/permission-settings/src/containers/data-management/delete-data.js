@@ -7,6 +7,7 @@ import FormattedText from '@datawallet/ui/components/formatted-text';
 import ConfirmModal from '@datawallet/ui/modals/confirm';
 import Back from '@datawallet/ui/components/back';
 import DataPointGroups from '../../state/data-point-groups';
+import UseCases from '../../state/use-cases';
 import Company from '../../state/company';
 import Notification from '../../state/notifications';
 import Requests from '../../state/requests';
@@ -18,6 +19,7 @@ function DeleteDataContainer() {
     dataPointGroups,
     fetch: fetchDataPointGroups,
   } = DataPointGroups.useContainer();
+  const {useCases, fetch: fetchUseCases} = UseCases.useContainer();
   const {createRequest} = Requests.useContainer();
   const {publicData} = Company.useContainer();
   const {notify} = Notification.useContainer();
@@ -26,7 +28,27 @@ function DeleteDataContainer() {
 
   useEffect(() => {
     fetchDataPointGroups();
-  }, [fetchDataPointGroups]);
+    fetchUseCases();
+  }, [fetchDataPointGroups, fetchUseCases]);
+
+  const pointMap = dataPointGroups.reduce((accum, curr) => {
+    return {
+      ...accum,
+      [curr.id]: curr,
+    };
+  }, {});
+  const deleteablePoints = R.values(
+    useCases.reduce(
+      (accum, {requiredMessage, dataPointGroups: requiredDataPointGroups}) => {
+        if (requiredMessage) {
+          // eslint-disable-next-line no-param-reassign
+          requiredDataPointGroups.forEach(({id}) => delete accum[id]);
+        }
+        return accum;
+      },
+      pointMap,
+    ),
+  );
 
   const onDeleteSelected = useCallback(
     () =>
@@ -55,7 +77,7 @@ function DeleteDataContainer() {
         dataPointGroups={R.map(dpg => ({
           ...dpg,
           selected: selectedIds.includes(dpg.id),
-        }))(dataPointGroups)}
+        }))(deleteablePoints)}
         onDataPointChange={onDataPointChange}
         requestType="Delete"
         onSubmit={() => {
@@ -88,7 +110,7 @@ function DeleteDataContainer() {
           renderBody={() => (
             <DeleteDataModalBody
               dataPointGroups={selectedIds.map(id =>
-                dataPointGroups.find(x => x.id === id),
+                deleteablePoints.find(x => x.id === id),
               )}
             />
           )}
