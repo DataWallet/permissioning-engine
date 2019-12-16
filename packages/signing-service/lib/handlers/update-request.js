@@ -2,7 +2,7 @@ import {CosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/cos
 import {UpdateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 
-import {MsgUpdateUserDataPointGroupRequest} from '../services/cosmos/messages';
+import {MsgUpdateRequest} from '../services/cosmos/messages';
 import {adminData} from '../services/cosmos/send-signed-message';
 import {getTransaction} from '../methods/transactions';
 
@@ -35,9 +35,9 @@ export default async function handleUpdateRequest(
   let txHash;
   try {
     txHash = await sendSignedMessage(
-      MsgUpdateUserDataPointGroupRequest({
+      MsgUpdateRequest({
         user: userId,
-        dataPointGroupRequestId: requestId,
+        requestId,
         error,
         status,
       }),

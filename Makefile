@@ -219,11 +219,6 @@ lint:
 .PHONY: ci
 ci: lint test test-cosmos integration-test
 
-.PHONY: initialize-data
-initialize-data: deps
-	node -r esm scripts/demo-roles
-	node -r esm scripts/demo-data
-
 .PHONY: check-ports
 check-ports:
 	lsof -Pi $(colon)$(db_port_dev) -sTCP$(colon)LISTEN +c10 | grep -v com.docker | grep $(db_port_dev) && { echo 'Port $(db_port_dev) is already in use'; exit 1; } || exit 0
@@ -246,7 +241,9 @@ endif
 	docker-compose up -d party_bus
 
 	node -r esm scripts/demo-roles
-	node -r esm scripts/demo-data
-	node -r esm scripts/test-cosmos
 	cd packages/cosmos-blockchain && docker-compose down -v
 	docker-compose down -v
+
+.PHONY: create-test-draft
+create-test-draft: deps
+	node -r esm scripts/demo-data

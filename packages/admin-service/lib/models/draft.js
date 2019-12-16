@@ -80,7 +80,7 @@ export async function create({
   const result = await query(
     `
     INSERT INTO ${postgresSchema}draft
-    (company_id, description, draft_json, draft_diff,user_id, current)
+    (company_id, description, draft_json, draft_diff, user_id, current)
     VALUES ($1, $2, $3, $4, $5, true)
     RETURNING *
     `,

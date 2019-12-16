@@ -2,7 +2,7 @@ import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {NewRequest} from '@datawallet/bus-stop/lib/messages/request';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 
-import {MsgAddDataPointGroupRequestToUser} from '../services/cosmos/messages';
+import {MsgNewRequest} from '../services/cosmos/messages';
 
 export default async function handleNewRequest(
   newRequestMessage,
@@ -34,9 +34,9 @@ export default async function handleNewRequest(
   let txHash;
   try {
     txHash = await sendSignedMessage(
-      MsgAddDataPointGroupRequestToUser({
+      MsgNewRequest({
         user: userId,
-        dataPointGroupRequestId: requestId,
+        requestId,
         dataPointGroupIds,
         action: action || type,
         sender: wallet.cosmosAddress,

@@ -33,6 +33,12 @@ make create-test-company
 make create-dashboard-user
 ```
 
+Optionally, you can use the following command to create some test data:
+
+```sh
+make create-test-draft
+```
+
 Finally, run the following command to run all FrontEnds:
 
 ```sh

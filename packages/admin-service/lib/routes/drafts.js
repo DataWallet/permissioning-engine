@@ -1,13 +1,10 @@
 import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
-import {send} from '@datawallet/bus-stop';
-import {NewPublishedDraft} from '@datawallet/bus-stop/lib/messages/draft';
-import draftTransformer from '@datawallet/common/shared/admin-draft-transformer';
-import {getAll, create, restore} from '../models/draft';
-import {getAllByCompanyId} from '../models/data-display-order';
+import {getAll, restore} from '../models/draft';
 import jwtAuthenticate from '../utils/jwt-authenticate';
 import {verifyPassword, findUser} from '../models/user';
 import hasPermission from '../utils/has-permission';
+import {createAndSendDraft, sendDraft} from '../utils/drafts';
 
 const router = Router();
 router
@@ -34,17 +31,8 @@ router
       }
 
       // TODO: add raw draft validation or generate the draft here instead
+      const draft = await createAndSendDraft(rawDraft, req.user);
 
-      const draft = await create({
-        ...rawDraft,
-        userId: req.user.id,
-        companyId: req.user.companyId,
-      });
-
-      const dataDisplayOrder = await getAllByCompanyId(req.user.companyId);
-      await send(
-        NewPublishedDraft.serialize(draftTransformer(draft, dataDisplayOrder)),
-      );
       res.json(draft);
     }),
   )
@@ -64,10 +52,7 @@ router
       }
 
       const draft = await restore({versionId, companyId: req.user.companyId});
-      const dataDisplayOrder = await getAllByCompanyId(req.user.companyId);
-      await send(
-        NewPublishedDraft.serialize(draftTransformer(draft, dataDisplayOrder)),
-      );
+      await sendDraft(draft, req.user);
 
       res.json(draft);
     }),

@@ -2,23 +2,16 @@ import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {CosmosUserChoiceChangeOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
 
-import {
-  MsgOptInToUseCase,
-  MsgOptOutFromUseCase,
-} from '../services/cosmos/messages';
+import {MsgChangeUserChoice} from '../services/cosmos/messages';
 
 import {getTransaction} from '../methods/transactions';
 
 export function getCosmosMessage({userId, useCaseId, optIn}) {
-  const message = optIn
-    ? MsgOptInToUseCase({
-        user: userId,
-        useCaseId,
-      })
-    : MsgOptOutFromUseCase({
-        user: userId,
-        useCaseId,
-      });
+  const message = MsgChangeUserChoice({
+    user: userId,
+    useCaseId,
+    optedIn: optIn,
+  });
   return message;
 }
 

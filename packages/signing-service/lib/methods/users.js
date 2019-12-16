@@ -15,6 +15,6 @@ export async function getUserChoices(cosmosFetch, userId) {
   return choices;
 }
 
-export function getDataPointGroupRequests(cosmosFetch, userId) {
-  return cosmosFetch(`permissions/users/${userId}/data-point-group-requests`);
+export function getRequests(cosmosFetch, userId) {
+  return cosmosFetch(`permissions/users/${userId}/requests`);
 }

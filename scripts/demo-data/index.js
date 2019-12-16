@@ -2,11 +2,9 @@ import {promises} from 'fs';
 import {join} from 'path';
 import chalk from 'chalk';
 import {v4} from 'uuid';
-import {send} from '@datawallet/bus-stop';
-import {NewPublishedDraft} from '@datawallet/bus-stop/lib/messages/draft';
-import {sendSignedMessageFactory} from '../../packages/signing-service/lib/services/cosmos/send-signed-message';
-import cosmosFetchFactory from '../../packages/signing-service/lib/services/cosmos/cosmos-fetch';
-import handleNewPublishedDraft from '../../packages/signing-service/lib/handlers/new-published-draft';
+import {createAndSendDraft} from '../../packages/admin-service/lib/utils/drafts';
+import {getAllByCompanyId} from '../../packages/admin-service/lib/models/user';
+import {restore} from '../../packages/admin-service/lib/models/draft';
 
 const {readFile} = promises;
 
@@ -21,9 +19,7 @@ async function run(msg, cb) {
 }
 
 const companyId = '00000000-0000-0000-0000-000000000000';
-const cosmosRestUrl = 'http://localhost:1317';
-const sendSignedMessage = sendSignedMessageFactory({cosmosRestUrl, companyId});
-const cosmosFetch = cosmosFetchFactory({cosmosRestUrl, companyId});
+const description = 'Test draft';
 
 // hacky way to generate new IDs everytime we want
 // to deploy a new draft
@@ -42,7 +38,27 @@ function getNewDraft(draft) {
     newStrDraft = newStrDraft.replace(new RegExp(uuid, 'g'), v4());
   });
 
-  return JSON.parse(newStrDraft);
+  return transformFlatDraftIntoNested(JSON.parse(newStrDraft));
+}
+
+function transformFlatDraftIntoNested(flatDraft) {
+  flatDraft.dataPointGroups = flatDraft.dataPointGroups.map(
+    ({dataSources, ...dpg}) => ({
+      ...dpg,
+      dataSources: dataSources.map(dsId =>
+        flatDraft.dataSources.find(({id}) => id === dsId),
+      ),
+    }),
+  );
+
+  flatDraft.useCases = flatDraft.useCases.map(({dataPointGroups, ...uc}) => ({
+    ...uc,
+    dataPointGroups: dataPointGroups.map(dpgId =>
+      flatDraft.dataPointGroups.find(({id}) => id === dpgId),
+    ),
+  }));
+
+  return flatDraft;
 }
 
 /**
@@ -54,25 +70,32 @@ function getNewDraft(draft) {
  * 6. add categories
  */
 async function main() {
-  console.log(`\n${chalk.whiteBright('Creating demo data in Cosmos...')}`);
+  console.log(`\n${chalk.whiteBright('Creating demo data...')}`);
 
   const draft = await readFile(join(__dirname, file))
     .then(b => b.toString())
     .then(s => JSON.parse(s));
 
+  const newDraft = getNewDraft(draft);
+
+  const users = await getAllByCompanyId(companyId);
+  const userId = users[0].id;
+
   const dLog = `publishing draft`;
+
   await run(dLog, async () => {
-    const newDraft = getNewDraft(draft);
-    await handleNewPublishedDraft(
-      NewPublishedDraft.serialize({
-        ...newDraft,
-        companyId,
-        draftId: '0',
-        userId: '',
-      }),
-      {accept: () => {}},
-      {sendSignedMessage, cosmosFetch, log: console, send},
-    );
+    const draftWithDescription = {
+      draftJson: newDraft,
+      description: description,
+    };
+
+    const storedDraft = await createAndSendDraft(draftWithDescription, {
+      id: userId,
+      companyId: companyId,
+    });
+
+    const versionId = storedDraft.id;
+    await restore({versionId, companyId});
   });
 }
 
