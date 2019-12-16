@@ -6,7 +6,7 @@ import {useUser} from './user';
 
 export function useUseCaseCategories() {
   const {fetch} = useUser();
-  const [categories, setCategories] = useState(null);
+  const [categories, setCategories] = useState([]);
   const fetcher = useCallback(() => getUseCaseCategories(fetch), [fetch]);
   return {
     categories,

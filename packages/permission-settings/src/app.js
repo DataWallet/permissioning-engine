@@ -51,7 +51,7 @@ function App({intl}) {
           <Layout
             email={emails[0]}
             pendingRequests={pendingRequests.length}
-            useCaseCategories={categories ? categories.length : 0}
+            useCaseCategories={categories.length}
             onCloseApp={() => {
               window.location.href = exitLink;
             }}
