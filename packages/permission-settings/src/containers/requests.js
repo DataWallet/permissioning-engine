@@ -1,5 +1,6 @@
 import React, {useEffect} from 'react';
 import R from 'ramda';
+import {useParams} from 'react-router';
 import {Link} from 'react-router-dom';
 import {Box, Heading} from 'grommet';
 import Content from '@datawallet/ui/components/permissioning-app/content';
@@ -126,10 +127,7 @@ function RequestsDisplay({highlightedRequestId, categoryId}) {
   );
 }
 
-export default function RequestsContainer({
-  match: {
-    params: {requestId},
-  },
-}) {
+export default function RequestsContainer() {
+  const {requestId} = useParams();
   return <RequestsDisplay highlightedRequestId={requestId} />;
 }

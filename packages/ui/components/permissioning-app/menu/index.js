@@ -34,8 +34,8 @@ export default function Menu({
                 onClickOutside={() => setIsOpen(false)}
               >
                 <MenuItems
-                  pendingRequests={2}
-                  useCaseCategories={2}
+                  pendingRequests={pendingRequests}
+                  useCaseCategories={useCaseCategories}
                   size={size}
                   onCloseMenu={() => setIsOpen(false)}
                   onCloseApp={onCloseApp}

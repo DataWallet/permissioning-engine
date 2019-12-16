@@ -1,11 +1,13 @@
 import React from 'react';
+import {useHistory} from 'react-router';
 import IdentityScreen from '@datawallet/ui/screens/identity';
 
 import User from '../state/user';
 import Company from '../state/company';
 
-const Identity = ({history}) => {
+const Identity = () => {
   const user = User.useContainer();
+  const history = useHistory();
   const {publicData} = Company.useContainer();
 
   return (
@@ -20,6 +22,6 @@ const Identity = ({history}) => {
   );
 };
 
-export default function IdentityContainer(props) {
-  return <Identity {...props} />;
+export default function IdentityContainer() {
+  return <Identity />;
 }
