@@ -14,6 +14,7 @@
   "files": [
     "src"
   ],
+  "browserslist": "> 0.25%, not dead",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"

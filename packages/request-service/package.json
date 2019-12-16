@@ -17,6 +17,7 @@
     "type": "git",
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
+  "browserslist": "> 0.25%, not dead",
   "ava": {
     "require": [
       "esm"
