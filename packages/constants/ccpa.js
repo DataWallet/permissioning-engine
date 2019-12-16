@@ -1,4 +1,3 @@
-/* eslint-disable import/prefer-default-export */
 export const CCPA_PI_TAGS = [
   'Identifiers',
   'Protected Class Data (race, color, origin etc.)',

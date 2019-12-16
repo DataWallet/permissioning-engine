@@ -58,11 +58,11 @@ function DataPointGroups({
             value: dpg.ccpaPITag,
             label: dpg.ccpaPITag,
           },
-          buyers: (dpg.buyers || []).map(tag => ({
+          buyers: dpg.buyers.map(tag => ({
             value: tag,
             label: tag,
           })),
-          shares: (dpg.shares || []).map(tag => ({
+          shares: dpg.shares.map(tag => ({
             value: tag,
             label: tag,
           })),
@@ -97,9 +97,9 @@ function DataPointGroups({
       ? selectedDataSources.map(d => ({id: d.value}))
       : [];
 
-    const buyersArr = buyers ? buyers.map(d => d.value) : [];
+    const buyersArr = buyers.map(d => d.value);
 
-    const sharesArr = shares ? shares.map(d => d.value) : [];
+    const sharesArr = shares.map(d => d.value);
 
     const tag = ccpaPITag ? ccpaPITag.value : null;
 

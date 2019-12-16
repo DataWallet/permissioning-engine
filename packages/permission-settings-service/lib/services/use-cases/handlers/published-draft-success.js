@@ -45,8 +45,8 @@ async function addVersionFromDraft(draft, tx) {
 
   const dataPointGroups = byPublicId(
     await Promise.all(
-      draft.dataPointGroups.map((d, i) => {
-        return createDataPointGroup(
+      draft.dataPointGroups.map((d, i) =>
+        createDataPointGroup(
           {
             publicId: d.id,
             versionId,
@@ -60,8 +60,8 @@ async function addVersionFromDraft(draft, tx) {
             displayOrder: i,
           },
           tx,
-        );
-      }),
+        ),
+      ),
     ),
   );
 
