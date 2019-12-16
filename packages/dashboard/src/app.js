@@ -6,6 +6,7 @@ import {injectIntl} from 'react-intl';
 import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Notification from '@datawallet/ui/components/notifications';
+import WelcomeModal from '@datawallet/ui/modals/dashboard/first-login';
 import Integrations from './containers/integrations';
 import Login from './containers/auth/login';
 import Forgot from './containers/auth/forgot';
@@ -45,6 +46,8 @@ function App({intl}) {
     resetPasswordWithToken,
     getInfoWithToken,
     onJoinWithToken,
+    firstLogin,
+    setFirstLogin,
   } = Authentication.useContainer();
   const {user, fetchUser} = User.useContainer();
   const {company, fetchCompany} = Company.useContainer();
@@ -140,6 +143,12 @@ function App({intl}) {
           />
           <Redirect from="*" to="/login" />
         </Switch>
+      )}
+      {firstLogin && authenticated && company && (
+        <WelcomeModal
+          companyName={company.name}
+          onDismiss={() => setFirstLogin(false)}
+        />
       )}
       {authenticated && user && (
         <Switch>
