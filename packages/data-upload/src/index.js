@@ -15,6 +15,7 @@ export default function Root({messages}) {
         messages={messages[navigator.language]}
         locale={navigator.language}
         textComponent={Text}
+        onError={() => {}}
       >
         <CombinedProvider>
           <App />

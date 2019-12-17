@@ -23,9 +23,10 @@ prepareTranslationsMessages(translations).then(messages => {
   render(
     <BrowserRouter>
       <IntlProvider
-        messages={messages[navigator.language] || {}}
+        messages={messages[navigator.language]}
         locale={navigator.language}
         textComponent={Text}
+        onError={() => {}}
       >
         <Company.Provider>
           <Theme.Provider>

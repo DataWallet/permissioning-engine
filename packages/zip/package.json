@@ -7,6 +7,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\""
   },
+  "browserslist": "> 0.25%, not dead",
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github.com/gildas-lormeau/zip.js.git"
