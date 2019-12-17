@@ -55,6 +55,7 @@ async function addVersionFromDraft(draft, tx) {
             versionId,
             name: d.name,
             ccpaPITag: d.ccpaPITag,
+            requiredMessage: d.requiredMessage,
             externalId: d.externalId,
             description: d.description,
             displayOrder: i,
