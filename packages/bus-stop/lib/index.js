@@ -6,6 +6,8 @@ import {isLive, isDev} from '@datawallet/constants/environment';
 import defaultConfig from './config';
 import TOPICS from './topics';
 
+export {TOPICS};
+
 const log = debug('bus-stop');
 
 const {ReceiverEvents, SenderEvents, ConnectionEvents} = Container;
