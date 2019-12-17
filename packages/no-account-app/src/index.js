@@ -1,7 +1,8 @@
 import React from 'react';
 import {render} from 'react-dom';
+import {BrowserRouter as Router} from 'react-router-dom';
 import {IntlProvider} from 'react-intl';
-import {BrowserRouter} from 'react-router-dom';
+import {Text} from 'grommet';
 
 import '@datawallet/ui/css/base.css';
 
@@ -21,7 +22,7 @@ prepareTranslationsMessages(translations).then(messages => {
   }
 
   render(
-    <BrowserRouter>
+    <Router>
       <IntlProvider
         messages={messages[navigator.language]}
         locale={navigator.language}
@@ -34,7 +35,7 @@ prepareTranslationsMessages(translations).then(messages => {
           </Theme.Provider>
         </Company.Provider>
       </IntlProvider>
-    </BrowserRouter>,
+    </Router>,
     document.getElementById('root'),
   );
 });
