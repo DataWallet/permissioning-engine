@@ -37,7 +37,7 @@ export const FRONT_END_URL = buildWellKnownURL(
 export const NO_ACCOUNT_FRONT_END_URL = buildWellKnownURL(
   'NO_ACCOUNT_FRONT_END_URL',
   1236,
-  'no-account-permission-settings',
+  'requests',
 );
 
 export const DUMMY_COMPANY_URL = buildWellKnownURL(
