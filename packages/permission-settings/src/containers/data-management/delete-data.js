@@ -30,24 +30,9 @@ function DeleteDataContainer() {
     fetchDataPointGroups();
     fetchUseCases();
   }, [fetchDataPointGroups, fetchUseCases]);
-
-  const pointMap = dataPointGroups.reduce((accum, curr) => {
-    return {
-      ...accum,
-      [curr.id]: curr,
-    };
-  }, {});
-  const deleteablePoints = R.values(
-    useCases.reduce(
-      (accum, {requiredMessage, dataPointGroups: requiredDataPointGroups}) => {
-        if (requiredMessage) {
-          // eslint-disable-next-line no-param-reassign
-          requiredDataPointGroups.forEach(({id}) => delete accum[id]);
-        }
-        return accum;
-      },
-      pointMap,
-    ),
+  const requiredUseCases = R.filter(R.prop('requiredMessage'), useCases);
+  const requiredDataPointGroupsIds = R.flatten(
+    requiredUseCases.map(uc => uc.dataPointGroups.map(dpg => dpg.id)),
   );
 
   const onDeleteSelected = useCallback(
@@ -77,7 +62,12 @@ function DeleteDataContainer() {
         dataPointGroups={R.map(dpg => ({
           ...dpg,
           selected: selectedIds.includes(dpg.id),
-        }))(deleteablePoints)}
+        }))(
+          dataPointGroups.filter(
+            ({id, requiredMessage}) =>
+              R.contains(id, requiredDataPointGroupsIds) && !requiredMessage,
+          ),
+        )}
         onDataPointChange={onDataPointChange}
         requestType="Delete"
         onSubmit={() => {
@@ -110,7 +100,7 @@ function DeleteDataContainer() {
           renderBody={() => (
             <DeleteDataModalBody
               dataPointGroups={selectedIds.map(id =>
-                deleteablePoints.find(x => x.id === id),
+                dataPointGroups.find(x => x.id === id),
               )}
             />
           )}

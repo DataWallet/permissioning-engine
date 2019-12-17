@@ -21,13 +21,22 @@ export function itemsDiff({
 }) {
   const diff = [];
   prevItems.map(
-    ({id, title, description, ccpaPITag, externalId, ...prevItem}) => {
+    ({
+      id,
+      title,
+      description,
+      ccpaPITag,
+      externalId,
+      requiredMessage,
+      ...prevItem
+    }) => {
       const currentItem = items[id];
       if (currentItem) {
         const edited =
           title !== currentItem.title ||
           description !== currentItem.description ||
           ccpaPITag !== currentItem.ccpaPITag ||
+          requiredMessage !== currentItem.requiredMessage ||
           externalId !== currentItem.externalId;
 
         const displayOrderIndex = displayOrderEdited({
@@ -64,8 +73,10 @@ export function itemsDiff({
             prevDescription: description,
             ccpaPITag: currentItem.ccpaPITag,
             externalId: currentItem.externalId,
+            requiredMessage: currentItem.requiredMessage,
             prevCcpaPITag: ccpaPITag,
             prevExternalId: externalId,
+            prevRequiredMessage: requiredMessage,
             displayOrderIndex,
             id,
             ...nestedListDiff,

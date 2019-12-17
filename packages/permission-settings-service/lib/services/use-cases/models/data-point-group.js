@@ -99,6 +99,7 @@ export async function getDataPointGroups({companyId}, query = defaultQuery) {
             dpg.ccpa_pi_tag,
             dpg.external_id,
             dpg.display_order,
+            dpg.required_message,
             jsonb_agg(to_jsonb(ds)) as data_sources
       FROM ${postgresSchema}data_point_groups dpg
       JOIN ${postgresSchema}data_point_groups_data_sources dpg_ds
