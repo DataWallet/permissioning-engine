@@ -66,7 +66,8 @@ function Body({children, history, match, apiSettings, apiName, displayName}) {
   const tabs = [
     [ACTIONS.DOWNLOAD, 'Download requests'],
     [ACTIONS.DELETE, 'Deletion requests'],
-    [ACTIONS.LOOKUP, 'Lookup requests'],
+    // NOTE: commented out for now
+    // [ACTIONS.LOOKUP, 'Lookup requests'],
   ];
 
   const locationIndex = tabs.findIndex(

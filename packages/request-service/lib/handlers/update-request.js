@@ -26,9 +26,7 @@ export async function sendRelevantEmail(request) {
 
   if (status === STATUSES.DATA_FOUND || status === STATUSES.DOWNLOAD_READY) {
     body = await dataEmail(
-      `${permissionSettingsFrontendURL}/requests/${
-        request.id
-      }?id_token=${jsonwebtoken.sign(
+      `${permissionSettingsFrontendURL}/home?id_token=${jsonwebtoken.sign(
         {
           sub: request.id,
           iss: request.companyId,
@@ -45,9 +43,7 @@ export async function sendRelevantEmail(request) {
     );
   } else if (status === STATUSES.ERROR) {
     body = await errorEmail(
-      `${permissionSettingsFrontendURL}/requests/${
-        request.id
-      }?id_token=${jsonwebtoken.sign(
+      `${permissionSettingsFrontendURL}/home?id_token=${jsonwebtoken.sign(
         {
           sub: request.id,
           iss: request.companyId,

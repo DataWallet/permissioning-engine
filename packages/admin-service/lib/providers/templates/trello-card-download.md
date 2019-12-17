@@ -1,4 +1,4 @@
-### The user with id `{{userId}}` has requested a data download for the following endpoints:
+### {{title}}
 
 Here's a summary of the data they requested to download:
 

@@ -70,7 +70,8 @@ const ConfirmIdentity = ({
   emails,
   phones,
   addresses,
-  onContinue,
+  onRequestDeletion,
+  onRequestDownload,
   onConfirmEmail,
   onConfirmPhone,
   onRemoveEmail,
@@ -97,6 +98,7 @@ const ConfirmIdentity = ({
 
   useEffect(() => {
     if (showModalFor && showModalFor !== prevShowModalFor) {
+      setSigned(false);
       setNewEmails(oldEmails.concat(['']));
       setNewPhones(oldPhones.concat(['']));
       setNewAddresses(oldAddresses.concat([{}]));
@@ -117,10 +119,10 @@ const ConfirmIdentity = ({
   if (isReady) {
     if (signed) {
       message =
-        'Looks good! Press continue to start the lookup process. It can take up to 45 days.';
+        'Looks good! Press continue to start the process. It can take up to 45 days.';
     } else {
       message =
-        'Almost there! Please read and check the box in order to start the lookup process.';
+        'Almost there! Please read and check the box in order to start the process.';
     }
   }
 
@@ -163,19 +165,34 @@ const ConfirmIdentity = ({
                 />
               </Box>
             )}
-            <Button
-              primary
-              disabled={!isReady || !signed}
-              onClick={isReady && signed ? onContinue : null}
-              width="112px"
-              label={
-                <FormattedText
-                  id="confirm.btn.continue"
-                  defaultMessage="Continue"
-                  color="light-1"
-                />
-              }
-            />
+            <Box direction="row" gap="medium">
+              <Button
+                primary
+                disabled={!isReady || !signed}
+                onClick={isReady && signed ? onRequestDeletion : null}
+                width="50%"
+                label={
+                  <FormattedText
+                    id="confirm.btn.delete"
+                    defaultMessage="Start a delete request"
+                    color="light-1"
+                  />
+                }
+              />
+              <Button
+                primary
+                disabled={!isReady || !signed}
+                onClick={isReady && signed ? onRequestDownload : null}
+                width="50%"
+                label={
+                  <FormattedText
+                    id="confirm.btn.download"
+                    defaultMessage="Start a download request"
+                    color="light-1"
+                  />
+                }
+              />
+            </Box>
           </Box>
         )}
         render={() => (
@@ -317,7 +334,8 @@ ConfirmIdentity.propTypes = {
       zip: PropTypes.string,
     }),
   ).isRequired,
-  onContinue: PropTypes.func.isRequired,
+  onRequestDeletion: PropTypes.func.isRequired,
+  onRequestDownload: PropTypes.func.isRequired,
   onConfirmEmail: PropTypes.func.isRequired,
   onConfirmPhone: PropTypes.func.isRequired,
   onRemoveEmail: PropTypes.func.isRequired,

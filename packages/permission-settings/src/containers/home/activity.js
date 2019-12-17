@@ -1,11 +1,62 @@
 import React, {useEffect} from 'react';
+import R from 'ramda';
 import {Box, Heading} from 'grommet';
 import HomeScreen from '@datawallet/ui/screens/activity/';
 import Content from '@datawallet/ui/components/permissioning-app/content';
+import zip from '@datawallet/zip';
+import {extension} from 'mime-types';
 import User from '../../state/user';
 import Company from '../../state/company';
 import Activity from '../../state/activity';
 import DataPointGroups from '../../state/data-point-groups';
+
+function importBlob(fs, blob) {
+  return new Promise((resolve, reject) => {
+    fs.importBlob(blob, resolve, reject);
+  });
+}
+
+function exportBlob(fs) {
+  return new Promise((resolve, reject) => {
+    fs.exportBlob(resolve, R.identity, reject);
+  });
+}
+
+// TODO use the function from common once #229 is merged
+/**
+ * @param {Blob} blob
+ */
+export async function downloadBlob(blob, fileName) {
+  const temp = document.createElement('a');
+  temp.setAttribute('style', 'display: none !important;');
+  document.body.appendChild(temp);
+  const url = window.URL.createObjectURL(blob);
+  temp.setAttribute('href', url);
+  temp.setAttribute('download', fileName);
+  temp.click();
+
+  window.URL.revokeObjectURL(url);
+  document.body.removeChild(temp);
+}
+
+async function handleDownloadClick({downloadUrl, dataPointGroups}) {
+  const byPiTags = R.pipe(R.groupBy(R.prop('ccpaPiTag')))(dataPointGroups);
+
+  const response = await fetch(downloadUrl);
+  const blob = await response.blob();
+
+  zip.useWebWorkers = false;
+  const fs = new zip.fs.FS();
+  if (blob.type === 'application/zip') {
+    await importBlob(fs, blob);
+  } else {
+    await fs.root.addBlob(`data.${extension(blob.type)}`, blob);
+  }
+  fs.root.addText('ccpaCategories.json', JSON.stringify(byPiTags, null, 2));
+
+  const resultBlob = await exportBlob(fs);
+  downloadBlob(resultBlob, 'data-download.zip');
+}
 
 function findDataPointGroupName(dataPointGroups) {
   return id => {
@@ -71,6 +122,7 @@ export default function() {
       companyName={publicData.name}
       activities={(activity || []).map(a => ({
         ...a,
+        onDownloadClick: a.downloadUrl ? () => handleDownloadClick(a) : null,
         txDetailsParams: {
           blockChainId: a.txDetails.sender,
           blockChainMessage: a.txDetails.msg,

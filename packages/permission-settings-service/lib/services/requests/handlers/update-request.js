@@ -1,12 +1,7 @@
 import {CosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
-import {ACTIONS} from '@datawallet/constants/cosmos';
 
-import {
-  updateRequest as updateRequestRow,
-  createRequest,
-  getRequest,
-} from '../models/request';
+import {updateRequest as updateRequestRow, getRequest} from '../models/request';
 
 export default async function updateRequest(message, {accept, reject}, {log}) {
   const report = CosmosUpdateRequestStatusOK.validate(message);
@@ -26,22 +21,14 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
     requestId,
     status,
     // txDetails,
-    userId,
   } = CosmosUpdateRequestStatusOK.parse(message);
 
-  let request = await getRequest(requestId);
-
-  if (!request) {
-    request = await createRequest({
-      userId,
-      status,
-      action: ACTIONS.LOOKUP,
-      downloadURL,
-      error,
-      dataPointGroupIds: ['*'],
-    }); // likely a lookup request
-  } else {
+  const request = await getRequest(requestId);
+  if (request) {
     await updateRequestRow(requestId, status, downloadURL, error);
+  } else {
+    log.error('No request found, wtf?', message);
+    return;
   }
 
   accept();
