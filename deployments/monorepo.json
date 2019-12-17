@@ -108,10 +108,10 @@
       "Dockerfile": "deployments/Dockerfile.watcher"
     },
     {
-      "name": "tf_health_service",
+      "name": "tf_health_lambda",
       "source": ".",
       "buildArgs": {},
-      "Dockerfile": "health-lambda.Dockerfile"
+      "Dockerfile": "deployments/health-lambda.Dockerfile"
     }
   ]
 }

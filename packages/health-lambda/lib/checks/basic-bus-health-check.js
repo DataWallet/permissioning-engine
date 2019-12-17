@@ -1,4 +1,4 @@
-import {send, receiver, TOPICS} from '@datawallet/bus-stop';
+import {send, receiver, TOPICS, getConnection} from '@datawallet/bus-stop';
 
 export default async function basicBusHealthCheck() {
   const duration = 5000;
@@ -14,6 +14,8 @@ export default async function basicBusHealthCheck() {
     ts: Date.now(),
   });
 
+  const connection = await getConnection();
+
   const closerReceiver = await receiver({
     serviceName: 'health-service',
     handlers: {
@@ -28,8 +30,9 @@ export default async function basicBusHealthCheck() {
         accept();
       },
     },
+    connection,
   });
-  await send({topic: TOPICS.HEALTH_CHECK, body: expectedMessage});
+  await send({topic: TOPICS.HEALTH_CHECK, body: expectedMessage, connection});
   await new Promise(resolve => setTimeout(resolve, duration * 2));
   await closerReceiver();
   return errors;

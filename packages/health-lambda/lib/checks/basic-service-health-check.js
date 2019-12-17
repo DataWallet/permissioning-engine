@@ -23,7 +23,6 @@ export default async function basicServiceHealthChecks() {
     while (count <= errorThreshold) {
       const response = await fetch(url);
       if (response.ok && (response.status === 200 || response.status === 204)) {
-        console.log(service, response.status);
         break;
       }
 
