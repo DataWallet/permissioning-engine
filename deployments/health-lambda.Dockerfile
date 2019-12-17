@@ -17,7 +17,6 @@ COPY ./packages/bus-stop ./packages/bus-stop
 RUN lerna bootstrap \
   --scope=@datawallet/health-lambda \
   --scope=@datawallet/constants \
-  --scope=@datawallet/common \
   --scope=@datawallet/bus-stop \
   && /bin/node-prune
 

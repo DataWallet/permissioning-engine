@@ -7,6 +7,35 @@ import {
   SIGNING_SERVICE_URL,
 } from '@datawallet/constants/urls';
 
+async function runCheck(service, url) {
+  let count = 0;
+  const errorThreshold = 2;
+  while (count <= errorThreshold) {
+    const response = await fetch(url); // eslint-disable-line no-await-in-loop
+    if (response.ok && (response.status === 200 || response.status === 204)) {
+      break;
+    }
+
+    if (count < errorThreshold && response.status >= 400) {
+      continue; // eslint-disable-line no-continue
+    }
+
+    if (response.status >= 500) {
+      return `invalid status code received ${response.status} for health check on ${service}`;
+    }
+
+    if (response.status >= 400) {
+      return `invalid status code received ${
+        response.status
+      } for health check on ${service}: ${await response.text()}`; // eslint-disable-line no-await-in-loop
+    }
+
+    count += 1;
+  }
+
+  return null;
+}
+
 export default async function basicServiceHealthChecks() {
   const basicHealthChecks = {
     'permission-settings-service': BACK_END_URL,
@@ -15,39 +44,9 @@ export default async function basicServiceHealthChecks() {
     'signing-service': SIGNING_SERVICE_URL,
   };
 
-  const errors = [];
-  const errorThreshold = 2;
-
-  for (const [service, url] of Object.entries(basicHealthChecks)) {
-    let count = 0;
-    while (count <= errorThreshold) {
-      const response = await fetch(url);
-      if (response.ok && (response.status === 200 || response.status === 204)) {
-        break;
-      }
-
-      if (count < errorThreshold && response.status >= 400) {
-        continue;
-      }
-
-      if (response.status >= 500) {
-        errors.push({
-          service,
-          status: response.status,
-        });
-      }
-
-      if (response.status >= 400) {
-        errors.push({
-          service,
-          status: response.status,
-          message: await response.text(),
-        });
-      }
-
-      count++;
-    }
-  }
-
-  return errors;
+  return Promise.all(
+    Object.entries(basicHealthChecks).map(async ([service, url]) =>
+      runCheck(service, url),
+    ),
+  ).then(errors => errors.filter(Boolean));
 }

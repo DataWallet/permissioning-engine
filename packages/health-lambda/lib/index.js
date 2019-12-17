@@ -10,8 +10,8 @@ export default async function handler() {
     serviceHealthCheck(),
   ]).then(errs => errs.reduce((acc, val) => acc.concat(val), []));
 
-  errors.length &&
-    (await fetch(slackErrorUrl, {
+  if (errors.length) {
+    await fetch(slackErrorUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -22,14 +22,8 @@ export default async function handler() {
           errors.length === 1 ? `${errors.length} errors` : '1 error'
         } occurred, these require immediate attention:
 
-${errors
-  .map(e => {
-    if (e.service) {
-      return `- ${e.service} ${e.status} ${e.message ? e.message : ''}`;
-    }
-    return `- ${e.message}`;
-  })
-  .join('\n')}`,
+${errors.map(e => `- ${e}`).join('\n')}`,
       }),
-    }));
+    });
+  }
 }

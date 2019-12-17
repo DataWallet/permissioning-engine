@@ -4,8 +4,7 @@ export default async function basicBusHealthCheck() {
   const duration = 5000;
   const errors = [];
   const timeout = setTimeout(
-    () =>
-      errors.push({message: `bus health check timed out after ${duration}ms`}),
+    () => errors.push(`bus health check timed out after ${duration}ms`),
     duration,
   );
 
@@ -21,10 +20,9 @@ export default async function basicBusHealthCheck() {
     handlers: {
       [TOPICS.HEALTH_CHECK]: (message, {accept}) => {
         if (message.body !== expectedMessage) {
-          errors.push({
-            message:
-              'bus health check received incorrect message, something is out of sync',
-          });
+          errors.push(
+            'bus health check received incorrect message, something is out of sync',
+          );
         }
         clearTimeout(timeout);
         accept();
