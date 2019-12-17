@@ -2,13 +2,17 @@ import fetch from 'isomorphic-fetch';
 
 import busHealthCheck from './checks/basic-bus-health-check';
 import serviceHealthCheck from './checks/basic-service-health-check';
+import userChoiceChangeCheck from './checks/user-choice-change';
 import {slackErrorUrl} from './config';
 
 export default async function handler() {
   const errors = await Promise.all([
     busHealthCheck(),
     serviceHealthCheck(),
-  ]).then(errs => errs.reduce((acc, val) => acc.concat(val), []));
+    userChoiceChangeCheck(),
+  ]).then(errs =>
+    errs.reduce((acc, val) => acc.concat(val), []).filter(Boolean),
+  );
 
   if (errors.length) {
     await fetch(slackErrorUrl, {

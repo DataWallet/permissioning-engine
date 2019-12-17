@@ -11,6 +11,8 @@ async function runCheck(service, url) {
   let count = 0;
   const errorThreshold = 2;
   while (count <= errorThreshold) {
+    count += 1;
+
     const response = await fetch(url); // eslint-disable-line no-await-in-loop
     if (response.ok && (response.status === 200 || response.status === 204)) {
       break;
@@ -29,8 +31,6 @@ async function runCheck(service, url) {
         response.status
       } for health check on ${service}: ${await response.text()}`; // eslint-disable-line no-await-in-loop
     }
-
-    count += 1;
   }
 
   return null;
