@@ -20,20 +20,32 @@ export async function buildDescription({
   lookupData,
 }) {
   const noun = ACTION_NOUNS[action];
+  const lookupDataString =
+    lookupData && Object.keys(lookupData).length
+      ? JSON.stringify(lookupData, null, 2)
+      : '';
 
-  const ticketDescription = await renderTemplate(`salesforce-task-${noun}`, {
-    userId,
-    lookupData:
-      lookupData && Object.keys(lookupData).length
-        ? JSON.stringify(lookupData, null, 2)
-        : '',
+  const ticketDescription = await renderTemplate(`salesforce-card-${noun}`, {
+    title: lookupDataString
+      ? `
+An anonymous user requested a full data lookup that should result in a data ${noun}:
+
+Here's a summary of the data they provided to help you find them:
+
+\`\`\`json
+${lookupDataString}
+\`\`\`
+`
+      : `
+The user with id ${userId} has requested a data deletion for the following endpoints:
+`,
     uploadLink: `${DATA_UPLOAD_FRONT_END_URL}/${requestId}`,
     dataPoints: dataPoints
       .map(
         ({name, externalId, id}) =>
           `
 - **${name}**
-  - Data Object ID in your systems: \`${externalId}\`
+  - Data Object ID in _your_ systems: \`${externalId || 'N/A'}\`
   - Datawallet Data Object ID: \`${id}\``,
       )
       .join(''),

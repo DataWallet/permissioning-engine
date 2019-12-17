@@ -40,7 +40,7 @@ const ACTION_MAP = {
     error: {
       message: 'Your data could not be deleted',
       icon: globalTheme => <TrashSvg color={globalTheme.colors.alert} />,
-      description: '',
+      description: 'Please contact support to know why.',
     },
   },
   download: {
@@ -62,7 +62,7 @@ const ACTION_MAP = {
     error: {
       message: 'Your data download could not be processed',
       icon: globalTheme => <DownloadSvg color={globalTheme.colors.error} />,
-      description: '',
+      description: 'Please contact support to know why.',
     },
   },
   lookup: {
@@ -84,7 +84,7 @@ const ACTION_MAP = {
     error: {
       message: 'Your data lookup could not be processed',
       icon: globalTheme => <DownloadSvg color={globalTheme.colors.error} />,
-      description: '',
+      description: 'Please contact support to know why.',
     },
   },
 };
@@ -197,6 +197,17 @@ export default function Activity({companyName, email, activities}) {
                   weight={500}
                 />
               </Box>
+              {!activities ||
+                (!activities.length && (
+                  <Box pad={{horizontal: 'large', vertical: 'large'}}>
+                    <FormattedText
+                      id="home.no-activies"
+                      defaultMessage="No recent activity."
+                      color="dark-2"
+                      size="medium"
+                    />
+                  </Box>
+                ))}
 
               {activities &&
                 activities.map((activity, i) => {

@@ -30,6 +30,14 @@ export default async function cosmosNewRequestOkHandler(
     userId,
   } = CosmosNewRequestOk.parse(msg);
 
+  const allDataPointGroups = await getAll({companyId});
+  if (
+    Array.isArray(payload.dataPointGroupIds) &&
+    payload.dataPointGroupIds[0] === '*'
+  ) {
+    payload.dataPointGroupIds = allDataPointGroups.map(x => x.id);
+  }
+
   await createRequest({
     userId,
     companyId,
@@ -41,7 +49,6 @@ export default async function cosmosNewRequestOkHandler(
 
   let dataPoints = [];
   if (Array.isArray(payload.dataPointGroupIds)) {
-    const allDataPointGroups = await getAll({companyId});
     dataPoints = allDataPointGroups.filter(x =>
       payload.dataPointGroupIds.includes(x.id),
     );

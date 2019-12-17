@@ -2,6 +2,7 @@ import {send} from '@datawallet/bus-stop';
 import {NewRequest} from '@datawallet/bus-stop/lib/messages/request';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 
+import {withTransaction} from '@datawallet/common/node/postgres/query';
 import {getUser, CONFIRMED, updateUserColumn} from '../models/user';
 
 function isFullyConfirmed(user) {
@@ -12,18 +13,29 @@ function isFullyConfirmed(user) {
 }
 
 export default async function startLookupProcess(req, res) {
-  const id = req.body.userId;
-  const user = await getUser(id);
+  const {userId, requestType} = req.body;
+  const user = await getUser(userId);
 
   if (!isFullyConfirmed(user)) {
     res.status(403).send({error: 'Not fully confirmed'});
     return;
   }
 
-  await updateUserColumn(id, 'status', CONFIRMED);
+  if (requestType !== ACTIONS.DELETE && requestType !== ACTIONS.DOWNLOAD) {
+    res.status(403).send({error: 'Wrong action'});
+    return;
+  }
+
+  await withTransaction(query =>
+    Promise.all([
+      updateUserColumn(userId, 'status', CONFIRMED, query),
+      updateUserColumn(userId, 'request_type', requestType, query),
+    ]),
+  );
+
   await send(
     NewRequest.serialize({
-      type: ACTIONS.LOOKUP,
+      type: requestType,
       requestId: user.id, // todo: maybe change user table to pending_requests or just requests
       userId: user.id,
       companyId: user.companyId,

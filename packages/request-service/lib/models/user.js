@@ -44,7 +44,8 @@ function createIdentity(id) {
  *  emails: [Identity]
  *  phones: [Identity]
  *  addresses: [string]
- * requestStatus: string
+ *  requestStatus: string
+ *  requestType: string
  * }} User
  *
  * @returns {User}
@@ -63,6 +64,7 @@ const userDto = row => {
     phones: row.phones,
     addresses: row.addresses,
     requestStatus: row.request_fulfillment_status,
+    requestType: row.request_type,
   };
 };
 
@@ -132,8 +134,8 @@ export async function createUser({companyId, emails, phones, addresses}) {
   return userDto(result.rows[0]);
 }
 
-export async function updateUserColumn(id, columnName, value) {
-  const result = await query(
+export async function updateUserColumn(id, columnName, value, sql = query) {
+  const result = await sql(
     `UPDATE ${postgresSchema}users
       SET ${columnName} = $1
       WHERE id = $2

@@ -90,6 +90,13 @@ export function updateUserIdentity(userId, newData) {
   return put('/request', {userId, ...newData});
 }
 
-export function startLookupProcess(userId) {
-  return post('/start-lookup-process', {userId});
+/**
+ *
+ * @param {{
+ * userId: string
+ * requestType: import('@datawallet/constants/cosmos').Action
+ * }} param0
+ */
+export function startLookupProcess({userId, requestType}) {
+  return post('/start-lookup-process', {userId, requestType});
 }

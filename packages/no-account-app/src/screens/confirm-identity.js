@@ -1,4 +1,5 @@
 import React, {useState, useEffect, useCallback} from 'react';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import ConfirmIdentity from '@datawallet/ui/screens/data-lookup/confirm-identity';
 
 import {
@@ -52,9 +53,11 @@ const ConfirmIdentityContainer = ({history, match}) => {
     await fetchUser();
   }
 
-  async function onContinue() {
-    await startLookupProcess(id);
-    history.push('/wait');
+  function onContinue(action) {
+    return async () => {
+      await startLookupProcess({userId: id, requestType: action});
+      history.push('/wait');
+    };
   }
 
   return (
@@ -63,7 +66,8 @@ const ConfirmIdentityContainer = ({history, match}) => {
       emails={emails}
       phones={phones}
       addresses={addresses}
-      onContinue={onContinue}
+      onRequestDownload={onContinue(ACTIONS.DOWNLOAD)}
+      onRequestDeletion={onContinue(ACTIONS.DELETE)}
       onConfirmEmail={askEmailVerification}
       onConfirmPhone={onConfirmPhone}
       onRemoveEmail={onRemoveEmail}

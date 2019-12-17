@@ -2,13 +2,7 @@ import React, {useState, useContext} from 'react';
 import {Link} from 'react-router-dom';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import {
-  Anchor,
-  Box,
-  Button as GrommetButton,
-  Text,
-  ThemeContext,
-} from 'grommet';
+import {Box, Button as GrommetButton, Text, ThemeContext} from 'grommet';
 import {BLOCKCHAIN_EXPLORER_URL} from '@datawallet/constants/urls';
 import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
@@ -36,7 +30,7 @@ const ActivityRecord = ({
   dataPointGroups,
   txDetailsParams,
   isLast,
-  downloadUrl,
+  onDownloadClick,
 }) => {
   const {global: globalTheme} = useContext(ThemeContext);
   const [permissionModalVisible, setPermissionModalVisibility] = useState(
@@ -52,7 +46,7 @@ const ActivityRecord = ({
       }}
       pad={{vertical: 'large'}}
     >
-      {downloadUrl && (
+      {onDownloadClick && (
         <Box pad={{horizontal: 'large'}} direction="column" gap="small">
           <Box direction="row">
             <Box width="25px" height="25px" margin={{right: 'small'}}>
@@ -71,15 +65,14 @@ const ActivityRecord = ({
           <Box pad={{horizontal: 'large'}} width="280px">
             <Button
               icon={<DownloadSvg color={globalTheme.colors['light-1']} />}
+              onClick={onDownloadClick}
               primary
               label={
-                <Anchor href={downloadUrl} target="_blank">
-                  <FormattedText
-                    id="activity-record.download"
-                    defaultMessage="Download your data file"
-                    color="light-1"
-                  />
-                </Anchor>
+                <FormattedText
+                  id="activity-record.download"
+                  defaultMessage="Download your data file"
+                  color="light-1"
+                />
               }
             />
           </Box>
@@ -93,7 +86,7 @@ const ActivityRecord = ({
           </Box>
         </Box>
       )}
-      {!downloadUrl && (
+      {!onDownloadClick && (
         <Box pad={{horizontal: 'large'}} direction="row">
           <Box width="25px" height="25px" margin={{right: 'small'}}>
             {icon}
@@ -128,7 +121,7 @@ const ActivityRecord = ({
           </Box>
         </Box>
       )}
-      {!downloadUrl && dataPointGroups && dataPointGroups.length > 0 && (
+      {!onDownloadClick && dataPointGroups && dataPointGroups.length > 0 && (
         <Box
           pad={{horizontal: 'xlarge', top: 'small'}}
           direction="row"
@@ -161,7 +154,7 @@ const ActivityRecord = ({
 
 ActivityRecord.defaultProps = {
   dataPointGroups: [],
-  downloadUrl: '',
+  onDownloadClick: null,
   icon: null,
   message: '',
   description: '',
@@ -181,7 +174,7 @@ ActivityRecord.propTypes = {
   dataPointGroups: PropTypes.arrayOf(PropTypes.object),
   txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes).isRequired,
   isLast: PropTypes.bool,
-  downloadUrl: PropTypes.string,
+  onDownloadClick: PropTypes.func,
 };
 
 export default ActivityRecord;

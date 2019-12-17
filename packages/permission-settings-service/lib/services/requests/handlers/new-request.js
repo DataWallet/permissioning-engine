@@ -1,6 +1,9 @@
 import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
-import {updateTxDetails} from '../models/request';
+import {STATUSES} from '@datawallet/constants/cosmos';
+import {updateTxDetails, getRequest, createRequest} from '../models/request';
+import {createIfNotExists} from '../../user/models/user';
+import {getDataPointGroups} from '../../use-cases/models/data-point-group';
 
 export default async function handleNewRequest(
   message,
@@ -18,13 +21,30 @@ export default async function handleNewRequest(
     return;
   }
 
-  const {requestId, txDetails} = CosmosNewRequestOk.parse(message);
+  const {
+    requestId,
+    txDetails,
+    companyId,
+    userId,
+    type: action,
+  } = CosmosNewRequestOk.parse(message);
 
-  try {
+  await createIfNotExists({userId});
+
+  let request = await getRequest(requestId);
+  if (!request) {
+    // a lookup request with intent == action
+    const allDPGs = await getDataPointGroups({companyId});
+    request = await createRequest({
+      requestId,
+      userId,
+      status: STATUSES.PENDING,
+      action,
+      dataPointGroupIds: allDPGs.map(x => x.id),
+      txDetails,
+    });
+  } else {
     await updateTxDetails({requestId, txDetails});
-  } catch (e) {
-    log.error(e);
-    return;
   }
 
   accept();
