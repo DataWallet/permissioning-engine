@@ -209,7 +209,7 @@ export default function DataObjectForm({
             <Select
               isMulti
               isSearchable
-              placeholder="Sold to"
+              placeholder="Business categories"
               name="buyers"
               onChange={onSelectChange}
               value={buyers}
@@ -251,12 +251,12 @@ export default function DataObjectForm({
               weight={500}
               margin={{bottom: 'xsmall'}}
               id="data-point-groups-form.category"
-              defaultMessage="What business categories is it sold to?"
+              defaultMessage="What business categories is it shared with?"
             />
             <Select
               isMulti
               isSearchable
-              placeholder="Shared with"
+              placeholder="Business categories"
               name="shares"
               onChange={onSelectChange}
               isDisabled={!isShared}

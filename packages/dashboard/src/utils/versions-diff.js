@@ -43,8 +43,8 @@ export function itemsDiff({
         if (currentItem.buyers || currentItem.shares) {
           edited =
             edited ||
-            R.difference(currentItem.buyers, buyers).length > 0 ||
-            R.difference(currentItem.shares, shares).length > 0;
+            R.difference(currentItem.buyers, buyers || []).length > 0 ||
+            R.difference(currentItem.shares, shares || []).length > 0;
         }
 
         const displayOrderIndex = displayOrderEdited({
@@ -111,7 +111,12 @@ export function itemsDiff({
     R.map(c => c.id, prevItems),
   );
 
-  const addedItems = addedItemIds.map(c => ({type: 'ADDED', ...items[c]}));
+  const addedItems = addedItemIds.map(c => ({
+    type: 'ADDED',
+    ...items[c],
+    prevBuyers: [],
+    prevShares: [],
+  }));
 
   return diff.concat(addedItems);
 }
