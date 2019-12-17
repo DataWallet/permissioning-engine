@@ -86,7 +86,6 @@ export async function getChoicesByUserId(
     `,
     [userId, limit],
   );
-  console.log(result);
 
   return result.rows.map(row => ({
     ...choice(row),
