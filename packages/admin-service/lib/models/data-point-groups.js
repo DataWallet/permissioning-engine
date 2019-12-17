@@ -12,6 +12,7 @@ import {expand, flatten} from '../utils/helpers';
  * description: string
  * externalId: string
  * ccpaPITag: string
+ * requiredMessage: string
  * dataSources:  dataSourcesModel[]
  * }} DataPointGroups
  *
@@ -28,6 +29,7 @@ export const dataPointGroups = row => {
     name: row.title,
     externalId: row.external_id,
     ccpaPITag: row.ccpa_pi_tag,
+    requiredMessage: row.required_message,
     description: row.description,
     dataSources: (row.data_sources || []).map(dataSourceModel),
   };
@@ -56,6 +58,7 @@ export async function create({
   description,
   externalId,
   ccpaPITag,
+  requiredMessage,
   companyId,
   dataSources,
 }) {
@@ -63,8 +66,8 @@ export async function create({
     const result = await transactionQuery(
       `
       INSERT INTO ${postgresSchema}data_point_groups
-      (title, description, external_id, ccpa_pi_tag, company_id)
-      VALUES ($1, $2, $3, $4, $5)
+      (title, description, external_id, ccpa_pi_tag, required_message, company_id)
+      VALUES ($1, $2, $3, $4, $5, $6)
       RETURNING *
       `,
       [
@@ -72,6 +75,7 @@ export async function create({
         description || null, // prevent saving empty string
         externalId || null, // prevent saving empty string
         ccpaPITag || null, // prevent saving empty string
+        requiredMessage || null, // prevent saving empty string
         companyId,
       ],
     );
@@ -121,19 +125,21 @@ export async function edit({
   dataSources,
   externalId,
   ccpaPITag,
+  requiredMessage,
 }) {
   await withTransaction(async transactionQuery => {
     await transactionQuery(
       `
     UPDATE ${postgresSchema}data_point_groups
-    SET title=$1, description=$2, external_id=$3, ccpa_pi_tag=$4
-    WHERE id=$5
+    SET title=$1, description=$2, external_id=$3, ccpa_pi_tag=$4, required_message=$5
+    WHERE id=$6
     `,
       [
         title,
         description || null, // prevent saving empty string
         externalId || null, // prevent saving empty string
         ccpaPITag || null, // prevent saving empty string,
+        requiredMessage || null, // prevent saving empty string,
         id,
       ],
     );
