@@ -93,6 +93,9 @@ function DataPointGroups({
     redirect('/data-objects');
   };
 
+  const onRequiredChecked = () => {
+    setForm(R.mergeLeft({requiredMessage: ''}));
+  };
   const handleInputChange = evt => {
     setForm(R.mergeLeft({[evt.target.name]: evt.target.value}));
   };
@@ -106,6 +109,7 @@ function DataPointGroups({
             {...form}
             onSubmit={onSubmitDataPointGroups}
             onInputChange={handleInputChange}
+            onRequiredChecked={onRequiredChecked}
             onSelectChange={handleSelectChange}
             dataSources={dataSources}
             ccpaPITags={CCPA_PI_TAGS}

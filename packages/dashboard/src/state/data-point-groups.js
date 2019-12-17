@@ -61,8 +61,6 @@ export function useDataPointGroups() {
     description,
     dataSources,
     ccpaPITag,
-    optInByDefault,
-    warningMessage,
     requiredMessage,
   }) {
     setFetching(true);
@@ -73,8 +71,6 @@ export function useDataPointGroups() {
         description,
         dataSources,
         ccpaPITag,
-        optInByDefault,
-        warningMessage,
         requiredMessage,
       }),
     });
