@@ -65,7 +65,7 @@ export async function createRequest({
         error,
         tx_details
       ) VALUES (
-        $1,
+        CASE WHEN $1::uuid IS NULL THEN gen_random_uuid() ELSE $1::uuid END,
         $2,
         $3,
         $4,
