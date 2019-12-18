@@ -43,7 +43,9 @@ export default async function userChoiceChangeCheck() {
   const updatedUseCase = useCases.find(uc => uc.id === useCase.id);
 
   if (updatedUseCase.isOptedIn === useCase.isOptedIn) {
-    return 'User choice change failed';
+    return `unable to change user choice, opted in value is ${
+      updatedUseCase.isOptedIn
+    } but expected ${!useCase.isOptedIn}`;
   }
   return null;
 }

@@ -23,13 +23,13 @@ async function runCheck(service, url) {
     }
 
     if (response.status >= 500) {
-      return `invalid status code received ${response.status} for health check on ${service}`;
+      return `invalid status code received (${response.status}) for health check on ${service}`;
     }
 
     if (response.status >= 400) {
-      return `invalid status code received ${
+      return `invalid status code received (${
         response.status
-      } for health check on ${service}: ${await response.text()}`; // eslint-disable-line no-await-in-loop
+      }) for health check on ${service}: ${await response.text()}`; // eslint-disable-line no-await-in-loop
     }
   }
 

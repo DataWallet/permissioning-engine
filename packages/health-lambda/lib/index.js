@@ -23,10 +23,12 @@ export default async function handler() {
       body: JSON.stringify({
         username: 'health-lambda',
         text: `${
-          errors.length === 1 ? `${errors.length} errors` : '1 error'
-        } occurred, these require immediate attention:
+          errors.length === 1
+            ? '1 error occurred, this requires'
+            : `${errors.length} errors occurred, these require`
+        } _immediate_ attention:
 
-${errors.map(e => `- ${e}`).join('\n')}`,
+${errors.map(e => `• ${e}`).join('\n')}`,
       }),
     });
   }
