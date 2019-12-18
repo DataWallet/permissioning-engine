@@ -84,9 +84,11 @@ async function handleRequest({
     companyId,
     correlationId,
     serviceName: 'custom',
-    dataPointGroupIds: dataPoints.map(x => x.id),
-    lookupData,
-    action,
+    metadata: {
+      dataPointGroupIds: dataPoints.map(x => x.id),
+      lookupData,
+      action,
+    },
   });
 
   if (action === ACTIONS.LOOKUP) {
@@ -164,17 +166,6 @@ async function handlePermissionChange({
 
   const externalId = UUIDV4();
   const requestId = UUIDV4();
-
-  await createPendingRequest({
-    externalId,
-    requestId,
-    serviceName: 'custom',
-    userId,
-    companyId,
-    correlationId,
-    useCaseId,
-    optIn,
-  });
 
   const payload = {
     optIn,

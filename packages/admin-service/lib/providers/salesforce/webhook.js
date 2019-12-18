@@ -305,5 +305,5 @@ ${new Date().toUTCString()}
     }),
   );
 
-  await fulfillPendingRequest({externalId, status});
+  await fulfillPendingRequest(externalId);
 }
