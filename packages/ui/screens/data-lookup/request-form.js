@@ -28,13 +28,13 @@ function isAddress(address) {
 function validateEmail(email) {
   return !email || isEmail(email)
     ? null
-    : 'Email should be of the form name@example.com';
+    : 'Please use this Email format: name@example.com';
 }
 
 function validatePhone(phone) {
   return !phone || isMobilePhone(phone, 'en-US', {strictMode: true})
     ? null
-    : 'Phone number should be of the form +1 (555) 555-1234';
+    : 'Please use this phone number format: +1 (555) 555-1234';
 }
 
 function validateAddress(address) {
