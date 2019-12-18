@@ -32,7 +32,7 @@ function validateEmail(email) {
 }
 
 function validatePhone(phone) {
-  return !phone || (isMobilePhone(phone) && phone[0] === '+')
+  return !phone || isMobilePhone(phone, 'en-US', {strictMode: true})
     ? null
     : 'Phone number should be of the form +1 (555) 555-1234';
 }
