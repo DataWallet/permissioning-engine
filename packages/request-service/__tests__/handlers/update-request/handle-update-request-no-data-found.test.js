@@ -5,6 +5,8 @@ import {CosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/cos
 import {STATUSES} from '@datawallet/constants/cosmos';
 import handleUpdateRequest from '../../../lib/handlers/update-request';
 import * as emailModule from '../../../lib/helpers/email';
+import * as getPublicDataModule from '../../../lib/helpers/company-data';
+import * as getPersonalizationModule from '../../../lib/helpers/company-personalization';
 import * as templatesModule from '../../../lib/helpers/templates';
 import * as userModel from '../../../lib/models/user';
 
@@ -17,7 +19,8 @@ test('no data found', async t => {
     id: 'id',
     companyId: 'companyId',
     date: new Date(),
-    emails: [{id: 'emailId'}],
+    emails: [{id: 'emailId', status: 'confirmed'}],
+    status: 'confirmed',
   };
   const getRequest = sinon
     .stub(userModel, 'getUser')
@@ -36,6 +39,12 @@ test('no data found', async t => {
   const sendEmail = sinon
     .stub(emailModule, 'default')
     .returns(Promise.resolve());
+
+  sinon.stub(getPublicDataModule, 'default').returns(Promise.resolve({}));
+  sinon.stub(getPersonalizationModule, 'default').returns(Promise.resolve({}));
+  sinon
+    .stub(getPersonalizationModule, 'getLogoImage')
+    .returns(Promise.resolve({}));
 
   const dataEmailBody = '+++ DATA EMAIL BODY +++';
   const dataEmail = sinon
