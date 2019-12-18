@@ -13415,7 +13415,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                 className="StyledText-sc-1sadyjn-0 ljHszR"
                 size="2em"
               >
-                Almost there! Please read and check the box in order to start the process.
+                Almost there! Read the declaration below and indicate your agreement to continue.
               </span>
               <div
                 className="StyledBox-sc-13pk1d4-0 emiJwI"
@@ -13456,7 +13456,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                 <span
                   className="StyledText-sc-1sadyjn-0 jLZAWR"
                 >
-                  I hereby declare under penalty of perjury that I am the consumer, whose personal information is subject of the request.
+                  I hereby declare under penalty of perjury that I am the consumer whose personal information is subject of the request.
                 </span>
               </div>
               <div
@@ -13505,6 +13505,16 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                     </span>
                   </button>
                 </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 eSLBeF"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 bfdaNJ"
+                  size="small"
+                >
+                  Disclaimer: you might not be able to download all of your data successfully if you request a data deletion first.
+                </span>
               </div>
             </div>
           </div>
