@@ -2,7 +2,6 @@ import React from 'react';
 import {render} from 'react-dom';
 import {IntlProvider} from 'react-intl';
 import {BrowserRouter as Router} from 'react-router-dom';
-import {Text} from 'grommet';
 
 import '@datawallet/ui/css/base.css';
 
@@ -24,7 +23,6 @@ prepareTranslationsMessages(translations).then(messages => {
     <IntlProvider
       messages={messages[navigator.language]}
       locale={navigator.language}
-      textComponent={Text}
       onError={() => {}}
     >
       <Router>
