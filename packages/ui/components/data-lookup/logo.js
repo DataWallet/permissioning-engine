@@ -1,19 +1,32 @@
 import React from 'react';
-import {Box} from 'grommet';
-import {string} from 'prop-types';
+import {Box, Image} from 'grommet';
+import {string, shape} from 'prop-types';
 
-const Logo = ({url, ...props}) => (
+const Logo = ({logo, ...props}) => (
   <Box
+    background={logo.background}
+    round
     width="240px"
-    height="150px"
-    flex={{shrink: 0}}
-    background={`url(${url})`}
+    height="153px"
+    align="center"
+    justify="center"
     {...props}
-  />
+  >
+    <Image
+      src={logo.image}
+      alt="Company's logo"
+      width="240px"
+      height="153px"
+      style={{borderRadius: '18px'}}
+    />
+  </Box>
 );
 
 Logo.propTypes = {
-  url: string.isRequired,
+  logo: shape({
+    background: string,
+    image: string,
+  }).isRequired,
 };
 
 export default Logo;
