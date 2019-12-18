@@ -14,7 +14,7 @@ const Header = () => (
           defaultMessage="Your data request"
           margin={{bottom: 'medium'}}
           size="2em"
-          weight="bold"
+          weight={500}
         />
         <FormattedText
           id="activity.subtitle"

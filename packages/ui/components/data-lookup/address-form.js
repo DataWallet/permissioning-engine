@@ -120,14 +120,14 @@ const AddressForm = ({addresses, errors, setAddresses, readOnly}) => {
                   id="address.title"
                   defaultMessage="Address"
                   size="21px"
-                  weight="bold"
+                  weight={500}
                 />
                 <FormattedText
                   id="address.optional"
                   defaultMessage="(optional)"
                   size="21px"
                   color="dark-2"
-                  weight="bold"
+                  weight={500}
                   margin={{left: 'small'}}
                 />
               </Box>

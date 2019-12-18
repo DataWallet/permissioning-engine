@@ -42,7 +42,7 @@ const EmailForm = ({emails, errors, setEmails, readOnly}) => {
                   defaultMessage="Email address"
                   margin={{bottom: 'small'}}
                   size="21px"
-                  weight="bold"
+                  weight={500}
                 />
                 <FormattedText
                   id="email.subtitle"
@@ -61,7 +61,7 @@ const EmailForm = ({emails, errors, setEmails, readOnly}) => {
                   id="email.primary"
                   defaultMessage="Use your primary email to check in on the progress of your request."
                   size="14px"
-                  weight="bold"
+                  weight={500}
                   color="dark-1"
                   margin={{bottom: 'medium'}}
                 />
