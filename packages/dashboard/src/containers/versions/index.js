@@ -35,7 +35,7 @@ const DEFAULT_DIFF = {
   settings: {},
 };
 const DEFAULT_DRAFT_JSON = {};
-function DeployContainer({history: {push: redirect}}) {
+function DeployContainer({match: {params}, history: {push: redirect}}) {
   const {notify} = Notification.useContainer();
   const {company} = Company.useContainer();
   const {categories, fetchCategories} = UseCaseCategories.useContainer();
@@ -77,7 +77,12 @@ function DeployContainer({history: {push: redirect}}) {
     fetchDataSources,
     fetchDataDisplayOrder,
   ]);
-  useInterval(() => fetchDrafts(), 5000);
+
+  useInterval(() => {
+    if (params.tab !== 'deploy') {
+      fetchDrafts();
+    }
+  }, 5000);
 
   useEffect(() => {
     if (company) {
