@@ -34,9 +34,18 @@ export const confirmEmail = async (link, companyId) => `
 </div>
 `;
 
-export const dataEmail = async (link, date, companyId) => {
+export const dataEmail = async (link, date, companyId, requestType) => {
   const start = format(date, DATE_FORMAT);
   const end = format(addMonths(date, 1), DATE_FORMAT);
+
+  let fragment;
+  if (requestType === 'delete') {
+    fragment = 'Your personal data has been deleted as requested.';
+  } else if (requestType === 'download') {
+    // TODO: don't show the "preference" part if the company has no use-cases
+    fragment =
+      'Click the button below to access your download copy, ask us to delete your data, or set preferences for how your data is used.';
+  }
 
   return `
     <div style="${styles.screen}">
@@ -48,7 +57,7 @@ export const dataEmail = async (link, date, companyId) => {
         </span>
 
         <span style="${styles.text} margin-bottom: 32px;">
-          The data lookup you requested on ${start} is ready. You can now choose to download a copy, ask us to delete your data, or set preferences for how your data is used.
+          The data request you submitted on ${start} has been fulfilled. ${fragment}
         </span>
 
         <span style="${styles.text} margin-bottom: 32px;">
@@ -63,9 +72,15 @@ export const dataEmail = async (link, date, companyId) => {
           ${(await getPublicData(companyId)).name} Support
         </span>
 
-        <a href="${link}" style="${styles.button}">
-          Manage your data
-        </a>
+        ${
+          requestType === 'download'
+            ? `
+          <a href="${link}" style="${styles.button}">
+            Manage your data
+          </a>
+        `
+            : ''
+        }
       </div>
     </div>
   `;
@@ -80,11 +95,11 @@ export const noDataEmail = async (date, companyId) => {
         <img src="${await getLogoImage(companyId)}" style="${styles.logo}" />
 
         <span style="${styles.title}">
-          Your data lookup
+          Your data request
         </span>
 
         <span style="${styles.text} margin-bottom: 32px;">
-          We didn’t find any data matching the records you sent on ${start}.
+          We didn’t find any data matching the records you submitted on ${start}.
         </span>
 
         <span style="${styles.text}">
@@ -108,11 +123,11 @@ export const errorEmail = async (link, date, companyId) => {
         <img src="${await getLogoImage(companyId)}" style="${styles.logo}" />
 
         <span style="${styles.title}">
-          Your data lookup
+          Your data request
         </span>
 
         <span style="${styles.text} margin-bottom: 32px;">
-          The data lookup you requested on ${start} failed. You may need to request another, this time providing more information.
+          The data request you requested on ${start} failed. You may need to request another, this time providing different information.
         </span>
 
         <span style="${styles.text}">
@@ -141,11 +156,11 @@ export const pendingEmail = async (date, companyId) => {
         <img src="${await getLogoImage(companyId)}" style="${styles.logo}" />
 
         <span style="${styles.title}">
-          Your data lookup
+          Your data request
         </span>
 
         <span style="${styles.text} margin-bottom: 32px;">
-          The data lookup you requested on ${start} is not yet complete. You will receive another email as soon as this status changes.
+          The data request you submitted on ${start} is not yet complete. You will receive another email as soon as its status changes.
         </span>
 
         <span style="${styles.text}">
@@ -170,11 +185,11 @@ export const continueFormEmail = async (link, date, companyId) => {
         <img src="${await getLogoImage(companyId)}" style="${styles.logo}" />
 
         <span style="${styles.title}">
-          Your data lookup
+          Your data request
         </span>
 
         <span style="${styles.text} margin-bottom: 32px;">
-          The data lookup you started on ${start} is still missing some information. Please use the button below to resume the process.
+          The data request you submitted on ${start} is still missing some information. Please use the button below to resume the process.
         </span>
 
         <span style="${styles.text}">
@@ -186,7 +201,7 @@ export const continueFormEmail = async (link, date, companyId) => {
         </span>
 
         <a href="${link}" style="${styles.button}">
-          Resume your lookup request
+          Resume your request
         </a>
       </div>
     </div>

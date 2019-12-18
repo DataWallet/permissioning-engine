@@ -1,11 +1,14 @@
 import React from 'react';
+import StoryRouter from 'storybook-react-router';
 import {storiesOf} from '@storybook/react';
 import Container from '@datawallet/ui/components/container';
 import Wait from '@datawallet/ui/screens/data-lookup/wait';
 import theme from '../../../utils/theme';
 
-storiesOf('Screens/Data Lookup', module).add('Waiting room', () => (
-  <Container boxBackground="light-1" theme={theme}>
-    <Wait companyName="Storybook Corp" />
-  </Container>
-));
+storiesOf('Screens/Data Lookup', module)
+  .addDecorator(StoryRouter())
+  .add('Waiting room', () => (
+    <Container boxBackground="light-1" theme={theme}>
+      <Wait companyName="Storybook Corp" />
+    </Container>
+  ));

@@ -13844,7 +13844,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
                 className="StyledText-sc-1sadyjn-0 ljHszR"
                 size="2em"
               >
-                To continue your data lookup please confirm all contact details below
+                To continue your data request please confirm all contact details below
               </span>
               <div
                 className="StyledBox-sc-13pk1d4-0 fkVmwz"
@@ -14214,8 +14214,21 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
       }
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 IzThr"
-      />
+        className="StyledBox-sc-13pk1d4-0 dUZRmH"
+      >
+        <img
+          alt="Company's logo"
+          className="StyledImage-ey4zx9-0 fmkmCl"
+          height="153px"
+          src="test-file-stub"
+          style={
+            Object {
+              "borderRadius": "18px",
+            }
+          }
+          width="240px"
+        />
+      </div>
       <div
         className="StyledBox-sc-13pk1d4-0 dzKXCZ"
       >
@@ -14240,13 +14253,13 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                   className="StyledText-sc-1sadyjn-0 lliGtG"
                   size="2em"
                 >
-                  To view your data lookup, enter your primary email address
+                  To view your data request, enter your primary email address
                 </span>
                 <span
                   className="StyledText-sc-1sadyjn-0 blZDcL"
                   size="large"
                 >
-                  We’ll email you a secure link to access your data lookup.
+                  We’ll email you a secure link to access your data request.
                 </span>
               </div>
             </div>
@@ -14388,8 +14401,21 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
       }
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 IzThr"
-      />
+        className="StyledBox-sc-13pk1d4-0 dUZRmH"
+      >
+        <img
+          alt="Company's logo"
+          className="StyledImage-ey4zx9-0 fmkmCl"
+          height="153px"
+          src="test-file-stub"
+          style={
+            Object {
+              "borderRadius": "18px",
+            }
+          }
+          width="240px"
+        />
+      </div>
       <div
         className="StyledBox-sc-13pk1d4-0 dzKXCZ"
       >
@@ -14420,13 +14446,13 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                   className="StyledText-sc-1sadyjn-0 gytByv"
                   size="large"
                 >
-                  If you think you might have data with us, you can ask us to take a look into our systems to check. If we find something we’ll give you options to download or delete your data.
+                  If you think you might have data with us, you can request us to take a look into our systems to check. You start by authenticating the data you submit for lookup and verification, and  then you can submit a request to download or delete the personal data we may on you.
                 </span>
                 <span
                   className="StyledText-sc-1sadyjn-0 bJFdyi"
                   size="large"
                 >
-                  If you’ve made a previous data lookup request you can check in on its progress too.
+                  If you’ve made a previous data request, you can check in on its progress too.
                 </span>
                 <div
                   className="StyledBox-sc-13pk1d4-0 kCHbcv sc-bwzfXH jjMsVw"
@@ -14444,7 +14470,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 hAoqWS"
                     >
-                      Request a data lookup
+                      Make a data request
                     </span>
                   </button>
                 </div>
@@ -16569,8 +16595,21 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
       }
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 IzThr"
-      />
+        className="StyledBox-sc-13pk1d4-0 dUZRmH"
+      >
+        <img
+          alt="Company's logo"
+          className="StyledImage-ey4zx9-0 fmkmCl"
+          height="153px"
+          src="test-file-stub"
+          style={
+            Object {
+              "borderRadius": "18px",
+            }
+          }
+          width="240px"
+        />
+      </div>
       <div
         className="StyledBox-sc-13pk1d4-0 dzKXCZ"
       >
@@ -16601,7 +16640,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                   className="StyledText-sc-1sadyjn-0 blZDcL"
                   size="large"
                 >
-                  A data lookup can take up to 45 days to complete. If we find data you’ll be able to choose to download a copy or request for us to delete it.
+                  A data request can take up to 45 days to complete. You will be notified of the fulfillment or rejection of your request.
                 </span>
               </div>
             </div>
@@ -16612,7 +16651,8 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                 className="StyledBox-sc-13pk1d4-0 cWkKuG"
               >
                 <a
-                  href="http://localhost:7777/no-account"
+                  href="/"
+                  onClick={[Function]}
                   style={
                     Object {
                       "textDecoration": "none",

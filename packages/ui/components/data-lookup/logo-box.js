@@ -19,7 +19,7 @@ const LogoBox = props => {
           <Logo
             margin={size === 'small' ? {bottom: 'large'} : {right: 'small'}}
             round="18px"
-            url={brandSettings.logo.image}
+            logo={brandSettings && brandSettings.logo}
           />
           <Box width={size === 'small' ? '100%' : '606px'} {...props} />
         </Box>

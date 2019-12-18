@@ -54,6 +54,7 @@ export async function sendRelevantEmail(request) {
       )}`,
       request.date,
       request.companyId,
+      request.requestType,
     );
   } else if (requestStatus === STATUSES.ERROR) {
     body = await errorEmail(
