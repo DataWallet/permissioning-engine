@@ -11,14 +11,16 @@ const Header = () => (
       <Box pad="large">
         <FormattedText
           id="activity.title"
-          defaultMessage="Request a Data Lookup"
+          defaultMessage="Your data request"
           margin={{bottom: 'medium'}}
           size="2em"
           weight="bold"
         />
         <FormattedText
           id="activity.subtitle"
-          defaultMessage="If you think you might have data with us, you can ask us to take a look into our systems to check. If we find something we’ll give you options to download or delete your data."
+          defaultMessage="
+          If you think you might have data with us, you can ask us to take a look into our systems to check. Please submit the information you’d like us to use to verify your identity within our systems.
+"
           size="large"
           color="dark-2"
           margin={{bottom: 'small'}}

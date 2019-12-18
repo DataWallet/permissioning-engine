@@ -39,7 +39,7 @@ const EmailForm = ({emails, errors, setEmails, readOnly}) => {
               <Box pad="large">
                 <FormattedText
                   id="email.title"
-                  defaultMessage="Email Address"
+                  defaultMessage="Email address"
                   margin={{bottom: 'small'}}
                   size="21px"
                   weight="bold"

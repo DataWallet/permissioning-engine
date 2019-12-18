@@ -19,7 +19,7 @@ const EmailShortcuts = () => (
             width="100px"
             label={
               <a
-                href="mailto:https://www.americanhomes4rent.com/contact"
+                href="https://www.americanhomes4rent.com/contact"
                 target="blank"
                 style={{textDecoration: 'none'}}
               >

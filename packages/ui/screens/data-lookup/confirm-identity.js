@@ -142,7 +142,7 @@ const ConfirmIdentity = ({
             {showWarning && (
               <FormattedText
                 id="confirm.warning"
-                defaultMessage={`In order to start a lookup, please provide at least ${MIN_DATA_POINTS} identifyable pieces of information about yourself – AKA data points – by clicking the + button below.`}
+                defaultMessage={`In order to start a request, please provide at least ${MIN_DATA_POINTS} identifiable pieces of information by clicking the + button below. (Two of the same type, like email, counts as 2 pieces.)`}
                 margin={{bottom: 'medium'}}
                 color="primary"
               />
