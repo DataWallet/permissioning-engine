@@ -3,6 +3,15 @@ import {deepMerge} from 'grommet/utils';
 import pickBy from 'lodash/pickBy';
 import mapValues from 'lodash/mapValues';
 
+/**
+ *
+ * @param {Symbol} symbol
+ * polyfill Symbol.prototype.description ish
+ */
+const description = symbol => {
+  return symbol.toString().slice(7, -1);
+};
+
 const babyBlue = '#0089F5';
 
 const REPLACEMENTS = {
@@ -182,10 +191,9 @@ const wellKnownReplacer = (object, replacements) => {
   if (Array.isArray(object)) {
     return object;
   }
-
   return mapValues(object, value => {
     if (typeof value === 'symbol') {
-      return replacements[value.description];
+      return replacements[description(value)];
     }
     return wellKnownReplacer(value, replacements);
   });
