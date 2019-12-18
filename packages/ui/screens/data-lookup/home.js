@@ -58,14 +58,14 @@ const Home = ({
             />
             <FormattedText
               id="home.subtitle1"
-              defaultMessage="If you think you might have data with us, you can ask us to take a look into our systems to check. If we find something we’ll give you options to download or delete your data."
+              defaultMessage="If you think you might have data with us, you can request us to take a look into our systems to check. You start by authenticating the data you submit for lookup and verification, and  then you can submit a request to download or delete the personal data we may on you."
               size="large"
               color="dark-2"
               margin={{bottom: 'small'}}
             />
             <FormattedText
               id="home.subtitle2"
-              defaultMessage="If you’ve made a previous data lookup request you can check in on its progress too."
+              defaultMessage="If you’ve made a previous data request, you can check in on its progress too."
               size="large"
               color="dark-2"
               margin={{bottom: 'large'}}
@@ -78,7 +78,7 @@ const Home = ({
               label={
                 <FormattedText
                   id="home.btn.request"
-                  defaultMessage="Request a data lookup"
+                  defaultMessage="Make a data request"
                   color="light-1"
                 />
               }

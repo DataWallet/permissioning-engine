@@ -19,14 +19,14 @@ const ExistingRequest = ({loading, error, onCancel, onContinue, prevEmail}) => {
           <Box pad={{horizontal: 'large'}}>
             <FormattedText
               id="existing.title"
-              defaultMessage="To view your data lookup, enter your primary email address"
+              defaultMessage="To view your data request, enter your primary email address"
               margin={{bottom: 'small'}}
               size="2em"
               weight="bold"
             />
             <FormattedText
               id="existing.subtitle"
-              defaultMessage="We’ll email you a secure link to access your data lookup."
+              defaultMessage="We’ll email you a secure link to access your data request."
               size="large"
               color="dark-2"
             />

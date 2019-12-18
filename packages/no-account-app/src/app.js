@@ -1,5 +1,7 @@
 import React from 'react';
+import {Helmet} from 'react-helmet';
 import {Route} from 'react-router-dom';
+import {injectIntl} from 'react-intl';
 
 import Container from '@datawallet/ui/components/data-lookup/container';
 import Wait from '@datawallet/ui/screens/data-lookup/wait';
@@ -15,7 +17,7 @@ import CheckEmail from './screens/check-email';
 import CheckPhone from './screens/check-phone';
 import ConfirmIdentity from './screens/confirm-identity';
 
-const App = () => {
+const App = ({intl}) => {
   const {publicData} = Company.useContainer();
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
@@ -30,6 +32,16 @@ const App = () => {
       }}
       minBoxHeight="100vh"
     >
+      <Helmet
+        title={intl.formatMessage({
+          id: 'app.title',
+          defaultMessage: 'Your Data and {companyName}',
+          values: {
+            companyName: publicData && publicData.name,
+          },
+        })}
+      />
+
       <Route exact path="/" component={Home} />
 
       <Route path="/existing/:email?" component={Existing} />
@@ -50,4 +62,4 @@ const App = () => {
   );
 };
 
-export default App;
+export default injectIntl(App);

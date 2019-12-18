@@ -115,7 +115,7 @@ const ConfirmIdentity = ({
   }
 
   let message =
-    'To continue your data lookup please confirm all contact details below';
+    'To continue your data request please confirm all contact details below';
   if (isReady) {
     if (signed) {
       message =
