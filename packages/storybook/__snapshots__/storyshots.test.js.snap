@@ -13076,11 +13076,21 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                   onMouseOver={[Function]}
                   type="button"
                 >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                  <a
+                    href="mailto:https://www.americanhomes4rent.com/contact"
+                    style={
+                      Object {
+                        "textDecoration": "none",
+                      }
+                    }
+                    target="blank"
                   >
-                    Help
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      Help
+                    </span>
+                  </a>
                 </button>
               </div>
               <div
@@ -13253,11 +13263,21 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                   onMouseOver={[Function]}
                   type="button"
                 >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                  <a
+                    href="mailto:https://www.americanhomes4rent.com/contact"
+                    style={
+                      Object {
+                        "textDecoration": "none",
+                      }
+                    }
+                    target="blank"
                   >
-                    Help
-                  </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      Help
+                    </span>
+                  </a>
                 </button>
               </div>
               <div
