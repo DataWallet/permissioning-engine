@@ -1,5 +1,3 @@
-import {createHash} from 'crypto';
-
 import {query} from '@datawallet/common/node/postgres/query';
 
 import {STATUSES} from '@datawallet/constants/cosmos';
@@ -8,14 +6,6 @@ import generateCode from '../helpers/code';
 
 export const PENDING = 'pending';
 export const CONFIRMED = 'confirmed';
-
-function generateId(email) {
-  const id = createHash('sha512')
-    .update(email)
-    .digest('hex');
-
-  return id;
-}
 
 /**
  * @typedef {{
@@ -91,8 +81,13 @@ export const getUser = async userId => {
  */
 export const getUserByEmail = async email => {
   const result = await query(
-    `SELECT * FROM ${postgresSchema}users WHERE emails[1]->>'id' = $1`,
-    [generateId(email)],
+    `SELECT *
+     FROM ${postgresSchema}users
+     WHERE emails[1]->>'id' = $1
+     ORDER BY date DESC
+     LIMIT 1
+    `,
+    [email],
   );
   return userDto(result.rows[0]);
 };

@@ -2,17 +2,25 @@ import jsonwebtoken from 'jsonwebtoken';
 
 import {CosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
-import {FRONT_END_URL as permissionSettingsFrontendURL} from '@datawallet/constants/urls';
+import {
+  FRONT_END_URL as permissionSettingsFrontendURL,
+  NO_ACCOUNT_FRONT_END_URL as noAccountFrontendURL,
+} from '@datawallet/constants/urls';
 import {STATUSES} from '@datawallet/constants/cosmos';
 import {gmFakePrivateKey} from '@datawallet/common/utils/keys';
 
-import {getUser as getRequest, updateUserColumn} from '../models/user';
+import {
+  getUser as getRequest,
+  updateUserColumn,
+  CONFIRMED,
+} from '../models/user';
 import sendEmail from '../helpers/email';
 import {
   dataEmail,
   noDataEmail,
   errorEmail,
   pendingEmail,
+  continueFormEmail,
 } from '../helpers/templates';
 
 /**
@@ -20,11 +28,17 @@ import {
  * @param {import('../models/user').User} request
  */
 export async function sendRelevantEmail(request) {
-  const {emails, requestStatus: status} = request;
+  const {emails, requestStatus, status} = request;
   const email = emails[0].id;
-  let body;
 
-  if (status === STATUSES.DATA_FOUND || status === STATUSES.DOWNLOAD_READY) {
+  let body;
+  if (status !== CONFIRMED) {
+    const link = `${noAccountFrontendURL}/confirm-identity/${request.id}?cid=${request.companyId}`;
+    body = await continueFormEmail(link, request.date, request.companyId);
+  } else if (
+    requestStatus === STATUSES.DATA_FOUND ||
+    requestStatus === STATUSES.DOWNLOAD_READY
+  ) {
     body = await dataEmail(
       `${permissionSettingsFrontendURL}/home?id_token=${jsonwebtoken.sign(
         {
@@ -41,7 +55,7 @@ export async function sendRelevantEmail(request) {
       request.date,
       request.companyId,
     );
-  } else if (status === STATUSES.ERROR) {
+  } else if (requestStatus === STATUSES.ERROR) {
     body = await errorEmail(
       `${permissionSettingsFrontendURL}/home?id_token=${jsonwebtoken.sign(
         {
@@ -58,7 +72,7 @@ export async function sendRelevantEmail(request) {
       request.date,
       request.companyId,
     );
-  } else if (status === STATUSES.PENDING) {
+  } else if (requestStatus === STATUSES.PENDING) {
     body = await pendingEmail(request.date, request.companyId);
   } else {
     body = await noDataEmail(request.date, request.companyId);
