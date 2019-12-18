@@ -6,7 +6,7 @@ import Existing from '@datawallet/ui/screens/data-lookup/existing-request';
 
 import {askDataResults} from '../services/data-lookup';
 
-const ExistingContainer = ({history}) => {
+const ExistingContainer = ({history, match}) => {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -33,6 +33,7 @@ const ExistingContainer = ({history}) => {
       <Back url="/" />
       <Existing
         error={error}
+        prevEmail={match.params.email}
         loading={loading}
         onCancel={() => history.push('/')}
         onContinue={onContinue}

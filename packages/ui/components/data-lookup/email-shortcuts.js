@@ -6,61 +6,51 @@ import FormattedText from '../formatted-text';
 
 const EmailShortcuts = () => (
   <ResponsiveContext.Consumer>
-    {size => (
-      <Box
-        direction="row"
-        justify="between"
-        pad="large"
-        border={{side: 'top', color: 'light-3', size: '1px'}}
-      >
-        {size === 'small' ? null : (
+    <Box
+      direction="row"
+      justify="end"
+      pad="large"
+      border={{side: 'top', color: 'light-3', size: '1px'}}
+    >
+      <Box direction="row">
+        <a
+          href="https://outlook.live.com/"
+          target="blank"
+          style={{textDecoration: 'none'}}
+        >
           <Button
-            outline
+            primary
             width="100px"
-            label={<FormattedText id="email.btn.help" defaultMessage="Help" />}
+            margin={{right: 'medium'}}
+            label={
+              <FormattedText
+                id="email.btn.outlook"
+                defaultMessage="Outlook"
+                color="light-1"
+              />
+            }
           />
-        )}
+        </a>
 
-        <Box direction="row">
-          <a
-            href="https://outlook.live.com/"
-            target="blank"
-            style={{textDecoration: 'none'}}
-          >
-            <Button
-              primary
-              width="100px"
-              margin={{right: 'medium'}}
-              label={
-                <FormattedText
-                  id="email.btn.outlook"
-                  defaultMessage="Outlook"
-                  color="light-1"
-                />
-              }
-            />
-          </a>
-
-          <a
-            href="https://mail.google.com"
-            target="blank"
-            style={{textDecoration: 'none'}}
-          >
-            <Button
-              primary
-              width="100px"
-              label={
-                <FormattedText
-                  id="email.btn.gmail"
-                  defaultMessage="Gmail"
-                  color="light-1"
-                />
-              }
-            />
-          </a>
-        </Box>
+        <a
+          href="https://mail.google.com"
+          target="blank"
+          style={{textDecoration: 'none'}}
+        >
+          <Button
+            primary
+            width="100px"
+            label={
+              <FormattedText
+                id="email.btn.gmail"
+                defaultMessage="Gmail"
+                color="light-1"
+              />
+            }
+          />
+        </a>
       </Box>
-    )}
+    </Box>
   </ResponsiveContext.Consumer>
 );
 
