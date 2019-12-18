@@ -10,7 +10,7 @@ export default async function checkExisting(req, res) {
 
   try {
     const user = await getUserByEmail(email);
-    if (user && user.status === CONFIRMED) {
+    if (user && user.emails && user.emails[0].status === CONFIRMED) {
       await sendRelevantEmail(user);
     }
   } catch (e) {

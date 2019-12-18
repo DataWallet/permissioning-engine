@@ -13077,7 +13077,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                   type="button"
                 >
                   <a
-                    href="mailto:https://www.americanhomes4rent.com/contact"
+                    href="https://www.americanhomes4rent.com/contact"
                     style={
                       Object {
                         "textDecoration": "none",
@@ -13264,7 +13264,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                   type="button"
                 >
                   <a
-                    href="mailto:https://www.americanhomes4rent.com/contact"
+                    href="https://www.americanhomes4rent.com/contact"
                     style={
                       Object {
                         "textDecoration": "none",
@@ -13415,7 +13415,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                 className="StyledText-sc-1sadyjn-0 ljHszR"
                 size="2em"
               >
-                Almost there! Please read and check the box in order to start the process.
+                Almost there! Read the declaration below and indicate your agreement to continue.
               </span>
               <div
                 className="StyledBox-sc-13pk1d4-0 emiJwI"
@@ -13456,7 +13456,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                 <span
                   className="StyledText-sc-1sadyjn-0 jLZAWR"
                 >
-                  I hereby declare under penalty of perjury that I am the consumer, whose personal information is subject of the request.
+                  I hereby declare under penalty of perjury that I am the consumer whose personal information is subject of the request.
                 </span>
               </div>
               <div
@@ -13505,6 +13505,16 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                     </span>
                   </button>
                 </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 eSLBeF"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 bfdaNJ"
+                  size="small"
+                >
+                  Disclaimer: you might not be able to download all of your data successfully if you request a data deletion first.
+                </span>
               </div>
             </div>
           </div>
@@ -14982,16 +14992,17 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
               className="StyledBox-sc-13pk1d4-0 iYAKkG"
             >
               <span
-                className="StyledText-sc-1sadyjn-0 ljHszR"
+                className="StyledText-sc-1sadyjn-0 eQvusY"
                 size="2em"
               >
-                Request a Data Lookup
+                Your data request
               </span>
               <span
                 className="StyledText-sc-1sadyjn-0 gytByv"
                 size="large"
               >
-                If you think you might have data with us, you can ask us to take a look into our systems to check. If we find something we’ll give you options to download or delete your data.
+                 If you think you might have data with us, you can ask us to take a look into our systems to check. Please submit the information you’d like us to use to verify your identity within our systems.
+
               </span>
               <span
                 className="StyledText-sc-1sadyjn-0 byYBMa"
@@ -15024,10 +15035,10 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                 className="StyledBox-sc-13pk1d4-0 iYAKkG"
               >
                 <span
-                  className="StyledText-sc-1sadyjn-0 dKhuWp"
+                  className="StyledText-sc-1sadyjn-0 lpbcOl"
                   size="21px"
                 >
-                  Email Address
+                  Email address
                 </span>
                 <span
                   className="StyledText-sc-1sadyjn-0 gQRgzj"
@@ -15040,7 +15051,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                 className="StyledBox-sc-13pk1d4-0 jIDUiH"
               >
                 <span
-                  className="StyledText-sc-1sadyjn-0 jCtjeB"
+                  className="StyledText-sc-1sadyjn-0 eULgJh"
                   size="14px"
                 >
                   Use your primary email to check in on the progress of your request.
@@ -15140,13 +15151,13 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                   className="StyledBox-sc-13pk1d4-0 bVKFSc"
                 >
                   <span
-                    className="StyledText-sc-1sadyjn-0 bDEmrL"
+                    className="StyledText-sc-1sadyjn-0 ckdbwM"
                     size="21px"
                   >
                     Phone number
                   </span>
                   <span
-                    className="StyledText-sc-1sadyjn-0 soHsX"
+                    className="StyledText-sc-1sadyjn-0 ddSItj"
                     size="21px"
                   >
                     (optional)
@@ -15252,13 +15263,13 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                   className="StyledBox-sc-13pk1d4-0 bVKFSc"
                 >
                   <span
-                    className="StyledText-sc-1sadyjn-0 bDEmrL"
+                    className="StyledText-sc-1sadyjn-0 ckdbwM"
                     size="21px"
                   >
                     Address
                   </span>
                   <span
-                    className="StyledText-sc-1sadyjn-0 soHsX"
+                    className="StyledText-sc-1sadyjn-0 ddSItj"
                     size="21px"
                   >
                     (optional)
@@ -15514,16 +15525,17 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
               className="StyledBox-sc-13pk1d4-0 iYAKkG"
             >
               <span
-                className="StyledText-sc-1sadyjn-0 ljHszR"
+                className="StyledText-sc-1sadyjn-0 eQvusY"
                 size="2em"
               >
-                Request a Data Lookup
+                Your data request
               </span>
               <span
                 className="StyledText-sc-1sadyjn-0 gytByv"
                 size="large"
               >
-                If you think you might have data with us, you can ask us to take a look into our systems to check. If we find something we’ll give you options to download or delete your data.
+                 If you think you might have data with us, you can ask us to take a look into our systems to check. Please submit the information you’d like us to use to verify your identity within our systems.
+
               </span>
               <span
                 className="StyledText-sc-1sadyjn-0 byYBMa"
@@ -15556,10 +15568,10 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                 className="StyledBox-sc-13pk1d4-0 iYAKkG"
               >
                 <span
-                  className="StyledText-sc-1sadyjn-0 dKhuWp"
+                  className="StyledText-sc-1sadyjn-0 lpbcOl"
                   size="21px"
                 >
-                  Email Address
+                  Email address
                 </span>
                 <span
                   className="StyledText-sc-1sadyjn-0 gQRgzj"
@@ -15572,7 +15584,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                 className="StyledBox-sc-13pk1d4-0 jIDUiH"
               >
                 <span
-                  className="StyledText-sc-1sadyjn-0 jCtjeB"
+                  className="StyledText-sc-1sadyjn-0 eULgJh"
                   size="14px"
                 >
                   Use your primary email to check in on the progress of your request.
@@ -15667,13 +15679,13 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                   className="StyledBox-sc-13pk1d4-0 bVKFSc"
                 >
                   <span
-                    className="StyledText-sc-1sadyjn-0 bDEmrL"
+                    className="StyledText-sc-1sadyjn-0 ckdbwM"
                     size="21px"
                   >
                     Phone number
                   </span>
                   <span
-                    className="StyledText-sc-1sadyjn-0 soHsX"
+                    className="StyledText-sc-1sadyjn-0 ddSItj"
                     size="21px"
                   >
                     (optional)
@@ -15779,13 +15791,13 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                   className="StyledBox-sc-13pk1d4-0 bVKFSc"
                 >
                   <span
-                    className="StyledText-sc-1sadyjn-0 bDEmrL"
+                    className="StyledText-sc-1sadyjn-0 ckdbwM"
                     size="21px"
                   >
                     Address
                   </span>
                   <span
-                    className="StyledText-sc-1sadyjn-0 soHsX"
+                    className="StyledText-sc-1sadyjn-0 ddSItj"
                     size="21px"
                   >
                     (optional)
@@ -16041,16 +16053,17 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
               className="StyledBox-sc-13pk1d4-0 iYAKkG"
             >
               <span
-                className="StyledText-sc-1sadyjn-0 ljHszR"
+                className="StyledText-sc-1sadyjn-0 eQvusY"
                 size="2em"
               >
-                Request a Data Lookup
+                Your data request
               </span>
               <span
                 className="StyledText-sc-1sadyjn-0 gytByv"
                 size="large"
               >
-                If you think you might have data with us, you can ask us to take a look into our systems to check. If we find something we’ll give you options to download or delete your data.
+                 If you think you might have data with us, you can ask us to take a look into our systems to check. Please submit the information you’d like us to use to verify your identity within our systems.
+
               </span>
               <span
                 className="StyledText-sc-1sadyjn-0 byYBMa"
@@ -16083,10 +16096,10 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                 className="StyledBox-sc-13pk1d4-0 iYAKkG"
               >
                 <span
-                  className="StyledText-sc-1sadyjn-0 dKhuWp"
+                  className="StyledText-sc-1sadyjn-0 lpbcOl"
                   size="21px"
                 >
-                  Email Address
+                  Email address
                 </span>
                 <span
                   className="StyledText-sc-1sadyjn-0 gQRgzj"
@@ -16099,7 +16112,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                 className="StyledBox-sc-13pk1d4-0 jIDUiH"
               >
                 <span
-                  className="StyledText-sc-1sadyjn-0 jCtjeB"
+                  className="StyledText-sc-1sadyjn-0 eULgJh"
                   size="14px"
                 >
                   Use your primary email to check in on the progress of your request.
@@ -16194,13 +16207,13 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                   className="StyledBox-sc-13pk1d4-0 bVKFSc"
                 >
                   <span
-                    className="StyledText-sc-1sadyjn-0 bDEmrL"
+                    className="StyledText-sc-1sadyjn-0 ckdbwM"
                     size="21px"
                   >
                     Phone number
                   </span>
                   <span
-                    className="StyledText-sc-1sadyjn-0 soHsX"
+                    className="StyledText-sc-1sadyjn-0 ddSItj"
                     size="21px"
                   >
                     (optional)
@@ -16306,13 +16319,13 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                   className="StyledBox-sc-13pk1d4-0 bVKFSc"
                 >
                   <span
-                    className="StyledText-sc-1sadyjn-0 bDEmrL"
+                    className="StyledText-sc-1sadyjn-0 ckdbwM"
                     size="21px"
                   >
                     Address
                   </span>
                   <span
-                    className="StyledText-sc-1sadyjn-0 soHsX"
+                    className="StyledText-sc-1sadyjn-0 ddSItj"
                     size="21px"
                   >
                     (optional)

@@ -119,10 +119,10 @@ const ConfirmIdentity = ({
   if (isReady) {
     if (signed) {
       message =
-        'Looks good! Press continue to start the process. It can take up to 45 days.';
+        'Looks good! Press either button to start the process. It can take up to 45 days.';
     } else {
       message =
-        'Almost there! Please read and check the box in order to start the process.';
+        'Almost there! Read the declaration below and indicate your agreement to continue.';
     }
   }
 
@@ -142,7 +142,7 @@ const ConfirmIdentity = ({
             {showWarning && (
               <FormattedText
                 id="confirm.warning"
-                defaultMessage={`In order to start a lookup, please provide at least ${MIN_DATA_POINTS} identifyable pieces of information about yourself – AKA data points – by clicking the + button below.`}
+                defaultMessage={`In order to start a request, please provide at least ${MIN_DATA_POINTS} identifiable pieces of information by clicking the + button below. (Two of the same type, like email, counts as 2 pieces.)`}
                 margin={{bottom: 'medium'}}
                 color="primary"
               />
@@ -161,7 +161,7 @@ const ConfirmIdentity = ({
                 />
                 <FormattedText
                   id="modal.confirm.double"
-                  defaultMessage="I hereby declare under penalty of perjury that I am the consumer, whose personal information is subject of the request."
+                  defaultMessage="I hereby declare under penalty of perjury that I am the consumer whose personal information is subject of the request."
                 />
               </Box>
             )}
@@ -193,6 +193,15 @@ const ConfirmIdentity = ({
                 }
               />
             </Box>
+            {isReady && (
+              <Box pad={{top: 'medium'}}>
+                <FormattedText
+                  id="modal.confirm.disclaimer"
+                  size="small"
+                  defaultMessage="Disclaimer: you might not be able to download all of your data successfully if you request a data deletion first."
+                />
+              </Box>
+            )}
           </Box>
         )}
         render={() => (

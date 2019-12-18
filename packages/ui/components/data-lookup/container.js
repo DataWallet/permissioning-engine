@@ -21,7 +21,7 @@ const RequestContainer = ({children, ...props}) => (
       style={{position: 'fixed', bottom: 24, right: 24}}
       label={
         <a
-          href="mailto:https://www.americanhomes4rent.com/contact"
+          href="https://www.americanhomes4rent.com/contact"
           target="blank"
           style={{textDecoration: 'none'}}
         >
