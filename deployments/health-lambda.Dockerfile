@@ -10,7 +10,6 @@ WORKDIR /usr/src/app
 COPY package.json lerna.json ./
 COPY yarn.lock ./
 COPY ./packages/health-lambda ./packages/health-lambda
-COPY ./packages/common ./packages/common
 COPY ./packages/constants ./packages/constants
 COPY ./packages/bus-stop ./packages/bus-stop
 
