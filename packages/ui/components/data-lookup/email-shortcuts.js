@@ -17,7 +17,15 @@ const EmailShortcuts = () => (
           <Button
             outline
             width="100px"
-            label={<FormattedText id="email.btn.help" defaultMessage="Help" />}
+            label={
+              <a
+                href="mailto:https://www.americanhomes4rent.com/contact"
+                target="blank"
+                style={{textDecoration: 'none'}}
+              >
+                <FormattedText id="email.btn.help" defaultMessage="Help" />
+              </a>
+            }
           />
         )}
 

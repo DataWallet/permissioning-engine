@@ -32,7 +32,7 @@ const App = () => {
     >
       <Route exact path="/" component={Home} />
 
-      <Route path="/existing" component={Existing} />
+      <Route path="/existing/:email?" component={Existing} />
       <Route path="/check-existing" component={CheckExisting} />
 
       <Route path="/request-form" component={RequestForm} />

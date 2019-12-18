@@ -8,8 +8,8 @@ import Button from '../../components/button';
 import FormField from '../../components/form-field';
 import LogoBox from '../../components/data-lookup/logo-box';
 
-const ExistingRequest = ({loading, error, onCancel, onContinue}) => {
-  const [email, setEmail] = useState('');
+const ExistingRequest = ({loading, error, onCancel, onContinue, prevEmail}) => {
+  const [email, setEmail] = useState(prevEmail);
 
   return (
     <LogoBox>
@@ -89,11 +89,13 @@ ExistingRequest.propTypes = {
   loading: PropTypes.bool,
   onCancel: PropTypes.func.isRequired,
   onContinue: PropTypes.func.isRequired,
+  prevEmail: PropTypes.string,
 };
 
 ExistingRequest.defaultProps = {
   error: null,
   loading: false,
+  prevEmail: '',
 };
 
 export default ExistingRequest;

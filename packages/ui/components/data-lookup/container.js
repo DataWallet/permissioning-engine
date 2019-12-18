@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import Container from '../container';
 import Button from '../button';
 import FormattedText from '../formatted-text';
+import Container from '../container';
 
 const RequestContainer = ({children, ...props}) => (
   <Container
@@ -14,13 +14,20 @@ const RequestContainer = ({children, ...props}) => (
     style={{backgroundAttachment: 'fixed', position: 'relative'}}
   >
     {children}
-
     <Button
       color="light-1"
       size="small"
       alignSelf="end"
       style={{position: 'fixed', bottom: 24, right: 24}}
-      label={<FormattedText id="container.btn.help" defaultMessage="Help" />}
+      label={
+        <a
+          href="mailto:https://www.americanhomes4rent.com/contact"
+          target="blank"
+          style={{textDecoration: 'none'}}
+        >
+          <FormattedText id="container.btn.help" defaultMessage="Help" />
+        </a>
+      }
     />
   </Container>
 );
