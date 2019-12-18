@@ -14214,8 +14214,21 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
       }
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 IzThr"
-      />
+        className="StyledBox-sc-13pk1d4-0 dUZRmH"
+      >
+        <img
+          alt="Company's logo"
+          className="StyledImage-ey4zx9-0 fmkmCl"
+          height="153px"
+          src="test-file-stub"
+          style={
+            Object {
+              "borderRadius": "18px",
+            }
+          }
+          width="240px"
+        />
+      </div>
       <div
         className="StyledBox-sc-13pk1d4-0 dzKXCZ"
       >
@@ -14388,8 +14401,21 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
       }
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 IzThr"
-      />
+        className="StyledBox-sc-13pk1d4-0 dUZRmH"
+      >
+        <img
+          alt="Company's logo"
+          className="StyledImage-ey4zx9-0 fmkmCl"
+          height="153px"
+          src="test-file-stub"
+          style={
+            Object {
+              "borderRadius": "18px",
+            }
+          }
+          width="240px"
+        />
+      </div>
       <div
         className="StyledBox-sc-13pk1d4-0 dzKXCZ"
       >
@@ -16569,8 +16595,21 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
       }
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 IzThr"
-      />
+        className="StyledBox-sc-13pk1d4-0 dUZRmH"
+      >
+        <img
+          alt="Company's logo"
+          className="StyledImage-ey4zx9-0 fmkmCl"
+          height="153px"
+          src="test-file-stub"
+          style={
+            Object {
+              "borderRadius": "18px",
+            }
+          }
+          width="240px"
+        />
+      </div>
       <div
         className="StyledBox-sc-13pk1d4-0 dzKXCZ"
       >
@@ -16612,7 +16651,8 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                 className="StyledBox-sc-13pk1d4-0 cWkKuG"
               >
                 <a
-                  href="http://localhost:7777/no-account"
+                  href="/"
+                  onClick={[Function]}
                   style={
                     Object {
                       "textDecoration": "none",
