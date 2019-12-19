@@ -224,7 +224,7 @@ export async function getAllByUserId(
 }
 
 export async function getUseCasesForDataPointGroupIds(
-  {dataPointGroupIds},
+  {dataPointGroupIds, companyId},
   query = defaultQuery,
 ) {
   const result = await query(
@@ -238,8 +238,15 @@ export async function getUseCasesForDataPointGroupIds(
       WHERE dpg.public_id IN ${transformTuplesToParamTokens([
         dataPointGroupIds,
       ])}
+      AND uc.version_id = (
+        SELECT versions.id
+        FROM ${postgresSchema}versions
+        WHERE versions.company_id = $${dataPointGroupIds.length + 1}
+        ORDER BY created_at DESC
+        LIMIT 1
+      )
     `,
-    dataPointGroupIds,
+    [...dataPointGroupIds, companyId],
   );
 
   return result.rows.map(useCase);
