@@ -8,7 +8,8 @@ import Button from '../../components/button';
 import Header from '../../components/data-lookup/header';
 import EmailForm from '../../components/data-lookup/email-form';
 import PhoneForm from '../../components/data-lookup/phone-form';
-import AddressForm from '../../components/data-lookup/address-form';
+// import AddressForm from '../../components/data-lookup/address-form';
+import IdentityForm from '../../components/data-lookup/identity-form';
 import FormattedText from '../../components/formatted-text';
 
 function checkErrors(list, validate) {
@@ -34,7 +35,7 @@ function validateEmail(email) {
 function validatePhone(phone) {
   return !phone || isMobilePhone(phone, 'any', {strictMode: true})
     ? null
-    : 'Please use this phone number format: +1 (555) 555-1234';
+    : 'Please include “+”, your country code (1 for US numbers), and then all digits with or without spaces.';
 }
 
 function validateAddress(address) {
@@ -47,12 +48,21 @@ function validateAddress(address) {
 const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
   const [formEmails, setEmails] = useState(emails);
   const [formPhones, setPhones] = useState(phones);
-  const [addresses, setAddresses] = useState([{}]);
+  const [addresses, setAddresses] = useState([{}]); // eslint-disable-line
+  const [identity, setIdentity] = useState({
+    firstName: '',
+    middleNames: '',
+    lastName: '',
+  });
 
   const [errors, setErrors] = useState({
-    emails: [null],
-    phones: [null],
-    addresses: [null],
+    emails: [],
+    phones: [],
+    addresses: [],
+    identity: {
+      firstName: null,
+      lastName: null,
+    },
   });
 
   function submit() {
@@ -60,12 +70,19 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
       emails: checkErrors(formEmails, validateEmail),
       phones: checkErrors(formPhones, validatePhone),
       addresses: checkErrors(addresses, validateAddress),
+      identity: {
+        firstName: !identity.firstName ? 'Your first name is required' : null,
+        lastName: !identity.lastName ? 'Your last name is required' : null,
+      },
     };
 
-    // primary email is required
     currentErrors.emails[0] = !formEmails[0]
       ? 'Primary email is required'
       : currentErrors.emails[0];
+
+    currentErrors.phones[0] = !formPhones[0]
+      ? 'At least one phone number is required'
+      : currentErrors.phones[0];
 
     setErrors(currentErrors);
 
@@ -74,6 +91,7 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
         emails: formEmails.filter(Boolean),
         phones: formPhones.filter(Boolean),
         addresses: addresses.filter(isAddress),
+        identity,
       });
     }
   }
@@ -94,10 +112,16 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
         setPhones={setPhones}
       />
 
-      <AddressForm
+      {/* <AddressForm
         addresses={addresses}
         errors={errors.addresses}
         setAddresses={setAddresses}
+      /> */}
+
+      <IdentityForm
+        identity={identity}
+        errors={errors.identity}
+        setIdentity={setIdentity}
       />
 
       <Button

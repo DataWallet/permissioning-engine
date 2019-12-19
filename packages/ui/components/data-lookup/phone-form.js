@@ -41,14 +41,6 @@ const PhoneForm = ({phones, errors, setPhones, readOnly}) => {
                   size="21px"
                   weight={500}
                 />
-                <FormattedText
-                  id="phone.optional"
-                  defaultMessage="(optional)"
-                  size="21px"
-                  color="dark-2"
-                  weight={500}
-                  margin={{left: 'small'}}
-                />
               </Box>
               <FormattedText
                 id="phone.subtitle"

@@ -16,6 +16,11 @@ const ConfirmIdentityContainer = ({history, match}) => {
   const [emails, setEmails] = useState([]);
   const [phones, setPhones] = useState([]);
   const [addresses, setAddresses] = useState([]);
+  const [identity, setIdentity] = useState({
+    firstName: '',
+    lastName: '',
+    middleNames: '',
+  });
 
   const fetchUser = useCallback(async () => {
     const user = await retrieveUserData(id);
@@ -23,6 +28,7 @@ const ConfirmIdentityContainer = ({history, match}) => {
     setEmails(user.emails);
     setPhones(user.phones);
     setAddresses(user.addresses);
+    setIdentity(user.identity);
   }, [id]);
 
   useEffect(() => {
@@ -65,6 +71,7 @@ const ConfirmIdentityContainer = ({history, match}) => {
       id={id}
       emails={emails}
       phones={phones}
+      identity={identity}
       addresses={addresses}
       onRequestDownload={onContinue(ACTIONS.DOWNLOAD)}
       onRequestDeletion={onContinue(ACTIONS.DELETE)}

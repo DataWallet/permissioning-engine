@@ -102,7 +102,7 @@ const FormField = ({
     </Box>
 
     {error && typeof error === 'string' && (
-      <Text color="red" margin={{left: 'small', top: 'small'}}>
+      <Text color="alert" margin={{left: 'small', top: 'small'}}>
         {error}
       </Text>
     )}

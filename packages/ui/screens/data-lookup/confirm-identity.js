@@ -11,6 +11,7 @@ import {
   EmailConfirmation,
   PhoneConfirmation,
   AddressConfirmation,
+  IdentityConfirmation,
 } from '../../components/data-lookup/confirmation';
 import {PopoverMenu} from '../../components/popover-menu';
 import DefaultModal from '../../modals/default-modal';
@@ -70,6 +71,7 @@ const ConfirmIdentity = ({
   emails,
   phones,
   addresses,
+  identity,
   onRequestDeletion,
   onRequestDownload,
   onConfirmEmail,
@@ -80,9 +82,8 @@ const ConfirmIdentity = ({
 }) => {
   const confirmed = isFullyConfirmed(emails, phones);
 
-  const nDataPoints = emails.length + phones.length + addresses.length;
-  // TODO change this to 2 when we enable partial data lookups
-  const MIN_DATA_POINTS = 3;
+  const nDataPoints = emails.length + phones.length;
+  const MIN_DATA_POINTS = 2;
   const isReady = nDataPoints >= MIN_DATA_POINTS && confirmed;
   const showWarning = nDataPoints < MIN_DATA_POINTS;
 
@@ -228,6 +229,7 @@ const ConfirmIdentity = ({
               // eslint-disable-next-line react/no-array-index-key
               <AddressConfirmation key={i} address={address} />
             ))}
+            <IdentityConfirmation identity={identity} />
           </Box>
         )}
       />
@@ -254,16 +256,16 @@ const ConfirmIdentity = ({
               ),
               onClick: () => setShowModalFor('phone'),
             },
-            {
-              id: 'add-address',
-              label: (
-                <FormattedText
-                  id="confirm-identity.add-more.address"
-                  defaultMessage="Add address"
-                />
-              ),
-              onClick: () => setShowModalFor('address'),
-            },
+            // {
+            //   id: 'add-address',
+            //   label: (
+            //     <FormattedText
+            //       id="confirm-identity.add-more.address"
+            //       defaultMessage="Add address"
+            //     />
+            //   ),
+            //   onClick: () => setShowModalFor('address'),
+            // },
           ]}
         />
       </Box>
@@ -329,6 +331,11 @@ ConfirmIdentity.propTypes = {
       status: PropTypes.string,
     }),
   ).isRequired,
+  identity: PropTypes.shape({
+    firstName: PropTypes.string,
+    lastName: PropTypes.string,
+    middleNames: PropTypes.string,
+  }).isRequired,
   phones: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.string,

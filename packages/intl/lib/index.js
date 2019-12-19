@@ -1,7 +1,3 @@
-import {addLocaleData} from 'react-intl';
-import enLocaleData from 'react-intl/locale-data/en';
-import esLocaleData from 'react-intl/locale-data/es';
-import frLocaleData from 'react-intl/locale-data/fr';
 import dotFlatten from './dot-flatten';
 
 async function polyfills() {
@@ -13,7 +9,11 @@ async function polyfills() {
     ]);
   }
   if (!Intl.PluralRules) {
-    await import('intl-pluralrules');
+    await import('@formatjs/intl-pluralrules/polyfill');
+    await Promise.all([
+      import('@formatjs/intl-pluralrules/dist/locale-data/en'),
+      import('@formatjs/intl-pluralrules/dist/locale-data/es'),
+    ]);
   }
   if (!Intl.RelativeTimeFormat) {
     await import('@formatjs/intl-relativetimeformat/polyfill');
@@ -23,10 +23,6 @@ async function polyfills() {
     ]);
   }
 }
-
-addLocaleData(enLocaleData);
-addLocaleData(esLocaleData);
-addLocaleData(frLocaleData);
 
 const DEFAULT_LOCALE = 'en';
 const SUPPORTED_LOCALES = ['en', 'es', 'fr'];

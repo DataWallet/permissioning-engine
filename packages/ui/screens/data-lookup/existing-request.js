@@ -8,11 +8,18 @@ import Button from '../../components/button';
 import FormField from '../../components/form-field';
 import LogoBox from '../../components/data-lookup/logo-box';
 
-const ExistingRequest = ({loading, error, onCancel, onContinue, prevEmail}) => {
+const ExistingRequest = ({
+  loading,
+  error,
+  onCancel,
+  onContinue,
+  prevEmail,
+  companyUrl,
+}) => {
   const [email, setEmail] = useState(prevEmail);
 
   return (
-    <LogoBox>
+    <LogoBox companyUrl={companyUrl}>
       <RoundedBox
         withShadow={false}
         headerRender={() => (
@@ -90,6 +97,7 @@ ExistingRequest.propTypes = {
   onCancel: PropTypes.func.isRequired,
   onContinue: PropTypes.func.isRequired,
   prevEmail: PropTypes.string,
+  companyUrl: PropTypes.string.isRequired,
 };
 
 ExistingRequest.defaultProps = {

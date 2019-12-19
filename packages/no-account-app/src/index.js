@@ -11,16 +11,27 @@ import translations from './translations';
 import App from './app';
 import Theme from './state/theme';
 import Company from './state/company';
+import {isLive} from '@datawallet/constants/environment';
 
 const {searchParams} = new URL(window.location.href);
 const hidden = searchParams.get('hidden');
 
-prepareTranslationsMessages(translations).then(messages => {
-  if (hidden) {
-    return;
+// Monkey patch React intl warnings for now, until we have the json for the missing ids
+/* eslint-disable no-console */
+if (!isLive) {
+  const originalConsoleError = console.error;
+  if (console.error === originalConsoleError) {
+    console.error = (...args) => {
+      if (args[0].indexOf('[React Intl] Missing message:') === 0) {
+        return;
+      }
+      originalConsoleError.call(console, ...args);
+    };
   }
+}
 
-  render(
+export default function Root({messages}) {
+  return (
     <Router>
       <IntlProvider
         messages={messages[navigator.language]}
@@ -33,7 +44,14 @@ prepareTranslationsMessages(translations).then(messages => {
           </Theme.Provider>
         </Company.Provider>
       </IntlProvider>
-    </Router>,
-    document.getElementById('root'),
+    </Router>
   );
+}
+
+prepareTranslationsMessages(translations).then(messages => {
+  if (hidden) {
+    return;
+  }
+
+  render(<Root messages={messages} />, document.getElementById('root'));
 });

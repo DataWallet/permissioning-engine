@@ -1,6 +1,5 @@
 import React from 'react';
-import {Link} from 'react-router-dom';
-import {Box} from 'grommet';
+import {Box, ResponsiveContext} from 'grommet';
 import {string} from 'prop-types';
 
 import RoundedBox from '../../components/rounded-box';
@@ -8,20 +7,9 @@ import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 import LogoBox from '../../components/data-lookup/logo-box';
 
-let exitLink;
-if (window.location.href !== window.parent.location.href) {
-  // The page is in an iframe
-  exitLink = `${window.location.href}?exit`;
-}
-
-const Wait = ({companyName}) => {
-  const LinkComponent = exitLink
-    ? // eslint-disable-next-line jsx-a11y/anchor-has-content
-      props => <a href={exitLink} {...props} />
-    : props => <Link to="/" {...props} />;
-
+const Wait = ({companyName, companyUrl}) => {
   return (
-    <LogoBox>
+    <LogoBox companyUrl={companyUrl}>
       <RoundedBox
         withShadow={false}
         headerRender={() => (
@@ -43,28 +31,32 @@ const Wait = ({companyName}) => {
           </Box>
         )}
         render={() => (
-          <Box
-            pad="large"
-            align="end"
-            border={{side: 'top', color: 'light-2', size: '1px'}}
-          >
-            <LinkComponent style={{textDecoration: 'none'}}>
-              <Button
-                primary
-                pad={{horizontal: 'large'}}
-                label={
-                  <FormattedText
-                    id="wait.btn.continue"
-                    defaultMessage={
-                      companyName ? 'Continue to {companyName}' : 'Ok'
+          <ResponsiveContext.Consumer>
+            {size => (
+              <Box
+                pad="large"
+                align={size === 'small' ? 'center' : 'end'}
+                border={{side: 'top', color: 'light-2', size: '1px'}}
+              >
+                <a href={companyUrl} style={{textDecoration: 'none'}}>
+                  <Button
+                    primary
+                    pad={{horizontal: 'large'}}
+                    label={
+                      <FormattedText
+                        id="wait.btn.continue"
+                        defaultMessage={
+                          companyName ? 'Continue to {companyName}' : 'Ok'
+                        }
+                        values={{companyName}}
+                        color="light-1"
+                      />
                     }
-                    values={{companyName}}
-                    color="light-1"
                   />
-                }
-              />
-            </LinkComponent>
-          </Box>
+                </a>
+              </Box>
+            )}
+          </ResponsiveContext.Consumer>
         )}
       />
     </LogoBox>
@@ -73,6 +65,7 @@ const Wait = ({companyName}) => {
 
 Wait.propTypes = {
   companyName: string.isRequired,
+  companyUrl: string.isRequired,
 };
 
 export default Wait;

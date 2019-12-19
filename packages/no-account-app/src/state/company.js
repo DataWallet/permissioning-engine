@@ -6,8 +6,13 @@ import {
 } from '@datawallet/constants/urls';
 import {companyId} from '../services/data-lookup';
 
+const TEMP_COMPANY_URLS = {
+  // TODO: add admin settings to set that up later.
+  homePageUrl: 'https://www.americanhomes4rent.com',
+  supportPageUrl: 'https://www.americanhomes4rent.com/contact',
+};
 export function useCompany() {
-  const [publicData, setPublicData] = useState({});
+  const [publicData, setPublicData] = useState(TEMP_COMPANY_URLS);
   const [theme, setTheme] = useState({});
 
   const fetchPublicData = useCallback(async () => {
@@ -16,7 +21,8 @@ export function useCompany() {
         companyId,
       )}`,
     ).then(x => x.json());
-    setPublicData(json);
+
+    setPublicData({...TEMP_COMPANY_URLS, ...json});
   }, []);
 
   const fetchTheme = useCallback(async () => {

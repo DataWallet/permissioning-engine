@@ -161,3 +161,27 @@ AddressConfirmation.propTypes = {
     zip: PropTypes.string,
   }).isRequired,
 };
+
+export const IdentityConfirmation = ({identity}) => {
+  const text = [identity.firstName, identity.middleNames, identity.lastName]
+    .filter(Boolean)
+    .join(' ');
+  return (
+    <Row confirmed>
+      <Box direction="row" align="center" height="32px">
+        <Checked checked />
+        <Text margin={{left: 'medium'}} truncate>
+          {text}
+        </Text>
+      </Box>
+    </Row>
+  );
+};
+
+IdentityConfirmation.propTypes = {
+  identity: PropTypes.shape({
+    firstName: PropTypes.string,
+    middleNames: PropTypes.string,
+    lastName: PropTypes.string,
+  }).isRequired,
+};
