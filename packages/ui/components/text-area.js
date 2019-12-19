@@ -30,7 +30,10 @@ const StyledTextArea = styled(GrommetTextArea)`
   padding-left: 22px;
   padding-right: 24px;
   border: 2px solid
-    ${p => (p.error ? 'red !important' : p.theme.global.colors['dark-4'])};
+    ${p =>
+      p.error
+        ? `${p.theme.global.colors.alert} !important`
+        : p.theme.global.colors['dark-4']};
   border-radius: 10px;
   outline: none;
 
@@ -72,7 +75,7 @@ const TextArea = ({
           error={Boolean(error)}
         />
         {error && typeof error === 'string' && (
-          <Text color="red" margin={{left: 'small', top: 'small'}}>
+          <Text color="alert" margin={{left: 'small', top: 'small'}}>
             {error}
           </Text>
         )}

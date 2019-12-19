@@ -15,7 +15,7 @@ export default async function retrieve(req, res) {
 
     log(`user ${id} found`);
 
-    const {addresses, companyId, date, phones, status, emails} = user;
+    const {addresses, companyId, date, phones, status, emails, identity} = user;
     res.status(200).json({
       id,
       companyId,
@@ -24,6 +24,7 @@ export default async function retrieve(req, res) {
       addresses,
       emails: emails.map(p => omit(p, 'code')),
       phones: phones.map(p => omit(p, 'code')),
+      identity: identity || {},
     });
   } catch (e) {
     log(`error: ${e.message}`);

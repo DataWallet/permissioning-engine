@@ -37,7 +37,9 @@ const App = ({intl}) => {
       <Helmet
         title={intl.formatMessage({
           id: 'app.title',
-          defaultMessage: `Your Data${companyName ? `and ${companyName}` : ''}`,
+          defaultMessage: `Your Data${
+            companyName ? ` and ${companyName}` : ''
+          }`,
         })}
       />
 

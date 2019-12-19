@@ -25,6 +25,7 @@ export default async function request(req, res) {
     emails: allEmails,
     addresses: allAddresses,
     phones: allPhones,
+    identity,
     companyId,
   } = req.body;
   const emails = uniq(allEmails).filter(Boolean);
@@ -32,12 +33,18 @@ export default async function request(req, res) {
   const phones = allPhones.filter(Boolean);
 
   // ccpa requirement
-  // TODO change this number to 2when we enable partial data lookups
-  if (emails.length + addresses.length + phones.length < 3) {
+  if (emails.length + phones.length < 2) {
     res.status(400).json({
       error:
-        // TODO change this to two when we enable partial data lookups
-        'At least three data points required before we can process your lookup request.',
+        'At least one email and one phone number are required before we can process your lookup request.',
+    });
+    return;
+  }
+
+  if (!identity || !identity.firstName || !identity.lastName) {
+    res.status(400).json({
+      error:
+        'Both your first name and last name are required before we can process your lookup request.',
     });
     return;
   }
@@ -48,6 +55,7 @@ export default async function request(req, res) {
       emails,
       addresses,
       phones,
+      identity,
     });
 
     if (req.body.account) {

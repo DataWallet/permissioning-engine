@@ -9,7 +9,6 @@ import FormField from '../../components/form-field';
 
 const CheckPhone = ({error, loading, phone, onResend, onCancel, onConfirm}) => {
   const [code, setCode] = useState('');
-  const phoneEnd = phone.slice(-2);
 
   return (
     <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
@@ -26,7 +25,7 @@ const CheckPhone = ({error, loading, phone, onResend, onCancel, onConfirm}) => {
             />
             <FormattedText
               id="phonecode.subtitle"
-              defaultMessage={`Please check your phone with number ending in ${phoneEnd} for a six-digit code and enter it in the box below to log in.`}
+              defaultMessage={`Please check your phone with number ${phone} for a six-digit code and enter it in the box below to authenticate this phone number.`}
               size="large"
               color="dark-2"
             />
