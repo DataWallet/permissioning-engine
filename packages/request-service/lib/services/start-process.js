@@ -44,7 +44,8 @@ export default async function startLookupProcess(req, res) {
         lookupData: {
           emails: user.emails.map(x => x.id),
           phones: user.phones.map(x => x.id),
-          addresses: user.addresses,
+          identity: user.identity,
+          // addresses: user.addresses,
         },
       },
       correlationId: req.traceId,

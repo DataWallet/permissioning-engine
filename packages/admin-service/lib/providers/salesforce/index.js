@@ -52,7 +52,16 @@ export async function saveSettings({
  * companyId: string
  * userId: string
  * dataPoints: import('../../models/data-point-groups').DataPointGroups[]
- * lookupData?: {emails: string[], phones:[], addresses: any[]}
+ * lookupData?: {
+ *    emails: string[]
+ *    phones:[],
+ *    addresses: any[]
+ *    identity: {
+ *      firstName: string
+ *      lastName: string
+ *      middleNames: string
+ *    }
+ * }
  * correlationId: string
  * }} param0
  */
