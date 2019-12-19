@@ -140,7 +140,7 @@ router.post('/:companyId/lookup-ready', async (req, res) => {
       error,
     }),
   );
-  await fulfillPendingRequest({externalId, status});
+  await fulfillPendingRequest(externalId);
   await updateRequest({correlationId, error, status});
 
   res.status(204).send();
@@ -210,7 +210,7 @@ router.post('/:companyId/download-ready', async (req, res) => {
       error,
     }),
   );
-  await fulfillPendingRequest({externalId, status});
+  await fulfillPendingRequest(externalId);
   await updateRequest({correlationId, error, status});
   res.status(204).send();
 });
@@ -264,7 +264,7 @@ router.post('/:companyId/deleted', async (req, res) => {
       userId,
     }),
   );
-  await fulfillPendingRequest({externalId, status});
+  await fulfillPendingRequest(externalId);
   await updateRequest({correlationId, error, status});
   res.status(204).send();
 });
@@ -299,7 +299,7 @@ router.post('/:companyId/deleted', async (req, res) => {
  *         description: Invalid request ID received
  */
 router.post('/:companyId/changed', async (req, res) => {
-  const {externalId, correlationId, optIn, error} = req.body;
+  const {correlationId, optIn, error} = req.body;
 
   // eslint-disable-next-line no-nested-ternary
   const status = error
@@ -308,7 +308,6 @@ router.post('/:companyId/changed', async (req, res) => {
     ? USE_CASE_STATUSES.OPT_IN
     : USE_CASE_STATUSES.OPT_OUT;
 
-  await fulfillPendingRequest({externalId, status});
   await updateRequest({correlationId, error, status});
   res.status(204).send();
 });

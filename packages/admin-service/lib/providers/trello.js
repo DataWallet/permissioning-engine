@@ -420,15 +420,17 @@ The user with id ${userId} has requested a data deletion for the following endpo
   });
 
   await createPendingRequest({
-    externalId,
-    requestId,
-    userId,
-    companyId,
     correlationId,
+    externalId,
     serviceName: PROVIDER_NAME,
-    action,
-    dataPointGroupIds: dataPoints.map(x => x.id),
-    lookupData,
+    requestId,
+    companyId,
+    userId,
+    metadata: {
+      action,
+      dataPointGroupIds: dataPoints.map(x => x.id),
+      lookupData,
+    },
   });
 }
 

@@ -116,15 +116,16 @@ export async function openTask({
   }
 
   await createPendingRequest({
-    externalId,
-    requestId,
-    userId,
-    companyId,
     correlationId,
+    externalId,
     serviceName: PROVIDER_NAME,
-    dataPointGroupIds: dataPoints.map(x => x.id),
-    lookupData,
+    requestId,
+    companyId,
+    userId,
     metadata: {
+      action,
+      dataPointGroupIds: dataPoints.map(x => x.id),
+      lookupData,
       last_status: statuses.find(
         x => x.name === actionSettings.settings.initialStatus,
       ).id,
