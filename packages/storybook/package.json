@@ -63,7 +63,7 @@
     "ramda": "^0.26.1",
     "react": "^16.8.6",
     "react-dom": "^16.8.6",
-    "react-intl": "^2.9.0",
+    "react-intl": "^3.9.2",
     "react-router": "^5.1.2",
     "react-router-dom": "^5.1.2",
     "react-test-renderer": "^16.8.6",

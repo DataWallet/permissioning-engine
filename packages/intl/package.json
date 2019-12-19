@@ -29,10 +29,10 @@
   },
   "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
   "dependencies": {
-    "@formatjs/intl-relativetimeformat": "^2.3.4",
+    "@formatjs/intl-relativetimeformat": "^4.5.1",
+    "@formatjs/intl-pluralrules": "^ 1.3.9",
     "intl": "^1.2.5",
-    "intl-pluralrules": "^1.0.3",
     "lodash": "^4.17.14",
-    "react-intl": "^2.9.0"
+    "react-intl": "^3.9.2"
   }
 }

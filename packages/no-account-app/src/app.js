@@ -22,6 +22,8 @@ const App = ({intl}) => {
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
 
+  const companyName = publicData && publicData.name;
+
   return (
     <Container
       theme={theme}
@@ -35,10 +37,7 @@ const App = ({intl}) => {
       <Helmet
         title={intl.formatMessage({
           id: 'app.title',
-          defaultMessage: 'Your Data and {companyName}',
-          values: {
-            companyName: publicData && publicData.name,
-          },
+          defaultMessage: `Your Data${companyName ? `and ${companyName}` : ''}`,
         })}
       />
 
