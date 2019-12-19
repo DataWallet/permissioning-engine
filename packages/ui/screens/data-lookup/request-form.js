@@ -34,7 +34,7 @@ function validateEmail(email) {
 function validatePhone(phone) {
   return !phone || isMobilePhone(phone, 'any', {strictMode: true})
     ? null
-    : 'Please use this phone number format: +1 (555) 555-1234';
+    : 'Please include “+”, your country code (1 for US numbers), and then all digits with or without spaces.';
 }
 
 function validateAddress(address) {
