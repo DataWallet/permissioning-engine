@@ -46,6 +46,7 @@ router
       if (action === ACTIONS.DELETE) {
         const useCases = await getUseCasesForDataPointGroupIds({
           dataPointGroupIds: publicIds,
+          companyId,
         });
 
         const choices = await getChoicesByUserIdAndUseCasePublicId({

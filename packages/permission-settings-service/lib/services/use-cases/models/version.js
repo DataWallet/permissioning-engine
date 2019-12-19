@@ -9,7 +9,7 @@ const version = row => {
 
   return {
     id: row.id,
-    companyId: row.companyId,
+    companyId: row.company_id,
     createdAt: row.created_at,
   };
 };
