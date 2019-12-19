@@ -16,7 +16,7 @@ function checkErrors(list, validate) {
 }
 
 function hasErrors(errors) {
-  return Object.values(errors).some(Boolean);
+  return errors.some(Boolean);
 }
 
 function isAddress(address) {
@@ -50,9 +50,9 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
   const [addresses, setAddresses] = useState([{}]);
 
   const [errors, setErrors] = useState({
-    emails: [null],
-    phones: [null],
-    addresses: [null],
+    emails: [],
+    phones: [],
+    addresses: [],
   });
 
   function submit() {
@@ -62,9 +62,12 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
       addresses: checkErrors(addresses, validateAddress),
     };
 
-    // primary email is required
     currentErrors.emails[0] = !formEmails[0]
       ? 'Primary email is required'
+      : currentErrors.emails[0];
+
+    currentErrors.phones[0] = !formPhones[0]
+      ? 'At least one phone number is required'
       : currentErrors.emails[0];
 
     setErrors(currentErrors);
