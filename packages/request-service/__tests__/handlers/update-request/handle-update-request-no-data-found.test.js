@@ -72,14 +72,15 @@ test('no data found', async t => {
   t.false(dataEmail.called);
   t.false(errorEmail.called);
   t.true(updateUserColumn.called);
-  t.true(noDataEmail.called);
+  t.false(noDataEmail.called);
 
-  t.true(sendEmail.called);
+  t.false(sendEmail.called);
 
-  const sendEmailCall = sendEmail.getCall(0);
-  const sendEmailArg = sendEmailCall.args[0];
-  t.is(request.emails[0].id, sendEmailArg.to);
-  t.is(noDataEmailBody, sendEmailArg.body);
+  // TODO: re-enable when emails are sent again
+  // const sendEmailCall = sendEmail.getCall(0);
+  // const sendEmailArg = sendEmailCall.args[0];
+  // t.is(request.emails[0].id, sendEmailArg.to);
+  // t.is(noDataEmailBody, sendEmailArg.body);
 
   t.true(accept.called);
   t.false(reject.called);
