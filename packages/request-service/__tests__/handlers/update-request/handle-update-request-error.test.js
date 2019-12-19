@@ -73,15 +73,16 @@ test('error', async t => {
 
   t.false(dataEmail.called);
   t.true(updateUserColumn.called);
-  t.true(errorEmail.called);
+  t.false(errorEmail.called);
   t.false(noDataEmail.called);
 
-  t.true(sendEmail.called);
+  t.false(sendEmail.called);
 
-  const sendEmailCall = sendEmail.getCall(0);
-  const sendEmailArg = sendEmailCall.args[0];
-  t.is(request.emails[0].id, sendEmailArg.to);
-  t.is(errorEmailBody, sendEmailArg.body);
+  // TODO: re-enable when emails are sent again
+  // const sendEmailCall = sendEmail.getCall(0);
+  // const sendEmailArg = sendEmailCall.args[0];
+  // t.is(request.emails[0].id, sendEmailArg.to);
+  // t.is(errorEmailBody, sendEmailArg.body);
 
   t.true(accept.called);
   t.false(reject.called);

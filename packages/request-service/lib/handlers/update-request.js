@@ -1,13 +1,13 @@
-import jsonwebtoken from 'jsonwebtoken';
+// import jsonwebtoken from 'jsonwebtoken';
 
 import {CosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {
-  FRONT_END_URL as permissionSettingsFrontendURL,
+  // FRONT_END_URL as permissionSettingsFrontendURL,
   NO_ACCOUNT_FRONT_END_URL as noAccountFrontendURL,
 } from '@datawallet/constants/urls';
 import {STATUSES} from '@datawallet/constants/cosmos';
-import {gmFakePrivateKey} from '@datawallet/common/utils/keys';
+// import {gmFakePrivateKey} from '@datawallet/common/utils/keys';
 
 import {
   getUser as getRequest,
@@ -16,9 +16,9 @@ import {
 } from '../models/user';
 import sendEmail from '../helpers/email';
 import {
-  dataEmail,
-  noDataEmail,
-  errorEmail,
+  // dataEmail,
+  // noDataEmail,
+  // errorEmail,
   pendingEmail,
   continueFormEmail,
 } from '../helpers/templates';
@@ -39,44 +39,51 @@ export async function sendRelevantEmail(request) {
     requestStatus === STATUSES.DATA_FOUND ||
     requestStatus === STATUSES.DOWNLOAD_READY
   ) {
-    body = await dataEmail(
-      `${permissionSettingsFrontendURL}/home?id_token=${jsonwebtoken.sign(
-        {
-          sub: request.id,
-          iss: request.companyId,
-          email,
-          iat: Date.now(),
-        },
-        gmFakePrivateKey,
-        {
-          algorithm: 'RS256',
-        },
-      )}`,
-      request.date,
-      request.companyId,
-      request.requestType,
-    );
+    // TODO: only send if the company allows us to. skip for now
+    // body = await dataEmail(
+    //   `${permissionSettingsFrontendURL}/home?id_token=${jsonwebtoken.sign(
+    //     {
+    //       sub: request.id,
+    //       iss: request.companyId,
+    //       email,
+    //       iat: Date.now(),
+    //     },
+    //     gmFakePrivateKey,
+    //     {
+    //       algorithm: 'RS256',
+    //     },
+    //   )}`,
+    //   request.date,
+    //   request.companyId,
+    //   request.requestType,
+    // );
   } else if (requestStatus === STATUSES.ERROR) {
-    body = await errorEmail(
-      `${permissionSettingsFrontendURL}/home?id_token=${jsonwebtoken.sign(
-        {
-          sub: request.id,
-          iss: request.companyId,
-          email,
-          iat: Date.now(),
-        },
-        gmFakePrivateKey,
-        {
-          algorithm: 'RS256',
-        },
-      )}`,
-      request.date,
-      request.companyId,
-    );
+    // TODO: only send if the company allows us to. skip for now
+    // body = await errorEmail(
+    //   `${permissionSettingsFrontendURL}/home?id_token=${jsonwebtoken.sign(
+    //     {
+    //       sub: request.id,
+    //       iss: request.companyId,
+    //       email,
+    //       iat: Date.now(),
+    //     },
+    //     gmFakePrivateKey,
+    //     {
+    //       algorithm: 'RS256',
+    //     },
+    //   )}`,
+    //   request.date,
+    //   request.companyId,
+    // );
   } else if (requestStatus === STATUSES.PENDING) {
     body = await pendingEmail(request.date, request.companyId);
   } else {
-    body = await noDataEmail(request.date, request.companyId);
+    // TODO: only send if the company allows us to. skip for now
+    // body = await noDataEmail(request.date, request.companyId);
+  }
+
+  if (!body) {
+    return;
   }
 
   await sendEmail({
