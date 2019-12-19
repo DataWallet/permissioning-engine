@@ -106,8 +106,17 @@ export default function FileUploaded({requestId, request, onRemove, error}) {
               <Box width="55%" gap="medium" pad={{vertical: 'medium'}}>
                 <FormattedText
                   id="file-uploaded.subtitle"
-                  defaultMessage="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-                  as={Markdown}
+                  defaultMessage="The data has been uploaded to a secure server and can only be accessed by the consumer who made the request."
+                  color="dark-2"
+                />
+                <FormattedText
+                  id="file-uploaded.subtitle"
+                  defaultMessage="If you need to, you can delete the current file and re-upload a new one."
+                  color="dark-2"
+                />
+                <FormattedText
+                  id="file-uploaded.subtitle"
+                  defaultMessage="Seven days after this ticket is completed and the data becomes available to the consumer, the uploaded file will automatically be deleted from the secure server."
                   color="dark-2"
                 />
               </Box>
@@ -120,7 +129,7 @@ export default function FileUploaded({requestId, request, onRemove, error}) {
                       label={
                         <FormattedText
                           id="admin-logo-settings.remove-btn"
-                          defaultMessage="Remove previous file"
+                          defaultMessage="Delete current upload"
                           weight={300}
                           color="dark-2"
                         />
@@ -134,7 +143,7 @@ export default function FileUploaded({requestId, request, onRemove, error}) {
             <Box gap="medium">
               <FormattedText
                 id="file-uploaded.summary"
-                defaultMessage="Previously uploaded file details"
+                defaultMessage="Uploaded file details"
                 weight={500}
                 size="large"
               />
@@ -188,7 +197,7 @@ export default function FileUploaded({requestId, request, onRemove, error}) {
           renderBody={() => (
             <FormattedText
               id="upload-form.confirm-remove-body"
-              defaultMessage="This will delete the previously uploaded document or zip from our servers and you will need to upload a new one."
+              defaultMessage="This will delete the uploaded file from our servers and you will need to upload a new one."
               as={Markdown}
             />
           )}

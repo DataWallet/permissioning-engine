@@ -89,8 +89,17 @@ export default function UploadFile({requestId, isUploading, onUpload, error}) {
                     <Box pad={{vertical: 'medium'}}>
                       <FormattedText
                         id="upload-form.subtitle"
-                        defaultMessage="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
-                        as={Markdown}
+                        defaultMessage="The data will be uploaded to a secure server and can only be accessed by the consumer who made the request."
+                        color="dark-2"
+                      />
+                      <FormattedText
+                        id="upload-form.subtitle"
+                        defaultMessage="If you need to, you'll be able to delete the upload and re-upload a new one."
+                        color="dark-2"
+                      />
+                      <FormattedText
+                        id="upload-form.subtitle"
+                        defaultMessage="Seven days after this ticket is completed and the data becomes available to the consumer, the uploaded file will automatically be deleted from the secure server."
                         color="dark-2"
                       />
                     </Box>
