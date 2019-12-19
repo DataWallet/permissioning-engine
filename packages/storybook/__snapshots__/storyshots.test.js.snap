@@ -14587,7 +14587,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                 className="StyledBox-sc-13pk1d4-0 cAWSBk"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 jXzXNe"
+                  className="StyledBox-sc-13pk1d4-0 fjmpkw"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 fRUiB"
@@ -14609,6 +14609,9 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                       P.O. Box 33136
                     </span>
                   </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                  />
                   <div
                     className="StyledBox-sc-13pk1d4-0 fRUiB"
                   >
