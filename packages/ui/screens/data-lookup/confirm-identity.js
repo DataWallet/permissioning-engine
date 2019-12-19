@@ -256,16 +256,16 @@ const ConfirmIdentity = ({
               ),
               onClick: () => setShowModalFor('phone'),
             },
-            {
-              id: 'add-address',
-              label: (
-                <FormattedText
-                  id="confirm-identity.add-more.address"
-                  defaultMessage="Add address"
-                />
-              ),
-              onClick: () => setShowModalFor('address'),
-            },
+            // {
+            //   id: 'add-address',
+            //   label: (
+            //     <FormattedText
+            //       id="confirm-identity.add-more.address"
+            //       defaultMessage="Add address"
+            //     />
+            //   ),
+            //   onClick: () => setShowModalFor('address'),
+            // },
           ]}
         />
       </Box>
