@@ -4,9 +4,12 @@ import {isEmail} from 'validator';
 import Back from '@datawallet/ui/components/back';
 import Existing from '@datawallet/ui/screens/data-lookup/existing-request';
 
+import Company from '../state/company';
 import {askDataResults} from '../services/data-lookup';
 
 const ExistingContainer = ({history, match}) => {
+  const {publicData} = Company.useContainer();
+  const {homePageUrl} = publicData;
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -32,6 +35,7 @@ const ExistingContainer = ({history, match}) => {
     <>
       <Back url="/" />
       <Existing
+        companyUrl={homePageUrl}
         error={error}
         prevEmail={match.params.email}
         loading={loading}

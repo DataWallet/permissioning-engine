@@ -4,7 +4,6 @@ import {Route} from 'react-router-dom';
 import {injectIntl} from 'react-intl';
 
 import Container from '@datawallet/ui/components/data-lookup/container';
-import Wait from '@datawallet/ui/screens/data-lookup/wait';
 
 import Theme from './state/theme';
 import Company from './state/company';
@@ -16,6 +15,7 @@ import RequestForm from './screens/request-form';
 import CheckEmail from './screens/check-email';
 import CheckPhone from './screens/check-phone';
 import ConfirmIdentity from './screens/confirm-identity';
+import Wait from './screens/wait';
 
 const App = ({intl}) => {
   const {publicData} = Company.useContainer();
@@ -55,10 +55,7 @@ const App = ({intl}) => {
       <Route exact path="/confirm-identity/:id" component={ConfirmIdentity} />
       <Route path="/confirm-identity/:id/phone" component={CheckPhone} />
 
-      <Route
-        path="/wait"
-        render={() => <Wait companyName={publicData.name} />}
-      />
+      <Route path="/wait" component={Wait} />
     </Container>
   );
 };

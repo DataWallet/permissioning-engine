@@ -1,5 +1,4 @@
 import React from 'react';
-import {Link} from 'react-router-dom';
 import {Box} from 'grommet';
 import {string} from 'prop-types';
 
@@ -8,20 +7,9 @@ import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 import LogoBox from '../../components/data-lookup/logo-box';
 
-let exitLink;
-if (window.location.href !== window.parent.location.href) {
-  // The page is in an iframe
-  exitLink = `${window.location.href}?exit`;
-}
-
-const Wait = ({companyName}) => {
-  const LinkComponent = exitLink
-    ? // eslint-disable-next-line jsx-a11y/anchor-has-content
-      props => <a href={exitLink} {...props} />
-    : props => <Link to="/" {...props} />;
-
+const Wait = ({companyName, companyUrl}) => {
   return (
-    <LogoBox>
+    <LogoBox companyUrl={companyUrl}>
       <RoundedBox
         withShadow={false}
         headerRender={() => (
@@ -48,7 +36,7 @@ const Wait = ({companyName}) => {
             align="end"
             border={{side: 'top', color: 'light-2', size: '1px'}}
           >
-            <LinkComponent style={{textDecoration: 'none'}}>
+            <a href={companyUrl} style={{textDecoration: 'none'}}>
               <Button
                 primary
                 pad={{horizontal: 'large'}}
@@ -63,7 +51,7 @@ const Wait = ({companyName}) => {
                   />
                 }
               />
-            </LinkComponent>
+            </a>
           </Box>
         )}
       />
@@ -73,6 +61,7 @@ const Wait = ({companyName}) => {
 
 Wait.propTypes = {
   companyName: string.isRequired,
+  companyUrl: string.isRequired,
 };
 
 export default Wait;

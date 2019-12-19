@@ -5,13 +5,23 @@ import Company from '../state/company';
 
 const HomeContainer = ({history}) => {
   const {publicData} = Company.useContainer();
-  const {name, address, city, state, phone, serviceHours, zip} = publicData;
+  const {
+    name,
+    address,
+    city,
+    state,
+    phone,
+    serviceHours,
+    zip,
+    homePageUrl,
+  } = publicData;
 
   return (
     <>
       <Exit />
       <Home
         companyName={name}
+        companyUrl={homePageUrl}
         companySettings={{
           address,
           city,

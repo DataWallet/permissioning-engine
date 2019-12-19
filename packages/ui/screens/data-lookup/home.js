@@ -39,9 +39,10 @@ const Home = ({
   onExisting,
   companySettings,
   companyContactInfo,
+  companyUrl,
 }) => {
   return (
-    <LogoBox>
+    <LogoBox companyUrl={companyUrl}>
       <RoundedBox
         withShadow={false}
         render={() => (
@@ -108,7 +109,8 @@ const Home = ({
                 rows={[
                   companyName,
                   companySettings.address,
-                  `${companySettings.city}, ${companySettings.state} ${companySettings.zip}`,
+                  // TODO: handle both email and physical address
+                  // `${companySettings.city}, ${companySettings.state} ${companySettings.zip}`,
                 ]}
               />
               <ContactSection
@@ -141,6 +143,7 @@ Home.propTypes = {
     phone: PropTypes.string,
     serviceHours: PropTypes.string,
   }).isRequired,
+  companyUrl: PropTypes.string.isRequired,
 };
 
 export default Home;
