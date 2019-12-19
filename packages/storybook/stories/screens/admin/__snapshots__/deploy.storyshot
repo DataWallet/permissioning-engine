@@ -1,0 +1,267 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Storyshots Screens/Admin/Versions Draft diff - Empty 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 kaCgjj"
+      style={
+        Object {
+          "position": "relative",
+        }
+      }
+    >
+      <div
+        className="sc-chPdSV cGvYXY"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 eHxQoX"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 lhNZXy"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 HYOFc"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 iyNdLJ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 HYOFc"
+                style={
+                  Object {
+                    "position": "relative",
+                  }
+                }
+              >
+                <span
+                  className="sc-jbKcbu igtEJd"
+                  value={true}
+                >
+                  Deployment Description
+                </span>
+                <textarea
+                  className="StyledTextArea-sc-17i3mwp-0 elurmp sc-dNLxif kMriNf"
+                  disabled={true}
+                  name="description"
+                  onBlur={[Function]}
+                  onChange={[Function]}
+                  onFocus={[Function]}
+                  onKeyDown={[Function]}
+                  value="Description"
+                />
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 hezITe"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 eDCvtb"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
+                    disabled={true}
+                    onClick={null}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hAoqWS"
+                      >
+                        Deploy
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 dqHRzI"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 cAiVuK"
+                size="xlarge"
+              >
+                Changes
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 kaCgjj"
+      style={
+        Object {
+          "position": "relative",
+        }
+      }
+    >
+      <div
+        className="sc-chPdSV cGvYXY"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 eHxQoX"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 lhNZXy"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 HYOFc"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 iyNdLJ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 HYOFc"
+                style={
+                  Object {
+                    "position": "relative",
+                  }
+                }
+              >
+                <span
+                  className="sc-jbKcbu igtEJd"
+                  value={true}
+                >
+                  Deployment Description
+                </span>
+                <textarea
+                  className="StyledTextArea-sc-17i3mwp-0 elurmp sc-dNLxif kMriNf"
+                  disabled={true}
+                  name="description"
+                  onBlur={[Function]}
+                  onChange={[Function]}
+                  onFocus={[Function]}
+                  onKeyDown={[Function]}
+                  value="Description"
+                />
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 hezITe"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 eDCvtb"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
+                    disabled={true}
+                    onClick={null}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hAoqWS"
+                      >
+                        Deploy
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 dqHRzI"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 cAiVuK"
+                size="xlarge"
+              >
+                Changes
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;

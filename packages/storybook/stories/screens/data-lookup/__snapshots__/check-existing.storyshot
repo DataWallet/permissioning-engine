@@ -1,0 +1,188 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 iMmnHq"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 kaCgjj"
+        style={
+          Object {
+            "position": "relative",
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eHxQoX"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 epQhdx"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 bQfCXo"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 lliGtG"
+                size="2em"
+              >
+                Check your email inbox
+              </span>
+              <span
+                className="StyledText-sc-1sadyjn-0 bzCfuH"
+                size="large"
+              >
+                joe@example.com
+              </span>
+              <span
+                className="StyledText-sc-1sadyjn-0 blZDcL"
+                size="large"
+              >
+                If your email is registered, you will receive a secure link to manage your data. Please be sure to check your spam folder too.
+              </span>
+            </div>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 dYYVDt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 cjQCwS"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 jiBgGV sc-bwzfXH bHtVNS"
+                disabled={false}
+                onClick={[Function]}
+              >
+                <button
+                  className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                  onBlur={[Function]}
+                  onFocus={[Function]}
+                  onMouseOut={[Function]}
+                  onMouseOver={[Function]}
+                  type="button"
+                >
+                  <a
+                    href="https://www.americanhomes4rent.com/contact"
+                    style={
+                      Object {
+                        "textDecoration": "none",
+                      }
+                    }
+                    target="blank"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      Help
+                    </span>
+                  </a>
+                </button>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 fkVmwz"
+              >
+                <a
+                  href="https://outlook.live.com/"
+                  style={
+                    Object {
+                      "textDecoration": "none",
+                    }
+                  }
+                  target="blank"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hkHuJq sc-bwzfXH jjMsVw"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hAoqWS"
+                      >
+                        Outlook
+                      </span>
+                    </button>
+                  </div>
+                </a>
+                <a
+                  href="https://mail.google.com"
+                  style={
+                    Object {
+                      "textDecoration": "none",
+                    }
+                  }
+                  target="blank"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jGLiwe sc-bwzfXH jjMsVw"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hAoqWS"
+                      >
+                        Gmail
+                      </span>
+                    </button>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;

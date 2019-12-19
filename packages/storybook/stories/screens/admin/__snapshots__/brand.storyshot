@@ -1,0 +1,546 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Storyshots Screens/Admin Brand - Default 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 bpUwUJ sc-cSHVUG cxLsfm"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 jBXyHg sc-kAzzGY jZBEAq"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 eHxQoX"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 clcmLe"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 jnYpxO"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 biBhiq"
+                    size="xxlarge"
+                  >
+                    Wallet Logo
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    PNG or JPG 480x300 works best
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                    onBlur={[Function]}
+                    onClick={[Function]}
+                    onDragEnter={[Function]}
+                    onDragLeave={[Function]}
+                    onDragOver={[Function]}
+                    onDrop={[Function]}
+                    onFocus={[Function]}
+                    onKeyDown={[Function]}
+                    tabIndex={0}
+                  >
+                    <input
+                      autoComplete="off"
+                      multiple={true}
+                      onChange={[Function]}
+                      onClick={[Function]}
+                      style={
+                        Object {
+                          "display": "none",
+                        }
+                      }
+                      tabIndex={-1}
+                      type="file"
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 chmQYb sc-kgAjT haEOxz"
+                    >
+                      <img
+                        className="StyledImage-ey4zx9-0 fIJtXv"
+                        src="test-file-stub"
+                        style={
+                          Object {
+                            "border": "1px solid #e3e3e8",
+                            "borderRadius": "5px",
+                          }
+                        }
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 tFDFM"
+                        style={
+                          Object {
+                            "opacity": 0,
+                          }
+                        }
+                      >
+                        <svg
+                          aria-label="Update"
+                          className="StyledIcon-ofa7kd-0 ffIjOH sc-TOsTZ hKWwty"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            d="M1.7507,16.0022 C3.3517,20.0982 7.3367,23.0002 11.9997,23.0002 C18.0747,23.0002 22.9997,18.0752 22.9997,12.0002 M22.2497,7.9982 C20.6487,3.9012 16.6627,1.0002 11.9997,1.0002 C5.9247,1.0002 0.9997,5.9252 0.9997,12.0002 M8.9997,16.0002 L0.9997,16.0002 L0.9997,24.0002 M22.9997,0.0002 L22.9997,8.0002 L14.9997,8.0002"
+                            fill="none"
+                            stroke="#000"
+                            strokeWidth="2"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 fMGayX"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 gTxMM sc-bwzfXH bHtVNS"
+                        disabled={false}
+                        onClick={[Function]}
+                      >
+                        <button
+                          className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                          onBlur={[Function]}
+                          onFocus={[Function]}
+                          onMouseOut={[Function]}
+                          onMouseOver={[Function]}
+                          type="button"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 PJmIH"
+                          >
+                            Upload an image
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 gSbqLS"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
+                      disabled={false}
+                      onClick={[Function]}
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 jjabYR"
+                        >
+                          Remove image
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 eHxQoX"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 clcmLe"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 jnYpxO"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 biBhiq"
+                      size="xxlarge"
+                    >
+                      Background Image
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      PNG or JPG 1920x1080 works best
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 gRnPhr"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 gwKugj"
+                      >
+                        100
+                        %
+                      </span>
+                      <div
+                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jBAdbn"
+                      />
+                      <span
+                        className="StyledText-sc-1sadyjn-0 zytoQ"
+                      >
+                        Opacity
+                      </span>
+                    </div>
+                    <input
+                      className="StyledRangeInput-sc-15st9ck-0 hRIdII"
+                      max={1}
+                      min={0}
+                      onBlur={[Function]}
+                      onChange={[Function]}
+                      onFocus={[Function]}
+                      step={0.1}
+                      type="range"
+                      value={1}
+                    />
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                    onBlur={[Function]}
+                    onClick={[Function]}
+                    onDragEnter={[Function]}
+                    onDragLeave={[Function]}
+                    onDragOver={[Function]}
+                    onDrop={[Function]}
+                    onFocus={[Function]}
+                    onKeyDown={[Function]}
+                    tabIndex={0}
+                  >
+                    <input
+                      autoComplete="off"
+                      multiple={true}
+                      onChange={[Function]}
+                      onClick={[Function]}
+                      style={
+                        Object {
+                          "display": "none",
+                        }
+                      }
+                      tabIndex={-1}
+                      type="file"
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 chmQYb sc-kgAjT haEOxz"
+                    >
+                      <img
+                        className="StyledImage-ey4zx9-0 fIJtXv"
+                        src="test-file-stub"
+                        style={
+                          Object {
+                            "border": "1px solid #e3e3e8",
+                            "borderRadius": "5px",
+                          }
+                        }
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 tFDFM"
+                        style={
+                          Object {
+                            "opacity": 0,
+                          }
+                        }
+                      >
+                        <svg
+                          aria-label="Update"
+                          className="StyledIcon-ofa7kd-0 ffIjOH sc-TOsTZ hKWwty"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            d="M1.7507,16.0022 C3.3517,20.0982 7.3367,23.0002 11.9997,23.0002 C18.0747,23.0002 22.9997,18.0752 22.9997,12.0002 M22.2497,7.9982 C20.6487,3.9012 16.6627,1.0002 11.9997,1.0002 C5.9247,1.0002 0.9997,5.9252 0.9997,12.0002 M8.9997,16.0002 L0.9997,16.0002 L0.9997,24.0002 M22.9997,0.0002 L22.9997,8.0002 L14.9997,8.0002"
+                            fill="none"
+                            stroke="#000"
+                            strokeWidth="2"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 fMGayX"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 gTxMM sc-bwzfXH bHtVNS"
+                        disabled={false}
+                        onClick={[Function]}
+                      >
+                        <button
+                          className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                          onBlur={[Function]}
+                          onFocus={[Function]}
+                          onMouseOut={[Function]}
+                          onMouseOver={[Function]}
+                          type="button"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 PJmIH"
+                          >
+                            Upload an image
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 gSbqLS"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
+                      disabled={false}
+                      onClick={[Function]}
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 jjabYR"
+                        >
+                          Remove image
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 eHxQoX"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 lhNZXy"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 CCnOd"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jruAsp"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 biBhiq"
+                    size="xxlarge"
+                  >
+                    Colors
+                  </span>
+                </div>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jGuyes"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 ckwEMJ"
+                      size="large"
+                    >
+                      Brand Color
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 mrDwV"
+                      size="medium"
+                    >
+                      Used for links, buttons and highlighted elements.
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 bpfxRd"
+                      onClick={[Function]}
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 HYOFc sc-kjoXOD ijEPNl"
+                      onClickOutside={[Function]}
+                      style={
+                        Object {
+                          "visibility": "hidden",
+                        }
+                      }
+                    />
+                  </div>
+                </div>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jGuyes"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 ckwEMJ"
+                      size="large"
+                    >
+                      Background Color
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 mrDwV"
+                      size="medium"
+                    >
+                      Try different combinations with a background image.
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 bpfxRd"
+                      onClick={[Function]}
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 HYOFc sc-kjoXOD ijEPNl"
+                      onClickOutside={[Function]}
+                      style={
+                        Object {
+                          "visibility": "hidden",
+                        }
+                      }
+                    />
+                  </div>
+                </div>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jGuyes"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 ckwEMJ"
+                      size="large"
+                    >
+                      Alert Color
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 mrDwV"
+                      size="medium"
+                    >
+                      Used for warning and alert messages.
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 bpfxRd"
+                      onClick={[Function]}
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 HYOFc sc-kjoXOD ijEPNl"
+                      onClickOutside={[Function]}
+                      style={
+                        Object {
+                          "visibility": "hidden",
+                        }
+                      }
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;

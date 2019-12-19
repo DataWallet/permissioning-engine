@@ -1,0 +1,1108 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Storyshots Screens/Activity Default 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 bpUwUJ sc-cSHVUG cxLsfm"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 jBXyHg sc-kAzzGY jZBEAq"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 eHxQoX"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 lhNZXy"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 HYOFc"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 biKUqZ"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cEXUiw"
+                      size="xlarge"
+                    >
+                      Hello
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cEXUiw"
+                      size="xlarge"
+                    >
+                      asdasds@assd.com
+                      !
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cEXUiw"
+                      size="xlarge"
+                    >
+                      Welcome to your 
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cEXUiw"
+                      size="xlarge"
+                    >
+                      asdassd
+                       Datawallet
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 iYFvuJ"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 ecXqiZ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 gQNmM"
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
+                    <a
+                      className="sc-cMljjf iRLtcm"
+                      href="/home/learn"
+                      onClick={[Function]}
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 Olwon"
+                      >
+                        Learn about your data rights
+                      </span>
+                    </a>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 ecXqiZ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 gQNmM"
+                      color="primary"
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
+                    <a
+                      className="sc-cMljjf iRLtcm"
+                      href="/home/contact"
+                      onClick={[Function]}
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 Olwon"
+                      >
+                        Get in touch with us
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 HYOFc"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kaCgjj"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="sc-chPdSV cGvYXY"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 eHxQoX"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 lhNZXy"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fSGZrM"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cQJFrj"
+                      size="large"
+                    >
+                      Recent activity
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 dlYRVQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 kGbMrR"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 boxvux"
+                      >
+                        <test-file-stub
+                          color="#C9C9C9"
+                        />
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 HYOFc"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 cQJFrj"
+                          size="large"
+                        >
+                          Direct Email Campaigns paused
+                        </span>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                        />
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 HYOFc"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 Olwon"
+                          >
+                            
+                          </span>
+                        </div>
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 kqfltD"
+                      >
+                        <button
+                          className="StyledButton-sc-323bzc-0 ooFkS"
+                          onBlur={[Function]}
+                          onClick={[Function]}
+                          onFocus={[Function]}
+                          onMouseOut={[Function]}
+                          onMouseOver={[Function]}
+                          type="button"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-iAyFgw jdndGg"
+                            loading={false}
+                          >
+                            <svg
+                              height="24"
+                              id="baseline-link-24px"
+                              viewBox="0 0 24 24"
+                              width="24"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <g
+                                data-name="Layer 2"
+                                id="Layer_1-3"
+                                transform="translate(-4.971 12) rotate(-45)"
+                              >
+                                <path
+                                  d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
+                                  data-name="Path 336"
+                                  id="Path_336"
+                                />
+                              </g>
+                            </svg>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 dlYRVQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 kGbMrR"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 boxvux"
+                      >
+                        <test-file-stub
+                          color="#17A589"
+                        />
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 HYOFc"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 cQJFrj"
+                          size="large"
+                        >
+                          Knobgobblers resumed
+                        </span>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                        />
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 HYOFc"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 Olwon"
+                          >
+                            
+                          </span>
+                        </div>
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 kqfltD"
+                      >
+                        <button
+                          className="StyledButton-sc-323bzc-0 ooFkS"
+                          onBlur={[Function]}
+                          onClick={[Function]}
+                          onFocus={[Function]}
+                          onMouseOut={[Function]}
+                          onMouseOver={[Function]}
+                          type="button"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-iAyFgw jdndGg"
+                            loading={false}
+                          >
+                            <svg
+                              height="24"
+                              id="baseline-link-24px"
+                              viewBox="0 0 24 24"
+                              width="24"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <g
+                                data-name="Layer 2"
+                                id="Layer_1-3"
+                                transform="translate(-4.971 12) rotate(-45)"
+                              >
+                                <path
+                                  d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
+                                  data-name="Path 336"
+                                  id="Path_336"
+                                />
+                              </g>
+                            </svg>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 dlYRVQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 kGbMrR"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 boxvux"
+                      >
+                        <test-file-stub
+                          color="#2a742a"
+                        />
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 HYOFc"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 cQJFrj"
+                          size="large"
+                        >
+                          Your data download is ready
+                        </span>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                        />
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 HYOFc"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 Olwon"
+                          >
+                            
+                          </span>
+                        </div>
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 kqfltD"
+                      >
+                        <button
+                          className="StyledButton-sc-323bzc-0 ooFkS"
+                          onBlur={[Function]}
+                          onClick={[Function]}
+                          onFocus={[Function]}
+                          onMouseOut={[Function]}
+                          onMouseOver={[Function]}
+                          type="button"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-iAyFgw jdndGg"
+                            loading={false}
+                          >
+                            <svg
+                              height="24"
+                              id="baseline-link-24px"
+                              viewBox="0 0 24 24"
+                              width="24"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <g
+                                data-name="Layer 2"
+                                id="Layer_1-3"
+                                transform="translate(-4.971 12) rotate(-45)"
+                              >
+                                <path
+                                  d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
+                                  data-name="Path 336"
+                                  id="Path_336"
+                                />
+                              </g>
+                            </svg>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 dlYRVQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 kGbMrR"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 boxvux"
+                      >
+                        <test-file-stub
+                          color="#ca5055"
+                        />
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 HYOFc"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 cQJFrj"
+                          size="large"
+                        >
+                          Your data download could not be processed
+                        </span>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                        />
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 HYOFc"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 Olwon"
+                          >
+                            Please contact support to know why.
+                          </span>
+                        </div>
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 kqfltD"
+                      >
+                        <button
+                          className="StyledButton-sc-323bzc-0 ooFkS"
+                          onBlur={[Function]}
+                          onClick={[Function]}
+                          onFocus={[Function]}
+                          onMouseOut={[Function]}
+                          onMouseOver={[Function]}
+                          type="button"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-iAyFgw jdndGg"
+                            loading={false}
+                          >
+                            <svg
+                              height="24"
+                              id="baseline-link-24px"
+                              viewBox="0 0 24 24"
+                              width="24"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <g
+                                data-name="Layer 2"
+                                id="Layer_1-3"
+                                transform="translate(-4.971 12) rotate(-45)"
+                              >
+                                <path
+                                  d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
+                                  data-name="Path 336"
+                                  id="Path_336"
+                                />
+                              </g>
+                            </svg>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 dlYRVQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 kGbMrR"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 boxvux"
+                      >
+                        <test-file-stub
+                          color="#C9C9C9"
+                        />
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 HYOFc"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 cQJFrj"
+                          size="large"
+                        >
+                          You requested a data download
+                        </span>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                        />
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 HYOFc"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 Olwon"
+                          >
+                            Please allow up to 45 days for processing this request.
+                          </span>
+                        </div>
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 kqfltD"
+                      >
+                        <button
+                          className="StyledButton-sc-323bzc-0 ooFkS"
+                          onBlur={[Function]}
+                          onClick={[Function]}
+                          onFocus={[Function]}
+                          onMouseOut={[Function]}
+                          onMouseOver={[Function]}
+                          type="button"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-iAyFgw jdndGg"
+                            loading={false}
+                          >
+                            <svg
+                              height="24"
+                              id="baseline-link-24px"
+                              viewBox="0 0 24 24"
+                              width="24"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <g
+                                data-name="Layer 2"
+                                id="Layer_1-3"
+                                transform="translate(-4.971 12) rotate(-45)"
+                              >
+                                <path
+                                  d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
+                                  data-name="Path 336"
+                                  id="Path_336"
+                                />
+                              </g>
+                            </svg>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 dlYRVQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 kGbMrR"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 boxvux"
+                      >
+                        <test-file-stub
+                          color="#2a742a"
+                        />
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 HYOFc"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 cQJFrj"
+                          size="large"
+                        >
+                          Your data was deleted
+                        </span>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                        />
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 HYOFc"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 Olwon"
+                          >
+                            Access to this data is no longer possible by anyone.
+                          </span>
+                        </div>
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 kqfltD"
+                      >
+                        <button
+                          className="StyledButton-sc-323bzc-0 ooFkS"
+                          onBlur={[Function]}
+                          onClick={[Function]}
+                          onFocus={[Function]}
+                          onMouseOut={[Function]}
+                          onMouseOver={[Function]}
+                          type="button"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-iAyFgw jdndGg"
+                            loading={false}
+                          >
+                            <svg
+                              height="24"
+                              id="baseline-link-24px"
+                              viewBox="0 0 24 24"
+                              width="24"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <g
+                                data-name="Layer 2"
+                                id="Layer_1-3"
+                                transform="translate(-4.971 12) rotate(-45)"
+                              >
+                                <path
+                                  d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
+                                  data-name="Path 336"
+                                  id="Path_336"
+                                />
+                              </g>
+                            </svg>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 dlYRVQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 kGbMrR"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 boxvux"
+                      >
+                        <test-file-stub
+                          color="#C9C9C9"
+                        />
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 HYOFc"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 cQJFrj"
+                          size="large"
+                        >
+                          You requested your data to be deleted
+                        </span>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                        />
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 HYOFc"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 Olwon"
+                          >
+                            Please allow 45 days for your data to be completely removed.
+                          </span>
+                        </div>
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 kqfltD"
+                      >
+                        <button
+                          className="StyledButton-sc-323bzc-0 ooFkS"
+                          onBlur={[Function]}
+                          onClick={[Function]}
+                          onFocus={[Function]}
+                          onMouseOut={[Function]}
+                          onMouseOver={[Function]}
+                          type="button"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-iAyFgw jdndGg"
+                            loading={false}
+                          >
+                            <svg
+                              height="24"
+                              id="baseline-link-24px"
+                              viewBox="0 0 24 24"
+                              width="24"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <g
+                                data-name="Layer 2"
+                                id="Layer_1-3"
+                                transform="translate(-4.971 12) rotate(-45)"
+                              >
+                                <path
+                                  d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
+                                  data-name="Path 336"
+                                  id="Path_336"
+                                />
+                              </g>
+                            </svg>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 dlYRVQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 kGbMrR"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 boxvux"
+                      >
+                        <test-file-stub
+                          color="#ED4B3D"
+                        />
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 HYOFc"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 cQJFrj"
+                          size="large"
+                        >
+                          Your data could not be deleted
+                        </span>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                        />
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 HYOFc"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 Olwon"
+                          >
+                            Please contact support to know why.
+                          </span>
+                        </div>
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 kqfltD"
+                      >
+                        <button
+                          className="StyledButton-sc-323bzc-0 ooFkS"
+                          onBlur={[Function]}
+                          onClick={[Function]}
+                          onFocus={[Function]}
+                          onMouseOut={[Function]}
+                          onMouseOver={[Function]}
+                          type="button"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-iAyFgw jdndGg"
+                            loading={false}
+                          >
+                            <svg
+                              height="24"
+                              id="baseline-link-24px"
+                              viewBox="0 0 24 24"
+                              width="24"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <g
+                                data-name="Layer 2"
+                                id="Layer_1-3"
+                                transform="translate(-4.971 12) rotate(-45)"
+                              >
+                                <path
+                                  d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
+                                  data-name="Path 336"
+                                  id="Path_336"
+                                />
+                              </g>
+                            </svg>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 ccvFRH"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 kGbMrR"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 boxvux"
+                      >
+                        <test-file-stub
+                          color="#C9C9C9"
+                        />
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 HYOFc"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 cQJFrj"
+                          size="large"
+                        >
+                          Direct Email Campaigns paused
+                        </span>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                        />
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 HYOFc"
+                        >
+                          <span
+                            className="StyledText-sc-1sadyjn-0 Olwon"
+                          >
+                            
+                          </span>
+                        </div>
+                      </div>
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 kqfltD"
+                      >
+                        <button
+                          className="StyledButton-sc-323bzc-0 ooFkS"
+                          onBlur={[Function]}
+                          onClick={[Function]}
+                          onFocus={[Function]}
+                          onMouseOut={[Function]}
+                          onMouseOver={[Function]}
+                          type="button"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-iAyFgw jdndGg"
+                            loading={false}
+                          >
+                            <svg
+                              height="24"
+                              id="baseline-link-24px"
+                              viewBox="0 0 24 24"
+                              width="24"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <g
+                                data-name="Layer 2"
+                                id="Layer_1-3"
+                                transform="translate(-4.971 12) rotate(-45)"
+                              >
+                                <path
+                                  d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
+                                  data-name="Path 336"
+                                  id="Path_336"
+                                />
+                              </g>
+                            </svg>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jDTsYr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Activity Empty 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 bpUwUJ sc-cSHVUG cxLsfm"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 jBXyHg sc-kAzzGY jZBEAq"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 eHxQoX"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 lhNZXy"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 HYOFc"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 biKUqZ"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cEXUiw"
+                      size="xlarge"
+                    >
+                      Hello
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cEXUiw"
+                      size="xlarge"
+                    >
+                      asdasds@assd.com
+                      !
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cEXUiw"
+                      size="xlarge"
+                    >
+                      Welcome to your 
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cEXUiw"
+                      size="xlarge"
+                    >
+                      asdassd
+                       Datawallet
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 iYFvuJ"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 ecXqiZ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 gQNmM"
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
+                    <a
+                      className="sc-cMljjf iRLtcm"
+                      href="/home/learn"
+                      onClick={[Function]}
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 Olwon"
+                      >
+                        Learn about your data rights
+                      </span>
+                    </a>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 ecXqiZ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 gQNmM"
+                      color="primary"
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
+                    <a
+                      className="sc-cMljjf iRLtcm"
+                      href="/home/contact"
+                      onClick={[Function]}
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 Olwon"
+                      >
+                        Get in touch with us
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 HYOFc"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kaCgjj"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="sc-chPdSV cGvYXY"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 eHxQoX"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 lhNZXy"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fSGZrM"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cQJFrj"
+                      size="large"
+                    >
+                      Recent activity
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 ealhiy"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                      size="medium"
+                    >
+                      No recent activity.
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jDTsYr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;

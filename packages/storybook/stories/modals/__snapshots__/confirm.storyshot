@@ -1,0 +1,787 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Storyshots Modals/Confirm Alert 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div>
+      <div
+        id="content"
+      >
+        <div
+          aria-hidden={false}
+        >
+          <div
+            className="StyledLayer-rmtehz-0 gyyfDv"
+            onKeyDown={[Function]}
+            tabIndex="-1"
+          >
+            <div
+              className="StyledLayer__StyledOverlay-rmtehz-1 jGNaND"
+              onMouseDown={[Function]}
+            />
+            <div
+              className="StyledLayer__StyledContainer-rmtehz-2 coIAwo sc-htpNat iYabwL"
+            >
+              <a
+                aria-hidden="true"
+                className="LayerContainer__HiddenAnchor-sc-1srj14c-0 LMZHJ"
+                tabIndex="-1"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 zndqR"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 biBhiq"
+                  size="xxlarge"
+                >
+                  Are you sure about that?
+                </span>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc sc-bxivhb rSjQl"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
+                    data-test-id="undefined-cancel-btn"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 ooFkS sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <svg
+                        aria-label="Close"
+                        className="StyledIcon-ofa7kd-0 fjELgu"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M3,3 L21,21 M3,21 L21,3"
+                          fill="none"
+                          stroke="#000"
+                          strokeWidth="2"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 gstCcU"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 jLZAWR"
+                >
+                  Turning of 
+                  <strong>
+                    Awesome Use Case
+                  </strong>
+                   will affect
+                   
+                  <strong>
+                    awesome service
+                  </strong>
+                  . Only continue if you are sure.
+                </span>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 kZNbuB"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 cTLmvn"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 huPmvm sc-bwzfXH bHtVNS"
+                    data-test-id="undefined-cancel-btn"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 blZDcL"
+                        size="large"
+                      >
+                        Cancel
+                      </span>
+                    </button>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 bVohSC sc-bwzfXH eSLPHi"
+                    color="white"
+                    data-test-id="undefined-confirm-btn"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 jaKaTU"
+                        size="large"
+                      >
+                        Continue
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        data-target-tag-name="DIV"
+        id="target"
+      />
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Modals/Confirm Custom buttons 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div>
+      <div
+        id="content"
+      >
+        <div
+          aria-hidden={false}
+        >
+          <div
+            className="StyledLayer-rmtehz-0 gyyfDv"
+            onKeyDown={[Function]}
+            tabIndex="-1"
+          >
+            <div
+              className="StyledLayer__StyledOverlay-rmtehz-1 jGNaND"
+              onMouseDown={[Function]}
+            />
+            <div
+              className="StyledLayer__StyledContainer-rmtehz-2 coIAwo sc-htpNat iYabwL"
+            >
+              <a
+                aria-hidden="true"
+                className="LayerContainer__HiddenAnchor-sc-1srj14c-0 LMZHJ"
+                tabIndex="-1"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 zndqR"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 biBhiq"
+                  size="xxlarge"
+                >
+                  Are you sure about that?
+                </span>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc sc-bxivhb rSjQl"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
+                    data-test-id="undefined-cancel-btn"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 ooFkS sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <svg
+                        aria-label="Close"
+                        className="StyledIcon-ofa7kd-0 fjELgu"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M3,3 L21,21 M3,21 L21,3"
+                          fill="none"
+                          stroke="#000"
+                          strokeWidth="2"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 gstCcU"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 jLZAWR"
+                >
+                  Turning of 
+                  <strong>
+                    Awesome Use Case
+                  </strong>
+                   will affect
+                   
+                  <strong>
+                    awesome service
+                  </strong>
+                  . Only continue if you are sure.
+                </span>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 kZNbuB"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 cTLmvn"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 huPmvm sc-bwzfXH bHtVNS"
+                    data-test-id="undefined-cancel-btn"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 blZDcL"
+                        size="large"
+                      >
+                        Nay
+                      </span>
+                    </button>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 cmWXih sc-bwzfXH iWFvjw"
+                    data-test-id="undefined-confirm-btn"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 jaKaTU"
+                        size="large"
+                      >
+                        Aye
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        data-target-tag-name="DIV"
+        id="target"
+      />
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Modals/Confirm Default 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div>
+      <div
+        id="content"
+      >
+        <div
+          aria-hidden={false}
+        >
+          <div
+            className="StyledLayer-rmtehz-0 gyyfDv"
+            onKeyDown={[Function]}
+            tabIndex="-1"
+          >
+            <div
+              className="StyledLayer__StyledOverlay-rmtehz-1 jGNaND"
+              onMouseDown={[Function]}
+            />
+            <div
+              className="StyledLayer__StyledContainer-rmtehz-2 coIAwo sc-htpNat iYabwL"
+            >
+              <a
+                aria-hidden="true"
+                className="LayerContainer__HiddenAnchor-sc-1srj14c-0 LMZHJ"
+                tabIndex="-1"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 zndqR"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 biBhiq"
+                  size="xxlarge"
+                >
+                  Are you sure about that?
+                </span>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc sc-bxivhb rSjQl"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
+                    data-test-id="undefined-cancel-btn"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 ooFkS sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <svg
+                        aria-label="Close"
+                        className="StyledIcon-ofa7kd-0 fjELgu"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M3,3 L21,21 M3,21 L21,3"
+                          fill="none"
+                          stroke="#000"
+                          strokeWidth="2"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 gstCcU"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 jLZAWR"
+                >
+                  Turning of 
+                  <strong>
+                    Awesome Use Case
+                  </strong>
+                   will affect
+                   
+                  <strong>
+                    awesome service
+                  </strong>
+                  . Only continue if you are sure.
+                </span>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 kZNbuB"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 cTLmvn"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 huPmvm sc-bwzfXH bHtVNS"
+                    data-test-id="undefined-cancel-btn"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 blZDcL"
+                        size="large"
+                      >
+                        Cancel
+                      </span>
+                    </button>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 cmWXih sc-bwzfXH iWFvjw"
+                    data-test-id="undefined-confirm-btn"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 jaKaTU"
+                        size="large"
+                      >
+                        Continue
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        data-target-tag-name="DIV"
+        id="target"
+      />
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Modals/Confirm Double Confirm 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div>
+      <div
+        id="content"
+      >
+        <div
+          aria-hidden={false}
+        >
+          <div
+            className="StyledLayer-rmtehz-0 gyyfDv"
+            onKeyDown={[Function]}
+            tabIndex="-1"
+          >
+            <div
+              className="StyledLayer__StyledOverlay-rmtehz-1 jGNaND"
+              onMouseDown={[Function]}
+            />
+            <div
+              className="StyledLayer__StyledContainer-rmtehz-2 coIAwo sc-htpNat iYabwL"
+            >
+              <a
+                aria-hidden="true"
+                className="LayerContainer__HiddenAnchor-sc-1srj14c-0 LMZHJ"
+                tabIndex="-1"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 zndqR"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 biBhiq"
+                  size="xxlarge"
+                >
+                  Are you sure about that?
+                </span>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc sc-bxivhb rSjQl"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
+                    data-test-id="undefined-cancel-btn"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 ooFkS sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <svg
+                        aria-label="Close"
+                        className="StyledIcon-ofa7kd-0 fjELgu"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M3,3 L21,21 M3,21 L21,3"
+                          fill="none"
+                          stroke="#000"
+                          strokeWidth="2"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 gstCcU"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 jLZAWR"
+                >
+                  Turning of 
+                  <strong>
+                    Awesome Use Case
+                  </strong>
+                   will affect
+                   
+                  <strong>
+                    awesome service
+                  </strong>
+                  . Only continue if you are sure.
+                </span>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 kZNbuB"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 geRowd"
+                >
+                  <label
+                    checked={false}
+                    className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 cvHOXJ"
+                    onClick={[Function]}
+                  >
+                    <div
+                      checked={false}
+                      className="StyledBox-sc-13pk1d4-0 dyrqxe StyledCheckBox-sc-1dbk5ju-6 jXdLin"
+                    >
+                      <input
+                        checked={false}
+                        className="StyledCheckBox__StyledCheckBoxInput-sc-1dbk5ju-2 AeFgN"
+                        data-test-id="undefined-confirm-checkbox"
+                        onBlur={[Function]}
+                        onChange={[Function]}
+                        onFocus={[Function]}
+                        type="checkbox"
+                      />
+                      <div
+                        checked={false}
+                        className="StyledBox-sc-13pk1d4-0 Pszby StyledCheckBox__StyledCheckBoxBox-sc-1dbk5ju-3 fxKnpz"
+                      />
+                    </div>
+                  </label>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                  >
+                    I have read and understand
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 cTLmvn"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 huPmvm sc-bwzfXH bHtVNS"
+                    data-test-id="undefined-cancel-btn"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 blZDcL"
+                        size="large"
+                      >
+                        Cancel
+                      </span>
+                    </button>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 bVohSC sc-bwzfXH jNrsIw"
+                    color="white"
+                    data-test-id="undefined-confirm-btn"
+                    disabled={true}
+                    onClick={null}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 jaKaTU"
+                        size="large"
+                      >
+                        Continue
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        data-target-tag-name="DIV"
+        id="target"
+      />
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;

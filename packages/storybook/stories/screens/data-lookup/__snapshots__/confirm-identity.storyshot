@@ -1,0 +1,873 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 iMmnHq"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 kaCgjj"
+        style={
+          Object {
+            "position": "relative",
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eHxQoX"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 epQhdx"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 bQfCXo"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 ljHszR"
+                size="2em"
+              >
+                Almost there! Read the declaration below and indicate your agreement to continue.
+              </span>
+              <div
+                className="StyledBox-sc-13pk1d4-0 emiJwI"
+              >
+                <label
+                  checked={false}
+                  className="sc-fAjcbJ hqrNHW"
+                  color="primary"
+                  disabled={false}
+                  readOnly={false}
+                  size="50px"
+                  style={
+                    Object {
+                      "cursor": "pointer",
+                      "opacity": 1,
+                    }
+                  }
+                >
+                  <input
+                    className="sc-caSCKo iEzaNC"
+                    disabled={false}
+                    onChange={[Function]}
+                    readOnly={false}
+                    style={
+                      Object {
+                        "cursor": "pointer",
+                      }
+                    }
+                    type="checkbox"
+                  />
+                  <test-file-stub
+                    className="sc-eqIVtm brnTmh"
+                  />
+                </label>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 jLZAWR"
+                >
+                  I hereby declare under penalty of perjury that I am the consumer whose personal information is subject of the request.
+                </span>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 fkVmwz"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 EoTIH sc-bwzfXH jNrsIw"
+                  disabled={true}
+                  onClick={null}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Start a delete request
+                    </span>
+                  </button>
+                </div>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 EoTIH sc-bwzfXH jNrsIw"
+                  disabled={true}
+                  onClick={null}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Start a download request
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 eSLBeF"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 bfdaNJ"
+                  size="small"
+                >
+                  Disclaimer: you might not be able to download all of your data successfully if you request a data deletion first.
+                </span>
+              </div>
+            </div>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 dYYVDt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 HYOFc"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 jDlYNA"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fOewsT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hyzPZk"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 exnKMn"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kFtjvu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      joe@primary.com
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 jDlYNA"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fOewsT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hyzPZk"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 exnKMn"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kFtjvu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      joe@secondary.com
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 jDlYNA"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fOewsT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hyzPZk"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 exnKMn"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kFtjvu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      joe@ternary.com
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 jDlYNA"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fOewsT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hyzPZk"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 exnKMn"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 jACBeu"
+                  >
+                    1234567890
+                  </span>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 jDlYNA"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fOewsT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hyzPZk"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 exnKMn"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 jACBeu"
+                  >
+                    0987654321
+                  </span>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 jDlYNA"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fOewsT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hyzPZk"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 exnKMn"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cnzhYA"
+                  >
+                    Fart St. 69, undefined, NY, 1000
+                  </span>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 jDlYNA"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fOewsT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hyzPZk"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 exnKMn"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cnzhYA"
+                  >
+                    Under the bridge, undefined, NY, 1000
+                  </span>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 jDlYNA"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fOewsT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hyzPZk"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 exnKMn"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cnzhYA"
+                  >
+                    Julia Roberts
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 fPwovj"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 kRQaSc"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 dqMCfI"
+            onClick={[Function]}
+            style={
+              Object {
+                "cursor": "pointer",
+                "opacity": 1,
+              }
+            }
+          >
+            <svg
+              aria-label="Add"
+              className="StyledIcon-ofa7kd-0 fAQkVd"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12,22 L12,2 M2,12 L22,12"
+                fill="none"
+                stroke="#000"
+                strokeWidth="2"
+              />
+            </svg>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 HYOFc sc-csuQGl hpzBTO"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 iMmnHq"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 kaCgjj"
+        style={
+          Object {
+            "position": "relative",
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eHxQoX"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 epQhdx"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 bQfCXo"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 ljHszR"
+                size="2em"
+              >
+                To continue your data request please confirm all contact details below
+              </span>
+              <div
+                className="StyledBox-sc-13pk1d4-0 fkVmwz"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 EoTIH sc-bwzfXH jNrsIw"
+                  disabled={true}
+                  onClick={null}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Start a delete request
+                    </span>
+                  </button>
+                </div>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 EoTIH sc-bwzfXH jNrsIw"
+                  disabled={true}
+                  onClick={null}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Start a download request
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 dYYVDt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 HYOFc"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 jDlYNA"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fOewsT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hyzPZk"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 exnKMn"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kFtjvu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      joe@primary.com
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 hRZGFh"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fOewsT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 dmOJyi"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kFtjvu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      joe@secondary.com
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 ecXqiZ"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 bjubTJ sc-bwzfXH iWFvjw"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hAoqWS"
+                      >
+                        Confirm
+                      </span>
+                    </button>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 gNPXuO"
+                    onClick={[Function]}
+                    style={
+                      Object {
+                        "cursor": "pointer",
+                      }
+                    }
+                  >
+                    <svg
+                      aria-label="Close"
+                      className="StyledIcon-ofa7kd-0 iQuoUQ"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M3,3 L21,21 M3,21 L21,3"
+                        fill="none"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 jDlYNA"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fOewsT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hyzPZk"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 exnKMn"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kFtjvu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      joe@ternary.com
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 jDlYNA"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fOewsT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hyzPZk"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 exnKMn"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 jACBeu"
+                  >
+                    1234567890
+                  </span>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 hRZGFh"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fOewsT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 dmOJyi"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 jACBeu"
+                  >
+                    0987654321
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 ecXqiZ"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 bjubTJ sc-bwzfXH iWFvjw"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hAoqWS"
+                      >
+                        Confirm
+                      </span>
+                    </button>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 gNPXuO"
+                    onClick={[Function]}
+                    style={
+                      Object {
+                        "cursor": "pointer",
+                      }
+                    }
+                  >
+                    <svg
+                      aria-label="Close"
+                      className="StyledIcon-ofa7kd-0 iQuoUQ"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M3,3 L21,21 M3,21 L21,3"
+                        fill="none"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 jDlYNA"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fOewsT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hyzPZk"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 exnKMn"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cnzhYA"
+                  >
+                    Steve Rogers
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 fPwovj"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 kRQaSc"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 dqMCfI"
+            onClick={[Function]}
+            style={
+              Object {
+                "cursor": "pointer",
+                "opacity": 1,
+              }
+            }
+          >
+            <svg
+              aria-label="Add"
+              className="StyledIcon-ofa7kd-0 fAQkVd"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12,22 L12,2 M2,12 L22,12"
+                fill="none"
+                stroke="#000"
+                strokeWidth="2"
+              />
+            </svg>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 HYOFc sc-csuQGl hpzBTO"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;

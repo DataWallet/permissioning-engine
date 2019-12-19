@@ -1,0 +1,1129 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Storyshots Screens/Admin/Integrations/Data Requests Connection missing 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 bdSqBW"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 kaCgjj"
+      style={
+        Object {
+          "position": "relative",
+        }
+      }
+    >
+      <div
+        className="sc-chPdSV cGvYXY"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 eHxQoX"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 hYepgu"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 dZLnHA"
+          >
+            <img
+              className="StyledImage-ey4zx9-0 fmkmCl"
+              height={80}
+              srcSet="test-file-stub 1x, test-file-stub 2x"
+              width={180}
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
+              disabled={false}
+              onClick={[Function]}
+              size="large"
+            >
+              <button
+                className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                onBlur={[Function]}
+                onFocus={[Function]}
+                onMouseOut={[Function]}
+                onMouseOver={[Function]}
+                type="button"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 iOpryy"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 koqYsm"
+                  >
+                    Connect
+                  </span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 JkMtH"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 hYepgu"
+          >
+            <span
+              className="StyledText-sc-1sadyjn-0 Olwon"
+            >
+               
+              To start using 
+              Trello
+              , please connect 
+              Trello
+               to your Datawallet account.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 bdSqBW"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 kaCgjj"
+      style={
+        Object {
+          "position": "relative",
+        }
+      }
+    >
+      <div
+        className="sc-chPdSV cGvYXY"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 eHxQoX"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 ealhiy"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 bIPTLV"
+          >
+            <span
+              className="StyledText-sc-1sadyjn-0 bLMUL"
+              size="xxlarge"
+            >
+              Data Requests
+            </span>
+            <div
+              className="StyledBox-sc-13pk1d4-0 kFssxs"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 Olwon"
+                size="medium"
+              >
+                Stay on top of your users' data download, deletion, and lookup requests.
+              </span>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
+              />
+              <a
+                className="sc-tilXH bnneeI"
+                href="#"
+              >
+                Data Requests
+                 API Documentation ›
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 JkMtH"
+        >
+          <a
+            href="/webhooks"
+            onClick={[Function]}
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-jnlKLf brZNaQ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 gcCqDP sc-gGBfsJ jvbqqA"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 fQphaj"
+                style={
+                  Object {
+                    "opacity": 1,
+                  }
+                }
+              >
+                <img
+                  className="StyledImage-ey4zx9-0 fmkmCl"
+                  height={80}
+                  srcSet="test-file-stub 1x, test-file-stub 2x"
+                  style={
+                    Object {
+                      "objectFit": "scale-down",
+                    }
+                  }
+                  width={180}
+                />
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                  >
+                    Data Request Webhooks
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Webhooks allows Datawallet to send POST requests to user-configured URLs in order to send them a notification about it.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a
+            href="/onepoint"
+            onClick={[Function]}
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-jnlKLf brZNaQ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 dCzaMn"
+                style={
+                  Object {
+                    "opacity": 1,
+                  }
+                }
+              >
+                <img
+                  className="StyledImage-ey4zx9-0 fmkmCl"
+                  height={80}
+                  srcSet="test-file-stub 1x, test-file-stub 2x"
+                  style={
+                    Object {
+                      "objectFit": "scale-down",
+                    }
+                  }
+                  width={180}
+                />
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                  >
+                    One Point
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                       | Preferred Partner
+                    </span>
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Enhance personalization and ensure compliance.
+                  </span>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 itFaeZ"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 iLMAPM"
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 epjVxA sc-fYxtnH dQhduc"
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    type="button"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 fepjFq"
+                    >
+                      <svg
+                        aria-label="Checkmark"
+                        className="StyledIcon-ofa7kd-0 exnKMn"
+                        viewBox="0 0 24 24"
+                      >
+                        <polyline
+                          fill="none"
+                          points="2 14 9 20 22 4"
+                          stroke="#000"
+                          strokeWidth="2"
+                        />
+                      </svg>
+                      <div
+                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                      />
+                      <span
+                        className="StyledText-sc-1sadyjn-0 gQfcXz"
+                        size="small"
+                      >
+                        Deletion Requests
+                      </span>
+                    </div>
+                  </button>
+                </div>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 iLMAPM"
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 epjVxA sc-fYxtnH dQhduc"
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    type="button"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 fepjFq"
+                    >
+                      <svg
+                        aria-label="Checkmark"
+                        className="StyledIcon-ofa7kd-0 exnKMn"
+                        viewBox="0 0 24 24"
+                      >
+                        <polyline
+                          fill="none"
+                          points="2 14 9 20 22 4"
+                          stroke="#000"
+                          strokeWidth="2"
+                        />
+                      </svg>
+                      <div
+                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                      />
+                      <span
+                        className="StyledText-sc-1sadyjn-0 gQfcXz"
+                        size="small"
+                      >
+                        Download Requests
+                      </span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a
+            href="/trello"
+            onClick={[Function]}
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-jnlKLf brZNaQ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 dCzaMn"
+                style={
+                  Object {
+                    "opacity": 1,
+                  }
+                }
+              >
+                <img
+                  className="StyledImage-ey4zx9-0 fmkmCl"
+                  height={80}
+                  srcSet="test-file-stub 1x, test-file-stub 2x"
+                  style={
+                    Object {
+                      "objectFit": "scale-down",
+                    }
+                  }
+                  width={180}
+                />
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                  >
+                    Trello
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Sync your requests between Datawallet and Trello with this power-up.
+                  </span>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 itFaeZ"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 iLMAPM"
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 epjVxA sc-fYxtnH dQhduc"
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    type="button"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 fepjFq"
+                    >
+                      <svg
+                        aria-label="Checkmark"
+                        className="StyledIcon-ofa7kd-0 exnKMn"
+                        viewBox="0 0 24 24"
+                      >
+                        <polyline
+                          fill="none"
+                          points="2 14 9 20 22 4"
+                          stroke="#000"
+                          strokeWidth="2"
+                        />
+                      </svg>
+                      <div
+                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                      />
+                      <span
+                        className="StyledText-sc-1sadyjn-0 gQfcXz"
+                        size="small"
+                      >
+                        Lookup Requests
+                      </span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a
+            href="/salesforce"
+            onClick={[Function]}
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-jnlKLf brZNaQ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 fQphaj"
+                style={
+                  Object {
+                    "opacity": 1,
+                  }
+                }
+              >
+                <img
+                  className="StyledImage-ey4zx9-0 fmkmCl"
+                  height={80}
+                  srcSet="test-file-stub 1x, test-file-stub 2x"
+                  style={
+                    Object {
+                      "objectFit": "scale-down",
+                    }
+                  }
+                  width={180}
+                />
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                  >
+                    Salesforce
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Sync your requests between Datawallet and Salesforce with this connector.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a
+            href="/atlassian"
+            onClick={[Function]}
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-jnlKLf brZNaQ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 fQphaj"
+                style={
+                  Object {
+                    "opacity": 0.5,
+                  }
+                }
+              >
+                <img
+                  className="StyledImage-ey4zx9-0 fmkmCl"
+                  height={80}
+                  srcSet="test-file-stub 1x, test-file-stub 2x"
+                  style={
+                    Object {
+                      "objectFit": "scale-down",
+                    }
+                  }
+                  width={180}
+                />
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                  >
+                    Jira
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Sync your requests between Datawallet and Atlassian with this connector.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a
+            href="/zapier"
+            onClick={[Function]}
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-jnlKLf brZNaQ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 fQphaj"
+                style={
+                  Object {
+                    "opacity": 0.5,
+                  }
+                }
+              >
+                <img
+                  className="StyledImage-ey4zx9-0 fmkmCl"
+                  height={80}
+                  srcSet="test-file-stub 1x, test-file-stub 2x"
+                  style={
+                    Object {
+                      "objectFit": "scale-down",
+                    }
+                  }
+                  width={180}
+                />
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                  >
+                    Zapier
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Sync your requests between Datawallet and 1000+ apps with automated workflows using Zapier.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a
+            href="/zendesk"
+            onClick={[Function]}
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-jnlKLf brZNaQ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 fQphaj"
+                style={
+                  Object {
+                    "opacity": 0.5,
+                  }
+                }
+              >
+                <img
+                  className="StyledImage-ey4zx9-0 fmkmCl"
+                  height={80}
+                  srcSet="test-file-stub 1x, test-file-stub 2x"
+                  style={
+                    Object {
+                      "objectFit": "scale-down",
+                    }
+                  }
+                  width={180}
+                />
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                  >
+                    Zendesk
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Sync your requests between Datawallet and Zendesk with this app.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a
+            href="/slack"
+            onClick={[Function]}
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-jnlKLf brZNaQ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 fQphaj"
+                style={
+                  Object {
+                    "opacity": 0.5,
+                  }
+                }
+              >
+                <img
+                  className="StyledImage-ey4zx9-0 fmkmCl"
+                  height={80}
+                  srcSet="test-file-stub 1x, test-file-stub 2x"
+                  style={
+                    Object {
+                      "objectFit": "scale-down",
+                    }
+                  }
+                  width={180}
+                />
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                  >
+                    Slack
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Stay up to date on request status right from Slack.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 bdSqBW"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 kaCgjj"
+      style={
+        Object {
+          "position": "relative",
+        }
+      }
+    >
+      <div
+        className="sc-chPdSV cGvYXY"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 eHxQoX"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 ealhiy"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 bIPTLV"
+          >
+            <span
+              className="StyledText-sc-1sadyjn-0 bLMUL"
+              size="xxlarge"
+            >
+              User Permissions
+            </span>
+            <div
+              className="StyledBox-sc-13pk1d4-0 kFssxs"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 Olwon"
+                size="medium"
+              >
+                Get up to date user permissions for data uses.
+              </span>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
+              />
+              <a
+                className="sc-tilXH bnneeI"
+                href="#"
+              >
+                User Permissions
+                 API Documentation ›
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 JkMtH"
+        >
+          <a
+            href="/webhooks"
+            onClick={[Function]}
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-jnlKLf brZNaQ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 gcCqDP sc-gGBfsJ jvbqqA"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 fQphaj"
+                style={
+                  Object {
+                    "opacity": 1,
+                  }
+                }
+              >
+                <img
+                  className="StyledImage-ey4zx9-0 fmkmCl"
+                  height={80}
+                  srcSet="test-file-stub 1x, test-file-stub 2x"
+                  style={
+                    Object {
+                      "objectFit": "scale-down",
+                    }
+                  }
+                  width={180}
+                />
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                  >
+                    Permissions Webhooks
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Webhooks allows Datawallet to send POST requests to user-configured URLs in order to send them a notification about it. .
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a
+            href="/mypreferences"
+            onClick={[Function]}
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-jnlKLf brZNaQ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 fQphaj"
+                style={
+                  Object {
+                    "opacity": 1,
+                  }
+                }
+              >
+                <img
+                  className="StyledImage-ey4zx9-0 fmkmCl"
+                  height={80}
+                  srcSet="test-file-stub 1x, test-file-stub 2x"
+                  style={
+                    Object {
+                      "objectFit": "scale-down",
+                    }
+                  }
+                  width={180}
+                />
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                  >
+                    MyPreferences
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                       | Preferred Partner
+                    </span>
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Enhance personalization and ensure compliance.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a
+            href="/salesforce"
+            onClick={[Function]}
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-jnlKLf brZNaQ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 fQphaj"
+                style={
+                  Object {
+                    "opacity": 1,
+                  }
+                }
+              >
+                <img
+                  className="StyledImage-ey4zx9-0 fmkmCl"
+                  height={80}
+                  srcSet="test-file-stub 1x, test-file-stub 2x"
+                  style={
+                    Object {
+                      "objectFit": "scale-down",
+                    }
+                  }
+                  width={180}
+                />
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                  >
+                    Salesforce
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Salesforce Sync your customers data use permissions directly to Salesforce.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a
+            href="/oracle"
+            onClick={[Function]}
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-jnlKLf brZNaQ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 fQphaj"
+                style={
+                  Object {
+                    "opacity": 0.5,
+                  }
+                }
+              >
+                <img
+                  className="StyledImage-ey4zx9-0 fmkmCl"
+                  height={80}
+                  srcSet="test-file-stub 1x, test-file-stub 2x"
+                  style={
+                    Object {
+                      "objectFit": "scale-down",
+                    }
+                  }
+                  width={180}
+                />
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                  >
+                    Oracle
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Oracle Sync your customers data use permissions directly to Oracle.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a
+            href="/sap"
+            onClick={[Function]}
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 jqArTD sc-jnlKLf brZNaQ"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 fQphaj"
+                style={
+                  Object {
+                    "opacity": 0.5,
+                  }
+                }
+              >
+                <img
+                  className="StyledImage-ey4zx9-0 fmkmCl"
+                  height={80}
+                  srcSet="test-file-stub 1x, test-file-stub 2x"
+                  style={
+                    Object {
+                      "objectFit": "scale-down",
+                    }
+                  }
+                  width={180}
+                />
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                  >
+                    SAP
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    SAP Sync your customers data use permissions directly to SAP.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Admin/Integrations/User Permissions/Providers My Preferences 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 bdSqBW"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    TODO
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;

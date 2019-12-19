@@ -1,0 +1,433 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Storyshots Screens/Identity unverified 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 bpUwUJ sc-cSHVUG cxLsfm"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 jBXyHg sc-kAzzGY jZBEAq"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 eHxQoX"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 cAWSBk"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 iYAKkG"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 LrAmc"
+                  size="xxlarge"
+                >
+                  Manage accounts
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 byYBMa"
+                  size="large"
+                >
+                  To keep your Storybook Corp Datawallet private and secure, it’s tied to your verified identity. If you think you might have more data with us under different names or addresses, you can request a look up here.
+                </span>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 euVueF"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 kOumUL"
+                        size="large"
+                      >
+                        Request a data lookup
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 eHxQoX"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 cAWSBk"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 iaghQz"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 gZktsH"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 gZeNKS"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cQJFrj sc-gPEVay ggdlhB"
+                      size="large"
+                    >
+                      Joe Leclodo
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      Primary ID
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 besafq"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 jntonk"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Unverified
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fhvfoz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    style={
+                      Object {
+                        "width": 120,
+                      }
+                    }
+                  >
+                    Email
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    jo@leclo.do
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fhvfoz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    style={
+                      Object {
+                        "width": 120,
+                      }
+                    }
+                  >
+                    Phone
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    +49123456789
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jDTsYr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Identity verified 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 bpUwUJ sc-cSHVUG cxLsfm"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 jBXyHg sc-kAzzGY jZBEAq"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 eHxQoX"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 cAWSBk"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 iYAKkG"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 LrAmc"
+                  size="xxlarge"
+                >
+                  Manage accounts
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 byYBMa"
+                  size="large"
+                >
+                  To keep your Storybook Corp Datawallet private and secure, it’s tied to your verified identity. If you think you might have more data with us under different names or addresses, you can request a look up here.
+                </span>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 euVueF"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 kOumUL"
+                        size="large"
+                      >
+                        Request a data lookup
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 eHxQoX"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 cAWSBk"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 iaghQz"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 gZktsH"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 gZeNKS"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cQJFrj sc-gPEVay ggdlhB"
+                      size="large"
+                    >
+                      Joe Leclodo
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      Primary ID
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 besafq"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 jntonk"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Verified
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fhvfoz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    style={
+                      Object {
+                        "width": 120,
+                      }
+                    }
+                  >
+                    Email
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    jo@leclo.do
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fhvfoz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    style={
+                      Object {
+                        "width": 120,
+                      }
+                    }
+                  >
+                    Phone
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    +49123456789
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jDTsYr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;

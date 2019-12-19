@@ -1,0 +1,352 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Storyshots Components/Button All buttons 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 hsipCt"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
+        disabled={false}
+        onClick={[Function]}
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+          onBlur={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
+          <span
+            className="StyledText-sc-1sadyjn-0 hAoqWS"
+          >
+             Primary
+          </span>
+        </button>
+      </div>
+      <div
+        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 cQpePc sc-bwzfXH fWiwzu"
+        disabled={false}
+        onClick={[Function]}
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+          onBlur={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
+          <span
+            className="StyledText-sc-1sadyjn-0 dKkNJs"
+          >
+             Primary outline
+          </span>
+        </button>
+      </div>
+      <div
+        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
+        disabled={true}
+        onClick={null}
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+          onBlur={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
+          <span
+            className="StyledText-sc-1sadyjn-0 hAoqWS"
+          >
+             Disabled Primary
+          </span>
+        </button>
+      </div>
+      <div
+        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 cQpePc sc-bwzfXH isAOSX"
+        disabled={true}
+        onClick={null}
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+          onBlur={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
+          <span
+            className="StyledText-sc-1sadyjn-0 dKkNJs"
+          >
+             Disabled Primary outline
+          </span>
+        </button>
+      </div>
+      <div
+        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 btZOKq sc-bwzfXH bPNHik"
+        disabled={false}
+        onClick={[Function]}
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+          onBlur={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
+          <span
+            className="StyledText-sc-1sadyjn-0 Olwon"
+          >
+             Default
+          </span>
+        </button>
+      </div>
+      <div
+        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 gTxMM sc-bwzfXH bHtVNS"
+        disabled={false}
+        onClick={[Function]}
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+          onBlur={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
+          <span
+            className="StyledText-sc-1sadyjn-0 Olwon"
+          >
+             Default outline
+          </span>
+        </button>
+      </div>
+      <div
+        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 btZOKq sc-bwzfXH jNrsIw"
+        disabled={true}
+        onClick={null}
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+          onBlur={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
+          <span
+            className="StyledText-sc-1sadyjn-0 Olwon"
+          >
+             Disabled Secondary
+          </span>
+        </button>
+      </div>
+      <div
+        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 gTxMM sc-bwzfXH isAOSX"
+        disabled={true}
+        onClick={null}
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+          onBlur={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
+          <span
+            className="StyledText-sc-1sadyjn-0 Olwon"
+          >
+             Disabled outline
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Components/Button Async Buttons 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 hsipCt"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
+        disabled={false}
+        onClick={[Function]}
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+          onBlur={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
+          <span
+            className="StyledText-sc-1sadyjn-0 hAoqWS"
+          >
+            Async
+          </span>
+        </button>
+      </div>
+      <div
+        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jNrsIw"
+        disabled={true}
+        onClick={null}
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+          onBlur={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 fkXenx"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 dyrqxe"
+            >
+              <svg
+                fill="#FFF"
+                height="24px"
+                version="1.1"
+                viewBox="0 0 32 32"
+                width="24px"
+              >
+                <path
+                  d="M16 0 A16 16 0 0 0 16 32 A16 16 0 0 0 16 0 M16 4 A12 12 0 0 1 16 28 A12 12 0 0 1 16 4"
+                  opacity=".25"
+                />
+                <path
+                  d="M16 0 A16 16 0 0 1 32 16 L28 16 A12 12 0 0 0 16 4z"
+                >
+                  <animateTransform
+                    attributeName="transform"
+                    dur="0.8s"
+                    from="0 16 16"
+                    repeatCount="indefinite"
+                    to="360 16 16"
+                    type="rotate"
+                  />
+                </path>
+              </svg>
+            </div>
+            <div
+              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+            />
+            <span
+              className="StyledText-sc-1sadyjn-0 hAoqWS"
+            >
+              Async
+            </span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;

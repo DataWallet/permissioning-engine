@@ -1,0 +1,385 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 iMmnHq"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 kaCgjj"
+        style={
+          Object {
+            "position": "relative",
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eHxQoX"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 epQhdx"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 bQfCXo"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 lliGtG"
+                size="2em"
+              >
+                We’ve texted you a verification code.
+              </span>
+              <span
+                className="StyledText-sc-1sadyjn-0 blZDcL"
+                size="large"
+              >
+                Please check your phone with number 1234567890 for a six-digit code and enter it in the box below to authenticate this phone number.
+              </span>
+            </div>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 dYYVDt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 HYOFc"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 dtqOxT"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  style={
+                    Object {
+                      "position": "relative",
+                    }
+                  }
+                >
+                  <span
+                    className="sc-iRbamj hWEKER"
+                    disabled={false}
+                    value=""
+                  >
+                    Enter code
+                  </span>
+                  <input
+                    autoComplete={null}
+                    className="sc-jlyJG Vdpti"
+                    disabled={false}
+                    name=""
+                    onChange={[Function]}
+                    readOnly={false}
+                    type="text"
+                    value=""
+                  />
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 lilhPO"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 dKkNJs"
+                        onClick={[Function]}
+                        style={
+                          Object {
+                            "cursor": "pointer",
+                            "pointerEvents": "initial",
+                          }
+                        }
+                      >
+                        Resend code
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 highgf"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 AjHta sc-bwzfXH bHtVNS"
+                  disabled={false}
+                  onClick={[Function]}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      Cancel
+                    </span>
+                  </button>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jGLiwe sc-bwzfXH jjMsVw"
+                  disabled={false}
+                  onClick={[Function]}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Confirm
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 iMmnHq"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 kaCgjj"
+        style={
+          Object {
+            "position": "relative",
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eHxQoX"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 epQhdx"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 bQfCXo"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 lliGtG"
+                size="2em"
+              >
+                We’ve texted you a verification code.
+              </span>
+              <span
+                className="StyledText-sc-1sadyjn-0 blZDcL"
+                size="large"
+              >
+                Please check your phone with number 1234567890 for a six-digit code and enter it in the box below to authenticate this phone number.
+              </span>
+            </div>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 dYYVDt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 HYOFc"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 dtqOxT"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  style={
+                    Object {
+                      "position": "relative",
+                    }
+                  }
+                >
+                  <span
+                    className="sc-iRbamj hWEKER"
+                    disabled={false}
+                    value=""
+                  >
+                    Enter code
+                  </span>
+                  <input
+                    autoComplete={null}
+                    className="sc-jlyJG froHqU"
+                    disabled={false}
+                    name=""
+                    onChange={[Function]}
+                    readOnly={false}
+                    type="text"
+                    value=""
+                  />
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 lilhPO"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jCctPJ sc-bwzfXH kZnGNa"
+                    disabled={false}
+                    onClick={[Function]}
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 dKkNJs"
+                        onClick={[Function]}
+                        style={
+                          Object {
+                            "cursor": "pointer",
+                            "pointerEvents": "initial",
+                          }
+                        }
+                      >
+                        Resend code
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 highgf"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 AjHta sc-bwzfXH bHtVNS"
+                  disabled={false}
+                  onClick={[Function]}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      Cancel
+                    </span>
+                  </button>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jGLiwe sc-bwzfXH jjMsVw"
+                  disabled={false}
+                  onClick={[Function]}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 jMTvbD sc-bdVaJa kmMYJA"
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Confirm
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;

@@ -1,0 +1,1139 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Storyshots Screens/User Requests Default 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 bpUwUJ sc-cSHVUG cxLsfm"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 jBXyHg sc-kAzzGY jZBEAq"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 fMrpcB"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 ealhiy"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 HYOFc"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jnYpxO"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 dvniBH"
+                    size="xlarge"
+                  >
+                    Data lookup
+                  </span>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kNerjz"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      In progress
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Requested
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    1/1/1970, 12:00:00 AM
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Your data lookup can take up to 45 days to process. Please be patient.
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 eGMSgr"
+                />
+              </div>
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 dYYVDt"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 jRpaVT"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 hHUPTF"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jxecjH"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 gwKugj"
+                    >
+                      Address
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hbmuVu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      244 *********, B******** *** 90210 CA USA
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 hHUPTF"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jxecjH"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 gwKugj"
+                    >
+                      Phone
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hbmuVu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      555 **** ***** 555
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 hHUPTF"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jxecjH"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 gwKugj"
+                    >
+                      Email
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hbmuVu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      j*******s@springfieldpowerplant.com
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 fMrpcB"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 ealhiy"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 HYOFc"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jnYpxO"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 dvniBH"
+                    size="xlarge"
+                  >
+                    Data lookup
+                  </span>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 dOebfq"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 jntonk"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      No data found
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Requested
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    1/1/1970, 12:00:00 AM
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 fjmLue"
+                  >
+                    Lookup completed with no data found
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 fjmLue"
+                  >
+                    1/2/1970, 12:00:00 AM
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 eGMSgr"
+                />
+              </div>
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 dYYVDt"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 jRpaVT"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 hHUPTF"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jxecjH"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 gwKugj"
+                    >
+                      Address
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hbmuVu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      244 *********, B******** *** 90210 CA USA
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 hHUPTF"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jxecjH"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 gwKugj"
+                    >
+                      Phone
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hbmuVu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      555 **** ***** 555
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 hHUPTF"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jxecjH"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 gwKugj"
+                    >
+                      Email
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hbmuVu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      j*******s@springfieldpowerplant.com
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 fMrpcB"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 ealhiy"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 HYOFc"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jnYpxO"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 dvniBH"
+                    size="xlarge"
+                  >
+                    Data lookup
+                  </span>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hZddDq"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Data found
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Requested
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    1/1/1970, 12:00:00 AM
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 erhvlj"
+                  >
+                    Your data was found
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 erhvlj"
+                  >
+                    1/2/1970, 12:00:00 AM
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 eGMSgr"
+                />
+              </div>
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 dYYVDt"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 jRpaVT"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 hHUPTF"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jxecjH"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 gwKugj"
+                    >
+                      Address
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hbmuVu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      244 *********, B******** *** 90210 CA USA
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 hHUPTF"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jxecjH"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 gwKugj"
+                    >
+                      Phone
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hbmuVu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      555 **** ***** 555
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 hHUPTF"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jxecjH"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 gwKugj"
+                    >
+                      Email
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hbmuVu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      j*******s@springfieldpowerplant.com
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 fMrpcB"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 ealhiy"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 HYOFc"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jnYpxO"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 dvniBH"
+                    size="xlarge"
+                  >
+                    Data download
+                  </span>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kNerjz"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      In progress
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Requested
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    1/1/1970, 12:00:00 AM
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Your data download can take up to 45 days to process. Please be patient.
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 eGMSgr"
+                />
+              </div>
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 dYYVDt"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 kQjLSW"
+              />
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 fMrpcB"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 ealhiy"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 HYOFc"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jnYpxO"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 dvniBH"
+                    size="xlarge"
+                  >
+                    Data download
+                  </span>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 hZddDq"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 jntonk"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Ready
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Requested
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    1/1/1970, 12:00:00 AM
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 erhvlj"
+                  >
+                    Data download created
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 erhvlj"
+                  >
+                    1/2/1970, 12:00:00 AM
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 eGMSgr"
+                />
+              </div>
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 dYYVDt"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 jRpaVT"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 iNmnul"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jSptdW"
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 iaWXBa"
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hAoqWS"
+                      >
+                        Download
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 fMrpcB"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 ealhiy"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 HYOFc"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jnYpxO"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 dvniBH"
+                    size="xlarge"
+                  >
+                    Data deletion
+                  </span>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kNerjz"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      In progress
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Requested
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    1/1/1970, 12:00:00 AM
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Your data deletion can take up to 45 days to process. Please be patient.
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 eGMSgr"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 gSafSI"
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 iaWXBa sc-gisBJw iWqosy"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 dxiQWE"
+                        size="small"
+                      >
+                        Lorem Ipsum
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 dYYVDt"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 kQjLSW"
+              />
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 fMrpcB"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 ealhiy"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 HYOFc"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jnYpxO"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 dvniBH"
+                    size="xlarge"
+                  >
+                    Data download
+                  </span>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 kNerjz"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      In progress
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Requested
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    1/1/1970, 12:00:00 AM
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Your data download can take up to 45 days to process. Please be patient.
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 eGMSgr"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 gSafSI"
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 iaWXBa sc-gisBJw iWqosy"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 dxiQWE"
+                        size="small"
+                      >
+                        Lorem Ipsum
+                      </span>
+                    </button>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 gSafSI"
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 iaWXBa sc-gisBJw iWqosy"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 dxiQWE"
+                        size="small"
+                      >
+                        Lorem Ipsum
+                      </span>
+                    </button>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 gSafSI"
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 iaWXBa sc-gisBJw iWqosy"
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 dxiQWE"
+                        size="small"
+                      >
+                        Lorem Ipsum
+                      </span>
+                    </button>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 knyfQk"
+                  >
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD sc-gisBJw iWqosy"
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 eagNRE"
+                        size="small"
+                      >
+                        Show more
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 dYYVDt"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 kQjLSW"
+              />
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 fMrpcB"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 ealhiy"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 HYOFc"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 jnYpxO"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 dvniBH"
+                    size="xlarge"
+                  >
+                    Data deletion
+                  </span>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 dOebfq"
+                  >
+                    <svg
+                      aria-label="Checkmark"
+                      className="StyledIcon-ofa7kd-0 jntonk"
+                      viewBox="0 0 24 24"
+                    >
+                      <polyline
+                        fill="none"
+                        points="2 14 9 20 22 4"
+                        stroke="#000"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Data deleted
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    Requested
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon"
+                  >
+                    1/1/1970, 12:00:00 AM
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 fjmLue"
+                  >
+                    Data permanently deleted
+                  </span>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 fjmLue"
+                  >
+                    1/2/1970, 12:00:00 AM
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 eGMSgr"
+                />
+              </div>
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 dYYVDt"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 kQjLSW"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jDTsYr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/User Requests No requests 1`] = `
+<div
+  className="StyledBox-sc-13pk1d4-0 laYAJp sc-cSHVUG cxLsfm"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 jqGCfM sc-kAzzGY jZBEAq"
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 isQqfg"
+      style={
+        Object {
+          "position": "relative",
+        }
+      }
+    >
+      <div
+        className="sc-chPdSV cGvYXY"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 fFDNeV"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eJzsOW"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 hBRCVj"
+          >
+            <span
+              className="StyledText-sc-1sadyjn-0 fTpAmu"
+              size="xxlarge"
+            >
+              No requests just yet
+            </span>
+            <span
+              className="StyledText-sc-1sadyjn-0 cduqKT"
+              size="large"
+            >
+              When you request a data download, deletion or lookup you can track its progress here.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;

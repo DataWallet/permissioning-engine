@@ -1,0 +1,2996 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 dNzvFY"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 ddQGVA"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 iSlNg"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kaCgjj"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="sc-jTzLTM fCpMGi"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 awCTk"
+            >
+              <img
+                alt="Company's logo"
+                className="StyledImage-ey4zx9-0 fmkmCl"
+                height="153px"
+                src="test-file-stub"
+                style={
+                  Object {
+                    "borderRadius": "18px",
+                  }
+                }
+                width="240px"
+              />
+            </div>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 dkYwfy sc-gqjmRU cTIEVQ"
+          >
+            <div
+              className="sc-jTzLTM fCpMGi"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 bRkaUo sc-VigVT dMRgyg"
+            >
+              <a
+                aria-current={null}
+                className="sc-fjdhpX cEofNR"
+                href="/home"
+                onClick={[Function]}
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 hhZUHB sc-iwsKbI jiAmbT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 xinhs"
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                      size="medium"
+                    >
+                      Home
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 bvSOLu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cXmsvD sc-jzJRlG iGdwEW"
+                      size="small"
+                    >
+                      1
+                    </span>
+                  </div>
+                </div>
+              </a>
+              <a
+                aria-current="page"
+                className="sc-fjdhpX cEofNR active"
+                href="/data"
+                onClick={[Function]}
+                style={Object {}}
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 bSvTtI sc-iwsKbI jiAmbT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 xinhs"
+                  >
+                    <test-file-stub
+                      color="#17A589"
+                    />
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    size="medium"
+                  >
+                    Your data
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 dvyTex"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 HYOFc sc-gqjmRU cTIEVQ"
+          >
+            <div
+              className="sc-jTzLTM fCpMGi"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 bRkaUo sc-VigVT dMRgyg"
+            >
+              <a
+                aria-current={null}
+                className="sc-fjdhpX cEofNR"
+                href="/accounts"
+                onClick={[Function]}
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 RpvmW sc-iwsKbI jiAmbT"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                    size="medium"
+                  >
+                    Manage accounts
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon sc-gZMcBi fpoDgI"
+                  />
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 HYOFc sc-dnqmqq tAnLY"
+        style={
+          Object {
+            "position": "fixed",
+            "right": 24,
+            "top": 24,
+          }
+        }
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD"
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 jAJRRy"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 kAfhow"
+            >
+              <svg
+                aria-label="Close"
+                className="StyledIcon-ofa7kd-0 eenjhu"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M3,3 L21,21 M3,21 L21,3"
+                  fill="none"
+                  stroke="#000"
+                  strokeWidth="2"
+                />
+              </svg>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 HYOFc"
+        style={
+          Object {
+            "bottom": 24,
+            "position": "fixed",
+            "right": 24,
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 dBUirG sc-htoDjs iqtNQE"
+        >
+          <a
+            aria-current={null}
+            className="sc-fjdhpX cEofNR"
+            href="/help"
+            onClick={[Function]}
+          >
+            <button
+              className="StyledButton-sc-323bzc-0 jGInVW"
+              onBlur={[Function]}
+              onFocus={[Function]}
+              onMouseOut={[Function]}
+              onMouseOver={[Function]}
+              type="button"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 kItbIo"
+                size="medium"
+              >
+                Help
+              </span>
+            </button>
+          </a>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 bpUwUJ sc-cSHVUG cxLsfm"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 jBXyHg sc-kAzzGY jZBEAq"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kaCgjj"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="sc-chPdSV cGvYXY"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 eHxQoX"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 lhNZXy"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 biKUqZ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 ESSsM"
+                      color="primary"
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 bLMUL"
+                      size="xxlarge"
+                    >
+                      Personalization & control
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 FXsMb"
+                      size="large"
+                    >
+                      Control how your data is used across the Storybook Corp company to power our services and other stuff that we do and all that.
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/marketing/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Marketing and communications
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/emergency/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Emergency Services
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/location/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Location Services
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/engineering/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Engineering and product improvement
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/sharing/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ cFMYrE"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Data sharing with our partners
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requests 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 dNzvFY"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 ddQGVA"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 iSlNg"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kaCgjj"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="sc-jTzLTM fCpMGi"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 awCTk"
+            >
+              <img
+                alt="Company's logo"
+                className="StyledImage-ey4zx9-0 fmkmCl"
+                height="153px"
+                src="test-file-stub"
+                style={
+                  Object {
+                    "borderRadius": "18px",
+                  }
+                }
+                width="240px"
+              />
+            </div>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 dkYwfy sc-gqjmRU cTIEVQ"
+          >
+            <div
+              className="sc-jTzLTM fCpMGi"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 bRkaUo sc-VigVT dMRgyg"
+            >
+              <a
+                aria-current={null}
+                className="sc-fjdhpX cEofNR"
+                href="/home"
+                onClick={[Function]}
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 hhZUHB sc-iwsKbI jiAmbT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 xinhs"
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                      size="medium"
+                    >
+                      Home
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 bvSOLu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cXmsvD sc-jzJRlG iGdwEW"
+                      size="small"
+                    >
+                      99
+                    </span>
+                  </div>
+                </div>
+              </a>
+              <a
+                aria-current="page"
+                className="sc-fjdhpX cEofNR active"
+                href="/data"
+                onClick={[Function]}
+                style={Object {}}
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 bSvTtI sc-iwsKbI jiAmbT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 xinhs"
+                  >
+                    <test-file-stub
+                      color="#17A589"
+                    />
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    size="medium"
+                  >
+                    Your data
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 dvyTex"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 HYOFc sc-gqjmRU cTIEVQ"
+          >
+            <div
+              className="sc-jTzLTM fCpMGi"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 bRkaUo sc-VigVT dMRgyg"
+            >
+              <a
+                aria-current={null}
+                className="sc-fjdhpX cEofNR"
+                href="/accounts"
+                onClick={[Function]}
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 RpvmW sc-iwsKbI jiAmbT"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                    size="medium"
+                  >
+                    Manage accounts
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon sc-gZMcBi fpoDgI"
+                  />
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 HYOFc sc-dnqmqq tAnLY"
+        style={
+          Object {
+            "position": "fixed",
+            "right": 24,
+            "top": 24,
+          }
+        }
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD"
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 jAJRRy"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 kAfhow"
+            >
+              <svg
+                aria-label="Close"
+                className="StyledIcon-ofa7kd-0 eenjhu"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M3,3 L21,21 M3,21 L21,3"
+                  fill="none"
+                  stroke="#000"
+                  strokeWidth="2"
+                />
+              </svg>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 HYOFc"
+        style={
+          Object {
+            "bottom": 24,
+            "position": "fixed",
+            "right": 24,
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 dBUirG sc-htoDjs iqtNQE"
+        >
+          <a
+            aria-current={null}
+            className="sc-fjdhpX cEofNR"
+            href="/help"
+            onClick={[Function]}
+          >
+            <button
+              className="StyledButton-sc-323bzc-0 jGInVW"
+              onBlur={[Function]}
+              onFocus={[Function]}
+              onMouseOut={[Function]}
+              onMouseOver={[Function]}
+              type="button"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 kItbIo"
+                size="medium"
+              >
+                Help
+              </span>
+            </button>
+          </a>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 bpUwUJ sc-cSHVUG cxLsfm"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 jBXyHg sc-kAzzGY jZBEAq"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kaCgjj"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="sc-chPdSV cGvYXY"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 eHxQoX"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 lhNZXy"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 biKUqZ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 ESSsM"
+                      color="primary"
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 bLMUL"
+                      size="xxlarge"
+                    >
+                      Personalization & control
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 FXsMb"
+                      size="large"
+                    >
+                      Control how your data is used across the Storybook Corp company to power our services and other stuff that we do and all that.
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/marketing/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Marketing and communications
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/emergency/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Emergency Services
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/location/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Location Services
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/engineering/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Engineering and product improvement
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/sharing/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ cFMYrE"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Data sharing with our partners
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 dNzvFY"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 ddQGVA"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 iSlNg"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kaCgjj"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="sc-jTzLTM fCpMGi"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 awCTk"
+            >
+              <img
+                alt="Company's logo"
+                className="StyledImage-ey4zx9-0 fmkmCl"
+                height="153px"
+                src="test-file-stub"
+                style={
+                  Object {
+                    "borderRadius": "18px",
+                  }
+                }
+                width="240px"
+              />
+            </div>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 dkYwfy sc-gqjmRU cTIEVQ"
+          >
+            <div
+              className="sc-jTzLTM fCpMGi"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 bRkaUo sc-VigVT dMRgyg"
+            >
+              <a
+                aria-current={null}
+                className="sc-fjdhpX cEofNR"
+                href="/home"
+                onClick={[Function]}
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 hhZUHB sc-iwsKbI jiAmbT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 xinhs"
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                      size="medium"
+                    >
+                      Home
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 bvSOLu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cXmsvD sc-jzJRlG iGdwEW"
+                      size="small"
+                    >
+                      2
+                    </span>
+                  </div>
+                </div>
+              </a>
+              <a
+                aria-current="page"
+                className="sc-fjdhpX cEofNR active"
+                href="/data"
+                onClick={[Function]}
+                style={Object {}}
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 bSvTtI sc-iwsKbI jiAmbT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 xinhs"
+                  >
+                    <test-file-stub
+                      color="#17A589"
+                    />
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    size="medium"
+                  >
+                    Your data
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 dvyTex"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 HYOFc sc-gqjmRU cTIEVQ"
+          >
+            <div
+              className="sc-jTzLTM fCpMGi"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 bRkaUo sc-VigVT dMRgyg"
+            >
+              <a
+                aria-current={null}
+                className="sc-fjdhpX cEofNR"
+                href="/accounts"
+                onClick={[Function]}
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 RpvmW sc-iwsKbI jiAmbT"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                    size="medium"
+                  >
+                    Manage accounts
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon sc-gZMcBi fpoDgI"
+                  />
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 HYOFc sc-dnqmqq tAnLY"
+        style={
+          Object {
+            "position": "fixed",
+            "right": 24,
+            "top": 24,
+          }
+        }
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD"
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 jAJRRy"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 kAfhow"
+            >
+              <svg
+                aria-label="Close"
+                className="StyledIcon-ofa7kd-0 eenjhu"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M3,3 L21,21 M3,21 L21,3"
+                  fill="none"
+                  stroke="#000"
+                  strokeWidth="2"
+                />
+              </svg>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 HYOFc"
+        style={
+          Object {
+            "bottom": 24,
+            "position": "fixed",
+            "right": 24,
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 dBUirG sc-htoDjs iqtNQE"
+        >
+          <a
+            aria-current={null}
+            className="sc-fjdhpX cEofNR"
+            href="/help"
+            onClick={[Function]}
+          >
+            <button
+              className="StyledButton-sc-323bzc-0 jGInVW"
+              onBlur={[Function]}
+              onFocus={[Function]}
+              onMouseOut={[Function]}
+              onMouseOver={[Function]}
+              type="button"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 kItbIo"
+                size="medium"
+              >
+                Help
+              </span>
+            </button>
+          </a>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 bpUwUJ sc-cSHVUG cxLsfm"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 jBXyHg sc-kAzzGY jZBEAq"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kaCgjj"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="sc-chPdSV cGvYXY"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 eHxQoX"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 lhNZXy"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 biKUqZ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 ESSsM"
+                      color="primary"
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 bLMUL"
+                      size="xxlarge"
+                    >
+                      Personalization & control
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 FXsMb"
+                      size="large"
+                    >
+                      Control how your data is used across the Storybook Corp company to power our services and other stuff that we do and all that.
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/marketing/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Marketing and communications
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/emergency/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Emergency Services
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/location/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Location Services
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/engineering/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Engineering and product improvement
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/sharing/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ cFMYrE"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Data sharing with our partners
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending Requests 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 dNzvFY"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 ddQGVA"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 iSlNg"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kaCgjj"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="sc-jTzLTM fCpMGi"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 awCTk"
+            >
+              <img
+                alt="Company's logo"
+                className="StyledImage-ey4zx9-0 fmkmCl"
+                height="153px"
+                src="test-file-stub"
+                style={
+                  Object {
+                    "borderRadius": "18px",
+                  }
+                }
+                width="240px"
+              />
+            </div>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 dkYwfy sc-gqjmRU cTIEVQ"
+          >
+            <div
+              className="sc-jTzLTM fCpMGi"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 bRkaUo sc-VigVT dMRgyg"
+            >
+              <a
+                aria-current={null}
+                className="sc-fjdhpX cEofNR"
+                href="/home"
+                onClick={[Function]}
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 hhZUHB sc-iwsKbI jiAmbT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 xinhs"
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                      size="medium"
+                    >
+                      Home
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 bvSOLu"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cXmsvD sc-jzJRlG iGdwEW"
+                      size="small"
+                    >
+                      100+
+                    </span>
+                  </div>
+                </div>
+              </a>
+              <a
+                aria-current="page"
+                className="sc-fjdhpX cEofNR active"
+                href="/data"
+                onClick={[Function]}
+                style={Object {}}
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 bSvTtI sc-iwsKbI jiAmbT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 xinhs"
+                  >
+                    <test-file-stub
+                      color="#17A589"
+                    />
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    size="medium"
+                  >
+                    Your data
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 dvyTex"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 HYOFc sc-gqjmRU cTIEVQ"
+          >
+            <div
+              className="sc-jTzLTM fCpMGi"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 bRkaUo sc-VigVT dMRgyg"
+            >
+              <a
+                aria-current={null}
+                className="sc-fjdhpX cEofNR"
+                href="/accounts"
+                onClick={[Function]}
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 RpvmW sc-iwsKbI jiAmbT"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                    size="medium"
+                  >
+                    Manage accounts
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon sc-gZMcBi fpoDgI"
+                  />
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 HYOFc sc-dnqmqq tAnLY"
+        style={
+          Object {
+            "position": "fixed",
+            "right": 24,
+            "top": 24,
+          }
+        }
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD"
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 jAJRRy"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 kAfhow"
+            >
+              <svg
+                aria-label="Close"
+                className="StyledIcon-ofa7kd-0 eenjhu"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M3,3 L21,21 M3,21 L21,3"
+                  fill="none"
+                  stroke="#000"
+                  strokeWidth="2"
+                />
+              </svg>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 HYOFc"
+        style={
+          Object {
+            "bottom": 24,
+            "position": "fixed",
+            "right": 24,
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 dBUirG sc-htoDjs iqtNQE"
+        >
+          <a
+            aria-current={null}
+            className="sc-fjdhpX cEofNR"
+            href="/help"
+            onClick={[Function]}
+          >
+            <button
+              className="StyledButton-sc-323bzc-0 jGInVW"
+              onBlur={[Function]}
+              onFocus={[Function]}
+              onMouseOut={[Function]}
+              onMouseOver={[Function]}
+              type="button"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 kItbIo"
+                size="medium"
+              >
+                Help
+              </span>
+            </button>
+          </a>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 bpUwUJ sc-cSHVUG cxLsfm"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 jBXyHg sc-kAzzGY jZBEAq"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kaCgjj"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="sc-chPdSV cGvYXY"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 eHxQoX"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 lhNZXy"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 biKUqZ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 ESSsM"
+                      color="primary"
+                    >
+                      <test-file-stub
+                        color="#17A589"
+                      />
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 bLMUL"
+                      size="xxlarge"
+                    >
+                      Personalization & control
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 FXsMb"
+                      size="large"
+                    >
+                      Control how your data is used across the Storybook Corp company to power our services and other stuff that we do and all that.
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/marketing/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Marketing and communications
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/emergency/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Emergency Services
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/location/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Location Services
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/engineering/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Engineering and product improvement
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/sharing/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ cFMYrE"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Data sharing with our partners
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 joLEzj"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 dNzvFY"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 ddQGVA"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 iSlNg"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kaCgjj"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="sc-jTzLTM fCpMGi"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 edYAjI"
+            >
+              <img
+                alt="Company's logo"
+                className="StyledImage-ey4zx9-0 fmkmCl"
+                height="153px"
+                src="test-file-stub"
+                style={
+                  Object {
+                    "borderRadius": "18px",
+                  }
+                }
+                width="240px"
+              />
+            </div>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 dkYwfy sc-gqjmRU cTIEVQ"
+          >
+            <div
+              className="sc-jTzLTM fCpMGi"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 bRkaUo sc-VigVT dMRgyg"
+            >
+              <a
+                aria-current={null}
+                className="sc-fjdhpX kARgHG"
+                href="/home"
+                onClick={[Function]}
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 hhZUHB sc-iwsKbI jiAmbT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fkVmwz"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 xinhs"
+                    >
+                      <test-file-stub
+                        color="turquoise"
+                      />
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                      size="medium"
+                    >
+                      Home
+                    </span>
+                  </div>
+                </div>
+              </a>
+              <a
+                aria-current="page"
+                className="sc-fjdhpX kARgHG active"
+                href="/data"
+                onClick={[Function]}
+                style={Object {}}
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 bSvTtI sc-iwsKbI jiAmbT"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 xinhs"
+                  >
+                    <test-file-stub
+                      color="turquoise"
+                    />
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    size="medium"
+                  >
+                    Your data
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 dvyTex"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 HYOFc sc-gqjmRU cTIEVQ"
+          >
+            <div
+              className="sc-jTzLTM fCpMGi"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 bRkaUo sc-VigVT dMRgyg"
+            >
+              <a
+                aria-current={null}
+                className="sc-fjdhpX kARgHG"
+                href="/accounts"
+                onClick={[Function]}
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 RpvmW sc-iwsKbI jiAmbT"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kItbIo"
+                    size="medium"
+                  >
+                    Manage accounts
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 Olwon sc-gZMcBi fpoDgI"
+                  />
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 HYOFc sc-dnqmqq tAnLY"
+        style={
+          Object {
+            "position": "fixed",
+            "right": 24,
+            "top": 24,
+          }
+        }
+      >
+        <button
+          className="StyledButton-sc-323bzc-0 jMTvbD"
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onMouseOut={[Function]}
+          onMouseOver={[Function]}
+          type="button"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 jAJRRy"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 kAfhow"
+            >
+              <svg
+                aria-label="Close"
+                className="StyledIcon-ofa7kd-0 eenjhu"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M3,3 L21,21 M3,21 L21,3"
+                  fill="none"
+                  stroke="#000"
+                  strokeWidth="2"
+                />
+              </svg>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 HYOFc"
+        style={
+          Object {
+            "bottom": 24,
+            "position": "fixed",
+            "right": 24,
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 dBUirG sc-htoDjs iqtNQE"
+        >
+          <a
+            aria-current={null}
+            className="sc-fjdhpX kARgHG"
+            href="/help"
+            onClick={[Function]}
+          >
+            <button
+              className="StyledButton-sc-323bzc-0 jGInVW"
+              onBlur={[Function]}
+              onFocus={[Function]}
+              onMouseOut={[Function]}
+              onMouseOver={[Function]}
+              type="button"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 kItbIo"
+                size="medium"
+              >
+                Help
+              </span>
+            </button>
+          </a>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 bpUwUJ sc-cSHVUG cxLsfm"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 jBXyHg sc-kAzzGY jZBEAq"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kaCgjj"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="sc-chPdSV cGvYXY"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 eHxQoX"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 lhNZXy"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 HYOFc"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 biKUqZ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 ESSsM"
+                      color="primary"
+                    >
+                      <test-file-stub
+                        color="turquoise"
+                      />
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 bLMUL"
+                      size="xxlarge"
+                    >
+                      Personalization & control
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                    />
+                    <span
+                      className="StyledText-sc-1sadyjn-0 FXsMb"
+                      size="large"
+                    >
+                      Control how your data is used across the Storybook Corp company to power our services and other stuff that we do and all that.
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 HYOFc"
+                  >
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/marketing/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Marketing and communications
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 ePPurU"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/emergency/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Emergency Services
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 ePPurU"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/location/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Location Services
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 ePPurU"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/engineering/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ kaPkQG"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Engineering and product improvement
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 ePPurU"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      className="sc-kpOJdX dHKTjW"
+                      href="/permissions/sharing/optional"
+                      onClick={[Function]}
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 eDKrOm sc-dxgOiQ cFMYrE"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 hTzcgQ"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cQJFrj"
+                              size="large"
+                            >
+                              Data sharing with our partners
+                            </span>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                          />
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 HYOFc sc-kGXeez hNxbHe"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 Olwon"
+                            >
+                              Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 kFssxs"
+                        >
+                          <svg
+                            aria-label="FormNext"
+                            className="StyledIcon-ofa7kd-0 ePPurU"
+                            viewBox="0 0 24 24"
+                          >
+                            <polyline
+                              fill="none"
+                              points="9 6 15 12 9 18"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 jLYmtr"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
