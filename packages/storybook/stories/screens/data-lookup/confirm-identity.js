@@ -43,6 +43,7 @@ storiesOf('Screens/Data Lookup', module)
         emails={emails}
         phones={phones}
         addresses={[]}
+        identity={{firstName: 'Steve', lastName: 'Rogers'}}
         onRequestDeletion={action('delete')}
         onRequestDownload={action('download')}
         onConfirmEmail={action('confirm email')}
@@ -60,6 +61,7 @@ storiesOf('Screens/Data Lookup', module)
         emails={emailsDone}
         phones={phonesDone}
         addresses={addresses}
+        identity={{firstName: 'Julia', lastName: 'Roberts'}}
         onRequestDeletion={action('delete')}
         onRequestDownload={action('download')}
         onConfirmEmail={action('confirm email')}
