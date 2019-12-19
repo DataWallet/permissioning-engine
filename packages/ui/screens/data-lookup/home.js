@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {Box, Text} from 'grommet';
+import {Box, ResponsiveContext, Text} from 'grommet';
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
@@ -102,26 +102,35 @@ const Home = ({
         <RoundedBox
           withShadow={false}
           render={() => (
-            <Box pad="large" direction="row" width="100vh">
-              <ContactSection
-                id="home.write-to-us"
-                defaultMessage="Write to us"
-                rows={[
-                  companyName,
-                  companySettings.address,
-                  // TODO: handle both email and physical address
-                  // `${companySettings.city}, ${companySettings.state} ${companySettings.zip}`,
-                ]}
-              />
-              <ContactSection
-                id="home.call-us"
-                defaultMessage="Call us"
-                rows={[
-                  companyContactInfo.phone,
-                  companyContactInfo.serviceHours,
-                ]}
-              />
-            </Box>
+            <ResponsiveContext.Consumer>
+              {size => (
+                <Box
+                  pad="large"
+                  direction={size === 'small' ? 'column' : 'row'}
+                  width="100vw"
+                  gap="medium"
+                >
+                  <ContactSection
+                    id="home.write-to-us"
+                    defaultMessage="Write to us"
+                    rows={[
+                      companyName,
+                      companySettings.address,
+                      // TODO: handle both email and physical address
+                      // `${companySettings.city}, ${companySettings.state} ${companySettings.zip}`,
+                    ]}
+                  />
+                  <ContactSection
+                    id="home.call-us"
+                    defaultMessage="Call us"
+                    rows={[
+                      companyContactInfo.phone,
+                      companyContactInfo.serviceHours,
+                    ]}
+                  />
+                </Box>
+              )}
+            </ResponsiveContext.Consumer>
           )}
         />
       </Box>

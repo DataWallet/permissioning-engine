@@ -1,5 +1,5 @@
 import React from 'react';
-import {Box} from 'grommet';
+import {Box, ResponsiveContext} from 'grommet';
 import {string} from 'prop-types';
 
 import RoundedBox from '../../components/rounded-box';
@@ -31,28 +31,32 @@ const Wait = ({companyName, companyUrl}) => {
           </Box>
         )}
         render={() => (
-          <Box
-            pad="large"
-            align="end"
-            border={{side: 'top', color: 'light-2', size: '1px'}}
-          >
-            <a href={companyUrl} style={{textDecoration: 'none'}}>
-              <Button
-                primary
-                pad={{horizontal: 'large'}}
-                label={
-                  <FormattedText
-                    id="wait.btn.continue"
-                    defaultMessage={
-                      companyName ? 'Continue to {companyName}' : 'Ok'
+          <ResponsiveContext.Consumer>
+            {size => (
+              <Box
+                pad="large"
+                align={size === 'small' ? 'center' : 'end'}
+                border={{side: 'top', color: 'light-2', size: '1px'}}
+              >
+                <a href={companyUrl} style={{textDecoration: 'none'}}>
+                  <Button
+                    primary
+                    pad={{horizontal: 'large'}}
+                    label={
+                      <FormattedText
+                        id="wait.btn.continue"
+                        defaultMessage={
+                          companyName ? 'Continue to {companyName}' : 'Ok'
+                        }
+                        values={{companyName}}
+                        color="light-1"
+                      />
                     }
-                    values={{companyName}}
-                    color="light-1"
                   />
-                }
-              />
-            </a>
-          </Box>
+                </a>
+              </Box>
+            )}
+          </ResponsiveContext.Consumer>
         )}
       />
     </LogoBox>
