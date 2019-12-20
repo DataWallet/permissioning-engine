@@ -27,7 +27,7 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
   if (request) {
     await updateRequestRow(requestId, status, downloadURL, error);
   } else {
-    log.error('No request found, wtf?', message);
+    log.error('No request found, wtf?', requestId);
     return;
   }
 
