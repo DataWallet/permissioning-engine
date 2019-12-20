@@ -144,7 +144,7 @@ export function useCompany() {
         await fetch(`/integrations/${provider}/${action}`, {
           method: 'DELETE',
         });
-        setApiSettings(R.assocPath([provider, action], null));
+        setApiSettings(R.dissocPath([provider, action]));
       } finally {
         setSavingApiSettings(false);
       }

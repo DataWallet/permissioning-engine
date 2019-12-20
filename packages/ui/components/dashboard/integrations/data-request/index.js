@@ -101,7 +101,8 @@ function Body({
             )
             .find(providerName => Boolean(apiSettings[providerName][action]));
 
-          const activeIntegration = apiSettings[apiName][action];
+          const activeIntegration =
+            apiSettings[apiName] && apiSettings[apiName][action];
           return (
             <CustomTab
               key={action}
