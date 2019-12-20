@@ -106,6 +106,12 @@
       "source": ".",
       "buildArgs": {},
       "Dockerfile": "deployments/Dockerfile.watcher"
+    },
+    {
+      "name": "tf_health_lambda",
+      "source": ".",
+      "buildArgs": {},
+      "Dockerfile": "deployments/health-lambda.Dockerfile"
     }
   ]
 }

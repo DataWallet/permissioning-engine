@@ -1,0 +1,33 @@
+{
+  "name": "@datawallet/health-lambda",
+  "version": "0.0.0",
+  "description": "> TODO: description",
+  "author": "Alex Harley <alexbruceharley@gmail.com>",
+  "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
+  "license": "ISC",
+  "main": "lib/health-lambda.js",
+  "directories": {
+    "lib": "lib",
+    "test": "__tests__"
+  },
+  "files": [
+    "lib"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DataWallet/permissioning-engine.git"
+  },
+  "scripts": {
+    "test": "echo \"No tests just yet...\""
+  },
+  "bugs": {
+    "url": "https://github.com/DataWallet/permissioning-engine/issues"
+  },
+  "dependencies": {
+    "@datawallet/bus-stop": "^0.0.0",
+    "@datawallet/constants": "^0.0.0",
+    "debug": "^4.1.1",
+    "esm": "^3.2.25",
+    "isomorphic-fetch": "^2.2.1"
+  }
+}

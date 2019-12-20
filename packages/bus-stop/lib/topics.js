@@ -1,4 +1,5 @@
 const TOPICS = {
+  HEALTH_CHECK: 'health_check',
   ECHO: 'echo',
 
   INTERNAL_ERROR: 'INTERNAL_ERROR',
