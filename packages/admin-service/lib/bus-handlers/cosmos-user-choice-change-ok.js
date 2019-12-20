@@ -32,13 +32,14 @@ export default async function cosmosUserChoiceChangeOKHandler(
     email,
     choiceId,
   } = CosmosUserChoiceChangeOk.parse(msg);
-
+  const {hash} = txDetails;
   await createChoice({
     userId,
     companyId,
     correlationId,
     useCaseId,
     optIn,
+    txHash: hash,
   });
 
   await runActionProviders(companyId, ACTIONS.PERMISSIONS, {

@@ -20,6 +20,7 @@ import {postgresSchema} from '../config';
  *  createdAt: number
  *  updatedAt?: number
  *  error?: string
+ *  txHash: string
  * }} CustomerRequest
  *
  * @returns {CustomerRequest}
@@ -41,6 +42,7 @@ const customerRequest = row => {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     error: row.error,
+    txHash: row.tx_hash,
   };
 };
 
@@ -56,6 +58,7 @@ const customerRequest = row => {
  *  createdAt: number,
  *  updatedAt?: number,
  *  error?: string,
+ *  txHash: string
  * }} CustomerChoice
  *
  * @returns {CustomerChoice}
@@ -75,6 +78,7 @@ const customerChoice = row => {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     error: row.error,
+    txHash: row.tx_hash,
   };
 };
 
@@ -101,7 +105,8 @@ export async function getUserActivity({
       NULL as data_point_group_ids,
       NULL as lookup_data,
       c.use_case_id,
-      c.opt_in
+      c.opt_in,
+      c.tx_hash
       FROM admin_service.customer_choices c
       WHERE c.company_id = $1
       ${userId ? `AND c.user_id = $${values.length + 1}` : ''}
@@ -118,7 +123,8 @@ export async function getUserActivity({
       r.data_point_group_ids,
       r.lookup_data,
       NULL as use_case_id,
-      NULL as opt_in
+      NULL as opt_in,
+      r.tx_hash
       FROM admin_service.customer_requests r
       WHERE r.company_id = $1
       ${userId ? `AND r.user_id = $${values.length + 1}` : ''}
@@ -154,6 +160,7 @@ export async function getUserActivity({
  *  dataPointGroupIds?: string[],
  *  lookupData?: {[x: string]: object},
  *  metadata?: {[x: string]: string},
+ *  txHash: string
  * }} options
  */
 export async function createRequest({
@@ -164,6 +171,7 @@ export async function createRequest({
   dataPointGroupIds,
   lookupData,
   metadata = {},
+  txHash,
 }) {
   const {queryString, values} = insert(`${postgresSchema}customer_requests`, {
     userId,
@@ -175,6 +183,7 @@ export async function createRequest({
     metadata,
     status: STATUSES.PENDING,
     createdAt: new Date(),
+    txHash,
   });
   const result = await query(queryString, values);
   return customerRequest(result.rows[0]);
@@ -188,6 +197,7 @@ export async function createRequest({
  *  useCaseId: string,
  *  optIn: boolean,
  *  metadata?: {[x: string]: string},
+ *  txHash: string
  * }} options
  */
 export async function createChoice({
@@ -197,6 +207,7 @@ export async function createChoice({
   useCaseId,
   optIn,
   metadata = {},
+  txHash,
 }) {
   const {queryString, values} = insert(`${postgresSchema}customer_choices`, {
     userId,
@@ -205,6 +216,7 @@ export async function createChoice({
     useCaseId,
     optIn,
     metadata,
+    txHash,
     createdAt: new Date(),
   });
   const result = await query(queryString, values);

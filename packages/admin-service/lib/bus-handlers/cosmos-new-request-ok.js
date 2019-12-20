@@ -28,8 +28,9 @@ export default async function cosmosNewRequestOkHandler(
     requestId,
     type,
     userId,
+    txDetails,
   } = CosmosNewRequestOk.parse(msg);
-
+  const {hash} = txDetails;
   const allDataPointGroups = await getAll({companyId});
   if (
     Array.isArray(payload.dataPointGroupIds) &&
@@ -45,6 +46,7 @@ export default async function cosmosNewRequestOkHandler(
     action: type,
     dataPointGroupIds: payload.dataPointGroupIds,
     lookupData: payload.lookupData,
+    txHash: hash,
   });
 
   let dataPoints = [];

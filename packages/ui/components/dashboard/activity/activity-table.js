@@ -32,7 +32,15 @@ export default class ActivityTable extends React.Component {
   }
 
   render() {
-    const {onHeaderClick, desc, sort, activity, onMore, step} = this.props;
+    const {
+      onHeaderClick,
+      desc,
+      sort,
+      activity,
+      onMore,
+      step,
+      explorerURL,
+    } = this.props;
     return (
       <Box height="100%" overflow={{vertical: 'scroll'}}>
         <Table>
@@ -61,12 +69,20 @@ export default class ActivityTable extends React.Component {
                 desc={desc}
               />
               <ActivityHeader name="error" displayName="Error" />
+              <ActivityHeader name="txHash" displayName="TX Hash" />
             </TableRow>
           </TableHeader>
           <ActivityTableBody>
             <InfiniteScroll items={activity} onMore={onMore} step={step}>
               {a => {
                 const date = new Date(a.createdAt).toLocaleString();
+                const linkColumn = a.txHash
+                  ? {
+                      type: 'link',
+                      to: `${explorerURL}/transaction/${a.txHash}`,
+                      value: a.txHash,
+                    }
+                  : null;
 
                 if (a.useCaseId && a.optIn !== undefined) {
                   return (
@@ -80,6 +96,7 @@ export default class ActivityTable extends React.Component {
                         }`,
                         a.updatedAt,
                         a.error,
+                        linkColumn,
                       ]}
                     />
                   );
@@ -95,6 +112,7 @@ export default class ActivityTable extends React.Component {
                         `requested to ${a.action} ${a.dataPointGroupIds.length} data points`,
                         a.updatedAt,
                         a.error,
+                        linkColumn,
                       ]}
                     />
                   );
@@ -109,6 +127,7 @@ export default class ActivityTable extends React.Component {
                       `requested a lookup of their data`,
                       a.updatedAt,
                       a.error,
+                      linkColumn,
                     ]}
                   />
                 );
@@ -134,4 +153,5 @@ ActivityTable.propTypes = {
   ).isRequired,
   onMore: PropTypes.func.isRequired,
   step: PropTypes.number.isRequired,
+  explorerURL: PropTypes.string.isRequired,
 };
