@@ -7,8 +7,6 @@ import {
   TableRow,
   TableBody,
   InfiniteScroll,
-  Link,
-  Text,
 } from 'grommet';
 import styled from 'styled-components';
 import ActivityHeader from './activity-header';
@@ -41,7 +39,7 @@ export default class ActivityTable extends React.Component {
       activity,
       onMore,
       step,
-      blockchainUrl,
+      explorerURL,
     } = this.props;
     return (
       <Box height="100%" overflow={{vertical: 'scroll'}}>
@@ -78,13 +76,13 @@ export default class ActivityTable extends React.Component {
             <InfiniteScroll items={activity} onMore={onMore} step={step}>
               {a => {
                 const date = new Date(a.createdAt).toLocaleString();
-                const TxHashLink = (
-                  <Link to={`${blockchainUrl}/transaction/${a.txHash}`}>
-                    <Text color="primary" size="large">
-                      {a.txHash}
-                    </Text>
-                  </Link>
-                );
+                const linkColumn = a.txHash
+                  ? {
+                      type: 'link',
+                      to: `${explorerURL}/transaction/${a.txHash}`,
+                      value: a.txHash,
+                    }
+                  : null;
 
                 if (a.useCaseId && a.optIn !== undefined) {
                   return (
@@ -98,7 +96,7 @@ export default class ActivityTable extends React.Component {
                         }`,
                         a.updatedAt,
                         a.error,
-                        <TxHashLink />,
+                        linkColumn,
                       ]}
                     />
                   );
@@ -114,7 +112,7 @@ export default class ActivityTable extends React.Component {
                         `requested to ${a.action} ${a.dataPointGroupIds.length} data points`,
                         a.updatedAt,
                         a.error,
-                        <TxHashLink />,
+                        linkColumn,
                       ]}
                     />
                   );
@@ -129,7 +127,7 @@ export default class ActivityTable extends React.Component {
                       `requested a lookup of their data`,
                       a.updatedAt,
                       a.error,
-                      <TxHashLink />,
+                      linkColumn,
                     ]}
                   />
                 );
@@ -155,4 +153,5 @@ ActivityTable.propTypes = {
   ).isRequired,
   onMore: PropTypes.func.isRequired,
   step: PropTypes.number.isRequired,
+  explorerURL: PropTypes.string.isRequired,
 };

@@ -148,7 +148,7 @@ function ActivityContainer() {
               activity={activity}
               onMore={onMore}
               step={DEFAULT_SEARCH_PARAMS.limit - 1}
-              blockchainUrl={`https://explorer.${DOMAIN}.com`}
+              explorerURL={`https://explorer.${DOMAIN}.com`}
             />
             <Box
               direction="row"
