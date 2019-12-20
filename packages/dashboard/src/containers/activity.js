@@ -2,7 +2,7 @@ import React, {useState, useEffect, useCallback} from 'react';
 import {useLocation} from 'react-router-dom';
 import {Box} from 'grommet';
 import {Search, Refresh} from 'grommet-icons';
-import {DOMAIN} from '@datawallet/constants/urls';
+import {BLOCKCHAIN_EXPLORER_URL} from '@datawallet/constants/urls';
 import Content from '@datawallet/ui/components/dashboard/content';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import FormField from '@datawallet/ui/components/form-field';
@@ -148,7 +148,7 @@ function ActivityContainer() {
               activity={activity}
               onMore={onMore}
               step={DEFAULT_SEARCH_PARAMS.limit - 1}
-              explorerURL={`https://explorer.${DOMAIN}.com`}
+              explorerURL={BLOCKCHAIN_EXPLORER_URL}
             />
             <Box
               direction="row"
