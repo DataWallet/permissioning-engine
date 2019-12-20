@@ -11,6 +11,7 @@ import {passport} from '../config';
 import {
   findByUserIdAndServiceName,
   findByCompanyIdAndServiceName,
+  invalidateCredentials,
 } from '../models/third-party-credentials';
 import {
   saveSettings as saveSettingsToDb,
@@ -41,17 +42,31 @@ export async function getCredentials({userId = null, companyId = null}) {
   }
 
   const {accessToken, tokenSecret} = credentials;
-  const trelloId = await new Promise((resolve, reject) => {
-    strategy.userProfile(accessToken, tokenSecret, {}, (err, profile) => {
-      if (err) {
-        reject(err);
-      } else {
-        resolve(profile.id);
-      }
+  try {
+    const trelloId = await new Promise((resolve, reject) => {
+      strategy.userProfile(accessToken, tokenSecret, {}, (err, profile) => {
+        if (err) {
+          const {statusCode, data} = err;
+          reject(
+            new Error(
+              `statusCode: ${statusCode}; data: ${JSON.stringify(data)}`,
+            ),
+          );
+        } else {
+          resolve(profile.id);
+        }
+      });
     });
-  });
 
-  return {accessToken, tokenSecret, trelloId};
+    return {accessToken, tokenSecret, trelloId};
+  } catch (err) {
+    log(err);
+    await invalidateCredentials({
+      companyId: credentials.companyId,
+      serviceName: PROVIDER_NAME,
+    });
+    throw err;
+  }
 }
 
 const TRELLO_API_URL = 'https://api.trello.com/1';

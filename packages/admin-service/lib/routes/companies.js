@@ -34,7 +34,10 @@ router
       ...company,
       activeThirdPartyAccounts: [
         'webhooks',
-        ...savedCredentials.filter(x => !x.expiredAt).map(x => x.serviceName),
+        ...savedCredentials.map(x => x.serviceName),
+      ],
+      expiredThirdPartyAccounts: [
+        ...savedCredentials.filter(x => x.expiredAt).map(x => x.serviceName),
       ],
     });
   })

@@ -62,8 +62,10 @@ function App({intl}) {
   }, [authenticated, fetchUser]);
 
   useEffect(() => {
-    fetchCompany();
-  }, [fetchCompany]);
+    if (!company) {
+      fetchCompany();
+    }
+  }, [fetchCompany, company]);
 
   const withLayout = Component => {
     return props => {

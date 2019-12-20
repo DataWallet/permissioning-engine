@@ -1,4 +1,5 @@
 import React, {useEffect} from 'react';
+import {useLocation} from 'react-router';
 import {Route, Redirect} from 'react-router-dom';
 import IntegrationContainer from '@datawallet/ui/components/dashboard/integrations/container';
 import Content from '@datawallet/ui/components/dashboard/content';
@@ -35,12 +36,19 @@ const availablePermissionsConfigurations = [
 ];
 
 export default function Integrations() {
+  const {pathname} = useLocation();
   const {session} = Authentication.useContainer();
-  const {company, apiSettings, fetchApiSettings} = Company.useContainer();
+  const {
+    company,
+    apiSettings,
+    fetchApiSettings,
+    fetchCompany,
+  } = Company.useContainer();
 
   useEffect(() => {
     fetchApiSettings();
-  }, [fetchApiSettings]);
+    fetchCompany();
+  }, [fetchApiSettings, fetchCompany, pathname]);
 
   return (
     <Content>
@@ -59,6 +67,10 @@ export default function Integrations() {
                 activeItems: Object.keys(apiSettings[config.apiName] || {})
                   .filter(x => x === 'permissions')
                   .map(x => `${capitalize(x)} Requests`),
+                expired:
+                  company &&
+                  company.expiredThirdPartyAccounts &&
+                  company.expiredThirdPartyAccounts.includes(config.apiName),
                 isConnected:
                   company &&
                   company.activeThirdPartyAccounts &&
@@ -76,6 +88,10 @@ export default function Integrations() {
                   activeItems: Object.keys(apiSettings[config.apiName] || {})
                     .filter(x => x !== 'permissions')
                     .map(x => `${capitalize(x)} Requests`),
+                  expired:
+                    company &&
+                    company.expiredThirdPartyAccounts &&
+                    company.expiredThirdPartyAccounts.includes(config.apiName),
                   isConnected:
                     company &&
                     company.activeThirdPartyAccounts &&
@@ -114,10 +130,12 @@ export default function Integrations() {
               />
             );
           }
+
           if (
-            company &&
-            company.activeThirdPartyAccounts &&
-            !company.activeThirdPartyAccounts.includes(integration)
+            (company &&
+              company.activeThirdPartyAccounts &&
+              !company.activeThirdPartyAccounts.includes(integration)) ||
+            company.expiredThirdPartyAccounts.includes(integration)
           ) {
             return (
               <Redirect

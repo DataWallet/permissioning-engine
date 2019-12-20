@@ -44,6 +44,7 @@ export default function Row({
   highlighted,
   activeItems,
   isConnected,
+  expired,
 }) {
   return (
     <Link key={apiName} to={`${baseURL}/${apiName}`}>
@@ -71,6 +72,7 @@ export default function Row({
             <Text weight={500}>
               {name}
               {partner && <Text color="dark-2"> | Preferred Partner</Text>}
+              {expired && <Text color="alert"> Please re-sync {name}</Text>}
             </Text>
             <Text color="dark-2">{description}</Text>
           </Box>
@@ -118,6 +120,7 @@ Row.defaultProps = {
   highlighted: false,
   activeItems: [],
   isConnected: false,
+  expired: false,
 };
 
 Row.propTypes = {
@@ -130,4 +133,5 @@ Row.propTypes = {
   activeItems: arrayOf(string),
   apiName: string.isRequired,
   isConnected: bool,
+  expired: bool,
 };
