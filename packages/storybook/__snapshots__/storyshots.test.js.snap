@@ -15092,17 +15092,10 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                 Your data request
               </span>
               <span
-                className="StyledText-sc-1sadyjn-0 gytByv"
-                size="large"
-              >
-                 If you think you might have data with us, you can ask us to take a look into our systems to check. Please submit the information you’d like us to use to verify your identity within our systems.
-
-              </span>
-              <span
                 className="StyledText-sc-1sadyjn-0 byYBMa"
                 size="large"
               >
-                We’ll automatically delete data gathered during this request within 24 hours of it being processed.
+                If you think you might have data with us, we can take a look in our systems in response to a request. Please submit the below information so we can begin the process of verifying your identity.
               </span>
             </div>
           </div>
@@ -15544,17 +15537,10 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                 Your data request
               </span>
               <span
-                className="StyledText-sc-1sadyjn-0 gytByv"
-                size="large"
-              >
-                 If you think you might have data with us, you can ask us to take a look into our systems to check. Please submit the information you’d like us to use to verify your identity within our systems.
-
-              </span>
-              <span
                 className="StyledText-sc-1sadyjn-0 byYBMa"
                 size="large"
               >
-                We’ll automatically delete data gathered during this request within 24 hours of it being processed.
+                If you think you might have data with us, we can take a look in our systems in response to a request. Please submit the below information so we can begin the process of verifying your identity.
               </span>
             </div>
           </div>
@@ -15991,17 +15977,10 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                 Your data request
               </span>
               <span
-                className="StyledText-sc-1sadyjn-0 gytByv"
-                size="large"
-              >
-                 If you think you might have data with us, you can ask us to take a look into our systems to check. Please submit the information you’d like us to use to verify your identity within our systems.
-
-              </span>
-              <span
                 className="StyledText-sc-1sadyjn-0 byYBMa"
                 size="large"
               >
-                We’ll automatically delete data gathered during this request within 24 hours of it being processed.
+                If you think you might have data with us, we can take a look in our systems in response to a request. Please submit the below information so we can begin the process of verifying your identity.
               </span>
             </div>
           </div>
@@ -16465,13 +16444,13 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                   className="StyledText-sc-1sadyjn-0 lliGtG"
                   size="2em"
                 >
-                  That’s it! We’re looking up your data. We’ll send you an email to let you know if we find anything.
+                  Thank you for submitting your request. Please note that we may be reaching out to you for further information to verify your identity or process your request.
                 </span>
                 <span
                   className="StyledText-sc-1sadyjn-0 blZDcL"
                   size="large"
                 >
-                  A data request can take up to 45 days to complete. You will be notified of the fulfillment or rejection of your request.
+                  Your data request can take up to 45 days to complete. You will be notified of the fulfillment or rejection of your request.
                 </span>
               </div>
             </div>
