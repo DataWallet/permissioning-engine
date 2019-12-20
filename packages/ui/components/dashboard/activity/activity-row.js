@@ -6,10 +6,11 @@ import {TableRow, TableCell, Text} from 'grommet';
 function ActivityRow({columns, className}) {
   return (
     <TableRow className={className}>
-      {columns.map(column => {
+      {columns.map((column, i) => {
         if (column && column.type === 'link') {
           return (
-            <TableCell>
+            // eslint-disable-next-line react/no-array-index-key
+            <TableCell key={i}>
               <a href={column.to}>
                 <Text color="primary">{column.value}</Text>
               </a>
@@ -18,7 +19,8 @@ function ActivityRow({columns, className}) {
         }
 
         return (
-          <TableCell>
+          // eslint-disable-next-line react/no-array-index-key
+          <TableCell key={i}>
             <Text style={{whiteSpace: 'nowrap'}}>{column}</Text>
           </TableCell>
         );
