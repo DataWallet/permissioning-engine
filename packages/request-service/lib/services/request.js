@@ -20,6 +20,14 @@ async function sendConfirmationEmail(user, {id, code}, callback) {
   await sendEmail({to, subject, body});
 }
 
+/**
+ *
+ * @param {string[]} xs
+ */
+function trimAndUniq(xs) {
+  return uniq(xs.filter(Boolean).map(x => x.replace(/\s/g, '')));
+}
+
 export default async function request(req, res) {
   const {
     emails: allEmails,
@@ -28,9 +36,9 @@ export default async function request(req, res) {
     identity,
     companyId,
   } = req.body;
-  const emails = uniq(allEmails).filter(Boolean);
+  const emails = trimAndUniq(allEmails);
   const addresses = allAddresses.filter(isAddress);
-  const phones = allPhones.filter(Boolean);
+  const phones = trimAndUniq(allPhones);
 
   // ccpa requirement
   if (emails.length + phones.length < 2) {

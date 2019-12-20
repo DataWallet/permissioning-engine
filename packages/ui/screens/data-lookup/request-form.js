@@ -33,7 +33,8 @@ function validateEmail(email) {
 }
 
 function validatePhone(phone) {
-  return !phone || isMobilePhone(phone, 'any', {strictMode: true})
+  const trimmedPhone = phone && phone.replace(/\s/g, '');
+  return !trimmedPhone || isMobilePhone(trimmedPhone, 'any', {strictMode: true})
     ? null
     : 'Please include “+”, your country code (1 for US numbers), and then all digits with or without spaces.';
 }
