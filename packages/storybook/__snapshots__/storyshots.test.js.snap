@@ -13456,7 +13456,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                 <span
                   className="StyledText-sc-1sadyjn-0 jLZAWR"
                 >
-                  I hereby declare under penalty of perjury that I am the consumer whose personal information is subject of the request.
+                  I hereby declare under penalty of perjury that I am the consumer whose personal information is the subject of the request.
                 </span>
               </div>
               <div

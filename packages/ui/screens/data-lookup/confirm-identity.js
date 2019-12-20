@@ -162,7 +162,7 @@ const ConfirmIdentity = ({
                 />
                 <FormattedText
                   id="modal.confirm.double"
-                  defaultMessage="I hereby declare under penalty of perjury that I am the consumer whose personal information is subject of the request."
+                  defaultMessage="I hereby declare under penalty of perjury that I am the consumer whose personal information is the subject of the request."
                 />
               </Box>
             )}
