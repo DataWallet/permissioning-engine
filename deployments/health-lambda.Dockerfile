@@ -11,11 +11,13 @@ COPY package.json lerna.json ./
 COPY yarn.lock ./
 COPY ./packages/health-lambda ./packages/health-lambda
 COPY ./packages/constants ./packages/constants
+COPY ./packages/common ./packages/common
 COPY ./packages/bus-stop ./packages/bus-stop
 
 RUN lerna bootstrap \
   --scope=@datawallet/health-lambda \
   --scope=@datawallet/constants \
+  --scope=@datawallet/common \
   --scope=@datawallet/bus-stop \
   && /bin/node-prune
 
