@@ -3,24 +3,19 @@ import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import {TableRow, TableCell, Text} from 'grommet';
 
-function ActivityRow({columns, className}) {
+function ActivityRow({columns, className, children}) {
+  console.log(columns);
   return (
     <TableRow className={className}>
-      <TableCell>
-        <Text style={{whiteSpace: 'nowrap'}}>{columns[0]}</Text>
-      </TableCell>
-      <TableCell>
-        <Text style={{whiteSpace: 'nowrap'}}>{columns[1]}</Text>
-      </TableCell>
-      <TableCell>
-        <Text style={{whiteSpace: 'nowrap'}}>{columns[2]}</Text>
-      </TableCell>
-      <TableCell>
-        <Text style={{whiteSpace: 'nowrap'}}>{columns[3]}</Text>
-      </TableCell>
-      <TableCell>
-        <Text style={{whiteSpace: 'nowrap'}}>{columns[4]}</Text>
-      </TableCell>
+      {children.map(column =>
+        typeof column === 'string' || column === null ? (
+          <TableCell>
+            <Text style={{whiteSpace: 'nowrap'}}>{column}</Text>
+          </TableCell>
+        ) : (
+          <TableCell>{column}</TableCell>
+        ),
+      )}
     </TableRow>
   );
 }

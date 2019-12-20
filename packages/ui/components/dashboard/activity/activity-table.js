@@ -7,6 +7,8 @@ import {
   TableRow,
   TableBody,
   InfiniteScroll,
+  Link,
+  Text,
 } from 'grommet';
 import styled from 'styled-components';
 import ActivityHeader from './activity-header';
@@ -32,7 +34,15 @@ export default class ActivityTable extends React.Component {
   }
 
   render() {
-    const {onHeaderClick, desc, sort, activity, onMore, step} = this.props;
+    const {
+      onHeaderClick,
+      desc,
+      sort,
+      activity,
+      onMore,
+      step,
+      blockchainUrl,
+    } = this.props;
     return (
       <Box height="100%" overflow={{vertical: 'scroll'}}>
         <Table>
@@ -61,12 +71,20 @@ export default class ActivityTable extends React.Component {
                 desc={desc}
               />
               <ActivityHeader name="error" displayName="Error" />
+              <ActivityHeader name="txHash" displayName="TX Hash" />
             </TableRow>
           </TableHeader>
           <ActivityTableBody>
             <InfiniteScroll items={activity} onMore={onMore} step={step}>
               {a => {
                 const date = new Date(a.createdAt).toLocaleString();
+                const TxHashLink = (
+                  <Link to={`${blockchainUrl}/transaction/${a.txHash}`}>
+                    <Text color="primary" size="large">
+                      {a.txHash}
+                    </Text>
+                  </Link>
+                );
 
                 if (a.useCaseId && a.optIn !== undefined) {
                   return (
@@ -80,6 +98,7 @@ export default class ActivityTable extends React.Component {
                         }`,
                         a.updatedAt,
                         a.error,
+                        <TxHashLink />,
                       ]}
                     />
                   );
@@ -95,6 +114,7 @@ export default class ActivityTable extends React.Component {
                         `requested to ${a.action} ${a.dataPointGroupIds.length} data points`,
                         a.updatedAt,
                         a.error,
+                        <TxHashLink />,
                       ]}
                     />
                   );
@@ -109,6 +129,7 @@ export default class ActivityTable extends React.Component {
                       `requested a lookup of their data`,
                       a.updatedAt,
                       a.error,
+                      <TxHashLink />,
                     ]}
                   />
                 );
