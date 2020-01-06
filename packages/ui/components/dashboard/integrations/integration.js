@@ -13,8 +13,6 @@ import Button from '../../button';
 import FormattedText from '../../formatted-text';
 import ConfirmModal from '../../../modals/confirm';
 
-// @TODO use this for data request as well
-
 const CustomTab = styled(Tab).attrs(({active}) => ({
   color: active ? 'primary' : 'dark-2',
 }))`
@@ -61,7 +59,7 @@ const Overlay = styled(Box)`
 
 // prettier-ignore
 // eslint-disable-next-line react/prop-types
-function Body({children, tabs = [], history, match, apiSettings, apiName, displayName, onRemoveIntegration}) {
+function Body({children, tabs = [], history, match, apiSettings, apiName, displayName, onRemoveIntegration, integrationType}) {
   const locationIndex = tabs.findIndex(
     // eslint-disable-next-line react/prop-types
     ([action]) => action === match.params.requestType,
@@ -73,7 +71,7 @@ function Body({children, tabs = [], history, match, apiSettings, apiName, displa
   function onActive(i) {
     setActiveIndex(i);
     // eslint-disable-next-line react/prop-types
-    history.push(`/integrations/permissions/${apiName}/${tabs[i][0]}`);
+    history.push(`/integrations/${integrationType}/${apiName}/${tabs[i][0]}`);
   }
 
   return (
@@ -151,7 +149,7 @@ function Body({children, tabs = [], history, match, apiSettings, apiName, displa
                         color="light-1"
                         size="xxlarge"
                       />
-                      <Link to={`/integrations/permissions/${isAlreadyActive}/${action}`}>
+                      <Link to={`/integrations/${integrationType}/${isAlreadyActive}/${action}`}>
                         <Text
                           color="primary"
                           size="xxlarge"
@@ -192,6 +190,7 @@ export default function IntegrationSettings({
   apiSettings,
   tabs,
   onRemoveIntegration,
+  integrationType,
 }) {
   const [modalShownFor, setShowModalFor] = useState(null);
   const [removing, setRemoving] = useState(false);
@@ -245,6 +244,7 @@ export default function IntegrationSettings({
             apiName={apiName}
             apiSettings={apiSettings}
             onRemoveIntegration={onClickRemove}
+            integrationType={integrationType}
           >
             {children}
           </RoutedBody>
