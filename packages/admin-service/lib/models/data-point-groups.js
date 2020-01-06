@@ -32,8 +32,8 @@ export const dataPointGroups = row => {
     externalId: row.external_id,
     ccpaPITag: row.ccpa_pi_tag,
     requiredMessage: row.required_message,
-    buyers: row.buyers,
-    shares: row.shares,
+    buyers: row.buyers || [],
+    shares: row.shares || [],
     description: row.description,
     dataSources: (row.data_sources || []).map(dataSourceModel),
   };
