@@ -7,6 +7,7 @@ import FormattedText from '@datawallet/ui/components/formatted-text';
 import ConfirmModal from '@datawallet/ui/modals/confirm';
 import Back from '@datawallet/ui/components/back';
 import DataPointGroups from '../../state/data-point-groups';
+import UseCases from '../../state/use-cases';
 import Company from '../../state/company';
 import Notification from '../../state/notifications';
 import Requests from '../../state/requests';
@@ -18,6 +19,7 @@ function DeleteDataContainer() {
     dataPointGroups,
     fetch: fetchDataPointGroups,
   } = DataPointGroups.useContainer();
+  const {useCases, fetch: fetchUseCases} = UseCases.useContainer();
   const {createRequest} = Requests.useContainer();
   const {publicData} = Company.useContainer();
   const {notify} = Notification.useContainer();
@@ -26,7 +28,12 @@ function DeleteDataContainer() {
 
   useEffect(() => {
     fetchDataPointGroups();
-  }, [fetchDataPointGroups]);
+    fetchUseCases();
+  }, [fetchDataPointGroups, fetchUseCases]);
+  const requiredUseCases = R.filter(R.prop('requiredMessage'), useCases);
+  const requiredDataPointGroupsIds = R.flatten(
+    requiredUseCases.map(uc => uc.dataPointGroups.map(dpg => dpg.id)),
+  );
 
   const onDeleteSelected = useCallback(
     () =>
@@ -55,7 +62,12 @@ function DeleteDataContainer() {
         dataPointGroups={R.map(dpg => ({
           ...dpg,
           selected: selectedIds.includes(dpg.id),
-        }))(dataPointGroups)}
+        }))(
+          dataPointGroups.filter(
+            ({id, requiredMessage}) =>
+              R.contains(id, requiredDataPointGroupsIds) && !requiredMessage,
+          ),
+        )}
         onDataPointChange={onDataPointChange}
         requestType="Delete"
         onSubmit={() => {

@@ -158,6 +158,7 @@ storiesOf('Screens/Admin/Configure', module)
         <DataObjectForm
           onInputChange={action('onInputChange')}
           onSelectChange={action('onSelectChange')}
+          onRequiredChecked={action('onRequiredChecked')}
           onSubmit={action('onSubmit')}
         />
       </Container>
@@ -184,6 +185,7 @@ storiesOf('Screens/Admin/Configure', module)
           description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum"
           onInputChange={action('onInputChange')}
           onSelectChange={action('onSelectChange')}
+          onRequiredChecked={action('onRequiredChecked')}
           onSubmit={action('onSubmit')}
         />
       </Container>

@@ -61,12 +61,14 @@ const cosmosDataPointGroups = ({
   description,
   externalId,
   ccpaPITag,
+  requiredMessage,
   dataSources,
 }) => ({
   id,
   description,
   externalId,
   ccpaPITag,
+  requiredMessage,
   dataSources: safeMapNestedItems(dataSources),
   name: title || name,
 });

@@ -50,6 +50,9 @@ const dataPointGroupSchema = {
       errorMessage: 'A valid external ID is required.',
     },
     ccpaPITag: {type: 'string', errorMessage: 'A valid CCPA Tag is required.'},
+    requiredMessage: {
+      type: ['string', 'null'],
+    },
     dataSources: {
       type: 'array',
       items: {type: 'string'},

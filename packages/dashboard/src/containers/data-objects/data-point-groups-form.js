@@ -82,17 +82,21 @@ function DataPointGroups({
 
     const tag = ccpaPITag ? ccpaPITag.value : null;
 
+    const data = {...form, dataSources: ds, ccpaPITag: tag};
     if (id) {
-      editDataPointGroups({...form, dataSources: ds, ccpaPITag: tag});
+      editDataPointGroups(data);
       notify({message: 'Data object edited successfully!', type: 'SUCCESS'});
     } else {
-      createDataPointGroups({...form, dataSources: ds, ccpaPITag: tag});
+      createDataPointGroups(data);
       notify({message: 'Data object added successfully!', type: 'SUCCESS'});
     }
     resetForm();
     redirect('/data-objects');
   };
 
+  const onRequiredChecked = () => {
+    setForm(R.mergeLeft({requiredMessage: ''}));
+  };
   const handleInputChange = evt => {
     setForm(R.mergeLeft({[evt.target.name]: evt.target.value}));
   };
@@ -106,6 +110,7 @@ function DataPointGroups({
             {...form}
             onSubmit={onSubmitDataPointGroups}
             onInputChange={handleInputChange}
+            onRequiredChecked={onRequiredChecked}
             onSelectChange={handleSelectChange}
             dataSources={dataSources}
             ccpaPITags={CCPA_PI_TAGS}

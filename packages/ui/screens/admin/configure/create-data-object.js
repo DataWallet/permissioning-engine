@@ -1,6 +1,6 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import PropTypes from 'prop-types';
-import {Box, Markdown} from 'grommet';
+import {Box, CheckBox, Markdown} from 'grommet';
 import keys from 'lodash/keys';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
@@ -15,7 +15,9 @@ export default function DataObjectForm({
   description,
   externalId,
   ccpaPITag,
+  requiredMessage,
   onInputChange,
+  onRequiredChecked,
   selectedDataSources,
   onSelectChange,
   dataSources,
@@ -23,12 +25,26 @@ export default function DataObjectForm({
   onSubmit,
 }) {
   const [showModal, setShowModal] = useState(null);
+  const [requiredMessageSelected, setRequiredMessage] = useState(false);
   const validators = [
     [title, Boolean, 'Title'],
     [externalId, Boolean, 'External ID'],
     [ccpaPITag, Boolean, 'CCPA PI Tag'],
     [selectedDataSources, xs => xs.length > 0, 'Data sources'],
+    [
+      requiredMessage,
+      msg => {
+        if (requiredMessageSelected && !msg) {
+          return false;
+        }
+        return true;
+      },
+      'Required message cannot be checked without a message',
+    ],
   ];
+  useEffect(() => {
+    setRequiredMessage(Boolean(requiredMessage));
+  }, [requiredMessage]);
 
   function onClick() {
     const reasons = validators
@@ -149,6 +165,37 @@ export default function DataObjectForm({
             />
           </Box>
         </Box>
+        <Box pad={{horizontal: 'large', vertical: 'large'}} justify="between">
+          <Box direction="row" gap="small">
+            <CheckBox
+              checked={requiredMessageSelected}
+              onChange={e => {
+                setRequiredMessage(e.target.checked);
+                onRequiredChecked(e.target.checked);
+              }}
+            />
+            <FormattedText
+              id="create-use-case.required-message-title"
+              defaultMessage="Required for service (Cannot be turned off)"
+              color="dark-2"
+              weight={400}
+            />
+          </Box>
+          <Box pad={{top: 'medium'}}>
+            <FormField
+              disabled={!requiredMessageSelected}
+              placeholder={
+                <FormattedText
+                  id="create-use-case.required-message-placeholder"
+                  defaultMessage="Required message"
+                />
+              }
+              value={requiredMessage}
+              onChange={onInputChange}
+              name="requiredMessage"
+            />
+          </Box>
+        </Box>
       </Box>
       {showModal && (
         <ConfirmModal
@@ -197,6 +244,7 @@ DataObjectForm.defaultProps = {
   externalId: '',
   ccpaPITag: '',
   ccpaPITags: [],
+  requiredMessage: '',
 };
 
 DataObjectForm.propTypes = {
@@ -204,8 +252,10 @@ DataObjectForm.propTypes = {
   title: PropTypes.string,
   description: PropTypes.string,
   externalId: PropTypes.string,
+  requiredMessage: PropTypes.string,
   ccpaPITag: PropTypes.string,
   onInputChange: PropTypes.func.isRequired,
+  onRequiredChecked: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
   onSelectChange: PropTypes.func.isRequired,
   dataSources: PropTypes.objectOf(PropTypes.shape(dataSourcesPropTypes)),

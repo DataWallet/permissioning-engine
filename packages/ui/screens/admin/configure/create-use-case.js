@@ -41,6 +41,16 @@ export default function UseCaseForm({
     [shortDescription, Boolean, 'Short Description'],
     [longDescription, Boolean, 'Long Description'],
     [selectedDataPointGroups, xs => xs.length > 0, 'Data objects'],
+    [
+      requiredMessage,
+      msg => {
+        if (requiredMessageSelected && !msg) {
+          return false;
+        }
+        return true;
+      },
+      'Required message cannot be checked without a message',
+    ],
   ];
 
   function onClick() {
