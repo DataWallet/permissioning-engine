@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import * as R from 'ramda';
-import {Redirect, Link} from 'react-router-dom';
+import {Redirect} from 'react-router-dom';
 import styled from 'styled-components';
 import {Box, CheckBox, Text, Markdown} from 'grommet';
 import Content from '@datawallet/ui/components/dashboard/content';
@@ -16,13 +16,15 @@ import Button from '@datawallet/ui/components/button';
 import FormattedText from '@datawallet/ui/components/formatted-text';
 import FormField from '@datawallet/ui/components/form-field';
 import AutoComplete from '@datawallet/ui/components/select';
+import TeamInfoModal from '@datawallet/ui/modals/dashboard/team-info';
 import Team from '../../state/team';
 import User from '../../state/user';
 import Notification from '../../state/notifications';
 
-const StyledLink = styled(Link)`
+const StyledLink = styled.span`
   color: ${props => props.theme.global.colors['dark-2']};
   text-decoration: underline;
+  cursor: pointer;
 `;
 
 export default function EditMemberContainer({
@@ -50,6 +52,7 @@ export default function EditMemberContainer({
   const [role, setRole] = useState(member.role);
   const [permissions, setPermissions] = useState(member.permissions || []);
   const [hint, setHint] = useState(null);
+  const [showTeamInfoModal, setShowTeamInfoModal] = useState(false);
 
   useEffect(() => {
     if (role && role !== 'custom') {
@@ -78,7 +81,10 @@ export default function EditMemberContainer({
   return (
     <Content>
       <Back url="/team" />
-
+      <TeamInfoModal
+        isOpen={showTeamInfoModal}
+        onDismiss={() => setShowTeamInfoModal(false)}
+      />
       <RoundedBox
         render={() => (
           <Box width="large">
@@ -152,7 +158,7 @@ export default function EditMemberContainer({
                     color="dark-2"
                     as={Markdown}
                   />
-                  <StyledLink to="/team/info">
+                  <StyledLink onClick={() => setShowTeamInfoModal(true)}>
                     <FormattedText
                       id="team-edit.role-info-link"
                       defaultMessage="privileges here"

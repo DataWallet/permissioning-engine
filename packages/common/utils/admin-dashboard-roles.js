@@ -82,36 +82,39 @@ export const PERMISSIONS = Object.freeze({
  * @type {RolePermissions}
  */
 export const ROLE_PERMISSIONS = Object.freeze({
-  owner: Object.keys(PERMISSIONS).sort(),
-  admin: [
-    'draft:deploy',
-    'user:create',
-    'user:delete',
-    'categories:edit',
-    'use-cases:edit',
-    'data-sources:edit',
-    'data-point-groups:edit',
-    'branding:edit',
-    'translations:edit',
-    'analytics:read',
-    'analytics:edit',
-    'user-preferences:edit',
-    'data-requests:edit',
-    'emails:edit',
+  [ROLES.owner]: Object.keys(PERMISSIONS).sort(),
+  [ROLES.admin]: [
+    PERMISSION_DRAFT_DEPLOY,
+    PERMISSION_USER_CREATE,
+    PERMISSION_USER_DELETE,
+    PERMISSION_CATEGORIES_EDIT,
+    PERMISSION_USE_CASES_EDIT,
+    PERMISSION_DATA_SOURCES_EDIT,
+    PERMISSION_DATA_POINT_GROUPS_EDIT,
+    PERMISSION_BRANDING_EDIT,
+    PERMISSION_TRANSLATIONS_EDIT,
+    PERMISSION_ANALYTICS_READ,
+    PERMISSION_ANALYTICS_EDIT,
+    PERMISSION_USER_PREFERENCES_EDIT,
+    PERMISSION_DATA_REQUESTS_EDIT,
+    PERMISSION_EMAILS_EDIT,
   ].sort(),
-  content_master: [
-    'categories:edit',
-    'use-cases:edit',
-    'data-sources:edit',
-    'data-point-groups:edit',
+  [ROLES.content_master]: [
+    PERMISSION_CATEGORIES_EDIT,
+    PERMISSION_USE_CASES_EDIT,
+    PERMISSION_DATA_SOURCES_EDIT,
+    PERMISSION_DATA_POINT_GROUPS_EDIT,
   ].sort(),
-  brander: ['branding:edit'].sort(),
-  translater: ['translations:edit'].sort(),
-  analyst: ['analytics:read', 'analytics:edit'].sort(),
-  integrator: [
-    'user-preferences:edit',
-    'data-requests:edit',
-    'emails:edit',
+  [ROLES.brander]: [PERMISSION_BRANDING_EDIT].sort(),
+  [ROLES.translater]: [PERMISSION_TRANSLATIONS_EDIT].sort(),
+  [ROLES.analyst]: [
+    PERMISSION_ANALYTICS_READ,
+    PERMISSION_ANALYTICS_EDIT,
+  ].sort(),
+  [ROLES.integrator]: [
+    PERMISSION_USER_PREFERENCES_EDIT,
+    PERMISSION_DATA_REQUESTS_EDIT,
+    PERMISSION_EMAILS_EDIT,
   ].sort(),
 });
 

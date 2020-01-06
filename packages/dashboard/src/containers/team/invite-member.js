@@ -1,6 +1,5 @@
 import React, {useState, useEffect} from 'react';
 import {isEmail} from 'validator';
-import {Link} from 'react-router-dom';
 import styled from 'styled-components';
 import {Box, CheckBox, Text, Markdown} from 'grommet';
 import Content from '@datawallet/ui/components/dashboard/content';
@@ -15,13 +14,15 @@ import {
 import Button from '@datawallet/ui/components/button';
 import FormattedText from '@datawallet/ui/components/formatted-text';
 import FormField from '@datawallet/ui/components/form-field';
-import AutoComplete from '@datawallet/ui/components//select';
+import AutoComplete from '@datawallet/ui/components/select';
+import TeamInfoModal from '@datawallet/ui/modals/dashboard/team-info';
 import Team from '../../state/team';
 import Notification from '../../state/notifications';
 
-const StyledLink = styled(Link)`
+const StyledLink = styled.span`
   color: ${props => props.theme.global.colors['dark-2']};
   text-decoration: underline;
+  cursor: pointer;
 `;
 
 const DEFAULT_PERMISSIONS = ROLE_PERMISSIONS.content_master;
@@ -34,6 +35,7 @@ export default function InviteMemberContainer({history: {push: redirect}}) {
   const [role, setRole] = useState(DEFAULT_ROLE);
   const [permissions, setPermissions] = useState(DEFAULT_PERMISSIONS);
   const {notify} = Notification.useContainer();
+  const [showTeamInfoModal, setShowTeamInfoModal] = useState(false);
 
   useEffect(() => {
     if (role !== 'custom') {
@@ -54,6 +56,10 @@ export default function InviteMemberContainer({history: {push: redirect}}) {
   return (
     <Content>
       <Back url="/team" />
+      <TeamInfoModal
+        isOpen={showTeamInfoModal}
+        onDismiss={() => setShowTeamInfoModal(false)}
+      />
       <RoundedBox
         render={() => (
           <Box width="large">
@@ -123,7 +129,7 @@ export default function InviteMemberContainer({history: {push: redirect}}) {
                     color="dark-2"
                     as={Markdown}
                   />
-                  <StyledLink to="/team/info">
+                  <StyledLink onClick={() => setShowTeamInfoModal(true)}>
                     <FormattedText
                       id="team-new.role-info-link"
                       defaultMessage="privileges here"
