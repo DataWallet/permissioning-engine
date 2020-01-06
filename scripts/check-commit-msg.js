@@ -89,7 +89,8 @@ async function main(commitMsg, commitFilePath) {
   const shouldModifyGitFile = withoutScopePattern.test(firstLine);
   if (shouldModifyGitFile) {
     const context = git('.');
-    const {staged: fileNames} = await context.status();
+    const {staged, created, deleted} = await context.status();
+    const fileNames = [...staged, ...created, ...deleted];
     firstLine = fixMessage({commitMsg: firstLine, fileNames});
     fullMessage = [firstLine].concat(lines).join('\n');
   }
