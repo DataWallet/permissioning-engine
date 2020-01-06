@@ -135,7 +135,8 @@ export default function Integrations() {
             (company &&
               company.activeThirdPartyAccounts &&
               !company.activeThirdPartyAccounts.includes(integration)) ||
-            company.expiredThirdPartyAccounts.includes(integration)
+            (company.expiredThirdPartyAccounts &&
+              company.expiredThirdPartyAccounts.includes(integration))
           ) {
             return (
               <Redirect
