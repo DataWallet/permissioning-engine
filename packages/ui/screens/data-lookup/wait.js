@@ -16,7 +16,7 @@ const Wait = ({companyName, companyUrl}) => {
           <Box pad={{horizontal: 'large'}}>
             <FormattedText
               id="wait.title"
-              defaultMessage="That’s it! We’re looking up your data. We’ll send you an email to let you know if we find anything."
+              defaultMessage="Thank you for submitting your request. Please note that we may be reaching out to you for further information to verify your identity or process your request."
               margin={{bottom: 'small'}}
               size="2em"
               weight="bold"
@@ -24,7 +24,7 @@ const Wait = ({companyName, companyUrl}) => {
 
             <FormattedText
               id="wait.subtitle"
-              defaultMessage="A data request can take up to 45 days to complete. You will be notified of the fulfillment or rejection of your request."
+              defaultMessage="Your data request can take up to 45 days to complete. You will be notified of the fulfillment or rejection of your request."
               size="large"
               color="dark-2"
             />

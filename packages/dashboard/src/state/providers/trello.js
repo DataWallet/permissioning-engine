@@ -1,10 +1,12 @@
 import {useState, useCallback, useMemo} from 'react';
+import {useHistory} from 'react-router';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import Authentication from '../authentication';
 import Company from '../company';
 
 export function useTrello() {
+  const {push} = useHistory();
   const {fetch} = Authentication.useContainer();
   const {
     apiSettings,
@@ -36,30 +38,44 @@ export function useTrello() {
     });
   }
 
-  async function fetchBoards() {
-    const response = await fetch('/integrations/trello/boards');
-    await response.json().then(
-      R.pipe(
-        R.map(({id, name}) => ({value: id, label: name})),
-        setBoards,
-      ),
-    );
-  }
-
-  const fetchLists = useCallback(
-    async boardId => {
-      setLists(null);
-      const response = await fetch(
-        `/integrations/trello/boards/${boardId}/lists`,
-      );
+  const fetchBoards = useCallback(async () => {
+    try {
+      const response = await fetch('/integrations/trello/boards');
+      if (!response.ok) {
+        throw new Error(await response.text());
+      }
       await response.json().then(
         R.pipe(
           R.map(({id, name}) => ({value: id, label: name})),
-          setLists,
+          setBoards,
         ),
       );
+    } catch (err) {
+      push('/integrations');
+    }
+  }, [fetch, push]);
+
+  const fetchLists = useCallback(
+    async boardId => {
+      try {
+        setLists(null);
+        const response = await fetch(
+          `/integrations/trello/boards/${boardId}/lists`,
+        );
+        if (!response.ok) {
+          throw new Error(await response.text());
+        }
+        await response.json().then(
+          R.pipe(
+            R.map(({id, name}) => ({value: id, label: name})),
+            setLists,
+          ),
+        );
+      } catch (err) {
+        push('/integrations');
+      }
     },
-    [fetch],
+    [fetch, push],
   );
 
   return {

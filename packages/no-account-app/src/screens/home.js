@@ -18,7 +18,7 @@ const HomeContainer = ({history}) => {
 
   return (
     <>
-      <Exit />
+      <Exit companyUrl={homePageUrl} />
       <Home
         companyName={name}
         companyUrl={homePageUrl}

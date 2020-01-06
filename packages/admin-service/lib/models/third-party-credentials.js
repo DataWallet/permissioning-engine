@@ -110,3 +110,14 @@ export function updateToken({
     params,
   );
 }
+
+export function invalidateCredentials({companyId, serviceName}) {
+  return query(
+    `
+    UPDATE ${postgresSchema}third_party_credentials
+    SET expired_at = NOW()
+    WHERE service_name=$1 AND company_id=$2
+  `,
+    [serviceName, companyId],
+  );
+}

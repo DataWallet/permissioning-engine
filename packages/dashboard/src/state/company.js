@@ -64,7 +64,7 @@ export function useCompany() {
   );
 
   const fetchCompany = useCallback(async () => {
-    if (!user || fetching || company || !authenticated) {
+    if (!user || !authenticated) {
       return;
     }
     setFetching(true);
@@ -72,7 +72,13 @@ export function useCompany() {
     try {
       const response = await fetch(`companies`);
       if (response.ok) {
-        setCompany(await response.json());
+        const newCompany = await response.json();
+        setCompany(oldCompany => {
+          if (!R.equals(oldCompany, newCompany) && !R.isNil(newCompany)) {
+            return newCompany;
+          }
+          return oldCompany;
+        });
       } else {
         const errResponse = await response.json();
         throw new Error(errResponse.error);
@@ -80,7 +86,7 @@ export function useCompany() {
     } finally {
       setFetching(false);
     }
-  }, [fetch, fetching, user, company, authenticated]);
+  }, [fetch, user, authenticated]);
 
   const editPersonalization = useCallback(
     async ({personalizations}) => {

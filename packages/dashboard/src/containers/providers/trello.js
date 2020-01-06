@@ -129,35 +129,17 @@ function TrelloProvider({match: {params}}) {
   function onChange(type) {
     switch (type) {
       case 'board':
-        return R.pipe(
-          R.path(['value']),
-          onChangeBoard,
-        );
+        return R.pipe(R.path(['value']), onChangeBoard);
       case 'initial':
-        return R.pipe(
-          R.path(['value']),
-          setSelectedInitialList,
-        );
+        return R.pipe(R.path(['value']), setSelectedInitialList);
       case 'final':
-        return R.pipe(
-          R.path(['value']),
-          setSelectedFinalList,
-        );
+        return R.pipe(R.path(['value']), setSelectedFinalList);
       case 'success':
-        return R.pipe(
-          R.path(['value']),
-          setSelectedSuccessList,
-        );
+        return R.pipe(R.path(['value']), setSelectedSuccessList);
       case 'failure':
-        return R.pipe(
-          R.path(['value']),
-          setSelectedFailureList,
-        );
+        return R.pipe(R.path(['value']), setSelectedFailureList);
       case 'error':
-        return R.pipe(
-          R.path(['value']),
-          setSelectedErrorList,
-        );
+        return R.pipe(R.path(['value']), setSelectedErrorList);
       default:
         throw Error(`no action defined for type ${type}`);
     }
@@ -181,7 +163,11 @@ function TrelloProvider({match: {params}}) {
         render={({match}) => {
           const Component = Components[match.params.requestType];
           if (!Component) {
-            return <Redirect to={`/integrations/requests/trello/${ACTIONS.DOWNLOAD}`} />;
+            return (
+              <Redirect
+                to={`/integrations/requests/trello/${ACTIONS.DOWNLOAD}`}
+              />
+            );
           }
           return (
             <Component

@@ -1,15 +1,23 @@
 import {Router} from 'express';
+import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {trello} from '../../providers';
 
 const router = Router();
-router.get('/boards', async (req, res) => {
-  res.json(await trello.getBoards({userId: req.user.id}));
-});
-router.get('/boards/:boardId/lists', async (req, res) => {
-  res.json(
-    await trello.getLists({boardId: req.params.boardId, userId: req.user.id}),
-  );
-});
+router.get(
+  '/boards',
+  wrapRoute(async (req, res) => {
+    res.json(await trello.getBoards({userId: req.user.id}));
+  }),
+);
+
+router.get(
+  '/boards/:boardId/lists',
+  wrapRoute(async (req, res) => {
+    res.json(
+      await trello.getLists({boardId: req.params.boardId, userId: req.user.id}),
+    );
+  }),
+);
 
 router.put('/', async (req, res) => {
   const {
