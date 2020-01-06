@@ -82,11 +82,12 @@ function DataPointGroups({
 
     const tag = ccpaPITag ? ccpaPITag.value : null;
 
+    const data = {...form, dataSources: ds, ccpaPITag: tag};
     if (id) {
-      editDataPointGroups({...form, dataSources: ds, ccpaPITag: tag});
+      editDataPointGroups(data);
       notify({message: 'Data object edited successfully!', type: 'SUCCESS'});
     } else {
-      createDataPointGroups({...form, dataSources: ds, ccpaPITag: tag});
+      createDataPointGroups(data);
       notify({message: 'Data object added successfully!', type: 'SUCCESS'});
     }
     resetForm();

@@ -31,6 +31,16 @@ export default function DataObjectForm({
     [externalId, Boolean, 'External ID'],
     [ccpaPITag, Boolean, 'CCPA PI Tag'],
     [selectedDataSources, xs => xs.length > 0, 'Data sources'],
+    [
+      requiredMessage,
+      msg => {
+        if (requiredMessageSelected && !msg) {
+          return false;
+        }
+        return true;
+      },
+      'Required message cannot be checked without a message',
+    ],
   ];
   useEffect(() => {
     setRequiredMessage(Boolean(requiredMessage));
