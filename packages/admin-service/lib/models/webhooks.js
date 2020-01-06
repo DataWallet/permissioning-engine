@@ -37,7 +37,6 @@ export async function findAllByCompanyIdAndServiceName(companyId, serviceName) {
     SELECT * FROM ${postgresSchema}webhooks
     WHERE company_id = $1
     AND service_name = $2
-    LIMIT 1
   `,
     [companyId, serviceName],
   );

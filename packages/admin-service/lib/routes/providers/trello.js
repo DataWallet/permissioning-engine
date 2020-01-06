@@ -2,7 +2,6 @@ import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {trello} from '../../providers';
 import {PROVIDER_NAME} from '../../providers/trello';
-import {removeSettings} from '../../models/third-party-integrations';
 
 const router = Router();
 router.get(
@@ -49,7 +48,7 @@ router.put('/', async (req, res) => {
 
 router.delete('/:action', async (req, res) => {
   const {action} = req.params;
-  await removeSettings({
+  await trello.removeIntegration({
     companyId: req.user.companyId,
     serviceName: PROVIDER_NAME,
     action,
