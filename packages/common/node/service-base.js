@@ -16,6 +16,7 @@ import busLoggingMiddlewareFactory from './bus-middleware/log';
 import sendMiddlewareFactory from './bus-middleware/send';
 
 import metrics from './metrics';
+import {isDev} from '@datawallet/constants/environment';
 
 /* using require to suppress deprecation warnings, see
    https://github.com/expressjs/morgan/issues/190 */
@@ -180,9 +181,12 @@ export default async function createExpressApp({
   app.use(correlationIdTracking());
 
   const server = app.listen(app.get('port'), () => {
-    log(`${serviceName} is running on port ${app.get('port')}`);
+    log(`Running on port ${app.get('port')}`);
   });
   process.on('SIGUSR2', async () => {
+    if (isDev) {
+      log(`Restarting…`);
+    }
     await Promise.all(
       [
         closeBusConnection && closeBusConnection(),
