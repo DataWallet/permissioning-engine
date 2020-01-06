@@ -72,6 +72,7 @@ export function useHubspot() {
     fetchApiSettings,
     saveApiSettings,
     savingApiSettings,
+    removeApiSettings,
   } = Company.useContainer();
 
   const {fetch} = Authentication.useContainer();
@@ -100,11 +101,18 @@ export function useHubspot() {
   const canSave = !savingApiSettings && hasChanged(apiSettings, synced);
 
   const onSaveSynced = useCallback(async () => {
-    await saveApiSettings('hubspot', {
-      requestType: ACTIONS.PERMISSIONS,
-      synced,
-      customProps,
-    });
+    if (Object.keys(synced).length === 0) {
+      await removeApiSettings({
+        provider: 'hubspot',
+        action: ACTIONS.PERMISSIONS,
+      });
+    } else {
+      await saveApiSettings('hubspot', {
+        requestType: ACTIONS.PERMISSIONS,
+        synced,
+        customProps,
+      });
+    }
 
     setCustomProps([]);
     setHubspotProps([...customProps, ...hubspotProps]);
@@ -113,7 +121,14 @@ export function useHubspot() {
       message: 'Hubspot settings were successfully saved',
       type: 'SUCCESS',
     });
-  }, [saveApiSettings, synced, notify, hubspotProps, customProps]);
+  }, [
+    saveApiSettings,
+    removeApiSettings,
+    synced,
+    notify,
+    hubspotProps,
+    customProps,
+  ]);
 
   const onSubmitSynced = useCallback(
     (useCase, hubspotProp, id = nanoid(6)) => {

@@ -2,7 +2,7 @@ import {Router} from 'express';
 import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {hubspot} from '../../providers';
-import {PROVIDER_NAME} from '../../providers/trello';
+import {PROVIDER_NAME} from '../../providers/hubspot';
 import {removeSettings} from '../../models/third-party-integrations';
 
 const router = Router();
