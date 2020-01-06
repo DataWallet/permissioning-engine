@@ -83,9 +83,10 @@ function Body({children, tabs = [], history, match, apiSettings, apiName, displa
               providerName =>
                 providerName !== 'default' && providerName !== apiName,
             )
-            .filter(providerName => Boolean(apiSettings[providerName][action]));
+            .filter(providerName => Boolean(apiSettings[providerName][action === 'sync' ? 'permissions': action]));
+
           const activeIntegration =
-            apiSettings[apiName] && apiSettings[apiName][action];
+            apiSettings[apiName] && apiSettings[apiName][action === 'sync' ? 'permissions': action];
 
             return (
             <CustomTab
