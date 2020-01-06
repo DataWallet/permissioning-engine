@@ -1,7 +1,7 @@
-import React, {useState, useEffect, useRef} from 'react';
+import React, {useEffect, useRef} from 'react';
 import styled from 'styled-components';
 import {arrayOf, shape, string, number, func} from 'prop-types';
-import {Box, Button, Markdown} from 'grommet';
+import {Box, Button} from 'grommet';
 import {LinkPrevious} from 'grommet-icons';
 import ContentLoader from 'react-content-loader';
 import omit from 'lodash/omit';
@@ -13,7 +13,6 @@ import UseCase, {
   UseCasePlaceholder,
 } from '../components/permissioning-app/use-case';
 import FormattedText from '../components/formatted-text';
-import ConfirmModal from '../modals/confirm';
 import UseCaseTabs from '../components/permissioning-app/use-cases-tabs';
 
 const BackBox = styled.div`
@@ -136,7 +135,6 @@ export default function ManageDataDetails({
   categoryId,
 }) {
   const highlightedUseCaseElement = useRef(null);
-  const [useCaseModal, setUseCaseModal] = useState(null);
 
   useEffect(() => {
     if (!highlightedUseCaseElement.current) {
@@ -175,33 +173,6 @@ export default function ManageDataDetails({
           />
         </Box>
       </Box>
-      {useCaseModal && (
-        <ConfirmModal
-          confirmText="Opt-in"
-          cancelText="Nevermind"
-          onDismiss={() => setUseCaseModal(null)}
-          onConfirm={() => {
-            onToggle(useCaseModal);
-            setUseCaseModal(null);
-          }}
-          renderHeader={() => (
-            <FormattedText
-              size="xlarge"
-              weight="500"
-              margin={{bottom: 'small'}}
-              id="member-removal-modal-header"
-              defaultMessage="Important information"
-            />
-          )}
-          renderBody={() => (
-            <FormattedText
-              id="member-removal-modal-body"
-              defaultMessage={`You're about to **allow** us to use your data for ${useCaseModal.name}`}
-              as={Markdown}
-            />
-          )}
-        />
-      )}
     </>
   );
 }
