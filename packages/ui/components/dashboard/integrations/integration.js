@@ -78,15 +78,17 @@ function Body({children, tabs = [], history, match, apiSettings, apiName, displa
     <Box border={{side: 'top', color: 'light-3'}}>
       <Tabs justify="start" activeIndex={activeIndex} onActive={onActive}>
         {tabs.map(([action, title]) => {
+          action = action === 'sync' ? 'permissions': action // eslint-disable-line no-param-reassign
+
           const [isAlreadyActive] = Object.keys(apiSettings)
             .filter(
               providerName =>
                 providerName !== 'default' && providerName !== apiName,
             )
-            .filter(providerName => Boolean(apiSettings[providerName][action === 'sync' ? 'permissions': action]));
+            .filter(providerName => Boolean(apiSettings[providerName][action]));
 
           const activeIntegration =
-            apiSettings[apiName] && apiSettings[apiName][action === 'sync' ? 'permissions': action];
+            apiSettings[apiName] && apiSettings[apiName][action];
 
             return (
             <CustomTab
