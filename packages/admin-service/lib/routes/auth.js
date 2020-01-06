@@ -54,7 +54,7 @@ Object.keys(strategies)
         failureRedirect: server.frontendURL,
       }),
       (req, res) => {
-        res.redirect(`${server.frontendURL}/integrations/${strategyName}`);
+        res.redirect(`${server.frontendURL}/integrations`);
       },
     );
   });
