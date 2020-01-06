@@ -3,30 +3,16 @@ import {Route} from 'react-router';
 import {withRouter} from 'react-router-dom';
 import {isURL} from 'validator';
 import * as R from 'ramda';
-import styled from 'styled-components';
 import {isLive} from '@datawallet/constants/environment';
 import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
-import {Permissions} from '@datawallet/ui/components/dashboard/integrations/data-request/providers/webhooks';
-import RoundedBox from '@datawallet/ui/components/rounded-box';
-import FormattedText from '@datawallet/ui/components/formatted-text';
-import Button from '@datawallet/ui/components/button';
-import {Box, Image} from 'grommet';
+import PermissionsContainer from '@datawallet/ui/components/dashboard/integrations/permissions';
+import Permissions from '@datawallet/ui/components/dashboard/integrations/permissions/providers/webhooks';
+import {Box} from 'grommet';
 import User from '../../state/user';
 import Company from '../../state/company';
 import Notification from '../../state/notifications';
 import Webhooks from '../../state/providers/webhooks';
 import {USER_PERMISSIONS_INTEGRATIONS} from '../../utils/integrations';
-
-const BgBox = styled(Box)`
-  position: absolute;
-  opacity: 0.1;
-  z-index: 0;
-  pointer-events: none;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  right: 0;
-`;
 
 function WebhooksProvider() {
   const requestType = 'permissions';
@@ -35,14 +21,14 @@ function WebhooksProvider() {
   const {
     saving,
     apiSettings,
+    allApiSettings,
     saveChanges,
     fetchApiSettings,
+    removeApiSettings,
   } = Webhooks.useContainer();
   const {notify} = Notification.useContainer();
   const [url, setUrl] = useState('');
   const [inputError, setInputError] = useState(null);
-
-  const {highlighted, srcSet} = USER_PERMISSIONS_INTEGRATIONS.webhooks;
 
   const canSave =
     !saving &&
@@ -88,63 +74,33 @@ function WebhooksProvider() {
     : null;
 
   return (
-    <Route
-      path="/integrations/permissions/webhooks"
-      render={() => {
-        return (
-          <RoundedBox
-            contentBoxStyle={{width: 'xlarge'}}
-            headerPadding={{vertical: '0px', horizontal: '0px'}}
-            headerRender={() => (
-              <Box
-                direction="row"
-                align="center"
-                justify="between"
-                width="600px"
-                pad={{horizontal: 'large', bottom: 'large', top: 'medium'}}
-                style={{position: 'relative'}}
-              >
-                {highlighted && <BgBox background="primary" fill />}
-                <Image
-                  srcSet={srcSet
-                    .map((srcUrl, index) => `${srcUrl} ${index + 1}x`)
-                    .join(', ')}
-                  height={80}
-                  width={180}
-                />
-                <Button
-                  size="large"
-                  primary
-                  onClick={onSave}
-                  disabled={!onSave}
-                  label={
-                    <Box pad={{horizontal: 'medium'}}>
-                      <FormattedText
-                        id="integrations.data-request.save"
-                        defaultMessage="Save"
-                        color="white"
-                      />
-                    </Box>
-                  }
-                />
-              </Box>
-            )}
-            render={() => (
-              <Box>
-                <Permissions
-                  companyName={company.name}
-                  userChosenURL={url}
-                  inputError={inputError}
-                  onChangeURL={setUrl}
-                  payloadExample={PAYLOAD_EXAMPLE}
-                  responseURL={`${ADMIN_SERVICE_URL}/webhooks/custom/${company.id}`}
-                />
-              </Box>
-            )}
-          />
-        );
-      }}
-    />
+    <PermissionsContainer
+      {...USER_PERMISSIONS_INTEGRATIONS.webhooks}
+      onSave={onSave}
+      apiSettings={allApiSettings}
+      requestType={requestType}
+      onRemoveIntegration={({provider, action}) =>
+        removeApiSettings({provider, action})
+      }
+    >
+      <Route
+        path="/integrations/permissions/webhooks"
+        render={() => {
+          return (
+            <Box>
+              <Permissions
+                companyName={company.name}
+                userChosenURL={url}
+                inputError={inputError}
+                onChangeURL={setUrl}
+                payloadExample={PAYLOAD_EXAMPLE}
+                responseURL={`${ADMIN_SERVICE_URL}/webhooks/custom/${company.id}`}
+              />
+            </Box>
+          );
+        }}
+      />
+    </PermissionsContainer>
   );
 }
 

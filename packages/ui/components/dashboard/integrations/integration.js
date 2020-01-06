@@ -6,10 +6,12 @@ import styled from 'styled-components';
 import {func, object, arrayOf, string} from 'prop-types';
 import clamp from 'lodash/clamp';
 import capitalize from 'lodash/capitalize';
+import {ACTION_NOUNS} from '@datawallet/constants/cosmos';
 import RoundedBox from '../../rounded-box';
 import Row from './row';
 import Button from '../../button';
 import FormattedText from '../../formatted-text';
+import ConfirmModal from '../../../modals/confirm';
 
 // @TODO use this for data request as well
 
@@ -59,7 +61,7 @@ const Overlay = styled(Box)`
 
 // prettier-ignore
 // eslint-disable-next-line react/prop-types
-function Body({children, tabs = [], history, match, apiSettings, apiName, displayName}) {
+function Body({children, tabs = [], history, match, apiSettings, apiName, displayName, onRemoveIntegration}) {
   const locationIndex = tabs.findIndex(
     // eslint-disable-next-line react/prop-types
     ([action]) => action === match.params.requestType,
@@ -84,8 +86,10 @@ function Body({children, tabs = [], history, match, apiSettings, apiName, displa
                 providerName !== 'default' && providerName !== apiName,
             )
             .filter(providerName => Boolean(apiSettings[providerName][action]));
+          const activeIntegration =
+            apiSettings[apiName] && apiSettings[apiName][action];
 
-          return (
+            return (
             <CustomTab
               key={action}
               plain
@@ -95,6 +99,44 @@ function Body({children, tabs = [], history, match, apiSettings, apiName, displa
                 border={{side: 'top', color: 'light-3'}}
                 style={{position: 'relative'}}
               >
+                {activeIntegration && (
+                  <Box style={{position: 'relative'}}>
+                    <BgBox background="primary" fill />
+                    <Box
+                      pad="medium"
+                      justify="between"
+                      align="center"
+                      direction="row"
+                    >
+                      <FormattedText
+                        id="integrations-connected-on"
+                        defaultMessage="Connected {date}"
+                        color="dark-2"
+                        size="medium"
+                        values={{
+                          date: new Date(
+                            activeIntegration.createdAt,
+                          ).toLocaleString(),
+                        }}
+                      />
+                      <Box>
+                        <Button
+                          onClick={() =>
+                            onRemoveIntegration({provider: apiName, action})
+                          }
+                          outline
+                          label={
+                            <FormattedText
+                              id="integrations-remove"
+                              defaultMessage="Remove integration"
+                              color="dark-2"
+                            />
+                          }
+                        />
+                      </Box>
+                    </Box>
+                  </Box>
+                )}
                 {isAlreadyActive && (
                   <Overlay
                     align="center"
@@ -149,56 +191,104 @@ export default function IntegrationSettings({
   children,
   apiSettings,
   tabs,
+  onRemoveIntegration,
 }) {
+  const [modalShownFor, setShowModalFor] = useState(null);
+  const [removing, setRemoving] = useState(false);
+  function onClickRemove({provider, action}) {
+    setShowModalFor({provider, action});
+  }
+
   return (
-    <RoundedBox
-      contentBoxStyle={{width: 'xlarge'}}
-      headerPadding={{vertical: '0px', horizontal: '0px'}}
-      headerRender={() => (
-        <Box
-          direction="row"
-          align="center"
-          justify="between"
-          width="600px"
-          pad={{horizontal: 'large', bottom: 'large', top: 'medium'}}
-          style={{position: 'relative'}}
-        >
-          {highlighted && <BgBox background="primary" fill />}
-          <Image
-            srcSet={srcSet
-              .map((url, index) => `${url} ${index + 1}x`)
-              .join(', ')}
-            height={80}
-            width={180}
-          />
-          <Button
-            size="large"
-            primary
-            onClick={onSave}
-            disabled={!onSave}
-            label={
-              <Box pad={{horizontal: 'medium'}}>
-                <FormattedText
-                  id="integrations.data-request.save"
-                  defaultMessage="Save"
-                  color="white"
-                />
-              </Box>
-            }
-          />
-        </Box>
+    <>
+      <RoundedBox
+        contentBoxStyle={{width: 'xlarge'}}
+        headerPadding={{vertical: '0px', horizontal: '0px'}}
+        headerRender={() => (
+          <Box
+            direction="row"
+            align="center"
+            justify="between"
+            width="600px"
+            pad={{horizontal: 'large', bottom: 'large', top: 'medium'}}
+            style={{position: 'relative'}}
+          >
+            {highlighted && <BgBox background="primary" fill />}
+            <Image
+              srcSet={srcSet
+                .map((url, index) => `${url} ${index + 1}x`)
+                .join(', ')}
+              height={80}
+              width={180}
+            />
+            <Button
+              size="large"
+              primary
+              onClick={onSave}
+              disabled={!onSave}
+              label={
+                <Box pad={{horizontal: 'medium'}}>
+                  <FormattedText
+                    id="integrations.data-request.save"
+                    defaultMessage="Save"
+                    color="white"
+                  />
+                </Box>
+              }
+            />
+          </Box>
+        )}
+        render={() => (
+          <RoutedBody
+            tabs={tabs}
+            displayName={name}
+            apiName={apiName}
+            apiSettings={apiSettings}
+            onRemoveIntegration={onClickRemove}
+          >
+            {children}
+          </RoutedBody>
+        )}
+      />
+      {modalShownFor && (
+        <ConfirmModal
+          alert
+          disabled={removing}
+          onDismiss={() => setShowModalFor(null)}
+          onConfirm={async () => {
+            setRemoving(true);
+            await onRemoveIntegration(modalShownFor);
+            setShowModalFor(null);
+            setRemoving(false);
+          }}
+          renderHeader={() => (
+            <Box pad={{bottom: 'medium'}}>
+              <FormattedText
+                id="remove-integration-modal-header"
+                defaultMessage="Remove {name} for {type} requests"
+                values={{
+                  name: modalShownFor.provider,
+                  type: ACTION_NOUNS[modalShownFor.action],
+                }}
+                size="xlarge"
+              />
+            </Box>
+          )}
+          renderBody={() => (
+            <FormattedText
+              id="remove-integration-modal-body"
+              defaultMessage="You are about to remove the {name} integration for {type}, continue?"
+              values={{
+                name: modalShownFor.provider,
+                type: ACTION_NOUNS[modalShownFor.action],
+              }}
+            />
+          )}
+          confirmText="Remove"
+          cancelText="Keep"
+        />
       )}
-      render={() => (
-        <RoutedBody
-          tabs={tabs}
-          displayName={name}
-          apiName={apiName}
-          apiSettings={apiSettings}
-        >
-          {children}
-        </RoutedBody>
-      )}
-    />
+    </>
   );
 }
 
