@@ -92,6 +92,7 @@ export async function removeWebhook(
       `
       DELETE FROM ${postgresSchema}webhooks
       WHERE company_id = $1 AND service_name = $2 AND action = $3`,
+      [companyId, serviceName, action],
     );
   }
 }

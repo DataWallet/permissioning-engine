@@ -202,7 +202,7 @@ export async function removeIntegration({companyId, action}) {
     accessToken,
   });
   await Promise.all([
-    removeWebhook(companyId, PROVIDER_NAME, action),
+    removeWebhook(companyId, PROVIDER_NAME, action, false),
     removeSettings({
       companyId,
       serviceName: PROVIDER_NAME,
