@@ -2,7 +2,6 @@ import {Router} from 'express';
 import passport from 'passport';
 import {salesforce} from '../../providers';
 import {PROVIDER_NAME} from '../../providers/trello';
-import {removeSettings} from '../../models/third-party-integrations';
 
 const router = Router();
 
@@ -47,7 +46,7 @@ router.put(
 
 router.delete('/:action', async (req, res) => {
   const {action} = req.params;
-  await removeSettings({
+  await salesforce.removeIntegration({
     companyId: req.user.companyId,
     serviceName: PROVIDER_NAME,
     action,

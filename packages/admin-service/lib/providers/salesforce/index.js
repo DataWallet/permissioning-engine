@@ -4,6 +4,7 @@ import {ACTIONS} from '@datawallet/constants/cosmos';
 import {
   getAllByCompanyIdAndServiceName as getSettingsFromDb,
   saveSettings as saveSettingsToDb,
+  removeSettings,
 } from '../../models/third-party-integrations';
 import getCredentials from './credentials';
 import fetchSalesforce from './fetch';
@@ -142,8 +143,22 @@ export async function openTask({
   });
 }
 
+export async function removeIntegration({companyId, action}) {
+  await removeSettings({
+    companyId,
+    serviceName: PROVIDER_NAME,
+    action,
+  });
+
+  // TODO: because OBMs are only created when we connect, we cannot
+  // remove those here (otherwise we'd have to redo the oauth flow).
+  // We will continue receiving webhooks from salesforce but not process them
+}
+
 export const getActionHandlers = () => ({
   [ACTIONS.DOWNLOAD]: openTask,
   [ACTIONS.DELETE]: openTask,
   [ACTIONS.LOOKUP]: openTask,
 });
+
+export {getStatuses};

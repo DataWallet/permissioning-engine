@@ -98,6 +98,10 @@ export function updateToken({
   companyId,
   serviceName,
 }) {
+  const params = [accessToken, serviceName, companyId];
+  if (refreshToken) {
+    params.push(refreshToken);
+  }
   return query(
     `
     UPDATE ${postgresSchema}third_party_credentials
@@ -107,7 +111,7 @@ export function updateToken({
       updated_at = NOW()
     WHERE service_name=$2 AND company_id=$3
   `,
-    [accessToken, serviceName, companyId, refreshToken],
+    params,
   );
 }
 
