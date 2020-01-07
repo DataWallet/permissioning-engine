@@ -48,13 +48,12 @@ function HubspotProvider({history, onSave}) {
   function onSubmit(useCase, column, id) {
     onSubmitSynced(useCase, column, id);
     goBack();
-    onSave();
   }
 
   return (
     <Permissions
       {...USER_PERMISSIONS_INTEGRATIONS.hubspot}
-      onSave={canSave ? onSaveSynced : null}
+      onSave={canSave ? onSaveSynced().then(onSave) : null}
       requestType
       apiSettings={allApiSettings}
     >

@@ -9,7 +9,6 @@ import {ACTIONS} from '@datawallet/constants/cosmos';
 import Authentication from '../authentication';
 import Company from '../company';
 import UseCases from '../use-cases';
-import Notifications from '../notifications';
 
 function hasChanged(apiSettings, synced) {
   const apiSynced = get(apiSettings, 'hubspot.permissions.synced', {});
@@ -76,7 +75,6 @@ export function useHubspot() {
   } = Company.useContainer();
 
   const {fetch} = Authentication.useContainer();
-  const {notify} = Notifications.useContainer();
   const {allUseCases, fetchAllUseCases} = UseCases.useContainer();
 
   const [synced, setSynced] = useState({});
@@ -116,19 +114,7 @@ export function useHubspot() {
 
     setCustomProps([]);
     setHubspotProps([...customProps, ...hubspotProps]);
-
-    notify({
-      message: 'Hubspot settings were successfully saved',
-      type: 'SUCCESS',
-    });
-  }, [
-    saveApiSettings,
-    removeApiSettings,
-    synced,
-    notify,
-    hubspotProps,
-    customProps,
-  ]);
+  }, [saveApiSettings, removeApiSettings, synced, hubspotProps, customProps]);
 
   const onSubmitSynced = useCallback(
     (useCase, hubspotProp, id = nanoid(6)) => {
