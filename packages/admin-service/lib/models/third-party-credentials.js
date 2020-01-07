@@ -87,6 +87,13 @@ export async function saveCredentials({
     INSERT INTO ${postgresSchema}third_party_credentials
     (service_name, company_id, access_token, refresh_token, token_secret, created_at, updated_at)
     VALUES ($1, $2, $3, $4, $5, NOW(), NULL)
+    ON CONFLICT(service_name, company_id) DO UPDATE
+      SET
+        access_token=$3,
+        refresh_token=$4,
+        token_secret=$5,
+        updated_at=NOW(),
+        expired_at=NULL
   `,
     [serviceName, companyId, accessToken, refreshToken, tokenSecret],
   );

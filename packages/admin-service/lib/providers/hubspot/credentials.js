@@ -30,6 +30,10 @@ async function requestNewToken(refreshToken, companyId) {
     },
   });
 
+  if (!tokenInfo.access_token) {
+    throw new Error(tokenInfo.message || 'Error while requesting a new token');
+  }
+
   return updateToken({
     accessToken: tokenInfo.access_token,
     refreshToken: tokenInfo.refresh_token,
