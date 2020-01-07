@@ -53,7 +53,7 @@ function HubspotProvider({history, onSave}) {
   return (
     <Permissions
       {...USER_PERMISSIONS_INTEGRATIONS.hubspot}
-      onSave={canSave ? onSaveSynced().then(onSave) : null}
+      onSave={canSave ? () => onSaveSynced().then(onSave) : null}
       requestType
       apiSettings={allApiSettings}
     >
