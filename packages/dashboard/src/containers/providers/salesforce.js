@@ -13,7 +13,7 @@ import User from '../../state/user';
 import Salesforce from '../../state/providers/salesforce';
 import {DATA_REQUESTS_INTEGRATIONS} from '../../utils/integrations';
 
-function SalesforceProvider({match: {params}}) {
+function SalesforceProvider({match: {params}, onSave, onRemove}) {
   const {requestType} = params;
   const {user} = User.useContainer();
   const {
@@ -85,7 +85,7 @@ function SalesforceProvider({match: {params}}) {
     setTaskPrefix(prefix);
   }
 
-  function onSave() {
+  function onSaveIntegration() {
     saveChanges({
       requestType,
       taskPrefix,
@@ -93,36 +93,21 @@ function SalesforceProvider({match: {params}}) {
       finalStatus,
       successStatus,
       failureStatus,
-    });
+    }).then(onSave);
   }
 
   function onChange(type) {
     switch (type) {
       case 'prefix':
-        return R.pipe(
-          R.path(['target', 'value']),
-          onChangeTaskPrefix,
-        );
+        return R.pipe(R.path(['target', 'value']), onChangeTaskPrefix);
       case 'initial':
-        return R.pipe(
-          R.path(['value']),
-          setInitialStatus,
-        );
+        return R.pipe(R.path(['value']), setInitialStatus);
       case 'final':
-        return R.pipe(
-          R.path(['value']),
-          setFinalStatus,
-        );
+        return R.pipe(R.path(['value']), setFinalStatus);
       case 'success':
-        return R.pipe(
-          R.path(['value']),
-          setSuccessStatus,
-        );
+        return R.pipe(R.path(['value']), setSuccessStatus);
       case 'failure':
-        return R.pipe(
-          R.path(['value']),
-          setFailureStatus,
-        );
+        return R.pipe(R.path(['value']), setFailureStatus);
       default:
         throw Error(`no action defined for type ${type}`);
     }
@@ -137,12 +122,12 @@ function SalesforceProvider({match: {params}}) {
   return (
     <DataRequest
       {...DATA_REQUESTS_INTEGRATIONS.salesforce}
-      onSave={!canSave ? null : onSave}
+      onSave={!canSave ? null : onSaveIntegration}
       requestType={requestType}
       apiName="salesforce"
       apiSettings={allApiSettings}
       onRemoveIntegration={({provider, action}) =>
-        removeApiSettings({provider, action})
+        removeApiSettings({provider, action}).then(onRemove)
       }
     >
       <Route

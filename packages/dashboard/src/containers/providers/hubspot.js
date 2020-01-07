@@ -11,7 +11,7 @@ import Hubspot from '../../state/providers/hubspot';
 import Webhooks from '../../state/providers/webhooks';
 import {USER_PERMISSIONS_INTEGRATIONS} from '../../utils/integrations';
 
-function HubspotProvider({history}) {
+function HubspotProvider({history, onSave}) {
   const {
     saving,
     canSave,
@@ -48,6 +48,7 @@ function HubspotProvider({history}) {
   function onSubmit(useCase, column, id) {
     onSubmitSynced(useCase, column, id);
     goBack();
+    onSave();
   }
 
   return (
