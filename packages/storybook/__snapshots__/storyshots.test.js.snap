@@ -13199,7 +13199,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                 className="StyledText-sc-1sadyjn-0 blZDcL"
                 size="large"
               >
-                We’ve sent you a confirmation link to verify your identity. Please be sure to check your spam folder too.
+                We’ve sent you a confirmation link to begin the process of verifying your identity. Please be sure to check your spam folder too.
               </span>
             </div>
           </div>
@@ -13561,7 +13561,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                 className="StyledText-sc-1sadyjn-0 ljHszR"
                 size="2em"
               >
-                Almost there! Read the declaration below and indicate your agreement to continue.
+                Read the declaration below and indicate your agreement to continue.
               </span>
               <div
                 className="StyledBox-sc-13pk1d4-0 emiJwI"
@@ -14653,25 +14653,25 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                 className="StyledBox-sc-13pk1d4-0 iYAKkG"
               >
                 <span
-                  className="StyledText-sc-1sadyjn-0 ljHszR"
+                  className="StyledText-sc-1sadyjn-0 kNGdtx"
                   size="2em"
                 >
                   Your Data and Storybook Corp
                 </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
                 <span
-                  className="StyledText-sc-1sadyjn-0 gytByv"
+                  className="StyledText-sc-1sadyjn-0 byYBMa"
                   size="large"
                 >
-                  If you think you might have data with us, you can request us to take a look into our systems to check. You start by authenticating the data you submit for lookup and verification, and  then you can submit a request to download or delete the personal data we may on you.
-                </span>
-                <span
-                  className="StyledText-sc-1sadyjn-0 bJFdyi"
-                  size="large"
-                >
-                  If you’ve made a previous data request, you can check in on its progress too.
+                  If you are a California resident, you may request information about our collection of your personal information, or request that we delete that information. Before we can fulfill your request, we are required by law to verify your identity. Please make a selection below to begin this process or to check the status of an existing request.
                 </span>
                 <div
-                  className="StyledBox-sc-13pk1d4-0 kCHbcv sc-bwzfXH jjMsVw"
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH jjMsVw"
                   disabled={false}
                   onClick={[Function]}
                 >
@@ -14690,6 +14690,9 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                     </span>
                   </button>
                 </div>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
                 <div
                   className="StyledBox-sc-13pk1d4-0 btZOKq sc-bwzfXH bPNHik"
                   color="dark-4"
@@ -15241,7 +15244,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                 className="StyledText-sc-1sadyjn-0 byYBMa"
                 size="large"
               >
-                If you think you might have data with us, we can take a look in our systems in response to a request. Please submit the below information so we can begin the process of verifying your identity.
+                Please submit the below information so we can begin the process of verifying your identity.
               </span>
             </div>
           </div>
@@ -15500,7 +15503,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                   className="StyledText-sc-1sadyjn-0 gQRgzj"
                   size="14px"
                 >
-                  We’ll compare your verified contact details to verify you are eligible to access the data.
+                  We’ll compare your verified contact details to verify you are eligible to submit a data request.
                 </span>
               </div>
               <div
@@ -15686,7 +15689,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                 className="StyledText-sc-1sadyjn-0 byYBMa"
                 size="large"
               >
-                If you think you might have data with us, we can take a look in our systems in response to a request. Please submit the below information so we can begin the process of verifying your identity.
+                Please submit the below information so we can begin the process of verifying your identity.
               </span>
             </div>
           </div>
@@ -15940,7 +15943,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                   className="StyledText-sc-1sadyjn-0 gQRgzj"
                   size="14px"
                 >
-                  We’ll compare your verified contact details to verify you are eligible to access the data.
+                  We’ll compare your verified contact details to verify you are eligible to submit a data request.
                 </span>
               </div>
               <div
@@ -16126,7 +16129,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                 className="StyledText-sc-1sadyjn-0 byYBMa"
                 size="large"
               >
-                If you think you might have data with us, we can take a look in our systems in response to a request. Please submit the below information so we can begin the process of verifying your identity.
+                Please submit the below information so we can begin the process of verifying your identity.
               </span>
             </div>
           </div>
@@ -16380,7 +16383,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                   className="StyledText-sc-1sadyjn-0 gQRgzj"
                   size="14px"
                 >
-                  We’ll compare your verified contact details to verify you are eligible to access the data.
+                  We’ll compare your verified contact details to verify you are eligible to submit a data request.
                 </span>
               </div>
               <div
@@ -16596,7 +16599,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                   className="StyledText-sc-1sadyjn-0 blZDcL"
                   size="large"
                 >
-                  Your data request can take up to 45 days to complete. You will be notified of the fulfillment or rejection of your request.
+                  Your data request can take up to 45 days to complete. You will be notified when we have fulfilled your request.
                 </span>
               </div>
             </div>

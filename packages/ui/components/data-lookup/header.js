@@ -18,7 +18,7 @@ const Header = () => (
         />
         <FormattedText
           id="activity.subtitle"
-          defaultMessage="If you think you might have data with us, we can take a look in our systems in response to a request. Please submit the below information so we can begin the process of verifying your identity."
+          defaultMessage="Please submit the below information so we can begin the process of verifying your identity."
           size="large"
           color="dark-2"
           margin={{bottom: 'medium'}}
