@@ -118,6 +118,7 @@ function DefaultPopoverMenu({items}) {
       <Button
         plain
         onClick={() => setMenuOpen(true)}
+        pad="0"
         label={
           <Box
             direction="row"

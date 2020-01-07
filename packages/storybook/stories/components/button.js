@@ -64,4 +64,25 @@ storiesOf('Components/Button', module)
         />
       </Box>
     </Container>
+  ))
+  .add('Anchor Buttons', () => (
+    <Container boxBackground="light-1" theme={theme}>
+      <Box width="medium" gap="medium" pad="medium">
+        <Button
+          href="#TEST-URL"
+          primary
+          color="light-1"
+          pending={false}
+          label={<Text color="light-1">Anchor button with hash</Text>}
+        />
+        <Button
+          href="http://example.com"
+          target="_blank"
+          outline
+          color="light-1"
+          pending={false}
+          label={<Text>Anchor button with target blank</Text>}
+        />
+      </Box>
+    </Container>
   ));

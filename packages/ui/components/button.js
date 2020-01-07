@@ -1,6 +1,6 @@
 import React from 'react';
 import {Box, Button as GrommetButton} from 'grommet';
-import styled from 'styled-components';
+import styled, {css} from 'styled-components';
 import {darken} from 'polished';
 import * as PropTypes from 'prop-types';
 
@@ -8,16 +8,10 @@ const Btn = styled(GrommetButton)`
   height: 100%;
   cursor: inherit;
 `;
-const BtnContainer = styled(Box)`
-  text-align: center;
-  cursor: ${props => (!props.disabled ? 'pointer' : 'default')};
-  opacity: ${props => (props.disabled ? 0.65 : 1)};
-  > div {
-    padding: ${props => (props.outline ? '1px' : 0)};
-  }
+const hoverFragment = css`
   &:hover {
     border-width: ${props => (props.outline ? '2px' : 0)};
-    > div {
+    > :first-child {
       padding: 0px;
     }
     background-color: ${props =>
@@ -40,10 +34,25 @@ const BtnContainer = styled(Box)`
     }
   }
 `;
+const BtnContainer = styled(Box)`
+  text-align: center;
+  cursor: ${props => (!props.disabled ? 'pointer' : 'default')};
+  opacity: ${props => (props.disabled ? 0.65 : 1)};
+
+  > :first-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: ${props => (props.outline ? '1px' : 0)};
+  }
+  ${props => (props.disabled ? '' : hoverFragment)}
+`;
 
 const Button = ({
   label,
   onClick,
+  href,
+  target,
   disabled,
   primary,
   outline,
@@ -76,7 +85,17 @@ const Button = ({
       disabled={disabled}
       {...props}
     >
-      <Btn plain label={label} icon={icon} reverse={reverseIcon} />
+      <Btn
+        disabled={disabled}
+        plain
+        label={label}
+        icon={icon}
+        reverse={reverseIcon}
+        href={href}
+        target={target}
+        rel={href && target === '_blank' ? 'noopener noreferrer' : null}
+        fill
+      />
     </BtnContainer>
   );
 };
@@ -89,6 +108,8 @@ Button.defaultProps = {
   plain: false,
   disabled: false,
   icon: null,
+  href: null,
+  target: null,
 };
 
 Button.propTypes = {
@@ -100,6 +121,8 @@ Button.propTypes = {
   icon: PropTypes.node,
   onClick: PropTypes.func,
   testId: PropTypes.string.isRequired,
+  href: PropTypes.string,
+  target: PropTypes.string,
   ...GrommetButton.propTypes,
 };
 
