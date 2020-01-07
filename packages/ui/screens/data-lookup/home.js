@@ -46,36 +46,27 @@ const Home = ({
       <RoundedBox
         withShadow={false}
         render={() => (
-          <Box pad="large">
+          <Box pad="large" gap="medium">
             <FormattedText
               id="home.title"
               defaultMessage="Your Data and {companyName}"
               values={{
                 companyName,
               }}
-              margin={{bottom: 'medium'}}
               size="2em"
               weight="bold"
             />
             <FormattedText
               id="home.subtitle1"
-              defaultMessage="If you think you might have data with us, you can request us to take a look into our systems to check. You start by authenticating the data you submit for lookup and verification, and  then you can submit a request to download or delete the personal data we may on you."
+              defaultMessage="If you are a California resident, you may request information about our collection of your personal information, or request that we delete that information. Before we can fulfill your request, we are required by law to verify your identity. Please make a selection below to begin this process or to check the status of an existing request."
               size="large"
               color="dark-2"
-              margin={{bottom: 'small'}}
-            />
-            <FormattedText
-              id="home.subtitle2"
-              defaultMessage="If you’ve made a previous data request, you can check in on its progress too."
-              size="large"
-              color="dark-2"
-              margin={{bottom: 'large'}}
+              margin={{bottom: 'medium'}}
             />
 
             <Button
               primary
               onClick={onRequestForm}
-              margin={{bottom: 'medium'}}
               label={
                 <FormattedText
                   id="home.btn.request"

@@ -27,7 +27,7 @@ const CheckEmail = ({email}) => {
             />
             <FormattedText
               id="check.subtitle"
-              defaultMessage="We’ve sent you a confirmation link to verify your identity. Please be sure to check your spam folder too."
+              defaultMessage="We’ve sent you a confirmation link to begin the process of verifying your identity. Please be sure to check your spam folder too."
               size="large"
               color="dark-2"
             />

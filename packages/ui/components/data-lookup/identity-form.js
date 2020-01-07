@@ -62,7 +62,7 @@ const IdentityForm = ({identity, errors, setIdentity}) => {
 
             <FormattedText
               id="identity.subtitle"
-              defaultMessage="We’ll compare your verified contact details to verify you are eligible to access the data."
+              defaultMessage="We’ll compare your verified contact details to verify you are eligible to submit a data request."
               size="14px"
               color="dark-2"
             />

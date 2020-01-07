@@ -134,7 +134,7 @@ const AddressForm = ({addresses, errors, setAddresses, readOnly}) => {
 
               <FormattedText
                 id="address.subtitle"
-                defaultMessage="We’ll compare your verified contact details against the addresses you provide, to verify you are eligible to access the data."
+                defaultMessage="We’ll compare your verified contact details against the addresses you provide, to verify you are eligible to submit a data request."
                 size="14px"
                 color="dark-2"
               />

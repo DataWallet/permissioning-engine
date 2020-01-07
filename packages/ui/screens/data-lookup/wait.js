@@ -24,7 +24,7 @@ const Wait = ({companyName, companyUrl}) => {
 
             <FormattedText
               id="wait.subtitle"
-              defaultMessage="Your data request can take up to 45 days to complete. You will be notified of the fulfillment or rejection of your request."
+              defaultMessage="Your data request can take up to 45 days to complete. You will be notified when we have fulfilled your request."
               size="large"
               color="dark-2"
             />

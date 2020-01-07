@@ -123,7 +123,7 @@ const ConfirmIdentity = ({
         'Looks good! Press either button to start the process. It can take up to 45 days.';
     } else {
       message =
-        'Almost there! Read the declaration below and indicate your agreement to continue.';
+        'Read the declaration below and indicate your agreement to continue.';
     }
   }
 
