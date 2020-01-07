@@ -12,7 +12,12 @@ import {
   create as createPendingRequest,
   getByRequestId,
 } from '../../models/pending-requests';
+import {
+  findAllByCompanyIdAndServiceName as getWebhookFromDb,
+  removeWebhook,
+} from '../../models/webhooks';
 import {TASK_SUFFIX, getStatuses, buildDescription} from './helpers';
+import {deleteOBM, deleteRule, setupWebhook} from './webhook';
 
 export const PROVIDER_NAME = 'salesforce';
 const DUE_DAYS = 45;
@@ -29,6 +34,11 @@ export async function saveSettings({
 }) {
   if (!Object.values(ACTIONS).includes(requestType)) {
     throw new Error(`Invalid action ${requestType}`);
+  }
+
+  const [webhook] = await getWebhookFromDb(companyId, PROVIDER_NAME);
+  if (!webhook) {
+    await setupWebhook(companyId);
   }
 
   return saveSettingsToDb({
@@ -150,9 +160,22 @@ export async function removeIntegration({companyId, action}) {
     action,
   });
 
-  // TODO: because OBMs are only created when we connect, we cannot
-  // remove those here (otherwise we'd have to redo the oauth flow).
-  // We will continue receiving webhooks from salesforce but not process them
+  const remainingIntegrations = await getSettingsFromDb(
+    companyId,
+    PROVIDER_NAME,
+  );
+  if (remainingIntegrations.length === 0) {
+    const [{accessToken, tokenInfo}, [{thirdPartyId}]] = await Promise.all([
+      getCredentials({companyId}),
+      getWebhookFromDb(companyId, PROVIDER_NAME),
+    ]);
+    const {obm, rule} = JSON.parse(thirdPartyId);
+    await Promise.all([
+      deleteOBM(obm.id, {accessToken, tokenInfo}),
+      deleteRule(rule.id, {accessToken, tokenInfo}),
+      removeWebhook(companyId, PROVIDER_NAME, '*', false),
+    ]);
+  }
 }
 
 export const getActionHandlers = () => ({
