@@ -305,5 +305,5 @@ IntegrationSettings.propTypes = {
   onSave: func.isRequired,
   // eslint-disable-next-line react/forbid-prop-types
   apiSettings: object,
-  tabs: arrayOf(string),
+  tabs: arrayOf(arrayOf(string)),
 };
