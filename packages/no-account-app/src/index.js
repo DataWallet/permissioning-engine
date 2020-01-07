@@ -5,13 +5,13 @@ import {IntlProvider} from 'react-intl';
 
 import '@datawallet/ui/css/base.css';
 
+import {isLive} from '@datawallet/constants/environment';
 import prepareTranslationsMessages from '@datawallet/intl';
 import translations from './translations';
 
 import App from './app';
 import Theme from './state/theme';
 import Company from './state/company';
-import {isLive} from '@datawallet/constants/environment';
 
 const {searchParams} = new URL(window.location.href);
 const hidden = searchParams.get('hidden');

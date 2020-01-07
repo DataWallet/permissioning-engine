@@ -6,6 +6,7 @@ import debug from 'debug';
 import cors from 'cors';
 import passport from 'passport';
 
+import {isDev} from '@datawallet/constants/environment';
 import {receiver, send} from '@datawallet/bus-stop';
 import {NewInternalError} from '@datawallet/bus-stop/lib/messages/internal';
 
@@ -16,7 +17,6 @@ import busLoggingMiddlewareFactory from './bus-middleware/log';
 import sendMiddlewareFactory from './bus-middleware/send';
 
 import metrics from './metrics';
-import {isDev} from '@datawallet/constants/environment';
 
 /* using require to suppress deprecation warnings, see
    https://github.com/expressjs/morgan/issues/190 */

@@ -31,8 +31,6 @@ export default function Permissions({
   payloadExample,
   responseURL,
 }) {
-  console.log('> Permissions');
-
   return (
     <Box>
       <Section>
