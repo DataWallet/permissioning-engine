@@ -19,7 +19,7 @@ const choice = row => ({
 });
 
 export async function createOne(
-  {userId, companyId, useCasePublicId, isOptedIn},
+  {userId, companyId, useCasePublicId, isOptedIn, useCaseId},
   query = defaultQuery,
 ) {
   const result = await query(
@@ -28,29 +28,31 @@ export async function createOne(
          user_id,
          company_id,
          use_case_public_id,
-         is_opted_in
+         is_opted_in,
+         use_case_id
        ) VALUES (
          $1,
          $2,
          $3,
-         $4
+         $4,
+         $5
        ) RETURNING *`,
-    [userId, companyId, useCasePublicId, isOptedIn],
+    [userId, companyId, useCasePublicId, isOptedIn, useCaseId],
   );
 
   return choice(result.rows[0]);
 }
 
 export async function createMany(
-  {userId, companyId, useCases, isOptedIn},
+  {userId, companyId, useCases, isOptedIn = undefined},
   query = defaultQuery,
 ) {
-  const choices = useCases.map(({publicId, id}) => [
+  const choices = useCases.map(({publicId, id, defaultSetting}) => [
     userId,
     companyId,
     id,
     publicId,
-    isOptedIn,
+    isOptedIn === undefined ? defaultSetting : isOptedIn,
   ]);
 
   const result = await query(

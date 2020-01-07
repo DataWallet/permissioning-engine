@@ -25,7 +25,7 @@ export function createIfNotExists({userId}) {
     );
 
     if (existsResult.rows[0]) {
-      return user(existsResult.rows[0]);
+      return [user(existsResult.rows[0]), false];
     }
 
     const result = await query(
@@ -38,6 +38,6 @@ export function createIfNotExists({userId}) {
       [userId],
     );
 
-    return user(result.rows[0]);
+    return [user(result.rows[0]), true];
   });
 }
