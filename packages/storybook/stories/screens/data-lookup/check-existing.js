@@ -6,6 +6,6 @@ import theme from '../../../utils/theme';
 
 storiesOf('Screens/Data Lookup', module).add('Check existing', () => (
   <Container boxBackground="light-1" theme={theme}>
-    <CheckExisting email="joe@example.com" />
+    <CheckExisting email="joe@example.com" helpUrl="http://example.com" />
   </Container>
 ));

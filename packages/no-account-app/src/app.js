@@ -33,6 +33,7 @@ const App = ({intl}) => {
         opacity: brandSettings.background.opacity,
       }}
       minBoxHeight="100vh"
+      helpUrl={publicData && publicData.helpUrl}
     >
       <Helmet
         title={intl.formatMessage({
