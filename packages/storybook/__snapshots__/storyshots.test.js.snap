@@ -8902,7 +8902,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
             className="StyledText-sc-1sadyjn-0 ckwEMJ"
             size="large"
           >
-            What business categories is it shared with?
+            What business categories is it sold to?
           </span>
           <div
             className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
@@ -9058,7 +9058,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
             className="StyledText-sc-1sadyjn-0 ckwEMJ"
             size="large"
           >
-            What business categories is it sold to?
+            What business categories is it shared with?
           </span>
           <div
             className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
@@ -10664,7 +10664,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
                 className=" css-1hb7zxy-IndicatorsContainer"
               >
                 <span
-                  className=" css-109onse-indicatorSeparator"
+                  className=" css-1okebmr-indicatorSeparator"
                 />
                 <div
                   aria-hidden="true"
@@ -10742,7 +10742,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
             className="StyledText-sc-1sadyjn-0 ckwEMJ"
             size="large"
           >
-            What business categories is it shared with?
+            What business categories is it sold to?
           </span>
           <div
             className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
@@ -10826,7 +10826,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
                 className=" css-1hb7zxy-IndicatorsContainer"
               >
                 <span
-                  className=" css-1okebmr-indicatorSeparator"
+                  className=" css-109onse-indicatorSeparator"
                 />
                 <div
                   aria-hidden="true"
@@ -10898,7 +10898,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
             className="StyledText-sc-1sadyjn-0 ckwEMJ"
             size="large"
           >
-            What business categories is it sold to?
+            What business categories is it shared with?
           </span>
           <div
             className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"

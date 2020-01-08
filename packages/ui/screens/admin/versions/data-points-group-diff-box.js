@@ -131,7 +131,9 @@ const DataPointsGroupDiffBox = ({diff, errors, dataSources}) => {
         </Text>
         <DataSourcesBox
           prev={
-            buyersDiff.length > 0 ? diff.prevBuyers.map(b => ({title: b})) : []
+            buyersDiff.length > 0
+              ? (diff.prevBuyers || []).map(b => ({title: b}))
+              : []
           }
           current={diff.buyers.map(b => ({title: b}))}
         />
@@ -147,7 +149,9 @@ const DataPointsGroupDiffBox = ({diff, errors, dataSources}) => {
         </Text>
         <DataSourcesBox
           prev={
-            sharesDiff.length > 0 ? diff.prevShares.map(b => ({title: b})) : []
+            sharesDiff.length > 0
+              ? (diff.prevShares || []).map(b => ({title: b}))
+              : []
           }
           current={diff.shares.map(b => ({title: b}))}
         />
