@@ -18,13 +18,10 @@
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
   "scripts": {
-    "test": "echo WARNING: no tests for @datawallet/data-upload",
+    "dev": "webpack-dev-server --port 1235 --open --config webpack.dev.js",
     "clean": "rm -r dist .cache || exit 0",
-    "build:minified": "parcel build src/index.prod.html -o dist/index.html",
-    "build:debug": "parcel build src/index.prod.html --no-minify",
-    "build": "yarn clean && yarn build:minified",
-    "dev": "yarn watch",
-    "watch": "yarn clean && PORT=1237 parcel src/index.dev.html"
+    "build": "webpack --config webpack.prod.js",
+    "build:debug": "webpack --config webpack.debug.js"
   },
   "bugs": {
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
