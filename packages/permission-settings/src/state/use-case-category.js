@@ -25,12 +25,7 @@ export function useUseCaseCategory() {
       ),
     }));
 
-    setUseCasesInProgress(
-      R.pipe(
-        R.concat([useCase.id]),
-        R.uniq,
-      ),
-    );
+    setUseCasesInProgress(R.pipe(R.concat([useCase.id]), R.uniq));
     if (useCase.optedIn) {
       await optOutFromUseCases(
         userId,
@@ -44,21 +39,21 @@ export function useUseCaseCategory() {
         fetch,
       );
     }
-    await sleep(6000);
+
+    // a blockchain write takes roughly 6 seconds, because we
+    // queue them we also need to queue our fetches to make sure
+    // the txHash is there when we fetch.
+    // We do the length + 1 because of the setState being async, on
+    // the next call it will have the correct value.
+    await sleep((useCasesInProgress.length + 1) * 6000);
+
     setCategory(({useCases, ...oldCategory}) => ({
       ...oldCategory,
       useCases: useCases.map(x =>
         x.id === useCase.id ? {...x, fetching: false} : x,
       ),
     }));
-    setUseCasesInProgress(
-      R.filter(
-        R.pipe(
-          R.equals(useCase.id),
-          R.not,
-        ),
-      ),
-    );
+    setUseCasesInProgress(R.filter(R.pipe(R.equals(useCase.id), R.not)));
   }
 
   const fetcher = useCallback(id => getUseCaseCategory(id, userId, fetch), [

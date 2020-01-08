@@ -6,7 +6,7 @@ const adminMnemonic =
 export const adminData = getNewWalletFromSeed(adminMnemonic);
 
 const cosmosInstances = {};
-const queues = {};
+const writeQueues = {};
 
 /**
  * Adds props to the `value` property of a cosmos message
@@ -33,8 +33,8 @@ export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
   if (!cosmosInstances[cosmosRestUrl]) {
     cosmosInstances[cosmosRestUrl] = new Cosmos(cosmosRestUrl, 'engine');
   }
-  if (!queues[cosmosRestUrl]) {
-    queues[cosmosRestUrl] = {};
+  if (!writeQueues[cosmosRestUrl]) {
+    writeQueues[cosmosRestUrl] = {};
   }
 
   /**
@@ -45,9 +45,10 @@ export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
   function sendSignedMessage(message, wallet = adminData) {
     const {cosmosAddress, publicKey, privateKey} = wallet;
 
-    if (!queues[cosmosRestUrl][cosmosAddress]) {
-      queues[cosmosRestUrl][cosmosAddress] = [];
+    if (!writeQueues[cosmosRestUrl][cosmosAddress]) {
+      writeQueues[cosmosRestUrl][cosmosAddress] = [];
     }
+    const writeQueue = writeQueues[cosmosRestUrl][cosmosAddress];
 
     const enrichedMessages = enrichCosmosMessageWithProperties(message, {
       companyId,
@@ -56,18 +57,16 @@ export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
 
     // eslint-disable-next-line no-async-promise-executor
     return new Promise(async (resolve, reject) => {
-      queues[cosmosRestUrl][cosmosAddress].push({
+      writeQueue.push({
         done: resolve,
         messages: enrichedMessages,
       });
-
-      if (queues[cosmosRestUrl][cosmosAddress].length > 1) {
+      if (writeQueue.length > 1) {
         return;
       }
 
-      while (queues[cosmosRestUrl][cosmosAddress].length) {
-        const {done, messages} = queues[cosmosRestUrl][cosmosAddress][0];
-
+      while (writeQueue.length) {
+        const {done, messages} = writeQueue[0];
         try {
           // eslint-disable-next-line no-await-in-loop
           const hash = await cosmosInstances[cosmosRestUrl].send(
@@ -88,9 +87,9 @@ export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
           done(hash);
         } catch (e) {
           reject(e);
+        } finally {
+          writeQueue.shift();
         }
-
-        queues[cosmosRestUrl][cosmosAddress].shift();
       }
     });
   }
