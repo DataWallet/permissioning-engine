@@ -75,7 +75,7 @@ function ManageDataDetailsContainer({
             title={name}
             subtitle={description}
             categoryId={categoryId}
-            useCases={Object.values(useCases).map(u => ({
+            items={Object.values(useCases).map(u => ({
               ...u,
               fetching: u.fetching || useCasesInProgress.includes(u.id),
               txDetailsParams: {

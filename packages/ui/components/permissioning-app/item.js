@@ -27,7 +27,7 @@ const Badge = styled(Button)`
   }
 `;
 
-export function UseCasePlaceholder() {
+export function ItemPlaceholder() {
   const nameLineHeight = 24;
   const shortDescLineHeight = 16;
   const gap = 18;
@@ -138,19 +138,20 @@ export function UseCasePlaceholder() {
   );
 }
 
-const UseCase = ({
+const Item = ({
   dataPointGroups,
   description,
   fetching,
   handleToggleChange,
+  highlighted,
+  isLast,
+  isToggleable,
   name,
   optedIn,
-  txDetailsParams,
-  shortDescription,
   required,
+  shortDescription,
+  txDetailsParams,
   warning,
-  isLast,
-  highlighted,
 }) => {
   const [showMore, setShowMore] = useState(false);
   const [permissionModalVisible, setPermissionModalVisibility] = useState(
@@ -220,7 +221,7 @@ const UseCase = ({
                 )}
               </Box>
             </Box>
-            {!required && (
+            {isToggleable && !required && (
               <Toggle
                 disabled={fetching}
                 checked={optedIn}
@@ -339,22 +340,18 @@ const UseCase = ({
   );
 };
 
-UseCase.defaultProps = {
+Item.defaultProps = {
   description: '',
   fetching: false,
+  highlighted: false,
+  isLast: false,
+  isToggleable: true,
+  required: '',
   txDetailsParams: {},
   warning: '',
-  required: '',
-  isLast: false,
-  highlighted: false,
 };
 
-UseCase.propTypes = {
-  name: PropTypes.string.isRequired,
-  description: PropTypes.string,
-  shortDescription: PropTypes.string.isRequired,
-  handleToggleChange: PropTypes.func.isRequired,
-  optedIn: PropTypes.bool.isRequired,
+Item.propTypes = {
   dataPointGroups: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.string,
@@ -362,12 +359,18 @@ UseCase.propTypes = {
       description: PropTypes.string,
     }),
   ).isRequired,
+  description: PropTypes.string,
   fetching: PropTypes.bool,
-  txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes),
-  required: PropTypes.string,
-  warning: PropTypes.string,
-  isLast: PropTypes.bool,
+  handleToggleChange: PropTypes.func.isRequired,
   highlighted: PropTypes.bool,
+  isLast: PropTypes.bool,
+  isToggleable: PropTypes.bool,
+  name: PropTypes.string.isRequired,
+  optedIn: PropTypes.bool.isRequired,
+  required: PropTypes.string,
+  shortDescription: PropTypes.string.isRequired,
+  txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes),
+  warning: PropTypes.string,
 };
 
-export default UseCase;
+export default Item;

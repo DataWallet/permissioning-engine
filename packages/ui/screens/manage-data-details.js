@@ -9,11 +9,9 @@ import {motion, useAnimation} from 'framer-motion';
 
 import RoundedBox from '../components/rounded-box';
 import Content from '../components/permissioning-app/content';
-import UseCase, {
-  UseCasePlaceholder,
-} from '../components/permissioning-app/use-case';
+import Item, {ItemPlaceholder} from '../components/permissioning-app/item';
 import FormattedText from '../components/formatted-text';
-import UseCaseTabs from '../components/permissioning-app/use-cases-tabs';
+import ItemTabs from '../components/permissioning-app/item-tabs';
 
 const BackBox = styled.div`
   position: absolute;
@@ -110,7 +108,7 @@ export function ManageDataDetailsPlaceholder({
               x: -100,
             }}
           >
-            <RoundedBox render={() => <UseCasePlaceholder />} />
+            <RoundedBox render={() => <ItemPlaceholder />} />
           </motion.div>
         ))}
       </Box>
@@ -131,17 +129,17 @@ export default function ManageDataDetails({
   onToggle,
   subtitle,
   title,
-  useCases,
+  items,
   categoryId,
 }) {
-  const highlightedUseCaseElement = useRef(null);
+  const highlightedItemElement = useRef(null);
 
   useEffect(() => {
-    if (!highlightedUseCaseElement.current) {
+    if (!highlightedItemElement.current) {
       return;
     }
 
-    highlightedUseCaseElement.current.scrollIntoView({
+    highlightedItemElement.current.scrollIntoView({
       behavior: 'smooth',
       block: 'center',
       inline: 'nearest',
@@ -166,11 +164,7 @@ export default function ManageDataDetails({
           />
         </Box>
         <Box border={{side: 'top', color: 'light-2'}}>
-          <UseCaseTabs
-            onToggle={onToggle}
-            useCases={useCases}
-            categoryId={categoryId}
-          />
+          <ItemTabs onToggle={onToggle} items={items} categoryId={categoryId} />
         </Box>
       </Box>
     </>
@@ -181,7 +175,6 @@ ManageDataDetails.propTypes = {
   title: string.isRequired,
   categoryId: string.isRequired,
   subtitle: string.isRequired,
-  useCases: arrayOf(shape(omit(UseCase.propTypes, 'handleToggleChange')))
-    .isRequired,
+  items: arrayOf(shape(omit(Item.propTypes, 'handleToggleChange'))).isRequired,
   onToggle: func.isRequired,
 };

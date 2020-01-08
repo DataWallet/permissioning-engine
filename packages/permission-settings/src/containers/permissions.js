@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react';
 import * as R from 'ramda';
 import ManageData from '@datawallet/ui/screens/manage-data';
 import Content from '@datawallet/ui/components/permissioning-app/content';
+import DataRow from '@datawallet/ui/components/permissioning-app/data-row';
 import {Link} from 'react-router-dom';
 import {Box, Heading} from 'grommet';
 import ConfirmModal from '@datawallet/ui/modals/confirm';
@@ -30,23 +31,29 @@ function ManageDataDisplay() {
     error,
     fetch: fetchCategories,
   } = UseCaseCategories.useContainer();
+
   const {requests, fetch: fetchRequests} = Requests.useContainer();
+
   const {
     requestingDataPointGroups,
     dataPointGroups,
+    dataPointGroupsByBuyer,
+    dataPointGroupsByShare,
     onDataPointChange,
     onDeleteSelected,
     onDownloadSelected,
     fetch: fetchDataPointGroups,
   } = DataPointGroups.useContainer();
-  const [warningModalForIds, setWarningModalForIds] = useState(null);
-  const {publicData} = Company.useContainer();
 
   useEffect(() => {
     fetchCategories();
     fetchRequests();
     fetchDataPointGroups();
   }, [fetchCategories, fetchRequests, fetchDataPointGroups]);
+
+  const [warningModalForIds, setWarningModalForIds] = useState(null);
+
+  const {publicData} = Company.useContainer();
 
   if (fetching && !categories) {
     return (
@@ -76,6 +83,34 @@ function ManageDataDisplay() {
     );
   }
 
+  const additionalItems = [];
+
+  if (Object.keys(dataPointGroupsByShare).length > 0) {
+    additionalItems.push(
+      <DataRow
+        key="shares"
+        name="Service providers"
+        description="We share your data with our service providers and partners to improve our service to you. You can opt-out of this at any time."
+        id="shares"
+        linkURL="/data-point-groups/share"
+        isLast={false}
+      />,
+    );
+  }
+
+  if (Object.keys(dataPointGroupsByBuyer).length > 0) {
+    additionalItems.push(
+      <DataRow
+        key="buyers"
+        name="Sale of data"
+        description="We sometimes sell anonymized and personal data to certain trusted organizations and partners. You can opt-out of this at any time."
+        id="buyers"
+        linkURL="/data-point-groups/sale"
+        isLast={false}
+      />,
+    );
+  }
+
   return (
     <>
       <ManageData
@@ -87,6 +122,7 @@ function ManageDataDisplay() {
         onDownloadSelected={ids => onDownloadSelected(ids).then(fetchRequests)}
         requests={requestsToProps(requests)}
         requestingDataPointGroups={requestingDataPointGroups}
+        additionalItems={additionalItems}
       />
       {warningModalForIds && (
         <ConfirmModal
