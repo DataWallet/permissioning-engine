@@ -45,4 +45,13 @@ router.put('/', async (req, res) => {
   res.status(204).send();
 });
 
+router.delete('/:action', async (req, res) => {
+  const {action} = req.params;
+  await trello.removeIntegration({
+    companyId: req.user.companyId,
+    action,
+  });
+  res.status(204).send();
+});
+
 export default router;

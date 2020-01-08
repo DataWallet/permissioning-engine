@@ -73,7 +73,7 @@ async function findOBM({accessToken, tokenInfo}) {
   return {id: obm.records[0].Id};
 }
 
-async function deleteOBM(obmId, {accessToken, tokenInfo}) {
+export async function deleteOBM(obmId, {accessToken, tokenInfo}) {
   await fetchSalesforce({
     path: `${tokenInfo.urls.tooling_rest}sobjects/WorkflowOutboundMessage/${obmId}`,
     accessToken,
@@ -122,7 +122,7 @@ async function findRule({accessToken, tokenInfo}) {
   return {id: rule.records[0].Id};
 }
 
-async function deleteRule(ruleId, {accessToken, tokenInfo}) {
+export async function deleteRule(ruleId, {accessToken, tokenInfo}) {
   await fetchSalesforce({
     path: `${tokenInfo.urls.tooling_rest}sobjects/WorkflowRule/${ruleId}`,
     accessToken,

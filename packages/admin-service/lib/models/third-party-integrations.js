@@ -8,6 +8,8 @@ import {postgresSchema} from '../config';
  * serviceName: string
  * action: import('@datawallet/constants/cosmos').Action
  * settings: {[x: string]: any}
+ * createdAt: Date
+ * updatedAt: Date
  * }} ThirdPartyIntegration
  * @returns {ThirdPartyIntegration}
  * */
@@ -21,6 +23,8 @@ const thirdPartyIntegration = row => {
     serviceName: row.service_name,
     action: row.action,
     settings: row.settings,
+    createdAt: new Date(row.created_at),
+    updatedAt: row.updated_at ? new Date(row.updated_at) : null,
   };
 };
 
@@ -50,11 +54,24 @@ export async function saveSettings({companyId, serviceName, action, settings}) {
   await query(
     `
     INSERT INTO ${postgresSchema}third_party_integrations
-    (company_id, service_name, action, settings)
-    VALUES ($1, $2, $3, $4)
+    (company_id, service_name, action, settings, created_at, updated_at)
+    VALUES ($1, $2, $3, $4, NOW(), NULL)
     ON CONFLICT(company_id, service_name, action) DO UPDATE
-    SET settings = $4
+    SET settings = $4, updated_at = NOW()
   `,
     [companyId, serviceName, action, settings],
+  );
+}
+
+export async function removeSettings({companyId, serviceName, action}) {
+  await query(
+    `
+    DELETE FROM ${postgresSchema}third_party_integrations
+    WHERE
+      company_id = $1
+      AND service_name = $2
+      AND action = $3
+  `,
+    [companyId, serviceName, action],
   );
 }

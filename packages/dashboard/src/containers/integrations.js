@@ -12,6 +12,7 @@ import {
 } from '../utils/integrations';
 import Company from '../state/company';
 import Authentication from '../state/authentication';
+import Notifications from '../state/notifications';
 import * as integrationTypes from './providers';
 
 /**
@@ -44,6 +45,7 @@ export default function Integrations() {
     fetchApiSettings,
     fetchCompany,
   } = Company.useContainer();
+  const {notify} = Notifications.useContainer();
 
   useEffect(() => {
     fetchApiSettings();
@@ -124,7 +126,7 @@ export default function Integrations() {
               <Connect
                 {...config}
                 onConnect={() => {
-                  const redirectUrl = `${ADMIN_SERVICE_URL}/auth/${config.apiName}`;
+                  const redirectUrl = `${ADMIN_SERVICE_URL}/auth/${integrationType}/${config.apiName}`;
                   window.location.href = `${redirectUrl}?token=${session.token}`;
                 }}
               />
@@ -150,7 +152,22 @@ export default function Integrations() {
             throw new Error(`No container for provider ${config.apiName} yet`);
           }
 
-          return <Container />;
+          return (
+            <Container
+              onSave={() =>
+                notify({
+                  message: `${config.name} configuration updated successfully!`,
+                  type: 'SUCCESS',
+                })
+              }
+              onRemove={() =>
+                notify({
+                  message: `${config.name} configuration removed successfully!`,
+                  type: 'SUCCESS',
+                })
+              }
+            />
+          );
         }}
       </Route>
     </Content>

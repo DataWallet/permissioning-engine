@@ -14,21 +14,20 @@ import {
 } from '@datawallet/ui/components/dashboard/integrations/data-request/providers/webhooks';
 import User from '../../state/user';
 import Company from '../../state/company';
-import Notification from '../../state/notifications';
 import Webhooks from '../../state/providers/webhooks';
 import {DATA_REQUESTS_INTEGRATIONS} from '../../utils/integrations';
 
-function WebhooksProvider({match: {params}}) {
+function WebhooksProvider({match: {params}, onSave, onRemove}) {
   const {requestType} = params;
   const {user} = User.useContainer();
   const {company} = Company.useContainer();
-  const {notify} = Notification.useContainer();
   const {
     saving,
     apiSettings,
     allApiSettings,
     saveChanges,
     fetchApiSettings,
+    removeApiSettings,
   } = Webhooks.useContainer();
   const [url, setUrl] = useState('');
   const [inputError, setInputError] = useState(null);
@@ -86,18 +85,13 @@ function WebhooksProvider({match: {params}}) {
     <DataRequest
       {...DATA_REQUESTS_INTEGRATIONS.webhooks}
       onSave={
-        canSave
-          ? () =>
-              saveChanges({requestType, url}).then(() =>
-                notify({
-                  message: 'Webhook configuration updated succesfully!',
-                  type: 'SUCCESS',
-                }),
-              )
-          : null
+        canSave ? () => saveChanges({requestType, url}).then(onSave) : null
       }
       apiSettings={allApiSettings}
       requestType={requestType}
+      onRemoveIntegration={({provider, action}) =>
+        removeApiSettings({provider, action}).then(onRemove)
+      }
     >
       <Route
         path="/integrations/requests/webhooks/:requestType?"

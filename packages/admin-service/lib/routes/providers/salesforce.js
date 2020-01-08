@@ -1,6 +1,7 @@
 import {Router} from 'express';
 import passport from 'passport';
 import {salesforce} from '../../providers';
+import {PROVIDER_NAME} from '../../providers/trello';
 
 const router = Router();
 
@@ -42,5 +43,15 @@ router.put(
     res.status(204).send();
   },
 );
+
+router.delete('/:action', async (req, res) => {
+  const {action} = req.params;
+  await salesforce.removeIntegration({
+    companyId: req.user.companyId,
+    serviceName: PROVIDER_NAME,
+    action,
+  });
+  res.status(204).send();
+});
 
 export default router;

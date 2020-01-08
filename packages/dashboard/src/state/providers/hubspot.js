@@ -9,7 +9,6 @@ import {ACTIONS} from '@datawallet/constants/cosmos';
 import Authentication from '../authentication';
 import Company from '../company';
 import UseCases from '../use-cases';
-import Notifications from '../notifications';
 
 function hasChanged(apiSettings, synced) {
   const apiSynced = get(apiSettings, 'hubspot.permissions.synced', {});
@@ -72,10 +71,10 @@ export function useHubspot() {
     fetchApiSettings,
     saveApiSettings,
     savingApiSettings,
+    removeApiSettings,
   } = Company.useContainer();
 
   const {fetch} = Authentication.useContainer();
-  const {notify} = Notifications.useContainer();
   const {allUseCases, fetchAllUseCases} = UseCases.useContainer();
 
   const [synced, setSynced] = useState({});
@@ -100,20 +99,22 @@ export function useHubspot() {
   const canSave = !savingApiSettings && hasChanged(apiSettings, synced);
 
   const onSaveSynced = useCallback(async () => {
-    await saveApiSettings('hubspot', {
-      requestType: ACTIONS.PERMISSIONS,
-      synced,
-      customProps,
-    });
+    if (Object.keys(synced).length === 0) {
+      await removeApiSettings({
+        provider: 'hubspot',
+        action: ACTIONS.PERMISSIONS,
+      });
+    } else {
+      await saveApiSettings('hubspot', {
+        requestType: ACTIONS.PERMISSIONS,
+        synced,
+        customProps,
+      });
+    }
 
     setCustomProps([]);
     setHubspotProps([...customProps, ...hubspotProps]);
-
-    notify({
-      message: 'Hubspot settings were successfully saved',
-      type: 'SUCCESS',
-    });
-  }, [saveApiSettings, synced, notify, hubspotProps, customProps]);
+  }, [saveApiSettings, removeApiSettings, synced, hubspotProps, customProps]);
 
   const onSubmitSynced = useCallback(
     (useCase, hubspotProp, id = nanoid(6)) => {

@@ -10,6 +10,8 @@ import {postgresSchema} from '../config';
  * expiredAt?: Date
  * companyId: string
  * serviceName: string
+ * createdAt: Date
+ * updatedAt: Date
  * }} ThirdPartyCredential
  * @returns {ThirdPartyCredential}
  * */
@@ -25,6 +27,8 @@ const thirdPartyCredential = row => {
     expiredAt: row.expired_at,
     companyId: row.company_id,
     serviceName: row.service_name,
+    createdAt: new Date(row.created_at),
+    updatedAt: row.updated_at ? new Date(row.updated_at) : null,
   };
 };
 
@@ -81,8 +85,15 @@ export async function saveCredentials({
   await query(
     `
     INSERT INTO ${postgresSchema}third_party_credentials
-    (service_name, company_id, access_token, refresh_token, token_secret)
-    VALUES ($1, $2, $3, $4, $5)
+    (service_name, company_id, access_token, refresh_token, token_secret, created_at, updated_at)
+    VALUES ($1, $2, $3, $4, $5, NOW(), NULL)
+    ON CONFLICT(service_name, company_id) DO UPDATE
+      SET
+        access_token=$3,
+        refresh_token=$4,
+        token_secret=$5,
+        updated_at=NOW(),
+        expired_at=NULL
   `,
     [serviceName, companyId, accessToken, refreshToken, tokenSecret],
   );
@@ -95,16 +106,16 @@ export function updateToken({
   serviceName,
 }) {
   const params = [accessToken, serviceName, companyId];
-
   if (refreshToken) {
     params.push(refreshToken);
   }
-
   return query(
     `
     UPDATE ${postgresSchema}third_party_credentials
-    SET access_token=$1${refreshToken ? ',' : ''}
-      ${refreshToken ? 'refresh_token=$4' : ''}
+    SET
+      access_token = $1,
+      ${refreshToken ? 'refresh_token = $4,' : ''}
+      updated_at = NOW()
     WHERE service_name=$2 AND company_id=$3
   `,
     params,

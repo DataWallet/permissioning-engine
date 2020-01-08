@@ -161,6 +161,8 @@ SyncPermissionsForm.propTypes = {
   onCancel: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
   onCreateProp: PropTypes.func.isRequired,
+  // eslint-disable-next-line react/no-unused-prop-types
+  onRemoveIntegration: PropTypes.func.isRequired,
 };
 
 // eslint-disable-next-line import/prefer-default-export

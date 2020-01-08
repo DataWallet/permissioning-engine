@@ -14,7 +14,7 @@ import User from '../../state/user';
 import Trello from '../../state/providers/trello';
 import {DATA_REQUESTS_INTEGRATIONS} from '../../utils/integrations';
 
-function TrelloProvider({match: {params}}) {
+function TrelloProvider({match: {params}, onSave, onRemove}) {
   const {requestType} = params;
   const {user} = User.useContainer();
   const {
@@ -27,6 +27,7 @@ function TrelloProvider({match: {params}}) {
     apiSettings,
     allApiSettings,
     fetchApiSettings,
+    removeApiSettings,
   } = Trello.useContainer();
 
   const [selectedBoard, setSelectedBoard] = useState(null);
@@ -114,7 +115,7 @@ function TrelloProvider({match: {params}}) {
     setSelectedFinalList(null);
   }
 
-  function onSave() {
+  function onSaveIntegration() {
     saveChanges({
       requestType,
       selectedBoard,
@@ -123,7 +124,7 @@ function TrelloProvider({match: {params}}) {
       selectedSuccessList,
       selectedFailureList,
       selectedErrorList,
-    });
+    }).then(onSave);
   }
 
   function onChange(type) {
@@ -154,9 +155,12 @@ function TrelloProvider({match: {params}}) {
   return (
     <DataRequest
       {...DATA_REQUESTS_INTEGRATIONS.trello}
-      onSave={!canSave ? null : onSave}
+      onSave={!canSave ? null : onSaveIntegration}
       requestType={requestType}
       apiSettings={allApiSettings}
+      onRemoveIntegration={({provider, action}) =>
+        removeApiSettings({provider, action}).then(onRemove)
+      }
     >
       <Route
         path="/integrations/requests/trello/:requestType?"

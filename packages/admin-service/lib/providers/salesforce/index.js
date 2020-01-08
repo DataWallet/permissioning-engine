@@ -4,6 +4,7 @@ import {ACTIONS} from '@datawallet/constants/cosmos';
 import {
   getAllByCompanyIdAndServiceName as getSettingsFromDb,
   saveSettings as saveSettingsToDb,
+  removeSettings,
 } from '../../models/third-party-integrations';
 import getCredentials from './credentials';
 import fetchSalesforce from './fetch';
@@ -11,7 +12,12 @@ import {
   create as createPendingRequest,
   getByRequestId,
 } from '../../models/pending-requests';
+import {
+  findAllByCompanyIdAndServiceName as getWebhookFromDb,
+  removeWebhook,
+} from '../../models/webhooks';
 import {TASK_SUFFIX, getStatuses, buildDescription} from './helpers';
+import {deleteOBM, deleteRule, setupWebhook} from './webhook';
 
 export const PROVIDER_NAME = 'salesforce';
 const DUE_DAYS = 45;
@@ -28,6 +34,11 @@ export async function saveSettings({
 }) {
   if (!Object.values(ACTIONS).includes(requestType)) {
     throw new Error(`Invalid action ${requestType}`);
+  }
+
+  const [webhook] = await getWebhookFromDb(companyId, PROVIDER_NAME);
+  if (!webhook) {
+    await setupWebhook(companyId);
   }
 
   return saveSettingsToDb({
@@ -142,8 +153,35 @@ export async function openTask({
   });
 }
 
+export async function removeIntegration({companyId, action}) {
+  await removeSettings({
+    companyId,
+    serviceName: PROVIDER_NAME,
+    action,
+  });
+
+  const remainingIntegrations = await getSettingsFromDb(
+    companyId,
+    PROVIDER_NAME,
+  );
+  if (remainingIntegrations.length === 0) {
+    const [{accessToken, tokenInfo}, [{thirdPartyId}]] = await Promise.all([
+      getCredentials({companyId}),
+      getWebhookFromDb(companyId, PROVIDER_NAME),
+    ]);
+    const {obm, rule} = JSON.parse(thirdPartyId);
+    await Promise.all([
+      deleteOBM(obm.id, {accessToken, tokenInfo}),
+      deleteRule(rule.id, {accessToken, tokenInfo}),
+      removeWebhook(companyId, PROVIDER_NAME, '*', false),
+    ]);
+  }
+}
+
 export const getActionHandlers = () => ({
   [ACTIONS.DOWNLOAD]: openTask,
   [ACTIONS.DELETE]: openTask,
   [ACTIONS.LOOKUP]: openTask,
 });
+
+export {getStatuses};

@@ -16,6 +16,7 @@ import {
 import {
   saveSettings as saveSettingsToDb,
   getAllByCompanyIdAndServiceName as getSettings,
+  removeSettings,
 } from '../models/third-party-integrations';
 import {findUser} from '../models/user';
 import {
@@ -25,6 +26,7 @@ import {
 import {
   createOrUpdateWebhook,
   findAllByCompanyIdAndServiceName,
+  removeWebhook,
 } from '../models/webhooks';
 import renderTemplate from './templates/render';
 
@@ -179,6 +181,34 @@ async function enableCustomFieldsPowerUp({boardId, accessToken}) {
       throw e;
     }
   }
+}
+
+export async function removeIntegration({companyId, action}) {
+  const webhooks = await findAllByCompanyIdAndServiceName(
+    companyId,
+    PROVIDER_NAME,
+  );
+  const webhook = webhooks.find(w => w.action === action);
+  if (!webhook) {
+    return;
+  }
+
+  const {accessToken} = await getCredentials({companyId});
+  await fetchTrello({
+    path: `/webhooks/${webhook.thirdPartyId}`,
+    fetchOptions: {
+      method: 'DELETE',
+    },
+    accessToken,
+  });
+  await Promise.all([
+    removeWebhook(companyId, PROVIDER_NAME, action, false),
+    removeSettings({
+      companyId,
+      serviceName: PROVIDER_NAME,
+      action,
+    }),
+  ]);
 }
 
 async function setupWebhook({

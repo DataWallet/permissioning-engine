@@ -2,6 +2,7 @@
 import fs from 'fs';
 import {join} from 'path';
 import chalk from 'chalk';
+import uniq from 'lodash/uniq';
 import {withTransaction} from './query';
 
 const updateLastMigrationAndClose = async ({
@@ -66,9 +67,30 @@ const migrate = async (schema, migrationsFolder, logger = console.log) => {
 
     const files = fs.readdirSync(migrationsFolder).sort();
 
-    /* eslint-disable no-await-in-loop */
-    for (let i = 0; i < files.length; i += 1) {
-      const fileName = files[i];
+    if (nextMigrationToRun > files.length) {
+      logger(
+        `Skipping migrations (reason: saved (${nextMigrationToRun}) higher than saved files (${
+          files[files.length - 1]
+        }). Did you swap branches recently?`,
+      );
+      return;
+    }
+
+    if (nextMigrationToRun === files.length) {
+      logger(`Skipping migrations (reason: up-to-date)`);
+      return;
+    }
+
+    const migrationIds = files.map(fileName =>
+      parseInt(fileName.substring(0, 3), 10),
+    );
+    if (uniq(migrationIds).length !== migrationIds.length) {
+      logger(files);
+      throw new Error(`❌ Error while migrating! (reason: duplicate-id-found)`);
+    }
+
+    await files.reduce(async (_, fileName) => {
+      await _;
       migrationId = parseInt(fileName.substring(0, 3), 10);
       if (migrationId > nextMigrationToRun) {
         const file = join(migrationsFolder, fileName);
@@ -85,12 +107,12 @@ const migrate = async (schema, migrationsFolder, logger = console.log) => {
             schema,
             logger,
           });
-          return;
+          throw new Error(error);
         }
         logger(`Applying ${fileName}... ${chalk.green('OK')}\n`);
         appliedMigrations += 1;
       }
-    }
+    }, Promise.resolve());
 
     await updateLastMigrationAndClose({
       migrationId,

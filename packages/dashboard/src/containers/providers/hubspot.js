@@ -8,9 +8,10 @@ import {
   SyncPermissionsForm,
 } from '@datawallet/ui/components/dashboard/integrations/permissions/providers/hubspot';
 import Hubspot from '../../state/providers/hubspot';
+import Webhooks from '../../state/providers/webhooks';
 import {USER_PERMISSIONS_INTEGRATIONS} from '../../utils/integrations';
 
-function HubspotProvider({history}) {
+function HubspotProvider({history, onSave}) {
   const {
     saving,
     canSave,
@@ -26,6 +27,7 @@ function HubspotProvider({history}) {
     fetchAllUseCases,
     fetchHubspotProps,
   } = Hubspot.useContainer();
+  const {allApiSettings} = Webhooks.useContainer();
 
   useEffect(() => {
     fetchApiSettings('hubspot');
@@ -51,8 +53,9 @@ function HubspotProvider({history}) {
   return (
     <Permissions
       {...USER_PERMISSIONS_INTEGRATIONS.hubspot}
-      onSave={canSave ? onSaveSynced : null}
+      onSave={canSave ? () => onSaveSynced().then(onSave) : null}
       requestType
+      apiSettings={allApiSettings}
     >
       <Redirect
         exact
