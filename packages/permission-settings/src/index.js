@@ -1,25 +1,29 @@
 import React from 'react';
-import {render} from 'react-dom';
 import {IntlProvider} from 'react-intl';
 import {BrowserRouter as Router} from 'react-router-dom';
+import {isLive} from '@datawallet/constants/environment';
 
 import '@datawallet/ui/css/base.css';
 
-import prepareTranslationsMessages from '@datawallet/intl';
-import translations from './translations';
 import CombinedProvider from './state/combined';
-
 import App from './app';
 
-const {searchParams} = new URL(window.location.href);
-const hidden = searchParams.get('hidden');
-
-prepareTranslationsMessages(translations).then(messages => {
-  if (hidden) {
-    return;
+// Monkey patch React intl warnings for now, until we have the json for the missing ids
+/*  eslint-disable no-console */
+if (!isLive) {
+  const originalConsoleError = console.error;
+  if (console.error === originalConsoleError) {
+    console.error = (...args) => {
+      if (args[0].indexOf('[React Intl] Missing message:') === 0) {
+        return;
+      }
+      originalConsoleError.call(console, ...args);
+    };
   }
-
-  render(
+}
+/*  eslint-enable no-console */
+export default function Root({messages}) {
+  return (
     <IntlProvider
       messages={messages[navigator.language]}
       locale={navigator.language}
@@ -30,7 +34,6 @@ prepareTranslationsMessages(translations).then(messages => {
           <App />
         </CombinedProvider>
       </Router>
-    </IntlProvider>,
-    document.getElementById('root'),
+    </IntlProvider>
   );
-});
+}
