@@ -8,11 +8,12 @@ module.exports = merge(common, {
   mode: 'development',
   entry: './index.dev.js',
   context: path.resolve(__dirname, 'src'),
-  devtool: 'inline-source-map',
+  devtool: 'cheap-module-eval-source-map',
   devServer: {
     historyApiFallback: true,
     hot: true,
     contentBase: './dist',
+    publicPath: '/',
   },
   module: {
     rules: [
@@ -27,4 +28,7 @@ module.exports = merge(common, {
       template: path.join(__dirname, '/src/index.dev.html'),
     }),
   ],
+  output: {
+    publicPath: '/',
+  },
 });

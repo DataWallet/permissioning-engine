@@ -10,15 +10,45 @@ module.exports = {
       {
         test: /\.(js|jsx)$/,
         exclude: /node_modules/,
-        loader: 'babel-loader',
-        options: {
-          presets: ['@babel/preset-env', '@babel/react'],
-          plugins: [
-            '@babel/proposal-class-properties',
-            '@babel/plugin-proposal-object-rest-spread',
-            '@babel/plugin-syntax-dynamic-import',
-          ],
-        },
+        use: [
+          {
+            loader: 'cache-loader',
+            options: {
+              cacheDirectory: './.cache',
+            },
+          },
+          {
+            loader: 'thread-loader',
+            // loaders with equal options will share worker pools
+            options: {
+              // Allow to respawn a dead worker pool
+              // respawning slows down the entire compilation
+              // and should be set to false for development
+              poolRespawn: false,
+
+              // timeout for killing the worker processes when idle
+              // defaults to 500 (ms)
+              // can be set to Infinity for watching builds to keep workers alive
+              poolTimeout: 2000,
+
+              // name of the pool
+              // can be used to create different pools with elsewise identical options
+              name: 'permissioning-engine-monorepo',
+            },
+          },
+          {
+            loader: 'babel-loader',
+            options: {
+              cacheDirectory: true,
+              presets: ['@babel/preset-env', '@babel/react'],
+              plugins: [
+                '@babel/proposal-class-properties',
+                '@babel/plugin-proposal-object-rest-spread',
+                '@babel/plugin-syntax-dynamic-import',
+              ],
+            },
+          },
+        ],
       },
       {
         test: /\.svg$/,

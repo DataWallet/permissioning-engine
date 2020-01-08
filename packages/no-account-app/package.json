@@ -22,8 +22,8 @@
   "scripts": {
     "clean": "rm -r dist .cache || exit 0",
     "dev": "webpack-dev-server --port 1236 --open --config webpack.dev.js",
-    "build:debug": "webpack --config webpack.debug.js",
-    "build": "webpack --config webpack.prod.js"
+    "build:debug": "yarn webpack --config webpack.debug.js",
+    "build": "yarn webpack --config webpack.prod.js"
   },
   "dependencies": {
     "@datawallet/constants": "^0.0.0",

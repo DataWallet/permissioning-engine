@@ -13,6 +13,7 @@ module.exports = merge(common, {
   entry: './index.prod.js',
   context: path.resolve(__dirname, 'src'),
   optimization: {
+    minimize: true,
     minimizer: [new TerserJSPlugin({}), new OptimizeCSSAssetsPlugin({})],
   },
   plugins: [
@@ -33,7 +34,7 @@ module.exports = merge(common, {
     ],
   },
   output: {
-    filename: '[name].bundle.js',
+    filename: '[name].bundle.[hash].js',
     path: path.resolve(__dirname, 'dist'),
   },
 });
