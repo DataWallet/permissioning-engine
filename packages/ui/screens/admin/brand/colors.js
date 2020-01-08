@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import PropTypes from 'prop-types';
-import {Box} from 'grommet';
+import {Box, Button} from 'grommet';
 import styled from 'styled-components';
 import {TwitterPicker} from 'react-color';
 import FormattedText from '../../../components/formatted-text';
@@ -65,13 +65,18 @@ export default function ColorSettings({colors, onColorChange}) {
             />
           </Box>
           <Box>
-            <Box
-              round="small"
-              background={color.selectedColor}
-              width="35px"
-              disableReposition
+            <Button
+              plain
               onClick={() => setOpenedIndex(idx)}
-              height="35px"
+              label={
+                <Box
+                  round="small"
+                  background={color.selectedColor}
+                  width="35px"
+                  disableReposition
+                  height="35px"
+                />
+              }
             />
             <Popover
               padding={10}

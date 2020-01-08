@@ -7444,10 +7444,19 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 HYOFc"
                   >
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 bpfxRd"
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD"
+                      onBlur={[Function]}
                       onClick={[Function]}
-                    />
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 bpfxRd"
+                      />
+                    </button>
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc sc-kjoXOD ijEPNl"
                       onClickOutside={[Function]}
@@ -7484,10 +7493,19 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 HYOFc"
                   >
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 bpfxRd"
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD"
+                      onBlur={[Function]}
                       onClick={[Function]}
-                    />
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 bpfxRd"
+                      />
+                    </button>
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc sc-kjoXOD ijEPNl"
                       onClickOutside={[Function]}
@@ -7524,10 +7542,19 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                   <div
                     className="StyledBox-sc-13pk1d4-0 HYOFc"
                   >
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 bpfxRd"
+                    <button
+                      className="StyledButton-sc-323bzc-0 jMTvbD"
+                      onBlur={[Function]}
                       onClick={[Function]}
-                    />
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      type="button"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 bpfxRd"
+                      />
+                    </button>
                     <div
                       className="StyledBox-sc-13pk1d4-0 HYOFc sc-kjoXOD ijEPNl"
                       onClickOutside={[Function]}
