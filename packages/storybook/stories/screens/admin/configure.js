@@ -159,6 +159,7 @@ storiesOf('Screens/Admin/Configure', module)
           onInputChange={action('onInputChange')}
           onSelectChange={action('onSelectChange')}
           onRequiredChecked={action('onRequiredChecked')}
+          resetSelect={action('resetSelect')}
           onSubmit={action('onSubmit')}
         />
       </Container>
@@ -184,6 +185,7 @@ storiesOf('Screens/Admin/Configure', module)
           title="Account Information"
           description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum"
           onInputChange={action('onInputChange')}
+          resetSelect={action('resetSelect')}
           onSelectChange={action('onSelectChange')}
           onRequiredChecked={action('onRequiredChecked')}
           onSubmit={action('onSubmit')}

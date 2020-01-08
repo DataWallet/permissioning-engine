@@ -13,7 +13,9 @@ import {expand, flatten} from '../utils/helpers';
  * externalId: string
  * ccpaPITag: string
  * requiredMessage: string
- * dataSources:  dataSourcesModel[]
+ * dataSources: import('./data-sources').DataSource[]
+ * shares: string[]
+ * buyers: string[]
  * }} DataPointGroups
  *
  * @returns {DataPointGroups}
@@ -30,6 +32,8 @@ export const dataPointGroups = row => {
     externalId: row.external_id,
     ccpaPITag: row.ccpa_pi_tag,
     requiredMessage: row.required_message,
+    buyers: row.buyers || [],
+    shares: row.shares || [],
     description: row.description,
     dataSources: (row.data_sources || []).map(dataSourceModel),
   };
@@ -59,6 +63,8 @@ export async function create({
   externalId,
   ccpaPITag,
   requiredMessage,
+  buyers,
+  shares,
   companyId,
   dataSources,
 }) {
@@ -66,8 +72,18 @@ export async function create({
     const result = await transactionQuery(
       `
       INSERT INTO ${postgresSchema}data_point_groups
-      (title, description, external_id, ccpa_pi_tag, required_message, company_id)
-      VALUES ($1, $2, $3, $4, $5, $6)
+      (
+        title,
+        description,
+        external_id,
+        ccpa_pi_tag,
+        required_message,
+        buyers,
+        shares,
+        company_id
+      )
+      VALUES
+      ($1, $2, $3, $4, $5, $6, $7, $8)
       RETURNING *
       `,
       [
@@ -76,6 +92,8 @@ export async function create({
         externalId || null, // prevent saving empty string
         ccpaPITag || null, // prevent saving empty string
         requiredMessage || null, // prevent saving empty string
+        buyers || [],
+        shares || [],
         companyId,
       ],
     );
@@ -126,13 +144,22 @@ export async function edit({
   externalId,
   ccpaPITag,
   requiredMessage,
+  buyers,
+  shares,
 }) {
   await withTransaction(async transactionQuery => {
     await transactionQuery(
       `
     UPDATE ${postgresSchema}data_point_groups
-    SET title=$1, description=$2, external_id=$3, ccpa_pi_tag=$4, required_message=$5
-    WHERE id=$6
+    SET
+      title=$1,
+      description=$2,
+      external_id=$3,
+      ccpa_pi_tag=$4,
+      required_message=$5,
+      buyers=$6,
+      shares=$7
+    WHERE id=$8
     `,
       [
         title,
@@ -140,6 +167,8 @@ export async function edit({
         externalId || null, // prevent saving empty string
         ccpaPITag || null, // prevent saving empty string,
         requiredMessage || null, // prevent saving empty string,
+        buyers || [],
+        shares || [],
         id,
       ],
     );

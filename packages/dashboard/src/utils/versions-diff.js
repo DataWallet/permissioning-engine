@@ -28,16 +28,24 @@ export function itemsDiff({
       ccpaPITag,
       externalId,
       requiredMessage,
+      buyers,
+      shares,
       ...prevItem
     }) => {
       const currentItem = items[id];
       if (currentItem) {
-        const edited =
+        let edited =
           title !== currentItem.title ||
           description !== currentItem.description ||
           ccpaPITag !== currentItem.ccpaPITag ||
           requiredMessage !== currentItem.requiredMessage ||
           externalId !== currentItem.externalId;
+        if (currentItem.buyers || currentItem.shares) {
+          edited =
+            edited ||
+            R.difference(currentItem.buyers, buyers || []).length > 0 ||
+            R.difference(currentItem.shares, shares || []).length > 0;
+        }
 
         const displayOrderIndex = displayOrderEdited({
           currentId: currentItem.id,
@@ -77,6 +85,10 @@ export function itemsDiff({
             prevCcpaPITag: ccpaPITag,
             prevExternalId: externalId,
             prevRequiredMessage: requiredMessage,
+            buyers: currentItem.buyers,
+            shares: currentItem.shares,
+            prevBuyers: buyers,
+            prevShares: shares,
             displayOrderIndex,
             id,
             ...nestedListDiff,
@@ -94,9 +106,17 @@ export function itemsDiff({
     },
   );
 
-  const addedItemIds = R.difference(R.keys(items), R.map(c => c.id, prevItems));
+  const addedItemIds = R.difference(
+    R.keys(items),
+    R.map(c => c.id, prevItems),
+  );
 
-  const addedItems = addedItemIds.map(c => ({type: 'ADDED', ...items[c]}));
+  const addedItems = addedItemIds.map(c => ({
+    type: 'ADDED',
+    ...items[c],
+    prevBuyers: [],
+    prevShares: [],
+  }));
 
   return diff.concat(addedItems);
 }
