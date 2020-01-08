@@ -19,13 +19,10 @@
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
   "scripts": {
+    "dev": "webpack-dev-server --port 1235 --open --config webpack.dev.js",
     "test": "jest --no-cache",
     "clean": "rm -r dist .cache || exit 0",
-    "build:minified": "parcel build src/index.prod.html -o dist/index.html",
-    "build:debug": "parcel build src/index.prod.html --no-minify",
-    "build": "yarn clean && yarn build:minified",
-    "dev": "yarn watch",
-    "watch": "yarn clean && PORT=1235 parcel src/index.dev.html"
+    "build": "webpack --config webpack.prod.js"
   },
   "bugs": {
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
@@ -56,14 +53,6 @@
     "styled-components": "^4.3.2",
     "unstated-next": "^1.1.0",
     "validator": "^11.1.0"
-  },
-  "devDependencies": {
-    "@babel/core": "^7.5.5",
-    "@babel/plugin-transform-runtime": "^7.5.0",
-    "@svgr/parcel-plugin-svgr": "^4.3.2",
-    "babel-plugin-ramda": "^2.0.0",
-    "babel-plugin-styled-components": "^1.10.6",
-    "parcel-bundler": "^1.10.0"
   },
   "source": true
 }
