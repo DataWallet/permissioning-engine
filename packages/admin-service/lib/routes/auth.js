@@ -26,9 +26,13 @@ Object.keys(strategies)
   .filter(strategyName => strategyName !== 'local-jwt')
   .forEach(strategyName => {
     router.get(
-      `/${strategyName}`,
+      `/:integrationType/${strategyName}`,
       async (req, res, next) => {
         if (!req.query.token) {
+          next(new Error('Unauthorized'));
+          return;
+        }
+        if (!req.params.integrationType) {
           next(new Error('Unauthorized'));
           return;
         }
@@ -37,6 +41,7 @@ Object.keys(strategies)
           return;
         }
         req.session.token = req.query.token;
+        req.session.integrationType = req.params.integrationType;
         next();
       },
       passport.authenticate(strategyName, {session: true}),
@@ -54,7 +59,13 @@ Object.keys(strategies)
         failureRedirect: server.frontendURL,
       }),
       (req, res) => {
-        res.redirect(`${server.frontendURL}/integrations`);
+        const {integrationType} = req.session;
+        req.session.destroy(() => {
+          // noop
+        });
+        res.redirect(
+          `${server.frontendURL}/integrations/${integrationType}/${strategyName}`,
+        );
       },
     );
   });
