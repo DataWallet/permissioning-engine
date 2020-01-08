@@ -1,10 +1,11 @@
 import React from 'react';
+import {string} from 'prop-types';
 import {Box, ResponsiveContext} from 'grommet';
 
 import Button from '../button';
 import FormattedText from '../formatted-text';
 
-const EmailShortcuts = () => (
+const EmailShortcuts = ({helpUrl}) => (
   <ResponsiveContext.Consumer>
     {size => (
       <Box
@@ -18,11 +19,7 @@ const EmailShortcuts = () => (
             outline
             width="100px"
             label={
-              <a
-                href="https://www.americanhomes4rent.com/contact"
-                target="blank"
-                style={{textDecoration: 'none'}}
-              >
+              <a href={helpUrl} target="blank" style={{textDecoration: 'none'}}>
                 <FormattedText id="email.btn.help" defaultMessage="Help" />
               </a>
             }
@@ -71,5 +68,9 @@ const EmailShortcuts = () => (
     )}
   </ResponsiveContext.Consumer>
 );
+
+EmailShortcuts.propTypes = {
+  helpUrl: string.isRequired,
+};
 
 export default EmailShortcuts;

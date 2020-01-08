@@ -48,7 +48,13 @@ export default function AsyncButton({pending, label, color, ...props}) {
       disabled={pending || disabled}
       label={
         pending ? (
-          <Box direction="row" gap="medium" align="center" justify="between">
+          <Box
+            direction="row"
+            gap="medium"
+            align="center"
+            justify="between"
+            pad={{horizontal: 'large'}}
+          >
             <Spinner color={color} />
             {label}
           </Box>

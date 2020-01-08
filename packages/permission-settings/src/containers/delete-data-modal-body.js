@@ -60,7 +60,7 @@ export default function DeleteDataModalBody({dataPointGroups}) {
           will also disable the following services that use these data…
         </Text>
         <Button
-          pad={0}
+          pad="0"
           align="start"
           plain
           onClick={() => setShowMore(!showMore)}

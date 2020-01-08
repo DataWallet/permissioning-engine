@@ -5,7 +5,7 @@ import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import EmailShortcuts from '../../components/data-lookup/email-shortcuts';
 
-const CheckEmail = ({email}) => {
+const CheckEmail = ({email, helpUrl}) => {
   return (
     <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
       <RoundedBox
@@ -33,7 +33,7 @@ const CheckEmail = ({email}) => {
             />
           </Box>
         )}
-        render={() => <EmailShortcuts />}
+        render={() => <EmailShortcuts helpUrl={helpUrl} />}
       />
     </Box>
   );
@@ -41,6 +41,7 @@ const CheckEmail = ({email}) => {
 
 CheckEmail.propTypes = {
   email: PropTypes.string.isRequired,
+  helpUrl: PropTypes.string.isRequired,
 };
 
 export default CheckEmail;
