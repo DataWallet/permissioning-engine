@@ -66,27 +66,28 @@ const migrate = async (schema, migrationsFolder, logger = console.log) => {
     let appliedMigrations = 0;
 
     const files = fs.readdirSync(migrationsFolder).sort();
+    const migrationIds = uniq(
+      files.map(fileName => parseInt(fileName.substring(0, 3), 10)),
+    );
+    const latestMigrationId = Math.max(...migrationIds);
 
-    if (nextMigrationToRun > files.length) {
+    if (migrationIds.length !== files.length) {
+      logger(files);
+      throw new Error(`❌ Error while migrating! (reason: duplicate-id-found)`);
+    }
+
+    if (nextMigrationToRun > latestMigrationId) {
       logger(
-        `Skipping migrations (reason: saved (${nextMigrationToRun}) higher than saved files (${
-          files[files.length - 1]
-        }). Did you swap branches recently?`,
+        `Skipping migrations (reason: saved (${nextMigrationToRun}) higher than saved files (${files.find(
+          x => parseInt(x.substring(0, 3), 10) === latestMigrationId,
+        )}). Did you swap branches recently?`,
       );
       return;
     }
 
-    if (nextMigrationToRun === files.length) {
+    if (nextMigrationToRun === latestMigrationId) {
       logger(`Skipping migrations (reason: up-to-date)`);
       return;
-    }
-
-    const migrationIds = files.map(fileName =>
-      parseInt(fileName.substring(0, 3), 10),
-    );
-    if (uniq(migrationIds).length !== migrationIds.length) {
-      logger(files);
-      throw new Error(`❌ Error while migrating! (reason: duplicate-id-found)`);
     }
 
     await files.reduce(async (_, fileName) => {
