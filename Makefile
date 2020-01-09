@@ -212,8 +212,8 @@ deps: node_modules
 
 .PHONY: clean
 clean:
-	rm -r ./node_modules
-	rm -r ./packages/*/node_modules
+	rm -rf ./node_modules
+	rm -rf ./packages/*/node_modules
 
 .PHONY: lint
 lint:

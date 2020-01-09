@@ -8,7 +8,7 @@ Hosted solution that allows an organization to get permission from their custome
 
 Install
 
-- Node.JS 10.16
+- Node.JS LTS (at time of writing: 12.14)
 - Golang
 
 Clone this repository, and initialize the Cosmos submodule:

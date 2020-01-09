@@ -1,4 +1,4 @@
-FROM node:10-alpine
+FROM node:12-alpine
 
 RUN apk --no-cache add --virtual .gyp --virtual native-deps \
   git g++ gcc libgcc libstdc++ linux-headers make python curl && \
@@ -22,7 +22,7 @@ RUN lerna bootstrap \
   --scope=cosmos-api \
   && /bin/node-prune
 
-FROM node:10-alpine
+FROM node:12-alpine
 
 COPY --from=0 /usr/src/app .
 
