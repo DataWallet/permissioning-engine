@@ -2,6 +2,24 @@ import {useState, useCallback, useEffect} from 'react';
 import {createContainer} from 'unstated-next';
 import Authentication from './authentication';
 
+const transform = item => {
+  let action;
+  if (item.useCaseId) {
+    action = `${item.optIn ? 'opted into' : 'opted out of'} use case ${
+      item.useCaseId
+    }`;
+  } else if (item.dataPointGroupIds) {
+    action = `requested to ${item.action} ${item.dataPointGroupIds.length} data points`;
+  } else {
+    action = `requested a lookup of their data`;
+  }
+
+  return {
+    ...item,
+    action,
+  };
+};
+
 export function useActivity() {
   const {fetch, authenticated} = Authentication.useContainer();
   const [activity, setActivity] = useState([]);
@@ -23,7 +41,7 @@ export function useActivity() {
       );
       const result = await response.json();
       if (response.ok) {
-        return result;
+        return result.map(transform);
       }
       throw new Error(result.error);
     },
