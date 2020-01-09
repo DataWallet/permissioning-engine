@@ -2,7 +2,7 @@ import {promises as fs} from 'fs';
 import * as path from 'path';
 import test from 'ava';
 import {v4 as uuid} from 'uuid';
-import R from 'ramda';
+import * as R from 'ramda';
 import migrate from '@datawallet/common/node/postgres/migrations';
 import {PublishedDraftSuccess} from '@datawallet/bus-stop/lib/messages/draft';
 import {postgresSchema} from '../../../../lib/config';
@@ -100,7 +100,10 @@ test('choices by category', async t => {
   );
 
   t.is(useCasesCompany1User1.length, draft1Company1.useCases.length);
-  t.is(useCasesCompany1User1.every(({isOptedIn}) => isOptedIn === null), true);
+  t.is(
+    useCasesCompany1User1.every(({isOptedIn}) => isOptedIn === null),
+    true,
+  );
 
   let useCasesCompany1User2 = R.flatten(
     await Promise.all(
@@ -111,7 +114,10 @@ test('choices by category', async t => {
   );
 
   t.is(useCasesCompany1User2.length, draft1Company1.useCases.length);
-  t.is(useCasesCompany1User2.every(({isOptedIn}) => isOptedIn === null), true);
+  t.is(
+    useCasesCompany1User2.every(({isOptedIn}) => isOptedIn === null),
+    true,
+  );
 
   t.deepEqual(useCasesCompany1User1, useCasesCompany1User2);
 
@@ -124,7 +130,10 @@ test('choices by category', async t => {
   );
 
   t.is(useCasesCompany2User1.length, draft1Company2.useCases.length);
-  t.is(useCasesCompany2User1.every(({isOptedIn}) => isOptedIn === null), true);
+  t.is(
+    useCasesCompany2User1.every(({isOptedIn}) => isOptedIn === null),
+    true,
+  );
 
   t.notDeepEqual(useCasesCompany1User1, useCasesCompany2User1);
 
@@ -144,7 +153,10 @@ test('choices by category', async t => {
   );
 
   t.is(useCasesCompany1User1.length, draft1Company1.useCases.length);
-  t.is(useCasesCompany1User1.every(({isOptedIn}) => isOptedIn === true), true);
+  t.is(
+    useCasesCompany1User1.every(({isOptedIn}) => isOptedIn === true),
+    true,
+  );
 
   useCasesCompany1User2 = R.flatten(
     await Promise.all(
@@ -155,7 +167,10 @@ test('choices by category', async t => {
   );
 
   t.is(useCasesCompany1User2.length, draft1Company1.useCases.length);
-  t.is(useCasesCompany1User2.every(({isOptedIn}) => isOptedIn === null), true);
+  t.is(
+    useCasesCompany1User2.every(({isOptedIn}) => isOptedIn === null),
+    true,
+  );
 
   useCasesCompany2User1 = R.flatten(
     await Promise.all(
@@ -166,7 +181,10 @@ test('choices by category', async t => {
   );
 
   t.is(useCasesCompany2User1.length, draft1Company2.useCases.length);
-  t.is(useCasesCompany2User1.every(({isOptedIn}) => isOptedIn === null), true);
+  t.is(
+    useCasesCompany2User1.every(({isOptedIn}) => isOptedIn === null),
+    true,
+  );
 
   await choice.createMany({
     userId: user2Company1Id,
@@ -184,7 +202,10 @@ test('choices by category', async t => {
   );
 
   t.is(useCasesCompany1User1.length, draft1Company1.useCases.length);
-  t.is(useCasesCompany1User1.every(({isOptedIn}) => isOptedIn === true), true);
+  t.is(
+    useCasesCompany1User1.every(({isOptedIn}) => isOptedIn === true),
+    true,
+  );
 
   useCasesCompany1User2 = R.flatten(
     await Promise.all(
@@ -195,7 +216,10 @@ test('choices by category', async t => {
   );
 
   t.is(useCasesCompany1User2.length, draft1Company1.useCases.length);
-  t.is(useCasesCompany1User2.every(({isOptedIn}) => isOptedIn === false), true);
+  t.is(
+    useCasesCompany1User2.every(({isOptedIn}) => isOptedIn === false),
+    true,
+  );
 
   useCasesCompany2User1 = R.flatten(
     await Promise.all(
@@ -206,7 +230,10 @@ test('choices by category', async t => {
   );
 
   t.is(useCasesCompany2User1.length, draft1Company2.useCases.length);
-  t.is(useCasesCompany2User1.every(({isOptedIn}) => isOptedIn === null), true);
+  t.is(
+    useCasesCompany2User1.every(({isOptedIn}) => isOptedIn === null),
+    true,
+  );
 
   await choice.createMany({
     userId: user1Company2Id,
@@ -224,7 +251,10 @@ test('choices by category', async t => {
   );
 
   t.is(useCasesCompany1User1.length, draft1Company1.useCases.length);
-  t.is(useCasesCompany1User1.every(({isOptedIn}) => isOptedIn === true), true);
+  t.is(
+    useCasesCompany1User1.every(({isOptedIn}) => isOptedIn === true),
+    true,
+  );
 
   useCasesCompany1User2 = R.flatten(
     await Promise.all(
@@ -235,7 +265,10 @@ test('choices by category', async t => {
   );
 
   t.is(useCasesCompany1User2.length, draft1Company1.useCases.length);
-  t.is(useCasesCompany1User2.every(({isOptedIn}) => isOptedIn === false), true);
+  t.is(
+    useCasesCompany1User2.every(({isOptedIn}) => isOptedIn === false),
+    true,
+  );
 
   useCasesCompany2User1 = R.flatten(
     await Promise.all(
@@ -246,5 +279,8 @@ test('choices by category', async t => {
   );
 
   t.is(useCasesCompany2User1.length, draft1Company2.useCases.length);
-  t.is(useCasesCompany2User1.every(({isOptedIn}) => isOptedIn === true), true);
+  t.is(
+    useCasesCompany2User1.every(({isOptedIn}) => isOptedIn === true),
+    true,
+  );
 });

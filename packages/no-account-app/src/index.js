@@ -1,20 +1,13 @@
 import React from 'react';
-import {render} from 'react-dom';
 import {BrowserRouter as Router} from 'react-router-dom';
 import {IntlProvider} from 'react-intl';
 
 import '@datawallet/ui/css/base.css';
 
 import {isLive} from '@datawallet/constants/environment';
-import prepareTranslationsMessages from '@datawallet/intl';
-import translations from './translations';
-
 import App from './app';
 import Theme from './state/theme';
 import Company from './state/company';
-
-const {searchParams} = new URL(window.location.href);
-const hidden = searchParams.get('hidden');
 
 // Monkey patch React intl warnings for now, until we have the json for the missing ids
 /* eslint-disable no-console */
@@ -47,11 +40,3 @@ export default function Root({messages}) {
     </Router>
   );
 }
-
-prepareTranslationsMessages(translations).then(messages => {
-  if (hidden) {
-    return;
-  }
-
-  render(<Root messages={messages} />, document.getElementById('root'));
-});

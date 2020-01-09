@@ -21,11 +21,9 @@
   },
   "scripts": {
     "clean": "rm -r dist .cache || exit 0",
-    "build:minified": "parcel build src/index.html",
-    "build:debug": "parcel build src/index.html --no-minify",
-    "build": "yarn clean && yarn build:minified",
-    "dev": "yarn watch",
-    "watch": "yarn clean && PORT=1236 parcel src/index.html"
+    "dev": "webpack-dev-server --port 1236 --open --config webpack.dev.js",
+    "build:debug": "yarn webpack --config webpack.debug.js",
+    "build": "yarn webpack --config webpack.prod.js"
   },
   "dependencies": {
     "@datawallet/constants": "^0.0.0",
@@ -41,14 +39,10 @@
     "react-helmet": "^5.2.1",
     "react-intl": "^3.9.2",
     "react-router": "^5.1.2",
+    "react-error-overlay": "^6.0.1",
     "react-router-dom": "^5.1.2",
     "styled-components": "^4.3.2",
     "unstated-next": "^1.1.0",
     "validator": "^11.1.0"
-  },
-  "devDependencies": {
-    "@babel/core": "^7.5.5",
-    "babel-plugin-styled-components": "^1.10.6",
-    "parcel-bundler": "^1.12.3"
   }
 }

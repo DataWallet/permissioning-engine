@@ -1,5 +1,5 @@
 import snakeCase from 'lodash/snakeCase';
-import R from 'ramda';
+import * as R from 'ramda';
 
 // expand([['val1', 'val2'], ['val3', 'val4'], ['val5', 'val6']]) returns "($1, $2), ($3, $4), ($5, $6)"
 // eslint-disable-next-line import/prefer-default-export

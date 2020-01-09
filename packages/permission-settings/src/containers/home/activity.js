@@ -1,5 +1,5 @@
 import React, {useEffect} from 'react';
-import R from 'ramda';
+import * as R from 'ramda';
 import {Box, Heading} from 'grommet';
 import HomeScreen from '@datawallet/ui/screens/activity/';
 import Content from '@datawallet/ui/components/permissioning-app/content';

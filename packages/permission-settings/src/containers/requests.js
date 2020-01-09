@@ -1,5 +1,5 @@
 import React, {useEffect} from 'react';
-import R from 'ramda';
+import * as R from 'ramda';
 import {useParams} from 'react-router';
 import {Link} from 'react-router-dom';
 import {Box, Heading} from 'grommet';
