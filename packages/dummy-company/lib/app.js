@@ -3,7 +3,7 @@ import bodyParser from 'body-parser';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import debugConfig from 'debug';
-import fetch from 'isomorphic-fetch';
+import fetch from 'node-fetch';
 import express from 'express';
 import helmet from 'helmet';
 import logger from 'morgan';

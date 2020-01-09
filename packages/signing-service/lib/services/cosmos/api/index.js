@@ -1,3 +1,4 @@
+import fetch from 'node-fetch';
 import send from './send';
 
 export default class Cosmos {

@@ -1,5 +1,5 @@
 import {stringify} from 'querystring';
-import fetch from 'isomorphic-fetch';
+import fetch from 'node-fetch';
 
 export default function cosmosFetchFactory({cosmosRestUrl, companyId}) {
   return async function cosmosFetch(path) {

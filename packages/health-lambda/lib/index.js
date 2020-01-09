@@ -1,4 +1,4 @@
-import fetch from 'isomorphic-fetch';
+import fetch from 'node-fetch';
 
 import busHealthCheck from './checks/basic-bus-health-check';
 import serviceHealthCheck from './checks/basic-service-health-check';
