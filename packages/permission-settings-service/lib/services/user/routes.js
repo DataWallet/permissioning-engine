@@ -14,30 +14,39 @@ router.post(
   '/login',
   wrapRoute(async (req, res) => {
     const {userId, companyId, email} = req.user;
-    const [user, newUser] = await createIfNotExists({userId});
-    if (newUser) {
-      // record default choices on chain
-      const useCases = await getAllByUserId({companyId, userId});
-      await Promise.all([
-        createMany({
+    const user = await createIfNotExists({userId});
+
+    // on login users will be opted into/out of any use cases they
+    // haven't interacted with before.
+    const useCases = await getAllByUserId({companyId, userId});
+    const newUseCases = useCases
+      .filter(uc => uc.isOptedIn === null)
+      .map(uc => ({
+        ...uc,
+        isOptedIn: uc.defaultSetting,
+      }));
+
+    const messagesSendPromises = newUseCases.map(x =>
+      send(
+        UserChoiceChange.serialize({
           userId,
           companyId,
-          useCases,
+          useCaseId: x.id,
+          email,
+          correlationId: req.traceId,
+          optIn: x.isOptedIn,
         }),
-        useCases.map(x =>
-          send(
-            UserChoiceChange.serialize({
-              userId,
-              companyId,
-              useCaseId: x.id,
-              email,
-              correlationId: req.traceId,
-              optIn: x.defaultSetting,
-            }),
-          ),
-        ),
-      ]);
-    }
+      ),
+    );
+    await Promise.all([
+      createMany({
+        userId,
+        companyId,
+        useCases: newUseCases,
+      }),
+      ...messagesSendPromises,
+    ]);
+
     res.json(user);
   }),
 );

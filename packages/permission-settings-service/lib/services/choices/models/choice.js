@@ -44,16 +44,19 @@ export async function createOne(
 }
 
 export async function createMany(
-  {userId, companyId, useCases, isOptedIn = undefined},
+  {userId, companyId, useCases, isOptedIn: allIsOptedIn = undefined},
   query = defaultQuery,
 ) {
-  const choices = useCases.map(({publicId, id, defaultSetting}) => [
-    userId,
-    companyId,
-    id,
-    publicId,
-    isOptedIn === undefined ? defaultSetting : isOptedIn,
-  ]);
+  const choices = useCases.map(({publicId, id, isOptedIn}) => {
+    let optIn;
+    if (allIsOptedIn !== undefined) {
+      optIn = allIsOptedIn;
+    } else {
+      optIn = isOptedIn;
+    }
+
+    return [userId, companyId, id, publicId, optIn];
+  });
 
   const result = await query(
     `INSERT INTO ${postgresSchema}choices
