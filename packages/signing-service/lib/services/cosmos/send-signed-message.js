@@ -30,7 +30,11 @@ const BATCH_TIMEOUT = 1000;
 /**
  * @param {*} cosmosRestUrl the cluster url to initialise sendSignedMessage with
  */
-export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
+export function sendSignedMessageFactory({
+  cosmosRestUrl,
+  companyId,
+  batchTimeout = BATCH_TIMEOUT,
+}) {
   if (!cosmosInstances[cosmosRestUrl]) {
     cosmosInstances[cosmosRestUrl] = new Cosmos(cosmosRestUrl, 'engine');
   }
@@ -100,15 +104,15 @@ export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
         } catch (e) {
           sendableMessages.forEach(({fail}) => fail(e));
         } finally {
-          if (batch.messages.length > 1) {
-            batch.timeout = setTimeout(() => write(), BATCH_TIMEOUT);
+          if (batch.messages.length > 0) {
+            batch.timeout = setTimeout(() => write(), batchTimeout);
           }
 
           delete writeBatches[cosmosRestUrl][cosmosAddress];
         }
       };
 
-      batch.timeout = setTimeout(write, BATCH_TIMEOUT);
+      batch.timeout = setTimeout(write, batchTimeout);
     });
   }
   return sendSignedMessage;
