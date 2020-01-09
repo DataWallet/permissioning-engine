@@ -1,4 +1,3 @@
-// import fetch from 'isomorphic-fetch';
 import {Router} from 'express';
 import debug from 'debug';
 import {createHmac, timingSafeEqual} from 'crypto';

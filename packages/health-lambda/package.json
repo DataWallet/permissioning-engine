@@ -28,6 +28,6 @@
     "@datawallet/constants": "^0.0.0",
     "debug": "^4.1.1",
     "esm": "^3.2.25",
-    "isomorphic-fetch": "^2.2.1"
+    "node-fetch": "^2.6.0"
   }
 }

@@ -1,5 +1,5 @@
 import jsonwebtoken from 'jsonwebtoken';
-import fetch from 'isomorphic-fetch';
+import fetch from 'node-fetch';
 import {v4 as UUIDV4} from 'uuid';
 
 import {ACTIONS} from '@datawallet/constants/cosmos';

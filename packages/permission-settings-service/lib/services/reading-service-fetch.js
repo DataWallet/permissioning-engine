@@ -1,4 +1,4 @@
-import fetch from 'isomorphic-fetch';
+import fetch from 'node-fetch';
 
 import {SIGNING_SERVICE_URL} from '@datawallet/constants/urls';
 

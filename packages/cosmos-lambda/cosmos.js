@@ -1,4 +1,4 @@
-import fetch from 'isomorphic-fetch';
+import fetch from 'node-fetch';
 import {sha256} from 'js-sha256';
 
 const fetchFromCosmos = async url => {

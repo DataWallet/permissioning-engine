@@ -1,4 +1,4 @@
-import fetch from 'isomorphic-fetch';
+import fetch from 'node-fetch';
 import {
   BRAND_S3_BUCKET,
   WELL_KNOWN_COMPANY_URLS,
