@@ -19,7 +19,7 @@ test('works fine with a single call', async t => {
   t.deepEqual(queues.get(distributionId).Items, ['/path1']);
 
   t.truthy(queues.get(distributionId).timeout);
-  t.false(queues.get(distributionId).timeout._called);
+  t.false(queues.get(distributionId).timeout._destroyed);
   t.false(spy.calledOnce);
 
   await sleep(DEFAULT_FLUSH_TIMER);
@@ -48,7 +48,7 @@ test('can adjust the timeout', async t => {
   t.deepEqual(queues.get(distributionId).Items, ['/path1']);
 
   t.truthy(queues.get(distributionId).timeout);
-  t.false(queues.get(distributionId).timeout._called);
+  t.false(queues.get(distributionId).timeout._destroyed);
   t.false(spy.calledOnce);
 
   await sleep(TEST_TIMER);
@@ -69,7 +69,7 @@ test('batches multiple calls with the same id, and uniq the paths', async t => {
   t.deepEqual(queues.get(distributionId).Items, ['/path1', '/path2', '/path3']);
 
   t.truthy(queues.get(distributionId).timeout);
-  t.false(queues.get(distributionId).timeout._called);
+  t.false(queues.get(distributionId).timeout._destroyed);
   t.false(spy.calledOnce);
 
   await sleep(TEST_TIMER);
@@ -103,7 +103,7 @@ test('doesnt batch multiple calls with the different ids', async t => {
     t.truthy(queues.get(id));
     t.deepEqual(queues.get(id).Items, ['/path1']);
     t.truthy(queues.get(id).timeout);
-    t.false(queues.get(id).timeout._called);
+    t.false(queues.get(id).timeout._destroyed);
     t.false(distributions[id].calledOnce);
   });
 

@@ -6,10 +6,10 @@ language: node_js
 addons:
   apt:
     packages:
-      - "python3"
-      - "python3-pip"
+      - 'python3'
+      - 'python3-pip'
 node_js:
-  - "10"
+  - '12'
 cache: yarn
 branches:
   only:

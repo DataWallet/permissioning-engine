@@ -1,4 +1,4 @@
-FROM node:10-alpine
+FROM node:12-alpine
 
 # Install C and wget
 RUN apk --no-cache add zip curl && \
