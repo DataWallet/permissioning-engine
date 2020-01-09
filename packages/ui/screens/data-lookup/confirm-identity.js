@@ -206,7 +206,7 @@ const ConfirmIdentity = ({
           </Box>
         )}
         render={() => (
-          <Box>
+          <Box overflow="hidden" round={{bottom: 'large'}}>
             {emails.map(({id: email, status}) => (
               <EmailConfirmation
                 key={email}
