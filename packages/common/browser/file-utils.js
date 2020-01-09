@@ -9,7 +9,9 @@ const CHUNK_SIZE = 32 * MB;
  * @param {File} localFile
  */
 export async function identicalImages(imageUrl, localFile) {
-  const fromUrl = await fetch(imageUrl).then(x => x.blob());
+  const url = new URL(imageUrl);
+  url.searchParams.append('_cb', `${Date.now()}`); // cache-buster
+  const fromUrl = await fetch(url.href).then(x => x.blob());
 
   if (fromUrl.size !== localFile.size) {
     return false;
