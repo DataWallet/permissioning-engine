@@ -6,7 +6,7 @@ const adminMnemonic =
 export const adminData = getNewWalletFromSeed(adminMnemonic);
 
 const cosmosInstances = {};
-const writeQueues = {};
+const writeBatches = {};
 
 /**
  * Adds props to the `value` property of a cosmos message
@@ -26,6 +26,7 @@ function enrichCosmosMessageWithProperties(message, props) {
   }));
 }
 
+const BATCH_TIMEOUT = 1000;
 /**
  * @param {*} cosmosRestUrl the cluster url to initialise sendSignedMessage with
  */
@@ -33,8 +34,8 @@ export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
   if (!cosmosInstances[cosmosRestUrl]) {
     cosmosInstances[cosmosRestUrl] = new Cosmos(cosmosRestUrl, 'engine');
   }
-  if (!writeQueues[cosmosRestUrl]) {
-    writeQueues[cosmosRestUrl] = {};
+  if (!writeBatches[cosmosRestUrl]) {
+    writeBatches[cosmosRestUrl] = {};
   }
 
   /**
@@ -45,10 +46,13 @@ export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
   function sendSignedMessage(message, wallet = adminData) {
     const {cosmosAddress, publicKey, privateKey} = wallet;
 
-    if (!writeQueues[cosmosRestUrl][cosmosAddress]) {
-      writeQueues[cosmosRestUrl][cosmosAddress] = [];
+    if (!writeBatches[cosmosRestUrl][cosmosAddress]) {
+      writeBatches[cosmosRestUrl][cosmosAddress] = {
+        timeout: null,
+        messages: [],
+      };
     }
-    const writeQueue = writeQueues[cosmosRestUrl][cosmosAddress];
+    const batch = writeBatches[cosmosRestUrl][cosmosAddress];
 
     const enrichedMessages = enrichCosmosMessageWithProperties(message, {
       companyId,
@@ -56,23 +60,31 @@ export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
     });
 
     // eslint-disable-next-line no-async-promise-executor
-    return new Promise(async (resolve, reject) => {
-      writeQueue.push({
+    return new Promise((resolve, reject) => {
+      batch.messages.push({
         done: resolve,
+        fail: reject,
         messages: enrichedMessages,
       });
-      if (writeQueue.length > 1) {
+      if (batch.timeout) {
         return;
       }
 
-      while (writeQueue.length) {
-        const {done, messages} = writeQueue[0];
+      const write = async () => {
+        const sendableMessages = [];
+        while (batch.messages.length) {
+          sendableMessages.push(batch.messages.shift());
+        }
+
         try {
           // eslint-disable-next-line no-await-in-loop
           const hash = await cosmosInstances[cosmosRestUrl].send(
             cosmosAddress,
             {gas: '5000000', memo: ''},
-            messages,
+            sendableMessages.reduce(
+              (accum, {messages}) => accum.concat(messages),
+              [],
+            ),
             signMsg => {
               const signature = signWithPrivateKey(
                 signMsg,
@@ -84,15 +96,20 @@ export function sendSignedMessageFactory({cosmosRestUrl, companyId}) {
               };
             },
           );
-          done(hash);
+          sendableMessages.forEach(({done}) => done(hash));
         } catch (e) {
-          reject(e);
+          sendableMessages.forEach(({fail}) => fail(e));
         } finally {
-          writeQueue.shift();
+          if (batch.messages.length > 1) {
+            batch.timeout = setTimeout(() => write(), BATCH_TIMEOUT);
+          }
+
+          delete writeBatches[cosmosRestUrl][cosmosAddress];
         }
-      }
+      };
+
+      batch.timeout = setTimeout(write, BATCH_TIMEOUT);
     });
   }
-
   return sendSignedMessage;
 }
