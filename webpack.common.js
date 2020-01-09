@@ -8,6 +8,7 @@ module.exports = {
       NODE_ENV: 'production',
       CI: false,
       STAGING: false,
+      REACT_APP_STAGING: false,
       TEST: false,
     }),
   ],
