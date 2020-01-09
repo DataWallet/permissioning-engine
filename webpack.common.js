@@ -1,7 +1,16 @@
 const {CleanWebpackPlugin} = require('clean-webpack-plugin');
+const {EnvironmentPlugin} = require('webpack');
 
 module.exports = {
-  plugins: [new CleanWebpackPlugin()],
+  plugins: [
+    new CleanWebpackPlugin(),
+    new EnvironmentPlugin({
+      NODE_ENV: 'production',
+      CI: false,
+      STAGING: false,
+      TEST: false,
+    }),
+  ],
   resolve: {
     extensions: ['*', '.js', '.jsx'],
   },

@@ -1,124 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Datawallet Dashboard</title>
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="../../ui/images/apple-touch-icon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="../../ui/images/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="../../ui/images/favicon-16x16.png"
-    />
 
-    <style>
-      body {
-        background-color: #2c3e50;
-        min-width: 100vw;
-        min-height: 100vh;
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>Datawallet Dashboard</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="../../ui/images/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../ui/images/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../../ui/images/favicon-16x16.png" />
+
+  <style>
+    body {
+      background-color: #2c3e50;
+      min-width: 100vw;
+      min-height: 100vh;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      position: absolute;
+      margin: -20px 0 0 -20px;
+      /* 50% of 40px */
+      top: 50%;
+      left: 50%;
+    }
+
+    .double-bounce1,
+    .double-bounce2 {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: #fff;
+      opacity: 0.6;
+      position: absolute;
+      top: 0;
+      left: 0;
+
+      -webkit-animation: sk-bounce 2s infinite ease-in-out;
+      -moz-animation: sk-bounce 2s infinite ease-in-out;
+      -o-animation: sk-bounce 2s infinite ease-in-out;
+      animation: sk-bounce 2s infinite ease-in-out;
+    }
+
+    .double-bounce2 {
+      -webkit-animation-delay: -1s;
+      -moz-animation-delay: -1s;
+      -o-animation-delay: -1s;
+      animation-delay: -1s;
+    }
+
+    @-webkit-keyframes sk-bounce {
+
+      0%,
+      100% {
+        -webkit-transform: scale(0);
       }
 
-      .spinner {
-        width: 40px;
-        height: 40px;
-        position: absolute;
-        margin: -20px 0 0 -20px;
-        /* 50% of 40px */
-        top: 50%;
-        left: 50%;
+      50% {
+        -webkit-transform: scale(1);
+      }
+    }
+
+    @-moz-keyframes sk-bounce {
+
+      0%,
+      100% {
+        -webkit-transform: scale(0);
       }
 
-      .double-bounce1,
-      .double-bounce2 {
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        background-color: #fff;
-        opacity: 0.6;
-        position: absolute;
-        top: 0;
-        left: 0;
+      50% {
+        -webkit-transform: scale(1);
+      }
+    }
 
-        -webkit-animation: sk-bounce 2s infinite ease-in-out;
-        -moz-animation: sk-bounce 2s infinite ease-in-out;
-        -o-animation: sk-bounce 2s infinite ease-in-out;
-        animation: sk-bounce 2s infinite ease-in-out;
+    @-o-keyframes sk-bounce {
+
+      0%,
+      100% {
+        -webkit-transform: scale(0);
       }
 
-      .double-bounce2 {
-        -webkit-animation-delay: -1s;
-        -moz-animation-delay: -1s;
-        -o-animation-delay: -1s;
-        animation-delay: -1s;
+      50% {
+        -webkit-transform: scale(1);
+      }
+    }
+
+    @keyframes sk-bounce {
+
+      0%,
+      100% {
+        transform: scale(0);
+        -webkit-transform: scale(0);
       }
 
-      @-webkit-keyframes sk-bounce {
-        0%,
-        100% {
-          -webkit-transform: scale(0);
-        }
-
-        50% {
-          -webkit-transform: scale(1);
-        }
+      50% {
+        transform: scale(1);
+        -webkit-transform: scale(1);
       }
+    }
 
-      @-moz-keyframes sk-bounce {
-        0%,
-        100% {
-          -webkit-transform: scale(0);
-        }
+  </style>
+</head>
 
-        50% {
-          -webkit-transform: scale(1);
-        }
-      }
-
-      @-o-keyframes sk-bounce {
-        0%,
-        100% {
-          -webkit-transform: scale(0);
-        }
-
-        50% {
-          -webkit-transform: scale(1);
-        }
-      }
-
-      @keyframes sk-bounce {
-        0%,
-        100% {
-          transform: scale(0);
-          -webkit-transform: scale(0);
-        }
-
-        50% {
-          transform: scale(1);
-          -webkit-transform: scale(1);
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <div id="root">
-      <div class="spinner">
-        <div class="double-bounce1"></div>
-        <div class="double-bounce2"></div>
-      </div>
+<body>
+  <div id="root">
+    <div class="spinner">
+      <div class="double-bounce1"></div>
+      <div class="double-bounce2"></div>
     </div>
-    <script src="./main.bundle.js"></script>
-  </body>
+  </div>
+</body>
+
 </html>
