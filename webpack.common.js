@@ -5,7 +5,6 @@ module.exports = {
   plugins: [
     new CleanWebpackPlugin(),
     new EnvironmentPlugin({
-      NODE_ENV: 'production',
       CI: false,
       STAGING: false,
       REACT_APP_STAGING: false,
