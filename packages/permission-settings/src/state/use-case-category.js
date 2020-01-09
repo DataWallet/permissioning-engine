@@ -17,7 +17,7 @@ export function useUseCaseCategory() {
   const [category, setCategory] = useState(null);
   const [useCasesInProgress, setUseCasesInProgress] = useState([]);
 
-  async function toggle(useCase) {
+  const toggle = async useCase => {
     setCategory(({useCases, ...oldCategory}) => ({
       ...oldCategory,
       useCases: useCases.map(x =>
@@ -25,12 +25,7 @@ export function useUseCaseCategory() {
       ),
     }));
 
-    setUseCasesInProgress(
-      R.pipe(
-        R.concat([useCase.id]),
-        R.uniq,
-      ),
-    );
+    setUseCasesInProgress(R.pipe(R.concat([useCase.id]), R.uniq));
     if (useCase.optedIn) {
       await optOutFromUseCases(
         userId,
@@ -44,22 +39,21 @@ export function useUseCaseCategory() {
         fetch,
       );
     }
-    await sleep(6000);
+
+    // a blockchain write takes roughly 6 seconds, we also have
+    // a batch time in the signing service so any write can take
+    // 6 seconds + BATCH_TIME, we go with 10 seconds here just to give
+    // ourselves a buffer
+    await sleep(10000);
+
     setCategory(({useCases, ...oldCategory}) => ({
       ...oldCategory,
       useCases: useCases.map(x =>
         x.id === useCase.id ? {...x, fetching: false} : x,
       ),
     }));
-    setUseCasesInProgress(
-      R.filter(
-        R.pipe(
-          R.equals(useCase.id),
-          R.not,
-        ),
-      ),
-    );
-  }
+    setUseCasesInProgress(R.filter(R.pipe(R.equals(useCase.id), R.not)));
+  };
 
   const fetcher = useCallback(id => getUseCaseCategory(id, userId, fetch), [
     userId,
