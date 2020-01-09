@@ -172,7 +172,10 @@ all-services: deps initialize-database
 		--scope=@datawallet/request-service \
 		--scope=@datawallet/watcher-lambda
 
-.PHONE: all-frontends
+test-all-builds: deps
+	yarn webpack --config ./webpack.config.prod.js
+
+.PHONY: all-frontends
 all-frontends: deps
 	node -r esm development/server.js;
 

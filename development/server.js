@@ -1,7 +1,7 @@
 const WebpackDevServer = require('webpack-dev-server');
 const webpack = require('webpack');
 const weblog = require('webpack-log');
-const config = require('../webpack.config');
+const config = require('../webpack.config.dev');
 
 const compiler = webpack(config);
 

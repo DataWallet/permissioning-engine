@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        cmd: [lint, test, test-cosmos, integration-test]
+        cmd: [lint, test, test-cosmos, integration-test, test-all-builds]
     steps:
       - name: checkout code
         uses: actions/checkout@v1
