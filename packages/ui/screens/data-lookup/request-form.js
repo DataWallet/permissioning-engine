@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useRef} from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import isMobilePhone from 'validator/lib/isMobilePhone';
@@ -66,6 +66,11 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
     },
   });
 
+  const emailRef = useRef();
+  const phoneRef = useRef();
+  // const addressRef = useRef();
+  const identityRef = useRef();
+
   function submit() {
     const currentErrors = {
       emails: checkErrors(formEmails, validateEmail),
@@ -84,6 +89,32 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
     currentErrors.phones[0] = !formPhones[0]
       ? 'At least one phone number is required'
       : currentErrors.phones[0];
+
+    if (currentErrors.emails.some(Boolean) && emailRef.current) {
+      emailRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+        inline: 'nearest',
+      });
+    } else if (currentErrors.phones.some(Boolean) && phoneRef.current) {
+      phoneRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+        inline: 'nearest',
+      });
+      // } else if (currentErrors.address.some(Boolean) && addressRef.current) {
+      //   addressRef.current.scrollIntoView({
+      //     behavior: 'smooth',
+      //     block: 'start',
+      //     inline: 'nearest',
+      //   });
+    } else if (currentErrors.identity.some(Boolean) && identityRef.current) {
+      identityRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+        inline: 'nearest',
+      });
+    }
 
     setErrors(currentErrors);
 
@@ -105,24 +136,28 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
         emails={formEmails}
         errors={submitError ? [submitError] : errors.emails}
         setEmails={setEmails}
+        ref={emailRef}
       />
 
       <PhoneForm
         phones={formPhones}
         errors={errors.phones}
         setPhones={setPhones}
+        ref={phoneRef}
       />
 
       {/* <AddressForm
         addresses={addresses}
         errors={errors.addresses}
         setAddresses={setAddresses}
+        ref={addressRef}
       /> */}
 
       <IdentityForm
         identity={identity}
         errors={errors.identity}
         setIdentity={setIdentity}
+        ref={identityRef}
       />
 
       <Button

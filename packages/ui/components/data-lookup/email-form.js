@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {forwardRef} from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 
@@ -116,4 +116,8 @@ EmailForm.propTypes = {
   readOnly: PropTypes.arrayOf(PropTypes.string),
 };
 
-export default EmailForm;
+export default forwardRef((props, ref) => (
+  <div ref={ref}>
+    <EmailForm {...props} />
+  </div>
+));

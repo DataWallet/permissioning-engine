@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {forwardRef} from 'react';
 import styled from 'styled-components';
 import {Box, Text} from 'grommet';
 import PropTypes from 'prop-types';
@@ -179,4 +179,8 @@ AddressForm.propTypes = {
   readOnly: PropTypes.arrayOf(PropTypes.string),
 };
 
-export default AddressForm;
+export default forwardRef((props, ref) => (
+  <div ref={ref}>
+    <AddressForm {...props} />
+  </div>
+));
