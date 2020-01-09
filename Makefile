@@ -53,12 +53,12 @@ create-test-company:
 # GENERAL
 .PHONY: test
 test: deps
-	lerna run --stream test
+	yarn lerna run --stream test
 
 integration-test: deps
 	docker-compose up -d
 	sleep 3
-	lerna run --stream integration-test
+	yarn lerna run --stream integration-test
 	docker-compose down -v
 
 # -----------------------------------------------------------------------------
@@ -71,20 +71,20 @@ dev-cosmos: deps
 # -----------------------------------------------------------------------------
 # DASHBOARD
 setup-dashboard: deps
-	lerna run --stream \
+	yarn lerna run --stream \
 		--scope=@datawallet/admin-service \
 	generate_key_pair
 
 .PHONY: create-dashboard-user
 create-dashboard-user: setup-dashboard
-	lerna exec \
+	yarn lerna exec \
 		--scope=@datawallet/admin-service \
 	-- yarn create_user
 
 .PHONY: dev-dashboard
 dev-dashboard: setup-dashboard
 	docker-compose up -d
-	lerna run --stream \
+	yarn lerna run --stream \
 		--scope=@datawallet/dashboard \
 		--scope=@datawallet/admin-service \
 	dev
@@ -94,7 +94,7 @@ dev-dashboard: setup-dashboard
 .PHONY: dev-data-upload
 dev-data-upload: deps
 	docker-compose up -d db_dev party_bus
-	lerna run --stream \
+	yarn lerna run --stream \
 		--scope=@datawallet/data-upload \
 		--scope=@datawallet/data-upload-service \
 	dev
@@ -104,7 +104,7 @@ dev-data-upload: deps
 .PHONY: no-account-app
 no-account-app: deps
 	docker-compose up -d
-	lerna run --stream \
+	yarn lerna run --stream \
 		--scope=@datawallet/no-account-app \
 		--scope=@datawallet/request-service \
 		dev
@@ -113,14 +113,14 @@ no-account-app: deps
 # INTL
 .PHONY: test-intl
 test-intl: deps
-	lerna run --stream --scope=@datawallet/intl test
+	yarn lerna run --stream --scope=@datawallet/intl test
 
 # -----------------------------------------------------------------------------
 # PERMISSION_settings
 .PHONY: dev-permission-settings
 dev-permission-settings: dev-cosmos
 	docker-compose up -d
-	lerna run --stream \
+	yarn lerna run --stream \
 		--scope=@datawallet/permission-settings \
 		--scope=dummy-company \
 		--scope=@datawallet/server dev
@@ -130,14 +130,14 @@ dev-permission-settings: dev-cosmos
 .PHONY: dev-permission-settings-service
 dev-permission-settings-service: deps
 	docker-compose up -d
-	lerna run --stream \
+	yarn lerna run --stream \
 		--scope=@datawallet/permission-settings-service dev
 
 # -----------------------------------------------------------------------------
 # PERMISSIONING_ENGINE_SDK
 .PHONY: dev-permissioning-engine-sdk
 dev-permissioning-engine-sdk: deps
-	lerna run --stream --scope=@datawallet/permission-engine-sdk dev
+	yarn lerna run --stream --scope=@datawallet/permission-engine-sdk dev
 
 # -----------------------------------------------------------------------------
 # PERMISSIONING_COSMOS_SDK
@@ -145,26 +145,26 @@ dev-permissioning-engine-sdk: deps
 # -----------------------------------------------------------------------------
 # REQUEST_SERVICE
 dev-request-service: deps
-	lerna run --stream --scope=@datawallet/request-service dev
+	yarn lerna run --stream --scope=@datawallet/request-service dev
 
 # -----------------------------------------------------------------------------
 # SERVER
 .PHONY: dev-server
 dev-server:
 	docker-compose up -d
-	lerna run dev --scope=@datawallet/server --stream
+	yarn lerna run dev --scope=@datawallet/server --stream
 
 # -----------------------------------------------------------------------------
 # SIGNING-SERVICE
 .PHONY: dev-signing-service
 dev-signing-service:
 	docker-compose up -d
-	lerna run dev --scope=@datawallet/signing-service --stream
+	yarn lerna run dev --scope=@datawallet/signing-service --stream
 
 .PHONY: all-services
 all-services: deps initialize-database
 	docker-compose up -d
-	lerna run dev --parallel \
+	yarn lerna run dev --parallel \
 		--scope=@datawallet/signing-service \
 		--scope=@datawallet/permission-settings-service \
 		--scope=@datawallet/data-upload-service \
@@ -191,20 +191,20 @@ all-services-and-cosmos: deps
 # STORYBOOK
 .PHONY: storybook
 storybook: deps
-	lerna run --stream --scope=@datawallet/storybook storybook
+	yarn lerna run --stream --scope=@datawallet/storybook storybook
 
 .PHONY: storybook-test
 storybook-test: deps
-	lerna run --stream --scope=@datawallet/storybook test
+	yarn lerna run --stream --scope=@datawallet/storybook test
 
 .PHONY: update-snapshots
 update-snapshots: deps
-	lerna run --stream --scope=@datawallet/storybook test:update-snapshots
+	yarn lerna run --stream --scope=@datawallet/storybook test:update-snapshots
 
 # -----------------------------------------------------------------------------
 # UTILS
 node_modules: package.json $(PACKAGE_JSON_FILES)
-	lerna bootstrap
+	yarn lerna bootstrap
 	touch node_modules
 
 .PHONY: deps
