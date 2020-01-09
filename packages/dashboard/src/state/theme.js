@@ -70,12 +70,7 @@ export function useSyncedTheme() {
       ];
 
       const updates = R.pipe(
-        R.reject(
-          R.pipe(
-            R.last,
-            R.equals(undefined),
-          ),
-        ),
+        R.reject(R.pipe(R.last, R.equals(undefined))),
         R.map(R.apply(R.assocPath)),
       )(potentialUpdates);
 
