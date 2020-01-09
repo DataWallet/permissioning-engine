@@ -47,6 +47,10 @@ export async function createMany(
   {userId, companyId, useCases, isOptedIn: allIsOptedIn = undefined},
   query = defaultQuery,
 ) {
+  if (!useCases.length) {
+    return [];
+  }
+
   const choices = useCases.map(({publicId, id, isOptedIn}) => {
     let optIn;
     if (allIsOptedIn !== undefined) {
