@@ -1,15 +1,23 @@
 import nodemailer from 'nodemailer';
 import debug from 'debug';
 import differenceInHours from 'date-fns/differenceInHours';
-import {isTest} from '@datawallet/constants/environment';
+import {isTest, isLive} from '@datawallet/constants/environment';
 import getEmailTemplateFromS3 from '@datawallet/common/node/aws/get-s3-email-template';
-import {email as emailSecrets} from '../config';
+import replaceTemplate from '@datawallet/common/utils/replace-email-template';
+import {email as emailSecrets, aws} from '../config';
 import {
   getAllByUserId,
   updateSentAt,
   EMAIL_TYPES,
 } from '../models/user-emails-sent';
 import {findUser} from '../models/user';
+
+const awsCredentials = isLive
+  ? {}
+  : {
+      accessKeyId: aws.accessKeyId,
+      secretAccessKey: aws.secretAccessKey,
+    };
 
 const log = debug('admin-service:services:email');
 
@@ -30,24 +38,6 @@ const TEMPLATES = {
   [EMAIL_TYPES.INVITE]: 'invite-team-member.html',
   [EMAIL_TYPES.RESET_PASSWORD]: 'reset-password.html',
 };
-
-/**
- *
- * @param {string} str
- * @param {any} data
- * @param {boolean} loose
- */
-const replaceTemplate = (str, data, loose = false) =>
-  str.replace(/%%([^%]+?)%%/g, (match, x) => {
-    const trimmed = x.trim();
-    if (!data || !data[trimmed]) {
-      if (!loose) {
-        throw new Error(`${trimmed} was not defined in data`);
-      }
-      return match;
-    }
-    return data[trimmed];
-  });
 
 /**
  *
@@ -94,7 +84,10 @@ export default async function sendEmail(
   }
 
   const Key = `permissioning-engine/admin/${TEMPLATES[type]}`;
-  const html = replaceTemplate(await getEmailTemplateFromS3({Key}), data);
+  const html = replaceTemplate(
+    await getEmailTemplateFromS3({Key, awsCredentials}),
+    data,
+  );
 
   return new Promise((resolve, reject) => {
     transporter.sendMail(
