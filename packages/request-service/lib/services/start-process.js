@@ -21,7 +21,11 @@ export default async function startLookupProcess(req, res) {
     return;
   }
 
-  if (requestType !== ACTIONS.DELETE && requestType !== ACTIONS.DOWNLOAD) {
+  if (
+    requestType !== ACTIONS.DELETE &&
+    requestType !== ACTIONS.DOWNLOAD &&
+    requestType !== ACTIONS.LOOKUP
+  ) {
     res.status(403).send({error: 'Wrong action'});
     return;
   }

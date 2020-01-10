@@ -74,6 +74,7 @@ const ConfirmIdentity = ({
   identity,
   onRequestDeletion,
   onRequestDownload,
+  onCategoriesDownload,
   onConfirmEmail,
   onConfirmPhone,
   onRemoveEmail,
@@ -189,6 +190,21 @@ const ConfirmIdentity = ({
                   <FormattedText
                     id="confirm.btn.download"
                     defaultMessage="Start a download request"
+                    color="light-1"
+                  />
+                }
+              />
+            </Box>
+            <Box direction="row" gap="medium" pad={{top: 'small'}}>
+              <Button
+                primary
+                disabled={!isReady || !signed}
+                onClick={isReady && signed ? onCategoriesDownload : null}
+                width="100%"
+                label={
+                  <FormattedText
+                    id="confirm.btn.download"
+                    defaultMessage="Start a categories of information request"
                     color="light-1"
                   />
                 }
@@ -352,6 +368,7 @@ ConfirmIdentity.propTypes = {
   ).isRequired,
   onRequestDeletion: PropTypes.func.isRequired,
   onRequestDownload: PropTypes.func.isRequired,
+  onCategoriesDownload: PropTypes.func.isRequired,
   onConfirmEmail: PropTypes.func.isRequired,
   onConfirmPhone: PropTypes.func.isRequired,
   onRemoveEmail: PropTypes.func.isRequired,
