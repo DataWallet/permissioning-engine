@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {forwardRef} from 'react';
 import {Box} from 'grommet';
 import PropTypes from 'prop-types';
 
@@ -97,4 +97,8 @@ PhoneForm.propTypes = {
   readOnly: PropTypes.arrayOf(PropTypes.string),
 };
 
-export default PhoneForm;
+export default forwardRef((props, ref) => (
+  <div ref={ref}>
+    <PhoneForm {...props} />
+  </div>
+));

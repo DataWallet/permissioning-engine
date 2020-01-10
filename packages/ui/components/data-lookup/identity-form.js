@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {forwardRef} from 'react';
 import styled from 'styled-components';
 import {Box} from 'grommet';
 import PropTypes from 'prop-types';
@@ -123,4 +123,8 @@ IdentityForm.propTypes = {
   setIdentity: PropTypes.func.isRequired,
 };
 
-export default IdentityForm;
+export default forwardRef((props, ref) => (
+  <div ref={ref}>
+    <IdentityForm {...props} />
+  </div>
+));
