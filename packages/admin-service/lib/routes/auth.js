@@ -116,11 +116,11 @@ router.post('/forgot', async (req, res) => {
   const {resetPwdToken} = await requestPasswordResetToken(user.id);
   await sendEmail({
     userId: user.id,
-    to: user.email,
     type: 'RESET_PASSWORD',
-    template: 'reset-password',
-    variables: {
-      resetLink: `${DASHBOARD_FRONT_END_URL}/reset/${resetPwdToken}`,
+    subject: 'Password reset',
+    data: {
+      resetUrl: `${DASHBOARD_FRONT_END_URL}/reset/${resetPwdToken}`,
+      name: user.name,
     },
   });
 

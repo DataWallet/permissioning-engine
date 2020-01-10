@@ -104,3 +104,5 @@ export const WELL_KNOWN_COMPANY_URLS = {
   },
 };
 export const DATA_UPLOAD_BUCKET = `requests-data-uploads.${DOMAIN}.com`;
+
+export const EMAIL_TEMPLATE_BUCKET = `email-templates.${DOMAIN}.com`;
