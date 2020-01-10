@@ -2,7 +2,7 @@ import debug from 'debug';
 import {url} from '../config';
 import sendEmail from '../helpers/email';
 import sendPhone from '../helpers/phone';
-import {getUser} from '../models/user';
+import {getUser, updateUserColumn} from '../models/user';
 import {confirmEmail} from '../helpers/templates';
 import getPublicData from '../helpers/company-data';
 
@@ -30,6 +30,7 @@ async function sendConfirmationPhone(user, {id, code}) {
   await sendPhone({to, body});
 }
 
+const FIVE_MINUTES = 1000 * 60 * 5;
 export default async function verify(req, res) {
   const {id, email, phone} = req.body;
 
@@ -44,8 +45,24 @@ export default async function verify(req, res) {
       const emailData = user.emails.find(e => e.id === email);
       await sendConfirmationEmail(user, emailData, req.query.callback);
     } else if (phone) {
-      const phoneData = user.phones.find(p => p.id === phone);
+      const index = user.phones.findIndex(p => p.id === phone);
+      const phoneData = user.phones[index];
+      if (
+        phoneData.lastSent &&
+        phoneData.lastSent > Date.now() - FIVE_MINUTES
+      ) {
+        // bit sneaky, just to rate limit our calls to twilio, this will
+        // forward them to the screen where they enter the code.
+        res.status(200).send();
+        return;
+      }
+
       await sendConfirmationPhone(user, phoneData);
+      user.phones[index] = {
+        ...phoneData,
+        lastSent: Date.now(),
+      };
+      await updateUserColumn(id, 'phones', user.phones);
     }
 
     res.status(200).send();

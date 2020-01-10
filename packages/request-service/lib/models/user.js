@@ -12,6 +12,7 @@ export const CONFIRMED = 'confirmed';
  *  id: string
  *  code: string
  *  status: string
+ *  lastSent?: number
  * }} Identity
  *
  * @returns User
