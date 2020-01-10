@@ -30,6 +30,7 @@ async function sendConfirmationPhone(user, {id, code}) {
   await sendPhone({to, body});
 }
 
+const FIVE_MINUTES = 1000 * 60 * 5;
 export default async function verify(req, res) {
   const {id, email, phone} = req.body;
 
@@ -48,7 +49,7 @@ export default async function verify(req, res) {
       const phoneData = user.phones[index];
       if (
         phoneData.lastSent &&
-        phoneData.lastSent > Date.now() - 1000 * 60 * 60
+        phoneData.lastSent > Date.now() - FIVE_MINUTES
       ) {
         // bit sneaky, just to rate limit our calls to twilio, this will
         // forward them to the screen where they enter the code.
