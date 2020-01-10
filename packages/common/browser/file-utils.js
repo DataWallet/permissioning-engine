@@ -1,7 +1,24 @@
-import {SHA512, enc} from 'crypto-js';
+import {SHA512, enc, lib} from 'crypto-js';
 
 const MB = 1024 * 1024;
 const CHUNK_SIZE = 32 * MB;
+
+/**
+ * NOTE: this is explained here
+ * https://stackoverflow.com/questions/33914764/how-to-read-a-binary-file-with-filereader-in-order-to-hash-it-with-sha-256-in-cr/33918579#33918579
+ * @param {ArrayBuffer} ab
+ */
+function arrayBufferToWordArray(ab) {
+  const i8a = new Uint8Array(ab);
+  const a = [];
+  for (let i = 0; i < i8a.length; i += 4) {
+    a.push(
+      // eslint-disable-next-line no-bitwise
+      (i8a[i] << 24) | (i8a[i + 1] << 16) | (i8a[i + 2] << 8) | i8a[i + 3],
+    );
+  }
+  return lib.WordArray.create(a, i8a.length);
+}
 
 /**
  *
@@ -47,5 +64,6 @@ export async function getSHA512(file) {
     reader.readAsArrayBuffer(file);
   });
 
-  return SHA512(ab).toString(enc.Hex);
+  const wa = arrayBufferToWordArray(ab);
+  return SHA512(wa).toString(enc.Hex);
 }
