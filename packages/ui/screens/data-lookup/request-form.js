@@ -108,7 +108,10 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
       //     block: 'start',
       //     inline: 'nearest',
       //   });
-    } else if (currentErrors.identity.some(Boolean) && identityRef.current) {
+    } else if (
+      currentErrors.identity.firstName ||
+      (currentErrors.identity.lastName && identityRef.current)
+    ) {
       identityRef.current.scrollIntoView({
         behavior: 'smooth',
         block: 'start',
