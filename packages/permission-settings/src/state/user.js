@@ -8,6 +8,8 @@ const {searchParams} = new URL(window.location.href);
 const token = searchParams.get('id_token') || DUMMY_USER.idToken;
 const data = jsonwebtoken.decode(token);
 
+let loggingInPromise;
+
 export function useUser() {
   const [emails, setEmails] = useState([data.email]);
   const [phones, setPhones] = useState([data.phone]);
@@ -16,14 +18,17 @@ export function useUser() {
   const fetchWithBearer = useCallback(
     async (url, options = {}) => {
       if (!isLoggedIn) {
-        await fetch(`${BACK_END_URL}/users/login`, {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
-          },
-        });
-        setIsLoggedIn(true);
+        if (!loggingInPromise) {
+          loggingInPromise = fetch(`${BACK_END_URL}/users/login`, {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'application/json',
+            },
+          });
+          setIsLoggedIn(true);
+        }
+        await loggingInPromise;
       }
       const {headers, ...rest} = options;
       return fetch(`${BACK_END_URL}/${url}`, {

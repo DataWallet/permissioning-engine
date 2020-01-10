@@ -1,18 +1,60 @@
 import {Router} from 'express';
 import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
+import {send} from '@datawallet/bus-stop';
+import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
 import {createIfNotExists} from './models/user';
+import {createMany} from '../choices/models/choice';
+import {getAllByUserId} from '../use-cases/models/use-case';
 
 const router = Router();
+
+export async function handleUserLogin(req) {
+  const {userId, companyId, email} = req.user;
+  const user = await createIfNotExists({userId});
+
+  // on login users will be opted into/out of any use cases they
+  // haven't interacted with before.
+  const useCases = await getAllByUserId({companyId, userId});
+  const newUseCases = useCases
+    .filter(uc => uc.isOptedIn === null)
+    .map(uc => ({
+      ...uc,
+      isOptedIn: uc.defaultSetting,
+    }));
+
+  if (newUseCases.length) {
+    const messagesSendPromises = newUseCases.map(x =>
+      send(
+        UserChoiceChange.serialize({
+          userId,
+          companyId,
+          useCaseId: x.id,
+          email,
+          correlationId: req.traceId,
+          optIn: x.isOptedIn,
+        }),
+      ),
+    );
+    await Promise.all([
+      createMany({
+        userId,
+        companyId,
+        useCases: newUseCases,
+      }),
+      ...messagesSendPromises,
+    ]);
+  }
+
+  return user;
+}
 
 router.use(passport.authenticate('jwt', {session: false}));
 router.post(
   '/login',
-  wrapRoute(async (req, res) => {
-    const {userId} = req.user;
-    const response = await createIfNotExists({userId});
-    res.json(response);
-  }),
+  wrapRoute(async (req, res) =>
+    handleUserLogin(req).then(user => res.json(user)),
+  ),
 );
 
 export default router;
