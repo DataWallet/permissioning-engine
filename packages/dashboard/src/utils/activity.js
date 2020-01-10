@@ -1,4 +1,4 @@
-const keys = ['userId', 'createdAt', 'action', 'status', 'updatedAt', 'error'];
+const keys = ['userId', 'createdAt', 'action', 'updatedAt', 'error'];
 
 const buildCsv = activity => {
   const headers = keys.map(a => `"${a}"`).join(',');

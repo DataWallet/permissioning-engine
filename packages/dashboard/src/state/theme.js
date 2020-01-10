@@ -4,7 +4,10 @@ import makeTheme from '@datawallet/ui/theme';
 import debounce from 'lodash/debounce';
 import capitalize from 'lodash/capitalize';
 import * as R from 'ramda';
-import {identicalImages} from '@datawallet/common/browser/file-utils';
+import {
+  identicalImages,
+  getSHA512,
+} from '@datawallet/common/browser/file-utils';
 import {BRAND_S3_BUCKET} from '@datawallet/constants/urls';
 import Authentication from './authentication';
 import Notifications from './notifications';
@@ -125,6 +128,7 @@ export function useSyncedTheme() {
             ContentType: file.type,
             ContentLength: file.size,
             assetType: type,
+            sha512: await getSHA512(file),
           }),
         });
         const {signedPost} = await response.json();

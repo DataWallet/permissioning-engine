@@ -84,47 +84,13 @@ export default class ActivityTable extends React.Component {
                     }
                   : null;
 
-                if (a.useCaseId && a.optIn !== undefined) {
-                  return (
-                    <ActivityRow
-                      key={a.correlationId}
-                      columns={[
-                        a.userId,
-                        date,
-                        `${a.optIn ? 'opted into' : 'opted out of'} use case ${
-                          a.useCaseId
-                        }`,
-                        a.updatedAt,
-                        a.error,
-                        linkColumn,
-                      ]}
-                    />
-                  );
-                }
-
-                if (a.dataPointGroupIds) {
-                  return (
-                    <ActivityRow
-                      key={a.correlationId}
-                      columns={[
-                        a.userId,
-                        date,
-                        `requested to ${a.action} ${a.dataPointGroupIds.length} data points`,
-                        a.updatedAt,
-                        a.error,
-                        linkColumn,
-                      ]}
-                    />
-                  );
-                }
-
                 return (
                   <ActivityRow
                     key={a.correlationId}
                     columns={[
                       a.userId,
                       date,
-                      `requested a lookup of their data`,
+                      a.action,
                       a.updatedAt,
                       a.error,
                       linkColumn,

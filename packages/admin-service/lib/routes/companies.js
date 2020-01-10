@@ -56,7 +56,7 @@ router
   })
   .post('/upload-asset', async (req, res) => {
     const SIGNED_URL_EXPIRY = 600; // 10 minutes
-    const {assetType, ContentLength, ContentType} = req.body;
+    const {assetType, ContentLength, ContentType, sha512} = req.body;
 
     const signedPost = await getSignedPost({
       awsCredentials,
@@ -66,7 +66,7 @@ router
       Expires: SIGNED_URL_EXPIRY,
       Key: WELL_KNOWN_COMPANY_URLS.image(
         req.user.companyId,
-        `${assetType}-${new Date().getTime()}`,
+        `${assetType}-${sha512 || new Date().getTime()}`,
       ),
       acl: 'public-read',
     });
