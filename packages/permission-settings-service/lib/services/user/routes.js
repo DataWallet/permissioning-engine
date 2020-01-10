@@ -9,23 +9,21 @@ import {getAllByUserId} from '../use-cases/models/use-case';
 
 const router = Router();
 
-router.use(passport.authenticate('jwt', {session: false}));
-router.post(
-  '/login',
-  wrapRoute(async (req, res) => {
-    const {userId, companyId, email} = req.user;
-    const user = await createIfNotExists({userId});
+export async function handleUserLogin(req) {
+  const {userId, companyId, email} = req.user;
+  const user = await createIfNotExists({userId});
 
-    // on login users will be opted into/out of any use cases they
-    // haven't interacted with before.
-    const useCases = await getAllByUserId({companyId, userId});
-    const newUseCases = useCases
-      .filter(uc => uc.isOptedIn === null)
-      .map(uc => ({
-        ...uc,
-        isOptedIn: uc.defaultSetting,
-      }));
+  // on login users will be opted into/out of any use cases they
+  // haven't interacted with before.
+  const useCases = await getAllByUserId({companyId, userId});
+  const newUseCases = useCases
+    .filter(uc => uc.isOptedIn === null)
+    .map(uc => ({
+      ...uc,
+      isOptedIn: uc.defaultSetting,
+    }));
 
+  if (newUseCases.length) {
     const messagesSendPromises = newUseCases.map(x =>
       send(
         UserChoiceChange.serialize({
@@ -46,9 +44,17 @@ router.post(
       }),
       ...messagesSendPromises,
     ]);
+  }
 
-    res.json(user);
-  }),
+  return user;
+}
+
+router.use(passport.authenticate('jwt', {session: false}));
+router.post(
+  '/login',
+  wrapRoute(async (req, res) =>
+    handleUserLogin(req).then(user => res.json(user)),
+  ),
 );
 
 export default router;
