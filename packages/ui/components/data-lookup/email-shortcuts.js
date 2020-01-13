@@ -19,7 +19,12 @@ const EmailShortcuts = ({helpUrl}) => (
             outline
             width="100px"
             label={
-              <a href={helpUrl} target="blank" style={{textDecoration: 'none'}}>
+              <a
+                href={helpUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{textDecoration: 'none'}}
+              >
                 <FormattedText id="email.btn.help" />
               </a>
             }
@@ -29,7 +34,8 @@ const EmailShortcuts = ({helpUrl}) => (
         <Box direction="row">
           <a
             href="https://outlook.live.com/"
-            target="blank"
+            target="_blank"
+            rel="noopener noreferrer"
             style={{textDecoration: 'none'}}
           >
             <Button
@@ -42,7 +48,8 @@ const EmailShortcuts = ({helpUrl}) => (
 
           <a
             href="https://mail.google.com"
-            target="blank"
+            target="_blank"
+            rel="noopener noreferrer"
             style={{textDecoration: 'none'}}
           >
             <Button
