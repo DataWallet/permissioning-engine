@@ -9,6 +9,7 @@ export const CCPA_PI_TAGS = [
   'Professional & Employment',
   'Education',
   'Inferences (Derived Insights)',
+  'Other',
 ];
 
 export const THIRD_PARTY_CATEGORIES = [
