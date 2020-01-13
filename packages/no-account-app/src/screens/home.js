@@ -22,8 +22,8 @@ const HomeContainer = ({history}) => {
     <>
       <Exit companyUrl={homePageUrl} />
       <Home
-        companyName={name}
-        companyUrl={homePageUrl}
+        companyName={name || ''}
+        companyUrl={homePageUrl || ''}
         companySettings={{
           address,
           city,
