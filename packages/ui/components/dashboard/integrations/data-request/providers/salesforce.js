@@ -279,14 +279,14 @@ export function LookupRequests({
           size="medium"
           weight={500}
           id={`${LookupBaseId}.select-success-column-title`}
-          defaultMessage="TODO: __data found__ title"
+          defaultMessage="Choose a __data found__ column"
           as={Markdown}
         />
         <FormattedText
           size="medium"
           color="dark-2"
           id={`${LookupBaseId}.select-success-column-description`}
-          defaultMessage="TODO: data found desc"
+          defaultMessage="Drag tickets here to indicate to the user that their data has been found and uploaded"
         />
         <Box pad={{top: 'medium'}}>
           <AutoComplete
@@ -307,14 +307,14 @@ export function LookupRequests({
           size="medium"
           weight={500}
           id={`${LookupBaseId}.select-failure-column-title`}
-          defaultMessage="TODO: __data not found__ title"
+          defaultMessage="Choose a __data not found__ column"
           as={Markdown}
         />
         <FormattedText
           size="medium"
           color="dark-2"
           id={`${LookupBaseId}.select-failure-column-description`}
-          defaultMessage="TODO: data not found desc"
+          defaultMessage="Drag tickets here to tell the user that you weren't able to find any information on them"
         />
         <Box pad={{top: 'medium'}}>
           <AutoComplete
