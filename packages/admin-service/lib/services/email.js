@@ -1,15 +1,29 @@
-import {readdirSync} from 'fs';
+import nodemailer from 'nodemailer';
 import debug from 'debug';
-import {join, resolve} from 'path';
-import Email from 'email-templates';
-import {email as emailSecrets} from '../config';
-import {EMAIL_TYPES, updateSentAt} from '../models/user-emails-sent';
+import differenceInHours from 'date-fns/differenceInHours';
+import {isTest, isLive} from '@datawallet/constants/environment';
+import getEmailTemplateFromS3 from '@datawallet/common/node/aws/get-s3-email-template';
+import replaceTemplate from '@datawallet/common/utils/replace-email-template';
+import {email as emailSecrets, aws} from '../config';
+import {
+  getAllByUserId,
+  updateSentAt,
+  EMAIL_TYPES,
+} from '../models/user-emails-sent';
+import {findUser} from '../models/user';
+
+const awsCredentials = isLive
+  ? {}
+  : {
+      accessKeyId: aws.accessKeyId,
+      secretAccessKey: aws.secretAccessKey,
+    };
 
 const log = debug('admin-service:services:email');
 
 const FROM = 'noreply@datawallet.com';
 
-const transport = {
+const transporter = nodemailer.createTransport({
   logger: true,
   host: emailSecrets.url,
   port: 465,
@@ -18,80 +32,80 @@ const transport = {
     user: emailSecrets.user,
     pass: emailSecrets.password,
   },
-};
-
-const templates = readdirSync(join(__dirname, 'emails')).reduce(
-  (acc, fileName) => {
-    const template = fileName.split('.')[0];
-    acc[template] = join(__dirname, 'emails', fileName);
-    return acc;
-  },
-  {},
-);
-
-log(
-  `Loaded ${Object.keys(templates).length} email templates (${Object.keys(
-    templates,
-  ).join(', ')})`,
-);
-
-const email = new Email({
-  message: {},
-  views: {
-    root: resolve(__dirname, 'emails'),
-    options: {
-      extension: 'hbs',
-    },
-  },
-  juice: true,
-  juiceResources: {
-    preserveInportant: true,
-    webResources: {
-      relativeTo: join(__dirname, 'emails', 'static'),
-    },
-  },
-  send: true, // USE THIS TO SEND IN DEV MODE
-  preview: false,
-  transport,
 });
+
+const TEMPLATES = {
+  [EMAIL_TYPES.INVITE]: 'invite-team-member.html',
+  [EMAIL_TYPES.RESET_PASSWORD]: 'reset-password.html',
+};
 
 /**
  *
- * @param {{
- * to: string
- * template: string
- * from?: string
- * variables?: {[x: string]: any}
- * type: keyof EMAIL_TYPES
- * userId: string
- * }} param0
+ * @param {{ userId: string, type: keyof EMAIL_TYPES, subject: string, data?: {}}} param0
+ * @param {any} spy
  */
-export default async function sendEmail({
-  to,
-  template,
-  from,
-  variables = {},
-  type,
-  userId,
-}) {
-  if (type && !EMAIL_TYPES[type]) {
-    throw new Error(`Unknown type ${type}`);
-  }
-  if (!templates[template]) {
-    throw new Error(`Unknown template ${template}`);
+export default async function sendEmail(
+  {userId, type, subject, data},
+  spy = null,
+) {
+  if (
+    ![userId, type, subject].every(x => typeof x === 'string' && x.length > 0)
+  ) {
+    throw new Error(
+      `Missing proper options expected { userId: string, type: string, subject: string, data: {}}, received: ${JSON.stringify(
+        {userId, type, subject, data},
+      )}`,
+    );
   }
 
-  return email
-    .send({
-      template,
-      locals: variables,
-      message: {
-        from: from || FROM,
-        to,
+  const user = await findUser({
+    id: userId,
+  });
+
+  if (!user) {
+    throw new Error(`User not found with id ${userId}`);
+  }
+
+  const emailsGuard = await getAllByUserId(userId);
+
+  // put a good hour threshhold before resent identical emails?
+  const sentRecently = emailsGuard.find(x => x.type === type);
+  if (sentRecently && differenceInHours(new Date(), sentRecently.sentAt) < 1) {
+    log(`skip! reason: too fast (${userId}, ${type})`);
+    return Promise.resolve();
+  }
+
+  if (isTest) {
+    if (spy) {
+      spy({to: user.email, type, subject, data});
+    }
+    log(`skip! reason: isTest (${userId}, ${type})`);
+    return Promise.resolve();
+  }
+
+  const Key = `permissioning-engine/admin/${TEMPLATES[type]}`;
+  const html = replaceTemplate(
+    await getEmailTemplateFromS3({Key, awsCredentials}),
+    data,
+  );
+
+  return new Promise((resolve, reject) => {
+    transporter.sendMail(
+      {
+        subject,
+        html,
+        to: user.email,
+        from: FROM,
       },
-    })
-    .then(async result => {
-      await updateSentAt(userId, type);
-      return result;
-    });
+      (error, info) => {
+        if (error) {
+          return reject(error);
+        }
+        return resolve(info);
+      },
+    );
+  }).then(async result => {
+    await updateSentAt(userId, type);
+    return result;
+  });
 }

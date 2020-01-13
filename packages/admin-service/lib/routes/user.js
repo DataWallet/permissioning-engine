@@ -1,6 +1,5 @@
 import {Router} from 'express';
 import uniq from 'lodash/uniq';
-import differenceInHours from 'date-fns/differenceInHours';
 import {
   PERMISSIONS,
   ROLES,
@@ -21,8 +20,6 @@ import {
 import jwtAuthenticate from '../utils/jwt-authenticate';
 import hasPermission from '../utils/has-permission';
 import {setPermissions} from '../models/permissions';
-import {findById as getCompanyById} from '../models/company';
-import {getByUserIdAndType, EMAIL_TYPES} from '../models/user-emails-sent';
 import sendEmail from '../services/email';
 
 const router = Router();
@@ -81,27 +78,15 @@ router
       });
     }
 
-    const alreadySent = await getByUserIdAndType(user.id, EMAIL_TYPES.INVITE);
-    if (alreadySent) {
-      const {sentAt} = alreadySent;
-      if (differenceInHours(sentAt, new Date()) < 1) {
-        // TODO: we silently ignore the repeat?
-        return;
-      }
-    }
-
-    const company = await getCompanyById(req.user.companyId);
     await sendEmail({
-      to: email,
-      from: `no-reply@datawallet.com`,
-      template: 'invite-member',
-      variables: {
-        company,
-        user,
-        registrationLink: `${DASHBOARD_FRONT_END_URL}/join/${user.confirmToken}`,
-      },
-      type: EMAIL_TYPES.INVITE,
       userId: user.id,
+      type: 'INVITE',
+      subject: 'Invitation to collaborate on Datawallet',
+      data: {
+        name: req.user.name,
+        email: req.user.email,
+        confirmUrl: `${DASHBOARD_FRONT_END_URL}/join/${user.confirmToken}`,
+      },
     });
 
     res.status(204).send();

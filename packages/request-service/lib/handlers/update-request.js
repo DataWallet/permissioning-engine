@@ -34,7 +34,12 @@ export async function sendRelevantEmail(request) {
   let body;
   if (status !== CONFIRMED) {
     const link = `${noAccountFrontendURL}/confirm-identity/${request.id}?cid=${request.companyId}`;
-    body = await continueFormEmail(link, request.date, request.companyId);
+    body = await continueFormEmail({
+      user: request,
+      link,
+      date: request.date,
+      companyId: request.companyId,
+    });
   } else if (
     requestStatus === STATUSES.DATA_FOUND ||
     requestStatus === STATUSES.DOWNLOAD_READY
@@ -76,7 +81,11 @@ export async function sendRelevantEmail(request) {
     //   request.companyId,
     // );
   } else if (requestStatus === STATUSES.PENDING) {
-    body = await pendingEmail(request.date, request.companyId);
+    body = await pendingEmail({
+      user: request,
+      date: request.date,
+      companyId: request.companyId,
+    });
   } else {
     // TODO: only send if the company allows us to. skip for now
     // body = await noDataEmail(request.date, request.companyId);
@@ -88,7 +97,7 @@ export async function sendRelevantEmail(request) {
 
   await sendEmail({
     to: email,
-    subject: 'Your data lookup',
+    subject: 'Your data request',
     body,
   });
 }

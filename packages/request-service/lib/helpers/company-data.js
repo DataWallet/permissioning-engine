@@ -4,11 +4,21 @@ import {
   WELL_KNOWN_COMPANY_URLS,
 } from '@datawallet/constants/urls';
 
+const TEMP_COMPANY_URLS = {
+  // TODO: add admin settings to set that up later.
+  homePageUrl: 'https://www.americanhomes4rent.com',
+  helpUrl: 'https://www.americanhomes4rent.com/contact',
+};
+
 export default async function getPublicData(companyId) {
   const publicData = await fetch(
     `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.publicData(
       companyId,
     )}`,
   ).then(x => x.json());
-  return publicData;
+
+  return {
+    ...TEMP_COMPANY_URLS,
+    ...publicData,
+  };
 }
