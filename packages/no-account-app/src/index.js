@@ -24,11 +24,15 @@ if (!isLive) {
 }
 
 export default function Root({messages}) {
+  const locales = navigator.languages.map(x => x.substring(0, 2));
+  const locale = locales.find(l => Object.keys(messages).includes(l));
+
   return (
     <Router>
       <IntlProvider
-        messages={messages[navigator.language]}
-        locale={navigator.language}
+        messages={messages[locale]}
+        defaultLocale="en"
+        locale={locale}
         onError={() => {}}
       >
         <Company.Provider>
