@@ -48,6 +48,13 @@
       "bucketPrefix": "admin-docs",
       "buildDirectory": "./admin-docs",
       "buildCommand": "node -r esm ./packages/admin-service/node_modules/.bin/swagger-jsdoc --definition ./packages/admin-service/lib/routes/webhooks/swagger-definition.js ./packages/admin-service/lib/routes/webhooks/webhook.js && yarn spectacle --target-dir ./admin-docs swagger.json"
+    },
+    {
+      "type": "website",
+      "bucketPrefix": "permissioning-engine-storybook",
+      "buildDirectory": "./packages/storybook/.build",
+      "buildCommand": "npm run --prefix ./packages/storybook build",
+      "buildVariables": {}
     }
   ],
   "services": [
