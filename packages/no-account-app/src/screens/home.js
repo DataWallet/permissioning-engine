@@ -13,7 +13,9 @@ const HomeContainer = ({history}) => {
     phone,
     serviceHours,
     zip,
+    email,
     homePageUrl,
+    helpUrl,
   } = publicData;
 
   return (
@@ -27,10 +29,12 @@ const HomeContainer = ({history}) => {
           city,
           state,
           zip,
+          helpUrl,
         }}
         companyContactInfo={{
           phone,
           serviceHours,
+          email,
         }}
         onRequestForm={() => history.push('/request-form')}
         onExisting={() => history.push('/existing')}

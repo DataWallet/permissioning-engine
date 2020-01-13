@@ -6,8 +6,11 @@ import FormField from '../../../components/form-field';
 
 export default function Form({
   companyName,
+  homePageUrl,
   phone,
+  email,
   serviceHours,
+  helpUrl,
   address,
   city,
   state,
@@ -29,6 +32,14 @@ export default function Form({
           value={companyName}
           disabled
           onChange={onInputChange}
+        />
+        <FormField
+          placeholder="Home page"
+          value={homePageUrl}
+          name="homePageUrl"
+          disabled={fetching}
+          onChange={onInputChange}
+          flex="grow"
         />
       </Box>
       <Box gap="medium">
@@ -56,8 +67,26 @@ export default function Form({
             flex="grow"
           />
         </Box>
+        <Box direction="column" gap="medium">
+          <FormField
+            placeholder="Customer contact email"
+            value={email}
+            name="email"
+            disabled={fetching}
+            onChange={onInputChange}
+            flex="grow"
+          />
+          <FormField
+            placeholder="Help page"
+            value={helpUrl}
+            name="helpUrl"
+            disabled={fetching}
+            onChange={onInputChange}
+            flex="grow"
+          />
+        </Box>
       </Box>
-      <Box gap="medium" pad={{top: 'large'}}>
+      <Box gap="medium" pad={{top: 'small'}}>
         <FormattedText
           id="account-settings.company-info"
           defaultMessage="Mailing address"
@@ -109,6 +138,9 @@ Form.defaultProps = {
   city: '',
   state: '',
   zip: '',
+  homePageUrl: '',
+  email: '',
+  helpUrl: '',
 };
 
 Form.propTypes = {
@@ -119,6 +151,9 @@ Form.propTypes = {
   city: PropTypes.string,
   state: PropTypes.string,
   zip: PropTypes.string,
+  homePageUrl: PropTypes.string,
+  email: PropTypes.string,
+  helpUrl: PropTypes.string,
   onInputChange: PropTypes.func.isRequired,
   fetching: PropTypes.bool.isRequired,
 };

@@ -1,3 +1,5 @@
+/* eslint-disable react/no-array-index-key */
+
 import React from 'react';
 import PropTypes from 'prop-types';
 import {Box, ResponsiveContext, Text} from 'grommet';
@@ -17,12 +19,27 @@ function ContactSection({id, defaultMessage, rows}) {
         weight={500}
         margin={{bottom: 'small'}}
       />
-      {rows.map((row, i) => (
-        // eslint-disable-next-line react/no-array-index-key
-        <Text key={i} color="dark-2" wordBreak="break-all">
-          {row}
-        </Text>
-      ))}
+      {rows.map((row, i) => {
+        if (!row || (typeof row === 'object' && !row.text)) {
+          return <></>;
+        }
+
+        if (row && row.text) {
+          return (
+            <a href={row.link}>
+              <Text key={i} color="dark-2" wordBreak="break-all">
+                {row.text}
+              </Text>
+            </a>
+          );
+        }
+
+        return (
+          <Text key={i} color="dark-2" wordBreak="break-all">
+            {row}
+          </Text>
+        );
+      })}
     </Box>
   );
 }
@@ -37,8 +54,8 @@ const Home = ({
   companyName,
   onRequestForm,
   onExisting,
-  companySettings,
-  companyContactInfo,
+  companySettings = {},
+  companyContactInfo = {},
   companyUrl,
 }) => {
   return (
@@ -105,18 +122,21 @@ const Home = ({
                     id="home.write-to-us"
                     defaultMessage="Write to us"
                     rows={[
-                      companyName,
+                      {
+                        text: companyName,
+                        link: companySettings.helpUrl || companyUrl,
+                      },
                       companySettings.address,
-                      // TODO: handle both email and physical address
-                      // `${companySettings.city}, ${companySettings.state} ${companySettings.zip}`,
+                      `${companySettings.city}, ${companySettings.state} ${companySettings.zip}`,
                     ]}
                   />
                   <ContactSection
                     id="home.call-us"
-                    defaultMessage="Call us"
+                    defaultMessage="Contact us"
                     rows={[
                       companyContactInfo.phone,
                       companyContactInfo.serviceHours,
+                      companyContactInfo.email,
                     ]}
                   />
                 </Box>
