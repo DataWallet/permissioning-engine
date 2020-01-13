@@ -75,6 +75,7 @@ const ConfirmIdentityContainer = ({history, match}) => {
       addresses={addresses}
       onRequestDownload={onContinue(ACTIONS.DOWNLOAD)}
       onRequestDeletion={onContinue(ACTIONS.DELETE)}
+      onCategoriesDownload={onContinue(ACTIONS.LOOKUP)}
       onConfirmEmail={askEmailVerification}
       onConfirmPhone={onConfirmPhone}
       onRemoveEmail={onRemoveEmail}

@@ -1,5 +1,4 @@
 import React from 'react';
-import styled from 'styled-components';
 import {Box, Markdown} from 'grommet';
 import {string, func} from 'prop-types';
 import CodeSnippet from '../../../../code-snippet';
@@ -7,21 +6,7 @@ import ClipboardField from '../../../../clipboard';
 import FormField from '../../../../form-field';
 import FormattedText from '../../../../formatted-text';
 
-const Section = styled(Box).attrs(() => ({
-  pad: 'large',
-  border: {side: 'bottom', color: 'light-3'},
-  overflow: 'visible',
-}))`
-  > :first-child {
-    font-weight: 500;
-    strong {
-      text-decoration: underline;
-    }
-  }
-  &:last-child {
-    border: none;
-  }
-`;
+import {Section, DataCategoryDescription} from './common';
 
 const DownloadBaseId = `integrations.providers.webhooks.download`;
 
@@ -196,19 +181,13 @@ export function LookupRequests({
 }) {
   return (
     <Box>
+      <DataCategoryDescription id={LookupBaseId} />
       <Section>
-        <FormattedText
-          size="medium"
-          weight={500}
-          id={`${LookupBaseId}.select-board-title`}
-          defaultMessage="Setup __lookup requests__ webhook"
-          as={Markdown}
-        />
         <FormattedText
           size="medium"
           color="dark-2"
           id={`${LookupBaseId}.select-board-description`}
-          defaultMessage="Choose which URL you’d like us to `POST` Lookup Requests to."
+          defaultMessage="Choose which URL you’d like us to `POST` Data Category Lookup Requests to."
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>

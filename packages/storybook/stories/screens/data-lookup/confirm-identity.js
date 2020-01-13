@@ -46,6 +46,7 @@ storiesOf('Screens/Data Lookup', module)
         identity={{firstName: 'Steve', lastName: 'Rogers'}}
         onRequestDeletion={action('delete')}
         onRequestDownload={action('download')}
+        onCategoriesDownload={action('lookup')}
         onConfirmEmail={action('confirm email')}
         onConfirmPhone={action('confirm phone')}
         onRemoveEmail={action('remove email')}
@@ -64,6 +65,7 @@ storiesOf('Screens/Data Lookup', module)
         identity={{firstName: 'Julia', lastName: 'Roberts'}}
         onRequestDeletion={action('delete')}
         onRequestDownload={action('download')}
+        onCategoriesDownload={action('lookup')}
         onConfirmEmail={action('confirm email')}
         onConfirmPhone={action('confirm phone')}
         onRemoveEmail={action('remove email')}

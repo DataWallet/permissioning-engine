@@ -1,13 +1,18 @@
 import {readFileSync} from 'fs';
 import {resolve, join} from 'path';
 import dotenv from 'dotenv';
+import {isTest} from '@datawallet/constants/environment';
 
-dotenv.config({
-  path: resolve(join(__dirname, '..', '.env-template')),
-});
-dotenv.config({
-  path: resolve(join(__dirname, '..', '.env')),
-});
+if (isTest) {
+  dotenv.config({
+    path: resolve(join(__dirname, '..', '.env-template')),
+  });
+} else {
+  dotenv.config({
+    path: resolve(join(__dirname, '..', '.env')),
+  });
+}
+
 const {
   ADMIN_SERVICE_URL,
   DASHBOARD_FRONT_END_URL,

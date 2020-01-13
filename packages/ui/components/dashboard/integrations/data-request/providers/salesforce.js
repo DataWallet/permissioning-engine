@@ -1,24 +1,10 @@
 import React from 'react';
-import styled from 'styled-components';
 import {Box, Markdown} from 'grommet';
 import {func, arrayOf, shape, string, bool} from 'prop-types';
 import AutoComplete from '../../../../select';
 import FormattedText from '../../../../formatted-text';
 import FormField from '../../../../form-field';
-
-const Section = styled(Box).attrs(() => ({
-  pad: 'large',
-  border: {side: 'bottom', color: 'light-3'},
-  overflow: 'visible',
-}))`
-  > :first-child strong {
-    text-decoration: underline;
-    font-weight: 500;
-  }
-  &:last-child {
-    border: none;
-  }
-`;
+import {Section, DataCategoryDescription} from './common';
 
 const DownloadBaseId = `integrations.providers.salesforce.download`;
 export function DownloadRequests({
@@ -236,12 +222,13 @@ export function LookupRequests({
 }) {
   return (
     <Box>
+      <DataCategoryDescription id={LookupBaseId} />
       <Section>
         <FormattedText
           size="medium"
           weight={500}
           id={`${LookupBaseId}.select-board-title`}
-          defaultMessage="Send __lookup requests__ to board"
+          defaultMessage="Send __data category lookup requests__ to board"
           as={Markdown}
         />
         <FormattedText
@@ -292,14 +279,14 @@ export function LookupRequests({
           size="medium"
           weight={500}
           id={`${LookupBaseId}.select-success-column-title`}
-          defaultMessage="TODO: __data found__ title"
+          defaultMessage="Choose a __data found__ column"
           as={Markdown}
         />
         <FormattedText
           size="medium"
           color="dark-2"
           id={`${LookupBaseId}.select-success-column-description`}
-          defaultMessage="TODO: data found desc"
+          defaultMessage="Drag tickets here to indicate to the user that their data has been found and uploaded"
         />
         <Box pad={{top: 'medium'}}>
           <AutoComplete
@@ -320,14 +307,14 @@ export function LookupRequests({
           size="medium"
           weight={500}
           id={`${LookupBaseId}.select-failure-column-title`}
-          defaultMessage="TODO: __data not found__ title"
+          defaultMessage="Choose a __data not found__ column"
           as={Markdown}
         />
         <FormattedText
           size="medium"
           color="dark-2"
           id={`${LookupBaseId}.select-failure-column-description`}
-          defaultMessage="TODO: data not found desc"
+          defaultMessage="Drag tickets here to tell the user that you weren't able to find any information on them"
         />
         <Box pad={{top: 'medium'}}>
           <AutoComplete
