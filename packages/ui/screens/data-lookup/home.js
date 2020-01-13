@@ -128,7 +128,9 @@ const Home = ({
                         link: companySettings.helpUrl || companyUrl,
                       },
                       companySettings.address,
-                      `${companySettings.city}, ${companySettings.state} ${companySettings.zip}`,
+                      companySettings.city
+                        ? `${companySettings.city}, ${companySettings.state} ${companySettings.zip}`
+                        : null,
                     ]}
                   />
                   <ContactSection
