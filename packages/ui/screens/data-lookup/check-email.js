@@ -14,7 +14,6 @@ const CheckEmail = ({email, helpUrl}) => {
           <Box pad={{horizontal: 'large'}}>
             <FormattedText
               id="check.new.title"
-              defaultMessage="Check your primary email inbox"
               margin={{bottom: 'small'}}
               size="2em"
               weight="bold"
@@ -24,7 +23,6 @@ const CheckEmail = ({email, helpUrl}) => {
             </Text>
             <FormattedText
               id="check.new.subtitle"
-              defaultMessage="We’ve sent you a confirmation link to begin the process of verifying your identity. Please be sure to check your spam folder too."
               size="large"
               color="dark-2"
             />

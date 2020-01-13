@@ -39,17 +39,11 @@ const EmailForm = ({emails, errors, setEmails, readOnly}) => {
               <Box pad="large">
                 <FormattedText
                   id="email.title"
-                  defaultMessage="Email address"
                   margin={{bottom: 'small'}}
                   size="21px"
                   weight={500}
                 />
-                <FormattedText
-                  id="email.subtitle"
-                  defaultMessage="We need your email to check if we have data associated with it. You’ll need to verify each email address you send us."
-                  size="14px"
-                  color="dark-2"
-                />
+                <FormattedText id="email.subtitle" size="14px" color="dark-2" />
               </Box>
 
               <Box
@@ -59,7 +53,6 @@ const EmailForm = ({emails, errors, setEmails, readOnly}) => {
               >
                 <FormattedText
                   id="email.primary"
-                  defaultMessage="Use your primary email to check in on the progress of your request."
                   size="14px"
                   weight={500}
                   color="dark-1"

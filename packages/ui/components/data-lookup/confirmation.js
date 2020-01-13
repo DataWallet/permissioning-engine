@@ -66,7 +66,6 @@ const ConfirmButton = ({isSent, ...props}) => (
     label={
       <FormattedText
         id={isSent ? 'container.btn.resend' : 'container.btn.confirm'}
-        defaultMessage={isSent ? 'Resend' : 'Confirm'}
         color={isSent ? 'dark-2' : 'light-1'}
       />
     }

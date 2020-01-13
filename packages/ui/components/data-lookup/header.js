@@ -11,14 +11,12 @@ const Header = () => (
       <Box pad="large">
         <FormattedText
           id="activity.title"
-          defaultMessage="Your data request"
           margin={{bottom: 'medium'}}
           size="2em"
           weight={500}
         />
         <FormattedText
           id="activity.subtitle"
-          defaultMessage="Please submit the below information so we can begin the process of verifying your identity."
           size="large"
           color="dark-2"
           margin={{bottom: 'medium'}}

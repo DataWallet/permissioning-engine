@@ -116,15 +116,9 @@ const AddressForm = ({addresses, errors, setAddresses, readOnly}) => {
           {readOnly.length === 0 && (
             <Box pad="large">
               <Box direction="row" align="center" margin={{bottom: 'small'}}>
-                <FormattedText
-                  id="address.title"
-                  defaultMessage="Address"
-                  size="21px"
-                  weight={500}
-                />
+                <FormattedText id="address.title" size="21px" weight={500} />
                 <FormattedText
                   id="address.optional"
-                  defaultMessage="(optional)"
                   size="21px"
                   color="dark-2"
                   weight={500}
@@ -132,12 +126,7 @@ const AddressForm = ({addresses, errors, setAddresses, readOnly}) => {
                 />
               </Box>
 
-              <FormattedText
-                id="address.subtitle"
-                defaultMessage="We’ll compare your verified contact details against the addresses you provide, to verify you are eligible to submit a data request."
-                size="14px"
-                color="dark-2"
-              />
+              <FormattedText id="address.subtitle" size="14px" color="dark-2" />
             </Box>
           )}
 

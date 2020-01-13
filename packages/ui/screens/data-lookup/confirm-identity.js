@@ -117,17 +117,12 @@ const ConfirmIdentity = ({
   }
 
   let titleId = 'confirm.title.unconfirmed';
-  let message =
-    'To continue your data request please confirm all contact details below';
+
   if (isReady) {
     if (signed) {
       titleId = 'confirm.title.signed';
-      message =
-        'Looks good! Press either button to start the process. It can take up to 45 days.';
     } else {
       titleId = 'confirm.title.unsigned';
-      message =
-        'Read the declaration below and indicate your agreement to continue.';
     }
   }
 
@@ -139,7 +134,6 @@ const ConfirmIdentity = ({
           <Box pad={{horizontal: 'large'}}>
             <FormattedText
               id={titleId}
-              defaultMessage={message}
               margin={{bottom: 'medium'}}
               size="2em"
               weight="bold"
@@ -147,7 +141,6 @@ const ConfirmIdentity = ({
             {showWarning && (
               <FormattedText
                 id="confirm.warning"
-                defaultMessage="In order to start a request, please provide at least {MIN_DATA_POINTS} identifiable pieces of information by clicking the + button below. (Two of the same type, like email, counts as 2 pieces.)"
                 values={{MIN_DATA_POINTS}}
                 margin={{bottom: 'medium'}}
                 color="primary"
@@ -165,10 +158,7 @@ const ConfirmIdentity = ({
                   checked={signed}
                   onChange={() => setSigned(currentValue => !currentValue)}
                 />
-                <FormattedText
-                  id="modal.confirm.double"
-                  defaultMessage="I hereby declare under penalty of perjury that I am the consumer whose personal information is the subject of the request."
-                />
+                <FormattedText id="modal.confirm.double" />
               </Box>
             )}
             <Box direction="row" gap="medium">
@@ -178,11 +168,7 @@ const ConfirmIdentity = ({
                 onClick={isReady && signed ? onRequestDeletion : null}
                 width="50%"
                 label={
-                  <FormattedText
-                    id="confirm.btn.delete"
-                    defaultMessage="Start a delete request"
-                    color="light-1"
-                  />
+                  <FormattedText id="confirm.btn.delete" color="light-1" />
                 }
               />
               <Button
@@ -191,11 +177,7 @@ const ConfirmIdentity = ({
                 onClick={isReady && signed ? onRequestDownload : null}
                 width="50%"
                 label={
-                  <FormattedText
-                    id="confirm.btn.download"
-                    defaultMessage="Start a download request"
-                    color="light-1"
-                  />
+                  <FormattedText id="confirm.btn.download" color="light-1" />
                 }
               />
             </Box>
@@ -206,21 +188,13 @@ const ConfirmIdentity = ({
                 onClick={isReady && signed ? onCategoriesDownload : null}
                 width="100%"
                 label={
-                  <FormattedText
-                    id="confirm.btn.lookup"
-                    defaultMessage="Start a categories of information request"
-                    color="light-1"
-                  />
+                  <FormattedText id="confirm.btn.lookup" color="light-1" />
                 }
               />
             </Box>
             {isReady && (
               <Box pad={{top: 'medium'}}>
-                <FormattedText
-                  id="modal.confirm.disclaimer"
-                  size="small"
-                  defaultMessage="Disclaimer: you might not be able to download all of your data successfully if you request a data deletion first."
-                />
+                <FormattedText id="modal.confirm.disclaimer" size="small" />
               </Box>
             )}
           </Box>
@@ -258,22 +232,12 @@ const ConfirmIdentity = ({
           items={[
             {
               id: 'add-email',
-              label: (
-                <FormattedText
-                  id="confirm-identity.add-more.email"
-                  defaultMessage="Add email"
-                />
-              ),
+              label: <FormattedText id="confirm-identity.add-more.email" />,
               onClick: () => setShowModalFor('email'),
             },
             {
               id: 'add-phone',
-              label: (
-                <FormattedText
-                  id="confirm-identity.add-more.phone"
-                  defaultMessage="Add phone number"
-                />
-              ),
+              label: <FormattedText id="confirm-identity.add-more.phone" />,
               onClick: () => setShowModalFor('phone'),
             },
             // {
@@ -281,7 +245,7 @@ const ConfirmIdentity = ({
             //   label: (
             //     <FormattedText
             //       id="confirm-identity.add-more.address"
-            //       defaultMessage="Add address"
+            //
             //     />
             //   ),
             //   onClick: () => setShowModalFor('address'),
@@ -298,7 +262,6 @@ const ConfirmIdentity = ({
           renderHeader={() => (
             <FormattedText
               id="confirm-identity.add-more.title"
-              defaultMessage="Add a new {showModalFor} entry to your data lookup"
               values={{showModalFor}}
               margin={{bottom: 'medium'}}
               size="2em"

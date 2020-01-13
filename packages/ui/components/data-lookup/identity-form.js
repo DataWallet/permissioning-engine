@@ -52,20 +52,10 @@ const IdentityForm = ({identity, errors, setIdentity}) => {
         <Box width="606px">
           <Box pad="large">
             <Box direction="row" align="center" margin={{bottom: 'small'}}>
-              <FormattedText
-                id="identity.title"
-                defaultMessage="Identity"
-                size="21px"
-                weight={500}
-              />
+              <FormattedText id="identity.title" size="21px" weight={500} />
             </Box>
 
-            <FormattedText
-              id="identity.subtitle"
-              defaultMessage="We’ll compare your verified contact details to verify you are eligible to submit a data request."
-              size="14px"
-              color="dark-2"
-            />
+            <FormattedText id="identity.subtitle" size="14px" color="dark-2" />
           </Box>
           <Box pad="large" border={{side: 'top', color: 'dark-4'}}>
             <FieldGroup margin={{bottom: 'small'}}>
@@ -89,11 +79,7 @@ const IdentityForm = ({identity, errors, setIdentity}) => {
             </FieldGroup>
             {Object.values(errors).some(Boolean) && (
               <Box pad={{left: 'small'}}>
-                <FormattedText
-                  id="identity.error"
-                  defaultMessage="Both your first name and last name are required."
-                  color="alert"
-                />
+                <FormattedText id="identity.error" color="alert" />
               </Box>
             )}
           </Box>

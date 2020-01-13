@@ -14,7 +14,6 @@ const CheckExisting = ({email, helpUrl}) => {
           <Box pad={{horizontal: 'large'}}>
             <FormattedText
               id="check.existing.title"
-              defaultMessage="Check your email inbox"
               margin={{bottom: 'small'}}
               size="2em"
               weight="bold"
@@ -24,7 +23,6 @@ const CheckExisting = ({email, helpUrl}) => {
             </Text>
             <FormattedText
               id="check.existing.subtitle"
-              defaultMessage="If your email is registered, you will receive a secure link to manage your data. Please be sure to check your spam folder too."
               size="large"
               color="dark-2"
             />
