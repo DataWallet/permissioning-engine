@@ -1,23 +1,9 @@
 import React from 'react';
-import styled from 'styled-components';
 import {Box, Markdown} from 'grommet';
 import {func, arrayOf, shape, string, bool} from 'prop-types';
 import AutoComplete from '../../../../select';
 import FormattedText from '../../../../formatted-text';
-
-const Section = styled(Box).attrs(() => ({
-  pad: 'large',
-  border: {side: 'bottom', color: 'light-3'},
-  overflow: 'visible',
-}))`
-  > :first-child strong {
-    text-decoration: underline;
-    font-weight: 500;
-  }
-  &:last-child {
-    border: none;
-  }
-`;
+import {Section, DataCategoryDescription} from './common';
 
 const DownloadBaseId = `integrations.providers.trello.download`;
 export function DownloadRequests({
@@ -313,6 +299,7 @@ export function LookupRequests({
 }) {
   return (
     <Box>
+      <DataCategoryDescription id={LookupBaseId} />
       <Section>
         <FormattedText
           size="medium"
@@ -325,7 +312,7 @@ export function LookupRequests({
           size="medium"
           color="dark-2"
           id={`${LookupBaseId}.select-board-description`}
-          defaultMessage="Choose which Trello board you’d like to send Lookup Requests to."
+          defaultMessage="Choose which Trello board you’d like to send Data Category Lookup Requests to."
         />
         <Box pad={{top: 'medium'}}>
           <AutoComplete
@@ -353,7 +340,7 @@ export function LookupRequests({
           size="medium"
           color="dark-2"
           id={`${LookupBaseId}.select-initial-column-description`}
-          defaultMessage="Your lookup request tickets will be sent directly to this column. (ie backlog)."
+          defaultMessage="Your data category lookup request tickets will be sent directly to this column. (ie backlog)."
         />
         <Box pad={{top: 'medium'}}>
           <AutoComplete

@@ -1,24 +1,10 @@
 import React from 'react';
-import styled from 'styled-components';
 import {Box, Markdown} from 'grommet';
 import {func, arrayOf, shape, string, bool} from 'prop-types';
 import AutoComplete from '../../../../select';
 import FormattedText from '../../../../formatted-text';
 import FormField from '../../../../form-field';
-
-const Section = styled(Box).attrs(() => ({
-  pad: 'large',
-  border: {side: 'bottom', color: 'light-3'},
-  overflow: 'visible',
-}))`
-  > :first-child strong {
-    text-decoration: underline;
-    font-weight: 500;
-  }
-  &:last-child {
-    border: none;
-  }
-`;
+import {Section, DataCategoryDescription} from './common';
 
 const DownloadBaseId = `integrations.providers.salesforce.download`;
 export function DownloadRequests({
@@ -236,12 +222,13 @@ export function LookupRequests({
 }) {
   return (
     <Box>
+      <DataCategoryDescription id={LookupBaseId} />
       <Section>
         <FormattedText
           size="medium"
           weight={500}
           id={`${LookupBaseId}.select-board-title`}
-          defaultMessage="Send __lookup requests__ to board"
+          defaultMessage="Send __data category lookup requests__ to board"
           as={Markdown}
         />
         <FormattedText

@@ -447,6 +447,7 @@ The user with id ${userId} has requested a data deletion for the following endpo
   - Datawallet Data Object ID: \`${id}\``,
       )
       .join(''),
+    lookupData: lookupDataString,
     now: new Date().toUTCString(),
   });
 
