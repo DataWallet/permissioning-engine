@@ -47,7 +47,8 @@ function ContactSection({id, defaultMessage, rows}) {
 ContactSection.propTypes = {
   id: PropTypes.string.isRequired,
   defaultMessage: PropTypes.string.isRequired,
-  rows: PropTypes.arrayOf(PropTypes.string).isRequired,
+  rows: PropTypes.arrayOf(PropTypes.oneOf(PropTypes.string, PropTypes.object))
+    .isRequired,
 };
 
 const Home = ({
