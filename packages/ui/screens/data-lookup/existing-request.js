@@ -63,7 +63,7 @@ const ExistingRequest = ({
                   margin={{right: 'medium'}}
                   label={
                     <FormattedText
-                      id="wait.btn.cancel"
+                      id="existing.btn.cancel"
                       defaultMessage="Cancel"
                     />
                   }

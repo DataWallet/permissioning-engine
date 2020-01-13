@@ -172,8 +172,8 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
         label={
           <FormattedText
             id="request.btn.continue"
-            color="light-1"
             defaultMessage="Continue"
+            color="light-1"
           />
         }
       />

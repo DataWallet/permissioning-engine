@@ -116,13 +116,16 @@ const ConfirmIdentity = ({
     setShowModalFor(null);
   }
 
+  let titleId = 'confirm.title.unconfirmed';
   let message =
     'To continue your data request please confirm all contact details below';
   if (isReady) {
     if (signed) {
+      titleId = 'confirm.title.signed';
       message =
         'Looks good! Press either button to start the process. It can take up to 45 days.';
     } else {
+      titleId = 'confirm.title.unsigned';
       message =
         'Read the declaration below and indicate your agreement to continue.';
     }
@@ -135,7 +138,7 @@ const ConfirmIdentity = ({
         headerRender={() => (
           <Box pad={{horizontal: 'large'}}>
             <FormattedText
-              id="confirm.title"
+              id={titleId}
               defaultMessage={message}
               margin={{bottom: 'medium'}}
               size="2em"
@@ -144,7 +147,8 @@ const ConfirmIdentity = ({
             {showWarning && (
               <FormattedText
                 id="confirm.warning"
-                defaultMessage={`In order to start a request, please provide at least ${MIN_DATA_POINTS} identifiable pieces of information by clicking the + button below. (Two of the same type, like email, counts as 2 pieces.)`}
+                defaultMessage="In order to start a request, please provide at least {MIN_DATA_POINTS} identifiable pieces of information by clicking the + button below. (Two of the same type, like email, counts as 2 pieces.)"
+                values={{MIN_DATA_POINTS}}
                 margin={{bottom: 'medium'}}
                 color="primary"
               />
@@ -203,7 +207,7 @@ const ConfirmIdentity = ({
                 width="100%"
                 label={
                   <FormattedText
-                    id="confirm.btn.download"
+                    id="confirm.btn.lookup"
                     defaultMessage="Start a categories of information request"
                     color="light-1"
                   />
@@ -293,8 +297,9 @@ const ConfirmIdentity = ({
           onDismiss={() => setShowModalFor(null)}
           renderHeader={() => (
             <FormattedText
-              id="confirm.title"
-              defaultMessage={`Add a new ${showModalFor} entry to your data lookup`}
+              id="confirm-identity.add-more.title"
+              defaultMessage="Add a new {showModalFor} entry to your data lookup"
+              values={{showModalFor}}
               margin={{bottom: 'medium'}}
               size="2em"
               weight="bold"

@@ -8,6 +8,8 @@ import Button from '../../components/button';
 import LogoBox from '../../components/data-lookup/logo-box';
 
 const Wait = ({companyName, companyUrl}) => {
+  const continueId = companyName ? 'wait.btn.continue' : 'wait.btn.ok';
+  const defaultMessage = companyName ? 'Continue to {companyName}' : 'Ok';
   return (
     <LogoBox companyUrl={companyUrl}>
       <RoundedBox
@@ -44,10 +46,8 @@ const Wait = ({companyName, companyUrl}) => {
                     pad={{horizontal: 'large'}}
                     label={
                       <FormattedText
-                        id="wait.btn.continue"
-                        defaultMessage={
-                          companyName ? 'Continue to {companyName}' : 'Ok'
-                        }
+                        id={continueId}
+                        defaultMessage={defaultMessage}
                         values={{companyName}}
                         color="light-1"
                       />

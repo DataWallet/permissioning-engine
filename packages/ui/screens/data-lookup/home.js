@@ -75,7 +75,7 @@ const Home = ({
               weight="bold"
             />
             <FormattedText
-              id="home.subtitle1"
+              id="home.subtitle"
               defaultMessage="If you are a California resident, you may request information about our collection of your personal information, or request that we delete that information. Before we can fulfill your request, we are required by law to verify your identity. Please make a selection below to begin this process or to check the status of an existing request."
               size="large"
               color="dark-2"
@@ -99,8 +99,8 @@ const Home = ({
               label={
                 <FormattedText
                   id="home.btn.existing"
-                  color="dark-2"
                   defaultMessage="Check an existing request"
+                  color="dark-2"
                 />
               }
             />

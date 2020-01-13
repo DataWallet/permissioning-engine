@@ -25,7 +25,8 @@ const CheckPhone = ({error, loading, phone, onResend, onCancel, onConfirm}) => {
             />
             <FormattedText
               id="phonecode.subtitle"
-              defaultMessage={`Please check your phone with number ${phone} for a six-digit code and enter it in the box below to authenticate this phone number.`}
+              defaultMessage="Please check your phone with number {phone} for a six-digit code and enter it in the box below to authenticate this phone number."
+              values={{phone}}
               size="large"
               color="dark-2"
             />
@@ -71,7 +72,7 @@ const CheckPhone = ({error, loading, phone, onResend, onCancel, onConfirm}) => {
                 margin={{right: 'medium'}}
                 label={
                   <FormattedText
-                    id="phone.btn.cancel"
+                    id="phonecode.btn.cancel"
                     defaultMessage="Cancel"
                   />
                 }
@@ -86,7 +87,7 @@ const CheckPhone = ({error, loading, phone, onResend, onCancel, onConfirm}) => {
                 width="100px"
                 label={
                   <FormattedText
-                    id="phone.btn.confirm"
+                    id="phonecode.btn.confirm"
                     defaultMessage="Confirm"
                     color="light-1"
                   />
