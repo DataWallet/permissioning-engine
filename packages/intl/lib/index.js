@@ -24,8 +24,8 @@ async function polyfills() {
   }
 }
 
-const DEFAULT_LOCALE = 'en';
-const SUPPORTED_LOCALES = ['en', 'es', 'fr'];
+export const DEFAULT_LOCALE = 'en';
+export const SUPPORTED_LOCALES = ['en', 'es', 'fr'];
 
 function formatTranslationMessages(locale, messages, fallbackMessages) {
   const defaultFormattedMessages =

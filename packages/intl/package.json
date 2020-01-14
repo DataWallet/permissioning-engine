@@ -33,6 +33,8 @@
     "@formatjs/intl-pluralrules": "^ 1.3.9",
     "intl": "^1.2.5",
     "lodash": "^4.17.14",
-    "react-intl": "^3.9.2"
+    "react": "^16.12.0",
+    "react-intl": "^3.9.2",
+    "unstated-next": "^1.1.0"
   }
 }
