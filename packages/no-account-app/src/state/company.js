@@ -33,6 +33,7 @@ export function useCompany() {
             `No public data found for company ${companyId}, using defaults…`,
           );
         }
+        return {};
       });
 
     setPublicData({...TEMP_COMPANY_URLS, ...json});
@@ -52,6 +53,7 @@ export function useCompany() {
             `No theme found for company ${companyId}, using defaults…`,
           );
         }
+        return {};
       });
     setTheme(json);
   }, []);
@@ -71,6 +73,7 @@ export function useCompany() {
             `No translation found for company ${companyId}, using defaults…`,
           );
         }
+        return {};
       });
 
     setMessages(json);
