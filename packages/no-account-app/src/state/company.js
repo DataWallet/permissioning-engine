@@ -5,6 +5,7 @@ import {
   BRAND_S3_BUCKET,
   WELL_KNOWN_COMPANY_URLS,
 } from '@datawallet/constants/urls';
+import {isDev} from '@datawallet/constants/environment';
 import {companyId} from '../services/data-lookup';
 
 const TEMP_COMPANY_URLS = {
@@ -26,9 +27,12 @@ export function useCompany() {
     )
       .then(x => x.json())
       .catch(() => {
-        console.warn(
-          `No public data found for company ${companyId}, using defaults…`,
-        );
+        if (isDev) {
+          // eslint-disable-next-line no-console
+          console.warn(
+            `No public data found for company ${companyId}, using defaults…`,
+          );
+        }
       });
 
     setPublicData({...TEMP_COMPANY_URLS, ...json});
@@ -42,9 +46,12 @@ export function useCompany() {
     )
       .then(x => x.json())
       .catch(() => {
-        console.warn(
-          `No theme found for company ${companyId}, using defaults…`,
-        );
+        if (isDev) {
+          // eslint-disable-next-line no-console
+          console.warn(
+            `No theme found for company ${companyId}, using defaults…`,
+          );
+        }
       });
     setTheme(json);
   }, []);
@@ -58,9 +65,12 @@ export function useCompany() {
     )
       .then(x => x.json())
       .catch(() => {
-        console.warn(
-          `No translation found for company ${companyId}, using defaults…`,
-        );
+        if (isDev) {
+          // eslint-disable-next-line no-console
+          console.warn(
+            `No translation found for company ${companyId}, using defaults…`,
+          );
+        }
       });
 
     setMessages(json);
