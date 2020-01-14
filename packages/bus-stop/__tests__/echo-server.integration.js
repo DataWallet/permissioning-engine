@@ -24,6 +24,9 @@ test('basic communication between nodes', async t => {
 
   const senderConnection = await getConnection();
   await send({topic, body: 'test', connection: senderConnection});
+
+  await sleep(1);
+
   t.is(received, true);
   t.deepEqual(msg.body, 'test');
 });
@@ -63,6 +66,8 @@ test('multiple services receiving on the same topic', async t => {
 
   const senderConnection = await getConnection();
   await send({topic, body: 'test', connection: senderConnection});
+
+  await sleep(1);
 
   t.is(clientOneReceived, true);
   t.is(clientTwoReceived, true);

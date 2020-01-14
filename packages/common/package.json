@@ -53,5 +53,8 @@
     "uuid": "^3.3.3",
     "winston": "^3.2.1",
     "winston-loggly-bulk": "^3.0.1"
+  },
+  "devDependencies": {
+    "nyc": "^15.0.0"
   }
 }

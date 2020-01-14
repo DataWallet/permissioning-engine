@@ -20,13 +20,21 @@
   },
   "scripts": {
     "dev": "webpack-dev-server --port 1235 --open --config webpack.dev.js",
-    "test": "jest --no-cache",
+    "test": "ava",
     "clean": "rm -r dist .cache || exit 0",
     "build": "yarn webpack --config webpack.prod.js",
     "build:debug": "yarn webpack --config webpack.debug.js"
   },
   "bugs": {
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
+  },
+  "ava": {
+    "require": [
+      "esm"
+    ],
+    "files": [
+      "__tests__/**/*.test.js"
+    ]
   },
   "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
   "dependencies": {
@@ -55,5 +63,9 @@
     "unstated-next": "^1.1.0",
     "validator": "^11.1.0"
   },
-  "source": true
+  "source": true,
+  "devDependencies": {
+    "ava": "^2.4.0",
+    "nyc": "^15.0.0"
+  }
 }

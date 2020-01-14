@@ -61,6 +61,12 @@ integration-test: deps
 	yarn lerna run --stream integration-test
 	docker-compose down -v
 
+ci-coverage: deps
+	docker-compose up -d
+	sleep 3
+	node -r esm scripts/coverage.js
+	docker-compose down -v
+
 # -----------------------------------------------------------------------------
 # COSMOS
 .PHONY: dev-cosmos

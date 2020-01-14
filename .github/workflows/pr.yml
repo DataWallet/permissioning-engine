@@ -22,7 +22,7 @@ jobs:
           submodules: recursive
       - uses: actions/setup-node@master
         with:
-          node-version: '12.x'
+          node-version: "12.x"
       - name: Get yarn cache
         id: yarn-cache
         run: echo "::set-output name=dir::$(yarn cache dir)"
@@ -50,3 +50,27 @@ jobs:
           SALESFORCE_CLIENT_SECRET: redacted
           TRELLO_CLIENT_ID: redacted
           TRELLO_CLIENT_SECRET: redacted
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v1
+        with:
+          fetch_depth: 1
+      - name: Use Node.js 12.x
+        uses: actions/setup-node@v1
+        with:
+          node-version: 12.x
+      - name: yarn and bootstrap
+        run: |
+          yarn
+          yarn lerna bootstrap
+      - name: prepare coveralls
+        run: |
+          make ci-coverage
+      - name: Coveralls
+        uses: coverallsapp/github-action@master
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path-to-lcov: lcov.info
