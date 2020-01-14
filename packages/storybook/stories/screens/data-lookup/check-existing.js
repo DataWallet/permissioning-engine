@@ -3,9 +3,12 @@ import {storiesOf} from '@storybook/react';
 import Container from '@datawallet/ui/components/container';
 import CheckExisting from '@datawallet/ui/screens/data-lookup/check-existing';
 import theme from '../../../utils/theme';
+import intlDecorator from './intl-decorator';
 
-storiesOf('Screens/Data Lookup', module).add('Check existing', () => (
-  <Container boxBackground="light-1" theme={theme}>
-    <CheckExisting email="joe@example.com" helpUrl="http://example.com" />
-  </Container>
-));
+storiesOf('Screens/Data Lookup', module)
+  .addDecorator(intlDecorator)
+  .add('Check existing', () => (
+    <Container boxBackground="light-1" theme={theme}>
+      <CheckExisting email="joe@example.com" helpUrl="http://example.com" />
+    </Container>
+  ));

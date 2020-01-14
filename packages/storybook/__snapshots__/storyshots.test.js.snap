@@ -14361,7 +14361,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                 className="StyledText-sc-1sadyjn-0 lliGtG"
                 size="2em"
               >
-                check.new.title
+                Check your primary email inbox
               </span>
               <span
                 className="StyledText-sc-1sadyjn-0 iMcLZZ"
@@ -14373,7 +14373,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                 className="StyledText-sc-1sadyjn-0 blZDcL"
                 size="large"
               >
-                check.new.subtitle
+                We’ve sent you a confirmation link to begin the process of verifying your identity. Please be sure to check your spam folder too.
               </span>
             </div>
           </div>
@@ -14413,7 +14413,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 jLZAWR"
                     >
-                      email.btn.help
+                      Help
                     </span>
                   </a>
                 </button>
@@ -14451,7 +14451,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                       <span
                         className="StyledText-sc-1sadyjn-0 hAoqWS"
                       >
-                        email.btn.outlook
+                        Outlook
                       </span>
                     </button>
                   </div>
@@ -14486,7 +14486,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                       <span
                         className="StyledText-sc-1sadyjn-0 hAoqWS"
                       >
-                        email.btn.gmail
+                        Gmail
                       </span>
                     </button>
                   </div>
@@ -14563,7 +14563,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                 className="StyledText-sc-1sadyjn-0 lliGtG"
                 size="2em"
               >
-                check.existing.title
+                Check your email inbox
               </span>
               <span
                 className="StyledText-sc-1sadyjn-0 bzCfuH"
@@ -14575,7 +14575,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                 className="StyledText-sc-1sadyjn-0 blZDcL"
                 size="large"
               >
-                check.existing.subtitle
+                If your email is registered, you will receive a secure link to manage your data. Please be sure to check your spam folder too.
               </span>
             </div>
           </div>
@@ -14615,7 +14615,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 jLZAWR"
                     >
-                      email.btn.help
+                      Help
                     </span>
                   </a>
                 </button>
@@ -14653,7 +14653,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                       <span
                         className="StyledText-sc-1sadyjn-0 hAoqWS"
                       >
-                        email.btn.outlook
+                        Outlook
                       </span>
                     </button>
                   </div>
@@ -14688,7 +14688,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                       <span
                         className="StyledText-sc-1sadyjn-0 hAoqWS"
                       >
-                        email.btn.gmail
+                        Gmail
                       </span>
                     </button>
                   </div>
@@ -14765,7 +14765,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                 className="StyledText-sc-1sadyjn-0 ljHszR"
                 size="2em"
               >
-                confirm.title.unsigned
+                Read the declaration below and indicate your agreement to continue.
               </span>
               <div
                 className="StyledBox-sc-13pk1d4-0 emiJwI"
@@ -14806,7 +14806,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                 <span
                   className="StyledText-sc-1sadyjn-0 jLZAWR"
                 >
-                  modal.confirm.double
+                  I hereby declare under penalty of perjury that I am the consumer whose personal information is the subject of the request.
                 </span>
               </div>
               <div
@@ -14832,7 +14832,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 hAoqWS"
                     >
-                      confirm.btn.delete
+                      Start a delete request
                     </span>
                   </button>
                 </div>
@@ -14859,7 +14859,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 hAoqWS"
                     >
-                      confirm.btn.download
+                      Start a download request
                     </span>
                   </button>
                 </div>
@@ -14887,7 +14887,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 hAoqWS"
                     >
-                      confirm.btn.lookup
+                      Start a categories of information request
                     </span>
                   </button>
                 </div>
@@ -14899,7 +14899,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                   className="StyledText-sc-1sadyjn-0 bfdaNJ"
                   size="small"
                 >
-                  modal.confirm.disclaimer
+                  Disclaimer: you might not be able to download all of your data successfully if you request a data deletion first.
                 </span>
               </div>
             </div>
@@ -15259,7 +15259,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
                 className="StyledText-sc-1sadyjn-0 ljHszR"
                 size="2em"
               >
-                confirm.title.unconfirmed
+                To continue your data request please confirm all contact details below
               </span>
               <div
                 className="StyledBox-sc-13pk1d4-0 fkVmwz"
@@ -15284,7 +15284,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 hAoqWS"
                     >
-                      confirm.btn.delete
+                      Start a delete request
                     </span>
                   </button>
                 </div>
@@ -15311,7 +15311,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 hAoqWS"
                     >
-                      confirm.btn.download
+                      Start a download request
                     </span>
                   </button>
                 </div>
@@ -15339,7 +15339,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 hAoqWS"
                     >
-                      confirm.btn.lookup
+                      Start a categories of information request
                     </span>
                   </button>
                 </div>
@@ -15427,7 +15427,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
                       <span
                         className="StyledText-sc-1sadyjn-0 hAoqWS"
                       >
-                        container.btn.confirm
+                        Confirm
                       </span>
                     </button>
                   </div>
@@ -15555,7 +15555,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
                       <span
                         className="StyledText-sc-1sadyjn-0 hAoqWS"
                       >
-                        container.btn.confirm
+                        Confirm
                       </span>
                     </button>
                   </div>
@@ -15747,13 +15747,13 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                   className="StyledText-sc-1sadyjn-0 lliGtG"
                   size="2em"
                 >
-                  existing.title
+                  To view your data request, enter your primary email address
                 </span>
                 <span
                   className="StyledText-sc-1sadyjn-0 blZDcL"
                   size="large"
                 >
-                  existing.subtitle
+                  We’ll email you a secure link to access your data request.
                 </span>
               </div>
             </div>
@@ -15817,7 +15817,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                       <span
                         className="StyledText-sc-1sadyjn-0 jLZAWR"
                       >
-                        existing.btn.cancel
+                        Cancel
                       </span>
                     </button>
                   </div>
@@ -15841,9 +15841,254 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                       <span
                         className="StyledText-sc-1sadyjn-0 hAoqWS"
                       >
-                        existing.btn.continue
+                        Continue
                       </span>
                     </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Data Lookup Home - French 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 JFPdp"
+      style={
+        Object {
+          "maxWidth": 1200,
+        }
+      }
+    >
+      <a
+        href="http://example.com"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 dUZRmH"
+        >
+          <img
+            alt="Company's logo"
+            className="StyledImage-ey4zx9-0 fmkmCl"
+            height="153px"
+            src="test-file-stub"
+            style={
+              Object {
+                "borderRadius": "18px",
+              }
+            }
+            width="240px"
+          />
+        </div>
+      </a>
+      <div
+        className="StyledBox-sc-13pk1d4-0 dzKXCZ"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 eHxQoX"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 cAWSBk"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 iYAKkG"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 kNGdtx"
+                  size="2em"
+                >
+                  Vos données et Storybook Corp
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 byYBMa"
+                  size="large"
+                >
+                  Si vous êtes un résident de Californie, vous pouvez demander des informations sur notre collecte de vos informations personnelles, ou demander que nous supprimions ces informations. Avant de pouvoir répondre à votre demande, nous sommes tenus par la loi de vérifier votre identité Veuillez effectuer une sélection ci-dessous pour commencer ce processus ou pour vérifier l'état d'une demande existante. 
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH hvwReb"
+                  disabled={false}
+                  onClick={[Function]}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                    disabled={false}
+                    href={null}
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    rel={null}
+                    target={null}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Faire une demande de données
+                    </span>
+                  </button>
+                </div>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 btZOKq sc-bwzfXH ipJEJh"
+                  color="dark-4"
+                  disabled={false}
+                  onClick={[Function]}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                    disabled={false}
+                    href={null}
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    rel={null}
+                    target={null}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      Vérifier une demande existante
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 HYOFc"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kaCgjj"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 eHxQoX"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 cAWSBk"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fjmpkw"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fRUiB"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 doAsPr"
+                      size="large"
+                    >
+                      Écrivez-nous
+                    </span>
+                    <a
+                      href="http://example.com"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hXJyoy"
+                      >
+                        Storybook Corp
+                      </span>
+                    </a>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hXJyoy"
+                    >
+                      P.O. Box 33136
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hXJyoy"
+                    >
+                      Detroit, MI 48323-5136
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fRUiB"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 doAsPr"
+                      size="large"
+                    >
+                      Appelez-nous
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hXJyoy"
+                    >
+                      800-222-1020
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hXJyoy"
+                    >
+                      Mon–Sat, 8 a.m.–9 p.m. (EST)
+                    </span>
                   </div>
                 </div>
               </div>
@@ -15948,7 +16193,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                   className="StyledText-sc-1sadyjn-0 kNGdtx"
                   size="2em"
                 >
-                  home.title
+                  Your Data and Storybook Corp
                 </span>
                 <div
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
@@ -15957,7 +16202,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                   className="StyledText-sc-1sadyjn-0 byYBMa"
                   size="large"
                 >
-                  home.subtitle
+                  If you are a California resident, you may request information about our collection of your personal information, or request that we delete that information. Before we can fulfill your request, we are required by law to verify your identity. Please make a selection below to begin this process or to check the status of an existing request.
                 </span>
                 <div
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
@@ -15982,7 +16227,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 hAoqWS"
                     >
-                      home.btn.request
+                      Make a data request
                     </span>
                   </button>
                 </div>
@@ -16010,7 +16255,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 Olwon"
                     >
-                      home.btn.existing
+                      Check an existing request
                     </span>
                   </button>
                 </div>
@@ -16045,7 +16290,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                       className="StyledText-sc-1sadyjn-0 doAsPr"
                       size="large"
                     >
-                      home.write-to-us
+                      Write to us
                     </span>
                     <a
                       href="http://example.com"
@@ -16077,7 +16322,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                       className="StyledText-sc-1sadyjn-0 doAsPr"
                       size="large"
                     >
-                      home.call-us
+                      Call us
                     </span>
                     <span
                       className="StyledText-sc-1sadyjn-0 hXJyoy"
@@ -16163,13 +16408,13 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                 className="StyledText-sc-1sadyjn-0 lliGtG"
                 size="2em"
               >
-                phonecode.title
+                We’ve texted you a verification code.
               </span>
               <span
                 className="StyledText-sc-1sadyjn-0 blZDcL"
                 size="large"
               >
-                phonecode.subtitle
+                Please check your phone with number 1234567890 for a six-digit code and enter it in the box below to authenticate this phone number.
               </span>
             </div>
           </div>
@@ -16267,7 +16512,7 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 jLZAWR"
                     >
-                      phonecode.btn.cancel
+                      Cancel
                     </span>
                   </button>
                 </div>
@@ -16291,7 +16536,7 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 hAoqWS"
                     >
-                      phonecode.btn.confirm
+                      Confirm
                     </span>
                   </button>
                 </div>
@@ -16367,13 +16612,13 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                 className="StyledText-sc-1sadyjn-0 lliGtG"
                 size="2em"
               >
-                phonecode.title
+                We’ve texted you a verification code.
               </span>
               <span
                 className="StyledText-sc-1sadyjn-0 blZDcL"
                 size="large"
               >
-                phonecode.subtitle
+                Please check your phone with number 1234567890 for a six-digit code and enter it in the box below to authenticate this phone number.
               </span>
             </div>
           </div>
@@ -16471,7 +16716,7 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 jLZAWR"
                     >
-                      phonecode.btn.cancel
+                      Cancel
                     </span>
                   </button>
                 </div>
@@ -16495,7 +16740,7 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 hAoqWS"
                     >
-                      phonecode.btn.confirm
+                      Confirm
                     </span>
                   </button>
                 </div>
@@ -16571,13 +16816,13 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                 className="StyledText-sc-1sadyjn-0 eQvusY"
                 size="2em"
               >
-                activity.title
+                Your data request
               </span>
               <span
                 className="StyledText-sc-1sadyjn-0 byYBMa"
                 size="large"
               >
-                activity.subtitle
+                Please submit the below information so we can begin the process of verifying your identity.
               </span>
             </div>
           </div>
@@ -16608,13 +16853,13 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                     className="StyledText-sc-1sadyjn-0 lpbcOl"
                     size="21px"
                   >
-                    email.title
+                    Email address
                   </span>
                   <span
                     className="StyledText-sc-1sadyjn-0 gQRgzj"
                     size="14px"
                   >
-                    email.subtitle
+                    We need your email to check if we have data associated with it. You’ll need to verify each email address you send us.
                   </span>
                 </div>
                 <div
@@ -16624,7 +16869,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                     className="StyledText-sc-1sadyjn-0 eULgJh"
                     size="14px"
                   >
-                    email.primary
+                    Use your primary email to check in on the progress of your request.
                   </span>
                   <div
                     className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -16726,14 +16971,14 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                       className="StyledText-sc-1sadyjn-0 ckdbwM"
                       size="21px"
                     >
-                      phone.title
+                      Phone number
                     </span>
                   </div>
                   <span
                     className="StyledText-sc-1sadyjn-0 gQRgzj"
                     size="14px"
                   >
-                    phone.subtitle
+                    We need your phone number to check if we have data associated with it. You’ll need to verify each phone number you send us.
                   </span>
                 </div>
                 <div
@@ -16834,14 +17079,14 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                       className="StyledText-sc-1sadyjn-0 ckdbwM"
                       size="21px"
                     >
-                      identity.title
+                      Identity
                     </span>
                   </div>
                   <span
                     className="StyledText-sc-1sadyjn-0 gQRgzj"
                     size="14px"
                   >
-                    identity.subtitle
+                    We’ll compare your verified contact details to verify you are eligible to submit a data request.
                   </span>
                 </div>
                 <div
@@ -16955,7 +17200,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
           <span
             className="StyledText-sc-1sadyjn-0 hAoqWS"
           >
-            request.btn.continue
+            Continue
           </span>
         </button>
       </div>
@@ -17026,13 +17271,13 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                 className="StyledText-sc-1sadyjn-0 eQvusY"
                 size="2em"
               >
-                activity.title
+                Your data request
               </span>
               <span
                 className="StyledText-sc-1sadyjn-0 byYBMa"
                 size="large"
               >
-                activity.subtitle
+                Please submit the below information so we can begin the process of verifying your identity.
               </span>
             </div>
           </div>
@@ -17063,13 +17308,13 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                     className="StyledText-sc-1sadyjn-0 lpbcOl"
                     size="21px"
                   >
-                    email.title
+                    Email address
                   </span>
                   <span
                     className="StyledText-sc-1sadyjn-0 gQRgzj"
                     size="14px"
                   >
-                    email.subtitle
+                    We need your email to check if we have data associated with it. You’ll need to verify each email address you send us.
                   </span>
                 </div>
                 <div
@@ -17079,7 +17324,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                     className="StyledText-sc-1sadyjn-0 eULgJh"
                     size="14px"
                   >
-                    email.primary
+                    Use your primary email to check in on the progress of your request.
                   </span>
                   <div
                     className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -17176,14 +17421,14 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                       className="StyledText-sc-1sadyjn-0 ckdbwM"
                       size="21px"
                     >
-                      phone.title
+                      Phone number
                     </span>
                   </div>
                   <span
                     className="StyledText-sc-1sadyjn-0 gQRgzj"
                     size="14px"
                   >
-                    phone.subtitle
+                    We need your phone number to check if we have data associated with it. You’ll need to verify each phone number you send us.
                   </span>
                 </div>
                 <div
@@ -17284,14 +17529,14 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                       className="StyledText-sc-1sadyjn-0 ckdbwM"
                       size="21px"
                     >
-                      identity.title
+                      Identity
                     </span>
                   </div>
                   <span
                     className="StyledText-sc-1sadyjn-0 gQRgzj"
                     size="14px"
                   >
-                    identity.subtitle
+                    We’ll compare your verified contact details to verify you are eligible to submit a data request.
                   </span>
                 </div>
                 <div
@@ -17405,7 +17650,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
           <span
             className="StyledText-sc-1sadyjn-0 hAoqWS"
           >
-            request.btn.continue
+            Continue
           </span>
         </button>
       </div>
@@ -17476,13 +17721,13 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                 className="StyledText-sc-1sadyjn-0 eQvusY"
                 size="2em"
               >
-                activity.title
+                Your data request
               </span>
               <span
                 className="StyledText-sc-1sadyjn-0 byYBMa"
                 size="large"
               >
-                activity.subtitle
+                Please submit the below information so we can begin the process of verifying your identity.
               </span>
             </div>
           </div>
@@ -17513,13 +17758,13 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                     className="StyledText-sc-1sadyjn-0 lpbcOl"
                     size="21px"
                   >
-                    email.title
+                    Email address
                   </span>
                   <span
                     className="StyledText-sc-1sadyjn-0 gQRgzj"
                     size="14px"
                   >
-                    email.subtitle
+                    We need your email to check if we have data associated with it. You’ll need to verify each email address you send us.
                   </span>
                 </div>
                 <div
@@ -17529,7 +17774,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                     className="StyledText-sc-1sadyjn-0 eULgJh"
                     size="14px"
                   >
-                    email.primary
+                    Use your primary email to check in on the progress of your request.
                   </span>
                   <div
                     className="StyledBox-sc-13pk1d4-0 HYOFc"
@@ -17626,14 +17871,14 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       className="StyledText-sc-1sadyjn-0 ckdbwM"
                       size="21px"
                     >
-                      phone.title
+                      Phone number
                     </span>
                   </div>
                   <span
                     className="StyledText-sc-1sadyjn-0 gQRgzj"
                     size="14px"
                   >
-                    phone.subtitle
+                    We need your phone number to check if we have data associated with it. You’ll need to verify each phone number you send us.
                   </span>
                 </div>
                 <div
@@ -17734,14 +17979,14 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       className="StyledText-sc-1sadyjn-0 ckdbwM"
                       size="21px"
                     >
-                      identity.title
+                      Identity
                     </span>
                   </div>
                   <span
                     className="StyledText-sc-1sadyjn-0 gQRgzj"
                     size="14px"
                   >
-                    identity.subtitle
+                    We’ll compare your verified contact details to verify you are eligible to submit a data request.
                   </span>
                 </div>
                 <div
@@ -17855,7 +18100,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
           <span
             className="StyledText-sc-1sadyjn-0 hAoqWS"
           >
-            request.btn.continue
+            Continue
           </span>
         </button>
       </div>
@@ -17956,13 +18201,13 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                   className="StyledText-sc-1sadyjn-0 lliGtG"
                   size="2em"
                 >
-                  wait.title
+                  Thank you for submitting your request. Please note that we may be reaching out to you for further information to verify your identity or process your request.
                 </span>
                 <span
                   className="StyledText-sc-1sadyjn-0 blZDcL"
                   size="large"
                 >
-                  wait.subtitle
+                  Your data request can take up to 45 days to complete. You will be notified when we have fulfilled your request.
                 </span>
               </div>
             </div>
@@ -18000,7 +18245,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                       <span
                         className="StyledText-sc-1sadyjn-0 hAoqWS"
                       >
-                        wait.btn.continue
+                        Continue to Storybook Corp
                       </span>
                     </button>
                   </div>
