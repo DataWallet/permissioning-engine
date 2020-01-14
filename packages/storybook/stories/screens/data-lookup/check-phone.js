@@ -4,8 +4,10 @@ import {action} from '@storybook/addon-actions';
 import Container from '@datawallet/ui/components/container';
 import CheckPhone from '@datawallet/ui/screens/data-lookup/check-phone';
 import theme from '../../../utils/theme';
+import intlDecorator from './intl-decorator';
 
 storiesOf('Screens/Data Lookup', module)
+  .addDecorator(intlDecorator)
   .add('Phone code', () => (
     <Container boxBackground="light-1" theme={theme}>
       <CheckPhone

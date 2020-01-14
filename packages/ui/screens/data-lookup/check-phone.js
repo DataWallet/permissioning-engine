@@ -18,14 +18,13 @@ const CheckPhone = ({error, loading, phone, onResend, onCancel, onConfirm}) => {
           <Box pad={{horizontal: 'large'}}>
             <FormattedText
               id="phonecode.title"
-              defaultMessage="We’ve texted you a verification code."
               margin={{bottom: 'small'}}
               size="2em"
               weight="bold"
             />
             <FormattedText
               id="phonecode.subtitle"
-              defaultMessage={`Please check your phone with number ${phone} for a six-digit code and enter it in the box below to authenticate this phone number.`}
+              values={{phone}}
               size="large"
               color="dark-2"
             />
@@ -69,12 +68,7 @@ const CheckPhone = ({error, loading, phone, onResend, onCancel, onConfirm}) => {
                 onClick={onCancel}
                 width="100px"
                 margin={{right: 'medium'}}
-                label={
-                  <FormattedText
-                    id="phone.btn.cancel"
-                    defaultMessage="Cancel"
-                  />
-                }
+                label={<FormattedText id="phonecode.btn.cancel" />}
               >
                 Cancel
               </Button>
@@ -85,11 +79,7 @@ const CheckPhone = ({error, loading, phone, onResend, onCancel, onConfirm}) => {
                 onClick={() => onConfirm(code)}
                 width="100px"
                 label={
-                  <FormattedText
-                    id="phone.btn.confirm"
-                    defaultMessage="Confirm"
-                    color="light-1"
-                  />
+                  <FormattedText id="phonecode.btn.confirm" color="light-1" />
                 }
               />
             </Box>

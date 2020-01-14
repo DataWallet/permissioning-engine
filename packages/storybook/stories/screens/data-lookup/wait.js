@@ -4,8 +4,10 @@ import {storiesOf} from '@storybook/react';
 import Container from '@datawallet/ui/components/container';
 import Wait from '@datawallet/ui/screens/data-lookup/wait';
 import theme from '../../../utils/theme';
+import intlDecorator from './intl-decorator';
 
 storiesOf('Screens/Data Lookup', module)
+  .addDecorator(intlDecorator)
   .addDecorator(StoryRouter())
   .add('Waiting room', () => (
     <Container boxBackground="light-1" theme={theme}>

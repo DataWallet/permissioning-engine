@@ -1,5 +1,5 @@
 import React from 'react';
-import {Helmet} from 'react-helmet';
+import {Helmet, HelmetProvider} from 'react-helmet-async';
 import {Switch, Route, Redirect} from 'react-router-dom';
 
 import {Box, Heading} from 'grommet';
@@ -25,7 +25,7 @@ function App({intl}) {
   const {notifications, clear} = NotificationState.useContainer();
 
   return (
-    <>
+    <HelmetProvider>
       <Helmet
         title={intl.formatMessage({
           id: 'app.title',
@@ -105,7 +105,7 @@ function App({intl}) {
           />
         </Switch>
       </Container>
-    </>
+    </HelmetProvider>
   );
 }
 

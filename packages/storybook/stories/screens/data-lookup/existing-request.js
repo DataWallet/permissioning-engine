@@ -4,13 +4,16 @@ import {action} from '@storybook/addon-actions';
 import Container from '@datawallet/ui/components/container';
 import ExistingEmail from '@datawallet/ui/screens/data-lookup/existing-request';
 import theme from '../../../utils/theme';
+import intlDecorator from './intl-decorator';
 
-storiesOf('Screens/Data Lookup', module).add('Existing email', () => (
-  <Container boxBackground="light-1" theme={theme}>
-    <ExistingEmail
-      companyUrl="http://example.com"
-      onContinue={action('continue')}
-      onCancel={action('cancel')}
-    />
-  </Container>
-));
+storiesOf('Screens/Data Lookup', module)
+  .addDecorator(intlDecorator)
+  .add('Existing email', () => (
+    <Container boxBackground="light-1" theme={theme}>
+      <ExistingEmail
+        companyUrl="http://example.com"
+        onContinue={action('continue')}
+        onCancel={action('cancel')}
+      />
+    </Container>
+  ));

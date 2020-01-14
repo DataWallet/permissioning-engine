@@ -35,19 +35,9 @@ const PhoneForm = ({phones, errors, setPhones, readOnly}) => {
           {readOnly.length === 0 && (
             <Box pad="large">
               <Box direction="row" align="center" margin={{bottom: 'small'}}>
-                <FormattedText
-                  id="phone.title"
-                  defaultMessage="Phone number"
-                  size="21px"
-                  weight={500}
-                />
+                <FormattedText id="phone.title" size="21px" weight={500} />
               </Box>
-              <FormattedText
-                id="phone.subtitle"
-                defaultMessage="We need your phone number to check if we have data associated with it. You’ll need to verify each phone number you send us."
-                size="14px"
-                color="dark-2"
-              />
+              <FormattedText id="phone.subtitle" size="14px" color="dark-2" />
             </Box>
           )}
 

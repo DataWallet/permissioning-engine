@@ -1,5 +1,5 @@
 import React from 'react';
-import {Helmet} from 'react-helmet';
+import {Helmet, HelmetProvider} from 'react-helmet-async';
 import {Route} from 'react-router-dom';
 import {injectIntl} from 'react-intl';
 
@@ -25,39 +25,41 @@ const App = ({intl}) => {
   const companyName = publicData && publicData.name;
 
   return (
-    <Container
-      theme={theme}
-      boxBackground={{
-        image: brandSettings.background.image,
-        color: brandSettings.background.color,
-        opacity: brandSettings.background.opacity,
-      }}
-      minBoxHeight="100vh"
-      helpUrl={publicData && publicData.helpUrl}
-    >
-      <Helmet
-        title={intl.formatMessage({
-          id: 'app.title',
-          defaultMessage: `Your Data${
-            companyName ? ` and ${companyName}` : ''
-          }`,
-        })}
-      />
+    <HelmetProvider>
+      <Container
+        theme={theme}
+        boxBackground={{
+          image: brandSettings.background.image,
+          color: brandSettings.background.color,
+          opacity: brandSettings.background.opacity,
+        }}
+        minBoxHeight="100vh"
+        helpUrl={publicData && publicData.helpUrl}
+      >
+        <Helmet
+          title={intl.formatMessage(
+            {
+              id: 'home.title',
+            },
+            {companyName},
+          )}
+        />
 
-      <Route exact path="/" component={Home} />
+        <Route exact path="/" component={Home} />
 
-      <Route path="/existing/:email?" component={Existing} />
-      <Route path="/check-existing" component={CheckExisting} />
+        <Route path="/existing/:email?" component={Existing} />
+        <Route path="/check-existing" component={CheckExisting} />
 
-      <Route path="/request-form" component={RequestForm} />
-      <Route path="/check-email" component={CheckEmail} />
+        <Route path="/request-form" component={RequestForm} />
+        <Route path="/check-email" component={CheckEmail} />
 
-      {/* prettier-ignore */}
-      <Route exact path="/confirm-identity/:id" component={ConfirmIdentity} />
-      <Route path="/confirm-identity/:id/phone" component={CheckPhone} />
+        {/* prettier-ignore */}
+        <Route exact path="/confirm-identity/:id" component={ConfirmIdentity} />
+        <Route path="/confirm-identity/:id/phone" component={CheckPhone} />
 
-      <Route path="/wait" component={Wait} />
-    </Container>
+        <Route path="/wait" component={Wait} />
+      </Container>
+    </HelmetProvider>
   );
 };
 

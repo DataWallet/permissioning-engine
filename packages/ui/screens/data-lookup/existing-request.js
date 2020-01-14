@@ -26,17 +26,11 @@ const ExistingRequest = ({
           <Box pad={{horizontal: 'large'}}>
             <FormattedText
               id="existing.title"
-              defaultMessage="To view your data request, enter your primary email address"
               margin={{bottom: 'small'}}
               size="2em"
               weight="bold"
             />
-            <FormattedText
-              id="existing.subtitle"
-              defaultMessage="We’ll email you a secure link to access your data request."
-              size="large"
-              color="dark-2"
-            />
+            <FormattedText id="existing.subtitle" size="large" color="dark-2" />
           </Box>
         )}
         render={() => (
@@ -61,12 +55,7 @@ const ExistingRequest = ({
                   onClick={onCancel}
                   width="100px"
                   margin={{right: 'medium'}}
-                  label={
-                    <FormattedText
-                      id="wait.btn.cancel"
-                      defaultMessage="Cancel"
-                    />
-                  }
+                  label={<FormattedText id="existing.btn.cancel" />}
                 />
 
                 <Button
@@ -75,11 +64,7 @@ const ExistingRequest = ({
                   onClick={() => onContinue(email)}
                   width="100px"
                   label={
-                    <FormattedText
-                      id="existing.btn.continue"
-                      defaultMessage="Continue"
-                      color="light-1"
-                    />
+                    <FormattedText id="existing.btn.continue" color="light-1" />
                   }
                 />
               </Box>

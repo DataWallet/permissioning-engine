@@ -4,6 +4,7 @@ import {action} from '@storybook/addon-actions';
 import Container from '@datawallet/ui/components/container';
 import ConfirmIdentity from '@datawallet/ui/screens/data-lookup/confirm-identity';
 import theme from '../../../utils/theme';
+import intlDecorator from './intl-decorator';
 
 const CONFIRMED = 'confirmed';
 const PENDING = 'pending';
@@ -36,6 +37,7 @@ const addresses = [
 ];
 
 storiesOf('Screens/Data Lookup', module)
+  .addDecorator(intlDecorator)
   .add('Confirm Identity', () => (
     <Container boxBackground="light-1" theme={theme}>
       <ConfirmIdentity

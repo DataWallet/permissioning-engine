@@ -13,8 +13,7 @@ const CheckExisting = ({email, helpUrl}) => {
         headerRender={() => (
           <Box pad={{horizontal: 'large'}}>
             <FormattedText
-              id="check.title"
-              defaultMessage="Check your email inbox"
+              id="check.existing.title"
               margin={{bottom: 'small'}}
               size="2em"
               weight="bold"
@@ -23,8 +22,7 @@ const CheckExisting = ({email, helpUrl}) => {
               {email}
             </Text>
             <FormattedText
-              id="check.subtitle"
-              defaultMessage="If your email is registered, you will receive a secure link to manage your data. Please be sure to check your spam folder too."
+              id="check.existing.subtitle"
               size="large"
               color="dark-2"
             />

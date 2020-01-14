@@ -102,6 +102,9 @@ export const WELL_KNOWN_COMPANY_URLS = {
   publicData(companyId) {
     return `${companyId}/public.json`;
   },
+  translations(companyId, flow) {
+    return `${companyId}/translations/${flow}.json`;
+  },
 };
 export const DATA_UPLOAD_BUCKET = `requests-data-uploads.${DOMAIN}.com`;
 

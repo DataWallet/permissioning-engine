@@ -14402,12 +14402,13 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                 >
                   <a
                     href="http://example.com"
+                    rel="noopener noreferrer"
                     style={
                       Object {
                         "textDecoration": "none",
                       }
                     }
-                    target="blank"
+                    target="_blank"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -14422,12 +14423,13 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
               >
                 <a
                   href="https://outlook.live.com/"
+                  rel="noopener noreferrer"
                   style={
                     Object {
                       "textDecoration": "none",
                     }
                   }
-                  target="blank"
+                  target="_blank"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 hkHuJq sc-bwzfXH hvwReb"
@@ -14456,12 +14458,13 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                 </a>
                 <a
                   href="https://mail.google.com"
+                  rel="noopener noreferrer"
                   style={
                     Object {
                       "textDecoration": "none",
                     }
                   }
-                  target="blank"
+                  target="_blank"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 jGLiwe sc-bwzfXH hvwReb"
@@ -14601,12 +14604,13 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                 >
                   <a
                     href="http://example.com"
+                    rel="noopener noreferrer"
                     style={
                       Object {
                         "textDecoration": "none",
                       }
                     }
-                    target="blank"
+                    target="_blank"
                   >
                     <span
                       className="StyledText-sc-1sadyjn-0 jLZAWR"
@@ -14621,12 +14625,13 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
               >
                 <a
                   href="https://outlook.live.com/"
+                  rel="noopener noreferrer"
                   style={
                     Object {
                       "textDecoration": "none",
                     }
                   }
-                  target="blank"
+                  target="_blank"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 hkHuJq sc-bwzfXH hvwReb"
@@ -14655,12 +14660,13 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                 </a>
                 <a
                   href="https://mail.google.com"
+                  rel="noopener noreferrer"
                   style={
                     Object {
                       "textDecoration": "none",
                     }
                   }
-                  target="blank"
+                  target="_blank"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 jGLiwe sc-bwzfXH hvwReb"
@@ -15876,6 +15882,251 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
 </div>
 `;
 
+exports[`Storyshots Screens/Data Lookup Home - French 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 btatLU"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 JFPdp"
+      style={
+        Object {
+          "maxWidth": 1200,
+        }
+      }
+    >
+      <a
+        href="http://example.com"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 dUZRmH"
+        >
+          <img
+            alt="Company's logo"
+            className="StyledImage-ey4zx9-0 fmkmCl"
+            height="153px"
+            src="test-file-stub"
+            style={
+              Object {
+                "borderRadius": "18px",
+              }
+            }
+            width="240px"
+          />
+        </div>
+      </a>
+      <div
+        className="StyledBox-sc-13pk1d4-0 dzKXCZ"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 kaCgjj"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 eHxQoX"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 cAWSBk"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 iYAKkG"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 kNGdtx"
+                  size="2em"
+                >
+                  Vos données et Storybook Corp
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 byYBMa"
+                  size="large"
+                >
+                  Si vous êtes un résident de Californie, vous pouvez demander des informations sur notre collecte de vos informations personnelles, ou demander que nous supprimions ces informations. Avant de pouvoir répondre à votre demande, nous sommes tenus par la loi de vérifier votre identité Veuillez effectuer une sélection ci-dessous pour commencer ce processus ou pour vérifier l'état d'une demande existante. 
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 iHvwyH sc-bwzfXH hvwReb"
+                  disabled={false}
+                  onClick={[Function]}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                    disabled={false}
+                    href={null}
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    rel={null}
+                    target={null}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Faire une demande de données
+                    </span>
+                  </button>
+                </div>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 btZOKq sc-bwzfXH ipJEJh"
+                  color="dark-4"
+                  disabled={false}
+                  onClick={[Function]}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                    disabled={false}
+                    href={null}
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    rel={null}
+                    target={null}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 Olwon"
+                    >
+                      Vérifier une demande existante
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 HYOFc"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 kaCgjj"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 eHxQoX"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 cAWSBk"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fjmpkw"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fRUiB"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 doAsPr"
+                      size="large"
+                    >
+                      Écrivez-nous
+                    </span>
+                    <a
+                      href="http://example.com"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hXJyoy"
+                      >
+                        Storybook Corp
+                      </span>
+                    </a>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hXJyoy"
+                    >
+                      P.O. Box 33136
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hXJyoy"
+                    >
+                      Detroit, MI 48323-5136
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fRUiB"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 doAsPr"
+                      size="large"
+                    >
+                      Appelez-nous
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hXJyoy"
+                    >
+                      800-222-1020
+                    </span>
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hXJyoy"
+                    >
+                      Mon–Sat, 8 a.m.–9 p.m. (EST)
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bphqKd"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 fIJtXv"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
 exports[`Storyshots Screens/Data Lookup Home 1`] = `
 <div
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
@@ -16071,7 +16322,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                       className="StyledText-sc-1sadyjn-0 doAsPr"
                       size="large"
                     >
-                      Contact us
+                      Call us
                     </span>
                     <span
                       className="StyledText-sc-1sadyjn-0 hXJyoy"

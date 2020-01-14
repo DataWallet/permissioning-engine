@@ -1,5 +1,5 @@
 import React, {useEffect} from 'react';
-import {Helmet} from 'react-helmet';
+import {Helmet, HelmetProvider} from 'react-helmet-async';
 import {Switch, Route, Redirect} from 'react-router-dom';
 
 import {injectIntl} from 'react-intl';
@@ -81,104 +81,117 @@ function App({intl}) {
   };
 
   return (
-    <Container
-      theme={theme}
-      boxBackground={{
-        image: brandSettings.background.image,
-        color: brandSettings.background.color,
-        opacity: brandSettings.background.opacity,
-      }}
-      minBoxHeight="100vh"
-    >
-      <Notification notifications={notifications} onDismiss={clear} />
-      <Helmet
-        title={intl.formatMessage({
-          id: 'app.title',
-          defaultMessage: 'CCPA Management Dashboard',
-        })}
-      />
-      {!authenticated && (
-        <Switch>
-          <Route
-            exact
-            path="/login"
-            render={() => (
-              <Login
-                onLogin={login}
-                isAuthenticating={authenticating}
-                error={authenticationError}
-              />
-            )}
-          />
-          <Route
-            exact
-            path="/forgot"
-            render={() => (
-              <Forgot
-                onSendEmail={requestEmailResetLink}
-                isAuthenticating={authenticating}
-                error={authenticationError}
-              />
-            )}
-          />
-          <Route
-            exact
-            path="/reset/:resetToken"
-            render={() => (
-              <Reset
-                getEmailWithResetToken={getEmailWithToken}
-                isAuthenticating={authenticating}
-                onResetPassword={resetPasswordWithToken}
-              />
-            )}
-          />
-          <Route
-            exact
-            path="/join/:inviteToken"
-            render={() => (
-              <Join
-                getInfoWithInviteToken={getInfoWithToken}
-                isAuthenticating={authenticating}
-                onJoin={onJoinWithToken}
-              />
-            )}
-          />
-          <Redirect from="*" to="/login" />
-        </Switch>
-      )}
-      {firstLogin && authenticated && company && (
-        <WelcomeModal
-          companyName={company.name}
-          onDismiss={() => setFirstLogin(false)}
+    <HelmetProvider>
+      <Container
+        theme={theme}
+        boxBackground={{
+          image: brandSettings.background.image,
+          color: brandSettings.background.color,
+          opacity: brandSettings.background.opacity,
+        }}
+        minBoxHeight="100vh"
+      >
+        <Notification notifications={notifications} onDismiss={clear} />
+        <Helmet
+          title={intl.formatMessage({
+            id: 'app.title',
+            defaultMessage: 'CCPA Management Dashboard',
+          })}
         />
-      )}
-      {authenticated && user && (
-        <Switch>
-          <Route path="/permissions" component={Permissions} />
-          <Route path="/data-objects" component={DataObjects} />
-          <Route path="/data-sources" component={DataSources} />
-          <Route path="/integrations" render={withLayout(Integrations)} />
-          <Route exact path="/activity" render={withLayout(Activity)} />
-          <Route exact path="/branding" render={withLayout(Branding)} />
-          <Route exact path="/team" render={withLayout(ListMembers)} />
-          <Route exact path="/team/new" component={InviteMember} />
-          <Route exact path="/team/edit/:userId" component={EditMember} />
-          <Redirect from="/settings" to="/settings/account" exact />
-          <Route exact path="/settings/account" render={withLayout(Profile)} />
-          <Route exact path="/settings/privacy" render={withLayout(Privacy)} />
-          <Route
-            exact
-            path="/settings/company"
-            render={withLayout(CompanyProfile)}
+        {!authenticated && (
+          <Switch>
+            <Route
+              exact
+              path="/login"
+              render={() => (
+                <Login
+                  onLogin={login}
+                  isAuthenticating={authenticating}
+                  error={authenticationError}
+                />
+              )}
+            />
+            <Route
+              exact
+              path="/forgot"
+              render={() => (
+                <Forgot
+                  onSendEmail={requestEmailResetLink}
+                  isAuthenticating={authenticating}
+                  error={authenticationError}
+                />
+              )}
+            />
+            <Route
+              exact
+              path="/reset/:resetToken"
+              render={() => (
+                <Reset
+                  getEmailWithResetToken={getEmailWithToken}
+                  isAuthenticating={authenticating}
+                  onResetPassword={resetPasswordWithToken}
+                />
+              )}
+            />
+            <Route
+              exact
+              path="/join/:inviteToken"
+              render={() => (
+                <Join
+                  getInfoWithInviteToken={getInfoWithToken}
+                  isAuthenticating={authenticating}
+                  onJoin={onJoinWithToken}
+                />
+              )}
+            />
+            <Redirect from="*" to="/login" />
+          </Switch>
+        )}
+        {firstLogin && authenticated && company && (
+          <WelcomeModal
+            companyName={company.name}
+            onDismiss={() => setFirstLogin(false)}
           />
-          <Redirect from="/history" to="/history/versions" exact />
-          <Route path="/history/:tab" render={withLayout(Versions)} />
-          <Route exact path="/version-view/:id" render={View} />
-          <Route path="/logout" component={() => <Logout onLoad={logout} />} />
-          <Redirect from="*" to="/permissions" />
-        </Switch>
-      )}
-    </Container>
+        )}
+        {authenticated && user && (
+          <Switch>
+            <Route path="/permissions" component={Permissions} />
+            <Route path="/data-objects" component={DataObjects} />
+            <Route path="/data-sources" component={DataSources} />
+            <Route path="/integrations" render={withLayout(Integrations)} />
+            <Route exact path="/activity" render={withLayout(Activity)} />
+            <Route exact path="/branding" render={withLayout(Branding)} />
+            <Route exact path="/team" render={withLayout(ListMembers)} />
+            <Route exact path="/team/new" component={InviteMember} />
+            <Route exact path="/team/edit/:userId" component={EditMember} />
+            <Redirect from="/settings" to="/settings/account" exact />
+            <Route
+              exact
+              path="/settings/account"
+              render={withLayout(Profile)}
+            />
+            <Route
+              exact
+              path="/settings/privacy"
+              render={withLayout(Privacy)}
+            />
+            <Route
+              exact
+              path="/settings/company"
+              render={withLayout(CompanyProfile)}
+            />
+            <Redirect from="/history" to="/history/versions" exact />
+            <Route path="/history/:tab" render={withLayout(Versions)} />
+            <Route exact path="/version-view/:id" render={View} />
+            <Route
+              path="/logout"
+              component={() => <Logout onLoad={logout} />}
+            />
+            <Redirect from="*" to="/permissions" />
+          </Switch>
+        )}
+      </Container>
+    </HelmetProvider>
   );
 }
 

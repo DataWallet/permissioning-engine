@@ -20,8 +20,8 @@ const RequestContainer = ({children, helpUrl, ...props}) => (
       alignSelf="end"
       style={{position: 'fixed', bottom: 24, right: 24}}
       href={helpUrl}
-      target="blank"
-      label={<FormattedText id="container.btn.help" defaultMessage="Help" />}
+      target="_blank"
+      label={<FormattedText id="container.btn.help" />}
     />
   </Container>
 );

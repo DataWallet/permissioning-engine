@@ -1,42 +1,42 @@
 import React from 'react';
 import {BrowserRouter as Router} from 'react-router-dom';
 import {IntlProvider} from 'react-intl';
+import {SUPPORTED_LOCALES, DEFAULT_LOCALE} from '@datawallet/intl';
+import Intl from '@datawallet/intl/lib/state';
 
 import '@datawallet/ui/css/base.css';
 
-import {isLive} from '@datawallet/constants/environment';
 import App from './app';
 import Theme from './state/theme';
 import Company from './state/company';
 
-// Monkey patch React intl warnings for now, until we have the json for the missing ids
-/* eslint-disable no-console */
-if (!isLive) {
-  const originalConsoleError = console.error;
-  if (console.error === originalConsoleError) {
-    console.error = (...args) => {
-      if (args[0].indexOf('[React Intl] Missing message:') === 0) {
-        return;
-      }
-      originalConsoleError.call(console, ...args);
-    };
-  }
+function IntlApp({defaultMessages}) {
+  const {messages} = Intl.useContainer();
+  const locales = navigator.languages.map(x => x.substring(0, 2));
+  const locale = locales.find(l => SUPPORTED_LOCALES.includes(l));
+
+  return (
+    <IntlProvider
+      messages={messages[locale] || defaultMessages[locale]}
+      defaultLocale={DEFAULT_LOCALE}
+      locale={locale}
+      onError={() => {}}
+    >
+      <App />
+    </IntlProvider>
+  );
 }
 
 export default function Root({messages}) {
   return (
     <Router>
-      <IntlProvider
-        messages={messages[navigator.language]}
-        locale={navigator.language}
-        onError={() => {}}
-      >
+      <Intl.Provider>
         <Company.Provider>
           <Theme.Provider>
-            <App />
+            <IntlApp defaultMessages={messages} />
           </Theme.Provider>
         </Company.Provider>
-      </IntlProvider>
+      </Intl.Provider>
     </Router>
   );
 }

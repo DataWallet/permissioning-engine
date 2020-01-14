@@ -5,7 +5,7 @@ module.exports = function overrideWebpackConfig({config}) {
     enforce: 'pre',
   });
   config.module.rules.push({
-    test: /\.js/,
+    test: /\.js$/,
     exclude: /node_modules\/(?!@datawallet\/)/,
     loader: 'babel-loader',
     query: {

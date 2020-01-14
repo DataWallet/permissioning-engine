@@ -8,12 +8,11 @@ import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 import LogoBox from '../../components/data-lookup/logo-box';
 
-function ContactSection({id, defaultMessage, rows}) {
+function ContactSection({id, rows}) {
   return (
     <Box basis="50%" wrap>
       <FormattedText
         id={id}
-        defaultMessage={defaultMessage}
         size="large"
         color="dark-1"
         weight={500}
@@ -46,7 +45,6 @@ function ContactSection({id, defaultMessage, rows}) {
 
 ContactSection.propTypes = {
   id: PropTypes.string.isRequired,
-  defaultMessage: PropTypes.string.isRequired,
   rows: PropTypes.arrayOf(PropTypes.oneOf(PropTypes.string, PropTypes.object))
     .isRequired,
 };
@@ -67,7 +65,6 @@ const Home = ({
           <Box pad="large" gap="medium">
             <FormattedText
               id="home.title"
-              defaultMessage="Your Data and {companyName}"
               values={{
                 companyName,
               }}
@@ -75,8 +72,7 @@ const Home = ({
               weight="bold"
             />
             <FormattedText
-              id="home.subtitle1"
-              defaultMessage="If you are a California resident, you may request information about our collection of your personal information, or request that we delete that information. Before we can fulfill your request, we are required by law to verify your identity. Please make a selection below to begin this process or to check the status of an existing request."
+              id="home.subtitle"
               size="large"
               color="dark-2"
               margin={{bottom: 'medium'}}
@@ -85,24 +81,12 @@ const Home = ({
             <Button
               primary
               onClick={onRequestForm}
-              label={
-                <FormattedText
-                  id="home.btn.request"
-                  defaultMessage="Make a data request"
-                  color="light-1"
-                />
-              }
+              label={<FormattedText id="home.btn.request" color="light-1" />}
             />
             <Button
               onClick={onExisting}
               color="dark-4"
-              label={
-                <FormattedText
-                  id="home.btn.existing"
-                  color="dark-2"
-                  defaultMessage="Check an existing request"
-                />
-              }
+              label={<FormattedText id="home.btn.existing" color="dark-2" />}
             />
           </Box>
         )}
@@ -121,7 +105,6 @@ const Home = ({
                 >
                   <ContactSection
                     id="home.write-to-us"
-                    defaultMessage="Write to us"
                     rows={[
                       {
                         text: companyName,
@@ -135,7 +118,6 @@ const Home = ({
                   />
                   <ContactSection
                     id="home.call-us"
-                    defaultMessage="Contact us"
                     rows={[
                       companyContactInfo.phone,
                       companyContactInfo.serviceHours,

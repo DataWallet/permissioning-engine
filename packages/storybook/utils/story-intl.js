@@ -1,8 +1,12 @@
 import React from 'react';
 import {IntlProvider} from 'react-intl';
 
-export default function StoryIntl() {
-  const s = story => <IntlProvider locale="en-US">{story()}</IntlProvider>;
+export default function StoryIntl(messages) {
+  const s = story => (
+    <IntlProvider locale="en-US" messages={messages}>
+      {story()}
+    </IntlProvider>
+  );
   s.displayName = 'StoryIntl';
   return s;
 }
