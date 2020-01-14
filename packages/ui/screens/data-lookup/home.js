@@ -21,7 +21,7 @@ function ContactSection({id, defaultMessage, rows}) {
       />
       {rows.map((row, i) => {
         if (!row || (typeof row === 'object' && !row.text)) {
-          return <></>;
+          return null;
         }
 
         if (row && row.text) {
