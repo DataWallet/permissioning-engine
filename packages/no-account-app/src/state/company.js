@@ -11,6 +11,7 @@ const TEMP_COMPANY_URLS = {
   homePageUrl: 'https://www.americanhomes4rent.com',
   helpUrl: 'https://www.americanhomes4rent.com/contact',
 };
+
 export function useCompany() {
   const [publicData, setPublicData] = useState(TEMP_COMPANY_URLS);
   const [theme, setTheme] = useState({});

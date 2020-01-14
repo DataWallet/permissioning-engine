@@ -11,6 +11,9 @@ function CompanyProfile() {
     city: '',
     state: '',
     zip: '',
+    homePage: '',
+    helpPage: '',
+    email: '',
   });
 
   useEffect(() => {
