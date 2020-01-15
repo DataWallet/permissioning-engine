@@ -14,9 +14,8 @@ import {expand, flatten} from '../utils/helpers';
  * ccpaPITag: string
  * requiredMessage: string
  * dataSources: import('./data-sources').DataSource[]
- * businessCategories: string[]
+ * businessCategories: import('./businsess-categories').BusinessCategories[]
  * }} DataPointGroups
- *
  * @returns {DataPointGroups}
  */
 export const dataPointGroups = row => {
