@@ -9,7 +9,7 @@ import intlDecorator from './intl-decorator';
 storiesOf('Screens/Data Lookup', module)
   .addDecorator(intlDecorator)
   .add('Existing email', () => (
-    <Container boxBackground="light-1" theme={theme}>
+    <Container boxBackground="light-4" theme={theme} pad="large">
       <ExistingEmail
         companyUrl="http://example.com"
         onContinue={action('continue')}

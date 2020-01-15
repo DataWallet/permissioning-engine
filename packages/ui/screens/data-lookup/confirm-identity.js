@@ -189,60 +189,61 @@ const ConfirmIdentity = ({
                 <FormattedText id="modal.confirm.double" />
               </Box>
             )}
-            <Box direction="column" gap="medium" wrap>
-              <Box pad={{left: 'medium'}}>
-                <RadioButtonGroup
-                  name="requestType"
-                  options={[
-                    {
-                      id: 'confirm.btn.delete',
-                      value: 'delete',
-                      disabled: !signed,
-                    },
-                    {
-                      id: 'confirm.btn.download',
-                      value: 'download',
-                      disabled: !signed,
-                    },
-                    {
-                      id: 'confirm.btn.lookup',
-                      value: 'lookup',
-                      disabled: !signed,
-                    },
-                  ]}
-                  value={requestType}
-                  onChange={event => setRequestType(event.target.value)}
-                >
-                  {(option, {checked, disabled}) => (
-                    <Box
-                      direction="row"
-                      pad={{vertical: 'medium'}}
-                      gap="medium"
-                      align="center"
-                    >
-                      <RadioButton
-                        color="primary"
-                        checked={checked}
-                        disabled={disabled}
-                        onChange={() => setRequestType(option.value)}
-                        size="20px"
-                      />
-                      <FormattedText id={option.id} />
-                    </Box>
-                  )}
-                </RadioButtonGroup>
+            {isReady && (
+              <Box direction="column" gap="medium" wrap>
+                <Box pad={{left: 'medium'}}>
+                  <RadioButtonGroup
+                    name="requestType"
+                    options={[
+                      {
+                        id: 'confirm.radio.delete',
+                        value: 'delete',
+                        disabled: !signed,
+                      },
+                      {
+                        id: 'confirm.radio.download',
+                        value: 'download',
+                        disabled: !signed,
+                      },
+                      {
+                        id: 'confirm.radio.lookup',
+                        value: 'lookup',
+                        disabled: !signed,
+                      },
+                    ]}
+                    value={requestType}
+                    onChange={event => setRequestType(event.target.value)}
+                  >
+                    {(option, {checked, disabled}) => (
+                      <Box
+                        direction="row"
+                        pad={{vertical: 'medium'}}
+                        gap="medium"
+                        align="center"
+                      >
+                        <RadioButton
+                          color="primary"
+                          checked={checked}
+                          disabled={disabled}
+                          onChange={() => setRequestType(option.value)}
+                          size="20px"
+                        />
+                        <FormattedText id={option.id} />
+                      </Box>
+                    )}
+                  </RadioButtonGroup>
+                </Box>
+                <Button
+                  primary
+                  disabled={!isReady || !signed || !requestType}
+                  onClick={onRequest}
+                  width="100%"
+                  label={
+                    <FormattedText id="confirm.btn.submit" color="light-1" />
+                  }
+                />
               </Box>
-              <Button
-                primary
-                disabled={!isReady || !signed || !requestType}
-                onClick={onRequest}
-                width="100%"
-                label={
-                  <FormattedText id="confirm.btn.request" color="light-1" />
-                }
-              />
-            </Box>
-            <Box direction="row" gap="medium" pad={{top: 'small'}} />
+            )}
             {isReady && (
               <Box pad={{top: 'medium'}}>
                 <FormattedText id="modal.confirm.disclaimer" size="small" />

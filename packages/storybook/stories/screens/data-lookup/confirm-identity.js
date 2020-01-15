@@ -39,7 +39,7 @@ const addresses = [
 storiesOf('Screens/Data Lookup', module)
   .addDecorator(intlDecorator)
   .add('Confirm Identity', () => (
-    <Container boxBackground="light-1" theme={theme}>
+    <Container boxBackground="light-4" theme={theme} pad="large">
       <ConfirmIdentity
         id="aaaaa"
         emails={emails}
@@ -58,7 +58,7 @@ storiesOf('Screens/Data Lookup', module)
     </Container>
   ))
   .add('Confirm Identity - DONE', () => (
-    <Container boxBackground="light-1" theme={theme}>
+    <Container boxBackground="light-4" theme={theme} pad="large">
       <ConfirmIdentity
         id="aaaaa"
         emails={emailsDone}
