@@ -1,7 +1,3 @@
-'use strict';
+import test from 'ava';
 
-const permissioningEngineSdk = require('..');
-
-describe('@datawallet/permissioning-engine-sdk', () => {
-  it('needs tests');
-});
+test.todo('it needs tests');

@@ -13,6 +13,16 @@
   "files": [
     "lib"
   ],
+  "ava": {
+    "babel": false,
+    "compileEnhancements": true,
+    "require": [
+      "esm"
+    ],
+    "environmentVariables": {
+      "TEST": "true"
+    }
+  },
   "publishConfig": {
     "access": "public"
   },
@@ -22,19 +32,23 @@
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
   "scripts": {
-    "test": "node -r esm ./__tests__/intl.test.js"
+    "test": "ava"
   },
   "bugs": {
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
   },
   "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
   "dependencies": {
-    "@formatjs/intl-relativetimeformat": "^4.5.1",
     "@formatjs/intl-pluralrules": "^ 1.3.9",
+    "@formatjs/intl-relativetimeformat": "^4.5.1",
     "intl": "^1.2.5",
     "lodash": "^4.17.14",
     "react": "^16.12.0",
     "react-intl": "^3.9.2",
     "unstated-next": "^1.1.0"
+  },
+  "devDependencies": {
+    "ava": "^2.4.0",
+    "nyc": "^15.0.0"
   }
 }

@@ -46,6 +46,7 @@
   "devDependencies": {
     "@datawallet/common": "^0.0.0",
     "ava": "^2.4.0",
-    "json-schema-faker": "^0.5.0-rc23"
+    "json-schema-faker": "^0.5.0-rc23",
+    "nyc": "^15.0.0"
   }
 }

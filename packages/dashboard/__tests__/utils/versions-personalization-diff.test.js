@@ -1,91 +1,91 @@
-import {itemsDiff, objectDiff} from '../../src/utils/versions-diff';
+import test from 'ava';
 
-describe('Versions - Personalization diff', () => {
-  it('personalization diff should return no changes', () => {
-    const prevPersonalization = {
-      background: {
-        color: '#000',
-        image: 'http://example.com',
-        opacity: 0.1,
-      },
-      logo: {
-        image: 'http://example.com',
-      },
-      primary: '#F00',
-      sections: [
-        'Persmissions section description',
-        'Data objects section description',
-        'Data sources section description',
-      ],
-    };
+import {objectDiff} from '../../src/utils/versions-diff';
 
-    const currentPersonalization = {
-      background: {
-        color: '#000',
-        image: 'http://example.com',
-        opacity: 0.1,
-      },
-      sections: [
-        'Persmissions section description',
-        'Data objects section description',
-        'Data sources section description',
-      ],
-      logo: {
-        image: 'http://example.com',
-      },
-      primary: '#F00',
-    };
+test('Versions - personalization diff should return no changes', t => {
+  const prevPersonalization = {
+    background: {
+      color: '#000',
+      image: 'http://example.com',
+      opacity: 0.1,
+    },
+    logo: {
+      image: 'http://example.com',
+    },
+    primary: '#F00',
+    sections: [
+      'Persmissions section description',
+      'Data objects section description',
+      'Data sources section description',
+    ],
+  };
 
-    const diff = objectDiff({
-      prevObject: prevPersonalization,
-      object: currentPersonalization,
-    });
+  const currentPersonalization = {
+    background: {
+      color: '#000',
+      image: 'http://example.com',
+      opacity: 0.1,
+    },
+    sections: [
+      'Persmissions section description',
+      'Data objects section description',
+      'Data sources section description',
+    ],
+    logo: {
+      image: 'http://example.com',
+    },
+    primary: '#F00',
+  };
 
-    expect(Object.keys(diff).length).toEqual(0);
+  const diff = objectDiff({
+    prevObject: prevPersonalization,
+    object: currentPersonalization,
   });
 
-  it('personalization diff should edited changes', () => {
-    const prevPersonalization = {
-      background: {
-        color: '#000',
-        image: 'http://example.com',
-        opacity: 0.1,
-      },
-      logo: {
-        image: 'http://example.com',
-      },
-      primary: '#F00',
-      sections: [
-        'Persmissions section description',
-        'Data objects section description',
-        'Data sources section description',
-      ],
-    };
+  t.is(Object.keys(diff).length, 0);
+});
 
-    const currentPersonalization = {
-      background: {
-        color: '#000',
-        image: 'http://example.com',
-        opacity: 0.1,
-      },
-      sections: [
-        'Permissions section description',
-        'Data objects section description',
-        'Data sources section description',
-      ],
-      logo: {
-        image: 'http://example.co.uk',
-      },
-      primary: '#F00',
-    };
+test('Versions - personalization diff should edited changes', t => {
+  const prevPersonalization = {
+    background: {
+      color: '#000',
+      image: 'http://example.com',
+      opacity: 0.1,
+    },
+    logo: {
+      image: 'http://example.com',
+    },
+    primary: '#F00',
+    sections: [
+      'Persmissions section description',
+      'Data objects section description',
+      'Data sources section description',
+    ],
+  };
 
-    const diff = objectDiff({
-      prevObject: prevPersonalization,
-      object: currentPersonalization,
-    });
+  const currentPersonalization = {
+    background: {
+      color: '#000',
+      image: 'http://example.com',
+      opacity: 0.1,
+    },
+    sections: [
+      'Permissions section description',
+      'Data objects section description',
+      'Data sources section description',
+    ],
+    logo: {
+      image: 'http://example.co.uk',
+    },
+    primary: '#F00',
+  };
 
-    expect(diff.original).toEqual(prevPersonalization);
-    expect(diff.edit).toEqual(currentPersonalization);
-    expect(diff.type).toEqual('EDITED');
+  const diff = objectDiff({
+    prevObject: prevPersonalization,
+    object: currentPersonalization,
   });
+
+  t.is(diff.original, prevPersonalization);
+  t.is(diff.edit, currentPersonalization);
+  t.is(diff.type, 'EDITED');
 });
