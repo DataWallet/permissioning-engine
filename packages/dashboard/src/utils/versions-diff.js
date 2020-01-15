@@ -17,7 +17,7 @@ export function itemsDiff({
   items,
   prevDataDisplayOrder,
   dataDisplayOrder,
-  nestedListKey = null,
+  nestedListKeys = null,
 }) {
   const diff = [];
   prevItems.map(
@@ -57,22 +57,38 @@ export function itemsDiff({
         let prevNestedList = [];
         let nestedList = [];
         let nestedListDiff = {};
-        if (nestedListKey) {
-          prevNestedList = R.pluck('id', prevItem[nestedListKey] || []);
-          nestedList = R.pluck('id', currentItem[nestedListKey] || []);
-          nestedListDiff = {
-            [`prev${nestedListKey
-              .charAt(0)
-              .toUpperCase()}${nestedListKey.substr(1)}`]: prevNestedList,
-            [nestedListKey]: nestedList,
-          };
+
+        if (nestedListKeys) {
+          nestedListKeys.map(key => {
+            prevNestedList = R.pluck('id', prevItem[key] || []);
+            nestedList = R.pluck('id', currentItem[key] || []);
+            nestedListDiff = {
+              [key]: {
+                [`prev${key.charAt(0).toUpperCase()}${key.substr(
+                  1,
+                )}`]: prevNestedList,
+                [key]: nestedList,
+              },
+            };
+            return undefined;
+          });
         }
 
         const hasChangedDataSources =
-          prevNestedList.length !== nestedList.length ||
-          R.difference(prevNestedList, nestedList).length > 0;
+          nestedListDiff.dataSources &&
+          (prevNestedList.length !== nestedList.length ||
+            R.difference(prevNestedList, nestedList).length > 0);
+        const hasChangedBusinessCategories =
+          nestedListDiff.businessCategories &&
+          (prevNestedList.length !== nestedList.length ||
+            R.difference(prevNestedList, nestedList).length > 0);
 
-        if (edited || displayOrderIndex.length > 0 || hasChangedDataSources) {
+        if (
+          edited ||
+          displayOrderIndex.length > 0 ||
+          hasChangedDataSources ||
+          hasChangedBusinessCategories
+        ) {
           diff.push({
             type: 'EDIT',
             title: currentItem.title,

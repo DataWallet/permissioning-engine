@@ -50,6 +50,10 @@ function DataPointGroups({
   const resetForm = () => {
     setForm(DEFAULT_FORM);
   };
+  useEffect(() => {
+    fetchDataSources();
+    fetchBusinessCategories();
+  }, [fetchDataSources, fetchBusinessCategories]);
 
   useEffect(() => {
     const dpg = dataPointGroups[dataPointGroupsId];
@@ -80,11 +84,6 @@ function DataPointGroups({
       : DEFAULT_FORM;
     setForm(filledForm);
   }, [dataPointGroups, dataPointGroupsId, businessCategories]);
-
-  useEffect(() => {
-    fetchDataSources();
-    fetchBusinessCategories();
-  }, [fetchDataSources, fetchBusinessCategories]);
 
   const resetSelect = ({name}) => {
     setForm(

@@ -211,6 +211,7 @@ export default function Diff({
                   diff={c}
                   errors={draftErrors.dataPointGroups[c.id]}
                   dataSources={diff.dataSources}
+                  businessCategories={diff.businessCategories}
                 />
               ))}
             </PureDataComponent>
@@ -304,6 +305,7 @@ Diff.propTypes = {
     dataSources: PropTypes.array,
     personalization: PropTypes.object,
     settings: PropTypes.object,
+    businessCategories: PropTypes.object,
   }),
   dataDisplayOrder: PropTypes.shape({
     useCases: PropTypes.array,
