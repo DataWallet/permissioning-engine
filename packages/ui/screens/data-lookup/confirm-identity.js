@@ -1,6 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import PropTypes from 'prop-types';
-import {Box} from 'grommet';
+import {Box, RadioButtonGroup} from 'grommet';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 
 import {Add} from 'grommet-icons';
 import RoundedBox from '../../components/rounded-box';
@@ -20,6 +21,7 @@ import PhoneForm from '../../components/data-lookup/phone-form';
 import AddressForm from '../../components/data-lookup/address-form';
 import usePrevious from '../../hooks/use-previous';
 import CheckBox from '../../components/check-box';
+import RadioButton from '../../components/radio-button';
 
 export const CONFIRMED = 'confirmed';
 
@@ -97,6 +99,7 @@ const ConfirmIdentity = ({
   const [newPhones, setNewPhones] = useState(oldPhones.concat(['']));
   const [newAddresses, setNewAddresses] = useState(oldAddresses.concat([{}]));
   const [signed, setSigned] = useState(false);
+  const [requestType, setRequestType] = useState(null);
 
   useEffect(() => {
     if (showModalFor && showModalFor !== prevShowModalFor) {
@@ -107,6 +110,12 @@ const ConfirmIdentity = ({
     }
   }, [oldAddresses, oldEmails, oldPhones, prevShowModalFor, showModalFor]);
 
+  useEffect(() => {
+    if (!signed) {
+      setRequestType(null);
+    }
+  }, [signed]);
+
   async function onConfirmAdd() {
     await onAddNewData({
       emails: newEmails,
@@ -114,6 +123,25 @@ const ConfirmIdentity = ({
       addresses: newAddresses,
     });
     setShowModalFor(null);
+  }
+
+  function onRequest() {
+    if (!requestType || !signed || !isReady) {
+      return;
+    }
+    switch (requestType) {
+      case ACTIONS.DELETE:
+        onRequestDeletion();
+        break;
+      case ACTIONS.LOOKUP:
+        onCategoriesDownload();
+        break;
+      case ACTIONS.DOWNLOAD:
+        onRequestDownload();
+        break;
+      default:
+        break;
+    }
   }
 
   let titleId = 'confirm.title.unconfirmed';
@@ -161,37 +189,60 @@ const ConfirmIdentity = ({
                 <FormattedText id="modal.confirm.double" />
               </Box>
             )}
-            <Box direction="row" gap="medium">
+            <Box direction="column" gap="medium" wrap>
+              <Box pad={{left: 'medium'}}>
+                <RadioButtonGroup
+                  name="requestType"
+                  options={[
+                    {
+                      id: 'confirm.btn.delete',
+                      value: 'delete',
+                      disabled: !signed,
+                    },
+                    {
+                      id: 'confirm.btn.download',
+                      value: 'download',
+                      disabled: !signed,
+                    },
+                    {
+                      id: 'confirm.btn.lookup',
+                      value: 'lookup',
+                      disabled: !signed,
+                    },
+                  ]}
+                  value={requestType}
+                  onChange={event => setRequestType(event.target.value)}
+                >
+                  {(option, {checked, disabled}) => (
+                    <Box
+                      direction="row"
+                      pad={{vertical: 'medium'}}
+                      gap="medium"
+                      align="center"
+                    >
+                      <RadioButton
+                        color="primary"
+                        checked={checked}
+                        disabled={disabled}
+                        onChange={() => setRequestType(option.value)}
+                        size="20px"
+                      />
+                      <FormattedText id={option.id} />
+                    </Box>
+                  )}
+                </RadioButtonGroup>
+              </Box>
               <Button
                 primary
-                disabled={!isReady || !signed}
-                onClick={isReady && signed ? onRequestDeletion : null}
-                width="50%"
-                label={
-                  <FormattedText id="confirm.btn.delete" color="light-1" />
-                }
-              />
-              <Button
-                primary
-                disabled={!isReady || !signed}
-                onClick={isReady && signed ? onRequestDownload : null}
-                width="50%"
-                label={
-                  <FormattedText id="confirm.btn.download" color="light-1" />
-                }
-              />
-            </Box>
-            <Box direction="row" gap="medium" pad={{top: 'small'}}>
-              <Button
-                primary
-                disabled={!isReady || !signed}
-                onClick={isReady && signed ? onCategoriesDownload : null}
+                disabled={!isReady || !signed || !requestType}
+                onClick={onRequest}
                 width="100%"
                 label={
-                  <FormattedText id="confirm.btn.lookup" color="light-1" />
+                  <FormattedText id="confirm.btn.request" color="light-1" />
                 }
               />
             </Box>
+            <Box direction="row" gap="medium" pad={{top: 'small'}} />
             {isReady && (
               <Box pad={{top: 'medium'}}>
                 <FormattedText id="modal.confirm.disclaimer" size="small" />

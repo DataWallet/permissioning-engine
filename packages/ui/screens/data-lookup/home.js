@@ -45,8 +45,12 @@ function ContactSection({id, rows}) {
 
 ContactSection.propTypes = {
   id: PropTypes.string.isRequired,
-  rows: PropTypes.arrayOf(PropTypes.oneOf(PropTypes.string, PropTypes.object))
-    .isRequired,
+  rows: PropTypes.arrayOf(
+    PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.shape({link: PropTypes.string, text: PropTypes.string}),
+    ]),
+  ).isRequired,
 };
 
 const Home = ({
