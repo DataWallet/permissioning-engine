@@ -16,6 +16,7 @@ import DataDisplayOrder from './data-display-order';
 import Team from './team';
 import Draft from './draft';
 import Notification from './notifications';
+import BusinessCategoires from './business-categories';
 
 const INTEGRATION_PROVIDERS = [Webhooks, Trello, Salesforce, Hubspot];
 
@@ -33,6 +34,7 @@ const ALL_PROVIDERS = [
   DataSources,
   Team,
   Draft,
+  BusinessCategoires,
   ...INTEGRATION_PROVIDERS,
 ];
 
