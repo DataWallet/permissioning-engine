@@ -17,6 +17,7 @@ const Logo = ({logo, ...props}) => (
       alt="Company's logo"
       width="240px"
       height="153px"
+      fit="cover"
       style={{borderRadius: '18px'}}
     />
   </Box>

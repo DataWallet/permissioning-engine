@@ -32,7 +32,7 @@ storiesOf('Screens/Data Lookup', module)
 storiesOf('Screens/Data Lookup', module)
   .addDecorator(frIntlDecorator)
   .add('Home - French', () => (
-    <Container boxBackground="light-1" theme={theme}>
+    <Container boxBackground="light-4" theme={theme} pad="large">
       <Home
         companyUrl="http://example.com"
         companyName="Storybook Corp"

@@ -34,7 +34,14 @@ ActivityRow.defaultProps = {
 };
 ActivityRow.propTypes = {
   columns: PropTypes.arrayOf(
-    PropTypes.oneOf(PropTypes.string, PropTypes.object),
+    PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.shape({
+        to: PropTypes.string,
+        value: PropTypes.string,
+        type: PropTypes.string,
+      }),
+    ]),
   ).isRequired,
   className: PropTypes.string,
 };
