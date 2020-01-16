@@ -236,11 +236,93 @@ export async function updateChoice({correlationId, error, metadata}) {
   );
 }
 
-export async function updateRequest({correlationId, status, error, metadata}) {
+export async function updateRequest({
+  correlationId,
+  status,
+  error,
+  metadata,
+  updatedAt = new Date(),
+}) {
   await query(
     `UPDATE ${postgresSchema}customer_requests
     SET updated_at = $1, error = $2, metadata = $3, status = $4
     WHERE correlation_id = $5`,
-    [new Date(), error, metadata, status, correlationId],
+    [updatedAt, error, metadata, status, correlationId],
   );
+}
+export async function getOpenRequests({companyId}) {
+  const result = await query(
+    `select days_until_due, count(days_until_due)
+    from
+      (select DATE_PART(
+        'day', (created_at + interval '45 day') - NOW()
+      ) as days_until_due from admin_service.customer_requests
+        where updated_at is null
+          and company_id = $1
+      ) as agg
+    group by agg.days_until_due
+    order by agg.days_until_due`,
+    [companyId],
+  );
+  return result.rows.map(r => ({
+    daysUntilDue: r.days_until_due,
+    count: r.count,
+  }));
+}
+
+export async function getAverageResolutionTime({companyId}) {
+  const result = await query(
+    `select AVG(DATE_PART('days', updated_at - created_at)) as days_to_complete
+      from admin_service.customer_requests
+        where company_id = $1
+        and updated_at is not null
+        and created_at >= NOW() - interval '1 month'
+  `,
+    [companyId],
+  );
+  return result.rows[0].days_to_complete;
+}
+
+export async function getIncomingRequestsTimeline({companyId, range, type}) {
+  const params = [type, companyId];
+  if (range) {
+    params.push(range);
+  }
+  const result = await query(
+    `select created_at::date as created_at_trunc, count(created_at::date)
+    from admin_service.customer_requests
+    where action = $1
+      and company_id = $2
+      ${range ? `AND created_at >= $3` : ''}
+    group by created_at_trunc
+    order by created_at_trunc
+`,
+    params,
+  );
+  return result.rows.map(r => ({
+    createdAt: r.created_at_trunc,
+    count: r.count,
+  }));
+}
+
+export async function getResolvedRequestsTimeline({companyId, range, type}) {
+  const params = [type, companyId];
+  if (range) {
+    params.push(range);
+  }
+  const result = await query(
+    `select updated_at::date as updated_at_trunc, count(updated_at::date)
+    from admin_service.customer_requests
+    where action = $1
+      and company_id = $2
+      ${range ? `AND updated_at >= $3` : ''}
+    group by updated_at_trunc
+    order by updated_at_trunc
+`,
+    params,
+  );
+  return result.rows.map(r => ({
+    createdAt: r.updated_at_trunc,
+    count: r.count,
+  }));
 }
