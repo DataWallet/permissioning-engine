@@ -92,15 +92,23 @@ const migrate = async (schema, migrationsFolder, logger = console.log) => {
 
     await files.reduce(async (_, fileName) => {
       await _;
+      if (!fileName.match(/^\d{3}.+\.sql$/)) {
+        logger(
+          `Skipping ${fileName} as it does not look like a migration file`,
+        );
+        return;
+      }
       migrationId = parseInt(fileName.substring(0, 3), 10);
       if (migrationId > nextMigrationToRun) {
         const file = join(migrationsFolder, fileName);
         const script = fs.readFileSync(file, 'utf8');
         try {
+          // eslint-disable-next-line no-await-in-loop
           await query(script.replace(/\$\{schema\}/g, schema));
         } catch (error) {
           logger(`Applying ${fileName}... ${chalk.red('ERROR')}\n`);
           logger(`${chalk.red(error)}\n`);
+          // eslint-disable-next-line no-await-in-loop
           await updateLastMigrationAndClose({
             migrationId: migrationId - 1,
             nextMigrationToRun,
