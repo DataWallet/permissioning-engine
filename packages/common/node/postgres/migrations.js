@@ -103,18 +103,17 @@ const migrate = async (schema, migrationsFolder, logger = console.log) => {
         const file = join(migrationsFolder, fileName);
         const script = fs.readFileSync(file, 'utf8');
         try {
-          // eslint-disable-next-line no-await-in-loop
           await query(script.replace(/\$\{schema\}/g, schema));
         } catch (error) {
           logger(`Applying ${fileName}... ${chalk.red('ERROR')}\n`);
           logger(`${chalk.red(error)}\n`);
-          // eslint-disable-next-line no-await-in-loop
           await updateLastMigrationAndClose({
             migrationId: migrationId - 1,
             nextMigrationToRun,
             appliedMigrations,
             schema,
             logger,
+            query,
           });
           throw new Error(error);
         }
