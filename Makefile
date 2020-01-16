@@ -85,7 +85,11 @@ setup-dashboard: deps
 create-dashboard-user: setup-dashboard
 	yarn lerna exec \
 		--scope=@datawallet/admin-service \
-	-- yarn create_user
+		yarn create_user
+
+.PHONY: create-test-requests
+create-test-requests: deps
+	node -r esm ./packages/admin-service/scripts/create_mock_data.js
 
 .PHONY: dev-dashboard
 dev-dashboard: setup-dashboard
@@ -256,3 +260,4 @@ endif
 .PHONY: create-test-draft
 create-test-draft: deps
 	node -r esm scripts/demo-data
+

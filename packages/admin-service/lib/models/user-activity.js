@@ -160,7 +160,9 @@ export async function getUserActivity({
  *  dataPointGroupIds?: string[],
  *  lookupData?: {[x: string]: object},
  *  metadata?: {[x: string]: string},
- *  txHash: string
+ *  txHash: string,
+ *  createdAt?: Date
+ *  status?: import('@datawallet/constants/cosmos').Status
  * }} options
  */
 export async function createRequest({
@@ -172,6 +174,8 @@ export async function createRequest({
   lookupData,
   metadata = {},
   txHash,
+  createdAt = new Date(),
+  status = STATUSES.PENDING,
 }) {
   const {queryString, values} = insert(`${postgresSchema}customer_requests`, {
     userId,
@@ -181,8 +185,8 @@ export async function createRequest({
     dataPointGroupIds,
     lookupData,
     metadata,
-    status: STATUSES.PENDING,
-    createdAt: new Date(),
+    status,
+    createdAt,
     txHash,
   });
   const result = await query(queryString, values);
