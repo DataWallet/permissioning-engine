@@ -267,3 +267,6 @@ endif
 create-test-draft: deps
 	node -r esm scripts/demo-data
 
+.PHONY: create-cosmos-roles
+create-cosmos-roles:
+	node -r esm scripts/demo-roles
