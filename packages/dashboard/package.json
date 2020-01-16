@@ -43,6 +43,7 @@
     "@datawallet/intl": "*",
     "@datawallet/ui": "*",
     "@svgr/parcel-plugin-svgr": "^4.3.3",
+    "date-fns": "^2.9.0",
     "framer-motion": "^1.2.2",
     "grommet": "^2.9.0",
     "grommet-icons": "^4.4.0",

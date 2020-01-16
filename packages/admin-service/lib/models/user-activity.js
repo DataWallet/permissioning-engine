@@ -283,17 +283,18 @@ export async function getAverageResolutionTime({companyId}) {
   return result.rows[0].days_to_complete;
 }
 
-export async function getIncomingRequestsTimeline({companyId, range, type}) {
+export async function getIncomingRequestsTimeline({companyId, from, type}) {
   const params = [type, companyId];
-  if (range) {
-    params.push(range);
+  if (from) {
+    params.push(from);
   }
+
   const result = await query(
     `select created_at::date as created_at_trunc, count(created_at::date)
     from admin_service.customer_requests
     where action = $1
       and company_id = $2
-      ${range ? `AND created_at >= $3` : ''}
+      ${from ? `AND created_at >= $3` : ''}
     group by created_at_trunc
     order by created_at_trunc
 `,
@@ -305,17 +306,17 @@ export async function getIncomingRequestsTimeline({companyId, range, type}) {
   }));
 }
 
-export async function getResolvedRequestsTimeline({companyId, range, type}) {
+export async function getResolvedRequestsTimeline({companyId, from, type}) {
   const params = [type, companyId];
-  if (range) {
-    params.push(range);
+  if (from) {
+    params.push(from);
   }
   const result = await query(
     `select updated_at::date as updated_at_trunc, count(updated_at::date)
     from admin_service.customer_requests
     where action = $1
       and company_id = $2
-      ${range ? `AND updated_at >= $3` : ''}
+      ${from ? `AND updated_at >= $3` : ''}
     group by updated_at_trunc
     order by updated_at_trunc
 `,

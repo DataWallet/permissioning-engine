@@ -1,5 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import {useLocation} from 'react-router-dom';
+import {subDays} from 'date-fns';
 import {Box} from 'grommet';
 import {Search, Refresh} from 'grommet-icons';
 import {BLOCKCHAIN_EXPLORER_URL} from '@datawallet/constants/urls';
@@ -28,10 +29,31 @@ function ActivityContainer() {
     clearActivity,
     downloadActivity,
     fetching,
+    fetchAverageResolveTime,
+    fetchDueRequestCounts,
+    fetchIncomingRequestsTimeline,
+    fetchResolvedRequestsTimeline,
   } = Activity.useContainer();
   const location = useLocation();
   const [searchParams, setSearchParams] = useState(DEFAULT_SEARCH_PARAMS);
   const [userId, setUserId] = useState('');
+
+  async function test() {
+    const averageResolveTime = await fetchAverageResolveTime();
+    const dueRequestCounts = await fetchDueRequestCounts();
+    const incomingRequestsTimeline = await fetchIncomingRequestsTimeline({
+      type: 'delete',
+      from: subDays(new Date(), 30).getTime(),
+    });
+    const resolvedRequestsTimeline = await fetchResolvedRequestsTimeline({
+      type: 'delete',
+    });
+    console.log('averageResolveTime', averageResolveTime);
+    console.log('dueRequestCounts', dueRequestCounts);
+    console.log('incomingRequestsTimeline', incomingRequestsTimeline);
+    console.log('resolvedRequestsTimeline', resolvedRequestsTimeline);
+  }
+  test();
 
   useEffect(() => {
     fetchActivity(searchParams);
