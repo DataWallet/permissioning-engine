@@ -4,7 +4,7 @@ import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {send} from '@datawallet/bus-stop';
 import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
 import {createIfNotExists, getPrivateKey} from './models/user';
-import {createMany} from '../choices/models/choice';
+import {createManyUseCase} from '../choices/models/choice';
 import {getAllByUserId} from '../use-cases/models/use-case';
 
 const router = Router();
@@ -44,7 +44,14 @@ export async function handleUserLogin(req) {
         }),
       ),
     );
-    await Promise.all(messagesSendPromises);
+    await Promise.all([
+      createManyUseCase({
+        userId,
+        companyId,
+        useCases: newUseCases,
+      }),
+      ...messagesSendPromises,
+    ]);
   }
 
   return user;
