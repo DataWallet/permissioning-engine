@@ -10,12 +10,12 @@ export async function getActivity(userId, fetch) {
 
   return R.map(
     R.ifElse(
-      R.prop('useCasePublicId'),
+      R.prop('choosableId'),
       choiceActivity => {
         let useCase;
         const category = categories.find(c => {
           useCase = c.useCases.find(
-            ({publicId}) => publicId === choiceActivity.useCasePublicId,
+            ({publicId}) => publicId === choiceActivity.choosableId,
           );
           return useCase;
         });

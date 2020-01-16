@@ -8,8 +8,7 @@ const choice = row => ({
   id: row.id,
   companyId: row.company_id,
   userId: row.user_id,
-  useCaseId: row.use_case_id,
-  useCasePublicId: row.use_case_public_id,
+  choosableId: row.choosable_public_id,
   isOptedIn: row.is_opted_in,
   txDetails: row.tx_details,
   cosmosSuccess: row.cosmos_success,
@@ -17,34 +16,10 @@ const choice = row => ({
   createdAt: row.created_at,
   blockHeight: row.block_height,
   cosmosSender: row.cosmos_sender,
+  choosableType: row.choosable_type,
 });
 
-export async function createOne(
-  {userId, companyId, useCasePublicId, isOptedIn, useCaseId},
-  query = defaultQuery,
-) {
-  const result = await query(
-    `INSERT INTO ${postgresSchema}choices
-       (
-         user_id,
-         company_id,
-         use_case_public_id,
-         is_opted_in,
-         use_case_id
-       ) VALUES (
-         $1,
-         $2,
-         $3,
-         $4,
-         $5
-       ) RETURNING *`,
-    [userId, companyId, useCasePublicId, isOptedIn, useCaseId],
-  );
-
-  return choice(result.rows[0]);
-}
-
-export async function createMany(
+export async function createManyUseCase(
   {userId, companyId, useCases, isOptedIn: allIsOptedIn = undefined},
   query = defaultQuery,
 ) {
@@ -56,7 +31,14 @@ export async function createMany(
       optIn = isOptedIn;
     }
 
-    return [userId, companyId, id, publicId, optIn];
+    return [
+      userId,
+      companyId,
+      id,
+      publicId,
+      optIn,
+      'use_case',
+    ]
   });
 
   const result = await query(
@@ -64,9 +46,41 @@ export async function createMany(
        (
          user_id,
          company_id,
-         use_case_id,
-         use_case_public_id,
-         is_opted_in
+         choosable_id,
+         choosable_public_id,
+         is_opted_in,
+         choosable_type_id
+       )
+       VALUES ${transformTuplesToParamTokens(choices)}
+       RETURNING *`,
+    flatten(choices),
+  );
+
+  return result.rows.map(choice);
+}
+
+export async function createManyDpgSale(
+  {userId, companyId, dataPointGroups, isOptedIn},
+  query = defaultQuery,
+) {
+  const choices = dataPointGroups.map(({publicId, id}) => [
+    userId,
+    companyId,
+    id,
+    publicId,
+    isOptedIn,
+    'sale',
+  ]);
+
+  const result = await query(
+    `INSERT INTO ${postgresSchema}choices
+       (
+         user_id,
+         company_id,
+         choosable_id,
+         choosable_public_id,
+         is_opted_in,
+         choosable_type_id
        )
        VALUES ${transformTuplesToParamTokens(choices)}
        RETURNING *`,
@@ -85,7 +99,7 @@ export async function getChoicesByUserId(
     SELECT *, uc.name as use_case_name, c.id as id
     FROM ${postgresSchema}choices c
     INNER JOIN ${postgresSchema}use_cases uc
-      ON uc.id = c.use_case_id
+      ON uc.id = c.choosable_id
     WHERE c.user_id = $1
     ORDER BY c.created_at DESC
     LIMIT $2
@@ -109,10 +123,11 @@ export async function getChoicesByUserIdAndUseCasePublicId(
 
   const result = await query(
     `
-    SELECT DISTINCT ON (c.use_case_public_id) *
+    SELECT DISTINCT ON (c.choosable_public_id) *
     FROM ${postgresSchema}choices c
     WHERE c.user_id = $1
-    AND c.use_case_public_id IN ${transformTuplesToParamTokens(
+    AND c.choosable_type_id = 'use_case'
+    AND c.choosable_public_id IN ${transformTuplesToParamTokens(
       [useCasePublicIds],
       {startAfter: 1},
     )}

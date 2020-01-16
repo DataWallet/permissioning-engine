@@ -22,6 +22,7 @@ function DataPointGroupsContainer({
     dataPointGroupsByShare,
     fetch: fetchDataPointGroups,
     error,
+    toggle,
   } = DataPointGroups.useContainer();
 
   const [shouldDisplay, setShouldDisplay] = useState(
@@ -81,6 +82,7 @@ function DataPointGroupsContainer({
           <ManageDataDetails
             title={name}
             subtitle={description}
+            onToggle={dpg => toggle(dpg).then(() => fetchDataPointGroups())}
             items={Object.entries(dataPointGroups).map(
               ([categoryName, categoryDataPointGroups]) => ({
                 dataPointGroups: categoryDataPointGroups,

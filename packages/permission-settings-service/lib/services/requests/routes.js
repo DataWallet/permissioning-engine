@@ -9,7 +9,7 @@ import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {createRequest, getRequests} from './models/request';
 import {getPublicIds} from '../use-cases/models/data-point-group';
 import {
-  createMany,
+  createManyUseCase,
   getChoicesByUserIdAndUseCasePublicId,
 } from '../choices/models/choice';
 import {getUseCasesForDataPointGroupIds} from '../use-cases/models/use-case';
@@ -61,19 +61,19 @@ router
 
         const relevantUseCases = useCases.filter(uc => {
           const isOptedIn = optedInChoices.some(
-            choice => choice.useCasePublicId === uc.publicId,
+            choice => choice.choosableId === uc.publicId,
           );
           if (isOptedIn) {
             return true;
           }
           const hasNoChoice = optedOutChoices.every(
-            choice => choice.useCasePublicId !== uc.publicId,
+            choice => choice.choosableId !== uc.publicId,
           );
           return hasNoChoice && uc.defaultSetting === true;
         });
 
         if (relevantUseCases.length > 0) {
-          await createMany({
+          await createManyUseCase({
             userId,
             companyId,
             isOptedIn: false,

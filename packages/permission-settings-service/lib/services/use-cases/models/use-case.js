@@ -120,7 +120,7 @@ export async function getByCategoryId(
            ${postgresSchema}use_cases uc
            LEFT JOIN ${postgresSchema}choices c
               ON (
-                c.use_case_public_id = uc.public_id
+                c.choosable_public_id = uc.public_id
                 AND c.user_id = $2
               )
            JOIN ${postgresSchema}data_point_groups_use_cases dpguc
@@ -128,6 +128,7 @@ export async function getByCategoryId(
            JOIN ${postgresSchema}data_point_groups dpg
                ON (dpg.id = dpguc.data_point_group_id)
       WHERE uc.category_id = $1
+        AND c.choosable_type_id = 'use_case' OR c.choosable_type_id is NULL
       GROUP BY
         c.id,
         uc.public_id,
@@ -184,7 +185,7 @@ export async function getAllByUserId(
            ${postgresSchema}use_cases uc
            LEFT OUTER JOIN ${postgresSchema}choices c
                ON (
-                 c.use_case_public_id = uc.public_id
+                 c.choosable_public_id = uc.public_id
                  AND c.user_id = $2
                 )
            JOIN ${postgresSchema}data_point_groups_use_cases dpguc
@@ -198,6 +199,7 @@ export async function getAllByUserId(
          ORDER BY created_at DESC
          LIMIT 1
       )
+        AND c.choosable_type_id = 'use_case' OR c.choosable_type_id is NULL
       GROUP BY
         c.id,
         uc.public_id,

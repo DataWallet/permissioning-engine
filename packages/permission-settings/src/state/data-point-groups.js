@@ -3,14 +3,18 @@ import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import User from './user';
 import useFetch from '../utils/use-fetch';
-import {getDataPointGroups} from '../services/data-point-groups';
+import {
+  getDataPointGroups,
+  optOutFromSale,
+  optInToSale,
+} from '../services/data-point-groups';
 
 const groupByArray = keysFn =>
   R.reduce((acc, item) => {
     const keys = keysFn(item);
     const res = {...acc};
+    // eslint-disable-next-line no-restricted-syntax
     for (const key of keys) {
-      // eslint-disable-line no-restricted-syntax
       if (!(key in res)) {
         res[key] = [];
       }
@@ -20,7 +24,8 @@ const groupByArray = keysFn =>
   }, {});
 
 export function useDataPointGroups() {
-  const {fetch} = User.useContainer();
+  const {fetch, userId} = User.useContainer();
+
   const [dataPointGroups, setDataPointGroups] = useState([]);
 
   const fetcher = useCallback(() => getDataPointGroups(fetch), [fetch]);
@@ -38,11 +43,20 @@ export function useDataPointGroups() {
     );
   }, []);
 
+  async function toggle({optedIn, publicId, id}) {
+    if (optedIn) {
+      await optOutFromSale(userId, [{publicId, id}], fetch);
+    } else {
+      await optInToSale(userId, [{publicId, id}], fetch);
+    }
+  }
+
   return {
     ...useFetch(fetcher, update),
     dataPointGroups,
     dataPointGroupsByBuyer,
     dataPointGroupsByShare,
+    toggle,
   };
 }
 

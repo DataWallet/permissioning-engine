@@ -22,6 +22,7 @@ export const dataPointGroup = row => {
     description: row.description,
     displayOrder: row.displayOrder,
     dataSources: (row.data_sources || []).map(dataSource),
+    optedIn: row.is_opted_in,
   };
 };
 
@@ -99,10 +100,13 @@ export async function addToUseCase(
   );
 }
 
-export async function getDataPointGroups({companyId}, query = defaultQuery) {
+export async function getDataPointGroups(
+  {companyId, userId},
+  query = defaultQuery,
+) {
   const result = await query(
-    `
-      SELECT dpg.id,
+    `SELECT DISTINCT ON (dpg.public_id)
+            dpg.id,
             dpg.public_id,
             dpg.name,
             dpg.description,
@@ -112,12 +116,18 @@ export async function getDataPointGroups({companyId}, query = defaultQuery) {
             dpg.shares,
             dpg.display_order,
             dpg.required_message,
+            c.is_opted_in,
             jsonb_agg(to_jsonb(ds)) as data_sources
-      FROM ${postgresSchema}data_point_groups dpg
-      JOIN ${postgresSchema}data_point_groups_data_sources dpg_ds
-        ON dpg.id = dpg_ds.data_point_group_id
-      JOIN ${postgresSchema}data_sources ds
-        ON ds.id = dpg_ds.data_source_id
+       FROM ${postgresSchema}data_point_groups dpg
+              LEFT OUTER JOIN ${postgresSchema}choices c
+                  ON (
+                    c.choosable_public_id = dpg.public_id
+                    AND c.user_id = $2
+                  )
+              JOIN ${postgresSchema}data_point_groups_data_sources dpg_ds
+                  ON dpg.id = dpg_ds.data_point_group_id
+              JOIN ${postgresSchema}data_sources ds
+                  ON ds.id = dpg_ds.data_source_id
       WHERE dpg.version_id = (
         SELECT versions.id
           FROM ${postgresSchema}versions
@@ -125,16 +135,22 @@ export async function getDataPointGroups({companyId}, query = defaultQuery) {
          ORDER BY created_at DESC
          LIMIT 1
       )
+        AND c.choosable_type_id = 'sale' OR c.choosable_type_id is NULL
       GROUP BY (
         dpg.id,
         dpg.public_id,
         dpg.name,
         dpg.description,
-        dpg.display_order
+        dpg.ccpa_pi_tag,
+        dpg.external_id,
+        dpg.buyers,
+        dpg.shares,
+        dpg.display_order,
+        dpg.required_message,
+        c.is_opted_in
       )
-      ORDER BY display_order
-    `,
-    [companyId],
+      ORDER BY dpg.public_id, dpg.display_order`,
+    [companyId, userId],
   );
 
   return result.rows.map(dataPointGroup);
