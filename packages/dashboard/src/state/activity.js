@@ -20,6 +20,20 @@ const transform = item => {
   };
 };
 
+function attachQueryParams(url, params = {}) {
+  const validQueryParams = Object.keys(params).filter(key =>
+    Boolean(params[key]),
+  );
+  if (validQueryParams.length === 0) {
+    return url;
+  }
+
+  const queryParams = validQueryParams
+    .map(key => `${key}=${params[key]}`)
+    .join('&');
+  return `${url}?${queryParams}`;
+}
+
 export function useActivity() {
   const {fetch, authenticated} = Authentication.useContainer();
   const [activity, setActivity] = useState([]);
@@ -42,6 +56,56 @@ export function useActivity() {
       const result = await response.json();
       if (response.ok) {
         return result.map(transform);
+      }
+      throw new Error(result.error);
+    },
+    [fetch],
+  );
+
+  const fetchDueRequestCounts = useCallback(async () => {
+    const response = await fetch('/activity/due_request_counts');
+    const result = await response.json();
+    if (response.ok) {
+      return result;
+    }
+    throw new Error(result.error);
+  }, [fetch]);
+
+  const fetchAverageResolveTime = useCallback(async () => {
+    const response = await fetch('/activity/average_resolve_time');
+    const result = await response.json();
+    if (response.ok) {
+      return result;
+    }
+    throw new Error(result.error);
+  }, [fetch]);
+
+  const fetchIncomingRequestsTimeline = useCallback(
+    async ({type, from}) => {
+      const response = await fetch(
+        attachQueryParams(`/activity/incoming_requests_timeline/${type}`, {
+          from,
+        }),
+      );
+      const result = await response.json();
+      if (response.ok) {
+        return result;
+      }
+      throw new Error(result.error);
+    },
+    [fetch],
+  );
+
+  const fetchResolvedRequestsTimeline = useCallback(
+    async ({type, from}) => {
+      const response = await fetch(
+        attachQueryParams(`/activity/resolved_requests_timeline/${type}`, {
+          from,
+        }),
+      );
+      const result = await response.json();
+      if (response.ok) {
+        return result;
       }
       throw new Error(result.error);
     },
@@ -74,6 +138,10 @@ export function useActivity() {
     fetching,
     clearActivity,
     downloadActivity,
+    fetchDueRequestCounts,
+    fetchAverageResolveTime,
+    fetchIncomingRequestsTimeline,
+    fetchResolvedRequestsTimeline,
   };
 }
 
