@@ -1,4 +1,4 @@
-import {withTransaction} from '@datawallet/common/node/postgres/query';
+import {withTransaction, query} from '@datawallet/common/node/postgres/query';
 
 import {postgresSchema} from '../../../config';
 
@@ -13,10 +13,9 @@ const user = row => {
   };
 };
 
-// eslint-disable-next-line import/prefer-default-export
 export function createIfNotExists({userId}) {
-  return withTransaction(async query => {
-    const existsResult = await query(
+  return withTransaction(async q => {
+    const existsResult = await q(
       `SELECT id, created_at
        FROM ${postgresSchema}users
       WHERE id = $1
@@ -28,7 +27,7 @@ export function createIfNotExists({userId}) {
       return user(existsResult.rows[0]);
     }
 
-    const result = await query(
+    const result = await q(
       `INSERT INTO ${postgresSchema}users
       (
         id
@@ -40,4 +39,15 @@ export function createIfNotExists({userId}) {
 
     return user(result.rows[0]);
   });
+}
+
+export function updatePrivateKey({userId, privateKey}) {
+  return query(
+    `
+    UPDATE ${postgresSchema}users
+      SET private_key = $1
+      WHERE id = $2
+  `,
+    [privateKey, userId],
+  );
 }
