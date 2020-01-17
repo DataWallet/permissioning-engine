@@ -80,7 +80,10 @@ export const datawalletTheme = {
       edited: '#EDEDED',
       primary: REPLACEMENTS.primary,
       success: '#2a742a',
-      error: '#ca5055',
+      error: '#ff0a0a',
+      'status-error': '#ca5055',
+      'status-ok': '#007347',
+      'status-unknown': '#8E8E93',
       detail: '#2a742a',
       text: {
         dark: '#000',

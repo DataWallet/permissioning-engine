@@ -39,6 +39,11 @@ export const ACTIONS = {
   PERMISSIONS: 'permissions',
 };
 
+export const USE_CASE_ACTIONS = {
+  OPT_IN: 'opt-in',
+  OPT_OUT: 'opt-out',
+};
+
 export const ACTION_NOUNS = {
   [ACTIONS.DELETE]: 'deletion',
   [ACTIONS.DOWNLOAD]: 'download',

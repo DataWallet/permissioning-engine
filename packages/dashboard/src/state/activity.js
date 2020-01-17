@@ -5,13 +5,12 @@ import Authentication from './authentication';
 const transform = item => {
   let action;
   if (item.useCaseId) {
-    action = `${item.optIn ? 'opted into' : 'opted out of'} use case ${
-      item.useCaseId
-    }`;
-  } else if (item.dataPointGroupIds) {
-    action = `requested to ${item.action} ${item.dataPointGroupIds.length} data points`;
+    action = `${item.optIn ? 'opt in' : 'opt out'}`;
   } else {
-    action = `requested a lookup of their data`;
+    action = item.action
+      .charAt(0)
+      .toUpperCase()
+      .concat(item.action.substr(1));
   }
 
   return {
@@ -34,14 +33,15 @@ function attachQueryParams(url, params = {}) {
   return `${url}?${queryParams}`;
 }
 
+const DEFAULT = {total: 0, data: []};
 export function useActivity() {
   const {fetch, authenticated} = Authentication.useContainer();
-  const [activity, setActivity] = useState([]);
+  const [activity, setActivity] = useState(DEFAULT);
   const [fetching, setFetching] = useState(false);
 
   useEffect(() => {
     if (!authenticated && Object.keys(activity).length) {
-      setActivity([]);
+      setActivity(DEFAULT);
     }
   }, [authenticated, activity]);
 
@@ -55,7 +55,11 @@ export function useActivity() {
       );
       const result = await response.json();
       if (response.ok) {
-        return result.map(transform);
+        const {data, total} = result;
+        return {
+          data: data.map(transform),
+          total,
+        };
       }
       throw new Error(result.error);
     },
@@ -117,8 +121,8 @@ export function useActivity() {
       setFetching(true);
 
       try {
-        const result = await downloadActivity(params);
-        setActivity(prevActivity => prevActivity.concat(result));
+        const {total, data} = await downloadActivity(params);
+        setActivity({total, data});
       } catch (e) {
         throw new Error(e.message);
       } finally {
@@ -129,7 +133,7 @@ export function useActivity() {
   );
 
   const clearActivity = useCallback(() => {
-    setActivity([]);
+    setActivity(DEFAULT);
   }, []);
 
   return {

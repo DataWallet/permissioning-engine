@@ -1,5 +1,7 @@
-import React, {useState} from 'react';
+import React, {useState, useContext} from 'react';
 import styled, {keyframes, css} from 'styled-components';
+import {ThemeContext} from 'grommet';
+import {getContrast} from 'polished';
 import {bool, func, string} from 'prop-types';
 import CheckedSVG from '../svg/checked.svg';
 import UnCheckedSVG from '../svg/unchecked.svg';
@@ -72,6 +74,7 @@ const CheckBoxLabel = styled.label.attrs(({readOnly, disabled}) => ({
   position: relative;
   width: ${p => p.size};
   height: ${p => p.size};
+  flex-shrink: 0;
 
   svg {
     color: ${props =>
@@ -82,6 +85,10 @@ const CheckBoxLabel = styled.label.attrs(({readOnly, disabled}) => ({
     left: 0;
     width: 100%;
     height: 100%;
+
+    path {
+      stroke: ${props => props.checkColor};
+    }
   }
 `;
 const StyledCheckBox = styled.input.attrs(({readOnly, disabled}) => ({
@@ -104,6 +111,15 @@ export default function CheckBox({
   readOnly,
   size,
 }) {
+  const {global: globalTheme} = useContext(ThemeContext);
+  const contrastLight = getContrast(
+    globalTheme.colors[color || 'primary'],
+    globalTheme.colors['light-2'],
+  );
+  const contrastDark = getContrast(
+    globalTheme.colors[color || 'primary'],
+    globalTheme.colors['dark-2'],
+  );
   const [firstRun, setFirstRun] = useState(true);
   const handleChange = (...args) => {
     setFirstRun(false);
@@ -117,6 +133,11 @@ export default function CheckBox({
       readOnly={readOnly}
       size={size}
       color={color}
+      checkColor={
+        contrastDark > contrastLight
+          ? globalTheme.colors['dark-2']
+          : globalTheme.colors['light-2']
+      }
     >
       <StyledCheckBox
         type="checkbox"

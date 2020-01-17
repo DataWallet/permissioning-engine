@@ -32,9 +32,7 @@ const AddMore = ({items}) => {
       closeMenu={() => setMenuOpen(false)}
       items={items}
       menuOpen={menuOpen}
-      position="top-left"
-      height="30px"
-      width="51px"
+      position="top-right"
     >
       <Box
         background="primary"

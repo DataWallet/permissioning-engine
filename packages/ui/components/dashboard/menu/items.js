@@ -69,7 +69,7 @@ export default function MenuItems({
       <Box
         background={size === 'small' ? 'light-1' : 'transparent'}
         height="100vh"
-        pad={{top: 'xlarge', bottom: 'large', horizontal: 'xlarge'}}
+        pad={{top: 'xlarge', bottom: 'large', horizontal: 'large'}}
         flex={{shrink: 0}}
         justify="between"
       >

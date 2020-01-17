@@ -1,104 +1,55 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {
-  Box,
-  Table,
-  TableHeader,
-  TableRow,
-  TableBody,
-  InfiniteScroll,
-} from 'grommet';
+import {Box, Table, TableHeader, TableRow, TableBody} from 'grommet';
 import styled from 'styled-components';
 import ActivityHeader from './activity-header';
 import ActivityRow from './activity-row';
 
 const ActivityTableBody = styled(TableBody)`
-  ${ActivityRow}:nth-child(odd) {
-    background-color: ${props => props.theme.global.colors['light-1']};
-  }
-  ${ActivityRow}:nth-child(even) {
-    background-color: ${props => props.theme.global.colors['light-2']};
+  ${ActivityRow} {
+    border-top: 1px solid ${props => props.theme.global.colors['light-3']};
   }
 `;
 
-export default class ActivityTable extends React.Component {
-  shouldComponentUpdate(nextProps) {
-    const {desc, sort, activity} = this.props;
-    return (
-      nextProps.desc !== desc ||
-      nextProps.sort !== sort ||
-      nextProps.activity !== activity
-    );
-  }
-
+export default class ActivityTable extends React.PureComponent {
   render() {
-    const {
-      onHeaderClick,
-      desc,
-      sort,
-      activity,
-      onMore,
-      step,
-      explorerURL,
-    } = this.props;
+    const {activity} = this.props;
+    const columns = [
+      {name: 'type', displayName: 'Type'},
+      {name: 'userId', displayName: 'User ID'},
+      {name: 'status', displayName: 'Status'},
+      {name: 'updatedAt', displayName: 'Updated'},
+      {name: 'dueDate', displayName: 'Due in'},
+    ];
+
     return (
-      <Box height="100%" overflow={{vertical: 'scroll'}}>
+      <Box height="100%" overflow={{vertical: 'scroll'}} width="100%">
         <Table>
           <TableHeader>
             <TableRow>
-              <ActivityHeader
-                name="userId"
-                displayName="User ID"
-                onClick={onHeaderClick}
-                sort={sort}
-                desc={desc}
-              />
-              <ActivityHeader
-                name="createdAt"
-                displayName="Date Created"
-                onClick={onHeaderClick}
-                sort={sort}
-                desc={desc}
-              />
-              <ActivityHeader name="action" displayName="Action" />
-              <ActivityHeader
-                name="updatedAt"
-                displayName="Updated At"
-                onClick={onHeaderClick}
-                sort={sort}
-                desc={desc}
-              />
-              <ActivityHeader name="error" displayName="Error" />
-              <ActivityHeader name="txHash" displayName="TX Hash" />
+              {columns.map(({name, displayName}) => (
+                <ActivityHeader
+                  name={name}
+                  displayName={displayName}
+                  key={name}
+                />
+              ))}
             </TableRow>
           </TableHeader>
           <ActivityTableBody>
-            <InfiniteScroll items={activity} onMore={onMore} step={step}>
-              {a => {
-                const date = new Date(a.createdAt).toLocaleString();
-                const linkColumn = a.txHash
-                  ? {
-                      type: 'link',
-                      to: `${explorerURL}/transaction/${a.txHash}`,
-                      value: a.txHash,
-                    }
-                  : null;
-
-                return (
-                  <ActivityRow
-                    key={a.correlationId}
-                    columns={[
-                      a.userId,
-                      date,
-                      a.action,
-                      a.updatedAt,
-                      a.error,
-                      linkColumn,
-                    ]}
-                  />
-                );
-              }}
-            </InfiniteScroll>
+            {activity.map(a => {
+              return (
+                <ActivityRow
+                  key={a.correlationId}
+                  userId={a.userId}
+                  action={a.action}
+                  status={a.status}
+                  updatedAt={a.updatedAt}
+                  createdAt={a.createdAt}
+                  optIn={a.optIn}
+                />
+              );
+            })}
           </ActivityTableBody>
         </Table>
       </Box>
@@ -107,9 +58,6 @@ export default class ActivityTable extends React.Component {
 }
 
 ActivityTable.propTypes = {
-  onHeaderClick: PropTypes.func.isRequired,
-  sort: PropTypes.string.isRequired,
-  desc: PropTypes.bool.isRequired,
   activity: PropTypes.arrayOf(
     PropTypes.shape({
       correlationId: PropTypes.string,
@@ -117,7 +65,4 @@ ActivityTable.propTypes = {
       createdAt: PropTypes.string,
     }),
   ).isRequired,
-  onMore: PropTypes.func.isRequired,
-  step: PropTypes.number.isRequired,
-  explorerURL: PropTypes.string.isRequired,
 };

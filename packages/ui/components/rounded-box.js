@@ -57,11 +57,21 @@ const RoundedBox = ({
         )}
 
         {headerRender && (
-          <Box pad={headerPadding || {vertical: 'large'}}>{headerRender()}</Box>
+          <Box
+            pad={headerPadding || {vertical: 'large'}}
+            style={{
+              position: 'relative',
+            }}
+          >
+            {headerRender()}
+          </Box>
         )}
         <Box
           background={contentBackgroundColor}
           round={{size: '22px', corner: headerRender ? 'bottom' : undefined}}
+          style={{
+            position: 'relative',
+          }}
           {...contentBoxStyle}
         >
           {render()}

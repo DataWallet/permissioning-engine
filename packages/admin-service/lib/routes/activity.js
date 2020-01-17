@@ -2,6 +2,7 @@ import {Router} from 'express';
 import jwtAuthenticate from '../utils/jwt-authenticate';
 import {
   getUserActivity,
+  getTotalForFilters,
   getOpenRequests,
   getAverageResolutionTime,
   getIncomingRequestsTimeline,
@@ -16,16 +17,25 @@ router
     const {
       user: {companyId},
     } = req;
-    const {limit, page, userId, sort, desc} = req.query;
-    const allActivity = await getUserActivity({
-      companyId,
-      limit,
-      page,
-      userId,
-      sort,
-      desc: desc === 'true',
+    const {limit, page, userId, ...filters} = req.query;
+
+    const [total, allActivity] = await Promise.all([
+      getTotalForFilters({
+        companyId,
+        userId,
+        filters,
+      }),
+      getUserActivity({
+        companyId,
+        limit,
+        page,
+        userId,
+      }),
+    ]);
+    res.json({
+      data: allActivity,
+      total,
     });
-    res.json(allActivity);
   })
   .get('/due_request_counts', async (req, res) => {
     const {
