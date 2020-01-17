@@ -1,3 +1,5 @@
+import {NewUserPrivateKey} from '@datawallet/bus-stop/lib/messages/user';
+
 import {getOne as getWallet, saveWallet} from '../../models/wallet';
 import {generateWallet} from './lunie-wrapper';
 import {MsgSetUserIdentity} from './messages';
@@ -7,7 +9,7 @@ export default async function walletMiddleware(
   _unused,
   prevMiddlewares = {},
 ) {
-  const {log, sendSignedMessage} = prevMiddlewares;
+  const {log, sendSignedMessage, send} = prevMiddlewares;
 
   const wallet = await getWallet(userId);
   if (wallet) {
@@ -35,12 +37,15 @@ export default async function walletMiddleware(
       address: newWallet.cosmosAddress,
       disabled: false,
     }),
-    // TODO: Get the use cases with their defaults from the bus, after being sent by the AdminService
-    // MsgSetDefaultChoices({
-    //   userId,
-    //   [{useCaseId: 1, optedIn: true}], //choices
-    // }),
   ]);
+
+  await send(
+    NewUserPrivateKey.serialize({
+      userId,
+      companyId,
+      privateKey: newWallet.privateKey,
+    }),
+  );
 
   return {
     ...prevMiddlewares,

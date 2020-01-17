@@ -17,6 +17,7 @@ import * as strategies from './strategies';
 import handleNewRequest from './services/requests/handlers/new-request';
 import handleUpdateRequest from './services/requests/handlers/update-request';
 import handleChoiceChange from './services/choices/handlers/change';
+import handleNewUserPrivateKey from './services/user/handlers/new-private-key';
 import handlePublishedDraftSuccess from './services/use-cases/handlers/published-draft-success';
 import repositoryMiddlewareFactory from './repository/middleware/bus';
 
@@ -41,6 +42,7 @@ createExpressApp({
       repositoryMiddleware,
       handlePublishedDraftSuccess,
     ],
+    [TOPICS.NEW_USER_PRIVATE_KEY]: handleNewUserPrivateKey,
   },
   passportStrategies: strategies,
 })
