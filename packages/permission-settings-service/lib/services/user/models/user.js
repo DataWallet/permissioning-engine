@@ -13,7 +13,7 @@ const user = row => {
   };
 };
 
-export function createIfNotExists({userId}) {
+export function createIfNotExists({userId, privateKey}) {
   return withTransaction(async q => {
     const existsResult = await q(
       `SELECT id, created_at
@@ -30,26 +30,17 @@ export function createIfNotExists({userId}) {
     const result = await q(
       `INSERT INTO ${postgresSchema}users
       (
-        id
+        id,
+        private_key
       ) VALUES (
-        $1
-      ) RETURNING *`,
-      [userId],
+        $1,
+        $2
+      ) RETURNING id, created_at`,
+      [userId, privateKey],
     );
 
     return user(result.rows[0]);
   });
-}
-
-export function updatePrivateKey({userId, privateKey}) {
-  return query(
-    `
-    UPDATE ${postgresSchema}users
-      SET private_key = $1
-      WHERE id = $2
-  `,
-    [privateKey, userId],
-  );
 }
 
 export async function getPrivateKey({userId}) {

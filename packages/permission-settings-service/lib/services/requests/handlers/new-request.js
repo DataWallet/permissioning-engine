@@ -2,7 +2,6 @@ import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {STATUSES} from '@datawallet/constants/cosmos';
 import {updateTxDetails, getRequest, createRequest} from '../models/request';
-import {createIfNotExists} from '../../user/models/user';
 import {getDataPointGroups} from '../../use-cases/models/data-point-group';
 
 export default async function handleNewRequest(
@@ -28,8 +27,6 @@ export default async function handleNewRequest(
     userId,
     type: action,
   } = CosmosNewRequestOk.parse(message);
-
-  await createIfNotExists({userId});
 
   let request = await getRequest(requestId);
   if (!request) {
