@@ -75,7 +75,7 @@ const cosmosDataPointGroups = ({
   buyers,
   shares,
   dataSources: safeMapNestedItems(dataSources),
-  businessCategories: safeMapNestedItems(businessCategories),
+  businessCategories,
   name: title || name,
 });
 const cosmosDataDisplayOrder = [
