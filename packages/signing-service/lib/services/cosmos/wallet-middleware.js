@@ -31,13 +31,17 @@ export default async function walletMiddleware(
     newWallet.privateKey,
   );
 
-  await sendSignedMessage([
-    MsgSetUserIdentity({
-      user: userId,
-      address: newWallet.cosmosAddress,
-      disabled: false,
-    }),
-  ]);
+  try {
+    await sendSignedMessage([
+      MsgSetUserIdentity({
+        user: userId,
+        address: newWallet.cosmosAddress,
+        disabled: false,
+      }),
+    ]);
+  } catch (e) {
+    log.error(e);
+  }
 
   await send(
     NewUserPrivateKey.serialize({

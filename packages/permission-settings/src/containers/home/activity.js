@@ -5,6 +5,8 @@ import HomeScreen from '@datawallet/ui/screens/activity/';
 import Content from '@datawallet/ui/components/permissioning-app/content';
 import zip from '@datawallet/zip';
 import {extension} from 'mime-types';
+import {decrypt} from 'eciesjs';
+
 import User from '../../state/user';
 import Company from '../../state/company';
 import Activity from '../../state/activity';
@@ -39,11 +41,23 @@ export async function downloadBlob(blob, fileName) {
   document.body.removeChild(temp);
 }
 
-async function handleDownloadClick({downloadUrl, dataPointGroups}) {
+async function handleDownloadClick(
+  {downloadUrl, dataPointGroups},
+  fetchPrivateKey,
+) {
   const byPiTags = R.pipe(R.groupBy(R.prop('ccpaPiTag')))(dataPointGroups);
 
-  const response = await fetch(downloadUrl);
-  const blob = await response.blob();
+  const [privateKey, encryptedRequest] = await Promise.all([
+    fetchPrivateKey().then(x => x.json()),
+    fetch(downloadUrl),
+  ]);
+
+  const encrypted = await encryptedRequest.arrayBuffer();
+  const decrypted = decrypt(privateKey, Buffer.from(encrypted));
+  const type = encryptedRequest.headers.get('Content-Type');
+  const blob = new Blob([decrypted], {
+    type,
+  });
 
   zip.useWebWorkers = false;
   const fs = new zip.fs.FS();
@@ -97,7 +111,7 @@ function makeDescription({activity, name, dataPointGroups, companyName}) {
 
 export default function() {
   const {publicData} = Company.useContainer();
-  const {emails} = User.useContainer();
+  const {emails, fetchPrivateKey} = User.useContainer();
   const {fetch, fetching, activity} = Activity.useContainer();
   const {
     fetch: fetchDataPointGroups,
@@ -122,7 +136,9 @@ export default function() {
       companyName={publicData.name}
       activities={(activity || []).map(a => ({
         ...a,
-        onDownloadClick: a.downloadUrl ? () => handleDownloadClick(a) : null,
+        onDownloadClick: a.downloadUrl
+          ? () => handleDownloadClick(a, fetchPrivateKey)
+          : null,
         txDetailsParams: {
           blockChainId: a.txDetails.sender,
           blockChainMessage: a.txDetails.msg,

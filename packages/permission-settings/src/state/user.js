@@ -43,6 +43,10 @@ export function useUser() {
     [isLoggedIn, setIsLoggedIn],
   );
 
+  const fetchPrivateKey = useCallback(() => {
+    return fetchWithBearer('users/private_key');
+  }, [fetchWithBearer]);
+
   return {
     idToken: token,
     userId: data.sub,
@@ -52,6 +56,7 @@ export function useUser() {
     setEmails,
     setPhones,
     fetch: fetchWithBearer,
+    fetchPrivateKey,
   };
 }
 

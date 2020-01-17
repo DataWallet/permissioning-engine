@@ -16,10 +16,7 @@ const cosmosOkSchema = {
 };
 
 const cosmosUserChoiceChangeOkSchema = {
-  allOf: [
-    R.dissoc('additionalProperties', UserChoiceChange.schema),
-    cosmosOkSchema,
-  ],
+  allOf: [R.dissoc('additionalProperties', UserChoiceChange.schema)],
 };
 
 export const CosmosUserChoiceChangeOk = {
@@ -150,10 +147,7 @@ export const CosmosNewRequestOk = {
 };
 
 const cosmosUpdateRequestStatusOkSchema = {
-  allOf: [
-    R.dissoc('additionalProperties', UpdateRequestStatus.schema),
-    cosmosOkSchema,
-  ],
+  allOf: [R.dissoc('additionalProperties', UpdateRequestStatus.schema)],
 };
 
 export const CosmosUpdateRequestStatusOK = {
