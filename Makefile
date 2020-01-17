@@ -87,6 +87,12 @@ create-dashboard-user: setup-dashboard
 		--scope=@datawallet/admin-service \
 	-- yarn create_user
 
+.PHONY: create-dashboard-categories
+create-dashboard-categories: setup-dashboard
+	yarn lerna exec \
+		--scope=@datawallet/admin-service \
+	-- yarn create_categories
+
 .PHONY: dev-dashboard
 dev-dashboard: setup-dashboard
 	docker-compose up -d

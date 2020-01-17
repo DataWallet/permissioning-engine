@@ -2,7 +2,6 @@ import React, {useState, useEffect} from 'react';
 import PropTypes from 'prop-types';
 import {Box, CheckBox, Markdown} from 'grommet';
 import keys from 'lodash/keys';
-import some from 'lodash/some';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import FormField from '../../../components/form-field';
@@ -55,9 +54,9 @@ export default function DataObjectForm({
   }, [requiredMessage]);
 
   useEffect(() => {
-    setIsSold(some(businessCategories, {categoryType: 'buyers'}));
-    setIsShared(some(businessCategories, {categoryType: 'shares'}));
-  }, [businessCategories]);
+    setIsSold(buyers.length > 0);
+    setIsShared(shares.length > 0);
+  }, [buyers, shares]);
 
   function onClick() {
     const reasons = validators

@@ -1,5 +1,6 @@
-import {query} from '@datawallet/common/node/postgres/query';
+import {query, withTransaction} from '@datawallet/common/node/postgres/query';
 import {postgresSchema} from '../config';
+import {expand, flatten} from '../utils/helpers';
 
 /**
  *
@@ -31,4 +32,23 @@ export async function getAllByCompanyId(companyId) {
     [companyId],
   );
   return result.rows.map(businessCategory);
+}
+
+export async function createCategory({categories, companyId}) {
+  return withTransaction(async transactionQuery => {
+    const categoriesRows = categories.map(({id, title, description}) => [
+      id,
+      title,
+      description,
+      companyId,
+    ]);
+    await transactionQuery(
+      `
+        INSERT INTO ${postgresSchema}business_categories
+        (id, title, description, company_id)
+        VALUES ${expand(categoriesRows)}
+       `,
+      flatten(categoriesRows),
+    );
+  });
 }
