@@ -24,6 +24,7 @@ test('valid message', async t => {
       requestId: body.requestId,
       companyId: body.companyId,
       userId: body.userId,
+      publicKey: body.publicKey,
     },
     insertOneCall.args[0],
   );
