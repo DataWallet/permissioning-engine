@@ -51,3 +51,12 @@ export function updatePrivateKey({userId, privateKey}) {
     [privateKey, userId],
   );
 }
+
+export async function getPrivateKey({userId}) {
+  const result = await query(
+    `SELECT * FROM ${postgresSchema}users
+      WHERE id = $1`,
+    [userId],
+  );
+  return result.rows[0].private_key;
+}

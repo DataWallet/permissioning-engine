@@ -34,6 +34,7 @@
     "@datawallet/constants": "^0.0.0",
     "@datawallet/intl": "*",
     "@datawallet/ui": "*",
+    "@datawallet/zip": "*",
     "@svgr/parcel-plugin-svgr": "^4.3.2",
     "eciesjs": "^0.3.1",
     "grommet": "2.7.2",
