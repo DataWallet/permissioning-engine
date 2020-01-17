@@ -17,9 +17,6 @@ test('valid message', async t => {
   const getDataPointGroups = sinon
     .stub(dpgModel, 'getDataPointGroups')
     .resolves([]);
-  const createIfNotExists = sinon
-    .stub(userModel, 'createIfNotExists')
-    .resolves();
 
   const body = jsf.generate(CosmosNewRequestOk.schema);
   body.requestId = '00000000-0000-0000-0000-000000000000';
@@ -37,13 +34,6 @@ test('valid message', async t => {
       userId: body.userId,
     },
     createRequest.getCall(0).args[0],
-  );
-
-  t.deepEqual(
-    {
-      userId: body.userId,
-    },
-    createIfNotExists.getCall(0).args[0],
   );
 
   t.deepEqual(body.requestId, getRequest.getCall(0).args[0]);
