@@ -1,6 +1,6 @@
 import {NewUserPrivateKey} from '@datawallet/bus-stop/lib/messages/user';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
-import {updatePrivateKey} from '../models/user';
+import {createIfNotExists} from '../models/user';
 
 export default async function handleNewPrivateKey(
   message,
@@ -20,7 +20,7 @@ export default async function handleNewPrivateKey(
 
   const {userId, privateKey} = NewUserPrivateKey.parse(message);
   try {
-    await updatePrivateKey({
+    await createIfNotExists({
       userId,
       privateKey,
     });
