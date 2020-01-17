@@ -83,9 +83,7 @@ setup-dashboard: deps
 
 .PHONY: create-dashboard-user
 create-dashboard-user: setup-dashboard
-	yarn lerna exec \
-		--scope=@datawallet/admin-service \
-		yarn create_user
+	yarn workspace @datawallet/admin-service create_user
 
 .PHONY: create-test-requests
 create-test-requests: deps
@@ -93,9 +91,11 @@ create-test-requests: deps
 
 .PHONY: create-dashboard-categories
 create-dashboard-categories: setup-dashboard
-	yarn lerna exec \
-		--scope=@datawallet/admin-service \
-	-- yarn create_categories
+	yarn workspace @datawallet/admin-service create_categories
+
+.PHONY: create-dashboard-company
+create-dashboard-company: setup-dashboard
+	yarn workspace @datawallet/admin-service create_company
 
 .PHONY: dev-dashboard
 dev-dashboard: setup-dashboard
