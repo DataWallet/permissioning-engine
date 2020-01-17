@@ -36,6 +36,18 @@ const dataSourceSchema = {
   additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
+const businessCategoriesSchema = {
+  type: 'object',
+  properties: {
+    id: {type: 'string'},
+    title: {type: 'string'},
+    description: {
+      type: 'string',
+    },
+  },
+  additionalProperties: schemaConfig.allowAdditionalProperties,
+};
+
 const dataPointGroupSchema = {
   type: 'object',
   properties: {
@@ -53,8 +65,10 @@ const dataPointGroupSchema = {
     requiredMessage: {
       type: ['string', 'null'],
     },
-    buyers: {type: 'array', items: {type: 'string'}},
-    shares: {type: 'array', items: {type: 'string'}},
+    businessCategories: {
+      type: 'array',
+      items: {type: 'object'},
+    },
     dataSources: {
       type: 'array',
       items: {type: 'string'},
@@ -142,6 +156,10 @@ const draftSchema = {
     dataSources: {
       type: 'array',
       items: dataSourceSchema,
+    },
+    businessCategories: {
+      type: 'array',
+      items: businessCategoriesSchema,
     },
     dataPointGroups: {
       type: 'array',
