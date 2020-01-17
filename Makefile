@@ -91,6 +91,12 @@ create-dashboard-user: setup-dashboard
 create-test-requests: deps
 	node -r esm ./packages/admin-service/scripts/create_mock_data.js
 
+.PHONY: create-dashboard-categories
+create-dashboard-categories: setup-dashboard
+	yarn lerna exec \
+		--scope=@datawallet/admin-service \
+	-- yarn create_categories
+
 .PHONY: dev-dashboard
 dev-dashboard: setup-dashboard
 	docker-compose up -d
