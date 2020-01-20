@@ -47,12 +47,20 @@ async function main() {
   const requests = Array(requestCount)
     .fill(null)
     .map(async () => {
+      const externalId = uuid.v4();
       const request = {
         correlationId: uuid.v4(),
         userId: uuid.v4(),
         companyId,
         action: getRandom(Object.keys(ACTION_STATUS)),
         createdAt: subDays(today, getRandomInt(0, 365)),
+        requestId: uuid.v4(),
+        externalId,
+        metadata: {
+          serviceName: 'trello',
+          ticketUrl: `http://example.com/${externalId}`,
+        },
+        txHash: '123456789',
       };
 
       if (request.action === ACTIONS.DOWNLOAD || ACTIONS.DELETE) {
@@ -68,10 +76,13 @@ async function main() {
       if (completed) {
         // completed anytime after it was created up to today
         const difference = differenceInDays(request.createdAt, today);
-        request.updatedAt = subDays(today, getRandomInt(0, difference));
+        const update = {
+          correlationId: request.correlationId,
+          updatedAt: subDays(today, getRandomInt(0, difference)),
+          status: getRandom(ACTION_STATUS[request.action]),
+        };
 
-        request.status = getRandom(ACTION_STATUS[request.action]);
-        await updateRequest(request);
+        await updateRequest(update);
       }
     });
   await Promise.all(requests);

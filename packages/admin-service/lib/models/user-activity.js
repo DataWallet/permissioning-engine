@@ -442,6 +442,7 @@ export async function updateChoice({correlationId, error, metadata}) {
  *  metadata?: {[x: string]: string}
  *  error?: string
  *  externalId?: string
+ *  updatedAt?: Date
  * }} options
  */
 export async function updateRequest({
@@ -450,17 +451,31 @@ export async function updateRequest({
   error,
   metadata,
   externalId,
+  updatedAt = new Date(),
 }) {
-  await query(
-    `UPDATE ${postgresSchema}customer_requests
-    SET
-      updated_at = NOW(), status = $1
-      ${error ? ', error = $2' : ''}
-      ${metadata ? ', metadata = $3' : ''}
-      ${externalId ? ', external_id = $4' : ''}
-    WHERE correlation_id = $5`,
-    [status, error, metadata, externalId, correlationId],
-  );
+  const values = [updatedAt, status];
+  let sql = `
+    UPDATE ${postgresSchema}customer_requests
+      SET updated_at = $1, status = $2
+  `;
+  if (error) {
+    values.push(error);
+    sql += `, error = $${values.length}`;
+  }
+  if (metadata) {
+    values.push(metadata);
+    sql += `, metadata = $${values.length}`;
+  }
+  if (externalId) {
+    values.push(externalId);
+    sql += `, external_id = $${values.length}`;
+  }
+  values.push(correlationId);
+  sql += `
+    WHERE correlation_id = $${values.length}
+  `;
+
+  await query(sql, values);
 }
 export async function getOpenRequests({companyId}) {
   const result = await query(
