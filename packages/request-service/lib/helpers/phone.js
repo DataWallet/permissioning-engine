@@ -16,11 +16,8 @@ export function sendPhone({to, body}) {
 }
 
 export function callPhone({message, to}) {
-  const twimlMessage = new twilio.twiml.VoiceResponse();
-  twimlMessage.say(message);
-
   return client.calls.create({
-    twiml: twimlMessage.toString(),
+    twiml: message,
     to,
     from: twilioSecrets.number,
   });

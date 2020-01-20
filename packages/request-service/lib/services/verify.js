@@ -1,4 +1,5 @@
 import debug from 'debug';
+import {twiml} from 'twilio';
 import {url} from '../config';
 import sendEmail from '../helpers/email';
 import {sendPhone, callPhone} from '../helpers/phone';
@@ -19,6 +20,8 @@ async function sendConfirmationEmail(user, {id, code}, callback) {
   await sendEmail({to, subject, body});
 }
 
+const ERR_INVALID_MOBILE_NUMBER = 21614; // https://www.twilio.com/docs/api/errors/21614
+
 async function confirmPhone(user, {id, code}) {
   const {companyId} = user;
   const to = id;
@@ -28,12 +31,19 @@ async function confirmPhone(user, {id, code}) {
   log(body);
 
   return sendPhone({to, body}).catch(e => {
-    if (e.code === 21614) {
-      return callPhone({
-        to,
-        message: `Your ${publicData.name} confirmation code is, ${code
+    if (e.code === ERR_INVALID_MOBILE_NUMBER) {
+      const response = new twiml.VoiceResponse();
+      response.say(
+        {
+          loop: 2,
+        },
+        `Your ${publicData.name} confirmation code is, ${code
           .split('')
           .join(' ')}`,
+      );
+      return callPhone({
+        to,
+        message: response.toString(),
       });
     }
     throw e;
