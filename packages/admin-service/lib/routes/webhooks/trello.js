@@ -28,6 +28,7 @@ import {
   getCredentials,
   LABELS,
 } from '../../providers/trello';
+import {updateRequest} from '../../models/user-activity';
 
 const log = debug('admin-service:webhooks:trello');
 
@@ -153,6 +154,12 @@ async function handleError({
       }),
     );
     await fulfillPendingRequest(externalId);
+    await updateRequest({
+      correlationId,
+      error,
+      status: STATUSES.ERROR,
+      externalId,
+    });
   }
   return error;
 }
@@ -322,6 +329,11 @@ webhooks.post(`/download-complete/:companyId`, async (req, res) => {
   );
 
   await fulfillPendingRequest(info.externalId);
+  await updateRequest({
+    correlationId: info.correlationId,
+    status: STATUSES.DOWNLOAD_READY,
+    externalId: info.externalId,
+  });
 
   return end();
 });
@@ -351,6 +363,11 @@ webhooks.post(`/deletion-complete/:companyId`, async (req, res) => {
   );
 
   await fulfillPendingRequest(info.externalId);
+  await updateRequest({
+    correlationId: info.correlationId,
+    status: STATUSES.DELETED,
+    externalId: info.externalId,
+  });
 
   return end();
 });
@@ -395,6 +412,14 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
   );
 
   await fulfillPendingRequest(info.externalId);
+  await updateRequest({
+    correlationId: info.correlationId,
+    status:
+      info.listIdName === 'selectedSuccessList'
+        ? STATUSES.DOWNLOAD_READY
+        : STATUSES.NO_DATA_FOUND,
+    externalId: info.externalId,
+  });
 
   return end();
 });

@@ -46,6 +46,7 @@ import {
   TASK_SUFFIX,
   SERVICE_NAME,
 } from './helpers';
+import {updateRequest} from '../../models/user-activity';
 
 const awsCredentials = isLive
   ? {}
@@ -306,4 +307,9 @@ ${new Date().toUTCString()}
   );
 
   await fulfillPendingRequest(externalId);
+  await updateRequest({
+    correlationId,
+    status,
+    externalId,
+  });
 }

@@ -1,0 +1,55 @@
+import {
+  ACTIONS,
+  USE_CASE_ACTIONS,
+  STATUSES,
+  USE_CASE_STATUSES,
+} from '@datawallet/constants/cosmos';
+
+export function actionToText(action) {
+  switch (action.toLowerCase()) {
+    case ACTIONS.DELETE:
+      return 'Delete';
+    case ACTIONS.DOWNLOAD:
+      return 'Download';
+    case ACTIONS.LOOKUP:
+      return 'Category Lookup';
+    case USE_CASE_ACTIONS.OPT_IN:
+      return 'Opt in';
+    case USE_CASE_ACTIONS.OPT_OUT:
+      return 'Opt out';
+    default:
+      return 'Unknown';
+  }
+}
+
+export function actionToColor(action) {
+  switch (action.toLowerCase()) {
+    case ACTIONS.DELETE:
+      return 'error';
+    case ACTIONS.DOWNLOAD:
+      return 'status-unknown';
+    case ACTIONS.LOOKUP:
+      return 'light-6';
+    case USE_CASE_ACTIONS.OPT_IN:
+      return 'primary';
+    case USE_CASE_ACTIONS.OPT_OUT:
+      return 'warning';
+    default:
+      return 'status-unknown';
+  }
+}
+
+export function statusToColor(status) {
+  switch (status && status.toLowerCase()) {
+    case STATUSES.NO_DATA_FOUND:
+    case STATUSES.DELETED:
+    case STATUSES.DOWNLOAD_READY:
+    case USE_CASE_STATUSES.OPT_IN:
+    case USE_CASE_STATUSES.OPT_OUT:
+      return 'status-ok';
+    case STATUSES.ERROR:
+      return 'status-error';
+    default:
+      return 'status-unknown';
+  }
+}

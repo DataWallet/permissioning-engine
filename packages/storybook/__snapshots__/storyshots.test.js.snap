@@ -16,7 +16,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
       className="StyledBox-sc-13pk1d4-0 kyEerB"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+        className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
         disabled={false}
         onBlur={[Function]}
         onClick={[Function]}
@@ -47,7 +47,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="StyledBox-sc-13pk1d4-0 yCHOz sc-bwzfXH kAqwoU"
+        className="StyledBox-sc-13pk1d4-0 yCHOz sc-bwzfXH llVLAJ"
         disabled={false}
         onBlur={[Function]}
         onClick={[Function]}
@@ -130,7 +130,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="StyledBox-sc-13pk1d4-0 eNgBrQ sc-bwzfXH ipJEJh"
+        className="StyledBox-sc-13pk1d4-0 eNgBrQ sc-bwzfXH kkESgy"
         disabled={false}
         onBlur={[Function]}
         onClick={[Function]}
@@ -161,7 +161,7 @@ exports[`Storyshots Components/Button All buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="StyledBox-sc-13pk1d4-0 bQXfXC sc-bwzfXH ipgyLD"
+        className="StyledBox-sc-13pk1d4-0 bQXfXC sc-bwzfXH eMffuv"
         disabled={false}
         onBlur={[Function]}
         onClick={[Function]}
@@ -287,7 +287,7 @@ exports[`Storyshots Components/Button Anchor Buttons 1`] = `
       className="StyledBox-sc-13pk1d4-0 kyEerB"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+        className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
         color="light-1"
         disabled={false}
         onBlur={[Function]}
@@ -318,7 +318,7 @@ exports[`Storyshots Components/Button Anchor Buttons 1`] = `
         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
       />
       <div
-        className="StyledBox-sc-13pk1d4-0 bQXfXC sc-bwzfXH ipgyLD"
+        className="StyledBox-sc-13pk1d4-0 FCPxe sc-bwzfXH cuWHXU"
         color="light-1"
         disabled={false}
         onBlur={[Function]}
@@ -392,7 +392,7 @@ exports[`Storyshots Components/Button Async Buttons 1`] = `
       className="StyledBox-sc-13pk1d4-0 kyEerB"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+        className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
         disabled={false}
         onBlur={[Function]}
         onClick={[Function]}
@@ -542,6 +542,11 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
         >
           <div
             className="StyledBox-sc-13pk1d4-0 dHgAOr"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 bmeXHp"
@@ -550,7 +555,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 className="StyledBox-sc-13pk1d4-0 kvvoSm"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH hzLnnQ"
+                  className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH dAZlxm"
                   disabled={false}
                   onBlur={[Function]}
                   onClick={[Function]}
@@ -820,7 +825,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 className="StyledBox-sc-13pk1d4-0 bvjKAu"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 bQXfXC sc-bwzfXH ipgyLD"
+                  className="StyledBox-sc-13pk1d4-0 bQXfXC sc-bwzfXH eMffuv"
                   disabled={false}
                   onBlur={[Function]}
                   onClick={[Function]}
@@ -852,7 +857,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                 />
                 <div
-                  className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+                  className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
                   disabled={false}
                   onBlur={[Function]}
                   onClick={[Function]}
@@ -947,6 +952,11 @@ exports[`Storyshots Components/Permission Settings/Container With deletion reque
         >
           <div
             className="StyledBox-sc-13pk1d4-0 dHgAOr"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 bFbXcz"
@@ -1064,6 +1074,11 @@ exports[`Storyshots Components/Permission Settings/Container With download reque
         >
           <div
             className="StyledBox-sc-13pk1d4-0 dHgAOr"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 bFbXcz"
@@ -1183,6 +1198,11 @@ exports[`Storyshots Components/Permission Settings/Container With use case categ
         >
           <div
             className="StyledBox-sc-13pk1d4-0 dHgAOr"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <a
               className="sc-jKJlTe jiQWUB"
@@ -1744,6 +1764,11 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 VpezK"
+                style={
+                  Object {
+                    "position": "relative",
+                  }
+                }
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -2345,6 +2370,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 VpezK"
+                style={
+                  Object {
+                    "position": "relative",
+                  }
+                }
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -2946,6 +2976,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 VpezK"
+                style={
+                  Object {
+                    "position": "relative",
+                  }
+                }
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -3547,6 +3582,11 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 VpezK"
+                style={
+                  Object {
+                    "position": "relative",
+                  }
+                }
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -4138,6 +4178,11 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 VpezK"
+                style={
+                  Object {
+                    "position": "relative",
+                  }
+                }
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -4522,7 +4567,7 @@ exports[`Storyshots Modals/Confirm Alert 1`] = `
                   className="StyledBox-sc-13pk1d4-0 koruWX sc-bxivhb rSjQl"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH hzLnnQ"
+                    className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH dAZlxm"
                     data-test-id="undefined-cancel-btn"
                     disabled={false}
                     onBlur={[Function]}
@@ -4584,7 +4629,7 @@ exports[`Storyshots Modals/Confirm Alert 1`] = `
                   className="StyledBox-sc-13pk1d4-0 goOyRV"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 eAPzzw sc-bwzfXH ipgyLD"
+                    className="StyledBox-sc-13pk1d4-0 eAPzzw sc-bwzfXH eMffuv"
                     data-test-id="undefined-cancel-btn"
                     disabled={false}
                     onBlur={[Function]}
@@ -4614,7 +4659,7 @@ exports[`Storyshots Modals/Confirm Alert 1`] = `
                     </button>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 cSBhQL sc-bwzfXH gbFJTr"
+                    className="StyledBox-sc-13pk1d4-0 cSBhQL sc-bwzfXH irUXpu"
                     color="white"
                     data-test-id="undefined-confirm-btn"
                     disabled={false}
@@ -4734,7 +4779,7 @@ exports[`Storyshots Modals/Confirm Custom buttons 1`] = `
                   className="StyledBox-sc-13pk1d4-0 koruWX sc-bxivhb rSjQl"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH hzLnnQ"
+                    className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH dAZlxm"
                     data-test-id="undefined-cancel-btn"
                     disabled={false}
                     onBlur={[Function]}
@@ -4796,7 +4841,7 @@ exports[`Storyshots Modals/Confirm Custom buttons 1`] = `
                   className="StyledBox-sc-13pk1d4-0 goOyRV"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 eAPzzw sc-bwzfXH ipgyLD"
+                    className="StyledBox-sc-13pk1d4-0 eAPzzw sc-bwzfXH eMffuv"
                     data-test-id="undefined-cancel-btn"
                     disabled={false}
                     onBlur={[Function]}
@@ -4826,7 +4871,7 @@ exports[`Storyshots Modals/Confirm Custom buttons 1`] = `
                     </button>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kLBihQ sc-bwzfXH hHhXID"
+                    className="StyledBox-sc-13pk1d4-0 kLBihQ sc-bwzfXH ivSTMF"
                     data-test-id="undefined-confirm-btn"
                     disabled={false}
                     onBlur={[Function]}
@@ -4945,7 +4990,7 @@ exports[`Storyshots Modals/Confirm Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 koruWX sc-bxivhb rSjQl"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH hzLnnQ"
+                    className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH dAZlxm"
                     data-test-id="undefined-cancel-btn"
                     disabled={false}
                     onBlur={[Function]}
@@ -5007,7 +5052,7 @@ exports[`Storyshots Modals/Confirm Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 goOyRV"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 eAPzzw sc-bwzfXH ipgyLD"
+                    className="StyledBox-sc-13pk1d4-0 eAPzzw sc-bwzfXH eMffuv"
                     data-test-id="undefined-cancel-btn"
                     disabled={false}
                     onBlur={[Function]}
@@ -5037,7 +5082,7 @@ exports[`Storyshots Modals/Confirm Default 1`] = `
                     </button>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 kLBihQ sc-bwzfXH hHhXID"
+                    className="StyledBox-sc-13pk1d4-0 kLBihQ sc-bwzfXH ivSTMF"
                     data-test-id="undefined-confirm-btn"
                     disabled={false}
                     onBlur={[Function]}
@@ -5156,7 +5201,7 @@ exports[`Storyshots Modals/Confirm Double Confirm 1`] = `
                   className="StyledBox-sc-13pk1d4-0 koruWX sc-bxivhb rSjQl"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH hzLnnQ"
+                    className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH dAZlxm"
                     data-test-id="undefined-cancel-btn"
                     disabled={false}
                     onBlur={[Function]}
@@ -5254,7 +5299,7 @@ exports[`Storyshots Modals/Confirm Double Confirm 1`] = `
                   className="StyledBox-sc-13pk1d4-0 goOyRV"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 eAPzzw sc-bwzfXH ipgyLD"
+                    className="StyledBox-sc-13pk1d4-0 eAPzzw sc-bwzfXH eMffuv"
                     data-test-id="undefined-cancel-btn"
                     disabled={false}
                     onBlur={[Function]}
@@ -5420,7 +5465,7 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 koruWX sc-bZQynM cyICJF"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH hzLnnQ"
+                    className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH dAZlxm"
                     disabled={false}
                     onBlur={[Function]}
                     onClick={[Function]}
@@ -5569,7 +5614,7 @@ exports[`Storyshots Modals/Tx Details Default 1`] = `
                 className="StyledBox-sc-13pk1d4-0 jHstOg"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+                  className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
                   disabled={false}
                   onBlur={[Function]}
                   onClick={[Function]}
@@ -5772,7 +5817,7 @@ exports[`Storyshots Modals/Tx Details With Long Strings 1`] = `
                   className="StyledBox-sc-13pk1d4-0 koruWX sc-bZQynM cyICJF"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH hzLnnQ"
+                    className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH dAZlxm"
                     disabled={false}
                     onBlur={[Function]}
                     onClick={[Function]}
@@ -5921,7 +5966,7 @@ exports[`Storyshots Modals/Tx Details With Long Strings 1`] = `
                 className="StyledBox-sc-13pk1d4-0 jHstOg"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+                  className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
                   disabled={false}
                   onBlur={[Function]}
                   onClick={[Function]}
@@ -6035,6 +6080,11 @@ exports[`Storyshots Screens/Activity Default 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 VpezK"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -6161,6 +6211,11 @@ exports[`Storyshots Screens/Activity Default 1`] = `
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 VpezK"
+                style={
+                  Object {
+                    "position": "relative",
+                  }
+                }
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -6410,7 +6465,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                         className="StyledBox-sc-13pk1d4-0 bcEgWd"
                       >
                         <test-file-stub
-                          color="#ca5055"
+                          color="#ff2d05"
                         />
                       </div>
                       <div
@@ -6921,6 +6976,11 @@ exports[`Storyshots Screens/Activity Empty 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 VpezK"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -7047,6 +7107,11 @@ exports[`Storyshots Screens/Activity Empty 1`] = `
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 VpezK"
+                style={
+                  Object {
+                    "position": "relative",
+                  }
+                }
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -7142,6 +7207,11 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 caAgOE"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 bnvJhB"
@@ -7228,7 +7298,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       className="StyledBox-sc-13pk1d4-0 jpHdjQ"
                     >
                       <div
-                        className="StyledBox-sc-13pk1d4-0 bQXfXC sc-bwzfXH ipgyLD"
+                        className="StyledBox-sc-13pk1d4-0 bQXfXC sc-bwzfXH eMffuv"
                         disabled={false}
                         onBlur={[Function]}
                         onClick={[Function]}
@@ -7261,7 +7331,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                     className="StyledBox-sc-13pk1d4-0 tNNGb"
                   >
                     <div
-                      className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH hzLnnQ"
+                      className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH dAZlxm"
                       disabled={false}
                       onBlur={[Function]}
                       onClick={[Function]}
@@ -7310,6 +7380,11 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 caAgOE"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 bnvJhB"
@@ -7433,7 +7508,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       className="StyledBox-sc-13pk1d4-0 jpHdjQ"
                     >
                       <div
-                        className="StyledBox-sc-13pk1d4-0 bQXfXC sc-bwzfXH ipgyLD"
+                        className="StyledBox-sc-13pk1d4-0 bQXfXC sc-bwzfXH eMffuv"
                         disabled={false}
                         onBlur={[Function]}
                         onClick={[Function]}
@@ -7466,7 +7541,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                     className="StyledBox-sc-13pk1d4-0 tNNGb"
                   >
                     <div
-                      className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH hzLnnQ"
+                      className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH dAZlxm"
                       disabled={false}
                       onBlur={[Function]}
                       onClick={[Function]}
@@ -7515,6 +7590,11 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 VpezK"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 boyaXa"
@@ -7746,6 +7826,11 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dXubEX"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 emWtyS"
@@ -7763,7 +7848,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                     className="StyledBox-sc-13pk1d4-0 jlKyJu"
                   >
                     <div
-                      className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+                      className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
                       disabled={false}
                       onBlur={[Function]}
                       onClick={[Function]}
@@ -8207,6 +8292,11 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dXubEX"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 emWtyS"
@@ -8224,7 +8314,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                     className="StyledBox-sc-13pk1d4-0 jlKyJu"
                   >
                     <div
-                      className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+                      className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
                       disabled={false}
                       onBlur={[Function]}
                       onClick={[Function]}
@@ -8647,10 +8737,10 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create category 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 lgehwx sc-hmzhuo bDAWwC"
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-hmzhuo bDAWwC"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-frDJqD buPBHs"
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-frDJqD yYRar"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 dGPVNM"
@@ -9598,6 +9688,11 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
       >
         <div
           className="StyledBox-sc-13pk1d4-0 ieHTOP"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
         >
           <div
             className="StyledBox-sc-13pk1d4-0 dGPVNM"
@@ -10118,10 +10213,10 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 lgehwx sc-hmzhuo bDAWwC"
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-hmzhuo bDAWwC"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-frDJqD buPBHs"
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-frDJqD yYRar"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 befFEI"
@@ -10139,6 +10234,11 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 fXfzPb"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -10156,7 +10256,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                       How we use your data
                     </span>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 bQXfXC sc-bwzfXH ipgyLD sc-kvZOFW ivQhsc"
+                      className="StyledBox-sc-13pk1d4-0 bQXfXC sc-bwzfXH eMffuv sc-kvZOFW ivQhsc"
                       disabled={false}
                       onBlur={[Function]}
                       onClick={[Function]}
@@ -10227,7 +10327,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                       className="StyledBox-sc-13pk1d4-0 eHtLFb sc-jbKcbu kdkzir"
                     >
                       <div
-                        className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+                        className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
                         disabled={false}
                         onBlur={[Function]}
                         onClick={[Function]}
@@ -10310,10 +10410,15 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                         bla
                       </span>
                       <div
-                        className="StyledBox-sc-13pk1d4-0 gwojqc"
+                        className="StyledBox-sc-13pk1d4-0 koruWX"
+                        style={
+                          Object {
+                            "position": null,
+                          }
+                        }
                       >
                         <div
-                          className="StyledBox-sc-13pk1d4-0 begiaP sc-bwzfXH hzLnnQ"
+                          className="StyledBox-sc-13pk1d4-0 begiaP sc-bwzfXH dAZlxm"
                           disabled={false}
                           onBlur={[Function]}
                           onClick={[Function]}
@@ -10352,7 +10457,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                           </button>
                         </div>
                         <div
-                          className="StyledBox-sc-13pk1d4-0 koruWX sc-csuQGl jVcPFE"
+                          className="StyledBox-sc-13pk1d4-0 koruWX sc-csuQGl drWoEv"
                         />
                       </div>
                     </div>
@@ -10398,10 +10503,15 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                         bla
                       </span>
                       <div
-                        className="StyledBox-sc-13pk1d4-0 gwojqc"
+                        className="StyledBox-sc-13pk1d4-0 koruWX"
+                        style={
+                          Object {
+                            "position": null,
+                          }
+                        }
                       >
                         <div
-                          className="StyledBox-sc-13pk1d4-0 begiaP sc-bwzfXH hzLnnQ"
+                          className="StyledBox-sc-13pk1d4-0 begiaP sc-bwzfXH dAZlxm"
                           disabled={false}
                           onBlur={[Function]}
                           onClick={[Function]}
@@ -10440,7 +10550,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                           </button>
                         </div>
                         <div
-                          className="StyledBox-sc-13pk1d4-0 koruWX sc-csuQGl jVcPFE"
+                          className="StyledBox-sc-13pk1d4-0 koruWX sc-csuQGl drWoEv"
                         />
                       </div>
                     </div>
@@ -10586,7 +10696,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit category 1`] = `
           className="StyledBox-sc-13pk1d4-0 kaZDCG"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+            className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
             disabled={false}
             onBlur={[Function]}
             onClick={[Function]}
@@ -10671,7 +10781,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
           New Data Object
         </span>
         <div
-          className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+          className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
           disabled={false}
           onBlur={[Function]}
           onClick={[Function]}
@@ -11461,6 +11571,11 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit section description
       >
         <div
           className="StyledBox-sc-13pk1d4-0 dHgAOr"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
         >
           <div
             className="StyledBox-sc-13pk1d4-0 dGPVNM"
@@ -11475,7 +11590,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit section description
                 How we use your data
               </span>
               <div
-                className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+                className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
                 disabled={false}
                 onBlur={[Function]}
                 onClick={[Function]}
@@ -11597,7 +11712,12 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Connection missing 
         className="StyledBox-sc-13pk1d4-0 ilQJRt"
       >
         <div
-          className="StyledBox-sc-13pk1d4-0 fiTwiY"
+          className="StyledBox-sc-13pk1d4-0 dxCJLg"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
         >
           <div
             className="StyledBox-sc-13pk1d4-0 dNyfgY"
@@ -11609,7 +11729,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Connection missing 
               width={180}
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+              className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
               disabled={false}
               onBlur={[Function]}
               onClick={[Function]}
@@ -11645,6 +11765,11 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Connection missing 
         </div>
         <div
           className="StyledBox-sc-13pk1d4-0 cQYkSy"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
         >
           <div
             className="StyledBox-sc-13pk1d4-0 fiTwiY"
@@ -11720,7 +11845,12 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
         className="StyledBox-sc-13pk1d4-0 ilQJRt"
       >
         <div
-          className="StyledBox-sc-13pk1d4-0 emWtyS"
+          className="StyledBox-sc-13pk1d4-0 eyrftL"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
         >
           <div
             className="StyledBox-sc-13pk1d4-0 fCLZEk"
@@ -11755,6 +11885,11 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
         </div>
         <div
           className="StyledBox-sc-13pk1d4-0 cQYkSy"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
         >
           <a
             href="/webhooks"
@@ -12341,7 +12476,12 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
         className="StyledBox-sc-13pk1d4-0 ilQJRt"
       >
         <div
-          className="StyledBox-sc-13pk1d4-0 FgCsr"
+          className="StyledBox-sc-13pk1d4-0 hBgidw"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
         >
           <div
             className="StyledBox-sc-13pk1d4-0 bUskZu"
@@ -12358,7 +12498,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
               width={180}
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+              className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
               disabled={false}
               onBlur={[Function]}
               onClick={[Function]}
@@ -12394,6 +12534,11 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
         </div>
         <div
           className="StyledBox-sc-13pk1d4-0 cQYkSy"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
         >
           <div
             className="StyledBox-sc-13pk1d4-0 erfBAH"
@@ -13113,7 +13258,12 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
         className="StyledBox-sc-13pk1d4-0 ilQJRt"
       >
         <div
-          className="StyledBox-sc-13pk1d4-0 FgCsr"
+          className="StyledBox-sc-13pk1d4-0 hBgidw"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
         >
           <div
             className="StyledBox-sc-13pk1d4-0 bUskZu"
@@ -13130,7 +13280,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
               width={180}
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+              className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
               disabled={false}
               onBlur={[Function]}
               onClick={[Function]}
@@ -13166,6 +13316,11 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
         </div>
         <div
           className="StyledBox-sc-13pk1d4-0 cQYkSy"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
         >
           <div
             className="StyledBox-sc-13pk1d4-0 erfBAH"
@@ -13841,7 +13996,12 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
         className="StyledBox-sc-13pk1d4-0 ilQJRt"
       >
         <div
-          className="StyledBox-sc-13pk1d4-0 emWtyS"
+          className="StyledBox-sc-13pk1d4-0 eyrftL"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
         >
           <div
             className="StyledBox-sc-13pk1d4-0 fCLZEk"
@@ -13876,6 +14036,11 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
         </div>
         <div
           className="StyledBox-sc-13pk1d4-0 cQYkSy"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
         >
           <a
             href="/webhooks"
@@ -14234,6 +14399,11 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - Empty 1`] = `
       >
         <div
           className="StyledBox-sc-13pk1d4-0 VpezK"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
         >
           <div
             className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -14370,6 +14540,11 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1
       >
         <div
           className="StyledBox-sc-13pk1d4-0 VpezK"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
         >
           <div
             className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -14505,7 +14680,12 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
           className="StyledBox-sc-13pk1d4-0 ilQJRt"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 fgfbuO"
+            className="StyledBox-sc-13pk1d4-0 jXMPyN"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 blUhdB"
@@ -14532,12 +14712,17 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
           </div>
           <div
             className="StyledBox-sc-13pk1d4-0 kMvDNX"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 gmDkEm"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 kMKKSF sc-bwzfXH ipgyLD"
+                className="StyledBox-sc-13pk1d4-0 kMKKSF sc-bwzfXH eMffuv"
                 disabled={false}
                 onBlur={[Function]}
                 onClick={[Function]}
@@ -14589,7 +14774,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                   target="_blank"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 fnOetW sc-bwzfXH hvwReb"
+                    className="StyledBox-sc-13pk1d4-0 fnOetW sc-bwzfXH jLFrqJ"
                     disabled={false}
                     onBlur={[Function]}
                     onClick={[Function]}
@@ -14628,7 +14813,7 @@ exports[`Storyshots Screens/Data Lookup Check email 1`] = `
                   target="_blank"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 gDclfw sc-bwzfXH hvwReb"
+                    className="StyledBox-sc-13pk1d4-0 gDclfw sc-bwzfXH jLFrqJ"
                     disabled={false}
                     onBlur={[Function]}
                     onClick={[Function]}
@@ -14719,7 +14904,12 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
           className="StyledBox-sc-13pk1d4-0 ilQJRt"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 fgfbuO"
+            className="StyledBox-sc-13pk1d4-0 jXMPyN"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 blUhdB"
@@ -14746,12 +14936,17 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
           </div>
           <div
             className="StyledBox-sc-13pk1d4-0 kMvDNX"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 gmDkEm"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 kMKKSF sc-bwzfXH ipgyLD"
+                className="StyledBox-sc-13pk1d4-0 kMKKSF sc-bwzfXH eMffuv"
                 disabled={false}
                 onBlur={[Function]}
                 onClick={[Function]}
@@ -14803,7 +14998,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                   target="_blank"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 fnOetW sc-bwzfXH hvwReb"
+                    className="StyledBox-sc-13pk1d4-0 fnOetW sc-bwzfXH jLFrqJ"
                     disabled={false}
                     onBlur={[Function]}
                     onClick={[Function]}
@@ -14842,7 +15037,7 @@ exports[`Storyshots Screens/Data Lookup Check existing 1`] = `
                   target="_blank"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 gDclfw sc-bwzfXH hvwReb"
+                    className="StyledBox-sc-13pk1d4-0 gDclfw sc-bwzfXH jLFrqJ"
                     disabled={false}
                     onBlur={[Function]}
                     onClick={[Function]}
@@ -14933,7 +15128,12 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
           className="StyledBox-sc-13pk1d4-0 ilQJRt"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 fgfbuO"
+            className="StyledBox-sc-13pk1d4-0 jXMPyN"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 blUhdB"
@@ -14949,7 +15149,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
               >
                 <label
                   checked={false}
-                  className="sc-fAjcbJ hqrNHW"
+                  className="sc-fAjcbJ bURzzl"
                   color="primary"
                   disabled={false}
                   readOnly={false}
@@ -15278,6 +15478,11 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
           </div>
           <div
             className="StyledBox-sc-13pk1d4-0 kMvDNX"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 ebGLoQ"
@@ -15534,7 +15739,12 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
         className="StyledBox-sc-13pk1d4-0 dRsJGz"
       >
         <div
-          className="StyledBox-sc-13pk1d4-0 gwojqc"
+          className="StyledBox-sc-13pk1d4-0 koruWX"
+          style={
+            Object {
+              "position": null,
+            }
+          }
         >
           <div
             className="StyledBox-sc-13pk1d4-0 iIObnv"
@@ -15564,7 +15774,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
             </svg>
           </div>
           <div
-            className="StyledBox-sc-13pk1d4-0 koruWX sc-csuQGl hpzBTO"
+            className="StyledBox-sc-13pk1d4-0 koruWX sc-csuQGl cqFTvE"
           />
         </div>
       </div>
@@ -15626,7 +15836,12 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
           className="StyledBox-sc-13pk1d4-0 ilQJRt"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 fgfbuO"
+            className="StyledBox-sc-13pk1d4-0 jXMPyN"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 blUhdB"
@@ -15641,6 +15856,11 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
           </div>
           <div
             className="StyledBox-sc-13pk1d4-0 kMvDNX"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 ebGLoQ"
@@ -15701,7 +15921,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
                   className="StyledBox-sc-13pk1d4-0 eQTSO"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 bjvgHR sc-bwzfXH hHhXID"
+                    className="StyledBox-sc-13pk1d4-0 bjvgHR sc-bwzfXH ivSTMF"
                     disabled={false}
                     onBlur={[Function]}
                     onClick={[Function]}
@@ -15837,7 +16057,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
                   className="StyledBox-sc-13pk1d4-0 eQTSO"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 bjvgHR sc-bwzfXH hHhXID"
+                    className="StyledBox-sc-13pk1d4-0 bjvgHR sc-bwzfXH ivSTMF"
                     disabled={false}
                     onBlur={[Function]}
                     onClick={[Function]}
@@ -15929,7 +16149,12 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
         className="StyledBox-sc-13pk1d4-0 dRsJGz"
       >
         <div
-          className="StyledBox-sc-13pk1d4-0 gwojqc"
+          className="StyledBox-sc-13pk1d4-0 koruWX"
+          style={
+            Object {
+              "position": null,
+            }
+          }
         >
           <div
             className="StyledBox-sc-13pk1d4-0 iIObnv"
@@ -15959,7 +16184,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
             </svg>
           </div>
           <div
-            className="StyledBox-sc-13pk1d4-0 koruWX sc-csuQGl hpzBTO"
+            className="StyledBox-sc-13pk1d4-0 koruWX sc-csuQGl cqFTvE"
           />
         </div>
       </div>
@@ -16051,7 +16276,12 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
             className="StyledBox-sc-13pk1d4-0 ilQJRt"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fgfbuO"
+              className="StyledBox-sc-13pk1d4-0 jXMPyN"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 blUhdB"
@@ -16072,6 +16302,11 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
             </div>
             <div
               className="StyledBox-sc-13pk1d4-0 kMvDNX"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -16111,7 +16346,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                   className="StyledBox-sc-13pk1d4-0 gqcZQU"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 qUEot sc-bwzfXH ipgyLD"
+                    className="StyledBox-sc-13pk1d4-0 qUEot sc-bwzfXH eMffuv"
                     disabled={false}
                     onBlur={[Function]}
                     onClick={[Function]}
@@ -16256,6 +16491,11 @@ exports[`Storyshots Screens/Data Lookup Home - French 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 kppPuL"
@@ -16279,7 +16519,7 @@ exports[`Storyshots Screens/Data Lookup Home - French 1`] = `
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
                 />
                 <div
-                  className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+                  className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
                   disabled={false}
                   onBlur={[Function]}
                   onClick={[Function]}
@@ -16310,7 +16550,7 @@ exports[`Storyshots Screens/Data Lookup Home - French 1`] = `
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
                 />
                 <div
-                  className="StyledBox-sc-13pk1d4-0 eNgBrQ sc-bwzfXH ipJEJh"
+                  className="StyledBox-sc-13pk1d4-0 eNgBrQ sc-bwzfXH kkESgy"
                   color="dark-4"
                   disabled={false}
                   onBlur={[Function]}
@@ -16358,6 +16598,11 @@ exports[`Storyshots Screens/Data Lookup Home - French 1`] = `
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dHgAOr"
+                style={
+                  Object {
+                    "position": "relative",
+                  }
+                }
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 jGvmUq"
@@ -16509,6 +16754,11 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 kppPuL"
@@ -16532,7 +16782,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
                 />
                 <div
-                  className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+                  className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
                   disabled={false}
                   onBlur={[Function]}
                   onClick={[Function]}
@@ -16563,7 +16813,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
                 />
                 <div
-                  className="StyledBox-sc-13pk1d4-0 eNgBrQ sc-bwzfXH ipJEJh"
+                  className="StyledBox-sc-13pk1d4-0 eNgBrQ sc-bwzfXH kkESgy"
                   color="dark-4"
                   disabled={false}
                   onBlur={[Function]}
@@ -16611,6 +16861,11 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dHgAOr"
+                style={
+                  Object {
+                    "position": "relative",
+                  }
+                }
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 jGvmUq"
@@ -16731,7 +16986,12 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
           className="StyledBox-sc-13pk1d4-0 ilQJRt"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 fgfbuO"
+            className="StyledBox-sc-13pk1d4-0 jXMPyN"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 blUhdB"
@@ -16752,6 +17012,11 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
           </div>
           <div
             className="StyledBox-sc-13pk1d4-0 kMvDNX"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -16789,7 +17054,7 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                   className="StyledBox-sc-13pk1d4-0 bgaICU"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH hzLnnQ"
+                    className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH dAZlxm"
                     disabled={false}
                     onBlur={[Function]}
                     onClick={[Function]}
@@ -16829,7 +17094,7 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                 className="StyledBox-sc-13pk1d4-0 gqcZQU"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 qUEot sc-bwzfXH ipgyLD"
+                  className="StyledBox-sc-13pk1d4-0 qUEot sc-bwzfXH eMffuv"
                   disabled={false}
                   onBlur={[Function]}
                   onClick={[Function]}
@@ -16857,7 +17122,7 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                   </button>
                 </div>
                 <div
-                  className="StyledBox-sc-13pk1d4-0 gDclfw sc-bwzfXH hvwReb"
+                  className="StyledBox-sc-13pk1d4-0 gDclfw sc-bwzfXH jLFrqJ"
                   disabled={false}
                   onBlur={[Function]}
                   onClick={[Function]}
@@ -16947,7 +17212,12 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
           className="StyledBox-sc-13pk1d4-0 ilQJRt"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 fgfbuO"
+            className="StyledBox-sc-13pk1d4-0 jXMPyN"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 blUhdB"
@@ -16968,6 +17238,11 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
           </div>
           <div
             className="StyledBox-sc-13pk1d4-0 kMvDNX"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -17005,7 +17280,7 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                   className="StyledBox-sc-13pk1d4-0 bgaICU"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH hzLnnQ"
+                    className="StyledBox-sc-13pk1d4-0 gdCXqr sc-bwzfXH dAZlxm"
                     disabled={false}
                     onBlur={[Function]}
                     onClick={[Function]}
@@ -17045,7 +17320,7 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                 className="StyledBox-sc-13pk1d4-0 gqcZQU"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 qUEot sc-bwzfXH ipgyLD"
+                  className="StyledBox-sc-13pk1d4-0 qUEot sc-bwzfXH eMffuv"
                   disabled={false}
                   onBlur={[Function]}
                   onClick={[Function]}
@@ -17073,7 +17348,7 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                   </button>
                 </div>
                 <div
-                  className="StyledBox-sc-13pk1d4-0 gDclfw sc-bwzfXH hvwReb"
+                  className="StyledBox-sc-13pk1d4-0 gDclfw sc-bwzfXH jLFrqJ"
                   disabled={false}
                   onBlur={[Function]}
                   onClick={[Function]}
@@ -17164,6 +17439,11 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
         >
           <div
             className="StyledBox-sc-13pk1d4-0 dHgAOr"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 kppPuL"
@@ -17198,6 +17478,11 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dewqKv"
@@ -17317,6 +17602,11 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dewqKv"
@@ -17429,6 +17719,11 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dewqKv"
@@ -17545,7 +17840,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
         </div>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 cjEYdU sc-bwzfXH hvwReb"
+        className="StyledBox-sc-13pk1d4-0 cjEYdU sc-bwzfXH jLFrqJ"
         disabled={false}
         onBlur={[Function]}
         onClick={[Function]}
@@ -17631,6 +17926,11 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
         >
           <div
             className="StyledBox-sc-13pk1d4-0 dHgAOr"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 kppPuL"
@@ -17665,6 +17965,11 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dewqKv"
@@ -17779,6 +18084,11 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dewqKv"
@@ -17891,6 +18201,11 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dewqKv"
@@ -18088,6 +18403,11 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
         >
           <div
             className="StyledBox-sc-13pk1d4-0 dHgAOr"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 kppPuL"
@@ -18122,6 +18442,11 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dewqKv"
@@ -18236,6 +18561,11 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dewqKv"
@@ -18348,6 +18678,11 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dewqKv"
@@ -18464,7 +18799,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
         </div>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 cjEYdU sc-bwzfXH hvwReb"
+        className="StyledBox-sc-13pk1d4-0 cjEYdU sc-bwzfXH jLFrqJ"
         disabled={false}
         onBlur={[Function]}
         onClick={[Function]}
@@ -18579,7 +18914,12 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
             className="StyledBox-sc-13pk1d4-0 ilQJRt"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fgfbuO"
+              className="StyledBox-sc-13pk1d4-0 jXMPyN"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 blUhdB"
@@ -18600,6 +18940,11 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
             </div>
             <div
               className="StyledBox-sc-13pk1d4-0 kMvDNX"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 jTdnxm"
@@ -18613,7 +18958,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                   }
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 hIuEjK sc-bwzfXH hvwReb"
+                    className="StyledBox-sc-13pk1d4-0 hIuEjK sc-bwzfXH jLFrqJ"
                     disabled={false}
                     onBlur={[Function]}
                     onClick={[Function]}
@@ -18711,6 +19056,11 @@ exports[`Storyshots Screens/Identity unverified 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 kppPuL"
@@ -18731,7 +19081,7 @@ exports[`Storyshots Screens/Identity unverified 1`] = `
                   className="StyledBox-sc-13pk1d4-0 iQNCYR"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+                    className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
                     disabled={false}
                     onBlur={[Function]}
                     onClick={[Function]}
@@ -18780,6 +19130,11 @@ exports[`Storyshots Screens/Identity unverified 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gZWcnn"
@@ -18935,6 +19290,11 @@ exports[`Storyshots Screens/Identity verified 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 kppPuL"
@@ -18955,7 +19315,7 @@ exports[`Storyshots Screens/Identity verified 1`] = `
                   className="StyledBox-sc-13pk1d4-0 iQNCYR"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH hvwReb"
+                    className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
                     disabled={false}
                     onBlur={[Function]}
                     onClick={[Function]}
@@ -19004,6 +19364,11 @@ exports[`Storyshots Screens/Identity verified 1`] = `
           >
             <div
               className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gZWcnn"
@@ -19158,7 +19523,12 @@ exports[`Storyshots Screens/Rewards Awarded 1`] = `
             className="StyledBox-sc-13pk1d4-0 ilQJRt"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fgfbuO"
+              className="StyledBox-sc-13pk1d4-0 jXMPyN"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <img
                 className="StyledImage-ey4zx9-0 kMJMHe"
@@ -19167,6 +19537,11 @@ exports[`Storyshots Screens/Rewards Awarded 1`] = `
             </div>
             <div
               className="StyledBox-sc-13pk1d4-0 kMvDNX"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 esFBCb"
@@ -19394,7 +19769,12 @@ exports[`Storyshots Screens/Rewards New reward 1`] = `
             className="StyledBox-sc-13pk1d4-0 ilQJRt"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fgfbuO"
+              className="StyledBox-sc-13pk1d4-0 jXMPyN"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <img
                 className="StyledImage-ey4zx9-0 kMJMHe"
@@ -19403,6 +19783,11 @@ exports[`Storyshots Screens/Rewards New reward 1`] = `
             </div>
             <div
               className="StyledBox-sc-13pk1d4-0 kMvDNX"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 esFBCb"
@@ -19616,7 +20001,12 @@ exports[`Storyshots Screens/Rewards Ready to use 1`] = `
             className="StyledBox-sc-13pk1d4-0 ilQJRt"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 fgfbuO"
+              className="StyledBox-sc-13pk1d4-0 jXMPyN"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <img
                 className="StyledImage-ey4zx9-0 kMJMHe"
@@ -19625,6 +20015,11 @@ exports[`Storyshots Screens/Rewards Ready to use 1`] = `
             </div>
             <div
               className="StyledBox-sc-13pk1d4-0 kMvDNX"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 esFBCb"
@@ -20984,7 +21379,12 @@ exports[`Storyshots Screens/User Requests Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 nANwQ"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 emWtyS"
+              className="StyledBox-sc-13pk1d4-0 eyrftL"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -21041,6 +21441,11 @@ exports[`Storyshots Screens/User Requests Default 1`] = `
             </div>
             <div
               className="StyledBox-sc-13pk1d4-0 kMvDNX"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fFeVqL"
@@ -21130,7 +21535,12 @@ exports[`Storyshots Screens/User Requests Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 nANwQ"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 emWtyS"
+              className="StyledBox-sc-13pk1d4-0 eyrftL"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -21210,6 +21620,11 @@ exports[`Storyshots Screens/User Requests Default 1`] = `
             </div>
             <div
               className="StyledBox-sc-13pk1d4-0 kMvDNX"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fFeVqL"
@@ -21299,7 +21714,12 @@ exports[`Storyshots Screens/User Requests Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 nANwQ"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 emWtyS"
+              className="StyledBox-sc-13pk1d4-0 eyrftL"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -21364,6 +21784,11 @@ exports[`Storyshots Screens/User Requests Default 1`] = `
             </div>
             <div
               className="StyledBox-sc-13pk1d4-0 kMvDNX"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fFeVqL"
@@ -21453,7 +21878,12 @@ exports[`Storyshots Screens/User Requests Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 nANwQ"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 emWtyS"
+              className="StyledBox-sc-13pk1d4-0 eyrftL"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -21510,6 +21940,11 @@ exports[`Storyshots Screens/User Requests Default 1`] = `
             </div>
             <div
               className="StyledBox-sc-13pk1d4-0 kMvDNX"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dGPVNM"
@@ -21532,7 +21967,12 @@ exports[`Storyshots Screens/User Requests Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 nANwQ"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 emWtyS"
+              className="StyledBox-sc-13pk1d4-0 eyrftL"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -21612,6 +22052,11 @@ exports[`Storyshots Screens/User Requests Default 1`] = `
             </div>
             <div
               className="StyledBox-sc-13pk1d4-0 kMvDNX"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 fFeVqL"
@@ -21658,7 +22103,12 @@ exports[`Storyshots Screens/User Requests Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 nANwQ"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 emWtyS"
+              className="StyledBox-sc-13pk1d4-0 eyrftL"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -21735,6 +22185,11 @@ exports[`Storyshots Screens/User Requests Default 1`] = `
             </div>
             <div
               className="StyledBox-sc-13pk1d4-0 kMvDNX"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dGPVNM"
@@ -21757,7 +22212,12 @@ exports[`Storyshots Screens/User Requests Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 nANwQ"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 emWtyS"
+              className="StyledBox-sc-13pk1d4-0 eyrftL"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -21901,6 +22361,11 @@ exports[`Storyshots Screens/User Requests Default 1`] = `
             </div>
             <div
               className="StyledBox-sc-13pk1d4-0 kMvDNX"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dGPVNM"
@@ -21923,7 +22388,12 @@ exports[`Storyshots Screens/User Requests Default 1`] = `
             className="StyledBox-sc-13pk1d4-0 nANwQ"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 emWtyS"
+              className="StyledBox-sc-13pk1d4-0 eyrftL"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -22003,6 +22473,11 @@ exports[`Storyshots Screens/User Requests Default 1`] = `
             </div>
             <div
               className="StyledBox-sc-13pk1d4-0 kMvDNX"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dGPVNM"
@@ -22065,6 +22540,11 @@ exports[`Storyshots Screens/User Requests No requests 1`] = `
       >
         <div
           className="StyledBox-sc-13pk1d4-0 dKjQHk"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
         >
           <div
             className="StyledBox-sc-13pk1d4-0 leqrYW"

@@ -47,7 +47,7 @@ function ProfileButton({email, companyName, history: {push: redirect}}) {
     <ResponsiveContext.Consumer>
       {size => (
         <PopoverMenu
-          position="top-right"
+          position="top-centered"
           closeMenu={() => setMenuOpen(false)}
           items={[
             {

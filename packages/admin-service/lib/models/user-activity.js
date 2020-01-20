@@ -1,14 +1,17 @@
-import snakeCase from 'lodash/snakeCase';
-import {string as escapeString} from 'pg-escape';
-
 import {query} from '@datawallet/common/node/postgres/query';
 import {insert} from '@datawallet/common/node/postgres/insert';
-import {STATUSES} from '@datawallet/constants/cosmos';
+import {
+  STATUSES,
+  ACTIONS,
+  USE_CASE_ACTIONS,
+} from '@datawallet/constants/cosmos';
 import {postgresSchema} from '../config';
 
 /**
  *
  * @typedef {{
+ *  requestId: string,
+ *  externalId: string,
  *  userId: string
  *  companyId: string
  *  correlationId: string
@@ -31,6 +34,8 @@ const customerRequest = row => {
   }
 
   return {
+    requestId: row.request_id,
+    externalId: row.external_id,
     userId: row.user_id,
     companyId: row.company_id,
     correlationId: row.correlation_id,
@@ -82,15 +87,155 @@ const customerChoice = row => {
   };
 };
 
+function getUpdateAtWhere(filters, inoutValues) {
+  // filter by an `updated_at` interval
+  // valid for both requests and permission changes
+  let updatedAtWhere = '';
+  if (filters && filters.startDate && filters.endDate) {
+    const startDate = new Date(filters.startDate);
+    const endDate = new Date(filters.endDate);
+    startDate.setHours(0, 0, 0, 0);
+    endDate.setHours(24, 0, 0, 0);
+
+    inoutValues.push(startDate, endDate);
+    updatedAtWhere = `
+      AND updated_at BETWEEN $${inoutValues.length - 1} AND $${
+      inoutValues.length
+    }
+    `;
+  }
+
+  return updatedAtWhere;
+}
+
+function getDueInWhere(filters) {
+  // filter by a `created` interval
+  // only valid for requests
+  let dueInWhere = '';
+  if (filters && filters.dueIn) {
+    if (filters.dueIn === 'overdue') {
+      dueInWhere = `<= (NOW() - INTERVAL '45 days')`;
+    } else if (filters.dueIn === 'today') {
+      dueInWhere = `BETWEEN (NOW() - INTERVAL '44 days') AND (NOW() - INTERVAL '45 days')`;
+    } else if (filters.dueIn === '5days') {
+      dueInWhere = `BETWEEN (NOW() - INTERVAL '45 days') AND (NOW() - INTERVAL '40 days')`;
+    } else if (filters.dueIn === '10days') {
+      dueInWhere = `BETWEEN (NOW() - INTERVAL '45 days') AND NOW() - (INTERVAL '35 days')`;
+    }
+    dueInWhere = dueInWhere && `AND created_at ${dueInWhere}`;
+  }
+
+  return dueInWhere;
+}
+
+function getUserIdWhere(userId, inoutValues) {
+  // filter by an optional `user_id`
+  // valid for both requests and permission changes
+  let userIdWhere = '';
+  if (userId) {
+    inoutValues.push(userId);
+    userIdWhere = `AND user_id = ${inoutValues.length}`;
+  }
+
+  return userIdWhere;
+}
+
+function getRequestTypeWhere(filters) {
+  let typeWhere = '';
+
+  const typeFilters = filters && filters.types && filters.types.split(',');
+  const types = filters && filters.types && [];
+  if (types) {
+    [ACTIONS.DOWNLOAD, ACTIONS.LOOKUP, ACTIONS.DELETE]
+      .filter(type => typeFilters.includes(type))
+      .forEach(type => {
+        types.push(`'${type}'`);
+      });
+
+    if (types.length) {
+      typeWhere = `AND r.action IN (${types.join(', ')})`;
+    } else {
+      typeWhere = `AND r.action IS NULL`;
+    }
+  }
+
+  return typeWhere;
+}
+
+function getOptInWhere(filters) {
+  let optInWhere = '';
+  const typeFilters = filters && filters.types && filters.types.split(',');
+  const statusFilters =
+    filters && filters.statuses && filters.statuses.split(',');
+
+  const shouldFilterOutPermissions =
+    (statusFilters.length && !statusFilters.includes('ok')) || filters.dueIn;
+
+  if (shouldFilterOutPermissions) {
+    // declined doesn't make sense for use-cases AFAIK
+    // hackily filters all use-cases!
+    optInWhere = 'NULL';
+  } else if (
+    typeFilters.includes(USE_CASE_ACTIONS.OPT_OUT) &&
+    !typeFilters.includes(USE_CASE_ACTIONS.OPT_IN)
+  ) {
+    optInWhere = 'FALSE';
+  } else if (
+    typeFilters.includes(USE_CASE_ACTIONS.OPT_IN) &&
+    !typeFilters.includes(USE_CASE_ACTIONS.OPT_OUT)
+  ) {
+    optInWhere = 'TRUE';
+  } else if (
+    typeFilters.length &&
+    !typeFilters.includes(USE_CASE_ACTIONS.OPT_IN) &&
+    !typeFilters.includes(USE_CASE_ACTIONS.OPT_OUT)
+  ) {
+    optInWhere = 'NULL';
+  }
+
+  return optInWhere && `AND opt_in = ${optInWhere}`;
+}
+
+function getStatusWhere(filters) {
+  const statusFilters =
+    filters && filters.statuses && filters.statuses.split(',');
+  const statuses = [];
+
+  if (statusFilters.includes('ok')) {
+    statuses.push(
+      ...[
+        STATUSES.DATA_FOUND,
+        STATUSES.DOWNLOAD_READY,
+        STATUSES.NO_DATA_FOUND,
+        STATUSES.DELETED,
+      ].map(status => `status = '${status}'`),
+    );
+  }
+  if (statusFilters.includes('pending')) {
+    statuses.push(...[STATUSES.PENDING].map(status => `status = '${status}'`));
+  }
+  if (statusFilters.includes('declined')) {
+    statuses.push(...[STATUSES.ERROR].map(status => `status = '${status}'`));
+  }
+
+  return statuses.length ? `AND (${statuses.join(' OR ')})` : '';
+}
+
 export async function getUserActivity({
   companyId,
   userId,
   limit = 100,
   page = 0,
-  sort,
-  desc,
+  filters,
 }) {
   const values = [companyId];
+
+  const updatedAtWhere = getUpdateAtWhere(filters, values);
+  const dueInWhere = getDueInWhere(filters);
+  const userIdWhere = getUserIdWhere(userId, values);
+  const requestTypeWhere = getRequestTypeWhere(filters);
+  const optInWhere = getOptInWhere(filters);
+  const statusWhere = getStatusWhere(filters);
 
   let queryString = `
     SELECT
@@ -101,15 +246,20 @@ export async function getUserActivity({
       c.updated_at,
       c.error,
       c.metadata,
+      NULL as status,
       NULL as action,
       NULL as data_point_group_ids,
       NULL as lookup_data,
+      NULL as request_id,
+      NULL as external_id,
       c.use_case_id,
       c.opt_in,
       c.tx_hash
-      FROM admin_service.customer_choices c
+      FROM ${postgresSchema}customer_choices c
       WHERE c.company_id = $1
-      ${userId ? `AND c.user_id = $${values.length + 1}` : ''}
+      ${userIdWhere}
+      ${updatedAtWhere}
+      ${optInWhere}
     UNION ALL
       SELECT
       r.correlation_id,
@@ -119,24 +269,27 @@ export async function getUserActivity({
       r.updated_at,
       r.error,
       r.metadata,
+      r.status,
       r.action,
       r.data_point_group_ids,
       r.lookup_data,
+      r.request_id,
+      r.external_id,
       NULL as use_case_id,
       NULL as opt_in,
       r.tx_hash
-      FROM admin_service.customer_requests r
+      FROM ${postgresSchema}customer_requests r
       WHERE r.company_id = $1
-      ${userId ? `AND r.user_id = $${values.length + 1}` : ''}
-`;
-  if (userId) {
-    values.push(userId);
-  }
+      ${userIdWhere}
+      ${updatedAtWhere}
+      ${dueInWhere}
+      ${requestTypeWhere}
+      ${statusWhere}
+  `;
 
-  if (sort) {
-    queryString += `
-      ORDER BY ${escapeString(snakeCase(sort))} ${desc ? 'DESC' : 'ASC'}`;
-  }
+  queryString += `
+    ORDER BY created_at ASC
+  `;
 
   queryString += `
     LIMIT $${values.length + 1}`;
@@ -151,8 +304,41 @@ export async function getUserActivity({
   );
 }
 
+export async function getTotalForFilters({companyId, filters, userId}) {
+  const values = [companyId];
+
+  const updatedAtWhere = getUpdateAtWhere(filters, values);
+  const dueInWhere = getDueInWhere(filters);
+  const userIdWhere = getUserIdWhere(userId, values);
+  const requestTypeWhere = getRequestTypeWhere(filters);
+  const optInWhere = getOptInWhere(filters);
+  const statusWhere = getStatusWhere(filters);
+
+  const queryString = `
+    SELECT COUNT(c.correlation_id)
+      FROM ${postgresSchema}customer_choices c
+      WHERE c.company_id = $1
+      ${userIdWhere}
+      ${updatedAtWhere}
+      ${optInWhere}
+    UNION ALL
+      SELECT COUNT(r.correlation_id)
+      FROM ${postgresSchema}customer_requests r
+      WHERE r.company_id = $1
+      ${userIdWhere}
+      ${updatedAtWhere}
+      ${dueInWhere}
+      ${requestTypeWhere}
+      ${statusWhere}
+  `;
+
+  const result = await query(queryString, values);
+  return result.rows.map(({count}) => +count).reduce((sum, x) => sum + x, 0);
+}
+
 /**
  * @param {{
+ *  requestId: string,
  *  userId: string,
  *  companyId: string,
  *  correlationId: string,
@@ -160,10 +346,13 @@ export async function getUserActivity({
  *  dataPointGroupIds?: string[],
  *  lookupData?: {[x: string]: object},
  *  metadata?: {[x: string]: string},
- *  txHash: string
+ *  txHash: string,
+ *  createdAt?: Date
+ *  status?: import('@datawallet/constants/cosmos').Status
  * }} options
  */
 export async function createRequest({
+  requestId,
   userId,
   companyId,
   correlationId,
@@ -172,8 +361,12 @@ export async function createRequest({
   lookupData,
   metadata = {},
   txHash,
+  createdAt,
+  status = STATUSES.PENDING,
 }) {
+  const date = new Date();
   const {queryString, values} = insert(`${postgresSchema}customer_requests`, {
+    requestId,
     userId,
     companyId,
     correlationId,
@@ -181,8 +374,9 @@ export async function createRequest({
     dataPointGroupIds,
     lookupData,
     metadata,
-    status: STATUSES.PENDING,
-    createdAt: new Date(),
+    status,
+    createdAt: createdAt || date,
+    updatedAt: date,
     txHash,
   });
   const result = await query(queryString, values);
@@ -209,6 +403,7 @@ export async function createChoice({
   metadata = {},
   txHash,
 }) {
+  const date = new Date();
   const {queryString, values} = insert(`${postgresSchema}customer_choices`, {
     userId,
     companyId,
@@ -217,12 +412,20 @@ export async function createChoice({
     optIn,
     metadata,
     txHash,
-    createdAt: new Date(),
+    createdAt: date,
+    updatedAt: date,
   });
   const result = await query(queryString, values);
   return customerChoice(result.rows[0]);
 }
 
+/**
+ * @param {{
+ *  correlationId: string,
+ *  metadata?: {[x: string]: string},
+ *  error?: string
+ * }} options
+ */
 export async function updateChoice({correlationId, error, metadata}) {
   await query(
     `UPDATE ${postgresSchema}customer_choices
@@ -232,11 +435,122 @@ export async function updateChoice({correlationId, error, metadata}) {
   );
 }
 
-export async function updateRequest({correlationId, status, error, metadata}) {
-  await query(
-    `UPDATE ${postgresSchema}customer_requests
-    SET updated_at = $1, error = $2, metadata = $3, status = $4
-    WHERE correlation_id = $5`,
-    [new Date(), error, metadata, status, correlationId],
+/**
+ * @param {{
+ *  correlationId: string,
+ *  status: import('@datawallet/constants/cosmos').Status
+ *  metadata?: {[x: string]: string}
+ *  error?: string
+ *  externalId?: string
+ *  updatedAt?: Date
+ * }} options
+ */
+export async function updateRequest({
+  correlationId,
+  status,
+  error,
+  metadata,
+  externalId,
+  updatedAt = new Date(),
+}) {
+  const values = [updatedAt, status];
+  let sql = `
+    UPDATE ${postgresSchema}customer_requests
+      SET updated_at = $1, status = $2
+  `;
+  if (error) {
+    values.push(error);
+    sql += `, error = $${values.length}`;
+  }
+  if (metadata) {
+    values.push(metadata);
+    sql += `, metadata = $${values.length}`;
+  }
+  if (externalId) {
+    values.push(externalId);
+    sql += `, external_id = $${values.length}`;
+  }
+  values.push(correlationId);
+  sql += `
+    WHERE correlation_id = $${values.length}
+  `;
+
+  await query(sql, values);
+}
+export async function getOpenRequests({companyId}) {
+  const result = await query(
+    `select days_until_due, count(days_until_due)
+    from
+      (select DATE_PART(
+        'day', (created_at + interval '45 day') - NOW()
+      ) as days_until_due from admin_service.customer_requests
+        where updated_at is null
+          and company_id = $1
+      ) as agg
+    group by agg.days_until_due
+    order by agg.days_until_due`,
+    [companyId],
   );
+  return result.rows.map(r => ({
+    daysUntilDue: r.days_until_due,
+    count: r.count,
+  }));
+}
+
+export async function getAverageResolutionTime({companyId}) {
+  const result = await query(
+    `select AVG(DATE_PART('days', updated_at - created_at)) as days_to_complete
+      from admin_service.customer_requests
+        where company_id = $1
+        and updated_at is not null
+        and created_at >= NOW() - interval '1 month'
+  `,
+    [companyId],
+  );
+  return result.rows[0].days_to_complete;
+}
+
+export async function getIncomingRequestsTimeline({companyId, from, type}) {
+  const params = [type, companyId];
+  if (from) {
+    params.push(from);
+  }
+
+  const result = await query(
+    `select created_at::date as created_at_trunc, count(created_at::date)
+    from admin_service.customer_requests
+    where action = $1
+      and company_id = $2
+      ${from ? `AND created_at >= $3` : ''}
+    group by created_at_trunc
+    order by created_at_trunc
+`,
+    params,
+  );
+  return result.rows.map(r => ({
+    createdAt: r.created_at_trunc,
+    count: r.count,
+  }));
+}
+
+export async function getResolvedRequestsTimeline({companyId, from, type}) {
+  const params = [type, companyId];
+  if (from) {
+    params.push(from);
+  }
+  const result = await query(
+    `select updated_at::date as updated_at_trunc, count(updated_at::date)
+    from admin_service.customer_requests
+    where action = $1
+      and company_id = $2
+      ${from ? `AND updated_at >= $3` : ''}
+    group by updated_at_trunc
+    order by updated_at_trunc
+`,
+    params,
+  );
+  return result.rows.map(r => ({
+    createdAt: r.updated_at_trunc,
+    count: r.count,
+  }));
 }

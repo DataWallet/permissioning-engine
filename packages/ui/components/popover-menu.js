@@ -7,14 +7,20 @@ import Button from './button';
 
 const Popover = styled(Box)`
   position: absolute;
+  max-width: fit-content;
   ${props =>
     props.position.includes('bottom')
-      ? `margin-top: 2.5rem`
-      : `margin-top: -8rem`};
+      ? `top: calc(100% + 4px)`
+      : `bottom: calc(100% + 4px)`};
+  ${props => (props.position.includes('left') ? `left: 100%` : '')};
+  ${props => (props.position.includes('right') ? `right: 100%` : '')};
   ${props =>
-    props.position.includes('left')
-      ? `margin-left: -4.7rem`
-      : `margin-left: 10rem`};
+    props.position.includes('centered')
+      ? `
+        left: 50%;
+        transform: translateX(-50%);
+      `
+      : ''};
 `;
 
 const Menu = styled(Box)`
@@ -22,13 +28,25 @@ const Menu = styled(Box)`
   min-width: 124px;
   z-index: 100;
   border-radius: 10px;
+  ${props =>
+    props.visibleItems
+      ? `
+      height: calc(${props.visibleItems} * 48px);
+      overflow: scroll;
+  `
+      : ''}
 `;
 
 const MenuItem = styled(Box)`
   cursor: pointer;
   border-radius: 10px;
+  flex-shrink: 0;
+  width: 100%;
   &:hover {
     background-color: ${p => p.theme.global.colors['light-3']};
+  }
+  button > div {
+    width: 100%;
   }
   span {
     white-space: nowrap;
@@ -41,6 +59,7 @@ const Cover = styled(Box)`
   right: 0;
   bottom: 0;
   left: 0;
+  z-index: 99;
 `;
 export const PopoverMenu = ({
   items,
@@ -48,40 +67,57 @@ export const PopoverMenu = ({
   closeMenu,
   position,
   children,
+  visibleItems,
   height,
   width,
+  align,
 }) => {
   return (
-    <Box height={height} width={width}>
-      {children}
-      <Popover position={position}>
-        {menuOpen && <Cover plain onClick={() => closeMenu()} />}
-        {menuOpen && (
-          <Menu background="light-1">
-            {items.map(({id, label, onClick, disabled}) => (
-              <MenuItem key={id}>
-                <Button
-                  disabled={disabled}
-                  onClick={
-                    disabled
-                      ? null
-                      : () => {
-                          closeMenu();
-                          onClick();
-                        }
-                  }
-                  align="start"
-                  plain
-                  label={label}
-                />
-              </MenuItem>
-            ))}
-          </Menu>
-        )}
-      </Popover>
-    </Box>
+    <>
+      {menuOpen && <Cover plain onClick={() => closeMenu()} />}
+      <Box style={{position: menuOpen ? 'relative' : null}}>
+        {children}
+        <Popover position={position}>
+          {menuOpen && (
+            <Menu
+              background="light-1"
+              visibleItems={visibleItems}
+              height={height}
+              width={width}
+              align={align}
+            >
+              {items.map(({id, label, onClick, disabled}) => (
+                <MenuItem key={id}>
+                  <Button
+                    disabled={disabled}
+                    onClick={
+                      disabled
+                        ? null
+                        : () => {
+                            closeMenu();
+                            onClick();
+                          }
+                    }
+                    align="start"
+                    plain
+                    label={label}
+                  />
+                </MenuItem>
+              ))}
+            </Menu>
+          )}
+        </Popover>
+      </Box>
+    </>
   );
 };
+PopoverMenu.defaultProps = {
+  visibleItems: null,
+  height: null,
+  width: null,
+  align: 'center',
+};
+
 PopoverMenu.propTypes = {
   children: PropTypes.node.isRequired,
   menuOpen: PropTypes.bool.isRequired,
@@ -99,9 +135,13 @@ PopoverMenu.propTypes = {
     'bottom-right',
     'bottom-left',
     'top-left',
+    'bottom-centered',
+    'top-centered',
   ]).isRequired,
-  height: PropTypes.string.isRequired,
-  width: PropTypes.string.isRequired,
+  height: PropTypes.string,
+  width: PropTypes.string,
+  visibleItems: PropTypes.number,
+  align: Box.propTypes.align,
 };
 
 function DefaultPopoverMenu({items}) {
@@ -111,9 +151,7 @@ function DefaultPopoverMenu({items}) {
       closeMenu={() => setMenuOpen(false)}
       items={items}
       menuOpen={menuOpen}
-      position="bottom-left"
-      height="30px"
-      width="51px"
+      position="bottom-centered"
     >
       <Button
         plain

@@ -9,6 +9,9 @@ const Btn = styled(GrommetButton)`
   cursor: inherit;
 `;
 const hoverFragment = css`
+  border-color: ${props =>
+    darken(0.1, props.theme.global.colors[props.border.color])};
+
   &:hover {
     border-width: ${props => (props.outline ? '2px' : 0)};
     > :first-child {
@@ -67,13 +70,24 @@ const Button = ({
     backgroundColor = 'transparent';
   }
 
+  let borderColor;
+  if (primary) {
+    borderColor = 'primary';
+    // eslint-disable-next-line react/destructuring-assignment
+  } else if (outline && props.color) {
+    borderColor = props.color;
+  } else {
+    borderColor = 'dark-2';
+  }
+
   return (
     <BtnContainer
       background={backgroundColor}
       outline={outline}
       border={{
-        color: primary ? 'primary' : 'dark-2',
+        color: borderColor,
         style: outline ? 'solid' : 'hidden',
+        size: '1px',
       }}
       round="small"
       height="3.5em"

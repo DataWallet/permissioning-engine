@@ -1,180 +1,192 @@
-import React, {useState, useEffect, useCallback} from 'react';
-import {useLocation} from 'react-router-dom';
+import React, {useState, useEffect} from 'react';
 import {Box} from 'grommet';
-import {Search, Refresh} from 'grommet-icons';
+import * as R from 'ramda';
 import {BLOCKCHAIN_EXPLORER_URL} from '@datawallet/constants/urls';
 import Content from '@datawallet/ui/components/dashboard/content';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
-import FormField from '@datawallet/ui/components/form-field';
 import Button from '@datawallet/ui/components/button';
 import FormattedText from '@datawallet/ui/components/formatted-text';
 import ActivityTable from '@datawallet/ui/components/dashboard/activity/activity-table';
-import {isUUID} from 'validator';
+import ActivityTableControls from '@datawallet/ui/components/dashboard/activity/activity-table-controls';
+import ActivityFilters from '@datawallet/ui/components/dashboard/activity/activity-filters';
 import Activity from '../state/activity';
-import createActivityDownload from '../utils/activity';
 
-const DEFAULT_SEARCH_PARAMS = {
-  userId: '',
-  sort: 'createdAt',
-  desc: true,
-  page: 0,
-  limit: 100,
+const PER_PAGE = 50;
+
+function toggle(list, item) {
+  if (list.includes(item)) {
+    return list.filter(x => x !== item);
+  }
+  return list.concat([item]);
+}
+
+const DEFAULT_STATE = {
+  dueIn: null,
+  types: ActivityFilters.defaultProps.types,
+  statuses: ActivityFilters.defaultProps.statuses,
+  startDate: null,
+  endDate: null,
 };
 
 function ActivityContainer() {
   const {
     activity,
     fetchActivity,
-    clearActivity,
-    downloadActivity,
     fetching,
+    exportActivity,
+    exporting,
   } = Activity.useContainer();
-  const location = useLocation();
-  const [searchParams, setSearchParams] = useState(DEFAULT_SEARCH_PARAMS);
-  const [userId, setUserId] = useState('');
+  const [userId, setUserId] = useState(''); // eslint-disable-line
+  const [filters, setFilters] = useState(DEFAULT_STATE);
+  const [page, setPage] = useState(0);
 
   useEffect(() => {
-    fetchActivity(searchParams);
-  }, [fetchActivity, searchParams]);
+    if (
+      (filters.startDate && !filters.endDate) ||
+      (!filters.startDate && filters.endDate)
+    ) {
+      return;
+    }
 
-  // clear activity when navigating out
-  useEffect(() => {
-    return () => {
-      clearActivity();
-    };
-  }, [clearActivity, location]);
-
-  const onInputChange = useCallback(evt => setUserId(evt.target.value), []);
-
-  const onResetClick = useCallback(() => {
-    clearActivity();
-    setSearchParams({...DEFAULT_SEARCH_PARAMS});
-  }, [clearActivity]);
-  const onClick = useCallback(() => {
-    clearActivity();
-    setSearchParams({
-      ...DEFAULT_SEARCH_PARAMS,
+    fetchActivity({
+      page,
       userId,
+      limit: PER_PAGE,
+      ...R.filter(Boolean, filters),
     });
-  }, [userId, clearActivity]);
+  }, [fetchActivity, filters, page, userId]);
 
-  const onHeaderClick = useCallback(
-    type => () => {
-      clearActivity();
-      setSearchParams(params => ({
-        ...params,
-        page: 0,
-        sort: type,
-        desc: params.sort === type ? !params.desc : true,
-      }));
-    },
-    [clearActivity],
-  );
+  function onFilterChange(key, value) {
+    switch (key) {
+      case 'dueIn': {
+        setFilters(f => ({
+          ...f,
+          dueIn: value === 'any' ? null : value,
+        }));
+        setPage(0);
+        break;
+      }
 
-  const onMore = useCallback(() => {
-    setSearchParams(params => ({
-      ...params,
-      page: params.page + 1,
-    }));
-  }, []);
+      case 'types': {
+        setFilters(f => ({
+          ...f,
+          types: toggle(f.types, value),
+        }));
+        setPage(0);
+        break;
+      }
 
-  const hasInputError = userId && !isUUID(userId);
+      case 'statuses': {
+        setFilters(f => ({
+          ...f,
+          statuses: toggle(f.statuses, value),
+        }));
+        setPage(0);
+        break;
+      }
+
+      case 'updatedAt': {
+        setFilters(f => ({
+          ...f,
+          ...value,
+        }));
+        setPage(0);
+        break;
+      }
+
+      case 'reset': {
+        setFilters(DEFAULT_STATE);
+        setPage(0);
+        break;
+      }
+
+      case 'refresh': {
+        if (page !== 0) {
+          setPage(0);
+          break;
+        }
+        fetchActivity({
+          page,
+          userId,
+          limit: PER_PAGE,
+          ...R.filter(Boolean, filters),
+        });
+        break;
+      }
+
+      default: {
+        break;
+      }
+    }
+  }
 
   return (
     <Content>
       <RoundedBox
-        containerBoxStyle={{fill: 'vertical'}}
-        containerBorder={{fill: 'vertical'}}
-        contentBoxStyle={{
-          fill: 'vertical',
+        containerBoxStyle={{
+          fill: 'horizontal',
+          height: `calc(100% - 64px)`,
         }}
+        containerBorder={{fill: true}}
+        contentBoxStyle={{fill: true, overflow: 'hidden'}}
         headerRender={() => (
-          <Box
-            direction="row"
-            justify="between"
-            align="center"
-            gap="large"
-            pad={{horizontal: 'medium'}}
-          >
-            <Box>
-              <Button
-                disabled={fetching}
-                onClick={onResetClick}
-                reverseIcon
-                plain
-                label={<Refresh size="medium" color="primary" />}
+          <Box gap="medium" pad={{horizontal: 'medium'}}>
+            <Box direction="row" justify="between" align="center">
+              <FormattedText
+                id="activity.title"
+                defaultMessage="Requests"
+                size="xxlarge"
               />
-            </Box>
-            <Box direction="row" align="stretch">
-              <Box flex={{shrink: 0}}>
-                <FormField
-                  placeholder="User ID"
-                  value={userId}
-                  name="User ID"
-                  onChange={onInputChange}
-                  width="30em"
-                  error={
-                    userId && !isUUID(userId) ? 'Not a valid User ID' : null
-                  }
-                  inputProps={{
-                    style: {
-                      borderTopRightRadius: 'initial',
-                      borderBottomRightRadius: 'initial',
-                    },
-                  }}
-                />
-              </Box>
               <Button
-                disabled={!userId || hasInputError || fetching}
-                onClick={onClick}
-                reverseIcon
-                primary
-                label={<Search size="medium" color="light-1" />}
-                style={{
-                  height: '62px',
-                  borderTopLeftRadius: 'initial',
-                  borderBottomLeftRadius: 'initial',
-                }}
-              />
-            </Box>
-          </Box>
-        )}
-        render={() => (
-          <Box>
-            <ActivityTable
-              onHeaderClick={onHeaderClick}
-              sort={searchParams.sort}
-              desc={searchParams.desc}
-              activity={activity}
-              onMore={onMore}
-              step={DEFAULT_SEARCH_PARAMS.limit - 1}
-              explorerURL={BLOCKCHAIN_EXPLORER_URL}
-            />
-            <Box
-              direction="row"
-              justify="end"
-              pad={{vertical: 'medium', right: 'medium'}}
-            >
-              <Button
-                onClick={async () => {
-                  const allActivity = await downloadActivity({
+                onClick={() =>
+                  exportActivity({
                     userId,
-                  });
-                  createActivityDownload(allActivity);
-                }}
+                    ...R.filter(Boolean, filters),
+                  })
+                }
+                disabled={exporting}
                 primary
                 label={
                   <FormattedText
                     id="download-report"
-                    defaultMessage="Download"
+                    defaultMessage="Export"
                     color="light-1"
                   />
                 }
               />
             </Box>
+            <Box>
+              <ActivityFilters
+                onChange={onFilterChange}
+                dueIn={filters.dueIn}
+                types={filters.types}
+                statuses={filters.statuses}
+                startDate={filters.startDate}
+                endDate={filters.endDate}
+                pristine={R.equals(filters, DEFAULT_STATE)}
+                resultLength={fetching ? null : activity.data.length}
+                resultsPerPage={PER_PAGE}
+              />
+            </Box>
           </Box>
         )}
+        render={() => (
+          <ActivityTable
+            activity={fetching ? [] : activity.data}
+            explorerURL={BLOCKCHAIN_EXPLORER_URL}
+            loading={fetching}
+          />
+        )}
       />
+      <Box alignSelf="center">
+        <ActivityTableControls
+          page={page}
+          maxPages={Math.ceil(activity.total / PER_PAGE)}
+          onNext={() => setPage(p => p + 1)}
+          onSelect={p => setPage(p)}
+          loading={fetching}
+        />
+      </Box>
     </Content>
   );
 }

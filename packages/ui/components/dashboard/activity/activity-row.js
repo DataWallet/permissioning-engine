@@ -1,48 +1,124 @@
 import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import {TableRow, TableCell, Text} from 'grommet';
+import truncate from 'lodash/truncate';
+import {TableRow, TableCell, Text, Box} from 'grommet';
+import {
+  USE_CASE_STATUSES,
+  USE_CASE_ACTIONS,
+} from '@datawallet/constants/cosmos';
+import differenceInDays from 'date-fns/differenceInDays';
+import Badge from '../../badge';
+import {actionToColor, statusToColor, actionToText} from './utils';
 
-function ActivityRow({columns, className}) {
+function ActivityRow({
+  ticket,
+  action,
+  status,
+  updatedAt,
+  createdAt,
+  optIn,
+  className,
+}) {
+  const isPermissionChange = optIn != null;
+  let statusText;
+  let actionColor = action;
+  if (isPermissionChange) {
+    statusText = optIn ? USE_CASE_STATUSES.OPT_IN : USE_CASE_STATUSES.OPT_OUT;
+    // eslint-disable-next-line no-param-reassign
+    actionColor = optIn ? USE_CASE_ACTIONS.OPT_IN : USE_CASE_ACTIONS.OPT_OUT;
+  } else {
+    statusText = status.replace(/[-_]/g, ' ');
+  }
+  const daysSpent = differenceInDays(new Date(), new Date(createdAt));
+  const daysLeft = 45 - daysSpent;
+
+  let dueText;
+  if (daysLeft > 1) {
+    dueText = `${daysLeft} Days`;
+  } else if (daysLeft === 1) {
+    dueText = `${daysLeft} Days`;
+  } else if (daysLeft === 0) {
+    dueText = `Last day`;
+  } else if (daysLeft < 0) {
+    dueText = `${Math.abs(daysLeft)} Days overdue`;
+  }
+
   return (
     <TableRow className={className}>
-      {columns.map((column, i) => {
-        if (column && column.type === 'link') {
-          return (
-            // eslint-disable-next-line react/no-array-index-key
-            <TableCell key={i}>
-              <a href={column.to}>
-                <Text color="primary">{column.value}</Text>
-              </a>
-            </TableCell>
-          );
-        }
-
-        return (
-          // eslint-disable-next-line react/no-array-index-key
-          <TableCell key={i}>
-            <Text style={{whiteSpace: 'nowrap'}}>{column}</Text>
-          </TableCell>
-        );
-      })}
+      <TableCell pad={{vertical: 'small', horizontal: 'medium'}}>
+        <Box>
+          <Badge
+            label={actionToText(action)}
+            color={actionToColor(actionColor)}
+          />
+        </Box>
+      </TableCell>
+      <TableCell pad={{vertical: 'small', horizontal: 'medium'}}>
+        {ticket && ticket.type === 'link' ? (
+          <a href={ticket.to} target="_blank" rel="noopener noreferrer">
+            <Text
+              style={{whiteSpace: 'nowrap'}}
+              a11yTitle={ticket.text}
+              color="primary"
+            >
+              {truncate(ticket.text, {length: 16})}
+            </Text>
+          </a>
+        ) : (
+          <Text style={{whiteSpace: 'nowrap'}} a11yTitle={ticket}>
+            {truncate(ticket, {length: 16})}
+          </Text>
+        )}
+      </TableCell>
+      <TableCell pad={{vertical: 'small', horizontal: 'medium'}}>
+        <Text
+          style={{whiteSpace: 'nowrap'}}
+          color={statusToColor(status || statusText)}
+        >
+          {statusText
+            .charAt(0)
+            .toUpperCase()
+            .concat(statusText.substr(1))}
+        </Text>
+      </TableCell>
+      <TableCell pad={{vertical: 'small', horizontal: 'medium'}}>
+        <Text style={{whiteSpace: 'nowrap'}}>
+          {new Date(updatedAt || createdAt).toLocaleString()}
+        </Text>
+      </TableCell>
+      <TableCell pad={{vertical: 'small', horizontal: 'medium'}}>
+        {isPermissionChange ? (
+          <Text>-</Text>
+        ) : (
+          <Text
+            style={{whiteSpace: 'nowrap'}}
+            color={daysLeft < 5 ? 'alert' : undefined}
+          >
+            {dueText}
+          </Text>
+        )}
+      </TableCell>
     </TableRow>
   );
 }
 
 ActivityRow.defaultProps = {
   className: null,
+  ticket: '',
+  action: '',
+  status: '',
+  updatedAt: '',
+  createdAt: '',
+  optIn: null,
 };
 ActivityRow.propTypes = {
-  columns: PropTypes.arrayOf(
-    PropTypes.oneOfType([
-      PropTypes.string,
-      PropTypes.shape({
-        to: PropTypes.string,
-        value: PropTypes.string,
-        type: PropTypes.string,
-      }),
-    ]),
-  ).isRequired,
+  ticket: PropTypes.string,
+  action: PropTypes.string,
+  status: PropTypes.string,
+  updatedAt: PropTypes.string,
+  createdAt: PropTypes.string,
+  optIn: PropTypes.string,
   className: PropTypes.string,
 };
 
