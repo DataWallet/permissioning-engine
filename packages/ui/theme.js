@@ -12,7 +12,7 @@ const description = symbol => {
   return symbol.toString().slice(7, -1);
 };
 
-const babyBlue = '#0089F5';
+const babyBlue = '#1a7bff';
 
 const REPLACEMENTS = {
   primary: Symbol('primary'),
@@ -39,7 +39,7 @@ const REPLACEMENTS = {
  */
 const defaults = {
   primary: babyBlue,
-  background: {color: babyBlue, opacity: 0.2},
+  background: {color: '#cccccc', opacity: 0},
   accent: babyBlue,
   alert: '#ED4B3D',
   logo: {},
@@ -80,10 +80,11 @@ export const datawalletTheme = {
       edited: '#EDEDED',
       primary: REPLACEMENTS.primary,
       success: '#2a742a',
-      error: '#ff0a0a',
+      error: '#ff2d05',
+      warning: '#ff8c0a',
       'status-error': '#ca5055',
-      'status-ok': '#007347',
-      'status-unknown': '#8E8E93',
+      'status-ok': '#76ca4f',
+      'status-unknown': '#adb5be',
       detail: '#2a742a',
       text: {
         dark: '#000',

@@ -10,13 +10,13 @@ export function actionToColor(action) {
     case ACTIONS.DELETE:
       return 'error';
     case ACTIONS.DOWNLOAD:
-      return 'dark-2';
+      return 'status-unknown';
     case ACTIONS.LOOKUP:
       return 'light-6';
     case USE_CASE_ACTIONS.OPT_IN:
-      return 'status-ok';
+      return 'primary';
     case USE_CASE_ACTIONS.OPT_OUT:
-      return 'alert';
+      return 'warning';
     default:
       return 'status-unknown';
   }
