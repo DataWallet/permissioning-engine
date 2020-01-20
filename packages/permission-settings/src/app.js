@@ -14,7 +14,6 @@ import CheckPhoneContainer from './containers/check-phone';
 import Permissions from './containers/permissions';
 import UseCases from './containers/use-cases';
 import DataManagement from './containers/data-management';
-import RequestsContainer from './containers/requests';
 import Theme from './state/theme';
 import NotificationState from './state/notifications';
 import WithLayout from './containers/menu-layout-container';
@@ -79,14 +78,6 @@ function App({intl}) {
           />
 
           <Route path="/home" render={HomeContainer} />
-          <Route
-            path="/requests/:requestId?"
-            render={() => (
-              <WithLayout>
-                <RequestsContainer />
-              </WithLayout>
-            )}
-          />
 
           <Route
             exact
