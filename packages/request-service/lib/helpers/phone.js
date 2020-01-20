@@ -11,6 +11,17 @@ const client = twilio(twilioSecrets.sid, twilioSecrets.token);
   +15005550006	This number passes all validation.
 */
 
-export default function sendPhone({to, body}) {
+export function sendPhone({to, body}) {
   return client.messages.create({to, from: twilioSecrets.number, body});
+}
+
+export function callPhone({message, to}) {
+  const twimlMessage = new twilio.twiml.VoiceResponse();
+  twimlMessage.say(message);
+
+  return client.calls.create({
+    twiml: twimlMessage.toString(),
+    to,
+    from: twilioSecrets.number,
+  });
 }

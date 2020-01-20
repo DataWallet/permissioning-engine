@@ -1,7 +1,7 @@
 import debug from 'debug';
 import {url} from '../config';
 import sendEmail from '../helpers/email';
-import sendPhone from '../helpers/phone';
+import {sendPhone, callPhone} from '../helpers/phone';
 import {getUser, updateUserColumn} from '../models/user';
 import {confirmEmail} from '../helpers/templates';
 import getPublicData from '../helpers/company-data';
@@ -19,7 +19,7 @@ async function sendConfirmationEmail(user, {id, code}, callback) {
   await sendEmail({to, subject, body});
 }
 
-async function sendConfirmationPhone(user, {id, code}) {
+async function confirmPhone(user, {id, code}) {
   const {companyId} = user;
   const to = id;
   const publicData = await getPublicData(companyId);
@@ -27,7 +27,17 @@ async function sendConfirmationPhone(user, {id, code}) {
 
   log(body);
 
-  await sendPhone({to, body});
+  return sendPhone({to, body}).catch(e => {
+    if (e.code === 21614) {
+      return callPhone({
+        to,
+        message: `Your ${publicData.name} confirmation code is, ${code
+          .split('')
+          .join(' ')}`,
+      });
+    }
+    throw e;
+  });
 }
 
 const FIVE_MINUTES = 1000 * 60 * 5;
@@ -57,7 +67,7 @@ export default async function verify(req, res) {
         return;
       }
 
-      await sendConfirmationPhone(user, phoneData);
+      await confirmPhone(user, phoneData);
       user.phones[index] = {
         ...phoneData,
         lastSent: Date.now(),
