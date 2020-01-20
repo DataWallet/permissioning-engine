@@ -5,6 +5,23 @@ import {
   USE_CASE_STATUSES,
 } from '@datawallet/constants/cosmos';
 
+export function actionToText(action) {
+  switch (action.toLowerCase()) {
+    case ACTIONS.DELETE:
+      return 'Delete';
+    case ACTIONS.DOWNLOAD:
+      return 'Download';
+    case ACTIONS.LOOKUP:
+      return 'Data Category';
+    case USE_CASE_ACTIONS.OPT_IN:
+      return 'Opt in';
+    case USE_CASE_ACTIONS.OPT_OUT:
+      return 'Opt out';
+    default:
+      return 'Unknown';
+  }
+}
+
 export function actionToColor(action) {
   switch (action.toLowerCase()) {
     case ACTIONS.DELETE:

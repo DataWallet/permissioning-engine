@@ -9,7 +9,7 @@ import {
 } from '@datawallet/constants/cosmos';
 import differenceInDays from 'date-fns/differenceInDays';
 import Badge from '../../badge';
-import {actionToColor, statusToColor} from './utils';
+import {actionToColor, statusToColor, actionToText} from './utils';
 
 function ActivityRow({
   ticket,
@@ -48,7 +48,10 @@ function ActivityRow({
     <TableRow className={className}>
       <TableCell pad={{vertical: 'small', horizontal: 'medium'}}>
         <Box>
-          <Badge label={action} color={actionToColor(actionColor)} />
+          <Badge
+            label={actionToText(action)}
+            color={actionToColor(actionColor)}
+          />
         </Box>
       </TableCell>
       <TableCell pad={{vertical: 'small', horizontal: 'medium'}}>

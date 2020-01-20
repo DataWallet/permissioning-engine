@@ -57,7 +57,7 @@ const typeItems = {
       />
       <FormattedText
         id="activity.filters.type-option.lookup"
-        defaultMessage="Lookup"
+        defaultMessage="Data Category"
       />
     </Box>
   ),
