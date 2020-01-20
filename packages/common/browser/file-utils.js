@@ -1,4 +1,4 @@
-import toHex from './array-buffer-to-hex';
+import {SHA512, enc, lib} from 'crypto-js';
 
 const MB = 1024 * 1024;
 const CHUNK_SIZE = 32 * MB;
@@ -72,9 +72,16 @@ export async function identicalImages(imageUrl, localFile) {
  * @param {File} file
  */
 export async function getSHA512(file) {
-  const ab = await fileToBuffer(file);
-  const hashBuffer = await crypto.subtle.digest('SHA-512', ab);
-  return toHex(hashBuffer);
+  const reader = new FileReader();
+  const ab = await new Promise(resolve => {
+    reader.onloadend = () => {
+      resolve(reader.result);
+    };
+    reader.readAsArrayBuffer(file);
+  });
+
+  const wa = arrayBufferToWordArray(ab);
+  return SHA512(wa).toString(enc.Hex);
 }
 
 /**
