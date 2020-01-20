@@ -30,6 +30,7 @@ router
         limit,
         page,
         userId,
+        filters,
       }),
     ]);
     res.json({
