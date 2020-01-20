@@ -59,6 +59,7 @@ const RoundedBox = ({
         {headerRender && (
           <Box
             pad={headerPadding || {vertical: 'large'}}
+            flex={{shrink: 0}}
             style={{
               position: 'relative',
             }}
@@ -69,6 +70,7 @@ const RoundedBox = ({
         <Box
           background={contentBackgroundColor}
           round={{size: '22px', corner: headerRender ? 'bottom' : undefined}}
+          flex={{shrink: 0}}
           style={{
             position: 'relative',
           }}

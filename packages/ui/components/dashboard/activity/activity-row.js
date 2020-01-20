@@ -12,9 +12,8 @@ import Badge from '../../badge';
 import {actionToColor, statusToColor} from './utils';
 
 function ActivityRow({
-  userId,
+  ticket,
   action,
-  // requestId,
   status,
   updatedAt,
   createdAt,
@@ -53,9 +52,21 @@ function ActivityRow({
         </Box>
       </TableCell>
       <TableCell pad={{vertical: 'small', horizontal: 'medium'}}>
-        <Text style={{whiteSpace: 'nowrap'}} a11yTitle={userId}>
-          {truncate(userId, {length: 16})}
-        </Text>
+        {ticket && ticket.type === 'link' ? (
+          <a href={ticket.to} target="_blank" rel="noopener noreferrer">
+            <Text
+              style={{whiteSpace: 'nowrap'}}
+              a11yTitle={ticket.text}
+              color="primary"
+            >
+              {truncate(ticket.text, {length: 16})}
+            </Text>
+          </a>
+        ) : (
+          <Text style={{whiteSpace: 'nowrap'}} a11yTitle={ticket}>
+            {truncate(ticket, {length: 16})}
+          </Text>
+        )}
       </TableCell>
       <TableCell pad={{vertical: 'small', horizontal: 'medium'}}>
         <Text
@@ -91,18 +102,16 @@ function ActivityRow({
 
 ActivityRow.defaultProps = {
   className: null,
-  userId: '',
+  ticket: '',
   action: '',
-  // requestId: '',
   status: '',
   updatedAt: '',
   createdAt: '',
   optIn: null,
 };
 ActivityRow.propTypes = {
-  userId: PropTypes.string,
+  ticket: PropTypes.string,
   action: PropTypes.string,
-  // requestId: PropTypes.string,
   status: PropTypes.string,
   updatedAt: PropTypes.string,
   createdAt: PropTypes.string,

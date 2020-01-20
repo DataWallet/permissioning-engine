@@ -4,6 +4,18 @@ import {Box, Table, TableHeader, TableRow, TableBody} from 'grommet';
 import styled from 'styled-components';
 import ActivityHeader from './activity-header';
 import ActivityRow from './activity-row';
+import FormattedText from '../../formatted-text';
+
+function ticketUrl(activity) {
+  switch (activity.metadata && activity.metadata.serviceName) {
+    case 'trello':
+      return activity.metadata.ticketUrl;
+    case 'salesforce':
+      return `https://salesforce.com/todo`;
+    default:
+      return null;
+  }
+}
 
 const ActivityTableBody = styled(TableBody)`
   ${ActivityRow} {
@@ -13,10 +25,10 @@ const ActivityTableBody = styled(TableBody)`
 
 export default class ActivityTable extends React.PureComponent {
   render() {
-    const {activity} = this.props;
+    const {activity, loading} = this.props;
     const columns = [
       {name: 'type', displayName: 'Type'},
-      {name: 'userId', displayName: 'User ID'},
+      {name: 'externalId', displayName: 'Ticket ID'},
       {name: 'status', displayName: 'Status'},
       {name: 'updatedAt', displayName: 'Updated'},
       {name: 'dueDate', displayName: 'Due in'},
@@ -37,21 +49,47 @@ export default class ActivityTable extends React.PureComponent {
             </TableRow>
           </TableHeader>
           <ActivityTableBody>
-            {activity.map(a => {
-              return (
-                <ActivityRow
-                  key={a.correlationId}
-                  userId={a.userId}
-                  action={a.action}
-                  status={a.status}
-                  updatedAt={a.updatedAt}
-                  createdAt={a.createdAt}
-                  optIn={a.optIn}
-                />
-              );
-            })}
+            {!loading &&
+              activity.length > 0 &&
+              activity.map(a => {
+                const ticket = a.externalId
+                  ? {
+                      type: 'link',
+                      to: ticketUrl(a),
+                      text: a.externalId,
+                    }
+                  : 'N/A';
+                return (
+                  <ActivityRow
+                    key={a.correlationId}
+                    ticket={ticket}
+                    action={a.action}
+                    status={a.status}
+                    updatedAt={a.updatedAt}
+                    createdAt={a.createdAt}
+                    optIn={a.optIn}
+                  />
+                );
+              })}
           </ActivityTableBody>
         </Table>
+        {(loading || !activity.length) && (
+          <Box fill pad={{top: 'xlarge'}} align="center">
+            {loading ? (
+              <FormattedText
+                color="dark-2"
+                id="activity.table.empty"
+                defaultMessage="Searching…"
+              />
+            ) : (
+              <FormattedText
+                color="dark-2"
+                id="activity.table.empty"
+                defaultMessage="No records found"
+              />
+            )}
+          </Box>
+        )}
       </Box>
     );
   }
@@ -65,4 +103,5 @@ ActivityTable.propTypes = {
       createdAt: PropTypes.string,
     }),
   ).isRequired,
+  loading: PropTypes.bool.isRequired,
 };

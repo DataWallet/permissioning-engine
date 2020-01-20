@@ -100,6 +100,20 @@ function ActivityContainer() {
         break;
       }
 
+      case 'refresh': {
+        if (page !== 0) {
+          setPage(0);
+          break;
+        }
+        fetchActivity({
+          page,
+          userId,
+          limit: PER_PAGE,
+          ...R.filter(Boolean, filters),
+        });
+        break;
+      }
+
       default: {
         break;
       }
@@ -160,6 +174,7 @@ function ActivityContainer() {
           <ActivityTable
             activity={fetching ? [] : activity.data}
             explorerURL={BLOCKCHAIN_EXPLORER_URL}
+            loading={fetching}
           />
         )}
       />
@@ -169,6 +184,7 @@ function ActivityContainer() {
           maxPages={Math.ceil(activity.total / PER_PAGE)}
           onNext={() => setPage(p => p + 1)}
           onSelect={p => setPage(p)}
+          loading={fetching}
         />
       </Box>
     </Content>
