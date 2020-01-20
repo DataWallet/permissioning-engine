@@ -12,7 +12,7 @@ export function actionToText(action) {
     case ACTIONS.DOWNLOAD:
       return 'Download';
     case ACTIONS.LOOKUP:
-      return 'Data Category';
+      return 'Category Lookup';
     case USE_CASE_ACTIONS.OPT_IN:
       return 'Opt in';
     case USE_CASE_ACTIONS.OPT_OUT:

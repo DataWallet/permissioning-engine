@@ -6,7 +6,7 @@ import FormattedText from '../../../formatted-text';
 import {PopoverMenu} from '../../../popover-menu';
 import Button from '../../../button';
 import CheckBox from '../../../check-box';
-import {actionToColor} from '../utils';
+import {actionToColor, actionToText} from '../utils';
 
 const typeItems = {
   [USE_CASE_ACTIONS.OPT_OUT]: checked => (
@@ -18,7 +18,7 @@ const typeItems = {
       />
       <FormattedText
         id="activity.filters.type-option.optout"
-        defaultMessage="Opt out"
+        defaultMessage={actionToText(USE_CASE_ACTIONS.OPT_OUT)}
       />
     </Box>
   ),
@@ -31,7 +31,7 @@ const typeItems = {
       />
       <FormattedText
         id="activity.filters.type-option.optin"
-        defaultMessage="Opt in"
+        defaultMessage={actionToText(USE_CASE_ACTIONS.OPT_IN)}
       />
     </Box>
   ),
@@ -44,7 +44,7 @@ const typeItems = {
       />
       <FormattedText
         id="activity.filters.type-option.download"
-        defaultMessage="Download"
+        defaultMessage={actionToText(ACTIONS.DOWNLOAD)}
       />
     </Box>
   ),
@@ -57,7 +57,7 @@ const typeItems = {
       />
       <FormattedText
         id="activity.filters.type-option.lookup"
-        defaultMessage="Data Category"
+        defaultMessage={actionToText(ACTIONS.LOOKUP)}
       />
     </Box>
   ),
@@ -76,7 +76,7 @@ const typeItems = {
       />
       <FormattedText
         id="activity.filters.type-option.delete"
-        defaultMessage="Delete"
+        defaultMessage={actionToText(ACTIONS.DELETE)}
       />
     </Box>
   ),
