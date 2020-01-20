@@ -1,6 +1,7 @@
 import {useState, useCallback, useEffect} from 'react';
 import {createContainer} from 'unstated-next';
 import Authentication from './authentication';
+import createActivityDownload from '../utils/activity';
 
 const transform = item => {
   let action;
@@ -38,6 +39,7 @@ export function useActivity() {
   const {fetch, authenticated} = Authentication.useContainer();
   const [activity, setActivity] = useState(DEFAULT);
   const [fetching, setFetching] = useState(false);
+  const [exporting, setExporting] = useState(false);
 
   useEffect(() => {
     if (!authenticated && Object.keys(activity).length) {
@@ -136,16 +138,48 @@ export function useActivity() {
     setActivity(DEFAULT);
   }, []);
 
+  const exportActivity = useCallback(
+    async (params = {}) => {
+      setExporting(true);
+
+      const limit = 500;
+      let total;
+      let page = 0;
+      const allActivity = [];
+      try {
+        while (typeof total !== 'number' || allActivity.length < total) {
+          // eslint-disable-next-line no-await-in-loop
+          const {total: _total, data} = await downloadActivity({
+            ...params,
+            page,
+            limit,
+          });
+          total = _total;
+          allActivity.push(...data);
+          page += 1;
+        }
+
+        createActivityDownload(allActivity);
+      } catch (e) {
+        throw new Error(e.message);
+      } finally {
+        setExporting(false);
+      }
+    },
+    [downloadActivity],
+  );
+
   return {
     activity,
     fetchActivity,
     fetching,
     clearActivity,
-    downloadActivity,
     fetchDueRequestCounts,
     fetchAverageResolveTime,
     fetchIncomingRequestsTimeline,
     fetchResolvedRequestsTimeline,
+    exportActivity,
+    exporting,
   };
 }
 

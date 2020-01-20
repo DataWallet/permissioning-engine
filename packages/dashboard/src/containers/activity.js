@@ -10,7 +10,6 @@ import ActivityTable from '@datawallet/ui/components/dashboard/activity/activity
 import ActivityTableControls from '@datawallet/ui/components/dashboard/activity/activity-table-controls';
 import ActivityFilters from '@datawallet/ui/components/dashboard/activity/activity-filters';
 import Activity from '../state/activity';
-import createActivityDownload from '../utils/activity';
 
 const PER_PAGE = 50;
 
@@ -33,8 +32,9 @@ function ActivityContainer() {
   const {
     activity,
     fetchActivity,
-    downloadActivity,
     fetching,
+    exportActivity,
+    exporting,
   } = Activity.useContainer();
   const [userId, setUserId] = useState(''); // eslint-disable-line
   const [filters, setFilters] = useState(DEFAULT_STATE);
@@ -138,13 +138,13 @@ function ActivityContainer() {
                 size="xxlarge"
               />
               <Button
-                onClick={async () => {
-                  const allActivity = await downloadActivity({
+                onClick={() =>
+                  exportActivity({
                     userId,
                     ...R.filter(Boolean, filters),
-                  });
-                  createActivityDownload(allActivity);
-                }}
+                  })
+                }
+                disabled={exporting}
                 primary
                 label={
                   <FormattedText
