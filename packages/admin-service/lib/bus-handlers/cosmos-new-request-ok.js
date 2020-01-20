@@ -40,6 +40,7 @@ export default async function cosmosNewRequestOkHandler(
   }
 
   await createRequest({
+    requestId,
     userId,
     companyId,
     correlationId,

@@ -1,5 +1,5 @@
 /**
- * @typedef {'pending'|'no-data-found'|'data-found'|'download-ready'|'deleted'} Status
+ * @typedef {'pending'|'no-data-found'|'data-found'|'download-ready'|'deleted'|'error'} Status
  * @type {{
  * PENDING: 'pending'
  * NO_DATA_FOUND: 'no-data-found'

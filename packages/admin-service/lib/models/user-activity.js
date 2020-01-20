@@ -10,6 +10,8 @@ import {postgresSchema} from '../config';
 /**
  *
  * @typedef {{
+ *  requestId: string,
+ *  externalId: string,
  *  userId: string
  *  companyId: string
  *  correlationId: string
@@ -32,6 +34,8 @@ const customerRequest = row => {
   }
 
   return {
+    requestId: row.request_id,
+    externalId: row.external_id,
     userId: row.user_id,
     companyId: row.company_id,
     correlationId: row.correlation_id,
@@ -91,7 +95,7 @@ function getUpdateAtWhere(filters, inoutValues) {
     const startDate = new Date(filters.startDate);
     const endDate = new Date(filters.endDate);
     startDate.setHours(0, 0, 0, 0);
-    endDate.setHours(0, 0, 0, 0);
+    endDate.setHours(24, 0, 0, 0);
 
     inoutValues.push(startDate, endDate);
     updatedAtWhere = `
@@ -246,6 +250,8 @@ export async function getUserActivity({
       NULL as action,
       NULL as data_point_group_ids,
       NULL as lookup_data,
+      NULL as request_id,
+      NULL as external_id,
       c.use_case_id,
       c.opt_in,
       c.tx_hash
@@ -267,6 +273,8 @@ export async function getUserActivity({
       r.action,
       r.data_point_group_ids,
       r.lookup_data,
+      r.request_id,
+      r.external_id,
       NULL as use_case_id,
       NULL as opt_in,
       r.tx_hash
@@ -330,6 +338,7 @@ export async function getTotalForFilters({companyId, filters, userId}) {
 
 /**
  * @param {{
+ *  requestId: string,
  *  userId: string,
  *  companyId: string,
  *  correlationId: string,
@@ -343,6 +352,7 @@ export async function getTotalForFilters({companyId, filters, userId}) {
  * }} options
  */
 export async function createRequest({
+  requestId,
   userId,
   companyId,
   correlationId,
@@ -356,6 +366,7 @@ export async function createRequest({
 }) {
   const date = new Date();
   const {queryString, values} = insert(`${postgresSchema}customer_requests`, {
+    requestId,
     userId,
     companyId,
     correlationId,
@@ -408,6 +419,13 @@ export async function createChoice({
   return customerChoice(result.rows[0]);
 }
 
+/**
+ * @param {{
+ *  correlationId: string,
+ *  metadata?: {[x: string]: string},
+ *  error?: string
+ * }} options
+ */
 export async function updateChoice({correlationId, error, metadata}) {
   await query(
     `UPDATE ${postgresSchema}customer_choices
@@ -417,18 +435,31 @@ export async function updateChoice({correlationId, error, metadata}) {
   );
 }
 
+/**
+ * @param {{
+ *  correlationId: string,
+ *  status: import('@datawallet/constants/cosmos').Status
+ *  metadata?: {[x: string]: string}
+ *  error?: string
+ *  externalId?: string
+ * }} options
+ */
 export async function updateRequest({
   correlationId,
   status,
   error,
   metadata,
-  updatedAt = new Date(),
+  externalId,
 }) {
   await query(
     `UPDATE ${postgresSchema}customer_requests
-    SET updated_at = $1, error = $2, metadata = $3, status = $4
+    SET
+      updated_at = NOW(), status = $1
+      ${error ? ', error = $2' : ''}
+      ${metadata ? ', metadata = $3' : ''}
+      ${externalId ? ', external_id = $4' : ''}
     WHERE correlation_id = $5`,
-    [updatedAt, error, metadata, status, correlationId],
+    [status, error, metadata, externalId, correlationId],
   );
 }
 export async function getOpenRequests({companyId}) {

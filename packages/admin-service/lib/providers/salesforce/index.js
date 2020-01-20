@@ -1,6 +1,6 @@
 import debugConfig from 'debug';
 import addDays from 'date-fns/addDays';
-import {ACTIONS} from '@datawallet/constants/cosmos';
+import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
 import {
   getAllByCompanyIdAndServiceName as getSettingsFromDb,
   saveSettings as saveSettingsToDb,
@@ -18,6 +18,7 @@ import {
 } from '../../models/webhooks';
 import {TASK_SUFFIX, getStatuses, buildDescription} from './helpers';
 import {deleteOBM, deleteRule, setupWebhook} from './webhook';
+import {updateRequest} from '../../models/user-activity';
 
 export const PROVIDER_NAME = 'salesforce';
 const DUE_DAYS = 45;
@@ -149,6 +150,15 @@ export async function openTask({
       last_status: statuses.find(
         x => x.name === actionSettings.settings.initialStatus,
       ).id,
+    },
+  });
+
+  await updateRequest({
+    correlationId,
+    externalId,
+    status: STATUSES.PENDING,
+    metadata: {
+      serviceName: PROVIDER_NAME,
     },
   });
 }

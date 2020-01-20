@@ -1,6 +1,6 @@
 import debugConfig from 'debug';
 import fetch from 'node-fetch';
-import {ACTIONS, ACTION_NOUNS} from '@datawallet/constants/cosmos';
+import {ACTIONS, ACTION_NOUNS, STATUSES} from '@datawallet/constants/cosmos';
 import {
   DATA_UPLOAD_FRONT_END_URL,
   WEBHOOK_URL,
@@ -29,6 +29,7 @@ import {
   removeWebhook,
 } from '../models/webhooks';
 import renderTemplate from './templates/render';
+import {updateRequest} from '../models/user-activity';
 
 export const PROVIDER_NAME = 'trello';
 export const TICKET_PREFIX = 'Datawallet-ticket#';
@@ -457,7 +458,7 @@ The user with id ${userId} has requested a data deletion for the following endpo
     return;
   }
 
-  const {id: externalId} = await createCard({
+  const {id: externalId, url} = await createCard({
     ...credentials,
     idList: actionSettings.settings.selectedInitialList,
     name: ticketName,
@@ -476,6 +477,16 @@ The user with id ${userId} has requested a data deletion for the following endpo
       action,
       dataPointGroupIds: dataPoints.map(x => x.id),
       lookupData,
+    },
+  });
+
+  await updateRequest({
+    correlationId,
+    externalId,
+    status: STATUSES.PENDING,
+    metadata: {
+      serviceName: PROVIDER_NAME,
+      ticketUrl: url,
     },
   });
 }
