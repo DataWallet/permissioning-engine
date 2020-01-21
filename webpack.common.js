@@ -1,6 +1,8 @@
 const {CleanWebpackPlugin} = require('clean-webpack-plugin');
 const {EnvironmentPlugin} = require('webpack');
 
+const isProd = process.env.NODE_ENV === 'production';
+
 module.exports = {
   plugins: [
     new CleanWebpackPlugin(),
@@ -54,7 +56,13 @@ module.exports = {
                 '@babel/proposal-class-properties',
                 '@babel/plugin-proposal-object-rest-spread',
                 '@babel/plugin-syntax-dynamic-import',
-              ],
+                isProd && [
+                  'transform-react-remove-prop-types',
+                  {
+                    mode: 'remove',
+                  },
+                ],
+              ].filter(Boolean),
             },
           },
         ],
