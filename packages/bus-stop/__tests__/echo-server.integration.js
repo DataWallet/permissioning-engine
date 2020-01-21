@@ -133,6 +133,7 @@ test('when a consumer comes _back_ online it picks up un acknowledged messages',
 
   const senderConnection = await getConnection();
   await send({topic, body: 'test', connection: senderConnection});
+  await sleep(1);
 
   t.is(receiveCount, 1);
   await closeReceiver();
