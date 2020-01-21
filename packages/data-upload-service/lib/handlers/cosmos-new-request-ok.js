@@ -17,9 +17,11 @@ export default async function handleCosmosNewRequestOk(
       return;
     }
 
-    const {requestId, companyId, userId} = CosmosNewRequestOk.parse(message);
+    const {requestId, companyId, userId, publicKey} = CosmosNewRequestOk.parse(
+      message,
+    );
 
-    await requests.insertOne({requestId, companyId, userId});
+    await requests.insertOne({requestId, companyId, userId, publicKey});
 
     accept();
   } catch (e) {

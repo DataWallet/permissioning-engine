@@ -22,6 +22,22 @@ function arrayBufferToWordArray(ab) {
 
 /**
  *
+ * @param {File} file
+ */
+export async function fileToBuffer(file) {
+  const reader = new FileReader();
+  const ab = await new Promise(resolve => {
+    reader.onloadend = () => {
+      resolve(Buffer.from(reader.result));
+    };
+    reader.readAsArrayBuffer(file);
+  });
+
+  return ab;
+}
+
+/**
+ *
  * @param {string} imageUrl
  * @param {File} localFile
  */
@@ -66,4 +82,20 @@ export async function getSHA512(file) {
 
   const wa = arrayBufferToWordArray(ab);
   return SHA512(wa).toString(enc.Hex);
+}
+
+/**
+ * @param {Blob} blob
+ */
+export async function downloadBlob(blob, fileName) {
+  const temp = document.createElement('a');
+  temp.setAttribute('style', 'display: none !important;');
+  document.body.appendChild(temp);
+  const url = window.URL.createObjectURL(blob);
+  temp.setAttribute('href', url);
+  temp.setAttribute('download', fileName);
+  temp.click();
+
+  window.URL.revokeObjectURL(url);
+  document.body.removeChild(temp);
 }

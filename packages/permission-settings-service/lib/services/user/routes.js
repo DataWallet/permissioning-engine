@@ -3,7 +3,7 @@ import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {send} from '@datawallet/bus-stop';
 import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
-import {createIfNotExists} from './models/user';
+import {createIfNotExists, getPrivateKey} from './models/user';
 import {createMany} from '../choices/models/choice';
 import {getAllByUserId} from '../use-cases/models/use-case';
 
@@ -49,12 +49,21 @@ export async function handleUserLogin(req) {
   return user;
 }
 
-router.use(passport.authenticate('jwt', {session: false}));
-router.post(
-  '/login',
-  wrapRoute(async (req, res) =>
-    handleUserLogin(req).then(user => res.json(user)),
-  ),
-);
+router
+  .use(passport.authenticate('jwt', {session: false}))
+  .post(
+    '/login',
+    wrapRoute(async (req, res) =>
+      handleUserLogin(req).then(user => res.json(user)),
+    ),
+  )
+  .get(
+    '/private_key',
+    wrapRoute(async (req, res) => {
+      const {userId} = req.user;
+      const privKey = await getPrivateKey({userId});
+      res.json(privKey);
+    }),
+  );
 
 export default router;

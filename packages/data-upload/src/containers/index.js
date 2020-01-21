@@ -4,6 +4,7 @@ import Content from '@datawallet/ui/components/dashboard/content';
 
 import UploadFile from '@datawallet/ui/components/data-upload/upload-file';
 import FileUploaded from '@datawallet/ui/components/data-upload/file-uploaded';
+import {Box} from 'grommet';
 import Request from '../state/request';
 
 export default function Index({
@@ -35,21 +36,23 @@ export default function Index({
 
   return (
     <Content>
-      {request.sha512 ? (
-        <FileUploaded
-          onRemove={() => removeFile(requestId)}
-          error={error}
-          requestId={requestId}
-          request={request}
-        />
-      ) : (
-        <UploadFile
-          isUploading={uploading}
-          onUpload={file => uploadFile(requestId, file)}
-          error={error}
-          requestId={requestId}
-        />
-      )}
+      <Box margin="auto">
+        {request.sha512 ? (
+          <FileUploaded
+            onRemove={() => removeFile(requestId)}
+            error={error}
+            requestId={requestId}
+            request={request}
+          />
+        ) : (
+          <UploadFile
+            isUploading={uploading}
+            onUpload={file => uploadFile(requestId, file)}
+            error={error}
+            requestId={requestId}
+          />
+        )}
+      </Box>
     </Content>
   );
 }

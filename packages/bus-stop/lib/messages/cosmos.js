@@ -10,15 +10,13 @@ const cosmosOkSchema = {
   type: 'object',
   properties: {
     txDetails: {type: 'object'},
+    publicKey: {type: 'string'},
   },
-  required: ['txDetails'],
+  required: ['txDetails', 'publicKey'],
 };
 
 const cosmosUserChoiceChangeOkSchema = {
-  allOf: [
-    R.dissoc('additionalProperties', UserChoiceChange.schema),
-    cosmosOkSchema,
-  ],
+  allOf: [R.dissoc('additionalProperties', UserChoiceChange.schema)],
 };
 
 export const CosmosUserChoiceChangeOk = {
@@ -91,6 +89,7 @@ export const CosmosNewRequestOk = {
    *  userId: string,
    *  requestId: string,
    *  companyId: string,
+   *  publicKey: string,
    *  type: Action,
    *  payload: {[x: string]: any},
    *  txDetails: {[x: string]: any}
@@ -108,6 +107,7 @@ export const CosmosNewRequestOk = {
     txDetails,
     type,
     userId,
+    publicKey,
   }) => {
     if (!Object.values(ACTIONS).includes(type)) {
       throw new Error(`Invalid action ${type} for request ${requestId}`);
@@ -122,12 +122,13 @@ export const CosmosNewRequestOk = {
         txDetails,
         type,
         userId,
+        publicKey,
       },
     };
   },
 
   parse: ({
-    body: {companyId, payload, requestId, txDetails, type, userId},
+    body: {companyId, payload, requestId, txDetails, type, userId, publicKey},
     correlationId,
   }) => ({
     companyId,
@@ -137,6 +138,7 @@ export const CosmosNewRequestOk = {
     txDetails,
     type,
     userId,
+    publicKey,
   }),
 
   validate: validatorFactory(cosmosNewRequestOkSchema),
@@ -145,10 +147,7 @@ export const CosmosNewRequestOk = {
 };
 
 const cosmosUpdateRequestStatusOkSchema = {
-  allOf: [
-    R.dissoc('additionalProperties', UpdateRequestStatus.schema),
-    cosmosOkSchema,
-  ],
+  allOf: [R.dissoc('additionalProperties', UpdateRequestStatus.schema)],
 };
 
 export const CosmosUpdateRequestStatusOK = {

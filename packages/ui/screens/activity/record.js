@@ -2,6 +2,7 @@ import React, {useState, useContext} from 'react';
 import {Link} from 'react-router-dom';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
+import differenceInDays from 'date-fns/differenceInDays';
 import {Box, Button as GrommetButton, Text, ThemeContext} from 'grommet';
 import {BLOCKCHAIN_EXPLORER_URL} from '@datawallet/constants/urls';
 import FormattedText from '../../components/formatted-text';
@@ -31,6 +32,8 @@ const ActivityRecord = ({
   txDetailsParams,
   isLast,
   onDownloadClick,
+  downloading,
+  downloadError,
 }) => {
   const {global: globalTheme} = useContext(ThemeContext);
   const [permissionModalVisible, setPermissionModalVisibility] = useState(
@@ -65,6 +68,7 @@ const ActivityRecord = ({
           <Box pad={{horizontal: 'large'}} width="280px">
             <Button
               icon={<DownloadSvg color={globalTheme.colors['light-1']} />}
+              disabled={Boolean(downloading || downloadError)}
               onClick={onDownloadClick}
               primary
               label={
@@ -76,14 +80,26 @@ const ActivityRecord = ({
               }
             />
           </Box>
-          <Box pad={{horizontal: 'large'}} gap="small" direction="row">
+          <Box pad={{horizontal: 'large'}} gap="xsmall" direction="row" wrap>
             <Text color="dark-2" margin={{top: 'xsmall'}}>
-              This file was requested on
-            </Text>
-            <Text color="dark-2" margin={{top: 'xsmall'}}>
-              {new Date(requestedTs).toLocaleDateString()}
+              This file was requested on{' '}
+              {new Date(requestedTs).toLocaleDateString()}{' '}
+              {!!doneTs && (
+                <>
+                  and marked as resolved{' '}
+                  {differenceInDays(new Date(doneTs), new Date(requestedTs))}{' '}
+                  days later
+                </>
+              )}
             </Text>
           </Box>
+          {downloadError && (
+            <Box pad={{horizontal: 'large'}}>
+              <Text color="alert" margin={{top: 'xsmall'}}>
+                {downloadError}
+              </Text>
+            </Box>
+          )}
         </Box>
       )}
       {!onDownloadClick && (
@@ -160,6 +176,8 @@ ActivityRecord.defaultProps = {
   description: '',
   isLast: true,
   doneTs: null,
+  downloading: false,
+  downloadError: null,
 };
 
 ActivityRecord.propTypes = {
@@ -175,6 +193,8 @@ ActivityRecord.propTypes = {
   txDetailsParams: PropTypes.shape(TxDetailsModal.propTypes).isRequired,
   isLast: PropTypes.bool,
   onDownloadClick: PropTypes.func,
+  downloading: PropTypes.bool,
+  downloadError: PropTypes.string,
 };
 
 export default ActivityRecord;

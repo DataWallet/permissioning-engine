@@ -1,10 +1,12 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import * as R from 'ramda';
 import {Box, Heading} from 'grommet';
 import HomeScreen from '@datawallet/ui/screens/activity/';
 import Content from '@datawallet/ui/components/permissioning-app/content';
 import zip from '@datawallet/zip';
 import {extension} from 'mime-types';
+import {decrypt} from 'eciesjs';
+
 import User from '../../state/user';
 import Company from '../../state/company';
 import Activity from '../../state/activity';
@@ -39,11 +41,29 @@ export async function downloadBlob(blob, fileName) {
   document.body.removeChild(temp);
 }
 
-async function handleDownloadClick({downloadUrl, dataPointGroups}) {
+async function handleDownloadClick(
+  {downloadUrl, dataPointGroups},
+  fetchPrivateKey,
+) {
   const byPiTags = R.pipe(R.groupBy(R.prop('ccpaPiTag')))(dataPointGroups);
 
-  const response = await fetch(downloadUrl);
-  const blob = await response.blob();
+  const [privateKey, encryptedRequest] = await Promise.all([
+    fetchPrivateKey().then(x => x.json()),
+    fetch(downloadUrl),
+  ]);
+
+  if (!encryptedRequest.ok) {
+    throw new Error(
+      `Error while getting encrypted file from S3: ${await encryptedRequest.text()}`,
+    );
+  }
+
+  const encrypted = await encryptedRequest.arrayBuffer();
+  const decrypted = decrypt(privateKey, Buffer.from(encrypted));
+  const type = encryptedRequest.headers.get('Content-Type');
+  const blob = new Blob([decrypted], {
+    type,
+  });
 
   zip.useWebWorkers = false;
   const fs = new zip.fs.FS();
@@ -97,16 +117,39 @@ function makeDescription({activity, name, dataPointGroups, companyName}) {
 
 export default function() {
   const {publicData} = Company.useContainer();
-  const {emails} = User.useContainer();
+  const {emails, fetchPrivateKey} = User.useContainer();
   const {fetch, fetching, activity} = Activity.useContainer();
   const {
     fetch: fetchDataPointGroups,
     dataPointGroups,
   } = DataPointGroups.useContainer();
+  const [downloadMap, setDownloading] = useState({});
+
+  async function onDownloadClick(a) {
+    setDownloading(map => ({
+      ...map,
+      [a.id]: true,
+    }));
+
+    try {
+      await handleDownloadClick(a, fetchPrivateKey);
+      setDownloading(map => ({
+        ...map,
+        [a.id]: false,
+      }));
+    } catch (e) {
+      setDownloading(map => ({
+        ...map,
+        [a.id]: `Your file is currently unavailable. For security and privacy reasons, we only keep your data, encrypted, for 7 days. Re-request your data to access a new archive of your personal information.`,
+      }));
+    }
+  }
+
   useEffect(() => {
     fetch();
     fetchDataPointGroups();
   }, [fetch, fetchDataPointGroups]);
+
   if (fetching && !activity) {
     return (
       <Content>
@@ -116,13 +159,16 @@ export default function() {
       </Content>
     );
   }
+
   return (
     <HomeScreen
       email={emails[0]}
       companyName={publicData.name}
       activities={(activity || []).map(a => ({
         ...a,
-        onDownloadClick: a.downloadUrl ? () => handleDownloadClick(a) : null,
+        onDownloadClick: a.downloadUrl ? () => onDownloadClick(a) : null,
+        downloading: downloadMap[a.id] === true,
+        downloadError: downloadMap[a.id],
         txDetailsParams: {
           blockChainId: a.txDetails.sender,
           blockChainMessage: a.txDetails.msg,
