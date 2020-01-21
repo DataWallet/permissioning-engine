@@ -113,11 +113,11 @@ export default function CheckBox({
 }) {
   const {global: globalTheme} = useContext(ThemeContext);
   const contrastLight = getContrast(
-    globalTheme.colors[color || 'primary'],
+    globalTheme.colors[color || 'primary'] || globalTheme.colors.primary,
     globalTheme.colors['light-2'],
   );
   const contrastDark = getContrast(
-    globalTheme.colors[color || 'primary'],
+    globalTheme.colors[color || 'primary'] || globalTheme.colors.primary,
     globalTheme.colors['dark-2'],
   );
   const [firstRun, setFirstRun] = useState(true);

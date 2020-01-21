@@ -52,6 +52,12 @@ async function handleDownloadClick(
     fetch(downloadUrl),
   ]);
 
+  if (!encryptedRequest.ok) {
+    throw new Error(
+      `Error while getting encrypted file from S3: ${await encryptedRequest.text()}`,
+    );
+  }
+
   const encrypted = await encryptedRequest.arrayBuffer();
   const decrypted = decrypt(privateKey, Buffer.from(encrypted));
   const type = encryptedRequest.headers.get('Content-Type');
