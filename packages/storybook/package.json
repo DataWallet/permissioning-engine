@@ -33,7 +33,7 @@
   },
   "scripts": {
     "storybook": "start-storybook -p 9001 -c .storybook",
-    "build": "build-storybook -c .storybook -o .build",
+    "build": "NODE_ENV=production build-storybook -c .storybook -o .build",
     "test": "jest --no-cache --silent",
     "test:update-snapshots": "jest --updateSnapshot",
     "test:watch": "jest --watch"

@@ -20,7 +20,7 @@
   "scripts": {
     "dev": "webpack-dev-server --port 1235 --open --config webpack.dev.js",
     "clean": "rm -r dist .cache || exit 0",
-    "build": "yarn webpack --config webpack.prod.js",
+    "build": "NODE_ENV=production yarn webpack --config webpack.prod.js",
     "build:debug": "yarn webpack --config webpack.debug.js"
   },
   "bugs": {

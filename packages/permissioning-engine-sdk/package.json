@@ -19,7 +19,7 @@
   "scripts": {
     "test": "echo WARNING: no tests for @datawallet/permissioning-engine-sdk",
     "clean": "rm -rf dist",
-    "build": "yarn clean && yarn webpack --config webpack.js"
+    "build": "NODE_ENV=production yarn clean && yarn webpack --config webpack.js"
   },
   "bugs": {
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
