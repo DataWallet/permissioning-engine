@@ -49,7 +49,7 @@ function ActivityRow({
       <TableCell pad={{vertical: 'small', horizontal: 'medium'}}>
         <Box>
           <Badge
-            label={actionToText(action)}
+            label={actionToText(actionColor)}
             color={actionToColor(actionColor)}
           />
         </Box>
