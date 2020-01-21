@@ -6,7 +6,7 @@ import {
   getS3FileInfo,
   deleteFile,
 } from '@datawallet/common/node/aws';
-import {DATA_UPLOAD_BUCKET} from '@datawallet/constants/urls';
+import {DATA_UPLOAD_HOLDING_BUCKET} from '@datawallet/constants/urls';
 import {aws} from '../config';
 import {getOne} from '../models/requests';
 
@@ -49,7 +49,7 @@ router.get(
 
     const info = await getS3FileInfo({
       awsCredentials,
-      Bucket: DATA_UPLOAD_BUCKET,
+      Bucket: DATA_UPLOAD_HOLDING_BUCKET,
       Key: requestId,
     });
 
@@ -91,7 +91,7 @@ router.post(
 
     const signedPost = await getSignedPost({
       awsCredentials,
-      Bucket: DATA_UPLOAD_BUCKET,
+      Bucket: DATA_UPLOAD_HOLDING_BUCKET,
       ContentLength: EncryptedContentLength,
       ContentType,
       Expires: SIGNED_URL_EXPIRY,
@@ -122,7 +122,7 @@ router.delete(
     }
     const info = await getS3FileInfo({
       awsCredentials,
-      Bucket: DATA_UPLOAD_BUCKET,
+      Bucket: DATA_UPLOAD_HOLDING_BUCKET,
       Key: requestId,
     });
 
@@ -136,7 +136,7 @@ router.delete(
 
     await deleteFile({
       awsCredentials,
-      Bucket: DATA_UPLOAD_BUCKET,
+      Bucket: DATA_UPLOAD_HOLDING_BUCKET,
       Key: requestId,
     });
 

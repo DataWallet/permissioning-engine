@@ -106,6 +106,8 @@ export const WELL_KNOWN_COMPANY_URLS = {
     return `${companyId}/translations/${flow}.json`;
   },
 };
+
+export const DATA_UPLOAD_HOLDING_BUCKET = `requests-data-uploads-holding.${DOMAIN}.com`;
 export const DATA_UPLOAD_BUCKET = `requests-data-uploads.${DOMAIN}.com`;
 
 export const EMAIL_TEMPLATE_BUCKET = `email-templates.${DOMAIN}.com`;
