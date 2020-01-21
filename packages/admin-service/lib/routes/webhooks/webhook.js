@@ -5,8 +5,13 @@ import debug from 'debug';
 import {send} from '@datawallet/bus-stop';
 import {UpdateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
 import getS3FileDownloadUrl from '@datawallet/common/node/aws/get-s3-file-download-url';
+import getS3FileInfo from '@datawallet/common/node/aws/get-s3-file-info';
+import moveFile from '@datawallet/common/node/aws/move-s3-file';
 import {STATUSES, USE_CASE_STATUSES} from '@datawallet/constants/cosmos';
-import {DATA_UPLOAD_BUCKET} from '@datawallet/constants/urls';
+import {
+  DATA_UPLOAD_BUCKET,
+  DATA_UPLOAD_HOLDING_BUCKET,
+} from '@datawallet/constants/urls';
 import {isLive} from '@datawallet/constants/environment';
 
 import {
@@ -51,6 +56,38 @@ function verifyRequest(req, res, next) {
   }
 }
 
+const awsCredentials = isLive
+  ? {}
+  : {
+      accessKeyId: aws.accessKeyId,
+      secretAccessKey: aws.secretAccessKey,
+    };
+
+async function getFileDownloadURL({requestId}) {
+  const file = await getS3FileInfo({
+    awsCredentials,
+    Bucket: DATA_UPLOAD_HOLDING_BUCKET,
+    Key: requestId,
+  });
+  if (!file) {
+    return null;
+  }
+
+  await moveFile({
+    awsCredentials,
+    SrcBucket: DATA_UPLOAD_HOLDING_BUCKET,
+    SrcKey: requestId,
+    DestBucket: DATA_UPLOAD_BUCKET,
+    DestKey: requestId,
+  });
+
+  return getS3FileDownloadUrl({
+    awsCredentials,
+    Bucket: DATA_UPLOAD_BUCKET,
+    Key: requestId,
+  });
+}
+
 async function fetchPendingRequest(req, res, next) {
   const {
     body: {requestId},
@@ -64,13 +101,6 @@ async function fetchPendingRequest(req, res, next) {
 
   next();
 }
-
-const awsCredentials = isLive
-  ? {}
-  : {
-      accessKeyId: aws.accessKeyId,
-      secretAccessKey: aws.secretAccessKey,
-    };
 
 const router = Router();
 
@@ -116,11 +146,9 @@ router.post('/:companyId/lookup-ready', async (req, res) => {
     error,
   } = req.body;
 
-  const downloadURL = await getS3FileDownloadUrl({
-    awsCredentials,
-    Bucket: DATA_UPLOAD_BUCKET,
-    Key: requestId,
-  }).catch(() => {});
+  const downloadURL = await getFileDownloadURL({
+    requestId,
+  });
 
   // eslint-disable-next-line no-nested-ternary
   const status = error
@@ -186,17 +214,9 @@ router.post('/:companyId/download-ready', async (req, res) => {
     error,
   } = req.body;
 
-  const downloadURL = await getS3FileDownloadUrl({
-    awsCredentials,
-    Bucket: DATA_UPLOAD_BUCKET,
-    Key: requestId,
-  }).catch(() => {});
-
-  // if (!downloadURL) {
-  //   log('No file found');
-  //   res.status(404).json('No file found');
-  //   return;
-  // }
+  const downloadURL = await getFileDownloadURL({
+    requestId,
+  });
 
   const status = error ? STATUSES.ERROR : STATUSES.DOWNLOAD_READY;
   await send(
