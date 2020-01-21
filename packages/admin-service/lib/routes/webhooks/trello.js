@@ -6,10 +6,13 @@ import {isLive, isDev} from '@datawallet/constants/environment';
 import {
   ADMIN_SERVICE_URL,
   DATA_UPLOAD_BUCKET,
+  DATA_UPLOAD_HOLDING_BUCKET,
 } from '@datawallet/constants/urls';
 import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
 import {send} from '@datawallet/bus-stop';
 import getS3FileDownloadURL from '@datawallet/common/node/aws/get-s3-file-download-url';
+import getS3FileInfo from '@datawallet/common/node/aws/get-s3-file-info';
+import moveFile from '@datawallet/common/node/aws/move-s3-file';
 import {UpdateRequestStatus} from '@datawallet/bus-stop/lib/messages/request';
 
 import {aws, passport} from '../../config';
@@ -268,26 +271,35 @@ async function getDownloadURL({
   previousListId,
   externalId,
 }) {
-  try {
-    const url = await getS3FileDownloadURL({
-      Bucket: DATA_UPLOAD_BUCKET,
-      Key: requestId,
-      awsCredentials,
-    });
-    await removeLabelFromCard(
-      {cardId: externalId, companyId},
-      LABELS.FILE_MISSING,
-    );
-    return url;
-  } catch (e) {
-    if (e.message === 'File not found') {
-      await labelCard({cardId: externalId, companyId}, LABELS.FILE_MISSING);
-      await moveCard({cardId: externalId, to: previousListId, companyId});
-    } else {
-      log('getDownloadURL', requestId, e);
-    }
+  const file = await getS3FileInfo({
+    awsCredentials,
+    Bucket: DATA_UPLOAD_HOLDING_BUCKET,
+    Key: requestId,
+  });
+  if (!file) {
+    await labelCard({cardId: externalId, companyId}, LABELS.FILE_MISSING);
+    await moveCard({cardId: externalId, to: previousListId, companyId});
     return null;
   }
+
+  await removeLabelFromCard(
+    {cardId: externalId, companyId},
+    LABELS.FILE_MISSING,
+  );
+
+  await moveFile({
+    awsCredentials,
+    SrcBucket: DATA_UPLOAD_HOLDING_BUCKET,
+    SrcKey: requestId,
+    DestBucket: DATA_UPLOAD_BUCKET,
+    DestKey: requestId,
+  });
+
+  return getS3FileDownloadURL({
+    awsCredentials,
+    Bucket: DATA_UPLOAD_BUCKET,
+    Key: requestId,
+  });
 }
 
 webhooks.use(verifyRequestAuthenticity);
