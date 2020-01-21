@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import * as R from 'ramda';
 import {Box, Heading} from 'grommet';
 import HomeScreen from '@datawallet/ui/screens/activity/';
@@ -117,10 +117,33 @@ export default function() {
     fetch: fetchDataPointGroups,
     dataPointGroups,
   } = DataPointGroups.useContainer();
+  const [downloadMap, setDownloading] = useState({});
+
+  async function onDownloadClick(a) {
+    setDownloading(map => ({
+      ...map,
+      [a.id]: true,
+    }));
+
+    try {
+      await handleDownloadClick(a, fetchPrivateKey);
+      setDownloading(map => ({
+        ...map,
+        [a.id]: false,
+      }));
+    } catch (e) {
+      setDownloading(map => ({
+        ...map,
+        [a.id]: `Your file is currently unavailable. For security and privacy reasons, we only keep your data, encrypted, for 7 days. Re-request your data to access a new archive of your personal information.`,
+      }));
+    }
+  }
+
   useEffect(() => {
     fetch();
     fetchDataPointGroups();
   }, [fetch, fetchDataPointGroups]);
+
   if (fetching && !activity) {
     return (
       <Content>
@@ -130,15 +153,16 @@ export default function() {
       </Content>
     );
   }
+
   return (
     <HomeScreen
       email={emails[0]}
       companyName={publicData.name}
       activities={(activity || []).map(a => ({
         ...a,
-        onDownloadClick: a.downloadUrl
-          ? () => handleDownloadClick(a, fetchPrivateKey)
-          : null,
+        onDownloadClick: a.downloadUrl ? () => onDownloadClick(a) : null,
+        downloading: downloadMap[a.id] === true,
+        downloadError: downloadMap[a.id],
         txDetailsParams: {
           blockChainId: a.txDetails.sender,
           blockChainMessage: a.txDetails.msg,
