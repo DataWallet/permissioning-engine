@@ -96,7 +96,7 @@ export default function RequestData({
                       <Checkbox
                         onChange={() => onDataPointChange(id)}
                         checked={selected}
-                        color={globalTheme.colors.primary}
+                        color="primary"
                       />
                     </Box>
                   </Box>
