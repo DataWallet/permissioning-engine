@@ -24,7 +24,8 @@ function userChoiceUseCase(optIn) {
           UserChoiceChange.serialize({
             companyId: choice.companyId,
             optIn: choice.isOptedIn,
-            useCaseId: choice.choosableId,
+            choosableId: choice.choosableId,
+            choosableType: 'use-case',
             userId: choice.userId,
             email,
             choiceId: choice.id,

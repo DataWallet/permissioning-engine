@@ -35,7 +35,8 @@ export async function handleUserLogin(req) {
         UserChoiceChange.serialize({
           userId,
           companyId,
-          useCaseId: x.useCaseId,
+          choosableId: x.id,
+          choosableType: 'use-case',
           email,
           correlationId: req.traceId,
           optIn: x.isOptedIn,

@@ -7,7 +7,8 @@ test('valid message', t => {
   const body = {
     companyId: 'company-id',
     optIn: true,
-    useCaseId: 'use-case-id',
+    choosableId: 'use-case-id',
+    choosableType: 'use-case',
     userId: 'user-id',
     choiceId: 'choice-id',
   };

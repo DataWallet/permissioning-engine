@@ -6,10 +6,11 @@ import {MsgChangeUserChoice} from '../services/cosmos/messages';
 
 import {getTransaction} from '../methods/transactions';
 
-export function getCosmosMessage({userId, useCaseId, optIn}) {
+export function getCosmosMessage({userId, choosableId, choosableType, optIn}) {
   const message = MsgChangeUserChoice({
     user: userId,
-    useCaseId,
+    choosableId,
+    choosableType,
     optedIn: optIn,
   });
   return message;
@@ -34,7 +35,8 @@ export default async function handleUserChoiceChange(
   const {
     companyId,
     optIn,
-    useCaseId,
+    choosableId,
+    choosableType,
     userId,
     email,
     choiceId,
@@ -45,7 +47,8 @@ export default async function handleUserChoiceChange(
 
   const message = getCosmosMessage({
     userId,
-    useCaseId,
+    choosableId,
+    choosableType,
     optIn,
   });
 
@@ -81,7 +84,8 @@ export default async function handleUserChoiceChange(
         correlationId,
         optIn,
         txDetails,
-        useCaseId,
+        choosableId,
+        choosableType,
         userId,
         email,
         choiceId,
