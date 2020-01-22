@@ -30,6 +30,7 @@ const MenuItemBox = styled(MenuItem)`
 
 const MenuBoxInner = styled(Box)`
   border-radius: 20px;
+  position: relative;
   @media only screen and (max-width: 576px) {
     ${MenuItemBox} {
       border: none;
@@ -92,8 +93,7 @@ function ProfileButton({email, companyName, history: {push: redirect}}) {
             },
           ]}
           menuOpen={menuOpen}
-          height={size === 'small' ? '84px' : '64px'}
-          width={size === 'small' ? '100vw' : '240px'}
+          width={size === 'small' ? '100%' : '100%'}
         >
           <MenuBoxInner background="light-1" onClick={() => setMenuOpen(true)}>
             <MenuItemBox size={size}>
