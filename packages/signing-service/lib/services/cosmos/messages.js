@@ -1,5 +1,5 @@
 /**
- * @typedef {{ useCaseId: string, optedIn: boolean }} Choice
+ * @typedef {{ choosableId: string, choosableType: string, optedIn: boolean }} Choice
  * @typedef {{ userId: string, choices: Choice[] }} MsgSetDefaultChoices
  * @param { MsgSetDefaultChoices } param0
  * @returns {{ type: string, value: MsgSetDefaultChoices }}
@@ -13,15 +13,21 @@ export const MsgSetDefaultChoices = ({userId, choices}) => ({
 });
 
 /**
- * @typedef {{ user: string, useCaseId: string, optedIn: boolean }} MsgChangeUserChoiceBody
+ * @typedef {{ user: string, choosableId: string, choosableType, optedIn: boolean }} MsgChangeUserChoiceBody
  * @param { MsgChangeUserChoiceBody } param0
  * @returns {{ type: string, value: MsgChangeUserChoiceBody}}
  */
-export const MsgChangeUserChoice = ({user, useCaseId, optedIn}) => ({
+export const MsgChangeUserChoice = ({
+  user,
+  choosableId,
+  choosableType,
+  optedIn,
+}) => ({
   type: 'permissions/ChangeUserChoice',
   value: {
     user,
-    useCaseId,
+    choosableId,
+    choosableType,
     optedIn,
   },
 });

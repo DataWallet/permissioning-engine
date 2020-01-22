@@ -8,7 +8,10 @@ const userChoiceChangeSchema = {
     companyId: {type: 'string'},
     optIn: {type: 'boolean'},
     choosableId: {type: 'string'},
-    choosableType: {type: 'string', pattern: '^(use-case|business-category)$'},
+    choosableType: {
+      type: 'string',
+      pattern: '^(use-case|business-category-sale)$',
+    },
     choiceId: {type: 'string'},
     userId: {type: 'string'},
     email: {type: 'string'},

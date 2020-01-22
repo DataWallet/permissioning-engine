@@ -41,15 +41,30 @@ function userChoiceUseCase(optIn) {
 function userChoiceDpgSale(optIn) {
   return wrapRoute(async (req, res) => {
     const {userId} = req.params;
-    const {companyId} = req.user;
+    const {companyId, email} = req.user;
     const dataPointGroups = req.body;
-    await createManyDpgSale({
+    const choices = await createManyDpgSale({
       userId,
       companyId,
       dataPointGroups,
       isOptedIn: optIn,
     });
-    // TODO update on chain
+    await Promise.all(
+      choices.map(choice =>
+        send(
+          UserChoiceChange.serialize({
+            companyId: choice.companyId,
+            optIn: choice.isOptedIn,
+            choosableId: choice.choosableId,
+            choosableType: 'business-category-sale',
+            userId: choice.userId,
+            email,
+            choiceId: choice.id,
+            correlationId: req.traceId,
+          }),
+        ),
+      ),
+    );
     res.status(201).send();
   });
 }
