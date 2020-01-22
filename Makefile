@@ -97,6 +97,10 @@ create-dashboard-categories: setup-dashboard
 create-dashboard-company: setup-dashboard
 	yarn workspace @datawallet/admin-service create_company
 
+.PHONY: create-dashboard-default-company
+create-dashboard-default-company: setup-dashboard
+	yarn workspace @datawallet/admin-service create_default_company
+
 .PHONY: dev-dashboard
 dev-dashboard: setup-dashboard
 	docker-compose up -d
