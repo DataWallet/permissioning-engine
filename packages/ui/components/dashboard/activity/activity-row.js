@@ -9,7 +9,12 @@ import {
 } from '@datawallet/constants/cosmos';
 import differenceInDays from 'date-fns/differenceInDays';
 import Badge from '../../badge';
-import {actionToColor, statusToColor, actionToText} from './utils';
+import {
+  actionToColor,
+  statusToColor,
+  actionToText,
+  canBeOverdue,
+} from './utils';
 
 function ActivityRow({
   ticket,
@@ -93,9 +98,13 @@ function ActivityRow({
         ) : (
           <Text
             style={{whiteSpace: 'nowrap'}}
-            color={daysLeft < 5 ? 'alert' : undefined}
+            color={
+              canBeOverdue(status || statusText) && daysLeft < 5
+                ? 'alert'
+                : undefined
+            }
           >
-            {dueText}
+            {canBeOverdue(status || statusText) ? dueText : '-'}
           </Text>
         )}
       </TableCell>
