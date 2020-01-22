@@ -4,8 +4,7 @@ CREATE TABLE ${schema}choosable_types(
 
 INSERT INTO ${schema}choosable_types (id)
 VALUES ('use_case'),
-       ('sale'),
-       ('share');
+       ('business_category');
 
 ALTER TABLE ${schema}choices
   ADD COLUMN choosable_type_id varchar(256) NOT NULL DEFAULT 'use_case' REFERENCES ${schema}choosable_types(id) ON DELETE CASCADE;

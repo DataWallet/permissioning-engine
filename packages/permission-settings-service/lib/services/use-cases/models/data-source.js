@@ -21,6 +21,7 @@ export async function create(
   {publicId, versionId, name, description, displayOrder},
   query = defaultQuery,
 ) {
+  console.log({publicId, versionId, name, description, displayOrder});
   const result = await query(
     `INSERT INTO ${postgresSchema}data_sources
       (

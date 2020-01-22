@@ -8,7 +8,7 @@ import Back from '@datawallet/ui/components/back';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import useDeferredValue from '@datawallet/ui/hooks/use-deferred-value';
 import {Box, Heading} from 'grommet';
-import DataPointGroups from '../state/data-point-groups';
+import BusinessCategories from '../state/business-categories';
 
 function DataPointGroupsContainer({
   match: {
@@ -17,22 +17,19 @@ function DataPointGroupsContainer({
   location: {hash},
 }) {
   const {
-    requestingDataPointGroups,
-    dataPointGroupsByBuyer,
-    dataPointGroupsByShare,
-    fetch: fetchDataPointGroups,
+    businessCategories,
     error,
+    fetch: fetchBusinessCategories,
+    fetching,
     toggle,
-  } = DataPointGroups.useContainer();
+  } = BusinessCategories.useContainer();
 
-  const [shouldDisplay, setShouldDisplay] = useState(
-    !requestingDataPointGroups,
-  );
+  const [shouldDisplay, setShouldDisplay] = useState(!fetching);
   const hasAnimated = useDeferredValue(false, true, 1000);
 
   useEffect(() => {
-    fetchDataPointGroups();
-  }, [saleOrShare, fetchDataPointGroups]);
+    fetchBusinessCategories();
+  }, [saleOrShare, fetchBusinessCategories]);
 
   useEffect(() => {
     if (!shouldDisplay && hasAnimated) {
@@ -60,17 +57,17 @@ function DataPointGroupsContainer({
     );
   }
 
-  let dataPointGroups = dataPointGroupsByBuyer;
-  let name = 'Sale of Data';
-  let description =
+  let categories = businessCategories.sale;
+  let title = 'Sale of Data';
+  let subtitle =
     'We sometimes sell anonymized and personal data to certain trusted organizations and partners. You can opt-out of this at any time.';
 
   const isShare = saleOrShare === 'share';
 
   if (isShare) {
-    dataPointGroups = dataPointGroupsByShare;
-    name = 'Service providers';
-    description =
+    categories = businessCategories.share;
+    title = 'Service providers';
+    subtitle =
       'We share your data with our service providers and partners to improve our service to you. You can opt-out of this at any time.';
   }
 
@@ -80,16 +77,25 @@ function DataPointGroupsContainer({
       <RoundedBox
         render={() => (
           <ManageDataDetails
-            title={name}
-            subtitle={description}
-            onToggle={dpg => toggle(dpg).then(() => fetchDataPointGroups())}
-            items={Object.entries(dataPointGroups).map(
-              ([categoryName, categoryDataPointGroups]) => ({
-                dataPointGroups: categoryDataPointGroups,
+            title={title}
+            subtitle={subtitle}
+            onToggle={dpg => toggle(dpg).then(() => fetchBusinessCategories())}
+            items={Object.values(categories).map(
+              ({
+                name,
+                publicId,
+                id,
+                description,
+                dataPointGroups,
+                isOptedIn,
+              }) => ({
+                dataPointGroups,
                 isToggleable: !isShare,
-                name: categoryName,
-                publicId: categoryName,
-                shortDescription: 'bla',
+                name,
+                publicId,
+                id,
+                shortDescription: description,
+                optedIn: isOptedIn,
               }),
             )}
           />

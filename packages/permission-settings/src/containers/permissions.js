@@ -9,6 +9,7 @@ import ConfirmModal from '@datawallet/ui/modals/confirm';
 import FormattedText from '@datawallet/ui/components/formatted-text';
 import UseCaseCategories from '../state/use-case-categories';
 import DataPointGroups from '../state/data-point-groups';
+import BusinessCategories from '../state/business-categories';
 import Requests from '../state/requests';
 import DeleteDataModalBody from './delete-data-modal-body';
 import Company from '../state/company';
@@ -37,19 +38,28 @@ function ManageDataDisplay() {
   const {
     requestingDataPointGroups,
     dataPointGroups,
-    dataPointGroupsByBuyer,
-    dataPointGroupsByShare,
     onDataPointChange,
     onDeleteSelected,
     onDownloadSelected,
     fetch: fetchDataPointGroups,
   } = DataPointGroups.useContainer();
 
+  const {
+    businessCategories,
+    fetch: fetchBusinessCategories,
+  } = BusinessCategories.useContainer();
+
   useEffect(() => {
     fetchCategories();
     fetchRequests();
     fetchDataPointGroups();
-  }, [fetchCategories, fetchRequests, fetchDataPointGroups]);
+    fetchBusinessCategories();
+  }, [
+    fetchCategories,
+    fetchRequests,
+    fetchDataPointGroups,
+    fetchBusinessCategories,
+  ]);
 
   const [warningModalForIds, setWarningModalForIds] = useState(null);
 
@@ -85,7 +95,7 @@ function ManageDataDisplay() {
 
   const additionalItems = [];
 
-  if (Object.keys(dataPointGroupsByShare).length > 0) {
+  if (businessCategories.share.length > 0) {
     additionalItems.push(
       <DataRow
         key="shares"
@@ -98,7 +108,7 @@ function ManageDataDisplay() {
     );
   }
 
-  if (Object.keys(dataPointGroupsByBuyer).length > 0) {
+  if (businessCategories.share.length > 0) {
     additionalItems.push(
       <DataRow
         key="buyers"

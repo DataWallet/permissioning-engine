@@ -13,6 +13,10 @@ import {
   create as createDataSource,
   addToDataPointGroup as addDataSourceToDataPointGroup,
 } from '../models/data-source';
+import {
+  create as createBusinessCategory,
+  addToDataPointGroup as addBusinessCategoryToDataPointGroup,
+} from '../models/business-category';
 import {createIfNotExists as createCompanyIfNotExists} from '../models/company';
 
 const extractNestedIds = (path, data) =>
@@ -33,6 +37,11 @@ const dataPointGroupsToDataPointGroupIdsXDataSourceIds = R.chain(
       [dataPointGroup.id],
       extractNestedIds(['dataSources'], dataPointGroup),
     ),
+);
+
+const dataPointGroupsToDataPointGroupIdsXBusinessCategories = R.chain(
+  dataPointGroup =>
+    R.xprod([dataPointGroup.id], dataPointGroup.businessCategories),
 );
 
 const byPublicId = R.pipe(R.groupBy(R.prop('publicId')), R.map(R.head));
@@ -62,6 +71,43 @@ async function addVersionFromDraft(draft, tx) {
           tx,
         ),
       ),
+    ),
+  );
+
+  const businessCategories = byPublicId(
+    await Promise.all(
+      draft.businessCategories.map((bc, i) =>
+        createBusinessCategory(
+          {
+            publicId: bc.id,
+            versionId,
+            name: bc.title,
+            description: bc.description,
+            displayOrder: i,
+          },
+          tx,
+        ),
+      ),
+    ),
+  );
+
+  const businessCategoriesDataPointGroupsJoinTableEntries = R.pipe(
+    dataPointGroupsToDataPointGroupIdsXBusinessCategories,
+    R.map(
+      ([
+        dataPointGroupPublicId,
+        {id: businessCateogoryPublicId, categoryType},
+      ]) => ({
+        dataPointGroupId: dataPointGroups[dataPointGroupPublicId].id,
+        businessCategoryId: businessCategories[businessCateogoryPublicId].id,
+        businessCategoryType: categoryType,
+      }),
+    ),
+  )(draft.dataPointGroups);
+
+  await Promise.all(
+    businessCategoriesDataPointGroupsJoinTableEntries.map(e =>
+      addBusinessCategoryToDataPointGroup(e, tx),
     ),
   );
 
@@ -162,6 +208,7 @@ export default async function handlePublishedDraftSuccess(
   {accept, reject},
   {log},
 ) {
+  console.log(JSON.stringify(message, null, 2));
   const report = PublishedDraftSuccess.validate(message);
   if (report.hasErrors) {
     const errorMessage = `Invalid PublishedDraftSuccess message: ${report.toString()}`;

@@ -3,6 +3,7 @@ import {transformTuplesToParamTokens} from '@datawallet/common/node/postgres/ins
 
 import {postgresSchema} from '../../../config';
 import {dataSource} from './data-source';
+import {businessCategory} from './business-category';
 
 export const dataPointGroup = row => {
   if (!row) {
@@ -22,6 +23,7 @@ export const dataPointGroup = row => {
     description: row.description,
     displayOrder: row.displayOrder,
     dataSources: (row.data_sources || []).map(dataSource),
+    businessCategories: (row.business_categories || []).map(businessCategory),
     optedIn: row.is_opted_in,
   };
 };
@@ -117,7 +119,15 @@ export async function getDataPointGroups(
             dpg.display_order,
             dpg.required_message,
             c.is_opted_in,
-            jsonb_agg(to_jsonb(ds)) as data_sources
+            jsonb_agg(to_jsonb(ds)) as data_sources,
+            jsonb_agg(
+              json_build_object(
+                'id', bc.id,
+                'name', bc.name,
+                'business_category_type', bc_dpg.business_category_type,
+                'public_id', bc.public_id
+              )
+            ) as business_categories
        FROM ${postgresSchema}data_point_groups dpg
               LEFT OUTER JOIN ${postgresSchema}choices c
                   ON (
@@ -128,6 +138,10 @@ export async function getDataPointGroups(
                   ON dpg.id = dpg_ds.data_point_group_id
               JOIN ${postgresSchema}data_sources ds
                   ON ds.id = dpg_ds.data_source_id
+              JOIN ${postgresSchema}business_categories_data_point_groups bc_dpg
+                  ON dpg.id = bc_dpg.data_point_group_id
+              JOIN ${postgresSchema}business_categories bc
+                  ON bc.id = bc_dpg.business_category_id
       WHERE dpg.version_id = (
         SELECT versions.id
           FROM ${postgresSchema}versions
@@ -135,7 +149,7 @@ export async function getDataPointGroups(
          ORDER BY created_at DESC
          LIMIT 1
       )
-        AND c.choosable_type_id = 'sale' OR c.choosable_type_id is NULL
+        AND c.choosable_type_id = 'business_category' OR c.choosable_type_id is NULL
       GROUP BY (
         dpg.id,
         dpg.public_id,

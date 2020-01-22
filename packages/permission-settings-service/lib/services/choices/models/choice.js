@@ -31,14 +31,7 @@ export async function createManyUseCase(
       optIn = isOptedIn;
     }
 
-    return [
-      userId,
-      companyId,
-      id,
-      publicId,
-      optIn,
-      'use_case',
-    ]
+    return [userId, companyId, id, publicId, optIn, 'use_case'];
   });
 
   const result = await query(
@@ -69,7 +62,7 @@ export async function createManyDpgSale(
     id,
     publicId,
     isOptedIn,
-    'sale',
+    'business_category',
   ]);
 
   const result = await query(

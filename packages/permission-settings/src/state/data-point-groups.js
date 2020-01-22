@@ -11,14 +11,17 @@ import {
 
 const groupByArray = keysFn =>
   R.reduce((acc, item) => {
-    const keys = keysFn(item);
+    const categories = keysFn(item);
     const res = {...acc};
     // eslint-disable-next-line no-restricted-syntax
-    for (const key of keys) {
-      if (!(key in res)) {
-        res[key] = [];
+    for (const category of categories) {
+      if (!(category.id in res)) {
+        res[category.id] = {
+          category,
+          items: [],
+        };
       }
-      res[key].push(item);
+      res[category.id].items.push(item);
     }
     return res;
   }, {});
@@ -34,13 +37,14 @@ export function useDataPointGroups() {
   const [dataPointGroupsByShare, setDataPointGroupsByShare] = useState({});
 
   const update = useCallback(newDataPointGroups => {
+    const evolved = newDataPointGroups.map(dpg => ({
+      ...dpg,
+      buyers: R.filter(R.propEq('type', 'buyers'))(dpg.businessCategories),
+      shares: R.filter(R.propEq('type', 'shares'))(dpg.businessCategories),
+    }));
     setDataPointGroups(newDataPointGroups);
-    setDataPointGroupsByBuyer(
-      groupByArray(R.prop('buyers'))(newDataPointGroups),
-    );
-    setDataPointGroupsByShare(
-      groupByArray(R.prop('shares'))(newDataPointGroups),
-    );
+    setDataPointGroupsByBuyer(groupByArray(R.prop('buyers'))(evolved));
+    setDataPointGroupsByShare(groupByArray(R.prop('shares'))(evolved));
   }, []);
 
   async function toggle({optedIn, publicId, id}) {
