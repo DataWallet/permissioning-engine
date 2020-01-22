@@ -8,6 +8,7 @@ const choice = row => ({
   id: row.id,
   companyId: row.company_id,
   userId: row.user_id,
+  useCaseId: row.use_case_id,
   useCasePublicId: row.use_case_public_id,
   isOptedIn: row.is_opted_in,
   txDetails: row.tx_details,

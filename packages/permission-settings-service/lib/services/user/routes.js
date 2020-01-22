@@ -24,26 +24,27 @@ export async function handleUserLogin(req) {
     }));
 
   if (newUseCases.length) {
-    const messagesSendPromises = newUseCases.map(x =>
+    const insertedUseCases = await createMany({
+      userId,
+      companyId,
+      useCases: newUseCases,
+    });
+
+    const messagesSendPromises = insertedUseCases.map(x =>
       send(
         UserChoiceChange.serialize({
           userId,
           companyId,
-          useCaseId: x.id,
+          useCaseId: x.useCaseId,
           email,
           correlationId: req.traceId,
           optIn: x.isOptedIn,
+          useAdminWallet: true,
+          choiceId: x.id,
         }),
       ),
     );
-    await Promise.all([
-      createMany({
-        userId,
-        companyId,
-        useCases: newUseCases,
-      }),
-      ...messagesSendPromises,
-    ]);
+    await Promise.all(messagesSendPromises);
   }
 
   return user;

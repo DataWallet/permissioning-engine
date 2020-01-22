@@ -30,7 +30,7 @@ export function createIfNotExists({userId, privateKey}) {
           `
           UPDATE ${postgresSchema}users
             SET private_key = $1
-          WHERE user_id = $2
+          WHERE id = $2
         `,
           [privateKey, userId],
         );

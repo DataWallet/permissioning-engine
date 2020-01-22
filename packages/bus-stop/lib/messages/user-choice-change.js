@@ -12,7 +12,7 @@ const userChoiceChangeSchema = {
     userId: {type: 'string'},
     email: {type: 'string'},
   },
-  required: ['companyId', 'optIn', 'useCaseId', 'userId'],
+  required: ['companyId', 'optIn', 'useCaseId', 'userId', 'choiceId'],
   additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
@@ -33,6 +33,7 @@ export const UserChoiceChange = {
     optIn,
     email,
     choiceId,
+    useAdminWallet,
   }) => {
     return {
       topic: TOPICS.USER_CHOICE_CHANGE,
@@ -44,10 +45,21 @@ export const UserChoiceChange = {
         optIn,
         email,
         choiceId,
+        useAdminWallet,
       },
     };
   },
-  parse: ({body: {companyId, optIn, useCaseId, userId, email, choiceId}}) => {
+  parse: ({
+    body: {
+      companyId,
+      optIn,
+      useCaseId,
+      userId,
+      email,
+      choiceId,
+      useAdminWallet,
+    },
+  }) => {
     return {
       companyId,
       optIn,
@@ -55,6 +67,7 @@ export const UserChoiceChange = {
       userId,
       email,
       choiceId,
+      useAdminWallet,
     };
   },
   schema: userChoiceChangeSchema,
