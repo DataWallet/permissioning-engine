@@ -53,3 +53,16 @@ export function statusToColor(status) {
       return 'status-unknown';
   }
 }
+
+const OK_STATUSES = [
+  STATUSES.NO_DATA_FOUND,
+  STATUSES.DELETED,
+  STATUSES.DOWNLOAD_READY,
+  STATUSES.ERROR,
+  USE_CASE_STATUSES.OPT_IN,
+  USE_CASE_STATUSES.OPT_OUT,
+].map(x => x.toLowerCase());
+
+export function canBeOverdue(status) {
+  return !OK_STATUSES.includes(status.toLowerCase());
+}
