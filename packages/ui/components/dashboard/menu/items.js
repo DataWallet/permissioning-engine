@@ -31,7 +31,7 @@ const Shadow = styled.div`
   filter: blur(20px);
   pointer-events: none;
   align-self: center;
-  & + div {
+  & ~ div:last-child {
     z-index: 1;
   }
 

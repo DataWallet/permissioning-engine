@@ -14,7 +14,7 @@ export default function Menu({email, companyName}) {
         size === 'small' ? (
           <Box
             style={{
-              position: 'absolute',
+              position: isOpen ? 'absolute' : 'initial',
             }}
           >
             <MenuButton onClick={() => setIsOpen(true)} isOpen={isOpen} />
