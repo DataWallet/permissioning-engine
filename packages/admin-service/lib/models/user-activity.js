@@ -531,7 +531,7 @@ export async function getIncomingRequestsTimeline({companyId, from, type}) {
   );
   return result.rows.map(r => ({
     createdAt: r.created_at_trunc,
-    count: r.count,
+    count: Number(r.count),
   }));
 }
 
@@ -553,6 +553,6 @@ export async function getResolvedRequestsTimeline({companyId, from, type}) {
   );
   return result.rows.map(r => ({
     createdAt: r.updated_at_trunc,
-    count: r.count,
+    count: Number(r.count),
   }));
 }

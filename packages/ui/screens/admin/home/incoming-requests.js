@@ -1,4 +1,6 @@
 import React from 'react';
+import PropTypes from 'prop-types';
+import Filter from './filters';
 import Requests from './requests';
 
 export default function IncomingRequests({
@@ -22,7 +24,19 @@ export default function IncomingRequests({
     />
   );
 }
+const requestShape = {
+  count: PropTypes.number,
+  createdAt: PropTypes.string,
+};
+IncomingRequests.defaultProps = {
+  deleteRequests: [],
+  downloadRequests: [],
+  lookupRequests: [],
+};
 
 IncomingRequests.propTypes = {
-  ...Requests.propTypes,
+  deleteRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
+  downloadRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
+  lookupRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
+  ...Filter.proptTypes,
 };

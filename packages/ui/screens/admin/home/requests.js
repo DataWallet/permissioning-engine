@@ -139,13 +139,15 @@ Requests.defaultProps = {
   deleteRequests: [],
   downloadRequests: [],
   lookupRequests: [],
+  sectionTitle: '',
+  translationId: '',
 };
 
 Requests.propTypes = {
   deleteRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
   downloadRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
   lookupRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
-  sectionTitle: PropTypes.string.isRequired,
-  translationId: PropTypes.string.isRequired,
+  sectionTitle: PropTypes.string,
+  translationId: PropTypes.string,
   ...Filter.proptTypes,
 };

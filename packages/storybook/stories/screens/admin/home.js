@@ -43,31 +43,31 @@ data = [
 const requestsData = [
   {
     createdAt: '2020-01-10T23:00:00.000Z',
-    count: '20',
+    count: 20,
   },
   {
     createdAt: '2020-01-11T23:00:00.000Z',
-    count: '30',
+    count: 30,
   },
   {
     createdAt: '2020-01-12T23:00:00.000Z',
-    count: '12',
+    count: 12,
   },
   {
     createdAt: '2020-01-13T23:00:00.000Z',
-    count: '18',
+    count: 18,
   },
   {
     createdAt: '2020-01-14T23:00:00.000Z',
-    count: '22',
+    count: 22,
   },
   {
     createdAt: '2020-01-17T23:00:00.000Z',
-    count: '31',
+    count: 31,
   },
   {
     createdAt: '2020-01-18T23:00:00.000Z',
-    count: '15',
+    count: 15,
   },
 ];
 const FILTERS = [

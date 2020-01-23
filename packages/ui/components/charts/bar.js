@@ -31,20 +31,25 @@ const CustomToolTip = ({payload}) => {
     </Box>
   );
 };
+CustomToolTip.defaultProps = {
+  payload: null,
+};
 CustomToolTip.propTypes = {
-  payload: PropTypes.arrayOf(PropTypes.object).isRequired,
+  payload: PropTypes.arrayOf(PropTypes.object),
 };
 
 const createGradient = (value, primaryColor) => {
   switch (value) {
+    case 0:
+      return '#ff8c0b';
     case -1:
-      return '#ff8c0a';
+      return '#ff7b09';
     case -2:
-      return '#ff8c0a';
+      return '#ff680c';
     case -3:
-      return '#ff550a';
+      return '#ff550d';
     case -4:
-      return '#ff2d05';
+      return '#ff2d07';
     default:
       return primaryColor;
   }

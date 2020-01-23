@@ -34,8 +34,11 @@ const CustomToolTip = ({payload}) => {
   );
 };
 
+CustomToolTip.defaultProps = {
+  payload: null,
+};
 CustomToolTip.propTypes = {
-  payload: PropTypes.arrayOf(PropTypes.object).isRequired,
+  payload: PropTypes.arrayOf(PropTypes.object),
 };
 
 export default function LineChart({data, color}) {
@@ -71,5 +74,5 @@ export default function LineChart({data, color}) {
 
 LineChart.propTypes = {
   data: PropTypes.arrayOf(PropTypes.object).isRequired,
-  color: PropTypes.string.isRequired.isRequired,
+  color: PropTypes.string.isRequired,
 };

@@ -11685,6 +11685,1534 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit section description
 </div>
 `;
 
+exports[`Storyshots Screens/Admin/Home All 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 bFbXcz"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-ksYbfQ esVSQo"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-hmzhuo iMivzR"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 ilQJRt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 heuNb"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 koruWX"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 gnhahW"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cAiVuK"
+                    size="xlarge"
+                  >
+                    Request Activity
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 kqgPKc"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 ewdMfA"
+                  >
+                    <div
+                      className="recharts-responsive-container"
+                      id="undefined"
+                      style={
+                        Object {
+                          "height": "100%",
+                          "maxHeight": undefined,
+                          "minHeight": undefined,
+                          "minWidth": undefined,
+                          "width": "99%",
+                        }
+                      }
+                    >
+                      <div />
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 cRWRls"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 evOHzY"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hfipjf"
+                      >
+                        Average resolve time
+                      </span>
+                      <span
+                        className="StyledText-sc-1sadyjn-0 bjodWp"
+                        size="32px"
+                      >
+                        20
+                         days
+                      </span>
+                      <span
+                        className="StyledText-sc-1sadyjn-0 dxiQWE"
+                        size="small"
+                      >
+                        Average over pervious 30 days
+                      </span>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 aIBHL"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hfipjf"
+                      >
+                        Total overdue requests
+                      </span>
+                      <span
+                        className="StyledText-sc-1sadyjn-0 iJJRMG"
+                        size="32px"
+                      >
+                        4
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 ilQJRt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 heuNb"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 koruWX"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 joWaYa"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 koruWX"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cAiVuK"
+                      size="xlarge"
+                    >
+                      Incoming Requests
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jmYunQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 euLFid sc-bwzfXH dAZlxm"
+                      disabled={false}
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onKeyDown={[Function]}
+                      tabIndex={0}
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                        disabled={false}
+                        href={null}
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        rel={null}
+                        target={null}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 Olwon"
+                        >
+                          1W
+                        </span>
+                      </button>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 euLFid sc-bwzfXH dAZlxm"
+                      disabled={false}
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onKeyDown={[Function]}
+                      tabIndex={0}
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                        disabled={false}
+                        href={null}
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        rel={null}
+                        target={null}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 dKkNJs"
+                        >
+                          1M
+                        </span>
+                      </button>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 euLFid sc-bwzfXH dAZlxm"
+                      disabled={false}
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onKeyDown={[Function]}
+                      tabIndex={0}
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                        disabled={false}
+                        href={null}
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        rel={null}
+                        target={null}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 Olwon"
+                        >
+                          1Y
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 edPNvr"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jmYunQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 jWJuL"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jIWsku"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 kItbIo"
+                        >
+                          Download
+                        </span>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 ddtIah"
+                          size="large"
+                        >
+                          7
+                        </span>
+                      </div>
+                      <div
+                        className="recharts-responsive-container"
+                        id="undefined"
+                        style={
+                          Object {
+                            "height": "100%",
+                            "maxHeight": undefined,
+                            "minHeight": undefined,
+                            "minWidth": undefined,
+                            "width": "99%",
+                          }
+                        }
+                      >
+                        <div />
+                      </div>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 clmOzX"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jIWsku"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 kItbIo"
+                        >
+                          Delete
+                        </span>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 gmAEwJ"
+                          size="large"
+                        >
+                          7
+                        </span>
+                      </div>
+                      <div
+                        className="recharts-responsive-container"
+                        id="undefined"
+                        style={
+                          Object {
+                            "height": "100%",
+                            "maxHeight": undefined,
+                            "minHeight": undefined,
+                            "minWidth": undefined,
+                            "width": "99%",
+                          }
+                        }
+                      >
+                        <div />
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jmYunQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 htWCPS"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jIWsku"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 kItbIo"
+                        >
+                          Lookup
+                        </span>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 exogXM"
+                          size="large"
+                        >
+                          7
+                        </span>
+                      </div>
+                      <div
+                        className="recharts-responsive-container"
+                        id="undefined"
+                        style={
+                          Object {
+                            "height": "100%",
+                            "maxHeight": undefined,
+                            "minHeight": undefined,
+                            "minWidth": undefined,
+                            "width": "99%",
+                          }
+                        }
+                      >
+                        <div />
+                      </div>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 bwbiQr"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jIWsku"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 kItbIo"
+                        >
+                          Do not sell
+                        </span>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 exogXM"
+                          size="large"
+                        >
+                          7
+                        </span>
+                      </div>
+                      <div
+                        className="recharts-responsive-container"
+                        id="undefined"
+                        style={
+                          Object {
+                            "height": "100%",
+                            "maxHeight": undefined,
+                            "minHeight": undefined,
+                            "minWidth": undefined,
+                            "width": "99%",
+                          }
+                        }
+                      >
+                        <div />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 ilQJRt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 heuNb"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 koruWX"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 joWaYa"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 koruWX"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cAiVuK"
+                      size="xlarge"
+                    >
+                      Resolved Requests
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jmYunQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 euLFid sc-bwzfXH dAZlxm"
+                      disabled={false}
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onKeyDown={[Function]}
+                      tabIndex={0}
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                        disabled={false}
+                        href={null}
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        rel={null}
+                        target={null}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 Olwon"
+                        >
+                          1W
+                        </span>
+                      </button>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 euLFid sc-bwzfXH dAZlxm"
+                      disabled={false}
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onKeyDown={[Function]}
+                      tabIndex={0}
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                        disabled={false}
+                        href={null}
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        rel={null}
+                        target={null}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 dKkNJs"
+                        >
+                          1M
+                        </span>
+                      </button>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 euLFid sc-bwzfXH dAZlxm"
+                      disabled={false}
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onKeyDown={[Function]}
+                      tabIndex={0}
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                        disabled={false}
+                        href={null}
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        rel={null}
+                        target={null}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 Olwon"
+                        >
+                          1Y
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 edPNvr"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jmYunQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 jWJuL"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jIWsku"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 kItbIo"
+                        >
+                          Download
+                        </span>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 ddtIah"
+                          size="large"
+                        >
+                          7
+                        </span>
+                      </div>
+                      <div
+                        className="recharts-responsive-container"
+                        id="undefined"
+                        style={
+                          Object {
+                            "height": "100%",
+                            "maxHeight": undefined,
+                            "minHeight": undefined,
+                            "minWidth": undefined,
+                            "width": "99%",
+                          }
+                        }
+                      >
+                        <div />
+                      </div>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 clmOzX"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jIWsku"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 kItbIo"
+                        >
+                          Delete
+                        </span>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 gmAEwJ"
+                          size="large"
+                        >
+                          7
+                        </span>
+                      </div>
+                      <div
+                        className="recharts-responsive-container"
+                        id="undefined"
+                        style={
+                          Object {
+                            "height": "100%",
+                            "maxHeight": undefined,
+                            "minHeight": undefined,
+                            "minWidth": undefined,
+                            "width": "99%",
+                          }
+                        }
+                      >
+                        <div />
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jmYunQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 htWCPS"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jIWsku"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 kItbIo"
+                        >
+                          Lookup
+                        </span>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 exogXM"
+                          size="large"
+                        >
+                          7
+                        </span>
+                      </div>
+                      <div
+                        className="recharts-responsive-container"
+                        id="undefined"
+                        style={
+                          Object {
+                            "height": "100%",
+                            "maxHeight": undefined,
+                            "minHeight": undefined,
+                            "minWidth": undefined,
+                            "width": "99%",
+                          }
+                        }
+                      >
+                        <div />
+                      </div>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 bwbiQr"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jIWsku"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 kItbIo"
+                        >
+                          Do not sell
+                        </span>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 exogXM"
+                          size="large"
+                        >
+                          7
+                        </span>
+                      </div>
+                      <div
+                        className="recharts-responsive-container"
+                        id="undefined"
+                        style={
+                          Object {
+                            "height": "100%",
+                            "maxHeight": undefined,
+                            "minHeight": undefined,
+                            "minWidth": undefined,
+                            "width": "99%",
+                          }
+                        }
+                      >
+                        <div />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bMHXii"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 UumnI"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Admin/Home Incoming Requests 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 bFbXcz"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-ksYbfQ esVSQo"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-hmzhuo iMivzR"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 ilQJRt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 heuNb"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 koruWX"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 joWaYa"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 koruWX"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cAiVuK"
+                      size="xlarge"
+                    >
+                      Incoming Requests
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jmYunQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 euLFid sc-bwzfXH dAZlxm"
+                      disabled={false}
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onKeyDown={[Function]}
+                      tabIndex={0}
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                        disabled={false}
+                        href={null}
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        rel={null}
+                        target={null}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 Olwon"
+                        >
+                          1W
+                        </span>
+                      </button>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 euLFid sc-bwzfXH dAZlxm"
+                      disabled={false}
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onKeyDown={[Function]}
+                      tabIndex={0}
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                        disabled={false}
+                        href={null}
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        rel={null}
+                        target={null}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 dKkNJs"
+                        >
+                          1M
+                        </span>
+                      </button>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 euLFid sc-bwzfXH dAZlxm"
+                      disabled={false}
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onKeyDown={[Function]}
+                      tabIndex={0}
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                        disabled={false}
+                        href={null}
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        rel={null}
+                        target={null}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 Olwon"
+                        >
+                          1Y
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 edPNvr"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jmYunQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 jWJuL"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jIWsku"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 kItbIo"
+                        >
+                          Download
+                        </span>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 ddtIah"
+                          size="large"
+                        >
+                          7
+                        </span>
+                      </div>
+                      <div
+                        className="recharts-responsive-container"
+                        id="undefined"
+                        style={
+                          Object {
+                            "height": "100%",
+                            "maxHeight": undefined,
+                            "minHeight": undefined,
+                            "minWidth": undefined,
+                            "width": "99%",
+                          }
+                        }
+                      >
+                        <div />
+                      </div>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 clmOzX"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jIWsku"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 kItbIo"
+                        >
+                          Delete
+                        </span>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 gmAEwJ"
+                          size="large"
+                        >
+                          7
+                        </span>
+                      </div>
+                      <div
+                        className="recharts-responsive-container"
+                        id="undefined"
+                        style={
+                          Object {
+                            "height": "100%",
+                            "maxHeight": undefined,
+                            "minHeight": undefined,
+                            "minWidth": undefined,
+                            "width": "99%",
+                          }
+                        }
+                      >
+                        <div />
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jmYunQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 htWCPS"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jIWsku"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 kItbIo"
+                        >
+                          Lookup
+                        </span>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 exogXM"
+                          size="large"
+                        >
+                          7
+                        </span>
+                      </div>
+                      <div
+                        className="recharts-responsive-container"
+                        id="undefined"
+                        style={
+                          Object {
+                            "height": "100%",
+                            "maxHeight": undefined,
+                            "minHeight": undefined,
+                            "minWidth": undefined,
+                            "width": "99%",
+                          }
+                        }
+                      >
+                        <div />
+                      </div>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 bwbiQr"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jIWsku"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 kItbIo"
+                        >
+                          Do not sell
+                        </span>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 exogXM"
+                          size="large"
+                        >
+                          7
+                        </span>
+                      </div>
+                      <div
+                        className="recharts-responsive-container"
+                        id="undefined"
+                        style={
+                          Object {
+                            "height": "100%",
+                            "maxHeight": undefined,
+                            "minHeight": undefined,
+                            "minWidth": undefined,
+                            "width": "99%",
+                          }
+                        }
+                      >
+                        <div />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bMHXii"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 UumnI"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Admin/Home Request Activity 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 bFbXcz"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-ksYbfQ esVSQo"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-hmzhuo iMivzR"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 ilQJRt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 heuNb"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 koruWX"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 gnhahW"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 cAiVuK"
+                    size="xlarge"
+                  >
+                    Request Activity
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 kqgPKc"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 ewdMfA"
+                  >
+                    <div
+                      className="recharts-responsive-container"
+                      id="undefined"
+                      style={
+                        Object {
+                          "height": "100%",
+                          "maxHeight": undefined,
+                          "minHeight": undefined,
+                          "minWidth": undefined,
+                          "width": "99%",
+                        }
+                      }
+                    >
+                      <div />
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 cRWRls"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 evOHzY"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hfipjf"
+                      >
+                        Average resolve time
+                      </span>
+                      <span
+                        className="StyledText-sc-1sadyjn-0 bjodWp"
+                        size="32px"
+                      >
+                        20
+                         days
+                      </span>
+                      <span
+                        className="StyledText-sc-1sadyjn-0 dxiQWE"
+                        size="small"
+                      >
+                        Average over pervious 30 days
+                      </span>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 aIBHL"
+                    >
+                      <span
+                        className="StyledText-sc-1sadyjn-0 hfipjf"
+                      >
+                        Total overdue requests
+                      </span>
+                      <span
+                        className="StyledText-sc-1sadyjn-0 iJJRMG"
+                        size="32px"
+                      >
+                        4
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bMHXii"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 UumnI"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Admin/Home Resolved Requests 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 bFbXcz"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-ksYbfQ esVSQo"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-hmzhuo iMivzR"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 ilQJRt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 heuNb"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 koruWX"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 joWaYa"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 koruWX"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 cAiVuK"
+                      size="xlarge"
+                    >
+                      Resolved Requests
+                    </span>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jmYunQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 euLFid sc-bwzfXH dAZlxm"
+                      disabled={false}
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onKeyDown={[Function]}
+                      tabIndex={0}
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                        disabled={false}
+                        href={null}
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        rel={null}
+                        target={null}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 Olwon"
+                        >
+                          1W
+                        </span>
+                      </button>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 euLFid sc-bwzfXH dAZlxm"
+                      disabled={false}
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onKeyDown={[Function]}
+                      tabIndex={0}
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                        disabled={false}
+                        href={null}
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        rel={null}
+                        target={null}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 dKkNJs"
+                        >
+                          1M
+                        </span>
+                      </button>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 euLFid sc-bwzfXH dAZlxm"
+                      disabled={false}
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onKeyDown={[Function]}
+                      tabIndex={0}
+                    >
+                      <button
+                        className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                        disabled={false}
+                        href={null}
+                        onBlur={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        rel={null}
+                        target={null}
+                        type="button"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 Olwon"
+                        >
+                          1Y
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 edPNvr"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jmYunQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 jWJuL"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jIWsku"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 kItbIo"
+                        >
+                          Download
+                        </span>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 ddtIah"
+                          size="large"
+                        >
+                          7
+                        </span>
+                      </div>
+                      <div
+                        className="recharts-responsive-container"
+                        id="undefined"
+                        style={
+                          Object {
+                            "height": "100%",
+                            "maxHeight": undefined,
+                            "minHeight": undefined,
+                            "minWidth": undefined,
+                            "width": "99%",
+                          }
+                        }
+                      >
+                        <div />
+                      </div>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 clmOzX"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jIWsku"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 kItbIo"
+                        >
+                          Delete
+                        </span>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 gmAEwJ"
+                          size="large"
+                        >
+                          7
+                        </span>
+                      </div>
+                      <div
+                        className="recharts-responsive-container"
+                        id="undefined"
+                        style={
+                          Object {
+                            "height": "100%",
+                            "maxHeight": undefined,
+                            "minHeight": undefined,
+                            "minWidth": undefined,
+                            "width": "99%",
+                          }
+                        }
+                      >
+                        <div />
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 jmYunQ"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 htWCPS"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jIWsku"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 kItbIo"
+                        >
+                          Lookup
+                        </span>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 exogXM"
+                          size="large"
+                        >
+                          7
+                        </span>
+                      </div>
+                      <div
+                        className="recharts-responsive-container"
+                        id="undefined"
+                        style={
+                          Object {
+                            "height": "100%",
+                            "maxHeight": undefined,
+                            "minHeight": undefined,
+                            "minWidth": undefined,
+                            "width": "99%",
+                          }
+                        }
+                      >
+                        <div />
+                      </div>
+                    </div>
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 bwbiQr"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 jIWsku"
+                      >
+                        <span
+                          className="StyledText-sc-1sadyjn-0 kItbIo"
+                        >
+                          Do not sell
+                        </span>
+                        <span
+                          className="StyledText-sc-1sadyjn-0 exogXM"
+                          size="large"
+                        >
+                          7
+                        </span>
+                      </div>
+                      <div
+                        className="recharts-responsive-container"
+                        id="undefined"
+                        style={
+                          Object {
+                            "height": "100%",
+                            "maxHeight": undefined,
+                            "minHeight": undefined,
+                            "minWidth": undefined,
+                            "width": "99%",
+                          }
+                        }
+                      >
+                        <div />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bMHXii"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 UumnI"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
 exports[`Storyshots Screens/Admin/Integrations/Data Requests Connection missing 1`] = `
 <div
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
