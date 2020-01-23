@@ -56,6 +56,7 @@ ContactSection.propTypes = {
 const Home = ({
   companyName,
   onRequestForm,
+  onDoNotSell,
   onExisting,
   companySettings = {},
   companyContactInfo = {},
@@ -86,6 +87,13 @@ const Home = ({
               primary
               onClick={onRequestForm}
               label={<FormattedText id="home.btn.request" color="light-1" />}
+            />
+            <Button
+              primary
+              onClick={onDoNotSell}
+              label={
+                <FormattedText id="home.btn.do-not-sell" color="light-1" />
+              }
             />
             <Button
               onClick={onExisting}
@@ -140,6 +148,7 @@ const Home = ({
 
 Home.propTypes = {
   onRequestForm: PropTypes.func.isRequired,
+  onDoNotSell: PropTypes.func.isRequired,
   onExisting: PropTypes.func.isRequired,
   companyName: PropTypes.string.isRequired,
   companySettings: PropTypes.shape({

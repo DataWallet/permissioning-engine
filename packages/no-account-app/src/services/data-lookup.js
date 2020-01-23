@@ -62,6 +62,8 @@ export function sendRequestForm(formData, callback = CONFIRM_URL) {
   return post(`/request?callback=${encodeURIComponent(callback)}`, formData);
 }
 
+export function sendDoNotSellForm() {}
+
 export function askEmailVerification(id, email, callback = CONFIRM_URL) {
   return post(`/verify?callback=${encodeURIComponent(callback)}`, {id, email});
 }

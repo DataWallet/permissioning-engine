@@ -28,6 +28,7 @@
   "email.btn.outlook": "Outlook",
   "email.primary": "Use your primary email to check in on the progress of your request.",
   "email.subtitle": "We need your email to check if we have data associated with it. You’ll need to verify each email address you send us.",
+  "do-not-sell.subtitle": "Enter your email address to finish you Do Not Sell request. After this, none of your data associated with your email address will be sold.",
   "email.title": "Email address",
   "existing.btn.cancel": "Cancel",
   "existing.btn.continue": "Continue",
