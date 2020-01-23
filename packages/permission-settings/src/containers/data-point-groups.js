@@ -1,5 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {withRouter} from 'react-router';
+import * as R from 'ramda';
 import ManageDataDetails, {
   ManageDataDetailsPlaceholder,
 } from '@datawallet/ui/screens/manage-data-details';
@@ -89,6 +90,8 @@ function DataPointGroupsContainer({
                 description,
                 dataPointGroups,
                 isOptedIn,
+                txDetails,
+                createdAt,
               }) => ({
                 dataPointGroups,
                 isToggleable: !isShare,
@@ -98,6 +101,24 @@ function DataPointGroupsContainer({
                 shortDescription: description,
                 optedIn: isOptedIn,
                 fetching: businessCategoriesInProgress.includes(id),
+                txDetailsParams: {
+                  blockChainMessage: R.path(['msg'], txDetails),
+                  blockChainMessageParams: [
+                    {
+                      description: name,
+                      name: 'businessCategoryId',
+                      value: id,
+                    },
+                    {
+                      description: 'Your Blockchain ID',
+                      name: 'sender',
+                      value: R.path(['params', 'sender'], txDetails),
+                    },
+                  ],
+                  blockNumber: R.path(['blockNumber'], txDetails),
+                  date: new Date(createdAt).toLocaleString(),
+                  transactionHash: R.path(['hash'], txDetails),
+                },
               }),
             )}
           />
