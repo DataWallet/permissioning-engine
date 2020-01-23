@@ -10,7 +10,6 @@ import {decrypt} from 'eciesjs';
 import User from '../../state/user';
 import Company from '../../state/company';
 import Activity from '../../state/activity';
-import DataPointGroups from '../../state/data-point-groups';
 
 function importBlob(fs, blob) {
   return new Promise((resolve, reject) => {
@@ -78,17 +77,7 @@ async function handleDownloadClick(
   downloadBlob(resultBlob, 'data-download.zip');
 }
 
-function findDataPointGroupName(dataPointGroups) {
-  return id => {
-    const group = (dataPointGroups || []).find(x => x.id === id);
-    if (!group) {
-      return null;
-    }
-    return group.name;
-  };
-}
-
-function makeDescription({activity, name, dataPointGroups, companyName}) {
+function makeDescription({activity, name, companyName}) {
   if (name === 'sender') {
     return 'Your Blockchain ID';
   }
@@ -96,9 +85,7 @@ function makeDescription({activity, name, dataPointGroups, companyName}) {
     return activity.useCase;
   }
   if (name === 'dataPointGroupIds') {
-    return activity.dataPointGroups
-      .map(findDataPointGroupName(dataPointGroups))
-      .join(', ');
+    return activity.dataPointGroups.map(x => x.name).join(', ');
   }
   if (name === 'dataPointGroupRequestId') {
     return 'ID of your request';
@@ -119,10 +106,6 @@ export default function() {
   const {publicData} = Company.useContainer();
   const {emails, fetchPrivateKey} = User.useContainer();
   const {fetch, fetching, activity} = Activity.useContainer();
-  const {
-    fetch: fetchDataPointGroups,
-    dataPointGroups,
-  } = DataPointGroups.useContainer();
   const [downloadMap, setDownloading] = useState({});
 
   async function onDownloadClick(a) {
@@ -147,8 +130,7 @@ export default function() {
 
   useEffect(() => {
     fetch();
-    fetchDataPointGroups();
-  }, [fetch, fetchDataPointGroups]);
+  }, [fetch]);
 
   if (fetching && !activity) {
     return (
@@ -177,16 +159,15 @@ export default function() {
               description: makeDescription({
                 name,
                 activity: a,
-                dataPointGroups,
                 companyName: (publicData || {}).name,
               }),
               name,
-              value,
+              value: Array.isArray(value) ? `[${value.join(', ')}]` : value,
             }),
           ),
           blockNumber: a.txDetails.blockNumber,
           date: a.date,
-          transactionHash: a.hash,
+          transactionHash: a.hash || a.txDetails.hash,
           useCaseId: a.useCaseId,
           useCaseName: a.useCase,
         },
