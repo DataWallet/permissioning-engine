@@ -4,18 +4,23 @@ import {withRouter} from 'react-router-dom';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import * as R from 'ramda';
 import DataRequest from '@datawallet/ui/components/dashboard/integrations/data-request';
+import DoNotSell from '@datawallet/ui/components/dashboard/integrations/do-not-sell';
 import {
   DeletionRequests,
   LookupRequests,
   DownloadRequests,
 } from '@datawallet/ui/components/dashboard/integrations/data-request/providers/trello';
+import DoNotSellTab from '@datawallet/ui/components/dashboard/integrations/do-not-sell/providers/trello';
 import usePrevious from '@datawallet/ui/hooks/use-previous';
 import User from '../../state/user';
 import Trello from '../../state/providers/trello';
-import {DATA_REQUESTS_INTEGRATIONS} from '../../utils/integrations';
+import {
+  DATA_REQUESTS_INTEGRATIONS,
+  DO_NOT_SELL_INTEGRATIONS,
+} from '../../utils/integrations';
 
 function TrelloProvider({match: {params}, onSave, onRemove}) {
-  const {requestType} = params;
+  const {requestType, integrationType} = params;
   const {user} = User.useContainer();
   const {
     saving,
@@ -146,15 +151,30 @@ function TrelloProvider({match: {params}, onSave, onRemove}) {
     }
   }
 
-  const Components = {
-    [ACTIONS.DOWNLOAD]: DownloadRequests,
-    [ACTIONS.DELETE]: DeletionRequests,
-    [ACTIONS.LOOKUP]: LookupRequests,
+  const trelloConfiguration = {
+    requests: {
+      Container: DataRequest,
+      config: DATA_REQUESTS_INTEGRATIONS.trello,
+      tabs: {
+        [ACTIONS.DOWNLOAD]: DownloadRequests,
+        [ACTIONS.DELETE]: DeletionRequests,
+        [ACTIONS.LOOKUP]: LookupRequests,
+      },
+    },
+    sale: {
+      Container: DoNotSell,
+      config: DO_NOT_SELL_INTEGRATIONS.trello,
+      tabs: {
+        [ACTIONS.DO_NOT_SELL]: DoNotSellTab,
+      },
+    },
   };
 
+  const {Container, config, tabs} = trelloConfiguration[integrationType];
+
   return (
-    <DataRequest
-      {...DATA_REQUESTS_INTEGRATIONS.trello}
+    <Container
+      {...config}
       onSave={!canSave ? null : onSaveIntegration}
       requestType={requestType}
       apiSettings={allApiSettings}
@@ -163,18 +183,21 @@ function TrelloProvider({match: {params}, onSave, onRemove}) {
       }
     >
       <Route
-        path="/integrations/requests/trello/:requestType?"
+        path={`/integrations/${integrationType}/trello/:requestType?`}
         render={({match}) => {
-          const Component = Components[match.params.requestType];
-          if (!Component) {
+          const Tab = tabs[match.params.requestType];
+
+          if (!Tab) {
             return (
               <Redirect
-                to={`/integrations/requests/trello/${ACTIONS.DOWNLOAD}`}
+                to={`/integrations/${integrationType}/trello/${
+                  Object.keys(tabs)[0]
+                }`}
               />
             );
           }
           return (
-            <Component
+            <Tab
               onChange={onChange}
               boards={boards}
               lists={lists}
@@ -189,7 +212,7 @@ function TrelloProvider({match: {params}, onSave, onRemove}) {
           );
         }}
       />
-    </DataRequest>
+    </Container>
   );
 }
 

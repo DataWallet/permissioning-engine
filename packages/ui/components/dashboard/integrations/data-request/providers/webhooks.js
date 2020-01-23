@@ -6,7 +6,8 @@ import ClipboardField from '../../../../clipboard';
 import FormField from '../../../../form-field';
 import FormattedText from '../../../../formatted-text';
 
-import {Section, DataCategoryDescription} from './common';
+import {Section} from '../../common';
+import {DataCategoryDescription} from './common';
 
 const DownloadBaseId = `integrations.providers.webhooks.download`;
 

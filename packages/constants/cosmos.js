@@ -30,6 +30,7 @@ export const USE_CASE_STATUSES = {
  * DOWNLOAD: 'download'
  * LOOKUP: 'lookup'
  * PERMISSIONS: 'permissions'
+ * DO_NOT_SELL: 'sale'
  * }} ACTIONS
  */
 export const ACTIONS = {
@@ -37,6 +38,7 @@ export const ACTIONS = {
   DOWNLOAD: 'download',
   LOOKUP: 'lookup',
   PERMISSIONS: 'permissions',
+  DO_NOT_SELL: 'sale',
 };
 
 export const USE_CASE_ACTIONS = {
@@ -49,6 +51,7 @@ export const ACTION_NOUNS = {
   [ACTIONS.DOWNLOAD]: 'download',
   [ACTIONS.LOOKUP]: 'lookup',
   [ACTIONS.PERMISSIONS]: 'permissions',
+  [ACTIONS.DO_NOT_SELL]: 'do-not-sell',
 };
 
 export const DUMMY_USER = {
