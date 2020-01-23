@@ -9,6 +9,7 @@ test('valid message', t => {
     optIn: true,
     useCaseId: 'use-case-id',
     userId: 'user-id',
+    choiceId: 'choice-id',
   };
 
   const report = UserChoiceChange.validate({body});
@@ -22,7 +23,7 @@ test('missing fields', t => {
   const report = UserChoiceChange.validate({body});
 
   t.true(report.hasErrors);
-  t.is(report.errors.length, 4);
+  t.is(report.errors.length, 5);
 });
 
 test('valid schema', t => {

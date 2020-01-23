@@ -51,6 +51,7 @@ test('opt out produces correct cosmos message', t => {
 });
 
 test('handles a choice change', async t => {
+  const choiceId = 'choice-id';
   const userId = 'xxx';
   const companyId = 'yyy';
   const correlationId = 'zzz';
@@ -100,6 +101,7 @@ test('handles a choice change', async t => {
   const reject = sinon.spy();
 
   const message = UserChoiceChange.serialize({
+    choiceId,
     userId,
     companyId,
     useCaseId,
@@ -119,6 +121,7 @@ test('handles a choice change', async t => {
   t.true(send.called);
   t.deepEqual(
     CosmosUserChoiceChangeOk.serialize({
+      choiceId,
       userId,
       companyId,
       correlationId,

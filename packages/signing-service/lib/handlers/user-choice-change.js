@@ -38,6 +38,7 @@ export default async function handleUserChoiceChange(
     userId,
     email,
     choiceId,
+    useAdminWallet,
   } = UserChoiceChange.parse({
     body,
   });
@@ -50,7 +51,8 @@ export default async function handleUserChoiceChange(
 
   let txHash;
   try {
-    txHash = await sendSignedMessage(message, wallet);
+    const args = useAdminWallet ? [message] : [message, wallet];
+    txHash = await sendSignedMessage(...args);
   } catch (e) {
     log.error(
       new Error(

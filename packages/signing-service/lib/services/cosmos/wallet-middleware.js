@@ -32,13 +32,13 @@ export default async function walletMiddleware(
   );
 
   try {
-    await sendSignedMessage([
+    await sendSignedMessage(
       MsgSetUserIdentity({
         user: userId,
         address: newWallet.cosmosAddress,
         disabled: false,
       }),
-    ]);
+    );
   } catch (e) {
     log.error(e);
   }
