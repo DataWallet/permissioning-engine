@@ -18,6 +18,7 @@ function DataPointGroupsContainer({
 }) {
   const {
     businessCategories,
+    businessCategoriesInProgress,
     error,
     fetch: fetchBusinessCategories,
     fetching,
@@ -96,6 +97,7 @@ function DataPointGroupsContainer({
                 id,
                 shortDescription: description,
                 optedIn: isOptedIn,
+                fetching: businessCategoriesInProgress.includes(id),
               }),
             )}
           />
