@@ -164,12 +164,14 @@ function getRequestTypeWhere(filters) {
 
 function getOptInWhere(filters) {
   let optInWhere = '';
-  const typeFilters = filters && filters.types && filters.types.split(',');
+  const typeFilters =
+    (filters && filters.types && filters.types.split(',')) || [];
   const statusFilters =
-    filters && filters.statuses && filters.statuses.split(',');
+    (filters && filters.statuses && filters.statuses.split(',')) || [];
 
   const shouldFilterOutPermissions =
-    (statusFilters.length && !statusFilters.includes('ok')) || filters.dueIn;
+    (statusFilters && statusFilters.length && !statusFilters.includes('ok')) ||
+    filters.dueIn;
 
   if (shouldFilterOutPermissions) {
     // declined doesn't make sense for use-cases AFAIK
@@ -198,7 +200,7 @@ function getOptInWhere(filters) {
 
 function getStatusWhere(filters) {
   const statusFilters =
-    filters && filters.statuses && filters.statuses.split(',');
+    (filters && filters.statuses && filters.statuses.split(',')) || [];
   const statuses = [];
 
   if (statusFilters.includes('ok')) {
@@ -492,8 +494,8 @@ export async function getOpenRequests({companyId}) {
     [companyId],
   );
   return result.rows.map(r => ({
-    daysUntilDue: r.days_until_due,
-    count: r.count,
+    daysUntilDue: Number(r.days_until_due),
+    count: Number(r.count),
   }));
 }
 

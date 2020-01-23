@@ -40,6 +40,14 @@ export function useActivity() {
   const [activity, setActivity] = useState(DEFAULT);
   const [fetching, setFetching] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [dueRequestCounts, setDueRequstCounts] = useState([]);
+  const [deleteRequests, setDeleteRequest] = useState([]);
+  const [downloadRequests, setDownloadRequest] = useState([]);
+  const [lookupRequests, setLookupRequest] = useState([]);
+  const [resolvedDeleteRequests, setResolvedDeleteRequest] = useState([]);
+  const [resolvedDownloadRequests, setResolvedDownloadRequest] = useState([]);
+  const [resolvedLookupRequests, setResolvedLookupRequest] = useState([]);
+  const [averageResolveTime, setAverageResolveTime] = useState(null);
 
   useEffect(() => {
     if (!authenticated && Object.keys(activity).length) {
@@ -72,18 +80,18 @@ export function useActivity() {
     const response = await fetch('/activity/due_request_counts');
     const result = await response.json();
     if (response.ok) {
-      return result;
+      setDueRequstCounts(result);
     }
-    throw new Error(result.error);
   }, [fetch]);
 
   const fetchAverageResolveTime = useCallback(async () => {
     const response = await fetch('/activity/average_resolve_time');
     const result = await response.json();
     if (response.ok) {
-      return result;
+      setAverageResolveTime(result);
+    } else {
+      throw new Error(result.error);
     }
-    throw new Error(result.error);
   }, [fetch]);
 
   const fetchIncomingRequestsTimeline = useCallback(
@@ -95,9 +103,23 @@ export function useActivity() {
       );
       const result = await response.json();
       if (response.ok) {
-        return result;
+        switch (type) {
+          case 'download':
+            setDownloadRequest(result);
+            break;
+
+          case 'delete':
+            setDeleteRequest(result);
+            break;
+          case 'lookup':
+            setLookupRequest(result);
+            break;
+          default:
+            break;
+        }
+      } else {
+        throw new Error(result.error);
       }
-      throw new Error(result.error);
     },
     [fetch],
   );
@@ -111,9 +133,23 @@ export function useActivity() {
       );
       const result = await response.json();
       if (response.ok) {
-        return result;
+        switch (type) {
+          case 'download':
+            setResolvedDownloadRequest(result);
+            break;
+
+          case 'delete':
+            setResolvedDeleteRequest(result);
+            break;
+          case 'lookup':
+            setResolvedLookupRequest(result);
+            break;
+          default:
+            break;
+        }
+      } else {
+        throw new Error(result.error);
       }
-      throw new Error(result.error);
     },
     [fetch],
   );
@@ -175,11 +211,19 @@ export function useActivity() {
     fetching,
     clearActivity,
     fetchDueRequestCounts,
+    dueRequestCounts,
+    deleteRequests,
+    downloadRequests,
+    resolvedDeleteRequests,
+    resolvedDownloadRequests,
+    resolvedLookupRequests,
+    lookupRequests,
     fetchAverageResolveTime,
     fetchIncomingRequestsTimeline,
     fetchResolvedRequestsTimeline,
     exportActivity,
     exporting,
+    averageResolveTime,
   };
 }
 
