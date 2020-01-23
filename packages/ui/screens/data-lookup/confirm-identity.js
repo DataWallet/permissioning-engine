@@ -210,9 +210,13 @@ const ConfirmIdentity = ({
                       },
                     ]}
                     value={requestType}
-                    onChange={event => setRequestType(event.target.value)}
+                    onChange={event => {
+                      if (signed) {
+                        setRequestType(event.target.value);
+                      }
+                    }}
                   >
-                    {(option, {checked, disabled}) => (
+                    {(option, {checked}) => (
                       <Box
                         direction="row"
                         pad={{vertical: 'medium'}}
@@ -222,8 +226,8 @@ const ConfirmIdentity = ({
                         <RadioButton
                           color="primary"
                           checked={checked}
-                          disabled={disabled}
-                          onChange={() => setRequestType(option.value)}
+                          disabled={option.disabled}
+                          onSelect={() => setRequestType(option.value)}
                           size="20px"
                         />
                         <FormattedText id={option.id} />

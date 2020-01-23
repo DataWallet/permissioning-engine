@@ -4,11 +4,8 @@ import styled from 'styled-components';
 import {RadialSelected, Radial} from 'grommet-icons';
 
 function cursorStyle({readOnly, disabled}) {
-  if (readOnly) {
+  if (readOnly || disabled) {
     return 'not-allowed';
-  }
-  if (disabled) {
-    return 'progress';
   }
   return 'pointer';
 }
@@ -63,7 +60,7 @@ const StyledRadioButton = styled.input.attrs(({readOnly, disabled}) => ({
 export default function RadioButton({
   checked,
   color,
-  onChange,
+  onSelect,
   disabled,
   readOnly,
   size,
@@ -75,12 +72,13 @@ export default function RadioButton({
       readOnly={readOnly}
       size={size}
       color={color}
+      onClick={readOnly || disabled ? null : onSelect}
     >
       <StyledRadioButton
-        type="RadioButton"
+        type="radio"
         disabled={disabled}
         readOnly={readOnly}
-        onChange={readOnly || disabled ? null : onChange}
+        checked={checked}
       />
       {checked && <RadialSelected />}
       {!checked && <Radial />}
@@ -97,7 +95,7 @@ RadioButton.defaultProps = {
 RadioButton.propTypes = {
   checked: bool.isRequired,
   disabled: bool,
-  onChange: func.isRequired,
+  onSelect: func.isRequired,
   readOnly: bool,
   color: string.isRequired,
   size: string,

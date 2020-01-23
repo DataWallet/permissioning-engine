@@ -15225,27 +15225,28 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                             checked={false}
                             className="sc-gisBJw girxMX"
                             color="primary"
-                            disabled={false}
+                            disabled={true}
+                            onClick={null}
                             readOnly={false}
                             size="20px"
                             style={
                               Object {
-                                "cursor": "pointer",
+                                "cursor": "not-allowed",
                                 "opacity": 1,
                               }
                             }
                           >
                             <input
+                              checked={false}
                               className="sc-kjoXOD etiMAc"
-                              disabled={false}
-                              onChange={[Function]}
+                              disabled={true}
                               readOnly={false}
                               style={
                                 Object {
-                                  "cursor": "pointer",
+                                  "cursor": "not-allowed",
                                 }
                               }
-                              type="RadioButton"
+                              type="radio"
                             />
                             <svg
                               aria-label="Radial"
@@ -15306,27 +15307,28 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                             checked={false}
                             className="sc-gisBJw girxMX"
                             color="primary"
-                            disabled={false}
+                            disabled={true}
+                            onClick={null}
                             readOnly={false}
                             size="20px"
                             style={
                               Object {
-                                "cursor": "pointer",
+                                "cursor": "not-allowed",
                                 "opacity": 1,
                               }
                             }
                           >
                             <input
+                              checked={false}
                               className="sc-kjoXOD etiMAc"
-                              disabled={false}
-                              onChange={[Function]}
+                              disabled={true}
                               readOnly={false}
                               style={
                                 Object {
-                                  "cursor": "pointer",
+                                  "cursor": "not-allowed",
                                 }
                               }
-                              type="RadioButton"
+                              type="radio"
                             />
                             <svg
                               aria-label="Radial"
@@ -15387,27 +15389,28 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                             checked={false}
                             className="sc-gisBJw girxMX"
                             color="primary"
-                            disabled={false}
+                            disabled={true}
+                            onClick={null}
                             readOnly={false}
                             size="20px"
                             style={
                               Object {
-                                "cursor": "pointer",
+                                "cursor": "not-allowed",
                                 "opacity": 1,
                               }
                             }
                           >
                             <input
+                              checked={false}
                               className="sc-kjoXOD etiMAc"
-                              disabled={false}
-                              onChange={[Function]}
+                              disabled={true}
                               readOnly={false}
                               style={
                                 Object {
-                                  "cursor": "pointer",
+                                  "cursor": "not-allowed",
                                 }
                               }
-                              type="RadioButton"
+                              type="radio"
                             />
                             <svg
                               aria-label="Radial"
