@@ -17,8 +17,6 @@ export const dataPointGroup = row => {
     name: row.name,
     ccpaPiTag: row.ccpa_pi_tag,
     requiredMessage: row.required_message,
-    buyers: row.buyers || [],
-    shares: row.shares || [],
     externalId: row.external_id,
     description: row.description,
     displayOrder: row.displayOrder,
@@ -38,8 +36,6 @@ export async function create(
     externalId,
     displayOrder,
     requiredMessage,
-    buyers,
-    shares,
   },
   query = defaultQuery,
 ) {
@@ -53,9 +49,7 @@ export async function create(
         ccpa_pi_tag,
         external_id,
         display_order,
-        required_message,
-        buyers,
-        shares
+        required_message
       ) VALUES (
         $1,
         $2,
@@ -64,9 +58,7 @@ export async function create(
         $5,
         $6,
         $7,
-        $8,
-        $9,
-        $10
+        $8
       ) RETURNING *`,
     [
       publicId,
@@ -77,8 +69,6 @@ export async function create(
       externalId,
       displayOrder,
       requiredMessage,
-      buyers,
-      shares,
     ],
   );
 
@@ -102,46 +92,23 @@ export async function addToUseCase(
   );
 }
 
-export async function getDataPointGroups(
-  {companyId, userId},
-  query = defaultQuery,
-) {
+export async function getDataPointGroups({companyId}, query = defaultQuery) {
   const result = await query(
-    `SELECT DISTINCT ON (dpg.public_id)
-            dpg.id,
+    `
+      SELECT dpg.id,
             dpg.public_id,
             dpg.name,
             dpg.description,
             dpg.ccpa_pi_tag,
             dpg.external_id,
-            dpg.buyers,
-            dpg.shares,
             dpg.display_order,
             dpg.required_message,
-            c.is_opted_in,
-            jsonb_agg(to_jsonb(ds)) as data_sources,
-            jsonb_agg(
-              json_build_object(
-                'id', bc.id,
-                'name', bc.name,
-                'business_category_type', bc_dpg.business_category_type,
-                'public_id', bc.public_id
-              )
-            ) as business_categories
-       FROM ${postgresSchema}data_point_groups dpg
-              LEFT OUTER JOIN ${postgresSchema}choices c
-                  ON (
-                    c.choosable_public_id = dpg.public_id
-                    AND c.user_id = $2
-                  )
-              JOIN ${postgresSchema}data_point_groups_data_sources dpg_ds
-                  ON dpg.id = dpg_ds.data_point_group_id
-              JOIN ${postgresSchema}data_sources ds
-                  ON ds.id = dpg_ds.data_source_id
-              JOIN ${postgresSchema}business_categories_data_point_groups bc_dpg
-                  ON dpg.id = bc_dpg.data_point_group_id
-              JOIN ${postgresSchema}business_categories bc
-                  ON bc.id = bc_dpg.business_category_id
+            jsonb_agg(to_jsonb(ds)) as data_sources
+      FROM ${postgresSchema}data_point_groups dpg
+      JOIN ${postgresSchema}data_point_groups_data_sources dpg_ds
+        ON dpg.id = dpg_ds.data_point_group_id
+      JOIN ${postgresSchema}data_sources ds
+        ON ds.id = dpg_ds.data_source_id
       WHERE dpg.version_id = (
         SELECT versions.id
           FROM ${postgresSchema}versions
@@ -149,22 +116,16 @@ export async function getDataPointGroups(
          ORDER BY created_at DESC
          LIMIT 1
       )
-        AND c.choosable_type_id = 'business_category' OR c.choosable_type_id is NULL
       GROUP BY (
         dpg.id,
         dpg.public_id,
         dpg.name,
         dpg.description,
-        dpg.ccpa_pi_tag,
-        dpg.external_id,
-        dpg.buyers,
-        dpg.shares,
-        dpg.display_order,
-        dpg.required_message,
-        c.is_opted_in
+        dpg.display_order
       )
-      ORDER BY dpg.public_id, dpg.display_order`,
-    [companyId, userId],
+      ORDER BY display_order
+    `,
+    [companyId],
   );
 
   return result.rows.map(dataPointGroup);
