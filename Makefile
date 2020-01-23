@@ -46,7 +46,7 @@ db-import: dumps
 .PHONY: create-test-company
 create-test-company:
 	@echo Creating test company...
-	@$(psql_dev) -d $(db_name) -c 'INSERT INTO "${admin_service_schema}"."companies" (id, name) VALUES ('\''00000000-0000-0000-0000-000000000000'\'', '\''Datawallet'\'')'
+	@$(psql_dev) -d $(db_name) -c 'INSERT INTO admin_service.companies (id, name) VALUES ('\''00000000-0000-0000-0000-000000000000'\'', '\''Datawallet'\'')'
 	@$(psql_dev) -d $(db_name) -c 'INSERT INTO "${signing_service_schema}"."clusters" ("company_id","cosmos_rest_url") VALUES ('\''00000000-0000-0000-0000-000000000000'\'', '\''http://localhost:1317'\'')'
 
 # -----------------------------------------------------------------------------

@@ -5,13 +5,7 @@ import FormattedText from '../../formatted-text';
 
 function ActivityHeader({name, displayName}) {
   return (
-    <TableCell
-      border={{
-        side: 'top',
-        color: 'light-3',
-      }}
-      pad="medium"
-    >
+    <TableCell pad="medium">
       <FormattedText
         id={`activity.table.header.${name}`}
         defaultMessage={displayName}

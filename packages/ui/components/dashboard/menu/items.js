@@ -115,8 +115,8 @@ export default function MenuItems({
             pad={{left: 'medium', vertical: 'medium'}}
             width="240px"
           >
-            <MenuLink to="/reports">
-              <FormattedText id="menu.reports" defaultMessage="Reports" />
+            <MenuLink to="/home">
+              <FormattedText id="menu.home" defaultMessage="Home" />
             </MenuLink>
             <MenuLink to="/permissions">
               <FormattedText
