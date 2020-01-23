@@ -199,13 +199,17 @@ test-all-builds: deps
 all-frontends: deps
 	node -r esm development/server.js;
 
-.PHONE: all-services-and-cosmos
+.PHONY: all-services-and-cosmos
 all-services-and-cosmos: deps
 	$(MAKE) clean-containers
 	cd packages/cosmos-blockchain && $(MAKE) docker-detach
 	sleep 15 # We wait so that the correct sequence number is returned for the cosmos address
 	node -r esm scripts/demo-roles
 	$(MAKE) all-services
+
+.PHONY: create-cosmos-roles
+create-cosmos-roles:
+	node -r esm scripts/demo-roles
 
 # -----------------------------------------------------------------------------
 # STORYBOOK
