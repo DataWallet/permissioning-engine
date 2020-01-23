@@ -7,6 +7,7 @@
  * DOWNLOAD_READY: 'download-ready'
  * DELETED: 'deleted'
  * ERROR: 'error'
+ * ACKNOWLEDGED: 'acknowledged'
  * }} STATUSES
  */
 export const STATUSES = {
@@ -14,6 +15,7 @@ export const STATUSES = {
   NO_DATA_FOUND: 'no-data-found',
   DATA_FOUND: 'data-found',
   DOWNLOAD_READY: 'download-ready',
+  ACKNOWLEDGED: 'acknowledged',
   DELETED: 'deleted',
   ERROR: 'error',
 };

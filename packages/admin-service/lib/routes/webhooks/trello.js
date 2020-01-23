@@ -181,6 +181,11 @@ const ACTION_SETTINGS_MAP = {
     'selectedFailureList',
     'selectedErrorList',
   ],
+  [ACTIONS.DO_NOT_SELL]: [
+    'selectedInitialList',
+    'selectedFinalList',
+    'selectedErrorList',
+  ],
 };
 /**
  * @param {{
@@ -444,6 +449,40 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
       info.listIdName === 'selectedSuccessList'
         ? STATUSES.DOWNLOAD_READY
         : STATUSES.NO_DATA_FOUND,
+    externalId: info.externalId,
+  });
+
+  return end();
+});
+
+webhooks.head(`/do-not-sell-complete/:companyId`, (req, res) =>
+  res.status(200).send(),
+);
+webhooks.post(`/do-not-sell-complete/:companyId`, async (req, res) => {
+  const end = () => res.status(204).send();
+  const {companyId} = req.params;
+
+  const info = await getInformation({
+    companyId,
+    action: ACTIONS.DO_NOT_SELL,
+    body: req.body,
+  });
+
+  if (!info) {
+    return end();
+  }
+
+  await send(
+    UpdateRequestStatus.serialize({
+      ...info,
+      status: STATUSES.ACKNOWLEDGED,
+    }),
+  );
+
+  await fulfillPendingRequest(info.externalId);
+  await updateRequest({
+    correlationId: info.correlationId,
+    status: STATUSES.ACKNOWLEDGED,
     externalId: info.externalId,
   });
 
