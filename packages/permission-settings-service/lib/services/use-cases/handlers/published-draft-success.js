@@ -208,7 +208,6 @@ export default async function handlePublishedDraftSuccess(
   {accept, reject},
   {log},
 ) {
-  console.log(JSON.stringify(message, null, 2));
   const report = PublishedDraftSuccess.validate(message);
   if (report.hasErrors) {
     const errorMessage = `Invalid PublishedDraftSuccess message: ${report.toString()}`;
