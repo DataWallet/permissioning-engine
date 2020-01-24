@@ -26,6 +26,7 @@ export default async function handleNewRequest(
     companyId,
     dataPointGroupIds,
     lookupData,
+    email,
     requestId,
     type,
     userId,
@@ -70,6 +71,7 @@ export default async function handleNewRequest(
     payload: {
       dataPointGroupIds: dataPointGroupIds || [],
       lookupData: lookupData || {},
+      email,
     },
     txDetails,
     correlationId,

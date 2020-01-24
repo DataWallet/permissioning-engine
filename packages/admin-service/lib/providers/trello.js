@@ -398,6 +398,18 @@ function createCard({accessToken, idList, name, desc, due}) {
   });
 }
 
+function formatDataPoints(dataPoints) {
+  return dataPoints
+    .map(
+      ({name, externalId, id}) =>
+        `
+- **${name}**
+- Data Object ID in _your_ systems: \`${externalId || 'N/A'}\`
+- Datawallet Data Object ID: \`${id}\``,
+    )
+    .join('');
+}
+
 /**
  *
  * @param {{
@@ -407,6 +419,7 @@ function createCard({accessToken, idList, name, desc, due}) {
  * userId: string
  * dataPoints: import('../models/data-point-groups').DataPointGroups[]
  * lookupData?: {emails: string[], phones:[], addresses: any[]}
+ * email?: string
  * correlationId: string
  * }} param0
  */
@@ -416,6 +429,7 @@ export async function openTicket({
   companyId,
   userId,
   dataPoints,
+  email,
   lookupData,
   correlationId,
 }) {
@@ -440,33 +454,40 @@ export async function openTicket({
     lookupData && Object.keys(lookupData).length
       ? JSON.stringify(lookupData, null, 2)
       : '';
-  const ticketDescription = await renderTemplate(`trello-card-${noun}`, {
-    title: lookupDataString
-      ? `
-An anonymous user requested a full data lookup that should result in a data ${noun}:
 
-Here's a summary of the data they provided to help you find them:
+  let ticketPayload;
+  let anonymous = '';
+  if (action === ACTIONS.DO_NOT_SELL) {
+    ticketPayload = {
+      email,
+      dataPoints: formatDataPoints(dataPoints),
+    };
+    anonymous = 'anonymous-';
+  } else if (action === ACTIONS.LOOKUP) {
+    ticketPayload = {
+      lookupDataString,
+    };
+    anonymous = 'anonymous-';
+  } else {
+    // delete or download
+    ticketPayload = {
+      dataPoints: formatDataPoints(dataPoints),
+      userId,
+    };
+    if (lookupDataString) {
+      ticketPayload.lookupDataString = lookupDataString;
+      anonymous = 'anonymous-';
+    }
+  }
 
-\`\`\`json
-${lookupDataString}
-\`\`\`
-`
-      : `
-The user with id ${userId} has requested a data deletion for the following endpoints:
-`,
-    uploadLink: `${DATA_UPLOAD_FRONT_END_URL}/${requestId}`,
-    dataPoints: dataPoints
-      .map(
-        ({name, externalId, id}) =>
-          `
-- **${name}**
-  - Data Object ID in _your_ systems: \`${externalId || 'N/A'}\`
-  - Datawallet Data Object ID: \`${id}\``,
-      )
-      .join(''),
-    lookupData: lookupDataString,
-    now: new Date().toUTCString(),
-  });
+  const ticketDescription = await renderTemplate(
+    `trello-card-${anonymous}${noun}`,
+    {
+      ...ticketPayload,
+      uploadLink: `${DATA_UPLOAD_FRONT_END_URL}/${requestId}`,
+      now: new Date().toUTCString(),
+    },
+  );
 
   const request = await getByRequestId(requestId);
   if (request) {
@@ -511,4 +532,5 @@ export const getActionHandlers = () => ({
   [ACTIONS.DOWNLOAD]: openTicket,
   [ACTIONS.DELETE]: openTicket,
   [ACTIONS.LOOKUP]: openTicket,
+  [ACTIONS.DO_NOT_SELL]: openTicket,
 });

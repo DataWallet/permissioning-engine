@@ -351,6 +351,7 @@ export async function getTotalForFilters({companyId, filters, userId}) {
  *  action: string,
  *  dataPointGroupIds?: string[],
  *  lookupData?: {[x: string]: object},
+ *  email?: string,
  *  metadata?: {[x: string]: string},
  *  txHash: string,
  *  createdAt?: Date
@@ -365,6 +366,7 @@ export async function createRequest({
   action,
   dataPointGroupIds,
   lookupData,
+  email,
   metadata = {},
   txHash,
   createdAt,
@@ -379,6 +381,7 @@ export async function createRequest({
     action,
     dataPointGroupIds,
     lookupData,
+    email,
     metadata,
     status,
     createdAt: createdAt || date,
