@@ -10,6 +10,7 @@ import activityRoutes from './services/activity/routes';
 import choicesRoutes from './services/choices/routes';
 import dataPointGroupsRoutes from './services/data-point-groups/routes';
 import useCaseRoutes from './services/use-cases/routes';
+import businessCategoriesRoutes from './services/business-categories/routes';
 import requestRoutes from './services/requests/routes';
 import userRoutes from './services/user/routes';
 import * as config from './config';
@@ -49,6 +50,7 @@ createExpressApp({
   .then(app => {
     app.use('/permissions/data-point-groups', dataPointGroupsRoutes);
     app.use('/permissions/use-cases', useCaseRoutes);
+    app.use('/permissions/business-categories', businessCategoriesRoutes);
 
     app.use('/users', userRoutes);
 

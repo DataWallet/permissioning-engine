@@ -3,7 +3,7 @@ import {transformTuplesToParamTokens} from '@datawallet/common/node/postgres/ins
 
 import {postgresSchema} from '../../../config';
 import {dataSource} from './data-source';
-import {businessCategory} from './business-category';
+import {businessCategory} from '../../business-categories/models/business-category';
 
 export const dataPointGroup = row => {
   if (!row) {

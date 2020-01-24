@@ -1,5 +1,5 @@
 export async function getBusinessCategories(fetch) {
-  const response = await fetch('permissions/use-cases/business-categories');
+  const response = await fetch('permissions/business-categories');
   const result = await response.json();
   return result;
 }

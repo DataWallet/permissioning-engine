@@ -7,8 +7,6 @@ import {
   getOne as getCategory,
 } from './models/category';
 
-import {getAllByUserId as getBusinessCategories} from './models/business-category';
-
 import {
   getByCategoryId as getUseCasesByCategoryId,
   getAllByUserId as getAllUseCasesByUserId,
@@ -27,28 +25,6 @@ router
         userId,
       });
       res.json(useCases);
-    }),
-  )
-  .get(
-    '/business-categories',
-    wrapRoute(async (req, res) => {
-      const {companyId, userId} = req.user;
-      const [sale, share] = await Promise.all([
-        getBusinessCategories({
-          companyId,
-          userId,
-          type: 'buyers',
-        }),
-        getBusinessCategories({
-          companyId,
-          userId,
-          type: 'shares',
-        }),
-      ]);
-      res.json({
-        sale,
-        share,
-      });
     }),
   )
   .get(
