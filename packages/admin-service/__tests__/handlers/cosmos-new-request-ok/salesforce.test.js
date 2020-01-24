@@ -14,6 +14,9 @@ test('salesforce', async t => {
   const log = {error: t.log};
 
   const body = jsf.generate(CosmosNewRequestOk.schema);
+  if (body.type === ACTIONS.DO_NOT_SELL) {
+    body.type = 'download'; // salesforce doesn't support DO_NOT_SELL requests yet
+  }
 
   sinon.stub(UserActivity, 'createRequest').resolves(null);
   sinon

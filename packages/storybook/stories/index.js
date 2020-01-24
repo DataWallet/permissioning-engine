@@ -21,6 +21,7 @@ require('./screens/use-cases');
 require('./screens/identity');
 require('./screens/data-lookup/home');
 require('./screens/data-lookup/request-form');
+require('./screens/data-lookup/do-not-sell-form');
 require('./screens/data-lookup/confirm-identity');
 require('./screens/data-lookup/wait');
 require('./screens/data-lookup/check-email');
