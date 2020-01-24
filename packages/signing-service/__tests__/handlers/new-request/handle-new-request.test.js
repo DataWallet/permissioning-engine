@@ -42,6 +42,7 @@ test('valid message', async t => {
     value: {
       action: request.type,
       dataPointGroupIds: request.payload.dataPointGroupIds,
+      email: request.payload.email,
       requestId: request.requestId,
       user: request.userId,
     },

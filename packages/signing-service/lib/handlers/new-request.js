@@ -39,6 +39,7 @@ export default async function handleNewRequest(
         user: userId,
         requestId,
         dataPointGroupIds,
+        email,
         action: action || type,
         sender: wallet.cosmosAddress,
       }),
