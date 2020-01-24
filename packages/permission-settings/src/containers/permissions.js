@@ -102,7 +102,7 @@ function ManageDataDisplay() {
         name="Service providers"
         description="We share your data with our service providers and partners to improve our service to you. You can opt-out of this at any time."
         id="shares"
-        linkURL="/data-point-groups/share"
+        linkURL="/business-categories/share"
         isLast={false}
       />,
     );
@@ -115,7 +115,7 @@ function ManageDataDisplay() {
         name="Sale of data"
         description="We sometimes sell anonymized and personal data to certain trusted organizations and partners. You can opt-out of this at any time."
         id="buyers"
-        linkURL="/data-point-groups/sale"
+        linkURL="/business-categories/sale"
         isLast={false}
       />,
     );

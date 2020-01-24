@@ -13,7 +13,7 @@ import IdentityConfirmContainer from './containers/identity-confirm';
 import CheckPhoneContainer from './containers/check-phone';
 import Permissions from './containers/permissions';
 import UseCases from './containers/use-cases';
-import DataPointGroups from './containers/data-point-groups';
+import BusinessCategories from './containers/business-categories';
 import DataManagement from './containers/data-management';
 import Theme from './state/theme';
 import NotificationState from './state/notifications';
@@ -88,8 +88,8 @@ function App({intl}) {
 
           <Route
             exact
-            path="/data-point-groups/:saleOrShare"
-            render={DataPointGroups}
+            path="/business-categories/:saleOrShare"
+            render={BusinessCategories}
           />
 
           <Route
