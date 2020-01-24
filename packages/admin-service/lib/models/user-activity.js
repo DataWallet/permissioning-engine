@@ -1,3 +1,4 @@
+import addDays from 'date-fns/addDays';
 import {query} from '@datawallet/common/node/postgres/query';
 import {insert} from '@datawallet/common/node/postgres/insert';
 import {
@@ -46,6 +47,7 @@ const customerRequest = row => {
     metadata: row.metadata,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
+    dueDate: row.due_date,
     error: row.error,
     txHash: row.tx_hash,
   };
@@ -114,15 +116,15 @@ function getDueInWhere(filters) {
   let dueInWhere = '';
   if (filters && filters.dueIn) {
     if (filters.dueIn === 'overdue') {
-      dueInWhere = `<= (NOW() - INTERVAL '45 days')`;
+      dueInWhere = `>= NOW()`;
     } else if (filters.dueIn === 'today') {
-      dueInWhere = `BETWEEN (NOW() - INTERVAL '44 days') AND (NOW() - INTERVAL '45 days')`;
+      dueInWhere = `BETWEEN (NOW() + INTERVAL '1 days') AND NOW()`;
     } else if (filters.dueIn === '5days') {
-      dueInWhere = `BETWEEN (NOW() - INTERVAL '45 days') AND (NOW() - INTERVAL '40 days')`;
+      dueInWhere = `BETWEEN (NOW() + INTERVAL '5 days') AND NOW()`;
     } else if (filters.dueIn === '10days') {
-      dueInWhere = `BETWEEN (NOW() - INTERVAL '45 days') AND NOW() - (INTERVAL '35 days')`;
+      dueInWhere = `BETWEEN (NOW() + INTERVAL '10 days') AND NOW()`;
     }
-    dueInWhere = dueInWhere && `AND created_at ${dueInWhere}`;
+    dueInWhere = dueInWhere && `AND due_date ${dueInWhere}`;
   }
 
   return dueInWhere;
@@ -254,6 +256,7 @@ export async function getUserActivity({
       NULL as lookup_data,
       NULL as request_id,
       NULL as external_id,
+      NULL as due_date,
       c.use_case_id,
       c.opt_in,
       c.tx_hash
@@ -277,6 +280,7 @@ export async function getUserActivity({
       r.lookup_data,
       r.request_id,
       r.external_id,
+      r.due_date,
       NULL as use_case_id,
       NULL as opt_in,
       r.tx_hash
@@ -379,6 +383,7 @@ export async function createRequest({
     status,
     createdAt: createdAt || date,
     updatedAt: date,
+    dueDate: addDays(createdAt || date, 45),
     txHash,
   });
   const result = await query(queryString, values);
@@ -440,11 +445,12 @@ export async function updateChoice({correlationId, error, metadata}) {
 /**
  * @param {{
  *  correlationId: string,
- *  status: import('@datawallet/constants/cosmos').Status
+ *  status?: import('@datawallet/constants/cosmos').Status
  *  metadata?: {[x: string]: string}
  *  error?: string
  *  externalId?: string
  *  updatedAt?: Date
+ *  dueDate?: Date
  * }} options
  */
 export async function updateRequest({
@@ -453,13 +459,18 @@ export async function updateRequest({
   error,
   metadata,
   externalId,
+  dueDate,
   updatedAt = new Date(),
 }) {
-  const values = [updatedAt, status];
+  const values = [updatedAt];
   let sql = `
     UPDATE ${postgresSchema}customer_requests
-      SET updated_at = $1, status = $2
+      SET updated_at = $1
   `;
+  if (status) {
+    values.push(status);
+    sql += `, status = $${values.length}`;
+  }
   if (error) {
     values.push(error);
     sql += `, error = $${values.length}`;
@@ -471,6 +482,10 @@ export async function updateRequest({
   if (externalId) {
     values.push(externalId);
     sql += `, external_id = $${values.length}`;
+  }
+  if (dueDate) {
+    values.push(dueDate);
+    sql += `, due_date = $${values.length}`;
   }
   values.push(correlationId);
   sql += `

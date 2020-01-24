@@ -68,6 +68,7 @@ export default class ActivityTable extends React.PureComponent {
                     updatedAt={a.updatedAt}
                     createdAt={a.createdAt}
                     optIn={a.optIn}
+                    dueDate={a.dueDate}
                   />
                 );
               })}

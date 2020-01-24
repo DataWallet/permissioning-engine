@@ -23,6 +23,7 @@ function ActivityRow({
   updatedAt,
   createdAt,
   optIn,
+  dueDate,
   className,
 }) {
   const isPermissionChange = optIn != null;
@@ -35,8 +36,7 @@ function ActivityRow({
   } else {
     statusText = status.replace(/[-_]/g, ' ');
   }
-  const daysSpent = differenceInDays(new Date(), new Date(createdAt));
-  const daysLeft = 45 - daysSpent;
+  const daysLeft = differenceInDays(new Date(dueDate), new Date());
 
   let dueText;
   if (daysLeft > 1) {
@@ -119,6 +119,7 @@ ActivityRow.defaultProps = {
   status: '',
   updatedAt: '',
   createdAt: '',
+  dueDate: '',
   optIn: null,
 };
 ActivityRow.propTypes = {
@@ -127,6 +128,7 @@ ActivityRow.propTypes = {
   status: PropTypes.string,
   updatedAt: PropTypes.string,
   createdAt: PropTypes.string,
+  dueDate: PropTypes.string,
   optIn: PropTypes.string,
   className: PropTypes.string,
 };
