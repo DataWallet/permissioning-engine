@@ -22,6 +22,9 @@ const TEMPLATES = {
   data_not_found: 'no-data-found.html',
   pending: 'pending.html',
   resume: 'resume-request.html',
+  do_not_sell: 'do-not-sell.html',
+  do_not_sell_acknowledged: 'do-not-sell-acknowledged.html',
+  do_not_sell_error: 'do-not-sell-error.html',
 };
 
 // D MMMM YYYY, HH:mm:ss Z TODO: change to this date format
@@ -151,6 +154,61 @@ export async function continueFormEmail({user, link, date, companyId}) {
     companyName: info.name,
     userfullName: userToFullName(user),
     start: format(date, DATE_FORMAT),
+    link,
+  });
+}
+
+export async function doNotSellEmail({companyId}) {
+  const [logo, info, template] = await Promise.all([
+    getLogoImage(companyId),
+    getPublicData(companyId),
+    getEmailTemplateFromS3({
+      Key: `permissioning-engine/no-account-flow/${TEMPLATES.do_not_sell}`,
+      awsCredentials,
+    }),
+  ]);
+
+  return replaceTemplate(template, {
+    companyUrl: info.homePageUrl,
+    companyLogoUrl: logo,
+    companyName: info.name,
+  });
+}
+
+export async function doNotSellAcknowledgedEmail({companyId, date}) {
+  const [logo, info, template] = await Promise.all([
+    getLogoImage(companyId),
+    getPublicData(companyId),
+    getEmailTemplateFromS3({
+      Key: `permissioning-engine/no-account-flow/${TEMPLATES.do_not_sell_acknowledged}`,
+      awsCredentials,
+    }),
+  ]);
+
+  return replaceTemplate(template, {
+    companyUrl: info.homePageUrl,
+    companyLogoUrl: logo,
+    companyName: info.name,
+    start: format(date, DATE_FORMAT),
+  });
+}
+
+export async function doNotSellErrorEmail({companyId, date, link, error}) {
+  const [logo, info, template] = await Promise.all([
+    getLogoImage(companyId),
+    getPublicData(companyId),
+    getEmailTemplateFromS3({
+      Key: `permissioning-engine/no-account-flow/${TEMPLATES.do_not_sell_error}`,
+      awsCredentials,
+    }),
+  ]);
+
+  return replaceTemplate(template, {
+    companyUrl: info.homePageUrl,
+    companyLogoUrl: logo,
+    companyName: info.name,
+    start: format(date, DATE_FORMAT),
+    error,
     link,
   });
 }
