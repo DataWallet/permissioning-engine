@@ -3,7 +3,10 @@ import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 
 import {getRequests} from '../requests/models/request';
-import {getChoicesByUserId} from '../choices/models/choice';
+import {
+  getUseCaseChoicesByUserId,
+  getBusinessCategoryChoicesByUserId,
+} from '../choices/models/choice';
 
 const router = Router();
 
@@ -12,9 +15,14 @@ router.use(passport.authenticate('jwt', {session: false}));
 router.get(
   '/:user/activity',
   wrapRoute(async (req, res) => {
-    const [requests, choices] = await Promise.all([
+    const [
+      requests,
+      useCaseChoices,
+      businessCategoryChoices,
+    ] = await Promise.all([
       getRequests({userId: req.params.user}),
-      getChoicesByUserId({userId: req.params.user}),
+      getUseCaseChoicesByUserId({userId: req.params.user}),
+      getBusinessCategoryChoicesByUserId({userId: req.params.user}),
     ]);
 
     return res.json(
@@ -24,8 +32,9 @@ router.get(
             ...x,
             date: x.requestedTs,
           })),
-          choices.map(x => ({
+          useCaseChoices.concat(businessCategoryChoices).map(x => ({
             ...x,
+            name: x.useCaseName || x.businessCategoryName,
             date: x.createdAt,
             status: x.isOptedIn ? 'resumed' : 'paused',
           })),

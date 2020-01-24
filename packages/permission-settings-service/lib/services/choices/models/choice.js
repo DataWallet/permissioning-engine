@@ -16,7 +16,7 @@ const choice = row => ({
   createdAt: row.created_at,
   blockHeight: row.block_height,
   cosmosSender: row.cosmos_sender,
-  choosableType: row.choosable_type,
+  choosableType: row.choosable_type_id,
 });
 
 export async function createManyUseCase(
@@ -83,17 +83,18 @@ export async function createManyDpgSale(
   return result.rows.map(choice);
 }
 
-export async function getChoicesByUserId(
+export async function getUseCaseChoicesByUserId(
   {userId, limit = 100},
   query = defaultQuery,
 ) {
   const result = await query(
     `
-    SELECT *, uc.name as use_case_name, c.id as id
+    SELECT *, uc.name as use_case_name, c.id as id, c.choosable_type_id
     FROM ${postgresSchema}choices c
     INNER JOIN ${postgresSchema}use_cases uc
       ON uc.id = c.choosable_id
     WHERE c.user_id = $1
+    AND c.choosable_type_id = 'use_case'
     ORDER BY c.created_at DESC
     LIMIT $2
     `,
@@ -103,6 +104,30 @@ export async function getChoicesByUserId(
   return result.rows.map(row => ({
     ...choice(row),
     useCaseName: row.use_case_name,
+  }));
+}
+
+export async function getBusinessCategoryChoicesByUserId(
+  {userId, limit = 100},
+  query = defaultQuery,
+) {
+  const result = await query(
+    `
+    SELECT *, bc.name as business_category_name, c.id as id, c.choosable_type_id
+    FROM ${postgresSchema}choices c
+    INNER JOIN ${postgresSchema}business_categories bc
+      ON bc.id = c.choosable_id
+    WHERE c.user_id = $1
+    AND c.choosable_type_id = 'business_category'
+    ORDER BY c.created_at DESC
+    LIMIT $2
+    `,
+    [userId, limit],
+  );
+
+  return result.rows.map(row => ({
+    ...choice(row),
+    businessCategoryName: row.business_category_name,
   }));
 }
 

@@ -167,9 +167,7 @@ export default function() {
           ),
           blockNumber: a.txDetails.blockNumber,
           date: a.date,
-          transactionHash: a.hash || a.txDetails.hash,
-          useCaseId: a.useCaseId,
-          useCaseName: a.useCase,
+          transactionHash: a.hash,
         },
       }))}
     />

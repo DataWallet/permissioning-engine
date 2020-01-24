@@ -126,14 +126,16 @@ const ActivityRecord = ({
             </Box>
           </Box>
           <Box align="end" flex="grow" pad={{top: 'xsmall'}}>
-            <GrommetButton
-              reverse
-              plain
-              onClick={() =>
-                setPermissionModalVisibility(!permissionModalVisible)
-              }
-              icon={<BlockchainIcon fillColor={globalTheme.colors.primary} />}
-            />
+            {txDetailsParams.blockChainMessage && (
+              <GrommetButton
+                reverse
+                plain
+                onClick={() =>
+                  setPermissionModalVisibility(!permissionModalVisible)
+                }
+                icon={<BlockchainIcon fillColor={globalTheme.colors.primary} />}
+              />
+            )}
           </Box>
         </Box>
       )}

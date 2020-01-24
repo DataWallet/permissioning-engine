@@ -91,10 +91,10 @@ const ACTION_MAP = {
 
 export default function Activity({companyName, email, activities}) {
   const {global: globalTheme} = useContext(ThemeContext);
-  const activityStatusMessageMap = ({status, action, useCaseName}) => {
-    if (useCaseName && status) {
+  const activityStatusMessageMap = ({status, action, name}) => {
+    if (name && status) {
       return {
-        message: `${useCaseName} ${status.toLowerCase()}`,
+        message: `${name} ${status.toLowerCase()}`,
         icon:
           status === 'Paused' ? (
             <PausedSvg color={globalTheme.colors['dark-3']} />
