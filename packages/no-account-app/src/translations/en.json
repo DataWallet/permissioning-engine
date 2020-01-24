@@ -36,6 +36,7 @@
   "existing.title": "To view your data request, enter your primary email address",
   "home.btn.existing": "Check an existing request",
   "home.btn.request": "Make a data request",
+  "home.btn.do-not-sell": "Do Not Sell",
   "home.call-us": "Call us",
   "home.subtitle": "If you are a California resident, you may request information about our collection of your personal information, or request that we delete that information. Before we can fulfill your request, we are required by law to verify your identity. Please make a selection below to begin this process or to check the status of an existing request.",
   "home.title": "Your Data and {companyName}",

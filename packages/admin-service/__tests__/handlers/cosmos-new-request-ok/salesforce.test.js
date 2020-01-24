@@ -49,6 +49,7 @@ test('salesforce', async t => {
       correlationId: undefined,
       dataPoints: body.payload.dataPointGroupIds.map(id => ({id})),
       lookupData: body.payload.lookupData,
+      email: body.payload.email,
       requestId: body.requestId,
       userId: body.userId,
     },

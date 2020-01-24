@@ -18081,6 +18081,37 @@ exports[`Storyshots Screens/Data Lookup Home - French 1`] = `
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
                 />
                 <div
+                  className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
+                  disabled={false}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onKeyDown={[Function]}
+                  tabIndex={0}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                    disabled={false}
+                    href={null}
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    rel={null}
+                    target={null}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      home.btn.do-not-sell
+                    </span>
+                  </button>
+                </div>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
                   className="StyledBox-sc-13pk1d4-0 eNgBrQ sc-bwzfXH kkESgy"
                   color="dark-4"
                   disabled={false}
@@ -18337,6 +18368,37 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                       className="StyledText-sc-1sadyjn-0 hAoqWS"
                     >
                       Make a data request
+                    </span>
+                  </button>
+                </div>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
+                  disabled={false}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onKeyDown={[Function]}
+                  tabIndex={0}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                    disabled={false}
+                    href={null}
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    rel={null}
+                    target={null}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Do Not Sell
                     </span>
                   </button>
                 </div>

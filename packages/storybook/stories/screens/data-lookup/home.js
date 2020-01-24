@@ -25,6 +25,7 @@ storiesOf('Screens/Data Lookup', module)
         }}
         onExisting={action('existing')}
         onRequestForm={action('request-form')}
+        onDoNotSell={action('do-not-sell')}
       />
     </Container>
   ));
@@ -48,6 +49,7 @@ storiesOf('Screens/Data Lookup', module)
         }}
         onExisting={action('existing')}
         onRequestForm={action('request-form')}
+        onDoNotSell={action('do-not-sell')}
       />
     </Container>
   ));

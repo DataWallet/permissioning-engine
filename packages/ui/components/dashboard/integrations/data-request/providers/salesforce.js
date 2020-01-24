@@ -4,7 +4,8 @@ import {func, arrayOf, shape, string, bool} from 'prop-types';
 import AutoComplete from '../../../../select';
 import FormattedText from '../../../../formatted-text';
 import FormField from '../../../../form-field';
-import {Section, DataCategoryDescription} from './common';
+import {Section} from '../../common';
+import {DataCategoryDescription} from './common';
 
 const DownloadBaseId = `integrations.providers.salesforce.download`;
 export function DownloadRequests({

@@ -34,6 +34,7 @@ test('trello', async t => {
     [ACTIONS.DELETE]: openTicketMock,
     [ACTIONS.LOOKUP]: openTicketMock,
     [ACTIONS.DOWNLOAD]: openTicketMock,
+    [ACTIONS.DO_NOT_SELL]: openTicketMock,
   });
 
   const handleCosmosNewRequestOk = require('../../../lib/bus-handlers/cosmos-new-request-ok')
@@ -51,6 +52,7 @@ test('trello', async t => {
       correlationId: undefined,
       dataPoints: body.payload.dataPointGroupIds.map(id => ({id})),
       lookupData: body.payload.lookupData,
+      email: body.payload.email,
       requestId: body.requestId,
       userId: body.userId,
     },
