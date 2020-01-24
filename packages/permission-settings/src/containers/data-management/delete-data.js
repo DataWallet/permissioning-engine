@@ -65,7 +65,7 @@ function DeleteDataContainer() {
         }))(
           dataPointGroups.filter(
             ({id, requiredMessage}) =>
-              R.contains(id, requiredDataPointGroupsIds) && !requiredMessage,
+              !R.contains(id, requiredDataPointGroupsIds) && !requiredMessage,
           ),
         )}
         onDataPointChange={onDataPointChange}

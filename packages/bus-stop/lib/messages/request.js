@@ -102,6 +102,7 @@ const updateRequestStatusSchema = {
         'error',
         'no-data-found',
         'pending',
+        'acknowledged',
       ],
     },
     userId: {type: 'string'},
