@@ -24,7 +24,7 @@ export async function handleUserLogin(req) {
     }));
 
   if (newUseCases.length) {
-    const insertedUseCases = await createMany({
+    const insertedUseCases = await createManyUseCase({
       userId,
       companyId,
       useCases: newUseCases,
