@@ -1,4 +1,6 @@
+// eslint-disable-next-line
 const {CleanWebpackPlugin} = require('clean-webpack-plugin');
+// eslint-disable-next-line
 const {EnvironmentPlugin} = require('webpack');
 
 module.exports = {
