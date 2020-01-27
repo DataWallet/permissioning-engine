@@ -608,7 +608,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 >
                   <label
                     checked={true}
-                    className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 cvHOXJ"
+                    className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 bCTfMN"
                     disabled={false}
                     onClick={[Function]}
                   >
@@ -674,7 +674,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 >
                   <label
                     checked={false}
-                    className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 cvHOXJ"
+                    className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 bCTfMN"
                     disabled={false}
                     onClick={[Function]}
                   >
@@ -727,7 +727,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 >
                   <label
                     checked={false}
-                    className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 cvHOXJ"
+                    className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 bCTfMN"
                     disabled={false}
                     onClick={[Function]}
                   >
@@ -780,7 +780,7 @@ exports[`Storyshots Components/Permission Settings/Container With data point 1`]
                 >
                   <label
                     checked={true}
-                    className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 cvHOXJ"
+                    className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 bCTfMN"
                     disabled={false}
                     onClick={[Function]}
                   >
@@ -5264,7 +5264,7 @@ exports[`Storyshots Modals/Confirm Double Confirm 1`] = `
                 >
                   <label
                     checked={false}
-                    className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 cvHOXJ"
+                    className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 bCTfMN"
                     onClick={[Function]}
                   >
                     <div
@@ -9564,7 +9564,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
         >
           <label
             checked={false}
-            className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 cvHOXJ"
+            className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 bCTfMN"
             onClick={[Function]}
           >
             <div
@@ -10028,7 +10028,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
               >
                 <label
                   checked={false}
-                  className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 cvHOXJ"
+                  className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 bCTfMN"
                   onClick={[Function]}
                 >
                   <div
@@ -10101,7 +10101,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
               >
                 <label
                   checked={false}
-                  className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 cvHOXJ"
+                  className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 bCTfMN"
                   onClick={[Function]}
                 >
                   <div
@@ -11447,7 +11447,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
         >
           <label
             checked={false}
-            className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 cvHOXJ"
+            className="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 bCTfMN"
             onClick={[Function]}
           >
             <div
@@ -16724,7 +16724,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                     className="StyledBox-sc-13pk1d4-0 koruWX"
                   >
                     <label
-                      className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 iNRQSV"
+                      className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 cKuKPU"
                       disabled={true}
                       htmlFor="confirm.radio.delete"
                       onClick={[Function]}
@@ -16806,7 +16806,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
                     />
                     <label
-                      className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 iNRQSV"
+                      className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 cKuKPU"
                       disabled={true}
                       htmlFor="confirm.radio.download"
                       onClick={[Function]}
@@ -16888,7 +16888,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
                     />
                     <label
-                      className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 iNRQSV"
+                      className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 cKuKPU"
                       disabled={true}
                       htmlFor="confirm.radio.lookup"
                       onClick={[Function]}
