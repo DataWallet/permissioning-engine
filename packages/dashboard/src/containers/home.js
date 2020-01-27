@@ -41,12 +41,8 @@ function HomeContainer() {
     fetchActivity,
     averageResolveTime,
     fetching,
-    deleteRequests,
-    downloadRequests,
-    lookupRequests,
-    resolvedDeleteRequests,
-    resolvedDownloadRequests,
-    resolvedLookupRequests,
+    incomingRequests,
+    resolvedRequests,
     fetchAverageResolveTime,
     dueRequestCounts,
     fetchDueRequestCounts,
@@ -60,40 +56,22 @@ function HomeContainer() {
       page: 0,
       limit: 5,
     });
+  }, [fetchActivity]);
+
+  useEffect(() => {
     fetchAverageResolveTime();
     fetchDueRequestCounts();
+  }, [fetchAverageResolveTime, fetchDueRequestCounts]);
+
+  useEffect(() => {
     fetchIncomingRequestsTimeline({
-      type: 'delete',
-      from: filter.value,
-    });
-    fetchIncomingRequestsTimeline({
-      type: 'download',
-      from: filter.value,
-    });
-    fetchIncomingRequestsTimeline({
-      type: 'lookup',
       from: filter.value,
     });
     fetchResolvedRequestsTimeline({
-      type: 'delete',
       from: filter.value,
     });
-    fetchResolvedRequestsTimeline({
-      type: 'download',
-      from: filter.value,
-    });
-    fetchResolvedRequestsTimeline({
-      type: 'lookup',
-      from: filter.value,
-    });
-  }, [
-    fetchActivity,
-    fetchAverageResolveTime,
-    fetchDueRequestCounts,
-    fetchIncomingRequestsTimeline,
-    fetchResolvedRequestsTimeline,
-    filter,
-  ]);
+  }, [fetchIncomingRequestsTimeline, fetchResolvedRequestsTimeline, filter]);
+
   const formattedDueRequestCounts = dueRequestCounts.map(d => {
     if (d.daysUntilDue > 0) return d;
     let daysUntilDue = null;
@@ -137,10 +115,10 @@ function HomeContainer() {
         contentBoxStyle={{width: 'xxlarge'}}
         render={() => (
           <IncomingRequests
-            deleteRequests={deleteRequests}
-            downloadRequests={downloadRequests}
-            lookupRequests={lookupRequests}
-            onFilterChange={() => setFilter(filter)}
+            deleteRequests={incomingRequests.delete}
+            downloadRequests={incomingRequests.download}
+            lookupRequests={incomingRequests.lookup}
+            onFilterChange={f => setFilter(f)}
             selectedFilter={filter}
             filters={FILTERS}
           />
@@ -150,10 +128,10 @@ function HomeContainer() {
         contentBoxStyle={{width: 'xxlarge'}}
         render={() => (
           <ResolvedRequests
-            deleteRequests={resolvedDeleteRequests}
-            downloadRequests={resolvedDownloadRequests}
-            lookupRequests={resolvedLookupRequests}
-            onFilterChange={() => setFilter(filter)}
+            deleteRequests={resolvedRequests.delete}
+            downloadRequests={resolvedRequests.download}
+            lookupRequests={resolvedRequests.lookup}
+            onFilterChange={f => setFilter(f)}
             selectedFilter={filter}
             filters={FILTERS}
           />

@@ -129,6 +129,7 @@ function ActivityContainer() {
         }}
         containerBorder={{fill: true}}
         contentBoxStyle={{fill: true, overflow: 'hidden'}}
+        headerPadding={{top: 'medium'}}
         headerRender={() => (
           <Box gap="medium" pad={{horizontal: 'medium'}}>
             <Box direction="row" justify="between" align="center">

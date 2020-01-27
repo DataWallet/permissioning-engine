@@ -24,7 +24,7 @@ const CustomToolTip = ({payload}) => {
       <Box pad="medium" background="#1a1a1a" round="small" align="center">
         <Text color="light-1">{data.count}</Text>
         <Text color="dark-2">
-          {data.daysUntilDue}{' '}
+          {Math.abs(data.daysUntilDue)}{' '}
           {data.daysUntilDue > 0 ? 'Days until due' : 'Days overdue'}
         </Text>
       </Box>

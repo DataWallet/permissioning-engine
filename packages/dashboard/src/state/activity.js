@@ -41,12 +41,8 @@ export function useActivity() {
   const [fetching, setFetching] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [dueRequestCounts, setDueRequstCounts] = useState([]);
-  const [deleteRequests, setDeleteRequest] = useState([]);
-  const [downloadRequests, setDownloadRequest] = useState([]);
-  const [lookupRequests, setLookupRequest] = useState([]);
-  const [resolvedDeleteRequests, setResolvedDeleteRequest] = useState([]);
-  const [resolvedDownloadRequests, setResolvedDownloadRequest] = useState([]);
-  const [resolvedLookupRequests, setResolvedLookupRequest] = useState([]);
+  const [incomingRequests, setIncomingRequests] = useState({});
+  const [resolvedRequests, setResolvedRequests] = useState({});
   const [averageResolveTime, setAverageResolveTime] = useState(null);
 
   useEffect(() => {
@@ -95,28 +91,19 @@ export function useActivity() {
   }, [fetch]);
 
   const fetchIncomingRequestsTimeline = useCallback(
-    async ({type, from}) => {
+    async ({from}) => {
       const response = await fetch(
-        attachQueryParams(`/activity/incoming_requests_timeline/${type}`, {
+        attachQueryParams(`/activity/incoming_requests_timeline`, {
           from,
         }),
       );
       const result = await response.json();
       if (response.ok) {
-        switch (type) {
-          case 'download':
-            setDownloadRequest(result);
-            break;
-
-          case 'delete':
-            setDeleteRequest(result);
-            break;
-          case 'lookup':
-            setLookupRequest(result);
-            break;
-          default:
-            break;
-        }
+        setIncomingRequests({
+          delete: result.filter(d => d.type === 'delete'),
+          download: result.filter(d => d.type === 'download'),
+          lookup: result.filter(d => d.type === 'lookup'),
+        });
       } else {
         throw new Error(result.error);
       }
@@ -125,28 +112,19 @@ export function useActivity() {
   );
 
   const fetchResolvedRequestsTimeline = useCallback(
-    async ({type, from}) => {
+    async ({from}) => {
       const response = await fetch(
-        attachQueryParams(`/activity/resolved_requests_timeline/${type}`, {
+        attachQueryParams(`/activity/resolved_requests_timeline`, {
           from,
         }),
       );
       const result = await response.json();
       if (response.ok) {
-        switch (type) {
-          case 'download':
-            setResolvedDownloadRequest(result);
-            break;
-
-          case 'delete':
-            setResolvedDeleteRequest(result);
-            break;
-          case 'lookup':
-            setResolvedLookupRequest(result);
-            break;
-          default:
-            break;
-        }
+        setResolvedRequests({
+          delete: result.filter(d => d.type === 'delete'),
+          download: result.filter(d => d.type === 'download'),
+          lookup: result.filter(d => d.type === 'lookup'),
+        });
       } else {
         throw new Error(result.error);
       }
@@ -212,12 +190,8 @@ export function useActivity() {
     clearActivity,
     fetchDueRequestCounts,
     dueRequestCounts,
-    deleteRequests,
-    downloadRequests,
-    resolvedDeleteRequests,
-    resolvedDownloadRequests,
-    resolvedLookupRequests,
-    lookupRequests,
+    incomingRequests,
+    resolvedRequests,
     fetchAverageResolveTime,
     fetchIncomingRequestsTimeline,
     fetchResolvedRequestsTimeline,

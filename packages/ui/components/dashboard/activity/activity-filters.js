@@ -27,7 +27,7 @@ function ActivityFilters({
       {size => (
         <Box
           border={{
-            side: 'top',
+            side: 'horizontal',
             color: 'light-3',
           }}
           pad={{vertical: 'medium'}}
