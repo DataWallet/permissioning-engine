@@ -37,6 +37,7 @@ const transporter = nodemailer.createTransport({
 const TEMPLATES = {
   [EMAIL_TYPES.INVITE]: 'invite-team-member.html',
   [EMAIL_TYPES.RESET_PASSWORD]: 'reset-password.html',
+  [EMAIL_TYPES.INTEGRATION_ERROR]: 'integration-error.html',
 };
 
 /**

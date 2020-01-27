@@ -16,7 +16,11 @@ const CheckPhoneContainer = ({history, location, match}) => {
 
   const sendMessage = useCallback(async () => {
     setLoading(true);
-    await askPhoneVerification(id, phone);
+    try {
+      await askPhoneVerification(id, phone);
+    } catch (e) {
+      setError(e.message);
+    }
     setLoading(false);
   }, [id, phone]);
 

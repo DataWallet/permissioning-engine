@@ -4,10 +4,12 @@ import {ACTIONS, ACTION_NOUNS, STATUSES} from '@datawallet/constants/cosmos';
 import {
   DATA_UPLOAD_FRONT_END_URL,
   WEBHOOK_URL,
+  DASHBOARD_FRONT_END_URL,
 } from '@datawallet/constants/urls';
 import addDays from 'date-fns/addDays';
 import strategy from '../strategies/trello';
 import {passport} from '../config';
+import {EMAIL_TYPES} from '../models/user-emails-sent';
 import {
   findByUserIdAndServiceName,
   findByCompanyIdAndServiceName,
@@ -30,6 +32,7 @@ import {
 } from '../models/webhooks';
 import renderTemplate from './templates/render';
 import {updateRequest} from '../models/user-activity';
+import sendEmail from '../services/email';
 
 export const PROVIDER_NAME = 'trello';
 export const TICKET_PREFIX = 'Datawallet-ticket#';
@@ -68,6 +71,19 @@ export async function getCredentials({userId = null, companyId = null}) {
       companyId: credentials.companyId,
       serviceName: PROVIDER_NAME,
     });
+
+    const user = await findUser({id: userId});
+    await sendEmail({
+      userId,
+      type: EMAIL_TYPES.INTEGRATION_ERROR,
+      subject: `Something went wrong with ${PROVIDER_NAME}`,
+      data: {
+        name: user.name,
+        integrationName: PROVIDER_NAME,
+        integrationUrl: `${DASHBOARD_FRONT_END_URL}/integrations`,
+      },
+    });
+
     throw err;
   }
 }
