@@ -72,6 +72,7 @@ router
       subject: 'Your new Datawallet organization',
       data: {
         confirmUrl: `${DASHBOARD_FRONT_END_URL}/join/${user.confirmToken}`,
+        companyName,
       },
     });
 
