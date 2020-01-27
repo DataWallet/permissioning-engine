@@ -1196,6 +1196,11 @@ exports[`Storyshots Components/Permission Settings/Container With use case 1`] =
         >
           <div
             className="StyledBox-sc-13pk1d4-0 dHgAOr"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
           >
             <div
               className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -6423,156 +6428,6 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                         className="StyledBox-sc-13pk1d4-0 bcEgWd"
                       >
                         <test-file-stub
-                          color="#C9C9C9"
-                        />
-                      </div>
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 koruWX"
-                      >
-                        <span
-                          className="StyledText-sc-1sadyjn-0 cQJFrj"
-                          size="large"
-                        >
-                          Direct Email Campaigns paused
-                        </span>
-                        <div
-                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                        />
-                        <div
-                          className="StyledBox-sc-13pk1d4-0 koruWX"
-                        >
-                          <span
-                            className="StyledText-sc-1sadyjn-0 Olwon"
-                          >
-                            
-                          </span>
-                        </div>
-                      </div>
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 cCHLyD"
-                      >
-                        <button
-                          className="StyledButton-sc-323bzc-0 ooFkS"
-                          onBlur={[Function]}
-                          onClick={[Function]}
-                          onFocus={[Function]}
-                          onMouseOut={[Function]}
-                          onMouseOver={[Function]}
-                          type="button"
-                        >
-                          <div
-                            className="StyledBox-sc-13pk1d4-0 koruWX sc-iAyFgw jdndGg"
-                            loading={false}
-                          >
-                            <svg
-                              height="24"
-                              id="baseline-link-24px"
-                              viewBox="0 0 24 24"
-                              width="24"
-                              xmlns="http://www.w3.org/2000/svg"
-                            >
-                              <g
-                                data-name="Layer 2"
-                                id="Layer_1-3"
-                                transform="translate(-4.971 12) rotate(-45)"
-                              >
-                                <path
-                                  d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
-                                  data-name="Path 336"
-                                  id="Path_336"
-                                />
-                              </g>
-                            </svg>
-                          </div>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 eWEyPz"
-                  >
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 jUnuld"
-                    >
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 bcEgWd"
-                      >
-                        <test-file-stub
-                          color="#17A589"
-                        />
-                      </div>
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 koruWX"
-                      >
-                        <span
-                          className="StyledText-sc-1sadyjn-0 cQJFrj"
-                          size="large"
-                        >
-                          Knobgobblers resumed
-                        </span>
-                        <div
-                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                        />
-                        <div
-                          className="StyledBox-sc-13pk1d4-0 koruWX"
-                        >
-                          <span
-                            className="StyledText-sc-1sadyjn-0 Olwon"
-                          >
-                            
-                          </span>
-                        </div>
-                      </div>
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 cCHLyD"
-                      >
-                        <button
-                          className="StyledButton-sc-323bzc-0 ooFkS"
-                          onBlur={[Function]}
-                          onClick={[Function]}
-                          onFocus={[Function]}
-                          onMouseOut={[Function]}
-                          onMouseOver={[Function]}
-                          type="button"
-                        >
-                          <div
-                            className="StyledBox-sc-13pk1d4-0 koruWX sc-iAyFgw jdndGg"
-                            loading={false}
-                          >
-                            <svg
-                              height="24"
-                              id="baseline-link-24px"
-                              viewBox="0 0 24 24"
-                              width="24"
-                              xmlns="http://www.w3.org/2000/svg"
-                            >
-                              <g
-                                data-name="Layer 2"
-                                id="Layer_1-3"
-                                transform="translate(-4.971 12) rotate(-45)"
-                              >
-                                <path
-                                  d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
-                                  data-name="Path 336"
-                                  id="Path_336"
-                                />
-                              </g>
-                            </svg>
-                          </div>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 eWEyPz"
-                  >
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 jUnuld"
-                    >
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 bcEgWd"
-                      >
-                        <test-file-stub
                           color="#2a742a"
                         />
                       </div>
@@ -6970,81 +6825,6 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                             className="StyledText-sc-1sadyjn-0 Olwon"
                           >
                             Please contact support to know why.
-                          </span>
-                        </div>
-                      </div>
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 cCHLyD"
-                      >
-                        <button
-                          className="StyledButton-sc-323bzc-0 ooFkS"
-                          onBlur={[Function]}
-                          onClick={[Function]}
-                          onFocus={[Function]}
-                          onMouseOut={[Function]}
-                          onMouseOver={[Function]}
-                          type="button"
-                        >
-                          <div
-                            className="StyledBox-sc-13pk1d4-0 koruWX sc-iAyFgw jdndGg"
-                            loading={false}
-                          >
-                            <svg
-                              height="24"
-                              id="baseline-link-24px"
-                              viewBox="0 0 24 24"
-                              width="24"
-                              xmlns="http://www.w3.org/2000/svg"
-                            >
-                              <g
-                                data-name="Layer 2"
-                                id="Layer_1-3"
-                                transform="translate(-4.971 12) rotate(-45)"
-                              >
-                                <path
-                                  d="M3.9,12A3.1,3.1,0,0,1,7,8.9h4V7H7A5,5,0,0,0,7,17h4V15.1H7A3.1,3.1,0,0,1,3.9,12ZM8,13h8V11H8Zm9-6H13V8.9h4a3.1,3.1,0,1,1,0,6.2H13V17h4A5,5,0,0,0,17,7Z"
-                                  data-name="Path 336"
-                                  id="Path_336"
-                                />
-                              </g>
-                            </svg>
-                          </div>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 gMOsYb"
-                  >
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 jUnuld"
-                    >
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 bcEgWd"
-                      >
-                        <test-file-stub
-                          color="#C9C9C9"
-                        />
-                      </div>
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 koruWX"
-                      >
-                        <span
-                          className="StyledText-sc-1sadyjn-0 cQJFrj"
-                          size="large"
-                        >
-                          Direct Email Campaigns paused
-                        </span>
-                        <div
-                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                        />
-                        <div
-                          className="StyledBox-sc-13pk1d4-0 koruWX"
-                        >
-                          <span
-                            className="StyledText-sc-1sadyjn-0 Olwon"
-                          >
-                            
                           </span>
                         </div>
                       </div>
