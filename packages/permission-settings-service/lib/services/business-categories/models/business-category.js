@@ -110,6 +110,7 @@ export async function getAllByUserId(
                ON (
                  c.choosable_public_id = bc.public_id
                  AND c.user_id = $2
+                 AND c.choosable_type_id = 'business_category'
                )
            JOIN ${postgresSchema}business_categories_data_point_groups bc_dpg
                ON (bc_dpg.business_category_id = bc.id)
@@ -122,10 +123,6 @@ export async function getAllByUserId(
          ORDER BY created_at DESC
          LIMIT 1
       )
-        AND (
-          c.choosable_type_id = 'business_category'
-          OR c.choosable_type_id IS NULL
-        )
         AND bc_dpg.business_category_type = $3
       GROUP BY
              c.id,
