@@ -1,6 +1,7 @@
 import {Router} from 'express';
 import debug from 'debug';
 import {createHmac, timingSafeEqual} from 'crypto';
+import {parseJSON as parseDate, isSameDay} from 'date-fns';
 
 import {isLive, isDev} from '@datawallet/constants/environment';
 import {
@@ -201,17 +202,8 @@ async function getInformation({companyId, action, body}) {
     key => settings[key],
   );
 
-  if (!isActionableRequest(body, actionableListIds)) {
-    log(`Not actionable`);
-    return null;
-  }
-
   const {data} = body.action;
-  const {
-    card,
-    listBefore: {id: previousListId},
-    listAfter: {id: listId},
-  } = data;
+  const {card} = data;
   const {id: externalId} = card;
 
   const pendingRequest = await getPendingRequest(externalId);
@@ -222,6 +214,28 @@ async function getInformation({companyId, action, body}) {
     return null;
   }
   const {requestId, userId, correlationId} = pendingRequest;
+
+  if (data.old && data.old.due && card.due) {
+    const oldDate = parseDate(data.old.due);
+    const newDate = parseDate(card.due);
+    if (!isSameDay(oldDate, newDate)) {
+      await updateRequest({correlationId, dueDate: newDate});
+    }
+
+    log(
+      `New due date for trello card ${externalId}, ${data.old.due} => ${card.due}`,
+    );
+  }
+
+  if (!isActionableRequest(body, actionableListIds)) {
+    log(`Not actionable`);
+    return null;
+  }
+
+  const {
+    listBefore: {id: previousListId},
+    listAfter: {id: listId},
+  } = data;
 
   const info = {
     previousListId,
