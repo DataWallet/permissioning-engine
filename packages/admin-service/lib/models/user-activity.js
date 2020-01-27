@@ -116,7 +116,7 @@ function getDueInWhere(filters) {
   let dueInWhere = '';
   if (filters && filters.dueIn) {
     if (filters.dueIn === 'overdue') {
-      dueInWhere = `>= NOW()`;
+      dueInWhere = `<= NOW()`;
     } else if (filters.dueIn === 'today') {
       dueInWhere = `BETWEEN (NOW() + INTERVAL '1 days') AND NOW()`;
     } else if (filters.dueIn === '5days') {
