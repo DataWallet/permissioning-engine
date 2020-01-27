@@ -38,6 +38,7 @@ function createIdentity(id) {
  *  identity: {firstName: string, lastName: string}
  *  requestStatus: string
  *  requestType: string
+ *  error: string
  * }} User
  *
  * @returns {User}
@@ -58,6 +59,7 @@ const userDto = row => {
     identity: row.identity,
     requestStatus: row.request_fulfillment_status,
     requestType: row.request_type,
+    error: row.error,
   };
 };
 

@@ -2,23 +2,18 @@ import debug from 'debug';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import {send} from '@datawallet/bus-stop';
 import {NewRequest} from '@datawallet/bus-stop/lib/messages/request';
-// import getPublicData from '../helpers/company-data';
-// import {url} from '../config';
+import getPublicData from '../helpers/company-data';
 import {createUser} from '../models/user';
-// import sendEmail from '../helpers/email';
-// import isAddress from '../helpers/address';
-// import {confirmEmail} from '../helpers/templates';
+import sendEmail from '../helpers/email';
+import {doNotSellEmail} from '../helpers/templates';
 
 const log = debug('request-service:request');
 
-async function sendRequestSuccessfulEmail() {
-  // TODO: do we need this
-  // const {id: userID, companyId} = user;
-  // const to = id;
-  // const publicData = await getPublicData(companyId);
-  // const subject = `Your do not sell request from ${publicData.name} has been received successfully`;
-  // const body = await confirmEmail({user, link, companyId});
-  // await sendEmail({to, subject, body});
+async function sendRequestSuccessfulEmail({companyId, email}) {
+  const publicData = await getPublicData(companyId);
+  const subject = `Your do not sell request to ${publicData.name} has been received successfully`;
+  const body = await doNotSellEmail({companyId});
+  await sendEmail({to: email, subject, body});
 }
 
 export default async function doNotSell(req, res) {
@@ -40,7 +35,7 @@ export default async function doNotSell(req, res) {
         payload: {email, dataPointGroupIds: ['*']},
       }),
     );
-    await sendRequestSuccessfulEmail(email);
+    await sendRequestSuccessfulEmail({email, companyId});
     res.status(200).send();
   } catch (e) {
     log(`error: ${e.message}`);
