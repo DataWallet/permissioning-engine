@@ -1,6 +1,6 @@
 import {NewCompany} from '@datawallet/bus-stop/lib/messages/company';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
-import {createCluster} from '../models/cluster';
+import {createCluster, getAll} from '../models/cluster';
 
 export default async function newCompany(message, {accept, reject}, {log}) {
   const report = NewCompany.validate(message);
@@ -14,7 +14,13 @@ export default async function newCompany(message, {accept, reject}, {log}) {
     return;
   }
 
-  const {id: companyId, cosmosRestUrl} = NewCompany.parse(message);
+  const parsedMessage = NewCompany.parse(message);
+  const {id: companyId} = parsedMessage;
+  let {cosmosRestUrl} = parsedMessage;
+  if (!cosmosRestUrl) {
+    const [defaultCluster] = await getAll();
+    cosmosRestUrl = defaultCluster.cosmosRestUrl;
+  }
 
   try {
     await createCluster({
