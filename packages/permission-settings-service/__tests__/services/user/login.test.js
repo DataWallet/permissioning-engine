@@ -38,7 +38,18 @@ test.serial(
     );
     const createManyUseCaseStub = sinon
       .stub(choiceModel, 'createManyUseCase')
-      .resolves();
+      .resolves([
+        {
+          id: 'choice-1',
+          isOptedIn: true,
+          choosableId: 'use-case-1',
+        },
+        {
+          id: 'choice-2',
+          isOptedIn: false,
+          choosableId: 'use-case-2',
+        },
+      ]);
     const sendStub = sinon.stub(busStop, 'send').resolves();
 
     await handleUserLogin({user: {userId, companyId, email}, traceId});
@@ -69,11 +80,6 @@ test.serial(
     sinon.stub(useCaseModel, 'getAllByUserId').callsFake(() =>
       Promise.resolve([
         {
-          id: 'use-case-1',
-          isOptedIn: false,
-          defaultSetting: true,
-        },
-        {
           id: 'use-case-2',
           isOptedIn: null,
           defaultSetting: false,
@@ -82,14 +88,20 @@ test.serial(
     );
     const createManyUseCaseStub = sinon
       .stub(choiceModel, 'createManyUseCase')
-      .resolves();
+      .resolves([
+        {
+          id: 'choice-2',
+          isOptedIn: null,
+          choosableId: 'use-case-2',
+        },
+      ]);
     const sendStub = sinon.stub(busStop, 'send').resolves();
 
     await handleUserLogin({user: {userId, companyId, email}, traceId});
 
     t.is(1, sendStub.getCalls().length);
     t.is('use-case-2', sendStub.getCall(0).args[0].body.choosableId);
-    t.is(false, sendStub.getCall(0).args[0].body.optIn);
+    t.is(null, sendStub.getCall(0).args[0].body.optIn);
 
     t.is(1, createManyUseCaseStub.getCalls().length);
     t.is(undefined, createManyUseCaseStub.getCall(0).args[0].isOptedIn);
@@ -122,7 +134,18 @@ test.serial(
     );
     const createManyUseCaseStub = sinon
       .stub(choiceModel, 'createManyUseCase')
-      .resolves();
+      .resolves([
+        {
+          id: 'choice-1',
+          isOptedIn: false,
+          choosableId: 'use-case-1',
+        },
+        {
+          id: 'choice-2',
+          isOptedIn: false,
+          choosableId: 'use-case-2',
+        },
+      ]);
     const sendStub = sinon.stub(busStop, 'send').resolves();
 
     await handleUserLogin({user: {userId, companyId, email}, traceId});
