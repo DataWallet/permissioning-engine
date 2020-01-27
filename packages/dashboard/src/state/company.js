@@ -9,6 +9,7 @@ const DEFAULT_SETTINGS = {
   [ACTIONS.DOWNLOAD]: {},
   [ACTIONS.DELETE]: {},
   [ACTIONS.LOOKUP]: {},
+  [ACTIONS.DO_NOT_SELL]: {},
   permissions: {},
 };
 export function useCompany() {

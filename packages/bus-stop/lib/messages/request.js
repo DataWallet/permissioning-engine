@@ -25,7 +25,12 @@ const newRequestSchema = {
     requestId: {type: 'string'},
     type: {
       type: 'string',
-      enum: ['delete', 'download', 'lookup', ACTIONS.DO_NOT_SELL],
+      enum: [
+        ACTIONS.DELETE,
+        ACTIONS.DOWNLOAD,
+        ACTIONS.LOOKUP,
+        ACTIONS.DO_NOT_SELL,
+      ],
     },
     userId: {type: 'string'},
   },

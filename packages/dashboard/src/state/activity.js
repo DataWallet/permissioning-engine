@@ -1,5 +1,6 @@
 import {useState, useCallback, useEffect} from 'react';
 import {createContainer} from 'unstated-next';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import Authentication from './authentication';
 import createActivityDownload from '../utils/activity';
 
@@ -41,8 +42,18 @@ export function useActivity() {
   const [fetching, setFetching] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [dueRequestCounts, setDueRequstCounts] = useState([]);
-  const [incomingRequests, setIncomingRequests] = useState({});
-  const [resolvedRequests, setResolvedRequests] = useState({});
+  const [incomingRequests, setIncomingRequests] = useState({
+    delete: [],
+    download: [],
+    lookup: [],
+    doNotSell: [],
+  });
+  const [resolvedRequests, setResolvedRequests] = useState({
+    delete: [],
+    download: [],
+    lookup: [],
+    doNotSell: [],
+  });
   const [averageResolveTime, setAverageResolveTime] = useState(null);
 
   useEffect(() => {
@@ -100,9 +111,10 @@ export function useActivity() {
       const result = await response.json();
       if (response.ok) {
         setIncomingRequests({
-          delete: result.filter(d => d.type === 'delete'),
-          download: result.filter(d => d.type === 'download'),
-          lookup: result.filter(d => d.type === 'lookup'),
+          delete: result.filter(d => d.type === ACTIONS.DELETE),
+          download: result.filter(d => d.type === ACTIONS.DOWNLOAD),
+          lookup: result.filter(d => d.type === ACTIONS.LOOKUP),
+          doNotSell: result.filter(d => d.type === ACTIONS.DO_NOT_SELL),
         });
       } else {
         throw new Error(result.error);
@@ -121,9 +133,10 @@ export function useActivity() {
       const result = await response.json();
       if (response.ok) {
         setResolvedRequests({
-          delete: result.filter(d => d.type === 'delete'),
-          download: result.filter(d => d.type === 'download'),
-          lookup: result.filter(d => d.type === 'lookup'),
+          delete: result.filter(d => d.type === ACTIONS.DELETE),
+          download: result.filter(d => d.type === ACTIONS.DOWNLOAD),
+          lookup: result.filter(d => d.type === ACTIONS.LOOKUP),
+          doNotSell: result.filter(d => d.type === ACTIONS.DO_NOT_SELL),
         });
       } else {
         throw new Error(result.error);

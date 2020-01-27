@@ -61,12 +61,19 @@ const typeItems = {
       />
     </Box>
   ),
-  // [ACTIONS.DO_NO_SELL]: (
-  //   <Box direction="row" gap="small" align="center">
-  //     <CheckBox size="32px" color={actionToColor(ACTIONS.DO_NO_SELL)} />
-  //     <FormattedText id="activity.filters.type-option.donotsell" defaultMessage="Do not sell" />
-  //   </Box>
-  // ),
+  [ACTIONS.DO_NOT_SELL]: checked => (
+    <Box direction="row" gap="small" align="center">
+      <CheckBox
+        size="32px"
+        checked={checked}
+        color={actionToColor(ACTIONS.DO_NOT_SELL)}
+      />
+      <FormattedText
+        id="activity.filters.type-option.do-not-sell"
+        defaultMessage={actionToText(ACTIONS.DO_NOT_SELL)}
+      />
+    </Box>
+  ),
   [ACTIONS.DELETE]: checked => (
     <Box direction="row" gap="small" align="center">
       <CheckBox

@@ -12,7 +12,9 @@ export function actionToText(action) {
     case ACTIONS.DOWNLOAD:
       return 'Download';
     case ACTIONS.LOOKUP:
-      return 'Category Lookup';
+      return 'Categories lookup';
+    case ACTIONS.DO_NOT_SELL:
+      return 'Do not sell';
     case USE_CASE_ACTIONS.OPT_IN:
       return 'Opt in';
     case USE_CASE_ACTIONS.OPT_OUT:
@@ -30,6 +32,8 @@ export function actionToColor(action) {
       return 'status-unknown';
     case ACTIONS.LOOKUP:
       return 'light-6';
+    case ACTIONS.DO_NOT_SELL:
+      return 'do-not-sell';
     case USE_CASE_ACTIONS.OPT_IN:
       return 'primary';
     case USE_CASE_ACTIONS.OPT_OUT:
@@ -44,6 +48,7 @@ export function statusToColor(status) {
     case STATUSES.NO_DATA_FOUND:
     case STATUSES.DELETED:
     case STATUSES.DOWNLOAD_READY:
+    case STATUSES.ACKNOWLEDGED:
     case USE_CASE_STATUSES.OPT_IN:
     case USE_CASE_STATUSES.OPT_OUT:
       return 'status-ok';
@@ -58,6 +63,7 @@ const OK_STATUSES = [
   STATUSES.NO_DATA_FOUND,
   STATUSES.DELETED,
   STATUSES.DOWNLOAD_READY,
+  STATUSES.ACKNOWLEDGED,
   STATUSES.ERROR,
   USE_CASE_STATUSES.OPT_IN,
   USE_CASE_STATUSES.OPT_OUT,
