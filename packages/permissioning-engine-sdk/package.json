@@ -19,7 +19,8 @@
   "scripts": {
     "test": "echo WARNING: no tests for @datawallet/permissioning-engine-sdk",
     "clean": "rm -rf dist",
-    "build": "NODE_ENV=production yarn clean && yarn webpack --config webpack.js"
+    "watch": "webpack-dev-server --port 1337 --config webpack.dev.js",
+    "build": "NODE_ENV=production yarn clean && yarn webpack --config webpack.prod.js"
   },
   "bugs": {
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
@@ -36,7 +37,18 @@
     ]
   },
   "dependencies": {
-    "@datawallet/constants": "*"
+    "@babel/core": "^7.8.3",
+    "@babel/parser": "^7.8.3",
+    "@datawallet/constants": "*",
+    "autoprefixer": "^9.7.4",
+    "babel-plugin-macros": "^2.8.0",
+    "babel-plugin-preval": "^4.0.0",
+    "clean-webpack-plugin": "^3.0.0",
+    "cookieconsent": "^3.1.1",
+    "isomorphic-fetch": "^2.2.1",
+    "marked": "^0.7.0",
+    "postcss": "^7.0.26",
+    "webpack": "^4.41.3"
   },
   "devDependencies": {
     "nyc": "^15.0.0"

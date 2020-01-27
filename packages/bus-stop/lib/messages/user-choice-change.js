@@ -21,7 +21,7 @@ export const UserChoiceChange = {
   /**
    * @typedef {{userId: string, companyId: string, useCaseId: string, optIn: boolean, email?: string}} ChangeBody
    *
-   * @param {{ChangeBody & correlationId: string}} param0
+   * @param {ChangeBody & {correlationId: string}} param0
    *
    * @returns {{topic: TOPICS.USER_CHOICE_CHANGE, body: OptOutBody, correlationId: string}}
    */
