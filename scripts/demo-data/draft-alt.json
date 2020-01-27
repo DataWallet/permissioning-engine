@@ -9,6 +9,83 @@
     "address": "344 Clinton St., Apt. 3B",
     "serviceHours": "24/7"
   },
+  "businessCategories": [
+    {
+      "id": "9b53f2ce-3da7-4ecf-8cff-5c8ad393ed51",
+      "title": "Advertising/Marketing agencies",
+      "description": "blabla"
+    },
+    {
+      "id": "8d9174fa-ac0f-4216-bef3-c6e2454d9b8d",
+      "title": "Shipping & packaging",
+      "description": "blabla"
+    },
+    {
+      "id": "77ba8f37-fbd3-4354-b308-ab350125795e",
+      "title": "Legal",
+      "description": "blabla"
+    },
+    {
+      "id": "af143798-113b-48d1-95ab-d7fc9603a4ee",
+      "title": "Health care",
+      "description": "blabla"
+    },
+    {
+      "id": "af4cd9a5-18a2-4dac-a465-723c36d346cb",
+      "title": "Mobility",
+      "description": "blabla"
+    },
+    {
+      "id": "b4ae2b0c-7549-4eb5-a88e-62ecbffda67f",
+      "title": "Data analytics",
+      "description": "blabla"
+    },
+    {
+      "id": "78e4b9b9-d0a0-4e47-9a66-febdd950ba95",
+      "title": "Insurance",
+      "description": "blabla"
+    },
+    {
+      "id": "79c6b755-5d5f-4487-b96f-c2d70e5acb23",
+      "title": "Financial Institutions",
+      "description": "blabla"
+    },
+    {
+      "id": "52304863-a442-4370-b06d-797aa943db39",
+      "title": "Advertising networks",
+      "description": "blabla"
+    },
+    {
+      "id": "ce90e3b1-4d88-4ac8-b674-51acfe999a04",
+      "title": "Financial Institutions",
+      "description": "blabla"
+    },
+    {
+      "id": "f2aaa044-c54e-4d30-a37b-f389985a27d1",
+      "title": "Internet service providers",
+      "description": "blabla"
+    },
+    {
+      "id": "f88a13a2-94cd-4600-9eb5-045d9acdc0d0",
+      "title": "Government entities",
+      "description": "blabla"
+    },
+    {
+      "id": "526bbb8d-a131-48e6-bfa6-665baca54319",
+      "title": "Operating systems and platforms",
+      "description": "blabla"
+    },
+    {
+      "id": "5957b3f2-130a-47f3-bbd3-540204cc3fe0",
+      "title": "Social networks",
+      "description": "blabla"
+    },
+    {
+      "id": "74c6004a-c8ae-4b07-b993-7cac9562eb9f",
+      "title": "Consumer data resellers",
+      "description": "blabla"
+    }
+  ],
   "useCases": [
     {
       "id": "3774b15d-6ef2-4b7c-8b77-22b8c43ab5a4",
@@ -89,6 +166,16 @@
       "ccpaPITag": "PI0001",
       "externalId": null,
       "dataSources": ["63ccd2f6-9217-4d77-a827-8c2f5a0b9d75"],
+      "businessCategories": [
+        {
+          "id": "77ba8f37-fbd3-4354-b308-ab350125795e",
+          "categoryType": "buyers"
+        },
+        {
+          "id": "af4cd9a5-18a2-4dac-a465-723c36d346cb",
+          "categoryType": "shares"
+        }
+      ],
       "description": "Name and Address of Current Residence"
     },
     {
@@ -98,6 +185,16 @@
       "ccpaPITag": "Pi0002",
       "externalId": null,
       "dataSources": ["63ccd2f6-9217-4d77-a827-8c2f5a0b9d75"],
+      "businessCategories": [
+        {
+          "id": "77ba8f37-fbd3-4354-b308-ab350125795e",
+          "categoryType": "buyers"
+        },
+        {
+          "id": "af4cd9a5-18a2-4dac-a465-723c36d346cb",
+          "categoryType": "shares"
+        }
+      ],
       "description": "Employment, Banking and Credit History"
     },
     {
@@ -111,6 +208,16 @@
         "63ccd2f6-9217-4d77-a827-8c2f5a0b9d75",
         "6a1d9470-f3ef-4f0f-a782-8fc9be6ae6ed"
       ],
+      "businessCategories": [
+        {
+          "id": "77ba8f37-fbd3-4354-b308-ab350125795e",
+          "categoryType": "buyers"
+        },
+        {
+          "id": "af4cd9a5-18a2-4dac-a465-723c36d346cb",
+          "categoryType": "shares"
+        }
+      ],
       "description": "Cell number, payment information"
     },
     {
@@ -120,6 +227,16 @@
       "ccpaPITag": "PI0004",
       "externalId": null,
       "dataSources": ["63ccd2f6-9217-4d77-a827-8c2f5a0b9d75"],
+      "businessCategories": [
+        {
+          "id": "77ba8f37-fbd3-4354-b308-ab350125795e",
+          "categoryType": "buyers"
+        },
+        {
+          "id": "af4cd9a5-18a2-4dac-a465-723c36d346cb",
+          "categoryType": "shares"
+        }
+      ],
       "description": "Location based on Browser"
     }
   ],
