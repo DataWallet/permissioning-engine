@@ -12063,7 +12063,7 @@ exports[`Storyshots Screens/Admin/Home All 1`] = `
                           className="StyledText-sc-1sadyjn-0 exogXM"
                           size="large"
                         >
-                          7
+                          0
                         </span>
                       </div>
                       <div
@@ -12342,7 +12342,7 @@ exports[`Storyshots Screens/Admin/Home All 1`] = `
                           className="StyledText-sc-1sadyjn-0 exogXM"
                           size="large"
                         >
-                          7
+                          0
                         </span>
                       </div>
                       <div
@@ -12671,7 +12671,7 @@ exports[`Storyshots Screens/Admin/Home Incoming Requests 1`] = `
                           className="StyledText-sc-1sadyjn-0 exogXM"
                           size="large"
                         >
-                          7
+                          0
                         </span>
                       </div>
                       <div
@@ -13156,7 +13156,7 @@ exports[`Storyshots Screens/Admin/Home Resolved Requests 1`] = `
                           className="StyledText-sc-1sadyjn-0 exogXM"
                           size="large"
                         >
-                          7
+                          0
                         </span>
                       </div>
                       <div
@@ -14140,7 +14140,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                     <div
                       className="StyledBox-sc-13pk1d4-0 kUujNO"
                     >
-                      Data category lookups
+                      Categories lookups
                     </div>
                   </div>
                 </button>
@@ -14922,7 +14922,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                     <div
                       className="StyledBox-sc-13pk1d4-0 kUujNO"
                     >
-                      Data category lookups
+                      Categories lookups
                     </div>
                   </div>
                 </button>
@@ -17766,7 +17766,7 @@ exports[`Storyshots Screens/Data Lookup Do Not Sell Form 1`] = `
       className="StyledBox-sc-13pk1d4-0 dRlbHM"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 befFEI"
+        className="StyledBox-sc-13pk1d4-0 eSZGCr"
         style={
           Object {
             "position": "relative",
