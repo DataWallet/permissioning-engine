@@ -92,8 +92,20 @@ export function useAuthentication() {
     }
   }, []);
 
-  const register = useCallback(async () => {
-    throw new Error('todo: register');
+  const register = useCallback(async ({companyName, email, password}) => {
+    const response = await fetch('user/register', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({companyName, email, password}),
+    });
+
+    if (!response.ok) {
+      return response.json();
+    }
+
+    return null;
   }, []);
 
   const requestEmailResetLink = useCallback(async email => {
