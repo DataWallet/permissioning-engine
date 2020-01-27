@@ -45,14 +45,7 @@ export async function handleUserLogin(req) {
         }),
       ),
     );
-    await Promise.all([
-      createManyUseCase({
-        userId,
-        companyId,
-        useCases: newUseCases,
-      }),
-      ...messagesSendPromises,
-    ]);
+    await Promise.all(messagesSendPromises);
   }
 
   return user;
