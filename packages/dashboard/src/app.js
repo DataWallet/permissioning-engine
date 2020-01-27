@@ -22,6 +22,7 @@ import Theme from './state/theme';
 import Company from './state/company';
 import NotificationState from './state/notifications';
 
+import Home from './containers/home';
 import Activity from './containers/activity';
 import Branding from './containers/branding';
 import ListMembers from './containers/team/list-members';
@@ -155,6 +156,7 @@ function App({intl}) {
         )}
         {authenticated && user && (
           <Switch>
+            <Route path="/home" component={withLayout(Home)} />
             <Route path="/permissions" component={Permissions} />
             <Route path="/data-objects" component={DataObjects} />
             <Route path="/data-sources" component={DataSources} />
@@ -187,7 +189,7 @@ function App({intl}) {
               path="/logout"
               component={() => <Logout onLoad={logout} />}
             />
-            <Redirect from="*" to="/permissions" />
+            <Redirect from="*" to="/home" />
           </Switch>
         )}
       </Container>

@@ -40,6 +40,10 @@ export function useActivity() {
   const [activity, setActivity] = useState(DEFAULT);
   const [fetching, setFetching] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [dueRequestCounts, setDueRequstCounts] = useState([]);
+  const [incomingRequests, setIncomingRequests] = useState({});
+  const [resolvedRequests, setResolvedRequests] = useState({});
+  const [averageResolveTime, setAverageResolveTime] = useState(null);
 
   useEffect(() => {
     if (!authenticated && Object.keys(activity).length) {
@@ -72,48 +76,58 @@ export function useActivity() {
     const response = await fetch('/activity/due_request_counts');
     const result = await response.json();
     if (response.ok) {
-      return result;
+      setDueRequstCounts(result);
     }
-    throw new Error(result.error);
   }, [fetch]);
 
   const fetchAverageResolveTime = useCallback(async () => {
     const response = await fetch('/activity/average_resolve_time');
     const result = await response.json();
     if (response.ok) {
-      return result;
+      setAverageResolveTime(result);
+    } else {
+      throw new Error(result.error);
     }
-    throw new Error(result.error);
   }, [fetch]);
 
   const fetchIncomingRequestsTimeline = useCallback(
-    async ({type, from}) => {
+    async ({from}) => {
       const response = await fetch(
-        attachQueryParams(`/activity/incoming_requests_timeline/${type}`, {
+        attachQueryParams(`/activity/incoming_requests_timeline`, {
           from,
         }),
       );
       const result = await response.json();
       if (response.ok) {
-        return result;
+        setIncomingRequests({
+          delete: result.filter(d => d.type === 'delete'),
+          download: result.filter(d => d.type === 'download'),
+          lookup: result.filter(d => d.type === 'lookup'),
+        });
+      } else {
+        throw new Error(result.error);
       }
-      throw new Error(result.error);
     },
     [fetch],
   );
 
   const fetchResolvedRequestsTimeline = useCallback(
-    async ({type, from}) => {
+    async ({from}) => {
       const response = await fetch(
-        attachQueryParams(`/activity/resolved_requests_timeline/${type}`, {
+        attachQueryParams(`/activity/resolved_requests_timeline`, {
           from,
         }),
       );
       const result = await response.json();
       if (response.ok) {
-        return result;
+        setResolvedRequests({
+          delete: result.filter(d => d.type === 'delete'),
+          download: result.filter(d => d.type === 'download'),
+          lookup: result.filter(d => d.type === 'lookup'),
+        });
+      } else {
+        throw new Error(result.error);
       }
-      throw new Error(result.error);
     },
     [fetch],
   );
@@ -175,11 +189,15 @@ export function useActivity() {
     fetching,
     clearActivity,
     fetchDueRequestCounts,
+    dueRequestCounts,
+    incomingRequests,
+    resolvedRequests,
     fetchAverageResolveTime,
     fetchIncomingRequestsTimeline,
     fetchResolvedRequestsTimeline,
     exportActivity,
     exporting,
+    averageResolveTime,
   };
 }
 

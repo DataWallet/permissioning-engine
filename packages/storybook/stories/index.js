@@ -33,4 +33,5 @@ require('./screens/admin/deploy');
 require('./screens/admin/integrations');
 require('./screens/admin/integrations-providers');
 require('./screens/admin/account-settings');
+require('./screens/admin/home');
 require('./screens/data-upload');

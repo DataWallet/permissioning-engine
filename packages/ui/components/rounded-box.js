@@ -42,7 +42,7 @@ const RoundedBox = ({
       style={{
         position: 'relative',
       }}
-      margin={{bottom: 'large'}}
+      margin={{horizontal: 'auto', bottom: 'large'}}
       align="center"
       flex={{shrink: 0}}
       ref={forwardedRef}

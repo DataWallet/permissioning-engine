@@ -164,12 +164,14 @@ function getRequestTypeWhere(filters) {
 
 function getOptInWhere(filters) {
   let optInWhere = '';
-  const typeFilters = filters && filters.types && filters.types.split(',');
+  const typeFilters =
+    (filters && filters.types && filters.types.split(',')) || [];
   const statusFilters =
-    filters && filters.statuses && filters.statuses.split(',');
+    (filters && filters.statuses && filters.statuses.split(',')) || [];
 
   const shouldFilterOutPermissions =
-    (statusFilters.length && !statusFilters.includes('ok')) || filters.dueIn;
+    (statusFilters && statusFilters.length && !statusFilters.includes('ok')) ||
+    filters.dueIn;
 
   if (shouldFilterOutPermissions) {
     // declined doesn't make sense for use-cases AFAIK
@@ -198,7 +200,7 @@ function getOptInWhere(filters) {
 
 function getStatusWhere(filters) {
   const statusFilters =
-    filters && filters.statuses && filters.statuses.split(',');
+    (filters && filters.statuses && filters.statuses.split(',')) || [];
   const statuses = [];
 
   if (statusFilters.includes('ok')) {
@@ -484,16 +486,15 @@ export async function getOpenRequests({companyId}) {
       (select DATE_PART(
         'day', (created_at + interval '45 day') - NOW()
       ) as days_until_due from admin_service.customer_requests
-        where updated_at is null
-          and company_id = $1
+        where company_id = $1
       ) as agg
     group by agg.days_until_due
     order by agg.days_until_due`,
     [companyId],
   );
   return result.rows.map(r => ({
-    daysUntilDue: r.days_until_due,
-    count: r.count,
+    daysUntilDue: Number(r.days_until_due),
+    count: Number(r.count),
   }));
 }
 
@@ -510,47 +511,47 @@ export async function getAverageResolutionTime({companyId}) {
   return result.rows[0].days_to_complete;
 }
 
-export async function getIncomingRequestsTimeline({companyId, from, type}) {
-  const params = [type, companyId];
+export async function getIncomingRequestsTimeline({companyId, from}) {
+  const params = [companyId];
   if (from) {
     params.push(from);
   }
 
   const result = await query(
-    `select created_at::date as created_at_trunc, count(created_at::date)
+    `select created_at::date as created_at_trunc, count(created_at::date), action
     from admin_service.customer_requests
-    where action = $1
-      and company_id = $2
-      ${from ? `AND created_at >= $3` : ''}
-    group by created_at_trunc
+    where company_id = $1
+      ${from ? `AND created_at >= $2` : ''}
+    group by created_at_trunc, action
     order by created_at_trunc
 `,
     params,
   );
   return result.rows.map(r => ({
     createdAt: r.created_at_trunc,
-    count: r.count,
+    count: Number(r.count),
+    type: r.action,
   }));
 }
 
-export async function getResolvedRequestsTimeline({companyId, from, type}) {
-  const params = [type, companyId];
+export async function getResolvedRequestsTimeline({companyId, from}) {
+  const params = [companyId];
   if (from) {
     params.push(from);
   }
   const result = await query(
-    `select updated_at::date as updated_at_trunc, count(updated_at::date)
+    `select updated_at::date as updated_at_trunc, count(updated_at::date), action
     from admin_service.customer_requests
-    where action = $1
-      and company_id = $2
-      ${from ? `AND updated_at >= $3` : ''}
-    group by updated_at_trunc
+      where company_id = $1
+      ${from ? `AND updated_at >= $2` : ''}
+    group by updated_at_trunc, action
     order by updated_at_trunc
 `,
     params,
   );
   return result.rows.map(r => ({
     createdAt: r.updated_at_trunc,
-    count: r.count,
+    count: Number(r.count),
+    type: r.action,
   }));
 }
