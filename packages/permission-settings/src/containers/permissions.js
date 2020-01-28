@@ -108,7 +108,7 @@ function ManageDataDisplay() {
     );
   }
 
-  if (businessCategories.share.length > 0) {
+  if (businessCategories.sale.length > 0) {
     additionalItems.push(
       <DataRow
         key="buyers"
