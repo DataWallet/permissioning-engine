@@ -118,6 +118,7 @@ const Home = ({
                       companySettings.city
                         ? `${companySettings.city}, ${companySettings.state} ${companySettings.zip}`
                         : null,
+                      companyContactInfo.email,
                     ]}
                   />
                   <ContactSection
@@ -125,7 +126,6 @@ const Home = ({
                     rows={[
                       companyContactInfo.phone,
                       companyContactInfo.serviceHours,
-                      companyContactInfo.email,
                     ]}
                   />
                 </Box>

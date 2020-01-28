@@ -4,6 +4,7 @@ import {postgresSchema} from '../config';
 export const EMAIL_TYPES = {
   INVITE: 'INVITE',
   RESET_PASSWORD: 'RESET_PASSWORD',
+  INTEGRATION_ERROR: 'INTEGRATION_ERROR',
 };
 
 /**

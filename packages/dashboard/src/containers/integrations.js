@@ -5,7 +5,7 @@ import IntegrationContainer from '@datawallet/ui/components/dashboard/integratio
 import Content from '@datawallet/ui/components/dashboard/content';
 import Connect from '@datawallet/ui/components/dashboard/integrations/connect';
 import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
-import capitalize from 'lodash/capitalize';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import {
   DATA_REQUESTS_INTEGRATIONS,
   USER_PERMISSIONS_INTEGRATIONS,
@@ -36,6 +36,12 @@ const availablePermissionsConfigurations = [
   // USER_PERMISSIONS_INTEGRATIONS.salesforce,
 ];
 
+const API_NAME = {
+  [ACTIONS.LOOKUP]: 'Categories',
+  [ACTIONS.DOWNLOAD]: 'Download',
+  [ACTIONS.DELETE]: 'Deletion',
+  [ACTIONS.PERMISSIONS]: 'Permissions',
+};
 export default function Integrations() {
   const {pathname} = useLocation();
   const {session} = Authentication.useContainer();
@@ -68,7 +74,7 @@ export default function Integrations() {
                 ...config,
                 activeItems: Object.keys(apiSettings[config.apiName] || {})
                   .filter(x => x === 'permissions')
-                  .map(x => `${capitalize(x)} Requests`),
+                  .map(x => `${API_NAME[x]} Requests`),
                 expired:
                   company &&
                   company.expiredThirdPartyAccounts &&
@@ -89,7 +95,7 @@ export default function Integrations() {
                   ...config,
                   activeItems: Object.keys(apiSettings[config.apiName] || {})
                     .filter(x => x !== 'permissions')
-                    .map(x => `${capitalize(x)} Requests`),
+                    .map(x => `${API_NAME[x]} Requests`),
                   expired:
                     company &&
                     company.expiredThirdPartyAccounts &&

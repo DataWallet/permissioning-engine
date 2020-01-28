@@ -228,7 +228,7 @@ const ConfirmIdentity = ({
                           checked={checked}
                           disabled={option.disabled}
                           onSelect={() => setRequestType(option.value)}
-                          size="20px"
+                          size="21px"
                         />
                         <FormattedText id={option.id} />
                       </Box>
