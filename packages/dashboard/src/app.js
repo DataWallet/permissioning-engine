@@ -120,12 +120,7 @@ function App({intl}) {
               path="/register"
               render={() => <SignUp onRegister={register} />}
             />
-            <Route
-              exact
-              path="/registered"
-              render={RegistrationSuccessful}
-              // render={() => <RegistrationSuccessful />}
-            />
+            <Route exact path="/registered" render={RegistrationSuccessful} />
             <Route
               exact
               path="/forgot"

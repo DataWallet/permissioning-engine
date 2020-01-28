@@ -18,6 +18,8 @@ export default async function newCompany(message, {accept, reject}, {log}) {
   const {id: companyId} = parsedMessage;
   let {cosmosRestUrl} = parsedMessage;
   if (!cosmosRestUrl) {
+    // assign company to the first cluster we have
+    // when we have more than one cluster we can revisit this
     const [defaultCluster] = await getAll();
     cosmosRestUrl = defaultCluster.cosmosRestUrl;
   }
