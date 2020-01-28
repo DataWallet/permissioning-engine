@@ -10,6 +10,7 @@ const choice = row => ({
   userId: row.user_id,
   choosableId: row.choosable_public_id,
   isOptedIn: row.is_opted_in,
+  isDefault: row.is_default,
   txDetails: row.tx_details,
   cosmosSuccess: row.cosmos_success,
   cosmosError: row.cosmos_error,
@@ -23,7 +24,7 @@ export async function createManyUseCase(
   {userId, companyId, useCases, isOptedIn: allIsOptedIn = undefined},
   query = defaultQuery,
 ) {
-  const choices = useCases.map(({publicId, id, isOptedIn}) => {
+  const choices = useCases.map(({publicId, id, isOptedIn, isDefault}) => {
     let optIn;
     if (allIsOptedIn !== undefined) {
       optIn = allIsOptedIn;
@@ -31,7 +32,7 @@ export async function createManyUseCase(
       optIn = isOptedIn;
     }
 
-    return [userId, companyId, id, publicId, optIn, 'use_case'];
+    return [userId, companyId, id, publicId, optIn, 'use_case', isDefault];
   });
 
   const result = await query(
@@ -42,7 +43,8 @@ export async function createManyUseCase(
          choosable_id,
          choosable_public_id,
          is_opted_in,
-         choosable_type_id
+         choosable_type_id,
+         is_default
        )
        VALUES ${transformTuplesToParamTokens(choices)}
        RETURNING *`,
@@ -63,6 +65,7 @@ export async function createManyDpgSale(
     publicId,
     isOptedIn,
     'business_category',
+    false,
   ]);
 
   const result = await query(
@@ -73,7 +76,8 @@ export async function createManyDpgSale(
          choosable_id,
          choosable_public_id,
          is_opted_in,
-         choosable_type_id
+         choosable_type_id,
+         is_default
        )
        VALUES ${transformTuplesToParamTokens(choices)}
        RETURNING *`,
