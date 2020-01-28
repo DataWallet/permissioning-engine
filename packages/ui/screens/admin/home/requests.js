@@ -9,6 +9,7 @@ export default function Requests({
   deleteRequests,
   downloadRequests,
   lookupRequests,
+  saleRequests,
   onFilterChange,
   selectedFilter,
   filters,
@@ -116,11 +117,11 @@ export default function Requests({
                 weight={500}
               />
               <Text weight={500} size="large" color="dark-2">
-                {lookupRequests.length}
+                {saleRequests.length}
               </Text>
             </Box>
             <LineChart
-              data={lookupRequests}
+              data={saleRequests}
               color={globalTheme.colors['dark-2']}
             />
           </Box>

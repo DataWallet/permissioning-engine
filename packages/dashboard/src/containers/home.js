@@ -118,6 +118,7 @@ function HomeContainer() {
             deleteRequests={incomingRequests.delete}
             downloadRequests={incomingRequests.download}
             lookupRequests={incomingRequests.lookup}
+            saleRequests={incomingRequests.sale}
             onFilterChange={f => setFilter(f)}
             selectedFilter={filter}
             filters={FILTERS}
@@ -131,6 +132,7 @@ function HomeContainer() {
             deleteRequests={resolvedRequests.delete}
             downloadRequests={resolvedRequests.download}
             lookupRequests={resolvedRequests.lookup}
+            saleRequests={resolvedRequests.sale}
             onFilterChange={f => setFilter(f)}
             selectedFilter={filter}
             filters={FILTERS}

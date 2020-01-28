@@ -7,6 +7,7 @@ export default function IncomingRequests({
   deleteRequests,
   downloadRequests,
   lookupRequests,
+  saleRequests,
   onFilterChange,
   selectedFilter,
   filters,
@@ -16,6 +17,7 @@ export default function IncomingRequests({
       deleteRequests={deleteRequests}
       downloadRequests={downloadRequests}
       lookupRequests={lookupRequests}
+      saleRequests={saleRequests}
       onFilterChange={onFilterChange}
       filters={filters}
       selectedFilter={selectedFilter}
@@ -32,11 +34,13 @@ IncomingRequests.defaultProps = {
   deleteRequests: [],
   downloadRequests: [],
   lookupRequests: [],
+  saleRequests: [],
 };
 
 IncomingRequests.propTypes = {
   deleteRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
   downloadRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
   lookupRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
+  saleRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
   ...Filter.proptTypes,
 };

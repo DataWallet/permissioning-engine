@@ -103,6 +103,7 @@ export function useActivity() {
           delete: result.filter(d => d.type === 'delete'),
           download: result.filter(d => d.type === 'download'),
           lookup: result.filter(d => d.type === 'lookup'),
+          sale: result.filter(d => d.type === 'sale'),
         });
       } else {
         throw new Error(result.error);
@@ -124,6 +125,7 @@ export function useActivity() {
           delete: result.filter(d => d.type === 'delete'),
           download: result.filter(d => d.type === 'download'),
           lookup: result.filter(d => d.type === 'lookup'),
+          sale: result.filter(d => d.type === 'sale'),
         });
       } else {
         throw new Error(result.error);
