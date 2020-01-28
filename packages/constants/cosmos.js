@@ -26,7 +26,7 @@ export const USE_CASE_STATUSES = {
 };
 
 /**
- * @typedef {'download'|'delete'|'lookup'|'permissions'} Action
+ * @typedef {'download'|'delete'|'lookup'|'permissions'|'sale'} Action
  * @type {{
  * DELETE: 'delete'
  * DOWNLOAD: 'download'

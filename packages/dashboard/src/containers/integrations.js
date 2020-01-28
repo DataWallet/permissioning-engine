@@ -127,7 +127,7 @@ export default function Integrations() {
                   ...config,
                   activeItems: Object.keys(apiSettings[config.apiName] || {})
                     .filter(x => SECTIONS.doNotSell.includes(x))
-                    .map(x => `${ACTIONS[x]} Requests`),
+                    .map(x => `${API_NAME[x]} Requests`),
                   expired:
                     company &&
                     company.expiredThirdPartyAccounts &&

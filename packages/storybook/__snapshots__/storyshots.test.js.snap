@@ -18544,7 +18544,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                     <span
                       className="StyledText-sc-1sadyjn-0 hAoqWS"
                     >
-                      Do Not Sell
+                      Do not sell my data
                     </span>
                   </button>
                 </div>
