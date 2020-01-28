@@ -42,24 +42,23 @@
     "@babel/core": "^7.4.5",
     "@babel/plugin-proposal-class-properties": "^7.4.4",
     "@babel/preset-env": "^7.4.5",
-    "@storybook/addon-actions": "^6.0.0-alpha.1",
-    "@storybook/addon-storyshots": "^6.0.0-alpha.1",
-    "@storybook/addon-storysource": "^6.0.0-alpha.1",
-    "@storybook/addon-viewport": "^6.0.0-alpha.1",
-    "@storybook/react": "^6.0.0-alpha.1",
     "@svgr/webpack": "^4.3.0",
     "babel-jest": "^24.8.0",
     "babel-loader": "^8.0.6",
     "jest": "^24.8.0",
     "jest-haste-map": "^24.8.1",
     "jest-resolve": "^24.8.0",
-    "react-test-renderer": "^16.8.6",
-    "storybook-react-router": "^1.0.8"
+    "react-test-renderer": "^16.8.6"
   },
   "dependencies": {
     "@datawallet/constants": "^0.0.0",
     "@datawallet/no-account-app": "^0.0.0",
     "@datawallet/ui": "^0.0.0",
+    "@storybook/addon-actions": "^6.0.0-alpha.1",
+    "@storybook/addon-storyshots": "^6.0.0-alpha.1",
+    "@storybook/addon-storysource": "^6.0.0-alpha.1",
+    "@storybook/addon-viewport": "^6.0.0-alpha.1",
+    "@storybook/react": "^6.0.0-alpha.1",
     "grommet": "^2.9.0",
     "grommet-icons": "^4.4.0",
     "ramda": "^0.26.1",
@@ -67,6 +66,7 @@
     "react-dom": "^16.12.0",
     "react-intl": "^3.9.2",
     "react-router": "^5.1.2",
-    "react-router-dom": "^5.1.2"
+    "react-router-dom": "^5.1.2",
+    "storybook-react-router": "^1.0.8"
   }
 }
