@@ -8,7 +8,7 @@ import Back from '@datawallet/ui/components/back';
 import {CCPA_PI_TAGS} from '@datawallet/constants/ccpa';
 import DataPointGroupsState from '../../state/data-point-groups';
 import DataSourcesState from '../../state/data-sources';
-import BusinessCategoiresState from '../../state/business-categories';
+import BusinessCategoriesState from '../../state/business-categories';
 import Notification from '../../state/notifications';
 
 const DEFAULT_FORM = {
@@ -40,7 +40,7 @@ function DataPointGroups({
   const {
     businessCategories,
     fetchBusinessCategories,
-  } = BusinessCategoiresState.useContainer();
+  } = BusinessCategoriesState.useContainer();
 
   const {dataSources, fetchDataSources} = DataSourcesState.useContainer();
   const {notify} = Notification.useContainer();

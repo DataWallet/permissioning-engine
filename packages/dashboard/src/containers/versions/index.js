@@ -21,7 +21,7 @@ import UseCaseState from '../../state/use-cases';
 import UseCaseCategories from '../../state/use-case-categories';
 import DataPointGroups from '../../state/data-point-groups';
 import DataSources from '../../state/data-sources';
-import BusinessCategoires from '../../state/business-categories';
+import BusinessCategories from '../../state/business-categories';
 import DataDisplayOrder from '../../state/data-display-order';
 import DraftState from '../../state/draft';
 import Notification from '../../state/notifications';
@@ -53,7 +53,7 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
   const {
     fetchBusinessCategories,
     businessCategories,
-  } = BusinessCategoires.useContainer();
+  } = BusinessCategories.useContainer();
   const {
     drafts,
     fetchDrafts,

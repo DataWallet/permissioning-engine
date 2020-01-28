@@ -12,7 +12,7 @@ import DataSources from './data-sources';
 import DataDisplayOrder from './data-display-order';
 import webhooks from './webhooks';
 import drafts from './drafts';
-import BusinessCategoires from './business-categories';
+import BusinessCategories from './business-categories';
 
 export {
   activity,
@@ -21,7 +21,7 @@ export {
   companies,
   integrations,
   drafts,
-  BusinessCategoires as business_categories,
+  BusinessCategories as business_categories,
   UseCaseCategory as use_case_categories,
   UseCases as use_cases,
   DataPointGroups as data_point_groups,
