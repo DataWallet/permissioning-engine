@@ -3,24 +3,12 @@ import PropTypes from 'prop-types';
 import Filter from './filters';
 import Requests from './requests';
 
-export default function IncomingRequests({
-  deleteRequests,
-  downloadRequests,
-  lookupRequests,
-  onFilterChange,
-  selectedFilter,
-  filters,
-}) {
+export default function IncomingRequests(props) {
   return (
     <Requests
-      deleteRequests={deleteRequests}
-      downloadRequests={downloadRequests}
-      lookupRequests={lookupRequests}
-      onFilterChange={onFilterChange}
-      filters={filters}
-      selectedFilter={selectedFilter}
       sectionTitle="Incoming Requests"
       translationId="incoming-requests"
+      {...props}
     />
   );
 }
@@ -32,11 +20,13 @@ IncomingRequests.defaultProps = {
   deleteRequests: [],
   downloadRequests: [],
   lookupRequests: [],
+  doNotSellRequests: [],
 };
 
 IncomingRequests.propTypes = {
   deleteRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
   downloadRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
   lookupRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
+  doNotSellRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
   ...Filter.proptTypes,
 };
