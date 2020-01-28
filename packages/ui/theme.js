@@ -82,6 +82,7 @@ export const datawalletTheme = {
       success: '#2a742a',
       error: '#ff2d05',
       warning: '#ff8c0a',
+      'do-not-sell': '#ffb819',
       'status-error': '#ca5055',
       'status-ok': '#76ca4f',
       'status-unknown': '#adb5be',

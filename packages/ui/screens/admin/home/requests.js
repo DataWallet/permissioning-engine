@@ -9,6 +9,7 @@ export default function Requests({
   deleteRequests,
   downloadRequests,
   lookupRequests,
+  doNotSellRequests,
   onFilterChange,
   selectedFilter,
   filters,
@@ -116,11 +117,11 @@ export default function Requests({
                 weight={500}
               />
               <Text weight={500} size="large" color="dark-2">
-                {lookupRequests.length}
+                {doNotSellRequests.length}
               </Text>
             </Box>
             <LineChart
-              data={lookupRequests}
+              data={doNotSellRequests}
               color={globalTheme.colors['dark-2']}
             />
           </Box>
@@ -139,6 +140,7 @@ Requests.defaultProps = {
   deleteRequests: [],
   downloadRequests: [],
   lookupRequests: [],
+  doNotSellRequests: [],
   sectionTitle: '',
   translationId: '',
 };
@@ -147,6 +149,7 @@ Requests.propTypes = {
   deleteRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
   downloadRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
   lookupRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
+  doNotSellRequests: PropTypes.arrayOf(PropTypes.shape(requestShape)),
   sectionTitle: PropTypes.string,
   translationId: PropTypes.string,
   ...Filter.proptTypes,

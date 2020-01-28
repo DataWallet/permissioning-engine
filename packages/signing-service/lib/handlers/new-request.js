@@ -26,6 +26,7 @@ export default async function handleNewRequest(
     companyId,
     dataPointGroupIds,
     lookupData,
+    email,
     requestId,
     type,
     userId,
@@ -38,6 +39,7 @@ export default async function handleNewRequest(
         user: userId,
         requestId,
         dataPointGroupIds,
+        email,
         action: action || type,
         sender: wallet.cosmosAddress,
       }),
@@ -70,6 +72,7 @@ export default async function handleNewRequest(
     payload: {
       dataPointGroupIds: dataPointGroupIds || [],
       lookupData: lookupData || {},
+      email,
     },
     txDetails,
     correlationId,

@@ -1,25 +1,9 @@
 import React from 'react';
-import styled from 'styled-components';
-import {Box} from 'grommet';
 import {string} from 'prop-types';
 import FormattedText from '../../../../formatted-text';
+import {Section} from '../../common';
 
-export const Section = styled(Box).attrs(props => ({
-  pad: props.pad || 'large',
-  border: {side: 'bottom', color: 'light-3'},
-  overflow: 'visible',
-}))`
-  > :first-child {
-    font-weight: 500;
-    strong {
-      text-decoration: underline;
-    }
-  }
-  &:last-child {
-    border: none;
-  }
-`;
-
+// eslint-disable-next-line import/prefer-default-export
 export const DataCategoryDescription = ({id}) => (
   <Section pad={{horizontal: 'large', vertical: 'small'}} border={{}}>
     <FormattedText

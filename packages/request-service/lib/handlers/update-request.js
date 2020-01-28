@@ -6,7 +6,7 @@ import {
   // FRONT_END_URL as permissionSettingsFrontendURL,
   NO_ACCOUNT_FRONT_END_URL as noAccountFrontendURL,
 } from '@datawallet/constants/urls';
-import {STATUSES} from '@datawallet/constants/cosmos';
+import {STATUSES, ACTIONS} from '@datawallet/constants/cosmos';
 // import {gmFakePrivateKey} from '@datawallet/common/utils/keys';
 
 import {
@@ -21,6 +21,8 @@ import {
   // errorEmail,
   pendingEmail,
   continueFormEmail,
+  doNotSellAcknowledgedEmail,
+  doNotSellErrorEmail,
 } from '../helpers/templates';
 
 /**
@@ -28,9 +30,30 @@ import {
  * @param {import('../models/user').User} request
  */
 export async function sendRelevantEmail(request) {
-  const {emails, requestStatus, status} = request;
+  const {requestStatus, requestType, companyId, emails, date, error} = request;
   const email = emails[0].id;
 
+  if (requestType === ACTIONS.DO_NOT_SELL) {
+    let body;
+    if (error) {
+      body = await doNotSellErrorEmail({
+        companyId,
+        date,
+        error,
+        link: noAccountFrontendURL,
+      });
+    } else {
+      body = await doNotSellAcknowledgedEmail({companyId, date});
+    }
+    await sendEmail({
+      to: email,
+      subject: 'Your do not sell request',
+      body,
+    });
+    return;
+  }
+
+  const {status} = request;
   let body;
   if (status !== CONFIRMED) {
     const link = `${noAccountFrontendURL}/confirm-identity/${request.id}?cid=${request.companyId}`;
@@ -114,7 +137,7 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
     return;
   }
 
-  const {requestId, status} = CosmosUpdateRequestStatusOK.parse(message);
+  const {requestId, status, error} = CosmosUpdateRequestStatusOK.parse(message);
   let request = await getRequest(requestId);
   if (!request) {
     log.error(`No request found with requestId ${requestId}`);
@@ -127,6 +150,9 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
     'request_fulfillment_status',
     status,
   );
+  if (error) {
+    request = await updateUserColumn(requestId, 'error', error);
+  }
 
   await sendRelevantEmail(request);
 

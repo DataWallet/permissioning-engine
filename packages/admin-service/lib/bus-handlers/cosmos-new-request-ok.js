@@ -47,6 +47,7 @@ export default async function cosmosNewRequestOkHandler(
     action: type,
     dataPointGroupIds: payload.dataPointGroupIds,
     lookupData: payload.lookupData,
+    email: payload.email,
     txHash: hash,
   });
 
@@ -63,6 +64,7 @@ export default async function cosmosNewRequestOkHandler(
       correlationId,
       dataPoints,
       lookupData: payload.lookupData,
+      email: payload.email,
       requestId,
       action: type,
       userId,

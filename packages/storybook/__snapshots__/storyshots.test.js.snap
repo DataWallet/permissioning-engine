@@ -12063,7 +12063,7 @@ exports[`Storyshots Screens/Admin/Home All 1`] = `
                           className="StyledText-sc-1sadyjn-0 exogXM"
                           size="large"
                         >
-                          7
+                          0
                         </span>
                       </div>
                       <div
@@ -12342,7 +12342,7 @@ exports[`Storyshots Screens/Admin/Home All 1`] = `
                           className="StyledText-sc-1sadyjn-0 exogXM"
                           size="large"
                         >
-                          7
+                          0
                         </span>
                       </div>
                       <div
@@ -12671,7 +12671,7 @@ exports[`Storyshots Screens/Admin/Home Incoming Requests 1`] = `
                           className="StyledText-sc-1sadyjn-0 exogXM"
                           size="large"
                         >
-                          7
+                          0
                         </span>
                       </div>
                       <div
@@ -13156,7 +13156,7 @@ exports[`Storyshots Screens/Admin/Home Resolved Requests 1`] = `
                           className="StyledText-sc-1sadyjn-0 exogXM"
                           size="large"
                         >
-                          7
+                          0
                         </span>
                       </div>
                       <div
@@ -14140,7 +14140,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                     <div
                       className="StyledBox-sc-13pk1d4-0 kUujNO"
                     >
-                      Data category lookups
+                      Categories lookups
                     </div>
                   </div>
                 </button>
@@ -14922,7 +14922,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                     <div
                       className="StyledBox-sc-13pk1d4-0 kUujNO"
                     >
-                      Data category lookups
+                      Categories lookups
                     </div>
                   </div>
                 </button>
@@ -17750,6 +17750,152 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity 1`] = `
 </div>
 `;
 
+exports[`Storyshots Screens/Data Lookup Do Not Sell Form 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 dOFyBP"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 dRlbHM"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 eSZGCr"
+        style={
+          Object {
+            "position": "relative",
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 ilQJRt"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 dHgAOr"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 dewqKv"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 kppPuL"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 lpbcOl"
+                  size="21px"
+                >
+                  Email address
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 gQRgzj"
+                  size="14px"
+                >
+                  Enter your email address to finish you Do Not Sell request. After this, none of your data associated with your email address will be sold.
+                </span>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 kZXvZU"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 koruWX"
+                  style={
+                    Object {
+                      "position": "relative",
+                    }
+                  }
+                >
+                  <span
+                    className="sc-iRbamj hWEKER"
+                    disabled={false}
+                    value=""
+                  >
+                    Email address
+                  </span>
+                  <input
+                    autoComplete={null}
+                    className="sc-jlyJG froHqU"
+                    disabled={false}
+                    name=""
+                    onChange={[Function]}
+                    readOnly={false}
+                    type="text"
+                    value=""
+                  />
+                </div>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 iacgbZ sc-bwzfXH jLFrqJ"
+                disabled={false}
+                onBlur={[Function]}
+                onClick={[Function]}
+                onFocus={[Function]}
+                onKeyDown={[Function]}
+                tabIndex={0}
+              >
+                <button
+                  className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                  disabled={false}
+                  href={null}
+                  onBlur={[Function]}
+                  onFocus={[Function]}
+                  onMouseOut={[Function]}
+                  onMouseOver={[Function]}
+                  rel={null}
+                  target={null}
+                  type="button"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 hAoqWS"
+                  >
+                    Continue
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 calOXk"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 UumnI"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
 exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
 <div
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
@@ -18081,6 +18227,37 @@ exports[`Storyshots Screens/Data Lookup Home - French 1`] = `
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
                 />
                 <div
+                  className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
+                  disabled={false}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onKeyDown={[Function]}
+                  tabIndex={0}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                    disabled={false}
+                    href={null}
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    rel={null}
+                    target={null}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      home.btn.do-not-sell
+                    </span>
+                  </button>
+                </div>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
                   className="StyledBox-sc-13pk1d4-0 eNgBrQ sc-bwzfXH kkESgy"
                   color="dark-4"
                   disabled={false}
@@ -18337,6 +18514,37 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                       className="StyledText-sc-1sadyjn-0 hAoqWS"
                     >
                       Make a data request
+                    </span>
+                  </button>
+                </div>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 ftYZel sc-bwzfXH jLFrqJ"
+                  disabled={false}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onKeyDown={[Function]}
+                  tabIndex={0}
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                    disabled={false}
+                    href={null}
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    rel={null}
+                    target={null}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 hAoqWS"
+                    >
+                      Do not sell my data
                     </span>
                   </button>
                 </div>

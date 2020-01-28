@@ -1,4 +1,4 @@
-### An anonymous user requested a full data lookup
+### An anonymous user requested a full lookup of the categories of information you have on them
 
 Here's a summary of the data they provided to help you find them:
 

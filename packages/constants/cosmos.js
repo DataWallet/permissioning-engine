@@ -7,6 +7,7 @@
  * DOWNLOAD_READY: 'download-ready'
  * DELETED: 'deleted'
  * ERROR: 'error'
+ * ACKNOWLEDGED: 'acknowledged'
  * }} STATUSES
  */
 export const STATUSES = {
@@ -14,6 +15,7 @@ export const STATUSES = {
   NO_DATA_FOUND: 'no-data-found',
   DATA_FOUND: 'data-found',
   DOWNLOAD_READY: 'download-ready',
+  ACKNOWLEDGED: 'acknowledged',
   DELETED: 'deleted',
   ERROR: 'error',
 };
@@ -24,12 +26,13 @@ export const USE_CASE_STATUSES = {
 };
 
 /**
- * @typedef {'download'|'delete'|'lookup'|'permissions'} Action
+ * @typedef {'download'|'delete'|'lookup'|'permissions'|'sale'} Action
  * @type {{
  * DELETE: 'delete'
  * DOWNLOAD: 'download'
  * LOOKUP: 'lookup'
  * PERMISSIONS: 'permissions'
+ * DO_NOT_SELL: 'sale'
  * }} ACTIONS
  */
 export const ACTIONS = {
@@ -37,6 +40,7 @@ export const ACTIONS = {
   DOWNLOAD: 'download',
   LOOKUP: 'lookup',
   PERMISSIONS: 'permissions',
+  DO_NOT_SELL: 'sale',
 };
 
 export const USE_CASE_ACTIONS = {
@@ -49,6 +53,7 @@ export const ACTION_NOUNS = {
   [ACTIONS.DOWNLOAD]: 'download',
   [ACTIONS.LOOKUP]: 'lookup',
   [ACTIONS.PERMISSIONS]: 'permissions',
+  [ACTIONS.DO_NOT_SELL]: 'do-not-sell',
 };
 
 export const DUMMY_USER = {

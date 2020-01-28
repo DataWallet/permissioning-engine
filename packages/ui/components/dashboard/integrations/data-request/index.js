@@ -5,7 +5,7 @@ import Integration from '../integration';
 const TABS = [
   [ACTIONS.DOWNLOAD, 'Download requests'],
   [ACTIONS.DELETE, 'Deletion requests'],
-  [ACTIONS.LOOKUP, 'Data category lookups'],
+  [ACTIONS.LOOKUP, 'Categories lookups'],
 ];
 export default function DataRequest(props) {
   return <Integration {...props} tabs={TABS} integrationType="requests" />;

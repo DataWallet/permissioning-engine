@@ -1,4 +1,4 @@
-### {{title}}
+### The user with id {{userId}} has requested a data deletion
 
 Here's a summary of the data they requested to be deleted:
 

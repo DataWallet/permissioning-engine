@@ -148,7 +148,7 @@ function getRequestTypeWhere(filters) {
   const typeFilters = filters && filters.types && filters.types.split(',');
   const types = filters && filters.types && [];
   if (types) {
-    [ACTIONS.DOWNLOAD, ACTIONS.LOOKUP, ACTIONS.DELETE]
+    [ACTIONS.DOWNLOAD, ACTIONS.LOOKUP, ACTIONS.DELETE, ACTIONS.DO_NOT_SELL]
       .filter(type => typeFilters.includes(type))
       .forEach(type => {
         types.push(`'${type}'`);
@@ -351,6 +351,7 @@ export async function getTotalForFilters({companyId, filters, userId}) {
  *  action: string,
  *  dataPointGroupIds?: string[],
  *  lookupData?: {[x: string]: object},
+ *  email?: string,
  *  metadata?: {[x: string]: string},
  *  txHash: string,
  *  createdAt?: Date
@@ -365,6 +366,7 @@ export async function createRequest({
   action,
   dataPointGroupIds,
   lookupData,
+  email,
   metadata = {},
   txHash,
   createdAt,
@@ -379,6 +381,7 @@ export async function createRequest({
     action,
     dataPointGroupIds,
     lookupData,
+    email,
     metadata,
     status,
     createdAt: createdAt || date,

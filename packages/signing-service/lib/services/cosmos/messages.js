@@ -27,7 +27,7 @@ export const MsgChangeUserChoice = ({user, useCaseId, optedIn}) => ({
 });
 
 /**
- * @typedef {{ user: string, requestId: string, dataPointGroupIds: string[], action: string }} MsgNewRequestBody
+ * @typedef {{ user: string, requestId: string, dataPointGroupIds: string[], email: string, action: string }} MsgNewRequestBody
  * @param { MsgNewRequestBody } param0
  * @returns {{ type: string, value: MsgNewRequestBody}}
  */
@@ -35,12 +35,14 @@ export const MsgNewRequest = ({
   user,
   requestId,
   dataPointGroupIds,
+  email,
   action,
 }) => ({
   type: 'permissions/NewRequest',
   value: {
     action,
     dataPointGroupIds,
+    email,
     requestId,
     user,
   },

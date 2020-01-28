@@ -103,6 +103,10 @@ export async function getChoicesByUserIdAndUseCasePublicId(
   {userId, useCasePublicIds},
   query = defaultQuery,
 ) {
+  if (useCasePublicIds.length === 0) {
+    return [];
+  }
+
   const result = await query(
     `
     SELECT DISTINCT ON (c.use_case_public_id) *

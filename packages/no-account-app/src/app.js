@@ -15,6 +15,7 @@ import RequestForm from './screens/request-form';
 import CheckEmail from './screens/check-email';
 import CheckPhone from './screens/check-phone';
 import ConfirmIdentity from './screens/confirm-identity';
+import DoNotSell from './screens/do-not-sell';
 import Wait from './screens/wait';
 
 const App = ({intl}) => {
@@ -49,6 +50,8 @@ const App = ({intl}) => {
 
         <Route path="/existing/:email?" component={Existing} />
         <Route path="/check-existing" component={CheckExisting} />
+
+        <Route path="/do-not-sell" component={DoNotSell} />
 
         <Route path="/request-form" component={RequestForm} />
         <Route path="/check-email" component={CheckEmail} />

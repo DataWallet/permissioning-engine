@@ -204,5 +204,6 @@ export const getActionHandlers = () => ({
   [ACTIONS.DOWNLOAD]: handleRequest,
   [ACTIONS.DELETE]: handleRequest,
   [ACTIONS.LOOKUP]: handleRequest,
+  [ACTIONS.DO_NOT_SELL]: handleRequest,
   [ACTIONS.PERMISSIONS]: handlePermissionChange,
 });

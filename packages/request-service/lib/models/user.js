@@ -38,6 +38,7 @@ function createIdentity(id) {
  *  identity: {firstName: string, lastName: string}
  *  requestStatus: string
  *  requestType: string
+ *  error: string
  * }} User
  *
  * @returns {User}
@@ -58,6 +59,7 @@ const userDto = row => {
     identity: row.identity,
     requestStatus: row.request_fulfillment_status,
     requestType: row.request_type,
+    error: row.error,
   };
 };
 
@@ -100,10 +102,11 @@ export const getUserByEmail = async email => {
  */
 export async function createUser({
   companyId,
-  emails,
-  phones,
+  emails = [],
+  phones = [],
   addresses,
   identity,
+  requestType,
 }) {
   const result = await query(
     `INSERT INTO ${postgresSchema}users
@@ -115,7 +118,8 @@ export async function createUser({
         phones,
         addresses,
         identity,
-        request_fulfillment_status
+        request_fulfillment_status,
+        request_type
       ) VALUES (
         $1,
         $2,
@@ -124,7 +128,8 @@ export async function createUser({
         $5,
         $6,
         $7,
-        $8
+        $8,
+        $9
       ) RETURNING *`,
     [
       companyId,
@@ -135,6 +140,7 @@ export async function createUser({
       addresses,
       identity,
       STATUSES.PENDING,
+      requestType,
     ],
   );
 

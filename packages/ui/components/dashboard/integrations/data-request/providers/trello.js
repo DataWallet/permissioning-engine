@@ -3,7 +3,8 @@ import {Box, Markdown} from 'grommet';
 import {func, arrayOf, shape, string, bool} from 'prop-types';
 import AutoComplete from '../../../../select';
 import FormattedText from '../../../../formatted-text';
-import {Section, DataCategoryDescription} from './common';
+import {DataCategoryDescription} from './common';
+import {Section} from '../../common';
 
 const DownloadBaseId = `integrations.providers.trello.download`;
 export function DownloadRequests({
