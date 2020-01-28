@@ -16751,12 +16751,12 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                         >
                           <label
                             checked={false}
-                            className="sc-gisBJw girxMX"
+                            className="sc-gisBJw fNzuSB"
                             color="primary"
                             disabled={true}
                             onClick={null}
                             readOnly={false}
-                            size="20px"
+                            size="21px"
                             style={
                               Object {
                                 "cursor": "not-allowed",
@@ -16833,12 +16833,12 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                         >
                           <label
                             checked={false}
-                            className="sc-gisBJw girxMX"
+                            className="sc-gisBJw fNzuSB"
                             color="primary"
                             disabled={true}
                             onClick={null}
                             readOnly={false}
-                            size="20px"
+                            size="21px"
                             style={
                               Object {
                                 "cursor": "not-allowed",
@@ -16915,12 +16915,12 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - DONE 1`] = `
                         >
                           <label
                             checked={false}
-                            className="sc-gisBJw girxMX"
+                            className="sc-gisBJw fNzuSB"
                             color="primary"
                             disabled={true}
                             onClick={null}
                             readOnly={false}
-                            size="20px"
+                            size="21px"
                             style={
                               Object {
                                 "cursor": "not-allowed",
