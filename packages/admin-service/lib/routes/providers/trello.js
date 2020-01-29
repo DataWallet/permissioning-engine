@@ -1,6 +1,6 @@
 import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
-import {trello} from '../../providers';
+import {trello, runWaitingActions} from '../../providers';
 
 const router = Router();
 router.get(
@@ -29,11 +29,13 @@ router.put('/', async (req, res) => {
     selectedFailureList,
     selectedErrorList,
   } = req.body;
-  const {user} = req;
+  const {
+    user: {companyId, id: userId},
+  } = req;
   // todo body check
 
   await trello.saveSettings({
-    userId: user.id,
+    userId,
     requestType,
     selectedBoard,
     selectedInitialList,
@@ -42,13 +44,19 @@ router.put('/', async (req, res) => {
     selectedFailureList,
     selectedErrorList,
   });
-  res.status(204).send();
+
+  await runWaitingActions(companyId, requestType);
+
+  await res.status(204).send();
 });
 
 router.delete('/:action', async (req, res) => {
-  const {action} = req.params;
+  const {
+    params: {action},
+    user: {companyId},
+  } = req;
   await trello.removeIntegration({
-    companyId: req.user.companyId,
+    companyId,
     action,
   });
   res.status(204).send();
