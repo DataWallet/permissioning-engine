@@ -6,6 +6,10 @@ import * as trello from './trello';
 import * as salesforce from './salesforce';
 import * as webhooks from './webhooks';
 import * as hubspot from './hubspot';
+import {
+  createWaitingAction,
+  getWaitingActions,
+} from '../models/waiting-actions';
 
 const handlers = {
   trello: trello.getActionHandlers(),
@@ -23,10 +27,6 @@ export async function getActionProviders(companyId, action) {
     .filter(s => s.action === action) // we have settings for this action
     .filter(s => get(handlers, [s.serviceName, action])); // we have implementations for this provider
 
-  if (actionProvidersSettings.length === 0) {
-    throw new Error(`Couldnt find an integration that handles ${action}`);
-  }
-
   return uniq(actionProvidersSettings.map(s => s.serviceName));
 }
 
@@ -41,10 +41,26 @@ export async function getActionProviders(companyId, action) {
  */
 export async function runActionProviders(companyId, action, params) {
   const actionProviders = await getActionProviders(companyId, action);
+  if (actionProviders.length === 0) {
+    await createWaitingAction({
+      companyId,
+      action,
+      userId: params.userId,
+      payload: params,
+    });
+    return null;
+  }
 
   const results = actionProviders
     .map(provider => get(handlers, [provider, action]))
     .map(handler => handler(params));
 
   return Promise.all(results);
+}
+
+export async function runWaitingActions(companyId, action) {
+  const waitingActions = await getWaitingActions({companyId, action});
+  return Promise.all(
+    waitingActions.map(a => runActionProviders(companyId, action, a.payload)),
+  );
 }
