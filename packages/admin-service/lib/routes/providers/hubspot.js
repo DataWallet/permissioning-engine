@@ -1,7 +1,7 @@
 import {Router} from 'express';
 import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
-import {hubspot} from '../../providers';
+import {hubspot, runWaitingActions} from '../../providers';
 import {PROVIDER_NAME} from '../../providers/hubspot';
 import {removeSettings} from '../../models/third-party-integrations';
 
@@ -23,14 +23,18 @@ router.put(
   '/',
   passport.authenticate('jwt', {session: false}),
   wrapRoute(async (req, res) => {
-    const {requestType, synced, customProps} = req.body;
+    const {
+      body: {requestType, synced, customProps},
+      user: {companyId},
+    } = req;
 
     await hubspot.saveSettings({
-      companyId: req.user.companyId,
+      companyId,
       requestType,
       synced,
       customProps,
     });
+    await runWaitingActions(companyId, requestType);
 
     res.status(204).send();
   }),

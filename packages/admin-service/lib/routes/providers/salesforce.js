@@ -1,6 +1,6 @@
 import {Router} from 'express';
 import passport from 'passport';
-import {salesforce} from '../../providers';
+import {salesforce, runWaitingActions} from '../../providers';
 import {PROVIDER_NAME} from '../../providers/trello';
 
 const router = Router();
@@ -22,17 +22,20 @@ router.put(
   passport.authenticate('jwt', {session: false}),
   async (req, res) => {
     const {
-      requestType,
-      taskPrefix,
-      initialStatus,
-      finalStatus,
-      successStatus,
-      failureStatus,
-    } = req.body;
+      user: {companyId},
+      body: {
+        requestType,
+        taskPrefix,
+        initialStatus,
+        finalStatus,
+        successStatus,
+        failureStatus,
+      },
+    } = req;
     // todo body check
 
     await salesforce.saveSettings({
-      companyId: req.user.companyId,
+      companyId,
       requestType,
       taskPrefix,
       initialStatus,
@@ -40,6 +43,8 @@ router.put(
       successStatus,
       failureStatus,
     });
+    await runWaitingActions(companyId, requestType);
+
     res.status(204).send();
   },
 );

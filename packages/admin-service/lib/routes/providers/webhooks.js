@@ -1,19 +1,23 @@
 import {Router} from 'express';
-import {webhooks} from '../../providers';
+import {webhooks, runWaitingActions} from '../../providers';
 import {PROVIDER_NAME} from '../../providers/webhooks';
 import {removeSettings} from '../../models/third-party-integrations';
 
 const router = Router();
 
 router.put('/', async (req, res) => {
-  const {requestType, url} = req.body;
+  const {
+    user: {companyId, id: userId},
+    body: {requestType, url},
+  } = req;
   // todo body check
 
   await webhooks.saveSettings({
-    userId: req.user.id,
+    userId,
     requestType,
     url,
   });
+  await runWaitingActions(companyId, requestType);
   res.status(204).send();
 });
 
