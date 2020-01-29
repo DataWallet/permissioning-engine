@@ -21,6 +21,7 @@ export async function handleUserLogin(req) {
     .map(uc => ({
       ...uc,
       isOptedIn: uc.defaultSetting,
+      isDefault: true,
     }));
 
   if (newUseCases.length) {

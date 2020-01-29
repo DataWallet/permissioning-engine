@@ -146,16 +146,19 @@ export default function() {
     <HomeScreen
       email={emails[0]}
       companyName={publicData.name}
-      activities={(activity || []).map(a => ({
-        ...a,
-        onDownloadClick: a.downloadUrl ? () => onDownloadClick(a) : null,
-        downloading: downloadMap[a.id] === true,
-        downloadError: downloadMap[a.id],
-        txDetailsParams: {
-          blockChainId: a.txDetails.sender,
-          blockChainMessage: a.txDetails.msg,
-          blockChainMessageParams: Object.entries(a.txDetails.params || {}).map(
-            ([name, value]) => ({
+      activities={(activity || [])
+        .filter(a => !a.isDefault)
+        .map(a => ({
+          ...a,
+          onDownloadClick: a.downloadUrl ? () => onDownloadClick(a) : null,
+          downloading: downloadMap[a.id] === true,
+          downloadError: downloadMap[a.id],
+          txDetailsParams: {
+            blockChainId: a.txDetails.sender,
+            blockChainMessage: a.txDetails.msg,
+            blockChainMessageParams: Object.entries(
+              a.txDetails.params || {},
+            ).map(([name, value]) => ({
               description: makeDescription({
                 name,
                 activity: a,
@@ -163,13 +166,12 @@ export default function() {
               }),
               name,
               value: Array.isArray(value) ? `[${value.join(', ')}]` : value,
-            }),
-          ),
-          blockNumber: a.txDetails.blockNumber,
-          date: a.date,
-          transactionHash: a.hash || a.txDetails.hash,
-        },
-      }))}
+            })),
+            blockNumber: a.txDetails.blockNumber,
+            date: a.date,
+            transactionHash: a.hash || a.txDetails.hash,
+          },
+        }))}
     />
   );
 }
