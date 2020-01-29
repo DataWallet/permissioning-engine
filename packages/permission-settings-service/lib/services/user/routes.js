@@ -4,8 +4,9 @@ import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {send} from '@datawallet/bus-stop';
 import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
 import {createIfNotExists, getPrivateKey} from './models/user';
-import {createManyUseCase} from '../choices/models/choice';
-import {getAllByUserId} from '../use-cases/models/use-case';
+import {createManyUseCase, createManyDpgSale} from '../choices/models/choice';
+import {getAllByUserId as getAllUseCasesByUserId} from '../use-cases/models/use-case';
+import {getAllByUserId as getAllBusinessCategoriesByUserId} from '../business-categories/models/business-category';
 
 const router = Router();
 
@@ -15,7 +16,7 @@ export async function handleUserLogin(req) {
 
   // on login users will be opted into/out of any use cases they
   // haven't interacted with before.
-  const useCases = await getAllByUserId({companyId, userId});
+  const useCases = await getAllUseCasesByUserId({companyId, userId});
   const newUseCases = useCases
     .filter(uc => uc.isOptedIn === null)
     .map(uc => ({
@@ -24,6 +25,8 @@ export async function handleUserLogin(req) {
       isDefault: true,
     }));
 
+  const sendParams = [];
+
   if (newUseCases.length) {
     const insertedUseCases = await createManyUseCase({
       userId,
@@ -31,8 +34,8 @@ export async function handleUserLogin(req) {
       useCases: newUseCases,
     });
 
-    const messagesSendPromises = insertedUseCases.map(x =>
-      send(
+    insertedUseCases.forEach(x => {
+      sendParams.push(
         UserChoiceChange.serialize({
           userId,
           companyId,
@@ -44,10 +47,47 @@ export async function handleUserLogin(req) {
           useAdminWallet: true,
           choiceId: x.id,
         }),
-      ),
-    );
-    await Promise.all(messagesSendPromises);
+      );
+    });
   }
+
+  const businessCategories = await getAllBusinessCategoriesByUserId({
+    companyId,
+    userId,
+  });
+  const newBusinessCategories = businessCategories
+    .filter(bc => bc.isOptedIn === null)
+    .map(bc => ({
+      ...bc,
+      isOptedIn: true,
+      isDefault: true,
+    }));
+
+  if (newBusinessCategories.length) {
+    const insertedBusinessCategories = await createManyDpgSale({
+      userId,
+      companyId,
+      dataPointGroups: newBusinessCategories,
+    });
+
+    insertedBusinessCategories.forEach(x => {
+      sendParams.push(
+        UserChoiceChange.serialize({
+          userId,
+          companyId,
+          choosableId: x.choosableId,
+          choosableType: 'business-category-sale',
+          email,
+          correlationId: req.traceId,
+          optIn: x.isOptedIn,
+          useAdminWallet: true,
+          choiceId: x.id,
+        }),
+      );
+    });
+  }
+
+  await Promise.all(sendParams.map(send));
 
   return user;
 }
