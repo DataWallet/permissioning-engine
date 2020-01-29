@@ -36,6 +36,8 @@ export async function withTransaction(callback) {
   try {
     await client.query(`BEGIN`);
     const returnValue = await callback(async (...args) => {
+      // keep a record of the last n queries so we can log them in case of an
+      // error
       if (queries.length === DB_DEBUG_QUERIES) {
         queries.shift();
       }
