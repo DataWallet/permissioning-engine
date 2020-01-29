@@ -355,6 +355,7 @@ export async function getTotalForFilters({companyId, filters, userId}) {
  *  metadata?: {[x: string]: string},
  *  txHash: string,
  *  createdAt?: Date
+ *  dueDate?: Date
  *  status?: import('@datawallet/constants/cosmos').Status
  * }} options
  */

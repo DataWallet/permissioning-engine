@@ -39,7 +39,7 @@ export default async function cosmosNewRequestOkHandler(
     payload.dataPointGroupIds = allDataPointGroups.map(x => x.id);
   }
 
-  await createRequest({
+  const request = await createRequest({
     requestId,
     userId,
     companyId,
@@ -68,6 +68,7 @@ export default async function cosmosNewRequestOkHandler(
       requestId,
       action: type,
       userId,
+      dueDate: request.dueDate,
     });
   } catch (e) {
     log.error(e);
