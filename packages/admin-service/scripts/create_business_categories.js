@@ -59,9 +59,6 @@ main()
     log('Business categories added!');
   })
   .catch(err => {
-    if (err.message === okError) {
-      return;
-    }
     log('Error!', err);
     return true;
   })
