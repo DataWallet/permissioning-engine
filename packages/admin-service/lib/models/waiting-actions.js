@@ -61,3 +61,15 @@ export async function getWaitingActions({companyId, action}) {
   );
   return result.rows.map(waitingAction);
 }
+
+export async function deleteWaitingActions({companyId, action}) {
+  const result = await query(
+    `
+    DELETE FROM ${postgresSchema}waiting_actions
+      WHERE company_id = $1
+      AND action = $2
+  `,
+    [companyId, action],
+  );
+  return result.rows.map(waitingAction);
+}

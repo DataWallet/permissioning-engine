@@ -9,6 +9,7 @@ import * as hubspot from './hubspot';
 import {
   createWaitingAction,
   getWaitingActions,
+  deleteWaitingActions,
 } from '../models/waiting-actions';
 
 const handlers = {
@@ -60,7 +61,8 @@ export async function runActionProviders(companyId, action, params) {
 
 export async function runWaitingActions(companyId, action) {
   const waitingActions = await getWaitingActions({companyId, action});
-  return Promise.all(
+  await Promise.all(
     waitingActions.map(a => runActionProviders(companyId, action, a.payload)),
   );
+  await deleteWaitingActions({companyId, action});
 }
