@@ -13,6 +13,7 @@ import * as UseCase from '../../../../lib/services/use-cases/models/use-case';
 import * as Version from '../../../../lib/services/use-cases/models/version';
 import * as DataSource from '../../../../lib/services/use-cases/models/data-source';
 import * as Company from '../../../../lib/services/use-cases/models/company';
+import * as BusinessCategory from '../../../../lib/services/business-categories/models/business-category';
 import handleUpdateUseCaseCategories from '../../../../lib/services/use-cases/handlers/published-draft-success';
 
 const categoryFactory = id => ({
@@ -60,12 +61,19 @@ test('handleUpdateUseCaseCategories', async t => {
   const createIfNotExists = sinon
     .stub(Company, 'createIfNotExists')
     .callsFake(withRandomId);
+  const createBusinessCategory = sinon
+    .stub(BusinessCategory, 'create')
+    .callsFake(withRandomId);
+  const addBusinessCategoryToDpg = sinon
+    .stub(BusinessCategory, 'addToDataPointGroup')
+    .callsFake(withRandomId);
 
   const message = PublishedDraftSuccess.serialize({
     draft: {
       draftId: 'test-id',
       categories: categoriesFactory(3),
       useCases: [uc1, uc2, uc3],
+      businessCategories: [{id: 'bc1', name: 'bc1', description: 'bc2 desc'}],
       dataSources: [{id: 'ds1', name: 'ds1', description: 'ds1 desc'}],
       dataPointGroups: [
         {
@@ -74,6 +82,16 @@ test('handleUpdateUseCaseCategories', async t => {
           description: 'dpg1 desc',
           ccpaPITag: 'any',
           dataSources: ['ds1'],
+          businessCategories: [
+            {
+              id: 'bc1',
+              categoryType: 'buyers',
+            },
+            {
+              id: 'bc1',
+              categoryType: 'shares',
+            },
+          ],
         },
       ],
       dataDisplayOrder: {
@@ -108,6 +126,8 @@ test('handleUpdateUseCaseCategories', async t => {
   t.is(addToUseCase.callCount, 3);
   t.is(addToDataPointGroup.callCount, 1);
   t.is(createIfNotExists.callCount, 1);
+  t.is(createBusinessCategory.callCount, 1);
+  t.is(addBusinessCategoryToDpg.callCount, 2);
 
   t.true(accept.called);
   t.false(reject.called);

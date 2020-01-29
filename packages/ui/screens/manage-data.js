@@ -8,7 +8,11 @@ import PermissionSvg from '../svg/permission.svg';
 import Content from '../components/permissioning-app/content';
 import FormattedText from '../components/formatted-text';
 
-export default function ManageData({useCaseCategories, companyName}) {
+export default function ManageData({
+  additionalItems,
+  useCaseCategories,
+  companyName,
+}) {
   const {global: globalTheme} = useContext(ThemeContext);
   return (
     <Content>
@@ -41,6 +45,7 @@ export default function ManageData({useCaseCategories, companyName}) {
               />
             </Box>
             <Box>
+              {additionalItems}
               {useCaseCategories.map(({id, name, description}, i) => (
                 <DataRow
                   key={id}
@@ -59,7 +64,12 @@ export default function ManageData({useCaseCategories, companyName}) {
   );
 }
 
+ManageData.defaultProps = {
+  additionalItems: [],
+};
+
 ManageData.propTypes = {
+  additionalItems: PropTypes.arrayOf(PropTypes.element),
   useCaseCategories: PropTypes.arrayOf(
     PropTypes.shape({
       name: PropTypes.string,

@@ -5,9 +5,10 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import DataObjectForm from '@datawallet/ui/screens/admin/configure/create-data-object';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
-import {CCPA_PI_TAGS, THIRD_PARTY_CATEGORIES} from '@datawallet/constants/ccpa';
+import {CCPA_PI_TAGS, THIRD_PARTY_TYPES} from '@datawallet/constants/ccpa';
 import DataPointGroupsState from '../../state/data-point-groups';
 import DataSourcesState from '../../state/data-sources';
+import BusinessCategoriesState from '../../state/business-categories';
 import Notification from '../../state/notifications';
 
 const DEFAULT_FORM = {
@@ -16,12 +17,13 @@ const DEFAULT_FORM = {
   description: '',
   externalId: '',
   ccpaPITag: '',
-  buyers: [],
-  shares: [],
+  businessCategories: [],
   selectedDataSources: [],
   optInByDefault: false,
   warningMessage: null,
   requiredMessage: null,
+  shares: [],
+  buyers: [],
 };
 
 function DataPointGroups({
@@ -35,6 +37,10 @@ function DataPointGroups({
     createDataPointGroups,
     editDataPointGroups,
   } = DataPointGroupsState.useContainer();
+  const {
+    businessCategories,
+    fetchBusinessCategories,
+  } = BusinessCategoriesState.useContainer();
 
   const {dataSources, fetchDataSources} = DataSourcesState.useContainer();
   const {notify} = Notification.useContainer();
@@ -44,9 +50,23 @@ function DataPointGroups({
   const resetForm = () => {
     setForm(DEFAULT_FORM);
   };
+  useEffect(() => {
+    fetchDataSources();
+    fetchBusinessCategories();
+  }, [fetchDataSources, fetchBusinessCategories]);
 
   useEffect(() => {
     const dpg = dataPointGroups[dataPointGroupsId];
+    const filterBusinessCategoryByType = type =>
+      dpg.businessCategories
+        .filter(({categoryType}) => categoryType === type)
+        .map(({id: categoryId}) => {
+          const bc = businessCategories.find(({id}) => id === categoryId);
+          return {
+            value: bc.id,
+            label: bc.title,
+          };
+        });
     const filledForm = dpg
       ? {
           ...dpg,
@@ -58,22 +78,12 @@ function DataPointGroups({
             value: dpg.ccpaPITag,
             label: dpg.ccpaPITag,
           },
-          buyers: dpg.buyers.map(tag => ({
-            value: tag,
-            label: tag,
-          })),
-          shares: dpg.shares.map(tag => ({
-            value: tag,
-            label: tag,
-          })),
+          buyers: filterBusinessCategoryByType(THIRD_PARTY_TYPES.BUYERS),
+          shares: filterBusinessCategoryByType(THIRD_PARTY_TYPES.SHARES),
         }
       : DEFAULT_FORM;
     setForm(filledForm);
-  }, [dataPointGroups, dataPointGroupsId]);
-
-  useEffect(() => {
-    fetchDataSources();
-  }, [fetchDataSources]);
+  }, [dataPointGroups, dataPointGroupsId, businessCategories]);
 
   const resetSelect = ({name}) => {
     setForm(
@@ -97,9 +107,15 @@ function DataPointGroups({
       ? selectedDataSources.map(d => ({id: d.value}))
       : [];
 
-    const buyersArr = buyers.map(d => d.value);
+    const buyersArr = buyers.map(({value}) => ({
+      categoryType: 'buyers',
+      id: value,
+    }));
 
-    const sharesArr = shares.map(d => d.value);
+    const sharesArr = shares.map(({value}) => ({
+      categoryType: 'shares',
+      id: value,
+    }));
 
     const tag = ccpaPITag ? ccpaPITag.value : null;
 
@@ -107,8 +123,7 @@ function DataPointGroups({
       ...form,
       dataSources: ds,
       ccpaPITag: tag,
-      shares: sharesArr,
-      buyers: buyersArr,
+      businessCategories: [...buyersArr, ...sharesArr],
     };
     if (id) {
       editDataPointGroups(data);
@@ -141,8 +156,10 @@ function DataPointGroups({
             onSelectChange={handleSelectChange}
             resetSelect={resetSelect}
             dataSources={dataSources}
-            thirdPartyCategories={THIRD_PARTY_CATEGORIES}
+            businessCategories={businessCategories}
             ccpaPITags={CCPA_PI_TAGS}
+            shares={form.shares}
+            buyers={form.buyers}
           />
         )}
       />

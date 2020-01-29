@@ -9,8 +9,8 @@ router.use(passport.authenticate('jwt', {session: false}));
 router.get(
   '/',
   wrapRoute(async (req, res) => {
-    const {companyId} = req.user;
-    const response = await getDataPointGroups({companyId});
+    const {companyId, userId} = req.user;
+    const response = await getDataPointGroups({companyId, userId});
     res.json(response);
   }),
 );

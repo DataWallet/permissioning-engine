@@ -12,6 +12,7 @@ import Theme from './theme';
 import LocalSettings from './local-settings';
 import Notification from './notifications';
 import UseCases from './use-cases';
+import BusinessCategories from './business-categories';
 
 const ALL_PROVIDERS = [
   Theme,
@@ -25,6 +26,7 @@ const ALL_PROVIDERS = [
   UseCaseCategories,
   UseCaseCategory,
   UseCases,
+  BusinessCategories,
   User,
   LocalSettings,
 ];

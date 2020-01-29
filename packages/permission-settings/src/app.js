@@ -13,6 +13,7 @@ import IdentityConfirmContainer from './containers/identity-confirm';
 import CheckPhoneContainer from './containers/check-phone';
 import Permissions from './containers/permissions';
 import UseCases from './containers/use-cases';
+import BusinessCategories from './containers/business-categories';
 import DataManagement from './containers/data-management';
 import Theme from './state/theme';
 import NotificationState from './state/notifications';
@@ -81,8 +82,14 @@ function App({intl}) {
 
           <Route
             exact
-            path="/permissions/:categoryId/:tabOrUseCaseId?"
+            path="/permissions/:categoryId/:tabOrItemId?"
             render={UseCases}
+          />
+
+          <Route
+            exact
+            path="/business-categories/:saleOrShare"
+            render={BusinessCategories}
           />
 
           <Route

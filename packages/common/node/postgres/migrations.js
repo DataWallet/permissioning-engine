@@ -92,6 +92,12 @@ const migrate = async (schema, migrationsFolder, logger = console.log) => {
 
     await files.reduce(async (_, fileName) => {
       await _;
+      if (!fileName.match(/^\d{3,}.+\.sql$/)) {
+        logger(
+          `Skipping ${fileName} as it does not look like a migration file`,
+        );
+        return;
+      }
       migrationId = parseInt(fileName.substring(0, 3), 10);
       if (migrationId > nextMigrationToRun) {
         const file = join(migrationsFolder, fileName);
@@ -107,6 +113,7 @@ const migrate = async (schema, migrationsFolder, logger = console.log) => {
             appliedMigrations,
             schema,
             logger,
+            query,
           });
           throw new Error(error);
         }

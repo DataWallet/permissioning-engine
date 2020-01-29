@@ -85,3 +85,13 @@ export async function createCompany({name}) {
   );
   return company(result.rows[0]);
 }
+
+export async function createCompanyWithId({id, name}) {
+  const result = await query(
+    `INSERT INTO ${postgresSchema}companies
+      (id, name) VALUES ($1, $2)
+      RETURNING *`,
+    [id, name],
+  );
+  return company(result.rows[0]);
+}

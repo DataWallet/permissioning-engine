@@ -2,24 +2,40 @@ import schemaConfig from './utils/schema-config';
 import TOPICS from '../topics';
 import validatorFactory from './utils/validator-factory';
 
+const CHOOSABLE_TYPES = {
+  USE_CASE: 'use-case',
+  BUSINESS_CATEGORY_SALE: 'business-category-sale',
+};
+
 const userChoiceChangeSchema = {
   type: 'object',
   properties: {
     companyId: {type: 'string'},
     optIn: {type: 'boolean'},
-    useCaseId: {type: 'string'},
+    choosableId: {type: 'string'},
+    choosableType: {
+      type: 'string',
+      pattern: `^(${Object.values(CHOOSABLE_TYPES).join('|')})$`,
+    },
     choiceId: {type: 'string'},
     userId: {type: 'string'},
     email: {type: 'string'},
   },
-  required: ['companyId', 'optIn', 'useCaseId', 'userId', 'choiceId'],
+  required: [
+    'companyId',
+    'optIn',
+    'choosableId',
+    'choosableType',
+    'userId',
+    'choiceId',
+  ],
   additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
 // eslint-disable-next-line import/prefer-default-export
 export const UserChoiceChange = {
   /**
-   * @typedef {{userId: string, companyId: string, useCaseId: string, optIn: boolean, email?: string}} ChangeBody
+   * @typedef {{userId: string, companyId: string, choosableId: string, choosableType: string, optIn: boolean, email?: string, choiceId: string}} ChangeBody
    *
    * @param {ChangeBody & {correlationId: string}} param0
    *
@@ -28,7 +44,8 @@ export const UserChoiceChange = {
   serialize: ({
     userId,
     companyId,
-    useCaseId,
+    choosableId,
+    choosableType,
     correlationId,
     optIn,
     email,
@@ -41,7 +58,8 @@ export const UserChoiceChange = {
       body: {
         userId,
         companyId,
-        useCaseId,
+        choosableId,
+        choosableType,
         optIn,
         email,
         choiceId,
@@ -53,7 +71,8 @@ export const UserChoiceChange = {
     body: {
       companyId,
       optIn,
-      useCaseId,
+      choosableId,
+      choosableType,
       userId,
       email,
       choiceId,
@@ -63,7 +82,8 @@ export const UserChoiceChange = {
     return {
       companyId,
       optIn,
-      useCaseId,
+      choosableId,
+      choosableType,
       userId,
       email,
       choiceId,

@@ -47,7 +47,7 @@ const ModifiedByUserUseCase = () => {
             setFetching(false);
           }, 1000);
         }}
-        useCases={[
+        items={[
           {
             name: 'Gps Coords',
             shortDescription:
@@ -134,7 +134,7 @@ storiesOf('Screens/Use Cases', module)
         subtitle="We use your data to improve ACME services and occasionally share some data with our partners. Choose how we can use your data with the settings below."
         onToggle={() => {}}
         onBackButtonClick={action('go-back')}
-        useCases={[
+        items={[
           {
             name: 'Gps Coords',
             shortDescription:

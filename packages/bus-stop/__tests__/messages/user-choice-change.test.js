@@ -7,7 +7,8 @@ test('valid message', t => {
   const body = {
     companyId: 'company-id',
     optIn: true,
-    useCaseId: 'use-case-id',
+    choosableId: 'use-case-id',
+    choosableType: 'use-case',
     userId: 'user-id',
     choiceId: 'choice-id',
   };
@@ -23,7 +24,7 @@ test('missing fields', t => {
   const report = UserChoiceChange.validate({body});
 
   t.true(report.hasErrors);
-  t.is(report.errors.length, 5);
+  t.is(report.errors.length, 6);
 });
 
 test('valid schema', t => {

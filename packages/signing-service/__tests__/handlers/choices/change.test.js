@@ -8,7 +8,8 @@ import handleUserChoiceChange, {
 
 test('opt in produces correct cosmos message', t => {
   const userId = 'userId';
-  const useCaseId = 'useCaseId';
+  const choosableId = 'use-case-id';
+  const choosableType = 'use-case';
   const sender = 'xxx';
 
   t.deepEqual(
@@ -16,13 +17,15 @@ test('opt in produces correct cosmos message', t => {
       type: 'permissions/ChangeUserChoice',
       value: {
         user: userId,
-        useCaseId,
+        choosableId,
+        choosableType,
         optedIn: true,
       },
     },
     getCosmosMessage({
       userId,
-      useCaseId,
+      choosableId,
+      choosableType,
       optIn: true,
     }),
   );
@@ -30,7 +33,8 @@ test('opt in produces correct cosmos message', t => {
 
 test('opt out produces correct cosmos message', t => {
   const userId = 'userId';
-  const useCaseId = 'useCaseId';
+  const choosableId = 'use-case-id';
+  const choosableType = 'use-case';
   const sender = 'xxx';
 
   t.deepEqual(
@@ -38,13 +42,15 @@ test('opt out produces correct cosmos message', t => {
       type: 'permissions/ChangeUserChoice',
       value: {
         user: userId,
-        useCaseId,
+        choosableId,
+        choosableType,
         optedIn: false,
       },
     },
     getCosmosMessage({
       userId,
-      useCaseId,
+      choosableId,
+      choosableType,
       optIn: false,
     }),
   );
@@ -55,7 +61,8 @@ test('handles a choice change', async t => {
   const userId = 'xxx';
   const companyId = 'yyy';
   const correlationId = 'zzz';
-  const useCaseId = 'kkk';
+  const choosableId = 'use-case-id';
+  const choosableType = 'use-case';
   const useCaseName = 'use-case-name';
   const optIn = true;
 
@@ -70,7 +77,8 @@ test('handles a choice change', async t => {
     type: 'permissions/ChangeUserChoice',
     value: {
       user: userId,
-      useCaseId,
+      choosableId,
+      choosableType,
       optedIn: true,
     },
   };
@@ -80,7 +88,8 @@ test('handles a choice change', async t => {
     msg: 'permissions/ChangeUserChoice',
     params: {
       user: userId,
-      useCaseId,
+      choosableId,
+      choosableType,
       optedIn: true,
     },
   };
@@ -104,7 +113,8 @@ test('handles a choice change', async t => {
     choiceId,
     userId,
     companyId,
-    useCaseId,
+    choosableId,
+    choosableType,
     correlationId,
     optIn,
   });
@@ -125,8 +135,8 @@ test('handles a choice change', async t => {
       userId,
       companyId,
       correlationId,
-      useCaseId,
-      useCaseName,
+      choosableId,
+      choosableType,
       optIn,
       txDetails: expectedTxDetails,
     }),

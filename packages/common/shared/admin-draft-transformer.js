@@ -65,6 +65,7 @@ const cosmosDataPointGroups = ({
   buyers,
   shares,
   dataSources,
+  businessCategories,
 }) => ({
   id,
   description,
@@ -74,6 +75,7 @@ const cosmosDataPointGroups = ({
   buyers,
   shares,
   dataSources: safeMapNestedItems(dataSources),
+  businessCategories,
   name: title || name,
 });
 const cosmosDataDisplayOrder = [
@@ -93,6 +95,7 @@ export default function draftTransformer(draft, displayOrder) {
     categories: json.categories.map(cosmosUseCaseCategory),
     useCases: json.useCases.map(cosmosUseCase),
     dataSources: json.dataSources.map(cosmosDataSource),
+    businessCategories: json.businessCategories,
     dataPointGroups: json.dataPointGroups.map(cosmosDataPointGroups),
     dataDisplayOrder: pick(cosmosDataDisplayOrder, displayOrder),
     personalization: json.personalization,

@@ -21,6 +21,7 @@ import UseCaseState from '../../state/use-cases';
 import UseCaseCategories from '../../state/use-case-categories';
 import DataPointGroups from '../../state/data-point-groups';
 import DataSources from '../../state/data-sources';
+import BusinessCategories from '../../state/business-categories';
 import DataDisplayOrder from '../../state/data-display-order';
 import DraftState from '../../state/draft';
 import Notification from '../../state/notifications';
@@ -50,6 +51,10 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
     fetchDataDisplayOrder,
   } = DataDisplayOrder.useContainer();
   const {
+    fetchBusinessCategories,
+    businessCategories,
+  } = BusinessCategories.useContainer();
+  const {
     drafts,
     fetchDrafts,
     createDraft,
@@ -67,6 +72,7 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
       fetchAllUseCases(),
       fetchDataPointGroups(),
       fetchDataSources(),
+      fetchBusinessCategories(),
       fetchDataDisplayOrder(),
     ]);
     setFetchingEverything(false);
@@ -75,6 +81,7 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
     fetchAllUseCases,
     fetchDataPointGroups,
     fetchDataSources,
+    fetchBusinessCategories,
     fetchDataDisplayOrder,
   ]);
 
@@ -126,7 +133,7 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
       dataDisplayOrder: dataDisplayOrder
         ? dataDisplayOrder.dataPointGroups
         : [],
-      nestedListKey: 'dataSources',
+      nestedListKey: ['dataSources', 'businessCategories'],
     });
     const dataSourcesDiff = itemsDiff({
       prevItems: prevDataSources || [],
@@ -165,6 +172,7 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
         categories: R.values(categories),
         useCases: R.values(allUseCases),
         dataSources: R.values(dataSources),
+        businessCategories: R.values(businessCategories),
         dataPointGroups: R.values(dataPointGroups),
         personalization: company.personalization,
         settings: company.settings,
@@ -181,6 +189,7 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
     dataDisplayOrder,
     company,
     fetchingEverything,
+    businessCategories,
   ]);
 
   const onInputChange = evt => {

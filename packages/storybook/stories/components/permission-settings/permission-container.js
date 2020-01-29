@@ -5,11 +5,11 @@ import Container from '@datawallet/ui/components/container';
 import {Box} from 'grommet';
 import {storiesOf} from '@storybook/react';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
-import UseCaseCategory from '@datawallet/ui/components/permissioning-app/use-case-category';
+import ItemCategory from '@datawallet/ui/components/permissioning-app/use-case-category';
 import PermissionRequest from '@datawallet/ui/components/permissioning-app/permission-request';
-import UseCase, {
-  UseCasePlaceholder,
-} from '@datawallet/ui/components/permissioning-app/use-case';
+import Item, {
+  ItemPlaceholder,
+} from '@datawallet/ui/components/permissioning-app/item';
 import DataPointGroups from '@datawallet/ui/components/permissioning-app/data-point-groups';
 import theme from '../../../utils/theme';
 
@@ -45,7 +45,7 @@ const dataPointGroups = [
     selected: true,
   },
 ];
-const ContainerWithUseCase = () => {
+const ContainerWithItem = () => {
   const [optedIn, setOptedIn] = useState(false);
   const [fetching, setFetching] = useState(false);
   return (
@@ -54,7 +54,7 @@ const ContainerWithUseCase = () => {
         <RoundedBox
           render={() => {
             return (
-              <UseCase
+              <Item
                 name="Direct Email Campaings"
                 shortDescription="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
@@ -93,27 +93,27 @@ storiesOf('Components/Permission Settings/Container', module)
           render={() => {
             return (
               <>
-                <UseCaseCategory
+                <ItemCategory
                   id="marketing"
                   name="Marketing and communications"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 />
-                <UseCaseCategory
+                <ItemCategory
                   id="emergency"
                   name="Emergency Services"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 />
-                <UseCaseCategory
+                <ItemCategory
                   id="location"
                   name="Locations Services"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 />
-                <UseCaseCategory
+                <ItemCategory
                   id="engineering"
                   name="Engineering and product imporvement"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
                 />
-                <UseCaseCategory
+                <ItemCategory
                   id="sharing"
                   name="Data sharing with our partners"
                   description="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
@@ -160,13 +160,13 @@ storiesOf('Components/Permission Settings/Container', module)
       </Box>
     </Container>
   ))
-  .add('With use case', () => ContainerWithUseCase)
+  .add('With use case', () => <ContainerWithItem />)
   .add('! With loading use case', () => (
     <Container boxBackground="dark-2" theme={theme}>
       <Box pad={{vertical: 'small', horizontal: 'small'}}>
         <RoundedBox
           render={() => {
-            return <UseCasePlaceholder />;
+            return <ItemPlaceholder />;
           }}
         />
       </Box>

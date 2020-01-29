@@ -14,10 +14,8 @@ import {expand, flatten} from '../utils/helpers';
  * ccpaPITag: string
  * requiredMessage: string
  * dataSources: import('./data-sources').DataSource[]
- * shares: string[]
- * buyers: string[]
+ * businessCategories: import('./businsess-categories').BusinessCategories[]
  * }} DataPointGroups
- *
  * @returns {DataPointGroups}
  */
 export const dataPointGroups = row => {
@@ -32,10 +30,14 @@ export const dataPointGroups = row => {
     externalId: row.external_id,
     ccpaPITag: row.ccpa_pi_tag,
     requiredMessage: row.required_message,
-    buyers: row.buyers || [],
-    shares: row.shares || [],
     description: row.description,
     dataSources: (row.data_sources || []).map(dataSourceModel),
+    businessCategories: (row.business_categories || []).map(
+      ({category_type: categoryType, category_id: id}) => ({
+        id,
+        categoryType,
+      }),
+    ),
   };
 };
 
@@ -48,7 +50,17 @@ export async function getAll({companyId}) {
       FROM ${postgresSchema}data_sources ds
       JOIN ${postgresSchema}data_point_groups_data_sources dpgds ON ds.id=dpgds.data_source_id
       where dpg.id=dpgds.data_point_group_id
-    ) as data_sources
+    ) as data_sources,
+    (
+      SELECT json_agg(
+        json_build_object(
+          'category_id', dpgbc.business_category_id,
+          'category_type', dpgbc.business_category_type
+        )
+      )
+      FROM admin_service.data_point_groups_business_categories dpgbc
+      WHERE dpgbc.data_point_group_id = dpg.id
+    ) as business_categories
     FROM ${postgresSchema}data_point_groups dpg
     WHERE company_id=$1
     `,
@@ -63,8 +75,7 @@ export async function create({
   externalId,
   ccpaPITag,
   requiredMessage,
-  buyers,
-  shares,
+  businessCategories,
   companyId,
   dataSources,
 }) {
@@ -78,12 +89,10 @@ export async function create({
         external_id,
         ccpa_pi_tag,
         required_message,
-        buyers,
-        shares,
         company_id
       )
       VALUES
-      ($1, $2, $3, $4, $5, $6, $7, $8)
+      ($1, $2, $3, $4, $5, $6)
       RETURNING *
       `,
       [
@@ -92,8 +101,6 @@ export async function create({
         externalId || null, // prevent saving empty string
         ccpaPITag || null, // prevent saving empty string
         requiredMessage || null, // prevent saving empty string
-        buyers || [],
-        shares || [],
         companyId,
       ],
     );
@@ -107,6 +114,20 @@ export async function create({
       `,
       [companyId, dpg.id],
     );
+    if (businessCategories.length) {
+      const businessCategoriesRows = businessCategories.map(
+        ({categoryType, id}) => [dpg.id, id, categoryType],
+      );
+      await transactionQuery(
+        `
+        INSERT INTO ${postgresSchema}data_point_groups_business_categories
+        (data_point_group_id, business_category_id, business_category_type)
+        VALUES ${expand(businessCategoriesRows)}
+       `,
+        flatten(businessCategoriesRows),
+      );
+    }
+
     if (dataSources.length) {
       const dataSourcesRows = dataSources.map(ds => [dpg.id, ds.id]);
       await transactionQuery(
@@ -120,14 +141,24 @@ export async function create({
     }
     const resp = await transactionQuery(
       `
-      SELECT dpg.*,
-      (
-        SELECT json_agg(ds.*)
-        FROM ${postgresSchema}data_sources ds
-        JOIN ${postgresSchema}data_point_groups_data_sources dpgds ON ds.id=dpgds.data_source_id
-        where dpg.id=dpgds.data_point_group_id
-      ) as data_sources
-      FROM ${postgresSchema}data_point_groups dpg
+    SELECT dpg.*,
+    (
+      SELECT json_agg(ds.*)
+      FROM ${postgresSchema}data_sources ds
+      JOIN ${postgresSchema}data_point_groups_data_sources dpgds ON ds.id=dpgds.data_source_id
+      where dpg.id=dpgds.data_point_group_id
+    ) as data_sources,
+    (
+      SELECT json_agg(
+        json_build_object(
+          'category_id', dpgbc.business_category_id,
+          'category_type', dpgbc.business_category_type
+        )
+      )
+      FROM admin_service.data_point_groups_business_categories dpgbc
+      WHERE dpgbc.data_point_group_id = dpg.id
+    ) as business_categories
+    FROM ${postgresSchema}data_point_groups dpg
       WHERE id=$1
       `,
       [dpg.id],
@@ -144,10 +175,9 @@ export async function edit({
   externalId,
   ccpaPITag,
   requiredMessage,
-  buyers,
-  shares,
+  businessCategories,
 }) {
-  await withTransaction(async transactionQuery => {
+  return withTransaction(async transactionQuery => {
     await transactionQuery(
       `
     UPDATE ${postgresSchema}data_point_groups
@@ -156,10 +186,8 @@ export async function edit({
       description=$2,
       external_id=$3,
       ccpa_pi_tag=$4,
-      required_message=$5,
-      buyers=$6,
-      shares=$7
-    WHERE id=$8
+      required_message=$5
+    WHERE id=$6
     `,
       [
         title,
@@ -167,8 +195,6 @@ export async function edit({
         externalId || null, // prevent saving empty string
         ccpaPITag || null, // prevent saving empty string,
         requiredMessage || null, // prevent saving empty string,
-        buyers || [],
-        shares || [],
         id,
       ],
     );
@@ -182,6 +208,28 @@ export async function edit({
       [id],
     );
 
+    await transactionQuery(
+      `
+      DELETE
+      FROM ${postgresSchema}data_point_groups_business_categories
+      WHERE data_point_group_id=$1
+      `,
+      [id],
+    );
+
+    if (businessCategories.length) {
+      const businessCategoriesRows = businessCategories.map(
+        ({categoryType, id: categoryId}) => [id, categoryId, categoryType],
+      );
+      await transactionQuery(
+        `
+        INSERT INTO ${postgresSchema}data_point_groups_business_categories
+        (data_point_group_id, business_category_id, business_category_type)
+        VALUES ${expand(businessCategoriesRows)}
+       `,
+        flatten(businessCategoriesRows),
+      );
+    }
     if (dataSources.length) {
       const dataSourcesRows = dataSources.map(dpg => [id, dpg.id]);
       await transactionQuery(
@@ -193,22 +241,32 @@ export async function edit({
         flatten(dataSourcesRows),
       );
     }
-  });
-  const resp = await query(
-    `
+    const resp = await transactionQuery(
+      `
     SELECT dpg.*,
     (
       SELECT json_agg(ds.*)
       FROM ${postgresSchema}data_sources ds
       JOIN ${postgresSchema}data_point_groups_data_sources dpgds ON ds.id=dpgds.data_source_id
       where dpg.id=dpgds.data_point_group_id
-    ) as data_sources
+    ) as data_sources,
+    (
+      SELECT json_agg(
+        json_build_object(
+          'category_id', dpgbc.business_category_id,
+          'category_type', dpgbc.business_category_type
+        )
+      )
+      FROM admin_service.data_point_groups_business_categories dpgbc
+      WHERE dpgbc.data_point_group_id = dpg.id
+    ) as business_categories
     FROM ${postgresSchema}data_point_groups dpg
-    WHERE id=$1
-    `,
-    [id],
-  );
-  return dataPointGroups(resp.rows[0]);
+      WHERE id=$1
+      `,
+      [id],
+    );
+    return dataPointGroups(resp.rows[0]);
+  });
 }
 
 export async function deleteDataPoints({id}) {

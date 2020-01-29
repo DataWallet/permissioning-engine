@@ -137,7 +137,7 @@ test('choices by category', async t => {
 
   t.notDeepEqual(useCasesCompany1User1, useCasesCompany2User1);
 
-  await choice.createMany({
+  await choice.createManyUseCase({
     userId: user1Company1Id,
     companyId: companyId1,
     useCases: useCasesCompany1User1,
@@ -186,7 +186,7 @@ test('choices by category', async t => {
     true,
   );
 
-  await choice.createMany({
+  await choice.createManyUseCase({
     userId: user2Company1Id,
     companyId: companyId1,
     useCases: useCasesCompany1User2,
@@ -235,7 +235,7 @@ test('choices by category', async t => {
     true,
   );
 
-  await choice.createMany({
+  await choice.createManyUseCase({
     userId: user1Company2Id,
     companyId: companyId2,
     useCases: useCasesCompany2User1,

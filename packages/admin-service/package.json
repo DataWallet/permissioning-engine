@@ -32,7 +32,10 @@
     "test": "ava",
     "test:watch": "ava --watch",
     "generate_key_pair": "sh ./scripts/generate_es512_key.sh",
-    "create_user": "DEBUG=* node -r esm ./scripts/create_user.js",
+    "create_user": "DEBUG=services:* node -r esm ./scripts/create_user.js",
+    "create_categories": "DEBUG=services:* node -r esm ./scripts/create_business_categories.js",
+    "create_company": "DEBUG=services:* node -r esm ./scripts/create_company.js Datawallet http://localhost:1317",
+    "create_default_company": "DEBUG=services:* node -r esm ./scripts/create_default_company.js Datawallet http://localhost:1317",
     "dev": "DEBUG=admin-service:* nodemon --quiet --watch lib -r esm lib/index.js",
     "start": "DEBUG=admin-service:* node -r esm lib/index.js"
   },

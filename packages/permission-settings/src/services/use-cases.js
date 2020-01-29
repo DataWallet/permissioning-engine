@@ -6,13 +6,6 @@ export async function getUserChoices(user, fetch) {
   return result;
 }
 
-export async function getUseCaseCategoryActivity(userId, useCaseId, fetch) {
-  const response = await fetch(
-    `users/${userId}/activity/category/${useCaseId}`,
-  );
-  return response.json();
-}
-
 export async function getUseCaseCategory(useCaseCategoryId, userId, fetch) {
   // TODO re-add activity
   const category = await fetch(

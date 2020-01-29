@@ -16,8 +16,8 @@ function parseStatus(status) {
 
 function addLink(activity) {
   let href;
-  if ('useCasePublicId' in activity) {
-    href = `/permissions/${activity.useCaseCategoryId}/${activity.useCasePublicId}`;
+  if ('choosableId' in activity) {
+    href = `/permissions/${activity.useCaseCategoryId}/${activity.choosableId}`;
   } else {
     href = `/requests/${activity.id}`;
   }
@@ -44,11 +44,7 @@ export function useActivity() {
     fetch,
   ]);
   const onFetch = useCallback(
-    R.compose(
-      setActivity,
-      R.map(parseActivity),
-      R.reverse(),
-    ),
+    R.compose(setActivity, R.map(parseActivity), R.reverse()),
     [],
   );
   return {

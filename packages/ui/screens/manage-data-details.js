@@ -1,7 +1,7 @@
-import React, {useState, useEffect, useRef} from 'react';
+import React, {useEffect, useRef} from 'react';
 import styled from 'styled-components';
 import {arrayOf, shape, string, number, func} from 'prop-types';
-import {Box, Button, Markdown} from 'grommet';
+import {Box, Button} from 'grommet';
 import {LinkPrevious} from 'grommet-icons';
 import ContentLoader from 'react-content-loader';
 import omit from 'lodash/omit';
@@ -9,12 +9,9 @@ import {motion, useAnimation} from 'framer-motion';
 
 import RoundedBox from '../components/rounded-box';
 import Content from '../components/permissioning-app/content';
-import UseCase, {
-  UseCasePlaceholder,
-} from '../components/permissioning-app/use-case';
+import Item, {ItemPlaceholder} from '../components/permissioning-app/item';
 import FormattedText from '../components/formatted-text';
-import ConfirmModal from '../modals/confirm';
-import UseCaseTabs from '../components/permissioning-app/use-cases-tabs';
+import ItemTabs from '../components/permissioning-app/item-tabs';
 
 const BackBox = styled.div`
   position: absolute;
@@ -111,7 +108,7 @@ export function ManageDataDetailsPlaceholder({
               x: -100,
             }}
           >
-            <RoundedBox render={() => <UseCasePlaceholder />} />
+            <RoundedBox render={() => <ItemPlaceholder />} />
           </motion.div>
         ))}
       </Box>
@@ -132,18 +129,17 @@ export default function ManageDataDetails({
   onToggle,
   subtitle,
   title,
-  useCases,
+  items,
   categoryId,
 }) {
-  const highlightedUseCaseElement = useRef(null);
-  const [useCaseModal, setUseCaseModal] = useState(null);
+  const highlightedItemElement = useRef(null);
 
   useEffect(() => {
-    if (!highlightedUseCaseElement.current) {
+    if (!highlightedItemElement.current) {
       return;
     }
 
-    highlightedUseCaseElement.current.scrollIntoView({
+    highlightedItemElement.current.scrollIntoView({
       behavior: 'smooth',
       block: 'center',
       inline: 'nearest',
@@ -168,40 +164,9 @@ export default function ManageDataDetails({
           />
         </Box>
         <Box border={{side: 'top', color: 'light-2'}}>
-          <UseCaseTabs
-            onToggle={onToggle}
-            useCases={useCases}
-            categoryId={categoryId}
-          />
+          <ItemTabs onToggle={onToggle} items={items} categoryId={categoryId} />
         </Box>
       </Box>
-      {useCaseModal && (
-        <ConfirmModal
-          confirmText="Opt-in"
-          cancelText="Nevermind"
-          onDismiss={() => setUseCaseModal(null)}
-          onConfirm={() => {
-            onToggle(useCaseModal);
-            setUseCaseModal(null);
-          }}
-          renderHeader={() => (
-            <FormattedText
-              size="xlarge"
-              weight="500"
-              margin={{bottom: 'small'}}
-              id="member-removal-modal-header"
-              defaultMessage="Important information"
-            />
-          )}
-          renderBody={() => (
-            <FormattedText
-              id="member-removal-modal-body"
-              defaultMessage={`You're about to **allow** us to use your data for ${useCaseModal.name}`}
-              as={Markdown}
-            />
-          )}
-        />
-      )}
     </>
   );
 }
@@ -210,7 +175,6 @@ ManageDataDetails.propTypes = {
   title: string.isRequired,
   categoryId: string.isRequired,
   subtitle: string.isRequired,
-  useCases: arrayOf(shape(omit(UseCase.propTypes, 'handleToggleChange')))
-    .isRequired,
+  items: arrayOf(shape(omit(Item.propTypes, 'handleToggleChange'))).isRequired,
   onToggle: func.isRequired,
 };

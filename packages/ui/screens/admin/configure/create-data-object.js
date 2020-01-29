@@ -26,7 +26,7 @@ export default function DataObjectForm({
   resetSelect,
   dataSources,
   ccpaPITags,
-  thirdPartyCategories,
+  businessCategories,
   onSubmit,
 }) {
   const [showModal, setShowModal] = useState(null);
@@ -56,7 +56,7 @@ export default function DataObjectForm({
   useEffect(() => {
     setIsSold(buyers.length > 0);
     setIsShared(shares.length > 0);
-  }, [shares, buyers]);
+  }, [buyers, shares]);
 
   function onClick() {
     const reasons = validators
@@ -215,11 +215,13 @@ export default function DataObjectForm({
               value={buyers}
               isDisabled={!isSold}
               options={
-                thirdPartyCategories &&
-                thirdPartyCategories.map(tag => ({
-                  value: tag,
-                  label: tag,
-                }))
+                businessCategories &&
+                businessCategories.map(
+                  ({id: categoryId, title: categoryTitle}) => ({
+                    value: categoryId,
+                    label: categoryTitle,
+                  }),
+                )
               }
             />
           </Box>
@@ -262,11 +264,13 @@ export default function DataObjectForm({
               isDisabled={!isShared}
               value={shares}
               options={
-                thirdPartyCategories &&
-                thirdPartyCategories.map(tag => ({
-                  value: tag,
-                  label: tag,
-                }))
+                businessCategories &&
+                businessCategories.map(
+                  ({id: categoryId, title: categoryTitle}) => ({
+                    value: categoryId,
+                    label: categoryTitle,
+                  }),
+                )
               }
             />
           </Box>
@@ -351,7 +355,7 @@ DataObjectForm.defaultProps = {
   ccpaPITag: '',
   ccpaPITags: [],
   requiredMessage: '',
-  thirdPartyCategories: [],
+  businessCategories: [],
   shares: [],
   buyers: [],
 };
@@ -365,7 +369,13 @@ DataObjectForm.propTypes = {
   ccpaPITag: PropTypes.string,
   buyers: PropTypes.arrayOf(PropTypes.string),
   shares: PropTypes.arrayOf(PropTypes.string),
-  thirdPartyCategories: PropTypes.arrayOf(PropTypes.string),
+  businessCategories: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.string,
+      title: PropTypes.string,
+      description: PropTypes.string,
+    }),
+  ),
   onInputChange: PropTypes.func.isRequired,
   onRequiredChecked: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,

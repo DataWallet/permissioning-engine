@@ -22,46 +22,50 @@ test.serial(
     sinon
       .stub(userModel, 'createIfNotExists')
       .callsFake(() => Promise.resolve(fakeUser));
-    sinon.stub(useCaseModel, 'getAllByUserId').resolves([
-      {
-        id: 'use-case-1',
-        isOptedIn: null,
-        defaultSetting: true,
-      },
-      {
-        id: 'use-case-2',
-        isOptedIn: null,
-        defaultSetting: false,
-      },
-    ]);
-    const createManyStub = sinon.stub(choiceModel, 'createMany').resolves([
-      {
-        id: 'id-1',
-        useCaseId: 'use-case-1',
-        isOptedIn: true,
-      },
-      {
-        id: 'id-2',
-        useCaseId: 'use-case-2',
-        isOptedIn: false,
-      },
-    ]);
+    sinon.stub(useCaseModel, 'getAllByUserId').callsFake(() =>
+      Promise.resolve([
+        {
+          id: 'use-case-1',
+          isOptedIn: null,
+          defaultSetting: true,
+        },
+        {
+          id: 'use-case-2',
+          isOptedIn: null,
+          defaultSetting: false,
+        },
+      ]),
+    );
+    const createManyUseCaseStub = sinon
+      .stub(choiceModel, 'createManyUseCase')
+      .resolves([
+        {
+          id: 'choice-1',
+          isOptedIn: true,
+          choosableId: 'use-case-1',
+        },
+        {
+          id: 'choice-2',
+          isOptedIn: false,
+          choosableId: 'use-case-2',
+        },
+      ]);
     const sendStub = sinon.stub(busStop, 'send').resolves();
 
     await handleUserLogin({user: {userId, companyId, email}, traceId});
 
     t.is(2, sendStub.getCalls().length);
-    t.is('use-case-1', sendStub.getCall(0).args[0].body.useCaseId);
+    t.is('use-case-1', sendStub.getCall(0).args[0].body.choosableId);
     t.is(true, sendStub.getCall(0).args[0].body.optIn);
-    t.is('use-case-2', sendStub.getCall(1).args[0].body.useCaseId);
+    t.is('use-case-2', sendStub.getCall(1).args[0].body.choosableId);
     t.is(false, sendStub.getCall(1).args[0].body.optIn);
 
-    t.is(1, createManyStub.getCalls().length);
-    t.is(undefined, createManyStub.getCall(0).args[0].isOptedIn);
-    t.is('use-case-1', createManyStub.getCall(0).args[0].useCases[0].id);
-    t.is(true, createManyStub.getCall(0).args[0].useCases[0].isOptedIn);
-    t.is('use-case-2', createManyStub.getCall(0).args[0].useCases[1].id);
-    t.is(false, createManyStub.getCall(0).args[0].useCases[1].isOptedIn);
+    t.is(1, createManyUseCaseStub.getCalls().length);
+    t.is(undefined, createManyUseCaseStub.getCall(0).args[0].isOptedIn);
+    t.is('use-case-1', createManyUseCaseStub.getCall(0).args[0].useCases[0].id);
+    t.is(true, createManyUseCaseStub.getCall(0).args[0].useCases[0].isOptedIn);
+    t.is('use-case-2', createManyUseCaseStub.getCall(0).args[0].useCases[1].id);
+    t.is(false, createManyUseCaseStub.getCall(0).args[0].useCases[1].isOptedIn);
 
     sinon.restore();
   },
@@ -73,37 +77,36 @@ test.serial(
     sinon
       .stub(userModel, 'createIfNotExists')
       .callsFake(() => Promise.resolve(fakeUser));
-    sinon.stub(useCaseModel, 'getAllByUserId').resolves([
-      {
-        id: 'use-case-1',
-        isOptedIn: false,
-        defaultSetting: true,
-      },
-      {
-        id: 'use-case-2',
-        isOptedIn: null,
-        defaultSetting: false,
-      },
-    ]);
-    const createManyStub = sinon.stub(choiceModel, 'createMany').resolves([
-      {
-        id: 'id-2',
-        useCaseId: 'use-case-2',
-        isOptedIn: false,
-      },
-    ]);
+    sinon.stub(useCaseModel, 'getAllByUserId').callsFake(() =>
+      Promise.resolve([
+        {
+          id: 'use-case-2',
+          isOptedIn: null,
+          defaultSetting: false,
+        },
+      ]),
+    );
+    const createManyUseCaseStub = sinon
+      .stub(choiceModel, 'createManyUseCase')
+      .resolves([
+        {
+          id: 'choice-2',
+          isOptedIn: null,
+          choosableId: 'use-case-2',
+        },
+      ]);
     const sendStub = sinon.stub(busStop, 'send').resolves();
 
     await handleUserLogin({user: {userId, companyId, email}, traceId});
 
     t.is(1, sendStub.getCalls().length);
-    t.is('use-case-2', sendStub.getCall(0).args[0].body.useCaseId);
-    t.is(false, sendStub.getCall(0).args[0].body.optIn);
+    t.is('use-case-2', sendStub.getCall(0).args[0].body.choosableId);
+    t.is(null, sendStub.getCall(0).args[0].body.optIn);
 
-    t.is(1, createManyStub.getCalls().length);
-    t.is(undefined, createManyStub.getCall(0).args[0].isOptedIn);
-    t.is('use-case-2', createManyStub.getCall(0).args[0].useCases[0].id);
-    t.is(false, createManyStub.getCall(0).args[0].useCases[0].isOptedIn);
+    t.is(1, createManyUseCaseStub.getCalls().length);
+    t.is(undefined, createManyUseCaseStub.getCall(0).args[0].isOptedIn);
+    t.is('use-case-2', createManyUseCaseStub.getCall(0).args[0].useCases[0].id);
+    t.is(false, createManyUseCaseStub.getCall(0).args[0].useCases[0].isOptedIn);
 
     sinon.restore();
   },
@@ -115,25 +118,40 @@ test.serial(
     sinon
       .stub(userModel, 'createIfNotExists')
       .callsFake(() => Promise.resolve(fakeUser));
-    sinon.stub(useCaseModel, 'getAllByUserId').resolves([
-      {
-        id: 'use-case-1',
-        isOptedIn: false,
-        defaultSetting: true,
-      },
-      {
-        id: 'use-case-2',
-        isOptedIn: false,
-        defaultSetting: false,
-      },
-    ]);
-    const createManyStub = sinon.stub(choiceModel, 'createMany').resolves([]);
+    sinon.stub(useCaseModel, 'getAllByUserId').callsFake(() =>
+      Promise.resolve([
+        {
+          id: 'use-case-1',
+          isOptedIn: false,
+          defaultSetting: true,
+        },
+        {
+          id: 'use-case-2',
+          isOptedIn: false,
+          defaultSetting: false,
+        },
+      ]),
+    );
+    const createManyUseCaseStub = sinon
+      .stub(choiceModel, 'createManyUseCase')
+      .resolves([
+        {
+          id: 'choice-1',
+          isOptedIn: false,
+          choosableId: 'use-case-1',
+        },
+        {
+          id: 'choice-2',
+          isOptedIn: false,
+          choosableId: 'use-case-2',
+        },
+      ]);
     const sendStub = sinon.stub(busStop, 'send').resolves();
 
     await handleUserLogin({user: {userId, companyId, email}, traceId});
 
     t.is(0, sendStub.getCalls().length);
-    t.is(0, createManyStub.getCalls().length);
+    t.is(0, createManyUseCaseStub.getCalls().length);
 
     sinon.restore();
   },

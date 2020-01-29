@@ -28,3 +28,5 @@ export const THIRD_PARTY_CATEGORIES = [
   'Social networks',
   'Consumer data resellers',
 ];
+
+export const THIRD_PARTY_TYPES = {BUYERS: 'buyers', SHARES: 'shares'};

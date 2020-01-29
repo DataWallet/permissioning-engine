@@ -83,13 +83,23 @@ setup-dashboard: deps
 
 .PHONY: create-dashboard-user
 create-dashboard-user: setup-dashboard
-	yarn lerna exec \
-		--scope=@datawallet/admin-service \
-		yarn create_user
+	yarn workspace @datawallet/admin-service create_user
 
 .PHONY: create-test-requests
 create-test-requests: deps
 	node -r esm ./packages/admin-service/scripts/create_mock_data.js
+
+.PHONY: create-dashboard-categories
+create-dashboard-categories: setup-dashboard
+	yarn workspace @datawallet/admin-service create_categories
+
+.PHONY: create-dashboard-company
+create-dashboard-company: setup-dashboard
+	yarn workspace @datawallet/admin-service create_company
+
+.PHONY: create-dashboard-default-company
+create-dashboard-default-company: setup-dashboard
+	yarn workspace @datawallet/admin-service create_default_company
 
 .PHONY: dev-dashboard
 dev-dashboard: setup-dashboard
@@ -189,13 +199,17 @@ test-all-builds: deps
 all-frontends: deps
 	node -r esm development/server.js;
 
-.PHONE: all-services-and-cosmos
+.PHONY: all-services-and-cosmos
 all-services-and-cosmos: deps
 	$(MAKE) clean-containers
 	cd packages/cosmos-blockchain && $(MAKE) docker-detach
 	sleep 15 # We wait so that the correct sequence number is returned for the cosmos address
 	node -r esm scripts/demo-roles
 	$(MAKE) all-services
+
+.PHONY: create-cosmos-roles
+create-cosmos-roles:
+	node -r esm scripts/demo-roles
 
 # -----------------------------------------------------------------------------
 # STORYBOOK
@@ -261,3 +275,6 @@ endif
 create-test-draft: deps
 	node -r esm scripts/demo-data
 
+.PHONY: create-cosmos-roles
+create-cosmos-roles:
+	node -r esm scripts/demo-roles

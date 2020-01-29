@@ -96,7 +96,10 @@ test('choices by user id', async t => {
   });
 
   t.is(useCasesCompany1User1.length, draft1Company1.useCases.length);
-  t.is(useCasesCompany1User1.every(({isOptedIn}) => isOptedIn === null), true);
+  t.is(
+    useCasesCompany1User1.every(({isOptedIn}) => isOptedIn === null),
+    true,
+  );
 
   let useCasesCompany1User2 = await useCase.getAllByUserId({
     companyId: companyId1,
@@ -104,7 +107,10 @@ test('choices by user id', async t => {
   });
 
   t.is(useCasesCompany1User2.length, draft1Company1.useCases.length);
-  t.is(useCasesCompany1User2.every(({isOptedIn}) => isOptedIn === null), true);
+  t.is(
+    useCasesCompany1User2.every(({isOptedIn}) => isOptedIn === null),
+    true,
+  );
 
   t.deepEqual(useCasesCompany1User1, useCasesCompany1User2);
 
@@ -114,11 +120,14 @@ test('choices by user id', async t => {
   });
 
   t.is(useCasesCompany2User1.length, draft1Company2.useCases.length);
-  t.is(useCasesCompany2User1.every(({isOptedIn}) => isOptedIn === null), true);
+  t.is(
+    useCasesCompany2User1.every(({isOptedIn}) => isOptedIn === null),
+    true,
+  );
 
   t.notDeepEqual(useCasesCompany1User1, useCasesCompany2User1);
 
-  await choice.createMany({
+  await choice.createManyUseCase({
     userId: user1Company1Id,
     companyId: companyId1,
     useCases: useCasesCompany1User1,
@@ -131,7 +140,10 @@ test('choices by user id', async t => {
   });
 
   t.is(useCasesCompany1User1.length, draft1Company1.useCases.length);
-  t.is(useCasesCompany1User1.every(({isOptedIn}) => isOptedIn === true), true);
+  t.is(
+    useCasesCompany1User1.every(({isOptedIn}) => isOptedIn === true),
+    true,
+  );
 
   useCasesCompany1User2 = await useCase.getAllByUserId({
     companyId: companyId1,
@@ -139,7 +151,10 @@ test('choices by user id', async t => {
   });
 
   t.is(useCasesCompany1User2.length, draft1Company1.useCases.length);
-  t.is(useCasesCompany1User2.every(({isOptedIn}) => isOptedIn === null), true);
+  t.is(
+    useCasesCompany1User2.every(({isOptedIn}) => isOptedIn === null),
+    true,
+  );
 
   useCasesCompany2User1 = await useCase.getAllByUserId({
     companyId: companyId2,
@@ -147,9 +162,12 @@ test('choices by user id', async t => {
   });
 
   t.is(useCasesCompany2User1.length, draft1Company2.useCases.length);
-  t.is(useCasesCompany2User1.every(({isOptedIn}) => isOptedIn === null), true);
+  t.is(
+    useCasesCompany2User1.every(({isOptedIn}) => isOptedIn === null),
+    true,
+  );
 
-  await choice.createMany({
+  await choice.createManyUseCase({
     userId: user2Company1Id,
     companyId: companyId1,
     useCases: useCasesCompany1User2,
@@ -162,7 +180,10 @@ test('choices by user id', async t => {
   });
 
   t.is(useCasesCompany1User1.length, draft1Company1.useCases.length);
-  t.is(useCasesCompany1User1.every(({isOptedIn}) => isOptedIn === true), true);
+  t.is(
+    useCasesCompany1User1.every(({isOptedIn}) => isOptedIn === true),
+    true,
+  );
 
   useCasesCompany1User2 = await useCase.getAllByUserId({
     companyId: companyId1,
@@ -170,7 +191,10 @@ test('choices by user id', async t => {
   });
 
   t.is(useCasesCompany1User2.length, draft1Company1.useCases.length);
-  t.is(useCasesCompany1User2.every(({isOptedIn}) => isOptedIn === false), true);
+  t.is(
+    useCasesCompany1User2.every(({isOptedIn}) => isOptedIn === false),
+    true,
+  );
 
   useCasesCompany2User1 = await useCase.getAllByUserId({
     companyId: companyId2,
@@ -178,9 +202,12 @@ test('choices by user id', async t => {
   });
 
   t.is(useCasesCompany2User1.length, draft1Company2.useCases.length);
-  t.is(useCasesCompany2User1.every(({isOptedIn}) => isOptedIn === null), true);
+  t.is(
+    useCasesCompany2User1.every(({isOptedIn}) => isOptedIn === null),
+    true,
+  );
 
-  await choice.createMany({
+  await choice.createManyUseCase({
     userId: user1Company2Id,
     companyId: companyId2,
     useCases: useCasesCompany2User1,
@@ -193,7 +220,10 @@ test('choices by user id', async t => {
   });
 
   t.is(useCasesCompany1User1.length, draft1Company1.useCases.length);
-  t.is(useCasesCompany1User1.every(({isOptedIn}) => isOptedIn === true), true);
+  t.is(
+    useCasesCompany1User1.every(({isOptedIn}) => isOptedIn === true),
+    true,
+  );
 
   useCasesCompany1User2 = await useCase.getAllByUserId({
     companyId: companyId1,
@@ -201,7 +231,10 @@ test('choices by user id', async t => {
   });
 
   t.is(useCasesCompany1User2.length, draft1Company1.useCases.length);
-  t.is(useCasesCompany1User2.every(({isOptedIn}) => isOptedIn === false), true);
+  t.is(
+    useCasesCompany1User2.every(({isOptedIn}) => isOptedIn === false),
+    true,
+  );
 
   useCasesCompany2User1 = await useCase.getAllByUserId({
     companyId: companyId2,
@@ -209,5 +242,8 @@ test('choices by user id', async t => {
   });
 
   t.is(useCasesCompany2User1.length, draft1Company2.useCases.length);
-  t.is(useCasesCompany2User1.every(({isOptedIn}) => isOptedIn === true), true);
+  t.is(
+    useCasesCompany2User1.every(({isOptedIn}) => isOptedIn === true),
+    true,
+  );
 });
