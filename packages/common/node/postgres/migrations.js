@@ -92,7 +92,7 @@ const migrate = async (schema, migrationsFolder, logger = console.log) => {
 
     await files.reduce(async (_, fileName) => {
       await _;
-      if (!fileName.match(/^\d{3}.+\.sql$/)) {
+      if (!fileName.match(/^\d{3,}.+\.sql$/)) {
         logger(
           `Skipping ${fileName} as it does not look like a migration file`,
         );
