@@ -5,7 +5,7 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import DataObjectForm from '@datawallet/ui/screens/admin/configure/create-data-object';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import Back from '@datawallet/ui/components/back';
-import {CCPA_PI_TAGS} from '@datawallet/constants/ccpa';
+import {CCPA_PI_TAGS, THIRD_PARTY_TYPES} from '@datawallet/constants/ccpa';
 import DataPointGroupsState from '../../state/data-point-groups';
 import DataSourcesState from '../../state/data-sources';
 import BusinessCategoriesState from '../../state/business-categories';
@@ -78,8 +78,8 @@ function DataPointGroups({
             value: dpg.ccpaPITag,
             label: dpg.ccpaPITag,
           },
-          buyers: filterBusinessCategoryByType('buyers'),
-          shares: filterBusinessCategoryByType('shares'),
+          buyers: filterBusinessCategoryByType(THIRD_PARTY_TYPES.BUYERS),
+          shares: filterBusinessCategoryByType(THIRD_PARTY_TYPES.SHARES),
         }
       : DEFAULT_FORM;
     setForm(filledForm);

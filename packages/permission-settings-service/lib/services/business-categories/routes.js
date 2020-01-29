@@ -1,6 +1,7 @@
 import {Router} from 'express';
 import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
+import {THIRD_PARTY_TYPES} from '@datawallet/constants/ccpa';
 
 import {getAllByUserId as getBusinessCategories} from './models/business-category';
 
@@ -14,12 +15,12 @@ router.use(passport.authenticate('jwt', {session: false})).get(
       getBusinessCategories({
         companyId,
         userId,
-        type: 'buyers',
+        type: THIRD_PARTY_TYPES.BUYERS,
       }),
       getBusinessCategories({
         companyId,
         userId,
-        type: 'shares',
+        type: THIRD_PARTY_TYPES.SHARES,
       }),
     ]);
     res.json({
