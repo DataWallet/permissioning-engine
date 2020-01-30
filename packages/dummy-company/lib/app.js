@@ -7,6 +7,7 @@ import fetch from 'node-fetch';
 import express from 'express';
 import helmet from 'helmet';
 import logger from 'morgan';
+import {DOMAIN} from '@datawallet/constants/urls';
 
 import {url} from './config';
 
@@ -79,6 +80,19 @@ const handlers = {
 app.use(express.static(join(__dirname, '..', 'static')));
 
 app.get('/', (_, res) => res.status(200).send());
+
+app.get('/sdk', (_, res) => {
+  const URL = `https://cdn.${DOMAIN}.com/permissioning-engine-sdk/permissioning-engine-sdk.min.js`;
+
+  fetch(URL)
+    .then(response => response.buffer())
+    .then(buffer => {
+      res.writeHead(200, {
+        'Content-Type': 'application/javascript',
+      });
+      res.end(buffer);
+    });
+});
 
 app.post('/requests/:action', async (req, res) => {
   res.status(200).send();
