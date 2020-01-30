@@ -7,8 +7,10 @@ import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Notification from '@datawallet/ui/components/notifications';
 import WelcomeModal from '@datawallet/ui/modals/dashboard/first-login';
+import RegistrationSuccessful from '@datawallet/ui/screens/admin/auth/registration-successful';
 import Integrations from './containers/integrations';
 import Login from './containers/auth/login';
+import SignUp from './containers/auth/sign-up';
 import Forgot from './containers/auth/forgot';
 import Reset from './containers/auth/reset';
 import Join from './containers/auth/join';
@@ -49,6 +51,7 @@ function App({intl}) {
     onJoinWithToken,
     firstLogin,
     setFirstLogin,
+    register,
   } = Authentication.useContainer();
   const {user, fetchUser} = User.useContainer();
   const {company, fetchCompany} = Company.useContainer();
@@ -112,6 +115,12 @@ function App({intl}) {
                 />
               )}
             />
+            <Route
+              exact
+              path="/register"
+              render={() => <SignUp onRegister={register} />}
+            />
+            <Route exact path="/registered" render={RegistrationSuccessful} />
             <Route
               exact
               path="/forgot"

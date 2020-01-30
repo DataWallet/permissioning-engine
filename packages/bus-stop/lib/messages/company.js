@@ -10,7 +10,7 @@ const newCompanySchema = {
     cosmosRestUrl: {type: 'string'},
     id: {type: 'string'},
   },
-  required: ['cosmosRestUrl', 'id'],
+  required: ['id'],
   additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 

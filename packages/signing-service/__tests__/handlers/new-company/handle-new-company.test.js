@@ -5,7 +5,11 @@ import {NewCompany} from '@datawallet/bus-stop/lib/messages/company';
 import handleNewCompany from '../../../lib/handlers/new-company';
 import * as clusterModel from '../../../lib/models/cluster';
 
-test('valid message', async t => {
+test.beforeEach(() => {
+  sinon.restore();
+});
+
+test.serial('handles cosmosRestUrl', async t => {
   const accept = sinon.stub();
   const reject = sinon.stub();
   const log = {error: t.log};
@@ -14,8 +18,10 @@ test('valid message', async t => {
     .stub(clusterModel, 'createCluster')
     .returns(Promise.resolve());
 
-  const body = jsf.generate(NewCompany.schema);
-
+  const body = {
+    id: 'xxx',
+    cosmosRestUrl: 'http://localhost:1317',
+  };
   await handleNewCompany({body}, {accept, reject}, {log});
 
   const createClusterCall = createCluster.getCall(0);
@@ -31,7 +37,41 @@ test('valid message', async t => {
   t.false(reject.called);
 });
 
-test('invalid message', async t => {
+test.serial('assigns a default cosmosRestUrl', async t => {
+  const accept = sinon.stub();
+  const reject = sinon.stub();
+  const log = {error: t.log};
+
+  const createCluster = sinon
+    .stub(clusterModel, 'createCluster')
+    .returns(Promise.resolve());
+
+  sinon.stub(clusterModel, 'getAll').resolves([
+    {
+      companyId: 'xxx',
+      cosmosRestUrl: 'http://localhost:1317',
+    },
+  ]);
+
+  const body = {
+    id: 'xxx',
+  };
+  await handleNewCompany({body}, {accept, reject}, {log});
+
+  const createClusterCall = createCluster.getCall(0);
+  t.deepEqual(
+    {
+      companyId: body.id,
+      cosmosRestUrl: 'http://localhost:1317',
+    },
+    createClusterCall.args[0],
+  );
+
+  t.true(accept.called);
+  t.false(reject.called);
+});
+
+test.serial('invalid message', async t => {
   const message = {};
 
   const accept = sinon.stub();

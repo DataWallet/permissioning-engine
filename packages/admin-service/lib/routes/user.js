@@ -1,12 +1,15 @@
 import {Router} from 'express';
 import uniq from 'lodash/uniq';
+import {isEmail} from 'validator';
 import {
   PERMISSIONS,
   ROLES,
+  ROLE_PERMISSIONS,
   PERMISSION_DRAFT_DEPLOY,
 } from '@datawallet/common/utils/admin-dashboard-roles';
 import {DASHBOARD_FRONT_END_URL} from '@datawallet/constants/urls';
 import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
+import {NewCompany} from '@datawallet/bus-stop/lib/messages/company';
 import {send} from '@datawallet/bus-stop';
 import {isLive} from '@datawallet/constants/environment';
 import {
@@ -21,9 +24,60 @@ import jwtAuthenticate from '../utils/jwt-authenticate';
 import hasPermission from '../utils/has-permission';
 import {setPermissions} from '../models/permissions';
 import sendEmail from '../services/email';
+import {createCompany} from '../models/company';
 
 const router = Router();
 router
+  .post('/register', async (req, res) => {
+    const {companyName, email} = req.body;
+
+    if (!companyName) {
+      res
+        .status(400)
+        .json({status: 400, companyNameError: 'Invalid company name.'});
+      return;
+    }
+
+    if (!email || !isEmail(email)) {
+      res.status(400).json({status: 400, emailError: 'Invalid email address.'});
+      return;
+    }
+
+    const existingUser = await findUser({email});
+    if (existingUser) {
+      res.status(400).json({
+        status: 400,
+        emailError: 'A user with this email already exists.',
+      });
+      return;
+    }
+
+    const company = await createCompany({name: companyName});
+    const user = await createUnverifiedUser({
+      email,
+      companyId: company.id,
+      permissions: ROLE_PERMISSIONS[ROLES.owner],
+    });
+
+    await send(
+      NewCompany.serialize({
+        id: company.id,
+        correlationId: req.traceId,
+      }),
+    );
+
+    await sendEmail({
+      userId: user.id,
+      type: 'REGISTER',
+      subject: 'Your new Datawallet organization',
+      data: {
+        confirmUrl: `${DASHBOARD_FRONT_END_URL}/join/${user.confirmToken}`,
+        companyName,
+      },
+    });
+
+    res.status(204).send();
+  })
   .use(jwtAuthenticate)
   .get('/', async (req, res) => {
     res.json(await findSafeUser({id: req.user.id}));
@@ -67,6 +121,7 @@ router
     );
     res.status(204).send();
   })
+
   .post('/invite', hasPermission(['user:create']), async (req, res) => {
     const {email, permissions} = req.body;
     let user = await findUser({email});
