@@ -6,90 +6,56 @@ import {
   BRAND_S3_BUCKET,
 } from '@datawallet/constants/urls';
 import fetch from 'isomorphic-fetch';
+
+import {NAMESPACE, DEFAULT_COLORS} from './utils/constants';
 import {getContrastingColor} from './utils/colors';
-import {addScript, addStylesheet} from './utils/html';
+import {addScript, addStylesheet, createIframe} from './utils/html';
+import {on, off} from './listeners';
 import revokeCookieButton from './dw-revoke-logo';
 import learnMoreButton from './dw-learn-more-btn';
 
-const NAMESPACE = 'permissioning-sdk';
 let companyId = null;
 
-const DEFAULT_COLORS = {
-  primary: '#111',
-};
-
-const listeners = {};
 /**
- * @typedef {'cookie-accept'|'cookie-deny'|'cookie-dismiss'} EventName
- * @param {EventName} eventName
- * @param {(...args: any[]) => any} newListener
+ * @typedef {'home'|'do-not-sell'|'privacy'} Intent
+ * @param {Intent} intent
+ * @param {boolean} withAccount
  */
-function on(eventName, newListener) {
-  listeners[eventName] = listeners[eventName] || [];
-  listeners[eventName].push(newListener);
+function intentToPath(intent, withAccount) {
+  switch (intent) {
+    case 'do-not-sell':
+      return withAccount ? '/business-categories/sale' : '/do-not-sell';
+    case 'privacy':
+      return withAccount ? '/home/learn' : '/';
+    case 'home':
+    default:
+      return '/';
+  }
 }
 
 /**
  *
- * @param {EventName} eventName
- * @param {(...args: any[]) => any} listener
- */
-function off(eventName, listener = null) {
-  if (!listener) {
-    listeners[eventName] = [];
-  }
-  listeners[eventName] = (listeners[eventName] || []).filter(
-    l => l !== listener,
-  );
-}
-
-function createIframe(src) {
-  const iframe = document.createElement('iframe');
-  iframe.style.position = 'fixed';
-  iframe.style.border = 'none';
-  iframe.style.borderWidth = '0';
-  iframe.style.width = '100vw';
-  iframe.style.height = '100vh';
-  iframe.style.top = '0';
-  iframe.style.left = '0';
-  iframe.style.zIndex = '99999999';
-  iframe.style.background = 'rgba(0, 0, 0, .7)';
-  iframe.title = NAMESPACE;
-  iframe.src = src;
-  iframe.id = `js--${NAMESPACE}-iframe`;
-  return iframe;
-}
-
-/**
+ *
  *
  * @param {string?} idToken
+ * @param {Intent?} intent
  */
-function launch(idToken = null) {
+function launch(idToken = null, intent = 'home') {
   if (typeof companyId !== 'string' || !companyId) {
     throw new Error(
       `${NAMESPACE} error: config must be called before any other available method`,
     );
   }
 
+  const path = intentToPath(intent, !!idToken);
   let iframeSrc;
   if (idToken) {
-    iframeSrc = `${FRONT_END_URL}?id_token=${idToken}`;
+    iframeSrc = `${FRONT_END_URL}${path}?id_token=${idToken}`;
   } else {
-    iframeSrc = `${NO_ACCOUNT_FRONT_END_URL}?cid=${companyId}`;
+    iframeSrc = `${NO_ACCOUNT_FRONT_END_URL}${path}?cid=${companyId}`;
   }
 
-  const iframe = createIframe(iframeSrc);
-
-  let firstLoad = true;
-  iframe.onload = () => {
-    if (firstLoad) {
-      firstLoad = false;
-      return;
-    }
-    iframe.parentElement.removeChild(iframe);
-  };
-
-  document.body.appendChild(iframe);
+  createIframe(iframeSrc);
 }
 
 function onPopupOpen({personalization, publicData}) {
