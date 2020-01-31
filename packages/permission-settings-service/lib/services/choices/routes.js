@@ -3,7 +3,10 @@ import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {send} from '@datawallet/bus-stop';
 import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
-import {createManyUseCase, createManyDpgSale} from './models/choice';
+import {
+  createManyUseCase,
+  createManyBusinessCategorySale,
+} from './models/choice';
 
 const router = Router();
 
@@ -42,11 +45,11 @@ function userChoiceDpgSale(optIn) {
   return wrapRoute(async (req, res) => {
     const {userId} = req.params;
     const {companyId, email} = req.user;
-    const dataPointGroups = req.body;
-    const choices = await createManyDpgSale({
+    const businessCategories = req.body;
+    const choices = await createManyBusinessCategorySale({
       userId,
       companyId,
-      dataPointGroups,
+      businessCategories,
       isOptedIn: optIn,
     });
     await Promise.all(

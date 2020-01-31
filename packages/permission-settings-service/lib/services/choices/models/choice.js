@@ -54,19 +54,30 @@ export async function createManyUseCase(
   return result.rows.map(choice);
 }
 
-export async function createManyDpgSale(
-  {userId, companyId, dataPointGroups, isOptedIn},
+export async function createManyBusinessCategorySale(
+  {userId, companyId, businessCategories, isOptedIn: allIsOptedIn = undefined},
   query = defaultQuery,
 ) {
-  const choices = dataPointGroups.map(({publicId, id}) => [
-    userId,
-    companyId,
-    id,
-    publicId,
-    isOptedIn,
-    'business_category',
-    false,
-  ]);
+  const choices = businessCategories.map(
+    ({publicId, id, isOptedIn, isDefault}) => {
+      let optIn;
+      if (allIsOptedIn !== undefined) {
+        optIn = allIsOptedIn;
+      } else {
+        optIn = isOptedIn;
+      }
+
+      return [
+        userId,
+        companyId,
+        id,
+        publicId,
+        optIn,
+        'business_category',
+        isDefault,
+      ];
+    },
+  );
 
   const result = await query(
     `INSERT INTO ${postgresSchema}choices
