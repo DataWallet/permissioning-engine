@@ -4,7 +4,10 @@ import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {send} from '@datawallet/bus-stop';
 import {UserChoiceChange} from '@datawallet/bus-stop/lib/messages/user-choice-change';
 import {createIfNotExists, getPrivateKey} from './models/user';
-import {createManyUseCase, createManyDpgSale} from '../choices/models/choice';
+import {
+  createManyUseCase,
+  createManyBusinessCategorySale,
+} from '../choices/models/choice';
 import {getAllByUserId as getAllUseCasesByUserId} from '../use-cases/models/use-case';
 import {getAllByUserId as getAllBusinessCategoriesByUserId} from '../business-categories/models/business-category';
 
@@ -64,10 +67,10 @@ export async function handleUserLogin(req) {
     }));
 
   if (newBusinessCategories.length) {
-    const insertedBusinessCategories = await createManyDpgSale({
+    const insertedBusinessCategories = await createManyBusinessCategorySale({
       userId,
       companyId,
-      dataPointGroups: newBusinessCategories,
+      businessCategories: newBusinessCategories,
     });
 
     insertedBusinessCategories.forEach(x => {

@@ -54,11 +54,11 @@ export async function createManyUseCase(
   return result.rows.map(choice);
 }
 
-export async function createManyDpgSale(
-  {userId, companyId, dataPointGroups, isOptedIn: allIsOptedIn = undefined},
+export async function createManyBusinessCategorySale(
+  {userId, companyId, businessCategories, isOptedIn: allIsOptedIn = undefined},
   query = defaultQuery,
 ) {
-  const choices = dataPointGroups.map(
+  const choices = businessCategories.map(
     ({publicId, id, isOptedIn, isDefault}) => {
       let optIn;
       if (allIsOptedIn !== undefined) {
