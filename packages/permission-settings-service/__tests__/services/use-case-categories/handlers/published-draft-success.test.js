@@ -13,7 +13,7 @@ import * as UseCase from '../../../../lib/models/use-case';
 import * as Version from '../../../../lib/models/version';
 import * as DataSource from '../../../../lib/models/data-source';
 import * as Company from '../../../../lib/models/company';
-import * as BusinessCategory from '../../../../lib/services/business-categories/models/business-category';
+import * as BusinessCategory from '../../../../lib/models/business-category';
 import handleUpdateUseCaseCategories from '../../../../lib/bus-messages-handlers/published-draft-success';
 
 const categoryFactory = id => ({

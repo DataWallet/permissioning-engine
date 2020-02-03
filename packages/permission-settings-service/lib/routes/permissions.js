@@ -7,6 +7,7 @@ import {
   getCategories,
 } from '../services/use-cases';
 import {getDataPointGroups} from '../models/data-point-group';
+import {getBusinessCategoriesForUser} from '../services/business-categories/business-categories';
 
 const router = Router();
 
@@ -58,4 +59,15 @@ const dataPointsGroupsRouter = Router().get(
 );
 router.use('/data-point-groups', dataPointsGroupsRouter);
 
+const businessCategoriesRouter = Router().get(
+  '/',
+  wrapRoute(async (req, res) => {
+    const {companyId, userId} = req.user;
+
+    const json = await getBusinessCategoriesForUser({userId, companyId});
+
+    res.json(json);
+  }),
+);
+router.use('/business-categories', businessCategoriesRouter);
 export default router;

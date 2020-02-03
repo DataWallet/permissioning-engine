@@ -16,7 +16,7 @@ import {
 import {
   create as createBusinessCategory,
   addToDataPointGroup as addBusinessCategoryToDataPointGroup,
-} from '../services/business-categories/models/business-category';
+} from '../models/business-category';
 import {createIfNotExists as createCompanyIfNotExists} from '../models/company';
 
 const extractNestedIds = (path, data) =>
