@@ -1,5 +1,9 @@
 {
-  "exclude": ["node_modules", "packages/*/node_modules"],
+  "exclude": [
+    "node_modules",
+    "packages/*/node_modules",
+    "packages/dummy-company/static"
+  ],
   "compilerOptions": {
     "allowJs": true,
     "plugins": [
