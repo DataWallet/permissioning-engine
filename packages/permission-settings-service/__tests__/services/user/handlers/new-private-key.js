@@ -3,7 +3,7 @@ import jsf from 'json-schema-faker';
 import sinon from 'sinon';
 import {NewUserPrivateKey} from '@datawallet/bus-stop/lib/messages/user';
 import handleNewPrivateKey from '../../../../lib/services/user/handlers/new-private-key';
-import * as userModel from '../../../../lib/services/user/models/user';
+import * as userModel from '../../../../lib/models/user';
 
 test('valid message', async t => {
   const accept = sinon.stub();

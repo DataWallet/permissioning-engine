@@ -1,6 +1,6 @@
 import {withTransaction, query} from '@datawallet/common/node/postgres/query';
 
-import {postgresSchema} from '../../../config';
+import {postgresSchema} from '../../config';
 
 const user = row => {
   if (!row) {

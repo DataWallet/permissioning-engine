@@ -11,7 +11,7 @@ import * as category from '../../../../lib/services/use-cases/models/category';
 import * as company from '../../../../lib/services/use-cases/models/company';
 import * as choice from '../../../../lib/services/choices/models/choice';
 import * as useCase from '../../../../lib/services/use-cases/models/use-case';
-import * as user from '../../../../lib/services/user/models/user';
+import * as user from '../../../../lib/models/user';
 
 test('choices by category', async t => {
   try {

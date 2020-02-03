@@ -12,13 +12,13 @@ import dataPointGroupsRoutes from './services/data-point-groups/routes';
 import useCaseRoutes from './services/use-cases/routes';
 import businessCategoriesRoutes from './services/business-categories/routes';
 import requestRoutes from './services/requests/routes';
-import userRoutes from './services/user/routes';
+import userRoutes from './routes/user';
 import * as config from './config';
 import * as strategies from './strategies';
 import handleNewRequest from './services/requests/handlers/new-request';
 import handleUpdateRequest from './services/requests/handlers/update-request';
 import handleChoiceChange from './services/choices/handlers/change';
-import handleNewUserPrivateKey from './services/user/handlers/new-private-key';
+import handleNewUserPrivateKey from './bus-messages-handlers/new-private-key';
 import handlePublishedDraftSuccess from './services/use-cases/handlers/published-draft-success';
 import repositoryMiddlewareFactory from './repository/middleware/bus';
 
