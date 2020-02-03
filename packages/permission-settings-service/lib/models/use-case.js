@@ -3,7 +3,7 @@
 import {query as defaultQuery} from '@datawallet/common/node/postgres/query';
 import {transformTuplesToParamTokens} from '@datawallet/common/node/postgres/insert';
 
-import {postgresSchema} from '../../../config';
+import {postgresSchema} from '../config';
 
 export const useCase = row => {
   if (!row) {

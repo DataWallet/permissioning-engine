@@ -2,7 +2,7 @@ import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {STATUSES} from '@datawallet/constants/cosmos';
 import {updateTxDetails, getRequest, createRequest} from '../models/request';
-import {getDataPointGroups} from '../../use-cases/models/data-point-group';
+import {getDataPointGroups} from '../../../models/data-point-group';
 
 export default async function handleNewRequest(
   message,

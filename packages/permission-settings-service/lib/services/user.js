@@ -5,7 +5,7 @@ import {
   createManyUseCase,
   createManyBusinessCategorySale,
 } from './choices/models/choice';
-import {getAllByUserId as getAllUseCasesByUserId} from './use-cases/models/use-case';
+import {getAllByUserId as getAllUseCasesByUserId} from '../models/use-case';
 import {getAllByUserId as getAllBusinessCategoriesByUserId} from './business-categories/models/business-category';
 
 export async function handleUserLogin({userId, companyId, email, traceId}) {

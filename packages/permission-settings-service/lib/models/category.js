@@ -1,6 +1,6 @@
 import {query as defaultQuery} from '@datawallet/common/node/postgres/query';
 
-import {postgresSchema} from '../../../config';
+import {postgresSchema} from '../config';
 import {useCase} from './use-case';
 
 const category = row => {

@@ -1,7 +1,7 @@
 import {Router} from 'express';
 import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
-import {getDataPointGroups} from '../use-cases/models/data-point-group';
+import {getDataPointGroups} from '../../models/data-point-group';
 
 const router = Router();
 

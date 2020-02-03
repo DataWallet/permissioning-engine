@@ -4,7 +4,7 @@ import sinon from 'sinon';
 import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import handleNewRequest from '../../../../lib/services/requests/handlers/new-request';
 import * as requestsModel from '../../../../lib/services/requests/models/request';
-import * as dpgModel from '../../../../lib/services/use-cases/models/data-point-group';
+import * as dpgModel from '../../../../lib/models/data-point-group';
 
 test('valid message', async t => {
   const accept = sinon.stub();

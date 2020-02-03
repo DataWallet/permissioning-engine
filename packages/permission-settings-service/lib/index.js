@@ -8,9 +8,9 @@ import TOPICS from '@datawallet/bus-stop/lib/topics';
 
 import activityRoutes from './services/activity/routes';
 import choicesRoutes from './services/choices/routes';
-import dataPointGroupsRoutes from './services/data-point-groups/routes';
-import useCaseRoutes from './services/use-cases/routes';
-import businessCategoriesRoutes from './services/business-categories/routes';
+import permissionsRoutes from './routes/permissions';
+// import dataPointGroupsRoutes from './services/data-point-groups/routes';
+// import businessCategoriesRoutes from './services/business-categories/routes';
 import requestRoutes from './services/requests/routes';
 import userRoutes from './routes/user';
 import * as config from './config';
@@ -19,7 +19,7 @@ import handleNewRequest from './services/requests/handlers/new-request';
 import handleUpdateRequest from './services/requests/handlers/update-request';
 import handleChoiceChange from './services/choices/handlers/change';
 import handleNewUserPrivateKey from './bus-messages-handlers/new-private-key';
-import handlePublishedDraftSuccess from './services/use-cases/handlers/published-draft-success';
+import handlePublishedDraftSuccess from './bus-messages-handlers/published-draft-success';
 import repositoryMiddlewareFactory from './repository/middleware/bus';
 
 const serviceName = 'permission-settings-service';
@@ -48,9 +48,9 @@ createExpressApp({
   passportStrategies: strategies,
 })
   .then(app => {
-    app.use('/permissions/data-point-groups', dataPointGroupsRoutes);
-    app.use('/permissions/use-cases', useCaseRoutes);
-    app.use('/permissions/business-categories', businessCategoriesRoutes);
+    app.use('/permissions', permissionsRoutes);
+    // app.use('/permissions/data-point-groups', dataPointGroupsRoutes);
+    // app.use('/permissions/business-categories', businessCategoriesRoutes);
 
     app.use('/users', userRoutes);
 

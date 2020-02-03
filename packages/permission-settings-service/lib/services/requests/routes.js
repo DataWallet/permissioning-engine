@@ -7,12 +7,12 @@ import {NewRequest} from '@datawallet/bus-stop/lib/messages/request';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 
 import {createRequest, getRequests} from './models/request';
-import {getPublicIds} from '../use-cases/models/data-point-group';
+import {getPublicIds} from '../../models/data-point-group';
 import {
   createManyUseCase,
   getChoicesByUserIdAndUseCasePublicId,
 } from '../choices/models/choice';
-import {getUseCasesForDataPointGroupIds} from '../use-cases/models/use-case';
+import {getUseCasesForDataPointGroupIds} from '../../models/use-case';
 
 const router = Router();
 
