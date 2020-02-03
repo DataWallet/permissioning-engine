@@ -1,48 +1,33 @@
-import {Router} from 'express';
-import passport from 'passport';
-import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {
   getUseCasesAndCategoriesForUser,
   getAllUseCasesByUserId,
   getCategories,
 } from '../services/use-cases';
 
-const router = Router();
+// eslint-disable-next-line import/prefer-default-export
+export const routes = {
+  'GET /': async (req, res) => {
+    const {companyId, userId} = req.user;
 
-router
-  .use(passport.authenticate('jwt', {session: false}))
-  .get(
-    '/',
-    wrapRoute(async (req, res) => {
-      const {companyId, userId} = req.user;
+    const json = await getAllUseCasesByUserId({companyId, userId});
 
-      const json = await getAllUseCasesByUserId({companyId, userId});
+    res.json(json);
+  },
+  'GET /categories': async (req, res) => {
+    const {companyId} = req.user;
 
-      res.json(json);
-    }),
-  )
-  .get(
-    '/categories',
-    wrapRoute(async (req, res) => {
-      const {companyId} = req.user;
+    const categories = await getCategories(companyId);
 
-      const categories = await getCategories(companyId);
+    res.json(categories);
+  },
+  'GET /categories/:categoryId': async (req, res) => {
+    const {
+      user: {userId},
+      params: {categoryId},
+    } = req;
 
-      res.json(categories);
-    }),
-  )
-  .get(
-    '/categories/:categoryId',
-    wrapRoute(async (req, res) => {
-      const {
-        user: {userId},
-        params: {categoryId},
-      } = req;
+    const json = await getUseCasesAndCategoriesForUser({userId, categoryId});
 
-      const json = await getUseCasesAndCategoriesForUser({userId, categoryId});
-
-      return json ? res.json(json) : res.status(404).send();
-    }),
-  );
-
-export default router;
+    return json ? res.json(json) : res.status(404).send();
+  },
+};

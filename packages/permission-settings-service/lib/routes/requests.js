@@ -1,40 +1,27 @@
-import {Router} from 'express';
-import passport from 'passport';
-import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {getRequests, createRequestAndCosmosAction} from '../services/requests';
 
-const router = Router();
+// eslint-disable-next-line import/prefer-default-export
+export const routes = {
+  'GET /:user': async (req, res) => {
+    const {userId} = req.user;
 
-router
-  .use(passport.authenticate('jwt', {session: false}))
-  .get(
-    '/:user',
-    passport.authenticate('jwt', {session: false}),
-    wrapRoute(async (req, res) => {
-      const {userId} = req.user;
+    const requests = await getRequests({userId});
 
-      const requests = await getRequests({userId});
+    res.json(requests);
+  },
+  'POST /:user': async (req, res) => {
+    const {user: userId} = req.params;
+    const {companyId} = req.user;
+    const {dataPointGroupIds, action} = req.body;
 
-      res.json(requests);
-    }),
-  )
-  .post(
-    '/:user',
-    wrapRoute(async (req, res) => {
-      const {user: userId} = req.params;
-      const {companyId} = req.user;
-      const {dataPointGroupIds, action} = req.body;
+    await createRequestAndCosmosAction({
+      traceId: req.traceId,
+      userId,
+      companyId,
+      dataPointGroupIds,
+      action,
+    });
 
-      await createRequestAndCosmosAction({
-        traceId: req.traceId,
-        userId,
-        companyId,
-        dataPointGroupIds,
-        action,
-      });
-
-      res.status(201).send();
-    }),
-  );
-
-export default router;
+    res.status(201).send();
+  },
+};
