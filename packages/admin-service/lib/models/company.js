@@ -8,6 +8,7 @@ import {postgresSchema} from '../config';
  * name: string
  * settings: {[x: string]: any}
  * personalization: {[x: string]: any}
+ * createdAt: Date
  * }} Company
  * @returns {Company}
  * */
@@ -21,6 +22,7 @@ const company = row => {
     name: row.name,
     settings: row.settings,
     personalization: row.personalization,
+    createdAt: row.created_at,
   };
 };
 

@@ -1,3 +1,4 @@
+import differenceInDays from 'date-fns/differenceInDays';
 import get from 'lodash/get';
 import uniq from 'lodash/uniq';
 import {getAllByCompanyId} from '../models/third-party-integrations';
@@ -11,6 +12,7 @@ import {
   getWaitingActions,
   deleteWaitingActions,
 } from '../models/waiting-actions';
+import {findById} from '../models/company';
 
 const handlers = {
   trello: trello.getActionHandlers(),
@@ -31,6 +33,12 @@ async function getActionProviders(companyId, action) {
   return uniq(actionProvidersSettings.map(s => s.serviceName));
 }
 
+// TODO: this will move to maybe the models/company.js file
+async function isTrialExpired(companyId) {
+  const company = await findById(companyId);
+  return differenceInDays(company.createdAt, new Date()) > 7;
+}
+
 /**
  * For a given company and action type, run the available handlers implemented in our integrations
  *
@@ -41,8 +49,11 @@ async function getActionProviders(companyId, action) {
  * @returns {Promise<any[]>}
  */
 export async function runActionProviders(companyId, action, params) {
-  const actionProviders = await getActionProviders(companyId, action);
-  if (actionProviders.length === 0) {
+  const [actionProviders, trialExpired] = await Promise.all(
+    getActionProviders(companyId, action),
+    isTrialExpired(companyId),
+  );
+  if (actionProviders.length === 0 || trialExpired) {
     await createWaitingAction({
       companyId,
       action,
