@@ -46,6 +46,7 @@ export async function runActionProviders(companyId, action, params) {
     await createWaitingAction({
       companyId,
       action,
+      correlationId: params.correlationId,
       userId: params.userId,
       payload: params,
     });
@@ -64,5 +65,7 @@ export async function runWaitingActions(companyId, action) {
   await Promise.all(
     waitingActions.map(a => runActionProviders(companyId, action, a.payload)),
   );
-  await deleteWaitingActions({companyId, action});
+  await deleteWaitingActions({
+    correlationIds: waitingActions.map(a => a.correlationId),
+  });
 }

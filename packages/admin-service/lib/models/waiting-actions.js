@@ -19,6 +19,7 @@ const waitingAction = row => {
   }
 
   return {
+    correlationId: row.correlation_id,
     userId: row.user_id,
     companyId: row.company_id,
     action: row.action,
@@ -29,12 +30,14 @@ const waitingAction = row => {
 /**
  * @param {{
  *  userId: string,
+ *  correlationId: string,
  *  companyId: string,
  *  action: string,
  *  payload: any
  * }} options
  */
 export async function createWaitingAction({
+  correlationId,
   userId,
   companyId,
   action,
@@ -43,6 +46,7 @@ export async function createWaitingAction({
   const {queryString, values} = insert(`${postgresSchema}waiting_actions`, {
     userId,
     companyId,
+    correlationId,
     action,
     payload,
   });
@@ -62,14 +66,14 @@ export async function getWaitingActions({companyId, action}) {
   return result.rows.map(waitingAction);
 }
 
-export async function deleteWaitingActions({companyId, action}) {
-  const result = await query(
+export async function deleteWaitingActions({correlationIds}) {
+  await query(
     `
     DELETE FROM ${postgresSchema}waiting_actions
-      WHERE company_id = $1
-      AND action = $2
+      WHERE (correlation_id) IN (${correlationIds
+        .map((_, i) => `$${i + 1}`)
+        .join(',')})
   `,
-    [companyId, action],
+    correlationIds,
   );
-  return result.rows.map(waitingAction);
 }
