@@ -21,7 +21,7 @@ const handlers = {
 
 export {trello, salesforce, webhooks, hubspot};
 
-export async function getActionProviders(companyId, action) {
+async function getActionProviders(companyId, action) {
   const settings = await getAllByCompanyId(companyId);
 
   const actionProvidersSettings = settings

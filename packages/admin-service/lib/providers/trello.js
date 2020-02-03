@@ -35,6 +35,39 @@ import sendEmail from '../services/email';
 
 export const PROVIDER_NAME = 'trello';
 export const TICKET_PREFIX = 'Datawallet-ticket#';
+export const requiredSettings = {
+  // selectedBoard,
+  // selectedInitialList,
+  // selectedFinalList,
+  // selectedSuccessList,
+  // selectedFailureList,
+  // selectedErrorList,
+  [ACTIONS.DOWNLOAD]: [
+    'selectedBoard',
+    'selectedInitialList',
+    'selectedFinalList',
+    'selectedErrorList',
+  ],
+  [ACTIONS.DELETE]: [
+    'selectedBoard',
+    'selectedInitialList',
+    'selectedFinalList',
+    'selectedErrorList',
+  ],
+  [ACTIONS.LOOKUP]: [
+    'selectedBoard',
+    'selectedInitialList',
+    'selectedSuccessList',
+    'selectedFailureList',
+    'selectedErrorList',
+  ],
+  [ACTIONS.DO_NOT_SELL]: [
+    'selectedBoard',
+    'selectedInitialList',
+    'selectedFinalList',
+    'selectedErrorList',
+  ],
+};
 const log = debugConfig(`admin-service:${PROVIDER_NAME}`);
 
 export async function getCredentials({userId = null, companyId = null}) {

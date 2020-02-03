@@ -1,26 +1,22 @@
 import {Router} from 'express';
 import passport from 'passport';
 import {salesforce, runWaitingActions} from '../../providers';
-import {PROVIDER_NAME} from '../../providers/trello';
+import {PROVIDER_NAME} from '../../providers/salesforce';
+import requiredSettingsMiddleware from './settings-middleware';
 
 const router = Router();
 
-router.get(
-  '/statuses',
-  passport.authenticate('jwt', {session: false}),
-  async (req, res) => {
+router
+  .use(passport.authenticate('jwt', {session: false}))
+
+  .get('/statuses', async (req, res) => {
     res.json(
       await salesforce.getStatuses({
         companyId: req.user.companyId,
       }),
     );
-  },
-);
-
-router.put(
-  '/',
-  passport.authenticate('jwt', {session: false}),
-  async (req, res) => {
+  })
+  .put('/', requiredSettingsMiddleware(PROVIDER_NAME), async (req, res) => {
     const {
       user: {companyId},
       body: {
@@ -46,17 +42,15 @@ router.put(
     await runWaitingActions(companyId, requestType);
 
     res.status(204).send();
-  },
-);
-
-router.delete('/:action', async (req, res) => {
-  const {action} = req.params;
-  await salesforce.removeIntegration({
-    companyId: req.user.companyId,
-    serviceName: PROVIDER_NAME,
-    action,
+  })
+  .delete('/:action', async (req, res) => {
+    const {action} = req.params;
+    await salesforce.removeIntegration({
+      companyId: req.user.companyId,
+      serviceName: PROVIDER_NAME,
+      action,
+    });
+    res.status(204).send();
   });
-  res.status(204).send();
-});
 
 export default router;

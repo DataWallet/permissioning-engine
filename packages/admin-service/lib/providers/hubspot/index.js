@@ -6,6 +6,9 @@ import manageProperties from './properties';
 import syncContact from './sync';
 
 export const PROVIDER_NAME = 'hubspot';
+export const requiredSettings = {
+  [ACTIONS.PERMISSIONS]: ['synced'],
+};
 const VALID_REQUESTS = [ACTIONS.PERMISSIONS];
 
 export const getActionHandlers = () => ({
