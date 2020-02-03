@@ -48,7 +48,6 @@ createExpressApp({
 })
   .then(app => {
     app.use('/permissions', permissionsRoutes);
-    // app.use('/permissions/data-point-groups', dataPointGroupsRoutes);
     // app.use('/permissions/business-categories', businessCategoriesRoutes);
 
     app.use('/users', userRoutes);

@@ -6,6 +6,7 @@ import {
   getAllUseCasesByUserId,
   getCategories,
 } from '../services/use-cases';
+import {getDataPointGroups} from '../models/data-point-group';
 
 const router = Router();
 
@@ -45,7 +46,16 @@ const useCasesRouter = Router()
       return json ? res.json(json) : res.status(404).send();
     }),
   );
-
 router.use('/use-cases', useCasesRouter);
+
+const dataPointsGroupsRouter = Router().get(
+  '/',
+  wrapRoute(async (req, res) => {
+    const {companyId, userId} = req.user;
+    const response = await getDataPointGroups({companyId, userId});
+    res.json(response);
+  }),
+);
+router.use('/data-point-groups', dataPointsGroupsRouter);
 
 export default router;
