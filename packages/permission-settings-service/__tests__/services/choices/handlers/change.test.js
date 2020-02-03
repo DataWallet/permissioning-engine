@@ -2,8 +2,8 @@ import test from 'ava';
 import jsf from 'json-schema-faker';
 import sinon from 'sinon';
 import {CosmosUserChoiceChangeOk} from '@datawallet/bus-stop/lib/messages/cosmos';
-import handleChoiceChange from '../../../../lib/services/choices/handlers/change';
-import * as choicesModel from '../../../../lib/services/choices/models/choice';
+import handleChoiceChange from '../../../../lib/bus-messages-handlers/choice-change';
+import * as choicesModel from '../../../../lib/models/choice';
 
 test('valid message', async t => {
   const accept = sinon.stub();

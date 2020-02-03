@@ -17,11 +17,12 @@ if (window.location !== window.parent.location) {
 
 function WithLayout({children}) {
   const {emails} = User.useContainer();
-  const {requests} = Requests.useContainer();
-  const {categories, fetch} = UseCaseCategories.useContainer();
+  const {requests, fetch: fetchRequests} = Requests.useContainer();
+  const {categories, fetch: fetchCategories} = UseCaseCategories.useContainer();
 
   useEffect(() => {
-    fetch();
+    fetchCategories();
+    fetchRequests();
   }, []); // eslint-disable-line
 
   const pendingRequests = (requests || []).filter(

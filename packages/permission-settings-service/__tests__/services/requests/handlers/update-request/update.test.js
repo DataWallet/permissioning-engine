@@ -2,8 +2,8 @@ import test from 'ava';
 import jsf from 'json-schema-faker';
 import sinon from 'sinon';
 import {CosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/cosmos';
-import handleUpdateRequest from '../../../../../lib/services/requests/handlers/update-request';
-import * as requestsModel from '../../../../../lib/services/requests/models/request';
+import handleUpdateRequest from '../../../../../lib/bus-messages-handlers/update-request';
+import * as requestsModel from '../../../../../lib/models/request';
 
 test('create new request', async t => {
   const accept = sinon.stub();

@@ -2,11 +2,11 @@ import test from 'ava';
 import sinon from 'sinon';
 import * as busStop from '@datawallet/bus-stop';
 import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
-import * as useCaseModel from '../../../lib/services/use-cases/models/use-case';
-import * as businessCategoryModel from '../../../lib/services/business-categories/models/business-category';
-import * as userModel from '../../../lib/services/user/models/user';
-import * as choiceModel from '../../../lib/services/choices/models/choice';
-import {handleUserLogin} from '../../../lib/services/user/routes';
+import * as useCaseModel from '../../../lib/models/use-case';
+import * as businessCategoryModel from '../../../lib/models/business-category';
+import * as userModel from '../../../lib/models/user';
+import * as choiceModel from '../../../lib/models/choice';
+import {handleUserLogin} from '../../../lib/services/user';
 
 const fakeUser = {
   id: 'x',

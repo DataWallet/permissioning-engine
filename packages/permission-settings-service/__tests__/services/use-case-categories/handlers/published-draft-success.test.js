@@ -7,14 +7,14 @@ import {useCaseFactory} from '@datawallet/common/node/tests/factories';
 
 import * as Query from '@datawallet/common/node/postgres/query';
 
-import * as Category from '../../../../lib/services/use-cases/models/category';
-import * as DataPointGroup from '../../../../lib/services/use-cases/models/data-point-group';
-import * as UseCase from '../../../../lib/services/use-cases/models/use-case';
-import * as Version from '../../../../lib/services/use-cases/models/version';
-import * as DataSource from '../../../../lib/services/use-cases/models/data-source';
-import * as Company from '../../../../lib/services/use-cases/models/company';
-import * as BusinessCategory from '../../../../lib/services/business-categories/models/business-category';
-import handleUpdateUseCaseCategories from '../../../../lib/services/use-cases/handlers/published-draft-success';
+import * as Category from '../../../../lib/models/category';
+import * as DataPointGroup from '../../../../lib/models/data-point-group';
+import * as UseCase from '../../../../lib/models/use-case';
+import * as Version from '../../../../lib/models/version';
+import * as DataSource from '../../../../lib/models/data-source';
+import * as Company from '../../../../lib/models/company';
+import * as BusinessCategory from '../../../../lib/models/business-category';
+import handleUpdateUseCaseCategories from '../../../../lib/bus-messages-handlers/published-draft-success';
 
 const categoryFactory = id => ({
   id: `c${id}`,
