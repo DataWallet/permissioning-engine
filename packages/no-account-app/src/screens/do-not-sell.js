@@ -13,7 +13,7 @@ const DoNotSellFormContainer = ({history}) => {
     setSubmitting(true);
     try {
       await sendDoNotSellForm({email});
-      history.push('/wait', {email});
+      history.push('/check-email', {email});
     } catch (e) {
       setSubmitError(e.message);
     }

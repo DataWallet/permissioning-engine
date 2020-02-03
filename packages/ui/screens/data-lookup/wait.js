@@ -2,12 +2,13 @@ import React from 'react';
 import {Box, ResponsiveContext} from 'grommet';
 import {string} from 'prop-types';
 
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 import LogoBox from '../../components/data-lookup/logo-box';
 
-const Wait = ({companyName, companyUrl}) => {
+const Wait = ({companyName, companyUrl, requestType}) => {
   return (
     <LogoBox companyUrl={companyUrl}>
       <RoundedBox
@@ -21,7 +22,12 @@ const Wait = ({companyName, companyUrl}) => {
               weight="bold"
             />
 
-            <FormattedText id="wait.subtitle" size="large" color="dark-2" />
+            <FormattedText
+              id="wait.subtitle"
+              values={{days: requestType === ACTIONS.DO_NOT_SELL ? 15 : 45}}
+              size="large"
+              color="dark-2"
+            />
           </Box>
         )}
         render={() => (
@@ -57,6 +63,7 @@ const Wait = ({companyName, companyUrl}) => {
 Wait.propTypes = {
   companyName: string.isRequired,
   companyUrl: string.isRequired,
+  requestType: string.isRequired,
 };
 
 export default Wait;

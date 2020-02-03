@@ -1,19 +1,22 @@
 import debug from 'debug';
 import {ACTIONS} from '@datawallet/constants/cosmos';
-import {send} from '@datawallet/bus-stop';
-import {NewRequest} from '@datawallet/bus-stop/lib/messages/request';
+import {url} from '../config';
 import getPublicData from '../helpers/company-data';
 import {createUser} from '../models/user';
 import sendEmail from '../helpers/email';
-import {doNotSellEmail} from '../helpers/templates';
+import {confirmEmail} from '../helpers/templates';
 
 const log = debug('request-service:request');
 
-async function sendRequestSuccessfulEmail({companyId, email}) {
+async function sendConfirmationEmail(user, {id, code}, callback) {
+  const {id: userID, companyId} = user;
+  const to = id;
   const publicData = await getPublicData(companyId);
-  const subject = `Your do not sell request to ${publicData.name} has been received successfully`;
-  const body = await doNotSellEmail({companyId});
-  await sendEmail({to: email, subject, body});
+  const subject = `Your confirmation link from ${publicData.name}`;
+  const link = `${url.backend}/data-lookup/confirm-do-not-sell?id=${userID}&email=${id}&code=${code}&callback=${callback}`;
+  const body = await confirmEmail({user, link, companyId});
+
+  await sendEmail({to, subject, body});
 }
 
 export default async function doNotSell(req, res) {
@@ -25,17 +28,7 @@ export default async function doNotSell(req, res) {
       requestType: ACTIONS.DO_NOT_SELL,
     });
 
-    await send(
-      NewRequest.serialize({
-        requestId: user.id,
-        userId: user.id,
-        companyId,
-        correlationId: req.traceId,
-        type: ACTIONS.DO_NOT_SELL,
-        payload: {email, dataPointGroupIds: ['*']},
-      }),
-    );
-    await sendRequestSuccessfulEmail({email, companyId});
+    await sendConfirmationEmail(user, user.emails[0], req.query.callback);
     res.status(200).send();
   } catch (e) {
     log(`error: ${e.message}`);

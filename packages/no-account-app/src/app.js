@@ -60,7 +60,7 @@ const App = ({intl}) => {
         <Route exact path="/confirm-identity/:id" component={ConfirmIdentity} />
         <Route path="/confirm-identity/:id/phone" component={CheckPhone} />
 
-        <Route path="/wait" component={Wait} />
+        <Route path="/wait/:requestType" component={Wait} />
       </Container>
     </HelmetProvider>
   );

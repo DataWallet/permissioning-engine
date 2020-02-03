@@ -52,6 +52,6 @@
   "request.btn.continue": "Continuer",
   "wait.btn.continue": "Continuer vers {companyName}",
   "wait.btn.ok": "Ok",
-  "wait.subtitle": "Votre demande de données peut prendre jusqu'à 45 jours. Vous serez averti lorsque nous aurons répondu à votre demande.",
+  "wait.subtitle": "Votre demande de données peut prendre jusqu'à {days} jours. Vous serez averti lorsque nous aurons répondu à votre demande.",
   "wait.title": "Merci d'avoir soumis votre demande. Veuillez noter que nous pouvons vous contacter pour plus d'informations afin de vérifier votre identité ou de traiter votre demande."
 }

@@ -17,6 +17,7 @@ import verifyService from './services/verify';
 import removeService from './services/remove';
 import checkExisting from './services/check-existing';
 import doNotSell from './services/do-not-sell';
+import confirmDoNotSell from './services/confirm-do-not-sell';
 
 import {updateRequest as handleUpdateRequest} from './handlers';
 
@@ -49,6 +50,7 @@ createExpressApp({
     router.post('/start-lookup-process', startLookupProcess);
     router.post('/check-existing', checkExisting);
     router.post('/do-not-sell', doNotSell);
+    router.get('/confirm-do-not-sell', confirmDoNotSell);
 
     app.use('/data-lookup', router);
   })

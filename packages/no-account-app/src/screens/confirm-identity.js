@@ -62,7 +62,7 @@ const ConfirmIdentityContainer = ({history, match}) => {
   function onContinue(action) {
     return async () => {
       await startLookupProcess({userId: id, requestType: action});
-      history.push('/wait');
+      history.push(`/wait/${action}`);
     };
   }
 

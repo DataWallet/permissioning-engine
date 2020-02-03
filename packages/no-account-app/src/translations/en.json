@@ -55,6 +55,6 @@
   "request.btn.continue": "Continue",
   "wait.btn.continue": "Continue to {companyName}",
   "wait.btn.ok": "Ok",
-  "wait.subtitle": "Your data request can take up to 45 days to complete. You will be notified when we have fulfilled your request.",
+  "wait.subtitle": "Your data request can take up to {days} days to complete. You will be notified when we have fulfilled your request.",
   "wait.title": "Thank you for submitting your request. Please note that we may be reaching out to you for further information to verify your identity or process your request."
 }
