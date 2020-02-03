@@ -4,7 +4,7 @@ import {createIfNotExists, getPrivateKey} from '../models/user';
 import {
   createManyUseCase,
   createManyBusinessCategorySale,
-} from './choices/models/choice';
+} from '../models/choice';
 import {getAllByUserId as getAllUseCasesByUserId} from '../models/use-case';
 import {getAllByUserId as getAllBusinessCategoriesByUserId} from '../models/business-category';
 

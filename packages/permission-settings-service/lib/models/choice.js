@@ -2,7 +2,7 @@ import {query as defaultQuery} from '@datawallet/common/node/postgres/query';
 
 import {transformTuplesToParamTokens} from '@datawallet/common/node/postgres/insert';
 import flatten from 'lodash/flatten';
-import {postgresSchema} from '../../../config';
+import {postgresSchema} from '../config';
 
 const choice = row => ({
   id: row.id,

@@ -7,7 +7,7 @@ import {
   getCategories,
 } from '../services/use-cases';
 import {getDataPointGroups} from '../models/data-point-group';
-import {getBusinessCategoriesForUser} from '../services/business-categories/business-categories';
+import {getBusinessCategoriesForUser} from '../services/business-categories';
 
 const router = Router();
 

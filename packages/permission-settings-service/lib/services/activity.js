@@ -2,7 +2,7 @@ import {getRequests} from '../models/request';
 import {
   getUseCaseChoicesByUserId,
   getBusinessCategoryChoicesByUserId,
-} from './choices/models/choice';
+} from '../models/choice';
 
 // eslint-disable-next-line import/prefer-default-export
 export async function getUserActivity({userId}) {

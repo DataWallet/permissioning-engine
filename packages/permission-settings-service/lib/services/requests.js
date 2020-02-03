@@ -8,7 +8,7 @@ import {getPublicIds} from '../models/data-point-group';
 import {
   createManyUseCase,
   getChoicesByUserIdAndUseCasePublicId,
-} from './choices/models/choice';
+} from '../models/choice';
 import {getUseCasesForDataPointGroupIds} from '../models/use-case';
 
 export {getRequests};

@@ -9,7 +9,7 @@ import {postgresSchema} from '../../../../lib/config';
 import handlePublishedDraftSuccess from '../../../../lib/bus-messages-handlers/published-draft-success';
 import * as category from '../../../../lib/models/category';
 import * as company from '../../../../lib/models/company';
-import * as choice from '../../../../lib/services/choices/models/choice';
+import * as choice from '../../../../lib/models/choice';
 import * as useCase from '../../../../lib/models/use-case';
 import * as user from '../../../../lib/models/user';
 

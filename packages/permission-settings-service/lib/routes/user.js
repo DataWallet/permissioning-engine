@@ -5,6 +5,8 @@ import {getPrivateKey, handleUserLogin} from '../services/user';
 import {getUserActivity} from '../services/activity';
 import {getRequests, createRequestAndCosmosAction} from '../services/requests';
 
+import choicesRouter from './choices';
+
 const router = Router();
 
 router
@@ -75,6 +77,7 @@ router
 
       res.status(201).send();
     }),
-  );
+  )
+  .use(choicesRouter);
 
 export default router;

@@ -6,15 +6,13 @@ import createExpressApp from '@datawallet/common/node/service-base';
 import {FRONT_END_URL} from '@datawallet/constants/urls';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 
-import choicesRoutes from './services/choices/routes';
 import permissionsRoutes from './routes/permissions';
-// import businessCategoriesRoutes from './services/business-categories/routes';
 import userRoutes from './routes/user';
 import * as config from './config';
 import * as strategies from './strategies';
 import handleNewRequest from './bus-messages-handlers/new-request';
 import handleUpdateRequest from './bus-messages-handlers/update-request';
-import handleChoiceChange from './services/choices/handlers/change';
+import handleChoiceChange from './bus-messages-handlers/choice-change';
 import handleNewUserPrivateKey from './bus-messages-handlers/new-private-key';
 import handlePublishedDraftSuccess from './bus-messages-handlers/published-draft-success';
 import repositoryMiddlewareFactory from './repository/middleware/bus';
@@ -46,11 +44,7 @@ createExpressApp({
 })
   .then(app => {
     app.use('/permissions', permissionsRoutes);
-    // app.use('/permissions/business-categories', businessCategoriesRoutes);
-
     app.use('/users', userRoutes);
-
-    app.use('/users', choicesRoutes);
   })
   .catch(e => {
     log(e.message);

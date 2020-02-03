@@ -5,7 +5,7 @@ import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import * as useCaseModel from '../../../lib/models/use-case';
 import * as businessCategoryModel from '../../../lib/models/business-category';
 import * as userModel from '../../../lib/models/user';
-import * as choiceModel from '../../../lib/services/choices/models/choice';
+import * as choiceModel from '../../../lib/models/choice';
 import {handleUserLogin} from '../../../lib/services/user';
 
 const fakeUser = {
