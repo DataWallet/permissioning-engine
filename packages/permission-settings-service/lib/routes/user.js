@@ -2,6 +2,7 @@ import {Router} from 'express';
 import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {getPrivateKey, handleUserLogin} from '../services/user';
+import {getUserActivity} from '../services/activity';
 
 const router = Router();
 
@@ -33,6 +34,16 @@ router
       const privKey = await getPrivateKey({userId});
 
       res.json(privKey);
+    }),
+  )
+  .get(
+    '/:user/activity',
+    wrapRoute(async (req, res) => {
+      const userId = req.params.user;
+
+      const json = await getUserActivity({userId});
+
+      return res.json(json);
     }),
   );
 

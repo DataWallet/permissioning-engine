@@ -6,7 +6,6 @@ import createExpressApp from '@datawallet/common/node/service-base';
 import {FRONT_END_URL} from '@datawallet/constants/urls';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 
-import activityRoutes from './services/activity/routes';
 import choicesRoutes from './services/choices/routes';
 import permissionsRoutes from './routes/permissions';
 // import dataPointGroupsRoutes from './services/data-point-groups/routes';
@@ -54,8 +53,6 @@ createExpressApp({
 
     app.use('/users', userRoutes);
 
-    // TODO don't mount these under /users
-    app.use('/users', activityRoutes);
     app.use('/users', choicesRoutes);
     app.use('/users', requestRoutes);
   })
