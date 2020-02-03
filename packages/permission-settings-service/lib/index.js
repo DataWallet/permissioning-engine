@@ -8,14 +8,12 @@ import TOPICS from '@datawallet/bus-stop/lib/topics';
 
 import choicesRoutes from './services/choices/routes';
 import permissionsRoutes from './routes/permissions';
-// import dataPointGroupsRoutes from './services/data-point-groups/routes';
 // import businessCategoriesRoutes from './services/business-categories/routes';
-import requestRoutes from './services/requests/routes';
 import userRoutes from './routes/user';
 import * as config from './config';
 import * as strategies from './strategies';
-import handleNewRequest from './services/requests/handlers/new-request';
-import handleUpdateRequest from './services/requests/handlers/update-request';
+import handleNewRequest from './bus-messages-handlers/new-request';
+import handleUpdateRequest from './bus-messages-handlers/update-request';
 import handleChoiceChange from './services/choices/handlers/change';
 import handleNewUserPrivateKey from './bus-messages-handlers/new-private-key';
 import handlePublishedDraftSuccess from './bus-messages-handlers/published-draft-success';
@@ -53,7 +51,6 @@ createExpressApp({
     app.use('/users', userRoutes);
 
     app.use('/users', choicesRoutes);
-    app.use('/users', requestRoutes);
   })
   .catch(e => {
     log(e.message);

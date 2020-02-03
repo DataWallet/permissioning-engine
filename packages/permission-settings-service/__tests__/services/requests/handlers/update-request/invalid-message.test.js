@@ -1,6 +1,6 @@
 import test from 'ava';
 import sinon from 'sinon';
-import handleUpdateRequest from '../../../../../lib/services/requests/handlers/update-request';
+import handleUpdateRequest from '../../../../../lib/bus-messages-handlers/update-request';
 
 test('invalid message', async t => {
   const message = {};

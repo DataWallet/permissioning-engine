@@ -2,8 +2,8 @@ import test from 'ava';
 import jsf from 'json-schema-faker';
 import sinon from 'sinon';
 import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
-import handleNewRequest from '../../../../lib/services/requests/handlers/new-request';
-import * as requestsModel from '../../../../lib/services/requests/models/request';
+import handleNewRequest from '../../../../lib/bus-messages-handlers/new-request';
+import * as requestsModel from '../../../../lib/models/request';
 import * as dpgModel from '../../../../lib/models/data-point-group';
 
 test('valid message', async t => {

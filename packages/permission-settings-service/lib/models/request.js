@@ -3,8 +3,8 @@ import {STATUSES} from '@datawallet/constants/cosmos';
 import {query, withTransaction} from '@datawallet/common/node/postgres/query';
 import {transformTuplesToParamTokens} from '@datawallet/common/node/postgres/insert';
 
-import {postgresSchema} from '../../../config';
-import {dataPointGroup} from '../../../models/data-point-group';
+import {postgresSchema} from '../config';
+import {dataPointGroup} from './data-point-group';
 
 /**
  * @typedef {import('@datawallet/constants/cosmos').Action} Action

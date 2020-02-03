@@ -1,4 +1,4 @@
-import {getRequests} from './requests/models/request';
+import {getRequests} from '../models/request';
 import {
   getUseCaseChoicesByUserId,
   getBusinessCategoryChoicesByUserId,

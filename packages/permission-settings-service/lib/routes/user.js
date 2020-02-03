@@ -3,6 +3,7 @@ import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {getPrivateKey, handleUserLogin} from '../services/user';
 import {getUserActivity} from '../services/activity';
+import {getRequests, createRequestAndCosmosAction} from '../services/requests';
 
 const router = Router();
 
@@ -44,6 +45,35 @@ router
       const json = await getUserActivity({userId});
 
       return res.json(json);
+    }),
+  )
+  .get(
+    '/:user/data-point-group-requests',
+    passport.authenticate('jwt', {session: false}),
+    wrapRoute(async (req, res) => {
+      const {userId} = req.user;
+
+      const requests = await getRequests({userId});
+
+      res.json(requests);
+    }),
+  )
+  .post(
+    '/:user/data-point-group-requests',
+    wrapRoute(async (req, res) => {
+      const {user: userId} = req.params;
+      const {companyId} = req.user;
+      const {dataPointGroupIds, action} = req.body;
+
+      await createRequestAndCosmosAction({
+        traceId: req.traceId,
+        userId,
+        companyId,
+        dataPointGroupIds,
+        action,
+      });
+
+      res.status(201).send();
     }),
   );
 
