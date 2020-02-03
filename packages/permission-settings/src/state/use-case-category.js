@@ -2,11 +2,8 @@ import {useState, useCallback} from 'react';
 import * as R from 'ramda';
 import {createContainer} from 'unstated-next';
 
-import {
-  getUseCaseCategory,
-  optOutFromUseCases,
-  optInToUseCases,
-} from '../services/use-cases';
+import {getUseCaseCategory} from '../services/use-cases';
+import {optOutFromUseCases, optInToUseCases} from '../services/choices';
 import {useUser} from './user';
 import useFetch from '../utils/use-fetch';
 

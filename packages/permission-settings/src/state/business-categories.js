@@ -3,11 +3,8 @@ import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import User from './user';
 import useFetch from '../utils/use-fetch';
-import {
-  getBusinessCategories,
-  optOutFromSale,
-  optInToSale,
-} from '../services/business-categories';
+import {getBusinessCategories} from '../services/business-categories';
+import {optOutFromSale, optInToSale} from '../services/choices';
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 

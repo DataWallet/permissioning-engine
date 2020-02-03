@@ -6,8 +6,13 @@ import createExpressApp from '@datawallet/common/node/service-base';
 import {FRONT_END_URL} from '@datawallet/constants/urls';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 
-import permissionsRoutes from './routes/permissions';
-import userRoutes from './routes/user';
+import activityRouter from './routes/activity';
+import businessCategoriesRouter from './routes/business-categories';
+import choicesRouter from './routes/choices';
+import dataPointGroupsRouter from './routes/data-point-groups';
+import requestsRouter from './routes/requests';
+import useCasesRouter from './routes/use-cases';
+import userRouter from './routes/user';
 import * as config from './config';
 import * as strategies from './strategies';
 import handleNewRequest from './bus-messages-handlers/new-request';
@@ -43,8 +48,13 @@ createExpressApp({
   passportStrategies: strategies,
 })
   .then(app => {
-    app.use('/permissions', permissionsRoutes);
-    app.use('/users', userRoutes);
+    app.use('/activity', activityRouter);
+    app.use('/business-categories', businessCategoriesRouter);
+    app.use('/choices', choicesRouter);
+    app.use('/data-point-groups', dataPointGroupsRouter);
+    app.use('/requests', requestsRouter);
+    app.use('/use-cases', useCasesRouter);
+    app.use('/users', userRouter);
   })
   .catch(e => {
     log(e.message);

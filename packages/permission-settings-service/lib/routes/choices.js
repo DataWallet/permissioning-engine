@@ -4,10 +4,11 @@ import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {userChoiceDpgSale, userChoiceUseCase} from '../services/choices';
 
 const router = Router();
+
 router
+  .use(passport.authenticate('jwt', {session: false}))
   .post(
     '/:userId/opt-out-from-use-cases',
-    passport.authenticate('jwt', {session: false}),
     wrapRoute(async (req, res) => {
       const {
         params: {userId},
@@ -30,7 +31,6 @@ router
   )
   .post(
     '/:userId/opt-in-to-use-cases',
-    passport.authenticate('jwt', {session: false}),
     wrapRoute(async (req, res) => {
       const {
         params: {userId},
@@ -53,7 +53,6 @@ router
   )
   .post(
     '/:userId/opt-out-from-dpg-sale',
-    passport.authenticate('jwt', {session: false}),
     wrapRoute(async (req, res) => {
       const {
         params: {userId},
@@ -76,7 +75,6 @@ router
   )
   .post(
     '/:userId/opt-in-to-dpg-sale',
-    passport.authenticate('jwt', {session: false}),
     wrapRoute(async (req, res) => {
       const {
         params: {userId},

@@ -6,14 +6,11 @@ import {
   getAllUseCasesByUserId,
   getCategories,
 } from '../services/use-cases';
-import {getDataPointGroups} from '../models/data-point-group';
-import {getBusinessCategoriesForUser} from '../services/business-categories';
 
 const router = Router();
 
-router.use(passport.authenticate('jwt', {session: false}));
-
-const useCasesRouter = Router()
+router
+  .use(passport.authenticate('jwt', {session: false}))
   .get(
     '/',
     wrapRoute(async (req, res) => {
@@ -47,27 +44,5 @@ const useCasesRouter = Router()
       return json ? res.json(json) : res.status(404).send();
     }),
   );
-router.use('/use-cases', useCasesRouter);
 
-const dataPointsGroupsRouter = Router().get(
-  '/',
-  wrapRoute(async (req, res) => {
-    const {companyId, userId} = req.user;
-    const response = await getDataPointGroups({companyId, userId});
-    res.json(response);
-  }),
-);
-router.use('/data-point-groups', dataPointsGroupsRouter);
-
-const businessCategoriesRouter = Router().get(
-  '/',
-  wrapRoute(async (req, res) => {
-    const {companyId, userId} = req.user;
-
-    const json = await getBusinessCategoriesForUser({userId, companyId});
-
-    res.json(json);
-  }),
-);
-router.use('/business-categories', businessCategoriesRouter);
 export default router;
