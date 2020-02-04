@@ -1,5 +1,4 @@
 import debugConfig from 'debug';
-import addDays from 'date-fns/addDays';
 import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
 import {
   getAllByCompanyIdAndServiceName as getSettingsFromDb,
@@ -31,7 +30,6 @@ export const requiredSettings = {
     'failureStatus',
   ],
 };
-const DUE_DAYS = 45;
 const log = debugConfig(`admin-service:${PROVIDER_NAME}`);
 
 export async function saveSettings({
@@ -85,6 +83,7 @@ export async function saveSettings({
  *    }
  * }
  * correlationId: string
+ * dueDate: Date
  * }} param0
  */
 export async function openTask({
@@ -95,6 +94,7 @@ export async function openTask({
   dataPoints,
   lookupData,
   correlationId,
+  dueDate,
 }) {
   if (!Object.values(ACTIONS).includes(action)) {
     throw new Error(`Invalid action ${action}`);
@@ -115,7 +115,7 @@ export async function openTask({
   const params = {
     Subject: `${TASK_SUFFIX}[${actionSettings.settings.taskPrefix}]: ${requestId}`,
     Status: actionSettings.settings.initialStatus,
-    ActivityDate: addDays(Date.now(), DUE_DAYS),
+    ActivityDate: dueDate,
     Description: await buildDescription({
       action,
       userId,

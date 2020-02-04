@@ -1,4 +1,3 @@
-import addDays from 'date-fns/addDays';
 import {query} from '@datawallet/common/node/postgres/query';
 import {insert} from '@datawallet/common/node/postgres/insert';
 import {
@@ -355,7 +354,7 @@ export async function getTotalForFilters({companyId, filters, userId}) {
  *  metadata?: {[x: string]: string},
  *  txHash: string,
  *  createdAt?: Date
- *  dueDate?: Date
+ *  dueDate: Date
  *  status?: import('@datawallet/constants/cosmos').Status
  * }} options
  */
@@ -372,6 +371,7 @@ export async function createRequest({
   txHash,
   createdAt,
   status = STATUSES.PENDING,
+  dueDate,
 }) {
   const date = new Date();
   const {queryString, values} = insert(`${postgresSchema}customer_requests`, {
@@ -387,7 +387,7 @@ export async function createRequest({
     status,
     createdAt: createdAt || date,
     updatedAt: date,
-    dueDate: addDays(createdAt || date, 45),
+    dueDate,
     txHash,
   });
   const result = await query(queryString, values);

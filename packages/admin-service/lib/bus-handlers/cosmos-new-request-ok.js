@@ -1,3 +1,6 @@
+import {addDays} from 'date-fns';
+
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import {CosmosNewRequestOk} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 
@@ -49,6 +52,10 @@ export default async function cosmosNewRequestOkHandler(
     lookupData: payload.lookupData,
     email: payload.email,
     txHash: hash,
+    dueDate:
+      type === ACTIONS.DO_NOT_SELL
+        ? addDays(new Date(), 15)
+        : addDays(new Date(), 45),
   });
 
   let dataPoints = [];
