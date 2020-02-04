@@ -8,7 +8,7 @@ import {ACTIONS} from '@datawallet/constants/cosmos';
 import Company from '../state/company';
 import {sendRequestForm} from '../services/data-lookup';
 
-const SaleFormContainer = ({history}) => {
+const SaleFormContainer = ({location: {state, pathname}, history}) => {
   const {publicData} = Company.useContainer();
   const {privacyUrl} = publicData;
   const [submitting, setSubmitting] = useState(false);
@@ -18,7 +18,11 @@ const SaleFormContainer = ({history}) => {
     setSubmitting(true);
     try {
       await sendRequestForm(ACTIONS.DO_NOT_SELL, formData);
-      history.push('/check-email', {email: formData.emails[0]});
+      history.push('/check-email', {
+        email: formData.emails[0],
+        prevUrl: pathname,
+        prevState: formData,
+      });
     } catch (e) {
       setSubmitError(e.message);
     }
@@ -29,6 +33,10 @@ const SaleFormContainer = ({history}) => {
     <>
       <Back url="/" />
       <RequestForm
+        emails={state && state.emails}
+        phones={state && state.phones}
+        addresses={state && state.addresses}
+        identity={state && state.identity}
         privacyUrl={privacyUrl}
         requestType={ACTIONS.DO_NOT_SELL}
         submitError={submitError}

@@ -8,7 +8,11 @@ import {ACTIONS} from '@datawallet/constants/cosmos';
 import Company from '../state/company';
 import {sendRequestForm} from '../services/data-lookup';
 
-const RequestFormContainer = ({history, match}) => {
+const RequestFormContainer = ({
+  location: {pathname, state},
+  history,
+  match,
+}) => {
   const {publicData} = Company.useContainer();
   const {privacyUrl} = publicData;
   const {requestType} = match.params;
@@ -19,7 +23,11 @@ const RequestFormContainer = ({history, match}) => {
     setSubmitting(true);
     try {
       await sendRequestForm(requestType, formData);
-      history.push('/check-email', {email: formData.emails[0]});
+      history.push('/check-email', {
+        email: formData.emails[0],
+        prevUrl: pathname,
+        prevState: formData,
+      });
     } catch (e) {
       setSubmitError(e.message);
     }
@@ -43,6 +51,10 @@ const RequestFormContainer = ({history, match}) => {
     <>
       <Back url="/request" state={{requestType}} />
       <RequestForm
+        emails={state && state.emails}
+        phones={state && state.phones}
+        addresses={state && state.addresses}
+        identity={state && state.identity}
         privacyUrl={privacyUrl}
         requestType={requestType}
         submitError={submitError}

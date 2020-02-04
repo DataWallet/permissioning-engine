@@ -49,22 +49,21 @@ function validateAddress(address) {
 const RequestForm = ({
   privacyUrl,
   requestType,
-  emails,
-  phones,
+  emails: initialEmails,
+  phones: initialPhones,
+  addresses: initialAddresses,
+  identity: initialIdentity,
   submitting,
   onSubmit,
   submitError,
   modules,
   requiredIdentityPieces,
 }) => {
-  const [formEmails, setEmails] = useState(emails);
-  const [formPhones, setPhones] = useState(phones);
-  const [addresses, setAddresses] = useState([{}]); // eslint-disable-line
-  const [identity, setIdentity] = useState({
-    firstName: '',
-    middleNames: '',
-    lastName: '',
-  });
+  const [formEmails, setEmails] = useState(initialEmails);
+  const [formPhones, setPhones] = useState(initialPhones);
+  const [addresses, setAddresses] = useState(initialAddresses);
+  const [identity, setIdentity] = useState(initialIdentity);
+
   const incomplete =
     formEmails.length + formPhones.length + addresses.length + identity.length <
     requiredIdentityPieces;
@@ -246,11 +245,23 @@ RequestForm.propTypes = {
     PropTypes.oneOf(['email', 'phone', 'address', 'identity']),
   ).isRequired,
   requiredIdentityPieces: PropTypes.number.isRequired,
+  identity: PropTypes.shape({
+    firstName: PropTypes.string,
+    middleNames: PropTypes.string,
+    lastName: PropTypes.string,
+  }),
+  addresses: PropTypes.arrayOf(PropTypes.object),
 };
 
 RequestForm.defaultProps = {
   emails: [''],
   phones: [''],
+  identity: {
+    firstName: '',
+    middleNames: '',
+    lastName: '',
+  },
+  addresses: [{}],
   submitError: null,
 };
 
