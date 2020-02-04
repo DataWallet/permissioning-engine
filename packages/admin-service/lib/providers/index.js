@@ -36,7 +36,7 @@ async function getActionProviders(companyId, action) {
 // TODO: this will move to maybe the models/company.js file
 async function isTrialExpired(companyId) {
   const company = await findById(companyId);
-  return differenceInDays(company.createdAt, new Date()) > 7;
+  return Math.abs(differenceInDays(company.createdAt, new Date())) > 7;
 }
 
 /**
@@ -49,10 +49,10 @@ async function isTrialExpired(companyId) {
  * @returns {Promise<any[]>}
  */
 export async function runActionProviders(companyId, action, params) {
-  const [actionProviders, trialExpired] = await Promise.all(
+  const [actionProviders, trialExpired] = await Promise.all([
     getActionProviders(companyId, action),
     isTrialExpired(companyId),
-  );
+  ]);
   if (actionProviders.length === 0 || trialExpired) {
     await createWaitingAction({
       companyId,

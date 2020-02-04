@@ -7,6 +7,7 @@ import * as salesforce from '../../../lib/providers/salesforce';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import * as UserActivity from '../../../lib/models/user-activity';
 import * as DataPointGroups from '../../../lib/models/data-point-groups';
+import * as Company from '../../../lib/models/company';
 
 test('salesforce', async t => {
   const accept = sinon.stub();
@@ -30,6 +31,7 @@ test('salesforce', async t => {
     action: body.type,
     serviceName: 'salesforce',
   };
+  sinon.stub(Company, 'findById').resolves({createdAt: new Date()});
   const getAllByCompanyId = sinon
     .stub(thirdPartyIntegrationsModel, 'getAllByCompanyId')
     .returns(Promise.resolve([integration]));
