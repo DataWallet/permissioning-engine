@@ -33,10 +33,14 @@ async function getActionProviders(companyId, action) {
   return uniq(actionProvidersSettings.map(s => s.serviceName));
 }
 
+const TRIAL_LENGTH_DAYS = 7;
 // TODO: this will move to maybe the models/company.js file
 async function isTrialExpired(companyId) {
   const company = await findById(companyId);
-  return Math.abs(differenceInDays(company.createdAt, new Date())) > 7;
+  return (
+    Math.abs(differenceInDays(company.createdAt, new Date())) >
+    TRIAL_LENGTH_DAYS
+  );
 }
 
 /**
