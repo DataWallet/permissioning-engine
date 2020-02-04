@@ -93,7 +93,6 @@ const RequestForm = ({
   const recaptchaRef = useRef();
 
   function onCaptchaResponse(captchaResponse) {
-    setDisableSubmitButton(false);
     onSubmit({
       emails: formEmails.filter(Boolean),
       phones: formPhones.filter(Boolean),

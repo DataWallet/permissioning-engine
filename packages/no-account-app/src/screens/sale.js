@@ -8,6 +8,8 @@ import {ACTIONS} from '@datawallet/constants/cosmos';
 import Company from '../state/company';
 import {sendRequestForm} from '../services/data-lookup';
 
+const recaptchaSiteKey = process.env.RECAPTCHA_SITE_KEY;
+
 const SaleFormContainer = ({location: {state, pathname}, history}) => {
   const {publicData} = Company.useContainer();
   const {privacyUrl} = publicData;
@@ -44,6 +46,7 @@ const SaleFormContainer = ({location: {state, pathname}, history}) => {
         onSubmit={handleSubmit}
         modules={['email']}
         requiredIdentityPieces={minRequirements(ACTIONS.DO_NOT_SELL)}
+        recaptchaSiteKey={recaptchaSiteKey}
       />
     </>
   );

@@ -8,6 +8,8 @@ import {ACTIONS} from '@datawallet/constants/cosmos';
 import Company from '../state/company';
 import {sendRequestForm} from '../services/data-lookup';
 
+const recaptchaSiteKey = process.env.RECAPTCHA_SITE_KEY;
+
 const RequestFormContainer = ({
   location: {pathname, state},
   history,
@@ -62,7 +64,7 @@ const RequestFormContainer = ({
         onSubmit={handleSubmit}
         modules={modules}
         requiredIdentityPieces={requiredIdentityPieces}
-        recaptchaSiteKey={process.env.RECAPTCHA_SITE_KEY}
+        recaptchaSiteKey={recaptchaSiteKey}
       />
     </>
   );
