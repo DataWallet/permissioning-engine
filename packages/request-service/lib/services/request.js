@@ -1,5 +1,7 @@
 import debug from 'debug';
 import uniq from 'lodash/uniq';
+import {ACTIONS, ACTION_NOUNS} from '@datawallet/constants/cosmos';
+import {minRequirements} from '@datawallet/common/shared/ccpa-min-requirements';
 import getPublicData from '../helpers/company-data';
 import {url} from '../config';
 import {createUser} from '../models/user';
@@ -30,35 +32,50 @@ function trimAndUniq(xs) {
 
 export default async function request(req, res) {
   const {
+    requestType,
     emails: allEmails,
     addresses: allAddresses,
     phones: allPhones,
     identity,
     companyId,
   } = req.body;
-  const emails = trimAndUniq(allEmails);
-  const addresses = allAddresses.filter(isAddress);
-  const phones = trimAndUniq(allPhones);
 
-  // ccpa requirement
-  if (emails.length + phones.length < 2) {
+  if (!Object.values(ACTIONS).includes(requestType)) {
     res.status(400).json({
-      error:
-        'At least one email and one phone number are required before we can process your lookup request.',
+      error: `Invalid requestType (expected one of ${Object.values(ACTIONS)}).`,
     });
     return;
   }
 
-  if (!identity || !identity.firstName || !identity.lastName) {
+  const requiredIdentityPieces = minRequirements(requestType);
+  const emails = trimAndUniq(allEmails);
+  const addresses = allAddresses.filter(isAddress);
+  const phones = trimAndUniq(allPhones);
+  const identityLength = identity.firstName && identity.lastName ? 1 : 0;
+
+  if (!emails || !emails[0]) {
     res.status(400).json({
-      error:
-        'Both your first name and last name are required before we can process your lookup request.',
+      error: `Primary email is required before we can process your ${ACTION_NOUNS[requestType]} request.`,
+    });
+    return;
+  }
+
+  if (
+    emails.length + phones.length + addresses.length + identityLength <
+    requiredIdentityPieces
+  ) {
+    res.status(400).json({
+      error: `At least one email and ${requiredIdentityPieces -
+        1} identifiable pieces of information are required before we can process your ${
+        ACTION_NOUNS[requestType]
+      } request.`,
     });
     return;
   }
 
   try {
     const user = await createUser({
+      requestType,
       companyId,
       emails,
       addresses,

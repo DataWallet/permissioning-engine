@@ -1,7 +1,6 @@
 import {stringify} from 'querystring';
 import {REQUEST_SERVICE_URL} from '@datawallet/constants/urls';
 import {isDev} from '@datawallet/constants/environment';
-import {ACTIONS} from '@datawallet/constants/cosmos';
 
 const {searchParams} = new URL(window.location.href);
 
@@ -23,7 +22,6 @@ const SERVICE_URL = `${REQUEST_SERVICE_URL}/data-lookup`;
 // url the server should redirect to after confirming an identity
 // :id will be replaced by the correct ID on the server
 const CONFIRM_URL = `${window.origin}/confirm-identity/:id?cid=${companyId}`;
-const DO_NOT_SELL_DONE_URL = `${window.origin}/wait/${ACTIONS.DO_NOT_SELL}?cid${companyId}`;
 
 function get(endpoint, params) {
   return fetch(`${SERVICE_URL}${endpoint}?${stringify(params)}`, {
@@ -59,15 +57,11 @@ function jsonRequest(endpoint, data, method) {
 const post = (endpoint, data) => jsonRequest(endpoint, data, 'POST');
 const put = (endpoint, data) => jsonRequest(endpoint, data, 'PUT');
 
-export function sendRequestForm(formData, callback = CONFIRM_URL) {
+export function sendRequestForm(requestType, formData, callback = CONFIRM_URL) {
   formData.companyId = companyId; // eslint-disable-line
-  return post(`/request?callback=${encodeURIComponent(callback)}`, formData);
-}
-
-export function sendDoNotSellForm({email}, callback = DO_NOT_SELL_DONE_URL) {
-  return post(`/do-not-sell?callback=${encodeURIComponent(callback)}`, {
-    email,
-    companyId,
+  return post(`/request?callback=${encodeURIComponent(callback)}`, {
+    requestType,
+    ...formData,
   });
 }
 

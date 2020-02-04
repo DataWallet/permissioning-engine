@@ -15,8 +15,19 @@ export default async function retrieve(req, res) {
 
     log(`user ${id} found`);
 
-    const {addresses, companyId, date, phones, status, emails, identity} = user;
+    const {
+      requestType,
+      addresses,
+      companyId,
+      date,
+      phones,
+      status,
+      emails,
+      identity,
+    } = user;
+
     res.status(200).json({
+      requestType,
       id,
       companyId,
       date,

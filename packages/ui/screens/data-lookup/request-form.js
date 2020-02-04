@@ -4,11 +4,12 @@ import {Box} from 'grommet';
 import isMobilePhone from 'validator/lib/isMobilePhone';
 import isEmail from 'validator/lib/isEmail';
 
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import Button from '../../components/button';
 import Header from '../../components/data-lookup/header';
 import EmailForm from '../../components/data-lookup/email-form';
 import PhoneForm from '../../components/data-lookup/phone-form';
-// import AddressForm from '../../components/data-lookup/address-form';
+import AddressForm from '../../components/data-lookup/address-form';
 import IdentityForm from '../../components/data-lookup/identity-form';
 import FormattedText from '../../components/formatted-text';
 
@@ -46,7 +47,16 @@ function validateAddress(address) {
   return hasEverything || hasNothing ? null : 'Address is missing fields';
 }
 
-const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
+const RequestForm = ({
+  requestType,
+  emails,
+  phones,
+  submitting,
+  onSubmit,
+  submitError,
+  modules,
+  requiredIdentityPieces,
+}) => {
   const [formEmails, setEmails] = useState(emails);
   const [formPhones, setPhones] = useState(phones);
   const [addresses, setAddresses] = useState([{}]); // eslint-disable-line
@@ -55,6 +65,9 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
     middleNames: '',
     lastName: '',
   });
+  const incomplete =
+    formEmails.length + formPhones.length + addresses.length + identity.length <
+    requiredIdentityPieces;
 
   const [errors, setErrors] = useState({
     emails: [],
@@ -68,7 +81,7 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
 
   const emailRef = useRef();
   const phoneRef = useRef();
-  // const addressRef = useRef();
+  const addressRef = useRef();
   const identityRef = useRef();
 
   function submit() {
@@ -77,46 +90,85 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
       phones: checkErrors(formPhones, validatePhone),
       addresses: checkErrors(addresses, validateAddress),
       identity: {
-        firstName: !identity.firstName ? 'Your first name is required' : null,
-        lastName: !identity.lastName ? 'Your last name is required' : null,
+        firstName: null,
+        lastName: null,
       },
     };
 
-    currentErrors.emails[0] = !formEmails[0]
-      ? 'Primary email is required'
-      : currentErrors.emails[0];
+    let scrolling = false;
+    if (modules.includes('email')) {
+      currentErrors.emails[0] = !formEmails[0]
+        ? 'Primary email is required'
+        : currentErrors.emails[0];
 
-    currentErrors.phones[0] = !formPhones[0]
-      ? 'At least one phone number is required'
-      : currentErrors.phones[0];
+      if (
+        !scrolling &&
+        currentErrors.emails.some(Boolean) &&
+        emailRef.current
+      ) {
+        emailRef.current.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+          inline: 'nearest',
+        });
+        scrolling = true;
+      }
+    }
 
-    if (currentErrors.emails.some(Boolean) && emailRef.current) {
-      emailRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-        inline: 'nearest',
-      });
-    } else if (currentErrors.phones.some(Boolean) && phoneRef.current) {
-      phoneRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-        inline: 'nearest',
-      });
-      // } else if (currentErrors.address.some(Boolean) && addressRef.current) {
-      //   addressRef.current.scrollIntoView({
-      //     behavior: 'smooth',
-      //     block: 'start',
-      //     inline: 'nearest',
-      //   });
-    } else if (
-      currentErrors.identity.firstName ||
-      (currentErrors.identity.lastName && identityRef.current)
-    ) {
-      identityRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-        inline: 'nearest',
-      });
+    if (modules.includes('phone')) {
+      currentErrors.phones[0] = !formPhones[0]
+        ? 'At least one phone number is required'
+        : currentErrors.phones[0];
+
+      if (
+        !scrolling &&
+        currentErrors.phones.some(Boolean) &&
+        phoneRef.current
+      ) {
+        phoneRef.current.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+          inline: 'nearest',
+        });
+        scrolling = true;
+      }
+    }
+
+    if (modules.includes('address')) {
+      if (
+        !scrolling &&
+        currentErrors.addresses.some(Boolean) &&
+        addressRef.current
+      ) {
+        addressRef.current.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+          inline: 'nearest',
+        });
+        scrolling = true;
+      }
+    }
+
+    if (modules.includes('identity')) {
+      currentErrors.identity.firstName = !identity.firstName
+        ? 'Your first name is required'
+        : null;
+      currentErrors.identity.lastName = !identity.lastName
+        ? 'Your last name is required'
+        : null;
+
+      if (
+        !scrolling &&
+        (currentErrors.identity.firstName ||
+          (currentErrors.identity.lastName && identityRef.current))
+      ) {
+        identityRef.current.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+          inline: 'nearest',
+        });
+        scrolling = true;
+      }
     }
 
     setErrors(currentErrors);
@@ -133,39 +185,47 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
 
   return (
     <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
-      <Header />
+      <Header requestType={requestType} />
 
-      <EmailForm
-        emails={formEmails}
-        errors={submitError ? [submitError] : errors.emails}
-        setEmails={setEmails}
-        ref={emailRef}
-      />
+      {modules.includes('email') && (
+        <EmailForm
+          emails={formEmails}
+          errors={submitError ? [submitError] : errors.emails}
+          setEmails={setEmails}
+          ref={emailRef}
+        />
+      )}
 
-      <PhoneForm
-        phones={formPhones}
-        errors={errors.phones}
-        setPhones={setPhones}
-        ref={phoneRef}
-      />
+      {modules.includes('phone') && (
+        <PhoneForm
+          phones={formPhones}
+          errors={errors.phones}
+          setPhones={setPhones}
+          ref={phoneRef}
+        />
+      )}
 
-      {/* <AddressForm
-        addresses={addresses}
-        errors={errors.addresses}
-        setAddresses={setAddresses}
-        ref={addressRef}
-      /> */}
+      {modules.includes('address') && (
+        <AddressForm
+          addresses={addresses}
+          errors={errors.addresses}
+          setAddresses={setAddresses}
+          ref={addressRef}
+        />
+      )}
 
-      <IdentityForm
-        identity={identity}
-        errors={errors.identity}
-        setIdentity={setIdentity}
-        ref={identityRef}
-      />
+      {modules.includes('identity') && (
+        <IdentityForm
+          identity={identity}
+          errors={errors.identity}
+          setIdentity={setIdentity}
+          ref={identityRef}
+        />
+      )}
 
       <Button
         primary
-        disabled={submitting}
+        disabled={submitting || incomplete}
         onClick={submit}
         margin={{bottom: 'large'}}
         height="4em"
@@ -176,11 +236,16 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
 };
 
 RequestForm.propTypes = {
+  requestType: PropTypes.oneOf(Object.values(ACTIONS)).isRequired,
   emails: PropTypes.arrayOf(PropTypes.string),
   phones: PropTypes.arrayOf(PropTypes.string),
   submitting: PropTypes.bool.isRequired,
   onSubmit: PropTypes.func.isRequired,
   submitError: PropTypes.string,
+  modules: PropTypes.arrayOf(
+    PropTypes.oneOf(['email', 'phone', 'address', 'identity']),
+  ).isRequired,
+  requiredIdentityPieces: PropTypes.number.isRequired,
 };
 
 RequestForm.defaultProps = {

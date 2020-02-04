@@ -26,6 +26,7 @@
     "build": "NODE_ENV=production yarn webpack --config webpack.prod.js"
   },
   "dependencies": {
+    "@datawallet/common": "^0.0.0",
     "@datawallet/constants": "^0.0.0",
     "@datawallet/intl": "^0.0.0",
     "@datawallet/ui": "^0.0.0",

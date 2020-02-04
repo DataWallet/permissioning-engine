@@ -15,7 +15,7 @@
   "confirm.btn.delete": "Lancer une demande de suppression",
   "confirm.btn.download": "Lancer une demande de téléchargement",
   "confirm.btn.lookup": "Lancer une catégorie de demande d'informations",
-  "confirm.title.signed": "Impec! Appuyez sur l'un des boutons pour démarrer le processus. Cela peut prendre jusqu'à 45 jours.",
+  "confirm.title.signed": "Impec! Appuyez sur l'un des boutons pour démarrer le processus. Cela peut prendre jusqu'à {days} jours.",
   "confirm.title.unconfirmed": "Pour poursuivre votre demande de données, veuillez confirmer toutes les coordonnées ci-dessous",
   "confirm.title.unsigned": "Lisez la déclaration ci-dessous et indiquez votre accord pour continuer.",
   "confirm.warning": "Pour lancer une demande, veuillez fournir au moins {MIN_DATA_POINTS} éléments identifiables en cliquant sur le bouton + ci-dessous. (Deux du même type, comme l'e-mail, comptent pour 2 éléments.)",

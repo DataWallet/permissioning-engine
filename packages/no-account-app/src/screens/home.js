@@ -1,6 +1,7 @@
 import React from 'react';
 import Exit from '@datawallet/ui/components/data-lookup/exit';
 import Home from '@datawallet/ui/screens/data-lookup/home';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import Company from '../state/company';
 
 const HomeContainer = ({history}) => {
@@ -36,8 +37,8 @@ const HomeContainer = ({history}) => {
           serviceHours,
           email,
         }}
-        onRequestForm={() => history.push('/request-form')}
-        onDoNotSell={() => history.push('/do-not-sell')}
+        onRequestForm={() => history.push('/request')}
+        onDoNotSell={() => history.push(`/request/${ACTIONS.DO_NOT_SELL}`)}
         onExisting={() => history.push('/existing')}
       />
     </>

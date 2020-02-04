@@ -1,18 +1,21 @@
 import React, {useState} from 'react';
 
+import {minRequirements} from '@datawallet/common/shared/ccpa-min-requirements';
 import RequestForm from '@datawallet/ui/screens/data-lookup/request-form';
 import Back from '@datawallet/ui/components/back';
 
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import {sendRequestForm} from '../services/data-lookup';
 
-const RequestFormContainer = ({history}) => {
+const RequestFormContainer = ({history, match}) => {
+  const {requestType} = match.params;
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
 
   async function handleSubmit(formData) {
     setSubmitting(true);
     try {
-      await sendRequestForm(formData);
+      await sendRequestForm(requestType, formData);
       history.push('/check-email', {email: formData.emails[0]});
     } catch (e) {
       setSubmitError(e.message);
@@ -20,13 +23,29 @@ const RequestFormContainer = ({history}) => {
     setSubmitting(false);
   }
 
+  let modules;
+  const requiredIdentityPieces = minRequirements(requestType);
+  if (requestType === ACTIONS.DO_NOT_SELL) {
+    modules = ['email'];
+  } else if (requestType === ACTIONS.LOOKUP) {
+    modules = ['email', 'identity'];
+  } else if (
+    requestType === ACTIONS.DELETE ||
+    requestType === ACTIONS.DOWNLOAD
+  ) {
+    modules = ['email', 'phone', 'identity'];
+  }
+
   return (
     <>
-      <Back url="/" />
+      <Back url="/request" />
       <RequestForm
+        requestType={requestType}
         submitError={submitError}
         submitting={submitting}
         onSubmit={handleSubmit}
+        modules={modules}
+        requiredIdentityPieces={requiredIdentityPieces}
       />
     </>
   );
