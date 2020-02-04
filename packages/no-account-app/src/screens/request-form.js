@@ -41,7 +41,7 @@ const RequestFormContainer = ({history, match}) => {
 
   return (
     <>
-      <Back url="/request" />
+      <Back url="/request" state={{requestType}} />
       <RequestForm
         privacyUrl={privacyUrl}
         requestType={requestType}

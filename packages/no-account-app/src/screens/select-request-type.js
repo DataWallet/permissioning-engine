@@ -3,7 +3,7 @@ import SelectRequestTypeScreen from '@datawallet/ui/screens/data-lookup/select-r
 import Back from '@datawallet/ui/components/back';
 import Company from '../state/company';
 
-const SelectRequestTypeContainer = ({history}) => {
+const SelectRequestTypeContainer = ({history, location: {state}}) => {
   const {publicData} = Company.useContainer();
   const {homePageUrl} = publicData;
 
@@ -17,6 +17,7 @@ const SelectRequestTypeContainer = ({history}) => {
       <SelectRequestTypeScreen
         companyUrl={homePageUrl}
         onContinueClick={onContinueClick}
+        defaultRequestType={state && state.requestType}
       />
     </>
   );

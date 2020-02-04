@@ -4,8 +4,13 @@ import {Box} from 'grommet';
 import {LinkPrevious} from 'grommet-icons';
 import {Link} from 'react-router-dom';
 
-const Back = ({url}) => (
-  <Link to={url}>
+const Back = ({url, state}) => (
+  <Link
+    to={{
+      pathname: url,
+      state,
+    }}
+  >
     <Box
       background="white"
       pad="small"
@@ -19,6 +24,13 @@ const Back = ({url}) => (
 
 Back.propTypes = {
   url: PropTypes.string.isRequired,
+  state: PropTypes.shape({
+    requestType: PropTypes.string,
+  }),
+};
+
+Back.defaultProps = {
+  state: {},
 };
 
 export default Back;
