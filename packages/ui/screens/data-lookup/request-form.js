@@ -4,7 +4,6 @@ import {Box} from 'grommet';
 import isMobilePhone from 'validator/lib/isMobilePhone';
 import isEmail from 'validator/lib/isEmail';
 
-import {ACTIONS} from '@datawallet/constants/cosmos';
 import Button from '../../components/button';
 import Header from '../../components/data-lookup/header';
 import EmailForm from '../../components/data-lookup/email-form';
@@ -48,6 +47,7 @@ function validateAddress(address) {
 }
 
 const RequestForm = ({
+  privacyUrl,
   requestType,
   emails,
   phones,
@@ -185,7 +185,7 @@ const RequestForm = ({
 
   return (
     <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
-      <Header requestType={requestType} />
+      <Header requestType={requestType} privacyUrl={privacyUrl} />
 
       {modules.includes('email') && (
         <EmailForm
@@ -236,7 +236,7 @@ const RequestForm = ({
 };
 
 RequestForm.propTypes = {
-  requestType: PropTypes.oneOf(Object.values(ACTIONS)).isRequired,
+  ...Header.PropTypes,
   emails: PropTypes.arrayOf(PropTypes.string),
   phones: PropTypes.arrayOf(PropTypes.string),
   submitting: PropTypes.bool.isRequired,

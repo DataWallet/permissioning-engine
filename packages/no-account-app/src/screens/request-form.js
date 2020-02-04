@@ -5,9 +5,12 @@ import RequestForm from '@datawallet/ui/screens/data-lookup/request-form';
 import Back from '@datawallet/ui/components/back';
 
 import {ACTIONS} from '@datawallet/constants/cosmos';
+import Company from '../state/company';
 import {sendRequestForm} from '../services/data-lookup';
 
 const RequestFormContainer = ({history, match}) => {
+  const {publicData} = Company.useContainer();
+  const {privacyUrl} = publicData;
   const {requestType} = match.params;
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
@@ -40,6 +43,7 @@ const RequestFormContainer = ({history, match}) => {
     <>
       <Back url="/request" />
       <RequestForm
+        privacyUrl={privacyUrl}
         requestType={requestType}
         submitError={submitError}
         submitting={submitting}
