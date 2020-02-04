@@ -14,7 +14,7 @@
   "confirm.title.signed": "Looks good! Press either button to start the process. It can take up to {days} days.",
   "confirm.title.unconfirmed": "To continue your data request please confirm all contact details below",
   "confirm.title.unsigned": "Read the declaration below and indicate your agreement to continue.",
-  "confirm.warning": "In order to start a request, please provide at least {MIN_DATA_POINTS} identifiable pieces of information by clicking the + button below. (Two of the same type, like email, counts as 2 pieces.)",
+  "confirm.warning": "In order to start a request, please provide at least {minDataPoints} identifiable pieces of information by clicking the + button below. (Two of the same type, like email, counts as 2 pieces.)",
   "container.btn.confirm": "Confirm",
   "container.btn.help": "Help",
   "container.btn.resend": "Resend",

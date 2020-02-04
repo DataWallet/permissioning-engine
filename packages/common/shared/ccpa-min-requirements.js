@@ -17,13 +17,16 @@ export function minRequirements(requestType) {
   return requiredIdentityPieces;
 }
 
+const FOURTY_FIVE_DAYS = 45;
+const FIFTEEN_DAYS = 15;
+
 /**
  *
  * @param {import('@datawallet/constants/cosmos').Action} requestType
  */
 export function daysToFullfill(requestType) {
   if (requestType === ACTIONS.DO_NOT_SELL) {
-    return 15;
+    return FIFTEEN_DAYS;
   }
-  return 45;
+  return FOURTY_FIVE_DAYS;
 }

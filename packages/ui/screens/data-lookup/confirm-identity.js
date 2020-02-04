@@ -88,9 +88,9 @@ const ConfirmIdentity = ({
   const identityLength = identity.firstName && identity.lastName ? 1 : 0;
   const nDataPoints =
     emails.length + phones.length + addresses.length + identityLength;
-  const MIN_DATA_POINTS = minRequirements(requestType);
-  const isReady = nDataPoints >= MIN_DATA_POINTS && confirmed;
-  const showWarning = nDataPoints < MIN_DATA_POINTS;
+  const minDataPoints = minRequirements(requestType);
+  const isReady = nDataPoints >= minDataPoints && confirmed;
+  const showWarning = nDataPoints < minDataPoints;
 
   const [showModalFor, setShowModalFor] = useState(null);
   const prevShowModalFor = usePrevious(showModalFor);
@@ -153,7 +153,7 @@ const ConfirmIdentity = ({
             {showWarning && (
               <FormattedText
                 id="confirm.warning"
-                values={{MIN_DATA_POINTS}}
+                values={{minDataPoints}}
                 margin={{bottom: 'medium'}}
                 color="primary"
               />
