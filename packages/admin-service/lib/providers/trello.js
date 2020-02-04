@@ -6,7 +6,6 @@ import {
   WEBHOOK_URL,
   DASHBOARD_FRONT_END_URL,
 } from '@datawallet/constants/urls';
-import addDays from 'date-fns/addDays';
 import strategy from '../strategies/trello';
 import {passport} from '../config';
 import {EMAIL_TYPES} from '../models/user-emails-sent';
@@ -36,7 +35,39 @@ import sendEmail from '../services/email';
 
 export const PROVIDER_NAME = 'trello';
 export const TICKET_PREFIX = 'Datawallet-ticket#';
-const DUE_DAYS = 45;
+export const requiredSettings = {
+  // selectedBoard,
+  // selectedInitialList,
+  // selectedFinalList,
+  // selectedSuccessList,
+  // selectedFailureList,
+  // selectedErrorList,
+  [ACTIONS.DOWNLOAD]: [
+    'selectedBoard',
+    'selectedInitialList',
+    'selectedFinalList',
+    'selectedErrorList',
+  ],
+  [ACTIONS.DELETE]: [
+    'selectedBoard',
+    'selectedInitialList',
+    'selectedFinalList',
+    'selectedErrorList',
+  ],
+  [ACTIONS.LOOKUP]: [
+    'selectedBoard',
+    'selectedInitialList',
+    'selectedSuccessList',
+    'selectedFailureList',
+    'selectedErrorList',
+  ],
+  [ACTIONS.DO_NOT_SELL]: [
+    'selectedBoard',
+    'selectedInitialList',
+    'selectedFinalList',
+    'selectedErrorList',
+  ],
+};
 const log = debugConfig(`admin-service:${PROVIDER_NAME}`);
 
 export async function getCredentials({userId = null, companyId = null}) {
@@ -421,6 +452,7 @@ function formatDataPoints(dataPoints) {
  * lookupData?: {emails: string[], phones:[], addresses: any[]}
  * email?: string
  * correlationId: string
+ * dueDate: Date
  * }} param0
  */
 export async function openTicket({
@@ -432,6 +464,7 @@ export async function openTicket({
   email,
   lookupData,
   correlationId,
+  dueDate,
 }) {
   if (!Object.values(ACTIONS).includes(action)) {
     throw new Error(`Invalid action ${action}`);
@@ -500,7 +533,7 @@ export async function openTicket({
     idList: actionSettings.settings.selectedInitialList,
     name: ticketName,
     desc: ticketDescription,
-    due: addDays(Date.now(), DUE_DAYS),
+    due: dueDate,
   });
 
   await createPendingRequest({

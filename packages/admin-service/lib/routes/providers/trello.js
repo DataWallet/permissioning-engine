@@ -1,57 +1,71 @@
 import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
-import {trello} from '../../providers';
+import {trello, runWaitingActions} from '../../providers';
+import requiredSettingsMiddleware from './settings-middleware';
 
 const router = Router();
-router.get(
-  '/boards',
-  wrapRoute(async (req, res) => {
-    res.json(await trello.getBoards({userId: req.user.id}));
-  }),
-);
 
-router.get(
-  '/boards/:boardId/lists',
-  wrapRoute(async (req, res) => {
-    res.json(
-      await trello.getLists({boardId: req.params.boardId, userId: req.user.id}),
-    );
-  }),
-);
+router
+  .get(
+    '/boards',
+    wrapRoute(async (req, res) => {
+      res.json(await trello.getBoards({userId: req.user.id}));
+    }),
+  )
+  .get(
+    '/boards/:boardId/lists',
+    wrapRoute(async (req, res) => {
+      res.json(
+        await trello.getLists({
+          boardId: req.params.boardId,
+          userId: req.user.id,
+        }),
+      );
+    }),
+  )
+  .put(
+    '/',
+    requiredSettingsMiddleware(trello.PROVIDER_NAME),
+    async (req, res) => {
+      const {
+        body: {
+          requestType,
+          selectedBoard,
+          selectedInitialList,
+          selectedFinalList,
+          selectedSuccessList,
+          selectedFailureList,
+          selectedErrorList,
+        },
+        user: {companyId, id: userId},
+      } = req;
 
-router.put('/', async (req, res) => {
-  const {
-    requestType,
-    selectedBoard,
-    selectedInitialList,
-    selectedFinalList,
-    selectedSuccessList,
-    selectedFailureList,
-    selectedErrorList,
-  } = req.body;
-  const {user} = req;
-  // todo body check
+      await trello.saveSettings({
+        userId,
+        requestType,
+        selectedBoard,
+        selectedInitialList,
+        selectedFinalList,
+        selectedSuccessList,
+        selectedFailureList,
+        selectedErrorList,
+      });
 
-  await trello.saveSettings({
-    userId: user.id,
-    requestType,
-    selectedBoard,
-    selectedInitialList,
-    selectedFinalList,
-    selectedSuccessList,
-    selectedFailureList,
-    selectedErrorList,
+      await runWaitingActions(companyId, requestType);
+
+      await res.status(204).send();
+    },
+  )
+  .delete('/:action', async (req, res) => {
+    const {
+      params: {action},
+      user: {companyId},
+    } = req;
+    await trello.removeIntegration({
+      companyId,
+      action,
+    });
+    res.status(204).send();
   });
-  res.status(204).send();
-});
-
-router.delete('/:action', async (req, res) => {
-  const {action} = req.params;
-  await trello.removeIntegration({
-    companyId: req.user.companyId,
-    action,
-  });
-  res.status(204).send();
-});
 
 export default router;

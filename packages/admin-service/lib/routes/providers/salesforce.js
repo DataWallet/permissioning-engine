@@ -1,38 +1,33 @@
 import {Router} from 'express';
-import passport from 'passport';
-import {salesforce} from '../../providers';
-import {PROVIDER_NAME} from '../../providers/trello';
+import {salesforce, runWaitingActions} from '../../providers';
+import {PROVIDER_NAME} from '../../providers/salesforce';
+import requiredSettingsMiddleware from './settings-middleware';
 
 const router = Router();
 
-router.get(
-  '/statuses',
-  passport.authenticate('jwt', {session: false}),
-  async (req, res) => {
+router
+  .get('/statuses', async (req, res) => {
     res.json(
       await salesforce.getStatuses({
         companyId: req.user.companyId,
       }),
     );
-  },
-);
-
-router.put(
-  '/',
-  passport.authenticate('jwt', {session: false}),
-  async (req, res) => {
+  })
+  .put('/', requiredSettingsMiddleware(PROVIDER_NAME), async (req, res) => {
     const {
-      requestType,
-      taskPrefix,
-      initialStatus,
-      finalStatus,
-      successStatus,
-      failureStatus,
-    } = req.body;
-    // todo body check
+      user: {companyId},
+      body: {
+        requestType,
+        taskPrefix,
+        initialStatus,
+        finalStatus,
+        successStatus,
+        failureStatus,
+      },
+    } = req;
 
     await salesforce.saveSettings({
-      companyId: req.user.companyId,
+      companyId,
       requestType,
       taskPrefix,
       initialStatus,
@@ -40,18 +35,18 @@ router.put(
       successStatus,
       failureStatus,
     });
-    res.status(204).send();
-  },
-);
+    await runWaitingActions(companyId, requestType);
 
-router.delete('/:action', async (req, res) => {
-  const {action} = req.params;
-  await salesforce.removeIntegration({
-    companyId: req.user.companyId,
-    serviceName: PROVIDER_NAME,
-    action,
+    res.status(204).send();
+  })
+  .delete('/:action', async (req, res) => {
+    const {action} = req.params;
+    await salesforce.removeIntegration({
+      companyId: req.user.companyId,
+      serviceName: PROVIDER_NAME,
+      action,
+    });
+    res.status(204).send();
   });
-  res.status(204).send();
-});
 
 export default router;

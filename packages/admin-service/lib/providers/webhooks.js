@@ -15,6 +15,13 @@ import {passport} from '../config';
 
 const {privateKey} = passport.jwt;
 export const PROVIDER_NAME = 'webhooks';
+export const requiredSettings = {
+  [ACTIONS.DOWNLOAD]: ['url'],
+  [ACTIONS.DELETE]: ['url'],
+  [ACTIONS.LOOKUP]: ['url'],
+  [ACTIONS.DO_NOT_SELL]: ['url'],
+  [ACTIONS.PERMISSIONS]: ['url'],
+};
 
 export async function saveSettings({userId, requestType, url}) {
   if (!Object.values(ACTIONS).includes(requestType)) {

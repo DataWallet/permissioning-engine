@@ -18,7 +18,10 @@ test('salesforce', async t => {
     body.type = 'download'; // salesforce doesn't support DO_NOT_SELL requests yet
   }
 
-  sinon.stub(UserActivity, 'createRequest').resolves(null);
+  const dueDate = new Date();
+  sinon.stub(UserActivity, 'createRequest').resolves({
+    dueDate,
+  });
   sinon
     .stub(DataPointGroups, 'getAll')
     .resolves(body.payload.dataPointGroupIds.map(id => ({id})));
@@ -55,6 +58,7 @@ test('salesforce', async t => {
       email: body.payload.email,
       requestId: body.requestId,
       userId: body.userId,
+      dueDate,
     },
     openTaskCall.args[0],
   );

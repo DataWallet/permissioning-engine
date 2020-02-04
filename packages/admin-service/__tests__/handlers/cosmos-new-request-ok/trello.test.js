@@ -15,7 +15,8 @@ test('trello', async t => {
 
   const body = jsf.generate(CosmosNewRequestOk.schema);
 
-  sinon.stub(UserActivity, 'createRequest').resolves(null);
+  const dueDate = new Date();
+  sinon.stub(UserActivity, 'createRequest').resolves({dueDate});
   sinon
     .stub(DataPointGroups, 'getAll')
     .resolves(body.payload.dataPointGroupIds.map(id => ({id})));
@@ -55,6 +56,7 @@ test('trello', async t => {
       email: body.payload.email,
       requestId: body.requestId,
       userId: body.userId,
+      dueDate,
     },
     openTicketCall.args[0],
   );
