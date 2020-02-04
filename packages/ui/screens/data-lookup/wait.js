@@ -7,6 +7,7 @@ import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 import LogoBox from '../../components/data-lookup/logo-box';
+import ExternalLink from '../../components/external-link';
 
 const Wait = ({companyName, companyUrl, requestType}) => {
   return (
@@ -38,7 +39,11 @@ const Wait = ({companyName, companyUrl, requestType}) => {
                 align={size === 'small' ? 'center' : 'end'}
                 border={{side: 'top', color: 'light-2', size: '1px'}}
               >
-                <a href={companyUrl} style={{textDecoration: 'none'}}>
+                <ExternalLink
+                  href={companyUrl}
+                  style={{textDecoration: 'none'}}
+                  openWindow={false}
+                >
                   <Button
                     primary
                     pad={{horizontal: 'large'}}
@@ -50,7 +55,7 @@ const Wait = ({companyName, companyUrl, requestType}) => {
                       />
                     }
                   />
-                </a>
+                </ExternalLink>
               </Box>
             )}
           </ResponsiveContext.Consumer>

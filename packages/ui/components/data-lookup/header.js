@@ -5,6 +5,7 @@ import {oneOf, string} from 'prop-types';
 
 import RoundedBox from '../rounded-box';
 import FormattedText from '../formatted-text';
+import ExternalLink from '../external-link';
 
 const Header = ({requestType, privacyUrl}) => {
   const hasPrivacyUrl = requestType === ACTIONS.DO_NOT_SELL;
@@ -26,14 +27,14 @@ const Header = ({requestType, privacyUrl}) => {
             margin={{bottom: 'medium'}}
           />
           {hasPrivacyUrl && (
-            <a href={privacyUrl} target="_blank" rel="noreferrer noopener">
+            <ExternalLink href={privacyUrl}>
               <FormattedText
                 id={`request-form.${requestType}.privacyUrl`}
                 size="large"
                 color="primary"
                 margin={{bottom: 'medium'}}
               />
-            </a>
+            </ExternalLink>
           )}
         </Box>
       )}

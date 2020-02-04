@@ -15,6 +15,7 @@ import {
   actionToText,
   canBeOverdue,
 } from './utils';
+import ExternalLink from '../../external-link';
 
 function ActivityRow({
   ticket,
@@ -61,7 +62,7 @@ function ActivityRow({
       </TableCell>
       <TableCell pad={{vertical: 'small', horizontal: 'medium'}}>
         {ticket && ticket.type === 'link' ? (
-          <a href={ticket.to} target="_blank" rel="noopener noreferrer">
+          <ExternalLink href={ticket.to}>
             <Text
               style={{whiteSpace: 'nowrap'}}
               a11yTitle={ticket.text}
@@ -69,7 +70,7 @@ function ActivityRow({
             >
               {truncate(ticket.text, {length: 16})}
             </Text>
-          </a>
+          </ExternalLink>
         ) : (
           <Text style={{whiteSpace: 'nowrap'}} a11yTitle={ticket}>
             {truncate(ticket, {length: 16})}
