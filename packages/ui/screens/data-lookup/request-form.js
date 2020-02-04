@@ -66,8 +66,9 @@ const RequestForm = ({
   const [addresses, setAddresses] = useState(initialAddresses);
   const [identity, setIdentity] = useState(initialIdentity);
 
+  const identityLength = identity.firstName && identity.lastName ? 1 : 0;
   const incomplete =
-    formEmails.length + formPhones.length + addresses.length + identity.length <
+    formEmails.length + formPhones.length + addresses.length + identityLength <
     requiredIdentityPieces;
 
   const [errors, setErrors] = useState({
