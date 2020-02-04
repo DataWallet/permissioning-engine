@@ -1,8 +1,8 @@
 import React from 'react';
 import {Box, ResponsiveContext} from 'grommet';
 import {string} from 'prop-types';
+import {daysToFullfill} from '@datawallet/common/shared/ccpa-min-requirements';
 
-import {ACTIONS} from '@datawallet/constants/cosmos';
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
@@ -25,7 +25,7 @@ const Wait = ({companyName, companyUrl, requestType}) => {
 
             <FormattedText
               id="wait.subtitle"
-              values={{days: requestType === ACTIONS.DO_NOT_SELL ? 15 : 45}}
+              values={{days: String(daysToFullfill(requestType))}}
               size="large"
               color="dark-2"
             />

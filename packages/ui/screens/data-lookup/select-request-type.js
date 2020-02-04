@@ -1,8 +1,9 @@
 import React, {useState} from 'react';
 import {Box, RadioButtonGroup} from 'grommet';
 import {string, func} from 'prop-types';
-
+import {daysToFullfill} from '@datawallet/common/shared/ccpa-min-requirements';
 import {ACTIONS} from '@datawallet/constants/cosmos';
+
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
@@ -26,7 +27,7 @@ const SelectRequestTypeScreen = ({onContinueClick, defaultRequestType}) => {
 
             <FormattedText
               id="select-request-type.subtitle"
-              values={{days: requestType === ACTIONS.DO_NOT_SELL ? 15 : 45}}
+              values={{days: String(daysToFullfill(requestType))}}
               size="large"
               color="dark-2"
             />

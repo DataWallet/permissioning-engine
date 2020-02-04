@@ -241,6 +241,7 @@ const RequestForm = ({
         onChange={onCaptchaResponse}
         ref={recaptchaRef}
         sitekey={recaptchaSiteKey}
+        badge="bottomleft"
         size="invisible"
       />
 

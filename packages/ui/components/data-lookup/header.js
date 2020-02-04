@@ -43,7 +43,7 @@ const Header = ({requestType, privacyUrl}) => {
 };
 
 Header.propTypes = {
-  requestType: oneOf(Object.keys(ACTIONS)).isRequired,
+  requestType: oneOf(Object.values(ACTIONS)).isRequired,
   privacyUrl: string.isRequired,
 };
 

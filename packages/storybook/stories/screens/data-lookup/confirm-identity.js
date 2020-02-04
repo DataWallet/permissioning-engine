@@ -41,14 +41,13 @@ storiesOf('Screens/Data Lookup', module)
   .add('Confirm Identity', () => (
     <Container boxBackground="light-4" theme={theme} pad="large">
       <ConfirmIdentity
+        requestType="download"
         id="aaaaa"
         emails={emails}
         phones={phones}
         addresses={[]}
         identity={{firstName: 'Steve', lastName: 'Rogers'}}
-        onRequestDeletion={action('delete')}
-        onRequestDownload={action('download')}
-        onCategoriesDownload={action('lookup')}
+        onContinue={action('continue')}
         onConfirmEmail={action('confirm email')}
         onConfirmPhone={action('confirm phone')}
         onRemoveEmail={action('remove email')}
@@ -60,14 +59,13 @@ storiesOf('Screens/Data Lookup', module)
   .add('Confirm Identity - DONE', () => (
     <Container boxBackground="light-4" theme={theme} pad="large">
       <ConfirmIdentity
+        requestType="sale"
         id="aaaaa"
         emails={emailsDone}
         phones={phonesDone}
         addresses={addresses}
         identity={{firstName: 'Julia', lastName: 'Roberts'}}
-        onRequestDeletion={action('delete')}
-        onRequestDownload={action('download')}
-        onCategoriesDownload={action('lookup')}
+        onContinue={action('continue')}
         onConfirmEmail={action('confirm email')}
         onConfirmPhone={action('confirm phone')}
         onRemoveEmail={action('remove email')}

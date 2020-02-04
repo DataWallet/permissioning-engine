@@ -145,7 +145,7 @@ const ConfirmIdentity = ({
           <Box pad={{horizontal: 'large'}}>
             <FormattedText
               id={titleId}
-              values={{days: daysToFullfill(requestType)}}
+              values={{days: String(daysToFullfill(requestType))}}
               margin={{bottom: 'medium'}}
               size="2em"
               weight="bold"
