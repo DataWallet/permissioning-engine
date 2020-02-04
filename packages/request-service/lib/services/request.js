@@ -2,8 +2,9 @@ import debug from 'debug';
 import uniq from 'lodash/uniq';
 import {ACTIONS, ACTION_NOUNS} from '@datawallet/constants/cosmos';
 import {minRequirements} from '@datawallet/common/shared/ccpa-min-requirements';
+import fetch from 'node-fetch';
 import getPublicData from '../helpers/company-data';
-import {url} from '../config';
+import {url, recaptcha} from '../config';
 import {createUser} from '../models/user';
 import sendEmail from '../helpers/email';
 import isAddress from '../helpers/address';
@@ -38,6 +39,7 @@ export default async function request(req, res) {
     phones: allPhones,
     identity,
     companyId,
+    captchaResponse,
   } = req.body;
 
   if (!Object.values(ACTIONS).includes(requestType)) {
@@ -53,6 +55,27 @@ export default async function request(req, res) {
   const phones = trimAndUniq(allPhones);
   const identityLength = identity.firstName && identity.lastName ? 1 : 0;
 
+  const captchaVerificationResponse = await fetch(recaptcha.verificationUrl, {
+    method: 'POST',
+    body: new URLSearchParams({
+      secret: recaptcha.secret,
+      response: captchaResponse,
+    }),
+  }).then(x => x.json());
+
+  if (!captchaVerificationResponse.success) {
+    log(
+      `recaptcha errors:\n${captchaVerificationResponse['error-codes'].join(
+        '\n',
+      )}`,
+    );
+    res.status(403).json({
+      error: 'We were unable to verify that you are human.',
+    });
+    return;
+  }
+
+  // ccpa requirement
   if (!emails || !emails[0]) {
     res.status(400).json({
       error: `Primary email is required before we can process your ${ACTION_NOUNS[requestType]} request.`,

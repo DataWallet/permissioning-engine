@@ -2,7 +2,7 @@
 const HtmlWebPackPlugin = require('html-webpack-plugin');
 const merge = require('webpack-merge');
 const path = require('path');
-const common = require('../../webpack.common');
+const common = require('./webpack.common');
 
 module.exports = merge(common, {
   mode: 'development',

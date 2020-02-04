@@ -1,8 +1,9 @@
-import React, {useState, useRef} from 'react';
+import React, {useState, useRef, useEffect} from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import isMobilePhone from 'validator/lib/isMobilePhone';
 import isEmail from 'validator/lib/isEmail';
+import ReCAPTCHA from 'react-google-recaptcha';
 
 import Button from '../../components/button';
 import Header from '../../components/data-lookup/header';
@@ -58,6 +59,7 @@ const RequestForm = ({
   submitError,
   modules,
   requiredIdentityPieces,
+  recaptchaSiteKey,
 }) => {
   const [formEmails, setEmails] = useState(initialEmails);
   const [formPhones, setPhones] = useState(initialPhones);
@@ -78,10 +80,28 @@ const RequestForm = ({
     },
   });
 
+  const [disableSubmitButton, setDisableSubmitButton] = useState(submitting);
+
+  useEffect(() => {
+    setDisableSubmitButton(submitting || incomplete);
+  }, [submitting, incomplete]);
+
   const emailRef = useRef();
   const phoneRef = useRef();
   const addressRef = useRef();
   const identityRef = useRef();
+  const recaptchaRef = useRef();
+
+  function onCaptchaResponse(captchaResponse) {
+    setDisableSubmitButton(false);
+    onSubmit({
+      emails: formEmails.filter(Boolean),
+      phones: formPhones.filter(Boolean),
+      addresses: addresses.filter(isAddress),
+      identity,
+      captchaResponse,
+    });
+  }
 
   function submit() {
     const currentErrors = {
@@ -173,12 +193,8 @@ const RequestForm = ({
     setErrors(currentErrors);
 
     if (!Object.values(currentErrors).some(hasErrors)) {
-      onSubmit({
-        emails: formEmails.filter(Boolean),
-        phones: formPhones.filter(Boolean),
-        addresses: addresses.filter(isAddress),
-        identity,
-      });
+      setDisableSubmitButton(true);
+      recaptchaRef.current.execute();
     }
   }
 
@@ -222,9 +238,16 @@ const RequestForm = ({
         />
       )}
 
+      <ReCAPTCHA
+        onChange={onCaptchaResponse}
+        ref={recaptchaRef}
+        sitekey={recaptchaSiteKey}
+        size="invisible"
+      />
+
       <Button
         primary
-        disabled={submitting || incomplete}
+        disabled={disableSubmitButton}
         onClick={submit}
         margin={{bottom: 'large'}}
         height="4em"
@@ -251,6 +274,7 @@ RequestForm.propTypes = {
     lastName: PropTypes.string,
   }),
   addresses: PropTypes.arrayOf(PropTypes.object),
+  recaptchaSiteKey: PropTypes.string.isRequired,
 };
 
 RequestForm.defaultProps = {

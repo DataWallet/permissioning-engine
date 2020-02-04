@@ -62,6 +62,7 @@ const RequestFormContainer = ({
         onSubmit={handleSubmit}
         modules={modules}
         requiredIdentityPieces={requiredIdentityPieces}
+        recaptchaSiteKey={process.env.RECAPTCHA_SITE_KEY}
       />
     </>
   );
