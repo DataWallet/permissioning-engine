@@ -43,6 +43,7 @@ test('when no integration exists requests are stored', async t => {
       action: body.type,
       companyId: body.companyId,
       userId: body.userId,
+      correlationId: undefined,
       payload: {
         action: body.type,
         companyId: body.companyId,
