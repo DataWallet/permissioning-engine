@@ -21,18 +21,15 @@ import {deleteOBM, deleteRule, setupWebhook} from './webhook';
 import {updateRequest} from '../../models/user-activity';
 
 export const PROVIDER_NAME = 'salesforce';
-const settings = [
-  'taskPrefix',
-  'initialStatus',
-  'finalStatus',
-  'successStatus',
-  'failureStatus',
-];
 export const requiredSettings = {
-  [ACTIONS.DOWNLOAD]: settings,
-  [ACTIONS.DELETE]: settings,
-  [ACTIONS.LOOKUP]: settings,
-  [ACTIONS.DO_NOT_SELL]: settings,
+  [ACTIONS.DOWNLOAD]: ['taskPrefix', 'initialStatus', 'finalStatus'],
+  [ACTIONS.DELETE]: ['taskPrefix', 'initialStatus', 'finalStatus'],
+  [ACTIONS.LOOKUP]: [
+    'taskPrefix',
+    'initialStatus',
+    'successStatus',
+    'failureStatus',
+  ],
 };
 const DUE_DAYS = 45;
 const log = debugConfig(`admin-service:${PROVIDER_NAME}`);
