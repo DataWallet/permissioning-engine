@@ -1,5 +1,4 @@
 import {Router} from 'express';
-import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {hubspot, runWaitingActions} from '../../providers';
 import {PROVIDER_NAME} from '../../providers/hubspot';
@@ -9,7 +8,6 @@ import requiredSettingsMiddleware from './settings-middleware';
 const router = Router();
 
 router
-  .use(passport.authenticate('jwt', {session: false}))
   .get(
     '/properties',
     wrapRoute(async (req, res) => {

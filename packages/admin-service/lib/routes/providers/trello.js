@@ -1,5 +1,4 @@
 import {Router} from 'express';
-import passport from 'passport';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {trello, runWaitingActions} from '../../providers';
 import requiredSettingsMiddleware from './settings-middleware';
@@ -7,7 +6,6 @@ import requiredSettingsMiddleware from './settings-middleware';
 const router = Router();
 
 router
-  .use(passport.authenticate('jwt', {session: false}))
   .get(
     '/boards',
     wrapRoute(async (req, res) => {

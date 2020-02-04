@@ -1,5 +1,4 @@
 import {Router} from 'express';
-import passport from 'passport';
 import {salesforce, runWaitingActions} from '../../providers';
 import {PROVIDER_NAME} from '../../providers/salesforce';
 import requiredSettingsMiddleware from './settings-middleware';
@@ -7,8 +6,6 @@ import requiredSettingsMiddleware from './settings-middleware';
 const router = Router();
 
 router
-  .use(passport.authenticate('jwt', {session: false}))
-
   .get('/statuses', async (req, res) => {
     res.json(
       await salesforce.getStatuses({
@@ -28,7 +25,6 @@ router
         failureStatus,
       },
     } = req;
-    // todo body check
 
     await salesforce.saveSettings({
       companyId,
