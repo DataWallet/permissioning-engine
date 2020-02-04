@@ -1,0 +1,2 @@
+ALTER TABLE ${schema}companies
+  ADD COLUMN created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW();
