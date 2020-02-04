@@ -17,6 +17,7 @@ import CheckPhone from './screens/check-phone';
 import ConfirmIdentity from './screens/confirm-identity';
 import Wait from './screens/wait';
 import SelectRequestType from './screens/select-request-type';
+import SaleForm from './screens/sale';
 
 const App = ({intl}) => {
   const {publicData} = Company.useContainer();
@@ -51,6 +52,7 @@ const App = ({intl}) => {
         <Route path="/existing/:email?" component={Existing} />
         <Route path="/check-existing" component={CheckExisting} />
 
+        <Route path="/sale" component={SaleForm} />
         <Route path="/request" exact component={SelectRequestType} />
         <Route path="/request/:requestType" component={RequestForm} />
         <Route path="/check-email" component={CheckEmail} />

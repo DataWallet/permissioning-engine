@@ -38,7 +38,7 @@ const HomeContainer = ({history}) => {
           email,
         }}
         onRequestForm={() => history.push('/request')}
-        onDoNotSell={() => history.push(`/request/${ACTIONS.DO_NOT_SELL}`)}
+        onDoNotSell={() => history.push(`/${ACTIONS.DO_NOT_SELL}`)}
         onExisting={() => history.push('/existing')}
       />
     </>
