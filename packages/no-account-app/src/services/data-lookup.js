@@ -57,13 +57,12 @@ function jsonRequest(endpoint, data, method) {
 const post = (endpoint, data) => jsonRequest(endpoint, data, 'POST');
 const put = (endpoint, data) => jsonRequest(endpoint, data, 'PUT');
 
-export function sendRequestForm(formData, callback = CONFIRM_URL) {
+export function sendRequestForm(requestType, formData, callback = CONFIRM_URL) {
   formData.companyId = companyId; // eslint-disable-line
-  return post(`/request?callback=${encodeURIComponent(callback)}`, formData);
-}
-
-export function sendDoNotSellForm({email}) {
-  return post('/do-not-sell', {email, companyId});
+  return post(`/request?callback=${encodeURIComponent(callback)}`, {
+    requestType,
+    ...formData,
+  });
 }
 
 export function askEmailVerification(id, email, callback = CONFIRM_URL) {

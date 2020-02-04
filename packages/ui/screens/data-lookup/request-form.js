@@ -1,14 +1,15 @@
-import React, {useState, useRef} from 'react';
+import React, {useState, useRef, useEffect} from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import isMobilePhone from 'validator/lib/isMobilePhone';
 import isEmail from 'validator/lib/isEmail';
+import ReCAPTCHA from 'react-google-recaptcha';
 
 import Button from '../../components/button';
 import Header from '../../components/data-lookup/header';
 import EmailForm from '../../components/data-lookup/email-form';
 import PhoneForm from '../../components/data-lookup/phone-form';
-// import AddressForm from '../../components/data-lookup/address-form';
+import AddressForm from '../../components/data-lookup/address-form';
 import IdentityForm from '../../components/data-lookup/identity-form';
 import FormattedText from '../../components/formatted-text';
 
@@ -46,15 +47,29 @@ function validateAddress(address) {
   return hasEverything || hasNothing ? null : 'Address is missing fields';
 }
 
-const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
-  const [formEmails, setEmails] = useState(emails);
-  const [formPhones, setPhones] = useState(phones);
-  const [addresses, setAddresses] = useState([{}]); // eslint-disable-line
-  const [identity, setIdentity] = useState({
-    firstName: '',
-    middleNames: '',
-    lastName: '',
-  });
+const RequestForm = ({
+  privacyUrl,
+  requestType,
+  emails: initialEmails,
+  phones: initialPhones,
+  addresses: initialAddresses,
+  identity: initialIdentity,
+  submitting,
+  onSubmit,
+  submitError,
+  modules,
+  requiredIdentityPieces,
+  recaptchaSiteKey,
+}) => {
+  const [formEmails, setEmails] = useState(initialEmails);
+  const [formPhones, setPhones] = useState(initialPhones);
+  const [addresses, setAddresses] = useState(initialAddresses);
+  const [identity, setIdentity] = useState(initialIdentity);
+
+  const identityLength = identity.firstName && identity.lastName ? 1 : 0;
+  const incomplete =
+    formEmails.length + formPhones.length + addresses.length + identityLength <
+    requiredIdentityPieces;
 
   const [errors, setErrors] = useState({
     emails: [],
@@ -66,10 +81,27 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
     },
   });
 
+  const [disableSubmitButton, setDisableSubmitButton] = useState(submitting);
+
+  useEffect(() => {
+    setDisableSubmitButton(submitting || incomplete);
+  }, [submitting, incomplete]);
+
   const emailRef = useRef();
   const phoneRef = useRef();
-  // const addressRef = useRef();
+  const addressRef = useRef();
   const identityRef = useRef();
+  const recaptchaRef = useRef();
+
+  function onCaptchaResponse(captchaResponse) {
+    onSubmit({
+      emails: formEmails.filter(Boolean),
+      phones: formPhones.filter(Boolean),
+      addresses: addresses.filter(isAddress),
+      identity,
+      captchaResponse,
+    });
+  }
 
   function submit() {
     const currentErrors = {
@@ -77,95 +109,146 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
       phones: checkErrors(formPhones, validatePhone),
       addresses: checkErrors(addresses, validateAddress),
       identity: {
-        firstName: !identity.firstName ? 'Your first name is required' : null,
-        lastName: !identity.lastName ? 'Your last name is required' : null,
+        firstName: null,
+        lastName: null,
       },
     };
 
-    currentErrors.emails[0] = !formEmails[0]
-      ? 'Primary email is required'
-      : currentErrors.emails[0];
+    let scrolling = false;
+    if (modules.includes('email')) {
+      currentErrors.emails[0] = !formEmails[0]
+        ? 'Primary email is required'
+        : currentErrors.emails[0];
 
-    currentErrors.phones[0] = !formPhones[0]
-      ? 'At least one phone number is required'
-      : currentErrors.phones[0];
+      if (
+        !scrolling &&
+        currentErrors.emails.some(Boolean) &&
+        emailRef.current
+      ) {
+        emailRef.current.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+          inline: 'nearest',
+        });
+        scrolling = true;
+      }
+    }
 
-    if (currentErrors.emails.some(Boolean) && emailRef.current) {
-      emailRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-        inline: 'nearest',
-      });
-    } else if (currentErrors.phones.some(Boolean) && phoneRef.current) {
-      phoneRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-        inline: 'nearest',
-      });
-      // } else if (currentErrors.address.some(Boolean) && addressRef.current) {
-      //   addressRef.current.scrollIntoView({
-      //     behavior: 'smooth',
-      //     block: 'start',
-      //     inline: 'nearest',
-      //   });
-    } else if (
-      currentErrors.identity.firstName ||
-      (currentErrors.identity.lastName && identityRef.current)
-    ) {
-      identityRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-        inline: 'nearest',
-      });
+    if (modules.includes('phone')) {
+      currentErrors.phones[0] = !formPhones[0]
+        ? 'At least one phone number is required'
+        : currentErrors.phones[0];
+
+      if (
+        !scrolling &&
+        currentErrors.phones.some(Boolean) &&
+        phoneRef.current
+      ) {
+        phoneRef.current.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+          inline: 'nearest',
+        });
+        scrolling = true;
+      }
+    }
+
+    if (modules.includes('address')) {
+      if (
+        !scrolling &&
+        currentErrors.addresses.some(Boolean) &&
+        addressRef.current
+      ) {
+        addressRef.current.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+          inline: 'nearest',
+        });
+        scrolling = true;
+      }
+    }
+
+    if (modules.includes('identity')) {
+      currentErrors.identity.firstName = !identity.firstName
+        ? 'Your first name is required'
+        : null;
+      currentErrors.identity.lastName = !identity.lastName
+        ? 'Your last name is required'
+        : null;
+
+      if (
+        !scrolling &&
+        (currentErrors.identity.firstName ||
+          (currentErrors.identity.lastName && identityRef.current))
+      ) {
+        identityRef.current.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+          inline: 'nearest',
+        });
+        scrolling = true;
+      }
     }
 
     setErrors(currentErrors);
 
     if (!Object.values(currentErrors).some(hasErrors)) {
-      onSubmit({
-        emails: formEmails.filter(Boolean),
-        phones: formPhones.filter(Boolean),
-        addresses: addresses.filter(isAddress),
-        identity,
-      });
+      setDisableSubmitButton(true);
+      recaptchaRef.current.execute();
     }
   }
 
   return (
     <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
-      <Header />
+      <Header requestType={requestType} privacyUrl={privacyUrl} />
 
-      <EmailForm
-        emails={formEmails}
-        errors={submitError ? [submitError] : errors.emails}
-        setEmails={setEmails}
-        ref={emailRef}
-      />
+      {modules.includes('email') && (
+        <EmailForm
+          emails={formEmails}
+          errors={submitError ? [submitError] : errors.emails}
+          setEmails={setEmails}
+          ref={emailRef}
+        />
+      )}
 
-      <PhoneForm
-        phones={formPhones}
-        errors={errors.phones}
-        setPhones={setPhones}
-        ref={phoneRef}
-      />
+      {modules.includes('phone') && (
+        <PhoneForm
+          phones={formPhones}
+          errors={errors.phones}
+          setPhones={setPhones}
+          ref={phoneRef}
+        />
+      )}
 
-      {/* <AddressForm
-        addresses={addresses}
-        errors={errors.addresses}
-        setAddresses={setAddresses}
-        ref={addressRef}
-      /> */}
+      {modules.includes('address') && (
+        <AddressForm
+          addresses={addresses}
+          errors={errors.addresses}
+          setAddresses={setAddresses}
+          ref={addressRef}
+        />
+      )}
 
-      <IdentityForm
-        identity={identity}
-        errors={errors.identity}
-        setIdentity={setIdentity}
-        ref={identityRef}
+      {modules.includes('identity') && (
+        <IdentityForm
+          identity={identity}
+          errors={errors.identity}
+          setIdentity={setIdentity}
+          ref={identityRef}
+        />
+      )}
+
+      <ReCAPTCHA
+        onChange={onCaptchaResponse}
+        ref={recaptchaRef}
+        sitekey={recaptchaSiteKey}
+        badge="bottomleft"
+        size="invisible"
       />
 
       <Button
         primary
-        disabled={submitting}
+        disabled={disableSubmitButton}
         onClick={submit}
         margin={{bottom: 'large'}}
         height="4em"
@@ -176,16 +259,34 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
 };
 
 RequestForm.propTypes = {
+  ...Header.PropTypes,
   emails: PropTypes.arrayOf(PropTypes.string),
   phones: PropTypes.arrayOf(PropTypes.string),
   submitting: PropTypes.bool.isRequired,
   onSubmit: PropTypes.func.isRequired,
   submitError: PropTypes.string,
+  modules: PropTypes.arrayOf(
+    PropTypes.oneOf(['email', 'phone', 'address', 'identity']),
+  ).isRequired,
+  requiredIdentityPieces: PropTypes.number.isRequired,
+  identity: PropTypes.shape({
+    firstName: PropTypes.string,
+    middleNames: PropTypes.string,
+    lastName: PropTypes.string,
+  }),
+  addresses: PropTypes.arrayOf(PropTypes.object),
+  recaptchaSiteKey: PropTypes.string.isRequired,
 };
 
 RequestForm.defaultProps = {
   emails: [''],
   phones: [''],
+  identity: {
+    firstName: '',
+    middleNames: '',
+    lastName: '',
+  },
+  addresses: [{}],
   submitError: null,
 };
 

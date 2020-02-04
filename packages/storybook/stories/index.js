@@ -20,6 +20,7 @@ require('./screens/rewards');
 require('./screens/use-cases');
 require('./screens/identity');
 require('./screens/data-lookup/home');
+require('./screens/data-lookup/select-request-type');
 require('./screens/data-lookup/request-form');
 require('./screens/data-lookup/do-not-sell-form');
 require('./screens/data-lookup/confirm-identity');

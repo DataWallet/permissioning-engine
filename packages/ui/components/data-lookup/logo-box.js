@@ -2,6 +2,7 @@ import React, {useContext} from 'react';
 import PropTypes from 'prop-types';
 import {Box, ResponsiveContext, ThemeContext} from 'grommet';
 import Logo from './logo';
+import ExternalLink from '../external-link';
 
 const LogoBox = ({companyUrl, ...props}) => {
   const {global: globalTheme} = useContext(ThemeContext);
@@ -18,13 +19,13 @@ const LogoBox = ({companyUrl, ...props}) => {
           justify="around"
           style={{maxWidth: 1200}}
         >
-          <a href={companyUrl} target="_blank" rel="noopener noreferrer">
+          <ExternalLink href={companyUrl}>
             <Logo
               margin={size === 'small' ? {bottom: 'large'} : {right: 'small'}}
               round="18px"
               logo={brandSettings && brandSettings.logo}
             />
-          </a>
+          </ExternalLink>
           <Box width={size === 'small' ? '100%' : '606px'} {...props} />
         </Box>
       )}

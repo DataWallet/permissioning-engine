@@ -11,6 +11,19 @@ storiesOf('Screens/Data Lookup', module)
   .addDecorator(StoryRouter())
   .add('Waiting room', () => (
     <Container boxBackground="light-4" theme={theme} pad="large">
-      <Wait companyName="Storybook Corp" companyUrl="http://example.com" />
+      <Wait
+        companyName="Storybook Corp"
+        companyUrl="http://example.com"
+        requestType="download"
+      />
+    </Container>
+  ))
+  .add('Waiting room, but not that long', () => (
+    <Container boxBackground="light-4" theme={theme} pad="large">
+      <Wait
+        companyName="Storybook Corp"
+        companyUrl="http://example.com"
+        requestType="sale"
+      />
     </Container>
   ));

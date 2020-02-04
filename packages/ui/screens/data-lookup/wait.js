@@ -1,13 +1,15 @@
 import React from 'react';
 import {Box, ResponsiveContext} from 'grommet';
 import {string} from 'prop-types';
+import {daysToFullfill} from '@datawallet/common/shared/ccpa-min-requirements';
 
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 import LogoBox from '../../components/data-lookup/logo-box';
+import ExternalLink from '../../components/external-link';
 
-const Wait = ({companyName, companyUrl}) => {
+const Wait = ({companyName, companyUrl, requestType}) => {
   return (
     <LogoBox companyUrl={companyUrl}>
       <RoundedBox
@@ -21,7 +23,12 @@ const Wait = ({companyName, companyUrl}) => {
               weight="bold"
             />
 
-            <FormattedText id="wait.subtitle" size="large" color="dark-2" />
+            <FormattedText
+              id="wait.subtitle"
+              values={{days: String(daysToFullfill(requestType))}}
+              size="large"
+              color="dark-2"
+            />
           </Box>
         )}
         render={() => (
@@ -32,7 +39,11 @@ const Wait = ({companyName, companyUrl}) => {
                 align={size === 'small' ? 'center' : 'end'}
                 border={{side: 'top', color: 'light-2', size: '1px'}}
               >
-                <a href={companyUrl} style={{textDecoration: 'none'}}>
+                <ExternalLink
+                  href={companyUrl}
+                  style={{textDecoration: 'none'}}
+                  openWindow={false}
+                >
                   <Button
                     primary
                     pad={{horizontal: 'large'}}
@@ -44,7 +55,7 @@ const Wait = ({companyName, companyUrl}) => {
                       />
                     }
                   />
-                </a>
+                </ExternalLink>
               </Box>
             )}
           </ResponsiveContext.Consumer>
@@ -57,6 +68,7 @@ const Wait = ({companyName, companyUrl}) => {
 Wait.propTypes = {
   companyName: string.isRequired,
   companyUrl: string.isRequired,
+  requestType: string.isRequired,
 };
 
 export default Wait;

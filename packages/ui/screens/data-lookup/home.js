@@ -7,6 +7,7 @@ import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 import LogoBox from '../../components/data-lookup/logo-box';
+import ExternalLink from '../../components/external-link';
 
 function ContactSection({id, rows}) {
   return (
@@ -25,11 +26,11 @@ function ContactSection({id, rows}) {
 
         if (row && row.text) {
           return (
-            <a href={row.link}>
-              <Text key={i} color="dark-2" wordBreak="break-all">
+            <ExternalLink href={row.link}>
+              <Text key={i} wordBreak="break-all">
                 {row.text}
               </Text>
-            </a>
+            </ExternalLink>
           );
         }
 
@@ -126,7 +127,10 @@ const Home = ({
                       companySettings.city
                         ? `${companySettings.city}, ${companySettings.state} ${companySettings.zip}`
                         : null,
-                      companyContactInfo.email,
+                      {
+                        text: companyContactInfo.email,
+                        link: `mailto:${companyContactInfo.email}`,
+                      },
                     ]}
                   />
                   <ContactSection

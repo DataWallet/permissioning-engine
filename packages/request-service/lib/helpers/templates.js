@@ -30,10 +30,14 @@ const TEMPLATES = {
 // D MMMM YYYY, HH:mm:ss Z TODO: change to this date format
 const DATE_FORMAT = 'd MMMM yyyy';
 
-const userToFullName = user =>
-  [user.identity.firstName, user.identity.middleNames, user.identity.lastName]
-    .filter(Boolean)
-    .join(' ');
+const userToFullName = (user = {}) => {
+  const identity = user.identity || {};
+  return (
+    [identity.firstName, identity.middleNames, identity.lastName]
+      .filter(Boolean)
+      .join(' ') || String.fromCharCode(8207) // zero-width whitespace while we don't have a good fallback
+  );
+};
 
 export async function confirmEmail({user, link, companyId}) {
   const [logo, info, template] = await Promise.all([

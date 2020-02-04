@@ -1,5 +1,4 @@
 import React, {useState, useEffect, useCallback} from 'react';
-import {ACTIONS} from '@datawallet/constants/cosmos';
 import ConfirmIdentity from '@datawallet/ui/screens/data-lookup/confirm-identity';
 
 import {
@@ -13,6 +12,7 @@ import {
 const ConfirmIdentityContainer = ({history, match}) => {
   const {id} = match.params;
 
+  const [requestType, setRequestType] = useState(null);
   const [emails, setEmails] = useState([]);
   const [phones, setPhones] = useState([]);
   const [addresses, setAddresses] = useState([]);
@@ -25,6 +25,7 @@ const ConfirmIdentityContainer = ({history, match}) => {
   const fetchUser = useCallback(async () => {
     const user = await retrieveUserData(id);
 
+    setRequestType(user.requestType);
     setEmails(user.emails);
     setPhones(user.phones);
     setAddresses(user.addresses);
@@ -59,23 +60,20 @@ const ConfirmIdentityContainer = ({history, match}) => {
     await fetchUser();
   }
 
-  function onContinue(action) {
-    return async () => {
-      await startLookupProcess({userId: id, requestType: action});
-      history.push('/wait');
-    };
+  async function onContinue() {
+    await startLookupProcess({userId: id, requestType});
+    history.push(`/wait/${requestType}`);
   }
 
   return (
     <ConfirmIdentity
       id={id}
+      requestType={requestType}
       emails={emails}
       phones={phones}
       identity={identity}
       addresses={addresses}
-      onRequestDownload={onContinue(ACTIONS.DOWNLOAD)}
-      onRequestDeletion={onContinue(ACTIONS.DELETE)}
-      onCategoriesDownload={onContinue(ACTIONS.LOOKUP)}
+      onContinue={onContinue}
       onConfirmEmail={askEmailVerification}
       onConfirmPhone={onConfirmPhone}
       onRemoveEmail={onRemoveEmail}

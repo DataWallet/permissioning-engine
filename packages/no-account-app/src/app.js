@@ -15,8 +15,9 @@ import RequestForm from './screens/request-form';
 import CheckEmail from './screens/check-email';
 import CheckPhone from './screens/check-phone';
 import ConfirmIdentity from './screens/confirm-identity';
-import DoNotSell from './screens/do-not-sell';
 import Wait from './screens/wait';
+import SelectRequestType from './screens/select-request-type';
+import SaleForm from './screens/sale';
 
 const App = ({intl}) => {
   const {publicData} = Company.useContainer();
@@ -51,16 +52,16 @@ const App = ({intl}) => {
         <Route path="/existing/:email?" component={Existing} />
         <Route path="/check-existing" component={CheckExisting} />
 
-        <Route path="/do-not-sell" component={DoNotSell} />
-
-        <Route path="/request-form" component={RequestForm} />
+        <Route path="/sale" component={SaleForm} />
+        <Route path="/request" exact component={SelectRequestType} />
+        <Route path="/request/:requestType" component={RequestForm} />
         <Route path="/check-email" component={CheckEmail} />
 
         {/* prettier-ignore */}
         <Route exact path="/confirm-identity/:id" component={ConfirmIdentity} />
         <Route path="/confirm-identity/:id/phone" component={CheckPhone} />
 
-        <Route path="/wait" component={Wait} />
+        <Route path="/wait/:requestType" component={Wait} />
       </Container>
     </HelmetProvider>
   );

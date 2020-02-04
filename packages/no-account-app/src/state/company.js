@@ -10,8 +10,10 @@ import {companyId} from '../services/data-lookup';
 
 const TEMP_COMPANY_URLS = {
   // TODO: add admin settings to set that up later.
+  // https://datawallet.atlassian.net/browse/PE-707
   homePageUrl: 'https://www.americanhomes4rent.com',
   helpUrl: 'https://www.americanhomes4rent.com/contact',
+  privacyUrl: 'https://www.americanhomes4rent.com/addenda/privacy',
 };
 
 export function useCompany() {
