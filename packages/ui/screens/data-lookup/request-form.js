@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import isMobilePhone from 'validator/lib/isMobilePhone';
 import isEmail from 'validator/lib/isEmail';
+import ReCAPTCHA from 'react-google-recaptcha';
 
 import Button from '../../components/button';
 import Header from '../../components/data-lookup/header';
@@ -46,7 +47,14 @@ function validateAddress(address) {
   return hasEverything || hasNothing ? null : 'Address is missing fields';
 }
 
-const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
+const RequestForm = ({
+  emails,
+  phones,
+  submitting,
+  onSubmit,
+  submitError,
+  recaptchaSiteKey,
+}) => {
   const [formEmails, setEmails] = useState(emails);
   const [formPhones, setPhones] = useState(phones);
   const [addresses, setAddresses] = useState([{}]); // eslint-disable-line
@@ -66,10 +74,24 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
     },
   });
 
+  const [disableSubmitButton, setDisableSubmitButton] = useState(submitting);
+
   const emailRef = useRef();
   const phoneRef = useRef();
   // const addressRef = useRef();
   const identityRef = useRef();
+  const recaptchaRef = useRef();
+
+  function onCaptchaResponse(captchaResponse) {
+    setDisableSubmitButton(false);
+    onSubmit({
+      emails: formEmails.filter(Boolean),
+      phones: formPhones.filter(Boolean),
+      addresses: addresses.filter(isAddress),
+      identity,
+      captchaResponse,
+    });
+  }
 
   function submit() {
     const currentErrors = {
@@ -122,12 +144,8 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
     setErrors(currentErrors);
 
     if (!Object.values(currentErrors).some(hasErrors)) {
-      onSubmit({
-        emails: formEmails.filter(Boolean),
-        phones: formPhones.filter(Boolean),
-        addresses: addresses.filter(isAddress),
-        identity,
-      });
+      setDisableSubmitButton(true);
+      recaptchaRef.current.execute();
     }
   }
 
@@ -163,9 +181,16 @@ const RequestForm = ({emails, phones, submitting, onSubmit, submitError}) => {
         ref={identityRef}
       />
 
+      <ReCAPTCHA
+        onChange={onCaptchaResponse}
+        ref={recaptchaRef}
+        sitekey={recaptchaSiteKey}
+        size="invisible"
+      />
+
       <Button
         primary
-        disabled={submitting}
+        disabled={disableSubmitButton}
         onClick={submit}
         margin={{bottom: 'large'}}
         height="4em"
@@ -181,6 +206,7 @@ RequestForm.propTypes = {
   submitting: PropTypes.bool.isRequired,
   onSubmit: PropTypes.func.isRequired,
   submitError: PropTypes.string,
+  recaptchaSiteKey: PropTypes.string.isRequired,
 };
 
 RequestForm.defaultProps = {

@@ -5,7 +5,7 @@ const path = require('path');
 const TerserJSPlugin = require('terser-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const OptimizeCSSAssetsPlugin = require('optimize-css-assets-webpack-plugin');
-const common = require('../../webpack.common');
+const common = require('./webpack.common');
 
 module.exports = merge(common, {
   mode: 'production',

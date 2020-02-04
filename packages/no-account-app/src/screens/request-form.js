@@ -27,6 +27,7 @@ const RequestFormContainer = ({history}) => {
         submitError={submitError}
         submitting={submitting}
         onSubmit={handleSubmit}
+        recaptchaSiteKey={process.env.RECAPTCHA_SITE_KEY}
       />
     </>
   );

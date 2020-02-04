@@ -1,7 +1,8 @@
 import debug from 'debug';
 import uniq from 'lodash/uniq';
+import fetch from 'node-fetch';
 import getPublicData from '../helpers/company-data';
-import {url} from '../config';
+import {url, recaptcha} from '../config';
 import {createUser} from '../models/user';
 import sendEmail from '../helpers/email';
 import isAddress from '../helpers/address';
@@ -35,10 +36,31 @@ export default async function request(req, res) {
     phones: allPhones,
     identity,
     companyId,
+    captchaResponse,
   } = req.body;
   const emails = trimAndUniq(allEmails);
   const addresses = allAddresses.filter(isAddress);
   const phones = trimAndUniq(allPhones);
+
+  const captchaVerificationResponse = await fetch(recaptcha.verificationUrl, {
+    method: 'POST',
+    body: new URLSearchParams({
+      secret: recaptcha.secret,
+      response: captchaResponse,
+    }),
+  }).then(x => x.json());
+
+  if (!captchaVerificationResponse.success) {
+    log(
+      `recaptcha errors:\n${captchaVerificationResponse['error-codes'].join(
+        '\n',
+      )}`,
+    );
+    res.status(403).json({
+      error: 'We were unable to verify that you are human.',
+    });
+    return;
+  }
 
   // ccpa requirement
   if (emails.length + phones.length < 2) {
