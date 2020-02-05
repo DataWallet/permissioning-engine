@@ -30,3 +30,21 @@ export function daysToFullfill(requestType) {
   }
   return FOURTY_FIVE_DAYS;
 }
+
+/**
+ *
+ * @param {import('@datawallet/constants/cosmos').Action} requestType
+ */
+export function getAvailableModules(requestType) {
+  if (requestType === ACTIONS.DO_NOT_SELL) {
+    return ['email'];
+  }
+  if (requestType === ACTIONS.LOOKUP) {
+    return ['email', 'identity'];
+  }
+  if (requestType === ACTIONS.DELETE || requestType === ACTIONS.DOWNLOAD) {
+    return ['email', 'phone', 'identity'];
+  }
+
+  return [];
+}

@@ -3,11 +3,12 @@ import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import {Add} from 'grommet-icons';
 import {ACTIONS, ACTION_NOUNS} from '@datawallet/constants/cosmos';
-import {
-  minRequirements,
-  daysToFullfill,
-} from '@datawallet/common/shared/ccpa-min-requirements';
+import {daysToFullfill} from '@datawallet/common/shared/ccpa-min-requirements';
 
+import {
+  CONFIRMED,
+  PENDING,
+} from '@datawallet/common/shared/request-service-statuses';
 import RoundedBox from '../../components/rounded-box';
 import Button from '../../components/button';
 import FormattedText from '../../components/formatted-text';
@@ -25,8 +26,6 @@ import PhoneForm from '../../components/data-lookup/phone-form';
 import AddressForm from '../../components/data-lookup/address-form';
 import usePrevious from '../../hooks/use-previous';
 import CheckBox from '../../components/check-box';
-
-export const CONFIRMED = 'confirmed';
 
 const AddMore = ({items}) => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -70,7 +69,11 @@ function isFullyConfirmed(emails, phones) {
 }
 
 const ConfirmIdentity = ({
+  alreadySubmitted,
   requestType,
+  requestFullfilmentStatus,
+  modules,
+  requiredIdentityPieces,
   id,
   emails,
   phones,
@@ -88,9 +91,9 @@ const ConfirmIdentity = ({
   const identityLength = identity.firstName && identity.lastName ? 1 : 0;
   const nDataPoints =
     emails.length + phones.length + addresses.length + identityLength;
-  const minDataPoints = minRequirements(requestType);
-  const isReady = nDataPoints >= minDataPoints && confirmed;
-  const showWarning = nDataPoints < minDataPoints;
+  const isReady =
+    !alreadySubmitted && nDataPoints >= requiredIdentityPieces && confirmed;
+  const showWarning = nDataPoints < requiredIdentityPieces;
 
   const [showModalFor, setShowModalFor] = useState(null);
   const prevShowModalFor = usePrevious(showModalFor);
@@ -135,6 +138,8 @@ const ConfirmIdentity = ({
     } else {
       titleId = 'confirm.title.unsigned';
     }
+  } else if (alreadySubmitted) {
+    titleId = 'confirm.errors.title';
   }
 
   return (
@@ -153,7 +158,7 @@ const ConfirmIdentity = ({
             {showWarning && (
               <FormattedText
                 id="confirm.warning"
-                values={{minDataPoints}}
+                values={{minDataPoints: requiredIdentityPieces}}
                 margin={{bottom: 'medium'}}
                 color="primary"
               />
@@ -195,6 +200,19 @@ const ConfirmIdentity = ({
                 )}
               </Box>
             )}
+            {alreadySubmitted && (
+              <Box>
+                <FormattedText
+                  id={
+                    requestFullfilmentStatus === PENDING
+                      ? 'confirm.errors.already-submitted'
+                      : 'confirm.errors.already-processed'
+                  }
+                  values={{requestTypeNoun: ACTION_NOUNS[requestType]}}
+                  color="alert"
+                />
+              </Box>
+            )}
           </Box>
         )}
         render={() => (
@@ -227,32 +245,29 @@ const ConfirmIdentity = ({
           </Box>
         )}
       />
-      <Box align="end">
-        <AddMore
-          items={[
-            {
-              id: 'add-email',
-              label: <FormattedText id="confirm-identity.add-more.email" />,
-              onClick: () => setShowModalFor('email'),
-            },
-            {
-              id: 'add-phone',
-              label: <FormattedText id="confirm-identity.add-more.phone" />,
-              onClick: () => setShowModalFor('phone'),
-            },
-            // {
-            //   id: 'add-address',
-            //   label: (
-            //     <FormattedText
-            //       id="confirm-identity.add-more.address"
-            //
-            //     />
-            //   ),
-            //   onClick: () => setShowModalFor('address'),
-            // },
-          ]}
-        />
-      </Box>
+      {!alreadySubmitted && (
+        <Box align="end">
+          <AddMore
+            items={[
+              {
+                id: 'email',
+                label: <FormattedText id="confirm-identity.add-more.email" />,
+                onClick: () => setShowModalFor('email'),
+              },
+              {
+                id: 'phone',
+                label: <FormattedText id="confirm-identity.add-more.phone" />,
+                onClick: () => setShowModalFor('phone'),
+              },
+              {
+                id: 'address',
+                label: <FormattedText id="confirm-identity.add-more.address" />,
+                onClick: () => setShowModalFor('address'),
+              },
+            ].filter(x => modules.includes(x.id))}
+          />
+        </Box>
+      )}
       {showModalFor && (
         <DefaultModal
           confirmText="Add"
@@ -308,6 +323,8 @@ const ConfirmIdentity = ({
 };
 
 ConfirmIdentity.propTypes = {
+  alreadySubmitted: PropTypes.bool.isRequired,
+  requestFullfilmentStatus: PropTypes.string.isRequired,
   requestType: PropTypes.string.isRequired,
   id: PropTypes.string.isRequired,
   emails: PropTypes.arrayOf(
@@ -341,6 +358,10 @@ ConfirmIdentity.propTypes = {
   onRemoveEmail: PropTypes.func.isRequired,
   onRemovePhone: PropTypes.func.isRequired,
   onAddNewData: PropTypes.func.isRequired,
+  modules: PropTypes.arrayOf(
+    PropTypes.oneOf(['email', 'phone', 'address', 'identity']),
+  ).isRequired,
+  requiredIdentityPieces: PropTypes.number.isRequired,
 };
 
 export default ConfirmIdentity;

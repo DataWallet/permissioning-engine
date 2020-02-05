@@ -1,6 +1,7 @@
 import debug from 'debug';
 
-import {getUser, CONFIRMED, updateUserColumn} from '../models/user';
+import {CONFIRMED} from '@datawallet/common/shared/request-service-statuses';
+import {getUser, updateUserColumn} from '../models/user';
 
 const log = debug('request-service:confirm');
 

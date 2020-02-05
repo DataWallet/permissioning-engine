@@ -3,11 +3,12 @@ import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import Container from '@datawallet/ui/components/container';
 import ConfirmIdentity from '@datawallet/ui/screens/data-lookup/confirm-identity';
+import {
+  CONFIRMED,
+  PENDING,
+} from '@datawallet/common/shared/request-service-statuses';
 import theme from '../../../utils/theme';
 import intlDecorator from './intl-decorator';
-
-const CONFIRMED = 'confirmed';
-const PENDING = 'pending';
 
 const emails = [
   {id: 'joe@primary.com', status: CONFIRMED},
@@ -38,10 +39,14 @@ const addresses = [
 
 storiesOf('Screens/Data Lookup', module)
   .addDecorator(intlDecorator)
-  .add('Confirm Identity', () => (
+  .add('Confirm Identity - incomplete', () => (
     <Container boxBackground="light-4" theme={theme} pad="large">
       <ConfirmIdentity
         requestType="download"
+        alreadySubmitted={false}
+        modules={['email', 'phone', 'identity']}
+        requestFullfilmentStatus={PENDING}
+        requiredIdentityPieces={3}
         id="aaaaa"
         emails={emails}
         phones={phones}
@@ -56,10 +61,58 @@ storiesOf('Screens/Data Lookup', module)
       />
     </Container>
   ))
-  .add('Confirm Identity - DONE', () => (
+  .add('Confirm Identity - ready to submit', () => (
     <Container boxBackground="light-4" theme={theme} pad="large">
       <ConfirmIdentity
         requestType="sale"
+        modules={['email']}
+        alreadySubmitted={false}
+        requestFullfilmentStatus={PENDING}
+        requiredIdentityPieces={1}
+        id="aaaaa"
+        emails={emailsDone}
+        phones={phonesDone}
+        addresses={addresses}
+        identity={{firstName: 'Julia', lastName: 'Roberts'}}
+        onContinue={action('continue')}
+        onConfirmEmail={action('confirm email')}
+        onConfirmPhone={action('confirm phone')}
+        onRemoveEmail={action('remove email')}
+        onRemovePhone={action('remove phone')}
+        onAddNewData={action('add new data')}
+      />
+    </Container>
+  ))
+  .add('Confirm Identity - Already submitted + pending', () => (
+    <Container boxBackground="light-4" theme={theme} pad="large">
+      <ConfirmIdentity
+        requestType="sale"
+        modules={['email']}
+        alreadySubmitted
+        requestFullfilmentStatus={PENDING}
+        requiredIdentityPieces={1}
+        id="aaaaa"
+        emails={emailsDone}
+        phones={phonesDone}
+        addresses={addresses}
+        identity={{firstName: 'Julia', lastName: 'Roberts'}}
+        onContinue={action('continue')}
+        onConfirmEmail={action('confirm email')}
+        onConfirmPhone={action('confirm phone')}
+        onRemoveEmail={action('remove email')}
+        onRemovePhone={action('remove phone')}
+        onAddNewData={action('add new data')}
+      />
+    </Container>
+  ))
+  .add('Confirm Identity - Already submitted + fullfilled', () => (
+    <Container boxBackground="light-4" theme={theme} pad="large">
+      <ConfirmIdentity
+        requestType="sale"
+        modules={['email']}
+        alreadySubmitted
+        requestFullfilmentStatus={CONFIRMED}
+        requiredIdentityPieces={1}
         id="aaaaa"
         emails={emailsDone}
         phones={phonesDone}

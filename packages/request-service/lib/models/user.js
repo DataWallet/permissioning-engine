@@ -1,11 +1,9 @@
 import {query} from '@datawallet/common/node/postgres/query';
 
 import {STATUSES} from '@datawallet/constants/cosmos';
+import {PENDING} from '@datawallet/common/shared/request-service-statuses';
 import {postgresSchema} from '../config';
 import generateCode from '../helpers/code';
-
-export const PENDING = 'pending';
-export const CONFIRMED = 'confirmed';
 
 /**
  * @typedef {{

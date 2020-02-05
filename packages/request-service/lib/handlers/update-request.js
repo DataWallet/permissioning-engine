@@ -9,11 +9,8 @@ import {
 import {STATUSES, ACTIONS} from '@datawallet/constants/cosmos';
 // import {gmFakePrivateKey} from '@datawallet/common/utils/keys';
 
-import {
-  getUser as getRequest,
-  updateUserColumn,
-  CONFIRMED,
-} from '../models/user';
+import {CONFIRMED} from '@datawallet/common/shared/request-service-statuses';
+import {getUser as getRequest, updateUserColumn} from '../models/user';
 import sendEmail from '../helpers/email';
 import {
   // dataEmail,
@@ -144,6 +141,8 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
     accept();
     return;
   }
+
+  await updateUserColumn(requestId, 'date', new Date());
 
   request = await updateUserColumn(
     requestId,

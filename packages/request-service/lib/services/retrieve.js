@@ -17,6 +17,7 @@ export default async function retrieve(req, res) {
 
     const {
       requestType,
+      requestStatus,
       addresses,
       companyId,
       date,
@@ -28,6 +29,7 @@ export default async function retrieve(req, res) {
 
     res.status(200).json({
       requestType,
+      requestStatus,
       id,
       companyId,
       date,

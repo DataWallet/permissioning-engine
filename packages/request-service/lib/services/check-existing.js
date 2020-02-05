@@ -1,5 +1,6 @@
 import debug from 'debug';
-import {getUserByEmail, CONFIRMED} from '../models/user';
+import {CONFIRMED} from '@datawallet/common/shared/request-service-statuses';
+import {getUserByEmail} from '../models/user';
 import {sendRelevantEmail} from '../handlers/update-request';
 
 const log = debug('request-service:request');
