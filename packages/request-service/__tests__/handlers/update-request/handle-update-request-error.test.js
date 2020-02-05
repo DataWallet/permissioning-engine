@@ -26,11 +26,23 @@ test('error', async t => {
     .stub(userModel, 'getUser')
     .returns(Promise.resolve(request));
 
+  let firstCall = true;
   const updateUserColumn = sinon
     .stub(userModel, 'updateUserColumn')
-    .callsFake((requestId, column, status) => {
+    .callsFake((requestId, column, value) => {
+      if (firstCall) {
+        firstCall = false;
+        t.is(column, 'date');
+        t.true(value > request.date);
+
+        return Promise.resolve({
+          ...request,
+          date: value,
+        });
+      }
+
       t.is(column, 'request_fulfillment_status');
-      t.is(status, STATUSES.ERROR);
+      t.is(value, STATUSES.ERROR);
 
       return Promise.resolve({
         ...request,
