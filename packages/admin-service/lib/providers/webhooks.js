@@ -57,6 +57,7 @@ export async function saveSettings({userId, requestType, url}) {
  *    }
  * }
  * correlationId: string
+ * dueDate: Date
  * }} param0
  */
 async function handleRequest({
@@ -67,6 +68,7 @@ async function handleRequest({
   dataPoints,
   lookupData,
   correlationId,
+  dueDate,
 }) {
   const allSettings = await getSettings(companyId, 'webhooks');
 
@@ -87,6 +89,7 @@ async function handleRequest({
     userId,
     companyId,
     dataPoints,
+    dueDate,
   };
   const jwtOptions = {
     algorithm: 'ES512',
