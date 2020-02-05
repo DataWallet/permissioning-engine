@@ -3,7 +3,10 @@ import passport from 'passport';
 import isAfter from 'date-fns/isAfter';
 import {isUUID} from 'validator';
 
-import {DASHBOARD_FRONT_END_URL} from '@datawallet/constants/urls';
+import {
+  DASHBOARD_FRONT_END_URL,
+  NO_ACCOUNT_FRONT_END_URL,
+} from '@datawallet/constants/urls';
 import {PERMISSION_DRAFT_DEPLOY} from '@datawallet/common/utils/admin-dashboard-roles';
 import {send} from '@datawallet/bus-stop';
 import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
@@ -15,8 +18,10 @@ import {
   verifyPassword,
   requestPasswordResetToken,
   updateUser,
+  getAllByCompanyId as getUsers,
 } from '../models/user';
 import sendEmail from '../services/email';
+import {EMAIL_TYPES} from '../models/user-emails-sent';
 import {findByUserId} from '../models/company';
 import {getPermissionsByUserId} from '../models/permissions';
 
@@ -257,6 +262,27 @@ router.post('/join', async (req, res) => {
       error: `No user found with that token, did you already create an account with that token?`,
     });
     return;
+  }
+
+  const allUsers = await getUsers(user.companyId);
+  if (allUsers.length === 1) {
+    // user has just registerd a company
+    // send links to snippet, do not sell flow and DSR flow
+    const doNotSellFlowUrl = `${NO_ACCOUNT_FRONT_END_URL}/sale?cid=${user.companyId}`;
+    const dsrFlowUrl = `${NO_ACCOUNT_FRONT_END_URL}?cid=${user.companyId}`;
+
+    const company = await findByUserId(user.id);
+    await sendEmail({
+      userId: user.id,
+      type: EMAIL_TYPES.NEW_COMPANY,
+      subject: `Getting started with your ${company.name} datawallet`,
+      data: {
+        doNotSellFlowUrl,
+        dsrFlowUrl,
+        name,
+        adminDashboardUrl: DASHBOARD_FRONT_END_URL,
+      },
+    });
   }
 
   await updateUser(user.id, {
