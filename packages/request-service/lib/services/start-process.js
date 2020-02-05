@@ -48,7 +48,7 @@ export default async function startLookupProcess(req, res) {
     if (user.requestStatus === STATUSES.PENDING) {
       message = `is still awaiting to be fullfilled by the company ${user.companyId}`;
     } else {
-      message = `was resolved on ${user.date}`;
+      message = `was resolved on ${user.updatedAt}`;
     }
     res
       .status(403)

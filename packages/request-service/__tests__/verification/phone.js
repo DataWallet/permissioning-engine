@@ -10,7 +10,8 @@ test('data found', async t => {
   const request = {
     id: 'id',
     companyId: 'companyId',
-    date: new Date(),
+    createdAt: new Date(),
+    updatedAt: new Date(),
     status: 'pending',
     phones: [phone],
     emails: [],

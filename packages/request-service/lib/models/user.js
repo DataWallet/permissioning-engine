@@ -29,7 +29,8 @@ function createIdentity(id) {
  *  id: string
  *  companyId: string
  *  status: string
- *  date: number
+ *  createdAt: Date
+ *  updatedAt: Date
  *  emails: [Identity]
  *  phones: [Identity]
  *  addresses: [string]
@@ -50,7 +51,6 @@ const userDto = row => {
     id: row.id,
     companyId: row.company_id,
     status: row.status,
-    date: row.date,
     emails: row.emails,
     phones: row.phones,
     addresses: row.addresses,
@@ -58,6 +58,8 @@ const userDto = row => {
     requestStatus: row.request_fulfillment_status,
     requestType: row.request_type,
     error: row.error,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
   };
 };
 
@@ -87,7 +89,7 @@ export const getUserByEmail = async email => {
     `SELECT *
      FROM ${postgresSchema}users
      WHERE emails[1]->>'id' = $1
-     ORDER BY date DESC
+     ORDER BY created_at DESC
      LIMIT 1
     `,
     [email],
@@ -111,7 +113,7 @@ export async function createUser({
       (
         company_id,
         status,
-        date,
+        created_at,
         emails,
         phones,
         addresses,

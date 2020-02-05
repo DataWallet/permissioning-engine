@@ -20,7 +20,7 @@ function updateIdentity(userData, identity, code) {
   }
 
   state.status = CONFIRMED;
-  state.date = Date.now();
+  state.updatedAt = Date.now();
 
   update[index] = state;
 

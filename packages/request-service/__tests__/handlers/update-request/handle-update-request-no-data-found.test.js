@@ -18,7 +18,8 @@ test('no data found', async t => {
   const request = {
     id: 'id',
     companyId: 'companyId',
-    date: new Date(),
+    createdAt: new Date(),
+    updatedAt: new Date(),
     emails: [{id: 'emailId', status: 'confirmed'}],
     status: 'confirmed',
   };
@@ -32,12 +33,12 @@ test('no data found', async t => {
     .callsFake((requestId, column, value) => {
       if (firstCall) {
         firstCall = false;
-        t.is(column, 'date');
-        t.true(value > request.date);
+        t.is(column, 'updated_at');
+        t.true(value > request.updatedAt);
 
         return Promise.resolve({
           ...request,
-          date: value,
+          updatedAt: value,
         });
       }
 
