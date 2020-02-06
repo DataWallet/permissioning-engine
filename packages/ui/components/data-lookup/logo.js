@@ -2,14 +2,15 @@ import React from 'react';
 import {Box, Image} from 'grommet';
 import {string, shape} from 'prop-types';
 
-const Logo = ({logo, ...props}) => (
+const Logo = ({logo, size, ...props}) => (
   <Box
     background={logo.background}
-    round
-    width="240px"
-    height="153px"
+    round={size === 'small' ? '8px' : '18px'}
+    overflow="hidden"
     align="center"
     justify="center"
+    width={size === 'small' ? 'xsmall' : '240px'}
+    height="auto"
     {...props}
   >
     <Image
@@ -18,12 +19,13 @@ const Logo = ({logo, ...props}) => (
       width="240px"
       height="153px"
       fit="cover"
-      style={{borderRadius: '18px'}}
+      style={{width: '100%'}}
     />
   </Box>
 );
 
 Logo.propTypes = {
+  size: string.isRequired,
   logo: shape({
     background: string,
     image: string,

@@ -1,5 +1,6 @@
 import theme from '@datawallet/ui/theme';
-import logo2x from './dw-logo@2x.png';
+// eslint-disable-next-line import/no-webpack-loader-syntax, import/no-unresolved
+import logo from '!url-loader!./io.svg';
 
 export const differentTheme = theme({
   primary: 'turquoise',
@@ -8,8 +9,8 @@ export const differentTheme = theme({
     color: 'light-2',
   },
   logo: {
-    image: logo2x,
-    background: 'turquoise',
+    image: logo,
+    background: 'transparent',
   },
 });
 
@@ -18,8 +19,8 @@ export default theme({
   primary: '#17A589',
   accent: '#17A589',
   logo: {
-    image: logo2x,
-    background: '#17A589',
+    image: logo,
+    background: 'transparent',
   },
   background: {
     color: 'light-2',

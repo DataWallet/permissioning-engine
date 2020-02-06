@@ -13,7 +13,11 @@ const SelectRequestTypeScreen = ({onContinueClick, defaultRequestType}) => {
   const [requestType, setRequestType] = useState(defaultRequestType);
 
   return (
-    <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
+    <Box
+      width="606px"
+      alignSelf="center"
+      pad={{top: '96px', horizontal: 'large'}}
+    >
       <RoundedBox
         withShadow={false}
         headerRender={() => (

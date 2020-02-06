@@ -199,7 +199,11 @@ const RequestForm = ({
   }
 
   return (
-    <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
+    <Box
+      width="606px"
+      alignSelf="center"
+      pad={{top: '96px', horizontal: 'large'}}
+    >
       <Header requestType={requestType} privacyUrl={privacyUrl} />
 
       {modules.includes('email') && (

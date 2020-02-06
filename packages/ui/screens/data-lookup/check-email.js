@@ -7,7 +7,11 @@ import EmailShortcuts from '../../components/data-lookup/email-shortcuts';
 
 const CheckEmail = ({email, helpUrl}) => {
   return (
-    <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
+    <Box
+      width="606px"
+      alignSelf="center"
+      pad={{top: '96px', horizontal: 'large'}}
+    >
       <RoundedBox
         withShadow={false}
         headerRender={() => (
