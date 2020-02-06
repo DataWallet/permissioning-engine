@@ -9,8 +9,11 @@ const learnMoreBtn = css`
     justify-content: space-between;
   }
 
-  .dw--btn {
-    color: black;
+  @media screen and (max-width: 900px) {
+    .dw--btn {
+      margin-top: 1rem;
+      width: 100%;
+    }
   }
 `;
 
