@@ -95,7 +95,7 @@ function DataPointGroups({
   const handleSelectChange = (values, {name}) => {
     setForm(
       R.mergeLeft({
-        [name]: values,
+        [name]: values || [],
       }),
     );
   };

@@ -1,220 +1,113 @@
+/* eslint-disable consistent-return */
 import * as R from 'ramda';
+import isObject from 'lodash/isObject';
+import {
+  EDITED,
+  ADDED,
+  UNCHANGED,
+  DELETED,
+} from '@datawallet/constants/diff-types';
 
-const displayOrderEdited = ({id, prevDataDisplayOrder, dataDisplayOrder}) => {
-  if (!prevDataDisplayOrder || !dataDisplayOrder) {
-    return [];
+const compareValues = (value1, value2) => {
+  if (value1 === value2) {
+    return UNCHANGED;
   }
-  const prevIndex = prevDataDisplayOrder.indexOf(id);
-  const currentIndex = dataDisplayOrder.indexOf(id);
-  if (prevIndex !== currentIndex) {
-    return [prevIndex + 1, currentIndex + 1];
+  if (value1 === undefined || value2 === undefined) {
+    return undefined;
   }
-  return [];
+  return EDITED;
+};
+const deepDiffMapper = (obj1, obj2) => {
+  if (!isObject(obj1) || !isObject(obj2)) {
+    const type = compareValues(obj1, obj2);
+    if (type === undefined) return;
+    return {
+      type,
+      newData: obj2,
+      previousData: obj1,
+    };
+  }
+
+  if (Array.isArray(obj1) || Array.isArray(obj2)) {
+    const lenDiff = obj1.length !== obj2.length;
+    const diff = R.difference(obj1, obj2);
+    const type = lenDiff || diff.length > 0 ? EDITED : UNCHANGED;
+    return {
+      type,
+      newData: obj2,
+      previousData: obj1,
+    };
+  }
+
+  const diff = {};
+  Object.keys(obj1).forEach(key => {
+    const value2 = obj2[key];
+    diff[key] = deepDiffMapper(obj1[key], value2);
+  });
+  Object.keys(obj2).forEach(key => {
+    if (diff[key] !== undefined) {
+      return;
+    }
+    diff[key] = deepDiffMapper(undefined, obj2[key]);
+  });
+
+  const edited = x => R.any(d => x[d] && x[d].type === EDITED)(R.keys(diff));
+  return {type: edited(diff) ? EDITED : UNCHANGED, ...diff};
 };
 
-export function itemsDiff({
-  prevItems,
-  items,
-  prevDataDisplayOrder,
-  dataDisplayOrder,
-  nestedListKeys = null,
-}) {
-  const diff = [];
-  prevItems.map(
-    ({
-      id,
-      title,
-      description,
-      ccpaPITag,
-      externalId,
-      requiredMessage,
-      buyers,
-      shares,
-      ...prevItem
-    }) => {
-      const currentItem = items[id];
-      if (currentItem) {
-        let edited =
-          title !== currentItem.title ||
-          description !== currentItem.description ||
-          ccpaPITag !== currentItem.ccpaPITag ||
-          requiredMessage !== currentItem.requiredMessage ||
-          externalId !== currentItem.externalId;
-        if (currentItem.buyers || currentItem.shares) {
-          edited =
-            edited ||
-            R.difference(currentItem.buyers, buyers || []).length > 0 ||
-            R.difference(currentItem.shares, shares || []).length > 0;
-        }
-
-        const displayOrderIndex = displayOrderEdited({
-          currentId: currentItem.id,
-          prevDataDisplayOrder,
-          dataDisplayOrder,
-          id,
-        });
-
-        let prevNestedList = [];
-        let nestedList = [];
-        let nestedListDiff = {};
-
-        if (nestedListKeys) {
-          nestedListKeys.map(key => {
-            prevNestedList = R.pluck('id', prevItem[key] || []);
-            nestedList = R.pluck('id', currentItem[key] || []);
-            nestedListDiff = {
-              [key]: {
-                [`prev${key.charAt(0).toUpperCase()}${key.substr(
-                  1,
-                )}`]: prevNestedList,
-                [key]: nestedList,
-              },
-            };
-            return undefined;
-          });
-        }
-
-        const hasChangedDataSources =
-          nestedListDiff.dataSources &&
-          (prevNestedList.length !== nestedList.length ||
-            R.difference(prevNestedList, nestedList).length > 0);
-        const hasChangedBusinessCategories =
-          nestedListDiff.businessCategories &&
-          (prevNestedList.length !== nestedList.length ||
-            R.difference(prevNestedList, nestedList).length > 0);
-
-        if (
-          edited ||
-          displayOrderIndex.length > 0 ||
-          hasChangedDataSources ||
-          hasChangedBusinessCategories
-        ) {
-          diff.push({
-            type: 'EDIT',
-            title: currentItem.title,
-            description: currentItem.description,
-            prevTitle: title,
-            prevDescription: description,
-            ccpaPITag: currentItem.ccpaPITag,
-            externalId: currentItem.externalId,
-            requiredMessage: currentItem.requiredMessage,
-            prevCcpaPITag: ccpaPITag,
-            prevExternalId: externalId,
-            prevRequiredMessage: requiredMessage,
-            buyers: currentItem.buyers,
-            shares: currentItem.shares,
-            prevBuyers: buyers,
-            prevShares: shares,
-            displayOrderIndex,
-            id,
-            ...nestedListDiff,
-          });
-        }
-      } else {
-        diff.push({
-          type: 'DELETE',
-          title,
-          description,
-          id,
-        });
-      }
-      return undefined;
-    },
-  );
-
-  const addedItemIds = R.difference(
-    R.keys(items),
-    R.map(c => c.id, prevItems),
-  );
-
-  const addedItems = addedItemIds.map(c => ({
-    type: 'ADDED',
-    ...items[c],
-    prevBuyers: [],
-    prevShares: [],
-  }));
-
-  return diff.concat(addedItems);
-}
-
-function isUseCaseEdited({
-  prevUseCase,
-  useCase,
-  prevDataDisplayOrder,
-  dataDisplayOrder,
-}) {
-  const prevUseCaseWithoutDPG = R.omit(['dataPointGroups'], prevUseCase);
-  const keys = R.keys(prevUseCaseWithoutDPG);
-  let edited = R.any(k => prevUseCaseWithoutDPG[k] !== useCase[k], keys);
-
-  const prevDPGIds = prevUseCase.dataPointGroups.map(dpg => dpg.id);
-  const DPGIds = useCase.dataPointGroups.map(dpg => dpg.id);
-
-  const displayOrderIndex = displayOrderEdited({
-    id: prevUseCase.id,
-    prevDataDisplayOrder,
-    dataDisplayOrder,
-  });
-
-  edited =
-    edited ||
-    prevDPGIds.length !== DPGIds.length ||
-    R.difference(prevDPGIds, DPGIds).length > 0 ||
-    displayOrderIndex.length > 0;
-
-  return {edited, displayOrderIndex};
-}
-
-export function useCaseDiff({
-  prevUseCases,
-  useCases,
-  useCaseCategories,
-  prevUseCaseCategories,
-}) {
-  const diff = [];
-  prevUseCases.map(prevUseCase => {
-    const useCase = useCases[prevUseCase.id];
-    if (useCase) {
-      const currentCategory = useCaseCategories[useCase.useCaseCategoryId];
-      const prevCategory = prevUseCaseCategories.find(
-        c => c.id === useCase.useCaseCategoryId,
-      );
-      const {edited, displayOrderIndex} = isUseCaseEdited({
-        prevUseCase,
-        useCase,
-        prevDataDisplayOrder: prevCategory.useCasesDisplayOrder,
-        dataDisplayOrder: currentCategory.useCasesDisplayOrder,
-      });
-      if (edited || displayOrderIndex[0] !== displayOrderIndex[1]) {
-        diff.push({
-          type: 'EDIT',
-          edit: useCase,
-          original: prevUseCase,
-          displayOrderIndex,
-        });
-      }
-    } else {
-      diff.push({
-        type: 'DELETE',
-        original: prevUseCase,
-        edit: prevUseCase,
-      });
+const diffObjectMap = (type, obj1) => {
+  return (obj =>
+    R.pipe(
+      R.keys,
+      R.map(key => ({[key]: {newData: obj[key]}})),
+      R.mergeAll,
+    )(obj))(obj1);
+};
+export function genericDiff(sortedFirstArr, sortedSecondArr = []) {
+  const diff = sortedSecondArr.map((obj1, index) => {
+    const obj2 = sortedFirstArr.find(a => a.id === obj1.id);
+    const idx = sortedFirstArr.findIndex(a => a.id === obj1.id);
+    const displayOrderDiff = {
+      type: UNCHANGED,
+      newData: idx + 1,
+      previousData: index + 1,
+    };
+    if (idx !== index) {
+      displayOrderDiff.type = EDITED;
     }
-    return undefined;
+    const deepDiff = deepDiffMapper(obj1, obj2);
+    if (!deepDiff) return;
+    if (displayOrderDiff.type === EDITED) {
+      deepDiff.type = EDITED;
+    }
+    return {
+      displayOrderDiff,
+      ...deepDiff,
+    };
   });
 
-  const addedUseCasesIds = R.difference(
-    R.keys(useCases),
-    R.map(c => c.id, prevUseCases),
+  const addedArr = R.differenceWith(
+    (x, y) => x.id === y.id,
+    sortedFirstArr,
+    sortedSecondArr,
   );
-
-  const addedUseCases = addedUseCasesIds.map(c => ({
-    type: 'ADDED',
-    original: useCases[c],
-    edit: useCases[c],
+  const addedDiff = addedArr.map(d => ({
+    type: ADDED,
+    ...diffObjectMap(ADDED, d, {}),
+  }));
+  const deletedArr = R.differenceWith(
+    (x, y) => x.id === y.id,
+    sortedSecondArr,
+    sortedFirstArr,
+  );
+  const deletedDiff = deletedArr.map(d => ({
+    type: DELETED,
+    ...diffObjectMap(DELETED, d, {}),
   }));
 
-  return diff.concat(addedUseCases);
+  diff.push(...addedDiff, ...deletedDiff);
+  const formattedDiff = R.filter(x => x && x.type !== UNCHANGED);
+  return formattedDiff(diff);
 }
 
 export function objectDiff({prevObject, object}) {

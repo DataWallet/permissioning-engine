@@ -1,3 +1,4 @@
+/* eslint-disable no-return-assign */
 import React, {useState, useEffect, useCallback} from 'react';
 import {Route, Redirect} from 'react-router-dom';
 import {withRouter} from 'react-router';
@@ -10,11 +11,7 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import ListView from '@datawallet/ui/screens/admin/versions/list-view';
 import Deploy from '@datawallet/ui/screens/admin/versions/draft-diff';
 
-import {
-  itemsDiff,
-  useCaseDiff as ucDiff,
-  objectDiff,
-} from '../../utils/versions-diff';
+import {objectDiff, genericDiff} from '../../utils/versions-diff';
 
 import Company from '../../state/company';
 import UseCaseState from '../../state/use-cases';
@@ -35,6 +32,7 @@ const DEFAULT_DIFF = {
   personalization: {},
   settings: {},
 };
+
 const DEFAULT_DRAFT_JSON = {};
 function DeployContainer({match: {params}, history: {push: redirect}}) {
   const {notify} = Notification.useContainer();
@@ -114,41 +112,85 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
       settings: prevSettings,
     } = currentDraft.draftJson || {};
 
-    const categoriesDiff = itemsDiff({
-      prevItems: prevCategories || [],
-      items: categories || {},
-      prevDataDisplayOrder: prevDataDisplayOrder
-        ? prevDataDisplayOrder.useCaseCategories
-        : [],
-      dataDisplayOrder: dataDisplayOrder
-        ? dataDisplayOrder.useCaseCategories
-        : [],
+    const sortItemsByDisplayOrder = ({
+      items,
+      prevItems,
+      displayOrder,
+      prevDisplayOrder,
+      itemName,
+    }) => {
+      const itemsDisplayOrder = (displayOrder || {})[itemName] || [];
+      const prevItemsDisplayOrder = (prevDisplayOrder || {})[itemName] || [];
+      const sortedItems = itemsDisplayOrder.map(d => items[d]);
+      const sortedPreviousItems = prevItemsDisplayOrder.map(d =>
+        prevItems.find(c => c.id === d),
+      );
+      return {sortedItems, sortedPreviousItems};
+    };
+
+    const {
+      sortedItems: sortedCategories,
+      sortedPreviousItems: sortedPreviousCategories,
+    } = sortItemsByDisplayOrder({
+      items: categories,
+      prevItems: prevCategories,
+      displayOrder: dataDisplayOrder,
+      prevDisplayOrder: prevDataDisplayOrder,
+      itemName: 'useCaseCategories',
     });
-    const dataPointGroupsDiff = itemsDiff({
-      prevItems: prevDataPointGroups || [],
-      items: dataPointGroups || {},
-      prevDataDisplayOrder: prevDataDisplayOrder
-        ? prevDataDisplayOrder.dataPointGroups
-        : [],
-      dataDisplayOrder: dataDisplayOrder
-        ? dataDisplayOrder.dataPointGroups
-        : [],
-      nestedListKey: ['dataSources', 'businessCategories'],
+
+    const categoriesDiff = genericDiff(
+      sortedCategories,
+      sortedPreviousCategories,
+    );
+    const {
+      sortedItems: sortedDPGs,
+      sortedPreviousItems: sortedPreviousDPGs,
+    } = sortItemsByDisplayOrder({
+      items: dataPointGroups,
+      prevItems: prevDataPointGroups,
+      displayOrder: dataDisplayOrder,
+      prevDisplayOrder: prevDataDisplayOrder,
+      itemName: 'dataPointGroups',
     });
-    const dataSourcesDiff = itemsDiff({
-      prevItems: prevDataSources || [],
-      items: dataSources || {},
-      prevDataDisplayOrder: prevDataDisplayOrder
-        ? prevDataDisplayOrder.dataSources
-        : [],
-      dataDisplayOrder: dataDisplayOrder ? dataDisplayOrder.dataSources : [],
+    const dataPointGroupsDiff = genericDiff(sortedDPGs, sortedPreviousDPGs);
+    const {
+      sortedItems: sortedDataSources,
+      sortedPreviousItems: sortedPreviousDataSources,
+    } = sortItemsByDisplayOrder({
+      items: dataSources,
+      prevItems: prevDataSources,
+      displayOrder: dataDisplayOrder,
+      prevDisplayOrder: prevDataDisplayOrder,
+      itemName: 'dataSources',
     });
-    const useCasesDiff = ucDiff({
-      prevUseCases: (prevUseCases || []).map(uc => R.omit(['name'], uc)),
-      useCases: allUseCases || {},
-      useCaseCategories: categories,
-      prevUseCaseCategories: prevCategories,
+    const dataSourcesDiff = genericDiff(
+      sortedDataSources,
+      sortedPreviousDataSources,
+    );
+    const sortedUseCasesObj = {};
+    const sortedPreviousUseCasesObj = {};
+    sortedCategories.forEach(
+      c =>
+        (sortedUseCasesObj[c.id] = c.useCasesDisplayOrder.map(
+          ucId => allUseCases[ucId],
+        )),
+    );
+    sortedPreviousCategories.forEach(
+      c =>
+        (sortedPreviousUseCasesObj[c.id] = c.useCasesDisplayOrder.map(ucId =>
+          prevUseCases.find(uc => uc.id === ucId),
+        )),
+    );
+
+    const useCasesDiffs = R.keys(sortedUseCasesObj).map(key => {
+      return genericDiff(
+        sortedUseCasesObj[key],
+        sortedPreviousUseCasesObj[key],
+      );
     });
+
+    const useCasesDiff = R.flatten(useCasesDiffs);
     const personalizationDiff = objectDiff({
       prevObject: prevPersonalization || {},
       object: company && company.personalization,
@@ -235,6 +277,7 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
         diff={diff}
         draftJson={draftJson}
         dataDisplayOrder={dataDisplayOrder}
+        businessCategories={businessCategories}
         onDeployClick={onDeploy}
         deploying={fetchingDraft}
         ready={!fetchingEverything}
