@@ -67,6 +67,9 @@ export async function getWaitingActions({companyId, action}) {
 }
 
 export async function deleteWaitingActions({correlationIds}) {
+  if (correlationIds.length === 0) {
+    return;
+  }
   await query(
     `
     DELETE FROM ${postgresSchema}waiting_actions
