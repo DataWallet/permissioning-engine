@@ -152,7 +152,7 @@ header .navbar-brand img {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -100%;
+  left: -80%;
   top: -0.9rem;
 }
 
@@ -177,6 +177,7 @@ header .navbar-brand span {
 @media (min-width: 768px) {
   header .navbar-brand span {
     color: #ced4da;
+    text-shadow: #565656 1px 1px 1px;
   }
 }
 
@@ -779,7 +780,7 @@ header .navbar .cta-btn a:hover {
   line-height: 1.5;
   font-weight: 300;
   color: white;
-  text-shadow: #000000 1px 1px 4px;
+  text-shadow: #565656 1px 1px 4px;
 }
 
 .owl-carousel.home-slider .slider-item .slider-text a,
