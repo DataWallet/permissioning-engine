@@ -160,6 +160,10 @@ header .navbar-brand.absolute {
   position: absolute;
 }
 
+header .navbar-nav {
+  align-items: flex-end;
+}
+
 @media (max-width: 991px) {
   header .navbar-brand.absolute {
     position: relative;
@@ -946,9 +950,13 @@ header .navbar .cta-btn a:hover {
   background-color: #f8f9fa;
   left: 0;
   position: absolute;
+  -o-transform: skewY(-6deg);
+  -moz-transform: skewY(-6deg);
   -webkit-transform: skewY(-6deg);
   -ms-transform: skewY(-6deg);
   transform: skewY(-6deg);
+  -o-transform-origin: top left;
+  -moz-transform-origin: top left;
   -webkit-transform-origin: top left;
   -ms-transform-origin: top left;
   transform-origin: top left;
@@ -1913,4 +1921,40 @@ header .navbar .cta-btn a:hover {
 
 .mt-mega {
   margin-top: 10rem;
+}
+
+
+/* ultra wide */
+@media (min-width: 2000px) {
+  .slider-wrap:after {
+    -o-transform: none;
+    -moz-transform: none;
+    -webkit-transform: none;
+    -ms-transform: none;
+    transform: none;
+    -o-transform-origin: initial;
+    -moz-transform-origin: initial;
+    -webkit-transform-origin: initial;
+    -ms-transform-origin: initial;
+    transform-origin: initial;
+    bottom: -100px
+  }
+
+  .bottom-slant-gray:after {
+    -o-transform: none;
+    -moz-transform: none;
+    -webkit-transform: none;
+    -ms-transform: none;
+    transform: none;
+    -o-transform-origin: initial;
+    -moz-transform-origin: initial;
+    -webkit-transform-origin: initial;
+    -ms-transform-origin: initial;
+    transform-origin: initial;
+    bottom: -50px
+  }
+
+  .site-footer:before {
+    display: none;
+  }
 }
