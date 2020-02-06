@@ -1,13 +1,5 @@
 import React, {useContext} from 'react';
-import {
-  func,
-  string,
-  arrayOf,
-  oneOf,
-  bool,
-  shape,
-  instanceOf,
-} from 'prop-types';
+import {func, string, arrayOf, oneOf, bool, shape} from 'prop-types';
 import styled from 'styled-components';
 import {Box, Button, ThemeContext, Image} from 'grommet';
 import {NavLink} from 'react-router-dom';
@@ -74,7 +66,7 @@ export default function MenuItems({
   email,
   companyName,
   items,
-  disabledItems,
+  profileItems,
   onDisabledItemClick,
 }) {
   const {global: globalTheme} = useContext(ThemeContext);
@@ -160,7 +152,7 @@ export default function MenuItems({
             <ProfileButton
               email={email}
               companyName={companyName}
-              disabledItems={disabledItems}
+              items={profileItems}
               onDisabledItemClick={onDisabledItemClick}
             />
           </MenuBox>
@@ -197,23 +189,25 @@ MenuItems.defaultProps = {
   email: '',
   companyName: '',
   items: [],
-  disabledItems: new Set(),
+  profileItems: [],
   onDisabledItemClick: () => {},
 };
+
+const itemShape = arrayOf(
+  shape({
+    textDefault: string,
+    textId: string,
+    to: string,
+    disabled: oneOf(bool, undefined),
+  }),
+);
 
 MenuItems.propTypes = {
   size: string.isRequired,
   onCloseMenu: func,
   email: string,
   companyName: string,
-  items: arrayOf(
-    shape({
-      textDefault: string,
-      textId: string,
-      to: string,
-      disabled: oneOf(bool, undefined),
-    }),
-  ),
+  items: itemShape,
+  profileItems: itemShape,
   onDisabledItemClick: func,
-  disabledItems: instanceOf(Set),
 };

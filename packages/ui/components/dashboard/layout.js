@@ -8,7 +8,7 @@ export default function Layout({
   email,
   children,
   menuItems,
-  disabledItems,
+  profileItems,
   onDisabledItemClick,
 }) {
   return (
@@ -17,7 +17,7 @@ export default function Layout({
         email={email}
         companyName={companyName}
         items={menuItems}
-        disabledItems={disabledItems}
+        profileItems={profileItems}
         onDisabledItemClick={onDisabledItemClick}
       />
       {children}

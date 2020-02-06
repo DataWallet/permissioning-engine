@@ -77,11 +77,6 @@ function App({intl}) {
 
   const withLayout = Component => {
     return props => {
-      const disabledItems =
-        company && company.planId === PLAN_IDS.TIER_1
-          ? new Set(['privacy-settings'])
-          : new Set();
-
       return (
         <Layout
           email={user && user.email}
@@ -131,7 +126,29 @@ function App({intl}) {
               textDefault: 'Activity',
             },
           ]}
-          disabledItems={disabledItems}
+          profileItems={[
+            {
+              textId: 'menu.profile-button.account-settings',
+              textDefault: 'Account Settings',
+              to: '/settings/account',
+            },
+            {
+              textId: 'menu.profile-button.company-settings',
+              textDefault: 'Company Settings',
+              to: '/settings/company',
+            },
+            {
+              textId: 'menu.profile-button.privacy-settings',
+              textDefault: 'Privacy Settings',
+              to: '/settings/privacy',
+              disabled: company && company.planId === PLAN_IDS.TIER_1,
+            },
+            {
+              textId: 'menu.profile-button.logout',
+              textDefault: 'Log out',
+              to: '/logout',
+            },
+          ]}
           onDisabledItemClick={() => setShowUpgradeModal(true)}
         >
           <Component {...props} />
