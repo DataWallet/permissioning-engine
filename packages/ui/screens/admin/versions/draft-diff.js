@@ -1,6 +1,7 @@
 /* eslint-disable react/forbid-prop-types */
 import React, {useState, useEffect} from 'react';
 import PropTypes from 'prop-types';
+import * as R from 'ramda';
 import {Box, Keyboard, Markdown} from 'grommet';
 import draftTransformer from '@datawallet/common/shared/admin-draft-transformer';
 import PureDataComponent from '../../../components/pure-data-component';
@@ -8,9 +9,9 @@ import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import TextArea from '../../../components/text-area';
 import UseCaseDiffBox from './use-case-diff-box';
-import DefaultDiffBox from './default-diff-box';
 import DataPointsGroupDiffBox from './data-points-group-diff-box';
 import DataSourceDiffBox from './data-source-diff-box';
+import UseCaseCategoryDiffBox from './category-diff-box';
 import PersonalizationDiffBox from './personalization-diff-box';
 import CompanySettingsDiffBox from './company-settings-diff-box';
 import ConfirmModal from '../../../modals/confirm';
@@ -23,11 +24,14 @@ const DEFAULT_DRAFT_ERRORS = {
   dataPointGroups: {},
 };
 
+const EXCLUDED_KEYS = ['id', 'title'];
+
 export default function Diff({
   description,
   diff,
   draftJson,
   dataDisplayOrder,
+  businessCategories,
   onInputChange,
   onDeployClick,
   deploying,
@@ -126,7 +130,6 @@ export default function Diff({
   const hasErrors = Object.keys(draftErrors).some(
     key => Object.keys(draftErrors[key]).length > 0,
   );
-
   return (
     <Box>
       <Box
@@ -180,38 +183,27 @@ export default function Diff({
               <Box pad={{vertical: 'medium'}}> There are no changes.</Box>
             )}
             <PureDataComponent
-              data={diff.useCases}
-              errors={draftErrors.useCases}
-            >
-              {diff.useCases.map(c => (
-                <UseCaseDiffBox
-                  {...c}
-                  errors={draftErrors.useCases[c.original.id]}
-                />
-              ))}
-            </PureDataComponent>
-            <PureDataComponent
               data={diff.categories}
               errors={draftErrors.categories}
             >
               {diff.categories.map(c => (
-                <DefaultDiffBox
-                  dataType="use case category"
-                  diff={c}
-                  errors={draftErrors.categories[c.id]}
+                <UseCaseCategoryDiffBox
+                  diff={R.omit(EXCLUDED_KEYS, c)}
+                  errors={draftErrors.categories[c.id.newData]}
                 />
               ))}
             </PureDataComponent>
             <PureDataComponent
               data={diff.dataPointGroups}
-              errors={draftErrors.dataPointGroups}
+              errors={draftErrors.categories}
             >
               {diff.dataPointGroups.map(c => (
                 <DataPointsGroupDiffBox
-                  diff={c}
-                  errors={draftErrors.dataPointGroups[c.id]}
+                  diff={R.omit(EXCLUDED_KEYS, c)}
+                  dataType="data points group"
+                  errors={draftErrors.dataPointGroups[c.id.newData]}
                   dataSources={diff.dataSources}
-                  businessCategories={diff.businessCategories}
+                  businessCategories={businessCategories}
                 />
               ))}
             </PureDataComponent>
@@ -221,8 +213,20 @@ export default function Diff({
             >
               {diff.dataSources.map(c => (
                 <DataSourceDiffBox
-                  diff={c}
-                  errors={draftErrors.dataSources[c.id]}
+                  diff={R.omit(EXCLUDED_KEYS, c)}
+                  dataType="data source"
+                  errors={draftErrors.dataSources[c.id.newData]}
+                />
+              ))}
+            </PureDataComponent>
+            <PureDataComponent
+              data={diff.useCases}
+              errors={draftErrors.useCases}
+            >
+              {diff.useCases.map(c => (
+                <UseCaseDiffBox
+                  diff={R.omit(EXCLUDED_KEYS, c)}
+                  errors={draftErrors.useCases[c.id.newData]}
                 />
               ))}
             </PureDataComponent>
@@ -313,6 +317,7 @@ Diff.propTypes = {
     dataPointGroups: PropTypes.array,
     dataSources: PropTypes.array,
   }),
+  businessCategories: PropTypes.arrayOf(PropTypes.object).isRequired,
   onInputChange: PropTypes.func.isRequired,
   onDeployClick: PropTypes.func.isRequired,
   deploying: PropTypes.bool,

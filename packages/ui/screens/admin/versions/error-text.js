@@ -7,7 +7,6 @@ const ErrorText = ({children}) =>
     <Text
       wordBreak="break-all"
       weight={500}
-      size="large"
       color="alert"
       margin={{top: 'small'}}
     >
