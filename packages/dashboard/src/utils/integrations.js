@@ -125,15 +125,3 @@ export const DATA_REQUESTS_INTEGRATIONS = {
     srcSet: integrationImages.slack,
   },
 };
-
-export const DO_NOT_SELL_INTEGRATIONS = {
-  trello: {
-    name: 'Trello',
-    apiName: 'trello',
-    description:
-      'Sync your customers do not sell requests between Datawallet and Trello with this power-up.',
-    highlighted: false,
-    partner: false,
-    srcSet: integrationImages.trello,
-  },
-};

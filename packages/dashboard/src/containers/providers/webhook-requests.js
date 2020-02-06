@@ -11,6 +11,7 @@ import {
   DeletionRequests,
   LookupRequests,
   DownloadRequests,
+  DoNotSellRequests,
 } from '@datawallet/ui/components/dashboard/integrations/data-request/providers/webhooks';
 import User from '../../state/user';
 import Company from '../../state/company';
@@ -59,6 +60,7 @@ function WebhooksProvider({match: {params}, onSave, onRemove}) {
     [ACTIONS.DOWNLOAD]: DownloadRequests,
     [ACTIONS.DELETE]: DeletionRequests,
     [ACTIONS.LOOKUP]: LookupRequests,
+    [ACTIONS.DO_NOT_SELL]: DoNotSellRequests,
   };
 
   let payloadStr = '';
@@ -70,6 +72,9 @@ function WebhooksProvider({match: {params}, onSave, onRemove}) {
     payloadStr += `
   "dataPoints": <object[]>,
   "dataUploadUrl": <string>,`;
+  } else if (requestType === ACTIONS.DO_NOT_SELL) {
+    payloadStr += `
+  "dataPoints": <object[]>,`;
   }
 
   const PAYLOAD_EXAMPLE = `\`\`\`json

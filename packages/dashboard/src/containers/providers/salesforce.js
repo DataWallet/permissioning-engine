@@ -8,6 +8,7 @@ import {
   DeletionRequests,
   LookupRequests,
   DownloadRequests,
+  DoNotSellRequests,
 } from '@datawallet/ui/components/dashboard/integrations/data-request/providers/salesforce';
 import User from '../../state/user';
 import Salesforce from '../../state/providers/salesforce';
@@ -117,6 +118,7 @@ function SalesforceProvider({match: {params}, onSave, onRemove}) {
     [ACTIONS.DOWNLOAD]: DownloadRequests,
     [ACTIONS.DELETE]: DeletionRequests,
     [ACTIONS.LOOKUP]: LookupRequests,
+    [ACTIONS.DO_NOT_SELL]: DoNotSellRequests,
   };
 
   return (

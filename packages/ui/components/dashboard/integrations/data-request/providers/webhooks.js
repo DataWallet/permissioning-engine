@@ -268,3 +268,77 @@ LookupRequests.propTypes = {
   generatedFailureURL: string.isRequired,
   companyName: string.isRequired,
 };
+
+const DoNotSellBaseId = `integrations.providers.webhooks.do-not-sell`;
+export function DoNotSellRequests({
+  generatedSuccessURL,
+  userChosenURL,
+  onChangeURL,
+  payloadExample,
+  inputError,
+}) {
+  return (
+    <Box>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${DoNotSellBaseId}.select-board-title`}
+          defaultMessage="Setup __do not sell requests__ webhook"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${DoNotSellBaseId}.select-board-description`}
+          defaultMessage="Choose which URL you’d like us to `POST` do not sell requests to."
+          as={Markdown}
+        />
+        <Box pad={{top: 'medium'}}>
+          <FormField
+            placeholder={
+              userChosenURL ? 'Do not sell requests' : 'http://example.com'
+            }
+            value={userChosenURL}
+            onChange={event => onChangeURL(event.target.value)}
+            error={inputError}
+          />
+        </Box>
+      </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${DoNotSellBaseId}.select-initial-column-title`}
+          defaultMessage="This is the payload that will be sent to your chosen URL"
+          as={Markdown}
+        />
+        <Box pad={{top: 'medium'}}>
+          <CodeSnippet code={payloadExample} />
+        </Box>
+      </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${DoNotSellBaseId}.select-final-column-title`}
+          defaultMessage="Copy the __acknowledged__ url to ping back"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${DoNotSellBaseId}.select-final-column-description`}
+          defaultMessage="`POST` this URL to indicate that you have honored the users do not sell request. Datawallet will automatically notify the user."
+          as={Markdown}
+        />
+        <Box pad={{top: 'medium'}}>
+          <ClipboardField value={`${generatedSuccessURL}/deleted`} readOnly />
+        </Box>
+      </Section>
+    </Box>
+  );
+}
+
+DoNotSellRequests.defaultProps = DownloadRequests.defaultProps;
+DoNotSellRequests.propTypes = DownloadRequests.propTypes;

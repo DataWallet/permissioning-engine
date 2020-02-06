@@ -14,7 +14,3 @@ export const permissions = {
   webhooks: webhookPermissions,
   hubspot,
 };
-
-export const sale = {
-  trello,
-};
