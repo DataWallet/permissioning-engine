@@ -1,11 +1,11 @@
 import React, {useState} from 'react';
-import {string} from 'prop-types';
+import {string, array} from 'prop-types';
 import {Box, ResponsiveContext, Layer} from 'grommet';
 
 import MenuButton from './button';
 import MenuItems from './items';
 
-export default function Menu({email, companyName}) {
+export default function Menu({email, companyName, items}) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -29,12 +29,18 @@ export default function Menu({email, companyName}) {
                   onCloseMenu={() => setIsOpen(false)}
                   email={email}
                   companyName={companyName}
+                  items={items}
                 />
               </Layer>
             )}
           </Box>
         ) : (
-          <MenuItems size={size} email={email} companyName={companyName} />
+          <MenuItems
+            size={size}
+            email={email}
+            companyName={companyName}
+            items={items}
+          />
         )
       }
     </ResponsiveContext.Consumer>
@@ -43,9 +49,11 @@ export default function Menu({email, companyName}) {
 Menu.defaultProps = {
   email: '',
   companyName: '',
+  items: [],
 };
 
 Menu.propTypes = {
   email: string,
   companyName: string,
+  items: array, // eslint-disable-line react/forbid-prop-types
 };

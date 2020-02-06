@@ -1,11 +1,12 @@
-import React, {useContext} from 'react';
-import {func, string} from 'prop-types';
+import React, {useContext, useState} from 'react';
+import {func, string, arrayOf, oneOf, bool} from 'prop-types';
 import styled from 'styled-components';
 import {Box, Button, ThemeContext, Image} from 'grommet';
 import {NavLink} from 'react-router-dom';
 import MenuButton from './button';
 import FormattedText from '../../formatted-text';
 import ProfileButton from './profile-button';
+import UpgradeModal from '../../../modals/dashboard/upgrade';
 
 const HelpBox = styled(Box)`
   transition: background ease 0.3s;
@@ -40,6 +41,10 @@ const Shadow = styled.div`
   }
 `;
 
+const DisabledMenuItem = styled.div`
+  opacity: 0.3;
+`;
+
 const MenuLink = styled(NavLink)`
   span {
     color: ${props => props.theme.global.colors['dark-2']};
@@ -55,13 +60,16 @@ const MenuLink = styled(NavLink)`
     }
   }
 `;
+
 export default function MenuItems({
   size,
   onCloseMenu = null,
   email,
   companyName,
+  items,
 }) {
   const {global: globalTheme} = useContext(ThemeContext);
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const img = globalTheme.brandSettings && globalTheme.brandSettings.logo.image;
   return (
     <>
@@ -115,42 +123,28 @@ export default function MenuItems({
             pad={{left: 'medium', vertical: 'medium'}}
             width="240px"
           >
-            <MenuLink to="/home">
-              <FormattedText id="menu.home" defaultMessage="Home" />
-            </MenuLink>
-            <MenuLink to="/permissions">
-              <FormattedText
-                id="menu.permissions"
-                defaultMessage="Permissions"
+            {showUpgradeModal && (
+              <UpgradeModal
+                companyName={companyName}
+                onDismiss={() => setShowUpgradeModal(false)}
               />
-            </MenuLink>
-            <MenuLink to="/data-objects">
-              <FormattedText id="menu.data" defaultMessage="Data objects" />
-            </MenuLink>
-            <MenuLink to="/data-sources">
-              <FormattedText id="menu.data" defaultMessage="Data sources" />
-            </MenuLink>
-            <MenuLink to="/integrations">
-              <FormattedText
-                id="menu.configure"
-                defaultMessage="Integrations"
-              />
-            </MenuLink>
-            <MenuLink to="/branding">
-              <FormattedText id="menu.brand" defaultMessage="Brand" />
-            </MenuLink>
-            <MenuLink to="/team">
-              <FormattedText id="menu.team" defaultMessage="Team" />
-            </MenuLink>
-            <MenuLink to="/history">
-              <FormattedText
-                id="menu.deploy"
-                defaultMessage="Version History"
-              />
-            </MenuLink>
-            <MenuLink to="/activity">
-              <FormattedText id="menu.activity" defaultMessage="Activity" />
-            </MenuLink>
+            )}
+
+            {items.map(({to, textId, textDefault, disabled}) => {
+              if (disabled) {
+                return (
+                  <DisabledMenuItem onClick={() => setShowUpgradeModal(true)}>
+                    <FormattedText id={textId} defaultMessage={textDefault} />
+                  </DisabledMenuItem>
+                );
+              }
+
+              return (
+                <MenuLink to={to}>
+                  <FormattedText id={textId} defaultMessage={textDefault} />
+                </MenuLink>
+              );
+            })}
           </Box>
         </Box>
         <Box
@@ -196,6 +190,7 @@ MenuItems.defaultProps = {
   onCloseMenu: () => {},
   email: '',
   companyName: '',
+  items: [],
 };
 
 MenuItems.propTypes = {
@@ -203,4 +198,10 @@ MenuItems.propTypes = {
   onCloseMenu: func,
   email: string,
   companyName: string,
+  items: arrayOf({
+    textDefault: string,
+    textId: string,
+    to: string,
+    disabled: oneOf(bool, undefined),
+  }),
 };

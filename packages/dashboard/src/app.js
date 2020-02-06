@@ -3,6 +3,7 @@ import {Helmet, HelmetProvider} from 'react-helmet-async';
 import {Switch, Route, Redirect} from 'react-router-dom';
 
 import {injectIntl} from 'react-intl';
+import {PLAN_IDS} from '@datawallet/constants/ccpa';
 import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Notification from '@datawallet/ui/components/notifications';
@@ -77,6 +78,51 @@ function App({intl}) {
         <Layout
           email={user && user.email}
           companyName={company && company.name}
+          menuItems={[
+            {
+              to: '/permissions',
+              textId: 'menu.permissions',
+              textDefault: 'Permissions',
+              disabled: company && company.planId === PLAN_IDS.TIER_1,
+            },
+            {
+              to: '/data-objects',
+              textId: 'menu.data',
+              textDefault: 'Data objects',
+              disabled: company && company.planId === PLAN_IDS.TIER_1,
+            },
+            {
+              to: '/data-sources',
+              textId: 'menu.data',
+              textDefault: 'Data sources',
+              disabled: company && company.planId === PLAN_IDS.TIER_1,
+            },
+            {
+              to: '/integrations',
+              textId: 'menu.configure',
+              textDefault: 'Integrations',
+            },
+            {
+              to: '/branding',
+              textId: 'menu.brand',
+              textDefault: 'Brand',
+            },
+            {
+              to: '/team',
+              textId: 'menu.team',
+              textDefault: 'Team',
+            },
+            {
+              to: '/history',
+              textId: 'menu.deploy',
+              textDefault: 'Version History',
+            },
+            {
+              to: '/activity',
+              textId: 'menu.activity',
+              textDefault: 'Activity',
+            },
+          ]}
         >
           <Component {...props} />
         </Layout>
