@@ -17,9 +17,11 @@ export default async function retrieve(req, res) {
 
     const {
       requestType,
+      requestStatus,
       addresses,
       companyId,
-      date,
+      createdAt,
+      updatedAt,
       phones,
       status,
       emails,
@@ -28,9 +30,11 @@ export default async function retrieve(req, res) {
 
     res.status(200).json({
       requestType,
+      requestStatus,
       id,
       companyId,
-      date,
+      createdAt,
+      updatedAt,
       status,
       addresses,
       emails: emails.map(p => omit(p, 'code')),

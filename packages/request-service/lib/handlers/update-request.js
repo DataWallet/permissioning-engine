@@ -9,11 +9,8 @@ import {
 import {STATUSES, ACTIONS} from '@datawallet/constants/cosmos';
 // import {gmFakePrivateKey} from '@datawallet/common/utils/keys';
 
-import {
-  getUser as getRequest,
-  updateUserColumn,
-  CONFIRMED,
-} from '../models/user';
+import {CONFIRMED} from '@datawallet/common/shared/request-service-statuses';
+import {getUser as getRequest, updateUserColumn} from '../models/user';
 import sendEmail from '../helpers/email';
 import {
   // dataEmail,
@@ -30,7 +27,14 @@ import {
  * @param {import('../models/user').User} request
  */
 export async function sendRelevantEmail(request) {
-  const {requestStatus, requestType, companyId, emails, date, error} = request;
+  const {
+    requestStatus,
+    requestType,
+    companyId,
+    emails,
+    createdAt,
+    error,
+  } = request;
   const email = emails[0].id;
 
   if (requestType === ACTIONS.DO_NOT_SELL) {
@@ -38,12 +42,12 @@ export async function sendRelevantEmail(request) {
     if (error) {
       body = await doNotSellErrorEmail({
         companyId,
-        date,
+        date: createdAt,
         error,
         link: noAccountFrontendURL,
       });
     } else {
-      body = await doNotSellAcknowledgedEmail({companyId, date});
+      body = await doNotSellAcknowledgedEmail({companyId, date: createdAt});
     }
     await sendEmail({
       to: email,
@@ -60,7 +64,7 @@ export async function sendRelevantEmail(request) {
     body = await continueFormEmail({
       user: request,
       link,
-      date: request.date,
+      date: request.createdAt,
       companyId: request.companyId,
     });
   } else if (
@@ -106,7 +110,7 @@ export async function sendRelevantEmail(request) {
   } else if (requestStatus === STATUSES.PENDING) {
     body = await pendingEmail({
       user: request,
-      date: request.date,
+      date: request.createdAt,
       companyId: request.companyId,
     });
   } else {
@@ -144,6 +148,8 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
     accept();
     return;
   }
+
+  await updateUserColumn(requestId, 'updated_at', new Date());
 
   request = await updateUserColumn(
     requestId,

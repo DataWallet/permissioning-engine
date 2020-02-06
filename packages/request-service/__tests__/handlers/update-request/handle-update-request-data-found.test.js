@@ -18,7 +18,8 @@ test('data found', async t => {
   const request = {
     id: 'id',
     companyId: 'companyId',
-    date: new Date(),
+    createdAt: new Date(),
+    updatedAt: new Date(),
     emails: [{id: 'emailId', status: 'confirmed'}],
     status: 'confirmed',
   };
@@ -26,11 +27,22 @@ test('data found', async t => {
     .stub(userModel, 'getUser')
     .returns(Promise.resolve(request));
 
+  let firstCall = true;
   const updateUserColumn = sinon
     .stub(userModel, 'updateUserColumn')
-    .callsFake((requestId, column, status) => {
+    .callsFake((requestId, column, value) => {
+      if (firstCall) {
+        firstCall = false;
+        t.is(column, 'updated_at');
+        t.true(value > request.updatedAt);
+
+        return Promise.resolve({
+          ...request,
+          updatedAt: value,
+        });
+      }
       t.is(column, 'request_fulfillment_status');
-      t.is(status, STATUSES.DATA_FOUND);
+      t.is(value, STATUSES.DATA_FOUND);
 
       return Promise.resolve({
         ...request,

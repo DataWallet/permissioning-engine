@@ -51,6 +51,7 @@
     "react-test-renderer": "^16.8.6"
   },
   "dependencies": {
+    "@datawallet/common": "^0.0.0",
     "@datawallet/constants": "^0.0.0",
     "@datawallet/no-account-app": "^0.0.0",
     "@datawallet/ui": "^0.0.0",

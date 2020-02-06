@@ -1,10 +1,11 @@
+import omitBy from 'lodash/omitBy';
 import {send} from '@datawallet/bus-stop';
 import {NewRequest} from '@datawallet/bus-stop/lib/messages/request';
-import {ACTIONS} from '@datawallet/constants/cosmos';
+import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
 import {withTransaction} from '@datawallet/common/node/postgres/query';
-import omitBy from 'lodash/omitBy';
+import {CONFIRMED} from '@datawallet/common/shared/request-service-statuses';
 
-import {getUser, CONFIRMED, updateUserColumn} from '../models/user';
+import {getUser, updateUserColumn} from '../models/user';
 import getPublicData from '../helpers/company-data';
 import {doNotSellEmail} from '../helpers/templates';
 import sendEmail from '../helpers/email';
@@ -39,6 +40,19 @@ export default async function startLookupProcess(req, res) {
 
   if (!isFullyConfirmed(user)) {
     res.status(403).send({error: 'Not fully confirmed'});
+    return;
+  }
+
+  if (user.status === CONFIRMED) {
+    let message;
+    if (user.requestStatus === STATUSES.PENDING) {
+      message = `is still awaiting to be fullfilled by the company ${user.companyId}`;
+    } else {
+      message = `was resolved on ${user.updatedAt}`;
+    }
+    res
+      .status(403)
+      .send({error: `This request was already processed and ${message}`});
     return;
   }
 

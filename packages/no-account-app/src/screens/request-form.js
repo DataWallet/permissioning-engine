@@ -1,10 +1,12 @@
 import React, {useState} from 'react';
 
-import {minRequirements} from '@datawallet/common/shared/ccpa-min-requirements';
+import {
+  minRequirements,
+  getAvailableModules,
+} from '@datawallet/common/shared/ccpa-min-requirements';
 import RequestForm from '@datawallet/ui/screens/data-lookup/request-form';
 import Back from '@datawallet/ui/components/back';
 
-import {ACTIONS} from '@datawallet/constants/cosmos';
 import Company from '../state/company';
 import {sendRequestForm} from '../services/data-lookup';
 
@@ -36,19 +38,6 @@ const RequestFormContainer = ({
     setSubmitting(false);
   }
 
-  let modules;
-  const requiredIdentityPieces = minRequirements(requestType);
-  if (requestType === ACTIONS.DO_NOT_SELL) {
-    modules = ['email'];
-  } else if (requestType === ACTIONS.LOOKUP) {
-    modules = ['email', 'identity'];
-  } else if (
-    requestType === ACTIONS.DELETE ||
-    requestType === ACTIONS.DOWNLOAD
-  ) {
-    modules = ['email', 'phone', 'identity'];
-  }
-
   return (
     <>
       <Back url="/request" state={{requestType}} />
@@ -62,8 +51,8 @@ const RequestFormContainer = ({
         submitError={submitError}
         submitting={submitting}
         onSubmit={handleSubmit}
-        modules={modules}
-        requiredIdentityPieces={requiredIdentityPieces}
+        modules={getAvailableModules(requestType)}
+        requiredIdentityPieces={minRequirements(requestType)}
         recaptchaSiteKey={recaptchaSiteKey}
       />
     </>
