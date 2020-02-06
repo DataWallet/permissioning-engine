@@ -35,7 +35,7 @@ PureDataComponent.defaultProps = {
 };
 
 PureDataComponent.propTypes = {
-  data: PropTypes.arrayOf(PropTypes.any).isRequired,
+  data: PropTypes.oneOfType([PropTypes.object, PropTypes.array]).isRequired,
   children: PropTypes.node.isRequired,
   errors: PropTypes.objectOf(PropTypes.string),
 };

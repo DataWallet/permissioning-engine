@@ -116,9 +116,9 @@ function App({intl}) {
               textDefault: 'Team',
             },
             {
-              to: '/history',
+              to: '/deploy',
               textId: 'menu.deploy',
-              textDefault: 'Version History',
+              textDefault: 'Deploy',
             },
             {
               to: '/activity',
@@ -267,9 +267,9 @@ function App({intl}) {
               path="/settings/company"
               render={withLayout(CompanyProfile)}
             />
-            <Redirect from="/history" to="/history/versions" exact />
-            <Route path="/history/:tab" render={withLayout(Versions)} />
-            <Route exact path="/version-view/:id" render={View} />
+            <Redirect from="/deploy" to="/deploy/new" exact />
+            <Route exact path="/deploy/versions/:id" render={View} />
+            <Route path="/deploy/:tab" render={withLayout(Versions)} />
             <Route
               path="/logout"
               component={() => <Logout onLoad={logout} />}

@@ -188,6 +188,7 @@ export default function Diff({
             >
               {diff.categories.map(c => (
                 <UseCaseCategoryDiffBox
+                  key={c.id.newData}
                   diff={R.omit(EXCLUDED_KEYS, c)}
                   errors={draftErrors.categories[c.id.newData]}
                 />
@@ -199,6 +200,7 @@ export default function Diff({
             >
               {diff.dataPointGroups.map(c => (
                 <DataPointsGroupDiffBox
+                  key={c.id.newData}
                   diff={R.omit(EXCLUDED_KEYS, c)}
                   dataType="data points group"
                   errors={draftErrors.dataPointGroups[c.id.newData]}
@@ -213,6 +215,7 @@ export default function Diff({
             >
               {diff.dataSources.map(c => (
                 <DataSourceDiffBox
+                  key={c.id.newData}
                   diff={R.omit(EXCLUDED_KEYS, c)}
                   dataType="data source"
                   errors={draftErrors.dataSources[c.id.newData]}
@@ -225,6 +228,7 @@ export default function Diff({
             >
               {diff.useCases.map(c => (
                 <UseCaseDiffBox
+                  key={c.id.newData}
                   diff={R.omit(EXCLUDED_KEYS, c)}
                   errors={draftErrors.useCases[c.id.newData]}
                 />

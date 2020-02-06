@@ -2,12 +2,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
+import * as R from 'ramda';
 import FormattedText from '../../../components/formatted-text';
 import {DIFF_BOX_TYPES} from './constants';
 import CrossedText from './crossed-text';
 import ErrorText from './error-text';
 
 const Unchanged = () => <i> (Unchanged)</i>;
+
+const EXCLUDED_KEYS = ['type'];
 
 const diffKeyLabelMap = {
   displayOrderDiff: 'Display Order',
@@ -42,11 +45,11 @@ const DefaultDiffBox = ({dataType, diff, errors, children}) => {
             border={{side: 'bottom', color: 'dark-4'}}
             gap="small"
           >
-            {Object.keys(diff).map(key => {
+            {Object.keys(R.omit(EXCLUDED_KEYS, diff)).map(key => {
               const value = diff[key];
-              if (key === 'type') return <></>;
               return (
                 <Box
+                  key={key}
                   pad={{horizontal: 'medium', vertical: 'medium'}}
                   border={{side: 'bottom', color: 'dark-4'}}
                 >
@@ -105,11 +108,6 @@ DefaultDiffBox.propTypes = {
   dataType: PropTypes.string.isRequired,
   diff: PropTypes.shape({
     type: PropTypes.string,
-    prevTitle: PropTypes.string,
-    prevDescription: PropTypes.string,
-    title: PropTypes.string,
-    displayOrderIndex: PropTypes.arrayOf(PropTypes.string),
-    description: PropTypes.string,
   }).isRequired,
   errors: PropTypes.objectOf(PropTypes.string),
   children: PropTypes.node,

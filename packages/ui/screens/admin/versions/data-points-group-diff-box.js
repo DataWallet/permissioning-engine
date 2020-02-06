@@ -95,8 +95,8 @@ DataPointsGroupDiffBox.defaultProps = {
 DataPointsGroupDiffBox.propTypes = {
   diff: PropTypes.shape({
     type: PropTypes.string,
-    businessCategories: PropTypes.shape(PropTypes.object),
-    dataSources: PropTypes.shape(PropTypes.object),
+    businessCategories: PropTypes.object,
+    dataSources: PropTypes.object,
   }).isRequired,
   businessCategories: PropTypes.arrayOf(
     PropTypes.shape({

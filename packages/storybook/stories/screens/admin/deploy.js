@@ -106,6 +106,7 @@ storiesOf('Screens/Admin/Versions', module)
                 dataPointGroups: [],
                 dataSources: [],
               }}
+              businessCategories={[]}
               onDeployClick={action('deploy')}
             />
           )}
@@ -124,6 +125,7 @@ storiesOf('Screens/Admin/Versions', module)
               onInputChange={action('change')}
               description="Description"
               diff={draftDiff}
+              businessCategories={[]}
               onDeployClick={action('deploy')}
             />
           )}

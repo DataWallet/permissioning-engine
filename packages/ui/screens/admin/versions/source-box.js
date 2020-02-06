@@ -8,7 +8,7 @@ const SourceBox = ({prev, current, type}) => (
     {type === 'EDITED' && (
       <Box direction="row" gap="medium">
         {prev.map(({title}) => (
-          <CrossedText weight={500} color="dark-2">
+          <CrossedText key={title} weight={500} color="dark-2">
             {title}
           </CrossedText>
         ))}
@@ -16,7 +16,9 @@ const SourceBox = ({prev, current, type}) => (
     )}
     <Box direction="row" gap="medium">
       {current.map(({title}) => (
-        <Text weight={500}>{title}</Text>
+        <Text key={title} weight={500}>
+          {title}
+        </Text>
       ))}
     </Box>
   </Box>
@@ -25,11 +27,12 @@ const SourceBox = ({prev, current, type}) => (
 SourceBox.defaultProps = {
   prev: [],
   current: [],
+  type: '',
 };
 SourceBox.propTypes = {
-  prev: PropTypes.arrayOf(PropTypes.shape({title: PropTypes.array})),
-  current: PropTypes.arrayOf(PropTypes.shape({title: PropTypes.array})),
-  type: PropTypes.string.isRequired,
+  prev: PropTypes.arrayOf(PropTypes.shape({title: PropTypes.string})),
+  current: PropTypes.arrayOf(PropTypes.shape({title: PropTypes.string})),
+  type: PropTypes.string,
 };
 
 export default SourceBox;

@@ -84,7 +84,7 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
   ]);
 
   useInterval(() => {
-    if (params.tab !== 'deploy') {
+    if (params.tab !== 'new') {
       fetchDrafts();
     }
   }, 5000);
@@ -252,7 +252,7 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
       draftDiff: diff,
     });
     setForm(DEFAULT_FORM);
-    redirect('/history/versions', {tab: 'versions'});
+    redirect('/deploy/versions', {tab: 'versions'});
     notify({message: 'Deployment is in progress!', type: 'SUCCESS'});
   };
 
@@ -270,7 +270,7 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
         fetching={fetchingDraft}
       />
     ),
-    deploy: (
+    new: (
       <Deploy
         onInputChange={onInputChange}
         description={form.description}
@@ -290,11 +290,11 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
       <Versions drafts={drafts}>
         <Route
           exact
-          path="/history/:tab"
+          path="/deploy/:tab"
           render={({match}) => {
             const component = Components[match.params.tab];
             if (!component) {
-              return <Redirect to="/history/versions" />;
+              return <Redirect to="/deploy/new" />;
             }
             return <>{component}</>;
           }}
