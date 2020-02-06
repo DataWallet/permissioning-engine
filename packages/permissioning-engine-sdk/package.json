@@ -9,6 +9,8 @@
     "lib": "lib",
     "test": "__tests__"
   },
+  "main": "esm/index.js",
+  "module": "lib/index.js",
   "files": [
     "lib"
   ],
