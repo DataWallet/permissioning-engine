@@ -15,7 +15,7 @@ const StyledLayer = styled(Layer)`
   max-width: 600px;
 `;
 
-const WelcomeModal = ({companyName, onDismiss}) => {
+const UpgradeModal = ({onDismiss}) => {
   const PrimaryLink = ({to, message}) => {
     return (
       <Link to={to} onClick={onDismiss}>
@@ -73,7 +73,6 @@ const WelcomeModal = ({companyName, onDismiss}) => {
             defaultMessage="Please upgrade your account"
             size="xxlarge"
             weight={500}
-            values={{companyName}}
             margin={{bottom: 'xsmall'}}
           />
         </Box>
@@ -101,9 +100,8 @@ const WelcomeModal = ({companyName, onDismiss}) => {
   );
 };
 
-WelcomeModal.propTypes = {
-  companyName: PropTypes.string.isRequired,
+UpgradeModal.propTypes = {
   onDismiss: PropTypes.func.isRequired,
 };
 
-export default WelcomeModal;
+export default UpgradeModal;

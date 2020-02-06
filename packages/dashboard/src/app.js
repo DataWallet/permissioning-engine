@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {Helmet, HelmetProvider} from 'react-helmet-async';
 import {Switch, Route, Redirect} from 'react-router-dom';
 
@@ -8,6 +8,7 @@ import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Notification from '@datawallet/ui/components/notifications';
 import WelcomeModal from '@datawallet/ui/modals/dashboard/first-login';
+import UpgradeModal from '@datawallet/ui/modals/dashboard/upgrade';
 import RegistrationSuccessful from '@datawallet/ui/screens/admin/auth/registration-successful';
 import Integrations from './containers/integrations';
 import Login from './containers/auth/login';
@@ -60,6 +61,8 @@ function App({intl}) {
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
 
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+
   useEffect(() => {
     if (authenticated) {
       fetchUser();
@@ -74,6 +77,11 @@ function App({intl}) {
 
   const withLayout = Component => {
     return props => {
+      const disabledItems =
+        company && company.planId === PLAN_IDS.TIER_1
+          ? new Set(['privacy-settings'])
+          : new Set();
+
       return (
         <Layout
           email={user && user.email}
@@ -123,6 +131,8 @@ function App({intl}) {
               textDefault: 'Activity',
             },
           ]}
+          disabledItems={disabledItems}
+          onDisabledItemClick={() => setShowUpgradeModal(true)}
         >
           <Component {...props} />
         </Layout>
@@ -208,6 +218,9 @@ function App({intl}) {
             companyName={company.name}
             onDismiss={() => setFirstLogin(false)}
           />
+        )}
+        {showUpgradeModal && (
+          <UpgradeModal onDismiss={() => setShowUpgradeModal(false)} />
         )}
         {authenticated && user && (
           <Switch>

@@ -1,11 +1,17 @@
 import React, {useState} from 'react';
-import {string, array} from 'prop-types';
+import {string, array, instanceOf, func} from 'prop-types';
 import {Box, ResponsiveContext, Layer} from 'grommet';
 
 import MenuButton from './button';
 import MenuItems from './items';
 
-export default function Menu({email, companyName, items}) {
+export default function Menu({
+  email,
+  companyName,
+  items,
+  disabledItems,
+  onDisabledItemClick,
+}) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -30,6 +36,8 @@ export default function Menu({email, companyName, items}) {
                   email={email}
                   companyName={companyName}
                   items={items}
+                  disabledItems={disabledItems}
+                  onDisabledItemClick={onDisabledItemClick}
                 />
               </Layer>
             )}
@@ -40,6 +48,8 @@ export default function Menu({email, companyName, items}) {
             email={email}
             companyName={companyName}
             items={items}
+            disabledItems={disabledItems}
+            onDisabledItemClick={onDisabledItemClick}
           />
         )
       }
@@ -50,10 +60,14 @@ Menu.defaultProps = {
   email: '',
   companyName: '',
   items: [],
+  onDisabledItemClick: () => {},
+  disabledItems: new Set(),
 };
 
 Menu.propTypes = {
   email: string,
   companyName: string,
   items: array, // eslint-disable-line react/forbid-prop-types
+  disabledItems: instanceOf(Set),
+  onDisabledItemClick: func,
 };

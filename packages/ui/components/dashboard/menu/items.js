@@ -1,12 +1,19 @@
-import React, {useContext, useState} from 'react';
-import {func, string, arrayOf, oneOf, bool} from 'prop-types';
+import React, {useContext} from 'react';
+import {
+  func,
+  string,
+  arrayOf,
+  oneOf,
+  bool,
+  shape,
+  instanceOf,
+} from 'prop-types';
 import styled from 'styled-components';
 import {Box, Button, ThemeContext, Image} from 'grommet';
 import {NavLink} from 'react-router-dom';
 import MenuButton from './button';
 import FormattedText from '../../formatted-text';
 import ProfileButton from './profile-button';
-import UpgradeModal from '../../../modals/dashboard/upgrade';
 
 const HelpBox = styled(Box)`
   transition: background ease 0.3s;
@@ -67,9 +74,10 @@ export default function MenuItems({
   email,
   companyName,
   items,
+  disabledItems,
+  onDisabledItemClick,
 }) {
   const {global: globalTheme} = useContext(ThemeContext);
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const img = globalTheme.brandSettings && globalTheme.brandSettings.logo.image;
   return (
     <>
@@ -123,17 +131,10 @@ export default function MenuItems({
             pad={{left: 'medium', vertical: 'medium'}}
             width="240px"
           >
-            {showUpgradeModal && (
-              <UpgradeModal
-                companyName={companyName}
-                onDismiss={() => setShowUpgradeModal(false)}
-              />
-            )}
-
             {items.map(({to, textId, textDefault, disabled}) => {
               if (disabled) {
                 return (
-                  <DisabledMenuItem onClick={() => setShowUpgradeModal(true)}>
+                  <DisabledMenuItem onClick={() => onDisabledItemClick()}>
                     <FormattedText id={textId} defaultMessage={textDefault} />
                   </DisabledMenuItem>
                 );
@@ -156,7 +157,12 @@ export default function MenuItems({
         >
           <MenuBox>
             <Shadow />
-            <ProfileButton email={email} companyName={companyName} />
+            <ProfileButton
+              email={email}
+              companyName={companyName}
+              disabledItems={disabledItems}
+              onDisabledItemClick={onDisabledItemClick}
+            />
           </MenuBox>
         </Box>
       </Box>
@@ -191,6 +197,8 @@ MenuItems.defaultProps = {
   email: '',
   companyName: '',
   items: [],
+  disabledItems: new Set(),
+  onDisabledItemClick: () => {},
 };
 
 MenuItems.propTypes = {
@@ -198,10 +206,14 @@ MenuItems.propTypes = {
   onCloseMenu: func,
   email: string,
   companyName: string,
-  items: arrayOf({
-    textDefault: string,
-    textId: string,
-    to: string,
-    disabled: oneOf(bool, undefined),
-  }),
+  items: arrayOf(
+    shape({
+      textDefault: string,
+      textId: string,
+      to: string,
+      disabled: oneOf(bool, undefined),
+    }),
+  ),
+  onDisabledItemClick: func,
+  disabledItems: instanceOf(Set),
 };
