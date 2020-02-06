@@ -11,7 +11,11 @@ const CheckPhone = ({error, loading, phone, onResend, onCancel, onConfirm}) => {
   const [code, setCode] = useState('');
 
   return (
-    <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
+    <Box
+      width="606px"
+      alignSelf="center"
+      pad={{top: 'large', horizontal: 'large'}}
+    >
       <RoundedBox
         withShadow={false}
         headerRender={() => (

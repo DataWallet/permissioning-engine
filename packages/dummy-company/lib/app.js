@@ -9,6 +9,7 @@ import helmet from 'helmet';
 import logger from 'morgan';
 import {DOMAIN} from '@datawallet/constants/urls';
 
+import {isDev} from '@datawallet/constants/environment';
 import {url} from './config';
 
 const app = express();
@@ -82,7 +83,9 @@ app.use(express.static(join(__dirname, '..', 'static')));
 app.get('/', (_, res) => res.status(200).send());
 
 app.get('/sdk', (_, res) => {
-  const URL = `https://cdn.${DOMAIN}.com/permissioning-engine-sdk/permissioning-engine-sdk.min.js`;
+  const URL = isDev
+    ? `http://localhost:1238/permissioning-engine-sdk.js`
+    : `https://cdn.${DOMAIN}.com/permissioning-engine-sdk/permissioning-engine-sdk.min.js`;
 
   fetch(URL)
     .then(response => response.buffer())

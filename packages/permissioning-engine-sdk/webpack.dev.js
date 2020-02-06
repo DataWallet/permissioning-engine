@@ -14,11 +14,11 @@ const config = merge(common, {
     historyApiFallback: false,
     hot: true,
     contentBase: './dist',
-    publicPath: 'http://localhost:1337/',
+    publicPath: 'http://localhost:1238/',
   },
   context: path.resolve(__dirname, 'lib'),
   output: {
-    publicPath: 'http://localhost:1337/',
+    publicPath: 'http://localhost:1238/',
     filename: '[name].js',
     path: path.resolve(__dirname, 'dist'),
   },
