@@ -84,7 +84,7 @@ app.get('/', (_, res) => res.status(200).send());
 
 app.get('/sdk', (_, res) => {
   const URL = isDev
-    ? `http://localhost:1337/permissioning-engine-sdk.js`
+    ? `http://localhost:1238/permissioning-engine-sdk.js`
     : `https://cdn.${DOMAIN}.com/permissioning-engine-sdk/permissioning-engine-sdk.min.js`;
 
   fetch(URL)

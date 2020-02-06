@@ -19,7 +19,7 @@
   "scripts": {
     "test": "echo WARNING: no tests for @datawallet/permissioning-engine-sdk",
     "clean": "rm -rf dist",
-    "watch": "webpack-dev-server --port 1337 --config webpack.dev.js",
+    "watch": "webpack-dev-server --port 1238 --config webpack.dev.js",
     "build": "NODE_ENV=production yarn clean && yarn webpack --config webpack.prod.js"
   },
   "bugs": {
