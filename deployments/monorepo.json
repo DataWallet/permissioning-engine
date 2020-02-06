@@ -21,7 +21,14 @@
       "buildDirectory": "./packages/no-account-app/dist",
       "buildCommand": "npm run --prefix ./packages/no-account-app build",
       "fileExclusionPatterns": [".*\\.js\\.map", ".cache/.*"],
-      "buildVariables": {}
+      "buildVariables": {
+        "staging": {
+          "RECAPTCHA_SITE_KEY": "6LdNqtUUAAAAAPz9wUDvP6i8yNovax5Pm1pcCxQ5"
+        },
+        "production": {
+          "RECAPTCHA_SITE_KEY": "6LeEs9UUAAAAAEH1O7QYC-0EHCd3KBbsrh21u3Nv"
+        }
+      }
     },
     {
       "type": "website",
@@ -54,15 +61,7 @@
       "type": "website",
       "bucketPrefix": "permissioning-engine-storybook",
       "buildDirectory": "./packages/storybook/.build",
-      "buildCommand": "npm run --prefix ./packages/storybook build",
-      "buildVariables": {
-        "staging": {
-          "RECAPTCHA_SITE_KEY": "6LdNqtUUAAAAAPz9wUDvP6i8yNovax5Pm1pcCxQ5"
-        },
-        "production": {
-          "RECAPTCHA_SITE_KEY": "6LeEs9UUAAAAAEH1O7QYC-0EHCd3KBbsrh21u3Nv"
-        }
-      }
+      "buildCommand": "npm run --prefix ./packages/storybook build"
     }
   ],
   "services": [
