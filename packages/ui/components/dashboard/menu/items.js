@@ -126,14 +126,17 @@ export default function MenuItems({
             {items.map(({to, textId, textDefault, disabled}) => {
               if (disabled) {
                 return (
-                  <DisabledMenuItem onClick={() => onDisabledItemClick()}>
+                  <DisabledMenuItem
+                    key={textId}
+                    onClick={() => onDisabledItemClick()}
+                  >
                     <FormattedText id={textId} defaultMessage={textDefault} />
                   </DisabledMenuItem>
                 );
               }
 
               return (
-                <MenuLink to={to}>
+                <MenuLink key={textId} to={to}>
                   <FormattedText id={textId} defaultMessage={textDefault} />
                 </MenuLink>
               );
