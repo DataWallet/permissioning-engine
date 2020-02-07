@@ -3,6 +3,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import * as R from 'ramda';
+import capitalize from 'lodash/capitalize';
 import FormattedText from '../../../components/formatted-text';
 import {DIFF_BOX_TYPES} from './constants';
 import CrossedText from './crossed-text';
@@ -54,7 +55,7 @@ const DefaultDiffBox = ({dataType, diff, errors, children}) => {
                   border={{side: 'bottom', color: 'dark-4'}}
                 >
                   <Text weight={500} color="dark-2">
-                    {diffKeyLabelMap[key] || key}
+                    {diffKeyLabelMap[key] || capitalize(key)}
                     {value.type === 'UNCHANGED' && <Unchanged />}
                   </Text>
                   <Text

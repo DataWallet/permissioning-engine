@@ -56,6 +56,7 @@ Header.propTypes = {
 
 const Content = ({
   description,
+  error,
   categories,
   useCases,
   dataPointGroups,
@@ -74,32 +75,43 @@ const Content = ({
           {!description && 'No deployment message'}
         </Text>
       </Box>
-      <Box pad={{vertical: 'large', horizontal: 'large'}}>
-        <FormattedText
-          id="versions.changes-title"
-          defaultMessage="Changes"
-          weight={500}
-          size="xlarge"
-        />
-        {categories.map(c => (
-          <DefaultDiffBox dataType="use case category" diff={c} />
-        ))}
-        {useCases.map(c => (
-          <UseCaseDiffBox {...c} />
-        ))}
-        {dataPointGroups.map(dpg => (
-          <DataPointsGroupDiffBox diff={dpg} dataSources={dataSources} />
-        ))}
-        {dataSources.map(ds => (
-          <DataSourceDiffBox diff={ds} />
-        ))}
-        {Object.keys(personalization).length > 0 && (
-          <PersonalizationDiffBox diff={personalization} />
-        )}
-        {Object.keys(settings).length > 0 && (
-          <CompanySettingsDiffBox diff={settings} />
-        )}
-      </Box>
+      {error ? (
+        <Box pad={{vertical: 'large', horizontal: 'large'}}>
+          <FormattedText
+            id="versions.changes-error"
+            defaultMessage="Sorry, we couldn't retrieve the changes from this version."
+            color="alert"
+            size="large"
+          />
+        </Box>
+      ) : (
+        <Box pad={{vertical: 'large', horizontal: 'large'}}>
+          <FormattedText
+            id="versions.changes-title"
+            defaultMessage="Changes"
+            weight={500}
+            size="xlarge"
+          />
+          {categories.map(c => (
+            <DefaultDiffBox dataType="use case category" diff={c} />
+          ))}
+          {useCases.map(c => (
+            <UseCaseDiffBox {...c} />
+          ))}
+          {dataPointGroups.map(dpg => (
+            <DataPointsGroupDiffBox diff={dpg} dataSources={dataSources} />
+          ))}
+          {dataSources.map(ds => (
+            <DataSourceDiffBox diff={ds} />
+          ))}
+          {Object.keys(personalization).length > 0 && (
+            <PersonalizationDiffBox diff={personalization} />
+          )}
+          {Object.keys(settings).length > 0 && (
+            <CompanySettingsDiffBox diff={settings} />
+          )}
+        </Box>
+      )}
     </Box>
   );
 };
@@ -112,6 +124,7 @@ Content.defaultProps = {
   personalization: {},
   settings: {},
   description: '',
+  error: null,
 };
 
 Content.propTypes = {
@@ -122,21 +135,42 @@ Content.propTypes = {
   personalization: PropTypes.object,
   settings: PropTypes.object,
   description: PropTypes.string,
+  error: PropTypes.string,
 };
 
-export default function View({version}) {
-  const diff = version.draftDiff ? version.draftDiff : {};
+export default class View extends React.Component {
+  state = {
+    error: null,
+  };
 
-  return (
-    <RoundedBox
-      contentBoxStyle={{width: 'xlarge'}}
-      headerPadding={{}}
-      headerRender={() => (
-        <Header current={version.current} createdAt={version.createdAt} />
-      )}
-      render={() => <Content description={version.description} {...diff} />}
-    />
-  );
+  static getDerivedStateFromError(error) {
+    return {
+      error,
+    };
+  }
+
+  render() {
+    const {version} = this.props;
+    const {error} = this.state;
+    const diff = version.draftDiff ? version.draftDiff : {};
+
+    return (
+      <RoundedBox
+        contentBoxStyle={{width: 'xlarge'}}
+        headerPadding={{}}
+        headerRender={() => (
+          <Header current={version.current} createdAt={version.createdAt} />
+        )}
+        render={() => (
+          <Content
+            description={version.description}
+            error={error && error.message}
+            {...diff}
+          />
+        )}
+      />
+    );
+  }
 }
 
 View.defaultProps = {
