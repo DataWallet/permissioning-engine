@@ -49,7 +49,7 @@ const Header = () => {
 };
 
 const Content = withRouter(({history, match, children}) => {
-  const tabs = ['versions', 'deploy'];
+  const tabs = ['versions', 'new'];
 
   const locationIndex = tabs.findIndex(tab => tab === match.params.tab);
 
@@ -62,7 +62,7 @@ const Content = withRouter(({history, match, children}) => {
   function onActive(i) {
     setActiveIndex(i);
     // eslint-disable-next-line react/prop-types
-    history.push(`/history/${tabs[i]}`);
+    history.push(`/deploy/${tabs[i]}`);
   }
 
   return (

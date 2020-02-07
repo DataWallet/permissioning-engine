@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import * as R from 'ramda';
 import {Box, Text} from 'grommet';
 import {FormNextLink} from 'grommet-icons';
+import {EDITED, ADDED} from '@datawallet/constants/diff-types';
 import FormattedText from '../../../components/formatted-text';
 import {DIFF_BOX_TYPES} from './constants';
 import CrossedText from '../../../components/crossed-text';
@@ -30,7 +31,7 @@ const PersonalizationDiffBox = ({diff}) => {
         />
       </Box>
       <Box
-        background={DIFF_BOX_TYPES[isNew ? 'ADDED' : 'EDIT'].color}
+        background={DIFF_BOX_TYPES[isNew ? ADDED : EDITED].color}
         gap="small"
       >
         {['Permissions', 'Data objects', 'Data sources']

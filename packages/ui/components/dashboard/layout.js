@@ -1,14 +1,15 @@
 import React from 'react';
+import {func, string, node} from 'prop-types';
 import {Box} from 'grommet';
+import {PLAN_IDS} from '@datawallet/constants/ccpa';
+import {Logout} from 'grommet-icons';
 import Menu from './menu';
-import Content from './content';
 
 export default function Layout({
   companyName,
+  companyPlan,
   email,
   children,
-  menuItems,
-  profileItems,
   onDisabledItemClick,
 }) {
   return (
@@ -16,8 +17,93 @@ export default function Layout({
       <Menu
         email={email}
         companyName={companyName}
-        items={menuItems}
-        profileItems={profileItems}
+        items={[
+          {
+            to: '/activity',
+            textId: 'menu.activity',
+            textDefault: 'Activity',
+          },
+          {
+            to: '/requests',
+            textId: 'menu.requests',
+            textDefault: 'Incoming Requests',
+          },
+          {
+            to: '/permissions',
+            textId: 'menu.data-mapping',
+            textDefault: 'Data Mapping',
+            disabled: companyPlan === PLAN_IDS.TIER_1,
+            children: [
+              {
+                to: '/permissions',
+                textId: 'menu.permissions',
+                textDefault: 'Permissions',
+                disabled: companyPlan === PLAN_IDS.TIER_1,
+              },
+              {
+                to: '/data-objects',
+                textId: 'menu.data',
+                textDefault: 'Data objects',
+                disabled: companyPlan === PLAN_IDS.TIER_1,
+              },
+              {
+                to: '/data-sources',
+                textId: 'menu.data',
+                textDefault: 'Data sources',
+                disabled: companyPlan === PLAN_IDS.TIER_1,
+              },
+            ],
+          },
+          {
+            to: '/integrations',
+            textId: 'menu.configure',
+            textDefault: 'Integrations',
+          },
+          {
+            to: '/branding',
+            textId: 'menu.brand',
+            textDefault: 'Brand',
+          },
+          {
+            to: '/team',
+            textId: 'menu.team',
+            textDefault: 'Team',
+          },
+          {
+            to: '/deploy',
+            textId: 'menu.deploy',
+            textDefault: 'Deploy',
+          },
+          {
+            to: '/settings',
+            textId: 'menu.settings',
+            textDefault: 'Settings',
+            children: [
+              {
+                textId: 'menu.profile-button.company-settings',
+                textDefault: 'Company',
+                to: '/settings/company',
+              },
+              {
+                textId: 'menu.profile-button.privacy-settings',
+                textDefault: 'Privacy Policy',
+                to: '/settings/privacy',
+                disabled: companyPlan === PLAN_IDS.TIER_1,
+              },
+              {
+                textId: 'menu.profile-button.account-settings',
+                textDefault: 'Account',
+                to: '/settings/account',
+              },
+              {
+                textId: 'menu.profile-button.logout',
+                textDefault: 'Log out',
+                Icon: Logout,
+                to: '/logout',
+              },
+            ],
+          },
+        ]}
         onDisabledItemClick={onDisabledItemClick}
       />
       {children}
@@ -26,6 +112,9 @@ export default function Layout({
 }
 
 Layout.propTypes = {
-  ...Menu.propTypes,
-  ...Content.propTypes,
+  companyName: string.isRequired,
+  email: string.isRequired,
+  children: node.isRequired,
+  companyPlan: string.isRequired,
+  onDisabledItemClick: func.isRequired,
 };

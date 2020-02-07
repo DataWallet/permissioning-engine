@@ -1,12 +1,18 @@
 import test from 'ava';
 
-import {useCaseDiff, itemsDiff} from '../../src/utils/versions-diff';
+import {genericDiff} from '../../src/utils/versions-diff';
+import {
+  EDITED,
+  ADDED,
+  UNCHANGED,
+  DELETED,
+} from '@datawallet/constants/diff-types';
 
 test(' Versions - Use case diff should return only added , because no previous draft', t => {
   const prevUseCases = [];
 
-  const currentUseCases = {
-    id1: {
+  const currentUseCases = [
+    {
       id: 'id1',
       title: 'name',
       longDescription: 'longlonglonglonglonglonglonglonglonglonglong',
@@ -14,7 +20,7 @@ test(' Versions - Use case diff should return only added , because no previous d
       dataPointGroups: [],
       useCaseCategoryId: 'id3',
     },
-    id2: {
+    {
       id: 'id2',
       title: 'name',
       longDescription: 'longlonglonglonglonglonglonglonglonglonglong',
@@ -22,16 +28,9 @@ test(' Versions - Use case diff should return only added , because no previous d
       dataPointGroups: [],
       useCaseCategoryId: 'id3',
     },
-  };
+  ];
 
-  const diff = useCaseDiff({
-    prevUseCases,
-    useCases: currentUseCases,
-    prevUseCaseCategories: [],
-    useCaseCategories: {
-      id3: {id: 'id3', title: 'dsf', useCasesDisplayOrder: ['id1', 'id2']},
-    },
-  });
+  const diff = genericDiff(currentUseCases, prevUseCases);
 
   t.is(diff.length, 2);
   t.is(diff[0].type, 'ADDED');
@@ -57,8 +56,8 @@ test(' Versions - Use case diff should return no changes', t => {
     },
   ];
 
-  const currentUseCases = {
-    id1: {
+  const currentUseCases = [
+    {
       id: 'id1',
       title: 'name',
       longDescription: 'longlonglonglonglonglonglonglonglonglonglong',
@@ -66,7 +65,7 @@ test(' Versions - Use case diff should return no changes', t => {
       dataPointGroups: [],
       useCaseCategoryId: 'id3',
     },
-    id2: {
+    {
       id: 'id2',
       title: 'name',
       longDescription: 'longlonglonglonglonglonglonglonglonglonglong',
@@ -74,18 +73,9 @@ test(' Versions - Use case diff should return no changes', t => {
       dataPointGroups: [],
       useCaseCategoryId: 'id3',
     },
-  };
+  ];
 
-  const diff = useCaseDiff({
-    prevUseCases,
-    useCases: currentUseCases,
-    prevUseCaseCategories: [
-      {id: 'id3', title: 'dsf', useCasesDisplayOrder: ['id1', 'id2']},
-    ],
-    useCaseCategories: {
-      id3: {id: 'id3', title: 'dsf', useCasesDisplayOrder: ['id1', 'id2']},
-    },
-  });
+  const diff = genericDiff(currentUseCases, prevUseCases);
 
   t.is(diff.length, 0);
 });
@@ -117,8 +107,8 @@ test(' Versions - Use case diff should return all ops', t => {
     },
   ];
 
-  const currentUseCases = {
-    id1: {
+  const currentUseCases = [
+    {
       id: 'id1',
       title: 'edited1',
       longDescription: 'longlong',
@@ -126,7 +116,7 @@ test(' Versions - Use case diff should return all ops', t => {
       dataPointGroups: [{id: 'id1', title: 'dpg1', description: 'dpg'}],
       useCaseCategoryId: 'id3',
     },
-    id2: {
+    {
       id: 'id2',
       title: 'name',
       longDescription: 'longlonglonglonglonglonglonglonglonglonglong',
@@ -134,7 +124,7 @@ test(' Versions - Use case diff should return all ops', t => {
       dataPointGroups: [{id: 'id2', title: 'dpg2', description: 'dpg'}],
       useCaseCategoryId: 'id3',
     },
-    id4: {
+    {
       id: 'id4',
       title: 'name4',
       longDescription: 'long',
@@ -142,20 +132,12 @@ test(' Versions - Use case diff should return all ops', t => {
       dataPointGroups: [],
       useCaseCategoryId: 'id3',
     },
-  };
+  ];
 
-  const diff = useCaseDiff({
-    prevUseCases,
-    useCases: currentUseCases,
-    prevUseCaseCategories: [
-      {id: 'id3', title: 'dsf', useCasesDisplayOrder: ['id1', 'id2', 'id3']},
-    ],
-    useCaseCategories: {
-      id3: {id: 'id3', title: 'dsf', useCasesDisplayOrder: ['id1', 'id2']},
-    },
-  });
+  const diff = genericDiff(currentUseCases, prevUseCases);
   t.is(diff.length, 4);
 });
+
 test(' Versions - Use case diff should return edited changes for display order', t => {
   const prevUseCases = [
     {
@@ -176,16 +158,8 @@ test(' Versions - Use case diff should return edited changes for display order',
     },
   ];
 
-  const currentUseCases = {
-    id1: {
-      id: 'id1',
-      title: 'name',
-      longDescription: 'longlonglonglonglonglonglonglonglonglonglong',
-      shortDescription: 'short',
-      dataPointGroups: [],
-      useCaseCategoryId: 'id3',
-    },
-    id2: {
+  const currentUseCases = [
+    {
       id: 'id2',
       title: 'name',
       longDescription: 'longlonglonglonglonglonglonglonglonglonglong',
@@ -193,24 +167,23 @@ test(' Versions - Use case diff should return edited changes for display order',
       dataPointGroups: [],
       useCaseCategoryId: 'id3',
     },
-  };
-
-  const diff = useCaseDiff({
-    prevUseCases,
-    useCases: currentUseCases,
-    prevUseCaseCategories: [
-      {id: 'id3', title: 'dsf', useCasesDisplayOrder: ['id1', 'id2']},
-    ],
-    useCaseCategories: {
-      id3: {id: 'id3', title: 'dsf', useCasesDisplayOrder: ['id2', 'id1']},
+    {
+      id: 'id1',
+      title: 'name',
+      longDescription: 'longlonglonglonglonglonglonglonglonglonglong',
+      shortDescription: 'short',
+      dataPointGroups: [],
+      useCaseCategoryId: 'id3',
     },
-  });
+  ];
+
+  const diff = genericDiff(currentUseCases, prevUseCases);
 
   t.is(diff.length, 2);
-  t.is(diff[0].displayOrderIndex[0], 1);
-  t.is(diff[0].displayOrderIndex[1], 2);
-  t.is(diff[1].displayOrderIndex[0], 2);
-  t.is(diff[1].displayOrderIndex[1], 1);
+  t.is(diff[0].displayOrderDiff.newData, 2);
+  t.is(diff[0].displayOrderDiff.previousData, 1);
+  t.is(diff[1].displayOrderDiff.newData, 1);
+  t.is(diff[1].displayOrderDiff.previousData, 2);
 });
 test(' Versions - Use case diff should return edited', t => {
   const prevUseCases = [
@@ -234,8 +207,8 @@ test(' Versions - Use case diff should return edited', t => {
     },
   ];
 
-  const currentUseCases = {
-    id1: {
+  const currentUseCases = [
+    {
       id: 'id1',
       title: 'edited1',
       longDescription: 'longlong',
@@ -244,31 +217,27 @@ test(' Versions - Use case diff should return edited', t => {
       useCaseCategoryId: 'id3',
       useCaseCategoryId: 'id3',
     },
-    id2: {
+    {
       id: 'id2',
       title: 'name',
-      longDescription: 'longlonglonglonglonglonglonglonglonglonglong',
+      longDescription: 'longlonglongl',
       shortDescription: 'short',
       dataPointGroups: [],
       useCaseCategoryId: 'id3',
       useCaseCategoryId: 'id3',
     },
-  };
+  ];
 
-  const diff = useCaseDiff({
-    prevUseCases,
-    useCases: currentUseCases,
-    prevUseCaseCategories: [
-      {id: 'id3', title: 'dsf', useCasesDisplayOrder: ['id1', 'id2']},
-    ],
-    useCaseCategories: {
-      id3: {id: 'id3', title: 'dsf', useCasesDisplayOrder: ['id1', 'id2']},
-    },
-  });
+  const diff = genericDiff(currentUseCases, prevUseCases);
 
-  t.is(diff.length, 1);
-  t.is(diff[0].original.dataPointGroups.length, 0);
-  t.is(diff[0].edit.dataPointGroups.length, 1);
-  t.is(diff[0].original.title, 'name');
-  t.is(diff[0].edit.title, 'edited1');
+  t.is(diff.length, 2);
+  t.is(diff[0].dataPointGroups.previousData.length, 0);
+  t.is(diff[0].dataPointGroups.newData.length, 1);
+  t.is(diff[0].dataPointGroups.type, EDITED);
+  t.is(diff[0].title.previousData, 'name');
+  t.is(diff[0].title.newData, 'edited1');
+  t.is(diff[0].longDescription.type, EDITED);
+  t.is(diff[0].shortDescription.type, EDITED);
+  t.is(diff[1].shortDescription.type, UNCHANGED);
+  t.is(diff[1].dataPointGroups.type, UNCHANGED);
 });

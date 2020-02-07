@@ -1,10 +1,8 @@
-import React, {useState} from 'react';
+import React from 'react';
 import {withRouter} from 'react-router-dom';
 import styled from 'styled-components';
 import {Text, ResponsiveContext, Box} from 'grommet';
-import {string, any, func, arrayOf, shape, oneOf, bool} from 'prop-types';
-import {PopoverMenu} from '../../popover-menu';
-import FormattedText from '../../formatted-text';
+import {string, any} from 'prop-types';
 
 const UserText = styled(Text)`
   overflow: hidden;
@@ -41,79 +39,30 @@ const MenuBoxInner = styled(Box)`
   }
 `;
 
-const DisabledMenuItem = styled.div`
-  opacity: 0.3;
-`;
-
-function ProfileButton({
-  email,
-  companyName,
-  history: {push: redirect},
-  items,
-  onDisabledItemClick,
-}) {
-  const [menuOpen, setMenuOpen] = useState(false);
-
+function ProfileButton({email, companyName, history: {push: redirect}}) {
   return (
     <ResponsiveContext.Consumer>
       {size => (
-        <PopoverMenu
-          position="top-centered"
-          closeMenu={() => setMenuOpen(false)}
-          items={items.map(({textId, textDefault, to, disabled}) => {
-            if (disabled) {
-              return {
-                id: textId,
-                label: (
-                  <DisabledMenuItem>
-                    <FormattedText id={textId} defaultMessage={textDefault} />
-                  </DisabledMenuItem>
-                ),
-                onClick: () => onDisabledItemClick(),
-              };
-            }
-
-            return {
-              id: textId,
-              label: <FormattedText id={textId} defaultMessage={textDefault} />,
-              onClick: () => redirect(to),
-            };
-          })}
-          menuOpen={menuOpen}
-          width={size === 'small' ? '100%' : '100%'}
+        <MenuBoxInner
+          background="light-1"
+          onClick={() => redirect('/settings/account')}
         >
-          <MenuBoxInner background="light-1" onClick={() => setMenuOpen(true)}>
-            <MenuItemBox size={size}>
-              <Text size={size === 'small' ? 'large' : 'medium'} weight={500}>
-                {companyName}
-              </Text>
-              <UserText color="dark-2">{email}</UserText>
-            </MenuItemBox>
-          </MenuBoxInner>
-        </PopoverMenu>
+          <MenuItemBox size={size}>
+            <Text size={size === 'small' ? 'large' : 'medium'} weight={500}>
+              {companyName}
+            </Text>
+            <UserText color="dark-2">{email}</UserText>
+          </MenuItemBox>
+        </MenuBoxInner>
       )}
     </ResponsiveContext.Consumer>
   );
 }
 
-ProfileButton.defaultProps = {
-  items: [],
-  onDisabledItemClick: () => {},
-};
-
 ProfileButton.propTypes = {
   email: string.isRequired,
   companyName: string.isRequired,
   history: any, // eslint-disable-line
-  items: arrayOf(
-    shape({
-      textDefault: string,
-      textId: string,
-      to: string,
-      disabled: oneOf(bool, undefined),
-    }),
-  ),
-  onDisabledItemClick: func,
 };
 
 export default withRouter(ProfileButton);

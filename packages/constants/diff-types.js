@@ -1,0 +1,6 @@
+const EDITED = 'EDITED';
+const ADDED = 'ADDED';
+const UNCHANGED = 'UNCHANGED';
+const DELETED = 'DELETED';
+
+export {EDITED, ADDED, UNCHANGED, DELETED};

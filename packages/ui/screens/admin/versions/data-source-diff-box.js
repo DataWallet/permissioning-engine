@@ -14,11 +14,6 @@ DataSourceDifBox.defaultProps = {
 DataSourceDifBox.propTypes = {
   diff: PropTypes.shape({
     type: PropTypes.string,
-    prevTitle: PropTypes.string,
-    prevDescription: PropTypes.string,
-    title: PropTypes.string,
-    displayOrderIndex: PropTypes.arrayOf(PropTypes.string),
-    description: PropTypes.string,
   }).isRequired,
   errors: PropTypes.objectOf(PropTypes.string),
 };
