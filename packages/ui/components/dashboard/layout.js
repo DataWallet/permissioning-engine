@@ -30,21 +30,29 @@ export default function Layout({
           },
           {
             to: '/permissions',
-            textId: 'menu.permissions',
-            textDefault: 'Permissions',
+            textId: 'menu.data-mapping',
+            textDefault: 'Data Mapping',
             disabled: companyPlan === PLAN_IDS.TIER_1,
-          },
-          {
-            to: '/data-objects',
-            textId: 'menu.data',
-            textDefault: 'Data objects',
-            disabled: companyPlan === PLAN_IDS.TIER_1,
-          },
-          {
-            to: '/data-sources',
-            textId: 'menu.data',
-            textDefault: 'Data sources',
-            disabled: companyPlan === PLAN_IDS.TIER_1,
+            children: [
+              {
+                to: '/permissions',
+                textId: 'menu.permissions',
+                textDefault: 'Permissions',
+                disabled: companyPlan === PLAN_IDS.TIER_1,
+              },
+              {
+                to: '/data-objects',
+                textId: 'menu.data',
+                textDefault: 'Data objects',
+                disabled: companyPlan === PLAN_IDS.TIER_1,
+              },
+              {
+                to: '/data-sources',
+                textId: 'menu.data',
+                textDefault: 'Data sources',
+                disabled: companyPlan === PLAN_IDS.TIER_1,
+              },
+            ],
           },
           {
             to: '/integrations',
