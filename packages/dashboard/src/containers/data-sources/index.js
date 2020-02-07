@@ -47,6 +47,7 @@ function DataSources({history: {push: redirect}}) {
         render={() => (
           <Layout
             email={user && user.email}
+            companyPlan={company && company.planId}
             companyName={company && company.name}
           >
             <Content>

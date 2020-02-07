@@ -3,7 +3,6 @@ import {Helmet, HelmetProvider} from 'react-helmet-async';
 import {Switch, Route, Redirect} from 'react-router-dom';
 
 import {injectIntl} from 'react-intl';
-import {PLAN_IDS} from '@datawallet/constants/ccpa';
 import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Notification from '@datawallet/ui/components/notifications';
@@ -80,75 +79,8 @@ function App({intl}) {
       return (
         <Layout
           email={user && user.email}
+          companyPlan={company && company.planId}
           companyName={company && company.name}
-          menuItems={[
-            {
-              to: '/permissions',
-              textId: 'menu.permissions',
-              textDefault: 'Permissions',
-              disabled: company && company.planId === PLAN_IDS.TIER_1,
-            },
-            {
-              to: '/data-objects',
-              textId: 'menu.data',
-              textDefault: 'Data objects',
-              disabled: company && company.planId === PLAN_IDS.TIER_1,
-            },
-            {
-              to: '/data-sources',
-              textId: 'menu.data',
-              textDefault: 'Data sources',
-              disabled: company && company.planId === PLAN_IDS.TIER_1,
-            },
-            {
-              to: '/integrations',
-              textId: 'menu.configure',
-              textDefault: 'Integrations',
-            },
-            {
-              to: '/branding',
-              textId: 'menu.brand',
-              textDefault: 'Brand',
-            },
-            {
-              to: '/team',
-              textId: 'menu.team',
-              textDefault: 'Team',
-            },
-            {
-              to: '/deploy',
-              textId: 'menu.deploy',
-              textDefault: 'Deploy',
-            },
-            {
-              to: '/activity',
-              textId: 'menu.activity',
-              textDefault: 'Activity',
-            },
-          ]}
-          profileItems={[
-            {
-              textId: 'menu.profile-button.account-settings',
-              textDefault: 'Account Settings',
-              to: '/settings/account',
-            },
-            {
-              textId: 'menu.profile-button.company-settings',
-              textDefault: 'Company Settings',
-              to: '/settings/company',
-            },
-            {
-              textId: 'menu.profile-button.privacy-settings',
-              textDefault: 'Privacy Settings',
-              to: '/settings/privacy',
-              disabled: company && company.planId === PLAN_IDS.TIER_1,
-            },
-            {
-              textId: 'menu.profile-button.logout',
-              textDefault: 'Log out',
-              to: '/logout',
-            },
-          ]}
           onDisabledItemClick={() => setShowUpgradeModal(true)}
         >
           <Component {...props} />
@@ -241,17 +173,17 @@ function App({intl}) {
         )}
         {authenticated && user && (
           <Switch>
-            <Route path="/home" component={withLayout(Home)} />
+            <Route path="/activity" component={withLayout(Home)} />
             <Route path="/permissions" component={Permissions} />
             <Route path="/data-objects" component={DataObjects} />
             <Route path="/data-sources" component={DataSources} />
             <Route path="/integrations" render={withLayout(Integrations)} />
-            <Route exact path="/activity" render={withLayout(Activity)} />
+            <Route exact path="/requests" render={withLayout(Activity)} />
             <Route exact path="/branding" render={withLayout(Branding)} />
             <Route exact path="/team" render={withLayout(ListMembers)} />
             <Route exact path="/team/new" component={InviteMember} />
             <Route exact path="/team/edit/:userId" component={EditMember} />
-            <Redirect from="/settings" to="/settings/account" exact />
+            <Redirect from="/settings" to="/settings/company" exact />
             <Route
               exact
               path="/settings/account"
@@ -274,7 +206,7 @@ function App({intl}) {
               path="/logout"
               component={() => <Logout onLoad={logout} />}
             />
-            <Redirect from="*" to="/home" />
+            <Redirect from="*" to="/activity" />
           </Switch>
         )}
       </Container>
