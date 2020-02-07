@@ -12,8 +12,10 @@ addDecorator(IntlProviderDecorator);
 
 require('./modals/confirm');
 require('./modals/permissioning-app/tx-details-modal');
+require('./modals/dashboard/upgrade-modal');
 require('./components/permission-settings/layout');
 require('./components/permission-settings/permission-container');
+require('./components/dashboard/menu');
 require('./components/button');
 require('./screens/activity');
 require('./screens/rewards');

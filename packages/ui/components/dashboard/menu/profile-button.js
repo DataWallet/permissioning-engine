@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import {withRouter} from 'react-router-dom';
 import styled from 'styled-components';
 import {Text, ResponsiveContext, Box} from 'grommet';
-import {string, any} from 'prop-types';
+import {string, any, func, arrayOf, shape, oneOf, bool} from 'prop-types';
 import {PopoverMenu} from '../../popover-menu';
 import FormattedText from '../../formatted-text';
 
@@ -41,7 +41,17 @@ const MenuBoxInner = styled(Box)`
   }
 `;
 
-function ProfileButton({email, companyName, history: {push: redirect}}) {
+const DisabledMenuItem = styled.div`
+  opacity: 0.3;
+`;
+
+function ProfileButton({
+  email,
+  companyName,
+  history: {push: redirect},
+  items,
+  onDisabledItemClick,
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -50,48 +60,25 @@ function ProfileButton({email, companyName, history: {push: redirect}}) {
         <PopoverMenu
           position="top-centered"
           closeMenu={() => setMenuOpen(false)}
-          items={[
-            {
-              id: 'account-settings',
-              label: (
-                <FormattedText
-                  id="menu.profile-button.account-settings"
-                  defaultMessage="Account Settings"
-                />
-              ),
-              onClick: () => redirect('/settings/account'),
-            },
-            {
-              id: 'company-settings',
-              label: (
-                <FormattedText
-                  id="menu.profile-button.company-settings"
-                  defaultMessage="Company Settings"
-                />
-              ),
-              onClick: () => redirect('/settings/company'),
-            },
-            {
-              id: 'privacy-settings',
-              label: (
-                <FormattedText
-                  id="menu.profile-button.privacy-settings"
-                  defaultMessage="Privacy Settings"
-                />
-              ),
-              onClick: () => redirect('/settings/privacy'),
-            },
-            {
-              id: 'logout',
-              label: (
-                <FormattedText
-                  id="menu.profile-button.logout"
-                  defaultMessage="Log out"
-                />
-              ),
-              onClick: () => redirect('/logout'),
-            },
-          ]}
+          items={items.map(({textId, textDefault, to, disabled}) => {
+            if (disabled) {
+              return {
+                id: textId,
+                label: (
+                  <DisabledMenuItem>
+                    <FormattedText id={textId} defaultMessage={textDefault} />
+                  </DisabledMenuItem>
+                ),
+                onClick: () => onDisabledItemClick(),
+              };
+            }
+
+            return {
+              id: textId,
+              label: <FormattedText id={textId} defaultMessage={textDefault} />,
+              onClick: () => redirect(to),
+            };
+          })}
           menuOpen={menuOpen}
           width={size === 'small' ? '100%' : '100%'}
         >
@@ -109,10 +96,24 @@ function ProfileButton({email, companyName, history: {push: redirect}}) {
   );
 }
 
+ProfileButton.defaultProps = {
+  items: [],
+  onDisabledItemClick: () => {},
+};
+
 ProfileButton.propTypes = {
   email: string.isRequired,
   companyName: string.isRequired,
   history: any, // eslint-disable-line
+  items: arrayOf(
+    shape({
+      textDefault: string,
+      textId: string,
+      to: string,
+      disabled: oneOf(bool, undefined),
+    }),
+  ),
+  onDisabledItemClick: func,
 };
 
 export default withRouter(ProfileButton);

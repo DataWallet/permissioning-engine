@@ -1,12 +1,14 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {Helmet, HelmetProvider} from 'react-helmet-async';
 import {Switch, Route, Redirect} from 'react-router-dom';
 
 import {injectIntl} from 'react-intl';
+import {PLAN_IDS} from '@datawallet/constants/ccpa';
 import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Notification from '@datawallet/ui/components/notifications';
 import WelcomeModal from '@datawallet/ui/modals/dashboard/first-login';
+import UpgradeModal from '@datawallet/ui/modals/dashboard/upgrade';
 import RegistrationSuccessful from '@datawallet/ui/screens/admin/auth/registration-successful';
 import Integrations from './containers/integrations';
 import Login from './containers/auth/login';
@@ -59,6 +61,8 @@ function App({intl}) {
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
 
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+
   useEffect(() => {
     if (authenticated) {
       fetchUser();
@@ -77,6 +81,75 @@ function App({intl}) {
         <Layout
           email={user && user.email}
           companyName={company && company.name}
+          menuItems={[
+            {
+              to: '/permissions',
+              textId: 'menu.permissions',
+              textDefault: 'Permissions',
+              disabled: company && company.planId === PLAN_IDS.TIER_1,
+            },
+            {
+              to: '/data-objects',
+              textId: 'menu.data',
+              textDefault: 'Data objects',
+              disabled: company && company.planId === PLAN_IDS.TIER_1,
+            },
+            {
+              to: '/data-sources',
+              textId: 'menu.data',
+              textDefault: 'Data sources',
+              disabled: company && company.planId === PLAN_IDS.TIER_1,
+            },
+            {
+              to: '/integrations',
+              textId: 'menu.configure',
+              textDefault: 'Integrations',
+            },
+            {
+              to: '/branding',
+              textId: 'menu.brand',
+              textDefault: 'Brand',
+            },
+            {
+              to: '/team',
+              textId: 'menu.team',
+              textDefault: 'Team',
+            },
+            {
+              to: '/history',
+              textId: 'menu.deploy',
+              textDefault: 'Version History',
+            },
+            {
+              to: '/activity',
+              textId: 'menu.activity',
+              textDefault: 'Activity',
+            },
+          ]}
+          profileItems={[
+            {
+              textId: 'menu.profile-button.account-settings',
+              textDefault: 'Account Settings',
+              to: '/settings/account',
+            },
+            {
+              textId: 'menu.profile-button.company-settings',
+              textDefault: 'Company Settings',
+              to: '/settings/company',
+            },
+            {
+              textId: 'menu.profile-button.privacy-settings',
+              textDefault: 'Privacy Settings',
+              to: '/settings/privacy',
+              disabled: company && company.planId === PLAN_IDS.TIER_1,
+            },
+            {
+              textId: 'menu.profile-button.logout',
+              textDefault: 'Log out',
+              to: '/logout',
+            },
+          ]}
+          onDisabledItemClick={() => setShowUpgradeModal(true)}
         >
           <Component {...props} />
         </Layout>
@@ -162,6 +235,9 @@ function App({intl}) {
             companyName={company.name}
             onDismiss={() => setFirstLogin(false)}
           />
+        )}
+        {showUpgradeModal && (
+          <UpgradeModal onDismiss={() => setShowUpgradeModal(false)} />
         )}
         {authenticated && user && (
           <Switch>

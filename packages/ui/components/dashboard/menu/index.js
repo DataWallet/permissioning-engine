@@ -1,11 +1,17 @@
 import React, {useState} from 'react';
-import {string} from 'prop-types';
+import {string, array, func} from 'prop-types';
 import {Box, ResponsiveContext, Layer} from 'grommet';
 
 import MenuButton from './button';
 import MenuItems from './items';
 
-export default function Menu({email, companyName}) {
+export default function Menu({
+  email,
+  companyName,
+  items,
+  profileItems,
+  onDisabledItemClick,
+}) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -29,12 +35,22 @@ export default function Menu({email, companyName}) {
                   onCloseMenu={() => setIsOpen(false)}
                   email={email}
                   companyName={companyName}
+                  items={items}
+                  profileItems={profileItems}
+                  onDisabledItemClick={onDisabledItemClick}
                 />
               </Layer>
             )}
           </Box>
         ) : (
-          <MenuItems size={size} email={email} companyName={companyName} />
+          <MenuItems
+            size={size}
+            email={email}
+            companyName={companyName}
+            items={items}
+            profileItems={profileItems}
+            onDisabledItemClick={onDisabledItemClick}
+          />
         )
       }
     </ResponsiveContext.Consumer>
@@ -43,9 +59,15 @@ export default function Menu({email, companyName}) {
 Menu.defaultProps = {
   email: '',
   companyName: '',
+  items: [],
+  profileItems: [],
+  onDisabledItemClick: () => {},
 };
 
 Menu.propTypes = {
   email: string,
   companyName: string,
+  items: array, // eslint-disable-line react/forbid-prop-types
+  profileItems: array, // eslint-disable-line react/forbid-prop-types
+  onDisabledItemClick: func,
 };

@@ -1,7 +1,7 @@
 import React, {useContext} from 'react';
-import {func, string} from 'prop-types';
+import {func, string, arrayOf, oneOf, bool, shape} from 'prop-types';
 import styled from 'styled-components';
-import {Box, Button, ThemeContext, Image} from 'grommet';
+import {Box, Button, ThemeContext, Image, Text} from 'grommet';
 import {NavLink} from 'react-router-dom';
 import MenuButton from './button';
 import FormattedText from '../../formatted-text';
@@ -55,11 +55,27 @@ const MenuLink = styled(NavLink)`
     }
   }
 `;
+
+const ProBadge = () => (
+  <Box
+    background="primary"
+    round="xsmall"
+    pad={{horizontal: '4px', vertical: '2px'}}
+  >
+    <Text size="8px" color="light-1" weight="bold" style={{lineHeight: '8px'}}>
+      PRO
+    </Text>
+  </Box>
+);
+
 export default function MenuItems({
   size,
   onCloseMenu = null,
   email,
   companyName,
+  items,
+  profileItems,
+  onDisabledItemClick,
 }) {
   const {global: globalTheme} = useContext(ThemeContext);
   const img = globalTheme.brandSettings && globalTheme.brandSettings.logo.image;
@@ -112,45 +128,35 @@ export default function MenuItems({
             round="medium"
             gap="medium"
             background="light-1"
-            pad={{left: 'medium', vertical: 'medium'}}
+            pad={{left: 'medium', vertical: 'medium', right: 'medium'}}
             width="240px"
           >
-            <MenuLink to="/home">
-              <FormattedText id="menu.home" defaultMessage="Home" />
-            </MenuLink>
-            <MenuLink to="/permissions">
-              <FormattedText
-                id="menu.permissions"
-                defaultMessage="Permissions"
-              />
-            </MenuLink>
-            <MenuLink to="/data-objects">
-              <FormattedText id="menu.data" defaultMessage="Data objects" />
-            </MenuLink>
-            <MenuLink to="/data-sources">
-              <FormattedText id="menu.data" defaultMessage="Data sources" />
-            </MenuLink>
-            <MenuLink to="/integrations">
-              <FormattedText
-                id="menu.configure"
-                defaultMessage="Integrations"
-              />
-            </MenuLink>
-            <MenuLink to="/branding">
-              <FormattedText id="menu.brand" defaultMessage="Brand" />
-            </MenuLink>
-            <MenuLink to="/team">
-              <FormattedText id="menu.team" defaultMessage="Team" />
-            </MenuLink>
-            <MenuLink to="/history">
-              <FormattedText
-                id="menu.deploy"
-                defaultMessage="Version History"
-              />
-            </MenuLink>
-            <MenuLink to="/activity">
-              <FormattedText id="menu.activity" defaultMessage="Activity" />
-            </MenuLink>
+            {items.map(({to, textId, textDefault, disabled}) => {
+              if (disabled) {
+                return (
+                  <Box
+                    key={textId}
+                    onClick={() => onDisabledItemClick()}
+                    justify="between"
+                    align="center"
+                    direction="row"
+                  >
+                    <FormattedText
+                      id={textId}
+                      defaultMessage={textDefault}
+                      color="dark-3"
+                    />
+                    <ProBadge />
+                  </Box>
+                );
+              }
+
+              return (
+                <MenuLink key={textId} to={to}>
+                  <FormattedText id={textId} defaultMessage={textDefault} />
+                </MenuLink>
+              );
+            })}
           </Box>
         </Box>
         <Box
@@ -162,7 +168,12 @@ export default function MenuItems({
         >
           <MenuBox>
             <Shadow />
-            <ProfileButton email={email} companyName={companyName} />
+            <ProfileButton
+              email={email}
+              companyName={companyName}
+              items={profileItems}
+              onDisabledItemClick={onDisabledItemClick}
+            />
           </MenuBox>
         </Box>
       </Box>
@@ -196,11 +207,26 @@ MenuItems.defaultProps = {
   onCloseMenu: () => {},
   email: '',
   companyName: '',
+  items: [],
+  profileItems: [],
+  onDisabledItemClick: () => {},
 };
+
+const itemShape = arrayOf(
+  shape({
+    textDefault: string,
+    textId: string,
+    to: string,
+    disabled: oneOf(bool, undefined),
+  }),
+);
 
 MenuItems.propTypes = {
   size: string.isRequired,
   onCloseMenu: func,
   email: string,
   companyName: string,
+  items: itemShape,
+  profileItems: itemShape,
+  onDisabledItemClick: func,
 };

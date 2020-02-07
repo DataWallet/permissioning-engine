@@ -1,3 +1,5 @@
+import addDays from 'date-fns/addDays';
+import {PLAN_IDS} from '@datawallet/constants/ccpa';
 import {query} from '@datawallet/common/node/postgres/query';
 import {postgresSchema} from '../config';
 
@@ -23,6 +25,9 @@ const company = row => {
     settings: row.settings,
     personalization: row.personalization,
     createdAt: row.created_at,
+    // TODO: refactor and remove when Marcos work is done
+    planId: PLAN_IDS.TIER_1,
+    planExpires: addDays(new Date(), 7),
   };
 };
 
