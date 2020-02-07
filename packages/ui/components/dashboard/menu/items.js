@@ -1,7 +1,7 @@
 import React, {useContext} from 'react';
 import {func, string, arrayOf, oneOf, bool, shape} from 'prop-types';
 import styled from 'styled-components';
-import {Box, Button, ThemeContext, Image} from 'grommet';
+import {Box, Button, ThemeContext, Image, Text} from 'grommet';
 import {NavLink} from 'react-router-dom';
 import MenuButton from './button';
 import FormattedText from '../../formatted-text';
@@ -40,10 +40,6 @@ const Shadow = styled.div`
   }
 `;
 
-const DisabledMenuItem = styled.div`
-  opacity: 0.3;
-`;
-
 const MenuLink = styled(NavLink)`
   span {
     color: ${props => props.theme.global.colors['dark-2']};
@@ -59,6 +55,18 @@ const MenuLink = styled(NavLink)`
     }
   }
 `;
+
+const ProBadge = () => (
+  <Box
+    background="primary"
+    round="xsmall"
+    pad={{horizontal: '4px', vertical: '2px'}}
+  >
+    <Text size="8px" color="light-1" weight="bold" style={{lineHeight: '8px'}}>
+      PRO
+    </Text>
+  </Box>
+);
 
 export default function MenuItems({
   size,
@@ -120,18 +128,26 @@ export default function MenuItems({
             round="medium"
             gap="medium"
             background="light-1"
-            pad={{left: 'medium', vertical: 'medium'}}
+            pad={{left: 'medium', vertical: 'medium', right: 'medium'}}
             width="240px"
           >
             {items.map(({to, textId, textDefault, disabled}) => {
               if (disabled) {
                 return (
-                  <DisabledMenuItem
+                  <Box
                     key={textId}
                     onClick={() => onDisabledItemClick()}
+                    justify="between"
+                    align="center"
+                    direction="row"
                   >
-                    <FormattedText id={textId} defaultMessage={textDefault} />
-                  </DisabledMenuItem>
+                    <FormattedText
+                      id={textId}
+                      defaultMessage={textDefault}
+                      color="dark-3"
+                    />
+                    <ProBadge />
+                  </Box>
                 );
               }
 
