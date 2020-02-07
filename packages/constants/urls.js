@@ -43,7 +43,7 @@ export const NO_ACCOUNT_FRONT_END_URL = buildWellKnownURL(
 export const DUMMY_COMPANY_URL = buildWellKnownURL(
   'DUMMY_COMPANY_URL',
   7777,
-  'acme-autos',
+  'io-autos',
 );
 
 export const COSMOS_REST_URL =
