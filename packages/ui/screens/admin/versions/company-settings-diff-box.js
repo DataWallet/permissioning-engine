@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import * as R from 'ramda';
 import {Box, Text} from 'grommet';
 import FormattedText from '../../../components/formatted-text';
-import {DIFF_BOX_TYPES} from './constants';
+import {DIFF_BOX_TYPES, COMPANY_SETTINGS_KEY_LABEL_MAP} from './constants';
 import CrossedText from '../../../components/crossed-text';
 
 const CompanySettingsDiffBox = ({diff}) => {
@@ -34,15 +34,7 @@ const CompanySettingsDiffBox = ({diff}) => {
         background={DIFF_BOX_TYPES[isNew ? 'ADDED' : 'EDIT'].color}
         gap="small"
       >
-        {[
-          ['phone', 'Customer contact phone'],
-          ['serviceHours', 'Customer service hours'],
-          ['address', 'Street / PO Box Address'],
-          ['city', 'City'],
-          ['state', 'State'],
-          ['zip', 'ZIP'],
-          ['privacy', 'Privacy policy'],
-        ]
+        {Object.entries(COMPANY_SETTINGS_KEY_LABEL_MAP)
           .map(
             ([key, displayName]) =>
               !R.equals(

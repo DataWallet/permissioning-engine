@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import FormattedText from '../../../components/formatted-text';
 import FormField from '../../../components/form-field';
+import {COMPANY_SETTINGS_KEY_LABEL_MAP} from '../versions/constants';
 
 export default function Form({
   companyName,
@@ -28,13 +29,13 @@ export default function Form({
           weight={500}
         />
         <FormField
-          placeholder="Company name"
+          placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.companyName}
           value={companyName}
           disabled
           onChange={onInputChange}
         />
         <FormField
-          placeholder="Home page"
+          placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.homePageUrl}
           value={homePageUrl}
           name="homePageUrl"
           disabled={fetching}
@@ -51,7 +52,7 @@ export default function Form({
         />
         <Box direction="row" gap="medium">
           <FormField
-            placeholder="Customer contact phone"
+            placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.phone}
             value={phone}
             name="phone"
             disabled={fetching}
@@ -59,7 +60,7 @@ export default function Form({
             flex="grow"
           />
           <FormField
-            placeholder="Customer service hours"
+            placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.serviceHours}
             value={serviceHours}
             disabled={fetching}
             name="serviceHours"
@@ -69,7 +70,7 @@ export default function Form({
         </Box>
         <Box direction="column" gap="medium">
           <FormField
-            placeholder="Customer contact email"
+            placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.email}
             value={email}
             name="email"
             disabled={fetching}
@@ -77,7 +78,7 @@ export default function Form({
             flex="grow"
           />
           <FormField
-            placeholder="Help page"
+            placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.helpUrl}
             value={helpUrl}
             name="helpUrl"
             disabled={fetching}
@@ -94,14 +95,14 @@ export default function Form({
           weight={500}
         />
         <FormField
-          placeholder="Street / PO Box Address"
-          disabled={fetching}
+          placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.address}
           value={address}
           name="address"
+          disabled={fetching}
           onChange={onInputChange}
         />
         <FormField
-          placeholder="City"
+          placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.city}
           value={city}
           name="city"
           disabled={fetching}
@@ -109,7 +110,7 @@ export default function Form({
         />
         <Box direction="row" gap="medium">
           <FormField
-            placeholder="State"
+            placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.state}
             value={state}
             disabled={fetching}
             name="state"
@@ -117,7 +118,7 @@ export default function Form({
             flex={{grow: 1}}
           />
           <FormField
-            placeholder="ZIP"
+            placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.zip}
             value={zip}
             name="zip"
             disabled={fetching}

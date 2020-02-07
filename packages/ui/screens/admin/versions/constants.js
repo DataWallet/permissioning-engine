@@ -5,3 +5,18 @@ export const DIFF_BOX_TYPES = {
   [DELETED]: {color: 'deleted', text: 'Removed a'},
   [EDITED]: {color: 'edited', text: 'Edited a'},
 };
+
+export const COMPANY_SETTINGS_KEY_LABEL_MAP = {
+  // id: '', // never changes
+  // name: '', // never changes
+  homePageUrl: 'Home page',
+  phone: 'Customer contact phone',
+  serviceHours: 'Customer service hours',
+  email: 'Customer contact email',
+  helpUrl: 'Support page',
+  address: 'Street / PO Box Address',
+  city: 'City',
+  state: 'State',
+  zip: 'ZIP',
+  privacy: 'Privacy policy',
+};
