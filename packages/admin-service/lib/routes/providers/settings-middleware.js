@@ -6,7 +6,7 @@ export default function requiredSettingsMiddleware(providerName) {
     const {body} = req;
     const {requestType} = body;
 
-    if (!ACTIONS[requestType]) {
+    if (!Object.values(ACTIONS).includes(requestType)) {
       throw new Error('missing requestType');
     }
 

@@ -4,20 +4,16 @@ import {withRouter} from 'react-router-dom';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import * as R from 'ramda';
 import DataRequest from '@datawallet/ui/components/dashboard/integrations/data-request';
-import DoNotSell from '@datawallet/ui/components/dashboard/integrations/do-not-sell';
 import {
   DeletionRequests,
   LookupRequests,
   DownloadRequests,
+  DoNotSellRequests,
 } from '@datawallet/ui/components/dashboard/integrations/data-request/providers/trello';
-import DoNotSellTab from '@datawallet/ui/components/dashboard/integrations/do-not-sell/providers/trello';
 import usePrevious from '@datawallet/ui/hooks/use-previous';
 import User from '../../state/user';
 import Trello from '../../state/providers/trello';
-import {
-  DATA_REQUESTS_INTEGRATIONS,
-  DO_NOT_SELL_INTEGRATIONS,
-} from '../../utils/integrations';
+import {DATA_REQUESTS_INTEGRATIONS} from '../../utils/integrations';
 
 function TrelloProvider({match: {params}, onSave, onRemove}) {
   const {requestType, integrationType} = params;
@@ -159,13 +155,7 @@ function TrelloProvider({match: {params}, onSave, onRemove}) {
         [ACTIONS.DOWNLOAD]: DownloadRequests,
         [ACTIONS.DELETE]: DeletionRequests,
         [ACTIONS.LOOKUP]: LookupRequests,
-      },
-    },
-    sale: {
-      Container: DoNotSell,
-      config: DO_NOT_SELL_INTEGRATIONS.trello,
-      tabs: {
-        [ACTIONS.DO_NOT_SELL]: DoNotSellTab,
+        [ACTIONS.DO_NOT_SELL]: DoNotSellRequests,
       },
     },
   };

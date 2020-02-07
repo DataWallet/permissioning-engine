@@ -16,7 +16,8 @@ import ConfirmModal from '../../../modals/confirm';
 const CustomTab = styled(Tab).attrs(({active}) => ({
   color: active ? 'primary' : 'dark-2',
 }))`
-  margin-left: 32px;
+  width: max-content;
+  text-align: center;
   &::after {
     content: '';
     height: 2px;
@@ -42,6 +43,14 @@ const BgBox = styled(Box)`
   height: 100%;
   top: 0;
   right: 0;
+`;
+
+const StyledBox = styled(Box)`
+  [role='tablist'] > :first-child {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 0 36px;
+  }
 `;
 
 const Overlay = styled(Box)`
@@ -76,108 +85,112 @@ function Body({children, tabs = [], history, match, apiSettings, apiName, displa
 
   return (
     <Box border={{side: 'top', color: 'light-3'}}>
-      <Tabs justify="start" activeIndex={activeIndex} onActive={onActive}>
-        {tabs.map(([action, title]) => {
-          action = action === 'sync' ? 'permissions': action // eslint-disable-line no-param-reassign
+      <StyledBox>
+        <Tabs justify="start" activeIndex={activeIndex} onActive={onActive}>
+          {tabs.map(([action, title]) => {
+            action = action === 'sync' ? 'permissions': action // eslint-disable-line no-param-reassign
 
-          const [isAlreadyActive] = Object.keys(apiSettings)
-            .filter(
-              providerName =>
-                providerName !== 'default' && providerName !== apiName,
-            )
-            .filter(providerName => Boolean(apiSettings[providerName][action]));
+            const [isAlreadyActive] = Object.keys(apiSettings)
+              .filter(
+                providerName =>
+                  providerName !== 'default' && providerName !== apiName,
+              )
+              .filter(providerName => Boolean(apiSettings[providerName][action]));
 
-          const activeIntegration =
-            apiSettings[apiName] && apiSettings[apiName][action];
+            const activeIntegration =
+              apiSettings[apiName] && apiSettings[apiName][action];
 
-            return (
-            <CustomTab
-              key={action}
-              plain
-              title={<Box pad={{top: 'medium'}}>{title}</Box>}
-            >
-              <Box
-                border={{side: 'top', color: 'light-3'}}
-                style={{position: 'relative'}}
+              return (
+              <CustomTab
+                key={action}
+                plain
+                title={<Box pad={{top: 'medium'}}>{title}</Box>}
+                total={tabs.length}
               >
-                {activeIntegration && (
-                  <Box style={{position: 'relative'}}>
-                    <BgBox background="primary" fill />
-                    <Box
-                      pad="medium"
-                      justify="between"
-                      align="center"
-                      direction="row"
-                    >
-                      <FormattedText
-                        id="integrations-connected-on"
-                        defaultMessage="Connected {date}"
-                        color="dark-2"
-                        size="medium"
-                        values={{
-                          date: new Date(
-                            activeIntegration.createdAt,
-                          ).toLocaleString(),
-                        }}
-                      />
-                      <Box>
-                        <Button
-                          onClick={() =>
-                            onRemoveIntegration({provider: apiName, action})
-                          }
-                          outline
-                          label={
-                            <FormattedText
-                              id="integrations-remove"
-                              defaultMessage="Remove integration"
-                              color="dark-2"
-                            />
-                          }
+                <Box
+                  border={{side: 'top', color: 'light-3'}}
+                  style={{position: 'relative'}}
+                >
+                  {activeIntegration && (
+                    <Box style={{position: 'relative'}}>
+                      <BgBox background="primary" fill />
+                      <Box
+                        pad="medium"
+                        justify="between"
+                        align="center"
+                        direction="row"
+                      >
+                        <FormattedText
+                          id="integrations-connected-on"
+                          defaultMessage="Connected {date}"
+                          color="dark-2"
+                          size="medium"
+                          values={{
+                            date: new Date(
+                              activeIntegration.createdAt,
+                            ).toLocaleString(),
+                          }}
                         />
+                        <Box>
+                          <Button
+                            onClick={() =>
+                              onRemoveIntegration({provider: apiName, action})
+                            }
+                            outline
+                            label={
+                              <FormattedText
+                                id="integrations-remove"
+                                defaultMessage="Remove integration"
+                                color="dark-2"
+                              />
+                            }
+                          />
+                        </Box>
                       </Box>
                     </Box>
-                  </Box>
-                )}
-                {isAlreadyActive && (
-                  <Overlay
-                    align="center"
-                    round={{corner: 'bottom', size: '22px'}}
-                    pad={{vertical: 'xlarge', horizontal: '140px'}}
-                    gap="large"
-                  >
-                    <Text textAlign="center" style={{display: 'inline'}}>
-                      <FormattedText
-                        id="integrations-used-by-who"
-                        defaultMessage="This event is already in use by "
-                        color="light-1"
-                        size="xxlarge"
-                      />
-                      <Link to={`/integrations/${integrationType}/${isAlreadyActive}/${action}`}>
-                        <Text
-                          color="primary"
+                  )}
+                  {isAlreadyActive && (
+                    <Overlay
+                      align="center"
+                      round={{corner: 'bottom', size: '22px'}}
+                      pad={{vertical: 'xlarge', horizontal: '140px'}}
+                      gap="large"
+                    >
+                      <Text textAlign="center" style={{display: 'inline'}}>
+                        <FormattedText
+                          id="integrations-used-by-who"
+                          defaultMessage="This event is already in use by "
+                          color="light-1"
                           size="xxlarge"
-                          style={{textDecoration: 'underline'}}
-                        >
-                          {capitalize(isAlreadyActive)}
-                        </Text>
-                      </Link>
-                    </Text>
-                    <FormattedText
-                      id="integrations-used-by-help"
-                      defaultMessage="To use the event for {displayName}, please first remove it from the conflicting integration."
-                      values={{displayName}}
-                      textAlign="center"
-                      color="light-1"
-                      size="medium"
-                    />
-                  </Overlay>
-                )}
-                {children}
-              </Box>
-            </CustomTab>
-          );
-        })}
-      </Tabs>
+                        />
+                        <Link to={`/integrations/${integrationType}/${isAlreadyActive}/${action}`}>
+                          <Text
+                            color="primary"
+                            size="xxlarge"
+                            style={{textDecoration: 'underline'}}
+                          >
+                            {capitalize(isAlreadyActive)}
+                          </Text>
+                        </Link>
+                      </Text>
+                      <FormattedText
+                        id="integrations-used-by-help"
+                        defaultMessage="To use the event for {displayName}, please first remove it from the conflicting integration."
+                        values={{displayName}}
+                        textAlign="center"
+                        color="light-1"
+                        size="medium"
+                      />
+                    </Overlay>
+                  )}
+                  {children}
+                </Box>
+              </CustomTab>
+            );
+          })}
+        </Tabs>
+      </StyledBox>
+
     </Box>
   );
 }

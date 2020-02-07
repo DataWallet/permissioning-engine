@@ -9,7 +9,6 @@ import {ACTIONS} from '@datawallet/constants/cosmos';
 import {
   DATA_REQUESTS_INTEGRATIONS,
   USER_PERMISSIONS_INTEGRATIONS,
-  DO_NOT_SELL_INTEGRATIONS,
 } from '../utils/integrations';
 import Company from '../state/company';
 import Authentication from '../state/authentication';
@@ -36,7 +35,6 @@ const availablePermissionsConfigurations = [
   USER_PERMISSIONS_INTEGRATIONS.hubspot,
   // USER_PERMISSIONS_INTEGRATIONS.salesforce,
 ];
-const availableDoNotSellConfigurations = [DO_NOT_SELL_INTEGRATIONS.trello];
 
 const API_NAME = {
   [ACTIONS.LOOKUP]: 'Categories',
@@ -48,8 +46,12 @@ const API_NAME = {
 
 const SECTIONS = {
   permissions: [ACTIONS.PERMISSIONS],
-  requests: [ACTIONS.DOWNLOAD, ACTIONS.DELETE, ACTIONS.LOOKUP],
-  doNotSell: [ACTIONS.DO_NOT_SELL],
+  requests: [
+    ACTIONS.DOWNLOAD,
+    ACTIONS.DELETE,
+    ACTIONS.LOOKUP,
+    ACTIONS.DO_NOT_SELL,
+  ],
 };
 
 export default function Integrations() {
@@ -105,28 +107,6 @@ export default function Integrations() {
                   ...config,
                   activeItems: Object.keys(apiSettings[config.apiName] || {})
                     .filter(x => SECTIONS.requests.includes(x))
-                    .map(x => `${API_NAME[x]} Requests`),
-                  expired:
-                    company &&
-                    company.expiredThirdPartyAccounts &&
-                    company.expiredThirdPartyAccounts.includes(config.apiName),
-                  isConnected:
-                    company &&
-                    company.activeThirdPartyAccounts &&
-                    company.activeThirdPartyAccounts.includes(config.apiName),
-                }))
-                .sort((a, b) => Number(b.isConnected) - Number(a.isConnected))}
-            />
-            <IntegrationContainer
-              baseURL="/integrations/sale"
-              title="Do Not Sell"
-              subtitle="Handle do not sell requests from your users."
-              docLink="https://example.com/todo"
-              rows={availableDoNotSellConfigurations
-                .map(config => ({
-                  ...config,
-                  activeItems: Object.keys(apiSettings[config.apiName] || {})
-                    .filter(x => SECTIONS.doNotSell.includes(x))
                     .map(x => `${API_NAME[x]} Requests`),
                   expired:
                     company &&

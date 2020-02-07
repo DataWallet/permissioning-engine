@@ -352,3 +352,98 @@ LookupRequests.propTypes = {
   onChange: func.isRequired,
   disabled: bool.isRequired,
 };
+
+const DoNotSellBaseId = `integrations.providers.salesforce.do-not-sell`;
+export function DoNotSellRequests({
+  disabled,
+  statuses,
+  taskPrefix,
+  initialStatus,
+  finalStatus,
+  onChange,
+}) {
+  return (
+    <Box>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${DoNotSellBaseId}.select-board-title`}
+          defaultMessage="Send __do not sell requests__ to board"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${DoNotSellBaseId}.select-board-description`}
+          defaultMessage="Choose how the generated tasks name will be prefixed so you can easily filter them in Salesforce."
+        />
+        <Box pad={{top: 'medium'}}>
+          <FormField
+            disabled={disabled}
+            value={taskPrefix}
+            placeholder="Task name prefix"
+            onChange={onChange('prefix')}
+          />
+        </Box>
+      </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${DoNotSellBaseId}.select-initial-column-title`}
+          defaultMessage="Choose a __start__ column"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${DoNotSellBaseId}.select-initial-column-description`}
+          defaultMessage="Your do not sell request tasks will be created with this status"
+        />
+        <Box pad={{top: 'medium'}}>
+          <AutoComplete
+            isMulti={false}
+            isDisabled={disabled}
+            isLoading={!statuses}
+            options={statuses || []}
+            value={
+              initialStatus &&
+              (statuses || []).find(x => x.value === initialStatus)
+            }
+            onChange={onChange('initial')}
+          />
+        </Box>
+      </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${DoNotSellBaseId}.select-final-column-title`}
+          defaultMessage="Choose a __acknowledged__ column"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${DoNotSellBaseId}.select-final-column-description`}
+          defaultMessage="Give this status to the task when you have honored the user'd do not sell request."
+        />
+        <Box pad={{top: 'medium'}}>
+          <AutoComplete
+            isMulti={false}
+            isDisabled={disabled}
+            isLoading={!statuses}
+            options={statuses || []}
+            value={
+              finalStatus && (statuses || []).find(x => x.value === finalStatus)
+            }
+            onChange={onChange('final')}
+          />
+        </Box>
+      </Section>
+    </Box>
+  );
+}
+DoNotSellRequests.defaultProps = DownloadRequests.defaultProps;
+DoNotSellRequests.propTypes = DownloadRequests.propTypes;

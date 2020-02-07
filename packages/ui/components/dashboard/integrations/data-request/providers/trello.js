@@ -466,3 +466,152 @@ LookupRequests.propTypes = {
   onChange: func.isRequired,
   disabled: bool.isRequired,
 };
+
+const DoNotSellBaseId = `integrations.providers.trello.do-not-sell`;
+export function DoNotSellRequests({
+  disabled,
+  boards,
+  lists,
+  selectedBoard,
+  selectedInitialList,
+  selectedFinalList,
+  selectedErrorList,
+  onChange,
+}) {
+  return (
+    <Box>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${DoNotSellBaseId}.select-board-title`}
+          defaultMessage="Send __do not sell__ requests to board"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${DoNotSellBaseId}.select-board-description`}
+          defaultMessage="Choose which Trello board you’d like to send Do Not Sell Requests to."
+        />
+        <Box pad={{top: 'medium'}}>
+          <AutoComplete
+            isDisabled={disabled}
+            isMulti={false}
+            isLoading={!boards}
+            options={boards || []}
+            onChange={onChange('board')}
+            value={
+              selectedBoard &&
+              (boards || []).find(x => x.value === selectedBoard)
+            }
+          />
+        </Box>
+      </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${DoNotSellBaseId}.select-initial-column-title`}
+          defaultMessage="Choose a __start__ column"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${DoNotSellBaseId}.select-initial-column-description`}
+          defaultMessage="Your do not sell request tickets will be sent directly to this column. (ie backlog)."
+        />
+        <Box pad={{top: 'medium'}}>
+          <AutoComplete
+            isMulti={false}
+            isDisabled={disabled || !selectedBoard}
+            isLoading={selectedBoard && !lists}
+            options={lists || []}
+            value={
+              selectedInitialList &&
+              (lists || []).find(x => x.value === selectedInitialList)
+            }
+            onChange={onChange('initial')}
+          />
+        </Box>
+      </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${DoNotSellBaseId}.select-final-column-title`}
+          defaultMessage="Choose a __completed__ column"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${DoNotSellBaseId}.select-final-column-description`}
+          defaultMessage="Use this column to place tickets when you have acknowledged the user's do not sell request. Datawallet will automatically notify the user"
+        />
+        <Box pad={{top: 'medium'}}>
+          <AutoComplete
+            isMulti={false}
+            isDisabled={disabled || !selectedBoard}
+            isLoading={selectedBoard && !lists}
+            options={lists || []}
+            value={
+              selectedFinalList &&
+              (lists || []).find(x => x.value === selectedFinalList)
+            }
+            onChange={onChange('final')}
+          />
+        </Box>
+      </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${DoNotSellBaseId}.select-failure-column-title`}
+          defaultMessage="Choose an __error__ column"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${DoNotSellBaseId}.select-failure-column-description`}
+          defaultMessage="If you're unable to fulfill the do not sell request for any reason, drag'n drop the card here"
+        />
+        <Box pad={{top: 'medium'}}>
+          <AutoComplete
+            isMulti={false}
+            isDisabled={disabled || !selectedBoard}
+            isLoading={selectedBoard && !lists}
+            options={lists || []}
+            value={
+              selectedErrorList &&
+              (lists || []).find(x => x.value === selectedErrorList)
+            }
+            onChange={onChange('error')}
+          />
+        </Box>
+      </Section>
+    </Box>
+  );
+}
+
+DoNotSellRequests.defaultProps = {
+  boards: null,
+  lists: null,
+  selectedBoard: null,
+  selectedInitialList: null,
+  selectedFinalList: null,
+  selectedErrorList: null,
+};
+
+DoNotSellRequests.propTypes = {
+  boards: arrayOf(shape({label: string, value: string})),
+  lists: arrayOf(shape({label: string, value: string})),
+  selectedBoard: string,
+  selectedInitialList: string,
+  selectedFinalList: string,
+  selectedErrorList: string,
+  onChange: func.isRequired,
+  disabled: bool.isRequired,
+};
