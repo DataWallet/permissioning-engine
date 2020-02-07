@@ -8298,7 +8298,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       }
                     >
                       <span
-                        className="sc-Rmtcm emuhOr"
+                        className="sc-cJSrbW hCMPbE"
                         disabled={true}
                         value=""
                       >
@@ -8764,7 +8764,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                       }
                     >
                       <span
-                        className="sc-Rmtcm emuhOr"
+                        className="sc-cJSrbW hCMPbE"
                         disabled={true}
                         value=""
                       >

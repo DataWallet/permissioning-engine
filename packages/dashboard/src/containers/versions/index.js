@@ -170,16 +170,42 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
     );
     const sortedUseCasesObj = {};
     const sortedPreviousUseCasesObj = {};
+    const useCasesWithExludedKeysDPGs = R.map(
+      uc => ({
+        ...uc,
+        dataPointGroups: R.map(
+          dpg => ({id: dpg.id, name: dpg.name}),
+          uc.dataPointGroups,
+        ),
+      }),
+      R.values(allUseCases),
+    );
     sortedCategories.forEach(
       c =>
         (sortedUseCasesObj[c.id] = c.useCasesDisplayOrder.map(
           ucId => allUseCases[ucId],
         )),
     );
+    const previousUseCasesWithExludedKeysDPGs = R.map(
+      uc => ({
+        ...uc,
+        dataPointGroups: R.map(
+          dpg => ({id: dpg.id, name: dpg.name}),
+          uc.dataPointGroups,
+        ),
+      }),
+      prevUseCases || [],
+    );
+    sortedCategories.forEach(
+      c =>
+        (sortedUseCasesObj[c.id] = c.useCasesDisplayOrder.map(ucId =>
+          useCasesWithExludedKeysDPGs.find(uc => uc.id === ucId),
+        )),
+    );
     sortedPreviousCategories.forEach(
       c =>
         (sortedPreviousUseCasesObj[c.id] = c.useCasesDisplayOrder.map(ucId =>
-          prevUseCases.find(uc => uc.id === ucId),
+          previousUseCasesWithExludedKeysDPGs.find(uc => uc.id === ucId),
         )),
     );
 

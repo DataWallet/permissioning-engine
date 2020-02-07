@@ -30,7 +30,7 @@ const UseCaseDiffBox = ({diff, errors}) => {
         gap="small"
       >
         <Text weight={500} color="dark-2">
-          Data point groups
+          Data objects
           {diff.dataPointGroups.type === UNCHANGED && <Unchanged />}
         </Text>
         <SourcesBox
