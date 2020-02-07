@@ -8297,6 +8297,13 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         }
                       }
                     >
+                      <span
+                        className="sc-Rmtcm emuhOr"
+                        disabled={true}
+                        value=""
+                      >
+                        Company name
+                      </span>
                       <input
                         autoComplete={null}
                         className="sc-ksYbfQ bsgPiq"
@@ -8756,6 +8763,13 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                         }
                       }
                     >
+                      <span
+                        className="sc-Rmtcm emuhOr"
+                        disabled={true}
+                        value=""
+                      >
+                        Company name
+                      </span>
                       <input
                         autoComplete={null}
                         className="sc-ksYbfQ bsgPiq"

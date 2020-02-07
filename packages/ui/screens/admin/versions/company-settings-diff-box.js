@@ -36,6 +36,7 @@ const CompanySettingsDiffBox = ({diff}) => {
         gap="small"
       >
         {Object.entries(COMPANY_SETTINGS_KEY_LABEL_MAP)
+          .filter(([key]) => key !== 'name') // name never changes
           .map(
             ([key, displayName]) =>
               !R.equals(

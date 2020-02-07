@@ -7,8 +7,7 @@ export const DIFF_BOX_TYPES = {
 };
 
 export const COMPANY_SETTINGS_KEY_LABEL_MAP = {
-  // id: '', // never changes
-  // name: '', // never changes
+  name: 'Company name',
   homePageUrl: 'Home page',
   phone: 'Customer contact phone',
   serviceHours: 'Customer service hours',

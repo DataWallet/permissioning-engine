@@ -29,7 +29,7 @@ export default function Form({
           weight={500}
         />
         <FormField
-          placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.companyName}
+          placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.name}
           value={companyName}
           disabled
           onChange={onInputChange}
