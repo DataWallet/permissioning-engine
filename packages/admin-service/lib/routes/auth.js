@@ -6,6 +6,7 @@ import {isUUID} from 'validator';
 import {
   DASHBOARD_FRONT_END_URL,
   NO_ACCOUNT_FRONT_END_URL,
+  DOMAIN,
 } from '@datawallet/constants/urls';
 import {PERMISSION_DRAFT_DEPLOY} from '@datawallet/common/utils/admin-dashboard-roles';
 import {send} from '@datawallet/bus-stop';
@@ -281,6 +282,8 @@ router.post('/join', async (req, res) => {
         dsrFlowUrl,
         name,
         adminDashboardUrl: DASHBOARD_FRONT_END_URL,
+        companyId: user.companyId,
+        domain: DOMAIN,
       },
     });
   }
