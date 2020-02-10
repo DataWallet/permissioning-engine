@@ -1,6 +1,6 @@
 import {useState, useEffect, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
-import makeTheme from '@datawallet/ui/theme';
+import makeTheme, {readLocalTheme, writeLocalTheme} from '@datawallet/ui/theme';
 import {
   BRAND_S3_BUCKET,
   WELL_KNOWN_COMPANY_URLS,
@@ -8,53 +8,43 @@ import {
 import * as R from 'ramda';
 import Request from './request';
 
-const KEY = 'D.A.S.H.B.O.A.R.D/theme';
-function readLocalTheme() {
-  try {
-    const theme = JSON.parse(localStorage.getItem(KEY));
-    return theme;
-  } catch (e) {
-    return null;
-  }
-}
-
-function writeLocalTheme(theme) {
-  localStorage.setItem(KEY, JSON.stringify(theme));
-}
-
 export function useSyncedTheme() {
   const {request} = Request.useContainer();
-  const [theme, setTheme] = useState(makeTheme(readLocalTheme()));
+  const companyId = request && request.companyId;
+  const [theme, setTheme] = useState(makeTheme(readLocalTheme(companyId)));
 
-  const updateTheme = useCallback(async newTheme => {
-    setTheme(makeTheme(newTheme));
-    requestAnimationFrame(() => writeLocalTheme(newTheme));
-  }, []);
+  const updateTheme = useCallback(
+    async newTheme => {
+      setTheme(makeTheme(newTheme));
+      requestAnimationFrame(() => writeLocalTheme(companyId, newTheme));
+    },
+    [companyId],
+  );
 
   const fetchTheme = useCallback(async () => {
-    if (request) {
+    if (companyId) {
       const json = await fetch(
         `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.personalization(
-          request.companyId,
+          companyId,
         )}`,
       ).then(x => x.json());
       return json;
     }
     return null;
-  }, [request]);
+  }, [companyId]);
 
   useEffect(() => {
     async function updateIfNeeded() {
       const newTheme = await fetchTheme();
       if (R.not(R.isEmpty(newTheme))) {
-        const localTheme = readLocalTheme();
+        const localTheme = readLocalTheme(companyId);
         if (R.not(R.equals(newTheme, localTheme))) {
           updateTheme(newTheme);
         }
       }
     }
     updateIfNeeded();
-  }, [fetchTheme, updateTheme]);
+  }, [companyId, fetchTheme, updateTheme]);
 
   return {
     theme,

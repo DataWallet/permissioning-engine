@@ -1,16 +1,38 @@
 import React, {useState, useEffect} from 'react';
 import Brand from '@datawallet/ui/screens/admin/brand';
 import * as R from 'ramda';
+import Company from '../state/company';
 import Theme from '../state/theme';
 
+const toState = company => ({
+  backgroundOpacity: R.path(
+    ['personalization', 'background', 'opacity'],
+    company,
+  ),
+  backgroundColor: R.path(['personalization', 'background', 'color'], company),
+  primary: R.path(['personalization', 'primary'], company),
+  isSaved: true,
+});
+
 export default function Branding() {
+  const {company} = Company.useContainer();
   const {theme, saveTheme, saveImage, uploadingImages} = Theme.useContainer();
 
-  const [state, setState] = useState({
-    primary: theme.global.colors.primary,
-    backgroundOpacity: theme.global.brandSettings.background.opacity,
-    backgroundColor: theme.global.brandSettings.background.color,
-  });
+  const [state, setState] = useState(toState(company));
+
+  useEffect(() => {
+    if (company) {
+      setState(toState(company));
+    }
+  }, [company]);
+
+  useEffect(() => {
+    if (state.isSaved) {
+      return;
+    }
+
+    saveTheme(state);
+  }, [saveTheme, state]);
 
   const colors = [
     {
@@ -29,28 +51,6 @@ export default function Branding() {
     },
   ];
 
-  useEffect(() => {
-    const changes = {};
-    if (state.primary !== theme.global.colors.primary) {
-      changes.primary = state.primary;
-    }
-    if (
-      state.backgroundOpacity !== theme.global.brandSettings.background.opacity
-    ) {
-      changes.backgroundOpacity = state.backgroundOpacity;
-    }
-    if (state.backgroundColor !== theme.global.brandSettings.background.color) {
-      changes.backgroundColor = state.backgroundColor;
-    }
-    saveTheme(changes);
-  }, [
-    saveTheme,
-    state,
-    theme.global.brandSettings.background.color,
-    theme.global.brandSettings.background.opacity,
-    theme.global.colors.primary,
-  ]);
-
   return (
     <Brand
       logo={theme.global.brandSettings.logo.image}
@@ -68,10 +68,21 @@ export default function Branding() {
       opacity={state.backgroundOpacity}
       onColorChange={idx => color => {
         const c = colors[idx];
-        setState(R.assoc(c.stateName, color.hex));
+        setState(
+          R.mergeLeft({
+            [c.stateName]: color.hex,
+            isSaved: false,
+          }),
+        );
       }}
       onOpacityChange={event => {
-        setState(R.assoc('backgroundOpacity', +event.target.value));
+        const {value} = event.target;
+        setState(
+          R.mergeLeft({
+            backgroundOpacity: +value,
+            isSaved: false,
+          }),
+        );
       }}
       colors={colors}
     />

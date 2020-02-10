@@ -1,6 +1,6 @@
 import {useState, useEffect, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
-import makeTheme from '@datawallet/ui/theme';
+import makeTheme, {readLocalTheme, writeLocalTheme} from '@datawallet/ui/theme';
 import debounce from 'lodash/debounce';
 import capitalize from 'lodash/capitalize';
 import * as R from 'ramda';
@@ -13,20 +13,6 @@ import Authentication from './authentication';
 import Notifications from './notifications';
 import Company from './company';
 
-const KEY = 'D.A.S.H.B.O.A.R.D/theme';
-function readLocalTheme() {
-  try {
-    const theme = JSON.parse(localStorage.getItem(KEY));
-    return theme;
-  } catch (e) {
-    return null;
-  }
-}
-
-function writeLocalTheme(theme) {
-  localStorage.setItem(KEY, JSON.stringify(theme));
-}
-
 const debouncedUploadTheme = debounce(
   (editPersonalization, companyId, newTheme) =>
     editPersonalization({id: companyId, personalizations: newTheme}),
@@ -36,20 +22,24 @@ const debouncedUploadTheme = debounce(
 export function useSyncedTheme() {
   const {fetch: authenticatedFetch} = Authentication.useContainer();
   const {company, editPersonalization} = Company.useContainer();
+  const companyId = R.prop('id', company);
   const {notify} = Notifications.useContainer();
 
   const [uploadingImages, setUploadingImages] = useState({
     logoImage: false,
     backgroundImage: false,
   });
-  const [theme, setTheme] = useState(makeTheme(readLocalTheme()));
+  const [theme, setTheme] = useState(makeTheme(null));
   const [error, setError] = useState(null);
 
-  const companyId = R.prop('id', company);
+  useEffect(() => {
+    setTheme(makeTheme(readLocalTheme(companyId)));
+  }, [companyId]);
+
   const updateTheme = useCallback(
     async newTheme => {
       setTheme(makeTheme(newTheme));
-      requestAnimationFrame(() => writeLocalTheme(newTheme));
+      requestAnimationFrame(() => writeLocalTheme(companyId, newTheme));
       await debouncedUploadTheme(editPersonalization, companyId, newTheme);
     },
     [companyId, editPersonalization],
@@ -63,7 +53,7 @@ export function useSyncedTheme() {
       backgroundImage,
       logoImage,
     }) => {
-      const oldTheme = readLocalTheme();
+      const oldTheme = readLocalTheme(companyId);
       const potentialUpdates = [
         [['primary'], primary],
         [['background', 'color'], backgroundColor],
@@ -84,7 +74,7 @@ export function useSyncedTheme() {
         }
       }
     },
-    [updateTheme],
+    [companyId, updateTheme],
   );
 
   function saveImage(type, file) {
@@ -101,13 +91,13 @@ export function useSyncedTheme() {
 
   const companyPersonalization = R.prop('personalization', company);
   useEffect(() => {
-    if (company && R.not(R.isEmpty(companyPersonalization))) {
-      const localTheme = readLocalTheme();
+    if (company && companyId && R.not(R.isEmpty(companyPersonalization))) {
+      const localTheme = readLocalTheme(companyId);
       if (R.not(R.equals(companyPersonalization, localTheme))) {
         updateTheme(companyPersonalization);
       }
     }
-  }, [company, companyPersonalization, updateTheme]);
+  }, [company, companyId, companyPersonalization, updateTheme]);
 
   // NOTE: refactor me
   useEffect(() => {

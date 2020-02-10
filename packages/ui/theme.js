@@ -3,6 +3,33 @@ import {deepMerge} from 'grommet/utils';
 import pickBy from 'lodash/pickBy';
 import mapValues from 'lodash/mapValues';
 
+// import genericDWLogo1x from './images/generic-logo@1x.png';
+import genericDWLogo2x from './images/generic-logo@2x.png';
+
+const KEY = 'D.A.S.H.B.O.A.R.D/theme';
+/**
+ *
+ * @param {string} companyId
+ * @returns {Theme}
+ */
+export function readLocalTheme(companyId) {
+  try {
+    const theme = JSON.parse(localStorage.getItem(`${KEY}/${companyId}`));
+    return theme;
+  } catch (e) {
+    return null;
+  }
+}
+
+/**
+ *
+ * @param {string} companyId
+ * @param {Theme} theme
+ */
+export function writeLocalTheme(companyId, theme) {
+  localStorage.setItem(`${KEY}/${companyId}`, JSON.stringify(theme));
+}
+
 /**
  *
  * @param {Symbol} symbol
@@ -39,10 +66,10 @@ const REPLACEMENTS = {
  */
 const defaults = {
   primary: babyBlue,
-  background: {color: '#cccccc', opacity: 0},
+  background: {color: '#efeff4', opacity: 0},
   accent: babyBlue,
   alert: '#ED4B3D',
-  logo: {},
+  logo: {image: genericDWLogo2x, background: babyBlue},
   fontFamily: 'GT-America-Standard, Helvetica, system-ui, Arial, sans',
   baseSize: 18,
 };
