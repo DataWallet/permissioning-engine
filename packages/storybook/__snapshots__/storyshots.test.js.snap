@@ -9188,21 +9188,21 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo hbQsIG"
+                        className="sc-caSCKo gcZvEF"
                         disabled={true}
-                        value=""
+                        value="My Super Company"
                       >
                         Company name
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw wdqzR"
+                        className="sc-gisBJw jCdzKM"
                         disabled={true}
                         name=""
                         onChange={[Function]}
                         readOnly={false}
                         type="text"
-                        value=""
+                        value="My Super Company"
                       />
                     </div>
                     <div
@@ -9217,21 +9217,50 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo hfwTiY"
+                        className="sc-caSCKo dRbGCm"
                         disabled={false}
-                        value=""
+                        value="http://example.com"
                       >
                         Home page
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw clcuFg"
+                        className="sc-gisBJw dQurwO"
                         disabled={false}
-                        name="homePageUrl"
+                        name="homePage"
                         onChange={[Function]}
                         readOnly={false}
                         type="text"
-                        value=""
+                        value="http://example.com"
+                      />
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 bmeXHp"
+                      style={
+                        Object {
+                          "position": "relative",
+                        }
+                      }
+                    >
+                      <span
+                        className="sc-caSCKo dRbGCm"
+                        disabled={false}
+                        value="http://example.com/privacy"
+                      >
+                        Privacy Policy page
+                      </span>
+                      <input
+                        autoComplete={null}
+                        className="sc-gisBJw dQurwO"
+                        disabled={false}
+                        name="privacyUrl"
+                        onChange={[Function]}
+                        readOnly={false}
+                        type="text"
+                        value="http://example.com/privacy"
                       />
                     </div>
                   </div>
@@ -9324,21 +9353,21 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         }
                       >
                         <span
-                          className="sc-caSCKo hfwTiY"
+                          className="sc-caSCKo dRbGCm"
                           disabled={false}
-                          value=""
+                          value="support@example.com"
                         >
                           Customer contact email
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-gisBJw clcuFg"
+                          className="sc-gisBJw dQurwO"
                           disabled={false}
                           name="email"
                           onChange={[Function]}
                           readOnly={false}
                           type="text"
-                          value=""
+                          value="support@example.com"
                         />
                       </div>
                       <div
@@ -9353,21 +9382,21 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         }
                       >
                         <span
-                          className="sc-caSCKo hfwTiY"
+                          className="sc-caSCKo dRbGCm"
                           disabled={false}
-                          value=""
+                          value="http://example.com/contact"
                         >
-                          Support page
+                          Contact page
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-gisBJw clcuFg"
+                          className="sc-gisBJw dQurwO"
                           disabled={false}
                           name="helpUrl"
                           onChange={[Function]}
                           readOnly={false}
                           type="text"
-                          value=""
+                          value="http://example.com/contact"
                         />
                       </div>
                     </div>
@@ -9654,21 +9683,21 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo hbQsIG"
+                        className="sc-caSCKo gcZvEF"
                         disabled={true}
-                        value=""
+                        value="My Super Company"
                       >
                         Company name
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw wdqzR"
+                        className="sc-gisBJw jCdzKM"
                         disabled={true}
                         name=""
                         onChange={[Function]}
                         readOnly={false}
                         type="text"
-                        value=""
+                        value="My Super Company"
                       />
                     </div>
                     <div
@@ -9683,21 +9712,50 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo hbQsIG"
+                        className="sc-caSCKo gcZvEF"
                         disabled={true}
-                        value=""
+                        value="http://example.com"
                       >
                         Home page
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw wdqzR"
+                        className="sc-gisBJw jCdzKM"
                         disabled={true}
-                        name="homePageUrl"
+                        name="homePage"
                         onChange={[Function]}
                         readOnly={false}
                         type="text"
-                        value=""
+                        value="http://example.com"
+                      />
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 bmeXHp"
+                      style={
+                        Object {
+                          "position": "relative",
+                        }
+                      }
+                    >
+                      <span
+                        className="sc-caSCKo gcZvEF"
+                        disabled={true}
+                        value="http://example.com/privacy"
+                      >
+                        Privacy Policy page
+                      </span>
+                      <input
+                        autoComplete={null}
+                        className="sc-gisBJw jCdzKM"
+                        disabled={true}
+                        name="privacyUrl"
+                        onChange={[Function]}
+                        readOnly={false}
+                        type="text"
+                        value="http://example.com/privacy"
                       />
                     </div>
                   </div>
@@ -9790,21 +9848,21 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                         }
                       >
                         <span
-                          className="sc-caSCKo hbQsIG"
+                          className="sc-caSCKo gcZvEF"
                           disabled={true}
-                          value=""
+                          value="support@example.com"
                         >
                           Customer contact email
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-gisBJw wdqzR"
+                          className="sc-gisBJw jCdzKM"
                           disabled={true}
                           name="email"
                           onChange={[Function]}
                           readOnly={false}
                           type="text"
-                          value=""
+                          value="support@example.com"
                         />
                       </div>
                       <div
@@ -9819,21 +9877,21 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                         }
                       >
                         <span
-                          className="sc-caSCKo hbQsIG"
+                          className="sc-caSCKo gcZvEF"
                           disabled={true}
-                          value=""
+                          value="http://example.com/contact"
                         >
-                          Support page
+                          Contact page
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-gisBJw wdqzR"
+                          className="sc-gisBJw jCdzKM"
                           disabled={true}
                           name="helpUrl"
                           onChange={[Function]}
                           readOnly={false}
                           type="text"
-                          value=""
+                          value="http://example.com/contact"
                         />
                       </div>
                     </div>

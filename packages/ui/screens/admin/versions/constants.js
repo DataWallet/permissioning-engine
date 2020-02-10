@@ -12,10 +12,11 @@ export const COMPANY_SETTINGS_KEY_LABEL_MAP = {
   phone: 'Customer contact phone',
   serviceHours: 'Customer service hours',
   email: 'Customer contact email',
-  helpUrl: 'Support page',
+  helpUrl: 'Contact page',
   address: 'Street / PO Box Address',
   city: 'City',
   state: 'State',
   zip: 'ZIP',
   privacy: 'Privacy policy',
+  privacyUrl: 'Privacy Policy page',
 };
