@@ -16,30 +16,30 @@ const get = path =>
 
 const post = (path, body) =>
   fetch(BACK_END_URL + path, {
-    method: 'post',
+    method: 'POST',
     headers: {
       'content-type': 'application/json',
       Authorization,
     },
     body: JSON.stringify(body),
-  }).then(x => x.json().catch(() => {}));
+  }).catch(e => console.log(e));
 
 export default async function userChoiceChangeCheck() {
-  const {id: userId} = await post('/users/login');
+  const {id: userId} = await post('/users/login').then(x => x.json());
 
-  const [useCase] = await get('/permissions/use-cases');
+  const [useCase] = await get('/use-cases');
   if (useCase.isOptedIn) {
-    await post(`/users/${userId}/opt-out-from-use-cases`, [
-      {id: useCase.id, publicId: useCase.publicId},
-    ]);
+    await post(`/choices/${userId}/opt-out-from-use-cases`, {
+      useCases: [{id: useCase.id, publicId: useCase.publicId}],
+    });
   } else {
-    await post(`/users/${userId}/opt-in-to-use-cases`, [
-      {id: useCase.id, publicId: useCase.publicId},
-    ]);
+    await post(`/choices/${userId}/opt-in-to-use-cases`, {
+      useCases: [{id: useCase.id, publicId: useCase.publicId}],
+    });
   }
 
   // todo: add blockchain checks
-  const useCases = await get('/permissions/use-cases');
+  const useCases = await get('/use-cases');
   const updatedUseCase = useCases.find(uc => uc.id === useCase.id);
 
   if (updatedUseCase.isOptedIn === useCase.isOptedIn) {
