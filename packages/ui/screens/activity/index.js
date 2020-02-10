@@ -12,10 +12,15 @@ import PausedSvg from '../../svg/paused.svg';
 import RoundedBox from '../../components/rounded-box';
 import Content from '../../components/permissioning-app/content';
 import FormattedText from '../../components/formatted-text';
+import ExternalLink from '../../components/external-link';
 import ActivityRecord from './record';
 
 const StyledLink = styled(Link)`
   transition: all 0.2s;
+  span {
+    color: ${props => props.theme.global.colors['dark-2']};
+  }
+
   &:hover {
     span {
       transition: all 0.2s;
@@ -23,6 +28,8 @@ const StyledLink = styled(Link)`
     }
   }
 `;
+
+const StyledExternalLink = StyledLink.withComponent(ExternalLink);
 
 const ACTION_MAP = {
   delete: {
@@ -89,7 +96,7 @@ const ACTION_MAP = {
   },
 };
 
-export default function Activity({companyName, email, activities}) {
+export default function Activity({companyName, privacyUrl, email, activities}) {
   const {global: globalTheme} = useContext(ThemeContext);
   const activityStatusMessageMap = ({status, action, name}) => {
     if (name && status) {
@@ -157,13 +164,21 @@ export default function Activity({companyName, email, activities}) {
                 <Box width="30px" height="30px">
                   <KnowledgeSvg color={globalTheme.colors.primary} />
                 </Box>
-                <StyledLink to="/home/learn">
-                  <FormattedText
-                    id="landing.learn-more"
-                    defaultMessage="Learn about your data rights"
-                    color="dark-2"
-                  />
-                </StyledLink>
+                {privacyUrl ? (
+                  <StyledExternalLink href={privacyUrl}>
+                    <FormattedText
+                      id="landing.learn-more"
+                      defaultMessage="Learn about your data rights"
+                    />
+                  </StyledExternalLink>
+                ) : (
+                  <StyledLink to="/home/learn">
+                    <FormattedText
+                      id="landing.learn-more"
+                      defaultMessage="Learn about your data rights"
+                    />
+                  </StyledLink>
+                )}
               </Box>
               <Box direction="row" align="center">
                 <Box width="30px" height="30px" color="primary">
@@ -173,7 +188,6 @@ export default function Activity({companyName, email, activities}) {
                   <FormattedText
                     id="landing.contact"
                     defaultMessage="Get in touch with us"
-                    color="dark-2"
                   />
                 </StyledLink>
               </Box>
@@ -244,10 +258,12 @@ export default function Activity({companyName, email, activities}) {
 
 Activity.defaultProps = {
   activities: [],
+  privacyUrl: null,
 };
 
 Activity.propTypes = {
   activities: PropTypes.arrayOf(PropTypes.shape(ActivityRecord.propTypes)),
   email: PropTypes.string.isRequired,
   companyName: PropTypes.string.isRequired,
+  privacyUrl: PropTypes.string,
 };
