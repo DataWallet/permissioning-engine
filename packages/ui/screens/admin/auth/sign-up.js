@@ -17,8 +17,7 @@ export default function SignUpScreen({
   errors,
   redirectToLoginScreen,
 }) {
-  const {emailError, companyNameError} = errors;
-
+  const {emailError, companyNameError} = errors || {};
   return (
     <Box justify="center" align="center" height="100vh" flex={{grow: 1}}>
       <RoundedBox
