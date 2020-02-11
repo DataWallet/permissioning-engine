@@ -28,7 +28,7 @@ export default function Register({onRegister}) {
       onEmailChange={setEmail}
       companyName={companyName}
       onCompanyNameChange={setCompanyName}
-      error={errors}
+      errors={errors}
       redirectToLoginScreen={() => redirect('/login')}
     />
   );

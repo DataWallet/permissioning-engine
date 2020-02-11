@@ -10,6 +10,7 @@ import {
 } from '@datawallet/constants/urls';
 import {PERMISSION_DRAFT_DEPLOY} from '@datawallet/common/utils/admin-dashboard-roles';
 import {send} from '@datawallet/bus-stop';
+import {NewCompanyVerified} from '@datawallet/bus-stop/lib/messages/company';
 import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
 import * as strategies from '../strategies';
 import {createJWT, verifyJWT} from '../strategies/jwt';
@@ -19,7 +20,6 @@ import {
   verifyPassword,
   requestPasswordResetToken,
   updateUser,
-  getAllByCompanyId as getUsers,
 } from '../models/user';
 import sendEmail from '../services/email';
 import {EMAIL_TYPES} from '../models/user-emails-sent';
@@ -28,7 +28,6 @@ import {
   countUsersById as countUsersByCompanyId,
 } from '../models/company';
 import {getPermissionsByUserId} from '../models/permissions';
-import {NewCompanyVerified} from '@datawallet/bus-stop/lib/messages/company';
 
 const router = Router();
 
@@ -279,7 +278,7 @@ router.post('/join', async (req, res) => {
   let sendNewCompanyVerifiedPromise = Promise.resolve();
   let sendEmailPromise = Promise.resolve();
   if (isFirstUser) {
-    // user has just registerd a company
+    // user has just registered a company
     sendNewCompanyVerifiedPromise = send(
       NewCompanyVerified({
         id: user.companyId,
