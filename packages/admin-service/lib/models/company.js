@@ -1,5 +1,4 @@
 import addDays from 'date-fns/addDays';
-import {PLAN_IDS} from '@datawallet/constants/ccpa';
 import {query} from '@datawallet/common/node/postgres/query';
 import {postgresSchema} from '../config';
 
@@ -26,7 +25,7 @@ const company = row => {
     personalization: row.personalization,
     createdAt: row.created_at,
     // TODO: refactor and remove when Marcos work is done
-    planId: PLAN_IDS.TIER_1,
+    planId: row.plan_id,
     planExpires: addDays(new Date(), 7),
     subscriptionStatus: row.subscription_status,
     stripeCustomerId: row.stripe_customer_id,
@@ -47,10 +46,10 @@ export async function findById(id) {
 export async function findByUserId(userId) {
   const result = await query(
     `
-    SELECT c.*, s.status subscription_status, s.stripe_customer_id FROM ${postgresSchema}companies c
+    SELECT c.*, s.status subscription_status, s.stripe_customer_id, s.plan_id FROM ${postgresSchema}companies c
     INNER JOIN ${postgresSchema}users u
             ON u.company_id = c.id
-    INNER JOIN ${postgresSchema}subscriptions s
+    LEFT JOIN ${postgresSchema}subscriptions s
             ON s.company_id = c.id
     WHERE u.id = $1
     LIMIT 1
