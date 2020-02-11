@@ -2,6 +2,7 @@ import React, {useState, useEffect} from 'react';
 import PropTypes from 'prop-types';
 import {Box, CheckBox, Markdown} from 'grommet';
 import keys from 'lodash/keys';
+import {THIRD_PARTY_TYPES} from '@datawallet/constants/ccpa';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import FormField from '../../../components/form-field';
@@ -194,7 +195,7 @@ export default function DataObjectForm({
                 onChange={checked => {
                   setIsSold(checked);
                   if (!checked) {
-                    resetSelect({name: 'buyers'});
+                    resetSelect({name: THIRD_PARTY_TYPES.BUYERS});
                   }
                 }}
               />
@@ -243,7 +244,7 @@ export default function DataObjectForm({
                 onChange={checked => {
                   setIsShared(checked);
                   if (!checked) {
-                    resetSelect({name: 'shares'});
+                    resetSelect({name: THIRD_PARTY_TYPES.SHARES});
                   }
                 }}
               />

@@ -21,7 +21,16 @@ export const dataPointGroup = row => {
     description: row.description,
     displayOrder: row.displayOrder,
     dataSources: (row.data_sources || []).map(dataSource),
-    businessCategories: (row.business_categories || []).map(businessCategory),
+    businessCategories: (row.business_categories || []).map(bc => {
+      const model = businessCategory(bc);
+      const usages = row.business_categories_data_point_groups
+        .filter(Boolean)
+        .filter(x => x.business_category_id === bc.id);
+      return {
+        ...model,
+        usages: usages.map(x => x.business_category_type),
+      };
+    }),
     optedIn: row.is_opted_in,
   };
 };
@@ -103,12 +112,18 @@ export async function getDataPointGroups({companyId}, query = defaultQuery) {
             dpg.external_id,
             dpg.display_order,
             dpg.required_message,
-            jsonb_agg(to_jsonb(ds)) as data_sources
+            jsonb_agg(to_jsonb(ds)) as data_sources,
+            jsonb_agg(to_jsonb(bc)) as business_categories,
+            jsonb_agg(to_jsonb(bc_dpg)) as business_categories_data_point_groups
       FROM ${postgresSchema}data_point_groups dpg
       JOIN ${postgresSchema}data_point_groups_data_sources dpg_ds
         ON dpg.id = dpg_ds.data_point_group_id
       JOIN ${postgresSchema}data_sources ds
         ON ds.id = dpg_ds.data_source_id
+      LEFT JOIN ${postgresSchema}business_categories_data_point_groups bc_dpg
+        ON dpg.id = bc_dpg.data_point_group_id
+      LEFT JOIN ${postgresSchema}business_categories bc
+        ON bc.id = bc_dpg.business_category_id
       WHERE dpg.version_id = (
         SELECT versions.id
           FROM ${postgresSchema}versions

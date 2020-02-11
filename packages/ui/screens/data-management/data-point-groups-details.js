@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
+import {THIRD_PARTY_TYPES} from '@datawallet/constants/ccpa';
 import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import Content from '../../components/permissioning-app/content';
@@ -8,6 +9,13 @@ import CrossedText from '../../components/crossed-text';
 import CheckBox from '../../components/check-box';
 
 export default function DataPointGroupDetail({useCases, dataPointGroup}) {
+  const shares = (dataPointGroup.businessCategories || [])
+    .filter(x => (x.usages || []).includes(THIRD_PARTY_TYPES.SHARES))
+    .map(x => x.name);
+  const buyers = (dataPointGroup.businessCategories || [])
+    .filter(x => (x.usages || []).includes(THIRD_PARTY_TYPES.BUYERS))
+    .map(x => x.name);
+
   return (
     <Content>
       <RoundedBox
@@ -113,7 +121,7 @@ export default function DataPointGroupDetail({useCases, dataPointGroup}) {
               gap="small"
               border={{side: 'bottom', color: 'light-6'}}
             >
-              {(dataPointGroup.shares || []).length === 0 ? (
+              {shares.length === 0 ? (
                 <FormattedText
                   id="dpg-details.no-data-shares"
                   defaultMessage="We do not share your data with anyone."
@@ -128,7 +136,7 @@ export default function DataPointGroupDetail({useCases, dataPointGroup}) {
                   color="dark-2"
                 />
               )}
-              {(dataPointGroup.shares || []).map(name => (
+              {shares.map(name => (
                 <Box key={name} direction="row" gap="xsmall">
                   <Text weight={500} size="large">
                     {name}
@@ -137,7 +145,7 @@ export default function DataPointGroupDetail({useCases, dataPointGroup}) {
               ))}
             </Box>
             <Box pad={{horizontal: 'large', vertical: 'large'}} gap="small">
-              {(dataPointGroup.buyers || []).length === 0 ? (
+              {buyers.length === 0 ? (
                 <FormattedText
                   id="dpg-details.no-data-sold"
                   defaultMessage="We do not sell your data to anyone."
@@ -152,7 +160,7 @@ export default function DataPointGroupDetail({useCases, dataPointGroup}) {
                   color="dark-2"
                 />
               )}
-              {(dataPointGroup.buyers || []).map(name => (
+              {buyers.map(name => (
                 <Box key={name} direction="row" gap="xsmall">
                   <Text weight={500} size="large">
                     {name}
@@ -179,6 +187,13 @@ DataPointGroupDetail.propTypes = {
     shares: PropTypes.arrayOf(PropTypes.string),
     dataSources: PropTypes.arrayOf(
       PropTypes.shape({id: PropTypes.string, name: PropTypes.string}),
+    ),
+    businessCategories: PropTypes.arrayOf(
+      PropTypes.shape({
+        usages: PropTypes.arrayOf(
+          PropTypes.oneOf([THIRD_PARTY_TYPES.SHARES, THIRD_PARTY_TYPES.BUYERS]),
+        ),
+      }),
     ),
   }).isRequired,
 };

@@ -108,12 +108,12 @@ function DataPointGroups({
       : [];
 
     const buyersArr = buyers.map(({value}) => ({
-      categoryType: 'buyers',
+      categoryType: THIRD_PARTY_TYPES.BUYERS,
       id: value,
     }));
 
     const sharesArr = shares.map(({value}) => ({
-      categoryType: 'shares',
+      categoryType: THIRD_PARTY_TYPES.SHARES,
       id: value,
     }));
 
