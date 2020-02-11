@@ -39,6 +39,7 @@ const TEMPLATES = {
   [EMAIL_TYPES.RESET_PASSWORD]: 'reset-password.html',
   [EMAIL_TYPES.INTEGRATION_ERROR]: 'integration-error.html',
   [EMAIL_TYPES.REGISTER]: 'register.html',
+  [EMAIL_TYPES.NEW_COMPANY]: 'new-company.html',
 };
 
 /**
