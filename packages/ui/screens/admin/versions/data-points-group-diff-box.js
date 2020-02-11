@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import * as R from 'ramda';
 import {UNCHANGED} from '@datawallet/constants/diff-types';
 import {Box, Text} from 'grommet';
+import {THIRD_PARTY_TYPES} from '@datawallet/constants/ccpa';
 import DefaultDiffBox from './default-diff-box';
 import SourcesBox from './source-box';
 
@@ -57,10 +58,10 @@ const DataPointsGroupDiffBox = ({diff, errors, businessCategories}) => {
         </Text>
         <SourcesBox
           prev={prevBusinessCategories.filter(
-            bc => bc.categoryType === 'buyers',
+            bc => bc.categoryType === THIRD_PARTY_TYPES.BUYERS,
           )}
           current={currentBusinessCategories.filter(
-            bc => bc.categoryType === 'buyers',
+            bc => bc.categoryType === THIRD_PARTY_TYPES.BUYERS,
           )}
           type={diff.businessCategories.type}
         />
@@ -76,10 +77,10 @@ const DataPointsGroupDiffBox = ({diff, errors, businessCategories}) => {
         </Text>
         <SourcesBox
           prev={prevBusinessCategories.filter(
-            bc => bc.categoryType === 'shares',
+            bc => bc.categoryType === THIRD_PARTY_TYPES.SHARES,
           )}
           current={currentBusinessCategories.filter(
-            bc => bc.categoryType === 'shares',
+            bc => bc.categoryType === THIRD_PARTY_TYPES.SHARES,
           )}
           type={diff.businessCategories.type}
         />

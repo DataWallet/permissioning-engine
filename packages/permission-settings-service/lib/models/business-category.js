@@ -1,5 +1,6 @@
 import {query as defaultQuery} from '@datawallet/common/node/postgres/query';
 
+import {THIRD_PARTY_TYPES} from '@datawallet/constants/ccpa';
 import {postgresSchema} from '../config';
 
 export const businessCategory = row => {
@@ -82,7 +83,7 @@ export async function addToDataPointGroup(
 }
 
 export async function getAllByUserId(
-  {companyId, userId, type = 'buyers'},
+  {companyId, userId, type = THIRD_PARTY_TYPES.BUYERS},
   query = defaultQuery,
 ) {
   const result = await query(
