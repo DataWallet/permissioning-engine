@@ -1,5 +1,6 @@
 import {Router} from 'express';
 import {send} from '@datawallet/bus-stop';
+import {isProduction} from '@datawallet/constants/environment';
 import {UpdateSubscription} from '@datawallet/bus-stop/lib/messages/subscription';
 import {stripe} from '../config';
 
@@ -7,7 +8,7 @@ const router = Router();
 
 const {STRIPE_WEBHOOK_SECRET} = process.env;
 
-if (!STRIPE_WEBHOOK_SECRET) {
+if (isProduction && !STRIPE_WEBHOOK_SECRET) {
   throw new Error('STRIPE_WEBHOOK_SECRET must be set');
 }
 
