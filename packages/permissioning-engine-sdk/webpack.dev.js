@@ -7,7 +7,7 @@ const config = merge(common, {
   mode: 'development',
   devtool: 'source-map',
   entry: {
-    'permissioning-engine-sdk': './index.js',
+    'ccpa-sdk': './index.js',
   },
   devServer: {
     historyApiFallback: false,

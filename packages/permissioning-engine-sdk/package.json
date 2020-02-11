@@ -6,11 +6,10 @@
   "author": "Nicolas Brugneaux <nicolas.brugneaux@gmail.com>",
   "license": "ISC",
   "directories": {
-    "lib": "lib",
-    "test": "__tests__"
+    "lib": "dist"
   },
-  "main": "esm/index.js",
-  "module": "lib/index.js",
+  "main": "dist/ccpa-sdk.js",
+  "module": "dist/ccpa-sdk.js",
   "files": [
     "lib"
   ],

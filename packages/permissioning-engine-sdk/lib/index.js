@@ -4,13 +4,11 @@ import methods from './sdk';
 const previousSDKInstance =
   typeof window !== 'undefined' ? window._dwSDK : null;
 
-const dwSDK = {
-  push([methodName, ...args]) {
-    if (methods[methodName]) {
-      methods[methodName](...args);
-    }
-  },
-};
+function push([methodName, ...args]) {
+  if (methods[methodName]) {
+    methods[methodName](...args);
+  }
+}
 
 if (Array.isArray(previousSDKInstance) || !previousSDKInstance) {
   const previousCalls = previousSDKInstance && previousSDKInstance.slice();
@@ -18,9 +16,10 @@ if (Array.isArray(previousSDKInstance) || !previousSDKInstance) {
   if (previousCalls && previousCalls.length) {
     while (previousCalls.length) {
       const call = previousCalls.shift();
-      dwSDK.push(call);
+      push(call);
     }
   }
 }
 
-export default dwSDK;
+export {push};
+export default {push};
