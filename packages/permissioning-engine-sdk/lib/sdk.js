@@ -11,7 +11,7 @@ import {getContrastingColor} from './utils/colors';
 import {addScript, addStylesheet, createIframe} from './utils/html';
 import {on, off} from './listeners';
 import revokeCookieButton from './dw-revoke-logo';
-import learnMoreButton from './dw-learn-more-btn';
+import manageDataButton from './dw-manage-data-btn';
 
 let companyId = null;
 
@@ -59,15 +59,8 @@ function launch(idToken = null, intent = 'home') {
 
 function onPopupOpen({personalization, publicData}) {
   return function inner() {
-    const [link] = this.element.getElementsByClassName('cc-link');
-    if (!link) {
-      return;
-    }
-
-    const container = link.parentElement;
-    link.remove();
-
-    learnMoreButton(container, {
+    const [container] = this.element.getElementsByClassName('cc-compliance');
+    manageDataButton(container, {
       launch,
       companyId,
       personalization,
@@ -112,8 +105,8 @@ function insertCookieBannerScript() {
           primaryColor: personalization.primary || DEFAULT_COLORS.primary,
         }),
         content: {
-          allow: 'Allow cookies',
-          href: `#`,
+          allow: 'Learn more',
+          href: publicData.privacyUrl,
         },
         location: true,
         onPopupOpen: onPopupOpen({personalization, publicData}),
