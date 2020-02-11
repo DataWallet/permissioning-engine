@@ -11,7 +11,7 @@ import {
   updateSettings,
 } from '../models/company';
 import {getAllByCompany} from '../models/third-party-credentials';
-import {aws} from '../config';
+import {aws, stripe, planIds} from '../config';
 import jwtAuthenticate from '../utils/jwt-authenticate';
 import {getAllByCompanyId as getUsers} from '../models/user';
 
@@ -73,6 +73,23 @@ router
 
     // TODO: save Key in db for 10 SIGNED_URL_EXPIRY seconds
     res.json({signedPost});
+  })
+  .post('/checkout-session', async (req, res) => {
+    const company = await findByUserId(req.user.id);
+    const session = await stripe.checkout.sessions.create({
+      customer: company.stripeCustomerId,
+      payment_method_types: ['card'],
+      subscription_data: {
+        items: [
+          {
+            plan: planIds.tierOne,
+          },
+        ],
+      },
+      success_url: 'https://example.com/success',
+      cancel_url: 'https://example.com/cancel',
+    });
+    res.json(session.id);
   });
 
 export default router;

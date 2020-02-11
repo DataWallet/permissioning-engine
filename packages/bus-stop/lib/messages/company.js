@@ -2,7 +2,7 @@ import TOPICS from '../topics';
 import validatorFactory from './utils/validator-factory';
 import schemaConfig from './utils/schema-config';
 
-const {NEW_COMPANY} = TOPICS;
+const {NEW_COMPANY, NEW_COMPANY_VERIFIED} = TOPICS;
 
 const newCompanySchema = {
   type: 'object',
@@ -14,7 +14,16 @@ const newCompanySchema = {
   additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
-// eslint-disable-next-line import/prefer-default-export
+const newCompanyVerifiedSchema = {
+  type: 'object',
+  properties: {
+    id: {type: 'string'},
+    email: {type: 'string'},
+  },
+  required: ['email'],
+  additionalProperties: schemaConfig.allowAdditionalProperties,
+};
+
 export const NewCompany = {
   /**
    * @typedef {{ id: string, cosmosRestUrl: string }} NewCompany
@@ -40,4 +49,31 @@ export const NewCompany = {
 
   validate: validatorFactory(newCompanySchema),
   schema: newCompanySchema,
+};
+
+export const NewCompanyVerified = {
+  /**
+   * @typedef {{ id: string }} NewCompanyVerified
+   *
+   * @param { NewCompany & {correlationId: string} } param0
+   *
+   * @returns {{topic: string, body: NewCompanyVerified, correlationId: string}}
+   */
+  serialize: ({id, correlationId, email}) => {
+    return {
+      topic: NEW_COMPANY_VERIFIED,
+      correlationId,
+      body: {
+        id,
+        email,
+      },
+    };
+  },
+
+  parse: ({body: {id, email}}) => {
+    return {id, email};
+  },
+
+  validate: validatorFactory(newCompanyVerifiedSchema),
+  schema: newCompanyVerifiedSchema,
 };

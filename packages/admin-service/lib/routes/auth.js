@@ -12,6 +12,7 @@ import {PERMISSION_DRAFT_DEPLOY} from '@datawallet/common/utils/admin-dashboard-
 import {send} from '@datawallet/bus-stop';
 import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
 import {withTransaction} from '@datawallet/common/node/postgres/query';
+import {NewCompanyVerified} from '@datawallet/bus-stop/lib/messages/company';
 import * as strategies from '../strategies';
 import {createJWT, verifyJWT} from '../strategies/jwt';
 import {server, passport as passportConfig} from '../config';
@@ -24,7 +25,10 @@ import {
 } from '../models/user';
 import sendEmail from '../services/email';
 import {EMAIL_TYPES} from '../models/user-emails-sent';
-import {findByUserId} from '../models/company';
+import {
+  findByUserId,
+  countUsersById as countUsersByCompanyId,
+} from '../models/company';
 import {getPermissionsByUserId} from '../models/permissions';
 import {activateTokenForUser} from '../models/activation-token';
 
@@ -273,15 +277,29 @@ router.post('/join', async (req, res) => {
     return;
   }
 
-  const allUsers = await getUsers(user.companyId);
-  if (allUsers.length === 1) {
-    // user has just registered a company
-    // send links to snippet, do not sell flow and DSR flow
+  await updateUser(user.id, {
+    password,
+    name,
+  });
+  await activateTokenForUser(user.id);
+
+  const isFirstUser = (await countUsersByCompanyId(user.companyId)) === 1;
+  let sendNewCompanyVerifiedPromise = Promise.resolve();
+  let sendEmailPromise = Promise.resolve();
+  if (isFirstUser) {
+    // user has just registerd a company
+    sendNewCompanyVerifiedPromise = send(
+      NewCompanyVerified({
+        id: user.companyId,
+        correlationId: req.traceId,
+      }),
+    );
+
     const doNotSellFlowUrl = `${NO_ACCOUNT_FRONT_END_URL}/sale?cid=${user.companyId}`;
     const dsrFlowUrl = `${NO_ACCOUNT_FRONT_END_URL}?cid=${user.companyId}`;
 
     const company = await findByUserId(user.id);
-    await sendEmail({
+    sendEmailPromise = sendEmail({
       userId: user.id,
       type: EMAIL_TYPES.NEW_COMPANY,
       subject: `Getting started with your ${company.name} datawallet`,
@@ -297,22 +315,20 @@ router.post('/join', async (req, res) => {
     });
   }
 
-  await updateUser(user.id, {
-    password,
-    name,
-  });
-  await activateTokenForUser(user.id);
-
   const {permissions} = await getPermissionsByUserId(user.id);
   const hasPermissionToDeploy = permissions.includes(PERMISSION_DRAFT_DEPLOY);
-  await send(
-    ChangeCanDeployDraft.serialize({
-      userId: user.id,
-      permission: hasPermissionToDeploy,
-      companyId: user.companyId,
-      correlationId: req.traceId,
-    }),
-  );
+  await Promise.all([
+    sendNewCompanyVerifiedPromise,
+    sendEmailPromise,
+    send(
+      ChangeCanDeployDraft.serialize({
+        userId: user.id,
+        permission: hasPermissionToDeploy,
+        companyId: user.companyId,
+        correlationId: req.traceId,
+      }),
+    ),
+  ]);
 
   res.status(204).send();
 });

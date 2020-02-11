@@ -16,6 +16,8 @@ import cosmosNewRequestOkHandler from './bus-handlers/cosmos-new-request-ok';
 import cosmosUserChoiceChangeOKHandler from './bus-handlers/cosmos-user-choice-change-ok';
 import cosmosPublishedDraftSuccessHandler from './bus-handlers/published-draft-success';
 import cosmosPublishedDraftErrorHandler from './bus-handlers/published-draft-error';
+import newSubscriptionHandler from './bus-handlers/new-subscription';
+import updateSubscriptionHandler from './bus-handlers/update-subscription';
 
 const serviceName = 'admin-service';
 const log = debug(`${serviceName}:index`);
@@ -29,6 +31,8 @@ createExpressApp({
     [TOPICS.COSMOS_USER_CHOICE_CHANGE_OK]: cosmosUserChoiceChangeOKHandler,
     [TOPICS.PUBLISHED_DRAFT_SUCCESS]: cosmosPublishedDraftSuccessHandler,
     [TOPICS.PUBLISHED_DRAFT_ERROR]: cosmosPublishedDraftErrorHandler,
+    [TOPICS.NEW_SUBSCRIPTION]: newSubscriptionHandler,
+    [TOPICS.UPDATE_SUBSCRIPTION]: updateSubscriptionHandler,
   },
   passportStrategies: strategies,
   postgres: {

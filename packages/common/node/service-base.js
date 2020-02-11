@@ -35,6 +35,8 @@ const requestLogger = logger(
   },
 );
 
+const DEFAULT_MIDDLEWARES = [bodyParser.json({strict: false, limit: '1mb'})];
+
 /**
  * @typedef {import('@datawallet/bus-stop').MessageHandler} MessageHandler
  * @typedef {{
@@ -58,6 +60,7 @@ export default async function createExpressApp({
   busMessagesHandlers,
   passportStrategies,
   postgres,
+  middlewares = DEFAULT_MIDDLEWARES,
 }) {
   if (port == null) {
     throw new Error(`Service bootstrap error:\`port\` missing`);
@@ -71,7 +74,8 @@ export default async function createExpressApp({
   app.set('port', port);
 
   app.use(requestLogger);
-  app.use(bodyParser.json({strict: false, limit: '1mb'}));
+
+  middlewares.forEach(middleware => app.use(middleware));
 
   const usesBus =
     busMessagesHandlers && Object.keys(busMessagesHandlers).length;

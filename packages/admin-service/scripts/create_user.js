@@ -7,6 +7,7 @@ import {DASHBOARD_FRONT_END_URL} from '@datawallet/constants/urls';
 import {createUser, updateUser, findUser} from '../lib/models/user';
 import {forceClose} from '@datawallet/common/node/postgres/query';
 import {send} from '@datawallet/bus-stop';
+import {NewCompanyVerified} from '@datawallet/bus-stop/lib/messages/company';
 import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
 import {activateTokenForUser} from '../lib/models/activation-token';
 
@@ -32,6 +33,13 @@ async function main() {
   });
   const {id, companyId} = await findUser({email});
   await activateTokenForUser(id);
+
+  await send(
+    NewCompanyVerified.serialize({
+      id: companyId,
+      email,
+    }),
+  );
 
   const hasPermissionToDeploy = true;
   await send(
