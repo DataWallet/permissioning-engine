@@ -29,22 +29,25 @@ import {createStylesheet} from '../utils/html';
 
 import {css, btnClassName, containerClassName} from './index.css';
 
-export default function learnMoreButton(
-  linkContainer,
+export default function manageDataButton(
+  container,
   // eslint-disable-next-line no-unused-vars
   {companyId, personalization, publicData, launch},
 ) {
+  if (container.classList.contains(containerClassName)) {
+    return;
+  }
   createStylesheet(css);
-  linkContainer.classList.add(containerClassName);
+  container.classList.add(containerClassName);
 
   const button = document.createElement('button');
   button.classList.add(btnClassName, 'cc-btn');
-  button.innerHTML = 'Learn more';
+  button.innerHTML = 'Manage my data';
 
   button.addEventListener('click', event => {
     event.preventDefault();
     launch();
   });
 
-  linkContainer.appendChild(button);
+  container.insertBefore(button, container.childNodes[0]);
 }

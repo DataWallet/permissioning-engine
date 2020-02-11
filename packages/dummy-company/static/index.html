@@ -238,11 +238,6 @@
     }
     dwSDK('config', '962618f9-8d12-4647-9cac-3314eb7eb257')
 
-    if (document.location.hash.startsWith('#datawallet-open')) {
-      var path = document.location.hash.match(/#datawallet-open(\/.+)?/);
-      dwSDK('launch', jwt, path ? path[1] : 'home');
-    }
-
     var manageDataBtn = document.getElementById('dw--dsr');
     manageDataBtn.onclick = function () {
       document.location.hash = '#datawallet-open/home';

@@ -8,8 +8,8 @@ module.exports = merge(common, {
   mode: 'production',
   devtool: 'source-map',
   entry: {
-    'permissioning-engine-sdk': './index.js',
-    'permissioning-engine-sdk.min': './index.js',
+    'ccpa-sdk': './index.js',
+    'ccpa-sdk.min': './index.js',
   },
   context: path.resolve(__dirname, 'lib'),
   optimization: {
@@ -23,5 +23,7 @@ module.exports = merge(common, {
   output: {
     filename: '[name].js',
     path: path.resolve(__dirname, 'dist'),
+    library: '_dwSDK',
+    libraryTarget: 'umd',
   },
 });

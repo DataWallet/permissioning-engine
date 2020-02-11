@@ -1,3 +1,5 @@
+/* eslint-disable-next-line no-console */
+
 import {join} from 'path';
 import bodyParser from 'body-parser';
 import cookieParser from 'cookie-parser';
@@ -84,8 +86,8 @@ app.get('/', (_, res) => res.status(200).send());
 
 app.get('/sdk', (_, res) => {
   const URL = isDev
-    ? `http://localhost:1238/permissioning-engine-sdk.js`
-    : `https://cdn.${DOMAIN}.com/permissioning-engine-sdk/permissioning-engine-sdk.min.js`;
+    ? `http://localhost:1238/ccpa-sdk.js`
+    : `https://cdn.${DOMAIN}.com/ccpa-sdk.min.js`;
 
   fetch(URL)
     .then(response => response.buffer())
@@ -94,6 +96,16 @@ app.get('/sdk', (_, res) => {
         'Content-Type': 'application/javascript',
       });
       res.end(buffer);
+    })
+    .catch(err => {
+      console.error(
+        '======================================================================',
+      );
+      console.error(err);
+      console.error('Are you running the webpack watch of the SDK ???');
+      console.error(
+        '======================================================================',
+      );
     });
 });
 

@@ -7,8 +7,7 @@ const config = merge(common, {
   mode: 'development',
   devtool: 'source-map',
   entry: {
-    'permissioning-engine-sdk': './index.js',
-    'permissioning-engine-sdk.min': './index.js',
+    'ccpa-sdk': './index.js',
   },
   devServer: {
     historyApiFallback: false,
@@ -21,6 +20,8 @@ const config = merge(common, {
     publicPath: 'http://localhost:1238/',
     filename: '[name].js',
     path: path.resolve(__dirname, 'dist'),
+    library: '_dwSDK',
+    libraryTarget: 'umd',
   },
 });
 
