@@ -281,6 +281,7 @@ router.post('/join', async (req, res) => {
         doNotSellFlowUrl,
         dsrFlowUrl,
         name,
+        companyName: company.name,
         adminDashboardUrl: DASHBOARD_FRONT_END_URL,
         companyId: user.companyId,
         domain: DOMAIN,
