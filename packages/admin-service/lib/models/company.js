@@ -28,6 +28,8 @@ const company = row => {
     // TODO: refactor and remove when Marcos work is done
     planId: PLAN_IDS.TIER_1,
     planExpires: addDays(new Date(), 7),
+    subscriptionStatus: row.subscription_status,
+    stripeCustomerId: row.stripe_customer_id,
   };
 };
 
@@ -45,9 +47,11 @@ export async function findById(id) {
 export async function findByUserId(userId) {
   const result = await query(
     `
-    SELECT c.* FROM ${postgresSchema}companies c
+    SELECT c.*, s.status subscription_status, s.stripe_customer_id FROM ${postgresSchema}companies c
     INNER JOIN ${postgresSchema}users u
-    ON u.company_id = c.id
+            ON u.company_id = c.id
+    INNER JOIN ${postgresSchema}subscriptions s
+            ON s.company_id = c.id
     WHERE u.id = $1
     LIMIT 1
   `,
@@ -55,6 +59,20 @@ export async function findByUserId(userId) {
   );
 
   return company(result.rows[0]);
+}
+
+export async function countUsersById(companyId) {
+  const result = await query(
+    `
+    SELECT COUNT(u.*) FROM ${postgresSchema}companies c
+    INNER JOIN ${postgresSchema}users u
+    ON u.company_id = c.id
+    WHERE c.id = $1
+  `,
+    [companyId],
+  );
+
+  return result.rows[0];
 }
 
 export async function updatePersonalization(companyId, json) {

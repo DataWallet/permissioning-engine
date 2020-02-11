@@ -1,6 +1,7 @@
 import {readFileSync} from 'fs';
 import {resolve, join} from 'path';
 import dotenv from 'dotenv';
+import stripeFactory from 'stripe';
 import {isTest} from '@datawallet/constants/environment';
 
 if (isTest) {
@@ -67,4 +68,10 @@ export const email = {
   url: process.env.AWS_SES_URL,
   user: process.env.AWS_SES_USER,
   password: process.env.AWS_SES_PASSWORD,
+};
+
+export const stripe = stripeFactory(process.env.STRIPE_SECRET_KEY);
+
+export const planIds = {
+  tierOne: process.env.TIER_ONE_PLAN_ID || 'plan_Gg9jZYdxgHOya4',
 };
