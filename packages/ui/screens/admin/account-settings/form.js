@@ -16,6 +16,7 @@ export default function Form({
   city,
   state,
   zip,
+  privacyUrl,
   onInputChange,
   fetching,
 }) {
@@ -37,7 +38,15 @@ export default function Form({
         <FormField
           placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.homePageUrl}
           value={homePageUrl}
-          name="homePageUrl"
+          name="homePage"
+          disabled={fetching}
+          onChange={onInputChange}
+          flex="grow"
+        />
+        <FormField
+          placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.privacyUrl}
+          value={privacyUrl}
+          name="privacyUrl"
           disabled={fetching}
           onChange={onInputChange}
           flex="grow"
@@ -142,6 +151,7 @@ Form.defaultProps = {
   homePageUrl: '',
   email: '',
   helpUrl: '',
+  privacyUrl: '',
 };
 
 Form.propTypes = {
@@ -155,6 +165,7 @@ Form.propTypes = {
   homePageUrl: PropTypes.string,
   email: PropTypes.string,
   helpUrl: PropTypes.string,
+  privacyUrl: PropTypes.string,
   onInputChange: PropTypes.func.isRequired,
   fetching: PropTypes.bool.isRequired,
 };

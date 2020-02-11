@@ -289,4 +289,14 @@ storiesOf('Screens/Activity', module)
         activities={[]}
       />
     </Container>
+  ))
+  .add('With privacy url', () => (
+    <Container boxBackground="dark-2" theme={theme}>
+      <Activity
+        email="asdasds@assd.com"
+        companyName="asdassd"
+        privacyUrl="http://example.com"
+        activities={[]}
+      />
+    </Container>
   ));

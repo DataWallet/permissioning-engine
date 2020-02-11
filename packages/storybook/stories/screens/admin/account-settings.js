@@ -13,6 +13,11 @@ const form = {
   city: 'Detroit',
   state: 'MI',
   zip: '48323-5136',
+  companyName: 'My Super Company',
+  homePageUrl: 'http://example.com',
+  email: 'support@example.com',
+  helpUrl: 'http://example.com/contact',
+  privacyUrl: 'http://example.com/privacy',
 };
 
 storiesOf('Screens/Admin/Account settings', module)

@@ -146,6 +146,7 @@ export default function() {
     <HomeScreen
       email={emails[0]}
       companyName={publicData.name}
+      privacyUrl={publicData.privacyUrl}
       activities={(activity || [])
         .filter(a => !a.isDefault)
         .map(a => ({

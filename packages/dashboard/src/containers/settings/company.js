@@ -11,9 +11,10 @@ function CompanyProfile() {
     city: '',
     state: '',
     zip: '',
-    homePage: '',
-    helpPage: '',
+    homePageUrl: '',
     email: '',
+    helpUrl: '',
+    privacyUrl: '',
   });
 
   useEffect(() => {
