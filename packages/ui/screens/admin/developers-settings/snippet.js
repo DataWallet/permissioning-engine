@@ -31,12 +31,17 @@ function noAccountSnippet() {
     'javascript',
     `/* Show the DSR Interface to the user */
 
+// This function is typically called inside an event handler
+// of a button/link
+dwSDK('launch');
 
-// This function is typically called inside an event handler of a button/link
-const intent = 'sale'; // pick one of: 'home', 'sale'
-// The \`intent\` is useful if the user clicked a Do not sell button,
-// this would open directly the do-not-sell screen.
-dwSDK('launch', null, intent);`,
+
+// \`dwSDK\` can also be passed an extra argument
+// \`optionalIntent\` used to open directly specific
+// screens, its only possible values are
+// either 'home' or 'sale'.
+const optionalIntent = 'sale';
+dwSDK('launch', null, optionalIntent);`,
   ).value;
 }
 
@@ -46,7 +51,8 @@ function withAccountSnippet(companyId) {
     `/* Show the Datawallet Permission Interface to the user */
 
 
-// Note: this should be done server-side to keep your keys private
+// Note: this step should always be done server-side
+// to keep your keys private and secure.
 import jwt from 'jsonwebtoken';
 
 const jwtPayload = {
@@ -59,10 +65,20 @@ const jwt = jsonwebtoken.sign(jwtPayload, <your_private_key>);
 // ...
 
 // Note: back on the front-end
-// fetch the generated JWT via an xhr request
-const intent = 'sale'; // pick one of: 'home', 'sale'
-dwSDK('launch', jwt, intent);
-`,
+// First, fetch the generated JWT via an xhr request
+const jwt = await fetch('https://your-api/auth/get-jwt');
+
+// This function is typically called inside an event handler
+// of a button/link
+dwSDK('launch', jwt);
+
+
+// \`dwSDK\` can also be passed an extra argument
+// \`optionalIntent\` used to open directly specific
+// screens, its only possible values are
+// either 'home' or 'sale'.
+const optionalIntent = 'sale';
+dwSDK('launch', null, optionalIntent);`,
   ).value;
 }
 
