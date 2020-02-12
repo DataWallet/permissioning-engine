@@ -1,17 +1,28 @@
 import React from 'react';
+import {useHistory} from 'react-router-dom';
 import {func, string, node} from 'prop-types';
 import {Box} from 'grommet';
 import {PLAN_IDS} from '@datawallet/constants/ccpa';
 import {Logout} from 'grommet-icons';
 import Menu from './menu';
+import RoundedBox from '../rounded-box';
+import FormattedText from '../formatted-text';
 
 export default function Layout({
-  companyName,
-  companyPlan,
+  company,
+  companyApiSettings,
   email,
   children,
   onDisabledItemClick,
 }) {
+  if (!company) {
+    return null;
+  }
+
+  const {push: redirect} = useHistory();
+
+  const {name: companyName, planId: companyPlan} = company;
+
   return (
     <Box fill direction="row">
       <Menu
@@ -112,6 +123,80 @@ export default function Layout({
         onDisabledItemClick={onDisabledItemClick}
       />
       {children}
+
+      <Box style={{position: 'absolute', right: '24px', bottom: '48px'}}>
+        <RoundedBox
+          render={() => {
+            const {
+              settings: {
+                name,
+                homePageUrl,
+                privacyUrl,
+                phone,
+                serviceHours,
+                helpUrl,
+                address,
+                city,
+                state,
+                zip,
+              },
+              personalization,
+            } = company;
+
+            const items = [
+              {
+                text: 'Setup company information',
+                checked: name && homePageUrl && privacyUrl ? true : false,
+                onClick: () => redirect('/settings/company'),
+              },
+              {
+                text: 'Setup contact information',
+                checked:
+                  phone && serviceHours && email && helpUrl ? true : false,
+                onClick: () => redirect('/settings/company'),
+              },
+              {
+                text: 'Setup address',
+                checked: address && city && state && zip ? true : false,
+                onClick: () => redirect('/settings/company'),
+              },
+              {
+                text: 'Setup an integration',
+                checked: Object.values(companyApiSettings).some(integration =>
+                  Object.values(integration).some(
+                    int => Object.keys(int).length > 0,
+                  ),
+                ),
+                onClick: () => redirect('/integrations'),
+              },
+              {
+                text: 'Setup branding',
+                checked: Object.keys(personalization).length > 0,
+                onClick: () => redirect('/branding'),
+              },
+              {
+                text: 'Add snippet to your website',
+                checked: false,
+                onClick: () => redirect('/'),
+              },
+            ];
+
+            return (
+              <Box pad="small">
+                {items.map(i => (
+                  <Box pad="small" onClick={i.onClick}>
+                    <FormattedText
+                      id={i.text}
+                      defaultMessage={i.text}
+                      color="dark-1"
+                    />
+                  </Box>
+                ))}
+              </Box>
+            );
+          }}
+        />
+      </Box>
     </Box>
   );
 }

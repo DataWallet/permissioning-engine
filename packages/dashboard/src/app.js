@@ -56,7 +56,7 @@ function App({intl}) {
     register,
   } = Authentication.useContainer();
   const {user, fetchUser} = User.useContainer();
-  const {company, fetchCompany} = Company.useContainer();
+  const {apiSettings, company, fetchCompany} = Company.useContainer();
   const {notifications, clear} = NotificationState.useContainer();
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
@@ -80,8 +80,8 @@ function App({intl}) {
       return (
         <Layout
           email={user && user.email}
-          companyPlan={company && company.planId}
-          companyName={company && company.name}
+          company={company}
+          companyApiSettings={apiSettings}
           onDisabledItemClick={() => setShowUpgradeModal(true)}
         >
           <Component {...props} />
