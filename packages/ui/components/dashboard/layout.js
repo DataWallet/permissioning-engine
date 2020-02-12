@@ -2,6 +2,7 @@ import React from 'react';
 import {useHistory} from 'react-router-dom';
 import {func, string, node} from 'prop-types';
 import {Box} from 'grommet';
+import {Checkmark} from 'grommet-icons';
 import {PLAN_IDS} from '@datawallet/constants/ccpa';
 import {Logout} from 'grommet-icons';
 import Menu from './menu';
@@ -139,6 +140,7 @@ export default function Layout({
                 city,
                 state,
                 zip,
+                email: customerContactEmail,
               },
               personalization,
             } = company;
@@ -146,18 +148,18 @@ export default function Layout({
             const items = [
               {
                 text: 'Setup company information',
-                checked: name && homePageUrl && privacyUrl ? true : false,
+                checked: name && homePageUrl && privacyUrl,
                 onClick: () => redirect('/settings/company'),
               },
               {
                 text: 'Setup contact information',
                 checked:
-                  phone && serviceHours && email && helpUrl ? true : false,
+                  phone && serviceHours && customerContactEmail && helpUrl,
                 onClick: () => redirect('/settings/company'),
               },
               {
                 text: 'Setup address',
-                checked: address && city && state && zip ? true : false,
+                checked: address && city && state && zip,
                 onClick: () => redirect('/settings/company'),
               },
               {
@@ -183,15 +185,36 @@ export default function Layout({
 
             return (
               <Box pad="small">
-                {items.map(i => (
-                  <Box pad="small" onClick={i.onClick}>
-                    <FormattedText
-                      id={i.text}
-                      defaultMessage={i.text}
-                      color="dark-1"
-                    />
-                  </Box>
-                ))}
+                {items.map(i => {
+                  if (i.checked) {
+                    return (
+                      <Box
+                        pad="small"
+                        gap="small"
+                        direction="row"
+                        align="center"
+                      >
+                        <Checkmark size="small" color="green" />
+                        <FormattedText
+                          id={i.text}
+                          defaultMessage={i.text}
+                          color="dark-3"
+                          style={{textDecoration: 'line-through'}}
+                        />
+                      </Box>
+                    );
+                  }
+
+                  return (
+                    <Box pad="small" onClick={i.onClick}>
+                      <FormattedText
+                        id={i.text}
+                        defaultMessage={i.text}
+                        color="dark-1"
+                      />
+                    </Box>
+                  );
+                })}
               </Box>
             );
           }}
