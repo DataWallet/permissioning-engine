@@ -1,3 +1,5 @@
+/* eslint-disable no-console */
+
 import fetch from 'node-fetch';
 
 import {BACK_END_URL} from '@datawallet/constants/urls';

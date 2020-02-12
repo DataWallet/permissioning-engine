@@ -1,3 +1,5 @@
+/* eslint-disable no-console */
+
 import {
   FRONT_END_URL,
   NO_ACCOUNT_FRONT_END_URL,
