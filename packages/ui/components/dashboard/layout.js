@@ -47,6 +47,7 @@ export default function Layout({
     personalization,
   } = company;
 
+  const disabled = !planId || planId === PLAN_IDS.TIER_1;
   return (
     <Box fill direction="row">
       <Menu
@@ -71,25 +72,25 @@ export default function Layout({
             to: '/data-mapping',
             textId: 'menu.data-mapping',
             textDefault: 'Data Mapping',
-            disabled: planId === PLAN_IDS.TIER_1,
+            disabled,
             children: [
               {
                 to: '/data-mapping/permissions',
                 textId: 'menu.permissions',
                 textDefault: 'Permissions',
-                disabled: planId === PLAN_IDS.TIER_1,
+                disabled,
               },
               {
                 to: '/data-mapping/data-objects',
                 textId: 'menu.data',
                 textDefault: 'Data objects',
-                disabled: planId === PLAN_IDS.TIER_1,
+                disabled,
               },
               {
                 to: '/data-mapping/data-sources',
                 textId: 'menu.data',
                 textDefault: 'Data sources',
-                disabled: planId === PLAN_IDS.TIER_1,
+                disabled,
               },
             ],
           },
@@ -129,7 +130,7 @@ export default function Layout({
                 textId: 'menu.privacy-settings',
                 textDefault: 'Privacy Policy',
                 to: '/settings/privacy',
-                disabled: planId === PLAN_IDS.TIER_1,
+                disabled,
               },
               {
                 textId: 'menu.developers-settings',
