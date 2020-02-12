@@ -86,6 +86,10 @@ dwSDK('launch', jwt, optionalIntent);`,
 }
 
 function CCPASnippet({company}) {
+  const {id: companyId, planId} = company || {};
+  const doNotSellFlowUrl = `${NO_ACCOUNT_FRONT_END_URL}/sale?cid=${companyId}`;
+  const dsrFlowUrl = `${NO_ACCOUNT_FRONT_END_URL}?cid=${companyId}`;
+
   return (
     <Box pad={{horizontal: 'large', vertical: 'large'}} gap="large">
       <Box direction="row" justify="between">
@@ -105,7 +109,7 @@ function CCPASnippet({company}) {
               defaultMessage="Data Subject Requests user interface"
             />
             <Box>
-              <ClipboardField value={`${NO_ACCOUNT_FRONT_END_URL}`} readOnly />
+              <ClipboardField value={dsrFlowUrl} readOnly />
             </Box>
           </Box>
 
@@ -115,10 +119,7 @@ function CCPASnippet({company}) {
               defaultMessage="Do Not Sell Requests user interface"
             />
             <Box>
-              <ClipboardField
-                value={`${NO_ACCOUNT_FRONT_END_URL}/sale`}
-                readOnly
-              />
+              <ClipboardField value={doNotSellFlowUrl} readOnly />
             </Box>
           </Box>
 
@@ -137,7 +138,7 @@ function CCPASnippet({company}) {
             />
             <Box>
               <HighlightedCodeSnippet
-                code={integrationSnippet(company && company.id)}
+                code={integrationSnippet(companyId)}
                 clipboard
               />
             </Box>
@@ -153,7 +154,7 @@ function CCPASnippet({company}) {
             </Box>
           </Box>
 
-          {company && company.planId !== PLAN_IDS.TIER_1 && (
+          {planId && planId !== PLAN_IDS.TIER_1 && (
             <Box gap="medium">
               <FormattedText
                 id="settings.developers.use-sdk"
@@ -161,7 +162,7 @@ function CCPASnippet({company}) {
               />
               <Box>
                 <HighlightedCodeSnippet
-                  code={withAccountSnippet(company && company.id)}
+                  code={withAccountSnippet(companyId)}
                   clipboard
                 />
               </Box>

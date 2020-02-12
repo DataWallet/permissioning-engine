@@ -13469,7 +13469,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
                                         className="StyledText-sc-1sadyjn-0 bOiVrU"
                                       >
                                         <span>
-                                          http://localhost:1236
+                                          http://localhost:1236?cid=75442486-0878-440c-9db1-a7006c25a39f
                                         </span>
                                       </span>
                                       <button
@@ -13566,7 +13566,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
                                         className="StyledText-sc-1sadyjn-0 bOiVrU"
                                       >
                                         <span>
-                                          http://localhost:1236/sale
+                                          http://localhost:1236/sale?cid=75442486-0878-440c-9db1-a7006c25a39f
                                         </span>
                                       </span>
                                       <button
@@ -14052,7 +14052,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                                         className="StyledText-sc-1sadyjn-0 bOiVrU"
                                       >
                                         <span>
-                                          http://localhost:1236
+                                          http://localhost:1236?cid=75442486-0878-440c-9db1-a7006c25a39f
                                         </span>
                                       </span>
                                       <button
@@ -14149,7 +14149,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                                         className="StyledText-sc-1sadyjn-0 bOiVrU"
                                       >
                                         <span>
-                                          http://localhost:1236/sale
+                                          http://localhost:1236/sale?cid=75442486-0878-440c-9db1-a7006c25a39f
                                         </span>
                                       </span>
                                       <button

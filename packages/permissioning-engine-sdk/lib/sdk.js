@@ -25,7 +25,7 @@ let companyId = null;
 function intentToPath(intent, withAccount) {
   switch (intent) {
     case 'do-not-sell':
-      return withAccount ? '/business-categories/sale' : '/do-not-sell';
+      return withAccount ? '/business-categories/sale' : '/sale';
     case 'privacy':
       return withAccount ? '/home/learn' : '/';
     case 'home':
