@@ -309,6 +309,7 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
         ready={!fetchingEverything}
       />
     ),
+    developers: () => null,
   };
 
   return (

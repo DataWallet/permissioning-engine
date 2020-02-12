@@ -32,13 +32,14 @@ export default function Form({
         <FormField
           placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.name}
           value={companyName}
+          name="companyName"
           disabled
           onChange={onInputChange}
         />
         <FormField
           placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.homePageUrl}
           value={homePageUrl}
-          name="homePage"
+          name="homePageUrl"
           disabled={fetching}
           onChange={onInputChange}
           flex="grow"
@@ -71,8 +72,8 @@ export default function Form({
           <FormField
             placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.serviceHours}
             value={serviceHours}
-            disabled={fetching}
             name="serviceHours"
+            disabled={fetching}
             onChange={onInputChange}
             flex="grow"
           />
@@ -121,8 +122,8 @@ export default function Form({
           <FormField
             placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.state}
             value={state}
-            disabled={fetching}
             name="state"
+            disabled={fetching}
             onChange={onInputChange}
             flex={{grow: 1}}
           />

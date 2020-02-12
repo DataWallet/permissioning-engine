@@ -49,7 +49,7 @@ const Header = () => {
 };
 
 const Content = withRouter(({history, match, children}) => {
-  const tabs = ['versions', 'new'];
+  const tabs = ['versions', 'new', 'developers'];
 
   const locationIndex = tabs.findIndex(tab => tab === match.params.tab);
 
@@ -60,8 +60,11 @@ const Content = withRouter(({history, match, children}) => {
   }, [locationIndex]);
 
   function onActive(i) {
+    if (tabs[i] === 'developers') {
+      history.push(`/settings/${tabs[i]}`);
+      return;
+    }
     setActiveIndex(i);
-    // eslint-disable-next-line react/prop-types
     history.push(`/deploy/${tabs[i]}`);
   }
 

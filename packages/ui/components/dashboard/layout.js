@@ -80,23 +80,28 @@ export default function Layout({
             textDefault: 'Settings',
             children: [
               {
-                textId: 'menu.profile-button.company-settings',
+                textId: 'menu.company-settings',
                 textDefault: 'Company',
                 to: '/settings/company',
               },
               {
-                textId: 'menu.profile-button.privacy-settings',
+                textId: 'menu.privacy-settings',
                 textDefault: 'Privacy Policy',
                 to: '/settings/privacy',
                 disabled: companyPlan === PLAN_IDS.TIER_1,
               },
               {
-                textId: 'menu.profile-button.account-settings',
+                textId: 'menu.developers-settings',
+                textDefault: 'Developers',
+                to: '/settings/developers',
+              },
+              {
+                textId: 'menu.account-settings',
                 textDefault: 'Account',
                 to: '/settings/account',
               },
               {
-                textId: 'menu.profile-button.logout',
+                textId: 'menu.logout',
                 textDefault: 'Log out',
                 Icon: Logout,
                 to: '/logout',

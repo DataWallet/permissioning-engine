@@ -1,10 +1,11 @@
 import React, {useRef} from 'react';
 import {string, arrayOf, bool, shape, node, func} from 'prop-types';
 import styled from 'styled-components';
-import {Box, Text} from 'grommet';
+import {Box} from 'grommet';
 import {NavLink} from 'react-router-dom';
 
 import FormattedText from '../../formatted-text';
+import ProBadge from '../pro-badge';
 
 export const MenuLink = styled(NavLink)`
   span ~ svg {
@@ -41,18 +42,6 @@ export const MenuLink = styled(NavLink)`
     }
   }
 `;
-
-const ProBadge = () => (
-  <Box
-    background="primary"
-    round="xsmall"
-    pad={{horizontal: '4px', vertical: '2px'}}
-  >
-    <Text size="8px" color="light-1" weight="bold" style={{lineHeight: '8px'}}>
-      PRO
-    </Text>
-  </Box>
-);
 
 function MenuItem({
   onDisabledItemClick,

@@ -34,6 +34,7 @@ import InviteMember from './containers/team/invite-member';
 import Profile from './containers/settings/profile';
 import CompanyProfile from './containers/settings/company';
 import Privacy from './containers/settings/privacy';
+import Developers from './containers/settings/developers';
 import View from './containers/versions/view';
 
 import Versions from './containers/versions';
@@ -198,6 +199,11 @@ function App({intl}) {
               exact
               path="/settings/company"
               render={withLayout(CompanyProfile)}
+            />
+            <Route
+              exact
+              path="/settings/developers/:tab?"
+              render={withLayout(Developers)}
             />
             <Redirect from="/deploy" to="/deploy/new" exact />
             <Route exact path="/deploy/versions/:id" render={View} />

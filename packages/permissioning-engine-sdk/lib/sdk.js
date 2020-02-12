@@ -1,3 +1,5 @@
+/* eslint-disable no-console */
+
 import {
   FRONT_END_URL,
   NO_ACCOUNT_FRONT_END_URL,
@@ -23,12 +25,13 @@ let companyId = null;
 function intentToPath(intent, withAccount) {
   switch (intent) {
     case 'do-not-sell':
-      return withAccount ? '/business-categories/sale' : '/do-not-sell';
+      return withAccount ? '/business-categories/sale' : '/sale';
     case 'privacy':
       return withAccount ? '/home/learn' : '/';
     case 'home':
-    default:
       return '/';
+    default:
+      return null;
   }
 }
 
@@ -36,17 +39,26 @@ function intentToPath(intent, withAccount) {
  *
  *
  *
- * @param {string?} idToken
+ * @param {(string|Intent)?} idTokenOrIntent
  * @param {Intent?} intent
  */
-function launch(idToken = null, intent = 'home') {
+function launch(idTokenOrIntent = 'home', intent = 'home') {
   if (typeof companyId !== 'string' || !companyId) {
     throw new Error(
       `[${NAMESPACE}][error]: config must be called before any other available method`,
     );
   }
 
-  const path = intentToPath(intent, !!idToken);
+  let idToken;
+  let path;
+  if (intentToPath(idTokenOrIntent)) {
+    idToken = null;
+    path = intentToPath(idTokenOrIntent);
+  } else {
+    idToken = idTokenOrIntent;
+    path = intentToPath(intent, true);
+  }
+
   let iframeSrc;
   if (idToken) {
     iframeSrc = `${FRONT_END_URL}${path}?id_token=${idToken}`;

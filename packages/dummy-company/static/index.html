@@ -241,13 +241,13 @@
     var manageDataBtn = document.getElementById('dw--dsr');
     manageDataBtn.onclick = function () {
       document.location.hash = '#datawallet-open/home';
-      dwSDK('launch', null, 'home');
+      dwSDK('launch', 'home');
     }
 
     var doNotSellBtn = document.getElementById('dw--do-not-sell-my-data');
     doNotSellBtn.onclick = function () {
       document.location.hash = '#datawallet-open/do-not-sell';
-      dwSDK('launch', null, 'do-not-sell');
+      dwSDK('launch', 'do-not-sell');
     }
 
   </script>

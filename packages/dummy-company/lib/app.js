@@ -1,4 +1,4 @@
-/* eslint-disable-next-line no-console */
+/* eslint-disable no-console */
 
 import {join} from 'path';
 import bodyParser from 'body-parser';
