@@ -39,9 +39,9 @@ dwSDK('launch');
 // \`dwSDK\` can also be passed an extra argument
 // \`optionalIntent\` used to open directly specific
 // screens, its only possible values are
-// either 'home' or 'sale'.
-const optionalIntent = 'sale';
-dwSDK('launch', null, optionalIntent);`,
+// either 'home' or 'do-not-sell' (default: 'home').
+const optionalIntent = 'do-not-sell';
+dwSDK('launch', optionalIntent);`,
   ).value;
 }
 
@@ -60,7 +60,10 @@ const jwtPayload = {
   email: 'jsmith@email.com',
   iss: '${companyId}'
 };
-const jwt = jsonwebtoken.sign(jwtPayload, <your_private_key>);
+const jwt = jsonwebtoken.sign(
+  jwtPayload,
+  '<your_private_key>'
+);
 
 // ...
 
@@ -76,9 +79,9 @@ dwSDK('launch', jwt);
 // \`dwSDK\` can also be passed an extra argument
 // \`optionalIntent\` used to open directly specific
 // screens, its only possible values are
-// either 'home' or 'sale'.
-const optionalIntent = 'sale';
-dwSDK('launch', null, optionalIntent);`,
+// either 'home' or 'do-not-sell' (default: 'home').
+const optionalIntent = 'do-not-sell';
+dwSDK('launch', jwt, optionalIntent);`,
   ).value;
 }
 
