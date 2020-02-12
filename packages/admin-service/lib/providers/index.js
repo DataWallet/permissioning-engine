@@ -1,4 +1,3 @@
-import differenceInDays from 'date-fns/differenceInDays';
 import get from 'lodash/get';
 import uniq from 'lodash/uniq';
 import {getAllByCompanyId} from '../models/third-party-integrations';
@@ -33,16 +32,6 @@ async function getActionProviders(companyId, action) {
   return uniq(actionProvidersSettings.map(s => s.serviceName));
 }
 
-const TRIAL_LENGTH_DAYS = 7;
-// TODO: this will move to maybe the models/company.js file
-async function isTrialExpired(companyId) {
-  const company = await findById(companyId);
-  return (
-    Math.abs(differenceInDays(company.createdAt, new Date())) >
-    TRIAL_LENGTH_DAYS
-  );
-}
-
 /**
  * For a given company and action type, run the available handlers implemented in our integrations
  *
@@ -53,11 +42,16 @@ async function isTrialExpired(companyId) {
  * @returns {Promise<any[]>}
  */
 export async function runActionProviders(companyId, action, params) {
-  const [actionProviders, trialExpired] = await Promise.all([
+  const [actionProviders, company] = await Promise.all([
     getActionProviders(companyId, action),
-    isTrialExpired(companyId),
+    findById(companyId),
   ]);
-  if (actionProviders.length === 0 || trialExpired) {
+  if (
+    actionProviders.length === 0 ||
+    !company.subscriptionStatus ||
+    !company.subscriptionStatus === 'pending' || // TODO: agree on constants here
+    !company.subscriptionStatus === 'unpaid'
+  ) {
     await createWaitingAction({
       companyId,
       action,

@@ -60,6 +60,21 @@ export async function findByUserId(userId) {
   return company(result.rows[0]);
 }
 
+export async function findBySubscriptionId(subscriptionId) {
+  const result = await query(
+    `
+    SELECT c.*, s.status subscription_status, s.stripe_customer_id, s.plan_id FROM ${postgresSchema}companies c
+    INNER JOIN ${postgresSchema}subscriptions s
+            ON s.company_id = c.id
+    WHERE s.id = $1
+    LIMIT 1
+  `,
+    [subscriptionId],
+  );
+
+  return company(result.rows[0]);
+}
+
 export async function countUsersById(companyId) {
   const result = await query(
     `
