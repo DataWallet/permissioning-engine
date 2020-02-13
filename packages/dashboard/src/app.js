@@ -81,6 +81,7 @@ function App({intl}) {
         <Layout
           email={user && user.email}
           company={company}
+          hasViewedDevelopersPage={hasViewedDevelopersPage}
           companyApiSettings={apiSettings}
           onDisabledItemClick={() => setShowUpgradeModal(true)}
         >
