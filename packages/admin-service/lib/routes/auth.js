@@ -10,10 +10,7 @@ import {
 } from '@datawallet/constants/urls';
 import {PERMISSION_DRAFT_DEPLOY} from '@datawallet/common/utils/admin-dashboard-roles';
 import {send} from '@datawallet/bus-stop';
-import {
-  NewCompanyVerified,
-  NewCompanyVerified,
-} from '@datawallet/bus-stop/lib/messages/company';
+import {NewCompanyVerified} from '@datawallet/bus-stop/lib/messages/company';
 import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
 import {withTransaction} from '@datawallet/common/node/postgres/query';
 

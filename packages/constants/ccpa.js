@@ -32,6 +32,7 @@ export const THIRD_PARTY_CATEGORIES = [
 export const THIRD_PARTY_TYPES = {BUYERS: 'buyers', SHARES: 'shares'};
 
 export const PLAN_IDS = {
-  TIER_1: 'tier-1',
-  TIER_2: 'tier-2',
+  TIER_1: 'essentials',
+  TIER_2: 'professional',
+  TIER_3: 'enterprise',
 };

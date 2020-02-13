@@ -1,7 +1,8 @@
 import React from 'react';
 import {Box, Text} from 'grommet';
+import {string} from 'prop-types';
 
-export default function ProBadge() {
+export default function ProBadge({text}) {
   return (
     <Box
       background="primary"
@@ -14,8 +15,16 @@ export default function ProBadge() {
         weight="bold"
         style={{lineHeight: '8px'}}
       >
-        PRO
+        {text}
       </Text>
     </Box>
   );
 }
+
+ProBadge.defaultProps = {
+  text: 'PRO',
+};
+
+ProBadge.propTypes = {
+  text: string,
+};
