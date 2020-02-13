@@ -132,10 +132,10 @@ Active.propTypes = {
   onUpdateSubscription: PropTypes.func.isRequired,
   isUserAllowedToEdit: PropTypes.bool.isRequired,
   plans: PropTypes.shape({
-    essentials_monthly: PlanProp,
-    essentials_yearly: PlanProp,
-    professional_monthly: PlanProp,
-    professional_yearly: PlanProp,
+    essentials_monthly: PropTypes.shape(PlanProp),
+    essentials_yearly: PropTypes.shape(PlanProp),
+    professional_monthly: PropTypes.shape(PlanProp),
+    professional_yearly: PropTypes.shape(PlanProp),
   }).isRequired,
 };
 
@@ -174,6 +174,10 @@ function CurrentSubscriptionScreen({
   );
 }
 
+CurrentSubscriptionScreen.defaultProps = {
+  subscription: null,
+};
+
 CurrentSubscriptionScreen.propTypes = {
   company: PropTypes.shape({
     planId: PropTypes.string,
@@ -196,7 +200,7 @@ CurrentSubscriptionScreen.propTypes = {
     },
     isExpired: PropTypes.bool,
     isTrial: PropTypes.bool,
-  }).isRequired,
+  }),
   isUserAllowedToEdit: PropTypes.bool.isRequired,
   isUserAllowedToView: PropTypes.bool.isRequired,
   plans: PropTypes.shape({

@@ -89,10 +89,10 @@ function SelectTiers({
   );
 }
 
-export const PlanProp = PropTypes.shape({
+export const PlanProp = {
   id: PropTypes.string,
   monthlyCost: PropTypes.number,
-});
+};
 
 SelectTiers.propTypes = {
   activePlanId: PropTypes.string.isRequired,
@@ -471,10 +471,10 @@ CheckoutModal.propTypes = {
   onCheckout: PropTypes.func.isRequired,
   onClose: PropTypes.func.isRequired,
   plans: PropTypes.shape({
-    essentials_monthly: PlanProp,
-    essentials_yearly: PlanProp,
-    professional_monthly: PlanProp,
-    professional_yearly: PlanProp,
+    essentials_monthly: PropTypes.shape(PlanProp),
+    essentials_yearly: PropTypes.shape(PlanProp),
+    professional_monthly: PropTypes.shape(PlanProp),
+    professional_yearly: PropTypes.shape(PlanProp),
   }).isRequired,
 };
 

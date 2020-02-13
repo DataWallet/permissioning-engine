@@ -144,16 +144,19 @@ Body.defaultProps = {
   isUserAllowedToEdit: false,
   isUserAllowedToView: true,
   invoices: [],
+  onDeleteSubscription: () => {},
+  onUpdateSubscription: () => {},
+  onNewSubscription: () => {},
 };
 
 Body.propTypes = {
   company: PropTypes.shape({
-    planId: PropTypes.oneOf([PLAN_IDS.TIER_1, PLAN_IDS.TIER_2]),
+    planId: PropTypes.string,
     id: PropTypes.string,
   }),
-  onDeleteSubscription: PropTypes.func.isRequired,
-  onUpdateSubscription: PropTypes.func.isRequired,
-  onNewSubscription: PropTypes.func.isRequired,
+  onDeleteSubscription: PropTypes.func,
+  onUpdateSubscription: PropTypes.func,
+  onNewSubscription: PropTypes.func,
   subscription: PropTypes.shape({
     type: PropTypes.oneOf(['card', 'account']),
     cardDetails: {
@@ -178,10 +181,10 @@ Body.propTypes = {
   isUserAllowedToEdit: PropTypes.bool,
   isUserAllowedToView: PropTypes.bool,
   plans: PropTypes.shape({
-    essentials_monthly: PlanProp,
-    essentials_yearly: PlanProp,
-    professional_monthly: PlanProp,
-    professional_yearly: PlanProp,
+    essentials_monthly: PropTypes.shape(PlanProp),
+    essentials_yearly: PropTypes.shape(PlanProp),
+    professional_monthly: PropTypes.shape(PlanProp),
+    professional_yearly: PropTypes.shape(PlanProp),
   }).isRequired,
 };
 

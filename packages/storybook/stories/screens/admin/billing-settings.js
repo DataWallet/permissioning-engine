@@ -55,14 +55,14 @@ storiesOf('Screens/Admin/Billing settings', module)
   .add('Subscription - Not allowed', () => {
     return (
       <RoutedContainer>
-        <BillingSettings isUserAllowedToView={false} />
+        <BillingSettings isUserAllowedToView={false} plans={plans} />
       </RoutedContainer>
     );
   })
   .add('No active subscription - Read-only', () => {
     return (
       <RoutedContainer>
-        <BillingSettings isUserAllowedToView />
+        <BillingSettings isUserAllowedToView plans={plans} />
       </RoutedContainer>
     );
   })
@@ -73,6 +73,9 @@ storiesOf('Screens/Admin/Billing settings', module)
           isUserAllowedToEdit
           isUserAllowedToView
           plans={plans}
+          company={{
+            planId: '456',
+          }}
           onNewSubscription={async ({paymentType, data, plan}) => {
             action('onNewSubscription')({
               paymentType,
@@ -95,7 +98,7 @@ storiesOf('Screens/Admin/Billing settings', module)
           isUserAllowedToView
           plans={plans}
           company={{
-            planId: '789',
+            planId: '456',
           }}
           subscription={{
             type: 'card',
@@ -150,14 +153,20 @@ storiesOf('Screens/Admin/Billing settings', module)
   // .add('Active Subscription - Bank account', () => {
   //   return (
   //     <RoutedContainer>
-  //       <BillingSettings isUserAllowedToEdit isUserAllowedToView />
+  //       <BillingSettings isUserAllowedToEdit isUserAllowedToView plans={plans} />
   //     </RoutedContainer>
   //   );
   // })
   .add('History - Not allowed', () => {
     return (
       <RoutedContainer to="/settings/billing/history">
-        <BillingSettings isUserAllowedToView={false} />
+        <BillingSettings
+          company={{
+            planId: '456',
+          }}
+          isUserAllowedToView={false}
+          plans={plans}
+        />
       </RoutedContainer>
     );
   })
@@ -165,9 +174,13 @@ storiesOf('Screens/Admin/Billing settings', module)
     return (
       <RoutedContainer to="/settings/billing/history">
         <BillingSettings
+          company={{
+            planId: '456',
+          }}
           isUserAllowedToEdit
           isUserAllowedToView
           invoices={[]}
+          plans={plans}
         />
       </RoutedContainer>
     );
@@ -176,9 +189,13 @@ storiesOf('Screens/Admin/Billing settings', module)
     return (
       <RoutedContainer to="/settings/billing/history">
         <BillingSettings
+          company={{
+            planId: '456',
+          }}
           isUserAllowedToEdit
           isUserAllowedToView
           invoices={[{}]}
+          plans={plans}
         />
       </RoutedContainer>
     );
