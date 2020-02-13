@@ -10,6 +10,7 @@ import RoundedBox from '../rounded-box';
 import FormattedText from '../formatted-text';
 
 export default function Layout({
+  hasViewedDevelopersPage,
   company,
   companyApiSettings,
   email,
