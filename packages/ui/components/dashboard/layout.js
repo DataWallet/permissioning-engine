@@ -1,15 +1,11 @@
-import React, {useState, useEffect} from 'react';
+import React from 'react';
 import {useHistory} from 'react-router-dom';
 import {func, string, node} from 'prop-types';
 import {Box} from 'grommet';
-import {Checkmark} from 'grommet-icons';
 import {PLAN_IDS} from '@datawallet/constants/ccpa';
 import {Logout} from 'grommet-icons';
 import Menu from './menu';
-import RoundedBox from '../rounded-box';
-import FormattedText from '../formatted-text';
-import {SuccessCheckmark} from '../data-upload/file-uploaded';
-import usePrevious from '../../hooks/use-previous';
+import CheckList from './checklist';
 
 export default function Layout({
   hasViewedDevelopersPage,
@@ -26,8 +22,9 @@ export default function Layout({
   const {push: redirect} = useHistory();
   const {name: companyName, planId: companyPlan} = company;
   const {
+    name,
+    planId,
     settings: {
-      name,
       homePageUrl,
       privacyUrl,
       phone,
@@ -42,61 +39,13 @@ export default function Layout({
     personalization,
   } = company;
 
-  const items = [
-    {
-      text: 'Setup company information',
-      checked: name && homePageUrl && privacyUrl,
-      onClick: () => redirect('/settings/company'),
-    },
-    {
-      text: 'Setup contact information',
-      checked: phone && serviceHours && customerContactEmail && helpUrl,
-      onClick: () => redirect('/settings/company'),
-    },
-    {
-      text: 'Setup address',
-      checked: address && city && state && zip,
-      onClick: () => redirect('/settings/company'),
-    },
-    {
-      text: 'Setup an integration',
-      checked: Object.values(companyApiSettings).some(integration =>
-        Object.values(integration).some(int => Object.keys(int).length > 0),
-      ),
-      onClick: () => redirect('/integrations'),
-    },
-    {
-      text: 'Setup branding',
-      checked: Object.keys(personalization).length > 0,
-      onClick: () => redirect('/branding'),
-    },
-    {
-      text: 'Add snippet to your website',
-      checked: hasViewedDevelopersPage,
-      onClick: () => redirect('/'),
-    },
-  ];
-
-  const isChecklistComplete = items.every(({checked}) => checked);
-  const wasChecklistComplete = usePrevious(isChecklistComplete);
-  const [isAnimating, setIsAnimating] = useState(false);
-
-  useEffect(() => {
-    if (wasChecklistComplete === undefined) {
-      return;
-    }
-
-    if (isChecklistComplete && !wasChecklistComplete) {
-      setIsAnimating(true);
-      setTimeout(() => setIsAnimating(false), 2000);
-    }
-  }, [isChecklistComplete, wasChecklistComplete]);
+  const {push: redirect} = useHistory();
 
   return (
     <Box fill direction="row">
       <Menu
         email={email}
-        companyName={companyName}
+        companyName={name}
         items={[
           {
             to: '/request-log',
@@ -112,25 +61,25 @@ export default function Layout({
             to: '/data-mapping',
             textId: 'menu.data-mapping',
             textDefault: 'Data Mapping',
-            disabled,
+            disabled: planId === PLAN_IDS.TIER_1,
             children: [
               {
                 to: '/data-mapping/permissions',
                 textId: 'menu.permissions',
                 textDefault: 'Permissions',
-                disabled,
+                disabled: planId === PLAN_IDS.TIER_1,
               },
               {
                 to: '/data-mapping/data-objects',
                 textId: 'menu.data',
                 textDefault: 'Data objects',
-                disabled,
+                disabled: planId === PLAN_IDS.TIER_1,
               },
               {
                 to: '/data-mapping/data-sources',
                 textId: 'menu.data',
                 textDefault: 'Data sources',
-                disabled,
+                disabled: planId === PLAN_IDS.TIER_1,
               },
             ],
           },
@@ -168,7 +117,7 @@ export default function Layout({
                 textId: 'menu.privacy-settings',
                 textDefault: 'Privacy Policy',
                 to: '/settings/privacy',
-                disabled,
+                disabled: planId === PLAN_IDS.TIER_1,
               },
               {
                 textId: 'menu.developers-settings',
@@ -193,68 +142,52 @@ export default function Layout({
       />
       {children}
 
-      <Box style={{position: 'absolute', right: '24px', bottom: '48px'}}>
-        <RoundedBox
-          render={() => {
-            if (!company.id || !companyApiSettings) {
-              return null;
-            }
-
-            if (wasChecklistComplete === undefined) {
-              return null;
-            }
-
-            if (isChecklistComplete && wasChecklistComplete) {
-              if (isAnimating) {
-                return (
-                  <Box pad="large">
-                    <Box pad="small">
-                      <SuccessCheckmark />
-                    </Box>
-                  </Box>
-                );
-              }
-
-              return null;
-            }
-
-            return (
-              <Box pad="small">
-                {items.map(i => {
-                  if (i.checked) {
-                    return (
-                      <Box
-                        pad="small"
-                        gap="small"
-                        direction="row"
-                        align="center"
-                      >
-                        <Checkmark size="small" color="green" />
-                        <FormattedText
-                          id={i.text}
-                          defaultMessage={i.text}
-                          color="dark-3"
-                          style={{textDecoration: 'line-through'}}
-                        />
-                      </Box>
-                    );
-                  }
-
-                  return (
-                    <Box pad="small" onClick={i.onClick}>
-                      <FormattedText
-                        id={i.text}
-                        defaultMessage={i.text}
-                        color="dark-1"
-                      />
-                    </Box>
-                  );
-                })}
-              </Box>
-            );
-          }}
-        />
-      </Box>
+      <CheckList
+        company={company}
+        companyApiSettings={companyApiSettings}
+        items={[
+          {
+            textId: 'dashboard.checklist.company-information',
+            textDefault: 'Setup company information',
+            checked: name && homePageUrl && privacyUrl,
+            onClick: () => redirect('/settings/company'),
+          },
+          {
+            textId: 'dashboard.checklist.contact-information',
+            textDefault: 'Setup contact information',
+            checked: phone && serviceHours && customerContactEmail && helpUrl,
+            onClick: () => redirect('/settings/company'),
+          },
+          {
+            textId: 'dashboard.checklist.address',
+            textDefault: 'Setup address',
+            checked: address && city && state && zip,
+            onClick: () => redirect('/settings/company'),
+          },
+          {
+            textId: 'dashboard.checklist.integration',
+            textDefault: 'Setup an integration',
+            checked: Object.values(companyApiSettings).some(integration =>
+              Object.values(integration).some(
+                int => Object.keys(int).length > 0,
+              ),
+            ),
+            onClick: () => redirect('/integrations'),
+          },
+          {
+            textId: 'dashboard.checklist.branding',
+            textDefault: 'Setup branding',
+            checked: Object.keys(personalization).length > 0,
+            onClick: () => redirect('/branding'),
+          },
+          {
+            textId: 'dashboard.checklist.snippet',
+            textDefault: 'Add snippet to your website',
+            checked: hasViewedDevelopersPage,
+            onClick: () => redirect('/'),
+          },
+        ]}
+      />
     </Box>
   );
 }
