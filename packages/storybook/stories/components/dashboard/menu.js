@@ -12,8 +12,12 @@ storiesOf('Components/Dashboard/Menu', module)
     <Container boxBackground="light-2" theme={theme}>
       <Layout
         email="steve@storybook.com"
-        companyName="Storybook Corp"
-        companyPlan={PLAN_IDS.TIER_1}
+        company={{
+          name: 'Storybook Corp',
+          planId: PLAN_IDS.TIER_1,
+          settings: {},
+          personalization: {},
+        }}
         onDisabledItemClick={() => {}}
       >
         <></>
@@ -24,8 +28,12 @@ storiesOf('Components/Dashboard/Menu', module)
     <Container boxBackground="light-2" theme={theme}>
       <Layout
         email="steve@storybook.com"
-        companyName="Storybook Corp"
-        companyPlan={PLAN_IDS.TIER_2}
+        company={{
+          name: 'Storybook Corp',
+          planId: PLAN_IDS.TIER_2,
+          settings: {},
+          personalization: {},
+        }}
         onDisabledItemClick={() => {}}
       >
         <></>

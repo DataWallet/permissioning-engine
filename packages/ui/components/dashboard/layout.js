@@ -1,11 +1,11 @@
 import React from 'react';
 import {useHistory} from 'react-router-dom';
-import {func, string, node} from 'prop-types';
+import {func, string, node, any, bool} from 'prop-types';
 import {Box} from 'grommet';
 import {PLAN_IDS} from '@datawallet/constants/ccpa';
 import {Logout} from 'grommet-icons';
 import Menu from './menu';
-import CheckList from './checklist';
+import Checklist from './checklist';
 
 export default function Layout({
   hasViewedDevelopersPage,
@@ -15,6 +15,8 @@ export default function Layout({
   children,
   onDisabledItemClick,
 }) {
+  const {push: redirect} = useHistory();
+
   if (!company) {
     return null;
   }
@@ -38,8 +40,6 @@ export default function Layout({
     },
     personalization,
   } = company;
-
-  const {push: redirect} = useHistory();
 
   return (
     <Box fill direction="row">
@@ -142,7 +142,7 @@ export default function Layout({
       />
       {children}
 
-      <CheckList
+      <Checklist
         company={company}
         companyApiSettings={companyApiSettings}
         items={[
@@ -192,10 +192,20 @@ export default function Layout({
   );
 }
 
+Layout.defaultProps = {
+  company: {
+    settings: {},
+  },
+  companyApiSettings: {},
+  hasViewedDevelopersPage: false,
+  onDisabledItemClick: () => {},
+};
+
 Layout.propTypes = {
-  companyName: string.isRequired,
   email: string.isRequired,
   children: node.isRequired,
-  companyPlan: string.isRequired,
-  onDisabledItemClick: func.isRequired,
+  company: any, // eslint-disable-line
+  companyApiSettings: any, // eslint-disable-line
+  onDisabledItemClick: func,
+  hasViewedDevelopersPage: bool,
 };
