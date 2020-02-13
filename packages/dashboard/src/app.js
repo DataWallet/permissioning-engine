@@ -181,6 +181,7 @@ function App({intl}) {
         )}
         {authenticated && user && (
           <Switch>
+<<<<<<< HEAD
             <Route path="/request-log" component={withLayout(Home)} />
             <Route
               path="/data-mapping/permissions"
@@ -199,12 +200,26 @@ function App({intl}) {
               to="/data-mapping/permissions"
               exact
             />
+=======
+            <Route path="/activity" component={withLayout(Home)} />
+            <Route path="/permissions" component={withLayout(Permissions)} />
+            <Route path="/data-objects" component={withLayout(DataObjects)} />
+            <Route path="/data-sources" component={withLayout(DataSources)} />
+>>>>>>> refactor: render all pages withLayout
             <Route path="/integrations" render={withLayout(Integrations)} />
             <Route exact path="/requests" render={withLayout(Activity)} />
             <Route exact path="/branding" render={withLayout(Branding)} />
             <Route exact path="/team" render={withLayout(ListMembers)} />
-            <Route exact path="/team/new" component={InviteMember} />
-            <Route exact path="/team/edit/:userId" component={EditMember} />
+            <Route
+              exact
+              path="/team/new"
+              component={withLayout(InviteMember)}
+            />
+            <Route
+              exact
+              path="/team/edit/:userId"
+              component={withLayout(EditMember)}
+            />
             <Redirect from="/settings" to="/settings/company" exact />
             <Route
               exact
@@ -227,7 +242,11 @@ function App({intl}) {
               render={withLayout(Developers)}
             />
             <Redirect from="/deploy" to="/deploy/new" exact />
-            <Route exact path="/deploy/versions/:id" render={View} />
+            <Route
+              exact
+              path="/deploy/versions/:id"
+              render={withLayout(View)}
+            />
             <Route path="/deploy/:tab" render={withLayout(Versions)} />
             <Route
               path="/logout"
