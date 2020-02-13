@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import {useHistory} from 'react-router-dom';
 import {func, string, node} from 'prop-types';
 import {Box} from 'grommet';
@@ -8,6 +8,8 @@ import {Logout} from 'grommet-icons';
 import Menu from './menu';
 import RoundedBox from '../rounded-box';
 import FormattedText from '../formatted-text';
+import {SuccessCheckmark} from '../data-upload/file-uploaded';
+import usePrevious from '../../hooks/use-previous';
 
 export default function Layout({
   hasViewedDevelopersPage,
@@ -24,6 +26,72 @@ export default function Layout({
   const {push: redirect} = useHistory();
 
   const {name: companyName, planId: companyPlan} = company;
+  const {
+    settings: {
+      name,
+      homePageUrl,
+      privacyUrl,
+      phone,
+      serviceHours,
+      helpUrl,
+      address,
+      city,
+      state,
+      zip,
+      email: customerContactEmail,
+    },
+    personalization,
+  } = company;
+
+  const items = [
+    {
+      text: 'Setup company information',
+      checked: name && homePageUrl && privacyUrl,
+      onClick: () => redirect('/settings/company'),
+    },
+    {
+      text: 'Setup contact information',
+      checked: phone && serviceHours && customerContactEmail && helpUrl,
+      onClick: () => redirect('/settings/company'),
+    },
+    {
+      text: 'Setup address',
+      checked: address && city && state && zip,
+      onClick: () => redirect('/settings/company'),
+    },
+    {
+      text: 'Setup an integration',
+      checked: Object.values(companyApiSettings).some(integration =>
+        Object.values(integration).some(int => Object.keys(int).length > 0),
+      ),
+      onClick: () => redirect('/integrations'),
+    },
+    {
+      text: 'Setup branding',
+      checked: Object.keys(personalization).length > 0,
+      onClick: () => redirect('/branding'),
+    },
+    {
+      text: 'Add snippet to your website',
+      checked: hasViewedDevelopersPage,
+      onClick: () => redirect('/'),
+    },
+  ];
+
+  const isChecklistComplete = items.every(({checked}) => checked);
+  const wasChecklistComplete = usePrevious(isChecklistComplete);
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  useEffect(() => {
+    if (wasChecklistComplete === undefined) {
+      return;
+    }
+
+    if (isChecklistComplete && !wasChecklistComplete) {
+      setIsAnimating(true);
+      setTimeout(() => setIsAnimating(false), 5000);
+    }
+  }, [isChecklistComplete, wasChecklistComplete]);
 
   return (
     <Box fill direction="row">
@@ -129,60 +197,25 @@ export default function Layout({
       <Box style={{position: 'absolute', right: '24px', bottom: '48px'}}>
         <RoundedBox
           render={() => {
-            const {
-              settings: {
-                name,
-                homePageUrl,
-                privacyUrl,
-                phone,
-                serviceHours,
-                helpUrl,
-                address,
-                city,
-                state,
-                zip,
-                email: customerContactEmail,
-              },
-              personalization,
-            } = company;
+            if (!company.id || !companyApiSettings) {
+              return null;
+            }
 
-            const items = [
-              {
-                text: 'Setup company information',
-                checked: name && homePageUrl && privacyUrl,
-                onClick: () => redirect('/settings/company'),
-              },
-              {
-                text: 'Setup contact information',
-                checked:
-                  phone && serviceHours && customerContactEmail && helpUrl,
-                onClick: () => redirect('/settings/company'),
-              },
-              {
-                text: 'Setup address',
-                checked: address && city && state && zip,
-                onClick: () => redirect('/settings/company'),
-              },
-              {
-                text: 'Setup an integration',
-                checked: Object.values(companyApiSettings).some(integration =>
-                  Object.values(integration).some(
-                    int => Object.keys(int).length > 0,
-                  ),
-                ),
-                onClick: () => redirect('/integrations'),
-              },
-              {
-                text: 'Setup branding',
-                checked: Object.keys(personalization).length > 0,
-                onClick: () => redirect('/branding'),
-              },
-              {
-                text: 'Add snippet to your website',
-                checked: false,
-                onClick: () => redirect('/'),
-              },
-            ];
+            if (wasChecklistComplete === undefined) {
+              return null;
+            }
+
+            if (isChecklistComplete && wasChecklistComplete) {
+              if (isAnimating) {
+                return (
+                  <Box pad="small">
+                    <SuccessCheckmark />
+                  </Box>
+                );
+              }
+
+              return null;
+            }
 
             return (
               <Box pad="small">
