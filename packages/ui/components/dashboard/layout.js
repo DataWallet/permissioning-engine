@@ -89,7 +89,7 @@ export default function Layout({
 
     if (isChecklistComplete && !wasChecklistComplete) {
       setIsAnimating(true);
-      setTimeout(() => setIsAnimating(false), 5000);
+      setTimeout(() => setIsAnimating(false), 2000);
     }
   }, [isChecklistComplete, wasChecklistComplete]);
 
@@ -208,8 +208,10 @@ export default function Layout({
             if (isChecklistComplete && wasChecklistComplete) {
               if (isAnimating) {
                 return (
-                  <Box pad="small">
-                    <SuccessCheckmark />
+                  <Box pad="large">
+                    <Box pad="small">
+                      <SuccessCheckmark />
+                    </Box>
                   </Box>
                 );
               }
