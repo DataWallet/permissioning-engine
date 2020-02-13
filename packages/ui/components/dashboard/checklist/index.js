@@ -29,7 +29,7 @@ export default function CheckList({items, company, companyApiSettings}) {
             return null;
           }
 
-          if (wasChecklistComplete === undefined) {
+          if (isChecklistComplete && wasChecklistComplete === undefined) {
             return null;
           }
 
