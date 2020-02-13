@@ -62,8 +62,13 @@ function App({intl}) {
     setFirstLogin,
     register,
   } = Authentication.useContainer();
-  const {user, fetchUser} = User.useContainer();
-  const {apiSettings, company, fetchCompany} = Company.useContainer();
+  const {user, fetchUser, hasViewedDevelopersPage} = User.useContainer();
+  const {
+    apiSettings,
+    fetchApiSettings,
+    company,
+    fetchCompany,
+  } = Company.useContainer();
   const {notifications, clear} = NotificationState.useContainer();
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
@@ -81,8 +86,9 @@ function App({intl}) {
   useEffect(() => {
     if (!company) {
       fetchCompany();
+      fetchApiSettings();
     }
-  }, [fetchCompany, company]);
+  }, [fetchCompany, company, fetchApiSettings, apiSettings]);
 
   const withLayout = Component => {
     return props => {
