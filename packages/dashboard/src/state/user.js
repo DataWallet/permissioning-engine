@@ -26,10 +26,10 @@ export function useUser() {
     hasViewedPage('developers'),
   );
 
-  const viewDevelopersPage = useCallback(() => {
+  const viewDevelopersPage = () => {
     viewPage('developers');
     setHasViewedDeveloperPage(true);
-  });
+  };
 
   const fetchUser = useCallback(async () => {
     setFetching(true);

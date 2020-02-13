@@ -4,9 +4,9 @@ import {shape, any, string, func, bool, arrayOf} from 'prop-types';
 import RoundedBox from '../../rounded-box';
 import {SuccessCheckmark} from '../../data-upload/file-uploaded';
 import usePrevious from '../../../hooks/use-previous';
-import CheckListItem from './item';
+import ChecklistItem from './item';
 
-export default function CheckList({items, company, companyApiSettings}) {
+export default function Checklist({items, company, companyApiSettings}) {
   const isChecklistComplete = items.every(({checked}) => checked);
   const wasChecklistComplete = usePrevious(isChecklistComplete);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -51,7 +51,7 @@ export default function CheckList({items, company, companyApiSettings}) {
           return (
             <Box pad="small">
               {items.map(item => (
-                <CheckListItem {...item} />
+                <ChecklistItem {...item} />
               ))}
             </Box>
           );
@@ -61,11 +61,11 @@ export default function CheckList({items, company, companyApiSettings}) {
   );
 }
 
-CheckList.defaultProps = {
+Checklist.defaultProps = {
   items: [],
 };
 
-CheckList.propTypes = {
+Checklist.propTypes = {
   items: arrayOf(
     shape({
       textId: string.isRequired,

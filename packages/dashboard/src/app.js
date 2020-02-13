@@ -181,7 +181,6 @@ function App({intl}) {
         )}
         {authenticated && user && (
           <Switch>
-<<<<<<< HEAD
             <Route path="/request-log" component={withLayout(Home)} />
             <Route
               path="/data-mapping/permissions"
@@ -200,12 +199,6 @@ function App({intl}) {
               to="/data-mapping/permissions"
               exact
             />
-=======
-            <Route path="/activity" component={withLayout(Home)} />
-            <Route path="/permissions" component={withLayout(Permissions)} />
-            <Route path="/data-objects" component={withLayout(DataObjects)} />
-            <Route path="/data-sources" component={withLayout(DataSources)} />
->>>>>>> refactor: render all pages withLayout
             <Route path="/integrations" render={withLayout(Integrations)} />
             <Route exact path="/requests" render={withLayout(Activity)} />
             <Route exact path="/branding" render={withLayout(Branding)} />
