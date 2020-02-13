@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {Box} from 'grommet';
+import {shape, any, string, func, bool, arrayOf} from 'prop-types';
 import RoundedBox from '../../rounded-box';
 import {SuccessCheckmark} from '../../data-upload/file-uploaded';
 import usePrevious from '../../../hooks/use-previous';
@@ -59,3 +60,22 @@ export default function CheckList({items, company, companyApiSettings}) {
     </Box>
   );
 }
+
+CheckList.defaultProps = {
+  items: [],
+};
+
+CheckList.propTypes = {
+  items: arrayOf(
+    shape({
+      textId: string.isRequired,
+      textDefault: string.isRequired,
+      onClick: func.isRequired,
+      checked: bool.isRequired,
+    }),
+  ),
+  company: shape({
+    id: string,
+  }).isRequired,
+  companyApiSettings: any.isRequired, // eslint-disable-line
+};
