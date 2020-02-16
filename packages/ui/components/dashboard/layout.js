@@ -20,9 +20,9 @@ export default function Layout({
         companyName={companyName}
         items={[
           {
-            to: '/activity',
-            textId: 'menu.activity',
-            textDefault: 'Activity',
+            to: '/request-log',
+            textId: 'menu.request-log',
+            textDefault: 'Request Log',
           },
           {
             to: '/requests',

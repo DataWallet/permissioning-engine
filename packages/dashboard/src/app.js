@@ -196,7 +196,7 @@ function App({intl}) {
           )}
         {authenticated && user && (
           <Switch>
-            <Route path="/activity" component={withLayout(Home)} />
+            <Route path="/request-log" component={withLayout(Home)} />
             <Route path="/permissions" component={Permissions} />
             <Route path="/data-objects" component={DataObjects} />
             <Route path="/data-sources" component={DataSources} />
@@ -234,7 +234,7 @@ function App({intl}) {
               path="/logout"
               component={() => <Logout onLoad={logout} />}
             />
-            <Redirect from="*" to="/activity" />
+            <Redirect from="*" to="/request-log" />
           </Switch>
         )}
       </Container>
