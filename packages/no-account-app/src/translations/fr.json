@@ -18,7 +18,7 @@
   "confirm.errors.already-processor": "Ce {requestTypeNoun} a déjà été traité et vous devriez avoir reçu un e-mail contenant plus d'informations.",
   "confirm.errors.title": "Erreur",
   "confirm.btn.submit": "Soumettre la demande {requestTypeNoun}",
-  "confirm.title.signed": "A l'air bien! Appuyez sur l'un des boutons pour démarrer le processus. Cela peut prendre jusqu'à {days} jours.",
+  "confirm.title.signed": "A l'air bien! Appuyez sur le bouton pour démarrer le processus. Cela peut prendre jusqu'à {days} jours.",
   "confirm.title.unconfirmed": "Pour poursuivre votre demande de données, veuillez confirmer toutes les coordonnées ci-dessous",
   "confirm.title.unsigned": "Lisez la déclaration ci-dessous et indiquez votre accord pour continuer.",
   "confirm.warning": "Afin de lancer une demande, veuillez fournir au moins {minDataPoints} informations identifiables en cliquant sur le bouton + ci-dessous. (Deux du même type, comme l'e-mail, comptent pour 2 pièces.)",
