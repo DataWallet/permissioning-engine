@@ -175,9 +175,23 @@ function App({intl}) {
         {authenticated && user && (
           <Switch>
             <Route path="/request-log" component={withLayout(Home)} />
-            <Route path="/permissions" component={Permissions} />
-            <Route path="/data-objects" component={DataObjects} />
-            <Route path="/data-sources" component={DataSources} />
+            <Route
+              path="/data-mapping/permissions"
+              component={withLayout(Permissions)}
+            />
+            <Route
+              path="/data-mapping/data-objects"
+              component={withLayout(DataObjects)}
+            />
+            <Route
+              path="/data-mapping/data-sources"
+              component={withLayout(DataSources)}
+            />
+            <Redirect
+              from="/data-mapping"
+              to="/data-mapping/permissions"
+              exact
+            />
             <Route path="/integrations" render={withLayout(Integrations)} />
             <Route exact path="/requests" render={withLayout(Activity)} />
             <Route exact path="/branding" render={withLayout(Branding)} />

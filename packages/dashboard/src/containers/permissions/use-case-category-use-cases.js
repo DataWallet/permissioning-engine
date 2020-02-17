@@ -58,7 +58,7 @@ function UseCaseCategory({
 
   return (
     <Content>
-      <Back url="/permissions" />
+      <Back url="/data-mapping/permissions" />
       <Configure
         configBoxId={4}
         sectionTitle={selectedCategory && selectedCategory.title}
@@ -75,7 +75,7 @@ function UseCaseCategory({
         )}
         onDataEditClick={({id}) =>
           redirect(
-            `/permissions/use-case-categories/${selectedCategory &&
+            `/data-mapping/permissions/use-case-categories/${selectedCategory &&
               selectedCategory.id}/use-cases/form/${id}`,
           )
         }
@@ -87,14 +87,16 @@ function UseCaseCategory({
           selectedCategory ? selectedCategory.useCasesDisplayOrder : []
         }
         onSectionEditClick={() =>
-          redirect(`/permissions/use-case-categories/${selectedCategory.id}`)
+          redirect(
+            `/data-mapping/permissions/use-case-categories/${selectedCategory.id}`,
+          )
         }
         translationId="use-case"
         addBtnConfig={{
           title: 'New use case',
           onClick: () =>
             redirect({
-              pathname: `/permissions/use-case-categories/${selectedCategory &&
+              pathname: `/data-mapping/permissions/use-case-categories/${selectedCategory &&
                 selectedCategory.id}/use-cases/form`,
             }),
         }}

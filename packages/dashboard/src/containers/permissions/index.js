@@ -2,14 +2,12 @@ import React, {useEffect} from 'react';
 import {Route} from 'react-router-dom';
 import {withRouter} from 'react-router';
 import * as R from 'ramda';
-import Layout from '@datawallet/ui/components/dashboard/layout';
 import Configure from '@datawallet/ui/screens/admin/configure';
 import Content from '@datawallet/ui/components/dashboard/content';
 import DataBox from '@datawallet/ui/screens/admin/configure/data-box';
 import UseCaseCategories from '../../state/use-case-categories';
 import UseCaseCategoryUseCases from './use-case-category-use-cases';
 import DataDisplayOrder from '../../state/data-display-order';
-import User from '../../state/user';
 import Notification from '../../state/notifications';
 import Company from '../../state/company';
 import UseCaseFormContainer from './use-case-form';
@@ -17,7 +15,6 @@ import UseCaseCategoryFormContainer from './use-case-category-form';
 import SectionFormContainer from '../section-form';
 
 function Permissions({history: {push: redirect}}) {
-  const {user} = User.useContainer();
   const {company} = Company.useContainer();
   const {
     categories,
@@ -45,88 +42,88 @@ function Permissions({history: {push: redirect}}) {
     <>
       <Route
         exact
-        path="/permissions"
+        path="/data-mapping/permissions"
         render={() => (
-          <Layout
-            email={user && user.email}
-            companyPlan={company && company.planId}
-            companyName={company && company.name}
-          >
-            <Content>
-              <Configure
-                configBoxId={1}
-                data={categories}
-                fetching={
-                  !dataDisplayOrder ||
-                  !dataDisplayOrder.useCaseCategories.length
-                }
-                dataDisplayOrder={
-                  dataDisplayOrder ? dataDisplayOrder.useCaseCategories : []
-                }
-                onDataDragEnd={onDataDragEnd}
-                dataKey="useCaseCategories"
-                dataComponent={props => (
-                  <DataBox
-                    deleteConfirmationText="Are you sure you want to delete this use case?"
-                    {...props}
-                  />
-                )}
-                onSectionEditClick={() => redirect(`/permissions/section/0`)}
-                onDataEditClick={({id}) =>
-                  redirect(`/permissions/use-case-categories/${id}/use-cases`)
-                }
-                onDataDeleteClick={({id}) => {
-                  deleteCategory({id});
-                  notify({
-                    message: 'Use case category deleted successfully!',
-                    type: 'SUCCESS',
-                  });
-                }}
-                sectionTitle="How we use your data"
-                sectionDescription={R.path(
-                  ['personalization', 'sections', 0],
-                  company,
-                )}
-                translationId="use-case-category"
-                addBtnConfig={{
-                  title: 'New category',
-                  onClick: () => redirect(`/permissions/use-case-categories`),
-                }}
-                tipText="Categories help organise your data permissions into recognisable groups for your users."
-              />
-            </Content>
-          </Layout>
+          <Content>
+            <Configure
+              configBoxId={1}
+              data={categories}
+              fetching={
+                !dataDisplayOrder || !dataDisplayOrder.useCaseCategories.length
+              }
+              dataDisplayOrder={
+                dataDisplayOrder ? dataDisplayOrder.useCaseCategories : []
+              }
+              onDataDragEnd={onDataDragEnd}
+              dataKey="useCaseCategories"
+              dataComponent={props => (
+                <DataBox
+                  deleteConfirmationText="Are you sure you want to delete this use case?"
+                  {...props}
+                />
+              )}
+              onSectionEditClick={() =>
+                redirect(`/data-mapping/permissions/section/0`)
+              }
+              onDataEditClick={({id}) =>
+                redirect(
+                  `/data-mapping/permissions/use-case-categories/${id}/use-cases`,
+                )
+              }
+              onDataDeleteClick={({id}) => {
+                deleteCategory({id});
+                notify({
+                  message: 'Use case category deleted successfully!',
+                  type: 'SUCCESS',
+                });
+              }}
+              sectionTitle="How we use your data"
+              sectionDescription={R.path(
+                ['personalization', 'sections', 0],
+                company,
+              )}
+              translationId="use-case-category"
+              addBtnConfig={{
+                title: 'New category',
+                onClick: () =>
+                  redirect(`/data-mapping/permissions/use-case-categories`),
+              }}
+              tipText="Categories help organise your data permissions into recognisable groups for your users."
+            />
+          </Content>
         )}
       />
       <Route
         exact
-        path="/permissions/use-case-categories"
+        path="/data-mapping/permissions/use-case-categories"
         render={UseCaseCategoryFormContainer}
       />
       <Route
         exact
-        path="/permissions/use-case-categories/:useCaseCategoryId"
+        path="/data-mapping/permissions/use-case-categories/:useCaseCategoryId"
         render={UseCaseCategoryFormContainer}
       />
       <Route
         exact
-        path="/permissions/use-case-categories/:useCaseCategoryId/use-cases"
+        path="/data-mapping/permissions/use-case-categories/:useCaseCategoryId/use-cases"
         render={UseCaseCategoryUseCases}
       />
       <Route
         exact
-        path="/permissions/use-case-categories/:useCaseCategoryId/use-cases/form"
+        path="/data-mapping/permissions/use-case-categories/:useCaseCategoryId/use-cases/form"
         render={UseCaseFormContainer}
       />
       <Route
         exact
-        path="/permissions/use-case-categories/:useCaseCategoryId/use-cases/form/:useCaseId"
+        path="/data-mapping/permissions/use-case-categories/:useCaseCategoryId/use-cases/form/:useCaseId"
         render={UseCaseFormContainer}
       />
       <Route
         exact
-        path="/permissions/section/:sectionId"
-        render={() => <SectionFormContainer backURL="/permissions" />}
+        path="/data-mapping/permissions/section/:sectionId"
+        render={() => (
+          <SectionFormContainer backURL="/data-mapping/permissions" />
+        )}
       />
     </>
   );
