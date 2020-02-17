@@ -78,7 +78,7 @@ function UseCase({
       await editUseCase({...form, dataPointGroups: dpg});
       notify({message: 'Use case edited successfully!', type: 'SUCCESS'});
       return redirect(
-        `/permissions/use-case-categories/${useCaseCategoryId}/use-cases`,
+        `/data-mapping/permissions/use-case-categories/${useCaseCategoryId}/use-cases`,
       );
     }
     await createUseCase({
@@ -88,14 +88,14 @@ function UseCase({
     });
     notify({message: 'Use case added successfully!', type: 'SUCCESS'});
     return redirect(
-      `/permissions/use-case-categories/${useCaseCategoryId}/use-cases`,
+      `/data-mapping/permissions/use-case-categories/${useCaseCategoryId}/use-cases`,
     );
   };
 
   return (
     <Content>
       <Back
-        url={`/permissions/use-case-categories/${useCaseCategoryId}/use-cases`}
+        url={`/data-mapping/permissions/use-case-categories/${useCaseCategoryId}/use-cases`}
       />
 
       <UseCaseForm

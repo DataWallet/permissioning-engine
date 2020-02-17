@@ -133,7 +133,7 @@ function DataPointGroups({
       notify({message: 'Data object added successfully!', type: 'SUCCESS'});
     }
     resetForm();
-    redirect('/data-objects');
+    redirect('/data-mapping/data-objects');
   };
 
   const onRequiredChecked = () => {
@@ -145,7 +145,7 @@ function DataPointGroups({
 
   return (
     <Content>
-      <Back url="/data-objects" />
+      <Back url="/data-mapping/data-objects" />
       <RoundedBox
         render={() => (
           <DataObjectForm

@@ -36,7 +36,7 @@ function UseCaseCategoryFormContainer({
     if (id) {
       await editCategory(form);
       redirect(
-        `/permissions/use-case-categories/${useCaseCategoryId}/use-cases`,
+        `/data-mapping/permissions/use-case-categories/${useCaseCategoryId}/use-cases`,
       );
       notify({
         message: 'Use case category edited successfully!',
@@ -45,7 +45,7 @@ function UseCaseCategoryFormContainer({
     } else {
       const {id: newUseCaseCategoryId} = await createCategory(form);
       redirect(
-        `/permissions/use-case-categories/${newUseCaseCategoryId}/use-cases`,
+        `/data-mapping/permissions/use-case-categories/${newUseCaseCategoryId}/use-cases`,
       );
       notify({
         message: 'Use case category added successfully!',
@@ -62,10 +62,10 @@ function UseCaseCategoryFormContainer({
     <Content>
       {useCaseCategoryId && (
         <Back
-          url={`/permissions/use-case-categories/${useCaseCategoryId}/use-cases`}
+          url={`/data-mapping/permissions/use-case-categories/${useCaseCategoryId}/use-cases`}
         />
       )}
-      {!useCaseCategoryId && <Back url="/permissions" />}
+      {!useCaseCategoryId && <Back url="/data-mapping/permissions" />}
       <RoundedBox
         render={() => (
           <CategoryForm

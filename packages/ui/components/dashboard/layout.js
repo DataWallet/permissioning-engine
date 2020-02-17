@@ -30,25 +30,25 @@ export default function Layout({
             textDefault: 'Incoming Requests',
           },
           {
-            to: '/permissions',
+            to: '/data-mapping',
             textId: 'menu.data-mapping',
             textDefault: 'Data Mapping',
             disabled,
             children: [
               {
-                to: '/permissions',
+                to: '/data-mapping/permissions',
                 textId: 'menu.permissions',
                 textDefault: 'Permissions',
                 disabled,
               },
               {
-                to: '/data-objects',
+                to: '/data-mapping/data-objects',
                 textId: 'menu.data',
                 textDefault: 'Data objects',
                 disabled,
               },
               {
-                to: '/data-sources',
+                to: '/data-mapping/data-sources',
                 textId: 'menu.data',
                 textDefault: 'Data sources',
                 disabled,
