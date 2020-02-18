@@ -184,7 +184,7 @@ export default function Layout({
             textId: 'dashboard.checklist.snippet',
             textDefault: 'Add snippet to your website',
             checked: hasViewedDevelopersPage,
-            onClick: () => redirect('/'),
+            onClick: () => redirect('/settings/developers/snippet'),
           },
         ]}
       />
