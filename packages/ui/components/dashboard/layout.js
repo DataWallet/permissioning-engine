@@ -29,25 +29,25 @@ export default function Layout({
             textDefault: 'Incoming Requests',
           },
           {
-            to: '/permissions',
+            to: '/data-mapping',
             textId: 'menu.data-mapping',
             textDefault: 'Data Mapping',
             disabled: companyPlan === PLAN_IDS.TIER_1,
             children: [
               {
-                to: '/permissions',
+                to: '/data-mapping/permissions',
                 textId: 'menu.permissions',
                 textDefault: 'Permissions',
                 disabled: companyPlan === PLAN_IDS.TIER_1,
               },
               {
-                to: '/data-objects',
+                to: '/data-mapping/data-objects',
                 textId: 'menu.data',
                 textDefault: 'Data objects',
                 disabled: companyPlan === PLAN_IDS.TIER_1,
               },
               {
-                to: '/data-sources',
+                to: '/data-mapping/data-sources',
                 textId: 'menu.data',
                 textDefault: 'Data sources',
                 disabled: companyPlan === PLAN_IDS.TIER_1,

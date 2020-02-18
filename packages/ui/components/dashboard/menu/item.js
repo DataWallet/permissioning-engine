@@ -30,7 +30,7 @@ export const MenuLink = styled(NavLink)`
 
   &.active > [type='accordion'] {
     max-height: initial;
-    padding: 18px 0 18px 18px;
+    padding: 18px 0 0 18px;
     a > div {
       color: ${props => props.theme.global.colors['dark-2']};
     }
