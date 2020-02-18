@@ -130,7 +130,7 @@ export default function Layout({
         items={checklistItems.map(item => ({
           ...item,
           onClick: () => redirect(item.path),
-          checked: item.checked({company, apiSettings: companyApiSettings}),
+          checked: item.checked({...company, apiSettings: companyApiSettings}),
         }))}
       />
     </Box>

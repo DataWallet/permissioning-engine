@@ -54,17 +54,17 @@ router
       req.body,
     );
 
-    await handleChecklistItems(req.company.id, company, newCompany);
+    await handleChecklistItems(req.user.companyId, company, newCompany);
 
-    await res.status(200).json(company);
+    res.status(200).json(newCompany);
   })
   .put('/settings', async (req, res) => {
     const company = await findByUserId(req.user.id);
     const newCompany = await updateSettings(req.user.companyId, req.body);
 
-    await handleChecklistItems(req.company.id, company, newCompany);
+    await handleChecklistItems(req.user.companyId, company, newCompany);
 
-    await res.status(200).json(company);
+    res.status(200).json(newCompany);
   })
   .post('/upload-asset', async (req, res) => {
     const SIGNED_URL_EXPIRY = 600; // 10 minutes
