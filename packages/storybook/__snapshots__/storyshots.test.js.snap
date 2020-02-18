@@ -566,7 +566,7 @@ exports[`Storyshots Components/Dashboard/Menu Tier 1 1`] = `
             <a
               aria-current={null}
               className="sc-brqgnP iVeUQK"
-              href="/activity"
+              href="/request-log"
               onClick={[Function]}
             >
               <div
@@ -575,7 +575,7 @@ exports[`Storyshots Components/Dashboard/Menu Tier 1 1`] = `
                 <span
                   className="StyledText-sc-1sadyjn-0 jLZAWR"
                 >
-                  Activity
+                  Request Log
                 </span>
               </div>
             </a>
@@ -1012,7 +1012,7 @@ exports[`Storyshots Components/Dashboard/Menu Tier 2 1`] = `
             <a
               aria-current={null}
               className="sc-brqgnP iVeUQK"
-              href="/activity"
+              href="/request-log"
               onClick={[Function]}
             >
               <div
@@ -1021,7 +1021,7 @@ exports[`Storyshots Components/Dashboard/Menu Tier 2 1`] = `
                 <span
                   className="StyledText-sc-1sadyjn-0 jLZAWR"
                 >
-                  Activity
+                  Request Log
                 </span>
               </div>
             </a>
@@ -17458,9 +17458,9 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                           size="medium"
                           weight={500}
                         >
-                          Choose an 
+                          Choose a 
                           <strong>
-                            error
+                            rejected
                           </strong>
                            column
                         </span>
@@ -18222,9 +18222,9 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                           size="medium"
                           weight={500}
                         >
-                          Choose an 
+                          Choose a 
                           <strong>
-                            error
+                            rejected
                           </strong>
                            column
                         </span>

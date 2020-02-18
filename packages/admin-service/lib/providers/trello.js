@@ -215,7 +215,7 @@ async function enableCustomFieldsPowerUp({boardId, accessToken}) {
         body: JSON.stringify({
           idModel: boardId,
           modelType: 'board',
-          name: 'Error',
+          name: 'Rejection Reason',
           type: 'text',
           pos: 'bottom',
           display_cardFront: true,

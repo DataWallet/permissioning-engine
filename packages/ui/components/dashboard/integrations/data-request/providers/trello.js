@@ -108,7 +108,7 @@ export function DownloadRequests({
           size="medium"
           weight={500}
           id={`${DownloadBaseId}.select-failure-column-title`}
-          defaultMessage="Choose an __error__ column"
+          defaultMessage="Choose a __rejected__ column"
           as={Markdown}
         />
         <FormattedText
@@ -257,7 +257,7 @@ export function DeletionRequests({
           size="medium"
           weight={500}
           id={`${DeletionBaseId}.select-failure-column-title`}
-          defaultMessage="Choose an __error__ column"
+          defaultMessage="Choose a __rejected__ column"
           as={Markdown}
         />
         <FormattedText
@@ -418,7 +418,7 @@ export function LookupRequests({
           size="medium"
           weight={500}
           id={`${LookupBaseId}.select-failure-column-title`}
-          defaultMessage="Choose an __error__ column"
+          defaultMessage="Choose a __rejected__ column"
           as={Markdown}
         />
         <FormattedText
@@ -569,7 +569,7 @@ export function DoNotSellRequests({
           size="medium"
           weight={500}
           id={`${DoNotSellBaseId}.select-failure-column-title`}
-          defaultMessage="Choose an __error__ column"
+          defaultMessage="Choose a __rejected__ column"
           as={Markdown}
         />
         <FormattedText
