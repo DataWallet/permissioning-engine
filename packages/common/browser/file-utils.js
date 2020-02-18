@@ -1,3 +1,4 @@
+import {DASHBOARD_FRONT_END_URL} from '@datawallet/constants/urls';
 import {SHA512, enc, lib} from 'crypto-js';
 
 const MB = 1024 * 1024;
@@ -42,7 +43,13 @@ export async function fileToBuffer(file) {
  * @param {File} localFile
  */
 export async function identicalImages(imageUrl, localFile) {
-  const url = new URL(imageUrl);
+  let url;
+  try {
+    url = new URL(imageUrl);
+  } catch (e) {
+    url = new URL(DASHBOARD_FRONT_END_URL + imageUrl); // TODO: why???
+  }
+
   url.searchParams.append('_cb', `${Date.now()}`); // cache-buster
   const fromUrl = await fetch(url.href).then(x => x.blob());
 
