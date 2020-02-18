@@ -4,6 +4,7 @@ import {Box, Text} from 'grommet';
 import styled from 'styled-components';
 import RoundedBox from '../../rounded-box';
 import Row from './row';
+import {ONBOARDING_DATA_REQUESTS_STEP} from '../onboarding';
 
 const DocLink = styled(Text).attrs({as: 'a'})`
   text-decoration: none;
@@ -24,6 +25,7 @@ export default function IntegrationContainer({
 }) {
   return (
     <RoundedBox
+      className={ONBOARDING_DATA_REQUESTS_STEP.className}
       withShadow
       headerPadding={{vertical: 'large', horizontal: 'large'}}
       contentBoxStyle={{width: 'xlarge'}}

@@ -1,11 +1,18 @@
 import React, {useState} from 'react';
-import {string} from 'prop-types';
+import {string, func, bool} from 'prop-types';
 import {Box, ResponsiveContext, Layer} from 'grommet';
 
 import MenuButton from './button';
 import MenuItems from './items';
 
-export default function Menu({email, companyName, items, onDisabledItemClick}) {
+export default function Menu({
+  email,
+  companyName,
+  items,
+  onDisabledItemClick,
+  startTour,
+  showTour,
+}) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -37,6 +44,8 @@ export default function Menu({email, companyName, items, onDisabledItemClick}) {
           </Box>
         ) : (
           <MenuItems
+            startTour={startTour}
+            showTour={showTour}
             size={size}
             email={email}
             companyName={companyName}
@@ -60,4 +69,6 @@ Menu.propTypes = {
   companyName: string,
   items: MenuItems.propTypes.items,
   onDisabledItemClick: MenuItems.propTypes.onDisabledItemClick,
+  startTour: func.isRequired,
+  showTour: bool.isRequired,
 };

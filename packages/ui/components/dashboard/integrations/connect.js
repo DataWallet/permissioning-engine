@@ -4,12 +4,14 @@ import {func, string, arrayOf} from 'prop-types';
 import RoundedBox from '../../rounded-box';
 import FormattedText from '../../formatted-text';
 import Button from '../../button';
+import {ONBOARDING_CONNECT_TRELLO_STEP} from '../onboarding';
 
 export default function Connect({name, srcSet, onConnect}) {
   return (
     <RoundedBox
       contentBoxStyle={{width: 'xlarge'}}
       headerPadding={{horizontal: 'large', bottom: 'large', top: 'medium'}}
+      className={ONBOARDING_CONNECT_TRELLO_STEP.className}
       headerRender={() => (
         <Box direction="row" align="center" justify="between" width="600px">
           <Image

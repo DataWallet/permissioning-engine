@@ -36,6 +36,7 @@ const RoundedBox = ({
   headerPadding,
   modal,
   onDismiss,
+  className,
 }) => {
   return (
     <Box
@@ -46,6 +47,7 @@ const RoundedBox = ({
       align="center"
       flex={{shrink: 0}}
       ref={forwardedRef}
+      className={className}
       {...containerBoxStyle}
     >
       {withShadow && <Shadow />}
@@ -93,6 +95,7 @@ RoundedBox.defaultProps = {
   modal: false,
   onDismiss: null,
   forwardedRef: null,
+  className: '',
 };
 
 RoundedBox.propTypes = {
@@ -107,6 +110,7 @@ RoundedBox.propTypes = {
   modal: bool,
   onDismiss: func,
   forwardedRef: node,
+  className: string,
 };
 
 export default React.forwardRef((props, ref) => (

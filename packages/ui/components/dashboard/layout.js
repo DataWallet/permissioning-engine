@@ -6,6 +6,10 @@ import {PLAN_IDS} from '@datawallet/constants/ccpa';
 import {Logout} from 'grommet-icons';
 import Menu from './menu';
 import Checklist from './checklist';
+import {
+  ONBOARDING_SETTINGS_STEP,
+  ONBOARDING_INTEGRATIONS_STEP,
+} from './onboarding';
 
 export default function Layout({
   hasViewedDevelopersPage,
@@ -14,6 +18,8 @@ export default function Layout({
   email,
   children,
   onDisabledItemClick,
+  startTour,
+  showTour,
 }) {
   const {push: redirect} = useHistory();
 
@@ -44,6 +50,8 @@ export default function Layout({
       <Menu
         email={email}
         companyName={name}
+        startTour={startTour}
+        showTour={showTour}
         items={[
           {
             to: '/request-log',
@@ -85,6 +93,7 @@ export default function Layout({
             to: '/integrations',
             textId: 'menu.configure',
             textDefault: 'Integrations',
+            className: ONBOARDING_INTEGRATIONS_STEP.className,
           },
           {
             to: '/branding',
@@ -105,6 +114,7 @@ export default function Layout({
             to: '/settings',
             textId: 'menu.settings',
             textDefault: 'Settings',
+            className: ONBOARDING_SETTINGS_STEP.className,
             children: [
               {
                 textId: 'menu.company-settings',
@@ -206,4 +216,8 @@ Layout.propTypes = {
   companyApiSettings: any, // eslint-disable-line
   onDisabledItemClick: func,
   hasViewedDevelopersPage: bool,
+  companyPlan: string.isRequired,
+  onDisabledItemClick: func.isRequired,
+  showTour: bool.isRequired,
+  startTour: func.isRequired,
 };

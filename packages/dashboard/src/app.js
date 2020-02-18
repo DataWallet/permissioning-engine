@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {useHistory} from 'react-router';
+import {useHistory, useLocation} from 'react-router';
 import {Helmet, HelmetProvider} from 'react-helmet-async';
 import {Switch, Route, Redirect} from 'react-router-dom';
 
@@ -108,6 +108,7 @@ function App({intl}) {
     localStorage.getItem(ONBOARDING_ENDED_MODAL) === 'true' ? true : false,
   );
   const {push: redirect} = useHistory();
+  const {pathname} = useLocation();
   useEffect(() => {
     if (authenticated) {
       fetchUser();
@@ -123,6 +124,15 @@ function App({intl}) {
   useEffect(() => {
     localStorage.setItem(ONBOARDING_ENDED, tourEnded);
   }, [tourEnded]);
+  useEffect(() => {
+    if (
+      onBoardingStep <= 6 &&
+      pathname !== ONBOARDING_STEPS[onBoardingStep].redirect &&
+      tourOpen
+    ) {
+      redirect(ONBOARDING_STEPS[onBoardingStep].redirect);
+    }
+  }, [onBoardingStep, pathname, ONBOARDING_STEPS, redirect, tourOpen]);
 
   useEffect(() => {
     if (!company) {

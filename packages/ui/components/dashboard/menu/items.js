@@ -1,5 +1,5 @@
 import React, {useContext} from 'react';
-import {func, string, arrayOf} from 'prop-types';
+import {func, string, arrayOf, bool} from 'prop-types';
 import styled from 'styled-components';
 import {Box, Button, ThemeContext, Image} from 'grommet';
 import MenuItem, {MenuLink} from './item';
@@ -47,6 +47,8 @@ export default function MenuItems({
   companyName,
   items,
   onDisabledItemClick,
+  startTour,
+  showTour,
 }) {
   const {global: globalTheme} = useContext(ThemeContext);
   const img = globalTheme.brandSettings && globalTheme.brandSettings.logo.image;
@@ -105,6 +107,7 @@ export default function MenuItems({
           >
             {items.map(item => (
               <MenuItem
+                className={item.className}
                 key={item.to}
                 to={item.to}
                 {...item}
@@ -131,6 +134,27 @@ export default function MenuItems({
           size === 'small' ? null : {position: 'fixed', bottom: 24, right: 24}
         }
       >
+        {showTour && (
+          <HelpBox
+            background="light-1"
+            round="10px"
+            width="140px"
+            height="36px"
+            pad={{top: 'xsmall'}}
+            margin={{bottom: 'small'}}
+          >
+            <Button
+              onClick={startTour}
+              label={
+                <FormattedText
+                  id="layout.start-tour"
+                  defaultMessage="Continue Tour"
+                />
+              }
+            />
+          </HelpBox>
+        )}
+
         <HelpBox background="light-1" round="10px" width="64px" height="34px">
           <MenuLink to="/help">
             <Button
@@ -166,4 +190,6 @@ MenuItems.propTypes = {
   companyName: string,
   items: arrayOf(MenuItem.propTypes),
   onDisabledItemClick: func,
+  startTour: func.isRequired,
+  showTour: bool.isRequired,
 };
