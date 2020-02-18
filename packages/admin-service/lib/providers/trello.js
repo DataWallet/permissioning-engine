@@ -6,6 +6,7 @@ import {
   WEBHOOK_URL,
   DASHBOARD_FRONT_END_URL,
 } from '@datawallet/constants/urls';
+import {TRELLO_BOARD_LIST} from '@datawallet/constants/trello';
 import strategy from '../strategies/trello';
 import {passport} from '../config';
 import {EMAIL_TYPES} from '../models/user-emails-sent';
@@ -311,6 +312,62 @@ async function setupWebhook({
       throw e;
     }
   }
+}
+export async function createBoardFromTemplate({userId, companyId}) {
+  const {accessToken} = await getCredentials({userId});
+  await Promise.all(
+    TRELLO_BOARD_LIST.map(async ({id, name}) =>
+      fetchTrello({
+        path: `/boards`,
+        fetchOptions: {
+          method: 'POST',
+        },
+        params: {
+          name,
+          idBoardSource: id,
+        },
+        accessToken,
+      }),
+    ),
+  );
+  const boards = await getBoards({userId});
+  const boardsWithLists = await Promise.all(
+    boards.map(async ({id, name}) => ({
+      id,
+      name,
+      requestType: TRELLO_BOARD_LIST.find(b => b.name === name).requestType,
+      list: await getLists({userId, boardId: id}),
+    })),
+  );
+
+  await Promise.all(
+    boardsWithLists.map(async ({id, requestType, list}) => {
+      const noun = ACTION_NOUNS[requestType];
+      await setupWebhook({
+        boardId: id,
+        callbackURL: `${WEBHOOK_URL}/webhooks/trello/${noun}-complete`,
+        accessToken,
+        action: requestType,
+        companyId,
+      });
+
+      return saveSettingsToDb({
+        userId,
+        companyId,
+        serviceName: PROVIDER_NAME,
+        action: requestType,
+        settings: {
+          selectedBoard: id,
+          selectedInitialList: list[0].id,
+          selectedFinalList: list[2].id,
+          selectedSuccessList: list[3].id,
+          selectedFailureList: list[4].id,
+          selectedErrorList: list[list.length - 1].id,
+        },
+      });
+    }),
+  );
+  return boards;
 }
 
 export const LABELS = {

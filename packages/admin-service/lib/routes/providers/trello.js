@@ -66,6 +66,13 @@ router
       action,
     });
     res.status(204).send();
+  })
+  .post('/boards', async (req, res) => {
+    const boards = await trello.createBoardFromTemplate({
+      userId: req.user.id,
+      companyId: req.user.companyId,
+    });
+    res.json(boards).status(201);
   });
 
 export default router;
