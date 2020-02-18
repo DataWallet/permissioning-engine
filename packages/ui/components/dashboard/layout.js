@@ -131,6 +131,7 @@ export default function Layout({
           ...item,
           onClick: () => redirect(item.path),
           checked: item.checked({...company, apiSettings: companyApiSettings}),
+          trialEnds: company.trialEnds,
         }))}
       />
     </Box>

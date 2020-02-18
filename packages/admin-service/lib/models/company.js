@@ -24,6 +24,9 @@ const company = row => {
     settings: row.settings,
     personalization: row.personalization,
     createdAt: row.created_at,
+    trialEnds: row.trial_ends,
+    // TODO: refactor and remove when Marcos work is done
+    planId: PLAN_IDS.TIER_1,
     planExpires: addDays(new Date(), 7),
     subscriptionStatus: row.subscription_status,
     stripeCustomerId: row.stripe_customer_id,
