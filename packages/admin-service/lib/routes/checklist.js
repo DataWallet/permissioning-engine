@@ -4,25 +4,45 @@ import checklistItems from '@datawallet/common/shared/checklist';
 import {updateSettings} from '../models/company';
 
 export default async function handleChecklistItems(
-  {oldCompany, oldCompanyApiSettings},
-  {newCompany, newCompanyApiSettings},
+  companyId,
+  oldCompany,
+  newCompany,
 ) {
+  const {
+    settings: oldSettings,
+    personalization: oldPersonalization,
+    apiSettings: oldApiSettings,
+  } = oldCompany;
+  const {
+    settings: newSettings,
+    personalization: newPersonalization,
+    apiSettings: newApiSettings,
+  } = newCompany;
+
   const newlyDoneItems = checklistItems.filter(item => {
     if (
-      item.checked({company: oldCompany, apiSettings: oldCompanyApiSettings})
+      item.checked({
+        personalization: oldPersonalization,
+        settings: oldSettings,
+        apiSettings: oldApiSettings,
+      })
     ) {
       return false;
     }
 
     if (
-      oldCompany.settings.doneChecklistItems &&
-      oldCompany.settings.doneChecklistItems.includes(item.textId)
+      oldSettings.doneChecklistItems &&
+      oldSettings.doneChecklistItems.includes(item.textId)
     ) {
       return false;
     }
 
     if (
-      item.checked({company: newCompany, apiSettings: newCompanyApiSettings})
+      item.checked({
+        settings: newSettings,
+        personalization: newPersonalization,
+        apiSettings: newApiSettings,
+      })
     ) {
       return true;
     }
@@ -30,9 +50,9 @@ export default async function handleChecklistItems(
     return false;
   });
 
-  await updateSettings(newCompany.id, {
-    ...newCompany.settings,
-    doneChecklistItems: (newCompany.settings.doneChecklistItems || []).concat(
+  await updateSettings(companyId, {
+    ...newSettings,
+    doneChecklistItems: (newSettings.doneChecklistItems || []).concat(
       newlyDoneItems.map(({textId}) => textId),
     ),
   });

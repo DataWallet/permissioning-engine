@@ -4,6 +4,7 @@ import {trello, runWaitingActions} from '../../providers';
 import requiredSettingsMiddleware from './settings-middleware';
 import handleChecklist from '../checklist';
 import {getAllByCompanyId} from '../../models/third-party-integrations';
+import {findById} from '../../models/company';
 
 const router = Router();
 
@@ -42,8 +43,11 @@ router
         user: {companyId, id: userId},
       } = req;
 
-      const oldCompanyApiSettings = await getAllByCompanyId(companyId);
-      const newCompanyApiSettings = await trello.saveSettings({
+      const [company, apiSettings] = await Promise.all([
+        findById(companyId),
+        getAllByCompanyId(companyId),
+      ]);
+      const newApiSettings = await trello.saveSettings({
         userId,
         requestType,
         selectedBoard,
@@ -53,7 +57,17 @@ router
         selectedFailureList,
         selectedErrorList,
       });
-      await handleChecklist({oldCompanyApiSettings}, {newCompanyApiSettings});
+      await handleChecklist(
+        companyId,
+        {
+          ...company,
+          apiSettings,
+        },
+        {
+          ...company,
+          apiSettings: newApiSettings,
+        },
+      );
       await runWaitingActions(companyId, requestType);
 
       await res.status(204).send();

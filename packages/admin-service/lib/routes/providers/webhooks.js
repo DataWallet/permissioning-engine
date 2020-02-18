@@ -7,6 +7,7 @@ import {
 } from '../../models/third-party-integrations';
 import requiredSettingsMiddleware from './settings-middleware';
 import handleChecklist from '../checklist';
+import {findById} from '../../models/company';
 
 const router = Router();
 
@@ -17,13 +18,29 @@ router
       body: {requestType, url},
     } = req;
 
-    const oldCompanyApiSettings = await getAllByCompanyId(companyId);
-    const newCompanyApiSettings = await webhooks.saveSettings({
+    const [company, apiSettings] = await Promise.all([
+      findById(companyId),
+      getAllByCompanyId(companyId),
+    ]);
+    const newApiSettings = await webhooks.saveSettings({
       userId,
       requestType,
       url,
     });
-    await handleChecklist({oldCompanyApiSettings}, {newCompanyApiSettings});
+
+    console.log('>new', JSON.stringify(newApiSettings, null, 2));
+
+    await handleChecklist(
+      companyId,
+      {
+        ...company,
+        apiSettings,
+      },
+      {
+        ...company,
+        apiSettings: newApiSettings,
+      },
+    );
     await runWaitingActions(companyId, requestType);
 
     res.status(204).send();

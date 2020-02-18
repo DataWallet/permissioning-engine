@@ -4,6 +4,7 @@ import {PROVIDER_NAME} from '../../providers/salesforce';
 import requiredSettingsMiddleware from './settings-middleware';
 import handleChecklist from '../checklist';
 import {getAllByCompanyId} from '../../models/third-party-integrations';
+import {findById} from '../../models/company';
 
 const router = Router();
 
@@ -28,8 +29,11 @@ router
       },
     } = req;
 
-    const oldCompanyApiSettings = await getAllByCompanyId(companyId);
-    const newCompanyApiSettings = await salesforce.saveSettings({
+    const [company, apiSettings] = await Promise.all([
+      findById(companyId),
+      getAllByCompanyId(companyId),
+    ]);
+    const newApiSettings = await salesforce.saveSettings({
       companyId,
       requestType,
       taskPrefix,
@@ -38,8 +42,18 @@ router
       successStatus,
       failureStatus,
     });
+    await handleChecklist(
+      companyId,
+      {
+        ...company,
+        apiSettings,
+      },
+      {
+        ...company,
+        apiSettings: newApiSettings,
+      },
+    );
     await runWaitingActions(companyId, requestType);
-    await handleChecklist({oldCompanyApiSettings}, {newCompanyApiSettings});
 
     res.status(204).send();
   })

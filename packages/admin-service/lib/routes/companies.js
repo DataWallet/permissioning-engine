@@ -54,7 +54,7 @@ router
       req.body,
     );
 
-    await handleChecklistItems({oldCompany: company}, {newCompany});
+    await handleChecklistItems(req.company.id, company, newCompany);
 
     await res.status(200).json(company);
   })
@@ -62,7 +62,7 @@ router
     const company = await findByUserId(req.user.id);
     const newCompany = await updateSettings(req.user.companyId, req.body);
 
-    await handleChecklistItems({oldCompany: company}, {newCompany});
+    await handleChecklistItems(req.company.id, company, newCompany);
 
     await res.status(200).json(company);
   })

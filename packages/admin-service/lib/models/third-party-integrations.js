@@ -51,7 +51,7 @@ export async function getAllByCompanyIdAndServiceName(companyId, serviceName) {
 }
 
 export async function saveSettings({companyId, serviceName, action, settings}) {
-  await query(
+  const result = await query(
     `
     INSERT INTO ${postgresSchema}third_party_integrations
     (company_id, service_name, action, settings, created_at, updated_at)
@@ -62,6 +62,7 @@ export async function saveSettings({companyId, serviceName, action, settings}) {
   `,
     [companyId, serviceName, action, settings],
   );
+  return thirdPartyIntegration(result.rows[0]).settings;
 }
 
 export async function removeSettings({companyId, serviceName, action}) {
