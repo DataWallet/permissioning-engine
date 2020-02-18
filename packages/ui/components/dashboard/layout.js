@@ -1,14 +1,14 @@
 import React from 'react';
 import {useHistory} from 'react-router-dom';
-import {func, string, node, any, bool} from 'prop-types';
+import {func, string, node, any} from 'prop-types';
 import {Box} from 'grommet';
 import {PLAN_IDS} from '@datawallet/constants/ccpa';
+import checklistItems from '@datawallet/common/shared/checklist';
 import {Logout} from 'grommet-icons';
 import Menu from './menu';
 import Checklist from './checklist';
 
 export default function Layout({
-  hasViewedDevelopersPage,
   company,
   companyApiSettings,
   email,
@@ -21,25 +21,7 @@ export default function Layout({
     return null;
   }
 
-  const {push: redirect} = useHistory();
-  const {name: companyName, planId: companyPlan} = company;
-  const {
-    name,
-    planId,
-    settings: {
-      homePageUrl,
-      privacyUrl,
-      phone,
-      serviceHours,
-      helpUrl,
-      address,
-      city,
-      state,
-      zip,
-      email: customerContactEmail,
-    },
-    personalization,
-  } = company;
+  const {name, planId} = company;
 
   return (
     <Box fill direction="row">
@@ -145,48 +127,11 @@ export default function Layout({
       <Checklist
         company={company}
         companyApiSettings={companyApiSettings}
-        items={[
-          {
-            textId: 'dashboard.checklist.company-information',
-            textDefault: 'Setup company information',
-            checked: name && homePageUrl && privacyUrl,
-            onClick: () => redirect('/settings/company'),
-          },
-          {
-            textId: 'dashboard.checklist.contact-information',
-            textDefault: 'Setup contact information',
-            checked: phone && serviceHours && customerContactEmail && helpUrl,
-            onClick: () => redirect('/settings/company'),
-          },
-          {
-            textId: 'dashboard.checklist.address',
-            textDefault: 'Setup address',
-            checked: address && city && state && zip,
-            onClick: () => redirect('/settings/company'),
-          },
-          {
-            textId: 'dashboard.checklist.integration',
-            textDefault: 'Setup an integration',
-            checked: Object.values(companyApiSettings).some(integration =>
-              Object.values(integration).some(
-                int => Object.keys(int).length > 0,
-              ),
-            ),
-            onClick: () => redirect('/integrations'),
-          },
-          {
-            textId: 'dashboard.checklist.branding',
-            textDefault: 'Setup branding',
-            checked: Object.keys(personalization).length > 0,
-            onClick: () => redirect('/branding'),
-          },
-          {
-            textId: 'dashboard.checklist.snippet',
-            textDefault: 'Add snippet to your website',
-            checked: hasViewedDevelopersPage,
-            onClick: () => redirect('/settings/developers/snippet'),
-          },
-        ]}
+        items={checklistItems.map(item => ({
+          ...item,
+          onClick: () => redirect(item.path),
+          checked: item.checked({company, apiSettings: companyApiSettings}),
+        }))}
       />
     </Box>
   );
@@ -197,7 +142,6 @@ Layout.defaultProps = {
     settings: {},
   },
   companyApiSettings: {},
-  hasViewedDevelopersPage: false,
   onDisabledItemClick: () => {},
 };
 
@@ -207,5 +151,4 @@ Layout.propTypes = {
   company: any, // eslint-disable-line
   companyApiSettings: any, // eslint-disable-line
   onDisabledItemClick: func,
-  hasViewedDevelopersPage: bool,
 };

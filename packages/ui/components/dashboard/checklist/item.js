@@ -1,27 +1,46 @@
 import React from 'react';
-import {Box} from 'grommet';
+import {Box, Text} from 'grommet';
 import {Checkmark} from 'grommet-icons';
-import {bool, string, func} from 'prop-types';
+import {bool, string, func, number} from 'prop-types';
 import FormattedText from '../../formatted-text';
 
-export default function ChecklistItem({checked, textId, textDefault, onClick}) {
-  if (checked) {
-    return (
-      <Box pad="small" gap="small" direction="row" align="center">
-        <Checkmark size="small" color="green" />
+export default function ChecklistItem({
+  checked,
+  textId,
+  textDefault,
+  onClick,
+  trialDaysEarned,
+  trialing,
+}) {
+  return (
+    <Box
+      pad="small"
+      direction="row"
+      align="center"
+      justify="between"
+      gap="small"
+      onClick={checked ? null : onClick}
+    >
+      <Box direction="row" gap="small" align="center">
+        {checked && <Checkmark size="small" color="green" />}
         <FormattedText
           id={textId}
           defaultMessage={textDefault}
-          color="dark-3"
-          style={{textDecoration: 'line-through'}}
+          color={checked ? 'dark-3' : 'dark-1'}
+          style={checked ? {textDecoration: 'line-through'} : {}}
         />
       </Box>
-    );
-  }
 
-  return (
-    <Box pad="small" onClick={onClick}>
-      <FormattedText id={textId} defaultMessage={textDefault} color="dark-1" />
+      {trialing && (
+        <Box direction="row" align="end">
+          <Text
+            color={checked ? 'dark-3' : 'dark-1'}
+            style={checked ? {textDecoration: 'line-through'} : {}}
+          >
+            {trialDaysEarned} Free {trialDaysEarned > 1 ? 'Days' : 'Day'}
+          </Text>
+        </Box>
+      )}
     </Box>
   );
 }
@@ -31,4 +50,6 @@ ChecklistItem.propTypes = {
   textId: string.isRequired,
   textDefault: string.isRequired,
   onClick: func.isRequired,
+  trialing: bool.isRequired,
+  trialDaysEarned: number.isRequired,
 };
