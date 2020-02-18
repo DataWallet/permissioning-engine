@@ -1,8 +1,11 @@
 import React, {useState, useEffect} from 'react';
 import {Route, Redirect} from 'react-router';
+import {Box} from 'grommet';
 import {withRouter} from 'react-router-dom';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import * as R from 'ramda';
+import AsyncButton from '@datawallet/ui/components/async-button';
+import FormattedText from '@datawallet/ui/components/formatted-text';
 import DataRequest from '@datawallet/ui/components/dashboard/integrations/data-request';
 import {
   DeletionRequests,
@@ -10,12 +13,20 @@ import {
   DownloadRequests,
   DoNotSellRequests,
 } from '@datawallet/ui/components/dashboard/integrations/data-request/providers/trello';
+import {ONBOARDING_TRELLO_CREATE_BOARDS_STEP} from '@datawallet/ui/components/dashboard/onboarding';
 import usePrevious from '@datawallet/ui/hooks/use-previous';
 import User from '../../state/user';
 import Trello from '../../state/providers/trello';
 import {DATA_REQUESTS_INTEGRATIONS} from '../../utils/integrations';
 
-function TrelloProvider({match: {params}, onSave, onRemove}) {
+function TrelloProvider({
+  match: {params},
+  onSave,
+  onRemove,
+  setOnBoardingStep,
+  setTourOpen,
+  onBoardingStep,
+}) {
   const {requestType, integrationType} = params;
   const {user} = User.useContainer();
   const {
@@ -29,6 +40,8 @@ function TrelloProvider({match: {params}, onSave, onRemove}) {
     allApiSettings,
     fetchApiSettings,
     removeApiSettings,
+    createBoardFromTemplate,
+    fetching,
   } = Trello.useContainer();
 
   const [selectedBoard, setSelectedBoard] = useState(null);
@@ -87,6 +100,11 @@ function TrelloProvider({match: {params}, onSave, onRemove}) {
       fetchLists(selectedBoard);
     }
   }, [fetchLists, selectedBoard, prevSelectedBoard]);
+  useEffect(() => {
+    if (boards && onBoardingStep <= 6) {
+      setTourOpen(true);
+    }
+  }, [boards, onBoardingStep, setTourOpen]);
 
   useEffect(() => {
     if (!apiSettings || !apiSettings[requestType]) {
@@ -161,48 +179,83 @@ function TrelloProvider({match: {params}, onSave, onRemove}) {
   };
 
   const {Container, config, tabs} = trelloConfiguration[integrationType];
-
   return (
-    <Container
-      {...config}
-      onSave={!canSave ? null : onSaveIntegration}
-      requestType={requestType}
-      apiSettings={allApiSettings}
-      onRemoveIntegration={({provider, action}) =>
-        removeApiSettings({provider, action}).then(onRemove)
-      }
-    >
-      <Route
-        path={`/integrations/${integrationType}/trello/:requestType?`}
-        render={({match}) => {
-          const Tab = tabs[match.params.requestType];
-
-          if (!Tab) {
-            return (
-              <Redirect
-                to={`/integrations/${integrationType}/trello/${
-                  Object.keys(tabs)[0]
-                }`}
-              />
-            );
+    <>
+      {boards && boards.length === 0 && (
+        <Container
+          {...config}
+          onSave={!canSave ? null : onSaveIntegration}
+          requestType={requestType}
+          apiSettings={allApiSettings}
+          onRemoveIntegration={({provider, action}) =>
+            removeApiSettings({provider, action}).then(onRemove)
           }
-          return (
-            <Tab
-              onChange={onChange}
-              boards={boards}
-              lists={lists}
-              selectedBoard={selectedBoard}
-              selectedFinalList={selectedFinalList}
-              selectedInitialList={selectedInitialList}
-              selectedSuccessList={selectedSuccessList}
-              selectedFailureList={selectedFailureList}
-              selectedErrorList={selectedErrorList}
-              disabled={saving}
+        >
+          <Box pad={{vertical: 'large', horizontal: 'large'}} align="center">
+            <AsyncButton
+              className={ONBOARDING_TRELLO_CREATE_BOARDS_STEP.className}
+              width="medium"
+              pending={fetching}
+              label={
+                <FormattedText
+                  id="quick-start.create-boards"
+                  defaultMessage={fetching ? 'Creating' : 'Create my boards'}
+                  color="light-1"
+                />
+              }
+              onClick={async () => {
+                await createBoardFromTemplate();
+                setOnBoardingStep(7);
+                setTourOpen(false);
+              }}
+              primary
             />
-          );
-        }}
-      />
-    </Container>
+          </Box>
+        </Container>
+      )}
+      {boards && boards.length > 0 && (
+        <Container
+          {...config}
+          onSave={!canSave ? null : onSaveIntegration}
+          requestType={requestType}
+          apiSettings={allApiSettings}
+          onRemoveIntegration={({provider, action}) =>
+            removeApiSettings({provider, action}).then(onRemove)
+          }
+        >
+          <Route
+            path={`/integrations/${integrationType}/trello/:requestType?`}
+            render={({match}) => {
+              const Tab = tabs[match.params.requestType];
+
+              if (!Tab) {
+                return (
+                  <Redirect
+                    to={`/integrations/${integrationType}/trello/${
+                      Object.keys(tabs)[0]
+                    }`}
+                  />
+                );
+              }
+              return (
+                <Tab
+                  onChange={onChange}
+                  boards={boards}
+                  lists={lists}
+                  selectedBoard={selectedBoard}
+                  selectedFinalList={selectedFinalList}
+                  selectedInitialList={selectedInitialList}
+                  selectedSuccessList={selectedSuccessList}
+                  selectedFailureList={selectedFailureList}
+                  selectedErrorList={selectedErrorList}
+                  disabled={saving}
+                />
+              );
+            }}
+          />
+        </Container>
+      )}
+    </>
   );
 }
 

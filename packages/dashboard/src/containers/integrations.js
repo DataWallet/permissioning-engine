@@ -54,7 +54,11 @@ const SECTIONS = {
   ],
 };
 
-export default function Integrations() {
+export default function Integrations({
+  setOnBoardingStep,
+  setTourOpen,
+  onBoardingStep,
+}) {
   const {pathname} = useLocation();
   const {session} = Authentication.useContainer();
   const {
@@ -78,29 +82,11 @@ export default function Integrations() {
         render={() => (
           <>
             <IntegrationContainer
-              baseURL="/integrations/permissions"
-              title="User Permissions"
-              subtitle="Get up to date user permissions for data uses."
-              docLink="https://example.com/todo"
-              rows={availablePermissionsConfigurations.map(config => ({
-                ...config,
-                activeItems: Object.keys(apiSettings[config.apiName] || {})
-                  .filter(x => SECTIONS.permissions.includes(x))
-                  .map(x => `${API_NAME[x]} Requests`),
-                expired:
-                  company &&
-                  company.expiredThirdPartyAccounts &&
-                  company.expiredThirdPartyAccounts.includes(config.apiName),
-                isConnected:
-                  company &&
-                  company.activeThirdPartyAccounts &&
-                  company.activeThirdPartyAccounts.includes(config.apiName),
-              }))}
-            />
-            <IntegrationContainer
               baseURL="/integrations/requests"
               title="Data Requests"
               subtitle="Stay on top of your users' data download, deletion, and lookup requests."
+              setTourOpen={setTourOpen}
+              setOnBoardingStep={setOnBoardingStep}
               docLink="https://example.com/todo"
               rows={availableConfigurations
                 .map(config => ({
@@ -143,7 +129,14 @@ export default function Integrations() {
             return (
               <Connect
                 {...config}
+                connected={
+                  company &&
+                  company.activeThirdPartyAccounts &&
+                  company.activeThirdPartyAccounts.includes(integration)
+                }
                 onConnect={() => {
+                  setTourOpen(false);
+                  setOnBoardingStep(6);
                   const redirectUrl = `${ADMIN_SERVICE_URL}/auth/${integrationType}/${config.apiName}`;
                   window.location.href = `${redirectUrl}?token=${session.token}`;
                 }}
@@ -172,6 +165,9 @@ export default function Integrations() {
 
           return (
             <Container
+              setOnBoardingStep={setOnBoardingStep}
+              setTourOpen={setTourOpen}
+              onBoardingStep={onBoardingStep}
               onSave={() =>
                 notify({
                   message: `${config.name} configuration updated successfully!`,

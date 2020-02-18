@@ -1,14 +1,31 @@
 import React, {useEffect, useState} from 'react';
+import {useHistory} from 'react-router';
 import {Helmet, HelmetProvider} from 'react-helmet-async';
 import {Switch, Route, Redirect} from 'react-router-dom';
 
 import {injectIntl} from 'react-intl';
+
 import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Notification from '@datawallet/ui/components/notifications';
-import WelcomeModal from '@datawallet/ui/modals/dashboard/first-login';
 import UpgradeModal from '@datawallet/ui/modals/dashboard/upgrade';
 import RegistrationSuccessful from '@datawallet/ui/screens/admin/auth/registration-successful';
+import AdminSetup from '@datawallet/ui/modals/dashboard/quick-start';
+import TourEnded from '@datawallet/ui/modals/dashboard/tour-ended';
+import {
+  ONBOARDING_STEP,
+  ONBOARDING_ENDED,
+  ONBOARDING_ENDED_MODAL,
+} from '@datawallet/constants/onboarding';
+import Onboarding, {
+  ONBOARDING_SETTINGS_STEP,
+  ONBOARDING_SETTINGS_FORM_STEP,
+  ONBOARDING_INTEGRATIONS_STEP,
+  ONBOARDING_SETTINGS_SAVE_STEP,
+  ONBOARDING_DATA_REQUESTS_STEP,
+  ONBOARDING_CONNECT_TRELLO_STEP,
+  ONBOARDING_TRELLO_CREATE_BOARDS_STEP,
+} from '@datawallet/ui/components/dashboard/onboarding';
 import Integrations from './containers/integrations';
 import Login from './containers/auth/login';
 import SignUp from './containers/auth/sign-up';
@@ -62,17 +79,50 @@ function App({intl}) {
     company,
     fetchCompany,
   } = Company.useContainer();
+  const ONBOARDING_STEPS = [
+    ONBOARDING_SETTINGS_STEP,
+    ONBOARDING_SETTINGS_FORM_STEP,
+    ONBOARDING_SETTINGS_SAVE_STEP,
+    ONBOARDING_INTEGRATIONS_STEP,
+    ONBOARDING_DATA_REQUESTS_STEP,
+    ONBOARDING_CONNECT_TRELLO_STEP,
+    ONBOARDING_TRELLO_CREATE_BOARDS_STEP,
+  ];
   const {notifications, clear} = NotificationState.useContainer();
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
 
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
+  const [tourOpen, setTourOpen] = useState(false);
+  const localStorageStep = localStorage.getItem(ONBOARDING_STEP);
+  const [onBoardingStep, setOnBoardingStep] = useState(
+    localStorageStep ? Number(localStorageStep) : null,
+  );
+  const [tourEnded, setTourEnded] = useState(
+    // eslint-disable-next-line no-unneeded-ternary
+    localStorage.getItem(ONBOARDING_ENDED) === 'true' ? true : false,
+  );
+  const [openTourEndedModal, setTourEndedModal] = useState(
+    // eslint-disable-next-line no-unneeded-ternary
+    localStorage.getItem(ONBOARDING_ENDED_MODAL) === 'true' ? true : false,
+  );
+  const {push: redirect} = useHistory();
   useEffect(() => {
     if (authenticated) {
       fetchUser();
     }
   }, [authenticated, fetchUser]);
+  useEffect(() => {
+    localStorage.setItem(ONBOARDING_STEP, onBoardingStep);
+    if (onBoardingStep > 6) {
+      setTourEndedModal(true);
+      localStorage.setItem(ONBOARDING_ENDED_MODAL, true);
+    }
+  }, [onBoardingStep]);
+  useEffect(() => {
+    localStorage.setItem(ONBOARDING_ENDED, tourEnded);
+  }, [tourEnded]);
 
   useEffect(() => {
     if (!company) {
@@ -90,8 +140,15 @@ function App({intl}) {
           hasViewedDevelopersPage={hasViewedDevelopersPage}
           companyApiSettings={apiSettings}
           onDisabledItemClick={() => setShowUpgradeModal(true)}
+          startTour={() => setTourOpen(true)}
+          showTour={onBoardingStep <= 6 && !tourEnded && !openTourEndedModal}
         >
-          <Component {...props} />
+          <Component
+            setTourOpen={setTourOpen}
+            setOnBoardingStep={setOnBoardingStep}
+            onBoardingStep={onBoardingStep}
+            {...props}
+          />
         </Layout>
       );
     };
@@ -171,10 +228,29 @@ function App({intl}) {
           </Switch>
         )}
         {firstLogin && authenticated && company && (
-          <WelcomeModal
-            companyName={company.name}
-            onDismiss={() => setFirstLogin(false)}
-          />
+          <>
+            <AdminSetup
+              onDismiss={() => {
+                setFirstLogin(false);
+                setOnBoardingStep(0);
+                localStorage.setItem(ONBOARDING_STEP, 0);
+                setTourOpen(true);
+              }}
+            />
+          </>
+        )}
+        {openTourEndedModal && (
+          <>
+            <TourEnded
+              onDismiss={() => {
+                setTourEnded(false);
+                setTourEndedModal(false);
+                localStorage.setItem(ONBOARDING_ENDED, false);
+                localStorage.setItem(ONBOARDING_ENDED_MODAL, false);
+                setTourOpen(false);
+              }}
+            />
+          </>
         )}
         {showUpgradeModal && (
           <UpgradeModal onDismiss={() => setShowUpgradeModal(false)} />
@@ -247,6 +323,29 @@ function App({intl}) {
             />
             <Redirect from="*" to="/request-log" />
           </Switch>
+        )}
+        {Number(onBoardingStep) >= 0 && (
+          <Onboarding
+            onRequestClose={() => setTourOpen(false)}
+            isOpen={tourOpen}
+            steps={ONBOARDING_STEPS}
+            nextStep={() => {
+              const nextStep = onBoardingStep + 1;
+              setOnBoardingStep(nextStep);
+              if (ONBOARDING_STEPS[nextStep].redirect)
+                redirect(ONBOARDING_STEPS[nextStep].redirect);
+            }}
+            prevStep={() => {
+              const prevStep = onBoardingStep - 1;
+              setOnBoardingStep(prevStep);
+              if (ONBOARDING_STEPS[prevStep].redirect)
+                redirect(ONBOARDING_STEPS[prevStep].redirect);
+            }}
+            rounded={5}
+            startAt={onBoardingStep || 0}
+            goToStep={onBoardingStep}
+            disableInteraction={false}
+          />
         )}
       </Container>
     </HelmetProvider>

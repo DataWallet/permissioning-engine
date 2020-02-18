@@ -18,6 +18,7 @@ export function useTrello() {
 
   const [boards, setBoards] = useState(null);
   const [lists, setLists] = useState(null);
+  const [fetching, setFetching] = useState(false);
 
   async function saveChanges({
     requestType,
@@ -79,6 +80,27 @@ export function useTrello() {
     [fetch, push],
   );
 
+  const createBoardFromTemplate = useCallback(async () => {
+    setFetching(true);
+    try {
+      const response = await fetch(`/integrations/trello/boards/`, {
+        method: 'POST',
+      });
+      if (!response.ok) {
+        throw new Error(await response.text());
+      }
+      await response.json().then(
+        R.pipe(
+          R.map(({id, name}) => ({value: id, label: name})),
+          setBoards,
+        ),
+      );
+      setFetching(false);
+    } catch (err) {
+      push('/integrations');
+    }
+  }, [fetch, push]);
+
   return {
     removeApiSettings,
     fetchApiSettings,
@@ -87,12 +109,14 @@ export function useTrello() {
     fetchLists,
     boards,
     lists,
+    createBoardFromTemplate,
     apiSettings: useMemo(
       () => R.mergeRight(apiSettings.default, apiSettings.trello),
       [apiSettings.default, apiSettings.trello],
     ),
     allApiSettings: apiSettings,
     saving: savingApiSettings,
+    fetching,
   };
 }
 
