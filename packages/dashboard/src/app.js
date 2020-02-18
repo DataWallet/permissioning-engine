@@ -116,11 +116,12 @@ function App({intl}) {
   }, [authenticated, fetchUser]);
   useEffect(() => {
     localStorage.setItem(ONBOARDING_STEP, onBoardingStep);
-    if (onBoardingStep > 6) {
+    if (onBoardingStep > 6 && openTourEndedModal) {
       setTourEndedModal(true);
+      redirect('/settings/developers/snippet');
       localStorage.setItem(ONBOARDING_ENDED_MODAL, true);
     }
-  }, [onBoardingStep]);
+  }, [onBoardingStep, redirect, openTourEndedModal]);
   useEffect(() => {
     localStorage.setItem(ONBOARDING_ENDED, tourEnded);
   }, [tourEnded]);
@@ -132,7 +133,7 @@ function App({intl}) {
     ) {
       redirect(ONBOARDING_STEPS[onBoardingStep].redirect);
     }
-  }, [onBoardingStep, pathname, ONBOARDING_STEPS, redirect, tourOpen]);
+  }, [onBoardingStep, pathname, ONBOARDING_STEPS, tourOpen, redirect]);
 
   useEffect(() => {
     if (!company) {
