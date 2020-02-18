@@ -2,7 +2,7 @@ import TOPICS from '../topics';
 import validatorFactory from './utils/validator-factory';
 import schemaConfig from './utils/schema-config';
 
-const {NEW_COMPANY, NEW_COMPANY_VERIFIED} = TOPICS;
+const {NEW_COMPANY, NEW_COMPANY_VERIFIED, EXTEND_TRIAL} = TOPICS;
 
 const newCompanySchema = {
   type: 'object',
@@ -69,11 +69,48 @@ export const NewCompanyVerified = {
       },
     };
   },
-
   parse: ({body: {id, email}}) => {
     return {id, email};
   },
 
   validate: validatorFactory(newCompanyVerifiedSchema),
   schema: newCompanyVerifiedSchema,
+};
+
+const extendTrialSchema = {
+  type: 'object',
+  properties: {
+    days: {type: 'number'},
+    id: {type: 'string'},
+  },
+  required: ['id', 'days'],
+  additionalProperties: schemaConfig.allowAdditionalProperties,
+};
+
+// eslint-disable-next-line import/prefer-default-export
+export const ExtendTrial = {
+  /**
+   * @typedef {{ id: string, days: number }} NewCompany
+   *
+   * @param { ExtendTrial & {correlationId: string} } param0
+   *
+   * @returns {{topic: string, body: ExtendTrial, correlationId: string}}
+   */
+  serialize: ({id, days, correlationId}) => {
+    return {
+      topic: EXTEND_TRIAL,
+      correlationId,
+      body: {
+        id,
+        days,
+      },
+    };
+  },
+
+  parse: ({body: {id, days}}) => {
+    return {id, days};
+  },
+
+  validate: validatorFactory(extendTrialSchema),
+  schema: extendTrialSchema,
 };

@@ -1,8 +1,12 @@
 import {Router} from 'express';
 import {webhooks, runWaitingActions} from '../../providers';
 import {PROVIDER_NAME} from '../../providers/webhooks';
-import {removeSettings} from '../../models/third-party-integrations';
+import {
+  getAllByCompanyId,
+  removeSettings,
+} from '../../models/third-party-integrations';
 import requiredSettingsMiddleware from './settings-middleware';
+import handleChecklist from '../checklist';
 
 const router = Router();
 
@@ -13,12 +17,15 @@ router
       body: {requestType, url},
     } = req;
 
-    await webhooks.saveSettings({
+    const oldCompanyApiSettings = await getAllByCompanyId(companyId);
+    const newCompanyApiSettings = await webhooks.saveSettings({
       userId,
       requestType,
       url,
     });
+    await handleChecklist({oldCompanyApiSettings}, {newCompanyApiSettings});
     await runWaitingActions(companyId, requestType);
+
     res.status(204).send();
   })
   .delete('/:action', async (req, res) => {

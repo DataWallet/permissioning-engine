@@ -58,6 +58,7 @@ export async function saveSettings({companyId, serviceName, action, settings}) {
     VALUES ($1, $2, $3, $4, NOW(), NULL)
     ON CONFLICT(company_id, service_name, action) DO UPDATE
     SET settings = $4, updated_at = NOW()
+    RETURNING *
   `,
     [companyId, serviceName, action, settings],
   );

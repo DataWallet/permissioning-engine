@@ -14,6 +14,7 @@ import {getAllByCompany} from '../models/third-party-credentials';
 import {aws, stripe, planIds} from '../config';
 import jwtAuthenticate from '../utils/jwt-authenticate';
 import {getAllByCompanyId as getUsers} from '../models/user';
+import handleChecklistItems from './checklist';
 
 const awsCredentials = isLive
   ? {}
@@ -47,11 +48,22 @@ router
   })
   .put('/personalization', async (req, res) => {
     // todo: some sanity checks on req.body
-    const company = await updatePersonalization(req.user.companyId, req.body);
+    const company = await findByUserId(req.user.id);
+    const newCompany = await updatePersonalization(
+      req.user.companyId,
+      req.body,
+    );
+
+    await handleChecklistItems({oldCompany: company}, {newCompany});
+
     await res.status(200).json(company);
   })
   .put('/settings', async (req, res) => {
-    const company = await updateSettings(req.user.companyId, req.body);
+    const company = await findByUserId(req.user.id);
+    const newCompany = await updateSettings(req.user.companyId, req.body);
+
+    await handleChecklistItems({oldCompany: company}, {newCompany});
+
     await res.status(200).json(company);
   })
   .post('/upload-asset', async (req, res) => {

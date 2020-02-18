@@ -2,6 +2,8 @@ import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {trello, runWaitingActions} from '../../providers';
 import requiredSettingsMiddleware from './settings-middleware';
+import handleChecklist from '../checklist';
+import {getAllByCompanyId} from '../../models/third-party-integrations';
 
 const router = Router();
 
@@ -40,7 +42,8 @@ router
         user: {companyId, id: userId},
       } = req;
 
-      await trello.saveSettings({
+      const oldCompanyApiSettings = await getAllByCompanyId(companyId);
+      const newCompanyApiSettings = await trello.saveSettings({
         userId,
         requestType,
         selectedBoard,
@@ -50,7 +53,7 @@ router
         selectedFailureList,
         selectedErrorList,
       });
-
+      await handleChecklist({oldCompanyApiSettings}, {newCompanyApiSettings});
       await runWaitingActions(companyId, requestType);
 
       await res.status(204).send();

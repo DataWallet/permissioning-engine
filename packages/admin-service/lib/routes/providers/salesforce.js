@@ -2,6 +2,8 @@ import {Router} from 'express';
 import {salesforce, runWaitingActions} from '../../providers';
 import {PROVIDER_NAME} from '../../providers/salesforce';
 import requiredSettingsMiddleware from './settings-middleware';
+import handleChecklist from '../checklist';
+import {getAllByCompanyId} from '../../models/third-party-integrations';
 
 const router = Router();
 
@@ -26,7 +28,8 @@ router
       },
     } = req;
 
-    await salesforce.saveSettings({
+    const oldCompanyApiSettings = await getAllByCompanyId(companyId);
+    const newCompanyApiSettings = await salesforce.saveSettings({
       companyId,
       requestType,
       taskPrefix,
@@ -36,6 +39,7 @@ router
       failureStatus,
     });
     await runWaitingActions(companyId, requestType);
+    await handleChecklist({oldCompanyApiSettings}, {newCompanyApiSettings});
 
     res.status(204).send();
   })
