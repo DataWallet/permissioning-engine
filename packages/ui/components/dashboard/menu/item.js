@@ -65,6 +65,7 @@ function MenuItem({
         justify="between"
         align="center"
         direction="row"
+        flex={{shrink: 0}}
       >
         <FormattedText
           id={textId}

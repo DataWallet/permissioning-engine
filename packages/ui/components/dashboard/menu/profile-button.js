@@ -45,6 +45,7 @@ function ProfileButton({email, companyName, history: {push: redirect}}) {
       {size => (
         <MenuBoxInner
           background="light-1"
+          margin={{top: 'medium'}}
           onClick={() => redirect('/settings/account')}
         >
           <MenuItemBox size={size}>

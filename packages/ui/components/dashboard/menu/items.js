@@ -101,6 +101,7 @@ export default function MenuItems({
             background="light-1"
             pad={{left: 'medium', vertical: 'medium', right: 'medium'}}
             width="240px"
+            overflow="scroll"
           >
             {items.map(item => (
               <MenuItem
