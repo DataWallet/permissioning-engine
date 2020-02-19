@@ -7,6 +7,7 @@ import {
   Elements as StripeElements,
 } from 'react-stripe-elements';
 import {injectIntl} from 'react-intl';
+import dwSDK from '@datawallet/permissioning-engine-sdk/lib/index';
 import checklistItems from '@datawallet/common/shared/checklist';
 import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
@@ -108,6 +109,9 @@ function App({intl}) {
                 } else if (action.post) {
                   await fetch(action.post, {method: 'POST'});
                   fetchCompany();
+                } else if (action.launch.noAccountFlow) {
+                  dwSDK.push(['config', company.id]);
+                  dwSDK.push(['launch']);
                 }
               });
             },

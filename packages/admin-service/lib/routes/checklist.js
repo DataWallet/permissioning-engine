@@ -73,18 +73,22 @@ export async function handleChecklistItems(companyId, oldCompany, newCompany) {
 
 const router = Router();
 
-router
-  .use(jwtAuthenticate)
-  .post('/viewed-developers-page', async (req, res) => {
-    const company = await findById(req.user.companyId);
-    const newCompany = await updateSettings(req.user.companyId, {
-      ...company.settings,
-      hasViewedDevelopersPage: true,
-    });
-
-    await handleChecklistItems(req.user.companyId, company, newCompany);
-
-    res.json(newCompany);
+router.use(jwtAuthenticate).post('/:itemId', async (req, res) => {
+  const company = await findById(req.user.companyId);
+  const checklistState = company.settings.checklistState || {};
+  const newCompany = await updateSettings(req.user.companyId, {
+    ...company.settings,
+    // todo: do we want to store stuff here. If so let's validate
+    // properties
+    checklistState: {
+      ...checklistState,
+      [req.params.itemId]: true,
+    },
   });
+
+  await handleChecklistItems(req.user.companyId, company, newCompany);
+
+  res.json(newCompany);
+});
 
 export default router;

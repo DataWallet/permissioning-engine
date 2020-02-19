@@ -94,23 +94,36 @@ export default [
   {
     textId: 'dashboard.checklist.snippet',
     textDefault: 'Add snippet to your website',
-    checked: ({settings}) => {
-      if (!settings) {
-        return false;
-      }
-
-      const {hasViewedDevelopersPage} = settings;
-
-      return hasViewedDevelopersPage;
-    },
+    checked: ({settings}) =>
+      settings &&
+      settings.checklistState &&
+      settings.checklistState.viewedDevelopersPage,
     actions: [
       {
         redirect: '/settings/developers/snippet',
       },
       {
-        post: '/checklist/viewed-developers-page',
+        post: '/checklist/viewedDevelopersPage',
       },
     ],
     trialDaysEarned: 3,
+  },
+  {
+    textId: 'dashboard.checklist.explore-no-account-flow',
+    textDefault: 'Explore the no account flow',
+    checked: ({settings}) =>
+      settings &&
+      settings.checklistState &&
+      settings.checklistState.exploredNoAccountFlow,
+    actions: [
+      {
+        launch: {
+          noAccountFlow: true,
+        },
+      },
+      {
+        post: '/checklist/exploredNoAccountFlow',
+      },
+    ],
   },
 ];
