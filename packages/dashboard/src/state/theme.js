@@ -84,6 +84,11 @@ export function useSyncedTheme() {
         message: `${capitalize(type.split('Image')[0])} successfully removed!`,
         type: 'SUCCESS',
       });
+    } else if (file.type === 'image/svg+xml') {
+      notify({
+        message: 'Invalid image type .svg, please use a .png or .jpg/.jpeg',
+        type: 'ALERT',
+      });
     } else {
       setUploadingImages(R.assoc(type, file));
     }
