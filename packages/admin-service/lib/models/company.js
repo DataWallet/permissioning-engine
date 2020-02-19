@@ -99,6 +99,19 @@ export async function updateSettings(companyId, json) {
   return company(result.rows[0]);
 }
 
+export async function updateTrialEnds(companyId, newTrialEnds) {
+  const result = await query(
+    `
+    UPDATE ${postgresSchema}companies
+    SET trial_ends = $2
+    WHERE id = $1
+    RETURNING *
+  `,
+    [companyId, newTrialEnds],
+  );
+  return company(result.rows[0]);
+}
+
 export async function createCompany({name}) {
   const result = await query(
     `INSERT INTO ${postgresSchema}companies

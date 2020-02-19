@@ -1,7 +1,8 @@
+import addDays from 'date-fns/addDays';
 import {send} from '@datawallet/bus-stop';
 import {ExtendTrial} from '@datawallet/bus-stop/lib/messages/company';
 import checklistItems from '@datawallet/common/shared/checklist';
-import {updateSettings} from '../models/company';
+import {updateSettings, updateTrialEnds} from '../models/company';
 
 export default async function handleChecklistItems(
   companyId,
@@ -57,9 +58,16 @@ export default async function handleChecklistItems(
     ),
   });
 
-  await Promise.all(
-    newlyDoneItems.map(({trialDaysEarned: days}) =>
-      send(ExtendTrial.serialize({id: newCompany.id, days})),
+  const totalDaysExtended = newlyDoneItems
+    .map(({trialDaysEarned}) => trialDaysEarned)
+    .reduce((acc, curr) => acc + curr, 0);
+  await Promise.all([
+    send(ExtendTrial.serialize({id: newCompany.id, days: totalDaysExtended})),
+    // TODO: this needs to change when I see how
+    // we're implementing trial dates/payment dates/etc
+    updateTrialEnds(
+      companyId,
+      addDays(newCompany.trialEnds, totalDaysExtended),
     ),
-  );
+  ]);
 }
