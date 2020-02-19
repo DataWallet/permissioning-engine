@@ -565,8 +565,8 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
           >
             <a
               aria-current={null}
-              className="sc-brqgnP iVeUQK"
-              href="/activity"
+              className="sc-brqgnP cayixx"
+              href="/request-log"
               onClick={[Function]}
             >
               <div
@@ -575,7 +575,7 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
                 <span
                   className="StyledText-sc-1sadyjn-0 jLZAWR"
                 >
-                  Activity
+                  Request Log
                 </span>
               </div>
             </a>
@@ -584,7 +584,7 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
             />
             <a
               aria-current={null}
-              className="sc-brqgnP iVeUQK"
+              className="sc-brqgnP cayixx"
               href="/requests"
               onClick={[Function]}
             >
@@ -603,8 +603,8 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
             />
             <a
               aria-current={null}
-              className="sc-brqgnP iVeUQK"
-              href="/permissions"
+              className="sc-brqgnP cayixx"
+              href="/data-mapping"
               onClick={[Function]}
             >
               <div
@@ -622,8 +622,8 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
               >
                 <a
                   aria-current={null}
-                  className="sc-brqgnP iVeUQK"
-                  href="/permissions"
+                  className="sc-brqgnP cayixx"
+                  href="/data-mapping/permissions"
                   onClick={[Function]}
                 >
                   <div
@@ -641,8 +641,8 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
                 />
                 <a
                   aria-current={null}
-                  className="sc-brqgnP iVeUQK"
-                  href="/data-objects"
+                  className="sc-brqgnP cayixx"
+                  href="/data-mapping/data-objects"
                   onClick={[Function]}
                 >
                   <div
@@ -660,8 +660,8 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
                 />
                 <a
                   aria-current={null}
-                  className="sc-brqgnP iVeUQK"
-                  href="/data-sources"
+                  className="sc-brqgnP cayixx"
+                  href="/data-mapping/data-sources"
                   onClick={[Function]}
                 >
                   <div
@@ -681,7 +681,7 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
             />
             <a
               aria-current={null}
-              className="sc-brqgnP iVeUQK"
+              className="sc-brqgnP cayixx"
               href="/integrations"
               onClick={[Function]}
             >
@@ -700,7 +700,7 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
             />
             <a
               aria-current={null}
-              className="sc-brqgnP iVeUQK"
+              className="sc-brqgnP cayixx"
               href="/branding"
               onClick={[Function]}
             >
@@ -719,7 +719,7 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
             />
             <a
               aria-current={null}
-              className="sc-brqgnP iVeUQK"
+              className="sc-brqgnP cayixx"
               href="/team"
               onClick={[Function]}
             >
@@ -738,7 +738,7 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
             />
             <a
               aria-current={null}
-              className="sc-brqgnP iVeUQK"
+              className="sc-brqgnP cayixx"
               href="/deploy"
               onClick={[Function]}
             >
@@ -757,7 +757,7 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
             />
             <a
               aria-current="page"
-              className="sc-brqgnP iVeUQK active"
+              className="sc-brqgnP cayixx active"
               href="/settings"
               onClick={[Function]}
               style={Object {}}
@@ -777,7 +777,7 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
               >
                 <a
                   aria-current={null}
-                  className="sc-brqgnP iVeUQK"
+                  className="sc-brqgnP cayixx"
                   href="/settings/company"
                   onClick={[Function]}
                 >
@@ -796,7 +796,7 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
                 />
                 <a
                   aria-current={null}
-                  className="sc-brqgnP iVeUQK"
+                  className="sc-brqgnP cayixx"
                   href="/settings/privacy"
                   onClick={[Function]}
                 >
@@ -815,7 +815,7 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
                 />
                 <a
                   aria-current={null}
-                  className="sc-brqgnP iVeUQK"
+                  className="sc-brqgnP cayixx"
                   href="/settings/developers"
                   onClick={[Function]}
                 >
@@ -834,7 +834,7 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
                 />
                 <a
                   aria-current={null}
-                  className="sc-brqgnP iVeUQK"
+                  className="sc-brqgnP cayixx"
                   href="/settings/account"
                   onClick={[Function]}
                 >
@@ -853,7 +853,7 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
                 />
                 <a
                   aria-current={null}
-                  className="sc-brqgnP iVeUQK"
+                  className="sc-brqgnP cayixx"
                   href="/logout"
                   onClick={[Function]}
                 >
@@ -937,7 +937,7 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
         >
           <a
             aria-current={null}
-            className="sc-brqgnP iVeUQK"
+            className="sc-brqgnP cayixx"
             href="/help"
             onClick={[Function]}
           >
