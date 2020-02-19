@@ -19,6 +19,7 @@ storiesOf('Components/Dashboard/Menu', module)
           personalization: {},
         }}
         onDisabledItemClick={() => {}}
+        checklistItems={[]}
       >
         <></>
       </Layout>
@@ -35,6 +36,7 @@ storiesOf('Components/Dashboard/Menu', module)
           personalization: {},
         }}
         onDisabledItemClick={() => {}}
+        checklistItems={[]}
       >
         <></>
       </Layout>

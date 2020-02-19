@@ -29,7 +29,7 @@ storiesOf('Components/Dashboard/Checklist', module)
           personalization: {},
         }}
         companyApiSettings={{webhooks: {permissions: {stuff: 'wow'}}}}
-        hasViewedDevelopersPage={false}
+        checklistItems={[]}
       >
         <></>
       </Layout>
