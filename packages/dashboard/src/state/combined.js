@@ -17,6 +17,7 @@ import Team from './team';
 import Draft from './draft';
 import Notification from './notifications';
 import BusinessCategories from './business-categories';
+import Subscription from './subscription';
 
 const INTEGRATION_PROVIDERS = [Webhooks, Trello, Salesforce, Hubspot];
 
@@ -35,6 +36,7 @@ const ALL_PROVIDERS = [
   Team,
   Draft,
   BusinessCategories,
+  Subscription,
   ...INTEGRATION_PROVIDERS,
 ];
 
