@@ -8,7 +8,7 @@ import {
 } from 'react-stripe-elements';
 import {injectIntl} from 'react-intl';
 import dwSDK from '@datawallet/permissioning-engine-sdk/lib/index';
-import checklistItems from '@datawallet/common/shared/checklist';
+import {items as checklistItems} from '@datawallet/common/shared/checklist';
 import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Notification from '@datawallet/ui/components/notifications';

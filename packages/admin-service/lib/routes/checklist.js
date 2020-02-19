@@ -2,7 +2,7 @@ import addDays from 'date-fns/addDays';
 import {Router} from 'express';
 import {send} from '@datawallet/bus-stop';
 import {ExtendTrial} from '@datawallet/bus-stop/lib/messages/company';
-import checklistItems from '@datawallet/common/shared/checklist';
+import {items, validSettings} from '@datawallet/common/shared/checklist';
 import {updateSettings, updateTrialEnds, findById} from '../models/company';
 import jwtAuthenticate from '../utils/jwt-authenticate';
 
@@ -18,7 +18,7 @@ export async function handleChecklistItems(companyId, oldCompany, newCompany) {
     apiSettings: newApiSettings,
   } = newCompany;
 
-  const newlyDoneItems = checklistItems.filter(item => {
+  const newlyDoneItems = items.filter(item => {
     if (
       item.checked({
         personalization: oldPersonalization,
@@ -74,20 +74,28 @@ export async function handleChecklistItems(companyId, oldCompany, newCompany) {
 const router = Router();
 
 router.use(jwtAuthenticate).post('/:itemId', async (req, res) => {
-  const company = await findById(req.user.companyId);
+  const {
+    user: {companyId},
+    params: {itemId},
+  } = req;
+  if (!validSettings[itemId]) {
+    res.status(400).json({message: 'Invalid checklist setting specified.'});
+    return;
+  }
+
+  const company = await findById(companyId);
   const checklistState = company.settings.checklistState || {};
-  const newCompany = await updateSettings(req.user.companyId, {
+  const newCompany = await updateSettings(companyId, {
     ...company.settings,
     // todo: do we want to store stuff here. If so let's validate
     // properties
     checklistState: {
       ...checklistState,
-      [req.params.itemId]: true,
+      [itemId]: true,
     },
   });
 
-  await handleChecklistItems(req.user.companyId, company, newCompany);
-
+  await handleChecklistItems(companyId, company, newCompany);
   res.json(newCompany);
 });
 

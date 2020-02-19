@@ -1,4 +1,9 @@
-export default [
+export const validSettings = {
+  VIEWED_DEVELOPERS_PAGE: 'VIEWED_DEVELOPERS_PAGE',
+  EXPLORED_NO_ACCOUNT_FLOW: 'EXPLORED_NO_ACCOUNT_FLOW',
+};
+
+export const items = [
   {
     textId: 'dashboard.checklist.company-information',
     textDefault: 'Setup company information',
@@ -96,14 +101,14 @@ export default [
     textDefault: 'Add snippet to your website',
     checked: ({settings}) =>
       settings &&
-      settings.checklistState &&
-      settings.checklistState.viewedDevelopersPage,
+      settings.checklist &&
+      settings.checklist[validSettings.VIEWED_DEVELOPERS_PAGE],
     actions: [
       {
         redirect: '/settings/developers/snippet',
       },
       {
-        post: '/checklist/viewedDevelopersPage',
+        post: `/checklist/${validSettings.VIEWED_DEVELOPERS_PAGE}`,
       },
     ],
     trialDaysEarned: 3,
@@ -113,8 +118,8 @@ export default [
     textDefault: 'Explore the no account flow',
     checked: ({settings}) =>
       settings &&
-      settings.checklistState &&
-      settings.checklistState.exploredNoAccountFlow,
+      settings.checklist &&
+      settings.checklist[validSettings.EXPLORED_NO_ACCOUNT_FLOW],
     actions: [
       {
         launch: {
@@ -122,7 +127,7 @@ export default [
         },
       },
       {
-        post: '/checklist/exploredNoAccountFlow',
+        post: `/checklist/${validSettings.EXPLORED_NO_ACCOUNT_FLOW}`,
       },
     ],
   },
