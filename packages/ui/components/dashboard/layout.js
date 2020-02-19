@@ -1,9 +1,7 @@
 import React from 'react';
-import {useHistory} from 'react-router-dom';
-import {func, string, node, any} from 'prop-types';
+import {func, string, node, any, arrayOf, shape, number} from 'prop-types';
 import {Box} from 'grommet';
 import {PLAN_IDS} from '@datawallet/constants/ccpa';
-import checklistItems from '@datawallet/common/shared/checklist';
 import {Logout} from 'grommet-icons';
 import Menu from './menu';
 import Checklist from './checklist';
@@ -11,12 +9,11 @@ import Checklist from './checklist';
 export default function Layout({
   company,
   companyApiSettings,
+  checklistItems,
   email,
   children,
   onDisabledItemClick,
 }) {
-  const {push: redirect} = useHistory();
-
   if (!company) {
     return null;
   }
@@ -127,12 +124,7 @@ export default function Layout({
       <Checklist
         company={company}
         companyApiSettings={companyApiSettings}
-        items={checklistItems.map(item => ({
-          ...item,
-          onClick: () => redirect(item.path),
-          checked: item.checked({...company, apiSettings: companyApiSettings}),
-          trialEnds: company.trialEnds,
-        }))}
+        items={checklistItems}
       />
     </Box>
   );
@@ -151,5 +143,14 @@ Layout.propTypes = {
   children: node.isRequired,
   company: any, // eslint-disable-line
   companyApiSettings: any, // eslint-disable-line
+  checklistItems: arrayOf(
+    shape({
+      textId: string,
+      textDefault: string,
+      onClick: func,
+      checked: func,
+      trialDaysEarned: number,
+    }),
+  ).isRequired,
   onDisabledItemClick: func,
 };

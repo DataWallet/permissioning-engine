@@ -2,7 +2,11 @@ export default [
   {
     textId: 'dashboard.checklist.company-information',
     textDefault: 'Setup company information',
-    path: '/settings/company',
+    actions: [
+      {
+        redirect: '/settings/company',
+      },
+    ],
     checked: ({settings}) => {
       if (!settings) {
         return false;
@@ -17,7 +21,11 @@ export default [
   {
     textId: 'dashboard.checklist.contact-information',
     textDefault: 'Setup contact information',
-    path: '/settings/company',
+    actions: [
+      {
+        redirect: '/settings/company',
+      },
+    ],
     checked: ({settings}) => {
       if (!settings) {
         return false;
@@ -32,7 +40,11 @@ export default [
   {
     textId: 'dashboard.checklist.address',
     textDefault: 'Setup address',
-    path: '/settings/company',
+    actions: [
+      {
+        redirect: '/settings/company',
+      },
+    ],
     checked: ({settings}) => {
       if (!settings) {
         return false;
@@ -47,8 +59,11 @@ export default [
   {
     textId: 'dashboard.checklist.integration',
     textDefault: 'Setup an integration',
-
-    path: '/integrations',
+    actions: [
+      {
+        redirect: '/integrations',
+      },
+    ],
     checked: ({apiSettings}) => {
       if (!apiSettings) {
         return false;
@@ -62,8 +77,11 @@ export default [
   {
     textId: 'dashboard.checklist.branding',
     textDefault: 'Setup branding',
-
-    path: '/branding',
+    actions: [
+      {
+        redirect: '/branding',
+      },
+    ],
     checked: ({personalization}) => {
       if (!personalization) {
         return false;
@@ -85,7 +103,14 @@ export default [
 
       return hasViewedDevelopersPage;
     },
-    path: '/settings/developers/snippet',
+    actions: [
+      {
+        redirect: '/settings/developers/snippet',
+      },
+      {
+        post: '/checklist/viewed-developers-page',
+      },
+    ],
     trialDaysEarned: 3,
   },
 ];

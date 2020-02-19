@@ -1,12 +1,13 @@
 import React, {useEffect, useState} from 'react';
 import {Helmet, HelmetProvider} from 'react-helmet-async';
-import {Switch, Route, Redirect} from 'react-router-dom';
+import {Switch, Route, Redirect, useHistory} from 'react-router-dom';
 
 import {
   StripeProvider,
   Elements as StripeElements,
 } from 'react-stripe-elements';
 import {injectIntl} from 'react-intl';
+import checklistItems from '@datawallet/common/shared/checklist';
 import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Notification from '@datawallet/ui/components/notifications';
@@ -61,8 +62,9 @@ function App({intl}) {
     firstLogin,
     setFirstLogin,
     register,
+    fetch,
   } = Authentication.useContainer();
-  const {user, fetchUser, hasViewedDevelopersPage} = User.useContainer();
+  const {user, fetchUser} = User.useContainer();
   const {
     apiSettings,
     fetchApiSettings,
@@ -70,6 +72,7 @@ function App({intl}) {
     fetchCompany,
   } = Company.useContainer();
   const {notifications, clear} = NotificationState.useContainer();
+  const {push: redirect} = useHistory();
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
   const {subscription, fetchSubscription} = Subscription.useContainer();
@@ -96,7 +99,24 @@ function App({intl}) {
         <Layout
           email={user && user.email}
           company={company}
-          hasViewedDevelopersPage={hasViewedDevelopersPage}
+          checklistItems={checklistItems.map(item => ({
+            ...item,
+            onClick: () => {
+              item.actions.map(async action => {
+                if (action.redirect) {
+                  redirect(action.redirect);
+                } else if (action.post) {
+                  await fetch(action.post, {method: 'POST'});
+                  fetchCompany();
+                }
+              });
+            },
+            checked: item.checked({
+              ...company,
+              apiSettings,
+            }),
+            trialEnds: company && company.trialEnds,
+          }))}
           companyApiSettings={apiSettings}
           onDisabledItemClick={() => setShowUpgradeModal(true)}
         >
