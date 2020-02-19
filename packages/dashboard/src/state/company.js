@@ -31,6 +31,18 @@ export function useCompany() {
     }
   }, [authenticated, company]);
 
+  const addPaymentMethod = useCallback(
+    async paymentMethod => {
+      await fetch('/companies/payment-methods', {
+        method: 'POST',
+        body: JSON.stringify(paymentMethod),
+      });
+
+      // TODO handle errors
+    },
+    [fetch],
+  );
+
   const fetchApiSettings = useCallback(
     async (provider = null) => {
       const response = await fetch(
@@ -164,6 +176,7 @@ export function useCompany() {
     savingApiSettings,
     editPersonalization,
     editSettings,
+    addPaymentMethod,
   };
 }
 

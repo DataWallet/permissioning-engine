@@ -275,3 +275,7 @@ endif
 create-test-draft: deps
 	node -r esm scripts/demo-data
 
+
+.PHONY: stripe-sync
+stripe-sync: deps
+	lerna run --stream --scope=@datawallet/stripe-service sync

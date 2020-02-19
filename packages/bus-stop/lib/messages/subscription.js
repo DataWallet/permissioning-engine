@@ -8,22 +8,21 @@ const newSubscriptionSchema = {
   type: 'object',
   properties: {
     companyId: {type: 'string'},
-    stripeSubscriptionId: {type: 'string'},
-    stripeCustomerId: {type: 'string'},
     status: {type: 'string'},
+    planId: {type: 'string'},
   },
-  required: ['companyId', 'stripeSubscriptionId', 'stripeCustomerId', 'status'],
+  required: ['companyId', 'status', 'planId'],
   additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
 const updateSubscriptionSchema = {
   type: 'object',
   properties: {
-    stripeSubscriptionId: {type: 'string'},
-    stripeCustomerId: {type: 'string'},
+    companyId: {type: 'string'},
     status: {type: 'string'},
+    planId: {type: 'string'},
   },
-  required: ['stripeSubscriptionId', 'stripeCustomerId'],
+  required: ['companyId', 'status', 'planId'],
   additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
@@ -35,29 +34,20 @@ export const NewSubscription = {
    *
    * @returns {{topic: string, body: NewSubscription, correlationId: string}}
    */
-  serialize: ({
-    companyId,
-    correlationId,
-    stripeCustomerId,
-    stripeSubscriptionId,
-    status,
-  }) => {
+  serialize: ({companyId, correlationId, planId, status}) => {
     return {
       topic: NEW_SUBSCRIPTION,
       correlationId,
       body: {
         companyId,
-        stripeCustomerId,
-        stripeSubscriptionId,
+        planId,
         status,
       },
     };
   },
 
-  parse: ({
-    body: {companyId, stripeCustomerId, stripeSubscriptionId, status},
-  }) => {
-    return {companyId, stripeCustomerId, stripeSubscriptionId, status};
+  parse: ({body: {companyId, status, planId}}) => {
+    return {companyId, status, planId};
   },
 
   validate: validatorFactory(newSubscriptionSchema),
@@ -66,34 +56,29 @@ export const NewSubscription = {
 
 export const UpdateSubscription = {
   /**
-   * @typedef {{ status: string, stripeSubscriptionId: string, stripeCustomerId }} UpdateSubscription
+   * @typedef {{ status: string, companyId: string }} UpdateSubscription
    *
    * @param { UpdateSubscription & {correlationId: string} } param0
    *
    * @returns {{topic: string, body: UpdateSubscription, correlationId: string}}
    */
-  serialize: ({
-    correlationId,
-    status,
-    stripeCustomerId,
-    stripeSubscriptionId,
-  }) => {
+  serialize: ({correlationId, companyId, planId, status}) => {
     return {
       topic: UPDATE_SUBSCRIPTION,
       correlationId,
       body: {
+        companyId,
+        planId,
         status,
-        stripeCustomerId,
-        stripeSubscriptionId,
       },
     };
   },
 
-  parse: ({body: {status, stripeCustomerId, stripeSubscriptionId}}) => {
+  parse: ({body: {status, companyId, planId}}) => {
     return {
       status,
-      stripeCustomerId,
-      stripeSubscriptionId,
+      companyId,
+      planId,
     };
   },
 

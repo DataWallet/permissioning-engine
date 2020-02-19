@@ -24,8 +24,6 @@ const company = row => {
     settings: row.settings,
     personalization: row.personalization,
     createdAt: row.created_at,
-    // TODO: refactor and remove when Marcos work is done
-    planId: row.plan_id,
     planExpires: addDays(new Date(), 7),
     subscriptionStatus: row.subscription_status,
     stripeCustomerId: row.stripe_customer_id,
@@ -46,30 +44,13 @@ export async function findById(id) {
 export async function findByUserId(userId) {
   const result = await query(
     `
-    SELECT c.*, s.status subscription_status, s.stripe_customer_id, s.plan_id FROM ${postgresSchema}companies c
+    SELECT c.* FROM ${postgresSchema}companies c
     INNER JOIN ${postgresSchema}users u
             ON u.company_id = c.id
-    LEFT JOIN ${postgresSchema}subscriptions s
-            ON s.company_id = c.id
     WHERE u.id = $1
     LIMIT 1
   `,
     [userId],
-  );
-
-  return company(result.rows[0]);
-}
-
-export async function findBySubscriptionId(subscriptionId) {
-  const result = await query(
-    `
-    SELECT c.*, s.status subscription_status, s.stripe_customer_id, s.plan_id FROM ${postgresSchema}companies c
-    INNER JOIN ${postgresSchema}subscriptions s
-            ON s.company_id = c.id
-    WHERE s.id = $1
-    LIMIT 1
-  `,
-    [subscriptionId],
   );
 
   return company(result.rows[0]);

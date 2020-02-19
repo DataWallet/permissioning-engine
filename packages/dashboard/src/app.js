@@ -2,12 +2,17 @@ import React, {useEffect, useState} from 'react';
 import {Helmet, HelmetProvider} from 'react-helmet-async';
 import {Switch, Route, Redirect} from 'react-router-dom';
 
+import {
+  StripeProvider,
+  Elements as StripeElements,
+} from 'react-stripe-elements';
 import {injectIntl} from 'react-intl';
 
 import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Notification from '@datawallet/ui/components/notifications';
 import UpgradeModal from '@datawallet/ui/modals/dashboard/upgrade';
+import SubscriptionUnpaidModal from '@datawallet/ui/modals/dashboard/subscription-unpaid';
 import RegistrationSuccessful from '@datawallet/ui/screens/admin/auth/registration-successful';
 import AdminSetup from '@datawallet/ui/modals/dashboard/quick-start';
 import TourEnded from '@datawallet/ui/modals/dashboard/tour-ended';
@@ -40,8 +45,10 @@ import CompanyProfile from './containers/settings/company';
 import Privacy from './containers/settings/privacy';
 import Developers from './containers/settings/developers';
 import View from './containers/versions/view';
+import PaymentForm from './containers/payment-form';
 
 import Versions from './containers/versions';
+import Subscription from './state/subscription';
 
 function App({intl}) {
   const {
@@ -69,6 +76,7 @@ function App({intl}) {
   const {notifications, clear} = NotificationState.useContainer();
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
+  const {subscription, fetchSubscription} = Subscription.useContainer();
 
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
@@ -88,8 +96,10 @@ function App({intl}) {
   useEffect(() => {
     if (authenticated) {
       fetchUser();
+      fetchSubscription();
     }
-  }, [authenticated, fetchUser]);
+  }, [authenticated, fetchUser, fetchSubscription]);
+
   useEffect(() => {
     if (!company) {
       fetchCompany();
@@ -209,6 +219,19 @@ function App({intl}) {
         {showUpgradeModal && (
           <UpgradeModal onDismiss={() => setShowUpgradeModal(false)} />
         )}
+        {authenticated &&
+          company &&
+          subscription &&
+          subscription.status !== 'active' &&
+          subscription.status !== 'trialing' && (
+            <SubscriptionUnpaidModal companyName={company.name}>
+              <StripeProvider apiKey="pk_test_Ehd6IcDhcNX5gkZAlFtWSF1q00hlbzsi2m">
+                <StripeElements>
+                  <PaymentForm />
+                </StripeElements>
+              </StripeProvider>
+            </SubscriptionUnpaidModal>
+          )}
         {authenticated && user && (
           <Switch>
             <Route path="/request-log" component={withLayout(Home)} />

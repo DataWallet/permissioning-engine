@@ -32,7 +32,8 @@
     "test": "ava",
     "test:watch": "ava --watch",
     "dev": "DEBUG=stripe-service:* nodemon --quiet --watch lib -r esm lib/index.js",
-    "start": "DEBUG=stripe-service:* node -r esm lib/index.js"
+    "start": "DEBUG=stripe-service:* node -r esm lib/index.js",
+    "sync": "DEBUG=stripe-service:* node -r esm scripts/sync.js"
   },
   "bugs": {
     "url": "https://github.com/DataWallet/permissioning-engine/issues"
@@ -52,6 +53,7 @@
     "lodash": "^4.17.15",
     "morgan": "^1.9.1",
     "node-fetch": "^2.6.0",
+    "passport": "^0.4.1",
     "stripe": "^8.14.0"
   },
   "devDependencies": {
