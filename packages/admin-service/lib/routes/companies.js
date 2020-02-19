@@ -14,7 +14,7 @@ import {getAllByCompany} from '../models/third-party-credentials';
 import {aws, stripe, planIds} from '../config';
 import jwtAuthenticate from '../utils/jwt-authenticate';
 import {getAllByCompanyId as getUsers} from '../models/user';
-import handleChecklistItems from './checklist';
+import {handleChecklistItems} from './checklist';
 
 const awsCredentials = isLive
   ? {}

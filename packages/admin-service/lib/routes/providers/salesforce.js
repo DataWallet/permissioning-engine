@@ -2,7 +2,7 @@ import {Router} from 'express';
 import {salesforce, runWaitingActions} from '../../providers';
 import {PROVIDER_NAME} from '../../providers/salesforce';
 import requiredSettingsMiddleware from './settings-middleware';
-import handleChecklist from '../checklist';
+import {handleChecklistItems} from '../checklist';
 import {getAllByCompanyId} from '../../models/third-party-integrations';
 import {findById} from '../../models/company';
 
@@ -42,7 +42,7 @@ router
       successStatus,
       failureStatus,
     });
-    await handleChecklist(
+    await handleChecklistItems(
       companyId,
       {
         ...company,

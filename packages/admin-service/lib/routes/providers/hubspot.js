@@ -8,7 +8,7 @@ import {
   getAllByCompanyId,
 } from '../../models/third-party-integrations';
 import requiredSettingsMiddleware from './settings-middleware';
-import handleChecklist from '../checklist';
+import {handleChecklistItems} from '../checklist';
 
 const router = Router();
 
@@ -42,7 +42,7 @@ router
         synced,
         customProps,
       });
-      await handleChecklist(
+      await handleChecklistItems(
         companyId,
         {
           ...company,

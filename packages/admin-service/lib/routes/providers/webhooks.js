@@ -6,7 +6,7 @@ import {
   removeSettings,
 } from '../../models/third-party-integrations';
 import requiredSettingsMiddleware from './settings-middleware';
-import handleChecklist from '../checklist';
+import {handleChecklistItems} from '../checklist';
 import {findById} from '../../models/company';
 
 const router = Router();
@@ -28,9 +28,7 @@ router
       url,
     });
 
-    console.log('>new', JSON.stringify(newApiSettings, null, 2));
-
-    await handleChecklist(
+    await handleChecklistItems(
       companyId,
       {
         ...company,

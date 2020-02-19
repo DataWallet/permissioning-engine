@@ -2,7 +2,7 @@ import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {trello, runWaitingActions} from '../../providers';
 import requiredSettingsMiddleware from './settings-middleware';
-import handleChecklist from '../checklist';
+import {handleChecklistItems} from '../checklist';
 import {getAllByCompanyId} from '../../models/third-party-integrations';
 import {findById} from '../../models/company';
 
@@ -57,7 +57,7 @@ router
         selectedFailureList,
         selectedErrorList,
       });
-      await handleChecklist(
+      await handleChecklistItems(
         companyId,
         {
           ...company,
