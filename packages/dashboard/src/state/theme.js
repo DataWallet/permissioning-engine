@@ -19,6 +19,19 @@ const debouncedUploadTheme = debounce(
   1000,
 );
 
+const imageSizes = {
+  logoImage: {
+    width: [100, 2000],
+    height: [100, 2000],
+    recommended: [480, 330],
+  },
+  backgroundImage: {
+    width: [500, 5000],
+    height: [500, 5000],
+    recommended: [1920, 1080],
+  },
+};
+
 export function useSyncedTheme() {
   const {fetch: authenticatedFetch} = Authentication.useContainer();
   const {company, editPersonalization} = Company.useContainer();
@@ -77,21 +90,55 @@ export function useSyncedTheme() {
     [companyId, updateTheme],
   );
 
-  function saveImage(type, file) {
+  async function saveImage(type, file) {
     if (!file) {
       saveTheme({[type]: null});
       notify({
         message: `${capitalize(type.split('Image')[0])} successfully removed!`,
         type: 'SUCCESS',
       });
-    } else if (file.type === 'image/svg+xml') {
+      return;
+    }
+
+    if (file.type === 'image/svg+xml') {
       notify({
         message: 'Invalid image type .svg, please use a .png or .jpg/.jpeg',
         type: 'ALERT',
       });
-    } else {
-      setUploadingImages(R.assoc(type, file));
+      return;
     }
+
+    const {width, height} = await new Promise(resolve => {
+      const img = new Image();
+      const objectUrl = URL.createObjectURL(file);
+      img.onload = function onLoad() {
+        resolve(this);
+        URL.revokeObjectURL(objectUrl);
+      };
+      img.src = objectUrl;
+    });
+
+    const {
+      width: [minWidth, maxWidth],
+      height: [minHeight, maxHeight],
+      recommended: [recWidth, recHeight],
+    } = imageSizes[type];
+    if (
+      !(
+        minWidth < width &&
+        width < maxWidth &&
+        minHeight < height &&
+        height < maxHeight
+      )
+    ) {
+      notify({
+        message: `Invalid image size, we recommend ${recWidth}x${recHeight}`,
+        type: 'ALERT',
+      });
+      return;
+    }
+
+    setUploadingImages(R.assoc(type, file));
   }
 
   const companyPersonalization = R.prop('personalization', company);
