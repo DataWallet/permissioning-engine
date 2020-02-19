@@ -1,49 +1,93 @@
 import React from 'react';
+import PropTypes from 'prop-types';
+import {Box} from 'grommet';
 import Tour from 'reactour';
+import FormattedText from '../../formatted-text';
+
+const ContentBox = ({text}) => (
+  <Box width="90%">
+    <FormattedText
+      weight={500}
+      size="large"
+      id="on-boarding.content-title"
+      defaultMessage={text}
+    />
+  </Box>
+);
+
+ContentBox.propTypes = {
+  text: PropTypes.string.isRequired,
+};
 
 export const ONBOARDING_SETTINGS_STEP = {
   selector: '.settings-menu',
-  content: 'Set up your company settings here',
+  content: <ContentBox text="Start by adding your company's information." />,
   className: 'settings-menu',
 };
 export const ONBOARDING_SETTINGS_FORM_STEP = {
   selector: '.settings-form',
-  content: 'Fill in your company data',
+  content: (
+    <ContentBox text="The information you provide here will be presented to consumers who use the webform." />
+  ),
   className: 'settings-form',
   redirect: '/settings/company',
   action: () => {}, // for some reason this is needed for inputs to work
 };
 export const ONBOARDING_SETTINGS_SAVE_STEP = {
   selector: '.settings-save-btn',
-  content: 'Save your company data',
+  content: (
+    <ContentBox text="Save the changes you've made. They'll go live once your deploy your first version." />
+  ),
   className: 'settings-save-btn',
   redirect: '/settings/company',
 };
 export const ONBOARDING_INTEGRATIONS_STEP = {
   selector: '.integrations',
-  content: "Set up how you will receive cusomters' request",
+  content: (
+    <ContentBox text="Next, set up how you'll receive consumers' requests" />
+  ),
   className: 'integrations',
 };
 export const ONBOARDING_DATA_REQUESTS_STEP = {
   selector: '.data-requests',
-  content:
-    'Here you can choose how you want your cusomters to send their requests.',
+  content: <ContentBox text="asdasd" />,
   className: 'data-requests',
   redirect: '/integrations',
 };
 export const ONBOARDING_CONNECT_TRELLO_STEP = {
   selector: '.trello-connect',
-  content: 'Connect your Trello account',
+  content: (
+    <ContentBox text="Connect your Trello account. If you don't have one, don't worry, it's free and easy to set up." />
+  ),
   className: 'trello-connect',
   redirect: '/integrations/requests/trello/connect',
 };
 export const ONBOARDING_TRELLO_CREATE_BOARDS_STEP = {
   selector: '.trello-create-boards',
-  content: 'We will help you setup your trello boards',
+  content: (
+    <ContentBox text="Click here to automatically add our DSR workflow templates to your Trello account." />
+  ),
   className: 'trello-create-boards',
   redirect: '/integrations/requests/trello',
 };
+export const ONBOARDING_VIEW_DEPLOY = {
+  selector: '.deploy-view',
+  content: (
+    <ContentBox text="Here you can view your information before publishing them." />
+  ),
+  className: 'deploy-view',
+  redirect: '/deploy/new',
+};
+
+export const ONBOARDING_DEPLOY = {
+  selector: '.deploy',
+  content: (
+    <ContentBox text="Finally, you will need to deploy your information, for your consumers to see it." />
+  ),
+  className: 'deploy',
+  redirect: '/deploy/new',
+};
 
 export default function Onboarding(props) {
-  return <Tour {...props} />;
+  return <Tour showNavigation={false} {...props} />;
 }

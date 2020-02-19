@@ -57,6 +57,7 @@ const SECTIONS = {
 export default function Integrations({
   setOnBoardingStep,
   setTourOpen,
+  setTourEndedModal,
   onBoardingStep,
 }) {
   const {pathname} = useLocation();
@@ -167,6 +168,7 @@ export default function Integrations({
             <Container
               setOnBoardingStep={setOnBoardingStep}
               setTourOpen={setTourOpen}
+              setTourEndedModal={setTourEndedModal}
               onBoardingStep={onBoardingStep}
               onSave={() =>
                 notify({

@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {useHistory, useLocation} from 'react-router';
+import {useHistory} from 'react-router';
 import {Helmet, HelmetProvider} from 'react-helmet-async';
 import {Switch, Route, Redirect} from 'react-router-dom';
 
@@ -25,6 +25,8 @@ import Onboarding, {
   ONBOARDING_DATA_REQUESTS_STEP,
   ONBOARDING_CONNECT_TRELLO_STEP,
   ONBOARDING_TRELLO_CREATE_BOARDS_STEP,
+  ONBOARDING_DEPLOY,
+  ONBOARDING_VIEW_DEPLOY,
 } from '@datawallet/ui/components/dashboard/onboarding';
 import Integrations from './containers/integrations';
 import Login from './containers/auth/login';
@@ -87,6 +89,8 @@ function App({intl}) {
     ONBOARDING_DATA_REQUESTS_STEP,
     ONBOARDING_CONNECT_TRELLO_STEP,
     ONBOARDING_TRELLO_CREATE_BOARDS_STEP,
+    ONBOARDING_VIEW_DEPLOY,
+    ONBOARDING_DEPLOY,
   ];
   const {notifications, clear} = NotificationState.useContainer();
   const {theme} = Theme.useContainer();
@@ -108,7 +112,6 @@ function App({intl}) {
     localStorage.getItem(ONBOARDING_ENDED_MODAL) === 'true' ? true : false,
   );
   const {push: redirect} = useHistory();
-  const {pathname} = useLocation();
   useEffect(() => {
     if (authenticated) {
       fetchUser();
@@ -116,24 +119,28 @@ function App({intl}) {
   }, [authenticated, fetchUser]);
   useEffect(() => {
     localStorage.setItem(ONBOARDING_STEP, onBoardingStep);
-    if (onBoardingStep > 6 && openTourEndedModal) {
-      setTourEndedModal(true);
-      redirect('/settings/developers/snippet');
-      localStorage.setItem(ONBOARDING_ENDED_MODAL, true);
-    }
-  }, [onBoardingStep, redirect, openTourEndedModal]);
+  }, [onBoardingStep]);
+  // useEffect(() => {
+  // localStorage.setItem(ONBOARDING_STEP, onBoardingStep || 0);
+  // if (onBoardingStep > 6 && !openTourEndedModal) {
+  // setTourEndedModal(true);
+  // redirect('/settings/developers/snippet');
+  // localStorage.setItem(ONBOARDING_ENDED_MODAL, true);
+  // }
+  // }, [onBoardingStep, redirect, openTourEndedModal]);
   useEffect(() => {
     localStorage.setItem(ONBOARDING_ENDED, tourEnded);
   }, [tourEnded]);
-  useEffect(() => {
-    if (
-      onBoardingStep <= 6 &&
-      pathname !== ONBOARDING_STEPS[onBoardingStep].redirect &&
-      tourOpen
-    ) {
-      redirect(ONBOARDING_STEPS[onBoardingStep].redirect);
-    }
-  }, [onBoardingStep, pathname, ONBOARDING_STEPS, tourOpen, redirect]);
+  // useEffect(() => {
+  // if (
+  // onBoardingStep &&
+  // onBoardingStep <= 6 &&
+  // pathname !== ONBOARDING_STEPS[onBoardingStep].redirect &&
+  // tourOpen
+  // ) {
+  // redirect(ONBOARDING_STEPS[onBoardingStep].redirect);
+  // }
+  // }, [onBoardingStep, pathname, ONBOARDING_STEPS, tourOpen, redirect]);
 
   useEffect(() => {
     if (!company) {
@@ -151,13 +158,18 @@ function App({intl}) {
           hasViewedDevelopersPage={hasViewedDevelopersPage}
           companyApiSettings={apiSettings}
           onDisabledItemClick={() => setShowUpgradeModal(true)}
-          startTour={() => setTourOpen(true)}
-          showTour={onBoardingStep <= 6 && !tourEnded && !openTourEndedModal}
+          startTour={() => {
+            redirect(ONBOARDING_STEPS[onBoardingStep].redirect);
+            setTimeout(() => setTourOpen(true), 1000);
+          }}
+          showTour={onBoardingStep <= 8 && !tourEnded && !openTourEndedModal}
         >
           <Component
             setTourOpen={setTourOpen}
+            setTourEndedModal={setTourEndedModal}
             setOnBoardingStep={setOnBoardingStep}
             onBoardingStep={onBoardingStep}
+            tourEnded={tourEnded}
             {...props}
           />
         </Layout>

@@ -25,9 +25,17 @@ export default function AdminSetup({onDismiss}) {
           Welcome to your Admin Console
         </Text>
 
-        <Text weight={500}>
-          We will help you setup your environment in 5 quick minutes
-        </Text>
+        <Text weight={500}>Follow our guide to complete your setup</Text>
+        <Box gap="xsmall">
+          <Text weight={500}>
+            It Normally takes 10 minutes or less, but feel free to leave at any
+            time.
+          </Text>
+          <Text weight={500}>
+            When you come back, the guide will start at the place where you
+            left.
+          </Text>
+        </Box>
       </Box>
       <Box pad="medium">
         <Button

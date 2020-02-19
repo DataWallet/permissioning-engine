@@ -19,14 +19,7 @@ import User from '../../state/user';
 import Trello from '../../state/providers/trello';
 import {DATA_REQUESTS_INTEGRATIONS} from '../../utils/integrations';
 
-function TrelloProvider({
-  match: {params},
-  onSave,
-  onRemove,
-  setOnBoardingStep,
-  setTourOpen,
-  onBoardingStep,
-}) {
+function TrelloProvider({match: {params}, onSave, onRemove}) {
   const {requestType, integrationType} = params;
   const {user} = User.useContainer();
   const {
@@ -41,6 +34,8 @@ function TrelloProvider({
     fetchApiSettings,
     removeApiSettings,
     createBoardFromTemplate,
+    onBoardingStep,
+    setTourOpen,
     fetching,
   } = Trello.useContainer();
 
@@ -101,7 +96,7 @@ function TrelloProvider({
     }
   }, [fetchLists, selectedBoard, prevSelectedBoard]);
   useEffect(() => {
-    if (boards && onBoardingStep <= 6) {
+    if (boards && onBoardingStep <= 8) {
       setTourOpen(true);
     }
   }, [boards, onBoardingStep, setTourOpen]);
@@ -205,8 +200,6 @@ function TrelloProvider({
               }
               onClick={async () => {
                 await createBoardFromTemplate();
-                setOnBoardingStep(7);
-                setTourOpen(false);
               }}
               primary
             />

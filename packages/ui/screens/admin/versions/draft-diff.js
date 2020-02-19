@@ -16,6 +16,10 @@ import PersonalizationDiffBox from './personalization-diff-box';
 import CompanySettingsDiffBox from './company-settings-diff-box';
 import ConfirmModal from '../../../modals/confirm';
 import FormField from '../../../components/form-field';
+import {
+  ONBOARDING_DEPLOY,
+  ONBOARDING_VIEW_DEPLOY,
+} from '../../../components/dashboard/onboarding';
 
 const DEFAULT_DRAFT_ERRORS = {
   useCases: {},
@@ -36,6 +40,7 @@ export default function Diff({
   onDeployClick,
   deploying,
   ready,
+  setTourOpen,
 }) {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [password, setPassword] = useState('');
@@ -131,7 +136,7 @@ export default function Diff({
     key => Object.keys(draftErrors[key]).length > 0,
   );
   return (
-    <Box>
+    <Box className={ONBOARDING_VIEW_DEPLOY.className}>
       <Box
         pad={{top: 'large', horizontal: 'large', bottom: 'medium'}}
         border={{side: 'horizontal', color: 'light-2'}}
@@ -146,6 +151,7 @@ export default function Diff({
         <Box direction="row" justify="end" pad={{vertical: 'medium'}}>
           <Box width="small">
             <Button
+              className={ONBOARDING_DEPLOY.className}
               primary
               disabled={hasErrors || noChanges || !ready}
               label={
@@ -155,7 +161,10 @@ export default function Diff({
                   color="light-1"
                 />
               }
-              onClick={() => setShowConfirmModal(true)}
+              onClick={() => {
+                setTourOpen(false);
+                setShowConfirmModal(true);
+              }}
             />
           </Box>
         </Box>
@@ -326,4 +335,5 @@ Diff.propTypes = {
   onDeployClick: PropTypes.func.isRequired,
   deploying: PropTypes.bool,
   ready: PropTypes.bool,
+  setTourOpen: PropTypes.func.isRequired,
 };
