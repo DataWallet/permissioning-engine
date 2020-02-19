@@ -561,7 +561,7 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
             </div>
           </div>
           <div
-            className="StyledBox-sc-13pk1d4-0 dSTIVR"
+            className="StyledBox-sc-13pk1d4-0 kxBKwS"
           >
             <a
               aria-current={null}
@@ -896,7 +896,7 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
               className="sc-jlyJG coSZuu"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 icGlEU sc-jDwBTQ gWvqTe"
+              className="StyledBox-sc-13pk1d4-0 cVIkQl sc-jDwBTQ gWvqTe"
               onBlur={[Function]}
               onClick={[Function]}
               onFocus={[Function]}
@@ -1209,7 +1209,7 @@ exports[`Storyshots Components/Dashboard/Menu Tier 1 1`] = `
             </div>
           </div>
           <div
-            className="StyledBox-sc-13pk1d4-0 dSTIVR"
+            className="StyledBox-sc-13pk1d4-0 kxBKwS"
           >
             <a
               aria-current={null}
@@ -1250,7 +1250,7 @@ exports[`Storyshots Components/Dashboard/Menu Tier 1 1`] = `
               className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 jkKBXh"
+              className="StyledBox-sc-13pk1d4-0 dxwBxp"
               onBlur={[Function]}
               onClick={[Function]}
               onFocus={[Function]}
@@ -1397,7 +1397,7 @@ exports[`Storyshots Components/Dashboard/Menu Tier 1 1`] = `
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
                 />
                 <div
-                  className="StyledBox-sc-13pk1d4-0 jkKBXh"
+                  className="StyledBox-sc-13pk1d4-0 dxwBxp"
                   onBlur={[Function]}
                   onClick={[Function]}
                   onFocus={[Function]}
@@ -1511,7 +1511,7 @@ exports[`Storyshots Components/Dashboard/Menu Tier 1 1`] = `
               className="sc-jlyJG coSZuu"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 icGlEU sc-jDwBTQ gWvqTe"
+              className="StyledBox-sc-13pk1d4-0 cVIkQl sc-jDwBTQ gWvqTe"
               onBlur={[Function]}
               onClick={[Function]}
               onFocus={[Function]}
@@ -1690,7 +1690,7 @@ exports[`Storyshots Components/Dashboard/Menu Tier 2 1`] = `
             </div>
           </div>
           <div
-            className="StyledBox-sc-13pk1d4-0 dSTIVR"
+            className="StyledBox-sc-13pk1d4-0 kxBKwS"
           >
             <a
               aria-current={null}
@@ -2025,7 +2025,7 @@ exports[`Storyshots Components/Dashboard/Menu Tier 2 1`] = `
               className="sc-jlyJG coSZuu"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 icGlEU sc-jDwBTQ gWvqTe"
+              className="StyledBox-sc-13pk1d4-0 cVIkQl sc-jDwBTQ gWvqTe"
               onBlur={[Function]}
               onClick={[Function]}
               onFocus={[Function]}
