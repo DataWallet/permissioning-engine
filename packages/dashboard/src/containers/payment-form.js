@@ -67,27 +67,32 @@ function PaymentForm({elements: stripeElements, stripe}) {
           </Box>
         </Tab>
         <Tab title="Direct debit">
-          <PlaidLink
-            clientName="Datawallet"
-            env="sandbox"
-            apiVersion="v2"
-            product={['auth', 'transactions']}
-            publicKey="cf8130cd8cbe4f97c302157f841901"
-            onExit={() => {}}
-            onSuccess={async (publicToken, {account_id: accountId}) => {
-              await fetch('/plaid/get_access_token', {
-                method: 'POST',
-                body: JSON.stringify({
-                  publicToken,
-                  accountId,
-                }),
-              });
-            }}
-            // countryCodes={['US']}
-            // language={navigator.language}
-          >
-            Open Link and connect your bank!
-          </PlaidLink>
+          <Box pad="medium" align="center">
+            {/* TODO: when this is merged in we can style the button easier
+                https://github.com/plaid/react-plaid-link/pull/63 */}
+            <PlaidLink
+              clientName="Datawallet"
+              env="sandbox"
+              apiVersion="v2"
+              product={['auth', 'transactions']}
+              publicKey="cf8130cd8cbe4f97c302157f841901"
+              onExit={() => {}}
+              onSuccess={async (publicToken, {account_id: accountId}) => {
+                await fetch('/plaid/get_access_token', {
+                  method: 'POST',
+                  body: JSON.stringify({
+                    publicToken,
+                    accountId,
+                  }),
+                });
+                fetchSubscription();
+              }}
+              // countryCodes={['US']}
+              // language={navigator.language}
+            >
+              Pay with your bank account!
+            </PlaidLink>
+          </Box>
         </Tab>
       </Tabs>
     </Box>
