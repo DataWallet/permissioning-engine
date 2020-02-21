@@ -68,7 +68,7 @@ const SubscriptionUnpaidModal = ({companyName, onDismiss, children}) => {
       <Box pad="large">
         <ModalText />
       </Box>
-      <Box pad="large">{children}</Box>
+      <Box pad="medium">{children}</Box>
     </StyledLayer>
   );
 };

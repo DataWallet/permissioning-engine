@@ -3,12 +3,11 @@ import {
   STRIPE_SERVICE_URL,
 } from '@datawallet/constants/urls';
 
-const STRIPE_ROUTES = ['subscription', 'payment_methods'];
+const STRIPE_ROUTES = ['subscription', 'payment_methods', 'plaid'];
 
 export default function fetch(url, args) {
   const trimmedUrl = url.charAt(0) === '/' ? url.substring(1) : url;
   let serviceUrl = ADMIN_SERVICE_URL;
-  console.log(trimmedUrl);
   if (STRIPE_ROUTES.find(r => trimmedUrl.indexOf(r) === 0)) {
     serviceUrl = STRIPE_SERVICE_URL;
   }
