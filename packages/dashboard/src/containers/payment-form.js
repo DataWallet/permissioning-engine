@@ -1,7 +1,9 @@
 import React, {useEffect} from 'react';
 import Button from '@datawallet/ui/components/button';
 import FormattedText from '@datawallet/ui/components/formatted-text';
+import {Box, Tab, Tabs} from 'grommet';
 import {Checkmark} from 'grommet-icons';
+import PlaidLink from 'react-plaid-link';
 import {CardElement, injectStripe} from 'react-stripe-elements';
 import Company from '../state/company';
 import Authentication from '../state/authentication';
@@ -41,23 +43,54 @@ function PaymentForm({elements: stripeElements, stripe}) {
   };
 
   return (
-    <form>
-      <CardElement />
-      <Button
-        label={
-          <FormattedText
-            id="dismiss-modal-button"
-            defaultMessage="Got it!"
-            color="light-1"
-          />
-        }
-        icon={<Checkmark color="light-1" size="small" />}
-        reverseIcon
-        onClick={handleSubmit}
-        pad="small"
-        primary
-      />
-    </form>
+    <Box>
+      <Tabs>
+        <Tab title="Credit card">
+          <Box pad="medium">
+            <form>
+              <CardElement />
+              <Button
+                label={
+                  <FormattedText
+                    id="dismiss-modal-button"
+                    defaultMessage="Got it!"
+                    color="light-1"
+                  />
+                }
+                icon={<Checkmark color="light-1" size="small" />}
+                reverseIcon
+                onClick={handleSubmit}
+                pad="small"
+                primary
+              />
+            </form>
+          </Box>
+        </Tab>
+        <Tab title="Direct debit">
+          <PlaidLink
+            clientName="Datawallet"
+            env="sandbox"
+            apiVersion="v2"
+            product={['auth', 'transactions']}
+            publicKey="cf8130cd8cbe4f97c302157f841901"
+            onExit={() => {}}
+            onSuccess={async (publicToken, {account_id: accountId}) => {
+              await fetch('/plaid/get_access_token', {
+                method: 'POST',
+                body: JSON.stringify({
+                  publicToken,
+                  accountId,
+                }),
+              });
+            }}
+            // countryCodes={['US']}
+            // language={navigator.language}
+          >
+            Open Link and connect your bank!
+          </PlaidLink>
+        </Tab>
+      </Tabs>
+    </Box>
   );
 }
 

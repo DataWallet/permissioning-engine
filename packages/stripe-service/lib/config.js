@@ -1,6 +1,8 @@
 import {resolve, join} from 'path';
 import dotenv from 'dotenv';
 import stripeFactory from 'stripe';
+import {Client as PlaidClient, environments} from 'plaid';
+import {isProduction, isLive} from '@datawallet/constants/environment';
 
 dotenv.config({
   path: resolve(join(__dirname, '..', '.env')),
@@ -21,3 +23,14 @@ export const planIds = {
 };
 
 export const postgresSchema = 'stripe_service.';
+
+export const plaid = new PlaidClient(
+  process.env.PLAID_CLIENT_ID,
+  process.env.PLAID_SECRET_KEY,
+  process.env.PLAID_PUBLIC_KEY,
+  isProduction // eslint-disable-line
+    ? environments.production
+    : isLive
+    ? environments.development
+    : environments.sandbox,
+);
