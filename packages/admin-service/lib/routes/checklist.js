@@ -1,9 +1,8 @@
-import addDays from 'date-fns/addDays';
 import {Router} from 'express';
 import {send} from '@datawallet/bus-stop';
 import {ExtendTrial} from '@datawallet/bus-stop/lib/messages/company';
 import {items, validSettings} from '@datawallet/common/shared/checklist';
-import {updateSettings, updateTrialEnds, findById} from '../models/company';
+import {updateSettings, findById} from '../models/company';
 import jwtAuthenticate from '../utils/jwt-authenticate';
 
 export async function handleChecklistItems(companyId, oldCompany, newCompany) {
@@ -60,15 +59,9 @@ export async function handleChecklistItems(companyId, oldCompany, newCompany) {
     .map(({trialDaysEarned}) => trialDaysEarned)
     .reduce((acc, curr) => acc + curr, 0);
 
-  await Promise.all([
-    send(ExtendTrial.serialize({id: newCompany.id, days: totalDaysExtended})),
-    // TODO: this needs to change when I see how
-    // we're implementing trial dates/payment dates/etc
-    updateTrialEnds(
-      companyId,
-      addDays(newCompany.trialEnds, totalDaysExtended),
-    ),
-  ]);
+  await send(
+    ExtendTrial.serialize({id: newCompany.id, days: totalDaysExtended}),
+  );
 }
 
 const router = Router();

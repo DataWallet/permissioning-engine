@@ -1,4 +1,3 @@
-import addDays from 'date-fns/addDays';
 import {query} from '@datawallet/common/node/postgres/query';
 import {postgresSchema} from '../config';
 
@@ -24,10 +23,6 @@ const company = row => {
     settings: row.settings,
     personalization: row.personalization,
     createdAt: row.created_at,
-    trialEnds: row.trial_ends,
-    // TODO: refactor and remove when Marcos work is done
-    planId: PLAN_IDS.TIER_1,
-    planExpires: addDays(new Date(), 7),
     subscriptionStatus: row.subscription_status,
     stripeCustomerId: row.stripe_customer_id,
   };
@@ -95,19 +90,6 @@ export async function updateSettings(companyId, json) {
     RETURNING *
   `,
     [companyId, json],
-  );
-  return company(result.rows[0]);
-}
-
-export async function updateTrialEnds(companyId, newTrialEnds) {
-  const result = await query(
-    `
-    UPDATE ${postgresSchema}companies
-    SET trial_ends = $2
-    WHERE id = $1
-    RETURNING *
-  `,
-    [companyId, newTrialEnds],
   );
   return company(result.rows[0]);
 }

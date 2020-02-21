@@ -10,7 +10,7 @@ export default function ChecklistItem({
   textDefault,
   onClick,
   trialDaysEarned,
-  trialEnds,
+  trialEnd,
 }) {
   return (
     <Box
@@ -31,7 +31,7 @@ export default function ChecklistItem({
         />
       </Box>
 
-      {trialEnds && (
+      {trialEnd && (
         <Box direction="row" align="end">
           <Text
             color={checked ? 'dark-3' : 'dark-1'}
@@ -50,6 +50,6 @@ ChecklistItem.propTypes = {
   textId: string.isRequired,
   textDefault: string.isRequired,
   onClick: func.isRequired,
-  trialEnds: string.isRequired,
+  trialEnd: string.isRequired,
   trialDaysEarned: number.isRequired,
 };

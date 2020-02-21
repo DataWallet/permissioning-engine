@@ -119,7 +119,7 @@ function App({intl}) {
               ...company,
               apiSettings,
             }),
-            trialEnds: company && company.trialEnds,
+            trialEnd: subscription && subscription.trialEnd,
           }))}
           companyApiSettings={apiSettings}
           onDisabledItemClick={() => setShowUpgradeModal(true)}
