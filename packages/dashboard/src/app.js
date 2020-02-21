@@ -55,8 +55,13 @@ function App({intl}) {
     setFirstLogin,
     register,
   } = Authentication.useContainer();
-  const {user, fetchUser} = User.useContainer();
-  const {company, fetchCompany} = Company.useContainer();
+  const {user, fetchUser, hasViewedDevelopersPage} = User.useContainer();
+  const {
+    apiSettings,
+    fetchApiSettings,
+    company,
+    fetchCompany,
+  } = Company.useContainer();
   const {notifications, clear} = NotificationState.useContainer();
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
@@ -72,16 +77,18 @@ function App({intl}) {
   useEffect(() => {
     if (!company) {
       fetchCompany();
+      fetchApiSettings();
     }
-  }, [fetchCompany, company]);
+  }, [fetchCompany, company, fetchApiSettings, apiSettings]);
 
   const withLayout = Component => {
     return props => {
       return (
         <Layout
           email={user && user.email}
-          companyPlan={company && company.planId}
-          companyName={company && company.name}
+          company={company}
+          hasViewedDevelopersPage={hasViewedDevelopersPage}
+          companyApiSettings={apiSettings}
           onDisabledItemClick={() => setShowUpgradeModal(true)}
         >
           <Component {...props} />
@@ -196,8 +203,16 @@ function App({intl}) {
             <Route exact path="/requests" render={withLayout(Activity)} />
             <Route exact path="/branding" render={withLayout(Branding)} />
             <Route exact path="/team" render={withLayout(ListMembers)} />
-            <Route exact path="/team/new" component={InviteMember} />
-            <Route exact path="/team/edit/:userId" component={EditMember} />
+            <Route
+              exact
+              path="/team/new"
+              component={withLayout(InviteMember)}
+            />
+            <Route
+              exact
+              path="/team/edit/:userId"
+              component={withLayout(EditMember)}
+            />
             <Redirect from="/settings" to="/settings/company" exact />
             <Route
               exact
@@ -220,7 +235,11 @@ function App({intl}) {
               render={withLayout(Developers)}
             />
             <Redirect from="/deploy" to="/deploy/new" exact />
-            <Route exact path="/deploy/versions/:id" render={View} />
+            <Route
+              exact
+              path="/deploy/versions/:id"
+              render={withLayout(View)}
+            />
             <Route path="/deploy/:tab" render={withLayout(Versions)} />
             <Route
               path="/logout"

@@ -25,9 +25,7 @@ export function useCompany() {
   useEffect(() => {
     if (!authenticated && company) {
       setCompany(null);
-      setApiSettings({
-        default: DEFAULT_SETTINGS,
-      });
+      setApiSettings(null);
     }
   }, [authenticated, company]);
 

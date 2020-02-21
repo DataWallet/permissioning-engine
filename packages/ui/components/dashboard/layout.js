@@ -1,22 +1,49 @@
 import React from 'react';
-import {func, string, node} from 'prop-types';
+import {useHistory} from 'react-router-dom';
+import {func, string, node, any, bool} from 'prop-types';
 import {Box} from 'grommet';
 import {PLAN_IDS} from '@datawallet/constants/ccpa';
 import {Logout} from 'grommet-icons';
 import Menu from './menu';
+import Checklist from './checklist';
 
 export default function Layout({
-  companyName,
-  companyPlan,
+  hasViewedDevelopersPage,
+  company,
+  companyApiSettings,
   email,
   children,
   onDisabledItemClick,
 }) {
+  const {push: redirect} = useHistory();
+
+  if (!company) {
+    return null;
+  }
+
+  const {
+    name,
+    planId,
+    settings: {
+      homePageUrl,
+      privacyUrl,
+      phone,
+      serviceHours,
+      helpUrl,
+      address,
+      city,
+      state,
+      zip,
+      email: customerContactEmail,
+    },
+    personalization,
+  } = company;
+
   return (
     <Box fill direction="row">
       <Menu
         email={email}
-        companyName={companyName}
+        companyName={name}
         items={[
           {
             to: '/request-log',
@@ -32,25 +59,25 @@ export default function Layout({
             to: '/data-mapping',
             textId: 'menu.data-mapping',
             textDefault: 'Data Mapping',
-            disabled: companyPlan === PLAN_IDS.TIER_1,
+            disabled: planId === PLAN_IDS.TIER_1,
             children: [
               {
                 to: '/data-mapping/permissions',
                 textId: 'menu.permissions',
                 textDefault: 'Permissions',
-                disabled: companyPlan === PLAN_IDS.TIER_1,
+                disabled: planId === PLAN_IDS.TIER_1,
               },
               {
                 to: '/data-mapping/data-objects',
                 textId: 'menu.data',
                 textDefault: 'Data objects',
-                disabled: companyPlan === PLAN_IDS.TIER_1,
+                disabled: planId === PLAN_IDS.TIER_1,
               },
               {
                 to: '/data-mapping/data-sources',
                 textId: 'menu.data',
                 textDefault: 'Data sources',
-                disabled: companyPlan === PLAN_IDS.TIER_1,
+                disabled: planId === PLAN_IDS.TIER_1,
               },
             ],
           },
@@ -88,7 +115,7 @@ export default function Layout({
                 textId: 'menu.privacy-settings',
                 textDefault: 'Privacy Policy',
                 to: '/settings/privacy',
-                disabled: companyPlan === PLAN_IDS.TIER_1,
+                disabled: planId === PLAN_IDS.TIER_1,
               },
               {
                 textId: 'menu.developers-settings',
@@ -112,14 +139,71 @@ export default function Layout({
         onDisabledItemClick={onDisabledItemClick}
       />
       {children}
+
+      <Checklist
+        company={company}
+        companyApiSettings={companyApiSettings}
+        items={[
+          {
+            textId: 'dashboard.checklist.company-information',
+            textDefault: 'Setup company information',
+            checked: name && homePageUrl && privacyUrl,
+            onClick: () => redirect('/settings/company'),
+          },
+          {
+            textId: 'dashboard.checklist.contact-information',
+            textDefault: 'Setup contact information',
+            checked: phone && serviceHours && customerContactEmail && helpUrl,
+            onClick: () => redirect('/settings/company'),
+          },
+          {
+            textId: 'dashboard.checklist.address',
+            textDefault: 'Setup address',
+            checked: address && city && state && zip,
+            onClick: () => redirect('/settings/company'),
+          },
+          {
+            textId: 'dashboard.checklist.integration',
+            textDefault: 'Setup an integration',
+            checked: Object.values(companyApiSettings).some(integration =>
+              Object.values(integration).some(
+                int => Object.keys(int).length > 0,
+              ),
+            ),
+            onClick: () => redirect('/integrations'),
+          },
+          {
+            textId: 'dashboard.checklist.branding',
+            textDefault: 'Setup branding',
+            checked: Object.keys(personalization).length > 0,
+            onClick: () => redirect('/branding'),
+          },
+          {
+            textId: 'dashboard.checklist.snippet',
+            textDefault: 'Add snippet to your website',
+            checked: hasViewedDevelopersPage,
+            onClick: () => redirect('/settings/developers/snippet'),
+          },
+        ]}
+      />
     </Box>
   );
 }
 
+Layout.defaultProps = {
+  company: {
+    settings: {},
+  },
+  companyApiSettings: {},
+  hasViewedDevelopersPage: false,
+  onDisabledItemClick: () => {},
+};
+
 Layout.propTypes = {
-  companyName: string.isRequired,
   email: string.isRequired,
   children: node.isRequired,
-  companyPlan: string.isRequired,
-  onDisabledItemClick: func.isRequired,
+  company: any, // eslint-disable-line
+  companyApiSettings: any, // eslint-disable-line
+  onDisabledItemClick: func,
+  hasViewedDevelopersPage: bool,
 };

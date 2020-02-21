@@ -511,6 +511,654 @@ exports[`Storyshots Components/Button Async Buttons 1`] = `
 </div>
 `;
 
+exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 bFbXcz"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 jXAmYz"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 iDBsIt"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 buGCIk"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 befFEI"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="sc-jlyJG coSZuu"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 kiXwce"
+            >
+              <img
+                alt="Company's logo"
+                className="StyledImage-ey4zx9-0 kMJMHe"
+                height="153px"
+                src="test-file-stub"
+                style={
+                  Object {
+                    "borderRadius": "18px",
+                  }
+                }
+                width="240px"
+              />
+            </div>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 dSTIVR"
+          >
+            <a
+              aria-current={null}
+              className="sc-brqgnP cayixx"
+              href="/request-log"
+              onClick={[Function]}
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 eQTSO"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 jLZAWR"
+                >
+                  Request Log
+                </span>
+              </div>
+            </a>
+            <div
+              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+            />
+            <a
+              aria-current={null}
+              className="sc-brqgnP cayixx"
+              href="/requests"
+              onClick={[Function]}
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 eQTSO"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 jLZAWR"
+                >
+                  Incoming Requests
+                </span>
+              </div>
+            </a>
+            <div
+              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+            />
+            <a
+              aria-current={null}
+              className="sc-brqgnP cayixx"
+              href="/data-mapping"
+              onClick={[Function]}
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 eQTSO"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 jLZAWR"
+                >
+                  Data Mapping
+                </span>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 ezXTXe"
+                type="accordion"
+              >
+                <a
+                  aria-current={null}
+                  className="sc-brqgnP cayixx"
+                  href="/data-mapping/permissions"
+                  onClick={[Function]}
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 eQTSO"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      Permissions
+                    </span>
+                  </div>
+                </a>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <a
+                  aria-current={null}
+                  className="sc-brqgnP cayixx"
+                  href="/data-mapping/data-objects"
+                  onClick={[Function]}
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 eQTSO"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      Data objects
+                    </span>
+                  </div>
+                </a>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <a
+                  aria-current={null}
+                  className="sc-brqgnP cayixx"
+                  href="/data-mapping/data-sources"
+                  onClick={[Function]}
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 eQTSO"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      Data sources
+                    </span>
+                  </div>
+                </a>
+              </div>
+            </a>
+            <div
+              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+            />
+            <a
+              aria-current={null}
+              className="sc-brqgnP cayixx"
+              href="/integrations"
+              onClick={[Function]}
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 eQTSO"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 jLZAWR"
+                >
+                  Integrations
+                </span>
+              </div>
+            </a>
+            <div
+              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+            />
+            <a
+              aria-current={null}
+              className="sc-brqgnP cayixx"
+              href="/branding"
+              onClick={[Function]}
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 eQTSO"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 jLZAWR"
+                >
+                  Brand
+                </span>
+              </div>
+            </a>
+            <div
+              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+            />
+            <a
+              aria-current={null}
+              className="sc-brqgnP cayixx"
+              href="/team"
+              onClick={[Function]}
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 eQTSO"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 jLZAWR"
+                >
+                  Team
+                </span>
+              </div>
+            </a>
+            <div
+              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+            />
+            <a
+              aria-current={null}
+              className="sc-brqgnP cayixx"
+              href="/deploy"
+              onClick={[Function]}
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 eQTSO"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 jLZAWR"
+                >
+                  Deploy
+                </span>
+              </div>
+            </a>
+            <div
+              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+            />
+            <a
+              aria-current="page"
+              className="sc-brqgnP cayixx active"
+              href="/settings"
+              onClick={[Function]}
+              style={Object {}}
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 eQTSO"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 jLZAWR"
+                >
+                  Settings
+                </span>
+              </div>
+              <div
+                className="StyledBox-sc-13pk1d4-0 ezXTXe"
+                type="accordion"
+              >
+                <a
+                  aria-current={null}
+                  className="sc-brqgnP cayixx"
+                  href="/settings/company"
+                  onClick={[Function]}
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 eQTSO"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      Company
+                    </span>
+                  </div>
+                </a>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <a
+                  aria-current={null}
+                  className="sc-brqgnP cayixx"
+                  href="/settings/privacy"
+                  onClick={[Function]}
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 eQTSO"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      Privacy Policy
+                    </span>
+                  </div>
+                </a>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <a
+                  aria-current={null}
+                  className="sc-brqgnP cayixx"
+                  href="/settings/developers"
+                  onClick={[Function]}
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 eQTSO"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      Developers
+                    </span>
+                  </div>
+                </a>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <a
+                  aria-current={null}
+                  className="sc-brqgnP cayixx"
+                  href="/settings/account"
+                  onClick={[Function]}
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 eQTSO"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      Account
+                    </span>
+                  </div>
+                </a>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <a
+                  aria-current={null}
+                  className="sc-brqgnP cayixx"
+                  href="/logout"
+                  onClick={[Function]}
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 eQTSO"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 jLZAWR"
+                    >
+                      Log out
+                    </span>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                    />
+                    <svg
+                      aria-label="Logout"
+                      className="StyledIcon-ofa7kd-0 fjELgu"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M13,9 L13,2 L1,2 L1,22 L13,22 L13,15 M22,12 L5,12 M17,7 L22,12 L17,17"
+                        fill="none"
+                        stroke="#231F20"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                </a>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 cGyFlY"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 koruWX sc-iRbamj bgTGBb"
+          >
+            <div
+              className="sc-jlyJG coSZuu"
+            />
+            <div
+              className="StyledBox-sc-13pk1d4-0 icGlEU sc-jDwBTQ gWvqTe"
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              tabIndex={0}
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 dFacIv sc-jAaTju bWeFTn"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 kItbIo"
+                  size="medium"
+                >
+                  Storybook Corp
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 Olwon sc-cMljjf joPJEB"
+                >
+                  steve@storybook.com
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 koruWX"
+        style={
+          Object {
+            "bottom": 24,
+            "position": "fixed",
+            "right": 24,
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 dJbSBG sc-gPEVay ilXKPK"
+        >
+          <a
+            aria-current={null}
+            className="sc-brqgnP cayixx"
+            href="/help"
+            onClick={[Function]}
+          >
+            <button
+              className="StyledButton-sc-323bzc-0 jGInVW"
+              onBlur={[Function]}
+              onFocus={[Function]}
+              onMouseOut={[Function]}
+              onMouseOver={[Function]}
+              type="button"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 kItbIo"
+                size="medium"
+              >
+                Help
+              </span>
+            </button>
+          </a>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 koruWX"
+        style={
+          Object {
+            "bottom": "48px",
+            "position": "absolute",
+            "right": "24px",
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 ilQJRt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 eBJFPV"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 kxntKJ"
+                >
+                  <svg
+                    aria-label="Checkmark"
+                    className="StyledIcon-ofa7kd-0 iBRjPL"
+                    viewBox="0 0 24 24"
+                  >
+                    <polyline
+                      fill="none"
+                      points="2 14 9 20 22 4"
+                      stroke="#000"
+                      strokeWidth="2"
+                    />
+                  </svg>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 dXsGP"
+                    style={
+                      Object {
+                        "textDecoration": "line-through",
+                      }
+                    }
+                  >
+                    Setup company information
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 kxntKJ"
+                >
+                  <svg
+                    aria-label="Checkmark"
+                    className="StyledIcon-ofa7kd-0 iBRjPL"
+                    viewBox="0 0 24 24"
+                  >
+                    <polyline
+                      fill="none"
+                      points="2 14 9 20 22 4"
+                      stroke="#000"
+                      strokeWidth="2"
+                    />
+                  </svg>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 dXsGP"
+                    style={
+                      Object {
+                        "textDecoration": "line-through",
+                      }
+                    }
+                  >
+                    Setup contact information
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fDJISE"
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onKeyDown={[Function]}
+                  tabIndex={0}
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 gwKugj"
+                  >
+                    Setup address
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 kxntKJ"
+                >
+                  <svg
+                    aria-label="Checkmark"
+                    className="StyledIcon-ofa7kd-0 iBRjPL"
+                    viewBox="0 0 24 24"
+                  >
+                    <polyline
+                      fill="none"
+                      points="2 14 9 20 22 4"
+                      stroke="#000"
+                      strokeWidth="2"
+                    />
+                  </svg>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 dXsGP"
+                    style={
+                      Object {
+                        "textDecoration": "line-through",
+                      }
+                    }
+                  >
+                    Setup an integration
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fDJISE"
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onKeyDown={[Function]}
+                  tabIndex={0}
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 gwKugj"
+                  >
+                    Setup branding
+                  </span>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 fDJISE"
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onKeyDown={[Function]}
+                  tabIndex={0}
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 gwKugj"
+                  >
+                    Add snippet to your website
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bMHXii"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 UumnI"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
 exports[`Storyshots Components/Dashboard/Menu Tier 1 1`] = `
 <div
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
@@ -924,6 +1572,41 @@ exports[`Storyshots Components/Dashboard/Menu Tier 1 1`] = `
               </span>
             </button>
           </a>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 koruWX"
+        style={
+          Object {
+            "bottom": "48px",
+            "position": "absolute",
+            "right": "24px",
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 ilQJRt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -1403,6 +2086,41 @@ exports[`Storyshots Components/Dashboard/Menu Tier 2 1`] = `
               </span>
             </button>
           </a>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 koruWX"
+        style={
+          Object {
+            "bottom": "48px",
+            "position": "absolute",
+            "right": "24px",
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 ilQJRt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -7465,7 +8183,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                       />
                     </div>
                     <a
-                      className="sc-bRBYWo dggBjV"
+                      className="sc-fAjcbJ hIFsUn"
                       href="/home/learn"
                       onClick={[Function]}
                     >
@@ -7491,7 +8209,7 @@ exports[`Storyshots Screens/Activity Default 1`] = `
                       />
                     </div>
                     <a
-                      className="sc-bRBYWo dggBjV"
+                      className="sc-fAjcbJ hIFsUn"
                       href="/home/contact"
                       onClick={[Function]}
                     >
@@ -8136,7 +8854,7 @@ exports[`Storyshots Screens/Activity Empty 1`] = `
                       />
                     </div>
                     <a
-                      className="sc-bRBYWo dggBjV"
+                      className="sc-fAjcbJ hIFsUn"
                       href="/home/learn"
                       onClick={[Function]}
                     >
@@ -8162,7 +8880,7 @@ exports[`Storyshots Screens/Activity Empty 1`] = `
                       />
                     </div>
                     <a
-                      className="sc-bRBYWo dggBjV"
+                      className="sc-fAjcbJ hIFsUn"
                       href="/home/contact"
                       onClick={[Function]}
                     >
@@ -8367,7 +9085,7 @@ exports[`Storyshots Screens/Activity With privacy url 1`] = `
                       />
                     </div>
                     <a
-                      className="sc-gipzik ihhQzV sc-hzDkRC cjBurm"
+                      className="sc-fMiknA kYjcyo sc-caSCKo drOWXG"
                       href="http://example.com"
                       rel="noreferrer noopener"
                       target="_blank"
@@ -8394,7 +9112,7 @@ exports[`Storyshots Screens/Activity With privacy url 1`] = `
                       />
                     </div>
                     <a
-                      className="sc-bRBYWo dggBjV"
+                      className="sc-fAjcbJ hIFsUn"
                       href="/home/contact"
                       onClick={[Function]}
                     >
@@ -8582,7 +9300,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       type="file"
                     />
                     <div
-                      className="StyledBox-sc-13pk1d4-0 dEqzJJ sc-gGBfsJ kqAyMC"
+                      className="StyledBox-sc-13pk1d4-0 dEqzJJ sc-kafWEX fcZvKl"
                     >
                       <img
                         className="StyledImage-ey4zx9-0 UumnI"
@@ -8604,7 +9322,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       >
                         <svg
                           aria-label="Update"
-                          className="StyledIcon-ofa7kd-0 UtMuI sc-bbmXgH gVRGwe"
+                          className="StyledIcon-ofa7kd-0 UtMuI sc-cIShpX dSFWxz"
                           viewBox="0 0 24 24"
                         >
                           <path
@@ -8792,7 +9510,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       type="file"
                     />
                     <div
-                      className="StyledBox-sc-13pk1d4-0 dEqzJJ sc-gGBfsJ kqAyMC"
+                      className="StyledBox-sc-13pk1d4-0 dEqzJJ sc-kafWEX fcZvKl"
                     >
                       <img
                         className="StyledImage-ey4zx9-0 UumnI"
@@ -8814,7 +9532,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       >
                         <svg
                           aria-label="Update"
-                          className="StyledIcon-ofa7kd-0 UtMuI sc-bbmXgH gVRGwe"
+                          className="StyledIcon-ofa7kd-0 UtMuI sc-cIShpX dSFWxz"
                           viewBox="0 0 24 24"
                         >
                           <path
@@ -8970,7 +9688,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       />
                     </button>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 koruWX sc-jqCOkK jkCpXu"
+                      className="StyledBox-sc-13pk1d4-0 koruWX sc-hEsumM SwwTU"
                       onClickOutside={[Function]}
                       style={
                         Object {
@@ -9019,7 +9737,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       />
                     </button>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 koruWX sc-jqCOkK jkCpXu"
+                      className="StyledBox-sc-13pk1d4-0 koruWX sc-hEsumM SwwTU"
                       onClickOutside={[Function]}
                       style={
                         Object {
@@ -9068,7 +9786,7 @@ exports[`Storyshots Screens/Admin Brand - Default 1`] = `
                       />
                     </button>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 koruWX sc-jqCOkK jkCpXu"
+                      className="StyledBox-sc-13pk1d4-0 koruWX sc-hEsumM SwwTU"
                       onClickOutside={[Function]}
                       style={
                         Object {
@@ -9226,7 +9944,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo gcZvEF"
+                        className="sc-ksYbfQ znFEE"
                         disabled={true}
                         value="My Super Company"
                       >
@@ -9234,7 +9952,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw jCdzKM"
+                        className="sc-hmzhuo jwwtNa"
                         disabled={true}
                         name="companyName"
                         onChange={[Function]}
@@ -9255,7 +9973,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo dRbGCm"
+                        className="sc-ksYbfQ jIatEg"
                         disabled={false}
                         value="http://example.com"
                       >
@@ -9263,7 +9981,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw IOsgF"
+                        className="sc-hmzhuo fyGgxi"
                         disabled={false}
                         name="homePageUrl"
                         onChange={[Function]}
@@ -9284,7 +10002,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo dRbGCm"
+                        className="sc-ksYbfQ jIatEg"
                         disabled={false}
                         value="http://example.com/privacy"
                       >
@@ -9292,7 +10010,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw IOsgF"
+                        className="sc-hmzhuo fyGgxi"
                         disabled={false}
                         name="privacyUrl"
                         onChange={[Function]}
@@ -9329,7 +10047,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         }
                       >
                         <span
-                          className="sc-caSCKo dRbGCm"
+                          className="sc-ksYbfQ jIatEg"
                           disabled={false}
                           value="800-822-1020"
                         >
@@ -9337,7 +10055,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-gisBJw IOsgF"
+                          className="sc-hmzhuo fyGgxi"
                           disabled={false}
                           name="phone"
                           onChange={[Function]}
@@ -9358,7 +10076,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         }
                       >
                         <span
-                          className="sc-caSCKo dRbGCm"
+                          className="sc-ksYbfQ jIatEg"
                           disabled={false}
                           value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
                         >
@@ -9366,7 +10084,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-gisBJw IOsgF"
+                          className="sc-hmzhuo fyGgxi"
                           disabled={false}
                           name="serviceHours"
                           onChange={[Function]}
@@ -9391,7 +10109,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         }
                       >
                         <span
-                          className="sc-caSCKo dRbGCm"
+                          className="sc-ksYbfQ jIatEg"
                           disabled={false}
                           value="support@example.com"
                         >
@@ -9399,7 +10117,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-gisBJw IOsgF"
+                          className="sc-hmzhuo fyGgxi"
                           disabled={false}
                           name="email"
                           onChange={[Function]}
@@ -9420,7 +10138,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         }
                       >
                         <span
-                          className="sc-caSCKo dRbGCm"
+                          className="sc-ksYbfQ jIatEg"
                           disabled={false}
                           value="http://example.com/contact"
                         >
@@ -9428,7 +10146,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-gisBJw IOsgF"
+                          className="sc-hmzhuo fyGgxi"
                           disabled={false}
                           name="helpUrl"
                           onChange={[Function]}
@@ -9463,7 +10181,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo dRbGCm"
+                        className="sc-ksYbfQ jIatEg"
                         disabled={false}
                         value="P.O. Box 33136"
                       >
@@ -9471,7 +10189,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw IOsgF"
+                        className="sc-hmzhuo fyGgxi"
                         disabled={false}
                         name="address"
                         onChange={[Function]}
@@ -9492,7 +10210,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo dRbGCm"
+                        className="sc-ksYbfQ jIatEg"
                         disabled={false}
                         value="Detroit"
                       >
@@ -9500,7 +10218,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw IOsgF"
+                        className="sc-hmzhuo fyGgxi"
                         disabled={false}
                         name="city"
                         onChange={[Function]}
@@ -9524,7 +10242,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         }
                       >
                         <span
-                          className="sc-caSCKo dRbGCm"
+                          className="sc-ksYbfQ jIatEg"
                           disabled={false}
                           value="MI"
                         >
@@ -9532,7 +10250,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-gisBJw IOsgF"
+                          className="sc-hmzhuo fyGgxi"
                           disabled={false}
                           name="state"
                           onChange={[Function]}
@@ -9553,7 +10271,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         }
                       >
                         <span
-                          className="sc-caSCKo dRbGCm"
+                          className="sc-ksYbfQ jIatEg"
                           disabled={false}
                           value="48323-5136"
                         >
@@ -9561,7 +10279,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-gisBJw IOsgF"
+                          className="sc-hmzhuo fyGgxi"
                           disabled={false}
                           name="zip"
                           onChange={[Function]}
@@ -9721,7 +10439,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo gcZvEF"
+                        className="sc-ksYbfQ znFEE"
                         disabled={true}
                         value="My Super Company"
                       >
@@ -9729,7 +10447,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw jCdzKM"
+                        className="sc-hmzhuo jwwtNa"
                         disabled={true}
                         name="companyName"
                         onChange={[Function]}
@@ -9750,7 +10468,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo gcZvEF"
+                        className="sc-ksYbfQ znFEE"
                         disabled={true}
                         value="http://example.com"
                       >
@@ -9758,7 +10476,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw jCdzKM"
+                        className="sc-hmzhuo jwwtNa"
                         disabled={true}
                         name="homePageUrl"
                         onChange={[Function]}
@@ -9779,7 +10497,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo gcZvEF"
+                        className="sc-ksYbfQ znFEE"
                         disabled={true}
                         value="http://example.com/privacy"
                       >
@@ -9787,7 +10505,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw jCdzKM"
+                        className="sc-hmzhuo jwwtNa"
                         disabled={true}
                         name="privacyUrl"
                         onChange={[Function]}
@@ -9824,7 +10542,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                         }
                       >
                         <span
-                          className="sc-caSCKo gcZvEF"
+                          className="sc-ksYbfQ znFEE"
                           disabled={true}
                           value="800-822-1020"
                         >
@@ -9832,7 +10550,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-gisBJw jCdzKM"
+                          className="sc-hmzhuo jwwtNa"
                           disabled={true}
                           name="phone"
                           onChange={[Function]}
@@ -9853,7 +10571,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                         }
                       >
                         <span
-                          className="sc-caSCKo gcZvEF"
+                          className="sc-ksYbfQ znFEE"
                           disabled={true}
                           value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
                         >
@@ -9861,7 +10579,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-gisBJw jCdzKM"
+                          className="sc-hmzhuo jwwtNa"
                           disabled={true}
                           name="serviceHours"
                           onChange={[Function]}
@@ -9886,7 +10604,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                         }
                       >
                         <span
-                          className="sc-caSCKo gcZvEF"
+                          className="sc-ksYbfQ znFEE"
                           disabled={true}
                           value="support@example.com"
                         >
@@ -9894,7 +10612,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-gisBJw jCdzKM"
+                          className="sc-hmzhuo jwwtNa"
                           disabled={true}
                           name="email"
                           onChange={[Function]}
@@ -9915,7 +10633,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                         }
                       >
                         <span
-                          className="sc-caSCKo gcZvEF"
+                          className="sc-ksYbfQ znFEE"
                           disabled={true}
                           value="http://example.com/contact"
                         >
@@ -9923,7 +10641,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-gisBJw jCdzKM"
+                          className="sc-hmzhuo jwwtNa"
                           disabled={true}
                           name="helpUrl"
                           onChange={[Function]}
@@ -9958,7 +10676,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo gcZvEF"
+                        className="sc-ksYbfQ znFEE"
                         disabled={true}
                         value="P.O. Box 33136"
                       >
@@ -9966,7 +10684,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw jCdzKM"
+                        className="sc-hmzhuo jwwtNa"
                         disabled={true}
                         name="address"
                         onChange={[Function]}
@@ -9987,7 +10705,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo gcZvEF"
+                        className="sc-ksYbfQ znFEE"
                         disabled={true}
                         value="Detroit"
                       >
@@ -9995,7 +10713,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw jCdzKM"
+                        className="sc-hmzhuo jwwtNa"
                         disabled={true}
                         name="city"
                         onChange={[Function]}
@@ -10019,7 +10737,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                         }
                       >
                         <span
-                          className="sc-caSCKo gcZvEF"
+                          className="sc-ksYbfQ znFEE"
                           disabled={true}
                           value="MI"
                         >
@@ -10027,7 +10745,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-gisBJw jCdzKM"
+                          className="sc-hmzhuo jwwtNa"
                           disabled={true}
                           name="state"
                           onChange={[Function]}
@@ -10048,7 +10766,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                         }
                       >
                         <span
-                          className="sc-caSCKo gcZvEF"
+                          className="sc-ksYbfQ znFEE"
                           disabled={true}
                           value="48323-5136"
                         >
@@ -10056,7 +10774,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                         </span>
                         <input
                           autoComplete={null}
-                          className="sc-gisBJw jCdzKM"
+                          className="sc-hmzhuo jwwtNa"
                           disabled={true}
                           name="zip"
                           onChange={[Function]}
@@ -10117,10 +10835,10 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create category 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 izIEBo sc-jnlKLf dgOnBA"
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-feJyhm iBQLtg"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-fYxtnH hNGBYQ"
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-iELTvK hkDNxn"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 dGPVNM"
@@ -10147,7 +10865,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create category 1`] = `
               }
             >
               <span
-                className="sc-caSCKo hfwTiY"
+                className="sc-ksYbfQ gBbrTr"
                 disabled={false}
                 value=""
               >
@@ -10155,7 +10873,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create category 1`] = `
               </span>
               <input
                 autoComplete={null}
-                className="sc-gisBJw kWIEcJ"
+                className="sc-hmzhuo hYYROn"
                 disabled={false}
                 name="title"
                 onChange={[Function]}
@@ -10177,13 +10895,13 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create category 1`] = `
               }
             >
               <span
-                className="sc-kafWEX iZcEPJ"
+                className="sc-bYSBpT bLtkiO"
                 value={false}
               >
                 Description
               </span>
               <textarea
-                className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-feJyhm foIytZ"
+                className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-elJkPf jOrCGq"
                 disabled={false}
                 name="description"
                 onBlur={[Function]}
@@ -10321,7 +11039,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
             }
           >
             <span
-              className="sc-caSCKo hfwTiY"
+              className="sc-ksYbfQ gBbrTr"
               disabled={false}
               value=""
             >
@@ -10329,7 +11047,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
             </span>
             <input
               autoComplete={null}
-              className="sc-gisBJw kWIEcJ"
+              className="sc-hmzhuo hYYROn"
               disabled={false}
               name="title"
               onChange={[Function]}
@@ -10351,7 +11069,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
             }
           >
             <span
-              className="sc-caSCKo hfwTiY"
+              className="sc-ksYbfQ gBbrTr"
               disabled={false}
               value=""
             >
@@ -10359,7 +11077,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
             </span>
             <input
               autoComplete={null}
-              className="sc-gisBJw kWIEcJ"
+              className="sc-hmzhuo hYYROn"
               disabled={false}
               name="externalId"
               onChange={[Function]}
@@ -10493,13 +11211,13 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
             }
           >
             <span
-              className="sc-kafWEX iZcEPJ"
+              className="sc-bYSBpT bLtkiO"
               value={false}
             >
               Description
             </span>
             <textarea
-              className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-feJyhm foIytZ"
+              className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-elJkPf jOrCGq"
               disabled={false}
               name="description"
               onBlur={[Function]}
@@ -10986,7 +11704,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
             }
           >
             <span
-              className="sc-caSCKo hbQsIG"
+              className="sc-ksYbfQ dofNjQ"
               disabled={true}
               value=""
             >
@@ -10998,7 +11716,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create data points group
             </span>
             <input
               autoComplete={null}
-              className="sc-gisBJw wdqzR"
+              className="sc-hmzhuo hTHcDW"
               disabled={true}
               name="requiredMessage"
               onChange={[Function]}
@@ -11122,7 +11840,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                 }
               >
                 <span
-                  className="sc-caSCKo hfwTiY"
+                  className="sc-ksYbfQ gBbrTr"
                   disabled={false}
                   value=""
                 >
@@ -11130,7 +11848,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                 </span>
                 <input
                   autoComplete={null}
-                  className="sc-gisBJw kWIEcJ"
+                  className="sc-hmzhuo hYYROn"
                   disabled={false}
                   name="title"
                   onChange={[Function]}
@@ -11152,7 +11870,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                 }
               >
                 <span
-                  className="sc-caSCKo hfwTiY"
+                  className="sc-ksYbfQ gBbrTr"
                   disabled={false}
                   value=""
                 >
@@ -11160,7 +11878,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                 </span>
                 <input
                   autoComplete={null}
-                  className="sc-gisBJw kWIEcJ"
+                  className="sc-hmzhuo hYYROn"
                   disabled={false}
                   name="shortDescription"
                   onChange={[Function]}
@@ -11182,13 +11900,13 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                 }
               >
                 <span
-                  className="sc-kafWEX iZcEPJ"
+                  className="sc-bYSBpT bLtkiO"
                   value={false}
                 >
                   Long Description
                 </span>
                 <textarea
-                  className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-feJyhm foIytZ"
+                  className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-elJkPf jOrCGq"
                   disabled={false}
                   name="longDescription"
                   onBlur={[Function]}
@@ -11450,7 +12168,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                   }
                 >
                   <span
-                    className="sc-caSCKo hbQsIG"
+                    className="sc-ksYbfQ dofNjQ"
                     disabled={true}
                     value=""
                   >
@@ -11462,7 +12180,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                   </span>
                   <input
                     autoComplete={null}
-                    className="sc-gisBJw wdqzR"
+                    className="sc-hmzhuo hTHcDW"
                     disabled={true}
                     name="warningMessage"
                     onChange={[Function]}
@@ -11523,7 +12241,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                   }
                 >
                   <span
-                    className="sc-caSCKo hbQsIG"
+                    className="sc-ksYbfQ dofNjQ"
                     disabled={true}
                     value=""
                   >
@@ -11535,7 +12253,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                   </span>
                   <input
                     autoComplete={null}
-                    className="sc-gisBJw wdqzR"
+                    className="sc-hmzhuo hTHcDW"
                     disabled={true}
                     name="requiredMessage"
                     onChange={[Function]}
@@ -11593,10 +12311,10 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 izIEBo sc-jnlKLf dgOnBA"
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-feJyhm iBQLtg"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-fYxtnH hNGBYQ"
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-iELTvK hkDNxn"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 eSZGCr"
@@ -11636,7 +12354,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                       How we use your data
                     </span>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 bQXfXC sc-bwzfXH eMffuv sc-tilXH eriugN"
+                      className="StyledBox-sc-13pk1d4-0 bQXfXC sc-bwzfXH eMffuv sc-cmTdod kiwNeh"
                       disabled={false}
                       onBlur={[Function]}
                       onClick={[Function]}
@@ -11672,10 +12390,10 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                   </span>
                 </div>
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-cIShpX cjwjgb"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-lhVmIH tKQiR"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 cleWuy sc-hEsumM dGmeWO"
+                    className="StyledBox-sc-13pk1d4-0 cleWuy sc-jwKygS guGREy"
                   />
                   <div
                     className="StyledBox-sc-13pk1d4-0 dTEESS"
@@ -11704,7 +12422,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                       </div>
                     </div>
                     <div
-                      className="StyledBox-sc-13pk1d4-0 eHtLFb sc-ktHwxA fUbVXk"
+                      className="StyledBox-sc-13pk1d4-0 eHtLFb sc-btzYZH bcmOqn"
                     >
                       <div
                         className="StyledBox-sc-13pk1d4-0 ihumGV sc-bwzfXH gOlZqD"
@@ -11837,7 +12555,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                           </button>
                         </div>
                         <div
-                          className="StyledBox-sc-13pk1d4-0 koruWX sc-TOsTZ kqtqMc"
+                          className="StyledBox-sc-13pk1d4-0 koruWX sc-hqyNC fHJkUK"
                         />
                       </div>
                     </div>
@@ -11930,7 +12648,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                           </button>
                         </div>
                         <div
-                          className="StyledBox-sc-13pk1d4-0 koruWX sc-TOsTZ kqtqMc"
+                          className="StyledBox-sc-13pk1d4-0 koruWX sc-hqyNC fHJkUK"
                         />
                       </div>
                     </div>
@@ -12022,7 +12740,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit category 1`] = `
           }
         >
           <span
-            className="sc-caSCKo dRbGCm"
+            className="sc-ksYbfQ jIatEg"
             disabled={false}
             value="Marketing and communication"
           >
@@ -12030,7 +12748,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit category 1`] = `
           </span>
           <input
             autoComplete={null}
-            className="sc-gisBJw IOsgF"
+            className="sc-hmzhuo fyGgxi"
             disabled={false}
             name="title"
             onChange={[Function]}
@@ -12052,13 +12770,13 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit category 1`] = `
           }
         >
           <span
-            className="sc-kafWEX yIHVJ"
+            className="sc-bYSBpT jFXAJd"
             value={true}
           >
             Description
           </span>
           <textarea
-            className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-feJyhm iQBJaR"
+            className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-elJkPf guIOTY"
             disabled={false}
             name="description"
             onBlur={[Function]}
@@ -12204,7 +12922,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
             }
           >
             <span
-              className="sc-caSCKo dRbGCm"
+              className="sc-ksYbfQ jIatEg"
               disabled={false}
               value="Account Information"
             >
@@ -12212,7 +12930,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
             </span>
             <input
               autoComplete={null}
-              className="sc-gisBJw IOsgF"
+              className="sc-hmzhuo fyGgxi"
               disabled={false}
               name="title"
               onChange={[Function]}
@@ -12234,7 +12952,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
             }
           >
             <span
-              className="sc-caSCKo hfwTiY"
+              className="sc-ksYbfQ gBbrTr"
               disabled={false}
               value=""
             >
@@ -12242,7 +12960,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
             </span>
             <input
               autoComplete={null}
-              className="sc-gisBJw kWIEcJ"
+              className="sc-hmzhuo hYYROn"
               disabled={false}
               name="externalId"
               onChange={[Function]}
@@ -12376,13 +13094,13 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
             }
           >
             <span
-              className="sc-kafWEX yIHVJ"
+              className="sc-bYSBpT jFXAJd"
               value={true}
             >
               Description
             </span>
             <textarea
-              className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-feJyhm iQBJaR"
+              className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-elJkPf guIOTY"
               disabled={false}
               name="description"
               onBlur={[Function]}
@@ -12869,7 +13587,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
             }
           >
             <span
-              className="sc-caSCKo hbQsIG"
+              className="sc-ksYbfQ dofNjQ"
               disabled={true}
               value=""
             >
@@ -12881,7 +13599,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit data points group 1
             </span>
             <input
               autoComplete={null}
-              className="sc-gisBJw wdqzR"
+              className="sc-hmzhuo hTHcDW"
               disabled={true}
               name="requiredMessage"
               onChange={[Function]}
@@ -13013,13 +13731,13 @@ exports[`Storyshots Screens/Admin/Configure Configure - Edit section description
                   }
                 >
                   <span
-                    className="sc-kafWEX yIHVJ"
+                    className="sc-bYSBpT jFXAJd"
                     value={true}
                   >
                     Description
                   </span>
                   <textarea
-                    className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-feJyhm iQBJaR"
+                    className="StyledTextArea-sc-17i3mwp-0 hIOCeR sc-elJkPf guIOTY"
                     disabled={false}
                     name="description"
                     onBlur={[Function]}
@@ -13078,10 +13796,10 @@ exports[`Storyshots Screens/Admin/Developers settings Credentials - Tier 2  1`] 
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 izIEBo sc-jnlKLf dgOnBA"
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-feJyhm iBQLtg"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-fYxtnH hNGBYQ"
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-iELTvK hkDNxn"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 eSZGCr"
@@ -13133,7 +13851,7 @@ exports[`Storyshots Screens/Admin/Developers settings Credentials - Tier 2  1`] 
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-eXEjpC imqBSf"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-iQKALj FtJls"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -13145,7 +13863,7 @@ exports[`Storyshots Screens/Admin/Developers settings Credentials - Tier 2  1`] 
                       <button
                         aria-expanded={true}
                         aria-selected={true}
-                        className="StyledButton-sc-323bzc-0 bEguMB sc-kIPQKe FsopQ"
+                        className="StyledButton-sc-323bzc-0 bEguMB sc-RefOD duFhi"
                         disabled={false}
                         onBlur={[Function]}
                         onClick={[Function]}
@@ -13168,7 +13886,7 @@ exports[`Storyshots Screens/Admin/Developers settings Credentials - Tier 2  1`] 
                       <button
                         aria-expanded={false}
                         aria-selected={false}
-                        className="StyledButton-sc-323bzc-0 fKfDhT sc-kIPQKe hwzxrv"
+                        className="StyledButton-sc-323bzc-0 fKfDhT sc-RefOD cybokZ"
                         disabled={false}
                         onBlur={[Function]}
                         onClick={[Function]}
@@ -13268,10 +13986,10 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 izIEBo sc-jnlKLf dgOnBA"
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-feJyhm iBQLtg"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-fYxtnH hNGBYQ"
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-iELTvK hkDNxn"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 eSZGCr"
@@ -13323,7 +14041,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-eXEjpC imqBSf"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-iQKALj FtJls"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -13335,7 +14053,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
                       <button
                         aria-expanded={true}
                         aria-selected={true}
-                        className="StyledButton-sc-323bzc-0 bEguMB sc-kIPQKe FsopQ"
+                        className="StyledButton-sc-323bzc-0 bEguMB sc-RefOD duFhi"
                         disabled={false}
                         onBlur={[Function]}
                         onClick={[Function]}
@@ -13358,7 +14076,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
                       <button
                         aria-expanded={false}
                         aria-selected={false}
-                        className="StyledButton-sc-323bzc-0 KbwWd sc-kIPQKe cUcZap"
+                        className="StyledButton-sc-323bzc-0 KbwWd sc-RefOD iIFhhe"
                         disabled={true}
                         onBlur={[Function]}
                         onClick={[Function]}
@@ -13463,7 +14181,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
                                     tabIndex={0}
                                   >
                                     <div
-                                      className="StyledBox-sc-13pk1d4-0 jgylTx sc-kfGgVZ kCsuaw"
+                                      className="StyledBox-sc-13pk1d4-0 jgylTx sc-eXEjpC hxcZTb"
                                     >
                                       <span
                                         className="StyledText-sc-1sadyjn-0 bOiVrU"
@@ -13506,7 +14224,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
                                             className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
                                           >
                                             <div
-                                              className="StyledBox-sc-13pk1d4-0 iivBrc sc-esjQYD gBxgBI"
+                                              className="StyledBox-sc-13pk1d4-0 iivBrc sc-ibxdXY iIycDi"
                                               hidden={false}
                                               style={
                                                 Object {
@@ -13560,7 +14278,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
                                     tabIndex={0}
                                   >
                                     <div
-                                      className="StyledBox-sc-13pk1d4-0 jgylTx sc-kfGgVZ kCsuaw"
+                                      className="StyledBox-sc-13pk1d4-0 jgylTx sc-eXEjpC hxcZTb"
                                     >
                                       <span
                                         className="StyledText-sc-1sadyjn-0 bOiVrU"
@@ -13603,7 +14321,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
                                             className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
                                           >
                                             <div
-                                              className="StyledBox-sc-13pk1d4-0 iivBrc sc-esjQYD gBxgBI"
+                                              className="StyledBox-sc-13pk1d4-0 iivBrc sc-ibxdXY iIycDi"
                                               hidden={false}
                                               style={
                                                 Object {
@@ -13647,10 +14365,10 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
                                   className="StyledBox-sc-13pk1d4-0 koruWX"
                                 >
                                   <div
-                                    className="sc-gzOgki jQDnNd"
+                                    className="sc-gipzik eVkulJ"
                                   >
                                     <div
-                                      className="sc-iyvyFf kjChKD"
+                                      className="sc-csuQGl hPBwqC"
                                     />
                                     <button
                                       className="StyledButton-sc-323bzc-0 jMTvbD"
@@ -13686,7 +14404,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
                                           className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
                                         >
                                           <div
-                                            className="StyledBox-sc-13pk1d4-0 iivBrc sc-hwwEjo fMwQZL"
+                                            className="StyledBox-sc-13pk1d4-0 iivBrc sc-Rmtcm hMQFpZ"
                                             hidden={false}
                                             style={
                                               Object {
@@ -13725,10 +14443,10 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
                                   className="StyledBox-sc-13pk1d4-0 koruWX"
                                 >
                                   <div
-                                    className="sc-gzOgki jQDnNd"
+                                    className="sc-gipzik eVkulJ"
                                   >
                                     <div
-                                      className="sc-iyvyFf kjChKD"
+                                      className="sc-csuQGl hPBwqC"
                                     />
                                     <button
                                       className="StyledButton-sc-323bzc-0 jMTvbD"
@@ -13764,7 +14482,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
                                           className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
                                         >
                                           <div
-                                            className="StyledBox-sc-13pk1d4-0 iivBrc sc-hwwEjo fMwQZL"
+                                            className="StyledBox-sc-13pk1d4-0 iivBrc sc-Rmtcm hMQFpZ"
                                             hidden={false}
                                             style={
                                               Object {
@@ -13869,10 +14587,10 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 izIEBo sc-jnlKLf dgOnBA"
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-feJyhm iBQLtg"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-fYxtnH hNGBYQ"
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-iELTvK hkDNxn"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 eSZGCr"
@@ -13924,7 +14642,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-eXEjpC imqBSf"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-iQKALj FtJls"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -13936,7 +14654,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                       <button
                         aria-expanded={true}
                         aria-selected={true}
-                        className="StyledButton-sc-323bzc-0 bEguMB sc-kIPQKe FsopQ"
+                        className="StyledButton-sc-323bzc-0 bEguMB sc-RefOD duFhi"
                         disabled={false}
                         onBlur={[Function]}
                         onClick={[Function]}
@@ -13959,7 +14677,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                       <button
                         aria-expanded={false}
                         aria-selected={false}
-                        className="StyledButton-sc-323bzc-0 fKfDhT sc-kIPQKe hwzxrv"
+                        className="StyledButton-sc-323bzc-0 fKfDhT sc-RefOD cybokZ"
                         disabled={false}
                         onBlur={[Function]}
                         onClick={[Function]}
@@ -14046,7 +14764,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                                     tabIndex={0}
                                   >
                                     <div
-                                      className="StyledBox-sc-13pk1d4-0 jgylTx sc-kfGgVZ kCsuaw"
+                                      className="StyledBox-sc-13pk1d4-0 jgylTx sc-eXEjpC hxcZTb"
                                     >
                                       <span
                                         className="StyledText-sc-1sadyjn-0 bOiVrU"
@@ -14089,7 +14807,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                                             className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
                                           >
                                             <div
-                                              className="StyledBox-sc-13pk1d4-0 iivBrc sc-esjQYD gBxgBI"
+                                              className="StyledBox-sc-13pk1d4-0 iivBrc sc-ibxdXY iIycDi"
                                               hidden={false}
                                               style={
                                                 Object {
@@ -14143,7 +14861,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                                     tabIndex={0}
                                   >
                                     <div
-                                      className="StyledBox-sc-13pk1d4-0 jgylTx sc-kfGgVZ kCsuaw"
+                                      className="StyledBox-sc-13pk1d4-0 jgylTx sc-eXEjpC hxcZTb"
                                     >
                                       <span
                                         className="StyledText-sc-1sadyjn-0 bOiVrU"
@@ -14186,7 +14904,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                                             className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
                                           >
                                             <div
-                                              className="StyledBox-sc-13pk1d4-0 iivBrc sc-esjQYD gBxgBI"
+                                              className="StyledBox-sc-13pk1d4-0 iivBrc sc-ibxdXY iIycDi"
                                               hidden={false}
                                               style={
                                                 Object {
@@ -14230,10 +14948,10 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                                   className="StyledBox-sc-13pk1d4-0 koruWX"
                                 >
                                   <div
-                                    className="sc-gzOgki jQDnNd"
+                                    className="sc-gipzik eVkulJ"
                                   >
                                     <div
-                                      className="sc-iyvyFf kjChKD"
+                                      className="sc-csuQGl hPBwqC"
                                     />
                                     <button
                                       className="StyledButton-sc-323bzc-0 jMTvbD"
@@ -14269,7 +14987,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                                           className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
                                         >
                                           <div
-                                            className="StyledBox-sc-13pk1d4-0 iivBrc sc-hwwEjo fMwQZL"
+                                            className="StyledBox-sc-13pk1d4-0 iivBrc sc-Rmtcm hMQFpZ"
                                             hidden={false}
                                             style={
                                               Object {
@@ -14308,10 +15026,10 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                                   className="StyledBox-sc-13pk1d4-0 koruWX"
                                 >
                                   <div
-                                    className="sc-gzOgki jQDnNd"
+                                    className="sc-gipzik eVkulJ"
                                   >
                                     <div
-                                      className="sc-iyvyFf kjChKD"
+                                      className="sc-csuQGl hPBwqC"
                                     />
                                     <button
                                       className="StyledButton-sc-323bzc-0 jMTvbD"
@@ -14347,7 +15065,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                                           className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
                                         >
                                           <div
-                                            className="StyledBox-sc-13pk1d4-0 iivBrc sc-hwwEjo fMwQZL"
+                                            className="StyledBox-sc-13pk1d4-0 iivBrc sc-Rmtcm hMQFpZ"
                                             hidden={false}
                                             style={
                                               Object {
@@ -14386,10 +15104,10 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                                   className="StyledBox-sc-13pk1d4-0 koruWX"
                                 >
                                   <div
-                                    className="sc-gzOgki jQDnNd"
+                                    className="sc-gipzik eVkulJ"
                                   >
                                     <div
-                                      className="sc-iyvyFf kjChKD"
+                                      className="sc-csuQGl hPBwqC"
                                     />
                                     <button
                                       className="StyledButton-sc-323bzc-0 jMTvbD"
@@ -14425,7 +15143,7 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                                           className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
                                         >
                                           <div
-                                            className="StyledBox-sc-13pk1d4-0 iivBrc sc-hwwEjo fMwQZL"
+                                            className="StyledBox-sc-13pk1d4-0 iivBrc sc-Rmtcm hMQFpZ"
                                             hidden={false}
                                             style={
                                               Object {
@@ -14530,10 +15248,10 @@ exports[`Storyshots Screens/Admin/Home All 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 izIEBo sc-jnlKLf dgOnBA"
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-feJyhm iBQLtg"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-fYxtnH hNGBYQ"
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-iELTvK hkDNxn"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 eSZGCr"
@@ -15244,10 +15962,10 @@ exports[`Storyshots Screens/Admin/Home Incoming Requests 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 izIEBo sc-jnlKLf dgOnBA"
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-feJyhm iBQLtg"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-fYxtnH hNGBYQ"
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-iELTvK hkDNxn"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 eSZGCr"
@@ -15573,10 +16291,10 @@ exports[`Storyshots Screens/Admin/Home Request Activity 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 izIEBo sc-jnlKLf dgOnBA"
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-feJyhm iBQLtg"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-fYxtnH hNGBYQ"
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-iELTvK hkDNxn"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 eSZGCr"
@@ -15729,10 +16447,10 @@ exports[`Storyshots Screens/Admin/Home Resolved Requests 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 izIEBo sc-jnlKLf dgOnBA"
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-feJyhm iBQLtg"
     >
       <div
-        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-fYxtnH hNGBYQ"
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-iELTvK hkDNxn"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 eSZGCr"
@@ -16234,7 +16952,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                 className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
               />
               <a
-                className="sc-elJkPf bdFdIm"
+                className="sc-iyvyFf haensF"
                 href="#"
               >
                 Data Requests
@@ -16256,10 +16974,10 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-lhVmIH iiXaZL"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-dfVpRl jqTqjZ"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 cleWuy sc-btzYZH ggTPNN"
+                className="StyledBox-sc-13pk1d4-0 cleWuy sc-gxMtzJ cisdau"
               />
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -16308,7 +17026,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-lhVmIH iiXaZL"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-dfVpRl jqTqjZ"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dRpGBL"
@@ -16362,7 +17080,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 blMLOy"
                 >
                   <button
-                    className="StyledButton-sc-323bzc-0 hErFPZ sc-bYSBpT bAjcRr"
+                    className="StyledButton-sc-323bzc-0 hErFPZ sc-gzOgki ehhqlm"
                     onBlur={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
@@ -16403,7 +17121,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 blMLOy"
                 >
                   <button
-                    className="StyledButton-sc-323bzc-0 hErFPZ sc-bYSBpT bAjcRr"
+                    className="StyledButton-sc-323bzc-0 hErFPZ sc-gzOgki ehhqlm"
                     onBlur={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
@@ -16445,7 +17163,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-lhVmIH iiXaZL"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-dfVpRl jqTqjZ"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dRpGBL"
@@ -16494,7 +17212,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 blMLOy"
                 >
                   <button
-                    className="StyledButton-sc-323bzc-0 hErFPZ sc-bYSBpT bAjcRr"
+                    className="StyledButton-sc-323bzc-0 hErFPZ sc-gzOgki ehhqlm"
                     onBlur={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
@@ -16536,7 +17254,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-lhVmIH iiXaZL"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-dfVpRl jqTqjZ"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -16585,7 +17303,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-lhVmIH iiXaZL"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-dfVpRl jqTqjZ"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -16634,7 +17352,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-lhVmIH iiXaZL"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-dfVpRl jqTqjZ"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -16683,7 +17401,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-lhVmIH iiXaZL"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-dfVpRl jqTqjZ"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -16732,7 +17450,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-lhVmIH iiXaZL"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-dfVpRl jqTqjZ"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -16904,7 +17622,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
             className="StyledBox-sc-13pk1d4-0 erfBAH"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 koruWX sc-dqBHgY fXfHUI"
+              className="StyledBox-sc-13pk1d4-0 koruWX sc-kfGgVZ latkpI"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -16916,7 +17634,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                   <button
                     aria-expanded={true}
                     aria-selected={true}
-                    className="StyledButton-sc-323bzc-0 bEguMB sc-jtRfpW RCtZl"
+                    className="StyledButton-sc-323bzc-0 bEguMB sc-hwwEjo jFyznH"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -16938,7 +17656,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                   <button
                     aria-expanded={false}
                     aria-selected={false}
-                    className="StyledButton-sc-323bzc-0 fKfDhT sc-jtRfpW ddsaHh"
+                    className="StyledButton-sc-323bzc-0 fKfDhT sc-hwwEjo dkTfpq"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -16960,7 +17678,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                   <button
                     aria-expanded={false}
                     aria-selected={false}
-                    className="StyledButton-sc-323bzc-0 fKfDhT sc-jtRfpW ddsaHh"
+                    className="StyledButton-sc-323bzc-0 fKfDhT sc-hwwEjo dkTfpq"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -16982,7 +17700,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                   <button
                     aria-expanded={false}
                     aria-selected={false}
-                    className="StyledButton-sc-323bzc-0 fKfDhT sc-jtRfpW ddsaHh"
+                    className="StyledButton-sc-323bzc-0 fKfDhT sc-hwwEjo dkTfpq"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -17016,7 +17734,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                     }
                   >
                     <div
-                      className="StyledBox-sc-13pk1d4-0 cKrSeS sc-gxMtzJ eDMtVr"
+                      className="StyledBox-sc-13pk1d4-0 cKrSeS sc-esjQYD eGXhtP"
                     >
                       <span
                         className="StyledText-sc-1sadyjn-0 fgMWSS"
@@ -17063,7 +17781,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                       className="StyledBox-sc-13pk1d4-0 koruWX"
                     >
                       <div
-                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-dfVpRl dDYksp"
+                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-kIPQKe dnBjCb"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -17192,7 +17910,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                         </div>
                       </div>
                       <div
-                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-dfVpRl dDYksp"
+                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-kIPQKe dnBjCb"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -17321,7 +18039,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                         </div>
                       </div>
                       <div
-                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-dfVpRl dDYksp"
+                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-kIPQKe dnBjCb"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -17450,7 +18168,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                         </div>
                       </div>
                       <div
-                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-dfVpRl dDYksp"
+                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-kIPQKe dnBjCb"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -17712,7 +18430,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
             className="StyledBox-sc-13pk1d4-0 erfBAH"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 koruWX sc-dqBHgY fXfHUI"
+              className="StyledBox-sc-13pk1d4-0 koruWX sc-kfGgVZ latkpI"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -17724,7 +18442,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                   <button
                     aria-expanded={true}
                     aria-selected={true}
-                    className="StyledButton-sc-323bzc-0 bEguMB sc-jtRfpW RCtZl"
+                    className="StyledButton-sc-323bzc-0 bEguMB sc-hwwEjo jFyznH"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -17746,7 +18464,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                   <button
                     aria-expanded={false}
                     aria-selected={false}
-                    className="StyledButton-sc-323bzc-0 fKfDhT sc-jtRfpW ddsaHh"
+                    className="StyledButton-sc-323bzc-0 fKfDhT sc-hwwEjo dkTfpq"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -17768,7 +18486,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                   <button
                     aria-expanded={false}
                     aria-selected={false}
-                    className="StyledButton-sc-323bzc-0 fKfDhT sc-jtRfpW ddsaHh"
+                    className="StyledButton-sc-323bzc-0 fKfDhT sc-hwwEjo dkTfpq"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -17790,7 +18508,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                   <button
                     aria-expanded={false}
                     aria-selected={false}
-                    className="StyledButton-sc-323bzc-0 fKfDhT sc-jtRfpW ddsaHh"
+                    className="StyledButton-sc-323bzc-0 fKfDhT sc-hwwEjo dkTfpq"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -17827,7 +18545,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                       className="StyledBox-sc-13pk1d4-0 koruWX"
                     >
                       <div
-                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-dfVpRl dDYksp"
+                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-kIPQKe dnBjCb"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -17956,7 +18674,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                         </div>
                       </div>
                       <div
-                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-dfVpRl dDYksp"
+                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-kIPQKe dnBjCb"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -18085,7 +18803,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                         </div>
                       </div>
                       <div
-                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-dfVpRl dDYksp"
+                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-kIPQKe dnBjCb"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -18214,7 +18932,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                         </div>
                       </div>
                       <div
-                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-dfVpRl dDYksp"
+                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-kIPQKe dnBjCb"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 kItbIo"
@@ -18437,7 +19155,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
                 className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
               />
               <a
-                className="sc-elJkPf bdFdIm"
+                className="sc-iyvyFf haensF"
                 href="#"
               >
                 User Permissions
@@ -18459,10 +19177,10 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-lhVmIH iiXaZL"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-dfVpRl jqTqjZ"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 cleWuy sc-btzYZH ggTPNN"
+                className="StyledBox-sc-13pk1d4-0 cleWuy sc-gxMtzJ cisdau"
               />
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -18511,7 +19229,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-lhVmIH iiXaZL"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-dfVpRl jqTqjZ"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -18565,7 +19283,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-lhVmIH iiXaZL"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-dfVpRl jqTqjZ"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -18614,7 +19332,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-lhVmIH iiXaZL"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-dfVpRl jqTqjZ"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -18663,7 +19381,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-lhVmIH iiXaZL"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-dfVpRl jqTqjZ"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -18832,13 +19550,13 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - Empty 1`] = `
                 }
               >
                 <span
-                  className="sc-kafWEX yIHVJ"
+                  className="sc-bYSBpT jFXAJd"
                   value={true}
                 >
                   Deployment Description
                 </span>
                 <textarea
-                  className="StyledTextArea-sc-17i3mwp-0 elurmp sc-feJyhm iQBJaR"
+                  className="StyledTextArea-sc-17i3mwp-0 elurmp sc-elJkPf guIOTY"
                   disabled={true}
                   name="description"
                   onBlur={[Function]}
@@ -18973,13 +19691,13 @@ exports[`Storyshots Screens/Admin/Versions Draft diff - With changes all types 1
                 }
               >
                 <span
-                  className="sc-kafWEX yIHVJ"
+                  className="sc-bYSBpT jFXAJd"
                   value={true}
                 >
                   Deployment Description
                 </span>
                 <textarea
-                  className="StyledTextArea-sc-17i3mwp-0 elurmp sc-feJyhm iQBJaR"
+                  className="StyledTextArea-sc-17i3mwp-0 elurmp sc-elJkPf guIOTY"
                   disabled={true}
                   name="description"
                   onBlur={[Function]}
@@ -20576,7 +21294,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - incomplete 1`] = `
             </svg>
           </div>
           <div
-            className="StyledBox-sc-13pk1d4-0 koruWX sc-TOsTZ RZaQY"
+            className="StyledBox-sc-13pk1d4-0 koruWX sc-hqyNC eQWIDe"
           />
         </div>
       </div>
@@ -20659,7 +21377,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - ready to submit 1`] =
               >
                 <label
                   checked={false}
-                  className="sc-jbKcbu grwTfg"
+                  className="sc-fYxtnH grXiNt"
                   color="primary"
                   disabled={false}
                   readOnly={false}
@@ -20672,7 +21390,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - ready to submit 1`] =
                   }
                 >
                   <input
-                    className="sc-dNLxif ihIWhC"
+                    className="sc-tilXH jPCVrx"
                     disabled={false}
                     onChange={[Function]}
                     readOnly={false}
@@ -20684,7 +21402,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - ready to submit 1`] =
                     type="checkbox"
                   />
                   <test-file-stub
-                    className="sc-hqyNC boMshE"
+                    className="sc-jnlKLf btUkId"
                   />
                 </label>
                 <div
@@ -21023,7 +21741,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - ready to submit 1`] =
             </svg>
           </div>
           <div
-            className="StyledBox-sc-13pk1d4-0 koruWX sc-TOsTZ RZaQY"
+            className="StyledBox-sc-13pk1d4-0 koruWX sc-hqyNC eQWIDe"
           />
         </div>
       </div>
@@ -21123,7 +21841,7 @@ exports[`Storyshots Screens/Data Lookup Do Not Sell Form 1`] = `
                   }
                 >
                   <span
-                    className="sc-caSCKo hfwTiY"
+                    className="sc-ksYbfQ gBbrTr"
                     disabled={false}
                     value=""
                   >
@@ -21131,7 +21849,7 @@ exports[`Storyshots Screens/Data Lookup Do Not Sell Form 1`] = `
                   </span>
                   <input
                     autoComplete={null}
-                    className="sc-gisBJw kWIEcJ"
+                    className="sc-hmzhuo hYYROn"
                     disabled={false}
                     name=""
                     onChange={[Function]}
@@ -21225,10 +21943,10 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
       }
     >
       <div
-        className="sc-dVhcbM kYCrFn"
+        className="sc-TOsTZ jCOUic"
       >
         <a
-          className="sc-gipzik ihhQzV"
+          className="sc-fMiknA kYjcyo"
           href="http://example.com"
           rel="noreferrer noopener"
           target="_blank"
@@ -21314,7 +22032,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                     }
                   >
                     <span
-                      className="sc-caSCKo hfwTiY"
+                      className="sc-ksYbfQ gBbrTr"
                       disabled={false}
                       value=""
                     >
@@ -21322,7 +22040,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
                     </span>
                     <input
                       autoComplete={null}
-                      className="sc-gisBJw kWIEcJ"
+                      className="sc-hmzhuo hYYROn"
                       disabled={false}
                       name=""
                       onChange={[Function]}
@@ -21444,10 +22162,10 @@ exports[`Storyshots Screens/Data Lookup Home - French 1`] = `
       }
     >
       <div
-        className="sc-dVhcbM kYCrFn"
+        className="sc-TOsTZ jCOUic"
       >
         <a
-          className="sc-gipzik ihhQzV"
+          className="sc-fMiknA kYjcyo"
           href="http://example.com"
           rel="noreferrer noopener"
           target="_blank"
@@ -21643,7 +22361,7 @@ exports[`Storyshots Screens/Data Lookup Home - French 1`] = `
                       Écrivez-nous
                     </span>
                     <a
-                      className="sc-gipzik ihhQzV"
+                      className="sc-fMiknA kYjcyo"
                       href="http://example.com"
                       rel="noreferrer noopener"
                       target="_blank"
@@ -21746,10 +22464,10 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
       }
     >
       <div
-        className="sc-dVhcbM kYCrFn"
+        className="sc-TOsTZ jCOUic"
       >
         <a
-          className="sc-gipzik ihhQzV"
+          className="sc-fMiknA kYjcyo"
           href="http://example.com"
           rel="noreferrer noopener"
           target="_blank"
@@ -21945,7 +22663,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                       Write to us
                     </span>
                     <a
-                      className="sc-gipzik ihhQzV"
+                      className="sc-fMiknA kYjcyo"
                       href="http://example.com"
                       rel="noreferrer noopener"
                       target="_blank"
@@ -22101,7 +22819,7 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                   }
                 >
                   <span
-                    className="sc-caSCKo hfwTiY"
+                    className="sc-ksYbfQ gBbrTr"
                     disabled={false}
                     value=""
                   >
@@ -22109,7 +22827,7 @@ exports[`Storyshots Screens/Data Lookup Phone code - ERROR 1`] = `
                   </span>
                   <input
                     autoComplete={null}
-                    className="sc-gisBJw bKzqVX"
+                    className="sc-hmzhuo dAkydC"
                     disabled={false}
                     name=""
                     onChange={[Function]}
@@ -22327,7 +23045,7 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                   }
                 >
                   <span
-                    className="sc-caSCKo hfwTiY"
+                    className="sc-ksYbfQ gBbrTr"
                     disabled={false}
                     value=""
                   >
@@ -22335,7 +23053,7 @@ exports[`Storyshots Screens/Data Lookup Phone code 1`] = `
                   </span>
                   <input
                     autoComplete={null}
-                    className="sc-gisBJw kWIEcJ"
+                    className="sc-hmzhuo hYYROn"
                     disabled={false}
                     name=""
                     onChange={[Function]}
@@ -22589,7 +23307,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                     }
                   >
                     <span
-                      className="sc-caSCKo hfwTiY"
+                      className="sc-ksYbfQ gBbrTr"
                       disabled={false}
                       value=""
                     >
@@ -22597,7 +23315,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                     </span>
                     <input
                       autoComplete={null}
-                      className="sc-gisBJw bKzqVX"
+                      className="sc-hmzhuo dAkydC"
                       disabled={false}
                       name=""
                       onChange={[Function]}
@@ -22711,7 +23429,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                     }
                   >
                     <span
-                      className="sc-caSCKo hfwTiY"
+                      className="sc-ksYbfQ gBbrTr"
                       disabled={false}
                       value=""
                     >
@@ -22719,7 +23437,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                     </span>
                     <input
                       autoComplete={null}
-                      className="sc-gisBJw kWIEcJ"
+                      className="sc-hmzhuo hYYROn"
                       disabled={false}
                       name=""
                       onChange={[Function]}
@@ -22820,7 +23538,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                   className="StyledBox-sc-13pk1d4-0 Inob"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 cHlbAN sc-cHGsZl exEniT"
+                    className="StyledBox-sc-13pk1d4-0 cHlbAN sc-kvZOFW cJXomf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -22831,7 +23549,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                       }
                     >
                       <span
-                        className="sc-caSCKo hfwTiY"
+                        className="sc-ksYbfQ gBbrTr"
                         disabled={false}
                         value=""
                       >
@@ -22839,7 +23557,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw kWIEcJ"
+                        className="sc-hmzhuo hYYROn"
                         disabled={false}
                         name=""
                         onChange={[Function]}
@@ -22857,7 +23575,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                       }
                     >
                       <span
-                        className="sc-caSCKo hfwTiY"
+                        className="sc-ksYbfQ gBbrTr"
                         disabled={false}
                         value=""
                       >
@@ -22865,7 +23583,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw kWIEcJ"
+                        className="sc-hmzhuo hYYROn"
                         disabled={false}
                         name=""
                         onChange={[Function]}
@@ -22883,7 +23601,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                       }
                     >
                       <span
-                        className="sc-caSCKo hfwTiY"
+                        className="sc-ksYbfQ gBbrTr"
                         disabled={false}
                         value=""
                       >
@@ -22891,7 +23609,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw kWIEcJ"
+                        className="sc-hmzhuo hYYROn"
                         disabled={false}
                         name=""
                         onChange={[Function]}
@@ -23077,7 +23795,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                     }
                   >
                     <span
-                      className="sc-caSCKo hfwTiY"
+                      className="sc-ksYbfQ gBbrTr"
                       disabled={false}
                       value=""
                     >
@@ -23085,7 +23803,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                     </span>
                     <input
                       autoComplete={null}
-                      className="sc-gisBJw kWIEcJ"
+                      className="sc-hmzhuo hYYROn"
                       disabled={false}
                       name=""
                       onChange={[Function]}
@@ -23194,7 +23912,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                     }
                   >
                     <span
-                      className="sc-caSCKo hfwTiY"
+                      className="sc-ksYbfQ gBbrTr"
                       disabled={false}
                       value=""
                     >
@@ -23202,7 +23920,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                     </span>
                     <input
                       autoComplete={null}
-                      className="sc-gisBJw kWIEcJ"
+                      className="sc-hmzhuo hYYROn"
                       disabled={false}
                       name=""
                       onChange={[Function]}
@@ -23303,7 +24021,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                   className="StyledBox-sc-13pk1d4-0 Inob"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 cHlbAN sc-cHGsZl exEniT"
+                    className="StyledBox-sc-13pk1d4-0 cHlbAN sc-kvZOFW cJXomf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -23314,7 +24032,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo hfwTiY"
+                        className="sc-ksYbfQ gBbrTr"
                         disabled={false}
                         value=""
                       >
@@ -23322,7 +24040,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw kWIEcJ"
+                        className="sc-hmzhuo hYYROn"
                         disabled={false}
                         name=""
                         onChange={[Function]}
@@ -23340,7 +24058,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo hfwTiY"
+                        className="sc-ksYbfQ gBbrTr"
                         disabled={false}
                         value=""
                       >
@@ -23348,7 +24066,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw kWIEcJ"
+                        className="sc-hmzhuo hYYROn"
                         disabled={false}
                         name=""
                         onChange={[Function]}
@@ -23366,7 +24084,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo hfwTiY"
+                        className="sc-ksYbfQ gBbrTr"
                         disabled={false}
                         value=""
                       >
@@ -23374,7 +24092,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw kWIEcJ"
+                        className="sc-hmzhuo hYYROn"
                         disabled={false}
                         name=""
                         onChange={[Function]}
@@ -23555,7 +24273,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                     }
                   >
                     <span
-                      className="sc-caSCKo hfwTiY"
+                      className="sc-ksYbfQ gBbrTr"
                       disabled={false}
                       value=""
                     >
@@ -23563,7 +24281,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                     </span>
                     <input
                       autoComplete={null}
-                      className="sc-gisBJw kWIEcJ"
+                      className="sc-hmzhuo hYYROn"
                       disabled={false}
                       name=""
                       onChange={[Function]}
@@ -23672,7 +24390,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                     }
                   >
                     <span
-                      className="sc-caSCKo hfwTiY"
+                      className="sc-ksYbfQ gBbrTr"
                       disabled={false}
                       value=""
                     >
@@ -23680,7 +24398,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                     </span>
                     <input
                       autoComplete={null}
-                      className="sc-gisBJw kWIEcJ"
+                      className="sc-hmzhuo hYYROn"
                       disabled={false}
                       name=""
                       onChange={[Function]}
@@ -23781,7 +24499,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                   className="StyledBox-sc-13pk1d4-0 Inob"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 cHlbAN sc-cHGsZl exEniT"
+                    className="StyledBox-sc-13pk1d4-0 cHlbAN sc-kvZOFW cJXomf"
                   >
                     <div
                       className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -23792,7 +24510,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo hfwTiY"
+                        className="sc-ksYbfQ gBbrTr"
                         disabled={false}
                         value=""
                       >
@@ -23800,7 +24518,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw kWIEcJ"
+                        className="sc-hmzhuo hYYROn"
                         disabled={false}
                         name=""
                         onChange={[Function]}
@@ -23818,7 +24536,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo hfwTiY"
+                        className="sc-ksYbfQ gBbrTr"
                         disabled={false}
                         value=""
                       >
@@ -23826,7 +24544,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw kWIEcJ"
+                        className="sc-hmzhuo hYYROn"
                         disabled={false}
                         name=""
                         onChange={[Function]}
@@ -23844,7 +24562,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       }
                     >
                       <span
-                        className="sc-caSCKo hfwTiY"
+                        className="sc-ksYbfQ gBbrTr"
                         disabled={false}
                         value=""
                       >
@@ -23852,7 +24570,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                       </span>
                       <input
                         autoComplete={null}
-                        className="sc-gisBJw kWIEcJ"
+                        className="sc-hmzhuo hYYROn"
                         disabled={false}
                         name=""
                         onChange={[Function]}
@@ -24022,7 +24740,7 @@ exports[`Storyshots Screens/Data Lookup Select request type - preselected 1`] = 
                       >
                         <label
                           checked={false}
-                          className="sc-eqIVtm yMbEn"
+                          className="sc-kgAjT ebOPWj"
                           color="primary"
                           disabled={false}
                           onClick={[Function]}
@@ -24037,7 +24755,7 @@ exports[`Storyshots Screens/Data Lookup Select request type - preselected 1`] = 
                         >
                           <input
                             checked={false}
-                            className="sc-fAjcbJ bFkaBG"
+                            className="sc-cJSrbW kUtUfd"
                             disabled={false}
                             readOnly={false}
                             style={
@@ -24102,7 +24820,7 @@ exports[`Storyshots Screens/Data Lookup Select request type - preselected 1`] = 
                       >
                         <label
                           checked={false}
-                          className="sc-eqIVtm yMbEn"
+                          className="sc-kgAjT ebOPWj"
                           color="primary"
                           disabled={false}
                           onClick={[Function]}
@@ -24117,7 +24835,7 @@ exports[`Storyshots Screens/Data Lookup Select request type - preselected 1`] = 
                         >
                           <input
                             checked={false}
-                            className="sc-fAjcbJ bFkaBG"
+                            className="sc-cJSrbW kUtUfd"
                             disabled={false}
                             readOnly={false}
                             style={
@@ -24182,7 +24900,7 @@ exports[`Storyshots Screens/Data Lookup Select request type - preselected 1`] = 
                       >
                         <label
                           checked={true}
-                          className="sc-eqIVtm cNLDlY"
+                          className="sc-kgAjT hgzwkQ"
                           color="primary"
                           disabled={false}
                           onClick={[Function]}
@@ -24197,7 +24915,7 @@ exports[`Storyshots Screens/Data Lookup Select request type - preselected 1`] = 
                         >
                           <input
                             checked={true}
-                            className="sc-fAjcbJ bFkaBG"
+                            className="sc-cJSrbW kUtUfd"
                             disabled={false}
                             readOnly={false}
                             style={
@@ -24260,7 +24978,7 @@ exports[`Storyshots Screens/Data Lookup Select request type - preselected 1`] = 
                       >
                         <label
                           checked={false}
-                          className="sc-eqIVtm yMbEn"
+                          className="sc-kgAjT ebOPWj"
                           color="primary"
                           disabled={false}
                           onClick={[Function]}
@@ -24275,7 +24993,7 @@ exports[`Storyshots Screens/Data Lookup Select request type - preselected 1`] = 
                         >
                           <input
                             checked={false}
-                            className="sc-fAjcbJ bFkaBG"
+                            className="sc-cJSrbW kUtUfd"
                             disabled={false}
                             readOnly={false}
                             style={
@@ -24477,7 +25195,7 @@ exports[`Storyshots Screens/Data Lookup Select request type 1`] = `
                       >
                         <label
                           checked={false}
-                          className="sc-eqIVtm yMbEn"
+                          className="sc-kgAjT ebOPWj"
                           color="primary"
                           disabled={false}
                           onClick={[Function]}
@@ -24492,7 +25210,7 @@ exports[`Storyshots Screens/Data Lookup Select request type 1`] = `
                         >
                           <input
                             checked={false}
-                            className="sc-fAjcbJ bFkaBG"
+                            className="sc-cJSrbW kUtUfd"
                             disabled={false}
                             readOnly={false}
                             style={
@@ -24557,7 +25275,7 @@ exports[`Storyshots Screens/Data Lookup Select request type 1`] = `
                       >
                         <label
                           checked={false}
-                          className="sc-eqIVtm yMbEn"
+                          className="sc-kgAjT ebOPWj"
                           color="primary"
                           disabled={false}
                           onClick={[Function]}
@@ -24572,7 +25290,7 @@ exports[`Storyshots Screens/Data Lookup Select request type 1`] = `
                         >
                           <input
                             checked={false}
-                            className="sc-fAjcbJ bFkaBG"
+                            className="sc-cJSrbW kUtUfd"
                             disabled={false}
                             readOnly={false}
                             style={
@@ -24637,7 +25355,7 @@ exports[`Storyshots Screens/Data Lookup Select request type 1`] = `
                       >
                         <label
                           checked={false}
-                          className="sc-eqIVtm yMbEn"
+                          className="sc-kgAjT ebOPWj"
                           color="primary"
                           disabled={false}
                           onClick={[Function]}
@@ -24652,7 +25370,7 @@ exports[`Storyshots Screens/Data Lookup Select request type 1`] = `
                         >
                           <input
                             checked={false}
-                            className="sc-fAjcbJ bFkaBG"
+                            className="sc-cJSrbW kUtUfd"
                             disabled={false}
                             readOnly={false}
                             style={
@@ -24717,7 +25435,7 @@ exports[`Storyshots Screens/Data Lookup Select request type 1`] = `
                       >
                         <label
                           checked={false}
-                          className="sc-eqIVtm yMbEn"
+                          className="sc-kgAjT ebOPWj"
                           color="primary"
                           disabled={false}
                           onClick={[Function]}
@@ -24732,7 +25450,7 @@ exports[`Storyshots Screens/Data Lookup Select request type 1`] = `
                         >
                           <input
                             checked={false}
-                            className="sc-fAjcbJ bFkaBG"
+                            className="sc-cJSrbW kUtUfd"
                             disabled={false}
                             readOnly={false}
                             style={
@@ -24856,10 +25574,10 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
       }
     >
       <div
-        className="sc-dVhcbM kYCrFn"
+        className="sc-TOsTZ jCOUic"
       >
         <a
-          className="sc-gipzik ihhQzV"
+          className="sc-fMiknA kYjcyo"
           href="http://example.com"
           rel="noreferrer noopener"
           target="_blank"
@@ -24933,7 +25651,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                 className="StyledBox-sc-13pk1d4-0 jTdnxm"
               >
                 <a
-                  className="sc-gipzik ihhQzV"
+                  className="sc-fMiknA kYjcyo"
                   href="http://example.com"
                   style={
                     Object {
@@ -25027,10 +25745,10 @@ exports[`Storyshots Screens/Data Lookup Waiting room, but not that long 1`] = `
       }
     >
       <div
-        className="sc-dVhcbM kYCrFn"
+        className="sc-TOsTZ jCOUic"
       >
         <a
-          className="sc-gipzik ihhQzV"
+          className="sc-fMiknA kYjcyo"
           href="http://example.com"
           rel="noreferrer noopener"
           target="_blank"
@@ -25104,7 +25822,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room, but not that long 1`] = `
                 className="StyledBox-sc-13pk1d4-0 jTdnxm"
               >
                 <a
-                  className="sc-gipzik ihhQzV"
+                  className="sc-fMiknA kYjcyo"
                   href="http://example.com"
                   style={
                     Object {
@@ -25454,7 +26172,7 @@ exports[`Storyshots Screens/Data Upload Empty - Uploading 1`] = `
               >
                 <svg
                   aria-label="Update"
-                  className="StyledIcon-ofa7kd-0 UtMuI sc-ibxdXY hWLcod"
+                  className="StyledIcon-ofa7kd-0 UtMuI sc-bwCtUz kXhNVc"
                   viewBox="0 0 24 24"
                 >
                   <path
@@ -25857,13 +26575,13 @@ exports[`Storyshots Screens/Data Upload File Uploaded - Error 1`] = `
                       strokeWidth="2"
                     >
                       <circle
-                        className="sc-iQKALj iBhMj"
+                        className="sc-jhAzac gjuUGq"
                         cx="77"
                         cy="77"
                         r="72"
                       />
                       <circle
-                        className="sc-bwCtUz eZZcLa"
+                        className="sc-fBuWsC fLIGCv"
                         cx="77"
                         cy="77"
                         fill="#1a7bff"
@@ -25871,7 +26589,7 @@ exports[`Storyshots Screens/Data Upload File Uploaded - Error 1`] = `
                         r="72"
                       />
                       <polyline
-                        className="sc-RefOD ebwrrY st0"
+                        className="sc-hzDkRC ksUDnX st0"
                         points="43.5,77.8 63.7,97.9 112.2,49.4 "
                         stroke="#fff"
                         strokeWidth="10"
@@ -25934,7 +26652,7 @@ exports[`Storyshots Screens/Data Upload File Uploaded - Error 1`] = `
                   • Last Modified
                    
                   <span
-                    className="sc-kPVwWT jGBIpV"
+                    className="sc-bRBYWo ldeCYN"
                   >
                     1/1/1970, 12:00:00 AM
                   </span>
@@ -25948,7 +26666,7 @@ exports[`Storyshots Screens/Data Upload File Uploaded - Error 1`] = `
                   • Uploaded At
                    
                   <span
-                    className="sc-kPVwWT jGBIpV"
+                    className="sc-bRBYWo ldeCYN"
                   >
                     Invalid Date
                   </span>
@@ -25961,7 +26679,7 @@ exports[`Storyshots Screens/Data Upload File Uploaded - Error 1`] = `
                 >
                   • Content Type 
                   <span
-                    className="sc-kPVwWT jGBIpV"
+                    className="sc-bRBYWo ldeCYN"
                   >
                     application/json
                   </span>
@@ -25975,7 +26693,7 @@ exports[`Storyshots Screens/Data Upload File Uploaded - Error 1`] = `
                   • SHA512
                    
                   <span
-                    className="sc-kPVwWT jGBIpV"
+                    className="sc-bRBYWo ldeCYN"
                     style={
                       Object {
                         "lineHeight": "1.8rem",
@@ -26116,13 +26834,13 @@ exports[`Storyshots Screens/Data Upload File Uploaded 1`] = `
                       strokeWidth="2"
                     >
                       <circle
-                        className="sc-iQKALj iBhMj"
+                        className="sc-jhAzac gjuUGq"
                         cx="77"
                         cy="77"
                         r="72"
                       />
                       <circle
-                        className="sc-bwCtUz eZZcLa"
+                        className="sc-fBuWsC fLIGCv"
                         cx="77"
                         cy="77"
                         fill="#1a7bff"
@@ -26130,7 +26848,7 @@ exports[`Storyshots Screens/Data Upload File Uploaded 1`] = `
                         r="72"
                       />
                       <polyline
-                        className="sc-RefOD ebwrrY st0"
+                        className="sc-hzDkRC ksUDnX st0"
                         points="43.5,77.8 63.7,97.9 112.2,49.4 "
                         stroke="#fff"
                         strokeWidth="10"
@@ -26193,7 +26911,7 @@ exports[`Storyshots Screens/Data Upload File Uploaded 1`] = `
                   • Last Modified
                    
                   <span
-                    className="sc-kPVwWT jGBIpV"
+                    className="sc-bRBYWo ldeCYN"
                   >
                     1/1/1970, 12:00:00 AM
                   </span>
@@ -26207,7 +26925,7 @@ exports[`Storyshots Screens/Data Upload File Uploaded 1`] = `
                   • Uploaded At
                    
                   <span
-                    className="sc-kPVwWT jGBIpV"
+                    className="sc-bRBYWo ldeCYN"
                   >
                     Invalid Date
                   </span>
@@ -26220,7 +26938,7 @@ exports[`Storyshots Screens/Data Upload File Uploaded 1`] = `
                 >
                   • Content Type 
                   <span
-                    className="sc-kPVwWT jGBIpV"
+                    className="sc-bRBYWo ldeCYN"
                   >
                     application/json
                   </span>
@@ -26234,7 +26952,7 @@ exports[`Storyshots Screens/Data Upload File Uploaded 1`] = `
                   • SHA512
                    
                   <span
-                    className="sc-kPVwWT jGBIpV"
+                    className="sc-bRBYWo ldeCYN"
                     style={
                       Object {
                         "lineHeight": "1.8rem",
@@ -26405,7 +27123,7 @@ exports[`Storyshots Screens/Identity unverified 1`] = `
                     className="StyledBox-sc-13pk1d4-0 fyaTOO"
                   >
                     <span
-                      className="StyledText-sc-1sadyjn-0 cQJFrj sc-fMiknA eCevMs"
+                      className="StyledText-sc-1sadyjn-0 cQJFrj sc-cHGsZl tpHvv"
                       size="large"
                     >
                       Joe Leclodo
@@ -26639,7 +27357,7 @@ exports[`Storyshots Screens/Identity verified 1`] = `
                     className="StyledBox-sc-13pk1d4-0 fyaTOO"
                   >
                     <span
-                      className="StyledText-sc-1sadyjn-0 cQJFrj sc-fMiknA eCevMs"
+                      className="StyledText-sc-1sadyjn-0 cQJFrj sc-cHGsZl tpHvv"
                       size="large"
                     >
                       Joe Leclodo

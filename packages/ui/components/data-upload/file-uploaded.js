@@ -53,7 +53,7 @@ const ColoredCircle = styled.circle`
   animation: ${colorKeyFrames} 0.6s ease-in-out 0.7s backwards;
 `;
 
-const SuccessCheckmark = () => {
+export const SuccessCheckmark = () => {
   const {global: globalTheme} = useContext(ThemeContext);
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="154px" height="154px">
