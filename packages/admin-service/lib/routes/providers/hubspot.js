@@ -52,6 +52,9 @@ router
           ...company,
           apiSettings: newApiSettings,
         },
+        {
+          correlationId: req.traceId,
+        },
       );
       await runWaitingActions(companyId, requestType);
 

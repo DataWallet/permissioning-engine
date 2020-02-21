@@ -5,7 +5,12 @@ import {items, validSettings} from '@datawallet/common/shared/checklist';
 import {updateSettings, findById} from '../models/company';
 import jwtAuthenticate from '../utils/jwt-authenticate';
 
-export async function handleChecklistItems(companyId, oldCompany, newCompany) {
+export async function handleChecklistItems(
+  companyId,
+  oldCompany,
+  newCompany,
+  {correlationId},
+) {
   const {
     settings: oldSettings,
     personalization: oldPersonalization,
@@ -58,9 +63,16 @@ export async function handleChecklistItems(companyId, oldCompany, newCompany) {
   const totalDaysExtended = newlyDoneItems
     .map(({trialDaysEarned}) => trialDaysEarned)
     .reduce((acc, curr) => acc + curr, 0);
+  if (totalDaysExtended === 0) {
+    return;
+  }
 
   await send(
-    ExtendTrial.serialize({id: newCompany.id, days: totalDaysExtended}),
+    ExtendTrial.serialize({
+      id: newCompany.id,
+      days: totalDaysExtended,
+      correlationId,
+    }),
   );
 }
 
@@ -88,7 +100,9 @@ router.use(jwtAuthenticate).post('/:itemId', async (req, res) => {
     },
   });
 
-  await handleChecklistItems(companyId, company, newCompany);
+  await handleChecklistItems(companyId, company, newCompany, {
+    correlationId: req.traceId,
+  });
   res.json(newCompany);
 });
 
