@@ -66,8 +66,11 @@ function getPaymentMethods(customerId) {
 
 export async function sync() {
   await withTransaction(async tx => {
-    await tx(`TRUNCATE TABLE ${schema}stripe_customers CASCADE`);
-    await tx(`TRUNCATE TABLE ${schema}plans CASCADE`);
+    await tx(`TRUNCATE TABLE ${schema}payment_methods`);
+    await tx(`TRUNCATE TABLE ${schema}subscriptions`);
+    await tx(`TRUNCATE TABLE ${schema}plans`);
+    await tx(`TRUNCATE TABLE ${schema}companies`);
+    await tx(`TRUNCATE TABLE ${schema}stripe_customers`);
 
     const plans = await getPlans();
     debug(plans);

@@ -10,8 +10,6 @@ CREATE TABLE ${schema}companies (
   id uuid PRIMARY KEY,
 
   stripe_customer_id VARCHAR(256)
-  REFERENCES ${schema}stripe_customers(id)
-  ON DELETE CASCADE
 );
 
 CREATE INDEX ON ${schema}companies(stripe_customer_id);
@@ -42,15 +40,9 @@ CREATE TYPE ${schema}subscription_status AS ENUM (
 CREATE TABLE ${schema}subscriptions (
   id VARCHAR(256) PRIMARY KEY,
 
-  stripe_customer_id VARCHAR(256)
-  NOT NULL
-  REFERENCES ${schema}stripe_customers(id)
-  ON DELETE CASCADE,
+  stripe_customer_id VARCHAR(256) NOT NULL,
 
-  plan_id VARCHAR(256)
-  NOT NULL
-  REFERENCES ${schema}plans(id)
-  ON DELETE RESTRICT,
+  plan_id VARCHAR(256) NOT NULL,
 
   status ${schema}subscription_status NOT NULL,
   trial_end TIMESTAMP WITH TIME ZONE NOT NULL,
@@ -73,10 +65,7 @@ CREATE TYPE ${schema}payment_method_type AS ENUM (
 CREATE TABLE ${schema}payment_methods (
   id VARCHAR(256) PRIMARY KEY,
 
-  stripe_customer_id VARCHAR(256)
-  NOT NULL
-  REFERENCES ${schema}stripe_customers(id)
-  ON DELETE CASCADE,
+  stripe_customer_id VARCHAR(256) NOT NULL,
 
   billing_details JSONB,
   type ${schema}payment_method_type NOT NULL,
