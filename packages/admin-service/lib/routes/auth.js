@@ -292,8 +292,9 @@ router.post('/join', async (req, res) => {
   if (isFirstUser) {
     // user has just registered a company
     sendNewCompanyVerifiedPromise = send(
-      NewCompanyVerified({
+      NewCompanyVerified.serialize({
         id: user.companyId,
+        email: user.email,
         correlationId: req.traceId,
       }),
     );

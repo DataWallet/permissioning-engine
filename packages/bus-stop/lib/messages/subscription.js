@@ -28,13 +28,20 @@ const updateSubscriptionSchema = {
 
 export const NewSubscription = {
   /**
-   * @typedef {{ companyId: string, stripeSubscriptionId: string, stripeCustomerId: string, status: string }} NewSubscription
+   * @typedef {{ companyId: string, planId: string, status: string }} NewSubscription
    *
    * @param { NewSubscription & {correlationId: string} } param0
    *
    * @returns {{topic: string, body: NewSubscription, correlationId: string}}
    */
-  serialize: ({companyId, correlationId, planId, status}) => {
+  serialize: ({
+    companyId,
+    correlationId,
+    planId,
+    status,
+    stripeCustomerId,
+    stripeSubscriptionId,
+  }) => {
     return {
       topic: NEW_SUBSCRIPTION,
       correlationId,
@@ -42,12 +49,16 @@ export const NewSubscription = {
         companyId,
         planId,
         status,
+        stripeCustomerId,
+        stripeSubscriptionId,
       },
     };
   },
 
-  parse: ({body: {companyId, status, planId}}) => {
-    return {companyId, status, planId};
+  parse: ({
+    body: {companyId, status, planId, stripeCustomerId, stripeSubscriptionId},
+  }) => {
+    return {companyId, status, planId, stripeCustomerId, stripeSubscriptionId};
   },
 
   validate: validatorFactory(newSubscriptionSchema),

@@ -26,7 +26,7 @@ export const postgresSchema = 'stripe_service.';
 
 export const plaid = new PlaidClient(
   process.env.PLAID_CLIENT_ID,
-  process.env.PLAID_SECRET_KEY,
+  process.env.PLAID_SECRET,
   process.env.PLAID_PUBLIC_KEY,
   isProduction // eslint-disable-line
     ? environments.production

@@ -67,7 +67,7 @@ export async function countUsersById(companyId) {
     [companyId],
   );
 
-  return result.rows[0];
+  return Number(result.rows[0].count);
 }
 
 export async function updatePersonalization(companyId, json) {

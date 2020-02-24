@@ -42,8 +42,9 @@ export default async function handleNewCompanyVerified(
     await send(
       NewSubscription.serialize({
         companyId: id,
-        stripeCustomerId: customer.id,
+        planId: planIds.tierOne,
         stripeSubscriptionId: subscription.id,
+        stripeCustomerId: customer.id,
         status: 'trialing',
       }),
     );
