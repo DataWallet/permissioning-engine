@@ -3,7 +3,7 @@ import {
   STRIPE_SERVICE_URL,
 } from '@datawallet/constants/urls';
 
-const STRIPE_ROUTES = ['subscription', 'payment_methods', 'plaid'];
+const STRIPE_ROUTES = ['subscription', 'payment_methods', 'plaid', 'sources'];
 
 export default function fetch(url, args) {
   const trimmedUrl = url.charAt(0) === '/' ? url.substring(1) : url;

@@ -1,7 +1,7 @@
 import React, {useEffect, useState, useCallback} from 'react';
 import Button from '@datawallet/ui/components/button';
 import FormattedText from '@datawallet/ui/components/formatted-text';
-import {Box, Tab, Tabs} from 'grommet';
+import {Box, Tab, Tabs, Text} from 'grommet';
 import {Checkmark} from 'grommet-icons';
 import CardForm from '@datawallet/ui/screens/admin/billing-settings/card-form';
 import Spinner from '@datawallet/ui/components/spinner';
@@ -21,7 +21,12 @@ const STATES = {
 function PaymentForm() {
   const {fetch} = Authentication.useContainer();
   const {company, fetchCompany} = Company.useContainer();
-  const {fetchSubscription} = Subscription.useContainer();
+  const {
+    fetchSubscription,
+    fetchSource,
+    source,
+    deleteSource,
+  } = Subscription.useContainer();
   const [paymentMethodId, setPaymentMethodId] = useState(null);
   const [formState, setFormState] = useState(STATES.FORM);
 
@@ -30,6 +35,10 @@ function PaymentForm() {
       fetchCompany();
     }
   }, [fetchCompany, company]);
+
+  useEffect(() => {
+    fetchSource();
+  }, [fetchSource]);
 
   const handleSubmit = async () => {
     setFormState(STATES.SUBMITTING);
@@ -63,7 +72,8 @@ function PaymentForm() {
           accountId,
         }),
       });
-      fetchSubscription();
+      await sleep(2000);
+      fetchSource();
     },
     onExit: () => {},
   });
@@ -129,17 +139,47 @@ function PaymentForm() {
         </Tab>
         <Tab title="Direct debit">
           <Box pad="medium" align="center">
-            <Button
-              primary
-              label={
-                <FormattedText
-                  id="dashboard.payment.direct-debit"
-                  defaultMessage="Pay with your bank"
-                  color="light-2"
-                />
-              }
-              onClick={() => plaidHandler.open()}
-            />
+            {source && (
+              <Box direction="row" gap="medium">
+                <Box>
+                  <Text>{source.bankName}</Text>
+                  <Text>{source.routingNumber}</Text>
+                  <Text>{source.last4}</Text>
+                  <Text>{source.status}</Text>
+                </Box>
+                <Box>
+                  <Button
+                    primary
+                    onClick={async () => {
+                      await deleteSource(source.id);
+                      await sleep(2000);
+                      fetchSource();
+                    }}
+                    label={
+                      <FormattedText
+                        id="dashboard.payment.remove-direct-debit"
+                        defaultMessage="Remove bank account"
+                        color="light-2"
+                      />
+                    }
+                  />
+                </Box>
+              </Box>
+            )}
+
+            {!source && (
+              <Button
+                primary
+                label={
+                  <FormattedText
+                    id="dashboard.payment.direct-debit"
+                    defaultMessage="Connect your bank account"
+                    color="light-2"
+                  />
+                }
+                onClick={() => plaidHandler.open()}
+              />
+            )}
           </Box>
         </Tab>
       </Tabs>

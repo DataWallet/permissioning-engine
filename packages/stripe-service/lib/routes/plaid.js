@@ -11,25 +11,21 @@ router.use(jwtAuthenticate).post('/get_access_token', async (req, res) => {
     body: {publicToken, accountId},
   } = req;
 
-  const subscription = await Subscription.findByCompanyId(companyId);
+  const {stripeCustomerId} = await Subscription.findByCompanyId({companyId});
 
-  try {
-    const {access_token: accessToken} = await plaid.exchangePublicToken(
-      publicToken,
-    );
-    const {
-      stripe_bank_account_token: stripeToken,
-    } = await plaid.createStripeToken(accessToken, accountId);
+  const {access_token: accessToken} = await plaid.exchangePublicToken(
+    publicToken,
+  );
+  const {stripe_bank_account_token: source} = await plaid.createStripeToken(
+    accessToken,
+    accountId,
+  );
 
-    await stripe.charges.create({
-      amount: 65000,
-      currency: 'usd',
-      customer: subscription.stripeCustomerId,
-      source: stripeToken,
-    });
-  } catch (e) {
-    res.sendStatus(500);
-  }
+  await stripe.customers.createSource(stripeCustomerId, {
+    source,
+  });
+
+  res.sendStatus(204);
 });
 
 export default router;

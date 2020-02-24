@@ -31,11 +31,9 @@ createExpressApp({
     function rawBodyMiddleware(req, res, next) {
       let data = '';
       req.on('data', function onData(chunk) {
-        console.log('onData');
         data += chunk;
       });
       req.on('end', function onEnd() {
-        console.log('onEnd');
         req.rawBody = data;
         if (req.get('Content-Type') === 'application/json' && data.length > 0) {
           req.body = JSON.parse(data);

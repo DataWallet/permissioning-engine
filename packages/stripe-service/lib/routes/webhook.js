@@ -1,11 +1,12 @@
 import {Router} from 'express';
 // import {send} from '@datawallet/bus-stop';
-import {isProduction} from '@datawallet/constants/environment';
+import {isProduction, isDev} from '@datawallet/constants/environment';
 // import {UpdateSubscription} from '@datawallet/bus-stop/lib/messages/subscription';
 import {stripe} from '../config';
 import StripeCustomer from '../models/stripe-customer';
 import Plan from '../models/plan';
 import Subscription from '../models/subscription';
+import Source from '../models/source';
 import Company from '../models/company';
 
 const router = Router();
@@ -37,11 +38,15 @@ router.post('/', async (req, res) => {
   const signature = req.headers['stripe-signature'];
 
   try {
-    event = stripe.webhooks.constructEvent(
-      req.rawBody,
-      signature,
-      STRIPE_WEBHOOK_SECRET,
-    );
+    if (isDev) {
+      event = JSON.parse(req.rawBody);
+    } else {
+      event = stripe.webhooks.constructEvent(
+        req.rawBody,
+        signature,
+        STRIPE_WEBHOOK_SECRET,
+      );
+    }
   } catch (err) {
     console.error(`Webhook signature verification failed.`, err);
     return res.sendStatus(403);
@@ -106,6 +111,26 @@ router.post('/', async (req, res) => {
     //   break;
     // }
     // handler for event type not implemented
+    case 'customer.source.created':
+      await Source.create(Source.fromStripe(dataObject));
+      break;
+    case 'customer.source.deleted':
+      await Source.del(Source.fromStripe(dataObject));
+      break;
+
+    case 'payment_method.attached':
+    case 'invoiceitem.created':
+    case 'invoiceitem.updated':
+    case 'invoice.created':
+    case 'invoice.payment_succeeded':
+    case 'invoice.updated':
+    case 'invoice.finalized':
+    case 'payment_intent.created':
+    case 'payment_intent.succeeded':
+    case 'charge.succeeded': {
+      break;
+    }
+
     default:
       return res.status(501).end();
   }
