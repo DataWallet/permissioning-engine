@@ -32,7 +32,6 @@ const Form = styled.form`
     -ms-flex: 1;
     flex: 1;
     font-size: 16px;
-    height: 19px;
     font-weight: 400;
     padding-top: 29px;
     padding-bottom: 16px;
@@ -124,8 +123,6 @@ function CardForm({elements, stripe, onChange}) {
           complete: paymentMethod && !error,
         });
       });
-    } else {
-      onChange(payload);
     }
   }, [
     cardHolder,
@@ -140,7 +137,7 @@ function CardForm({elements, stripe, onChange}) {
 
   return (
     <Form onSubmit={handleSubmit} ready={ready}>
-      <Box pad={{horizontal: 'large', vertical: 'large'}} gap="large">
+      <Box gap="large">
         <Field>
           <FormField
             placeholder="Card Holder"
