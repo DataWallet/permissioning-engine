@@ -99,6 +99,7 @@ storiesOf('Screens/Admin/Versions', module)
           render={() => (
             <DraftDiff
               onInputChange={action('change')}
+              pauseTour={action('pause')}
               description="Description"
               diff={{
                 useCases: [],
@@ -123,6 +124,7 @@ storiesOf('Screens/Admin/Versions', module)
           render={() => (
             <DraftDiff
               onInputChange={action('change')}
+              pauseTour={action('pause')}
               description="Description"
               diff={draftDiff}
               businessCategories={[]}

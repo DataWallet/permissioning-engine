@@ -1,4 +1,5 @@
 import React from 'react';
+import {action} from '@storybook/addon-actions';
 import StoryRouter from 'storybook-react-router';
 import Container from '@datawallet/ui/components/container';
 import {storiesOf} from '@storybook/react';
@@ -11,6 +12,8 @@ storiesOf('Components/Dashboard/Checklist', module)
     <Container boxBackground="light-2" theme={theme}>
       <Layout
         email="steve@storybook.com"
+        showTour={false}
+        startTour={action('start')}
         company={{
           id: 'x',
           name: 'Storybook Corp',

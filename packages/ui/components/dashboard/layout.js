@@ -214,10 +214,8 @@ Layout.propTypes = {
   children: node.isRequired,
   company: any, // eslint-disable-line
   companyApiSettings: any, // eslint-disable-line
-  onDisabledItemClick: func,
   hasViewedDevelopersPage: bool,
-  companyPlan: string.isRequired,
-  onDisabledItemClick: func.isRequired,
+  onDisabledItemClick: func,
   showTour: bool.isRequired,
   startTour: func.isRequired,
 };
