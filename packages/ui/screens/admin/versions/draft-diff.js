@@ -40,7 +40,7 @@ export default function Diff({
   onDeployClick,
   deploying,
   ready,
-  setTourOpen,
+  pauseTour,
 }) {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [password, setPassword] = useState('');
@@ -162,7 +162,7 @@ export default function Diff({
                 />
               }
               onClick={() => {
-                setTourOpen(false);
+                pauseTour();
                 setShowConfirmModal(true);
               }}
             />
@@ -333,7 +333,7 @@ Diff.propTypes = {
   businessCategories: PropTypes.arrayOf(PropTypes.object).isRequired,
   onInputChange: PropTypes.func.isRequired,
   onDeployClick: PropTypes.func.isRequired,
+  pauseTour: PropTypes.func.isRequired,
   deploying: PropTypes.bool,
   ready: PropTypes.bool,
-  setTourOpen: PropTypes.func.isRequired,
 };

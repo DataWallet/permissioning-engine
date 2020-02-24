@@ -10,7 +10,6 @@ import Versions from '@datawallet/ui/screens/admin/versions';
 import Content from '@datawallet/ui/components/dashboard/content';
 import ListView from '@datawallet/ui/screens/admin/versions/list-view';
 import Deploy from '@datawallet/ui/screens/admin/versions/draft-diff';
-import {ONBOARDING_ENDED_MODAL} from '@datawallet/constants/onboarding';
 
 import {objectDiff, genericDiff} from '../../utils/versions-diff';
 
@@ -23,6 +22,7 @@ import BusinessCategories from '../../state/business-categories';
 import DataDisplayOrder from '../../state/data-display-order';
 import DraftState from '../../state/draft';
 import Notification from '../../state/notifications';
+import OnboardingState from '../../state/onboarding';
 
 const DEFAULT_FORM = {description: ''};
 const DEFAULT_DIFF = {
@@ -35,14 +35,8 @@ const DEFAULT_DIFF = {
 };
 
 const DEFAULT_DRAFT_JSON = {};
-function DeployContainer({
-  match: {params},
-  history: {push: redirect},
-  setOnBoardingStep,
-  setTourOpen,
-  setTourEndedModal,
-  tourEnded,
-}) {
+function DeployContainer({match: {params}, history: {push: redirect}}) {
+  const {tourEnded, endTour, pauseTour} = OnboardingState.useContainer();
   const {notify} = Notification.useContainer();
   const {company} = Company.useContainer();
   const {categories, fetchCategories} = UseCaseCategories.useContainer();
@@ -287,11 +281,7 @@ function DeployContainer({
     });
     setForm(DEFAULT_FORM);
     if (!tourEnded) {
-      localStorage.setItem(ONBOARDING_ENDED_MODAL, true);
-      setOnBoardingStep(9);
-      setTourEndedModal(true);
-      setTourOpen(false);
-      redirect('/settings/developers/snippet');
+      endTour();
     } else {
       redirect('/deploy/versions', {tab: 'versions'});
       notify({message: 'Deployment is in progress!', type: 'SUCCESS'});
@@ -323,7 +313,7 @@ function DeployContainer({
         onDeployClick={onDeploy}
         deploying={fetchingDraft}
         ready={!fetchingEverything}
-        setTourOpen={setTourOpen}
+        pauseTour={pauseTour}
       />
     ),
     developers: () => null,

@@ -3,15 +3,12 @@ import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import Tour from 'reactour';
 import FormattedText from '../../formatted-text';
+import ChevronRight from '../../../svg/chevron-right.svg';
+import ChevronLeft from '../../../svg/chevron-left.svg';
 
 const ContentBox = ({text}) => (
   <Box width="90%">
-    <FormattedText
-      weight={500}
-      size="large"
-      id="on-boarding.content-title"
-      defaultMessage={text}
-    />
+    <FormattedText id="on-boarding.content-title" defaultMessage={text} />
   </Box>
 );
 
@@ -89,5 +86,22 @@ export const ONBOARDING_DEPLOY = {
 };
 
 export default function Onboarding(props) {
-  return <Tour showNavigation={false} {...props} />;
+  return (
+    <Tour
+      showCloseButton={false}
+      disableDotsNavigation
+      rounded={22}
+      nextButton={
+        <Box width="28px" height="28px">
+          <ChevronRight />
+        </Box>
+      }
+      prevButton={
+        <Box width="28px" height="28px">
+          <ChevronLeft />
+        </Box>
+      }
+      {...props}
+    />
+  );
 }
