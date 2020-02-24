@@ -90,7 +90,7 @@ export default function Onboarding(props) {
     <Tour
       showCloseButton={false}
       disableDotsNavigation
-      rounded={22}
+      rounded={18}
       nextButton={
         <Box width="28px" height="28px">
           <ChevronRight />
