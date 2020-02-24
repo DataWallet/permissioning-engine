@@ -274,7 +274,7 @@ function App({intl}) {
             <Redirect from="*" to="/request-log" />
           </Switch>
         )}
-        {Number(onBoardingStep) >= 0 && (
+        {tourOpen && (
           <Onboarding
             onRequestClose={pauseTour}
             isOpen={tourOpen}

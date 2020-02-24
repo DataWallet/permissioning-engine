@@ -13,6 +13,7 @@ import {
 import Company from '../state/company';
 import Authentication from '../state/authentication';
 import Notifications from '../state/notifications';
+import OnboardingState from '../state/onboarding';
 import * as integrationTypes from './providers';
 
 /**
@@ -54,12 +55,7 @@ const SECTIONS = {
   ],
 };
 
-export default function Integrations({
-  setOnBoardingStep,
-  setTourOpen,
-  setTourEndedModal,
-  onBoardingStep,
-}) {
+export default function Integrations() {
   const {pathname} = useLocation();
   const {session} = Authentication.useContainer();
   const {
@@ -69,6 +65,7 @@ export default function Integrations({
     fetchCompany,
   } = Company.useContainer();
   const {notify} = Notifications.useContainer();
+  const {nextStep} = OnboardingState.useContainer();
 
   useEffect(() => {
     fetchApiSettings();
@@ -86,8 +83,6 @@ export default function Integrations({
               baseURL="/integrations/requests"
               title="Data Requests"
               subtitle="Stay on top of your users' data download, deletion, and lookup requests."
-              setTourOpen={setTourOpen}
-              setOnBoardingStep={setOnBoardingStep}
               docLink="https://example.com/todo"
               rows={availableConfigurations
                 .map(config => ({
@@ -136,8 +131,7 @@ export default function Integrations({
                   company.activeThirdPartyAccounts.includes(integration)
                 }
                 onConnect={() => {
-                  setTourOpen(false);
-                  setOnBoardingStep(6);
+                  nextStep();
                   const redirectUrl = `${ADMIN_SERVICE_URL}/auth/${integrationType}/${config.apiName}`;
                   window.location.href = `${redirectUrl}?token=${session.token}`;
                 }}
@@ -166,10 +160,6 @@ export default function Integrations({
 
           return (
             <Container
-              setOnBoardingStep={setOnBoardingStep}
-              setTourOpen={setTourOpen}
-              setTourEndedModal={setTourEndedModal}
-              onBoardingStep={onBoardingStep}
               onSave={() =>
                 notify({
                   message: `${config.name} configuration updated successfully!`,
