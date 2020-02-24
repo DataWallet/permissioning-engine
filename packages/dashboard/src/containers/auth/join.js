@@ -50,6 +50,7 @@ export default function Join({
           const info = await getInfoWithInviteToken(inviteToken);
           setEmail(info.email);
           setCompanyName(info.companyName);
+          setName(info.name);
         } catch (e) {
           redirect('/login');
         }

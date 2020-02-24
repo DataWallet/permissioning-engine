@@ -235,6 +235,7 @@ router.get('/info/:confirmToken', async (req, res) => {
   res.json({
     email: user.email,
     companyName: company.name,
+    name: user.name,
   });
 });
 
@@ -267,7 +268,7 @@ router.post('/join', async (req, res) => {
 
   const allUsers = await getUsers(user.companyId);
   if (allUsers.length === 1) {
-    // user has just registerd a company
+    // user has just registered a company
     // send links to snippet, do not sell flow and DSR flow
     const doNotSellFlowUrl = `${NO_ACCOUNT_FRONT_END_URL}/sale?cid=${user.companyId}`;
     const dsrFlowUrl = `${NO_ACCOUNT_FRONT_END_URL}?cid=${user.companyId}`;

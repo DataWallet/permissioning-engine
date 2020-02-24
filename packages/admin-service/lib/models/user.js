@@ -208,21 +208,33 @@ export async function createUser({name, email, password, companyName, role}) {
  * email: string
  * companyId: string,
  * permissions: PermissionItem[]
+ * name?: string
  * }} param0
  */
-export async function createUnverifiedUser({email, companyId, permissions}) {
+export async function createUnverifiedUser({
+  email,
+  companyId,
+  permissions,
+  name,
+}) {
   return withTransaction(async transactionQuery => {
+    const params = [email, companyId];
+    if (name) {
+      params.push(name);
+    }
+
     const newUser = await transactionQuery(
       `
       INSERT INTO ${postgresSchema}users
-      (email, company_id)
+      (email, company_id ${name ? ', name' : ''})
       VALUES (
         $1,
         $2
+        ${name ? `, $3` : ''}
       )
       RETURNING *
       `,
-      [email, companyId],
+      params,
     ).then(result => user(result.rows[0]));
     await setPermissions(newUser.id, permissions, transactionQuery);
     return newUser;
