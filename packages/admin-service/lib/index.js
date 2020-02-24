@@ -22,7 +22,7 @@ const log = debug(`${serviceName}:index`);
 
 createExpressApp({
   serviceName,
-  frontendURL: server.frontendURL,
+  frontendURL: server.allowedOrigins,
   port: server.port,
   busMessagesHandlers: {
     [TOPICS.COSMOS_NEW_REQUEST_OK]: cosmosNewRequestOkHandler,

@@ -1,7 +1,8 @@
 import {readFileSync} from 'fs';
 import {resolve, join} from 'path';
 import dotenv from 'dotenv';
-import {isTest} from '@datawallet/constants/environment';
+import {isTest, isDev} from '@datawallet/constants/environment';
+import {DOMAIN} from '@datawallet/constants/urls';
 
 if (isTest) {
   dotenv.config({
@@ -50,6 +51,12 @@ export const server = {
   sessionSecret: process.env.SESSION_SECRET,
   backendURL: ADMIN_SERVICE_URL,
   frontendURL: DASHBOARD_FRONT_END_URL,
+  allowedOrigins: [
+    DASHBOARD_FRONT_END_URL,
+    ...(isDev
+      ? ['http://localhost:8000']
+      : [`https://${DOMAIN}.com`, `https://www.${DOMAIN}.com`]),
+  ],
 };
 
 export const leveldb = {
