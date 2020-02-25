@@ -9,6 +9,7 @@ import AnimatedCheckmark from '@datawallet/ui/components/animated-checkmark';
 import Company from '../state/company';
 import Authentication from '../state/authentication';
 import Subscription from '../state/subscription';
+import PaymentMethods from '../state/payment-methods';
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -27,6 +28,7 @@ function PaymentForm() {
     source,
     deleteSource,
   } = Subscription.useContainer();
+  const {fetchPaymentMethods} = PaymentMethods.useContainer();
   const [paymentMethodId, setPaymentMethodId] = useState(null);
   const [formState, setFormState] = useState(STATES.FORM);
 
@@ -56,6 +58,7 @@ function PaymentForm() {
 
     await sleep(1000);
     fetchSubscription();
+    fetchPaymentMethods();
   };
 
   const plaidHandler = window.Plaid.create({

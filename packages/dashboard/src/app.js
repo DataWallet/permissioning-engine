@@ -49,6 +49,7 @@ import PaymentForm from './containers/payment-form';
 
 import Versions from './containers/versions';
 import Subscription from './state/subscription';
+import PaymentMethods from './state/payment-methods';
 
 function App({intl}) {
   const {
@@ -77,6 +78,7 @@ function App({intl}) {
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
   const {subscription, fetchSubscription} = Subscription.useContainer();
+  const {paymentMethods, fetchPaymentMethods} = PaymentMethods.useContainer();
 
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
@@ -97,8 +99,9 @@ function App({intl}) {
     if (authenticated) {
       fetchUser();
       fetchSubscription();
+      fetchPaymentMethods();
     }
-  }, [authenticated, fetchUser, fetchSubscription]);
+  }, [authenticated, fetchUser, fetchSubscription, fetchPaymentMethods]);
 
   useEffect(() => {
     if (!company) {
@@ -222,9 +225,9 @@ function App({intl}) {
         {authenticated &&
           company &&
           subscription &&
-          subscription.status !== 'active' &&
           subscription.status !== 'trialing' &&
-          !subscription.paymentPending && (
+          paymentMethods &&
+          paymentMethods.length === 0 && (
             <SubscriptionUnpaidModal companyName={company.name}>
               <StripeProvider apiKey="pk_test_Ehd6IcDhcNX5gkZAlFtWSF1q00hlbzsi2m">
                 <StripeElements>

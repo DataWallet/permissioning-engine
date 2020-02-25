@@ -1,8 +1,10 @@
 import {Router} from 'express';
 import passport from 'passport';
+import {withTransaction} from '@datawallet/common/node/postgres/query';
 import Company from '../models/company';
 import {stripe} from '../config';
 import Subscription from '../models/subscription';
+import PaymentMethod from '../models/payment-method';
 
 const router = Router();
 
@@ -52,6 +54,49 @@ async function payLatestInvoice({stripeCustomerId}) {
     });
   });
 }
+
+function fetchPaymentMethods({stripeCustomerId}) {
+  return new Promise((resolve, reject) => {
+    stripe.paymentMethods.list(
+      {customer: stripeCustomerId, type: 'card'},
+      (err, paymentMethods) => {
+        if (err) {
+          reject(err);
+          return;
+        }
+        resolve(paymentMethods.data.map(PaymentMethod.fromStripe));
+      },
+    );
+  });
+}
+
+function getOrFetchPaymentMethods({companyId}) {
+  return withTransaction(async tx => {
+    const {stripeCustomerId} = await Company.findById(companyId, tx);
+
+    const fromDb = await PaymentMethod.findByStripeCustomerId({
+      stripeCustomerId,
+    });
+    if (fromDb.length > 0) {
+      return fromDb;
+    }
+
+    const fromStripe = await fetchPaymentMethods({stripeCustomerId});
+    return Promise.all(
+      fromStripe.map(paymentMethod => PaymentMethod.create(paymentMethod, tx)),
+    );
+  });
+}
+
+router.get(
+  '/',
+  passport.authenticate('jwt', {session: false}),
+  async (req, res) => {
+    const {companyId} = req.user;
+    const paymentMethods = await getOrFetchPaymentMethods({companyId});
+    res.json(paymentMethods);
+  },
+);
 
 router.post(
   '/',

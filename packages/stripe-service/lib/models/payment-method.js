@@ -63,6 +63,17 @@ async function create(
   return fromRow(result.rows[0]);
 }
 
-const PaymentMethod = {fromRow, fromStripe, create};
+async function findByStripeCustomerId(
+  {stripeCustomerId},
+  query = defaultQuery,
+) {
+  const result = await query(
+    `SELECT * FROM ${TABLE} WHERE stripe_customer_id = $1`,
+    [stripeCustomerId],
+  );
+  return result.rows.map(fromRow);
+}
+
+const PaymentMethod = {fromRow, fromStripe, create, findByStripeCustomerId};
 
 export default PaymentMethod;
