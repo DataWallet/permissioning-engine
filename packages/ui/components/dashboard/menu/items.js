@@ -49,6 +49,7 @@ export default function MenuItems({
   onDisabledItemClick,
   startTour,
   showTour,
+  tourEnded,
 }) {
   const {global: globalTheme} = useContext(ThemeContext);
   const img = globalTheme.brandSettings && globalTheme.brandSettings.logo.image;
@@ -134,7 +135,7 @@ export default function MenuItems({
           size === 'small' ? null : {position: 'fixed', bottom: 24, right: 24}
         }
       >
-        {showTour && (
+        {(showTour || tourEnded) && (
           <HelpBox
             background="light-1"
             round="10px"
@@ -148,7 +149,7 @@ export default function MenuItems({
               label={
                 <FormattedText
                   id="layout.start-tour"
-                  defaultMessage="Continue Tour"
+                  defaultMessage={!tourEnded ? 'Continue tour' : 'Retake tour'}
                 />
               }
             />
@@ -182,6 +183,7 @@ MenuItems.defaultProps = {
   companyName: '',
   items: [],
   onDisabledItemClick: () => {},
+  tourEnded: false,
 };
 MenuItems.propTypes = {
   size: string.isRequired,
@@ -192,4 +194,5 @@ MenuItems.propTypes = {
   onDisabledItemClick: func,
   startTour: func.isRequired,
   showTour: bool.isRequired,
+  tourEnded: bool,
 };

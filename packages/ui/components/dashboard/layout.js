@@ -20,6 +20,7 @@ export default function Layout({
   onDisabledItemClick,
   startTour,
   showTour,
+  tourEnded,
 }) {
   const {push: redirect} = useHistory();
 
@@ -52,6 +53,7 @@ export default function Layout({
         companyName={name}
         startTour={startTour}
         showTour={showTour}
+        tourEnded={tourEnded}
         items={[
           {
             to: '/request-log',
@@ -207,6 +209,7 @@ Layout.defaultProps = {
   companyApiSettings: {},
   hasViewedDevelopersPage: false,
   onDisabledItemClick: () => {},
+  tourEnded: false,
 };
 
 Layout.propTypes = {
@@ -218,4 +221,5 @@ Layout.propTypes = {
   onDisabledItemClick: func,
   showTour: bool.isRequired,
   startTour: func.isRequired,
+  tourEnded: bool,
 };

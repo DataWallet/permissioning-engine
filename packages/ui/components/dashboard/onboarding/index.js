@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import Tour from 'reactour';
+import Button from '../../button';
 import FormattedText from '../../formatted-text';
 import ChevronRight from '../../../svg/chevron-right.svg';
 import ChevronLeft from '../../../svg/chevron-left.svg';
@@ -14,6 +15,26 @@ const ContentBox = ({text}) => (
 
 ContentBox.propTypes = {
   text: PropTypes.string.isRequired,
+};
+
+const LastStep = ({onClick}) => (
+  <Box>
+    <Button
+      primary
+      onClick={onClick}
+      label={
+        <FormattedText
+          color="light-1"
+          id="on-boarding.last-step"
+          defaultMessage="Done"
+        />
+      }
+    />
+  </Box>
+);
+
+LastStep.propTypes = {
+  onClick: PropTypes.func.isRequired,
 };
 
 export const ONBOARDING_SETTINGS_STEP = {
@@ -85,12 +106,13 @@ export const ONBOARDING_DEPLOY = {
   redirect: '/deploy/new',
 };
 
-export default function Onboarding(props) {
+export default function Onboarding({endTour, ...props}) {
   return (
     <Tour
       showCloseButton={false}
       disableDotsNavigation
       rounded={18}
+      lastStepNextButton={<LastStep onClick={endTour} />}
       nextButton={
         <Box width="28px" height="28px">
           <ChevronRight />
@@ -105,3 +127,7 @@ export default function Onboarding(props) {
     />
   );
 }
+
+Onboarding.propTypes = {
+  endTour: PropTypes.func.isRequired,
+};

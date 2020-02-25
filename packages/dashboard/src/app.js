@@ -81,6 +81,7 @@ function App({intl}) {
     prevStep,
     startTour,
     pauseTour,
+    endTour,
     closeTourEndedModal,
     ONBOARDING_STEPS,
   } = OnboardingState.useContainer();
@@ -107,6 +108,7 @@ function App({intl}) {
           onDisabledItemClick={() => setShowUpgradeModal(true)}
           startTour={startTour}
           showTour={!tourEnded && !openTourEndedModal}
+          tourEnded={tourEnded}
         >
           <Component {...props} />
         </Layout>
@@ -284,6 +286,7 @@ function App({intl}) {
             startAt={onBoardingStep || 0}
             goToStep={onBoardingStep}
             disableInteraction={false}
+            endTour={endTour}
           />
         )}
       </Container>

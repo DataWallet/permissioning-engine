@@ -84,6 +84,8 @@ export function useOnboarding() {
     }
     if (!onBoardingStep) {
       setOnBoardingStep(0);
+      setTourEnded(false);
+      localStorage.setItem(ONBOARDING_ENDED, false);
     }
     setTimeout(() => setTourOpen(true), ONBOARDING_DELAY);
     localStorage.setItem(ONBOARDING_TOUR_OPEN, true);
@@ -91,10 +93,12 @@ export function useOnboarding() {
 
   const endTour = () => {
     localStorage.setItem(ONBOARDING_ENDED, true);
+    localStorage.setItem(ONBOARDING_STEP, null);
     localStorage.setItem(ONBOARDING_ENDED_MODAL, true);
     setTourEnded(true);
     setTourEndedModal(true);
     setTourOpen(false);
+    setOnBoardingStep(0);
     redirect('/settings/developers/snippet');
   };
 
