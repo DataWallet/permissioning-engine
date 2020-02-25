@@ -18,7 +18,7 @@ export const TRELLO_BOARD_LIST = [
     requestType: ACTIONS.DELETE,
   },
   {
-    id: '5e43cdb27cb10131c6f6bf4b',
+    id: '5e53fcc8da57777faf2c4bde',
     name: 'Do not sell requests',
     requestType: ACTIONS.DO_NOT_SELL,
   },

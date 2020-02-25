@@ -19,7 +19,7 @@ import {
   ONBOARDING_TOUR_OPEN,
 } from '@datawallet/constants/onboarding';
 
-const ONBOARDING_DELAY = 500;
+const ONBOARDING_DELAY = 1000;
 
 export function useOnboarding() {
   const {push: redirect} = useHistory();
@@ -29,6 +29,7 @@ export function useOnboarding() {
   const [onBoardingStep, setOnBoardingStep] = useState(
     localStorageStep ? Number(localStorageStep) : null,
   );
+  const [action, setAction] = useState(null);
   const [tourEnded, setTourEnded] = useState(
     // eslint-disable-next-line no-unneeded-ternary
     localStorage.getItem(ONBOARDING_ENDED) === 'true' ? true : false,
@@ -61,6 +62,7 @@ export function useOnboarding() {
       redirect(ONBOARDING_STEPS[next].redirect);
       setTimeout(() => setTourOpen(true), ONBOARDING_DELAY);
     }
+    setAction('NEXT');
   };
   const prevStep = () => {
     const prev = onBoardingStep - 1;
@@ -70,6 +72,7 @@ export function useOnboarding() {
       redirect(ONBOARDING_STEPS[prev].redirect);
       setTimeout(() => setTourOpen(true), ONBOARDING_DELAY);
     }
+    setAction('PREV');
   };
   const pauseTour = () => {
     setTourOpen(false);
@@ -120,6 +123,7 @@ export function useOnboarding() {
     pauseTour,
     startTour,
     endTour,
+    action,
     closeTourEndedModal,
     ONBOARDING_STEPS,
   };

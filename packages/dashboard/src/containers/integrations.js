@@ -65,7 +65,7 @@ export default function Integrations() {
     fetchCompany,
   } = Company.useContainer();
   const {notify} = Notifications.useContainer();
-  const {nextStep} = OnboardingState.useContainer();
+  const {nextStep, prevStep, action, tourOpen} = OnboardingState.useContainer();
 
   useEffect(() => {
     fetchApiSettings();
@@ -122,14 +122,19 @@ export default function Integrations() {
 
           const CONNECT_PATH = 'connect';
           if (requestType === CONNECT_PATH) {
+            const connected =
+              company &&
+              company.activeThirdPartyAccounts &&
+              company.activeThirdPartyAccounts.includes(integration);
+
+            if (connected && tourOpen) {
+              if (action === 'NEXT') nextStep();
+              else prevStep();
+            }
             return (
               <Connect
                 {...config}
-                connected={
-                  company &&
-                  company.activeThirdPartyAccounts &&
-                  company.activeThirdPartyAccounts.includes(integration)
-                }
+                connected={connected}
                 onConnect={() => {
                   nextStep();
                   const redirectUrl = `${ADMIN_SERVICE_URL}/auth/${integrationType}/${config.apiName}`;
@@ -157,7 +162,6 @@ export default function Integrations() {
           if (!Container) {
             throw new Error(`No container for provider ${config.apiName} yet`);
           }
-
           return (
             <Container
               onSave={() =>

@@ -37,7 +37,12 @@ function TrelloProvider({match: {params}, onSave, onRemove}) {
     createBoardFromTemplate,
     fetching,
   } = Trello.useContainer();
-  const {nextStep} = OnboardingState.useContainer();
+  const {
+    nextStep,
+    prevStep,
+    tourOpen,
+    action: tourAction,
+  } = OnboardingState.useContainer();
 
   const [selectedBoard, setSelectedBoard] = useState(null);
   const prevSelectedBoard = usePrevious(selectedBoard);
@@ -169,6 +174,13 @@ function TrelloProvider({match: {params}, onSave, onRemove}) {
   };
 
   const {Container, config, tabs} = trelloConfiguration[integrationType];
+  if (boards && boards.length > 0 && tourOpen) {
+    if (tourAction === 'NEXT') {
+      nextStep();
+    } else {
+      prevStep();
+    }
+  }
   return (
     <>
       {boards && boards.length === 0 && (
