@@ -34,7 +34,7 @@ export default async function handleNewCompanyVerified(
       customer: customer.id,
       items: [{plan: planIds.tierOne}],
       // trial_from_plan: true,
-      trial_end: Math.floor(new Date().getTime() / 1000) + 5,
+      trial_end: Math.floor(new Date().getTime() / 1000) + 15,
     });
 
     log.info(JSON.stringify(subscription, null, 2));
