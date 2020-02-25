@@ -13,6 +13,7 @@ export default function Menu({
   startTour,
   showTour,
   tourEnded,
+  tourOpen,
 }) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -48,6 +49,7 @@ export default function Menu({
             startTour={startTour}
             showTour={showTour}
             tourEnded={tourEnded}
+            tourOpen={tourOpen}
             size={size}
             email={email}
             companyName={companyName}
@@ -65,6 +67,7 @@ Menu.defaultProps = {
   items: MenuItems.defaultProps.items,
   onDisabledItemClick: MenuItems.defaultProps.onDisabledItemClick,
   tourEnded: false,
+  tourOpen: false,
 };
 
 Menu.propTypes = {
@@ -75,4 +78,5 @@ Menu.propTypes = {
   startTour: func.isRequired,
   showTour: bool.isRequired,
   tourEnded: bool,
+  tourOpen: bool,
 };

@@ -109,6 +109,7 @@ function App({intl}) {
           startTour={startTour}
           showTour={!tourEnded && !openTourEndedModal}
           tourEnded={tourEnded}
+          tourOpen={tourOpen}
         >
           <Component {...props} />
         </Layout>

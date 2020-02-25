@@ -21,6 +21,7 @@ export default function Layout({
   startTour,
   showTour,
   tourEnded,
+  tourOpen,
 }) {
   const {push: redirect} = useHistory();
 
@@ -54,6 +55,7 @@ export default function Layout({
         startTour={startTour}
         showTour={showTour}
         tourEnded={tourEnded}
+        tourOpen={tourOpen}
         items={[
           {
             to: '/request-log',
@@ -210,6 +212,7 @@ Layout.defaultProps = {
   hasViewedDevelopersPage: false,
   onDisabledItemClick: () => {},
   tourEnded: false,
+  tourOpen: false,
 };
 
 Layout.propTypes = {
@@ -222,4 +225,5 @@ Layout.propTypes = {
   showTour: bool.isRequired,
   startTour: func.isRequired,
   tourEnded: bool,
+  tourOpen: bool,
 };

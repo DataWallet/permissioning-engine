@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import Tour from 'reactour';
+import styled from 'styled-components';
 import Button from '../../button';
 import FormattedText from '../../formatted-text';
 import ChevronRight from '../../../svg/chevron-right.svg';
@@ -106,9 +107,15 @@ export const ONBOARDING_DEPLOY = {
   redirect: '/deploy/new',
 };
 
+const StyledTour = styled(Tour)`
+  nav {
+    flex-wrap: nowrap;
+  }
+`;
+
 export default function Onboarding({endTour, ...props}) {
   return (
-    <Tour
+    <StyledTour
       showCloseButton={false}
       disableDotsNavigation
       rounded={18}
