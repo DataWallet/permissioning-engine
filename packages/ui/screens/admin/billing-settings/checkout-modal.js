@@ -108,23 +108,28 @@ SelectTiers.propTypes = {
   }).isRequired,
 };
 
-const STEPS = {
-  CHOOSE_PLAN: 1,
-  CHOOSE_PAYMENT_AND_FILL: 2,
-  REVIEW_PLAN_AND_PAYMENT: 3,
-  PAYMENT_SCREEN: 4,
-};
+export const CHOOSE_PLAN = 1;
+export const CHOOSE_PAYMENT_AND_FILL = 2;
+export const REVIEW_PLAN_AND_PAYMENT = 3;
+export const PAYMENT_SCREEN = 4;
+
+const STEPS = [
+  CHOOSE_PLAN,
+  CHOOSE_PAYMENT_AND_FILL,
+  REVIEW_PLAN_AND_PAYMENT,
+  PAYMENT_SCREEN,
+];
 
 function stepToTitle(step, paymentMethod) {
   switch (step) {
-    case STEPS.CHOOSE_PLAN:
+    case CHOOSE_PLAN:
       return 'Choose a Plan';
-    case STEPS.CHOOSE_PAYMENT_AND_FILL:
+    case CHOOSE_PAYMENT_AND_FILL:
       if (paymentMethod === 'card') return 'Enter your Credit Card information';
       return 'Enter your Bank Account information';
-    case STEPS.REVIEW_PLAN_AND_PAYMENT:
+    case REVIEW_PLAN_AND_PAYMENT:
       return 'Review';
-    case STEPS.PAYMENT_SCREEN:
+    case PAYMENT_SCREEN:
       return 'Subscription confirmation';
     default:
       return '';
@@ -139,13 +144,13 @@ const PAYMENT_STATUSES = {
 
 function stepToContinueButtonText(step, paymentState) {
   switch (step) {
-    case STEPS.CHOOSE_PLAN:
+    case CHOOSE_PLAN:
       return 'Choose';
-    case STEPS.CHOOSE_PAYMENT_AND_FILL:
+    case CHOOSE_PAYMENT_AND_FILL:
       return 'Continue';
-    case STEPS.REVIEW_PLAN_AND_PAYMENT:
+    case REVIEW_PLAN_AND_PAYMENT:
       return 'Pay';
-    case STEPS.PAYMENT_SCREEN:
+    case PAYMENT_SCREEN:
       if (paymentState.status === PAYMENT_STATUSES.PENDING) {
         return 'Processing';
       }
@@ -155,7 +160,7 @@ function stepToContinueButtonText(step, paymentState) {
   }
 }
 
-function CheckoutModal({activePlanId, plans, onCheckout, onClose}) {
+function CheckoutModal({activePlanId, plans, onCheckout, onClose, allSteps}) {
   let defaultPlanName = PLAN_IDS.TIER_1;
   let defaultPlanPeriod = 'yearly';
   if (activePlanId) {
@@ -170,7 +175,7 @@ function CheckoutModal({activePlanId, plans, onCheckout, onClose}) {
     defaultPlanPeriod,
   );
   const [paymentType, setPaymentType] = useState('card');
-  const [currentStep, setCurrentStep] = useState(STEPS.CHOOSE_PLAN);
+  const [currentStep, setCurrentStep] = useState(allSteps[0]);
   const [cardState, setCardState] = useState({
     complete: false,
     error: null,
@@ -206,7 +211,7 @@ function CheckoutModal({activePlanId, plans, onCheckout, onClose}) {
       error: null,
       result: null,
     });
-    setCurrentStep(STEPS.PAYMENT_SCREEN);
+    setCurrentStep(PAYMENT_SCREEN);
 
     try {
       const subscription = await onCheckout({
@@ -237,22 +242,26 @@ function CheckoutModal({activePlanId, plans, onCheckout, onClose}) {
     plans,
   ]);
 
-  function handleStepChange(direction, step) {
+  const currentStepIndex = allSteps.indexOf(currentStep);
+
+  function handleStepChange(direction) {
     if (direction === 'next') {
-      if (step === STEPS.REVIEW_PLAN_AND_PAYMENT) {
+      if (currentStep === REVIEW_PLAN_AND_PAYMENT) {
         handlePayClick();
-      } else if (step === STEPS.PAYMENT_SCREEN) {
+      } else if (currentStep === PAYMENT_SCREEN) {
         onClose();
       } else {
-        setCurrentStep(step + 1);
+        setCurrentStep(allSteps[currentStepIndex + 1]);
       }
     } else if (direction === 'prev') {
-      if (step === STEPS.CHOOSE_PLAN) {
+      if (currentStep === CHOOSE_PLAN) {
         onClose();
-      } else if (step === STEPS.PAYMENT_SCREEN) {
-        setCurrentStep(1);
+      } else if (currentStep === PAYMENT_SCREEN) {
+        setCurrentStep(allSteps[0]);
+      } else if (currentStepIndex === 0) {
+        onClose();
       } else {
-        setCurrentStep(step - 1);
+        setCurrentStep(allSteps[currentStepIndex - 1]);
       }
     }
   }
@@ -262,17 +271,17 @@ function CheckoutModal({activePlanId, plans, onCheckout, onClose}) {
   }, [currentStep]);
 
   let canContinue = false;
-  if (currentStep === STEPS.CHOOSE_PLAN) {
+  if (currentStep === CHOOSE_PLAN) {
     canContinue =
       Boolean(selectedPlanName && selectedPlanPeriod) &&
       plans[fullPlanName].id !== activePlanId;
-  } else if (currentStep === STEPS.CHOOSE_PAYMENT_AND_FILL) {
+  } else if (currentStep === CHOOSE_PAYMENT_AND_FILL) {
     canContinue = Boolean(
       paymentType === 'card' ? cardState.complete : bankState.complete,
     );
-  } else if (currentStep === STEPS.REVIEW_PLAN_AND_PAYMENT) {
+  } else if (currentStep === REVIEW_PLAN_AND_PAYMENT) {
     canContinue = confirmedTermsAndConditions;
-  } else if (currentStep === STEPS.PAYMENT_SCREEN) {
+  } else if (currentStep === PAYMENT_SCREEN) {
     canContinue = paymentState.status === PAYMENT_STATUSES.SUCCESS;
   }
 
@@ -284,15 +293,15 @@ function CheckoutModal({activePlanId, plans, onCheckout, onClose}) {
       confirmText={stepToContinueButtonText(currentStep, paymentState)}
       ignoreOutClick
       disabled={!canContinue}
-      cancelText={currentStep > 1 ? 'Back' : 'Cancel'}
+      cancelText={currentStepIndex > 0 ? 'Back' : 'Cancel'}
       renderHeader={() =>
-        `${currentStep}. ${stepToTitle(currentStep, paymentType)}`
+        `${currentStepIndex + 1}. ${stepToTitle(currentStep, paymentType)}`
       }
       onClose={onClose}
-      onDismiss={() => handleStepChange('prev', currentStep)}
-      onConfirm={() => handleStepChange('next', currentStep)}
+      onDismiss={() => handleStepChange('prev')}
+      onConfirm={() => handleStepChange('next')}
       renderBody={() => {
-        if (currentStep === STEPS.CHOOSE_PLAN) {
+        if (currentStep === CHOOSE_PLAN) {
           return (
             <Box border={{side: 'top', color: 'light-3'}}>
               <SelectTiers
@@ -307,7 +316,7 @@ function CheckoutModal({activePlanId, plans, onCheckout, onClose}) {
           );
         }
 
-        if (currentStep === STEPS.CHOOSE_PAYMENT_AND_FILL) {
+        if (currentStep === CHOOSE_PAYMENT_AND_FILL) {
           return (
             <Box border={{side: 'top', color: 'light-3'}}>
               <TabWrapper>
@@ -371,7 +380,7 @@ function CheckoutModal({activePlanId, plans, onCheckout, onClose}) {
           );
         }
 
-        if (currentStep === STEPS.REVIEW_PLAN_AND_PAYMENT) {
+        if (currentStep === REVIEW_PLAN_AND_PAYMENT) {
           const periodWord =
             selectedPlanPeriod === 'yearly' ? 'ANNUALLY' : 'MONTHLY';
           const plan = plans[`${selectedPlanName}_${selectedPlanPeriod}`];
@@ -426,7 +435,7 @@ function CheckoutModal({activePlanId, plans, onCheckout, onClose}) {
           );
         }
 
-        if (currentStep === STEPS.PAYMENT_SCREEN) {
+        if (currentStep === PAYMENT_SCREEN) {
           if (paymentState.status === PAYMENT_STATUSES.PENDING) {
             return (
               <Box align="center" pad="xlarge" justify="center">
@@ -464,6 +473,7 @@ function CheckoutModal({activePlanId, plans, onCheckout, onClose}) {
 
 CheckoutModal.defaultProps = {
   activePlanId: null,
+  allSteps: STEPS,
 };
 
 CheckoutModal.propTypes = {
@@ -476,6 +486,7 @@ CheckoutModal.propTypes = {
     professional_monthly: PropTypes.shape(PlanProp),
     professional_yearly: PropTypes.shape(PlanProp),
   }).isRequired,
+  allSteps: PropTypes.arrayOf(PropTypes.oneOf(STEPS)),
 };
 
 export default CheckoutModal;

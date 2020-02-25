@@ -2,7 +2,13 @@ import React, {useState} from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import FormattedText from '../../../components/formatted-text';
-import CheckoutModal, {PlanProp} from './checkout-modal';
+import CheckoutModal, {
+  PlanProp,
+  CHOOSE_PLAN,
+  REVIEW_PLAN_AND_PAYMENT,
+  PAYMENT_SCREEN,
+  CHOOSE_PAYMENT_AND_FILL,
+} from './checkout-modal';
 import NotAllowed from './not-allowed';
 import Button from '../../../components/button';
 
@@ -69,7 +75,9 @@ function Active({
   plans,
   company,
 }) {
-  const [showCheckoutModal, setShowCheckoutModal] = useState(false);
+  const [showCheckoutModalWithSteps, setShowCheckoutModalWithSteps] = useState(
+    null,
+  );
   const {planId} = company;
   const [planFullName, plan] = Object.entries(plans).find(
     ([, {id}]) => id === planId,
@@ -97,13 +105,34 @@ function Active({
             />
           )}
           {isUserAllowedToEdit && (
-            <Box align="center">
+            <Box align="center" direction="row" gap="large" justify="center">
               <Button
-                onClick={() => setShowCheckoutModal(true)}
+                onClick={() =>
+                  setShowCheckoutModalWithSteps([
+                    CHOOSE_PLAN,
+                    REVIEW_PLAN_AND_PAYMENT,
+                    PAYMENT_SCREEN,
+                  ])
+                }
                 label={
                   <FormattedText
                     defaultMessage="Change plan"
-                    id="settings.billing.new-sub-btn"
+                    id="settings.billing.change-plan-btn"
+                  />
+                }
+              />
+              <Button
+                onClick={() =>
+                  setShowCheckoutModalWithSteps([
+                    CHOOSE_PAYMENT_AND_FILL,
+                    REVIEW_PLAN_AND_PAYMENT,
+                    PAYMENT_SCREEN,
+                  ])
+                }
+                label={
+                  <FormattedText
+                    defaultMessage="Update payment method"
+                    id="settings.billing.update-payment-method-btn"
                   />
                 }
               />
@@ -111,12 +140,13 @@ function Active({
           )}
         </Box>
       </Box>
-      {showCheckoutModal && (
+      {showCheckoutModalWithSteps && (
         <CheckoutModal
           activePlanId={planId}
-          onClose={() => setShowCheckoutModal(false)}
+          onClose={() => setShowCheckoutModalWithSteps(null)}
           plans={plans}
           onCheckout={onUpdateSubscription}
+          allSteps={showCheckoutModalWithSteps}
         />
       )}
     </>
