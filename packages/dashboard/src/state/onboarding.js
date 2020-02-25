@@ -20,6 +20,8 @@ import {
 } from '@datawallet/constants/onboarding';
 
 const ONBOARDING_DELAY = 1000;
+export const ONBOARDING_NEXT = 'NEXT';
+export const ONBOARDING_PREV = 'PREV';
 
 export function useOnboarding() {
   const {push: redirect} = useHistory();
@@ -62,7 +64,7 @@ export function useOnboarding() {
       redirect(ONBOARDING_STEPS[next].redirect);
       setTimeout(() => setTourOpen(true), ONBOARDING_DELAY);
     }
-    setAction('NEXT');
+    setAction(ONBOARDING_NEXT);
   };
   const prevStep = () => {
     const prev = onBoardingStep - 1;
@@ -72,7 +74,7 @@ export function useOnboarding() {
       redirect(ONBOARDING_STEPS[prev].redirect);
       setTimeout(() => setTourOpen(true), ONBOARDING_DELAY);
     }
-    setAction('PREV');
+    setAction(ONBOARDING_PREV);
   };
   const pauseTour = () => {
     setTourOpen(false);

@@ -13,7 +13,7 @@ import {
 import Company from '../state/company';
 import Authentication from '../state/authentication';
 import Notifications from '../state/notifications';
-import OnboardingState from '../state/onboarding';
+import OnboardingState, {ONBOARDING_NEXT} from '../state/onboarding';
 import * as integrationTypes from './providers';
 
 /**
@@ -101,6 +101,26 @@ export default function Integrations() {
                 }))
                 .sort((a, b) => Number(b.isConnected) - Number(a.isConnected))}
             />
+            <IntegrationContainer
+              baseURL="/integrations/permissions"
+              title="User Permissions"
+              subtitle="Get up to date user permissions for data uses."
+              docLink="https://example.com/todo"
+              rows={availablePermissionsConfigurations.map(config => ({
+                ...config,
+                activeItems: Object.keys(apiSettings[config.apiName] || {})
+                  .filter(x => SECTIONS.permissions.includes(x))
+                  .map(x => `${API_NAME[x]} Requests`),
+                expired:
+                  company &&
+                  company.expiredThirdPartyAccounts &&
+                  company.expiredThirdPartyAccounts.includes(config.apiName),
+                isConnected:
+                  company &&
+                  company.activeThirdPartyAccounts &&
+                  company.activeThirdPartyAccounts.includes(config.apiName),
+              }))}
+            />
           </>
         )}
       />
@@ -128,7 +148,7 @@ export default function Integrations() {
               company.activeThirdPartyAccounts.includes(integration);
 
             if (connected && tourOpen) {
-              if (action === 'NEXT') nextStep();
+              if (action === ONBOARDING_NEXT) nextStep();
               else prevStep();
             }
             return (

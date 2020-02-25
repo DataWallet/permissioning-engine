@@ -17,7 +17,7 @@ import {ONBOARDING_TRELLO_CREATE_BOARDS_STEP} from '@datawallet/ui/components/da
 import usePrevious from '@datawallet/ui/hooks/use-previous';
 import User from '../../state/user';
 import Trello from '../../state/providers/trello';
-import OnboardingState from '../../state/onboarding';
+import OnboardingState, {ONBOARDING_NEXT} from '../../state/onboarding';
 import {DATA_REQUESTS_INTEGRATIONS} from '../../utils/integrations';
 
 function TrelloProvider({match: {params}, onSave, onRemove}) {
@@ -175,7 +175,7 @@ function TrelloProvider({match: {params}, onSave, onRemove}) {
 
   const {Container, config, tabs} = trelloConfiguration[integrationType];
   if (boards && boards.length > 0 && tourOpen) {
-    if (tourAction === 'NEXT') {
+    if (tourAction === ONBOARDING_NEXT) {
       nextStep();
     } else {
       prevStep();
