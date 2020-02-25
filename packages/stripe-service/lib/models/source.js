@@ -17,6 +17,7 @@ function fromRow(row) {
     last4: row.last_4,
     routingNumber: row.routing_number,
     status: row.status,
+    paymentPending: row.payment_pending,
     createdAt: row.created_at,
     metadata: row.metadata,
   };
@@ -58,6 +59,21 @@ async function create(
       createdAt,
       metadata,
     ],
+  );
+
+  return fromRow(result.rows[0]);
+}
+
+async function updatePaymentPending(
+  {id, paymentPending},
+  query = defaultQuery,
+) {
+  const result = await query(
+    `   UPDATE ${TABLE}
+           SET payment_pending = $2
+         WHERE id = $1
+     RETURNING *`,
+    [id, paymentPending],
   );
 
   return fromRow(result.rows[0]);
@@ -125,6 +141,14 @@ async function findByCompanyId({companyId}, query = defaultQuery) {
   return fromRow(result.rows[0]);
 }
 
-const Source = {fromRow, fromStripe, create, update, findByCompanyId, del};
+const Source = {
+  fromRow,
+  fromStripe,
+  create,
+  update,
+  findByCompanyId,
+  del,
+  updatePaymentPending,
+};
 
 export default Source;

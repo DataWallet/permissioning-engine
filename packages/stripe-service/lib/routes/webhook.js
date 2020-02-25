@@ -99,17 +99,18 @@ router.post('/', async (req, res) => {
       await Subscription.del(Subscription.fromStripe(dataObject));
       break;
     }
-    // case 'customer.subscription.trial_will_end': {
-    //   console.log(JSON.stringify(dataObject, null, 2));
-    //   const parsed = parseSubscriptionEvent(dataObject);
-    //   await send(
-    //     UpdateSubscription.serialize({
-    //       ...parsed,
-    //       status: 'unpaid', // TODO remove me after demo
-    //     }),
-    //   );
-    //   break;
-    // }
+    case 'customer.subscription.trial_will_end': {
+      // TODO: send email to user
+      // console.log(JSON.stringify(dataObject, null, 2));
+      // const parsed = parseSubscriptionEvent(dataObject);
+      // await send(
+      //   UpdateSubscription.serialize({
+      //     ...parsed,
+      //     status: 'unpaid', // TODO remove me after demo
+      //   }),
+      // );
+      break;
+    }
     // handler for event type not implemented
     case 'customer.source.created':
       await Source.create(Source.fromStripe(dataObject));

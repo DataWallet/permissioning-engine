@@ -223,7 +223,8 @@ function App({intl}) {
           company &&
           subscription &&
           subscription.status !== 'active' &&
-          subscription.status !== 'trialing' && (
+          subscription.status !== 'trialing' &&
+          !subscription.paymentPending && (
             <SubscriptionUnpaidModal companyName={company.name}>
               <StripeProvider apiKey="pk_test_Ehd6IcDhcNX5gkZAlFtWSF1q00hlbzsi2m">
                 <StripeElements>

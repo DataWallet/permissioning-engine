@@ -18,6 +18,8 @@ CREATE TABLE ${schema}sources (
   routing_number TEXT,
   status ${schema}source_status NOT NULL,
 
+  payment_pending BOOLEAN DEFAULT FALSE,
+
   created_at TIMESTAMP WITH TIME ZONE NOT NULL,
 
   metadata JSONB

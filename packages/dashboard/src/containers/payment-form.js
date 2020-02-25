@@ -64,8 +64,9 @@ function PaymentForm() {
     apiVersion: 'v2',
     key: 'cf8130cd8cbe4f97c302157f841901',
     product: ['auth', 'transactions'],
-    onSuccess: async (publicToken, {account_id: accountId}) => {
-      await fetch('/plaid/get_access_token', {
+    onSuccess: async (publicToken, metadata) => {
+      const {account_id: accountId} = metadata;
+      await fetch('/sources', {
         method: 'POST',
         body: JSON.stringify({
           publicToken,
