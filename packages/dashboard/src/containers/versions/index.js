@@ -22,6 +22,7 @@ import BusinessCategories from '../../state/business-categories';
 import DataDisplayOrder from '../../state/data-display-order';
 import DraftState from '../../state/draft';
 import Notification from '../../state/notifications';
+import OnboardingState from '../../state/onboarding';
 
 const DEFAULT_FORM = {description: ''};
 const DEFAULT_DIFF = {
@@ -35,6 +36,7 @@ const DEFAULT_DIFF = {
 
 const DEFAULT_DRAFT_JSON = {};
 function DeployContainer({match: {params}, history: {push: redirect}}) {
+  const {tourEnded, nextStep, pauseTour} = OnboardingState.useContainer();
   const {notify} = Notification.useContainer();
   const {company} = Company.useContainer();
   const {categories, fetchCategories} = UseCaseCategories.useContainer();
@@ -278,8 +280,12 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
       draftDiff: diff,
     });
     setForm(DEFAULT_FORM);
-    redirect('/deploy/versions', {tab: 'versions'});
-    notify({message: 'Deployment is in progress!', type: 'SUCCESS'});
+    if (!tourEnded) {
+      nextStep();
+    } else {
+      redirect('/deploy/versions', {tab: 'versions'});
+      notify({message: 'Deployment is in progress!', type: 'SUCCESS'});
+    }
   };
 
   const handleVersionRestore = async ({password, id}) => {
@@ -307,6 +313,7 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
         onDeployClick={onDeploy}
         deploying={fetchingDraft}
         ready={!fetchingEverything}
+        pauseTour={pauseTour}
       />
     ),
     developers: () => null,

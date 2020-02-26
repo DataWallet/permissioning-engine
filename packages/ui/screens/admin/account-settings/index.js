@@ -5,6 +5,10 @@ import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
 import Content from '../../../components/permissioning-app/content';
 import RoundedBox from '../../../components/rounded-box';
+import {
+  ONBOARDING_SETTINGS_FORM_STEP,
+  ONBOARDING_SETTINGS_SAVE_STEP,
+} from '../../../components/dashboard/onboarding';
 import Form from './form';
 
 export default function AccountSettings({
@@ -17,6 +21,7 @@ export default function AccountSettings({
   return (
     <Content>
       <RoundedBox
+        className={ONBOARDING_SETTINGS_FORM_STEP.className}
         render={() => (
           <Box pad={{horizontal: 'large', vertical: 'large'}} gap="large">
             <Box direction="row" justify="between">
@@ -26,7 +31,10 @@ export default function AccountSettings({
                 size="xxlarge"
                 weight={500}
               />
-              <Box width="94px">
+              <Box
+                width="94px"
+                className={ONBOARDING_SETTINGS_SAVE_STEP.className}
+              >
                 <Button
                   primary
                   onClick={onSubmit}

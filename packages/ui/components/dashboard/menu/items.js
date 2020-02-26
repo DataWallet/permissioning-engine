@@ -1,17 +1,33 @@
 import React, {useContext} from 'react';
-import {func, string, arrayOf} from 'prop-types';
+import {func, string, arrayOf, bool} from 'prop-types';
 import styled from 'styled-components';
-import {Box, Button, ThemeContext, Image} from 'grommet';
+import {CircleInformation} from 'grommet-icons';
+import {Box, ThemeContext, Image, Button} from 'grommet';
 import MenuItem, {MenuLink} from './item';
 import MenuButton from './button';
 import FormattedText from '../../formatted-text';
 import ProfileButton from './profile-button';
 
+const InfoBadge = styled(CircleInformation)``;
+
 const HelpBox = styled(Box)`
   transition: background ease 0.3s;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
   &:hover {
     color: ${props => props.theme.global.colors['dark-1']};
     background: ${props => props.theme.global.colors['light-3']};
+  }
+  > ${InfoBadge} {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    height: 20px;
+    width: 20px;
+    border-radius: 100%;
+    stroke: ${props => props.theme.global.colors['light-1']};
+    path {
+      fill: ${props => props.theme.global.colors.alert};
+    }
   }
 `;
 
@@ -47,6 +63,10 @@ export default function MenuItems({
   companyName,
   items,
   onDisabledItemClick,
+  startTour,
+  showTour,
+  tourEnded,
+  tourOpen,
 }) {
   const {global: globalTheme} = useContext(ThemeContext);
   const img = globalTheme.brandSettings && globalTheme.brandSettings.logo.image;
@@ -105,6 +125,7 @@ export default function MenuItems({
           >
             {items.map(item => (
               <MenuItem
+                className={item.className}
                 key={item.to}
                 to={item.to}
                 {...item}
@@ -127,15 +148,44 @@ export default function MenuItems({
         </Box>
       </Box>
       <Box
-        style={
-          size === 'small' ? null : {position: 'fixed', bottom: 24, right: 24}
-        }
+        style={{
+          ...(size === 'small'
+            ? null
+            : {position: 'fixed', bottom: 24, right: 24}),
+          textAlign: 'center',
+        }}
+        width={64}
+        align="stretch"
+        gap="small"
       >
-        <HelpBox background="light-1" round="10px" width="64px" height="34px">
+        {(showTour || tourEnded) && (
+          <HelpBox
+            background="light-1"
+            round="10px"
+            pad={{vertical: 'xsmall', horizontal: 'small'}}
+          >
+            {!tourOpen && !tourEnded && <InfoBadge />}
+            <Button
+              plain
+              onClick={startTour}
+              label={
+                <FormattedText
+                  id="layout.start-tour"
+                  defaultMessage="Tutorial"
+                />
+              }
+            />
+          </HelpBox>
+        )}
+
+        <HelpBox
+          background="light-1"
+          round="10px"
+          pad={{vertical: 'xsmall', horizontal: 'small'}}
+        >
           <MenuLink to="/help">
             <Button
               plain
-              margin={{top: '8px', left: '16px'}}
               label={
                 <FormattedText
                   id="menu.help"
@@ -158,6 +208,8 @@ MenuItems.defaultProps = {
   companyName: '',
   items: [],
   onDisabledItemClick: () => {},
+  tourEnded: false,
+  tourOpen: false,
 };
 MenuItems.propTypes = {
   size: string.isRequired,
@@ -166,4 +218,8 @@ MenuItems.propTypes = {
   companyName: string,
   items: arrayOf(MenuItem.propTypes),
   onDisabledItemClick: func,
+  startTour: func.isRequired,
+  showTour: bool.isRequired,
+  tourEnded: bool,
+  tourOpen: bool,
 };

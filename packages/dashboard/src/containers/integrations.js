@@ -13,6 +13,7 @@ import {
 import Company from '../state/company';
 import Authentication from '../state/authentication';
 import Notifications from '../state/notifications';
+import OnboardingState, {ONBOARDING_NEXT} from '../state/onboarding';
 import * as integrationTypes from './providers';
 
 /**
@@ -64,6 +65,7 @@ export default function Integrations() {
     fetchCompany,
   } = Company.useContainer();
   const {notify} = Notifications.useContainer();
+  const {nextStep, prevStep, action, tourOpen} = OnboardingState.useContainer();
 
   useEffect(() => {
     fetchApiSettings();
@@ -77,26 +79,6 @@ export default function Integrations() {
         path="/integrations"
         render={() => (
           <>
-            <IntegrationContainer
-              baseURL="/integrations/permissions"
-              title="User Permissions"
-              subtitle="Get up to date user permissions for data uses."
-              docLink="https://example.com/todo"
-              rows={availablePermissionsConfigurations.map(config => ({
-                ...config,
-                activeItems: Object.keys(apiSettings[config.apiName] || {})
-                  .filter(x => SECTIONS.permissions.includes(x))
-                  .map(x => `${API_NAME[x]} Requests`),
-                expired:
-                  company &&
-                  company.expiredThirdPartyAccounts &&
-                  company.expiredThirdPartyAccounts.includes(config.apiName),
-                isConnected:
-                  company &&
-                  company.activeThirdPartyAccounts &&
-                  company.activeThirdPartyAccounts.includes(config.apiName),
-              }))}
-            />
             <IntegrationContainer
               baseURL="/integrations/requests"
               title="Data Requests"
@@ -119,6 +101,26 @@ export default function Integrations() {
                 }))
                 .sort((a, b) => Number(b.isConnected) - Number(a.isConnected))}
             />
+            <IntegrationContainer
+              baseURL="/integrations/permissions"
+              title="User Permissions"
+              subtitle="Get up to date user permissions for data uses."
+              docLink="https://example.com/todo"
+              rows={availablePermissionsConfigurations.map(config => ({
+                ...config,
+                activeItems: Object.keys(apiSettings[config.apiName] || {})
+                  .filter(x => SECTIONS.permissions.includes(x))
+                  .map(x => `${API_NAME[x]} Requests`),
+                expired:
+                  company &&
+                  company.expiredThirdPartyAccounts &&
+                  company.expiredThirdPartyAccounts.includes(config.apiName),
+                isConnected:
+                  company &&
+                  company.activeThirdPartyAccounts &&
+                  company.activeThirdPartyAccounts.includes(config.apiName),
+              }))}
+            />
           </>
         )}
       />
@@ -140,10 +142,21 @@ export default function Integrations() {
 
           const CONNECT_PATH = 'connect';
           if (requestType === CONNECT_PATH) {
+            const connected =
+              company &&
+              company.activeThirdPartyAccounts &&
+              company.activeThirdPartyAccounts.includes(integration);
+
+            if (connected && tourOpen) {
+              if (action === ONBOARDING_NEXT) nextStep();
+              else prevStep();
+            }
             return (
               <Connect
                 {...config}
+                connected={connected}
                 onConnect={() => {
+                  nextStep();
                   const redirectUrl = `${ADMIN_SERVICE_URL}/auth/${integrationType}/${config.apiName}`;
                   window.location.href = `${redirectUrl}?token=${session.token}`;
                 }}
@@ -169,7 +182,6 @@ export default function Integrations() {
           if (!Container) {
             throw new Error(`No container for provider ${config.apiName} yet`);
           }
-
           return (
             <Container
               onSave={() =>

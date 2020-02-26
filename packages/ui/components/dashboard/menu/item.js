@@ -51,6 +51,7 @@ function MenuItem({
   disabled,
   children,
   to,
+  className,
 }) {
   const accordionRef = useRef(null);
 
@@ -78,7 +79,7 @@ function MenuItem({
   }
 
   return (
-    <MenuLink key={textId} to={to}>
+    <MenuLink className={className} key={textId} to={to}>
       <Box direction="row" gap="small" align="center">
         <FormattedText id={textId} defaultMessage={textDefault} />
         {Icon && <Icon size="small" />}
@@ -107,6 +108,7 @@ function MenuItem({
 MenuItem.defaultProps = {
   children: [],
   Icon: null,
+  className: '',
 };
 
 MenuItem.propTypes = {
@@ -124,6 +126,7 @@ MenuItem.propTypes = {
       disabled: bool,
     }),
   ),
+  className: string,
 };
 
 export default MenuItem;

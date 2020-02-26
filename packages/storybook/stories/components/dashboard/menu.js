@@ -1,4 +1,5 @@
 import React from 'react';
+import {action} from '@storybook/addon-actions';
 import StoryRouter from 'storybook-react-router';
 import Container from '@datawallet/ui/components/container';
 import {storiesOf} from '@storybook/react';
@@ -19,6 +20,8 @@ storiesOf('Components/Dashboard/Menu', module)
           personalization: {},
         }}
         onDisabledItemClick={() => {}}
+        showTour={false}
+        startTour={action('start')}
       >
         <></>
       </Layout>
@@ -35,6 +38,8 @@ storiesOf('Components/Dashboard/Menu', module)
           personalization: {},
         }}
         onDisabledItemClick={() => {}}
+        showTour={false}
+        startTour={action('start')}
       >
         <></>
       </Layout>

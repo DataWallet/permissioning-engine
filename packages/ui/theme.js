@@ -211,6 +211,9 @@ export const datawalletTheme = {
       extend: () => 'border-radius: 8px',
     },
   },
+  text: {
+    extend: () => 'font-family: GT-America-Standard',
+  },
 };
 
 const wellKnownReplacer = (object, replacements) => {

@@ -267,7 +267,7 @@ export default function Brand({
         )}
         contentBoxStyle={{
           width: 'xlarge',
-          pad: {vertical: 'large', horizontal: 'large'},
+          pad: {vertical: 'medium', horizontal: 'large'},
         }}
       />
       <RoundedBox

@@ -3,12 +3,15 @@ import {Helmet, HelmetProvider} from 'react-helmet-async';
 import {Switch, Route, Redirect} from 'react-router-dom';
 
 import {injectIntl} from 'react-intl';
+
 import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Notification from '@datawallet/ui/components/notifications';
-import WelcomeModal from '@datawallet/ui/modals/dashboard/first-login';
 import UpgradeModal from '@datawallet/ui/modals/dashboard/upgrade';
 import RegistrationSuccessful from '@datawallet/ui/screens/admin/auth/registration-successful';
+import AdminSetup from '@datawallet/ui/modals/dashboard/quick-start';
+import TourEnded from '@datawallet/ui/modals/dashboard/tour-ended';
+import Onboarding from '@datawallet/ui/components/dashboard/onboarding';
 import Integrations from './containers/integrations';
 import Login from './containers/auth/login';
 import SignUp from './containers/auth/sign-up';
@@ -24,6 +27,7 @@ import User from './state/user';
 import Theme from './state/theme';
 import Company from './state/company';
 import NotificationState from './state/notifications';
+import OnboardingState from './state/onboarding';
 
 import Home from './containers/home';
 import Activity from './containers/activity';
@@ -68,12 +72,24 @@ function App({intl}) {
 
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
+  const {
+    tourEnded,
+    onBoardingStep,
+    tourOpen,
+    openTourEndedModal,
+    nextStep,
+    prevStep,
+    startTour,
+    pauseTour,
+    endTour,
+    closeTourEndedModal,
+    ONBOARDING_STEPS,
+  } = OnboardingState.useContainer();
   useEffect(() => {
     if (authenticated) {
       fetchUser();
     }
   }, [authenticated, fetchUser]);
-
   useEffect(() => {
     if (!company) {
       fetchCompany();
@@ -90,6 +106,10 @@ function App({intl}) {
           hasViewedDevelopersPage={hasViewedDevelopersPage}
           companyApiSettings={apiSettings}
           onDisabledItemClick={() => setShowUpgradeModal(true)}
+          startTour={startTour}
+          showTour={!tourEnded && !openTourEndedModal}
+          tourEnded={tourEnded}
+          tourOpen={tourOpen}
         >
           <Component {...props} />
         </Layout>
@@ -171,10 +191,19 @@ function App({intl}) {
           </Switch>
         )}
         {firstLogin && authenticated && company && (
-          <WelcomeModal
-            companyName={company.name}
-            onDismiss={() => setFirstLogin(false)}
-          />
+          <>
+            <AdminSetup
+              onDismiss={() => {
+                setFirstLogin(false);
+                startTour();
+              }}
+            />
+          </>
+        )}
+        {openTourEndedModal && (
+          <>
+            <TourEnded onDismiss={closeTourEndedModal} />
+          </>
         )}
         {showUpgradeModal && (
           <UpgradeModal onDismiss={() => setShowUpgradeModal(false)} />
@@ -247,6 +276,19 @@ function App({intl}) {
             />
             <Redirect from="*" to="/request-log" />
           </Switch>
+        )}
+        {tourOpen && (
+          <Onboarding
+            onRequestClose={pauseTour}
+            isOpen={tourOpen}
+            steps={ONBOARDING_STEPS}
+            nextStep={nextStep}
+            prevStep={prevStep}
+            startAt={onBoardingStep || 0}
+            goToStep={onBoardingStep}
+            disableInteraction={false}
+            endTour={endTour}
+          />
         )}
       </Container>
     </HelmetProvider>
