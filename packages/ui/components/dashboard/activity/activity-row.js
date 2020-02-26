@@ -6,6 +6,7 @@ import {TableRow, TableCell, Text, Box} from 'grommet';
 import {
   USE_CASE_STATUSES,
   USE_CASE_ACTIONS,
+  STATUSES,
 } from '@datawallet/constants/cosmos';
 import differenceInDays from 'date-fns/differenceInDays';
 import Badge from '../../badge';
@@ -13,6 +14,7 @@ import {
   actionToColor,
   statusToColor,
   actionToText,
+  statusToDisplayText,
   canBeOverdue,
 } from './utils';
 import ExternalLink from '../../external-link';
@@ -25,6 +27,7 @@ function ActivityRow({
   createdAt,
   optIn,
   dueDate,
+  errorReason,
   className,
 }) {
   const isPermissionChange = optIn != null;
@@ -35,8 +38,9 @@ function ActivityRow({
     // eslint-disable-next-line no-param-reassign
     actionColor = optIn ? USE_CASE_ACTIONS.OPT_IN : USE_CASE_ACTIONS.OPT_OUT;
   } else {
-    statusText = status.replace(/[-_]/g, ' ');
+    statusText = statusToDisplayText(status);
   }
+
   const daysLeft = differenceInDays(new Date(dueDate), new Date());
 
   let dueText;
@@ -48,6 +52,15 @@ function ActivityRow({
     dueText = `Last day`;
   } else if (daysLeft < 0) {
     dueText = `${Math.abs(daysLeft)} Days overdue`;
+  }
+
+  let statusInformation;
+  if (status === STATUSES.ERROR) {
+    statusInformation = errorReason;
+  } else if (canBeOverdue(status)) {
+    statusInformation = dueText;
+  } else {
+    statusInformation = '-';
   }
 
   return (
@@ -82,10 +95,7 @@ function ActivityRow({
           style={{whiteSpace: 'nowrap'}}
           color={statusToColor(status || statusText)}
         >
-          {statusText
-            .charAt(0)
-            .toUpperCase()
-            .concat(statusText.substr(1))}
+          {statusText}
         </Text>
       </TableCell>
       <TableCell pad={{vertical: 'small', horizontal: 'medium'}}>
@@ -102,10 +112,10 @@ function ActivityRow({
             color={
               canBeOverdue(status || statusText) && daysLeft < 5
                 ? 'alert'
-                : undefined
+                : 'dark-1'
             }
           >
-            {canBeOverdue(status || statusText) ? dueText : '-'}
+            {statusInformation}
           </Text>
         )}
       </TableCell>
@@ -121,6 +131,7 @@ ActivityRow.defaultProps = {
   updatedAt: '',
   createdAt: '',
   dueDate: '',
+  errorReason: '',
   optIn: null,
 };
 ActivityRow.propTypes = {
@@ -130,6 +141,7 @@ ActivityRow.propTypes = {
   updatedAt: PropTypes.string,
   createdAt: PropTypes.string,
   dueDate: PropTypes.string,
+  errorReason: PropTypes.string,
   optIn: PropTypes.string,
   className: PropTypes.string,
 };

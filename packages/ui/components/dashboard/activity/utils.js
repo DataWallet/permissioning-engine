@@ -59,6 +59,19 @@ export function statusToColor(status) {
   }
 }
 
+export function statusToDisplayText(status) {
+  switch (status && status.toLowerCase()) {
+    case STATUSES.ERROR:
+      return 'Rejected';
+    default:
+      return status
+        .replace(/[-_]/g, ' ')
+        .charAt(0)
+        .toUpperCase()
+        .concat(status.substr(1));
+  }
+}
+
 const OK_STATUSES = [
   STATUSES.NO_DATA_FOUND,
   STATUSES.DELETED,

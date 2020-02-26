@@ -31,7 +31,7 @@ export default class ActivityTable extends React.PureComponent {
       {name: 'externalId', displayName: 'Ticket ID'},
       {name: 'status', displayName: 'Status'},
       {name: 'updatedAt', displayName: 'Updated'},
-      {name: 'dueDate', displayName: 'Due in'},
+      {name: 'statusInformation', displayName: 'Status Information'},
     ];
 
     return (
@@ -69,6 +69,7 @@ export default class ActivityTable extends React.PureComponent {
                     createdAt={a.createdAt}
                     optIn={a.optIn}
                     dueDate={a.dueDate}
+                    errorReason={a.error}
                   />
                 );
               })}
