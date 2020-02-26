@@ -22,20 +22,14 @@ export default function AdminSetup({onDismiss}) {
     >
       <Box pad={{vertical: 'large', horizontal: 'large'}} align="center">
         <Text size="large" weight={500}>
-          Welcome to your Admin Console
+          Follow our guide to complete your setup
         </Text>
-
-        <Text weight={500}>Follow our guide to complete your setup</Text>
-        <Box gap="xsmall">
-          <Text weight={500}>
-            It Normally takes 10 minutes or less, but feel free to leave at any
-            time.
-          </Text>
-          <Text weight={500}>
-            When you come back, the guide will start at the place where you
-            left.
-          </Text>
-        </Box>
+        <Text margin={{bottom: 'small'}} weight={500}>
+          It normally takes 10 minutes or less.
+        </Text>
+        <Text size="small" weight={500}>
+          If you leave before you finish, you can start at where you left off.
+        </Text>
       </Box>
       <Box pad="medium">
         <Button

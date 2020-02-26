@@ -20,20 +20,25 @@ export default function TourEnded({onDismiss}) {
       onEsc={onDismiss}
       onClickOutside={onDismiss}
     >
-      <Box pad={{vertical: 'large', horizontal: 'large'}} align="center">
+      <Box
+        pad={{vertical: 'large', horizontal: 'large'}}
+        align="center"
+        gap="small"
+      >
         <Text size="large" weight={500}>
-          Your admin setup is now completed.
+          Once your Admin Console setup is completed and deployed, your DSR
+          webform will be ready for consumers to use.
         </Text>
-
-        <Text weight={500}>
-          You can now copy the snippet and put it in your website.
+        <Text>
+          You can give consumers access to your webform by copying the links and
+          snippet and putting it on your website.
         </Text>
       </Box>
       <Box pad="medium">
         <Button
           pad={{horizontal: 'small'}}
           primary
-          label={<Text color="light-1">Start using your Admin console</Text>}
+          label={<Text color="light-1">End tutorial</Text>}
           onClick={onDismiss}
         />
       </Box>

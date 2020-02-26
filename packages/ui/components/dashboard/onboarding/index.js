@@ -63,20 +63,22 @@ export const ONBOARDING_SETTINGS_SAVE_STEP = {
 export const ONBOARDING_INTEGRATIONS_STEP = {
   selector: '.integrations',
   content: (
-    <ContentBox text="Next, set up how you'll receive consumers' requests" />
+    <ContentBox text="Next, set up how you'll receive consumers' requests." />
   ),
   className: 'integrations',
 };
 export const ONBOARDING_DATA_REQUESTS_STEP = {
   selector: '.data-requests',
-  content: <ContentBox text="asdasd" />,
+  content: (
+    <ContentBox text="You can choose to use our pre-configured Trello boards (recommended), or to use our Data Request Webhooks to set up your own integration into another ticket/task management software." />
+  ),
   className: 'data-requests',
   redirect: '/integrations',
 };
 export const ONBOARDING_CONNECT_TRELLO_STEP = {
   selector: '.trello-connect',
   content: (
-    <ContentBox text="Connect your Trello account. If you don't have one, don't worry, it's free and easy to set up." />
+    <ContentBox text="Connect your Trello account. If you don't have one, don't worry, it's free and easy to set up; when you click 'Connect', Trello will guide you through the signup and connection process." />
   ),
   className: 'trello-connect',
   redirect: '/integrations/requests/trello/connect',
@@ -84,7 +86,7 @@ export const ONBOARDING_CONNECT_TRELLO_STEP = {
 export const ONBOARDING_TRELLO_CREATE_BOARDS_STEP = {
   selector: '.trello-create-boards',
   content: (
-    <ContentBox text="Click here to automatically add our DSR workflow templates to your Trello account." />
+    <ContentBox text="Click here to automatically add our DSR workflow templates to your Trello account. The boards come with a tutorial card to show you how to use them." />
   ),
   className: 'trello-create-boards',
   redirect: '/integrations/requests/trello',
@@ -92,7 +94,7 @@ export const ONBOARDING_TRELLO_CREATE_BOARDS_STEP = {
 export const ONBOARDING_VIEW_DEPLOY = {
   selector: '.deploy-view',
   content: (
-    <ContentBox text="Here you can view your information before publishing them." />
+    <ContentBox text="Here you can see the changes you made to your setup before they're active." />
   ),
   className: 'deploy-view',
   redirect: '/deploy/new',
@@ -101,7 +103,7 @@ export const ONBOARDING_VIEW_DEPLOY = {
 export const ONBOARDING_DEPLOY = {
   selector: '.deploy',
   content: (
-    <ContentBox text="Finally, you will need to deploy your information, for your consumers to see it." />
+    <ContentBox text="Finally, you will need to deploy the changes you made to make them active. This helps you control when consumer-facing updates go live. (Note: unlike other settings, changes to 'Integrations' go live immediately.)" />
   ),
   className: 'deploy',
   redirect: '/deploy/new',
