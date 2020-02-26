@@ -16,7 +16,7 @@ const deferred = () => {
 const inviteRoute = UserRouter.stack.find(
   ({route}) => route && route.path === '/invite',
 );
-test.afterEach(() => {
+test.beforeEach(() => {
   sinon.restore();
 });
 
@@ -150,6 +150,7 @@ test.serial('can resend an invitation to a team-member', async t => {
     name: 'newbie',
     permissions: [],
     confirmToken: 'azertyuiop',
+    companyId: 'test-company-id',
   };
   const findUser = sinon.stub(User, 'findUser').resolves(invitedUser);
   const createUnverifiedUser = sinon
@@ -194,3 +195,55 @@ test.serial('can resend an invitation to a team-member', async t => {
 
   await end;
 });
+
+test.serial(
+  "can't resend an invitation to a member of a different team",
+  async t => {
+    const adminUser = {
+      id: '123',
+      email: '123@example.com',
+      name: 'fakey',
+      permissions: ['user:create'],
+      companyId: 'test-company-id',
+    };
+    const invitedUser = {
+      id: '456',
+      email: 'new@example.com',
+      name: 'newbie',
+      permissions: [],
+      confirmToken: 'azertyuiop',
+      companyId: 'different-test-company-id',
+    };
+    const findUser = sinon.stub(User, 'findUser').resolves(invitedUser);
+    const createUnverifiedUser = sinon
+      .stub(User, 'createUnverifiedUser')
+      .resolves(invitedUser);
+
+    const sendEmail = sinon.stub(emailModule, 'default').resolves();
+    const end = deferred();
+    const json = sinon.stub().callsFake(() => {
+      t.true(findUser.called);
+      t.false(createUnverifiedUser.called);
+      t.false(sendEmail.called);
+      t.is(status.firstCall.args[0], 401);
+      end();
+    });
+    const status = sinon.stub().returns({json});
+
+    inviteRoute.handle(
+      {
+        body: {
+          email: invitedUser.email,
+          permissions: invitedUser.permissions,
+        },
+        method: 'post',
+        user: adminUser,
+      },
+      {
+        status,
+      },
+    );
+
+    await end;
+  },
+);

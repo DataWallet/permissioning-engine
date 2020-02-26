@@ -132,6 +132,12 @@ router
         permissions,
         email,
       });
+    } else if (user.companyId !== req.user.companyId) {
+      res.status(401).json({
+        status: 401,
+        error: 'This user belongs to a different team.',
+      });
+      return;
     }
 
     await sendEmail({
