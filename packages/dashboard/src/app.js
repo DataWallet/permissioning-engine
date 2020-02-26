@@ -232,11 +232,7 @@ function App({intl}) {
             <Route exact path="/requests" render={withLayout(Activity)} />
             <Route exact path="/branding" render={withLayout(Branding)} />
             <Route exact path="/team" render={withLayout(ListMembers)} />
-            <Route
-              exact
-              path="/team/new"
-              component={withLayout(InviteMember)}
-            />
+            <Route exact path="/team/new" component={InviteMember} />
             <Route
               exact
               path="/team/edit/:userId"
