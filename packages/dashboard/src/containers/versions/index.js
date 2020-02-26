@@ -36,7 +36,7 @@ const DEFAULT_DIFF = {
 
 const DEFAULT_DRAFT_JSON = {};
 function DeployContainer({match: {params}, history: {push: redirect}}) {
-  const {tourEnded, endTour, pauseTour} = OnboardingState.useContainer();
+  const {tourEnded, nextStep, pauseTour} = OnboardingState.useContainer();
   const {notify} = Notification.useContainer();
   const {company} = Company.useContainer();
   const {categories, fetchCategories} = UseCaseCategories.useContainer();
@@ -281,7 +281,7 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
     });
     setForm(DEFAULT_FORM);
     if (!tourEnded) {
-      endTour();
+      nextStep();
     } else {
       redirect('/deploy/versions', {tab: 'versions'});
       notify({message: 'Deployment is in progress!', type: 'SUCCESS'});

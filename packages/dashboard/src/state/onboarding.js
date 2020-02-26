@@ -33,8 +33,7 @@ export function useOnboarding() {
   );
   const [action, setAction] = useState(null);
   const [tourEnded, setTourEnded] = useState(
-    // eslint-disable-next-line no-unneeded-ternary
-    localStorage.getItem(ONBOARDING_ENDED) === 'true' ? true : false,
+    localStorage.getItem(ONBOARDING_ENDED) === 'true',
   );
   const ONBOARDING_STEPS = [
     ONBOARDING_SETTINGS_STEP,
@@ -48,24 +47,22 @@ export function useOnboarding() {
     ONBOARDING_DEPLOY,
   ];
   const [openTourEndedModal, setTourEndedModal] = useState(
-    // eslint-disable-next-line no-unneeded-ternary
-    localStorage.getItem(ONBOARDING_ENDED_MODAL) === 'true' ? true : false,
+    localStorage.getItem(ONBOARDING_ENDED_MODAL) === 'true',
   );
 
   useEffect(() => {
     localStorage.setItem(ONBOARDING_STEP, onBoardingStep);
   }, [onBoardingStep]);
+  useEffect(() => {
+    localStorage.setItem(ONBOARDING_TOUR_OPEN, tourOpen);
+  }, [tourOpen]);
+  useEffect(() => {
+    localStorage.setItem(ONBOARDING_ENDED, tourEnded);
+  }, [tourEnded]);
+  useEffect(() => {
+    localStorage.setItem(ONBOARDING_ENDED_MODAL, openTourEndedModal);
+  }, [openTourEndedModal]);
 
-  const nextStep = () => {
-    const next = onBoardingStep + 1;
-    setOnBoardingStep(next);
-    if (ONBOARDING_STEPS[next].redirect) {
-      setTourOpen(false);
-      redirect(ONBOARDING_STEPS[next].redirect);
-      setTimeout(() => setTourOpen(true), ONBOARDING_DELAY);
-    }
-    setAction(ONBOARDING_NEXT);
-  };
   const prevStep = () => {
     const prev = onBoardingStep - 1;
     setOnBoardingStep(prev);
@@ -78,7 +75,6 @@ export function useOnboarding() {
   };
   const pauseTour = () => {
     setTourOpen(false);
-    localStorage.setItem(ONBOARDING_TOUR_OPEN, false);
   };
   const startTour = () => {
     if (
@@ -90,26 +86,33 @@ export function useOnboarding() {
     if (!onBoardingStep) {
       setOnBoardingStep(0);
       setTourEnded(false);
-      localStorage.setItem(ONBOARDING_ENDED, false);
     }
     setTimeout(() => setTourOpen(true), ONBOARDING_DELAY);
-    localStorage.setItem(ONBOARDING_TOUR_OPEN, true);
   };
 
   const endTour = () => {
-    localStorage.setItem(ONBOARDING_ENDED, true);
-    localStorage.setItem(ONBOARDING_STEP, null);
-    localStorage.setItem(ONBOARDING_ENDED_MODAL, true);
     setTourEnded(true);
     setTourEndedModal(true);
     setTourOpen(false);
-    setOnBoardingStep(0);
+    setOnBoardingStep(null);
     redirect('/settings/developers/snippet');
   };
 
   const closeTourEndedModal = () => {
     setTourEndedModal(false);
-    localStorage.setItem(ONBOARDING_ENDED_MODAL, false);
+  };
+  const nextStep = () => {
+    const next = onBoardingStep + 1;
+    if (next >= ONBOARDING_STEPS.length) {
+      return endTour();
+    }
+    setOnBoardingStep(next);
+    if (ONBOARDING_STEPS[next].redirect) {
+      setTourOpen(false);
+      redirect(ONBOARDING_STEPS[next].redirect);
+      setTimeout(() => setTourOpen(true), ONBOARDING_DELAY);
+    }
+    return setAction(ONBOARDING_NEXT);
   };
   return {
     tourEnded,
