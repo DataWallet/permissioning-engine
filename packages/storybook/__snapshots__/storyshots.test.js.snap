@@ -15243,7 +15243,7 @@ exports[`Storyshots Screens/Admin/Home All 1`] = `
                         className="StyledText-sc-1sadyjn-0 bkNmrB"
                         size="small"
                       >
-                        Average over pervious 30 days
+                        Average over previous 30 days
                       </span>
                     </div>
                     <div
@@ -15258,7 +15258,7 @@ exports[`Storyshots Screens/Admin/Home All 1`] = `
                         className="StyledText-sc-1sadyjn-0 jReZqC"
                         size="32px"
                       >
-                        4
+                        36
                       </span>
                     </div>
                   </div>
@@ -15481,7 +15481,7 @@ exports[`Storyshots Screens/Admin/Home All 1`] = `
                         <span
                           className="StyledText-sc-1sadyjn-0 bkdwgx"
                         >
-                          Lookup
+                          Categories
                         </span>
                         <span
                           className="StyledText-sc-1sadyjn-0 hoEIDW"
@@ -15760,7 +15760,7 @@ exports[`Storyshots Screens/Admin/Home All 1`] = `
                         <span
                           className="StyledText-sc-1sadyjn-0 bkdwgx"
                         >
-                          Lookup
+                          Categories
                         </span>
                         <span
                           className="StyledText-sc-1sadyjn-0 hoEIDW"
@@ -16089,7 +16089,7 @@ exports[`Storyshots Screens/Admin/Home Incoming Requests 1`] = `
                         <span
                           className="StyledText-sc-1sadyjn-0 bkdwgx"
                         >
-                          Lookup
+                          Categories
                         </span>
                         <span
                           className="StyledText-sc-1sadyjn-0 hoEIDW"
@@ -16286,7 +16286,7 @@ exports[`Storyshots Screens/Admin/Home Request Activity 1`] = `
                         className="StyledText-sc-1sadyjn-0 bkNmrB"
                         size="small"
                       >
-                        Average over pervious 30 days
+                        Average over previous 30 days
                       </span>
                     </div>
                     <div
@@ -16301,7 +16301,7 @@ exports[`Storyshots Screens/Admin/Home Request Activity 1`] = `
                         className="StyledText-sc-1sadyjn-0 jReZqC"
                         size="32px"
                       >
-                        4
+                        36
                       </span>
                     </div>
                   </div>
@@ -16574,7 +16574,7 @@ exports[`Storyshots Screens/Admin/Home Resolved Requests 1`] = `
                         <span
                           className="StyledText-sc-1sadyjn-0 bkdwgx"
                         >
-                          Lookup
+                          Categories
                         </span>
                         <span
                           className="StyledText-sc-1sadyjn-0 hoEIDW"

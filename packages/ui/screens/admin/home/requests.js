@@ -92,7 +92,7 @@ export default function Requests({
             <Box pad={{horizontal: 'medium', bottom: 'medium'}}>
               <FormattedText
                 id="home.requests-lookup-title"
-                defaultMessage="Lookup"
+                defaultMessage="Categories"
                 weight={500}
               />
               <Text weight={500} size="large" color="dark-2">

@@ -500,15 +500,16 @@ export async function updateRequest({
 }
 export async function getOpenRequests({companyId}) {
   const result = await query(
-    `select days_until_due, count(days_until_due)
-    from
-      (select DATE_PART(
-        'day', (created_at + interval '45 day') - NOW()
-      ) as days_until_due from admin_service.customer_requests
-        where company_id = $1
+    `SELECT days_until_due, COUNT(days_until_due)
+    FROM
+      (SELECT DATE_PART(
+        'day', (created_at + INTERVAL '45 day') - NOW()
+      ) as days_until_due FROM admin_service.customer_requests
+        WHERE company_id = $1
+        AND status = '${STATUSES.PENDING}'
       ) as agg
-    group by agg.days_until_due
-    order by agg.days_until_due`,
+    GROUP BY agg.days_until_due
+    ORDER BY agg.days_until_due`,
     [companyId],
   );
   return result.rows.map(r => ({
@@ -519,14 +520,16 @@ export async function getOpenRequests({companyId}) {
 
 export async function getAverageResolutionTime({companyId}) {
   const result = await query(
-    `select AVG(DATE_PART('days', updated_at - created_at)) as days_to_complete
-      from admin_service.customer_requests
-        where company_id = $1
-        and updated_at is not null
-        and created_at >= NOW() - interval '1 month'
+    `SELECT AVG(DATE_PART('days', updated_at - created_at)) as days_to_complete
+      FROM admin_service.customer_requests
+        WHERE company_id = $1
+        AND status != '${STATUSES.PENDING}'
+        AND updated_at IS NOT NULL
+        AND created_at >= NOW() - INTERVAL '1 month'
   `,
     [companyId],
   );
+
   return result.rows[0].days_to_complete;
 }
 
@@ -537,12 +540,12 @@ export async function getIncomingRequestsTimeline({companyId, from}) {
   }
 
   const result = await query(
-    `select created_at::date as created_at_trunc, count(created_at::date), action
-    from admin_service.customer_requests
-    where company_id = $1
+    `SELECT created_at::date as created_at_trunc, COUNT(created_at::date), action
+    FROM admin_service.customer_requests
+    WHERE company_id = $1
       ${from ? `AND created_at >= $2` : ''}
-    group by created_at_trunc, action
-    order by created_at_trunc
+    GROUP BY created_at_trunc, action
+    ORDER BY created_at_trunc
 `,
     params,
   );
@@ -559,12 +562,13 @@ export async function getResolvedRequestsTimeline({companyId, from}) {
     params.push(from);
   }
   const result = await query(
-    `select updated_at::date as updated_at_trunc, count(updated_at::date), action
-    from admin_service.customer_requests
-      where company_id = $1
-      ${from ? `AND updated_at >= $2` : ''}
-    group by updated_at_trunc, action
-    order by updated_at_trunc
+    `SELECT created_at::date as created_at_trunc, COUNT(created_at::date), action
+    FROM admin_service.customer_requests
+      WHERE company_id = $1
+      AND status != '${STATUSES.PENDING}'
+      ${from ? `AND created_at >= $2` : ''}
+    GROUP BY created_at_trunc, action
+    ORDER BY created_at_trunc
 `,
     params,
   );

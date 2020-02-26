@@ -53,7 +53,7 @@ export default function RequestActivity({
             </Text>
             <FormattedText
               id="home.request-activity-average"
-              defaultMessage="Average over pervious 30 days"
+              defaultMessage="Average over previous 30 days"
               size="small"
               weight={400}
               color="dark-2"
@@ -66,7 +66,9 @@ export default function RequestActivity({
               weight={400}
             />
             <Text size="32px" color="#ff8c0a" weight={400}>
-              {rawData.filter(d => d.daysUntilDue < 0).length}
+              {rawData
+                .filter(d => d.daysUntilDue < 0)
+                .reduce((sum, {count}) => sum + count, 0)}
             </Text>
           </Box>
         </Box>

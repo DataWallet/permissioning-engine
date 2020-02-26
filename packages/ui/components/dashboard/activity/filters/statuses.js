@@ -28,7 +28,7 @@ const statusItem = {
       />
       <FormattedText
         id="activity.filters.type-option.declined"
-        defaultMessage="Declined"
+        defaultMessage="Rejected"
       />
     </Box>
   ),
