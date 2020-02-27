@@ -5,7 +5,6 @@ import Authentication from './authentication';
 export function useSubscription() {
   const {fetch, authenticated} = Authentication.useContainer();
   const [subscription, setSubscription] = useState(null);
-  const [source, setSource] = useState(null);
   const [fetching, setFetching] = useState(false);
 
   useEffect(() => {
@@ -28,34 +27,10 @@ export function useSubscription() {
     }
   }, [fetch, setSubscription]);
 
-  const fetchSource = useCallback(async () => {
-    const response = await fetch('/sources');
-    if (response.ok) {
-      const src = await response.json();
-      setSource(src);
-    }
-  }, [fetch, setSource]);
-
-  const deleteSource = useCallback(
-    async id => {
-      const response = await fetch('/sources', {
-        method: 'DELETE',
-        body: JSON.stringify({id}),
-      });
-      if (response.ok) {
-        setSource(null);
-      }
-    },
-    [fetch, setSource],
-  );
-
   return {
     subscription,
     fetching,
     fetchSubscription,
-    fetchSource,
-    source,
-    deleteSource,
   };
 }
 

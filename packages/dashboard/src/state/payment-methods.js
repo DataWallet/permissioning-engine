@@ -5,6 +5,8 @@ import Authentication from './authentication';
 export function usePaymentMethods() {
   const {fetch, authenticated} = Authentication.useContainer();
   const [paymentMethods, setPaymentMethods] = useState(null);
+  const [sources, setSources] = useState(null);
+
   const [fetching, setFetching] = useState(false);
 
   useEffect(() => {
@@ -27,10 +29,33 @@ export function usePaymentMethods() {
     }
   }, [fetch, setPaymentMethods]);
 
+  const fetchSources = useCallback(async () => {
+    const response = await fetch('/sources');
+    if (response.ok) {
+      setSources(await response.json());
+    }
+  }, [fetch, setSources]);
+
+  const deleteSource = useCallback(
+    async id => {
+      const response = await fetch('/sources', {
+        method: 'DELETE',
+        body: JSON.stringify({id}),
+      });
+      if (response.ok) {
+        setSources(sources.filter(src => src.id !== id));
+      }
+    },
+    [fetch, setSources, sources],
+  );
+
   return {
     paymentMethods,
     fetching,
     fetchPaymentMethods,
+    sources,
+    fetchSources,
+    deleteSource,
   };
 }
 

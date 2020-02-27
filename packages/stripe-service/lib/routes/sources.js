@@ -4,6 +4,7 @@ import Subscription from '../models/subscription';
 import Source from '../models/source';
 import Company from '../models/company';
 import {stripe, plaid} from '../config';
+import {payLatestInvoice} from './payment-methods';
 
 const router = Router();
 
@@ -16,22 +17,83 @@ router
   .post('/', async (req, res) => {
     const {
       user: {companyId},
-      body: {publicToken, accountId},
+      query,
     } = req;
+    let publicToken;
 
-    const {stripeCustomerId} = await Subscription.findByCompanyId({companyId});
+    if (query.test_account) {
+      const resp = await plaid.sandboxPublicTokenCreate(
+        'ins_3',
+        ['auth', 'transactions'],
+        {
+          override_username: 'user_custom',
+          override_password: JSON.stringify({
+            override_accounts: [
+              {
+                type: 'depository',
+                subtype: 'checking', // subtype must be checking/saving https://github.com/plaid/plaid-node/issues/164
+                currency: 'USD',
+                meta: {
+                  name: 'Successful',
+                  official_name: 'success',
+                },
+                numbers: {
+                  account: '000123456789',
+                  ach_routing: '110000000',
+                  ach_wire_routing: '110000000',
+                },
+              },
+              {
+                type: 'depository',
+                subtype: 'checking',
+                currency: 'USD',
+                starting_balance: 1,
+                force_available_balance: 1,
+                meta: {
+                  name: 'Insufficient Funds',
+                  official_name: 'failure',
+                },
+                numbers: {
+                  account: '000222222227', // why doesn't this work
+                  ach_routing: '110000000',
+                  ach_wire_routing: '110000000',
+                },
+              },
+            ],
+          }),
+        },
+      );
+      publicToken = resp.public_token;
+    } else {
+      publicToken = req.body.publicToken;
+    }
 
     const {access_token: accessToken} = await plaid.exchangePublicToken(
       publicToken,
     );
+
+    let accountId;
+    if (query.test_account) {
+      const {accounts} = await plaid.getAccounts(accessToken);
+      accountId = accounts.find(a => a.official_name === query.test_account)
+        .account_id;
+    } else {
+      accountId = req.body.accountId;
+    }
+
     const {stripe_bank_account_token: source} = await plaid.createStripeToken(
       accessToken,
       accountId,
     );
 
+    const {stripeCustomerId} = await Subscription.findByCompanyId({companyId});
+
     await stripe.customers.createSource(stripeCustomerId, {
       source,
     });
+
+    const invoice = await payLatestInvoice({stripeCustomerId});
+    console.log(invoice);
 
     res.sendStatus(204);
   })

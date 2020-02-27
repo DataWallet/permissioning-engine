@@ -40,7 +40,7 @@ function attachPaymentMethod({stripeCustomerId, paymentMethodId}) {
   });
 }
 
-async function payLatestInvoice({stripeCustomerId}) {
+export async function payLatestInvoice({stripeCustomerId}) {
   const {latestInvoiceId} = await Subscription.findByStripeCustomerId({
     stripeCustomerId,
   });

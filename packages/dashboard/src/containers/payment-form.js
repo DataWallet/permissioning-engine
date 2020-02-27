@@ -1,6 +1,7 @@
 import React, {useEffect, useState, useCallback} from 'react';
 import Button from '@datawallet/ui/components/button';
 import FormattedText from '@datawallet/ui/components/formatted-text';
+import {isDev} from '@datawallet/constants/environment';
 import {Box, Tab, Tabs, Text} from 'grommet';
 import {Checkmark} from 'grommet-icons';
 import CardForm from '@datawallet/ui/screens/admin/billing-settings/card-form';
@@ -22,13 +23,13 @@ const STATES = {
 function PaymentForm() {
   const {fetch} = Authentication.useContainer();
   const {company, fetchCompany} = Company.useContainer();
+  const {fetchSubscription} = Subscription.useContainer();
   const {
-    fetchSubscription,
-    fetchSource,
-    source,
+    fetchPaymentMethods,
+    fetchSources,
+    sources,
     deleteSource,
-  } = Subscription.useContainer();
-  const {fetchPaymentMethods} = PaymentMethods.useContainer();
+  } = PaymentMethods.useContainer();
   const [paymentMethodId, setPaymentMethodId] = useState(null);
   const [formState, setFormState] = useState(STATES.FORM);
 
@@ -37,10 +38,6 @@ function PaymentForm() {
       fetchCompany();
     }
   }, [fetchCompany, company]);
-
-  useEffect(() => {
-    fetchSource();
-  }, [fetchSource]);
 
   const handleSubmit = async () => {
     setFormState(STATES.SUBMITTING);
@@ -77,7 +74,7 @@ function PaymentForm() {
         }),
       });
       await sleep(2000);
-      fetchSource();
+      fetchSources();
     },
     onExit: () => {},
   });
@@ -143,21 +140,21 @@ function PaymentForm() {
         </Tab>
         <Tab title="Direct debit">
           <Box pad="medium" align="center">
-            {source && (
+            {sources && sources.length > 0 && (
               <Box direction="row" gap="medium">
                 <Box>
-                  <Text>{source.bankName}</Text>
-                  <Text>{source.routingNumber}</Text>
-                  <Text>{source.last4}</Text>
-                  <Text>{source.status}</Text>
+                  <Text>{sources[0].bankName}</Text>
+                  <Text>{sources[0].routingNumber}</Text>
+                  <Text>{sources[0].last4}</Text>
+                  <Text>{sources[0].status}</Text>
                 </Box>
                 <Box>
                   <Button
                     primary
                     onClick={async () => {
-                      await deleteSource(source.id);
+                      await deleteSource(sources[0].id);
                       await sleep(2000);
-                      fetchSource();
+                      fetchSources();
                     }}
                     label={
                       <FormattedText
@@ -171,18 +168,52 @@ function PaymentForm() {
               </Box>
             )}
 
-            {!source && (
-              <Button
-                primary
-                label={
-                  <FormattedText
-                    id="dashboard.payment.direct-debit"
-                    defaultMessage="Connect your bank account"
-                    color="light-2"
+            {(!sources || sources.length === 0) && (
+              <Box gap="small">
+                <Button
+                  primary
+                  label={
+                    <FormattedText
+                      id="dashboard.payment.direct-debit"
+                      defaultMessage="Connect your bank account"
+                      color="light-2"
+                    />
+                  }
+                  onClick={() => plaidHandler.open()}
+                />
+                {isDev && (
+                  <Button
+                    outline
+                    label={
+                      <FormattedText
+                        id="dashboard.payment.direct-debit"
+                        defaultMessage="(dev) Add a SUCCESSFUL card"
+                      />
+                    }
+                    onClick={async () => {
+                      await fetch('/sources?test_account=success', {
+                        method: 'POST',
+                      });
+                    }}
                   />
-                }
-                onClick={() => plaidHandler.open()}
-              />
+                )}
+                {isDev && (
+                  <Button
+                    outline
+                    label={
+                      <FormattedText
+                        id="dashboard.payment.direct-debit"
+                        defaultMessage="(dev) Add an INSUFFICIENT_FUNDS card"
+                      />
+                    }
+                    onClick={async () => {
+                      await fetch('/sources?test_account=failure', {
+                        method: 'POST',
+                      });
+                    }}
+                  />
+                )}
+              </Box>
             )}
           </Box>
         </Tab>

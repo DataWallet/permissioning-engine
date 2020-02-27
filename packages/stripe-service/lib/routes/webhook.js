@@ -1,7 +1,7 @@
 import {Router} from 'express';
-// import {send} from '@datawallet/bus-stop';
+import {send} from '@datawallet/bus-stop';
 import {isProduction, isDev} from '@datawallet/constants/environment';
-// import {UpdateSubscription} from '@datawallet/bus-stop/lib/messages/subscription';
+import {UpdateSubscription} from '@datawallet/bus-stop/lib/messages/subscription';
 import {stripe} from '../config';
 import StripeCustomer from '../models/stripe-customer';
 import Plan from '../models/plan';
@@ -89,10 +89,19 @@ router.post('/', async (req, res) => {
       break;
     }
     case 'customer.subscription.updated': {
-      // console.log(JSON.stringify(dataObject, null, 2));
-      // const parsed = parseSubscriptionEvent(dataObject);
-      // await send(UpdateSubscription.serialize(parsed));
-      await Subscription.update(Subscription.fromStripe(dataObject));
+      const subscription = await Subscription.update(
+        Subscription.fromStripe(dataObject),
+      );
+      const {id: companyId} = await Company.findByStripeCustomerId(
+        subscription.stripeCustomerId,
+      );
+      await send(
+        UpdateSubscription.serialize({
+          companyId,
+          planId: subscription.planId,
+          status: 'active',
+        }),
+      );
       break;
     }
     case 'customer.subscription.deleted': {

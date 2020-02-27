@@ -138,7 +138,7 @@ async function findByCompanyId({companyId}, query = defaultQuery) {
     [companyId],
   );
 
-  return fromRow(result.rows[0]);
+  return result.rows.map(fromRow);
 }
 
 const Source = {

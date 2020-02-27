@@ -31,6 +31,14 @@ async function findById(id, query = defaultQuery) {
   return fromRow(result.rows[0]);
 }
 
-const Company = {fromRow, create, findById};
+async function findByStripeCustomerId(stripeCustomerId, query = defaultQuery) {
+  const result = await query(
+    `SELECT * FROM ${TABLE} WHERE stripe_customer_id = $1`,
+    [stripeCustomerId],
+  );
+  return fromRow(result.rows[0]);
+}
+
+const Company = {fromRow, create, findById, findByStripeCustomerId};
 
 export default Company;

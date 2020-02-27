@@ -78,7 +78,12 @@ function App({intl}) {
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
   const {subscription, fetchSubscription} = Subscription.useContainer();
-  const {paymentMethods, fetchPaymentMethods} = PaymentMethods.useContainer();
+  const {
+    paymentMethods,
+    fetchPaymentMethods,
+    sources,
+    fetchSources,
+  } = PaymentMethods.useContainer();
 
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
@@ -100,8 +105,15 @@ function App({intl}) {
       fetchUser();
       fetchSubscription();
       fetchPaymentMethods();
+      fetchSources();
     }
-  }, [authenticated, fetchUser, fetchSubscription, fetchPaymentMethods]);
+  }, [
+    authenticated,
+    fetchUser,
+    fetchSubscription,
+    fetchPaymentMethods,
+    fetchSources,
+  ]);
 
   useEffect(() => {
     if (!company) {
@@ -109,6 +121,34 @@ function App({intl}) {
       fetchApiSettings();
     }
   }, [fetchCompany, company, fetchApiSettings, apiSettings]);
+
+  const showPaymentModal = (function showPaymentModal() {
+    if (
+      !authenticated ||
+      !company ||
+      !subscription ||
+      !paymentMethods ||
+      !sources
+    ) {
+      return false;
+    }
+
+    // if user has recently added a source (maybe a payment method) but
+    // payment has not gone through yet
+    if (sources.some(src => src.paymentPending)) {
+      return false;
+    }
+
+    if (
+      subscription.status !== 'trialing' &&
+      paymentMethods.length === 0 &&
+      sources.length === 0
+    ) {
+      return true;
+    }
+
+    return false;
+  })();
 
   const withLayout = Component => {
     return props => {
@@ -222,20 +262,15 @@ function App({intl}) {
         {showUpgradeModal && (
           <UpgradeModal onDismiss={() => setShowUpgradeModal(false)} />
         )}
-        {authenticated &&
-          company &&
-          subscription &&
-          subscription.status !== 'trialing' &&
-          paymentMethods &&
-          paymentMethods.length === 0 && (
-            <SubscriptionUnpaidModal companyName={company.name}>
-              <StripeProvider apiKey="pk_test_Ehd6IcDhcNX5gkZAlFtWSF1q00hlbzsi2m">
-                <StripeElements>
-                  <PaymentForm />
-                </StripeElements>
-              </StripeProvider>
-            </SubscriptionUnpaidModal>
-          )}
+        {showPaymentModal && (
+          <SubscriptionUnpaidModal companyName={company.name}>
+            <StripeProvider apiKey="pk_test_Ehd6IcDhcNX5gkZAlFtWSF1q00hlbzsi2m">
+              <StripeElements>
+                <PaymentForm />
+              </StripeElements>
+            </StripeProvider>
+          </SubscriptionUnpaidModal>
+        )}
         {authenticated && user && (
           <Switch>
             <Route path="/request-log" component={withLayout(Home)} />
