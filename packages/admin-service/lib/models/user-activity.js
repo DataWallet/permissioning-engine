@@ -295,7 +295,7 @@ export async function getUserActivity({
   `;
 
   queryString += `
-    ORDER BY created_at ASC
+    ORDER BY updated_at ASC
   `;
 
   queryString += `
@@ -356,6 +356,7 @@ export async function getTotalForFilters({companyId, filters, userId}) {
  *  metadata?: {[x: string]: string},
  *  txHash: string,
  *  createdAt?: Date
+ *  updatedAt?: Date
  *  dueDate: Date
  *  status?: import('@datawallet/constants/cosmos').Status
  * }} options
@@ -372,6 +373,7 @@ export async function createRequest({
   metadata = {},
   txHash,
   createdAt,
+  updatedAt,
   status = STATUSES.PENDING,
   dueDate,
 }) {
@@ -388,7 +390,7 @@ export async function createRequest({
     metadata,
     status,
     createdAt: createdAt || date,
-    updatedAt: date,
+    updatedAt: updatedAt || date,
     dueDate,
     txHash,
   });
