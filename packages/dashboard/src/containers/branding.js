@@ -36,14 +36,15 @@ export default function Branding() {
 
   const colors = [
     {
-      selectedColor: state.primary,
+      selectedColor: state.primary || theme.global.brandSettings.primary,
       title: 'Brand Color',
       description: 'Used for links, buttons and highlighted elements.',
       translationId: 'brand-color',
       stateName: 'primary',
     },
     {
-      selectedColor: state.backgroundColor,
+      selectedColor:
+        state.backgroundColor || theme.global.brandSettings.background.color,
       title: 'Background Color',
       description: 'Try different combinations with a background image.',
       translationId: 'background-color',
@@ -65,7 +66,7 @@ export default function Branding() {
       }}
       isLogoUploading={uploadingImages.logoImage}
       isBackgroundImageUpload={uploadingImages.backgroundImage}
-      opacity={state.backgroundOpacity}
+      opacity={state.backgroundOpacity || 0}
       onColorChange={idx => color => {
         const c = colors[idx];
         setState(

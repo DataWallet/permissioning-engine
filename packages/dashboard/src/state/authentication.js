@@ -77,6 +77,7 @@ export function useAuthentication() {
       });
 
       if (response.ok) {
+        await new Promise(resolve => setTimeout(resolve, 1000));
         const token = await response.json();
         writeToken(token);
         setSession({token, ...decode(token)});
