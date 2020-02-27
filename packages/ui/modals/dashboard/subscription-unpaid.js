@@ -6,14 +6,21 @@ import styled from 'styled-components';
 import {Close} from 'grommet-icons';
 import Button from '../../components/button';
 import FormattedText from '../../components/formatted-text';
+import Spinner from '../../components/spinner';
 
 const StyledLayer = styled(Layer)`
   border-radius: 18px;
   position: relative;
   max-width: 600px;
+  background: white;
 `;
 
-const SubscriptionUnpaidModal = ({companyName, onDismiss, children}) => {
+const SubscriptionUnpaidModal = ({
+  companyName,
+  onDismiss,
+  loading,
+  children,
+}) => {
   const PrimaryLink = ({to, message}) => {
     return (
       <Link to={to} onClick={onDismiss}>
@@ -68,7 +75,15 @@ const SubscriptionUnpaidModal = ({companyName, onDismiss, children}) => {
       <Box pad="large">
         <ModalText />
       </Box>
-      <Box pad="medium">{children}</Box>
+      <Box pad="medium">
+        {loading ? (
+          <Box align="center" pad="xlarge" justify="center">
+            <Spinner color="primary" size="48px" />
+          </Box>
+        ) : (
+          children
+        )}
+      </Box>
     </StyledLayer>
   );
 };
@@ -77,6 +92,7 @@ SubscriptionUnpaidModal.propTypes = {
   companyName: PropTypes.string.isRequired,
   onDismiss: PropTypes.func.isRequired,
   children: PropTypes.arrayOf(PropTypes.element).isRequired,
+  loading: PropTypes.bool.isRequired,
 };
 
 export default SubscriptionUnpaidModal;

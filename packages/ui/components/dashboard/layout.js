@@ -127,6 +127,11 @@ export default function Layout({
                 to: '/settings/company',
               },
               {
+                textId: 'menu.company-billing',
+                textDefault: 'Billing',
+                to: '/settings/billing',
+              },
+              {
                 textId: 'menu.privacy-settings',
                 textDefault: 'Privacy Policy',
                 to: '/settings/privacy',

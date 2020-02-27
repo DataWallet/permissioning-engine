@@ -19,7 +19,15 @@ const CloseBtnContainer = styled(Box)`
   right: 10px;
 `;
 
-function CheckoutModal({activePlanId, plans, onCheckout, onClose, allSteps}) {
+function CheckoutModal({
+  subscription,
+  sources,
+  paymentMethods,
+  plans,
+  onCheckout,
+  onClose,
+  allSteps,
+}) {
   return (
     <StyledLayer
       margin={{
@@ -40,11 +48,13 @@ function CheckoutModal({activePlanId, plans, onCheckout, onClose, allSteps}) {
       </CloseBtnContainer>
       <Box pad={{top: 'medium'}}>
         <Checkout
-          activePlanId={activePlanId}
+          subscription={subscription}
           plans={plans}
           onCheckout={onCheckout}
           onClose={onClose}
           allSteps={allSteps}
+          sources={sources}
+          paymentMethods={paymentMethods}
         />
       </Box>
     </StyledLayer>

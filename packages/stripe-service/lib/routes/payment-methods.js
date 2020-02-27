@@ -45,6 +45,7 @@ export async function payLatestInvoice({stripeCustomerId}) {
     stripeCustomerId,
   });
   return new Promise((resolve, reject) => {
+    // TODO check that it's unpaid before paying it?
     stripe.invoices.pay(latestInvoiceId, (err, invoice) => {
       if (err) {
         reject(err);

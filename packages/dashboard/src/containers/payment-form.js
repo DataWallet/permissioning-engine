@@ -26,9 +26,10 @@ function PaymentForm({onClose}) {
   const {plans, fetchPlans} = Plans.useContainer();
   const {subscription, fetchSubscription} = Subscription.useContainer();
   const {
+    paymentMethods,
     fetchPaymentMethods,
     // fetchSources,
-    // sources,
+    sources,
     // deleteSource,
   } = PaymentMethods.useContainer();
 
@@ -119,7 +120,9 @@ function PaymentForm({onClose}) {
   return (
     <Box>
       <Checkout
-        activePlanId={subscription.planId}
+        subscription={subscription}
+        paymentMethods={paymentMethods}
+        sources={sources}
         onCheckout={handleCheckout}
         onClose={onClose}
         plans={{

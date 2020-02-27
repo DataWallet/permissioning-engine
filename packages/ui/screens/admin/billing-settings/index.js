@@ -4,25 +4,24 @@ import PropTypes from 'prop-types';
 import {Box, Tabs} from 'grommet';
 import clamp from 'lodash/clamp';
 import capitalize from 'lodash/capitalize';
-import {PLAN_IDS} from '@datawallet/constants/ccpa';
 
 import RoundedBox from '../../../components/rounded-box';
 import FormattedText from '../../../components/formatted-text';
 import Content from '../../../components/dashboard/content';
-import ProBadge from '../../../components/dashboard/pro-badge';
 
 import CurrentSubscription from './current-subscription';
-// import NewSubscription from './checkout';
 import SubscriptionHistory from './history';
 import {Tab, TabWrapper} from '../../../components/tabs';
 import {PlanProp} from '../../../components/dashboard/checkout';
+import Spinner from '../../../components/spinner';
 
 function Body({
-  company,
   onDeleteSubscription,
   onUpdateSubscription,
   onNewSubscription,
   subscription,
+  paymentMethods,
+  sources,
   isUserAllowedToEdit,
   isUserAllowedToView,
   invoices,
@@ -48,16 +47,13 @@ function Body({
     history.push(`/settings/billing/${tabs[i]}`);
   }
 
+  const loading = !plans || Object.keys(plans).length === 0;
+
   return (
     <Box border={{side: 'top', color: 'light-3'}}>
       <TabWrapper>
         <Tabs justify="start" activeIndex={activeIndex} onActive={onActive}>
           {tabs.map(tab => {
-            const disabled =
-              tab === 'credentials' &&
-              company &&
-              company.planId === PLAN_IDS.TIER_1;
-
             return (
               <Tab
                 key={tab}
@@ -70,65 +66,54 @@ function Body({
                     align="center"
                   >
                     {capitalize(tab)}
-                    {disabled && <ProBadge />}
                   </Box>
                 }
                 total={tabs.length}
-                disabled={disabled}
               >
-                <Box
-                  border={{side: 'top', color: 'light-3'}}
-                  style={{position: 'relative'}}
-                >
-                  <Redirect
-                    path="/settings/billing"
-                    exact
-                    to="/settings/billing/subscription"
-                  />
-                  <Route
-                    path="/settings/billing/subscription"
-                    exact
-                    render={() => (
-                      <CurrentSubscription
-                        company={company}
-                        subscription={subscription}
-                        onDeleteSubscription={onDeleteSubscription}
-                        onUpdateSubscription={onUpdateSubscription}
-                        onNewSubscription={onNewSubscription}
-                        isUserAllowedToEdit={isUserAllowedToEdit}
-                        isUserAllowedToView={isUserAllowedToView}
-                        plans={plans}
-                      />
-                    )}
-                  />
-                  {/* <Route
-                    path="/settings/billing/subscription/new"
-                    exact
-                    render={() => (
-                      <NewSubscription
-                        company={company}
-                        subscription={subscription}
-                        onDeleteSubscription={onDeleteSubscription}
-                        onUpdateSubscription={onUpdateSubscription}
-                        onNewSubscription={onNewSubscription}
-                        isUserAllowedToEdit={isUserAllowedToEdit}
-                        isUserAllowedToView={isUserAllowedToView}
-                        plans={plans}
-                      />
-                    )}
-                  /> */}
-                  <Route
-                    path="/settings/billing/history"
-                    render={() => (
-                      <SubscriptionHistory
-                        company={company}
-                        invoices={invoices}
-                        isUserAllowedToView={isUserAllowedToView}
-                        plans={plans}
-                      />
-                    )}
-                  />
-                </Box>
+                {loading && (
+                  <Box align="center" pad="xlarge" justify="center">
+                    <Spinner color="primary" size="48px" />
+                  </Box>
+                )}
+                {!loading && (
+                  <Box
+                    border={{side: 'top', color: 'light-3'}}
+                    style={{position: 'relative'}}
+                  >
+                    <Redirect
+                      path="/settings/billing"
+                      exact
+                      to="/settings/billing/subscription"
+                    />
+                    <Route
+                      path="/settings/billing/subscription"
+                      exact
+                      render={() => (
+                        <CurrentSubscription
+                          subscription={subscription}
+                          paymentMethods={paymentMethods}
+                          sources={sources}
+                          onDeleteSubscription={onDeleteSubscription}
+                          onUpdateSubscription={onUpdateSubscription}
+                          onNewSubscription={onNewSubscription}
+                          isUserAllowedToEdit={isUserAllowedToEdit}
+                          isUserAllowedToView={isUserAllowedToView}
+                          plans={plans}
+                        />
+                      )}
+                    />
+                    <Route
+                      path="/settings/billing/history"
+                      render={() => (
+                        <SubscriptionHistory
+                          invoices={invoices}
+                          isUserAllowedToView={isUserAllowedToView}
+                          plans={plans}
+                        />
+                      )}
+                    />
+                  </Box>
+                )}
               </Tab>
             );
           })}
@@ -139,8 +124,9 @@ function Body({
 }
 
 Body.defaultProps = {
-  company: null,
   subscription: null,
+  paymentMethods: [],
+  sources: [],
   isUserAllowedToEdit: false,
   isUserAllowedToView: true,
   invoices: [],
@@ -150,28 +136,46 @@ Body.defaultProps = {
 };
 
 Body.propTypes = {
-  company: PropTypes.shape({
-    planId: PropTypes.string,
-    id: PropTypes.string,
-  }),
   onDeleteSubscription: PropTypes.func,
   onUpdateSubscription: PropTypes.func,
   onNewSubscription: PropTypes.func,
   subscription: PropTypes.shape({
-    type: PropTypes.oneOf(['card', 'account']),
-    cardDetails: {
-      lastFour: PropTypes.string,
-      expirationDate: PropTypes.string,
-      cardHolderName: PropTypes.string,
-    },
-    accountDetails: {
-      redactedSWIFT: PropTypes.string,
-      accountHolderName: PropTypes.string,
-      // TODO: more inputs
-    },
-    isExpired: PropTypes.bool,
-    isTrial: PropTypes.bool,
+    id: PropTypes.string,
+    stripeCustomerId: PropTypes.string,
+    planId: PropTypes.string,
+    status: PropTypes.string,
+    trialEnd: PropTypes.string,
+    startDate: PropTypes.string,
+    latestInvoiceId: PropTypes.string,
+    createdAt: PropTypes.string,
   }),
+  paymentMethods: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.string,
+      stripeCustomerId: PropTypes.string,
+      billingDetails: PropTypes.string,
+      type: PropTypes.string,
+      card: PropTypes.string,
+      ideal: PropTypes.string,
+      sepaDebit: PropTypes.string,
+      createdAt: PropTypes.string,
+      metadata: PropTypes.object,
+    }),
+  ),
+  sources: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.string,
+      stripeCustomerId: PropTypes.string,
+      bankName: PropTypes.string,
+      currency: PropTypes.string,
+      last4: PropTypes.string,
+      routingNumber: PropTypes.string,
+      status: PropTypes.string,
+      paymentPending: PropTypes.string,
+      createdAt: PropTypes.string,
+      metadata: PropTypes.object,
+    }),
+  ),
   invoices: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.string,

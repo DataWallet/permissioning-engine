@@ -74,14 +74,17 @@ function Active({
   onDeleteSubscription,
   isUserAllowedToEdit,
   plans,
-  company,
+  subscription,
+  unpaid,
+  paymentMethods,
+  sources,
 }) {
   const [showCheckoutModalWithSteps, setShowCheckoutModalWithSteps] = useState(
     null,
   );
-  const {planId} = company;
+
   const [planFullName, plan] = Object.entries(plans).find(
-    ([, {id}]) => id === planId,
+    ([, {id}]) => id === subscription.planId,
   );
   const [planName, planPeriod] = planFullName.split('_');
   const periodWord = planPeriod === 'yearly' ? 'annually' : 'monthly';
@@ -91,12 +94,17 @@ function Active({
       <Box pad={{horizontal: 'large', vertical: 'large'}} gap="large">
         <Box gap="medium">
           <FormattedText
-            defaultMessage="Your account has an active subscription for the {planName} plan, billed {periodWord} at the price of {planPrice}."
+            defaultMessage={
+              unpaid
+                ? 'Your active subscription for the {planName} plan is currently unpaid, please set-up a payment method to keep receiving DSRs.'
+                : 'Your account has an active subscription for the {planName} plan, billed {periodWord} at the price of {planPrice}.'
+            }
             values={{
               planName,
               periodWord,
               planPrice: `$${formatter.format(plan.monthlyCost)}/month`,
             }}
+            weight={unpaid ? 500 : 400}
             id="settings.billing.active-subscription"
           />
           {!isUserAllowedToEdit && (
@@ -105,7 +113,7 @@ function Active({
               id="settings.billing.active-subscription-no-edit"
             />
           )}
-          {isUserAllowedToEdit && (
+          {isUserAllowedToEdit && !unpaid && (
             <Box align="center" direction="row" gap="large" justify="center">
               <Button
                 onClick={() =>
@@ -139,15 +147,39 @@ function Active({
               />
             </Box>
           )}
+          {isUserAllowedToEdit && unpaid && (
+            <Box align="center" direction="row" gap="large" justify="center">
+              <Button
+                primary
+                onClick={() =>
+                  setShowCheckoutModalWithSteps([
+                    CHOOSE_PLAN,
+                    CHOOSE_PAYMENT_AND_FILL,
+                    REVIEW_PLAN_AND_PAYMENT,
+                    PAYMENT_SCREEN,
+                  ])
+                }
+                label={
+                  <FormattedText
+                    defaultMessage="Set-up plan and payment method"
+                    color="light-1"
+                    id="settings.billing.setup"
+                  />
+                }
+              />
+            </Box>
+          )}
         </Box>
       </Box>
       {showCheckoutModalWithSteps && (
         <CheckoutModal
-          activePlanId={planId}
+          subscription={subscription}
           onClose={() => setShowCheckoutModalWithSteps(null)}
           plans={plans}
           onCheckout={onUpdateSubscription}
           allSteps={showCheckoutModalWithSteps}
+          paymentMethods={paymentMethods}
+          sources={sources}
         />
       )}
     </>
@@ -155,9 +187,8 @@ function Active({
 }
 
 Active.propTypes = {
-  company: PropTypes.shape({
+  subscription: PropTypes.shape({
     planId: PropTypes.string,
-    id: PropTypes.string,
   }).isRequired,
   onDeleteSubscription: PropTypes.func.isRequired,
   onUpdateSubscription: PropTypes.func.isRequired,
@@ -168,10 +199,12 @@ Active.propTypes = {
     professional_monthly: PropTypes.shape(PlanProp),
     professional_yearly: PropTypes.shape(PlanProp),
   }).isRequired,
+  unpaid: PropTypes.bool.isRequired,
+  paymentMethods: PropTypes.arrayOf(PropTypes.object).isRequired,
+  sources: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
 function CurrentSubscriptionScreen({
-  company,
   onDeleteSubscription,
   onUpdateSubscription,
   onNewSubscription,
@@ -179,6 +212,8 @@ function CurrentSubscriptionScreen({
   isUserAllowedToEdit,
   isUserAllowedToView,
   plans,
+  paymentMethods,
+  sources,
 }) {
   if (!isUserAllowedToView) {
     return <NotAllowed />;
@@ -194,26 +229,30 @@ function CurrentSubscriptionScreen({
     );
   }
 
+  const unpaid =
+    (!paymentMethods || !paymentMethods.length) &&
+    (!sources || !sources.length);
   return (
     <Active
       onUpdateSubscription={onUpdateSubscription}
       onDeleteSubscription={onDeleteSubscription}
       isUserAllowedToEdit={isUserAllowedToEdit}
-      company={company}
+      subscription={subscription}
+      unpaid={unpaid}
       plans={plans}
+      paymentMethods={paymentMethods}
+      sources={sources}
     />
   );
 }
 
 CurrentSubscriptionScreen.defaultProps = {
   subscription: null,
+  paymentMethods: [],
+  sources: [],
 };
 
 CurrentSubscriptionScreen.propTypes = {
-  company: PropTypes.shape({
-    planId: PropTypes.string,
-    id: PropTypes.string,
-  }).isRequired,
   onDeleteSubscription: PropTypes.func.isRequired,
   onUpdateSubscription: PropTypes.func.isRequired,
   onNewSubscription: PropTypes.func.isRequired,
@@ -240,6 +279,8 @@ CurrentSubscriptionScreen.propTypes = {
     professional_monthly: PlanProp,
     professional_yearly: PlanProp,
   }).isRequired,
+  paymentMethods: PropTypes.arrayOf(PropTypes.object),
+  sources: PropTypes.arrayOf(PropTypes.object),
 };
 
 export default CurrentSubscriptionScreen;

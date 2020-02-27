@@ -411,13 +411,32 @@ function StepBody({
 }
 /* eslint-enable react/prop-types */
 
-function Checkout({activePlanId, plans, onCheckout, onClose, allSteps}) {
+const INITIAL_CARD_STATE = {
+  complete: false,
+  error: null,
+  pending: false,
+  paymentMethod: null,
+};
+const INITIAL_BANK_STATE = {
+  complete: false,
+  errored: false,
+  pending: false,
+};
+function Checkout({
+  subscription,
+  plans,
+  onCheckout,
+  onClose,
+  allSteps,
+  paymentMethods,
+  sources,
+}) {
   // setup state {{
   let defaultPlanName = PLAN_IDS.TIER_1;
   let defaultPlanPeriod = 'yearly';
-  if (activePlanId) {
+  if (subscription) {
     const entry = Object.entries(plans).find(
-      ([, plan]) => plan.id === activePlanId,
+      ([, plan]) => plan.id === subscription.planId,
     );
     [defaultPlanName, defaultPlanPeriod] = entry[0].split('_');
   }
@@ -429,18 +448,35 @@ function Checkout({activePlanId, plans, onCheckout, onClose, allSteps}) {
   const [paymentType, setPaymentType] = useState('card');
   const [currentStep, setCurrentStep] = useState(allSteps[0]);
   const [cardState, setCardState] = useState({
-    complete: false,
-    error: null,
-    pending: false,
-    paymentMethod: null,
+    ...INITIAL_CARD_STATE,
+    paymentMethod: paymentMethods && paymentMethods[0],
   });
+
+  useEffect(() => {
+    if (!cardState.paymentMethod && paymentMethods.length) {
+      setCardState({
+        ...INITIAL_CARD_STATE,
+        paymentMethod: paymentMethods && paymentMethods[0],
+      });
+    }
+  }, [cardState.paymentMethod, paymentMethods]);
+
   // TODO
   // eslint-disable-next-line no-unused-vars
   const [bankState, setBankState] = useState({
-    complete: false,
-    errored: false,
-    pending: false,
+    ...INITIAL_BANK_STATE,
+    source: sources && sources[0],
   });
+
+  useEffect(() => {
+    if (!bankState.source && sources.length) {
+      setBankState({
+        ...INITIAL_CARD_STATE,
+        source: sources && sources[0],
+      });
+    }
+  }, [bankState.source, sources]);
+
   const [
     confirmedTermsAndConditions,
     setConfirmedTermsAndConditions,
@@ -466,7 +502,7 @@ function Checkout({activePlanId, plans, onCheckout, onClose, allSteps}) {
     setCurrentStep(PAYMENT_SCREEN);
 
     try {
-      const subscription = await onCheckout({
+      const result = await onCheckout({
         paymentType,
         data: paymentType === 'card' ? cardState : bankState,
         planName: fullPlanName,
@@ -476,7 +512,7 @@ function Checkout({activePlanId, plans, onCheckout, onClose, allSteps}) {
       setPaymentState({
         status: PAYMENT_STATUSES.SUCCESS,
         error: null,
-        result: subscription,
+        result,
       });
     } catch (err) {
       setPaymentState({
@@ -524,9 +560,11 @@ function Checkout({activePlanId, plans, onCheckout, onClose, allSteps}) {
 
   let canContinue = false;
   if (currentStep === CHOOSE_PLAN) {
-    canContinue =
-      Boolean(selectedPlanName && selectedPlanPeriod) &&
-      plans[fullPlanName].id !== activePlanId;
+    const hasSelectedPlan = Boolean(selectedPlanName && selectedPlanPeriod);
+    const isUnpaid = !paymentMethods.length;
+    const isDifferentPlan =
+      !subscription || subscription.planId !== plans[fullPlanName].id;
+    canContinue = hasSelectedPlan && (isUnpaid || isDifferentPlan);
   } else if (currentStep === CHOOSE_PAYMENT_AND_FILL) {
     canContinue = Boolean(
       paymentType === 'card' ? cardState.complete : bankState.complete,
@@ -549,7 +587,7 @@ function Checkout({activePlanId, plans, onCheckout, onClose, allSteps}) {
         {`${currentStepIndex + 1}. ${stepToTitle(currentStep, paymentType)}`}
       </Box>
       <StepBody
-        activePlanId={activePlanId}
+        activePlanId={subscription && subscription.planId}
         cardState={cardState}
         confirmedTermsAndConditions={confirmedTermsAndConditions}
         currentStep={currentStep}
@@ -605,12 +643,16 @@ function Checkout({activePlanId, plans, onCheckout, onClose, allSteps}) {
 }
 
 Checkout.defaultProps = {
-  activePlanId: null,
+  subscription: null,
   allSteps: STEPS,
+  paymentMethods: [],
+  sources: [],
 };
 
 Checkout.propTypes = {
-  activePlanId: PropTypes.string,
+  subscription: PropTypes.shape({
+    planId: PropTypes.string,
+  }),
   onCheckout: PropTypes.func.isRequired,
   onClose: PropTypes.func.isRequired,
   plans: PropTypes.shape({
@@ -620,6 +662,8 @@ Checkout.propTypes = {
     professional_yearly: PropTypes.shape(PlanProp),
   }).isRequired,
   allSteps: PropTypes.arrayOf(PropTypes.oneOf(STEPS)),
+  paymentMethods: PropTypes.arrayOf(PropTypes.object),
+  sources: PropTypes.arrayOf(PropTypes.object),
 };
 
 export default Checkout;

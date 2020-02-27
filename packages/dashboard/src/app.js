@@ -1,18 +1,13 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useState, useCallback} from 'react';
 import {Helmet, HelmetProvider} from 'react-helmet-async';
-import {Switch, Route, Redirect} from 'react-router-dom';
+import {Switch, Route, Redirect, useLocation} from 'react-router-dom';
 
-import {
-  StripeProvider,
-  Elements as StripeElements,
-} from 'react-stripe-elements';
 import {injectIntl} from 'react-intl';
 
 import Container from '@datawallet/ui/components/container';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Notification from '@datawallet/ui/components/notifications';
 import UpgradeModal from '@datawallet/ui/modals/dashboard/upgrade';
-import SubscriptionUnpaidModal from '@datawallet/ui/modals/dashboard/subscription-unpaid';
 import RegistrationSuccessful from '@datawallet/ui/screens/admin/auth/registration-successful';
 import AdminSetup from '@datawallet/ui/modals/dashboard/quick-start';
 import TourEnded from '@datawallet/ui/modals/dashboard/tour-ended';
@@ -42,16 +37,18 @@ import EditMember from './containers/team/edit-member';
 import InviteMember from './containers/team/invite-member';
 import Profile from './containers/settings/profile';
 import CompanyProfile from './containers/settings/company';
+import Billing from './containers/settings/billing';
 import Privacy from './containers/settings/privacy';
 import Developers from './containers/settings/developers';
 import View from './containers/versions/view';
-import PaymentForm from './containers/payment-form';
 
 import Versions from './containers/versions';
 import Subscription from './state/subscription';
 import PaymentMethods from './state/payment-methods';
+import isPaymentRequired from './utils/payment-required';
 
 function App({intl}) {
+  const location = useLocation();
   const {
     authenticated,
     authenticating,
@@ -120,59 +117,53 @@ function App({intl}) {
       fetchCompany();
       fetchApiSettings();
     }
-  }, [fetchCompany, company, fetchApiSettings, apiSettings]);
-
-  const isPaymentRequired = (function isPaymentRequired() {
-    if (
-      !authenticated ||
-      !company ||
-      !subscription ||
-      !paymentMethods ||
-      !sources
-    ) {
-      return false;
-    }
-
-    // if user has recently added a source (maybe a payment method) but
-    // payment has not gone through yet
-    if (sources.some(src => src.paymentPending)) {
-      return false;
-    }
-
-    if (
-      subscription.status !== 'trialing' &&
-      paymentMethods.length === 0 &&
-      sources.length === 0
-    ) {
-      return true;
-    }
-
-    return false;
-  })();
-
+  }, [fetchCompany, company, fetchApiSettings]);
   const [isModalClosedManually, setIsModalClosedManually] = useState(false);
 
-  const showPaymentModal = isModalClosedManually ? false : isPaymentRequired;
+  const showPaymentModal = isModalClosedManually
+    ? false
+    : !location.pathname.startsWith('/settings/billing') &&
+      isPaymentRequired({
+        authenticated,
+        company,
+        subscription,
+        paymentMethods,
+        sources,
+      });
 
-  const withLayout = Component => {
-    return props => {
-      return (
-        <Layout
-          email={user && user.email}
-          company={company}
-          hasViewedDevelopersPage={hasViewedDevelopersPage}
-          companyApiSettings={apiSettings}
-          onDisabledItemClick={() => setShowUpgradeModal(true)}
-          startTour={startTour}
-          showTour={!tourEnded && !openTourEndedModal}
-          tourEnded={tourEnded}
-          tourOpen={tourOpen}
-        >
-          <Component {...props} />
-        </Layout>
-      );
-    };
-  };
+  const withLayout = useCallback(
+    Component => {
+      return props => {
+        return (
+          <Layout
+            email={user && user.email}
+            company={company}
+            hasViewedDevelopersPage={hasViewedDevelopersPage}
+            companyApiSettings={apiSettings}
+            onDisabledItemClick={() => setShowUpgradeModal(true)}
+            startTour={startTour}
+            showTour={!tourEnded && !openTourEndedModal}
+            tourEnded={tourEnded}
+            tourOpen={tourOpen}
+            companyPlan={company && company.planId}
+            companyName={company && company.name}
+          >
+            <Component {...props} />
+          </Layout>
+        );
+      };
+    },
+    [
+      user,
+      company,
+      hasViewedDevelopersPage,
+      apiSettings,
+      startTour,
+      tourEnded,
+      openTourEndedModal,
+      tourOpen,
+    ],
+  );
 
   return (
     <HelmetProvider>
@@ -267,16 +258,10 @@ function App({intl}) {
           <UpgradeModal onDismiss={() => setShowUpgradeModal(false)} />
         )}
         {showPaymentModal && (
-          <SubscriptionUnpaidModal
-            companyName={company.name}
-            onDismiss={() => setIsModalClosedManually(true)}
-          >
-            <StripeProvider apiKey="pk_test_Ehd6IcDhcNX5gkZAlFtWSF1q00hlbzsi2m">
-              <StripeElements>
-                <PaymentForm onClose={() => setIsModalClosedManually(true)} />
-              </StripeElements>
-            </StripeProvider>
-          </SubscriptionUnpaidModal>
+          <Billing
+            presentation="modal"
+            onClose={() => setIsModalClosedManually(true)}
+          />
         )}
         {authenticated && user && (
           <Switch>
@@ -323,6 +308,11 @@ function App({intl}) {
               exact
               path="/settings/company"
               render={withLayout(CompanyProfile)}
+            />
+            <Route
+              exact
+              path="/settings/billing/:tab?"
+              render={withLayout(Billing)}
             />
             <Route
               exact
