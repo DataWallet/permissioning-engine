@@ -1,5 +1,6 @@
 import React, {useContext} from 'react';
 import PropTypes from 'prop-types';
+import isEqual from 'lodash/isEqual';
 import {
   ResponsiveContainer,
   BarChart as RechartBarChart,
@@ -18,6 +19,9 @@ const CustomToolTip = ({payload}) => {
   if (payload && payload.length > 0) {
     data.count = payload[0].payload.count;
     data.daysUntilDue = payload[0].payload.daysUntilDue;
+  }
+  if (data.count === 0) {
+    return null;
   }
   return (
     <Box>
@@ -61,12 +65,30 @@ const renderLegend = () => {
     </Box>
   );
 };
-export default function BarChart({data}) {
+
+const findByDaysUntilDue = (days, arr) =>
+  arr.find(x => x.daysUntilDue === days);
+
+function BarChart({data}) {
   const {global: globalTheme} = useContext(ThemeContext);
+  const dataWithoutHoles = [];
+
+  const domain = [-5, 45];
+  let i = domain[0] + 1;
+  while (i <= domain[1]) {
+    dataWithoutHoles.push(
+      findByDaysUntilDue(i, data) || {daysUntilDue: i, count: 0},
+    );
+    i += 1;
+  }
+  const barCount = dataWithoutHoles.length;
+  const barGap = 4;
+  const barSize = (barCount + barGap * (barCount - 1)) / barCount;
+
   return (
     <ResponsiveContainer width="99%" height="100%">
       <RechartBarChart
-        data={data}
+        data={dataWithoutHoles}
         margin={{
           top: 0,
           right: 0,
@@ -76,7 +98,7 @@ export default function BarChart({data}) {
       >
         <CartesianGrid vertical={false} stroke="#f1f1f5" />
         <XAxis
-          domain={[-5, 45]}
+          domain={domain}
           ticks={[0, 5, 10, 15, 20, 25, 30, 35, 40, 45]}
           axisLine={false}
           tickLine={false}
@@ -97,13 +119,13 @@ export default function BarChart({data}) {
         />
         <Tooltip content={<CustomToolTip />} />
         <Legend content={renderLegend} />
-        <Bar dataKey="count" fill="#8884d8">
-          {data.map(entry => (
+        <Bar dataKey="count" barSize={barSize} barGap={barGap}>
+          {dataWithoutHoles.map(entry => (
             <Cell
               key={`cell-${entry.daysUntilDue}`}
               fill={createGradient(
                 entry.daysUntilDue,
-                globalTheme.colors.primary,
+                globalTheme.colors['accent-1'],
               )}
             />
           ))}
@@ -116,3 +138,17 @@ export default function BarChart({data}) {
 BarChart.propTypes = {
   data: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
+
+export default class PureBarChart extends React.Component {
+  shouldComponentUpdate(nextProps) {
+    const {data} = this.props;
+    return !isEqual(data, nextProps.data);
+  }
+
+  render() {
+    const {data} = this.props;
+    return <BarChart data={data} />;
+  }
+}
+
+PureBarChart.propTypes = BarChart.propTypes;

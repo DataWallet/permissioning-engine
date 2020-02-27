@@ -49,7 +49,9 @@ export default function RequestActivity({
               color="primary"
               weight={400}
             >
-              {Math.round(averageResolveTime)} days
+              {!averageResolveTime
+                ? 'N/A'
+                : `${Math.round(averageResolveTime)} days`}
             </Text>
             <FormattedText
               id="home.request-activity-average"
