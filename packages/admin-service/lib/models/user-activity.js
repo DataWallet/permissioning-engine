@@ -5,6 +5,8 @@ import {
   ACTIONS,
   USE_CASE_ACTIONS,
 } from '@datawallet/constants/cosmos';
+import differenceInHours from 'date-fns/differenceInHours';
+import differenceInDays from 'date-fns/differenceInDays';
 import {postgresSchema} from '../config';
 
 /**
@@ -503,8 +505,8 @@ export async function getOpenRequests({companyId}) {
     `SELECT days_until_due, COUNT(days_until_due)
     FROM
       (SELECT DATE_PART(
-        'day', (created_at + INTERVAL '45 day') - NOW()
-      ) as days_until_due FROM admin_service.customer_requests
+        'day', due_date - NOW()
+      ) as days_until_due FROM ${postgresSchema}customer_requests
         WHERE company_id = $1
         AND status = '${STATUSES.PENDING}'
       ) as agg
@@ -521,7 +523,7 @@ export async function getOpenRequests({companyId}) {
 export async function getAverageResolutionTime({companyId}) {
   const result = await query(
     `SELECT AVG(DATE_PART('days', updated_at - created_at)) as days_to_complete
-      FROM admin_service.customer_requests
+      FROM ${postgresSchema}customer_requests
         WHERE company_id = $1
         AND status != '${STATUSES.PENDING}'
         AND updated_at IS NOT NULL
@@ -533,20 +535,41 @@ export async function getAverageResolutionTime({companyId}) {
   return result.rows[0].days_to_complete;
 }
 
-export async function getIncomingRequestsTimeline({companyId, from}) {
+export async function getIncomingRequestsTimeline({
+  companyId,
+  from,
+  resolvedOnly = false,
+}) {
   const params = [companyId];
   if (from) {
     params.push(from);
   }
 
+  const now = Date.now();
+  let truncateAt;
+  if (differenceInDays(now, from) <= 1) {
+    if (differenceInHours(now, from) <= 1) {
+      truncateAt = 'minute';
+    } else {
+      truncateAt = 'hour';
+    }
+  } else {
+    truncateAt = 'day';
+  }
+
   const result = await query(
-    `SELECT created_at::date as created_at_trunc, COUNT(created_at::date), action
-    FROM admin_service.customer_requests
+    `
+    SELECT
+      date_trunc('${truncateAt}', created_at) as created_at_trunc,
+      COUNT(date_trunc('${truncateAt}', created_at)),
+      action
+    FROM ${postgresSchema}customer_requests
     WHERE company_id = $1
+      ${resolvedOnly ? `AND status != '${STATUSES.PENDING}'` : ''}
       ${from ? `AND created_at >= $2` : ''}
     GROUP BY created_at_trunc, action
     ORDER BY created_at_trunc
-`,
+    `,
     params,
   );
   return result.rows.map(r => ({
@@ -557,24 +580,5 @@ export async function getIncomingRequestsTimeline({companyId, from}) {
 }
 
 export async function getResolvedRequestsTimeline({companyId, from}) {
-  const params = [companyId];
-  if (from) {
-    params.push(from);
-  }
-  const result = await query(
-    `SELECT created_at::date as created_at_trunc, COUNT(created_at::date), action
-    FROM admin_service.customer_requests
-      WHERE company_id = $1
-      AND status != '${STATUSES.PENDING}'
-      ${from ? `AND created_at >= $2` : ''}
-    GROUP BY created_at_trunc, action
-    ORDER BY created_at_trunc
-`,
-    params,
-  );
-  return result.rows.map(r => ({
-    createdAt: r.updated_at_trunc,
-    count: Number(r.count),
-    type: r.action,
-  }));
+  return getIncomingRequestsTimeline({companyId, from, resolvedOnly: true});
 }

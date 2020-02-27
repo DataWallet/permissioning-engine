@@ -5,6 +5,10 @@ import FormattedText from '../../../components/formatted-text';
 import LineChart from '../../../components/charts/line';
 import Filter from './filters';
 
+function requestsSum(requests) {
+  return requests.reduce((sum, {count}) => sum + count, 0);
+}
+
 export default function Requests({
   deleteRequests,
   downloadRequests,
@@ -54,13 +58,15 @@ export default function Requests({
                 defaultMessage="Download"
                 weight={500}
               />
-              <Text weight={500} size="large" color="primary">
-                {downloadRequests.length}
+              <Text weight={500} size="large" color="accent-1">
+                {requestsSum(downloadRequests)}
               </Text>
             </Box>
             <LineChart
               data={downloadRequests}
-              color={globalTheme.colors.primary}
+              color={globalTheme.colors['accent-1']}
+              precision={selectedFilter.precision}
+              minValue={selectedFilter.value}
             />
           </Box>
           <Box
@@ -76,10 +82,15 @@ export default function Requests({
                 weight={500}
               />
               <Text weight={500} size="large" color="#ffa391">
-                {deleteRequests.length}
+                {requestsSum(deleteRequests)}
               </Text>
             </Box>
-            <LineChart data={deleteRequests} color="#ffa391" />
+            <LineChart
+              data={deleteRequests}
+              color="#ffa391"
+              precision={selectedFilter.precision}
+              minValue={selectedFilter.value}
+            />
           </Box>
         </Box>
         <Box direction="row">
@@ -96,12 +107,14 @@ export default function Requests({
                 weight={500}
               />
               <Text weight={500} size="large" color="dark-2">
-                {lookupRequests.length}
+                {requestsSum(lookupRequests)}
               </Text>
             </Box>
             <LineChart
               data={lookupRequests}
               color={globalTheme.colors['dark-2']}
+              precision={selectedFilter.precision}
+              minValue={selectedFilter.value}
             />
           </Box>
           <Box
@@ -117,12 +130,14 @@ export default function Requests({
                 weight={500}
               />
               <Text weight={500} size="large" color="dark-2">
-                {doNotSellRequests.length}
+                {requestsSum(doNotSellRequests)}
               </Text>
             </Box>
             <LineChart
               data={doNotSellRequests}
               color={globalTheme.colors['dark-2']}
+              precision={selectedFilter.precision}
+              minValue={selectedFilter.value}
             />
           </Box>
         </Box>

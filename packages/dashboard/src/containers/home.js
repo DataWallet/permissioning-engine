@@ -1,6 +1,10 @@
 import React, {useState, useEffect} from 'react';
 import Content from '@datawallet/ui/components/dashboard/content';
-import {subDays, subHours, subYears} from 'date-fns';
+import subDays from 'date-fns/subDays';
+import subHours from 'date-fns/subHours';
+import subWeeks from 'date-fns/subWeeks';
+import subYears from 'date-fns/subYears';
+import subMonths from 'date-fns/subMonths';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import {BLOCKCHAIN_EXPLORER_URL} from '@datawallet/constants/urls';
 import RequestActivity from '@datawallet/ui/screens/admin/home/request-activity';
@@ -13,26 +17,32 @@ const FILTERS = [
   {
     label: '1H',
     value: subHours(new Date(), 1).getTime(),
+    precision: 'HH:mm',
   },
   {
     label: '24H',
-    value: subHours(new Date(), 1).getTime(),
+    value: subDays(new Date(), 1).getTime(),
+    precision: 'HH:mm',
   },
   {
     label: '1W',
-    value: subDays(new Date(), 7).getTime(),
+    value: subWeeks(new Date(), 1).getTime(),
+    precision: 'MMM dd',
   },
   {
     label: '1M',
-    value: subDays(new Date(), 30).getTime(),
+    value: subMonths(new Date(), 1).getTime(),
+    precision: 'MMM dd',
   },
   {
     label: '1Y',
     value: subYears(new Date(), 1).getTime(),
+    precision: 'MMM dd',
   },
   {
     label: 'ALL',
     value: null,
+    precision: 'MMM dd',
   },
 ];
 function HomeContainer() {
@@ -89,15 +99,18 @@ function HomeContainer() {
     return {...d, daysUntilDue};
   });
 
-  const accuDueRequessCounts = formattedDueRequestCounts.reduce((acc, curr) => {
-    const latest = acc[acc.length - 1];
-    if (latest && curr.daysUntilDue === latest.daysUntilDue) {
-      latest.count = Number(latest.count) + Number(curr.count);
-    } else {
-      acc.push(curr);
-    }
-    return acc;
-  }, []);
+  const accuDueRequestsCounts = formattedDueRequestCounts.reduce(
+    (acc, curr) => {
+      const latest = acc[acc.length - 1];
+      if (latest && curr.daysUntilDue === latest.daysUntilDue) {
+        latest.count = Number(latest.count) + Number(curr.count);
+      } else {
+        acc.push(curr);
+      }
+      return acc;
+    },
+    [],
+  );
 
   return (
     <Content>
@@ -105,7 +118,7 @@ function HomeContainer() {
         contentBoxStyle={{width: 'xxlarge'}}
         render={() => (
           <RequestActivity
-            formattedData={accuDueRequessCounts}
+            formattedData={accuDueRequestsCounts}
             rawData={dueRequestCounts}
             averageResolveTime={averageResolveTime}
           />
