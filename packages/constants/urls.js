@@ -62,7 +62,7 @@ export const ADMIN_SERVICE_URL = buildWellKnownURL(
 );
 
 export const STRIPE_SERVICE_URL = buildWellKnownURL(
-  'ADMIN_SERVICE_URL',
+  'STRIPE_SERVICE_URL',
   5003,
   'stripe-backend',
 );
