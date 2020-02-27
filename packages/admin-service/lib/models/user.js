@@ -190,7 +190,7 @@ export async function findSafeUser(selector) {
  * role: Role
  * }} param0
  */
-export async function createUser({name, email, password, companyName, role}) {
+export async function createUser({name, email, password, companyId, role}) {
   if (!email) {
     throw new Error('`email` is mandatory');
   }
@@ -200,30 +200,33 @@ export async function createUser({name, email, password, companyName, role}) {
   if (!password) {
     throw new Error('`password` is mandatory');
   }
-  if (!companyName) {
-    throw new Error('`companyName` is mandatory');
+  if (!companyId) {
+    throw new Error('`companyId` is mandatory');
   }
   if (await findUser({email})) {
     throw new Error(`User with email \`${email}\` already exists`);
   }
 
   return withTransaction(async transactionQuery => {
-    const {id} = await transactionQuery(
+    const newUser = await transactionQuery(
       `
       INSERT INTO ${postgresSchema}users
-      (name, email, password, company_id)
+      (name, email, password, company_id, confirm_token)
       VALUES (
         $1,
         $2,
         $3,
-        (SELECT id from ${postgresSchema}companies WHERE name = $4)
+        (SELECT id from ${postgresSchema}companies WHERE companies.id = $4),
+        NULL
       )
       RETURNING *
       `,
-      [name, email, await saltPassword(password), companyName],
+      [name, email, await saltPassword(password), companyId],
     ).then(result => user(result.rows[0]));
 
-    await setRole(id, role, transactionQuery);
+    await setRole(newUser.id, role, transactionQuery);
+
+    return newUser;
   });
 }
 
