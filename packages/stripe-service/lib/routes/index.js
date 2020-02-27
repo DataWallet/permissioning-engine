@@ -1,8 +1,14 @@
-/* eslint-disable camelcase */
-
 import webhook from './webhook';
 import paymentMethods from './payment-methods';
 import subscription from './subscription';
 import sources from './sources';
+import plans from './plans';
 
-export {webhook, paymentMethods as payment_methods, subscription, sources};
+/* eslint-disable camelcase */
+export {
+  paymentMethods as payment_methods,
+  plans,
+  sources,
+  subscription,
+  webhook,
+};

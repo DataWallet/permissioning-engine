@@ -1,22 +1,30 @@
 import {Box} from 'grommet';
+import * as R from 'ramda';
 import Checkout, {
   CHOOSE_PAYMENT_AND_FILL,
   REVIEW_PLAN_AND_PAYMENT,
   PAYMENT_SCREEN,
 } from '@datawallet/ui/components/dashboard/checkout';
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
+
+import Spinner from '@datawallet/ui/components/spinner';
 
 import Authentication from '../state/authentication';
 import Company from '../state/company';
 import PaymentMethods from '../state/payment-methods';
 import Subscription from '../state/subscription';
+import Plans from '../state/plans';
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+const byId = R.pipe(R.groupBy(R.prop('id')), R.map(R.head));
+
 function PaymentForm({onClose}) {
+  const [plansById, setPlansById] = useState(null);
   const {fetch} = Authentication.useContainer();
   const {company, fetchCompany} = Company.useContainer();
-  const {fetchSubscription} = Subscription.useContainer();
+  const {plans, fetchPlans} = Plans.useContainer();
+  const {subscription, fetchSubscription} = Subscription.useContainer();
   const {
     fetchPaymentMethods,
     // fetchSources,
@@ -29,6 +37,19 @@ function PaymentForm({onClose}) {
       fetchCompany();
     }
   }, [fetchCompany, company]);
+
+  useEffect(() => {
+    if (!plans) {
+      fetchPlans();
+    }
+  }, [fetchPlans, plans]);
+
+  useEffect(() => {
+    if (!plans) {
+      return;
+    }
+    setPlansById(byId(plans));
+  }, [plans, setPlansById]);
 
   const handleCardCheckout = async ({data: {paymentMethod}}) => {
     // TODO extract to service
@@ -78,16 +99,45 @@ function PaymentForm({onClose}) {
   //   [],
   // );
 
+  if (!subscription || !plansById) {
+    return (
+      <Box align="center" pad="xlarge" justify="center">
+        <Spinner color="primary" size="48px" />
+      </Box>
+    );
+  }
+
+  const essentialsMonthly =
+    plansById[process.env.STRIPE_PLAN_ID_ESSENTIALS_MONTHLY] || {};
+  const essentialsYearly =
+    plansById[process.env.STRIPE_PLAN_ID_ESSENTIALS_YEARLY] || {};
+  const professionalMonthly =
+    plansById[process.env.STRIPE_PLAN_ID_PROFESSIONAL_MONTHLY] || {};
+  const professionalYearly =
+    plansById[process.env.STRIPE_PLAN_ID_PROFESSIONAL_YEARLY] || {};
+
   return (
     <Box>
       <Checkout
-        activePlanId="essentials_monthly"
+        activePlanId={subscription.planId}
         onCheckout={handleCheckout}
         onClose={onClose}
         plans={{
           essentials_monthly: {
-            id: 'essentials_monthly',
-            monthlyCost: 650,
+            id: essentialsMonthly.id,
+            monthlyCost: essentialsMonthly.amount / 100,
+          },
+          essentials_yearly: {
+            id: essentialsYearly.id,
+            yearlyCost: essentialsYearly.amount / 100,
+          },
+          professional_monthly: {
+            id: professionalMonthly.id,
+            monthlyCost: professionalMonthly.amount / 100,
+          },
+          professional_yearly: {
+            id: professionalYearly.id,
+            yearlyCost: professionalYearly.amount / 100,
           },
         }}
         allSteps={[

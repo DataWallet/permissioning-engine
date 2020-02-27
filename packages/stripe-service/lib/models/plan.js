@@ -102,6 +102,11 @@ async function del({id}, query = defaultQuery) {
   await query(`DELETE FROM ${TABLE} WHERE id = $1`, [id]);
 }
 
-const Plan = {fromRow, fromStripe, create, update, del};
+async function getAll(query = defaultQuery) {
+  const result = await query(`SELECT * FROM ${TABLE} LIMIT 100;`);
+  return result.rows.map(fromRow);
+}
+
+const Plan = {fromRow, fromStripe, create, update, del, getAll};
 
 export default Plan;
