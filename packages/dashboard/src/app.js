@@ -122,7 +122,7 @@ function App({intl}) {
     }
   }, [fetchCompany, company, fetchApiSettings, apiSettings]);
 
-  const showPaymentModal = (function showPaymentModal() {
+  const isPaymentRequired = (function isPaymentRequired() {
     if (
       !authenticated ||
       !company ||
@@ -149,6 +149,10 @@ function App({intl}) {
 
     return false;
   })();
+
+  const [isModalClosedManually, setIsModalClosedManually] = useState(false);
+
+  const showPaymentModal = isModalClosedManually ? false : isPaymentRequired;
 
   const withLayout = Component => {
     return props => {
@@ -263,10 +267,13 @@ function App({intl}) {
           <UpgradeModal onDismiss={() => setShowUpgradeModal(false)} />
         )}
         {showPaymentModal && (
-          <SubscriptionUnpaidModal companyName={company.name}>
+          <SubscriptionUnpaidModal
+            companyName={company.name}
+            onDismiss={() => setIsModalClosedManually(true)}
+          >
             <StripeProvider apiKey="pk_test_Ehd6IcDhcNX5gkZAlFtWSF1q00hlbzsi2m">
               <StripeElements>
-                <PaymentForm />
+                <PaymentForm onClose={() => setIsModalClosedManually(true)} />
               </StripeElements>
             </StripeProvider>
           </SubscriptionUnpaidModal>

@@ -47,14 +47,8 @@ const SubscriptionUnpaidModal = ({companyName, onDismiss, children}) => {
       onClickOutside={onDismiss}
       position="top"
     >
-      <Box direction="column" flex={{shrink: 0}}>
-        <Button
-          onClick={onDismiss}
-          icon={<Close size="small" />}
-          plain
-          align="end"
-        />
-        <Box pad={{horizontal: 'large'}}>
+      <Box direction="row" flex={{shrink: 0}} justify="between">
+        <Box pad={{horizontal: 'large', top: 'medium'}}>
           <FormattedText
             id="permission-detail-modal.title"
             defaultMessage="Trial has ended"
@@ -64,6 +58,12 @@ const SubscriptionUnpaidModal = ({companyName, onDismiss, children}) => {
             margin={{bottom: 'xsmall'}}
           />
         </Box>
+        <Button
+          onClick={onDismiss}
+          icon={<Close size="small" />}
+          plain
+          align="end"
+        />
       </Box>
       <Box pad="large">
         <ModalText />
