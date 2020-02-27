@@ -17,6 +17,7 @@ require('./components/permission-settings/layout');
 require('./components/permission-settings/permission-container');
 require('./components/dashboard/menu');
 require('./components/dashboard/checklist');
+require('./components/dashboard/checkout');
 require('./components/button');
 require('./screens/activity');
 require('./screens/rewards');

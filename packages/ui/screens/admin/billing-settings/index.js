@@ -15,7 +15,7 @@ import CurrentSubscription from './current-subscription';
 // import NewSubscription from './checkout';
 import SubscriptionHistory from './history';
 import {Tab, TabWrapper} from '../../../components/tabs';
-import {PlanProp} from './checkout-modal';
+import {PlanProp} from '../../../components/dashboard/checkout';
 
 function Body({
   company,

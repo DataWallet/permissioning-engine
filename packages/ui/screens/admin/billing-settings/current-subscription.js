@@ -2,13 +2,14 @@ import React, {useState} from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import FormattedText from '../../../components/formatted-text';
-import CheckoutModal, {
+import {
   PlanProp,
   CHOOSE_PLAN,
   REVIEW_PLAN_AND_PAYMENT,
   PAYMENT_SCREEN,
   CHOOSE_PAYMENT_AND_FILL,
-} from './checkout-modal';
+} from '../../../components/dashboard/checkout';
+import CheckoutModal from './checkout-modal';
 import NotAllowed from './not-allowed';
 import Button from '../../../components/button';
 
