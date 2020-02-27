@@ -29,7 +29,7 @@ import {createCompany} from '../models/company';
 const router = Router();
 router
   .post('/register', async (req, res) => {
-    const {companyName, email, name} = req.body;
+    const {companyName, email, name, tier, intent} = req.body;
 
     if (!companyName) {
       res
@@ -58,6 +58,8 @@ router
       companyId: company.id,
       permissions: ROLE_PERMISSIONS[ROLES.owner],
       name,
+      tier,
+      intent,
     });
 
     await send(
