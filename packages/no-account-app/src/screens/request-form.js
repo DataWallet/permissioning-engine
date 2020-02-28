@@ -8,6 +8,7 @@ import RequestForm from '@datawallet/ui/screens/data-lookup/request-form';
 import Back from '@datawallet/ui/components/back';
 
 import Company from '../state/company';
+import OnboardingState from '../state/onboarding';
 import {sendRequestForm} from '../services/data-lookup';
 
 const recaptchaSiteKey = process.env.RECAPTCHA_SITE_KEY;
@@ -18,6 +19,7 @@ const RequestFormContainer = ({
   match,
 }) => {
   const {publicData} = Company.useContainer();
+  const {dummyUser} = OnboardingState.useContainer();
   const {privacyUrl} = publicData;
   const {requestType} = match.params;
   const [submitting, setSubmitting] = useState(false);
@@ -54,6 +56,7 @@ const RequestFormContainer = ({
         modules={getAvailableModules(requestType)}
         requiredIdentityPieces={minRequirements(requestType)}
         recaptchaSiteKey={recaptchaSiteKey}
+        dummyUser={dummyUser}
       />
     </>
   );

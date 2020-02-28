@@ -18,6 +18,7 @@ import {
   updateUserIdentity,
   startLookupProcess,
 } from '../services/data-lookup';
+import OnboardingState from '../state/onboarding';
 
 const ConfirmIdentityContainer = ({history, match}) => {
   const {id} = match.params;
@@ -47,11 +48,65 @@ const ConfirmIdentityContainer = ({history, match}) => {
     status,
     requestStatus,
   } = request;
+  const {dummyUser} = OnboardingState.useContainer();
 
   const fetchUser = useCallback(async () => {
+    if (dummyUser && id === 'unconfirmed') {
+      setRequest({
+        status: 'pending',
+        requestType: 'delete',
+        requestStatus: 'pending',
+        emails: [
+          {id: 'dummy@datawallet.com', status: 'confirmed'},
+          {id: 'dummy@datawallet.com', status: 'pending'},
+        ],
+        phones: [{id: '+13224324234', status: 'confirmed'}],
+        addresses: [
+          {
+            line1: 'Dummy address1',
+            line2: 'Dummy address2',
+            zip: '12345',
+            state: 'DU',
+            status: 'confirmed',
+          },
+        ],
+        identity: {
+          firstName: 'dummy first name',
+          lastName: 'dummy last name',
+          middleNames: 'dummy middle name',
+        },
+      });
+
+      return;
+    }
+    if (dummyUser && id === 'confirmed') {
+      setRequest({
+        status: 'confirmed',
+        requestType: 'delete',
+        requestStatus: 'confirmed',
+        emails: [{id: 'dummy@datawallet.com', status: 'confirmed'}],
+        phones: [{id: '+13224324234', status: 'confirmed'}],
+        addresses: [
+          {
+            line1: 'Dummy address1',
+            line2: 'Dummy address2',
+            zip: '12345',
+            state: 'DU',
+            status: 'confirmed',
+          },
+        ],
+        identity: {
+          firstName: 'dummy first name',
+          lastName: 'dummy last name',
+          middleNames: 'dummy middle name',
+        },
+      });
+
+      return;
+    }
     const user = await retrieveUserData(id);
     setRequest(user);
-  }, [id]);
+  }, [id, dummyUser]);
 
   useEffect(() => {
     if (id) {
