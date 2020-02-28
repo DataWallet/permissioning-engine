@@ -1,6 +1,7 @@
 import React, {useState, useEffect, useMemo, useCallback} from 'react';
 import PropTypes from 'prop-types';
 import * as R from 'ramda';
+import {useParams} from 'react-router-dom';
 import BillingScreen from '@datawallet/ui/screens/admin/billing-settings';
 import {
   PERMISSION_BILLING_READ,
@@ -18,6 +19,7 @@ import Company from '../../state/company';
 import Plans from '../../state/plans';
 import Subscription from '../../state/subscription';
 import PaymentMethods from '../../state/payment-methods';
+import Invoices from '../../state/invoices';
 // import isPaymentRequired from '../../utils/payment-required';
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -25,12 +27,18 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const byId = R.pipe(R.groupBy(R.prop('id')), R.map(R.head));
 
 function Billing({presentation, onClose}) {
+  const params = useParams();
   const [plansById, setPlansById] = useState(null);
   const {fetch} = Authentication.useContainer();
   const {user} = User.useContainer();
   const {company, fetchCompany} = Company.useContainer();
   const {plans, fetchPlans} = Plans.useContainer();
   const {subscription, fetchSubscription} = Subscription.useContainer();
+  const {
+    invoices,
+    fetchInvoices,
+    fetching: fetchingInvoices,
+  } = Invoices.useContainer();
   const {
     paymentMethods,
     fetchPaymentMethods,
@@ -57,6 +65,12 @@ function Billing({presentation, onClose}) {
     }
     setPlansById(byId(plans));
   }, [plans]);
+
+  useEffect(() => {
+    if (params.tab === 'history' && !invoices) {
+      fetchInvoices();
+    }
+  }, [fetchInvoices, invoices, params]);
 
   const handleCardCheckout = useCallback(
     async ({data: {paymentMethod}, plan}) => {
@@ -165,7 +179,8 @@ function Billing({presentation, onClose}) {
           onUpdateSubscription={handleCheckout}
           onNewSubscription={handleCheckout}
           onDeleteSubscription={() => console.log('TODO')}
-          invoices={[]}
+          invoices={invoices || []}
+          fetchingInvoices={fetchingInvoices}
         />
       );
     }
@@ -207,6 +222,8 @@ function Billing({presentation, onClose}) {
     paymentMethods,
     sources,
     handleCheckout,
+    invoices,
+    fetchingInvoices,
     company,
     onClose,
   ]);

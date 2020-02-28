@@ -1,10 +1,11 @@
 import React, {useState, useEffect} from 'react';
-import {Redirect, Route, useParams, useHistory} from 'react-router-dom';
+import {Route, useParams, useHistory} from 'react-router-dom';
 import PropTypes from 'prop-types';
 import {Box, Tabs} from 'grommet';
 import clamp from 'lodash/clamp';
 import capitalize from 'lodash/capitalize';
 
+import styled from 'styled-components';
 import RoundedBox from '../../../components/rounded-box';
 import FormattedText from '../../../components/formatted-text';
 import Content from '../../../components/dashboard/content';
@@ -13,7 +14,17 @@ import CurrentSubscription from './current-subscription';
 import SubscriptionHistory from './history';
 import {Tab, TabWrapper} from '../../../components/tabs';
 import {PlanProp} from '../../../components/dashboard/checkout';
-import Spinner from '../../../components/spinner';
+
+const ScrollableTabWrapper = styled(TabWrapper)`
+  [role='tablist'] > :first-child {
+    margin-bottom: 16px;
+  }
+  [role='tabpanel'] {
+    overflow: scroll;
+  }
+`;
+
+const tabs = ['subscription', 'history'];
 
 function Body({
   onDeleteSubscription,
@@ -25,11 +36,11 @@ function Body({
   isUserAllowedToEdit,
   isUserAllowedToView,
   invoices,
+  fetchingInvoices,
   plans,
 }) {
   const params = useParams();
   const history = useHistory();
-  const tabs = ['subscription', 'history'];
   const locationIndex = tabs.findIndex(tab => tab === params.tab);
   const [activeIndex, setActiveIndex] = useState(
     clamp(locationIndex, 0, tabs.length - 1),
@@ -37,10 +48,13 @@ function Body({
 
   useEffect(() => {
     const urlIndex = clamp(locationIndex, 0, tabs.length - 1);
-    if (urlIndex !== activeIndex) {
+    if (locationIndex === -1) {
+      setActiveIndex(urlIndex);
+      history.push(`/settings/billing/${tabs[urlIndex]}`);
+    } else if (urlIndex !== activeIndex) {
       setActiveIndex(urlIndex);
     }
-  }, [activeIndex, locationIndex, params, params.tab, tabs, tabs.length]);
+  }, [activeIndex, history, locationIndex, params, params.tab]);
 
   function onActive(i) {
     setActiveIndex(i);
@@ -51,7 +65,7 @@ function Body({
 
   return (
     <Box border={{side: 'top', color: 'light-3'}}>
-      <TabWrapper>
+      <ScrollableTabWrapper>
         <Tabs justify="start" activeIndex={activeIndex} onActive={onActive}>
           {tabs.map(tab => {
             return (
@@ -70,55 +84,45 @@ function Body({
                 }
                 total={tabs.length}
               >
-                {loading && (
-                  <Box align="center" pad="xlarge" justify="center">
-                    <Spinner color="primary" size="48px" />
-                  </Box>
-                )}
-                {!loading && (
-                  <Box
-                    border={{side: 'top', color: 'light-3'}}
-                    style={{position: 'relative'}}
-                  >
-                    <Redirect
-                      path="/settings/billing"
-                      exact
-                      to="/settings/billing/subscription"
-                    />
-                    <Route
-                      path="/settings/billing/subscription"
-                      exact
-                      render={() => (
-                        <CurrentSubscription
-                          subscription={subscription}
-                          paymentMethods={paymentMethods}
-                          sources={sources}
-                          onDeleteSubscription={onDeleteSubscription}
-                          onUpdateSubscription={onUpdateSubscription}
-                          onNewSubscription={onNewSubscription}
-                          isUserAllowedToEdit={isUserAllowedToEdit}
-                          isUserAllowedToView={isUserAllowedToView}
-                          plans={plans}
-                        />
-                      )}
-                    />
-                    <Route
-                      path="/settings/billing/history"
-                      render={() => (
-                        <SubscriptionHistory
-                          invoices={invoices}
-                          isUserAllowedToView={isUserAllowedToView}
-                          plans={plans}
-                        />
-                      )}
-                    />
-                  </Box>
-                )}
+                <Box
+                  border={{side: 'top', color: 'light-3'}}
+                  style={{position: 'relative'}}
+                >
+                  <Route
+                    path="/settings/billing/subscription"
+                    exact
+                    render={() => (
+                      <CurrentSubscription
+                        subscription={subscription}
+                        paymentMethods={paymentMethods}
+                        sources={sources}
+                        onDeleteSubscription={onDeleteSubscription}
+                        onUpdateSubscription={onUpdateSubscription}
+                        onNewSubscription={onNewSubscription}
+                        isUserAllowedToEdit={isUserAllowedToEdit}
+                        isUserAllowedToView={isUserAllowedToView}
+                        plans={plans}
+                        loading={loading}
+                      />
+                    )}
+                  />
+                  <Route
+                    path="/settings/billing/history"
+                    render={() => (
+                      <SubscriptionHistory
+                        invoices={invoices}
+                        isUserAllowedToView={isUserAllowedToView}
+                        plans={plans}
+                        loading={fetchingInvoices}
+                      />
+                    )}
+                  />
+                </Box>
               </Tab>
             );
           })}
         </Tabs>
-      </TabWrapper>
+      </ScrollableTabWrapper>
     </Box>
   );
 }
@@ -130,6 +134,7 @@ Body.defaultProps = {
   isUserAllowedToEdit: false,
   isUserAllowedToView: true,
   invoices: [],
+  fetchingInvoices: false,
   onDeleteSubscription: () => {},
   onUpdateSubscription: () => {},
   onNewSubscription: () => {},
@@ -178,10 +183,13 @@ Body.propTypes = {
   ),
   invoices: PropTypes.arrayOf(
     PropTypes.shape({
+      hosted_invoice_url: PropTypes.string,
       id: PropTypes.string,
-      // TODO: some props
+      status: PropTypes.string,
+      total: PropTypes.number,
     }),
   ),
+  fetchingInvoices: PropTypes.bool,
   isUserAllowedToEdit: PropTypes.bool,
   isUserAllowedToView: PropTypes.bool,
   plans: PropTypes.shape({
@@ -196,7 +204,11 @@ function BillingScreen(props) {
   return (
     <Content>
       <RoundedBox
-        contentBoxStyle={{width: 'xlarge'}}
+        contentBoxStyle={{
+          width: 'xlarge',
+          style: {maxHeight: 'calc(100vh - 205px)'},
+          overflow: 'hidden',
+        }}
         headerPadding={{vertical: '0px', horizontal: '0px'}}
         headerRender={() => (
           <Box

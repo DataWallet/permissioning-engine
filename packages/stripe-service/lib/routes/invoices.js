@@ -3,6 +3,7 @@ import passport from 'passport';
 import Subscription from '../models/subscription';
 import {stripe} from '../config';
 import getPaginatedStripeData from '../utils/get-paginated-stripe-data';
+import Company from '../models/company';
 
 export async function payLatestInvoice({stripeCustomerId}) {
   const {latestInvoiceId} = await Subscription.findByStripeCustomerId({
@@ -24,7 +25,7 @@ export async function getAllInvoices({stripeCustomerId}) {
       ...opts,
     }),
   );
-  return invoices;
+  return invoices.data;
 }
 
 const router = Router();
@@ -33,7 +34,8 @@ router.get(
   '/',
   passport.authenticate('jwt', {session: false}),
   async (req, res) => {
-    res.json(await getAllInvoices());
+    const {stripeCustomerId} = Company.findById(req.user.companyId);
+    res.json(await getAllInvoices({stripeCustomerId}));
   },
 );
 

@@ -9,6 +9,7 @@ const STRIPE_ROUTES = [
   'plans',
   'sources',
   'subscription',
+  'invoices',
 ];
 
 export default function fetch(url, args) {

@@ -12,6 +12,7 @@ import {
 import CheckoutModal from './checkout-modal';
 import NotAllowed from './not-allowed';
 import Button from '../../../components/button';
+import Spinner from '../../../components/spinner';
 
 function Empty({onNewSubscription, isUserAllowedToEdit, plans}) {
   const [showCheckoutModal, setShowCheckoutModal] = useState(false);
@@ -214,7 +215,15 @@ function CurrentSubscriptionScreen({
   plans,
   paymentMethods,
   sources,
+  loading,
 }) {
+  if (loading) {
+    return (
+      <Box align="center" pad="xlarge" justify="center">
+        <Spinner color="primary" size="48px" />
+      </Box>
+    );
+  }
   if (!isUserAllowedToView) {
     return <NotAllowed />;
   }
@@ -250,9 +259,11 @@ CurrentSubscriptionScreen.defaultProps = {
   subscription: null,
   paymentMethods: [],
   sources: [],
+  loading: true,
 };
 
 CurrentSubscriptionScreen.propTypes = {
+  loading: PropTypes.bool,
   onDeleteSubscription: PropTypes.func.isRequired,
   onUpdateSubscription: PropTypes.func.isRequired,
   onNewSubscription: PropTypes.func.isRequired,

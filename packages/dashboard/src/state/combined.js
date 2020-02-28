@@ -23,6 +23,7 @@ import Onboarding from './onboarding';
 import Subscription from './subscription';
 import PaymentMethods from './payment-methods';
 import Plans from './plans';
+import Invoices from './invoices';
 
 const INTEGRATION_PROVIDERS = [Webhooks, Trello, Salesforce, Hubspot];
 
@@ -61,6 +62,7 @@ const ALL_PROVIDERS = [
   Subscription,
   PaymentMethods,
   Plans,
+  Invoices,
   ...INTEGRATION_PROVIDERS,
 ];
 
