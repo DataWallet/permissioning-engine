@@ -8,6 +8,7 @@ export default function Join({
   getInfoWithInviteToken,
   isAuthenticating,
   onJoin,
+  onLogin,
 }) {
   const {notify} = Notifications.useContainer();
   const [email, setEmail] = useState('');
@@ -32,15 +33,26 @@ export default function Join({
           redirect('/login');
           notify({
             message:
-              'Your account was created successfully. You can now login with your newly created credentials',
+              'Your account was created successfully. You will now be automatically logged in.',
             type: 'SUCCESS',
           });
+          await onLogin({email, password: newPassword});
         } catch (err) {
           setError(err.message);
         }
       }
     },
-    [inviteToken, name, newPassword, notify, onJoin, passwordRepeat, redirect],
+    [
+      name,
+      newPassword,
+      passwordRepeat,
+      onJoin,
+      inviteToken,
+      redirect,
+      notify,
+      onLogin,
+      email,
+    ],
   );
 
   useEffect(() => {
@@ -81,5 +93,6 @@ export default function Join({
 Join.propTypes = {
   isAuthenticating: bool.isRequired,
   onJoin: func.isRequired,
+  onLogin: func.isRequired,
   getInfoWithInviteToken: func.isRequired,
 };

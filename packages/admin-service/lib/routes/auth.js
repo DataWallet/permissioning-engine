@@ -11,6 +11,7 @@ import {
 import {PERMISSION_DRAFT_DEPLOY} from '@datawallet/common/utils/admin-dashboard-roles';
 import {send} from '@datawallet/bus-stop';
 import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
+import {withTransaction} from '@datawallet/common/node/postgres/query';
 import * as strategies from '../strategies';
 import {createJWT, verifyJWT} from '../strategies/jwt';
 import {server, passport as passportConfig} from '../config';
@@ -25,6 +26,7 @@ import sendEmail from '../services/email';
 import {EMAIL_TYPES} from '../models/user-emails-sent';
 import {findByUserId} from '../models/company';
 import {getPermissionsByUserId} from '../models/permissions';
+import {activateTokenForUser} from '../models/activation-token';
 
 const router = Router();
 
@@ -161,13 +163,16 @@ router.post('/reset', async (req, res) => {
     });
     return;
   }
-  await updateUser(user.id, {
-    password,
-    resetPwdToken: null,
-    resetPwdExp: null,
-    // set confirmToken since they received a resetPwd email
-    confirmToken: null,
-  });
+  await withTransaction(query =>
+    Promise.all([
+      activateTokenForUser(user.id, query),
+      updateUser(user.id, {
+        password,
+        resetPwdToken: null,
+        resetPwdExp: null,
+      }),
+    ]),
+  );
 
   // user was never confirmed before via /join
   if (user.confirmToken) {
@@ -236,6 +241,8 @@ router.get('/info/:confirmToken', async (req, res) => {
     email: user.email,
     companyName: company.name,
     name: user.name,
+    registrationInitialIntent: user.registrationInitialIntent,
+    registrationInitialTier: user.registrationInitialTier,
   });
 });
 
@@ -293,8 +300,8 @@ router.post('/join', async (req, res) => {
   await updateUser(user.id, {
     password,
     name,
-    confirmToken: null,
   });
+  await activateTokenForUser(user.id);
 
   const {permissions} = await getPermissionsByUserId(user.id);
   const hasPermissionToDeploy = permissions.includes(PERMISSION_DRAFT_DEPLOY);

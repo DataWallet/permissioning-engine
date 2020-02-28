@@ -184,6 +184,7 @@ function App({intl}) {
                   getInfoWithInviteToken={getInfoWithToken}
                   isAuthenticating={authenticating}
                   onJoin={onJoinWithToken}
+                  onLogin={login}
                 />
               )}
             />

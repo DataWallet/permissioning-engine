@@ -5,10 +5,12 @@ import {query, withTransaction} from '@datawallet/common/node/postgres/query';
 import {saveCredentials} from './third-party-credentials';
 import {postgresSchema} from '../config';
 import {setRole, setPermissions} from './permissions';
+import {createActivationToken} from './activation-token';
 
 /**
  * @typedef {import('@datawallet/common/utils/admin-dashboard-roles').Role} Role
  * @typedef {import('./permissions').Permission} Permission
+ * @typedef {import('./activation-token').ActivationToken} ActivationToken
  * @typedef {{
  * id: string
  * name: string
@@ -19,7 +21,7 @@ import {setRole, setPermissions} from './permissions';
  * confirmToken?: string
  * pending: boolean
  * }} SafeUser
- * @typedef {SafeUser & {password: string} & Permission} User
+ * @typedef {SafeUser & {password: string} & Permission & ActivationToken} User
  *
  * @returns {User}
  */
@@ -40,6 +42,8 @@ const user = row => {
     role: getRoleName(row.permissions || []),
     permissions: row.permissions || [],
     confirmToken: row.confirm_token,
+    registrationInitialIntent: row.registration_initial_intent,
+    registrationInitialTier: row.registration_initial_tier,
   };
 };
 
@@ -83,10 +87,18 @@ export function verifyPassword(derivedKey, potentialPassword) {
 export const getOne = async id => {
   const result = await query(
     `
-    SELECT * FROM ${postgresSchema}users
-    LEFT JOIN ${postgresSchema}user_permissions
-    ON user_permissions.user_id = users.id
-    WHERE id = $1
+    SELECT
+      u.*,
+      up.permissions,
+      t.registration_initial_tier,
+      t.registration_initial_intent
+    FROM ${postgresSchema}users u
+    LEFT JOIN ${postgresSchema}user_permissions up
+      ON up.user_id = u.id
+    LEFT JOIN ${postgresSchema}activation_tokens t
+      ON t.id = u.confirm_token
+    WHERE u.id = $1
+    LIMIT 1
     `,
     [id],
   );
@@ -96,10 +108,17 @@ export const getOne = async id => {
 export async function getAllByCompanyId(companyId) {
   const result = await query(
     `
-    SELECT * FROM ${postgresSchema}users
-    LEFT JOIN ${postgresSchema}user_permissions
-    ON user_permissions.user_id = users.id
-    WHERE users.company_id = $1
+    SELECT
+      u.*,
+      up.permissions,
+      t.registration_initial_tier,
+      t.registration_initial_intent
+    FROM ${postgresSchema}users u
+    LEFT JOIN ${postgresSchema}user_permissions up
+      ON up.user_id = u.id
+    LEFT JOIN ${postgresSchema}activation_tokens t
+      ON t.id = u.confirm_token
+    WHERE u.company_id = $1
     `,
     [companyId],
   );
@@ -131,9 +150,16 @@ export async function findUser(selector) {
 
   const result = await query(
     `
-    SELECT * FROM ${postgresSchema}users
-    LEFT JOIN ${postgresSchema}user_permissions
-    ON user_permissions.user_id = users.id
+    SELECT
+      u.*,
+      up.permissions,
+      t.registration_initial_tier,
+      t.registration_initial_intent
+    FROM ${postgresSchema}users u
+    LEFT JOIN ${postgresSchema}user_permissions up
+      ON up.user_id = u.id
+    LEFT JOIN ${postgresSchema}activation_tokens t
+      ON t.id = u.confirm_token
     WHERE ${where[0]} = $1
     `,
     [where[1]],
@@ -209,6 +235,8 @@ export async function createUser({name, email, password, companyName, role}) {
  * companyId: string,
  * permissions: PermissionItem[]
  * name?: string
+ * tier?: string
+ * intent?: string
  * }} param0
  */
 export async function createUnverifiedUser({
@@ -216,21 +244,36 @@ export async function createUnverifiedUser({
   companyId,
   permissions,
   name,
+  tier,
+  intent,
 }) {
   return withTransaction(async transactionQuery => {
     const params = [email, companyId];
+
+    const newActivationToken = await createActivationToken(
+      tier,
+      intent,
+      transactionQuery,
+    );
+    params.push(newActivationToken.id);
+
     if (name) {
       params.push(name);
     }
 
     const newUser = await transactionQuery(
       `
-      INSERT INTO ${postgresSchema}users
-      (email, company_id ${name ? ', name' : ''})
+      INSERT INTO ${postgresSchema}users (
+        email,
+        company_id,
+        confirm_token
+        ${name ? ', name' : ''}
+      )
       VALUES (
         $1,
-        $2
-        ${name ? `, $3` : ''}
+        $2,
+        $3
+        ${name ? `, $4` : ''}
       )
       RETURNING *
       `,
@@ -294,7 +337,6 @@ export async function deleteUser(userId, sql = query) {
  * email?: string
  * password?: string
  * name?: string
- * confirmToken?: string
  * resetPwdToken?: string
  * resetPwdExp?: Date
  * }} changes
@@ -302,7 +344,7 @@ export async function deleteUser(userId, sql = query) {
  */
 export async function updateUser(
   userId,
-  {email, password, name, confirmToken, resetPwdToken, resetPwdExp},
+  {email, password, name, resetPwdToken, resetPwdExp},
   sql = query,
 ) {
   const updates = [];
@@ -318,10 +360,6 @@ export async function updateUser(
   if (password !== undefined) {
     updates.push(`password = $${args.length + 1}`);
     args.push(await saltPassword(password));
-  }
-  if (confirmToken !== undefined) {
-    updates.push(`confirm_token = $${args.length + 1}`);
-    args.push(confirmToken);
   }
   if (resetPwdToken !== undefined) {
     updates.push(`reset_pwd_token = $${args.length + 1}`);
