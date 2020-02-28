@@ -1,6 +1,7 @@
 import React from 'react';
 import Activity from './activity';
 import DataPointGroups from './data-point-groups';
+import Matrix from './matrix';
 // import Identity from './identity';
 // import Phone from './phone';
 import Requests from './requests';
@@ -27,6 +28,7 @@ const ALL_PROVIDERS = [
   UseCaseCategory,
   UseCases,
   BusinessCategories,
+  Matrix,
   User,
   LocalSettings,
 ];

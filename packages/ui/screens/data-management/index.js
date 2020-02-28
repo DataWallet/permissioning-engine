@@ -144,6 +144,38 @@ export default function DataManagement() {
                 </Box>
               </StyledBox>
             </NavLink>
+            <NavLink to="/data/ccpa-matrix">
+              <StyledBox
+                pad={{horizontal: 'large', vertical: 'large'}}
+                flex={{grow: 1}}
+                direction="row"
+                gap="medium"
+                justify="between"
+                align="start"
+                isLast
+              >
+                <Box width="30px" height="30px">
+                  <Trash color={globalTheme.colors.primary} />
+                </Box>
+                <Box gap="small" flex={{shrink: 2}}>
+                  <FormattedText
+                    id="data-mangement.explore-title"
+                    defaultMessage="Explore the CCPA data matrix"
+                    size="large"
+                    weight={500}
+                  />
+                  <FormattedText
+                    id="data-mangement.explore-description"
+                    defaultMessage="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
+                    weight={400}
+                    color="dark-2"
+                  />
+                </Box>
+                <Box pad={{top: 'small'}} flex={{grow: 1}}>
+                  <FormNext color="green-1" />
+                </Box>
+              </StyledBox>
+            </NavLink>
           </Box>
         )}
       />
