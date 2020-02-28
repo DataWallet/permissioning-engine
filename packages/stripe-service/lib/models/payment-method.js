@@ -74,6 +74,23 @@ async function findByStripeCustomerId(
   return result.rows.map(fromRow);
 }
 
-const PaymentMethod = {fromRow, fromStripe, create, findByStripeCustomerId};
+async function del({id}, query = defaultQuery) {
+  await query(
+    `
+    DELETE FROM ${TABLE}
+    WHERE id = $1
+    RETURNING *
+  `,
+    [id],
+  );
+}
+
+const PaymentMethod = {
+  fromRow,
+  fromStripe,
+  create,
+  findByStripeCustomerId,
+  del,
+};
 
 export default PaymentMethod;

@@ -141,12 +141,28 @@ async function findByCompanyId({companyId}, query = defaultQuery) {
   return result.rows.map(fromRow);
 }
 
+async function findByStripeCustomerId(
+  {stripeCustomerId},
+  query = defaultQuery,
+) {
+  const result = await query(
+    `
+    SELECT * FROM ${TABLE}
+    WHERE stripe_customer_id = $1
+    `,
+    [stripeCustomerId],
+  );
+
+  return result.rows.map(fromRow);
+}
+
 const Source = {
   fromRow,
   fromStripe,
   create,
   update,
   findByCompanyId,
+  findByStripeCustomerId,
   del,
   updatePaymentPending,
 };

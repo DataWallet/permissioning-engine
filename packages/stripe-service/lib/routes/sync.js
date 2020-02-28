@@ -8,65 +8,54 @@ import StripeCustomer from '../models/stripe-customer';
 import Subscription from '../models/subscription';
 import PaymentMethod from '../models/payment-method';
 import Company from '../models/company';
+import Source from '../models/source';
+import getPaginatedStripeData from '../utils/get-paginated-stripe-data';
 
 const debug = debugConfig(`stripe-service:sync`);
 
 const router = Router();
 
-function getPlans() {
-  return new Promise((resolve, reject) => {
-    stripe.plans.list({}, (err, plans) => {
-      if (err) {
-        reject(err);
-        return;
-      }
-      resolve(plans.data.map(Plan.fromStripe));
-    });
-  });
+async function getPlans() {
+  const plans = await getPaginatedStripeData(opts => stripe.plans.list(opts));
+  return plans.data.map(Plan.fromStripe);
 }
 
-function getCustomers() {
-  return new Promise((resolve, reject) => {
-    stripe.customers.list({}, (err, customers) => {
-      if (err) {
-        reject(err);
-        return;
-      }
-      resolve(customers.data.map(StripeCustomer.fromStripe));
-    });
-  });
+async function getCustomers() {
+  const customers = await getPaginatedStripeData(opts =>
+    stripe.customers.list(opts),
+  );
+  return customers.data.map(StripeCustomer.fromStripe);
 }
 
-function getSubscriptions() {
-  return new Promise((resolve, reject) => {
-    stripe.subscriptions.list({}, (err, subscriptions) => {
-      if (err) {
-        reject(err);
-        return;
-      }
-      resolve(subscriptions.data.map(Subscription.fromStripe));
-    });
-  });
+async function getSubscriptions() {
+  const subscriptions = await getPaginatedStripeData(opts =>
+    stripe.subscriptions.list(opts),
+  );
+  return subscriptions.data.map(Subscription.fromStripe);
 }
 
-function getPaymentMethods(customerId) {
-  return new Promise((resolve, reject) => {
-    stripe.paymentMethods.list(
-      {customer: customerId, type: 'card'},
-      (err, paymentMethods) => {
-        if (err) {
-          reject(err);
-          return;
-        }
-        resolve(paymentMethods.data.map(PaymentMethod.fromStripe));
-      },
-    );
-  });
+async function getPaymentMethods(customerId) {
+  const paymentMethods = await getPaginatedStripeData(opts =>
+    stripe.paymentMethods.list({
+      customer: customerId,
+      type: 'card',
+      ...opts,
+    }),
+  );
+  return paymentMethods.data.map(PaymentMethod.fromStripe);
+}
+
+async function getSources(customerId) {
+  const sources = await getPaginatedStripeData(opts =>
+    stripe.customers.listSources(customerId, opts),
+  );
+  return sources.data.map(Source.fromStripe);
 }
 
 export async function sync() {
   await withTransaction(async tx => {
     await tx(`TRUNCATE TABLE ${schema}payment_methods`);
+    await tx(`TRUNCATE TABLE ${schema}sources`);
     await tx(`TRUNCATE TABLE ${schema}subscriptions`);
     await tx(`TRUNCATE TABLE ${schema}plans`);
     await tx(`TRUNCATE TABLE ${schema}companies`);
@@ -110,6 +99,13 @@ export async function sync() {
       flatten(paymentMethods).map(paymentMethod =>
         PaymentMethod.create(paymentMethod, tx),
       ),
+    );
+
+    const sources = await Promise.all(customers.map(({id}) => getSources(id)));
+    debug(sources);
+
+    await Promise.all(
+      flatten(sources).map(source => Source.create(source, tx)),
     );
   });
 }

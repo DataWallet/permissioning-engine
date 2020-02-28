@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import * as R from 'ramda';
 import {
+  StripeProvider,
+  Elements as StripeElements,
   CardExpiryElement,
   CardCvcElement,
   CardNumberElement,
@@ -11,6 +13,9 @@ import {
 import styled from 'styled-components';
 import {lighten} from 'polished';
 import FormField from '../../form-field';
+import Spinner from '../../spinner';
+import Stripe from '../../../providers/stripe';
+import ReviewCardData from './review-card-data';
 
 const Placeholder = styled.span`
   position: absolute;
@@ -72,7 +77,8 @@ const Form = styled.form`
   }
 `;
 
-function CardForm({elements, stripe, onChange}) {
+function CardForm({elements, stripe, onChange, cardState}) {
+  const {loadStripe} = Stripe.useContainer();
   const [cardHolder, setCardHolder] = useState('');
   const [cardNumber, setCardNumber] = useState({});
   const [cardExp, setCardExp] = useState({});
@@ -83,6 +89,12 @@ function CardForm({elements, stripe, onChange}) {
     cardExp: false,
     cardCvc: false,
   });
+
+  useEffect(() => {
+    if (!stripe) {
+      loadStripe();
+    }
+  }, [loadStripe, stripe]);
 
   function handleSubmit(evt) {
     evt.preventDefault();
@@ -136,60 +148,83 @@ function CardForm({elements, stripe, onChange}) {
   const ready = Object.values(readyElements).every(Boolean);
 
   return (
-    <Form onSubmit={handleSubmit} ready={ready}>
-      <Box gap="large">
-        <Field>
-          <FormField
-            placeholder="Card Holder"
-            value={cardHolder}
-            onChange={evt => setCardHolder(evt.target.value)}
-            disabled={!ready}
+    <div style={{position: 'relative'}}>
+      {(!stripe || !ready) && (
+        <Box
+          background="light-1"
+          align="center"
+          justify="center"
+          style={{position: 'absolute', top: 0, left: 0, zIndex: 10}}
+          fill
+        >
+          <Spinner color="primary" size="48px" />
+        </Box>
+      )}
+      {cardState.paymentMethod && !cardState.complete && (
+        <Box pad={{vertical: 'medium'}} gap="small">
+          <Text>Currently in-use card:</Text>
+          <ReviewCardData
+            lastFourDigits={cardState.paymentMethod.card.last4}
+            expirationMonth={cardState.paymentMethod.card.exp_month}
+            expirationYear={cardState.paymentMethod.card.exp_year}
           />
-        </Field>
+        </Box>
+      )}
+      <Form onSubmit={handleSubmit} ready={ready}>
+        <Box gap="large">
+          <Field>
+            <FormField
+              placeholder="Card Holder"
+              value={cardHolder}
+              onChange={evt => setCardHolder(evt.target.value)}
+              disabled={!ready}
+            />
+          </Field>
 
-        <Field>
-          <CardNumberElement
-            placeholder=""
-            onChange={setCardNumber}
-            onReady={() => setReadyElements(R.assoc('cardNumber', true))}
-          />
-          <Placeholder>Card Number</Placeholder>
-          {cardNumber.error && (
-            <Text color="alert" margin={{left: 'small', top: 'small'}}>
-              {cardNumber.error.message}
-            </Text>
-          )}
-        </Field>
+          <Field>
+            <CardNumberElement
+              placeholder=""
+              onChange={setCardNumber}
+              onReady={() => setReadyElements(R.assoc('cardNumber', true))}
+            />
+            <Placeholder>Card Number</Placeholder>
+            {cardNumber.error && (
+              <Text color="alert" margin={{left: 'small', top: 'small'}}>
+                {cardNumber.error.message}
+              </Text>
+            )}
+          </Field>
 
-        <Field>
-          <CardExpiryElement
-            placeholder=""
-            onChange={setCardExp}
-            onReady={() => setReadyElements(R.assoc('cardExp', true))}
-          />
-          <Placeholder>Expiry</Placeholder>
-          {cardExp.error && (
-            <Text color="alert" margin={{left: 'small', top: 'small'}}>
-              {cardExp.error.message}
-            </Text>
-          )}
-        </Field>
+          <Field>
+            <CardExpiryElement
+              placeholder=""
+              onChange={setCardExp}
+              onReady={() => setReadyElements(R.assoc('cardExp', true))}
+            />
+            <Placeholder>Expiry</Placeholder>
+            {cardExp.error && (
+              <Text color="alert" margin={{left: 'small', top: 'small'}}>
+                {cardExp.error.message}
+              </Text>
+            )}
+          </Field>
 
-        <Field>
-          <CardCvcElement
-            placeholder=""
-            onChange={setCardCvc}
-            onReady={() => setReadyElements(R.assoc('cardCvc', true))}
-          />
-          <Placeholder>CVC</Placeholder>
-          {cardCvc.error && (
-            <Text color="alert" margin={{left: 'small', top: 'small'}}>
-              {cardCvc.error.message}
-            </Text>
-          )}
-        </Field>
-      </Box>
-    </Form>
+          <Field>
+            <CardCvcElement
+              placeholder=""
+              onChange={setCardCvc}
+              onReady={() => setReadyElements(R.assoc('cardCvc', true))}
+            />
+            <Placeholder>CVC</Placeholder>
+            {cardCvc.error && (
+              <Text color="alert" margin={{left: 'small', top: 'small'}}>
+                {cardCvc.error.message}
+              </Text>
+            )}
+          </Field>
+        </Box>
+      </Form>
+    </div>
   );
 }
 
@@ -199,6 +234,28 @@ CardForm.propTypes = {
   // eslint-disable-next-line react/forbid-prop-types
   stripe: PropTypes.any.isRequired,
   onChange: PropTypes.func.isRequired,
+  cardState: PropTypes.shape({
+    complete: PropTypes.bool,
+    paymentMethod: PropTypes.shape({
+      card: PropTypes.shape({
+        last4: PropTypes.string,
+        exp_month: PropTypes.number,
+        exp_year: PropTypes.number,
+      }),
+    }),
+  }).isRequired,
 };
 
-export default injectStripe(CardForm);
+const InjectedCardForm = injectStripe(CardForm);
+
+export default function CardContainer(props) {
+  const {stripe} = Stripe.useContainer();
+
+  return (
+    <StripeProvider stripe={stripe}>
+      <StripeElements>
+        <InjectedCardForm {...props} />
+      </StripeElements>
+    </StripeProvider>
+  );
+}

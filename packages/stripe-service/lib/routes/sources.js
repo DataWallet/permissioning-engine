@@ -4,7 +4,59 @@ import Subscription from '../models/subscription';
 import Source from '../models/source';
 import Company from '../models/company';
 import {stripe, plaid} from '../config';
-import {payLatestInvoice} from './payment-methods';
+import {updatePlanForCustomer} from './plans';
+import Plan from '../models/plan';
+import {payLatestInvoice} from './invoices';
+
+const OK_ERRORS = {
+  BANK_ACCOUNT_EXISTS: 'bank_account_exists',
+};
+
+async function createSourceIfNeededFromPublicToken({
+  publicToken,
+  accountId,
+  stripeCustomerId,
+}) {
+  const {access_token: accessToken} = await plaid.exchangePublicToken(
+    publicToken,
+  );
+  const {stripe_bank_account_token: source} = await plaid.createStripeToken(
+    accessToken,
+    accountId,
+  );
+
+  try {
+    await stripe.customers.createSource(stripeCustomerId, {
+      source,
+    });
+  } catch (e) {
+    switch (e.code) {
+      case OK_ERRORS.BANK_ACCOUNT_EXISTS:
+        break;
+      default:
+        throw e;
+    }
+  }
+}
+
+export async function deleteAllSources({
+  stripeCustomerId,
+  sourceIdsToKeep = [],
+}) {
+  const allSources = await Source.findByStripeCustomerId({
+    stripeCustomerId,
+  });
+  const sourcesToDelete = allSources.filter(
+    ({id}) => !sourceIdsToKeep.includes(id),
+  );
+  if (sourcesToDelete.length) {
+    await Promise.all(
+      sourcesToDelete.map(({id}) =>
+        stripe.customers.deleteSource(stripeCustomerId, id),
+      ),
+    );
+  }
+}
 
 const router = Router();
 
@@ -17,6 +69,7 @@ router
   .post('/', async (req, res) => {
     const {
       user: {companyId},
+      body,
       query,
     } = req;
     let publicToken;
@@ -68,12 +121,13 @@ router
       publicToken = req.body.publicToken;
     }
 
-    const {access_token: accessToken} = await plaid.exchangePublicToken(
-      publicToken,
-    );
+    const {plan: selectedPlan /* , publicToken, accountId */} = body;
 
     let accountId;
     if (query.test_account) {
+      const {access_token: accessToken} = await plaid.exchangePublicToken(
+        publicToken,
+      );
       const {accounts} = await plaid.getAccounts(accessToken);
       accountId = accounts.find(a => a.official_name === query.test_account)
         .account_id;
@@ -81,21 +135,61 @@ router
       accountId = req.body.accountId;
     }
 
-    const {stripe_bank_account_token: source} = await plaid.createStripeToken(
-      accessToken,
-      accountId,
-    );
+    if (!publicToken) {
+      res.status(403).json({
+        status: 403,
+        error: "Plaid's publicToken is missing",
+      });
+      return;
+    }
 
-    const {stripeCustomerId} = await Subscription.findByCompanyId({companyId});
+    if (!accountId) {
+      res.status(403).json({
+        status: 403,
+        error: "Plaid's accountId is missing",
+      });
+      return;
+    }
 
-    await stripe.customers.createSource(stripeCustomerId, {
-      source,
-    });
+    if (!selectedPlan || !selectedPlan.id) {
+      res.status(403).json({
+        status: 403,
+        error: 'Plan id is missing',
+      });
+      return;
+    }
 
-    const invoice = await payLatestInvoice({stripeCustomerId});
-    console.log(invoice);
+    const [
+      plan,
+      {id: subscriptionId, stripeCustomerId, planId: oldPlanId},
+    ] = await Promise.all([
+      Plan.getOne(selectedPlan.id),
+      Subscription.findByCompanyId({companyId}),
+    ]);
 
-    res.sendStatus(204);
+    try {
+      await createSourceIfNeededFromPublicToken({
+        publicToken,
+        stripeCustomerId,
+        accountId,
+      });
+
+      await payLatestInvoice({stripeCustomerId});
+      if (plan.id !== oldPlanId) {
+        await updatePlanForCustomer({
+          subscriptionId,
+          newPlan: plan,
+        });
+      }
+
+      res.sendStatus(204);
+    } catch (e) {
+      console.error(e);
+      res.status(500).json({
+        status: 500,
+        error: 'Something went wrong, you were not charged.',
+      });
+    }
   })
   .delete('/', async (req, res) => {
     const {

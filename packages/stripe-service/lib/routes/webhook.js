@@ -7,7 +7,10 @@ import StripeCustomer from '../models/stripe-customer';
 import Plan from '../models/plan';
 import Subscription from '../models/subscription';
 import Source from '../models/source';
+import PaymentMethod from '../models/payment-method';
 import Company from '../models/company';
+import {detachAllPaymentMethods} from './payment-methods';
+import {deleteAllSources} from './sources';
 
 const router = Router();
 
@@ -120,15 +123,43 @@ router.post('/', async (req, res) => {
       // );
       break;
     }
-    // handler for event type not implemented
-    case 'customer.source.created':
-      await Source.create(Source.fromStripe(dataObject));
+    case 'customer.source.created': {
+      const source = await Source.create(Source.fromStripe(dataObject));
+      await Promise.all([
+        deleteAllSources({
+          stripeCustomerId: source.stripeCustomerId,
+          sourceIdsToKeep: [source.id],
+        }),
+        detachAllPaymentMethods({
+          stripeCustomerId: source.stripeCustomerId,
+        }),
+      ]);
       break;
+    }
     case 'customer.source.deleted':
       await Source.del(Source.fromStripe(dataObject));
       break;
 
-    case 'payment_method.attached':
+    case 'payment_method.attached': {
+      const paymentMethod = await PaymentMethod.create(
+        PaymentMethod.fromStripe(dataObject),
+      );
+      await Promise.all([
+        deleteAllSources({
+          stripeCustomerId: paymentMethod.stripeCustomerId,
+        }),
+        detachAllPaymentMethods({
+          stripeCustomerId: paymentMethod.stripeCustomerId,
+          paymentMethodIdsToKeep: [paymentMethod.id],
+        }),
+      ]);
+      break;
+    }
+    case 'payment_method.detached':
+      await PaymentMethod.del(PaymentMethod.fromStripe(dataObject));
+      break;
+
+    // handlers for event type not implemented
     case 'invoiceitem.created':
     case 'invoiceitem.updated':
     case 'invoice.created':

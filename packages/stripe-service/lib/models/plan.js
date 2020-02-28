@@ -26,6 +26,19 @@ const fromStripe = s => ({
   createdAt: new Date(s.created * 1000),
 });
 
+async function getOne(id, query = defaultQuery) {
+  const result = await query(
+    `
+    SELECT * FROM ${TABLE}
+    WHERE id = $1
+    LIMIT 1
+  `,
+    [id],
+  );
+
+  return fromRow(result.rows[0]);
+}
+
 async function create(
   {
     id,
@@ -107,6 +120,6 @@ async function getAll(query = defaultQuery) {
   return result.rows.map(fromRow);
 }
 
-const Plan = {fromRow, fromStripe, create, update, del, getAll};
+const Plan = {fromRow, fromStripe, create, update, del, getAll, getOne};
 
 export default Plan;

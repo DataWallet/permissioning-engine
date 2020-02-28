@@ -15,6 +15,8 @@ import CheckBox from '../../check-box';
 import Spinner from '../../spinner';
 import AnimatedCheckmark from '../../animated-checkmark';
 import Button from '../../button';
+import ReviewCardData from './review-card-data';
+import ReviewAccountData from './review-bank-account-data';
 
 const TEST_ID = 'checkout';
 
@@ -166,7 +168,10 @@ function stepToContinueButtonText(step, paymentState) {
 function ChoosePaymentAndFill({
   selectedPaymentType,
   onSelectPaymentType,
+  cardState,
   onCardChange,
+  bankState,
+  onBankStateChange,
 }) {
   return (
     <>
@@ -194,11 +199,10 @@ function ChoosePaymentAndFill({
               style={{position: 'relative'}}
               pad="medium"
             >
-              <CardForm onChange={onCardChange} />
+              <CardForm onChange={onCardChange} cardState={cardState} />
             </Box>
           </Tab>
           <Tab
-            disabled
             plain
             title={
               <Box
@@ -208,7 +212,6 @@ function ChoosePaymentAndFill({
                 align="center"
               >
                 Bank Account
-                <ProBadge text="SOON" />
               </Box>
             }
           >
@@ -216,7 +219,10 @@ function ChoosePaymentAndFill({
               border={{side: 'top', color: 'light-3'}}
               style={{position: 'relative'}}
             >
-              <AccountForm />
+              <AccountForm
+                bankState={bankState}
+                onBankStateChange={onBankStateChange}
+              />
             </Box>
           </Tab>
         </Tabs>
@@ -234,26 +240,15 @@ function ChoosePaymentAndFill({
 /* eslint-enable react/prop-types */
 
 /* eslint-disable react/prop-types */
-function ReviewCardData({lastFourDigits, expirationMonth, expirationYear}) {
-  return (
-    <Box>
-      <Text>Card Number: xxxx xxxx xxxx {lastFourDigits}</Text>
-      <Text>
-        Expires: {expirationMonth}, {expirationYear}
-      </Text>
-    </Box>
-  );
-}
-/* eslint-enable react/prop-types */
-
-/* eslint-disable react/prop-types */
 function ReviewPlanAndPayment({
+  selectedPaymentType,
   selectedPlanName,
   plan,
   periodWord,
   confirmedTermsAndConditions,
   onConfirmedTermsAndConditionsChange,
   paymentMethod,
+  source,
 }) {
   return (
     <Box
@@ -269,11 +264,18 @@ function ReviewPlanAndPayment({
             defaultMessage="Verify your information"
             id="settings.billing.verify"
           />
-          <ReviewCardData
-            lastFourDigits={paymentMethod.card.last4}
-            expirationMonth={paymentMethod.card.exp_month}
-            expirationYear={paymentMethod.card.exp_year}
-          />
+          {selectedPaymentType === 'card' ? (
+            <ReviewCardData
+              lastFourDigits={paymentMethod.card.last4}
+              expirationMonth={paymentMethod.card.exp_month}
+              expirationYear={paymentMethod.card.exp_year}
+            />
+          ) : (
+            <ReviewAccountData
+              last4={source.last4}
+              bankName={source.bankName}
+            />
+          )}
         </Box>
         <Box flex>
           <Box
@@ -347,6 +349,7 @@ function PaymentScreen({paymentState}) {
 function StepBody({
   activePlanId,
   cardState,
+  bankState,
   confirmedTermsAndConditions,
   currentStep,
   paymentState,
@@ -355,6 +358,7 @@ function StepBody({
   selectedPlanName,
   selectedPlanPeriod,
   setCardState,
+  setBankState,
   setConfirmedTermsAndConditions,
   setPaymentType,
   setSelectedPlanName,
@@ -381,7 +385,10 @@ function StepBody({
         <ChoosePaymentAndFill
           selectedPaymentType={paymentType}
           onSelectPaymentType={setPaymentType}
+          cardState={cardState}
           onCardChange={setCardState}
+          bankState={bankState}
+          onBankStateChange={setBankState}
         />
       </Box>
     );
@@ -398,7 +405,9 @@ function StepBody({
         periodWord={periodWord}
         confirmedTermsAndConditions={confirmedTermsAndConditions}
         onConfirmedTermsAndConditionsChange={setConfirmedTermsAndConditions}
+        selectedPaymentType={paymentType}
         paymentMethod={cardState.paymentMethod}
+        source={bankState.source}
       />
     );
   }
@@ -417,11 +426,16 @@ const INITIAL_CARD_STATE = {
   pending: false,
   paymentMethod: null,
 };
+
 const INITIAL_BANK_STATE = {
   complete: false,
   errored: false,
   pending: false,
+  publicToken: null,
+  accountId: null,
+  source: null,
 };
+
 function Checkout({
   subscription,
   plans,
@@ -431,7 +445,6 @@ function Checkout({
   paymentMethods,
   sources,
 }) {
-  // setup state {{
   let defaultPlanName = PLAN_IDS.TIER_1;
   let defaultPlanPeriod = 'yearly';
   if (subscription) {
@@ -574,7 +587,6 @@ function Checkout({
   } else if (currentStep === PAYMENT_SCREEN) {
     canContinue = paymentState.status === PAYMENT_STATUSES.SUCCESS;
   }
-  // }}
 
   return (
     <Box>
@@ -589,6 +601,7 @@ function Checkout({
       <StepBody
         activePlanId={subscription && subscription.planId}
         cardState={cardState}
+        bankState={bankState}
         confirmedTermsAndConditions={confirmedTermsAndConditions}
         currentStep={currentStep}
         paymentState={paymentState}
@@ -597,6 +610,7 @@ function Checkout({
         selectedPlanName={selectedPlanName}
         selectedPlanPeriod={selectedPlanPeriod}
         setCardState={setCardState}
+        setBankState={setBankState}
         setConfirmedTermsAndConditions={setConfirmedTermsAndConditions}
         setPaymentType={setPaymentType}
         setSelectedPlanName={setSelectedPlanName}

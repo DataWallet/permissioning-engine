@@ -47,7 +47,7 @@ function Body({
     history.push(`/settings/billing/${tabs[i]}`);
   }
 
-  const loading = !plans || Object.keys(plans).length === 0;
+  const loading = !subscription || !plans || Object.keys(plans).length === 0;
 
   return (
     <Box border={{side: 'top', color: 'light-3'}}>

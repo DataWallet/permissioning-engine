@@ -5,70 +5,32 @@ import Company from '../models/company';
 import {stripe} from '../config';
 import Subscription from '../models/subscription';
 import PaymentMethod from '../models/payment-method';
+import Plan from '../models/plan';
+import {payLatestInvoice} from './invoices';
+import {updatePlanForCustomer} from './plans';
 
 const router = Router();
 
-function updateDefaultPaymentMethod({stripeCustomerId, paymentMethodId}) {
-  return new Promise((resolve, reject) => {
-    stripe.customers.update(
-      stripeCustomerId,
-      {invoice_settings: {default_payment_method: paymentMethodId}},
-      (err, customer) => {
-        if (err) {
-          reject(err);
-          return;
-        }
-        resolve(customer);
-      },
-    );
-  });
-}
-
-function attachPaymentMethod({stripeCustomerId, paymentMethodId}) {
-  return new Promise((resolve, reject) => {
-    stripe.paymentMethods.attach(
-      paymentMethodId,
-      {customer: stripeCustomerId},
-      (err, paymentMethod) => {
-        if (err) {
-          reject(err);
-          return;
-        }
-        resolve(paymentMethod);
-      },
-    );
-  });
-}
-
-export async function payLatestInvoice({stripeCustomerId}) {
-  const {latestInvoiceId} = await Subscription.findByStripeCustomerId({
+async function attachPaymentMethod({stripeCustomerId, paymentMethodId}) {
+  const paymentMethods = await PaymentMethod.findByStripeCustomerId({
     stripeCustomerId,
   });
-  return new Promise((resolve, reject) => {
-    // TODO check that it's unpaid before paying it?
-    stripe.invoices.pay(latestInvoiceId, (err, invoice) => {
-      if (err) {
-        reject(err);
-        return;
-      }
-      resolve(invoice);
-    });
+  const alreadyAttached = paymentMethods.find(({id}) => id === paymentMethodId);
+
+  if (alreadyAttached) {
+    return alreadyAttached;
+  }
+  return stripe.paymentMethods.attach(paymentMethodId, {
+    customer: stripeCustomerId,
   });
 }
 
-function fetchPaymentMethods({stripeCustomerId}) {
-  return new Promise((resolve, reject) => {
-    stripe.paymentMethods.list(
-      {customer: stripeCustomerId, type: 'card'},
-      (err, paymentMethods) => {
-        if (err) {
-          reject(err);
-          return;
-        }
-        resolve(paymentMethods.data.map(PaymentMethod.fromStripe));
-      },
-    );
+async function fetchPaymentMethods({stripeCustomerId}) {
+  const paymentMethods = await stripe.paymentMethods.list({
+    customer: stripeCustomerId,
+    type: 'card',
   });
+  return paymentMethods.data.map(PaymentMethod.fromStripe);
 }
 
 function getOrFetchPaymentMethods({companyId}) {
@@ -89,6 +51,23 @@ function getOrFetchPaymentMethods({companyId}) {
   });
 }
 
+export async function detachAllPaymentMethods({
+  stripeCustomerId,
+  paymentMethodIdsToKeep = [],
+}) {
+  const allPaymentMethods = await PaymentMethod.findByStripeCustomerId({
+    stripeCustomerId,
+  });
+  const paymentMethodsToDetach = allPaymentMethods.filter(
+    ({id}) => !paymentMethodIdsToKeep.includes(id),
+  );
+  if (paymentMethodsToDetach.length) {
+    await Promise.all(
+      paymentMethodsToDetach.map(({id}) => stripe.paymentMethods.detach(id)),
+    );
+  }
+}
+
 router.get(
   '/',
   passport.authenticate('jwt', {session: false}),
@@ -104,16 +83,51 @@ router.post(
   passport.authenticate('jwt', {session: false}),
   async (req, res) => {
     const {companyId} = req.user;
-    const {id} = req.body;
-    const {stripeCustomerId} = await Company.findById(companyId);
+    const {id, plan: selectedPlan} = req.body;
+    if (!id) {
+      res.status(403).json({
+        status: 403,
+        error: "Stripe's Payment Method Id is missing",
+      });
+      return;
+    }
+
+    if (!selectedPlan || !selectedPlan.id) {
+      res.status(403).json({
+        status: 403,
+        error: 'Plan id is missing',
+      });
+      return;
+    }
+
+    const [
+      plan,
+      {id: subscriptionId, stripeCustomerId, planId: oldPlanId},
+    ] = await Promise.all([
+      Plan.getOne(selectedPlan.id),
+      Subscription.findByCompanyId({companyId}),
+    ]);
+
     try {
-      await attachPaymentMethod({stripeCustomerId, paymentMethodId: id});
-      await updateDefaultPaymentMethod({stripeCustomerId, paymentMethodId: id});
+      await attachPaymentMethod({
+        stripeCustomerId,
+        paymentMethodId: id,
+      });
       await payLatestInvoice({stripeCustomerId});
-      res.sendStatus(200);
+      if (plan.id !== oldPlanId) {
+        await updatePlanForCustomer({
+          subscriptionId,
+          newPlan: plan,
+        });
+      }
+
+      res.sendStatus(204);
     } catch (e) {
       console.error(e);
-      res.sendStatus(500);
+      res.status(500).json({
+        status: 500,
+        error: 'Something went wrong, you were not charged.',
+      });
     }
   },
 );

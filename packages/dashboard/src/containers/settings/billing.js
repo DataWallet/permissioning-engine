@@ -1,10 +1,6 @@
 import React, {useState, useEffect, useMemo, useCallback} from 'react';
 import PropTypes from 'prop-types';
 import * as R from 'ramda';
-import {
-  StripeProvider,
-  Elements as StripeElements,
-} from 'react-stripe-elements';
 import BillingScreen from '@datawallet/ui/screens/admin/billing-settings';
 import {
   PERMISSION_BILLING_READ,
@@ -38,27 +34,10 @@ function Billing({presentation, onClose}) {
   const {
     paymentMethods,
     fetchPaymentMethods,
-    // fetchSources,
+    fetchSources,
     sources,
     // deleteSource,
   } = PaymentMethods.useContainer();
-  const [stripe, setStripe] = useState(null);
-
-  useEffect(() => {
-    if (!stripe && window.Stripe === undefined) {
-      const script = document.createElement('script');
-      script.id = 'stripe-js';
-      script.async = true;
-      script.src = 'https://js.stripe.com/v3/';
-
-      script.addEventListener('load', () => {
-        setStripe(window.Stripe('pk_test_Ehd6IcDhcNX5gkZAlFtWSF1q00hlbzsi2m'));
-      });
-      document.body.appendChild(script);
-    } else if (!stripe && window.Stripe) {
-      setStripe(window.Stripe('pk_test_Ehd6IcDhcNX5gkZAlFtWSF1q00hlbzsi2m'));
-    }
-  }, [stripe]);
 
   useEffect(() => {
     if (!company) {
@@ -80,11 +59,12 @@ function Billing({presentation, onClose}) {
   }, [plans]);
 
   const handleCardCheckout = useCallback(
-    async ({data: {paymentMethod}}) => {
+    async ({data: {paymentMethod}, plan}) => {
       const res = await fetch('/payment_methods', {
         method: 'POST',
         body: JSON.stringify({
           id: paymentMethod.id,
+          plan,
         }),
       });
 
@@ -100,14 +80,40 @@ function Billing({presentation, onClose}) {
     [fetch, fetchPaymentMethods, fetchSubscription],
   );
 
+  const handleAccountCheckout = useCallback(
+    async ({data: {publicToken, accountId}, plan}) => {
+      const res = await fetch('/sources', {
+        method: 'POST',
+        body: JSON.stringify({
+          publicToken,
+          accountId,
+          plan,
+        }),
+      });
+
+      if (!res.ok) {
+        throw new Error((await res.json()).error);
+      }
+
+      await sleep(6000);
+
+      fetchSubscription();
+      fetchSources();
+    },
+    [fetch, fetchSources, fetchSubscription],
+  );
+
   const handleCheckout = useCallback(
     ({paymentType, ...opts}) => {
       if (paymentType === 'card') {
         return handleCardCheckout(opts);
       }
+      if (paymentType === 'account') {
+        return handleAccountCheckout(opts);
+      }
       throw new Error(`Unkown paymentType "${paymentType}"`, opts);
     },
-    [handleCardCheckout],
+    [handleAccountCheckout, handleCardCheckout],
   );
 
   const essentialsMonthly = plansById
@@ -142,16 +148,16 @@ function Billing({presentation, onClose}) {
     },
   };
 
-  const children = useMemo(() => {
+  const child = useMemo(() => {
     if (presentation === 'screen') {
       return (
         <BillingScreen
-          isUserAllowedToView={user.permissions.includes(
-            PERMISSION_BILLING_READ,
-          )}
-          isUserAllowedToEdit={user.permissions.includes(
-            PERMISSION_BILLING_EDIT,
-          )}
+          isUserAllowedToView={
+            user && user.permissions.includes(PERMISSION_BILLING_READ)
+          }
+          isUserAllowedToEdit={
+            user && user.permissions.includes(PERMISSION_BILLING_EDIT)
+          }
           plans={uiPlans}
           subscription={subscription}
           paymentMethods={paymentMethods}
@@ -168,7 +174,13 @@ function Billing({presentation, onClose}) {
         <SubscriptionUnpaidModal
           companyName={company && company.name}
           onDismiss={onClose}
-          loading={!stripe || !uiPlans || !subscription}
+          loading={!uiPlans || !subscription}
+          isUserAllowedToView={
+            user && user.permissions.includes(PERMISSION_BILLING_READ)
+          }
+          isUserAllowedToEdit={
+            user && user.permissions.includes(PERMISSION_BILLING_EDIT)
+          }
         >
           <Checkout
             subscription={subscription}
@@ -188,27 +200,22 @@ function Billing({presentation, onClose}) {
     }
     return null;
   }, [
-    company,
-    handleCheckout,
-    onClose,
-    paymentMethods,
     presentation,
-    sources,
-    stripe,
-    subscription,
+    user,
     uiPlans,
-    user.permissions,
+    subscription,
+    paymentMethods,
+    sources,
+    handleCheckout,
+    company,
+    onClose,
   ]);
 
   if (!user || !company) {
     return null;
   }
 
-  return (
-    <StripeProvider stripe={stripe}>
-      <StripeElements>{children}</StripeElements>
-    </StripeProvider>
-  );
+  return child;
 }
 
 Billing.defaultProps = {

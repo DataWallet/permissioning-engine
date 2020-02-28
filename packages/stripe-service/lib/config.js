@@ -1,6 +1,6 @@
 import {resolve, join} from 'path';
 import dotenv from 'dotenv';
-import stripeFactory from 'stripe';
+import Stripe from 'stripe';
 import {Client as PlaidClient, environments} from 'plaid';
 import {isProduction, isLive} from '@datawallet/constants/environment';
 
@@ -16,7 +16,7 @@ export const server = {
   frontendURL: DASHBOARD_FRONT_END_URL,
 };
 
-export const stripe = stripeFactory(process.env.STRIPE_SECRET_KEY);
+export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 export const planIds = {
   tierOne: process.env.TIER_ONE_PLAN_ID || 'basic_monthly',
