@@ -45,37 +45,40 @@ const DefaultDiffBox = ({dataType, diff, errors, children}) => {
             border={{side: 'bottom', color: 'dark-4'}}
             gap="small"
           >
-            {Object.keys(R.omit(EXCLUDED_KEYS, diff)).map(key => {
-              const value = diff[key];
-              return (
-                <Box
-                  key={key}
-                  pad={{horizontal: 'medium', vertical: 'medium'}}
-                  border={{side: 'bottom', color: 'dark-4'}}
-                >
-                  <Text weight={500} color="dark-2">
-                    {diffKeyLabelMap[key] || capitalize(key)}
-                    {value.type === 'UNCHANGED' && <Unchanged />}
-                  </Text>
-                  <Text
-                    wordBreak="break-all"
-                    weight={500}
-                    margin={{top: 'small'}}
+            {Object.keys(R.omit(EXCLUDED_KEYS, diff))
+              .filter(key => Boolean(diff[key]))
+              .map(key => {
+                const value = diff[key];
+                console.log(key, value);
+                return (
+                  <Box
+                    key={key}
+                    pad={{horizontal: 'medium', vertical: 'medium'}}
+                    border={{side: 'bottom', color: 'dark-4'}}
                   >
-                    {value.newData}
-                  </Text>
-                  {value.type === 'EDITED' && (
-                    <CrossedText
+                    <Text weight={500} color="dark-2">
+                      {diffKeyLabelMap[key] || capitalize(key)}
+                      {value.type === 'UNCHANGED' && <Unchanged />}
+                    </Text>
+                    <Text
                       wordBreak="break-all"
                       weight={500}
-                      color="dark-2"
+                      margin={{top: 'small'}}
                     >
-                      {value.previousData}
-                    </CrossedText>
-                  )}
-                </Box>
-              );
-            })}
+                      {value.newData}
+                    </Text>
+                    {value.type === 'EDITED' && (
+                      <CrossedText
+                        wordBreak="break-all"
+                        weight={500}
+                        color="dark-2"
+                      >
+                        {value.previousData}
+                      </CrossedText>
+                    )}
+                  </Box>
+                );
+              })}
             {children}
           </Box>
         </Box>
