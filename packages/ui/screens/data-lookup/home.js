@@ -8,6 +8,11 @@ import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 import LogoBox from '../../components/data-lookup/logo-box';
 import ExternalLink from '../../components/external-link';
+import {
+  ONBOARDING_LANDING,
+  ONBOARDING_DATA_REQUEST,
+  ONBOARDING_CONTACT_SECTIION,
+} from '../../components/onboarding/no-account-steps';
 
 function ContactSection({id, rows}) {
   return (
@@ -68,7 +73,11 @@ const Home = ({
       <RoundedBox
         withShadow={false}
         render={() => (
-          <Box pad="large" gap="medium">
+          <Box
+            pad="large"
+            gap="medium"
+            className={ONBOARDING_LANDING.className}
+          >
             <FormattedText
               id="home.title"
               values={{
@@ -88,6 +97,7 @@ const Home = ({
               primary
               onClick={onRequestForm}
               label={<FormattedText id="home.btn.request" color="light-1" />}
+              className={ONBOARDING_DATA_REQUEST.className}
             />
             <Button
               primary
@@ -107,6 +117,7 @@ const Home = ({
       <Box>
         <RoundedBox
           withShadow={false}
+          className={ONBOARDING_CONTACT_SECTIION.className}
           render={() => (
             <ResponsiveContext.Consumer>
               {size => (

@@ -10,7 +10,7 @@ const StyledLayer = styled(Layer)`
   max-width: 600px;
 `;
 
-export default function TourEnded({onDismiss}) {
+export default function TourEnded({onDismiss, text, description}) {
   return (
     <StyledLayer
       margin={{
@@ -26,13 +26,9 @@ export default function TourEnded({onDismiss}) {
         gap="small"
       >
         <Text size="large" weight={500}>
-          Once your Admin Console setup is completed and deployed, your DSR
-          webform will be ready for consumers to use.
+          {text}
         </Text>
-        <Text>
-          You can give consumers access to your webform by copying the links and
-          snippet and putting it on your website.
-        </Text>
+        <Text>{description}</Text>
       </Box>
       <Box pad="medium">
         <Button
@@ -46,6 +42,14 @@ export default function TourEnded({onDismiss}) {
   );
 }
 
+TourEnded.defaultProps = {
+  text:
+    'Once your Admin Console setup is completed and deployed, your DSR webform will be ready for consumers to use.',
+  description:
+    'You can give consumers access to your webform by copying the links and snippet and putting it on your website.',
+};
 TourEnded.propTypes = {
   onDismiss: PropTypes.func.isRequired,
+  text: PropTypes.string,
+  description: PropTypes.string,
 };

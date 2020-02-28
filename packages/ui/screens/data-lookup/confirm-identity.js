@@ -26,6 +26,10 @@ import PhoneForm from '../../components/data-lookup/phone-form';
 import AddressForm from '../../components/data-lookup/address-form';
 import usePrevious from '../../hooks/use-previous';
 import CheckBox from '../../components/check-box';
+import {
+  ONBOARDING_CONFIRMATION,
+  ONBOARDING_ADD_MORE,
+} from '../../components/onboarding/no-account-steps';
 
 const AddMore = ({items}) => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -37,6 +41,7 @@ const AddMore = ({items}) => {
       position="top-right"
     >
       <Box
+        className={ONBOARDING_ADD_MORE.className}
         background="primary"
         width="48px"
         height="48px"
@@ -143,7 +148,12 @@ const ConfirmIdentity = ({
   }
 
   return (
-    <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
+    <Box
+      width="606px"
+      className={ONBOARDING_CONFIRMATION.className}
+      alignSelf="center"
+      pad={{horizontal: 'large'}}
+    >
       <RoundedBox
         withShadow={false}
         headerRender={() => (
