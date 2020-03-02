@@ -2,7 +2,7 @@ import React from 'react';
 import {useHistory} from 'react-router-dom';
 import {func, string, node, any, bool} from 'prop-types';
 import {Box} from 'grommet';
-import {PLAN_IDS} from '@datawallet/constants/ccpa';
+import {PLAN_IDS, getTierFromPlanId} from '@datawallet/constants/ccpa';
 import {Logout} from 'grommet-icons';
 import Menu from './menu';
 import Checklist from './checklist';
@@ -22,6 +22,7 @@ export default function Layout({
   showTour,
   tourEnded,
   tourOpen,
+  planId,
 }) {
   const {push: redirect} = useHistory();
 
@@ -31,7 +32,6 @@ export default function Layout({
 
   const {
     name,
-    planId,
     settings: {
       homePageUrl,
       privacyUrl,
@@ -47,7 +47,8 @@ export default function Layout({
     personalization,
   } = company;
 
-  const disabled = !planId || planId === PLAN_IDS.TIER_1;
+  const disabled = getTierFromPlanId(planId) === PLAN_IDS.TIER_1;
+
   return (
     <Box fill direction="row">
       <Menu
@@ -232,4 +233,5 @@ Layout.propTypes = {
   startTour: func.isRequired,
   tourEnded: bool,
   tourOpen: bool,
+  planId: string.isRequired,
 };

@@ -1,10 +1,10 @@
 import React, {useState, useEffect} from 'react';
 import {Route, useParams, useHistory} from 'react-router-dom';
 import {Box, Tabs} from 'grommet';
-import {shape, oneOf, string} from 'prop-types';
+import {shape, string} from 'prop-types';
 import clamp from 'lodash/clamp';
 import capitalize from 'lodash/capitalize';
-import {PLAN_IDS} from '@datawallet/constants/ccpa';
+import {PLAN_IDS, getTierFromPlanId} from '@datawallet/constants/ccpa';
 
 import {Tab, TabWrapper} from '../../../components/tabs';
 import RoundedBox from '../../../components/rounded-box';
@@ -15,7 +15,7 @@ import ProBadge from '../../../components/dashboard/pro-badge';
 import CCPASnippet from './snippet';
 import Credentials from './credentials';
 
-function Body({company}) {
+function Body({company, planId}) {
   const params = useParams();
   const history = useHistory();
   const tabs = ['snippet', 'credentials'];
@@ -46,8 +46,7 @@ function Body({company}) {
           {tabs.map(tab => {
             const disabled =
               tab === 'credentials' &&
-              company &&
-              company.planId === PLAN_IDS.TIER_1;
+              getTierFromPlanId(planId) === PLAN_IDS.TIER_1;
             return (
               <Tab
                 key={tab}
@@ -72,7 +71,9 @@ function Body({company}) {
                 >
                   <Route
                     path="/settings/developers/snippet"
-                    render={() => <CCPASnippet company={company} />}
+                    render={() => (
+                      <CCPASnippet company={company} planId={planId} />
+                    )}
                   />
                   <Route
                     path="/settings/developers/credentials"
@@ -90,16 +91,17 @@ function Body({company}) {
 
 Body.defaultProps = {
   company: null,
+  planId: null,
 };
 
 Body.propTypes = {
+  planId: string,
   company: shape({
-    planId: oneOf([PLAN_IDS.TIER_1, PLAN_IDS.TIER_2]),
     id: string,
   }),
 };
 
-function Developers({company}) {
+function Developers({company, planId}) {
   return (
     <Content>
       <RoundedBox
@@ -122,7 +124,7 @@ function Developers({company}) {
             />
           </Box>
         )}
-        render={() => <Body company={company} />}
+        render={() => <Body company={company} planId={planId} />}
       />
     </Content>
   );

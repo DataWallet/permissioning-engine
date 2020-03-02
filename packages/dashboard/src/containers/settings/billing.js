@@ -14,6 +14,7 @@ import Checkout, {
   PAYMENT_SCREEN,
   PAYMENT_TYPES,
 } from '@datawallet/ui/components/dashboard/checkout';
+import {STRIPE_PLAN_IDS} from '@datawallet/constants/ccpa';
 import Authentication from '../../state/authentication';
 import User from '../../state/user';
 import Company from '../../state/company';
@@ -146,16 +147,16 @@ function Billing({presentation, onClose}) {
   );
 
   const essentialsMonthly = plansById
-    ? plansById[process.env.STRIPE_PLAN_ID_ESSENTIALS_MONTHLY]
+    ? plansById[STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY]
     : {};
   const essentialsYearly = plansById
-    ? plansById[process.env.STRIPE_PLAN_ID_ESSENTIALS_YEARLY]
+    ? plansById[STRIPE_PLAN_IDS.ESSENTIALS_YEARLY]
     : {};
   const professionalMonthly = plansById
-    ? plansById[process.env.STRIPE_PLAN_ID_PROFESSIONAL_MONTHLY]
+    ? plansById[STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY]
     : {};
   const professionalYearly = plansById
-    ? plansById[process.env.STRIPE_PLAN_ID_PROFESSIONAL_YEARLY]
+    ? plansById[STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY]
     : {};
 
   const uiPlans = plansById && {

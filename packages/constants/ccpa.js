@@ -36,3 +36,21 @@ export const PLAN_IDS = {
   TIER_2: 'professional',
   TIER_3: 'enterprise',
 };
+
+export const STRIPE_PLAN_IDS = {
+  ESSENTIALS_MONTHLY: process.env.STRIPE_PLAN_ID_ESSENTIALS_MONTHLY,
+  ESSENTIALS_YEARLY: process.env.STRIPE_PLAN_ID_ESSENTIALS_YEARLY,
+  PROFESSIONAL_MONTHLY: process.env.STRIPE_PLAN_ID_PROFESSIONAL_MONTHLY,
+  PROFESSIONAL_YEARLY: process.env.STRIPE_PLAN_ID_PROFESSIONAL_YEARLY,
+};
+
+export function getTierFromPlanId(planId) {
+  const isTierOne =
+    !planId ||
+    [
+      STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
+      STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+    ].includes(planId);
+
+  return isTierOne ? PLAN_IDS.TIER_1 : PLAN_IDS.TIER_2;
+}
