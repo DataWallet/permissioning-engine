@@ -18,6 +18,52 @@ import Button from '@datawallet/ui/components/button';
 
 import Matrix from '../../state/matrix';
 
+function HeaderCell({text}) {
+  return (
+    <TableCell scope="col" border="bottom">
+      <Box pad="small" style={{whiteSpace: 'nowrap'}}>
+        <strong>{text}</strong>
+      </Box>
+    </TableCell>
+  );
+}
+
+function ContentCell({data}) {
+  if (!data || data.length === 0) {
+    return <TableCell />;
+  }
+
+  return (
+    <TableCell scope="row">
+      <Box style={{whiteSpace: 'nowrap'}}>
+        {data.map(item => (
+          <Text>- {item}</Text>
+        ))}
+      </Box>
+    </TableCell>
+  );
+}
+
+function Row({title, columns: {sources, categories, useCases}, index}) {
+  return (
+    <TableRow
+      style={{
+        backgroundColor: index % 2 === 0 ? 'white' : '#1233',
+        verticalAlign: 'top',
+      }}
+    >
+      <TableCell>
+        <Box>
+          <strong>{title}</strong>
+        </Box>
+      </TableCell>
+      <ContentCell data={sources} />
+      <ContentCell data={useCases} />
+      <ContentCell data={categories} />
+    </TableRow>
+  );
+}
+
 function CcpaMatrixContainer() {
   const {matrix, fetchMatrix} = Matrix.useContainer();
 
@@ -33,7 +79,7 @@ function CcpaMatrixContainer() {
         <RoundedBox
           containerBoxStyle={{
             fill: 'horizontal',
-            height: `calc(100% - 64px)`,
+            height: `100%`,
           }}
           containerBorder={{fill: true}}
           contentBoxStyle={{fill: true, overflow: 'hidden'}}
@@ -64,46 +110,22 @@ function CcpaMatrixContainer() {
           render={() => (
             <Box overflow="scroll">
               <Table>
-                <TableHeader>
+                <TableHeader pad="large">
                   <TableRow>
-                    <TableCell scope="col" border="bottom">
-                      Categories of Personal Data We Collect
-                    </TableCell>
-                    <TableCell scope="col" border="bottom">
-                      Categories of Sources
-                    </TableCell>
-                    <TableCell scope="col" border="bottom">
-                      Examples of Uses
-                    </TableCell>
-                    <TableCell scope="col" border="bottom">
-                      Categories of Third Parties With Which We May Share That
-                      Information
-                    </TableCell>
+                    <HeaderCell text="Categories of Personal Data We Collect" />
+                    <HeaderCell text="Categories of Sources" />
+                    <HeaderCell text="Examples of Uses" />
+                    <HeaderCell text="Categories of Third Parties With Which We May Share That Information" />
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {Object.keys(matrix).map(ccpaPiTag => {
+                  {Object.keys(matrix).map((ccpaPiTag, index) => {
                     return (
-                      <TableRow>
-                        <TableCell scope="row">
-                          <strong>{ccpaPiTag}</strong>
-                        </TableCell>
-                        <TableCell>
-                          {matrix[ccpaPiTag].dataSources.map(ds => (
-                            <Text>- {ds.name}</Text>
-                          ))}
-                        </TableCell>
-                        <TableCell>
-                          {matrix[ccpaPiTag].useCases.map(ds => (
-                            <Text>- {ds.name}</Text>
-                          ))}
-                        </TableCell>
-                        <TableCell>
-                          {matrix[ccpaPiTag].businessCategories.map(ds => (
-                            <Text>- {ds.name}</Text>
-                          ))}
-                        </TableCell>
-                      </TableRow>
+                      <Row
+                        title={ccpaPiTag}
+                        columns={matrix[ccpaPiTag]}
+                        index={index}
+                      />
                     );
                   })}
                 </TableBody>

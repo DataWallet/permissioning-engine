@@ -120,7 +120,6 @@ export default function DataManagement() {
                 gap="medium"
                 justify="between"
                 align="start"
-                isLast
               >
                 <Box width="30px" height="30px">
                   <Trash color={globalTheme.colors.primary} />
