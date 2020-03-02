@@ -590,9 +590,10 @@ function Checkout({
   let canContinue = false;
   if (currentStep === CHOOSE_PLAN) {
     const hasSelectedPlan = Boolean(selectedPlanName && selectedPlanPeriod);
-    const isUnpaid = !paymentMethods.length;
+    const isUnpaid = !paymentMethods.length && !sources.length;
     const isDifferentPlan =
       !subscription || subscription.planId !== plans[fullPlanName].id;
+
     canContinue = hasSelectedPlan && (isUnpaid || isDifferentPlan);
   } else if (currentStep === CHOOSE_PAYMENT_AND_FILL) {
     canContinue = Boolean(
