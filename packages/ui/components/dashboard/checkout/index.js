@@ -173,7 +173,10 @@ const PAYMENT_STATUSES = {
   PENDING: 'pending',
 };
 
-function stepToContinueButtonText(step, {previousPlanId, paymentState}) {
+function stepToContinueButtonText(
+  step,
+  {previousPlanId, newPlanId, paymentState},
+) {
   switch (step) {
     case CHOOSE_PLAN:
       return 'Choose';
@@ -183,12 +186,15 @@ function stepToContinueButtonText(step, {previousPlanId, paymentState}) {
       if (!previousPlanId) {
         return 'Confirm & Pay';
       }
-      return 'Confirm changes';
+      if (newPlanId === previousPlanId) {
+        return 'Update payment method';
+      }
+      return 'Update plan';
     case PAYMENT_SCREEN:
       if (paymentState.status === PAYMENT_STATUSES.PENDING) {
         return 'Processing';
       }
-      return 'Done';
+      return 'Close';
     default:
       return '';
   }
@@ -356,8 +362,12 @@ function ReviewPlanAndPayment({
         />
         <FormattedText
           id="settings.billing.confirm-terms-and-conditions"
-          defaultMessage={`I agree to the Datawallet [Terms of Service](${DOMAIN}/terms) and [Privacy Policy](${DOMAIN}/privacy).`}
+          defaultMessage={`I agree to the Datawallet [Terms of Service]({termsUrl}) and [Privacy Policy]({privacyUrl}).`}
           as={Markdown}
+          values={{
+            termsUrl: `https://${DOMAIN}/terms`,
+            privacyUrl: `https://${DOMAIN}/privacy`,
+          }}
           components={{
             a: TermsAndPrivacyLink,
           }}
@@ -373,7 +383,7 @@ function ReviewPlanAndPayment({
           <i>
             <FormattedText
               id="settings.billing.disclaimer"
-              defaultMessage={`Upon clicking the "Pay" button, you will be invoiced immediately for the usage of your current plan. A new subscription for the new plan will be created at the same instant.`}
+              defaultMessage={`Upon clicking the "Update plan" button, you will be invoiced immediately for the usage of your current plan. A new subscription for the new plan will be created at the same instant.`}
             />
           </i>
         </Box>
@@ -393,20 +403,31 @@ function PaymentScreen({paymentState}) {
     );
   }
   if (paymentState.status === PAYMENT_STATUSES.ERROR) {
-    return `TODO: Content for payment error`;
+    return (
+      <Box align="center" pad="xlarge" justify="center" gap="large">
+        <FormattedText
+          id="settings.billing.payment-error-message"
+          defaultMessage="Something went wrong. You were **not** charged."
+          as={Markdown}
+        />
+        <Text>(Error: {paymentState.error})</Text>
+      </Box>
+    );
   }
 
   return (
     <Box align="center" pad="xlarge" justify="center" gap="large">
       <AnimatedCheckmark size="128px" />
-      <Box gap="medium">
+      <Box align="center" gap="large">
         <FormattedText
           id="settings.billing.payment-success-message"
-          defaultMessage="TODO: Congratulations message"
+          size="large"
+          defaultMessage="Your transaction was completed successfully."
         />
         <FormattedText
           id="settings.billing.payment-transaction-id"
-          defaultMessage="TODO: Something something transaction id {result}"
+          defaultMessage="You may now use the Datawallet CCPA compliance dashboard and receive incoming Data Subject Requests."
+          textAlign="center"
           values={{result: JSON.stringify(paymentState.result)}}
         />
       </Box>
@@ -529,6 +550,7 @@ function Checkout({
   const [selectedPlanPeriod, setSelectedPlanPeriod] = useState(
     defaultPlanPeriod,
   );
+  const selectedPlan = plans[`${selectedPlanName}_${selectedPlanPeriod}`];
 
   let initialPaymentType;
   if (paymentMethods && paymentMethods[0]) {
@@ -665,7 +687,7 @@ function Checkout({
   } else if (currentStep === REVIEW_PLAN_AND_PAYMENT) {
     canContinue = confirmedTermsAndConditions;
   } else if (currentStep === PAYMENT_SCREEN) {
-    canContinue = paymentState.status === PAYMENT_STATUSES.SUCCESS;
+    canContinue = paymentState.status !== PAYMENT_STATUSES.PENDING;
   }
 
   return (
@@ -733,6 +755,7 @@ function Checkout({
               <Text color="light-1" size="large">
                 {stepToContinueButtonText(currentStep, {
                   previousPlanId: subscription.planId,
+                  newPlanId: selectedPlan.id,
                   paymentState,
                 })}
               </Text>
