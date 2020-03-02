@@ -112,6 +112,11 @@ SelectTiers.propTypes = {
   }).isRequired,
 };
 
+const PAYMENT_TYPES = {
+  CARD: 'card',
+  BANK: 'bank',
+};
+
 export const CHOOSE_PLAN = 1;
 export const CHOOSE_PAYMENT_AND_FILL = 2;
 export const REVIEW_PLAN_AND_PAYMENT = 3;
@@ -129,7 +134,8 @@ function stepToTitle(step, paymentMethod) {
     case CHOOSE_PLAN:
       return 'Choose a Plan';
     case CHOOSE_PAYMENT_AND_FILL:
-      if (paymentMethod === 'card') return 'Enter your Credit Card information';
+      if (paymentMethod === PAYMENT_TYPES.CARD)
+        return 'Enter your Credit Card information';
       return 'Enter your Bank Account information';
     case REVIEW_PLAN_AND_PAYMENT:
       return 'Review';
@@ -178,8 +184,12 @@ function ChoosePaymentAndFill({
       <TabWrapper>
         <Tabs
           justify="start"
-          activeIndex={selectedPaymentType === 'card' ? 0 : 1}
-          onActive={i => onSelectPaymentType(i === 0 ? 'card' : 'account')}
+          activeIndex={selectedPaymentType === PAYMENT_TYPES.CARD ? 0 : 1}
+          onActive={i =>
+            onSelectPaymentType(
+              i === 0 ? PAYMENT_TYPES.CARD : PAYMENT_TYPES.BANK,
+            )
+          }
         >
           <Tab
             plain
@@ -264,7 +274,7 @@ function ReviewPlanAndPayment({
             defaultMessage="Verify your information"
             id="settings.billing.verify"
           />
-          {selectedPaymentType === 'card' ? (
+          {selectedPaymentType === PAYMENT_TYPES.CARD ? (
             <ReviewCardData
               lastFourDigits={paymentMethod.card.last4}
               expirationMonth={paymentMethod.card.exp_month}
@@ -458,11 +468,35 @@ function Checkout({
   const [selectedPlanPeriod, setSelectedPlanPeriod] = useState(
     defaultPlanPeriod,
   );
-  const [paymentType, setPaymentType] = useState('card');
+
+  let initialPaymentType;
+  if (paymentMethods && paymentMethods[0]) {
+    initialPaymentType = PAYMENT_TYPES.CARD;
+  } else if (sources && sources[0]) {
+    initialPaymentType = PAYMENT_TYPES.BANK;
+  } else {
+    initialPaymentType = PAYMENT_TYPES.CARD;
+  }
+
+  const [paymentType, setPaymentType] = useState(initialPaymentType);
   const [currentStep, setCurrentStep] = useState(allSteps[0]);
+  const [
+    confirmedTermsAndConditions,
+    setConfirmedTermsAndConditions,
+  ] = useState(false);
+  const [paymentState, setPaymentState] = useState({
+    status: PAYMENT_STATUSES.PENDING,
+    error: null,
+    result: null,
+  });
+  const fullPlanName = `${selectedPlanName}_${selectedPlanPeriod}`;
   const [cardState, setCardState] = useState({
     ...INITIAL_CARD_STATE,
     paymentMethod: paymentMethods && paymentMethods[0],
+  });
+  const [bankState, setBankState] = useState({
+    ...INITIAL_BANK_STATE,
+    source: sources && sources[0],
   });
 
   useEffect(() => {
@@ -471,15 +505,9 @@ function Checkout({
         ...INITIAL_CARD_STATE,
         paymentMethod: paymentMethods && paymentMethods[0],
       });
+      setPaymentType(PAYMENT_TYPES.CARD);
     }
   }, [cardState.paymentMethod, paymentMethods]);
-
-  // TODO
-  // eslint-disable-next-line no-unused-vars
-  const [bankState, setBankState] = useState({
-    ...INITIAL_BANK_STATE,
-    source: sources && sources[0],
-  });
 
   useEffect(() => {
     if (!bankState.source && sources.length) {
@@ -487,20 +515,9 @@ function Checkout({
         ...INITIAL_CARD_STATE,
         source: sources && sources[0],
       });
+      setPaymentType(PAYMENT_TYPES.BANK);
     }
   }, [bankState.source, sources]);
-
-  const [
-    confirmedTermsAndConditions,
-    setConfirmedTermsAndConditions,
-  ] = useState(false);
-
-  const [paymentState, setPaymentState] = useState({
-    status: PAYMENT_STATUSES.PENDING,
-    error: null,
-    result: null,
-  });
-  const fullPlanName = `${selectedPlanName}_${selectedPlanPeriod}`;
 
   const handlePayClick = useCallback(async () => {
     if (!confirmedTermsAndConditions) {
@@ -517,7 +534,7 @@ function Checkout({
     try {
       const result = await onCheckout({
         paymentType,
-        data: paymentType === 'card' ? cardState : bankState,
+        data: paymentType === PAYMENT_TYPES.CARD ? cardState : bankState,
         planName: fullPlanName,
         plan: plans[fullPlanName],
       });
@@ -544,7 +561,6 @@ function Checkout({
   ]);
 
   const currentStepIndex = allSteps.indexOf(currentStep);
-
   function handleStepChange(direction) {
     if (direction === 'next') {
       if (currentStep === REVIEW_PLAN_AND_PAYMENT) {
@@ -580,7 +596,9 @@ function Checkout({
     canContinue = hasSelectedPlan && (isUnpaid || isDifferentPlan);
   } else if (currentStep === CHOOSE_PAYMENT_AND_FILL) {
     canContinue = Boolean(
-      paymentType === 'card' ? cardState.complete : bankState.complete,
+      paymentType === PAYMENT_TYPES.CARD
+        ? cardState.complete
+        : bankState.complete,
     );
   } else if (currentStep === REVIEW_PLAN_AND_PAYMENT) {
     canContinue = confirmedTermsAndConditions;
