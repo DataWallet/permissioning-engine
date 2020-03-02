@@ -6,6 +6,7 @@ import Content from '@datawallet/ui/components/dashboard/content';
 import Connect from '@datawallet/ui/components/dashboard/integrations/connect';
 import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
 import {ACTIONS} from '@datawallet/constants/cosmos';
+import usePrevious from '@datawallet/ui/hooks/use-previous';
 import {
   DATA_REQUESTS_INTEGRATIONS,
   USER_PERMISSIONS_INTEGRATIONS,
@@ -57,6 +58,7 @@ const SECTIONS = {
 
 export default function Integrations() {
   const {pathname} = useLocation();
+  const prevPathname = usePrevious(pathname);
   const {session} = Authentication.useContainer();
   const {
     company,
@@ -68,9 +70,11 @@ export default function Integrations() {
   const {nextStep, prevStep, action, tourOpen} = OnboardingState.useContainer();
 
   useEffect(() => {
-    fetchApiSettings();
-    fetchCompany();
-  }, [fetchApiSettings, fetchCompany, pathname]);
+    if (prevPathname && prevPathname !== pathname) {
+      fetchApiSettings();
+      fetchCompany();
+    }
+  }, [fetchApiSettings, fetchCompany, pathname, prevPathname]);
 
   return (
     <Content>

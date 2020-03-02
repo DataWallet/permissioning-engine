@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from 'react';
-import {Redirect, Route, useParams, useHistory} from 'react-router-dom';
+import {Route, useParams, useHistory} from 'react-router-dom';
 import {Box, Tabs} from 'grommet';
 import {shape, oneOf, string} from 'prop-types';
 import clamp from 'lodash/clamp';
@@ -26,10 +26,13 @@ function Body({company}) {
 
   useEffect(() => {
     const urlIndex = clamp(locationIndex, 0, tabs.length - 1);
-    if (urlIndex !== activeIndex) {
+    if (locationIndex === -1) {
+      setActiveIndex(urlIndex);
+      history.push(`/settings/developers/${tabs[urlIndex]}`);
+    } else if (urlIndex !== activeIndex) {
       setActiveIndex(urlIndex);
     }
-  }, [activeIndex, locationIndex, params, params.tab, tabs, tabs.length]);
+  }, [activeIndex, history, locationIndex, params, params.tab, tabs]);
 
   function onActive(i) {
     setActiveIndex(i);
@@ -67,11 +70,6 @@ function Body({company}) {
                   border={{side: 'top', color: 'light-3'}}
                   style={{position: 'relative'}}
                 >
-                  <Redirect
-                    path="/settings/developers"
-                    exact
-                    to="/settings/developers/snippet"
-                  />
                   <Route
                     path="/settings/developers/snippet"
                     render={() => <CCPASnippet company={company} />}

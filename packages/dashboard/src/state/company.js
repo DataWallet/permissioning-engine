@@ -3,7 +3,6 @@ import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import Authentication from './authentication';
-import User from './user';
 
 const DEFAULT_SETTINGS = {
   [ACTIONS.DOWNLOAD]: {},
@@ -14,7 +13,6 @@ const DEFAULT_SETTINGS = {
 };
 export function useCompany() {
   const {fetch, authenticated} = Authentication.useContainer();
-  const {user} = User.useContainer();
   const [company, setCompany] = useState(null);
   const [fetching, setFetching] = useState(false);
   const [savingApiSettings, setSavingApiSettings] = useState(false);
@@ -85,7 +83,7 @@ export function useCompany() {
   );
 
   const fetchCompany = useCallback(async () => {
-    if (!user || !authenticated) {
+    if (!authenticated) {
       return;
     }
     setFetching(true);
@@ -107,7 +105,7 @@ export function useCompany() {
     } finally {
       setFetching(false);
     }
-  }, [fetch, user, authenticated]);
+  }, [fetch, authenticated]);
 
   const editPersonalization = useCallback(
     async ({personalizations}) => {
@@ -132,23 +130,26 @@ export function useCompany() {
     [fetch, company],
   );
 
-  const editSettings = async ({settings}) => {
-    setFetching(true);
-    try {
-      const response = await fetch(`/companies/settings`, {
-        method: 'PUT',
-        body: JSON.stringify(R.mergeDeepRight(company.settings, settings)),
-      });
-      const result = await response.json();
-      if (response.ok) {
-        setCompany(result);
-      } else {
-        throw new Error(result);
+  const editSettings = useCallback(
+    async ({settings}) => {
+      setFetching(true);
+      try {
+        const response = await fetch(`/companies/settings`, {
+          method: 'PUT',
+          body: JSON.stringify(R.mergeDeepRight(company.settings, settings)),
+        });
+        const result = await response.json();
+        if (response.ok) {
+          setCompany(result);
+        } else {
+          throw new Error(result);
+        }
+      } finally {
+        setFetching(false);
       }
-    } finally {
-      setFetching(false);
-    }
-  };
+    },
+    [company, fetch],
+  );
 
   const removeApiSettings = useCallback(
     async ({provider, action}) => {
