@@ -112,7 +112,7 @@ SelectTiers.propTypes = {
   }).isRequired,
 };
 
-const PAYMENT_TYPES = {
+export const PAYMENT_TYPES = {
   CARD: 'card',
   BANK: 'bank',
 };

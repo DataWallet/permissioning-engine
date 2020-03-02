@@ -12,6 +12,7 @@ import Checkout, {
   CHOOSE_PAYMENT_AND_FILL,
   REVIEW_PLAN_AND_PAYMENT,
   PAYMENT_SCREEN,
+  PAYMENT_TYPES,
 } from '@datawallet/ui/components/dashboard/checkout';
 import Authentication from '../../state/authentication';
 import User from '../../state/user';
@@ -89,21 +90,34 @@ function Billing({presentation, onClose}) {
       await sleep(6000);
 
       fetchSubscription();
+      fetchSources();
       fetchPaymentMethods();
     },
-    [fetch, fetchPaymentMethods, fetchSubscription],
+    [fetch, fetchPaymentMethods, fetchSources, fetchSubscription],
   );
 
   const handleAccountCheckout = useCallback(
     async ({data: {publicToken, accountId}, plan}) => {
-      const res = await fetch('/sources', {
-        method: 'POST',
-        body: JSON.stringify({
-          publicToken,
-          accountId,
-          plan,
-        }),
-      });
+      let res;
+      if (!publicToken && !accountId && plan) {
+        res = await fetch('/plans', {
+          method: 'POST',
+          body: JSON.stringify({
+            plan,
+          }),
+        });
+      } else if (publicToken && accountId && plan) {
+        res = await fetch('/sources', {
+          method: 'POST',
+          body: JSON.stringify({
+            publicToken,
+            accountId,
+            plan,
+          }),
+        });
+      } else {
+        throw new Error('Something went wrong (missing plan)');
+      }
 
       if (!res.ok) {
         throw new Error((await res.json()).error);
@@ -113,16 +127,17 @@ function Billing({presentation, onClose}) {
 
       fetchSubscription();
       fetchSources();
+      fetchPaymentMethods();
     },
-    [fetch, fetchSources, fetchSubscription],
+    [fetch, fetchPaymentMethods, fetchSources, fetchSubscription],
   );
 
   const handleCheckout = useCallback(
     ({paymentType, ...opts}) => {
-      if (paymentType === 'card') {
+      if (paymentType === PAYMENT_TYPES.CARD) {
         return handleCardCheckout(opts);
       }
-      if (paymentType === 'account') {
+      if (paymentType === PAYMENT_TYPES.BANK) {
         return handleAccountCheckout(opts);
       }
       throw new Error(`Unkown paymentType "${paymentType}"`, opts);
