@@ -1,10 +1,11 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import PropTypes from 'prop-types';
-import {Box, Tabs, Text} from 'grommet';
+import {Box, Tabs, Text, Heading, Markdown} from 'grommet';
 import capitalize from 'lodash/capitalize';
 
 import {PLAN_IDS} from '@datawallet/constants/ccpa';
 
+import {DOMAIN} from '@datawallet/constants/urls';
 import FormattedText from '../../formatted-text';
 import Toggle from '../../toggle';
 import {TabWrapper, Tab} from '../../tabs';
@@ -17,6 +18,7 @@ import AnimatedCheckmark from '../../animated-checkmark';
 import Button from '../../button';
 import ReviewCardData from './review-card-data';
 import ReviewAccountData from './review-bank-account-data';
+import ExternalLink from '../../external-link';
 
 const TEST_ID = 'checkout';
 
@@ -36,14 +38,14 @@ function SelectTiers({
   return (
     <Box pad={{horizontal: 'large'}} gap="medium">
       <Box direction="row" align="center" justify="center" gap="medium">
-        <p>Monthly</p>
+        <Text>Monthly</Text>
         <Toggle
           checked={planPeriod === 'yearly'}
           onChange={() =>
             onChangePeriod(planPeriod === 'yearly' ? 'monthly' : 'yearly')
           }
         />
-        <p>Yearly</p>
+        <Text>Yearly</Text>
       </Box>
       <Box direction="row" gap="large">
         <Box
@@ -59,19 +61,28 @@ function SelectTiers({
           pad="medium"
         >
           <Box direction="row" gap="medium" align="center">
-            <p>Essentials</p>
+            <Text>Essentials</Text>
             {activePlanId === essentialPlan.id && <ProBadge text="ACTIVE" />}
           </Box>
-          <p>
-            ${formatter.format(essentialPlan.monthlyCost)}/month BILLED{' '}
-            {periodWord}
-          </p>
+          <Box gap="small" pad={{top: 'medium'}}>
+            <Text>
+              ${formatter.format(essentialPlan.monthlyCost)}/month
+              <Text color="dark-2">
+                <i>
+                  {' '}
+                  (${formatter.format(essentialPlan.monthlyCost * 12)}/year)
+                </i>
+              </Text>
+            </Text>
+            <Text>BILLED {periodWord}</Text>
+          </Box>
         </Box>
         <Box
           basis="50%"
           focusIndicator={false}
-          onClick={() => onSelectPlanName(PLAN_IDS.TIER_2)}
-          background={planName === PLAN_IDS.TIER_2 ? 'light-3' : 'transparent'}
+          // NOTE: reenable this
+          // onClick={() => onSelectPlanName(PLAN_IDS.TIER_2)}
+          // background={planName === PLAN_IDS.TIER_2 ? 'light-3' : 'transparent'}
           border={{
             color: planName === PLAN_IDS.TIER_2 ? 'primary' : 'transparent',
             size: '2px',
@@ -80,13 +91,23 @@ function SelectTiers({
           pad="medium"
         >
           <Box direction="row" gap="medium" align="center">
-            <p>Professional</p>
+            <Text color="dark-2">Professional</Text>
+            {/* NOTE: remove this */}
+            <ProBadge text="COMING SOON" />
             {activePlanId === professionalPlan.id && <ProBadge text="ACTIVE" />}
           </Box>
-          <p>
-            ${formatter.format(professionalPlan.monthlyCost)}/month BILLED{' '}
-            {periodWord}
-          </p>
+          <Box gap="small" pad={{top: 'medium'}}>
+            <Text color="dark-2">
+              ${formatter.format(professionalPlan.monthlyCost)}/month
+              <Text color="dark-2">
+                <i>
+                  {' '}
+                  (${formatter.format(professionalPlan.monthlyCost * 12)}/year)
+                </i>
+              </Text>
+            </Text>
+            <Text color="dark-2">BILLED {periodWord}</Text>
+          </Box>
         </Box>
       </Box>
     </Box>
@@ -152,14 +173,17 @@ const PAYMENT_STATUSES = {
   PENDING: 'pending',
 };
 
-function stepToContinueButtonText(step, paymentState) {
+function stepToContinueButtonText(step, {previousPlanId, paymentState}) {
   switch (step) {
     case CHOOSE_PLAN:
       return 'Choose';
     case CHOOSE_PAYMENT_AND_FILL:
       return 'Continue';
     case REVIEW_PLAN_AND_PAYMENT:
-      return 'Pay';
+      if (!previousPlanId) {
+        return 'Confirm & Pay';
+      }
+      return 'Confirm changes';
     case PAYMENT_SCREEN:
       if (paymentState.status === PAYMENT_STATUSES.PENDING) {
         return 'Processing';
@@ -169,6 +193,12 @@ function stepToContinueButtonText(step, paymentState) {
       return '';
   }
 }
+
+const TermsAndPrivacyLink = p => (
+  <Text color="primary">
+    <ExternalLink {...p} color="primary" />
+  </Text>
+);
 
 /* eslint-disable react/prop-types */
 function ChoosePaymentAndFill({
@@ -251,6 +281,7 @@ function ChoosePaymentAndFill({
 
 /* eslint-disable react/prop-types */
 function ReviewPlanAndPayment({
+  activePlanId,
   selectedPaymentType,
   selectedPlanName,
   plan,
@@ -268,37 +299,47 @@ function ReviewPlanAndPayment({
         top: 'large',
       }}
     >
-      <Box direction="row" justify="stretch">
+      <Heading level="2">Verify your information</Heading>
+      <Box align="stretch">
         <Box flex>
-          <FormattedText
-            defaultMessage="Verify your information"
-            id="settings.billing.verify"
-          />
-          {selectedPaymentType === PAYMENT_TYPES.CARD ? (
-            <ReviewCardData
-              lastFourDigits={paymentMethod.card.last4}
-              expirationMonth={paymentMethod.card.exp_month}
-              expirationYear={paymentMethod.card.exp_year}
-            />
-          ) : (
-            <ReviewAccountData
-              last4={source.last4}
-              bankName={source.bankName}
-            />
-          )}
+          <Box pad="medium" gap="small">
+            <Box pad={{bottom: 'medium'}}>
+              <Text size="large">Selected payment method</Text>
+            </Box>
+            {selectedPaymentType === PAYMENT_TYPES.CARD ? (
+              <ReviewCardData
+                lastFourDigits={paymentMethod.card.last4}
+                expirationMonth={paymentMethod.card.exp_month}
+                expirationYear={paymentMethod.card.exp_year}
+              />
+            ) : (
+              <ReviewAccountData
+                last4={source.last4}
+                bankName={source.bankName}
+              />
+            )}
+          </Box>
         </Box>
-        <Box flex>
-          <Box
-            background="light-3"
-            border={{color: 'light-2'}}
-            round="small"
-            pad="medium"
-          >
-            <p>Selected Plan:</p>
-            <p>{capitalize(selectedPlanName)}</p>
-            <p>
-              ${plan.monthlyCost}/month BILLED {periodWord}
-            </p>
+        <Box flex border={{side: 'top', color: 'light-2'}}>
+          <Box round="small" pad="medium" gap="small">
+            <Box pad={{bottom: 'medium'}}>
+              <Text size="large">Selected plan</Text>
+            </Box>
+            <Text>
+              <Text>Plan name: </Text>
+              <Text weight="500">{capitalize(selectedPlanName)}</Text>
+            </Text>
+            <Text>
+              <Text>Price: </Text>
+              <Text weight="500">${plan.monthlyCost}/month</Text>{' '}
+              <Text color="dark-2">
+                <i>(${formatter.format(plan.monthlyCost * 12)}/year)</i>
+              </Text>
+            </Text>
+            <Text>
+              <Text>Billing period: </Text>
+              <Text weight="500">BILLED {periodWord}</Text>
+            </Text>
           </Box>
         </Box>
       </Box>
@@ -315,9 +356,28 @@ function ReviewPlanAndPayment({
         />
         <FormattedText
           id="settings.billing.confirm-terms-and-conditions"
-          defaultMessage="I have read and understand the blahblablah - here be links to policy and terms"
+          defaultMessage={`I agree to the Datawallet [Terms of Service](${DOMAIN}/terms) and [Privacy Policy](${DOMAIN}/privacy).`}
+          as={Markdown}
+          components={{
+            a: TermsAndPrivacyLink,
+          }}
         />
       </Box>
+      {activePlanId !== plan.id && (
+        <Box pad={{bottom: 'medium'}}>
+          {/*
+            TODO: explains the proration mechanism to the user. For now we're
+            only changing from TIER_1_MONTHLY to TIER_1_YEARLY and vice-versa, so
+            it's the easy case (cancel immediately + start new sub)
+          */}
+          <i>
+            <FormattedText
+              id="settings.billing.disclaimer"
+              defaultMessage={`Upon clicking the "Pay" button, you will be invoiced immediately for the usage of your current plan. A new subscription for the new plan will be created at the same instant.`}
+            />
+          </i>
+        </Box>
+      )}
     </Box>
   );
 }
@@ -410,6 +470,7 @@ function StepBody({
 
     return (
       <ReviewPlanAndPayment
+        activePlanId={activePlanId}
         selectedPlanName={selectedPlanName}
         plan={plan}
         periodWord={periodWord}
@@ -615,7 +676,10 @@ function Checkout({
         justify="between"
         flex={{shrink: 0}}
       >
-        {`${currentStepIndex + 1}. ${stepToTitle(currentStep, paymentType)}`}
+        <Text size="large">{`${currentStepIndex + 1}. ${stepToTitle(
+          currentStep,
+          paymentType,
+        )}`}</Text>
       </Box>
       <StepBody
         activePlanId={subscription && subscription.planId}
@@ -647,8 +711,10 @@ function Checkout({
           justify="between"
         >
           <Button
-            width="160px"
+            style={{minWidth: '160px'}}
+            pad={{horizontal: 'large'}}
             outline
+            disabled={currentStep === PAYMENT_SCREEN}
             label={
               <Text color="dark-2" size="large">
                 {currentStepIndex > 0 ? 'Back' : 'Cancel'}
@@ -659,12 +725,16 @@ function Checkout({
           />
           <Button
             disabled={!canContinue}
-            width="160px"
+            style={{minWidth: '160px'}}
+            pad={{horizontal: 'large'}}
             onClick={() => handleStepChange('next')}
             background="primary"
             label={
               <Text color="light-1" size="large">
-                {stepToContinueButtonText(currentStep, paymentState)}
+                {stepToContinueButtonText(currentStep, {
+                  previousPlanId: subscription.planId,
+                  paymentState,
+                })}
               </Text>
             }
             testId={`${TEST_ID}-confirm-btn`}
