@@ -65,7 +65,7 @@ function Row({title, columns: {sources, categories, useCases}, index}) {
 }
 
 function CcpaMatrixContainer() {
-  const {matrix, fetchMatrix} = Matrix.useContainer();
+  const {matrix, fetchMatrix, exporting, exportMatrix} = Matrix.useContainer();
 
   useEffect(() => {
     fetchMatrix();
@@ -93,8 +93,8 @@ function CcpaMatrixContainer() {
                   size="xxlarge"
                 />
                 <Button
-                  onClick={() => {}}
-                  disabled={false}
+                  onClick={() => exportMatrix()}
+                  disabled={exporting || !matrix}
                   primary
                   label={
                     <FormattedText
