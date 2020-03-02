@@ -4,7 +4,6 @@ import {Route} from 'react-router-dom';
 import {injectIntl} from 'react-intl';
 
 import Container from '@datawallet/ui/components/data-lookup/container';
-
 import Onboarding from '@datawallet/ui/components/onboarding/index';
 import TourEnded from '@datawallet/ui/modals/dashboard/tour-ended';
 
@@ -102,6 +101,7 @@ const App = ({intl}) => {
             endTour={endTour}
             rounded={18}
             scrollOffset={10}
+            disableInteraction
           />
         )}
       </Container>

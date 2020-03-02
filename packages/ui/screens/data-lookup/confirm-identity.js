@@ -28,6 +28,7 @@ import usePrevious from '../../hooks/use-previous';
 import CheckBox from '../../components/check-box';
 import {
   ONBOARDING_CONFIRMATION,
+  ONBOARDING_DECLARATION,
   ONBOARDING_ADD_MORE,
 } from '../../components/onboarding/no-account-steps';
 
@@ -150,7 +151,11 @@ const ConfirmIdentity = ({
   return (
     <Box
       width="606px"
-      className={ONBOARDING_CONFIRMATION.className}
+      className={
+        !isReady
+          ? ONBOARDING_CONFIRMATION.className
+          : ONBOARDING_DECLARATION.className
+      }
       alignSelf="center"
       pad={{horizontal: 'large'}}
     >

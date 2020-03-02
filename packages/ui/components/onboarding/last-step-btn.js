@@ -5,7 +5,7 @@ import Button from '../button';
 import FormattedText from '../formatted-text';
 
 const LastStep = ({onClick}) => (
-  <Box>
+  <Box width="50px">
     <Button
       primary
       onClick={onClick}

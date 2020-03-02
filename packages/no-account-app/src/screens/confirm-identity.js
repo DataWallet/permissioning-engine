@@ -4,7 +4,14 @@ import {Box} from 'grommet';
 
 import ConfirmIdentity from '@datawallet/ui/screens/data-lookup/confirm-identity';
 import {ACTIONS} from '@datawallet/constants/cosmos';
-import {CONFIRMED} from '@datawallet/common/shared/request-service-statuses';
+import {
+  CONFIRMED,
+  PENDING,
+} from '@datawallet/common/shared/request-service-statuses';
+import {
+  UNCONFIRMED_REQUEST,
+  CONFIRMED_REQUEST,
+} from '@datawallet/constants/onboarding-data';
 import ConfirmModal from '@datawallet/ui/modals/confirm';
 import FormattedText from '@datawallet/ui/components/formatted-text';
 import {
@@ -27,7 +34,7 @@ const ConfirmIdentityContainer = ({history, match}) => {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [submittingRequest, setSubmittingRequest] = useState(false);
   const [request, setRequest] = useState({
-    status: 'pending',
+    status: PENDING,
     requestType: undefined,
     requestStatus: undefined,
     emails: [],
@@ -52,55 +59,12 @@ const ConfirmIdentityContainer = ({history, match}) => {
 
   const fetchUser = useCallback(async () => {
     if (dummyUser && id === 'unconfirmed') {
-      setRequest({
-        status: 'pending',
-        requestType: 'delete',
-        requestStatus: 'pending',
-        emails: [
-          {id: 'dummy@datawallet.com', status: 'confirmed'},
-          {id: 'dummy@datawallet.com', status: 'pending'},
-        ],
-        phones: [{id: '+13224324234', status: 'confirmed'}],
-        addresses: [
-          {
-            line1: 'Dummy address1',
-            line2: 'Dummy address2',
-            zip: '12345',
-            state: 'DU',
-            status: 'confirmed',
-          },
-        ],
-        identity: {
-          firstName: 'dummy first name',
-          lastName: 'dummy last name',
-          middleNames: 'dummy middle name',
-        },
-      });
+      setRequest(UNCONFIRMED_REQUEST);
 
       return;
     }
     if (dummyUser && id === 'confirmed') {
-      setRequest({
-        status: 'confirmed',
-        requestType: 'delete',
-        requestStatus: 'confirmed',
-        emails: [{id: 'dummy@datawallet.com', status: 'confirmed'}],
-        phones: [{id: '+13224324234', status: 'confirmed'}],
-        addresses: [
-          {
-            line1: 'Dummy address1',
-            line2: 'Dummy address2',
-            zip: '12345',
-            state: 'DU',
-            status: 'confirmed',
-          },
-        ],
-        identity: {
-          firstName: 'dummy first name',
-          lastName: 'dummy last name',
-          middleNames: 'dummy middle name',
-        },
-      });
+      setRequest(CONFIRMED_REQUEST);
 
       return;
     }

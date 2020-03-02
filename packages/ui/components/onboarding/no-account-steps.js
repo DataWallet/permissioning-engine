@@ -106,8 +106,17 @@ export const ONBOARDING_ADD_MORE = {
 export const ONBOARDING_CONFIRMED = {
   selector: '.wait',
   content: (
-    <ContentBox text="Finally, the request is submitted and sent your company." />
+    <ContentBox text="Finally, the request is submitted and sent to your company." />
   ),
   className: 'wait',
   redirect: '/wait/delete',
+};
+
+export const ONBOARDING_DECLARATION = {
+  selector: '.declaration',
+  content: (
+    <ContentBox text="Here the customers will have to confirm that they want to submit their data" />
+  ),
+  className: 'declaration',
+  redirect: '/confirm-identity/confirmed',
 };

@@ -15,6 +15,7 @@ import {
   ONBOARDING_CONFIRM_EMAIL,
   ONBOARDING_DELETE_EMAIL,
   ONBOARDING_CONFIRMED,
+  ONBOARDING_DECLARATION,
 } from '@datawallet/ui/components/onboarding/no-account-steps';
 import {
   ONBOARDING_STEP,
@@ -56,13 +57,9 @@ export function useOnboarding() {
     ONBOARDING_CONFIRM_EMAIL,
     ONBOARDING_DELETE_EMAIL,
     ONBOARDING_ADD_MORE,
+    ONBOARDING_DECLARATION,
     ONBOARDING_CONFIRMED,
   ];
-  const skip = () => {
-    setDummyUser(true);
-    redirect('/confirm-identity/dummy');
-    // setOnBoardingStep()
-  };
 
   const [openTourEndedModal, setTourEndedModal] = useState(
     localStorage.getItem(ONBOARDING_ENDED_MODAL) === 'true',
@@ -166,7 +163,6 @@ export function useOnboarding() {
     endTour,
     action,
     closeTourEndedModal,
-    skip,
     dummyUser,
     ONBOARDING_STEPS,
   };
