@@ -2,9 +2,7 @@ import uniq from 'lodash/uniq';
 import {getDataPointGroups} from '../models/data-point-group';
 import {getUseCasesForDataPointGroupIds} from '../models/use-case';
 
-async function getCcpaMatrix(
-  companyId = '00000000-0000-0000-0000-000000000000',
-) {
+async function getCcpaMatrix(companyId) {
   const dpgs = await getDataPointGroups({companyId});
 
   const byPlanId = await dpgs.reduce(async (prevPromise, dpg) => {
@@ -19,17 +17,29 @@ async function getCcpaMatrix(
     });
 
     const sources = uniq(dpg.dataSources.map(({name}) => name));
-    const categories = uniq(
-      dpg.businessCategories.map(({name}) => name).filter(Boolean),
-    );
     const useCaseNames = uniq(useCases.map(({name}) => name));
+    const buyers = uniq(
+      dpg.businessCategories
+        .filter(({usages: [purpose]}) => purpose === 'buyers')
+        .map(({name}) => name)
+        .filter(Boolean),
+    );
+    const shares = uniq(
+      dpg.businessCategories
+        .filter(({usages: [purpose]}) => purpose === 'shares')
+        .map(({name}) => name)
+        .filter(Boolean),
+    );
 
     if (!entry) {
       return {
         ...accum,
         [ccpaPiTag]: {
           sources,
-          categories,
+          categories: {
+            buyers,
+            shares,
+          },
           useCases: useCaseNames,
         },
       };
@@ -39,7 +49,10 @@ async function getCcpaMatrix(
       ...accum,
       [ccpaPiTag]: {
         sources: uniq(entry.sources.concat(sources)),
-        categories: uniq(entry.categories.concat(categories)),
+        categories: {
+          buyers: uniq(entry.categories.buyers.concat(buyers)),
+          shares: uniq(entry.categories.shares.concat(shares)),
+        },
         useCases: uniq(entry.useCases.concat(useCaseNames)),
       },
     };

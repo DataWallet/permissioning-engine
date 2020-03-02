@@ -3,17 +3,24 @@ import {createContainer} from 'unstated-next';
 import createCsvDownload from '@datawallet/common/browser/create-csv-download';
 import User from './user';
 
-const keys = ['ccpaPiTag', 'sources', 'useCases', 'thirdParties'];
+const keys = [
+  'ccpaPiTag',
+  'sources',
+  'useCases',
+  'thirdPartyBuyers',
+  'thirdPartySharers',
+];
 
 const buildCsv = matrix => {
-  const headerRow = keys.map(k => `"${k}"`).join(',');
+  const headerRow = keys.join(',');
   const rows = Object.entries(matrix).map(
     ([tag, {sources, useCases, categories}]) => {
       return [
         tag,
         `"${sources.join(',')}"`,
         `"${useCases.join(',')}"`,
-        `"${categories.join(',')}"`,
+        `"${categories.buyers.join(',')}"`,
+        `"${categories.shares.join(',')}"`,
       ].join(',');
     },
   );

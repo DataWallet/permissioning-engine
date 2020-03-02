@@ -44,7 +44,15 @@ function ContentCell({data}) {
   );
 }
 
-function Row({title, columns: {sources, categories, useCases}, index}) {
+function Row({
+  title,
+  columns: {
+    sources,
+    categories: {buyers, shares},
+    useCases,
+  },
+  index,
+}) {
   return (
     <TableRow
       style={{
@@ -59,7 +67,8 @@ function Row({title, columns: {sources, categories, useCases}, index}) {
       </TableCell>
       <ContentCell data={sources} />
       <ContentCell data={useCases} />
-      <ContentCell data={categories} />
+      <ContentCell data={buyers} />
+      <ContentCell data={shares} />
     </TableRow>
   );
 }
@@ -88,8 +97,8 @@ function CcpaMatrixContainer() {
             <Box gap="medium" pad={{horizontal: 'medium'}}>
               <Box direction="row" justify="between" align="center">
                 <FormattedText
-                  id="activity.title"
-                  defaultMessage="Requests"
+                  id="matrix.title"
+                  defaultMessage="CCPA Data Matrix"
                   size="xxlarge"
                 />
                 <Button
@@ -115,7 +124,8 @@ function CcpaMatrixContainer() {
                     <HeaderCell text="Categories of Personal Data We Collect" />
                     <HeaderCell text="Categories of Sources" />
                     <HeaderCell text="Examples of Uses" />
-                    <HeaderCell text="Categories of Third Parties With Which We May Share That Information" />
+                    <HeaderCell text="Categories of Third Parties With Which We May Sell That Information To" />
+                    <HeaderCell text="Categories of Third Parties With Which We May Share That Information With" />
                   </TableRow>
                 </TableHeader>
                 <TableBody>
