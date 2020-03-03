@@ -1,7 +1,7 @@
 // create requests and choices
 
 import uuid from 'uuid';
-import {subDays, differenceInDays} from 'date-fns';
+import {subDays, differenceInDays, addDays} from 'date-fns';
 
 import {STATUSES, ACTIONS} from '@datawallet/constants/cosmos';
 
@@ -49,12 +49,15 @@ async function main() {
     .fill(null)
     .map(async () => {
       const externalId = uuid.v4();
+      const action = getRandom(Object.keys(ACTION_STATUS));
+      const createdAt = subDays(today, getRandomInt(0, 365));
       const request = {
         correlationId: uuid.v4(),
         userId: uuid.v4(),
         companyId,
-        action: getRandom(Object.keys(ACTION_STATUS)),
-        createdAt: subDays(today, getRandomInt(0, 365)),
+        action,
+        createdAt,
+        updatedAt: createdAt,
         requestId: uuid.v4(),
         externalId,
         metadata: {
@@ -62,6 +65,10 @@ async function main() {
           ticketUrl: `http://example.com/${externalId}`,
         },
         txHash: '123456789',
+        dueDate:
+          action === ACTIONS.DO_NOT_SELL
+            ? addDays(createdAt, 15)
+            : addDays(createdAt, 45),
       };
 
       if (request.action === ACTIONS.DOWNLOAD || ACTIONS.DELETE) {
@@ -76,48 +83,20 @@ async function main() {
       const completed = Math.random() > 0.3;
       if (completed) {
         // completed anytime after it was created up to today
-        const difference = differenceInDays(request.createdAt, today);
+        const difference = differenceInDays(today, request.createdAt);
+        console.log('request created', difference, 'days ago');
         const update = {
           correlationId: request.correlationId,
           updatedAt: subDays(today, getRandomInt(0, difference)),
           status: getRandom(ACTION_STATUS[request.action]),
         };
 
+        console.log('> setting updatedAt', update.updatedAt);
+
         await updateRequest(update);
       }
     });
   await Promise.all(requests);
-
-  console.log(
-    'getOpenRequests',
-    await getOpenRequests({
-      companyId,
-      range: subDays(new Date(), 30),
-      type: 'delete',
-    }),
-  );
-
-  console.log(
-    'getAverageResolutionTime',
-    await getAverageResolutionTime({companyId}),
-  );
-
-  console.log(
-    'getIncomingRequestsTimeline',
-    await getIncomingRequestsTimeline({
-      companyId,
-      type: 'delete',
-      range: subDays(new Date(), 30),
-    }),
-  );
-  console.log(
-    'getResolvedRequestsTimeline',
-    await getResolvedRequestsTimeline({
-      companyId,
-      type: 'delete',
-      range: subDays(new Date(), 30),
-    }),
-  );
 }
 
 main().then(() => process.exit(0));
