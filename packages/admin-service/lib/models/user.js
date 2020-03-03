@@ -44,6 +44,7 @@ const user = row => {
     confirmToken: row.confirm_token,
     registrationInitialIntent: row.registration_initial_intent,
     registrationInitialTier: row.registration_initial_tier,
+    activatedAt: row.activated_at ? new Date(row.activated_at) : null,
   };
 };
 
@@ -91,7 +92,8 @@ export const getOne = async id => {
       u.*,
       up.permissions,
       t.registration_initial_tier,
-      t.registration_initial_intent
+      t.registration_initial_intent,
+      t.activated_at
     FROM ${postgresSchema}users u
     LEFT JOIN ${postgresSchema}user_permissions up
       ON up.user_id = u.id
@@ -112,7 +114,8 @@ export async function getAllByCompanyId(companyId) {
       u.*,
       up.permissions,
       t.registration_initial_tier,
-      t.registration_initial_intent
+      t.registration_initial_intent,
+      t.activated_at
     FROM ${postgresSchema}users u
     LEFT JOIN ${postgresSchema}user_permissions up
       ON up.user_id = u.id
@@ -154,7 +157,8 @@ export async function findUser(selector) {
       u.*,
       up.permissions,
       t.registration_initial_tier,
-      t.registration_initial_intent
+      t.registration_initial_intent,
+      t.activated_at
     FROM ${postgresSchema}users u
     LEFT JOIN ${postgresSchema}user_permissions up
       ON up.user_id = u.id

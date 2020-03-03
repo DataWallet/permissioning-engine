@@ -12,28 +12,35 @@ export default function Join() {
     onJoinWithToken,
   } = Authentication.useContainer();
   const {notify} = Notifications.useContainer();
-  const [email, setEmail] = useState('');
-  const [companyName, setCompanyName] = useState('…');
+  const [info, setInfo] = useState({
+    email: '',
+    name: '',
+    companyName: '…',
+    registrationInitialIntent: null,
+    registrationInitialTier: null,
+  });
   const [newPassword, setNewPassword] = useState('');
   const [passwordRepeat, setPasswordRepeat] = useState('');
-  const [name, setName] = useState('');
   const [error, setError] = useState(null);
   const {push: redirect} = useHistory();
   const {inviteToken} = useParams();
 
   const disabled =
-    authenticating || !newPassword || newPassword !== passwordRepeat || !name;
+    authenticating ||
+    !newPassword ||
+    newPassword !== passwordRepeat ||
+    !info.name;
 
   const onButtonClick = useCallback(
     async evt => {
       evt.preventDefault();
       setError(null);
-      if (name && newPassword && newPassword === passwordRepeat) {
+      if (info.name && newPassword && newPassword === passwordRepeat) {
         try {
           await onJoinWithToken({
             password: newPassword,
             token: inviteToken,
-            name,
+            name: info.name,
           });
           redirect('/login');
           notify({
@@ -41,14 +48,15 @@ export default function Join() {
               'Your account was created successfully. You will now be automatically logged in.',
             type: 'SUCCESS',
           });
-          await login({email, password: newPassword});
+          await login({email: info.email, password: newPassword});
         } catch (err) {
           setError(err.message);
         }
       }
     },
     [
-      name,
+      info.name,
+      info.email,
       newPassword,
       passwordRepeat,
       onJoinWithToken,
@@ -56,38 +64,34 @@ export default function Join() {
       redirect,
       notify,
       login,
-      email,
     ],
   );
 
   useEffect(() => {
     async function fetchEmail() {
-      if (!email && inviteToken) {
+      if (!info.email && inviteToken) {
         try {
-          const info = await getInfoWithToken(inviteToken);
-          setEmail(info.email);
-          setCompanyName(info.companyName);
-          setName(info.name);
+          setInfo(await getInfoWithToken(inviteToken));
         } catch (e) {
           redirect('/login');
         }
       }
     }
     fetchEmail();
-  }, [email, redirect, inviteToken, getInfoWithToken]);
+  }, [redirect, inviteToken, getInfoWithToken, info.email]);
 
   return (
     <JoinScreen
-      companyName={companyName}
+      companyName={info.companyName}
       onButtonClick={onButtonClick}
       onBackToLoginClick={() => redirect('/login')}
-      email={email}
+      email={info.email}
       newPassword={newPassword}
       onChangeNewPassword={setNewPassword}
       passwordRepeat={passwordRepeat}
       onChangePasswordRepeat={setPasswordRepeat}
-      name={name}
-      onChangeName={setName}
+      name={info.name}
+      onChangeName={name => setInfo(prevInfo => ({...prevInfo, name}))}
       error={error}
       disabled={disabled}
       isAuthenticating={authenticating}

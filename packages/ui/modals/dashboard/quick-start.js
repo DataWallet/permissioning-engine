@@ -10,7 +10,7 @@ const StyledLayer = styled(Layer)`
   max-width: 600px;
 `;
 
-export default function AdminSetup({onDismiss}) {
+export default function AdminSetup({onDismiss, onTakeTour}) {
   return (
     <StyledLayer
       margin={{
@@ -36,7 +36,7 @@ export default function AdminSetup({onDismiss}) {
           pad={{horizontal: 'small'}}
           primary
           label={<Text color="light-1">Quick start admin setup.</Text>}
-          onClick={onDismiss}
+          onClick={onTakeTour}
         />
       </Box>
     </StyledLayer>
@@ -45,4 +45,5 @@ export default function AdminSetup({onDismiss}) {
 
 AdminSetup.propTypes = {
   onDismiss: PropTypes.func.isRequired,
+  onTakeTour: PropTypes.func.isRequired,
 };

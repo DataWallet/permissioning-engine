@@ -91,7 +91,7 @@ router.post('/login', async (req, res) => {
     return;
   }
 
-  if (user.confirmToken) {
+  if (!user.activatedAt) {
     res.status(401).json({
       code: 401,
       error: `You must confirm your email in order to login`,
@@ -179,7 +179,7 @@ router.post('/reset', async (req, res) => {
   );
 
   // user was never confirmed before via /join
-  if (user.confirmToken) {
+  if (!user.activatedAt) {
     const {permissions} = await getPermissionsByUserId(user.id);
     const hasPermissionToDeploy = permissions.includes(PERMISSION_DRAFT_DEPLOY);
     await send(

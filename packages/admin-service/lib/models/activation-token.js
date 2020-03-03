@@ -6,6 +6,7 @@ import {postgresSchema} from '../config';
  * id: string
  * registrationInitialTier: string
  * registrationInitialIntent: string
+ * activatedAt: Date
  * }} ActivationToken
  *
  * @returns {Activationtoken}
@@ -19,6 +20,7 @@ export const activationToken = row => {
     id: row.id,
     registrationInitialIntent: row.registration_initial_intent,
     registrationInitialTier: row.registration_initial_tier,
+    activatedAt: row.activated_at,
   };
 };
 
@@ -51,8 +53,9 @@ export const getById = async (id, sql = query) => {
 export const activateTokenForUser = async (userId, sql = query) => {
   await sql(
     `
-    DELETE FROM ${postgresSchema}activation_tokens t
-    USING ${postgresSchema}users u
+    UPDATE ${postgresSchema}activation_tokens t
+      SET activated_at = NOW()
+    FROM ${postgresSchema}users u
     WHERE (
       u.confirm_token = t.id
       AND u.id = $1

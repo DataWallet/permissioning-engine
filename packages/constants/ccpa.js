@@ -31,6 +31,11 @@ export const THIRD_PARTY_CATEGORIES = [
 
 export const THIRD_PARTY_TYPES = {BUYERS: 'buyers', SHARES: 'shares'};
 
+export const REGISTRATION_INTENTS = {
+  PURCHASE: 'purchase',
+  TRIAL: 'trial',
+};
+
 export const PLAN_IDS = {
   TIER_1: 'essentials',
   TIER_2: 'professional',

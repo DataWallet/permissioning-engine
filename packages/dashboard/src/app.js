@@ -48,8 +48,8 @@ function App({intl}) {
             <Route exact path="/register" component={SignUp} />
             <Route exact path="/registered" component={Registered} />
             <Route exact path="/forgot" component={Forgot} />
-            <Route exact path="/reset/:resetToken" render={Reset} />
-            <Route exact path="/join/:inviteToken" render={Join} />
+            <Route exact path="/reset/:resetToken" component={Reset} />
+            <Route exact path="/join/:inviteToken" component={Join} />
             <Redirect from="*" to="/login" />
           </Switch>
         )}
