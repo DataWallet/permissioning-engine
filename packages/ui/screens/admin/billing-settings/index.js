@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useMemo} from 'react';
 import {Route, useParams, useHistory} from 'react-router-dom';
 import PropTypes from 'prop-types';
 import {Box, Tabs} from 'grommet';
@@ -61,7 +61,9 @@ function Body({
     history.push(`/settings/billing/${tabs[i]}`);
   }
 
-  const loading = !subscription || !plans || Object.keys(plans).length === 0;
+  const loading = useMemo(() => !plans || Object.keys(plans).length === 0, [
+    plans,
+  ]);
 
   return (
     <Box border={{side: 'top', color: 'light-3'}}>

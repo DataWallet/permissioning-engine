@@ -1,4 +1,5 @@
 import React, {useState, useEffect, useCallback} from 'react';
+import * as R from 'ramda';
 import PropTypes from 'prop-types';
 import {Box, Tabs, Text, Heading, Markdown} from 'grommet';
 import capitalize from 'lodash/capitalize';
@@ -671,9 +672,9 @@ function Checkout({
   }, [currentStep]);
 
   let canContinue = false;
+  const isUnpaid = !paymentMethods.length && !sources.length;
   if (currentStep === CHOOSE_PLAN) {
     const hasSelectedPlan = Boolean(selectedPlanName && selectedPlanPeriod);
-    const isUnpaid = !paymentMethods.length && !sources.length;
     const isDifferentPlan =
       !subscription || subscription.planId !== plans[fullPlanName].id;
 
@@ -704,7 +705,7 @@ function Checkout({
         )}`}</Text>
       </Box>
       <StepBody
-        activePlanId={subscription && subscription.planId}
+        activePlanId={R.prop('planId', subscription)}
         cardState={cardState}
         bankState={bankState}
         confirmedTermsAndConditions={confirmedTermsAndConditions}
@@ -754,7 +755,9 @@ function Checkout({
             label={
               <Text color="light-1" size="large">
                 {stepToContinueButtonText(currentStep, {
-                  previousPlanId: subscription.planId,
+                  previousPlanId: isUnpaid
+                    ? null
+                    : R.prop('planId', subscription),
                   newPlanId: selectedPlan.id,
                   paymentState,
                 })}

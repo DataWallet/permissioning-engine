@@ -22,7 +22,6 @@ import Plans from '../../state/plans';
 import Subscription from '../../state/subscription';
 import PaymentMethods from '../../state/payment-methods';
 import Invoices from '../../state/invoices';
-// import isPaymentRequired from '../../utils/payment-required';
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 

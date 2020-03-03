@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import * as R from 'ramda';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import FormattedText from '../../../components/formatted-text';
@@ -76,7 +77,6 @@ function Active({
   isUserAllowedToEdit,
   plans,
   subscription,
-  unpaid,
   paymentMethods,
   sources,
 }) {
@@ -85,10 +85,13 @@ function Active({
   );
 
   const [planFullName, plan] = Object.entries(plans).find(
-    ([, {id}]) => id === subscription.planId,
+    ([, {id}]) => id === R.prop('planId', subscription),
   );
   const [planName, planPeriod] = planFullName.split('_');
   const periodWord = planPeriod === 'yearly' ? 'annually' : 'monthly';
+  const unpaid =
+    (!paymentMethods || !paymentMethods.length) &&
+    (!sources || !sources.length);
 
   return (
     <>
@@ -200,7 +203,6 @@ Active.propTypes = {
     professional_monthly: PropTypes.shape(PlanProp),
     professional_yearly: PropTypes.shape(PlanProp),
   }).isRequired,
-  unpaid: PropTypes.bool.isRequired,
   paymentMethods: PropTypes.arrayOf(PropTypes.object).isRequired,
   sources: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
@@ -238,16 +240,12 @@ function CurrentSubscriptionScreen({
     );
   }
 
-  const unpaid =
-    (!paymentMethods || !paymentMethods.length) &&
-    (!sources || !sources.length);
   return (
     <Active
       onUpdateSubscription={onUpdateSubscription}
       onDeleteSubscription={onDeleteSubscription}
       isUserAllowedToEdit={isUserAllowedToEdit}
       subscription={subscription}
-      unpaid={unpaid}
       plans={plans}
       paymentMethods={paymentMethods}
       sources={sources}

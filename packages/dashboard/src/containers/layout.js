@@ -66,7 +66,9 @@ function LayoutContainer({lazyComponent: Component}) {
   );
 }
 
-const withLayout = lazyComponent => () => (
-  <LayoutContainer lazyComponent={lazyComponent} />
-);
+const withLayout = lazyComponent => {
+  return R.memoizeWith(R.identity, () => (
+    <LayoutContainer lazyComponent={lazyComponent} />
+  ));
+};
 export default withLayout;
