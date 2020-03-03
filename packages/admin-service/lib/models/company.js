@@ -1,4 +1,3 @@
-import addDays from 'date-fns/addDays';
 import {query} from '@datawallet/common/node/postgres/query';
 import {postgresSchema} from '../config';
 
@@ -24,8 +23,7 @@ const company = row => {
     settings: row.settings,
     personalization: row.personalization,
     createdAt: row.created_at,
-    planExpires: addDays(new Date(), 7),
-    subscriptionStatus: row.subscription_status,
+    integrationsActive: row.integrations_active,
     stripeCustomerId: row.stripe_customer_id,
   };
 };
@@ -112,6 +110,16 @@ export async function createCompanyWithId({id, name}) {
       (id, name) VALUES ($1, $2)
       RETURNING *`,
     [id, name],
+  );
+  return company(result.rows[0]);
+}
+
+export async function setIntegrationsActive({id, integrationsActive}) {
+  const result = await query(
+    `UPDATE ${postgresSchema}companies
+        SET integrations_active = $2
+      WHERE id = $1`,
+    [id, integrationsActive],
   );
   return company(result.rows[0]);
 }

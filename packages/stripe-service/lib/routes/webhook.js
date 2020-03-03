@@ -102,7 +102,7 @@ router.post('/', async (req, res) => {
         UpdateSubscription.serialize({
           companyId,
           planId: subscription.planId,
-          status: 'active',
+          status: subscription.status,
         }),
       );
       break;

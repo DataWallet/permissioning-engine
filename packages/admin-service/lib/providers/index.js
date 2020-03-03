@@ -46,12 +46,7 @@ export async function runActionProviders(companyId, action, params) {
     getActionProviders(companyId, action),
     findById(companyId),
   ]);
-  if (
-    actionProviders.length === 0 ||
-    !company.subscriptionStatus ||
-    !company.subscriptionStatus === 'pending' || // TODO: agree on constants here
-    !company.subscriptionStatus === 'unpaid'
-  ) {
+  if (actionProviders.length === 0 || !company.integrationsActive) {
     await createWaitingAction({
       companyId,
       action,
