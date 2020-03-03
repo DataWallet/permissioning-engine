@@ -1,20 +1,15 @@
-import React, {lazy, useState, useEffect} from 'react';
-import {useLocation, Switch, Route, Redirect} from 'react-router-dom';
-import Onboarding from '@datawallet/ui/components/dashboard/onboarding';
-import TourEnded from '@datawallet/ui/modals/dashboard/tour-ended';
-import AdminSetup from '@datawallet/ui/modals/dashboard/quick-start';
+import React, {lazy, useEffect, Suspense} from 'react';
+import {Switch, Route, Redirect} from 'react-router-dom';
 
 import User from './state/user';
 import Company from './state/company';
-import Authentication from './state/authentication';
-import OnboardingState from './state/onboarding';
 import Subscription from './state/subscription';
 import PaymentMethods from './state/payment-methods';
-import isPaymentRequired from './utils/payment-required';
 
 import withLayout from './containers/layout';
+import Logout from './containers/auth/logout';
 
-const Logout = lazy(() => import('./containers/auth/logout'));
+const ModalsContainer = lazy(() => import('./containers/modals'));
 const Integrations = lazy(() => import('./containers/integrations'));
 const Permissions = lazy(() => import('./containers/permissions'));
 const DataObjects = lazy(() => import('./containers/data-objects'));
@@ -33,31 +28,17 @@ const Developers = lazy(() => import('./containers/settings/developers'));
 const View = lazy(() => import('./containers/versions/view'));
 const Versions = lazy(() => import('./containers/versions'));
 
-export default function AuthenticatedApp() {
-  const location = useLocation();
-  const {logout, firstLogin, setFirstLogin} = Authentication.useContainer();
-  const {user, fetchUser} = User.useContainer();
-  const {company, fetchCompany, fetchApiSettings} = Company.useContainer();
-  const {subscription, fetchSubscription} = Subscription.useContainer();
-  const {
-    paymentMethods,
-    fetchPaymentMethods,
-    sources,
-    fetchSources,
-  } = PaymentMethods.useContainer();
+const wrapLazy = LazyComponent => () => (
+  <Suspense fallback={<div />}>
+    <LazyComponent />
+  </Suspense>
+);
 
-  const {
-    onBoardingStep,
-    tourOpen,
-    openTourEndedModal,
-    nextStep,
-    prevStep,
-    startTour,
-    pauseTour,
-    endTour,
-    closeTourEndedModal,
-    ONBOARDING_STEPS,
-  } = OnboardingState.useContainer();
+export default function AuthenticatedApp() {
+  const {user, fetchUser} = User.useContainer();
+  const {fetchCompany, fetchApiSettings} = Company.useContainer();
+  const {fetchSubscription} = Subscription.useContainer();
+  const {fetchPaymentMethods, fetchSources} = PaymentMethods.useContainer();
 
   useEffect(() => {
     fetchUser();
@@ -75,54 +56,15 @@ export default function AuthenticatedApp() {
     fetchApiSettings,
   ]);
 
-  const [isModalClosedManually, setIsModalClosedManually] = useState(false);
-
-  const showPaymentModal = isModalClosedManually
-    ? false
-    : !location.pathname.startsWith('/settings/billing') &&
-      isPaymentRequired({
-        authenticated: true,
-        company,
-        subscription,
-        paymentMethods,
-        sources,
-      });
-
   if (!user) {
     return null;
   }
 
   return (
     <>
-      {firstLogin && company && (
-        <AdminSetup
-          onDismiss={() => {
-            setFirstLogin(false);
-            startTour();
-          }}
-        />
-      )}
-      {tourOpen && (
-        <Onboarding
-          onRequestClose={pauseTour}
-          isOpen={tourOpen}
-          steps={ONBOARDING_STEPS}
-          nextStep={nextStep}
-          prevStep={prevStep}
-          startAt={onBoardingStep || 0}
-          goToStep={onBoardingStep}
-          disableInteraction={false}
-          endTour={endTour}
-        />
-      )}
-      {openTourEndedModal && <TourEnded onDismiss={closeTourEndedModal} />}
-
-      {showPaymentModal && (
-        <Billing
-          presentation="modal"
-          onClose={() => setIsModalClosedManually(true)}
-        />
-      )}
+      <Suspense fallback={<div />}>
+        <ModalsContainer />
+      </Suspense>
 
       <Switch>
         <Route path="/request-log" component={withLayout(Home)} />
@@ -143,7 +85,7 @@ export default function AuthenticatedApp() {
         <Route exact path="/requests" component={withLayout(Activity)} />
         <Route exact path="/branding" component={withLayout(Branding)} />
         <Route exact path="/team" component={withLayout(ListMembers)} />
-        <Route exact path="/team/new" component={InviteMember} />
+        <Route exact path="/team/new" component={wrapLazy(InviteMember)} />
         <Route
           exact
           path="/team/edit/:userId"
@@ -170,7 +112,7 @@ export default function AuthenticatedApp() {
         <Redirect from="/deploy" to="/deploy/new" exact />
         <Route exact path="/deploy/versions/:id" component={withLayout(View)} />
         <Route path="/deploy/:tab" component={withLayout(Versions)} />
-        <Route path="/logout" component={() => <Logout onLoad={logout} />} />
+        <Route path="/logout" component={Logout} />
         <Redirect from="*" to="/request-log" />
       </Switch>
     </>

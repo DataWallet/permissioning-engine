@@ -8,6 +8,7 @@ export default function Filters({onFilterChange, selectedFilter, filters}) {
     <Box direction="row">
       {filters.map(filter => (
         <Button
+          key={filter.label}
           pad={{horizontal: 'small'}}
           onClick={() => onFilterChange(filter)}
           plain

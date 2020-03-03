@@ -1,9 +1,10 @@
 import React, {useState} from 'react';
-import {func} from 'prop-types';
 import {useHistory} from 'react-router-dom';
 import SignUpScreen from '@datawallet/ui/screens/admin/auth/sign-up';
+import Authentication from '../../state/authentication';
 
-export default function Register({onRegister}) {
+export default function Register() {
+  const {register} = Authentication.useContainer();
   const [email, setEmail] = useState('');
   const [companyName, setCompanyName] = useState('');
   const [errors, setErrors] = useState(null);
@@ -12,7 +13,7 @@ export default function Register({onRegister}) {
   async function onButtonClick(e) {
     e.preventDefault();
     if (email && companyName) {
-      const registerErrors = await onRegister({companyName, email});
+      const registerErrors = await register({companyName, email});
       if (registerErrors) {
         setErrors(registerErrors);
       } else {
@@ -33,7 +34,3 @@ export default function Register({onRegister}) {
     />
   );
 }
-
-Register.propTypes = {
-  onRegister: func.isRequired,
-};

@@ -1,15 +1,16 @@
 import React, {useState, useCallback, useEffect} from 'react';
-import {bool, func} from 'prop-types';
 import {useHistory, useParams} from 'react-router-dom';
 import JoinScreen from '@datawallet/ui/screens/admin/auth/join';
 import Notifications from '../../state/notifications';
+import Authentication from '../../state/authentication';
 
-export default function Join({
-  getInfoWithInviteToken,
-  isAuthenticating,
-  onJoin,
-  onLogin,
-}) {
+export default function Join() {
+  const {
+    authenticating,
+    getInfoWithToken,
+    login,
+    onJoinWithToken,
+  } = Authentication.useContainer();
   const {notify} = Notifications.useContainer();
   const [email, setEmail] = useState('');
   const [companyName, setCompanyName] = useState('…');
@@ -21,7 +22,7 @@ export default function Join({
   const {inviteToken} = useParams();
 
   const disabled =
-    isAuthenticating || !newPassword || newPassword !== passwordRepeat || !name;
+    authenticating || !newPassword || newPassword !== passwordRepeat || !name;
 
   const onButtonClick = useCallback(
     async evt => {
@@ -29,14 +30,18 @@ export default function Join({
       setError(null);
       if (name && newPassword && newPassword === passwordRepeat) {
         try {
-          await onJoin({password: newPassword, token: inviteToken, name});
+          await onJoinWithToken({
+            password: newPassword,
+            token: inviteToken,
+            name,
+          });
           redirect('/login');
           notify({
             message:
               'Your account was created successfully. You will now be automatically logged in.',
             type: 'SUCCESS',
           });
-          await onLogin({email, password: newPassword});
+          await login({email, password: newPassword});
         } catch (err) {
           setError(err.message);
         }
@@ -46,11 +51,11 @@ export default function Join({
       name,
       newPassword,
       passwordRepeat,
-      onJoin,
+      onJoinWithToken,
       inviteToken,
       redirect,
       notify,
-      onLogin,
+      login,
       email,
     ],
   );
@@ -59,7 +64,7 @@ export default function Join({
     async function fetchEmail() {
       if (!email && inviteToken) {
         try {
-          const info = await getInfoWithInviteToken(inviteToken);
+          const info = await getInfoWithToken(inviteToken);
           setEmail(info.email);
           setCompanyName(info.companyName);
           setName(info.name);
@@ -69,7 +74,7 @@ export default function Join({
       }
     }
     fetchEmail();
-  }, [email, getInfoWithInviteToken, redirect, inviteToken]);
+  }, [email, redirect, inviteToken, getInfoWithToken]);
 
   return (
     <JoinScreen
@@ -85,14 +90,7 @@ export default function Join({
       onChangeName={setName}
       error={error}
       disabled={disabled}
-      isAuthenticating={isAuthenticating}
+      isAuthenticating={authenticating}
     />
   );
 }
-
-Join.propTypes = {
-  isAuthenticating: bool.isRequired,
-  onJoin: func.isRequired,
-  onLogin: func.isRequired,
-  getInfoWithInviteToken: func.isRequired,
-};

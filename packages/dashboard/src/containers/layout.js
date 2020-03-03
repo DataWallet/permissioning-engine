@@ -58,7 +58,7 @@ function LayoutContainer({lazyComponent: Component}) {
       </Layout>
 
       {showUpgradeModal && (
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={<div />}>
           <UpgradeModal onDismiss={() => setShowUpgradeModal(false)} />
         </Suspense>
       )}
