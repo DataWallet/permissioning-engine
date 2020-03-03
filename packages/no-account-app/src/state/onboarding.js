@@ -16,6 +16,7 @@ import {
   ONBOARDING_DELETE_EMAIL,
   ONBOARDING_CONFIRMED,
   ONBOARDING_DECLARATION,
+  ONBOARDING_DECLARATION_ACCEPTED,
 } from '@datawallet/ui/components/onboarding/no-account-steps';
 import {
   ONBOARDING_STEP,
@@ -58,6 +59,7 @@ export function useOnboarding() {
     ONBOARDING_DELETE_EMAIL,
     ONBOARDING_ADD_MORE,
     ONBOARDING_DECLARATION,
+    ONBOARDING_DECLARATION_ACCEPTED,
     ONBOARDING_CONFIRMED,
   ];
 

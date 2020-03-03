@@ -21279,7 +21279,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - ready to submit 1`] =
                 Read the declaration below and indicate your agreement to continue.
               </span>
               <div
-                className="StyledBox-sc-13pk1d4-0 gSoFSX"
+                className="StyledBox-sc-13pk1d4-0 gSoFSX declaration-accepted"
               >
                 <label
                   checked={false}

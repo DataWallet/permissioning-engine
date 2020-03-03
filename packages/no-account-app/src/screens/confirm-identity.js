@@ -60,12 +60,10 @@ const ConfirmIdentityContainer = ({history, match}) => {
   const fetchUser = useCallback(async () => {
     if (dummyUser && id === 'unconfirmed') {
       setRequest(UNCONFIRMED_REQUEST);
-
       return;
     }
-    if (dummyUser && id === 'confirmed') {
+    if (dummyUser && (id === 'confirmed' || id === 'confirmed-accepted')) {
       setRequest(CONFIRMED_REQUEST);
-
       return;
     }
     const user = await retrieveUserData(id);

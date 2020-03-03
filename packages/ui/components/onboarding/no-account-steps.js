@@ -120,3 +120,10 @@ export const ONBOARDING_DECLARATION = {
   className: 'declaration',
   redirect: '/confirm-identity/confirmed',
 };
+
+export const ONBOARDING_DECLARATION_ACCEPTED = {
+  selector: '.declaration-accepted',
+  content: <ContentBox text="Here the customer accepted the declaration" />,
+  className: 'declaration-accepted',
+  redirect: '/confirm-identity/confirmed-accepted',
+};
