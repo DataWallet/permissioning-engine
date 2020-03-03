@@ -20,23 +20,26 @@ async function createSourceIfNeededFromPublicToken({
   const {access_token: accessToken} = await plaid.exchangePublicToken(
     publicToken,
   );
-  const {stripe_bank_account_token: source} = await plaid.createStripeToken(
-    accessToken,
-    accountId,
-  );
+  const {
+    stripe_bank_account_token: sourceFromToken,
+  } = await plaid.createStripeToken(accessToken, accountId);
 
+  let source;
   try {
-    await stripe.customers.createSource(stripeCustomerId, {
-      source,
+    source = await stripe.customers.createSource(stripeCustomerId, {
+      source: sourceFromToken,
     });
   } catch (e) {
     switch (e.code) {
       case OK_ERRORS.BANK_ACCOUNT_EXISTS:
+        [source] = await stripe.customers.listSources(stripeCustomerId);
         break;
       default:
         throw e;
     }
   }
+
+  return source;
 }
 
 export async function deleteAllSources({
@@ -168,17 +171,17 @@ router
     ]);
 
     try {
-      await createSourceIfNeededFromPublicToken({
+      const source = await createSourceIfNeededFromPublicToken({
         publicToken,
         stripeCustomerId,
         accountId,
       });
-
-      await payLatestInvoice({stripeCustomerId});
+      await payLatestInvoice({stripeCustomerId, source});
       if (plan.id !== oldPlanId) {
         await updatePlanForCustomer({
           subscriptionId,
           newPlan: plan,
+          source,
         });
       }
 

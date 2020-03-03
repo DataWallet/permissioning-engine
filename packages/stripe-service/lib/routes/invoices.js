@@ -5,7 +5,11 @@ import {stripe} from '../config';
 import getPaginatedStripeData from '../utils/get-paginated-stripe-data';
 import Company from '../models/company';
 
-export async function payLatestInvoice({stripeCustomerId}) {
+export async function payLatestInvoice({
+  stripeCustomerId,
+  paymentMethod,
+  source,
+}) {
   const {latestInvoiceId} = await Subscription.findByStripeCustomerId({
     stripeCustomerId,
   });
@@ -15,7 +19,10 @@ export async function payLatestInvoice({stripeCustomerId}) {
     return latestInvoice;
   }
 
-  return stripe.invoices.pay(latestInvoice.id);
+  return stripe.invoices.pay(
+    latestInvoice.id,
+    source ? {source: source.id} : {payment_method: paymentMethod.id},
+  );
 }
 
 export async function getAllInvoices({stripeCustomerId}) {

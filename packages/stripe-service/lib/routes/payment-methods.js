@@ -109,15 +109,16 @@ router.post(
     ]);
 
     try {
-      await attachPaymentMethod({
+      const paymentMethod = await attachPaymentMethod({
         stripeCustomerId,
         paymentMethodId: id,
       });
-      await payLatestInvoice({stripeCustomerId});
+      await payLatestInvoice({stripeCustomerId, paymentMethod});
       if (plan.id !== oldPlanId) {
         await updatePlanForCustomer({
           subscriptionId,
           newPlan: plan,
+          paymentMethod,
         });
       }
 

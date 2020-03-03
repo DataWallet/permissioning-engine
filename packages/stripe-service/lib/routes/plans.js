@@ -4,7 +4,12 @@ import Plan from '../models/plan';
 import {stripe} from '../config';
 import Subscription from '../models/subscription';
 
-export async function updatePlanForCustomer({subscriptionId, newPlan}) {
+export async function updatePlanForCustomer({
+  subscriptionId,
+  newPlan,
+  source,
+  paymentMethod,
+}) {
   const {items} = await stripe.subscriptions.retrieve(subscriptionId, {
     expand: ['items'],
   });
@@ -12,6 +17,9 @@ export async function updatePlanForCustomer({subscriptionId, newPlan}) {
   await stripe.subscriptions.update(subscriptionId, {
     cancel_at_period_end: false,
     items: [{id: subscriptionItem.id, plan: newPlan.id}],
+    ...(source
+      ? {default_source: source.id}
+      : {default_payment_method: paymentMethod.id}),
   });
 }
 

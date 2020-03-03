@@ -11,7 +11,7 @@ export default async function getPaginatedStripeData(getterFactory) {
     // eslint-disable-next-line no-await-in-loop
     result = await getterFactory({
       limit: 100,
-      start_after: stripeResult.data.length
+      starting_after: stripeResult.data.length
         ? stripeResult.data[stripeResult.data.length - 1].id
         : undefined,
     });
