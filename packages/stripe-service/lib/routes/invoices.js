@@ -34,7 +34,7 @@ router.get(
   '/',
   passport.authenticate('jwt', {session: false}),
   async (req, res) => {
-    const {stripeCustomerId} = Company.findById(req.user.companyId);
+    const {stripeCustomerId} = await Company.findById(req.user.companyId);
     res.json(await getAllInvoices({stripeCustomerId}));
   },
 );
