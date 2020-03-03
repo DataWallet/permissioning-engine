@@ -13,17 +13,15 @@ const keys = [
 
 const buildCsv = matrix => {
   const headerRow = keys.join(',');
-  const rows = Object.entries(matrix).map(
-    ([tag, {sources, useCases, categories}]) => {
-      return [
-        tag,
-        `"${sources.join(',')}"`,
-        `"${useCases.join(',')}"`,
-        `"${categories.buyers.join(',')}"`,
-        `"${categories.shares.join(',')}"`,
-      ].join(',');
-    },
-  );
+  const rows = matrix.map(({ccpaPiTag, sources, useCases, buyers, shares}) => {
+    return [
+      ccpaPiTag,
+      `"${sources.join(',')}"`,
+      `"${useCases.join(',')}"`,
+      `"${buyers.join(',')}"`,
+      `"${shares.join(',')}"`,
+    ].join(',');
+  });
 
   return [headerRow, ...rows].join('\n');
 };

@@ -44,15 +44,7 @@ function ContentCell({data}) {
   );
 }
 
-function Row({
-  title,
-  columns: {
-    sources,
-    categories: {buyers, shares},
-    useCases,
-  },
-  index,
-}) {
+function Row({ccpaPiTag, sources, buyers, shares, useCases, index}) {
   return (
     <TableRow
       style={{
@@ -62,7 +54,7 @@ function Row({
     >
       <TableCell>
         <Box>
-          <strong>{title}</strong>
+          <strong>{ccpaPiTag}</strong>
         </Box>
       </TableCell>
       <ContentCell data={sources} />
@@ -129,15 +121,9 @@ function CcpaMatrixContainer() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {Object.keys(matrix).map((ccpaPiTag, index) => {
-                    return (
-                      <Row
-                        title={ccpaPiTag}
-                        columns={matrix[ccpaPiTag]}
-                        index={index}
-                      />
-                    );
-                  })}
+                  {matrix.map((row, index) => (
+                    <Row {...row} index={index} />
+                  ))}
                 </TableBody>
               </Table>
             </Box>
