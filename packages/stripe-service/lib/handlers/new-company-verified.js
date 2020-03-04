@@ -33,8 +33,7 @@ export default async function handleNewCompanyVerified(
     const subscription = await stripe.subscriptions.create({
       customer: customer.id,
       items: [{plan: planIds.tierOne}],
-      // trial_from_plan: true,
-      trial_end: Math.floor(new Date().getTime() / 1000) + 15,
+      trial_from_plan: true,
     });
 
     log.info(JSON.stringify(subscription, null, 2));
