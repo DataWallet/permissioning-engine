@@ -1,0 +1,134 @@
+export const validSettings = {
+  VIEWED_DEVELOPERS_PAGE: 'VIEWED_DEVELOPERS_PAGE',
+  EXPLORED_NO_ACCOUNT_FLOW: 'EXPLORED_NO_ACCOUNT_FLOW',
+};
+
+export const items = [
+  {
+    textId: 'dashboard.checklist.company-information',
+    textDefault: 'Setup company information',
+    actions: [
+      {
+        redirect: '/settings/company',
+      },
+    ],
+    checked: ({settings}) => {
+      if (!settings) {
+        return false;
+      }
+
+      const {homePageUrl, privacyUrl} = settings;
+
+      return homePageUrl && privacyUrl;
+    },
+    trialDaysEarned: 1,
+  },
+  {
+    textId: 'dashboard.checklist.contact-information',
+    textDefault: 'Setup contact information',
+    actions: [
+      {
+        redirect: '/settings/company',
+      },
+    ],
+    checked: ({settings}) => {
+      if (!settings) {
+        return false;
+      }
+
+      const {phone, serviceHours, email, helpUrl} = settings;
+
+      return phone && serviceHours && email && helpUrl;
+    },
+    trialDaysEarned: 1,
+  },
+  {
+    textId: 'dashboard.checklist.address',
+    textDefault: 'Setup address',
+    actions: [
+      {
+        redirect: '/settings/company',
+      },
+    ],
+    checked: ({settings}) => {
+      if (!settings) {
+        return false;
+      }
+
+      const {address, city, state, zip} = settings;
+
+      return address && city && state && zip;
+    },
+    trialDaysEarned: 1,
+  },
+  {
+    textId: 'dashboard.checklist.integration',
+    textDefault: 'Setup an integration',
+    actions: [
+      {
+        redirect: '/integrations',
+      },
+    ],
+    checked: ({apiSettings}) => {
+      if (!apiSettings) {
+        return false;
+      }
+      return Object.values(apiSettings).some(integration =>
+        Object.values(integration).some(int => Object.keys(int).length > 0),
+      );
+    },
+    trialDaysEarned: 1,
+  },
+  {
+    textId: 'dashboard.checklist.branding',
+    textDefault: 'Setup branding',
+    actions: [
+      {
+        redirect: '/branding',
+      },
+    ],
+    checked: ({personalization}) => {
+      if (!personalization) {
+        return false;
+      }
+
+      return Object.keys(personalization).length > 0;
+    },
+    trialDaysEarned: 1,
+  },
+  {
+    textId: 'dashboard.checklist.snippet',
+    textDefault: 'Add snippet to your website',
+    checked: ({settings}) =>
+      settings &&
+      settings.checklistState &&
+      settings.checklistState[validSettings.VIEWED_DEVELOPERS_PAGE],
+    actions: [
+      {
+        redirect: '/settings/developers/snippet',
+      },
+      {
+        post: `/checklist/${validSettings.VIEWED_DEVELOPERS_PAGE}`,
+      },
+    ],
+    trialDaysEarned: 3,
+  },
+  {
+    textId: 'dashboard.checklist.explore-no-account-flow',
+    textDefault: 'Explore the no account flow',
+    checked: ({settings}) =>
+      settings &&
+      settings.checklistState &&
+      settings.checklistState[validSettings.EXPLORED_NO_ACCOUNT_FLOW],
+    actions: [
+      {
+        launch: {
+          noAccountFlow: true,
+        },
+      },
+      {
+        post: `/checklist/${validSettings.EXPLORED_NO_ACCOUNT_FLOW}`,
+      },
+    ],
+  },
+];

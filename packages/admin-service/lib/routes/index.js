@@ -4,6 +4,7 @@ import activity from './activity';
 import auth from './auth';
 import user from './user';
 import integrations from './integrations';
+import checklist from './checklist';
 import companies from './companies';
 import UseCaseCategory from './use-case-categories';
 import UseCases from './use-cases';
@@ -18,6 +19,7 @@ export {
   activity,
   auth,
   user,
+  checklist,
   companies,
   integrations,
   drafts,

@@ -2,7 +2,6 @@ import React from 'react';
 import {Helmet, HelmetProvider} from 'react-helmet-async';
 import {Switch, Route, Redirect} from 'react-router-dom';
 import {injectIntl} from 'react-intl';
-
 import Container from '@datawallet/ui/components/container';
 import Registered from '@datawallet/ui/screens/admin/auth/registration-successful';
 

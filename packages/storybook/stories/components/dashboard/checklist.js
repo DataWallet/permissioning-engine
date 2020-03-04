@@ -33,8 +33,8 @@ storiesOf('Components/Dashboard/Checklist', module)
           personalization: {},
         }}
         companyApiSettings={{webhooks: {permissions: {stuff: 'wow'}}}}
-        hasViewedDevelopersPage={false}
         planId={STRIPE_PLAN_IDS.ESSENTIALS_YEARLY}
+        checklistItems={[]}
       >
         <></>
       </Layout>

@@ -947,146 +947,37 @@ exports[`Storyshots Components/Dashboard/Checklist Mostly completed 1`] = `
         </div>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 cBlTRn"
+        className="StyledBox-sc-13pk1d4-0 koruWX"
         style={
           Object {
-            "bottom": "115px",
+            "bottom": "60px",
             "position": "absolute",
             "right": "24px",
           }
         }
       >
         <div
-          className="StyledBox-sc-13pk1d4-0 eBJFPV"
+          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 kxntKJ"
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 ilQJRt"
           >
-            <svg
-              aria-label="Checkmark"
-              className="StyledIcon-ofa7kd-0 iBRjPL"
-              viewBox="0 0 24 24"
-            >
-              <polyline
-                fill="none"
-                points="2 14 9 20 22 4"
-                stroke="#000"
-                strokeWidth="2"
-              />
-            </svg>
             <div
-              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
-            />
-            <span
-              className="StyledText-sc-1sadyjn-0 egvJWr"
+              className="StyledBox-sc-13pk1d4-0 dHgAOr"
               style={
                 Object {
-                  "textDecoration": "line-through",
+                  "position": "relative",
                 }
               }
-            >
-              Setup company information
-            </span>
-          </div>
-          <div
-            className="StyledBox-sc-13pk1d4-0 kxntKJ"
-          >
-            <svg
-              aria-label="Checkmark"
-              className="StyledIcon-ofa7kd-0 iBRjPL"
-              viewBox="0 0 24 24"
-            >
-              <polyline
-                fill="none"
-                points="2 14 9 20 22 4"
-                stroke="#000"
-                strokeWidth="2"
-              />
-            </svg>
-            <div
-              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
             />
-            <span
-              className="StyledText-sc-1sadyjn-0 egvJWr"
-              style={
-                Object {
-                  "textDecoration": "line-through",
-                }
-              }
-            >
-              Setup contact information
-            </span>
-          </div>
-          <div
-            className="StyledBox-sc-13pk1d4-0 fDJISE"
-            onBlur={[Function]}
-            onClick={[Function]}
-            onFocus={[Function]}
-            onKeyDown={[Function]}
-            tabIndex={0}
-          >
-            <span
-              className="StyledText-sc-1sadyjn-0 iyJMxJ"
-            >
-              Setup address
-            </span>
-          </div>
-          <div
-            className="StyledBox-sc-13pk1d4-0 kxntKJ"
-          >
-            <svg
-              aria-label="Checkmark"
-              className="StyledIcon-ofa7kd-0 iBRjPL"
-              viewBox="0 0 24 24"
-            >
-              <polyline
-                fill="none"
-                points="2 14 9 20 22 4"
-                stroke="#000"
-                strokeWidth="2"
-              />
-            </svg>
-            <div
-              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
-            />
-            <span
-              className="StyledText-sc-1sadyjn-0 egvJWr"
-              style={
-                Object {
-                  "textDecoration": "line-through",
-                }
-              }
-            >
-              Setup an integration
-            </span>
-          </div>
-          <div
-            className="StyledBox-sc-13pk1d4-0 fDJISE"
-            onBlur={[Function]}
-            onClick={[Function]}
-            onFocus={[Function]}
-            onKeyDown={[Function]}
-            tabIndex={0}
-          >
-            <span
-              className="StyledText-sc-1sadyjn-0 iyJMxJ"
-            >
-              Setup branding
-            </span>
-          </div>
-          <div
-            className="StyledBox-sc-13pk1d4-0 fDJISE"
-            onBlur={[Function]}
-            onClick={[Function]}
-            onFocus={[Function]}
-            onKeyDown={[Function]}
-            tabIndex={0}
-          >
-            <span
-              className="StyledText-sc-1sadyjn-0 iyJMxJ"
-            >
-              Add snippet to your website
-            </span>
           </div>
         </div>
       </div>
@@ -2588,6 +2479,41 @@ exports[`Storyshots Components/Dashboard/Menu Tier 1 1`] = `
           </a>
         </div>
       </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 koruWX"
+        style={
+          Object {
+            "bottom": "60px",
+            "position": "absolute",
+            "right": "24px",
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 ilQJRt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
+            />
+          </div>
+        </div>
+      </div>
     </div>
   </div>
    
@@ -3085,6 +3011,41 @@ exports[`Storyshots Components/Dashboard/Menu Tier 2 1`] = `
               </span>
             </button>
           </a>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 koruWX"
+        style={
+          Object {
+            "bottom": "60px",
+            "position": "absolute",
+            "right": "24px",
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 ilQJRt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 dHgAOr"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
+            />
+          </div>
         </div>
       </div>
     </div>

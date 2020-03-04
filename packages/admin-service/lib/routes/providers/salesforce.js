@@ -2,6 +2,9 @@ import {Router} from 'express';
 import {salesforce, runWaitingActions} from '../../providers';
 import {PROVIDER_NAME} from '../../providers/salesforce';
 import requiredSettingsMiddleware from './settings-middleware';
+import {handleChecklistItems} from '../checklist';
+import {getAllByCompanyId} from '../../models/third-party-integrations';
+import {findById} from '../../models/company';
 
 const router = Router();
 
@@ -26,7 +29,11 @@ router
       },
     } = req;
 
-    await salesforce.saveSettings({
+    const [company, apiSettings] = await Promise.all([
+      findById(companyId),
+      getAllByCompanyId(companyId),
+    ]);
+    const newApiSettings = await salesforce.saveSettings({
       companyId,
       requestType,
       taskPrefix,
@@ -35,6 +42,17 @@ router
       successStatus,
       failureStatus,
     });
+    await handleChecklistItems(
+      companyId,
+      {
+        ...company,
+        apiSettings,
+      },
+      {
+        ...company,
+        apiSettings: newApiSettings,
+      },
+    );
     await runWaitingActions(companyId, requestType);
 
     res.status(204).send();

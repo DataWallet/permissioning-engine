@@ -1,5 +1,8 @@
-import React, {lazy, Suspense, useState, useCallback} from 'react';
+import React, {lazy, Suspense, useState, useCallback, useMemo} from 'react';
 import * as R from 'ramda';
+import {useHistory} from 'react-router-dom';
+import dwSDK from '@datawallet/permissioning-engine-sdk/lib/index';
+import {items as checklistItems} from '@datawallet/common/shared/checklist';
 import Layout from '@datawallet/ui/components/dashboard/layout';
 import Spinner from '@datawallet/ui/components/spinner';
 import {Box} from 'grommet';
@@ -7,6 +10,7 @@ import Company from '../state/company';
 import User from '../state/user';
 import Onboarding from '../state/onboarding';
 import Subscription from '../state/subscription';
+import Authentication from '../state/authentication';
 
 const UpgradeModal = lazy(() =>
   import('@datawallet/ui/modals/dashboard/upgrade'),
@@ -21,8 +25,15 @@ function Fallback() {
 }
 
 function LayoutContainer({lazyComponent: Component}) {
-  const {user, hasViewedDevelopersPage} = User.useContainer();
-  const {company, apiSettings} = Company.useContainer();
+  const {push: redirect} = useHistory();
+  const {fetch} = Authentication.useContainer();
+  const {user} = User.useContainer();
+  const {
+    company,
+    apiSettings,
+    fetchCompany,
+    fetchApiSettings,
+  } = Company.useContainer();
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const {subscription} = Subscription.useContainer();
 
@@ -37,13 +48,39 @@ function LayoutContainer({lazyComponent: Component}) {
     setShowUpgradeModal(true);
   }, []);
 
+  const items = useMemo(
+    () =>
+      checklistItems.map(item => ({
+        ...item,
+        onClick: () => {
+          item.actions.map(async action => {
+            if (action.redirect) {
+              redirect(action.redirect);
+            } else if (action.post) {
+              await fetch(action.post, {method: 'POST'});
+              fetchCompany();
+            } else if (action.launch.noAccountFlow) {
+              dwSDK.push(['config', company.id]);
+              dwSDK.push(['launch']);
+            }
+            fetchCompany();
+            fetchApiSettings();
+          });
+        },
+        checked: item.checked({
+          ...company,
+          apiSettings,
+        }),
+      })),
+    [apiSettings, company, fetch, fetchApiSettings, fetchCompany, redirect],
+  );
+
   return (
     <>
       <Layout
         email={user && user.email}
         company={company}
-        hasViewedDevelopersPage={hasViewedDevelopersPage}
-        companyApiSettings={apiSettings}
+        checklistItems={items}
         onDisabledItemClick={onDisabledClick}
         startTour={startTour}
         showTour={!tourEnded && !openTourEndedModal}
