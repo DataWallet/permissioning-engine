@@ -8,6 +8,7 @@ import PaymentMethod from '../models/payment-method';
 import Plan from '../models/plan';
 import {payLatestInvoice} from './invoices';
 import {updatePlanForCustomer} from './plans';
+import getPaginatedStripeData from '../utils/get-paginated-stripe-data';
 
 const router = Router();
 
@@ -26,11 +27,14 @@ async function attachPaymentMethod({stripeCustomerId, paymentMethodId}) {
 }
 
 async function fetchPaymentMethods({stripeCustomerId}) {
-  const paymentMethods = await stripe.paymentMethods.list({
-    customer: stripeCustomerId,
-    type: 'card',
-  });
-  return paymentMethods.data.map(PaymentMethod.fromStripe);
+  const paymentMethods = await getPaginatedStripeData(params =>
+    stripe.paymentMethods.list({
+      customer: stripeCustomerId,
+      type: 'card',
+      ...params,
+    }),
+  );
+  return paymentMethods.map(PaymentMethod.fromStripe);
 }
 
 function getOrFetchPaymentMethods({companyId}) {

@@ -173,7 +173,7 @@ router.post('/', async (req, res) => {
     }
 
     default:
-      return res.status(501).end();
+      return res.sendStatus(501);
   }
 
   return res.sendStatus(201);

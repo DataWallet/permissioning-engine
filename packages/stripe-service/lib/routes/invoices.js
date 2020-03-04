@@ -26,13 +26,13 @@ export async function payLatestInvoice({
 }
 
 export async function getAllInvoices({stripeCustomerId}) {
-  const invoices = await getPaginatedStripeData(opts =>
+  const invoices = await getPaginatedStripeData(params =>
     stripe.invoices.list({
       customer: stripeCustomerId,
-      ...opts,
+      ...params,
     }),
   );
-  return invoices.data;
+  return invoices;
 }
 
 const router = Router();

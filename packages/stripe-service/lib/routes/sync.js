@@ -16,40 +16,42 @@ const debug = debugConfig(`stripe-service:sync`);
 const router = Router();
 
 async function getPlans() {
-  const plans = await getPaginatedStripeData(opts => stripe.plans.list(opts));
-  return plans.data.map(Plan.fromStripe);
+  const plans = await getPaginatedStripeData(params =>
+    stripe.plans.list(params),
+  );
+  return plans.map(Plan.fromStripe);
 }
 
 async function getCustomers() {
-  const customers = await getPaginatedStripeData(opts =>
-    stripe.customers.list(opts),
+  const customers = await getPaginatedStripeData(params =>
+    stripe.customers.list(params),
   );
-  return customers.data.map(StripeCustomer.fromStripe);
+  return customers.map(StripeCustomer.fromStripe);
 }
 
 async function getSubscriptions() {
-  const subscriptions = await getPaginatedStripeData(opts =>
-    stripe.subscriptions.list(opts),
+  const subscriptions = await getPaginatedStripeData(params =>
+    stripe.subscriptions.list(params),
   );
-  return subscriptions.data.map(Subscription.fromStripe);
+  return subscriptions.map(Subscription.fromStripe);
 }
 
 async function getPaymentMethods(customerId) {
-  const paymentMethods = await getPaginatedStripeData(opts =>
+  const paymentMethods = await getPaginatedStripeData(params =>
     stripe.paymentMethods.list({
       customer: customerId,
       type: 'card',
-      ...opts,
+      ...params,
     }),
   );
-  return paymentMethods.data.map(PaymentMethod.fromStripe);
+  return paymentMethods.map(PaymentMethod.fromStripe);
 }
 
 async function getSources(customerId) {
-  const sources = await getPaginatedStripeData(opts =>
-    stripe.customers.listSources(customerId, opts),
+  const sources = await getPaginatedStripeData(params =>
+    stripe.customers.listSources(customerId, params),
   );
-  return sources.data.map(Source.fromStripe);
+  return sources.map(Source.fromStripe);
 }
 
 export async function sync() {

@@ -1,21 +1,21 @@
 /**
- * @template T
- * @param {((opts: any) => T)} getterFactory
- * @returns {T}
+ * @template {{id: string}} T
+ * @param {(params: any) => import('stripe').Stripe.ApiListPromise<T>} getterFactory
+ * @returns {Promise<T[]>}
  */
 export default async function getPaginatedStripeData(getterFactory) {
-  const stripeResult = {data: []};
+  const stripeResult = [];
   let result;
 
   while (!result || result.has_more) {
     // eslint-disable-next-line no-await-in-loop
     result = await getterFactory({
       limit: 100,
-      starting_after: stripeResult.data.length
-        ? stripeResult.data[stripeResult.data.length - 1].id
+      starting_after: stripeResult.length
+        ? stripeResult[stripeResult.length - 1].id
         : undefined,
     });
-    stripeResult.data.push(...result.data);
+    stripeResult.push(...result.data);
   }
 
   return stripeResult;

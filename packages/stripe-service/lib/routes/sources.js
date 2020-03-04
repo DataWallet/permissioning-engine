@@ -7,6 +7,7 @@ import {stripe, plaid} from '../config';
 import {updatePlanForCustomer} from './plans';
 import Plan from '../models/plan';
 import {payLatestInvoice} from './invoices';
+import getPaginatedStripeData from '../utils/get-paginated-stripe-data';
 
 const OK_ERRORS = {
   BANK_ACCOUNT_EXISTS: 'bank_account_exists',
@@ -31,9 +32,14 @@ async function createSourceIfNeededFromPublicToken({
     });
   } catch (e) {
     switch (e.code) {
-      case OK_ERRORS.BANK_ACCOUNT_EXISTS:
-        [source] = await stripe.customers.listSources(stripeCustomerId);
+      // NOTE: this probably(?) only happens in DEV since we're always using
+      // Plaid's stripe fake account
+      case OK_ERRORS.BANK_ACCOUNT_EXISTS: {
+        [source] = await getPaginatedStripeData(params =>
+          stripe.customers.listSources(stripeCustomerId, params),
+        );
         break;
+      }
       default:
         throw e;
     }
