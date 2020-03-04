@@ -16,7 +16,10 @@ export const server = {
   frontendURL: DASHBOARD_FRONT_END_URL,
 };
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+  apiVersion: '2020-03-02',
+  protocol: 'https',
+});
 
 export const planIds = {
   tierOne: process.env.TIER_ONE_PLAN_ID || 'basic_monthly',

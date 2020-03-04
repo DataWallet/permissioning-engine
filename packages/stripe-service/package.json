@@ -55,7 +55,7 @@
     "node-fetch": "^2.6.0",
     "passport": "^0.4.1",
     "plaid": "^4.7.0",
-    "stripe": "^8.14.0"
+    "stripe": "^8.25.0"
   },
   "devDependencies": {
     "@types/stripe": "^7.13.21",
