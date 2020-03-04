@@ -35,7 +35,9 @@ test.serial('when no integration exists requests are stored', async t => {
   const createWaitingAction = sinon
     .stub(WaitingActions, 'createWaitingAction')
     .resolves();
-  sinon.stub(Company, 'findById').resolves({createdAt: new Date()});
+  sinon
+    .stub(Company, 'findById')
+    .resolves({createdAt: new Date(), integrationsActive: true});
 
   const handleCosmosNewRequestOk = require('../../../lib/bus-handlers/cosmos-new-request-ok')
     .default;
@@ -70,73 +72,78 @@ test.serial('when no integration exists requests are stored', async t => {
   t.false(reject.called);
 });
 
-test.only('when a company is old with no plan, requests are added to waiting actions', async t => {
-  const accept = sinon.stub();
-  const reject = sinon.stub();
-  const log = {error: t.log};
+test.serial(
+  'when a company is in an unpaid state, requests are added to waiting actions',
+  async t => {
+    const accept = sinon.stub();
+    const reject = sinon.stub();
+    const log = {error: t.log};
 
-  const body = jsf.generate(CosmosNewRequestOk.schema);
+    const body = jsf.generate(CosmosNewRequestOk.schema);
 
-  const companyId = 'companyId';
-  sinon.stub(WaitingActions, 'getWaitingActions').resolves([
-    {
-      companyId,
-      userId: 'user1',
+    const companyId = 'companyId';
+    sinon.stub(WaitingActions, 'getWaitingActions').resolves([
+      {
+        companyId,
+        userId: 'user1',
+        action: body.type,
+        payload: 'xxx',
+      },
+      {
+        companyId,
+        userId: 'user2',
+        action: body.type,
+        payload: 'yyy',
+      },
+    ]);
+    const integration = {
       action: body.type,
-      payload: 'xxx',
-    },
-    {
-      companyId,
-      userId: 'user2',
-      action: body.type,
-      payload: 'yyy',
-    },
-  ]);
-  const integration = {
-    action: body.type,
-    serviceName: 'webhooks',
-  };
-  sinon
-    .stub(DataPointGroups, 'getAll')
-    .resolves(body.payload.dataPointGroupIds.map(id => ({id})));
-  const dueDate = new Date();
-  sinon.stub(UserActivity, 'createRequest').resolves({
-    dueDate,
-  });
-  sinon
-    .stub(thirdPartyIntegrationsModel, 'getAllByCompanyId')
-    .resolves([integration]);
-  sinon.stub(Company, 'findById').resolves({createdAt: subDays(new Date(), 8)});
-  const createWaitingAction = sinon
-    .stub(WaitingActions, 'createWaitingAction')
-    .resolves();
+      serviceName: 'webhooks',
+    };
+    sinon
+      .stub(DataPointGroups, 'getAll')
+      .resolves(body.payload.dataPointGroupIds.map(id => ({id})));
+    const dueDate = new Date();
+    sinon.stub(UserActivity, 'createRequest').resolves({
+      dueDate,
+    });
+    sinon
+      .stub(thirdPartyIntegrationsModel, 'getAllByCompanyId')
+      .resolves([integration]);
+    sinon
+      .stub(Company, 'findById')
+      .resolves({createdAt: subDays(new Date(), 8), integrationsActive: false});
+    const createWaitingAction = sinon
+      .stub(WaitingActions, 'createWaitingAction')
+      .resolves();
 
-  const handleCosmosNewRequestOk = require('../../../lib/bus-handlers/cosmos-new-request-ok')
-    .default;
-  await handleCosmosNewRequestOk({body}, {accept, reject}, {log});
+    const handleCosmosNewRequestOk = require('../../../lib/bus-handlers/cosmos-new-request-ok')
+      .default;
+    await handleCosmosNewRequestOk({body}, {accept, reject}, {log});
 
-  const createWaitingActionCall = createWaitingAction.getCall(0);
-  t.deepEqual(
-    {
-      action: body.type,
-      companyId: body.companyId,
-      userId: body.userId,
-      correlationId: undefined,
-      payload: {
+    const createWaitingActionCall = createWaitingAction.getCall(0);
+    t.deepEqual(
+      {
         action: body.type,
         companyId: body.companyId,
         userId: body.userId,
         correlationId: undefined,
-        dataPoints: body.payload.dataPointGroupIds.map(id => ({id})),
-        lookupData: body.payload.lookupData,
-        email: body.payload.email,
-        requestId: body.requestId,
-        dueDate,
+        payload: {
+          action: body.type,
+          companyId: body.companyId,
+          userId: body.userId,
+          correlationId: undefined,
+          dataPoints: body.payload.dataPointGroupIds.map(id => ({id})),
+          lookupData: body.payload.lookupData,
+          email: body.payload.email,
+          requestId: body.requestId,
+          dueDate,
+        },
       },
-    },
-    createWaitingActionCall.args[0],
-  );
+      createWaitingActionCall.args[0],
+    );
 
-  t.true(accept.called);
-  t.false(reject.called);
-});
+    t.true(accept.called);
+    t.false(reject.called);
+  },
+);

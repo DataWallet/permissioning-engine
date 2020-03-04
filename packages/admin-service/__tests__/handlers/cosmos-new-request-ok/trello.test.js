@@ -6,6 +6,7 @@ import * as thirdPartyIntegrationsModel from '../../../lib/models/third-party-in
 import * as trello from '../../../lib/providers/trello';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import * as UserActivity from '../../../lib/models/user-activity';
+import * as WaitingActions from '../../../lib/models/waiting-actions';
 import * as DataPointGroups from '../../../lib/models/data-point-groups';
 import * as Company from '../../../lib/models/company';
 
@@ -21,6 +22,9 @@ test('trello', async t => {
   sinon
     .stub(DataPointGroups, 'getAll')
     .resolves(body.payload.dataPointGroupIds.map(id => ({id})));
+  sinon.stub(WaitingActions, 'getWaitingActions').resolves([]);
+  sinon.stub(WaitingActions, 'createWaitingAction').resolves(null);
+  sinon.stub(WaitingActions, 'deleteWaitingActions').resolves(null);
 
   const integration = {
     action: body.type,
@@ -30,7 +34,9 @@ test('trello', async t => {
   const getAllByCompanyId = sinon
     .stub(thirdPartyIntegrationsModel, 'getAllByCompanyId')
     .returns(Promise.resolve([integration]));
-  sinon.stub(Company, 'findById').resolves({createdAt: new Date()});
+  sinon
+    .stub(Company, 'findById')
+    .resolves({createdAt: new Date(), integrationsActive: true});
 
   const openTicketMock = sinon.mock();
   sinon.stub(trello, 'getActionHandlers').returns({
