@@ -64,7 +64,7 @@ integration-test: deps
 ci-coverage: deps
 	docker-compose up -d
 	sleep 3
-	node -r esm scripts/coverage.js
+	CI=true node -r esm scripts/coverage.js
 	docker-compose down -v
 
 # -----------------------------------------------------------------------------
