@@ -1,9 +1,9 @@
 import React, {useEffect} from 'react';
 import {withRouter} from 'react-router';
 import Back from '@datawallet/ui/components/back';
-import CcpaMatrix from '@datawallet/ui/screens/data-management/ccpa-matrix';
+import CcpaMatrix from '@datawallet/ui/screens/admin/ccpa-matrix';
 
-import Matrix from '../../state/matrix';
+import Matrix from '../state/matrix';
 
 function CcpaMatrixContainer() {
   const {

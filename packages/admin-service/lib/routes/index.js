@@ -15,6 +15,7 @@ import webhooks from './webhooks';
 import drafts from './drafts';
 import BusinessCategories from './business-categories';
 import unprotected from './unprotected';
+import ccpa from './ccpa';
 
 export {
   activity,
@@ -32,4 +33,5 @@ export {
   DataDisplayOrder as data_display_order,
   webhooks,
   unprotected,
+  ccpa,
 };

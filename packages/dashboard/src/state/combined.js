@@ -25,6 +25,7 @@ import Subscription from './subscription';
 import PaymentMethods from './payment-methods';
 import Plans from './plans';
 import Invoices from './invoices';
+import Matrix from './matrix';
 
 const INTEGRATION_PROVIDERS = [Webhooks, Trello, Salesforce, Hubspot];
 
@@ -65,6 +66,7 @@ const ALL_PROVIDERS = [
   PaymentMethods,
   Plans,
   Invoices,
+  Matrix,
   ...INTEGRATION_PROVIDERS,
 ];
 

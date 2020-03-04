@@ -1,7 +1,7 @@
 import {useState, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
 import createCsvDownload from '@datawallet/common/browser/create-csv-download';
-import User from './user';
+import Authentication from './authentication';
 
 const keys = [
   'ccpaPiTag',
@@ -27,7 +27,7 @@ const buildCsv = matrix => {
 };
 
 export function useMatrix() {
-  const {fetch} = User.useContainer();
+  const {fetch} = Authentication.useContainer();
   const [matrix, setMatrix] = useState([]);
   const [fetching, setFetching] = useState(false);
   const [exporting, setExporting] = useState(false);

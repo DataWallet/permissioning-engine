@@ -6,7 +6,6 @@ import Explore from './explore';
 import ExploreDetailContainer from './explore-detail';
 import RequestDataContainer from './request-data';
 import DeleteDataContainer from './delete-data';
-import CcpaMatrixContainer from './ccpa-matrix';
 import WithLayout from '../menu-layout-container';
 
 function DataManagementContainer() {
@@ -30,7 +29,6 @@ function DataManagementContainer() {
       />
       <Route path="/data/download" render={RequestDataContainer} exact />
       <Route path="/data/delete" render={DeleteDataContainer} exact />
-      <Route path="/data/ccpa-matrix" render={CcpaMatrixContainer} exact />
     </>
   );
 }

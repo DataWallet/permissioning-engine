@@ -10,12 +10,12 @@ import {
 } from 'grommet';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import Content from '../../components/permissioning-app/content';
-import RoundedBox from '../../components/rounded-box';
-import Back from '../../components/back';
+import Content from '../../../components/dashboard/content';
+import RoundedBox from '../../../components/rounded-box';
+import Back from '../../../components/back';
 
-import FormattedText from '../../components/formatted-text';
-import Button from '../../components/button';
+import FormattedText from '../../../components/formatted-text';
+import Button from '../../../components/button';
 
 const StyledRow = styled(TableRow)`
   &:nth-child(odd) {

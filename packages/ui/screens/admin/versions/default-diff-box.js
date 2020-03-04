@@ -49,7 +49,6 @@ const DefaultDiffBox = ({dataType, diff, errors, children}) => {
               .filter(key => Boolean(diff[key]))
               .map(key => {
                 const value = diff[key];
-                console.log(key, value);
                 return (
                   <Box
                     key={key}
