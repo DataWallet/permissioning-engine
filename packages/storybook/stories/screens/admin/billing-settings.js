@@ -1,57 +1,50 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect} from 'react';
 import {Route, useHistory} from 'react-router-dom';
 import StoryRouter from 'storybook-react-router';
 import {storiesOf} from '@storybook/react';
-import {StripeProvider, Elements} from 'react-stripe-elements';
 import BillingSettings from '@datawallet/ui/screens/admin/billing-settings';
 import Container from '@datawallet/ui/components/container';
 import {action} from '@storybook/addon-actions';
+import {STRIPE_PLAN_IDS} from '@datawallet/constants/ccpa';
 import theme from '../../../utils/theme';
+import StoryPaymentProvider from '../../../utils/story-payment-provider';
 
 const RoutedContainer = ({to, children}) => {
   const history = useHistory();
-  const [stripe, setStripe] = useState(null);
-
-  useEffect(() => {
-    if (!stripe && window.Stripe === undefined) {
-      const script = document.createElement('script');
-      script.id = 'stripe-js';
-      script.async = true;
-      script.src = 'https://js.stripe.com/v3/';
-
-      script.addEventListener('load', () => {
-        setStripe(window.Stripe('pk_test_Ehd6IcDhcNX5gkZAlFtWSF1q00hlbzsi2m'));
-      });
-      document.body.appendChild(script);
-    } else if (!stripe && window.Stripe) {
-      setStripe(window.Stripe('pk_test_Ehd6IcDhcNX5gkZAlFtWSF1q00hlbzsi2m'));
-    }
-  }, [stripe]);
 
   useEffect(() => {
     history.push(to);
   }, [history, to]);
 
   return (
-    <StripeProvider stripe={stripe}>
-      <Elements>
-        <Container boxBackground="light-2" theme={theme}>
-          <Route path="/settings/billing/:tab?">{children}</Route>
-        </Container>
-      </Elements>
-    </StripeProvider>
+    <Container boxBackground="light-2" theme={theme}>
+      <Route path="/settings/billing/:tab?">{children}</Route>
+    </Container>
   );
 };
 
 const plans = {
-  essentials_monthly: {id: '123', monthlyCost: 650},
-  essentials_yearly: {id: '456', monthlyCost: 625},
-  professional_monthly: {id: '789', monthlyCost: 1500},
-  professional_yearly: {id: '147', monthlyCost: 1250},
+  essentials_monthly: {
+    id: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
+    monthlyCost: 650,
+  },
+  essentials_yearly: {
+    id: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+    monthlyCost: 625,
+  },
+  professional_monthly: {
+    id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+    monthlyCost: 1500,
+  },
+  professional_yearly: {
+    id: STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY,
+    monthlyCost: 1250,
+  },
 };
 
 storiesOf('Screens/Admin/Billing settings', module)
   .addDecorator(StoryRouter({}, {initialEntries: ['/settings/billing']}))
+  .addDecorator(StoryPaymentProvider())
   .add('Subscription - Not allowed', () => {
     return (
       <RoutedContainer>
@@ -73,9 +66,6 @@ storiesOf('Screens/Admin/Billing settings', module)
           isUserAllowedToEdit
           isUserAllowedToView
           plans={plans}
-          company={{
-            planId: '456',
-          }}
           onNewSubscription={async ({paymentType, data, plan}) => {
             action('onNewSubscription')({
               paymentType,
@@ -97,18 +87,22 @@ storiesOf('Screens/Admin/Billing settings', module)
         <BillingSettings
           isUserAllowedToView
           plans={plans}
-          company={{
-            planId: '456',
-          }}
           subscription={{
-            type: 'card',
-            cardDetails: {
-              lastFour: '4111',
-              expirationDate: '01/23',
-              cardHolderName: 'Nicolas Brugneaux',
-            },
-            isExpired: false,
-            isTrial: false,
+            planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+          }}
+        />
+      </RoutedContainer>
+    );
+  })
+  .add('Active Subscription - Trial', () => {
+    return (
+      <RoutedContainer>
+        <BillingSettings
+          isUserAllowedToEdit
+          isUserAllowedToView
+          plans={plans}
+          subscription={{
+            planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
           }}
         />
       </RoutedContainer>
@@ -121,19 +115,18 @@ storiesOf('Screens/Admin/Billing settings', module)
           isUserAllowedToEdit
           isUserAllowedToView
           plans={plans}
-          company={{
-            planId: '789',
-          }}
           subscription={{
-            type: 'card',
-            cardDetails: {
-              lastFour: '4111',
-              expirationDate: '01/23',
-              cardHolderName: 'Nicolas Brugneaux',
-            },
-            isExpired: false,
-            isTrial: false,
+            planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
           }}
+          paymentMethods={[
+            {
+              card: {
+                last4: '4111',
+                exp_month: 1,
+                exp_year: 2023,
+              },
+            },
+          ]}
           onDeleteSubscription={action('onDeleteSubscription')}
           onUpdateSubscription={async ({paymentType, data, plan}) => {
             action('onUpdateSubscription')({
@@ -150,19 +143,44 @@ storiesOf('Screens/Admin/Billing settings', module)
       </RoutedContainer>
     );
   })
-  // .add('Active Subscription - Bank account', () => {
-  //   return (
-  //     <RoutedContainer>
-  //       <BillingSettings isUserAllowedToEdit isUserAllowedToView plans={plans} />
-  //     </RoutedContainer>
-  //   );
-  // })
+  .add('Active Subscription - Bank', () => {
+    return (
+      <RoutedContainer>
+        <BillingSettings
+          isUserAllowedToEdit
+          isUserAllowedToView
+          plans={plans}
+          subscription={{
+            planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+          }}
+          sources={[
+            {
+              last4: '6969',
+              bankName: "Trustworthy Funds of 'Murica",
+            },
+          ]}
+          onDeleteSubscription={action('onDeleteSubscription')}
+          onUpdateSubscription={async ({paymentType, data, plan}) => {
+            action('onUpdateSubscription')({
+              paymentType,
+              data,
+              plan,
+            });
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            return {
+              id: '123456789',
+            };
+          }}
+        />
+      </RoutedContainer>
+    );
+  })
   .add('History - Not allowed', () => {
     return (
       <RoutedContainer to="/settings/billing/history">
         <BillingSettings
           company={{
-            planId: '456',
+            planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
           }}
           isUserAllowedToView={false}
           plans={plans}
@@ -175,7 +193,7 @@ storiesOf('Screens/Admin/Billing settings', module)
       <RoutedContainer to="/settings/billing/history">
         <BillingSettings
           company={{
-            planId: '456',
+            planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
           }}
           isUserAllowedToEdit
           isUserAllowedToView
@@ -190,11 +208,42 @@ storiesOf('Screens/Admin/Billing settings', module)
       <RoutedContainer to="/settings/billing/history">
         <BillingSettings
           company={{
-            planId: '456',
+            planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
           }}
           isUserAllowedToEdit
           isUserAllowedToView
-          invoices={[{}]}
+          invoices={[
+            {
+              hosted_invoice_url: 'test_hosted_invoice_url1',
+              invoice_pdf: 'invoice_pdf1',
+              id: 'test_id1',
+              status: 'paid',
+              total: 420,
+              created: new Date(
+                0 + new Date(0).getTimezoneOffset() * 60 * 1000,
+              ).getTime(),
+            },
+            {
+              hosted_invoice_url: 'test_hosted_invoice_url2',
+              invoice_pdf: 'invoice_pdf2',
+              id: 'test_id2',
+              status: 'paid',
+              total: 420,
+              created: new Date(
+                0 + new Date(0).getTimezoneOffset() * 60 * 1000,
+              ).getTime(),
+            },
+            {
+              hosted_invoice_url: 'test_hosted_invoice_url3',
+              invoice_pdf: 'invoice_pdf3',
+              id: 'test_id3',
+              status: 'unpaid',
+              total: 420,
+              created: new Date(
+                0 + new Date(0).getTimezoneOffset() * 60 * 1000,
+              ).getTime(),
+            },
+          ]}
           plans={plans}
         />
       </RoutedContainer>

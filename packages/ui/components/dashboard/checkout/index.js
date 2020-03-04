@@ -35,7 +35,6 @@ function SelectTiers({
   const periodWord = planPeriod === 'yearly' ? 'ANNUALLY' : 'MONTHLY';
   const essentialPlan = plans[`${PLAN_IDS.TIER_1}_${planPeriod}`];
   const professionalPlan = plans[`${PLAN_IDS.TIER_2}_${planPeriod}`];
-
   return (
     <Box pad={{horizontal: 'large'}} gap="medium">
       <Box direction="row" align="center" justify="center" gap="medium">
@@ -127,10 +126,10 @@ SelectTiers.propTypes = {
   planName: PropTypes.string.isRequired,
   planPeriod: PropTypes.string.isRequired,
   plans: PropTypes.shape({
-    essentials_monthly: PlanProp,
-    essentials_yearly: PlanProp,
-    professional_monthly: PlanProp,
-    professional_yearly: PlanProp,
+    essentials_monthly: PropTypes.shape(PlanProp),
+    essentials_yearly: PropTypes.shape(PlanProp),
+    professional_monthly: PropTypes.shape(PlanProp),
+    professional_yearly: PropTypes.shape(PlanProp),
   }).isRequired,
 };
 
@@ -334,18 +333,18 @@ function ReviewPlanAndPayment({
             </Box>
             <Text>
               <Text>Plan name: </Text>
-              <Text weight="500">{capitalize(selectedPlanName)}</Text>
+              <Text weight={500}>{capitalize(selectedPlanName)}</Text>
             </Text>
             <Text>
               <Text>Price: </Text>
-              <Text weight="500">${plan.monthlyCost}/month</Text>{' '}
+              <Text weight={500}>${plan.monthlyCost}/month</Text>{' '}
               <Text color="dark-2">
                 <i>(${formatter.format(plan.monthlyCost * 12)}/year)</i>
               </Text>
             </Text>
             <Text>
               <Text>Billing period: </Text>
-              <Text weight="500">BILLED {periodWord}</Text>
+              <Text weight={500}>BILLED {periodWord}</Text>
             </Text>
           </Box>
         </Box>
@@ -358,6 +357,7 @@ function ReviewPlanAndPayment({
       >
         <CheckBox
           checked={confirmedTermsAndConditions}
+          color="primary"
           onChange={() => onConfirmedTermsAndConditionsChange(b => !b)}
           size="32px"
         />

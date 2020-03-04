@@ -228,11 +228,16 @@ function CardForm({elements, stripe, onChange, cardState}) {
   );
 }
 
+CardForm.defaultProps = {
+  elements: null,
+  stripe: null,
+};
+
 CardForm.propTypes = {
   // eslint-disable-next-line react/forbid-prop-types
-  elements: PropTypes.any.isRequired,
+  elements: PropTypes.any,
   // eslint-disable-next-line react/forbid-prop-types
-  stripe: PropTypes.any.isRequired,
+  stripe: PropTypes.any,
   onChange: PropTypes.func.isRequired,
   cardState: PropTypes.shape({
     complete: PropTypes.bool,

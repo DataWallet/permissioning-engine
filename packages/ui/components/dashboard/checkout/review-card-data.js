@@ -11,11 +11,11 @@ export default function ReviewCardData({
     <Box gap="small">
       <Text>
         <Text>Card number: </Text>
-        <Text weight="500">xxxx xxxx xxxx {lastFourDigits}</Text>
+        <Text weight={500}>xxxx xxxx xxxx {lastFourDigits}</Text>
       </Text>
       <Text>
         <Text>Expires: </Text>
-        <Text weight="500">
+        <Text weight={500}>
           {expirationMonth < 10 ? `0${expirationMonth}` : expirationMonth}/
           {expirationYear}
         </Text>

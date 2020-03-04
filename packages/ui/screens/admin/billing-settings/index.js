@@ -162,7 +162,11 @@ Body.propTypes = {
       stripeCustomerId: PropTypes.string,
       billingDetails: PropTypes.string,
       type: PropTypes.string,
-      card: PropTypes.string,
+      card: PropTypes.shape({
+        last4: PropTypes.string,
+        exp_month: PropTypes.number,
+        exp_year: PropTypes.number,
+      }),
       ideal: PropTypes.string,
       sepaDebit: PropTypes.string,
       createdAt: PropTypes.string,
@@ -183,14 +187,7 @@ Body.propTypes = {
       metadata: PropTypes.object,
     }),
   ),
-  invoices: PropTypes.arrayOf(
-    PropTypes.shape({
-      hosted_invoice_url: PropTypes.string,
-      id: PropTypes.string,
-      status: PropTypes.string,
-      total: PropTypes.number,
-    }),
-  ),
+  invoices: SubscriptionHistory.propTypes.invoices,
   fetchingInvoices: PropTypes.bool,
   isUserAllowedToEdit: PropTypes.bool,
   isUserAllowedToView: PropTypes.bool,

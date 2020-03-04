@@ -1,75 +1,133 @@
-import React, {useEffect, useState} from 'react';
+import React from 'react';
 import {action} from '@storybook/addon-actions';
 import Container from '@datawallet/ui/components/container';
 import {storiesOf} from '@storybook/react';
-import {StripeProvider, Elements} from 'react-stripe-elements';
-import Checkout from '@datawallet/ui/components/dashboard/checkout';
+import Checkout, {
+  CHOOSE_PLAN,
+  CHOOSE_PAYMENT_AND_FILL,
+  REVIEW_PLAN_AND_PAYMENT,
+  PAYMENT_SCREEN,
+} from '@datawallet/ui/components/dashboard/checkout';
+import {STRIPE_PLAN_IDS} from '@datawallet/constants/ccpa';
 import theme from '../../../utils/theme';
+import StoryPaymentProvider from '../../../utils/story-payment-provider';
 
-const StripeContainer = ({children}) => {
-  const [stripe, setStripe] = useState(null);
-
-  useEffect(() => {
-    if (!stripe && window.Stripe === undefined) {
-      const script = document.createElement('script');
-      script.id = 'stripe-js';
-      script.async = true;
-      script.src = 'https://js.stripe.com/v3/';
-
-      script.addEventListener('load', () => {
-        setStripe(window.Stripe('pk_test_Ehd6IcDhcNX5gkZAlFtWSF1q00hlbzsi2m'));
-      });
-      document.body.appendChild(script);
-    } else if (!stripe && window.Stripe) {
-      setStripe(window.Stripe('pk_test_Ehd6IcDhcNX5gkZAlFtWSF1q00hlbzsi2m'));
-    }
-  }, [stripe]);
-
-  return (
-    <StripeProvider stripe={stripe}>
-      <Elements>
-        <Container boxBackground="light-2" theme={theme}>
-          {children}
-        </Container>
-      </Elements>
-    </StripeProvider>
-  );
-};
-
-storiesOf('Components/Dashboard/Checkout', module).add('all steps', () => (
-  <StripeContainer>
-    <Checkout
-      activePlanId="essentials_monthly"
-      onCheckout={action('checkout')}
-      onClose={action('close')}
-      plans={{
-        essentials_monthly: {
-          id: 'essentials_monthly',
-          monthlyCost: 650,
-        },
-        essentials_yearly: {
-          id: 'essentials_yearly',
-          monthlyCost: 500,
-        },
-        professional_monthly: {
-          id: 'professional_monthly',
-          monthlyCost: 1500,
-        },
-        professional_yearly: {
-          id: 'professional_yearly',
-          monthlyCost: 1000,
-        },
-      }}
-    />
-  </StripeContainer>
-  // <Container boxBackground="light-2" theme={theme}>
-  //   <Layout
-  //     email="steve@storybook.com"
-  //     companyName="Storybook Corp"
-  //     companyPlan={PLAN_IDS.TIER_1}
-  //     onDisabledItemClick={() => {}}
-  //   >
-  //     <></>
-  //   </Layout>
-  // </Container>
-));
+storiesOf('Components/Dashboard/Checkout', module)
+  .addDecorator(StoryPaymentProvider())
+  .add('all steps', () => (
+    <Container boxBackground="light-1" theme={theme} pad="xlarge">
+      <Checkout
+        onCheckout={async () => {
+          action('checkout - start')();
+          await new Promise(resolve => setTimeout(resolve, 2000));
+          action('checkout - end')();
+        }}
+        onClose={action('close')}
+        plans={{
+          essentials_monthly: {
+            id: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
+            monthlyCost: 650,
+          },
+          essentials_yearly: {
+            id: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            monthlyCost: 500,
+          },
+          professional_monthly: {
+            id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+            monthlyCost: 1500,
+          },
+          professional_yearly: {
+            id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+            monthlyCost: 1000,
+          },
+        }}
+        subscription={{
+          planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+        }}
+        allSteps={[
+          CHOOSE_PLAN,
+          CHOOSE_PAYMENT_AND_FILL,
+          REVIEW_PLAN_AND_PAYMENT,
+          PAYMENT_SCREEN,
+        ]}
+      />
+    </Container>
+  ))
+  .add('summary with card - will succeed', () => (
+    <Container boxBackground="light-1" theme={theme} pad="xlarge">
+      <Checkout
+        onCheckout={async () => {
+          action('checkout - start')();
+          await new Promise(resolve => setTimeout(resolve, 2000));
+          action('checkout - end')();
+        }}
+        onClose={action('close')}
+        plans={{
+          essentials_monthly: {
+            id: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
+            monthlyCost: 650,
+          },
+          essentials_yearly: {
+            id: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            monthlyCost: 500,
+          },
+          professional_monthly: {
+            id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+            monthlyCost: 1500,
+          },
+          professional_yearly: {
+            id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+            monthlyCost: 1000,
+          },
+        }}
+        subscription={{
+          planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+        }}
+        paymentMethods={[
+          {
+            card: {
+              last4: '1234',
+              exp_month: 1,
+              exp_year: 2023,
+            },
+          },
+        ]}
+        allSteps={[REVIEW_PLAN_AND_PAYMENT, PAYMENT_SCREEN]}
+      />
+    </Container>
+  ))
+  .add('summary with bank - will error', () => (
+    <Container boxBackground="light-1" theme={theme} pad="xlarge">
+      <Checkout
+        onCheckout={async () => {
+          action('checkout - start')();
+          await new Promise(resolve => setTimeout(resolve, 2000));
+          throw new Error('This is a test error from storybook');
+        }}
+        onClose={action('close')}
+        plans={{
+          essentials_monthly: {
+            id: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
+            monthlyCost: 650,
+          },
+          essentials_yearly: {
+            id: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            monthlyCost: 500,
+          },
+          professional_monthly: {
+            id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+            monthlyCost: 1500,
+          },
+          professional_yearly: {
+            id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+            monthlyCost: 1000,
+          },
+        }}
+        subscription={{
+          planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+        }}
+        sources={[{last4: '1234', bankName: 'Money Makerz Inc.'}]}
+        allSteps={[REVIEW_PLAN_AND_PAYMENT, PAYMENT_SCREEN]}
+      />
+    </Container>
+  ));
