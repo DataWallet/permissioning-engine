@@ -5,6 +5,12 @@ import {Checkmark, Close} from 'grommet-icons';
 
 import Button from '../button';
 import FormattedText from '../formatted-text';
+import {
+  ONBOARDING_CONFIRMED_EMAIL,
+  ONBOARDING_PENDING_EMAIL,
+  ONBOARDING_CONFIRM_EMAIL,
+  ONBOARDING_DELETE_EMAIL,
+} from '../onboarding/no-account-steps';
 
 const Checked = ({checked}) => (
   <Box
@@ -33,6 +39,11 @@ const Row = ({confirmed, ...props}) => (
     background={confirmed ? '#e5b3401a' : 'transparent'}
     pad={{vertical: 'medium', horizontal: 'large'}}
     border={{side: 'top', color: 'dark-4'}}
+    className={
+      !confirmed
+        ? ONBOARDING_PENDING_EMAIL.className
+        : ONBOARDING_CONFIRMED_EMAIL.className
+    }
     {...props}
   />
 );
@@ -43,6 +54,7 @@ Row.propTypes = {
 
 const Remove = props => (
   <Box
+    className={ONBOARDING_DELETE_EMAIL.className}
     border={{color: 'dark-4', size: '2px'}}
     width="32px"
     height="32px"
@@ -58,6 +70,7 @@ const Remove = props => (
 
 const ConfirmButton = ({isSent, ...props}) => (
   <Button
+    className={ONBOARDING_CONFIRM_EMAIL.className}
     {...props}
     background={isSent ? 'dark-4' : 'primary'}
     width="90px"

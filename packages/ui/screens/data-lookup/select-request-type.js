@@ -8,6 +8,7 @@ import RoundedBox from '../../components/rounded-box';
 import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 import RadioButton from '../../components/radio-button';
+import {ONBOARDING_REQUEST_TYPE} from '../../components/onboarding/no-account-steps';
 
 const SelectRequestTypeScreen = ({onContinueClick, defaultRequestType}) => {
   const [requestType, setRequestType] = useState(defaultRequestType);
@@ -17,6 +18,7 @@ const SelectRequestTypeScreen = ({onContinueClick, defaultRequestType}) => {
       width="606px"
       alignSelf="center"
       pad={{top: '96px', horizontal: 'large'}}
+      className={ONBOARDING_REQUEST_TYPE.className}
     >
       <RoundedBox
         withShadow={false}

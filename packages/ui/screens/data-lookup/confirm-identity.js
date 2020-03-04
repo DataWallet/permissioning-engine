@@ -26,6 +26,12 @@ import PhoneForm from '../../components/data-lookup/phone-form';
 import AddressForm from '../../components/data-lookup/address-form';
 import usePrevious from '../../hooks/use-previous';
 import CheckBox from '../../components/check-box';
+import {
+  ONBOARDING_CONFIRMATION,
+  ONBOARDING_DECLARATION,
+  ONBOARDING_ADD_MORE,
+  ONBOARDING_DECLARATION_ACCEPTED,
+} from '../../components/onboarding/no-account-steps';
 
 const AddMore = ({items}) => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -37,6 +43,7 @@ const AddMore = ({items}) => {
       position="top-right"
     >
       <Box
+        className={ONBOARDING_ADD_MORE.className}
         background="primary"
         width="48px"
         height="48px"
@@ -104,6 +111,13 @@ const ConfirmIdentity = ({
   const [newPhones, setNewPhones] = useState(oldPhones.concat(['']));
   const [newAddresses, setNewAddresses] = useState(oldAddresses.concat([{}]));
   const [signed, setSigned] = useState(false);
+  useEffect(() => {
+    if (id === 'confirmed-accepted') {
+      setSigned(true);
+    } else {
+      setSigned(false);
+    }
+  }, [id]);
 
   useEffect(() => {
     if (showModalFor && showModalFor !== prevShowModalFor) {
@@ -143,7 +157,16 @@ const ConfirmIdentity = ({
   }
 
   return (
-    <Box width="606px" alignSelf="center" pad={{horizontal: 'large'}}>
+    <Box
+      width="606px"
+      className={
+        !isReady
+          ? ONBOARDING_CONFIRMATION.className
+          : ONBOARDING_DECLARATION.className
+      }
+      alignSelf="center"
+      pad={{horizontal: 'large'}}
+    >
       <RoundedBox
         withShadow={false}
         headerRender={() => (
@@ -168,6 +191,7 @@ const ConfirmIdentity = ({
                 direction="row"
                 pad={{vertical: 'medium'}}
                 gap="medium"
+                className={ONBOARDING_DECLARATION_ACCEPTED.className}
                 align="center"
               >
                 <CheckBox

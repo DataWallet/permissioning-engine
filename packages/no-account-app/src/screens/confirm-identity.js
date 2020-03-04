@@ -4,7 +4,14 @@ import {Box} from 'grommet';
 
 import ConfirmIdentity from '@datawallet/ui/screens/data-lookup/confirm-identity';
 import {ACTIONS} from '@datawallet/constants/cosmos';
-import {CONFIRMED} from '@datawallet/common/shared/request-service-statuses';
+import {
+  CONFIRMED,
+  PENDING,
+} from '@datawallet/common/shared/request-service-statuses';
+import {
+  UNCONFIRMED_REQUEST,
+  CONFIRMED_REQUEST,
+} from '@datawallet/constants/onboarding-data';
 import ConfirmModal from '@datawallet/ui/modals/confirm';
 import FormattedText from '@datawallet/ui/components/formatted-text';
 import {
@@ -18,6 +25,7 @@ import {
   updateUserIdentity,
   startLookupProcess,
 } from '../services/data-lookup';
+import OnboardingState from '../state/onboarding';
 
 const ConfirmIdentityContainer = ({history, match}) => {
   const {id} = match.params;
@@ -26,7 +34,7 @@ const ConfirmIdentityContainer = ({history, match}) => {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [submittingRequest, setSubmittingRequest] = useState(false);
   const [request, setRequest] = useState({
-    status: 'pending',
+    status: PENDING,
     requestType: undefined,
     requestStatus: undefined,
     emails: [],
@@ -47,11 +55,20 @@ const ConfirmIdentityContainer = ({history, match}) => {
     status,
     requestStatus,
   } = request;
+  const {dummyUser} = OnboardingState.useContainer();
 
   const fetchUser = useCallback(async () => {
+    if (dummyUser && id === 'unconfirmed') {
+      setRequest(UNCONFIRMED_REQUEST);
+      return;
+    }
+    if (dummyUser && (id === 'confirmed' || id === 'confirmed-accepted')) {
+      setRequest(CONFIRMED_REQUEST);
+      return;
+    }
     const user = await retrieveUserData(id);
     setRequest(user);
-  }, [id]);
+  }, [id, dummyUser]);
 
   useEffect(() => {
     if (id) {

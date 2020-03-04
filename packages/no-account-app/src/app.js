@@ -4,7 +4,10 @@ import {Route} from 'react-router-dom';
 import {injectIntl} from 'react-intl';
 
 import Container from '@datawallet/ui/components/data-lookup/container';
+import Onboarding from '@datawallet/ui/components/onboarding/index';
+import TourEnded from '@datawallet/ui/modals/dashboard/tour-ended';
 
+import OnboardingState from './state/onboarding';
 import Theme from './state/theme';
 import Company from './state/company';
 
@@ -23,8 +26,20 @@ const App = ({intl}) => {
   const {publicData} = Company.useContainer();
   const {theme} = Theme.useContainer();
   const {brandSettings} = theme.global;
-
   const companyName = publicData && publicData.name;
+  const {
+    onBoardingStep,
+    tourOpen,
+    nextStep,
+    prevStep,
+    pauseTour,
+    endTour,
+    tourEnded,
+    startTour,
+    openTourEndedModal,
+    closeTourEndedModal,
+    ONBOARDING_STEPS,
+  } = OnboardingState.useContainer();
 
   return (
     <HelmetProvider>
@@ -37,6 +52,10 @@ const App = ({intl}) => {
         }}
         minBoxHeight="100vh"
         helpUrl={publicData && publicData.helpUrl}
+        showTour={!tourEnded && !openTourEndedModal}
+        tourEnded={tourEnded}
+        tourOpen={tourOpen}
+        startTour={() => startTour({delay: 1000})}
       >
         <Helmet
           title={intl.formatMessage(
@@ -46,7 +65,6 @@ const App = ({intl}) => {
             {companyName},
           )}
         />
-
         <Route exact path="/" component={Home} />
 
         <Route path="/existing/:email?" component={Existing} />
@@ -62,6 +80,30 @@ const App = ({intl}) => {
         <Route path="/confirm-identity/:id/phone" component={CheckPhone} />
 
         <Route path="/wait/:requestType" component={Wait} />
+        {openTourEndedModal && (
+          <>
+            <TourEnded
+              text="Your tour of the user flow has ended"
+              description=""
+              onDismiss={closeTourEndedModal}
+            />
+          </>
+        )}
+        {tourOpen && (
+          <Onboarding
+            onRequestClose={pauseTour}
+            isOpen={tourOpen}
+            steps={ONBOARDING_STEPS}
+            nextStep={() => nextStep({delay: 200})}
+            prevStep={() => prevStep({delay: 100})}
+            startAt={onBoardingStep}
+            goToStep={onBoardingStep}
+            endTour={endTour}
+            rounded={18}
+            scrollOffset={10}
+            disableInteraction
+          />
+        )}
       </Container>
     </HelmetProvider>
   );

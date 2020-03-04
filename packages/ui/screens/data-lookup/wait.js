@@ -8,10 +8,11 @@ import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 import LogoBox from '../../components/data-lookup/logo-box';
 import ExternalLink from '../../components/external-link';
+import {ONBOARDING_CONFIRMED} from '../../components/onboarding/no-account-steps';
 
 const Wait = ({companyName, companyUrl, requestType}) => {
   return (
-    <LogoBox companyUrl={companyUrl}>
+    <LogoBox className={ONBOARDING_CONFIRMED.className} companyUrl={companyUrl}>
       <RoundedBox
         withShadow={false}
         headerRender={() => (

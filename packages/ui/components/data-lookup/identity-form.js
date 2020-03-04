@@ -4,6 +4,7 @@ import {Box} from 'grommet';
 import PropTypes from 'prop-types';
 
 import RoundedBox from '../rounded-box';
+import {ONBOARDING_IDENTITY} from '../onboarding/no-account-steps';
 import FormattedText from '../formatted-text';
 import FormField from '../form-field';
 
@@ -47,6 +48,7 @@ const IdentityForm = ({identity, errors, setIdentity}) => {
 
   return (
     <RoundedBox
+      className={ONBOARDING_IDENTITY.className}
       withShadow={false}
       render={() => (
         <Box width="606px">

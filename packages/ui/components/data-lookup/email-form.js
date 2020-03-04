@@ -5,6 +5,7 @@ import {Box} from 'grommet';
 import RoundedBox from '../rounded-box';
 import FormattedText from '../formatted-text';
 import FormField from '../form-field';
+import {ONBOARDING_EMAIL} from '../onboarding/no-account-steps';
 import Add from './add';
 
 const EmailForm = ({emails, errors, setEmails, readOnly}) => {
@@ -32,6 +33,7 @@ const EmailForm = ({emails, errors, setEmails, readOnly}) => {
   return (
     <RoundedBox
       withShadow={false}
+      className={ONBOARDING_EMAIL.className}
       render={() => (
         <Box width="606px">
           {readOnly.length === 0 && (

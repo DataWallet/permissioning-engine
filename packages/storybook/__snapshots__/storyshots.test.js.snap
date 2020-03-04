@@ -20150,7 +20150,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + f
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 dRlbHM"
+      className="StyledBox-sc-13pk1d4-0 dRlbHM confirmation"
     >
       <div
         className="StyledBox-sc-13pk1d4-0 eSZGCr"
@@ -20203,7 +20203,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + f
               className="StyledBox-sc-13pk1d4-0 ebGLoQ"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20236,7 +20236,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + f
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20269,7 +20269,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + f
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20302,7 +20302,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + f
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20331,7 +20331,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + f
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20360,7 +20360,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + f
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20389,7 +20389,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + f
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20418,7 +20418,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + f
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20494,7 +20494,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + p
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 dRlbHM"
+      className="StyledBox-sc-13pk1d4-0 dRlbHM confirmation"
     >
       <div
         className="StyledBox-sc-13pk1d4-0 eSZGCr"
@@ -20547,7 +20547,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + p
               className="StyledBox-sc-13pk1d4-0 ebGLoQ"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20580,7 +20580,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + p
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20613,7 +20613,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + p
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20646,7 +20646,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + p
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20675,7 +20675,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + p
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20704,7 +20704,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + p
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20733,7 +20733,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + p
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20762,7 +20762,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - Already submitted + p
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20838,7 +20838,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - incomplete 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 dRlbHM"
+      className="StyledBox-sc-13pk1d4-0 dRlbHM confirmation"
     >
       <div
         className="StyledBox-sc-13pk1d4-0 eSZGCr"
@@ -20882,7 +20882,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - incomplete 1`] = `
               className="StyledBox-sc-13pk1d4-0 ebGLoQ"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20915,7 +20915,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - incomplete 1`] = `
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 hyWTLS"
+                className="StyledBox-sc-13pk1d4-0 hyWTLS pending"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -20937,7 +20937,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - incomplete 1`] = `
                   className="StyledBox-sc-13pk1d4-0 eQTSO"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 jtcEuK sc-bwzfXH dypfth"
+                    className="StyledBox-sc-13pk1d4-0 jtcEuK sc-bwzfXH dypfth confirm-email"
                     disabled={false}
                     onBlur={[Function]}
                     onClick={[Function]}
@@ -20965,7 +20965,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - incomplete 1`] = `
                     </button>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 jxxAoZ"
+                    className="StyledBox-sc-13pk1d4-0 jxxAoZ delete-email"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -20993,7 +20993,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - incomplete 1`] = `
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -21026,7 +21026,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - incomplete 1`] = `
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -21055,7 +21055,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - incomplete 1`] = `
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 hyWTLS"
+                className="StyledBox-sc-13pk1d4-0 hyWTLS pending"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -21073,7 +21073,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - incomplete 1`] = `
                   className="StyledBox-sc-13pk1d4-0 eQTSO"
                 >
                   <div
-                    className="StyledBox-sc-13pk1d4-0 jtcEuK sc-bwzfXH dypfth"
+                    className="StyledBox-sc-13pk1d4-0 jtcEuK sc-bwzfXH dypfth confirm-email"
                     disabled={false}
                     onBlur={[Function]}
                     onClick={[Function]}
@@ -21101,7 +21101,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - incomplete 1`] = `
                     </button>
                   </div>
                   <div
-                    className="StyledBox-sc-13pk1d4-0 jxxAoZ"
+                    className="StyledBox-sc-13pk1d4-0 jxxAoZ delete-email"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -21129,7 +21129,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - incomplete 1`] = `
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -21173,7 +21173,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - incomplete 1`] = `
           }
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 iukTWr"
+            className="StyledBox-sc-13pk1d4-0 iukTWr more"
             onBlur={[Function]}
             onClick={[Function]}
             onFocus={[Function]}
@@ -21248,7 +21248,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - ready to submit 1`] =
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 dRlbHM"
+      className="StyledBox-sc-13pk1d4-0 dRlbHM declaration"
     >
       <div
         className="StyledBox-sc-13pk1d4-0 eSZGCr"
@@ -21279,7 +21279,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - ready to submit 1`] =
                 Read the declaration below and indicate your agreement to continue.
               </span>
               <div
-                className="StyledBox-sc-13pk1d4-0 gSoFSX"
+                className="StyledBox-sc-13pk1d4-0 gSoFSX declaration-accepted"
               >
                 <label
                   checked={false}
@@ -21361,7 +21361,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - ready to submit 1`] =
               className="StyledBox-sc-13pk1d4-0 ebGLoQ"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -21394,7 +21394,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - ready to submit 1`] =
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -21427,7 +21427,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - ready to submit 1`] =
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -21460,7 +21460,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - ready to submit 1`] =
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -21489,7 +21489,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - ready to submit 1`] =
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -21518,7 +21518,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - ready to submit 1`] =
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -21547,7 +21547,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - ready to submit 1`] =
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -21576,7 +21576,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - ready to submit 1`] =
                 </div>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 ckPCcc"
+                className="StyledBox-sc-13pk1d4-0 ckPCcc confirmed"
               >
                 <div
                   className="StyledBox-sc-13pk1d4-0 hDyFtJ"
@@ -21620,7 +21620,7 @@ exports[`Storyshots Screens/Data Lookup Confirm Identity - ready to submit 1`] =
           }
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 iukTWr"
+            className="StyledBox-sc-13pk1d4-0 iukTWr more"
             onBlur={[Function]}
             onClick={[Function]}
             onFocus={[Function]}
@@ -22117,7 +22117,7 @@ exports[`Storyshots Screens/Data Lookup Home - French 1`] = `
               }
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 kppPuL"
+                className="StyledBox-sc-13pk1d4-0 kppPuL landing"
               >
                 <span
                   className="StyledText-sc-1sadyjn-0 hgwdEj"
@@ -22138,7 +22138,7 @@ exports[`Storyshots Screens/Data Lookup Home - French 1`] = `
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
                 />
                 <div
-                  className="StyledBox-sc-13pk1d4-0 ihumGV sc-bwzfXH gOlZqD"
+                  className="StyledBox-sc-13pk1d4-0 ihumGV sc-bwzfXH gOlZqD data-request"
                   disabled={false}
                   onBlur={[Function]}
                   onClick={[Function]}
@@ -22236,7 +22236,7 @@ exports[`Storyshots Screens/Data Lookup Home - French 1`] = `
           className="StyledBox-sc-13pk1d4-0 koruWX"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 eSZGCr"
+            className="StyledBox-sc-13pk1d4-0 eSZGCr contact"
             style={
               Object {
                 "position": "relative",
@@ -22419,7 +22419,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
               }
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 kppPuL"
+                className="StyledBox-sc-13pk1d4-0 kppPuL landing"
               >
                 <span
                   className="StyledText-sc-1sadyjn-0 hgwdEj"
@@ -22440,7 +22440,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
                 />
                 <div
-                  className="StyledBox-sc-13pk1d4-0 ihumGV sc-bwzfXH gOlZqD"
+                  className="StyledBox-sc-13pk1d4-0 ihumGV sc-bwzfXH gOlZqD data-request"
                   disabled={false}
                   onBlur={[Function]}
                   onClick={[Function]}
@@ -22538,7 +22538,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
           className="StyledBox-sc-13pk1d4-0 koruWX"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 eSZGCr"
+            className="StyledBox-sc-13pk1d4-0 eSZGCr contact"
             style={
               Object {
                 "position": "relative",
@@ -23158,7 +23158,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
       </div>
       <div>
         <div
-          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          className="StyledBox-sc-13pk1d4-0 eSZGCr email"
           style={
             Object {
               "position": "relative",
@@ -23282,7 +23282,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
       </div>
       <div>
         <div
-          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          className="StyledBox-sc-13pk1d4-0 eSZGCr phone"
           style={
             Object {
               "position": "relative",
@@ -23399,7 +23399,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
       </div>
       <div>
         <div
-          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          className="StyledBox-sc-13pk1d4-0 eSZGCr address"
           style={
             Object {
               "position": "relative",
@@ -23646,7 +23646,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
       </div>
       <div>
         <div
-          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          className="StyledBox-sc-13pk1d4-0 eSZGCr email"
           style={
             Object {
               "position": "relative",
@@ -23765,7 +23765,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
       </div>
       <div>
         <div
-          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          className="StyledBox-sc-13pk1d4-0 eSZGCr phone"
           style={
             Object {
               "position": "relative",
@@ -23882,7 +23882,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
       </div>
       <div>
         <div
-          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          className="StyledBox-sc-13pk1d4-0 eSZGCr address"
           style={
             Object {
               "position": "relative",
@@ -24124,7 +24124,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
       </div>
       <div>
         <div
-          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          className="StyledBox-sc-13pk1d4-0 eSZGCr email"
           style={
             Object {
               "position": "relative",
@@ -24243,7 +24243,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
       </div>
       <div>
         <div
-          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          className="StyledBox-sc-13pk1d4-0 eSZGCr phone"
           style={
             Object {
               "position": "relative",
@@ -24360,7 +24360,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
       </div>
       <div>
         <div
-          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          className="StyledBox-sc-13pk1d4-0 eSZGCr address"
           style={
             Object {
               "position": "relative",
@@ -24565,7 +24565,7 @@ exports[`Storyshots Screens/Data Lookup Select request type - preselected 1`] = 
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 hrBngI"
+      className="StyledBox-sc-13pk1d4-0 hrBngI request-type"
     >
       <div
         className="StyledBox-sc-13pk1d4-0 eSZGCr"
@@ -25020,7 +25020,7 @@ exports[`Storyshots Screens/Data Lookup Select request type 1`] = `
     }
   >
     <div
-      className="StyledBox-sc-13pk1d4-0 hrBngI"
+      className="StyledBox-sc-13pk1d4-0 hrBngI request-type"
     >
       <div
         className="StyledBox-sc-13pk1d4-0 eSZGCr"
@@ -25507,7 +25507,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
         </a>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 dewqKv"
+        className="StyledBox-sc-13pk1d4-0 dewqKv wait"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 eSZGCr"
@@ -25678,7 +25678,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room, but not that long 1`] = `
         </a>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 dewqKv"
+        className="StyledBox-sc-13pk1d4-0 dewqKv wait"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 eSZGCr"

@@ -9,6 +9,7 @@ import '@datawallet/ui/css/base.css';
 import App from './app';
 import Theme from './state/theme';
 import Company from './state/company';
+import Onboarding from './state/onboarding';
 
 function IntlApp({defaultMessages}) {
   const {messages} = Intl.useContainer();
@@ -31,11 +32,13 @@ export default function Root({messages}) {
   return (
     <Router>
       <Intl.Provider>
-        <Company.Provider>
-          <Theme.Provider>
-            <IntlApp defaultMessages={messages} />
-          </Theme.Provider>
-        </Company.Provider>
+        <Onboarding.Provider>
+          <Company.Provider>
+            <Theme.Provider>
+              <IntlApp defaultMessages={messages} />
+            </Theme.Provider>
+          </Company.Provider>
+        </Onboarding.Provider>
       </Intl.Provider>
     </Router>
   );

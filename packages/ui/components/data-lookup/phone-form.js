@@ -3,6 +3,7 @@ import {Box} from 'grommet';
 import PropTypes from 'prop-types';
 
 import RoundedBox from '../rounded-box';
+import {ONBOARDING_PHONE} from '../onboarding/no-account-steps';
 import FormattedText from '../formatted-text';
 import FormField from '../form-field';
 import Add from './add';
@@ -30,6 +31,7 @@ const PhoneForm = ({phones, errors, setPhones, readOnly}) => {
   return (
     <RoundedBox
       withShadow={false}
+      className={ONBOARDING_PHONE.className}
       render={() => (
         <Box width="606px">
           {readOnly.length === 0 && (
