@@ -35,9 +35,7 @@ async function getCcpaMatrix(companyId) {
       ON dpg.id = bc_dpg.data_point_group_id
     LEFT JOIN admin_service.business_categories bc
       ON bc.id = bc_dpg.business_category_id
-    GROUP BY dpg.ccpa_pi_tag
-
-`,
+    GROUP BY dpg.ccpa_pi_tag`,
     [companyId],
   );
 
@@ -50,7 +48,6 @@ async function getCcpaMatrix(companyId) {
   return matrix;
 }
 
-// eslint-disable-next-line import/prefer-default-export
 const router = Router();
 
 router.use(jwtAuthenticate).get('/matrix', async (req, res) => {
