@@ -1,10 +1,11 @@
 import React, {useState, useCallback, useEffect} from 'react';
-import {bool, func} from 'prop-types';
 import {useHistory} from 'react-router-dom';
 import ForgotScreen from '@datawallet/ui/screens/admin/auth/forgot';
 import Notifications from '../../state/notifications';
+import Authentication from '../../state/authentication';
 
-export default function Forgot({isAuthenticating, onSendEmail}) {
+export default function Forgot() {
+  const {authenticating, requestEmailResetLink} = Authentication.useContainer();
   const {notify} = Notifications.useContainer();
   const [email, setEmail] = useState('');
   const [error, setError] = useState(null);
@@ -16,7 +17,7 @@ export default function Forgot({isAuthenticating, onSendEmail}) {
       setError(null);
       if (email) {
         try {
-          await onSendEmail(email);
+          await requestEmailResetLink(email);
           redirect('/login');
           notify({
             type: 'SUCCESS',
@@ -28,7 +29,7 @@ export default function Forgot({isAuthenticating, onSendEmail}) {
         }
       }
     },
-    [email, notify, onSendEmail, redirect],
+    [email, notify, redirect, requestEmailResetLink],
   );
 
   useEffect(() => {
@@ -44,12 +45,7 @@ export default function Forgot({isAuthenticating, onSendEmail}) {
       email={email}
       onEmailChange={setEmail}
       error={error}
-      isAuthenticating={isAuthenticating}
+      isAuthenticating={authenticating}
     />
   );
 }
-
-Forgot.propTypes = {
-  isAuthenticating: bool.isRequired,
-  onSendEmail: func.isRequired,
-};

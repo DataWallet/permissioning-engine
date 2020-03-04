@@ -1,5 +1,3 @@
-import addDays from 'date-fns/addDays';
-import {PLAN_IDS} from '@datawallet/constants/ccpa';
 import {query} from '@datawallet/common/node/postgres/query';
 import {postgresSchema} from '../config';
 
@@ -25,9 +23,8 @@ const company = row => {
     settings: row.settings,
     personalization: row.personalization,
     createdAt: row.created_at,
-    // TODO: refactor and remove when Marcos work is done
-    planId: PLAN_IDS.TIER_1,
-    planExpires: addDays(new Date(), 7),
+    integrationsActive: row.integrations_active,
+    stripeCustomerId: row.stripe_customer_id,
   };
 };
 
@@ -47,7 +44,7 @@ export async function findByUserId(userId) {
     `
     SELECT c.* FROM ${postgresSchema}companies c
     INNER JOIN ${postgresSchema}users u
-    ON u.company_id = c.id
+            ON u.company_id = c.id
     WHERE u.id = $1
     LIMIT 1
   `,
@@ -55,6 +52,20 @@ export async function findByUserId(userId) {
   );
 
   return company(result.rows[0]);
+}
+
+export async function countUsersById(companyId) {
+  const result = await query(
+    `
+    SELECT COUNT(u.*) FROM ${postgresSchema}companies c
+    INNER JOIN ${postgresSchema}users u
+    ON u.company_id = c.id
+    WHERE c.id = $1
+  `,
+    [companyId],
+  );
+
+  return Number(result.rows[0].count);
 }
 
 export async function updatePersonalization(companyId, json) {
@@ -99,6 +110,16 @@ export async function createCompanyWithId({id, name}) {
       (id, name) VALUES ($1, $2)
       RETURNING *`,
     [id, name],
+  );
+  return company(result.rows[0]);
+}
+
+export async function setIntegrationsActive({id, integrationsActive}) {
+  const result = await query(
+    `UPDATE ${postgresSchema}companies
+        SET integrations_active = $2
+      WHERE id = $1`,
+    [id, integrationsActive],
   );
   return company(result.rows[0]);
 }

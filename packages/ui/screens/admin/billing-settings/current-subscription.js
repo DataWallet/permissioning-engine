@@ -1,0 +1,295 @@
+import React, {useState} from 'react';
+import * as R from 'ramda';
+import PropTypes from 'prop-types';
+import {Box} from 'grommet';
+import FormattedText from '../../../components/formatted-text';
+import {
+  PlanProp,
+  CHOOSE_PLAN,
+  REVIEW_PLAN_AND_PAYMENT,
+  PAYMENT_SCREEN,
+  CHOOSE_PAYMENT_AND_FILL,
+} from '../../../components/dashboard/checkout';
+import CheckoutModal from './checkout-modal';
+import NotAllowed from './not-allowed';
+import Button from '../../../components/button';
+import Spinner from '../../../components/spinner';
+
+function Empty({onNewSubscription, isUserAllowedToEdit, plans}) {
+  const [showCheckoutModal, setShowCheckoutModal] = useState(false);
+  return (
+    <>
+      <Box pad={{horizontal: 'large', vertical: 'large'}} gap="large">
+        {!isUserAllowedToEdit && (
+          <FormattedText
+            defaultMessage="Unfortunately you are not allowed to input billing information. Contact an administrator if you think it's a mistake."
+            id="settings.billing.no-subscription-no-edit"
+          />
+        )}
+        {isUserAllowedToEdit && (
+          <Box gap="medium">
+            <FormattedText
+              defaultMessage="You do not have an active subscription at the moment. Use the form below to set one up."
+              id="settings.billing.no-subscription"
+            />
+            <Box align="center">
+              <Button
+                onClick={() => setShowCheckoutModal(true)}
+                label={
+                  <FormattedText
+                    defaultMessage="Set-up subscription"
+                    id="settings.billing.new-sub-btn"
+                  />
+                }
+              />
+            </Box>
+          </Box>
+        )}
+      </Box>
+      {showCheckoutModal && (
+        <CheckoutModal
+          onClose={() => setShowCheckoutModal(false)}
+          plans={plans}
+          onCheckout={onNewSubscription}
+        />
+      )}
+    </>
+  );
+}
+
+Empty.propTypes = {
+  onNewSubscription: PropTypes.func.isRequired,
+  isUserAllowedToEdit: PropTypes.bool.isRequired,
+  plans: PropTypes.shape({
+    essentials_monthly: PlanProp,
+    essentials_yearly: PlanProp,
+    professional_monthly: PlanProp,
+    professional_yearly: PlanProp,
+  }).isRequired,
+};
+
+const formatter = Intl.NumberFormat('en-US');
+function Active({
+  onUpdateSubscription,
+  // TODO
+  // eslint-disable-next-line no-unused-vars
+  onDeleteSubscription,
+  isUserAllowedToEdit,
+  plans,
+  subscription,
+  paymentMethods,
+  sources,
+}) {
+  const [showCheckoutModalWithSteps, setShowCheckoutModalWithSteps] = useState(
+    null,
+  );
+
+  const [planFullName, plan] = Object.entries(plans).find(
+    ([, {id}]) => id === R.prop('planId', subscription),
+  );
+  const [planName, planPeriod] = planFullName.split('_');
+  const periodWord = planPeriod === 'yearly' ? 'annually' : 'monthly';
+  const unpaid =
+    (!paymentMethods || !paymentMethods.length) &&
+    (!sources || !sources.length);
+
+  return (
+    <>
+      <Box pad={{horizontal: 'large', vertical: 'large'}} gap="large">
+        <Box gap="medium">
+          <FormattedText
+            defaultMessage={
+              unpaid
+                ? 'Your active subscription for the {planName} plan is currently unpaid, please set-up a payment method to keep receiving DSRs.'
+                : 'Your account has an active subscription for the {planName} plan, billed {periodWord} at the price of {planPrice}.'
+            }
+            values={{
+              planName,
+              periodWord,
+              planPrice: `$${formatter.format(plan.monthlyCost)}/month`,
+            }}
+            weight={unpaid ? 500 : 400}
+            id="settings.billing.active-subscription"
+          />
+          {!isUserAllowedToEdit && (
+            <FormattedText
+              defaultMessage="Unfortunately you are not allowed to input billing information. Contact an administrator if you think it's a mistake."
+              id="settings.billing.active-subscription-no-edit"
+            />
+          )}
+          {isUserAllowedToEdit && !unpaid && (
+            <Box align="center" direction="row" gap="large" justify="center">
+              <Button
+                onClick={() =>
+                  setShowCheckoutModalWithSteps([
+                    CHOOSE_PLAN,
+                    REVIEW_PLAN_AND_PAYMENT,
+                    PAYMENT_SCREEN,
+                  ])
+                }
+                label={
+                  <FormattedText
+                    defaultMessage="Change plan"
+                    id="settings.billing.change-plan-btn"
+                  />
+                }
+              />
+              <Button
+                onClick={() =>
+                  setShowCheckoutModalWithSteps([
+                    CHOOSE_PAYMENT_AND_FILL,
+                    REVIEW_PLAN_AND_PAYMENT,
+                    PAYMENT_SCREEN,
+                  ])
+                }
+                label={
+                  <FormattedText
+                    defaultMessage="Update payment method"
+                    id="settings.billing.update-payment-method-btn"
+                  />
+                }
+              />
+            </Box>
+          )}
+          {isUserAllowedToEdit && unpaid && (
+            <Box align="center" direction="row" gap="large" justify="center">
+              <Button
+                primary
+                onClick={() =>
+                  setShowCheckoutModalWithSteps([
+                    CHOOSE_PLAN,
+                    CHOOSE_PAYMENT_AND_FILL,
+                    REVIEW_PLAN_AND_PAYMENT,
+                    PAYMENT_SCREEN,
+                  ])
+                }
+                label={
+                  <FormattedText
+                    defaultMessage="Set-up plan and payment method"
+                    color="light-1"
+                    id="settings.billing.setup"
+                  />
+                }
+              />
+            </Box>
+          )}
+        </Box>
+      </Box>
+      {showCheckoutModalWithSteps && (
+        <CheckoutModal
+          subscription={subscription}
+          onClose={() => setShowCheckoutModalWithSteps(null)}
+          plans={plans}
+          onCheckout={onUpdateSubscription}
+          allSteps={showCheckoutModalWithSteps}
+          paymentMethods={paymentMethods}
+          sources={sources}
+        />
+      )}
+    </>
+  );
+}
+
+Active.propTypes = {
+  subscription: PropTypes.shape({
+    planId: PropTypes.string,
+  }).isRequired,
+  onDeleteSubscription: PropTypes.func.isRequired,
+  onUpdateSubscription: PropTypes.func.isRequired,
+  isUserAllowedToEdit: PropTypes.bool.isRequired,
+  plans: PropTypes.shape({
+    essentials_monthly: PropTypes.shape(PlanProp),
+    essentials_yearly: PropTypes.shape(PlanProp),
+    professional_monthly: PropTypes.shape(PlanProp),
+    professional_yearly: PropTypes.shape(PlanProp),
+  }).isRequired,
+  paymentMethods: PropTypes.arrayOf(PropTypes.object).isRequired,
+  sources: PropTypes.arrayOf(PropTypes.object).isRequired,
+};
+
+function CurrentSubscriptionScreen({
+  onDeleteSubscription,
+  onUpdateSubscription,
+  onNewSubscription,
+  subscription,
+  isUserAllowedToEdit,
+  isUserAllowedToView,
+  plans,
+  paymentMethods,
+  sources,
+  loading,
+}) {
+  if (loading) {
+    return (
+      <Box align="center" pad="xlarge" justify="center">
+        <Spinner color="primary" size="48px" />
+      </Box>
+    );
+  }
+  if (!isUserAllowedToView) {
+    return <NotAllowed />;
+  }
+
+  if (!subscription) {
+    return (
+      <Empty
+        onNewSubscription={onNewSubscription}
+        isUserAllowedToEdit={isUserAllowedToEdit}
+        plans={plans}
+      />
+    );
+  }
+
+  return (
+    <Active
+      onUpdateSubscription={onUpdateSubscription}
+      onDeleteSubscription={onDeleteSubscription}
+      isUserAllowedToEdit={isUserAllowedToEdit}
+      subscription={subscription}
+      plans={plans}
+      paymentMethods={paymentMethods}
+      sources={sources}
+    />
+  );
+}
+
+CurrentSubscriptionScreen.defaultProps = {
+  subscription: null,
+  paymentMethods: [],
+  sources: [],
+  loading: true,
+};
+
+CurrentSubscriptionScreen.propTypes = {
+  loading: PropTypes.bool,
+  onDeleteSubscription: PropTypes.func.isRequired,
+  onUpdateSubscription: PropTypes.func.isRequired,
+  onNewSubscription: PropTypes.func.isRequired,
+  subscription: PropTypes.shape({
+    type: PropTypes.oneOf(['card', 'account']),
+    cardDetails: {
+      lastFour: PropTypes.string,
+      expirationDate: PropTypes.string,
+      cardHolderName: PropTypes.string,
+    },
+    accountDetails: {
+      redactedSWIFT: PropTypes.string,
+      accountHolderName: PropTypes.string,
+      // TODO: more inputs
+    },
+    isExpired: PropTypes.bool,
+    isTrial: PropTypes.bool,
+  }),
+  isUserAllowedToEdit: PropTypes.bool.isRequired,
+  isUserAllowedToView: PropTypes.bool.isRequired,
+  plans: PropTypes.shape({
+    essentials_monthly: PlanProp,
+    essentials_yearly: PlanProp,
+    professional_monthly: PlanProp,
+    professional_yearly: PlanProp,
+  }).isRequired,
+  paymentMethods: PropTypes.arrayOf(PropTypes.object),
+  sources: PropTypes.arrayOf(PropTypes.object),
+};
+
+export default CurrentSubscriptionScreen;

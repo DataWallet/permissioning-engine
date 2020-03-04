@@ -44,10 +44,7 @@ function Profile() {
   }, [showConfirmModal]);
 
   const isPristine =
-    email &&
-    email === user.email &&
-    (name && name === user.name) &&
-    !newPassword;
+    email && email === user.email && name && name === user.name && !newPassword;
   const passwordsDifferent = newPassword !== newPasswordRepeat;
   const disabled = isPristine || passwordsDifferent;
 
@@ -213,7 +210,7 @@ function Profile() {
           renderHeader={() => (
             <FormattedText
               size="xxlarge"
-              weight="500"
+              weight={500}
               margin={{bottom: 'xsmall'}}
               id="member-removal-modal-header"
               defaultMessage="Confirm with password"

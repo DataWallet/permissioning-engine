@@ -126,7 +126,7 @@ const ConfirmIdentityContainer = ({history, match}) => {
           renderHeader={() => (
             <FormattedText
               size="xxlarge"
-              weight="500"
+              weight={500}
               margin={{bottom: 'xsmall'}}
               id="confirm.delete-modal.title"
             />

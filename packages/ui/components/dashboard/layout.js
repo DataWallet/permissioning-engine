@@ -2,7 +2,7 @@ import React from 'react';
 import {useHistory} from 'react-router-dom';
 import {func, string, node, any, bool} from 'prop-types';
 import {Box} from 'grommet';
-import {PLAN_IDS} from '@datawallet/constants/ccpa';
+import {PLAN_IDS, getTierFromPlanId} from '@datawallet/constants/ccpa';
 import {Logout} from 'grommet-icons';
 import Menu from './menu';
 import Checklist from './checklist';
@@ -22,6 +22,7 @@ export default function Layout({
   showTour,
   tourEnded,
   tourOpen,
+  planId,
 }) {
   const {push: redirect} = useHistory();
 
@@ -31,7 +32,6 @@ export default function Layout({
 
   const {
     name,
-    planId,
     settings: {
       homePageUrl,
       privacyUrl,
@@ -46,6 +46,8 @@ export default function Layout({
     },
     personalization,
   } = company;
+
+  const disabled = getTierFromPlanId(planId) === PLAN_IDS.TIER_1;
 
   return (
     <Box fill direction="row">
@@ -71,25 +73,25 @@ export default function Layout({
             to: '/data-mapping',
             textId: 'menu.data-mapping',
             textDefault: 'Data Mapping',
-            disabled: planId === PLAN_IDS.TIER_1,
+            disabled,
             children: [
               {
                 to: '/data-mapping/permissions',
                 textId: 'menu.permissions',
                 textDefault: 'Permissions',
-                disabled: planId === PLAN_IDS.TIER_1,
+                disabled,
               },
               {
                 to: '/data-mapping/data-objects',
                 textId: 'menu.data',
                 textDefault: 'Data objects',
-                disabled: planId === PLAN_IDS.TIER_1,
+                disabled,
               },
               {
                 to: '/data-mapping/data-sources',
                 textId: 'menu.data',
                 textDefault: 'Data sources',
-                disabled: planId === PLAN_IDS.TIER_1,
+                disabled,
               },
             ],
           },
@@ -126,10 +128,15 @@ export default function Layout({
                 to: '/settings/company',
               },
               {
+                textId: 'menu.company-billing',
+                textDefault: 'Billing',
+                to: '/settings/billing',
+              },
+              {
                 textId: 'menu.privacy-settings',
                 textDefault: 'Privacy Policy',
                 to: '/settings/privacy',
-                disabled: planId === PLAN_IDS.TIER_1,
+                disabled,
               },
               {
                 textId: 'menu.developers-settings',
@@ -226,4 +233,5 @@ Layout.propTypes = {
   startTour: func.isRequired,
   tourEnded: bool,
   tourOpen: bool,
+  planId: string.isRequired,
 };

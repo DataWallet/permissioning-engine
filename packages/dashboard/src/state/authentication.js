@@ -4,7 +4,6 @@ import {createContainer} from 'unstated-next';
 import fetch from '../services/fetch';
 
 const KEY = 'D.A.S.H.B.O.A.R.D/session';
-const FIRST_LOGIN_KEY = 'D.A.S.H.B.O.A.R.D/firstLogin';
 function readSession() {
   try {
     const token = JSON.parse(localStorage.getItem(KEY));
@@ -28,34 +27,12 @@ function clearSession() {
   localStorage.removeItem(KEY);
 }
 
-function readFirstLogin() {
-  try {
-    const value = JSON.parse(localStorage.getItem(FIRST_LOGIN_KEY));
-    if (value !== null) {
-      return value;
-    }
-    return true;
-  } catch (e) {
-    return true;
-  }
-}
-
-function setLocalFirstLogin(value) {
-  localStorage.setItem(FIRST_LOGIN_KEY, JSON.stringify(value));
-}
-
 export function useAuthentication() {
   const localSession = readSession();
-  const localFirstLogin = readFirstLogin();
-  if (localFirstLogin) {
-    setLocalFirstLogin(false);
-  }
-
   const [session, setSession] = useState(localSession);
   const [authenticated, setAuthenticated] = useState(Boolean(localSession));
   const [authenticating, setAuthenticating] = useState(false);
   const [authenticationError, setAuthenticationError] = useState(null);
-  const [firstLogin, setFirstLogin] = useState(localFirstLogin);
 
   const logout = useCallback(error => {
     setSession(null);
@@ -129,7 +106,7 @@ export function useAuthentication() {
     }
   }, []);
 
-  const getEmailWithToken = useCallback(async token => {
+  const getEmailWithResetPasswordToken = useCallback(async token => {
     const response = await fetch(`auth/email/${token}`);
 
     if (!response.ok) {
@@ -167,8 +144,8 @@ export function useAuthentication() {
       const {error} = await response.json();
       throw new Error(error);
     }
-    const email = await response.json();
-    return email;
+    const info = await response.json();
+    return info;
   }, []);
 
   const onJoinWithToken = useCallback(async ({token, password, name}) => {
@@ -223,12 +200,10 @@ export function useAuthentication() {
     register,
     fetch: authenticatedFetch,
     requestEmailResetLink,
-    getEmailWithToken,
+    getEmailWithResetPasswordToken,
     resetPasswordWithToken,
     getInfoWithToken,
     onJoinWithToken,
-    firstLogin,
-    setFirstLogin,
   };
 }
 

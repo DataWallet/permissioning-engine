@@ -1,0 +1,798 @@
+import React, {useState, useEffect, useCallback} from 'react';
+import * as R from 'ramda';
+import PropTypes from 'prop-types';
+import {Box, Tabs, Text, Heading, Markdown} from 'grommet';
+import capitalize from 'lodash/capitalize';
+
+import {PLAN_IDS} from '@datawallet/constants/ccpa';
+
+import {DOMAIN} from '@datawallet/constants/urls';
+import FormattedText from '../../formatted-text';
+import Toggle from '../../toggle';
+import {TabWrapper, Tab} from '../../tabs';
+import CardForm from './card-form';
+import AccountForm from './bank-account-form';
+import ProBadge from '../pro-badge';
+import CheckBox from '../../check-box';
+import Spinner from '../../spinner';
+import AnimatedCheckmark from '../../animated-checkmark';
+import Button from '../../button';
+import ReviewCardData from './review-card-data';
+import ReviewAccountData from './review-bank-account-data';
+import ExternalLink from '../../external-link';
+
+const TEST_ID = 'checkout';
+
+const formatter = Intl.NumberFormat('en-US');
+function SelectTiers({
+  activePlanId,
+  onSelectPlanName,
+  onChangePeriod,
+  planName,
+  planPeriod,
+  plans,
+}) {
+  const periodWord = planPeriod === 'yearly' ? 'ANNUALLY' : 'MONTHLY';
+  const essentialPlan = plans[`${PLAN_IDS.TIER_1}_${planPeriod}`];
+  const professionalPlan = plans[`${PLAN_IDS.TIER_2}_${planPeriod}`];
+  return (
+    <Box pad={{horizontal: 'large'}} gap="medium">
+      <Box direction="row" align="center" justify="center" gap="medium">
+        <Text>Monthly</Text>
+        <Toggle
+          checked={planPeriod === 'yearly'}
+          onChange={() =>
+            onChangePeriod(planPeriod === 'yearly' ? 'monthly' : 'yearly')
+          }
+        />
+        <Text>Yearly</Text>
+      </Box>
+      <Box direction="row" gap="large">
+        <Box
+          basis="50%"
+          focusIndicator={false}
+          onClick={() => onSelectPlanName(PLAN_IDS.TIER_1)}
+          background={planName === PLAN_IDS.TIER_1 ? 'light-3' : 'transparent'}
+          border={{
+            color: planName === PLAN_IDS.TIER_1 ? 'primary' : 'transparent',
+            size: '2px',
+          }}
+          round="small"
+          pad="medium"
+        >
+          <Box direction="row" gap="medium" align="center">
+            <Text>Essentials</Text>
+            {activePlanId === essentialPlan.id && <ProBadge text="ACTIVE" />}
+          </Box>
+          <Box gap="small" pad={{top: 'medium'}}>
+            <Text>
+              ${formatter.format(essentialPlan.monthlyCost)}/month
+              <Text color="dark-2">
+                <i>
+                  {' '}
+                  (${formatter.format(essentialPlan.monthlyCost * 12)}/year)
+                </i>
+              </Text>
+            </Text>
+            <Text>BILLED {periodWord}</Text>
+          </Box>
+        </Box>
+        <Box
+          basis="50%"
+          focusIndicator={false}
+          // NOTE: reenable this
+          // onClick={() => onSelectPlanName(PLAN_IDS.TIER_2)}
+          // background={planName === PLAN_IDS.TIER_2 ? 'light-3' : 'transparent'}
+          border={{
+            color: planName === PLAN_IDS.TIER_2 ? 'primary' : 'transparent',
+            size: '2px',
+          }}
+          round="small"
+          pad="medium"
+        >
+          <Box direction="row" gap="medium" align="center">
+            <Text color="dark-2">Professional</Text>
+            {/* NOTE: remove this */}
+            <ProBadge text="COMING SOON" />
+            {activePlanId === professionalPlan.id && <ProBadge text="ACTIVE" />}
+          </Box>
+          <Box gap="small" pad={{top: 'medium'}}>
+            <Text color="dark-2">
+              ${formatter.format(professionalPlan.monthlyCost)}/month
+              <Text color="dark-2">
+                <i>
+                  {' '}
+                  (${formatter.format(professionalPlan.monthlyCost * 12)}/year)
+                </i>
+              </Text>
+            </Text>
+            <Text color="dark-2">BILLED {periodWord}</Text>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+  );
+}
+
+export const PlanProp = {
+  id: PropTypes.string,
+  monthlyCost: PropTypes.number,
+};
+
+SelectTiers.propTypes = {
+  activePlanId: PropTypes.string.isRequired,
+  onSelectPlanName: PropTypes.func.isRequired,
+  onChangePeriod: PropTypes.func.isRequired,
+  planName: PropTypes.string.isRequired,
+  planPeriod: PropTypes.string.isRequired,
+  plans: PropTypes.shape({
+    essentials_monthly: PropTypes.shape(PlanProp),
+    essentials_yearly: PropTypes.shape(PlanProp),
+    professional_monthly: PropTypes.shape(PlanProp),
+    professional_yearly: PropTypes.shape(PlanProp),
+  }).isRequired,
+};
+
+export const PAYMENT_TYPES = {
+  CARD: 'card',
+  BANK: 'bank',
+};
+
+export const CHOOSE_PLAN = 1;
+export const CHOOSE_PAYMENT_AND_FILL = 2;
+export const REVIEW_PLAN_AND_PAYMENT = 3;
+export const PAYMENT_SCREEN = 4;
+
+const STEPS = [
+  CHOOSE_PLAN,
+  CHOOSE_PAYMENT_AND_FILL,
+  REVIEW_PLAN_AND_PAYMENT,
+  PAYMENT_SCREEN,
+];
+
+function stepToTitle(step, paymentMethod) {
+  switch (step) {
+    case CHOOSE_PLAN:
+      return 'Choose a Plan';
+    case CHOOSE_PAYMENT_AND_FILL:
+      if (paymentMethod === PAYMENT_TYPES.CARD)
+        return 'Enter your Credit Card information';
+      return 'Enter your Bank Account information';
+    case REVIEW_PLAN_AND_PAYMENT:
+      return 'Review';
+    case PAYMENT_SCREEN:
+      return 'Subscription confirmation';
+    default:
+      return '';
+  }
+}
+
+const PAYMENT_STATUSES = {
+  SUCCESS: 'success',
+  ERROR: 'error',
+  PENDING: 'pending',
+};
+
+function stepToContinueButtonText(
+  step,
+  {previousPlanId, newPlanId, paymentState},
+) {
+  switch (step) {
+    case CHOOSE_PLAN:
+      return 'Choose';
+    case CHOOSE_PAYMENT_AND_FILL:
+      return 'Continue';
+    case REVIEW_PLAN_AND_PAYMENT:
+      if (!previousPlanId) {
+        return 'Confirm & Pay';
+      }
+      if (newPlanId === previousPlanId) {
+        return 'Update payment method';
+      }
+      return 'Update plan';
+    case PAYMENT_SCREEN:
+      if (paymentState.status === PAYMENT_STATUSES.PENDING) {
+        return 'Processing';
+      }
+      return 'Close';
+    default:
+      return '';
+  }
+}
+
+const TermsAndPrivacyLink = p => (
+  <Text color="primary">
+    <ExternalLink {...p} color="primary" />
+  </Text>
+);
+
+/* eslint-disable react/prop-types */
+function ChoosePaymentAndFill({
+  selectedPaymentType,
+  onSelectPaymentType,
+  cardState,
+  onCardChange,
+  bankState,
+  onBankStateChange,
+}) {
+  return (
+    <>
+      <TabWrapper>
+        <Tabs
+          justify="start"
+          activeIndex={selectedPaymentType === PAYMENT_TYPES.CARD ? 0 : 1}
+          onActive={i =>
+            onSelectPaymentType(
+              i === 0 ? PAYMENT_TYPES.CARD : PAYMENT_TYPES.BANK,
+            )
+          }
+        >
+          <Tab
+            plain
+            title={
+              <Box
+                pad={{top: 'medium'}}
+                direction="row"
+                gap="small"
+                align="center"
+              >
+                Credit Card
+              </Box>
+            }
+          >
+            <Box
+              border={{side: 'top', color: 'light-3'}}
+              style={{position: 'relative'}}
+              pad="medium"
+            >
+              <CardForm onChange={onCardChange} cardState={cardState} />
+            </Box>
+          </Tab>
+          <Tab
+            plain
+            title={
+              <Box
+                pad={{top: 'medium'}}
+                direction="row"
+                gap="small"
+                align="center"
+              >
+                Bank Account
+              </Box>
+            }
+          >
+            <Box
+              border={{side: 'top', color: 'light-3'}}
+              style={{position: 'relative'}}
+            >
+              <AccountForm
+                bankState={bankState}
+                onBankStateChange={onBankStateChange}
+              />
+            </Box>
+          </Tab>
+        </Tabs>
+      </TabWrapper>
+      <Box pad={{top: 'xlarge', horizontal: 'large'}}>
+        <FormattedText
+          defaultMessage="You will not be charged yet."
+          id="settings.billing.disclaimer-no-charge"
+          color="dark-2"
+        />
+      </Box>
+    </>
+  );
+}
+/* eslint-enable react/prop-types */
+
+/* eslint-disable react/prop-types */
+function ReviewPlanAndPayment({
+  activePlanId,
+  selectedPaymentType,
+  selectedPlanName,
+  plan,
+  periodWord,
+  confirmedTermsAndConditions,
+  onConfirmedTermsAndConditionsChange,
+  paymentMethod,
+  source,
+}) {
+  return (
+    <Box
+      border={{side: 'top', color: 'light-3'}}
+      pad={{
+        horizontal: 'large',
+        top: 'large',
+      }}
+    >
+      <Heading level="2">Verify your information</Heading>
+      <Box align="stretch">
+        <Box flex>
+          <Box pad="medium" gap="small">
+            <Box pad={{bottom: 'medium'}}>
+              <Text size="large">Selected payment method</Text>
+            </Box>
+            {selectedPaymentType === PAYMENT_TYPES.CARD ? (
+              <ReviewCardData
+                lastFourDigits={paymentMethod.card.last4}
+                expirationMonth={paymentMethod.card.exp_month}
+                expirationYear={paymentMethod.card.exp_year}
+              />
+            ) : (
+              <ReviewAccountData
+                last4={source.last4}
+                bankName={source.bankName}
+              />
+            )}
+          </Box>
+        </Box>
+        <Box flex border={{side: 'top', color: 'light-2'}}>
+          <Box round="small" pad="medium" gap="small">
+            <Box pad={{bottom: 'medium'}}>
+              <Text size="large">Selected plan</Text>
+            </Box>
+            <Text>
+              <Text>Plan name: </Text>
+              <Text weight={500}>{capitalize(selectedPlanName)}</Text>
+            </Text>
+            <Text>
+              <Text>Price: </Text>
+              <Text weight={500}>${plan.monthlyCost}/month</Text>{' '}
+              <Text color="dark-2">
+                <i>(${formatter.format(plan.monthlyCost * 12)}/year)</i>
+              </Text>
+            </Text>
+            <Text>
+              <Text>Billing period: </Text>
+              <Text weight={500}>BILLED {periodWord}</Text>
+            </Text>
+          </Box>
+        </Box>
+      </Box>
+      <Box
+        direction="row"
+        pad={{top: 'large', bottom: 'medium'}}
+        gap="medium"
+        align="center"
+      >
+        <CheckBox
+          checked={confirmedTermsAndConditions}
+          color="primary"
+          onChange={() => onConfirmedTermsAndConditionsChange(b => !b)}
+          size="32px"
+        />
+        <FormattedText
+          id="settings.billing.confirm-terms-and-conditions"
+          defaultMessage={`I agree to the Datawallet [Terms of Service]({termsUrl}) and [Privacy Policy]({privacyUrl}).`}
+          as={Markdown}
+          values={{
+            termsUrl: `https://${DOMAIN}/terms`,
+            privacyUrl: `https://${DOMAIN}/privacy`,
+          }}
+          components={{
+            a: TermsAndPrivacyLink,
+          }}
+        />
+      </Box>
+      {activePlanId !== plan.id && (
+        <Box pad={{bottom: 'medium'}}>
+          {/*
+            TODO: explains the proration mechanism to the user. For now we're
+            only changing from TIER_1_MONTHLY to TIER_1_YEARLY and vice-versa, so
+            it's the easy case (cancel immediately + start new sub)
+          */}
+          <i>
+            <FormattedText
+              id="settings.billing.disclaimer"
+              defaultMessage={`Upon clicking the "Update plan" button, you will be invoiced immediately for the usage of your current plan. A new subscription for the new plan will be created at the same instant.`}
+            />
+          </i>
+        </Box>
+      )}
+    </Box>
+  );
+}
+/* eslint-enable react/prop-types */
+
+/* eslint-disable react/prop-types */
+function PaymentScreen({paymentState}) {
+  if (paymentState.status === PAYMENT_STATUSES.PENDING) {
+    return (
+      <Box align="center" pad="xlarge" justify="center">
+        <Spinner color="primary" size="48px" />
+      </Box>
+    );
+  }
+  if (paymentState.status === PAYMENT_STATUSES.ERROR) {
+    return (
+      <Box align="center" pad="xlarge" justify="center" gap="large">
+        <FormattedText
+          id="settings.billing.payment-error-message"
+          defaultMessage="Something went wrong. You were **not** charged."
+          as={Markdown}
+        />
+        <Text>(Error: {paymentState.error})</Text>
+      </Box>
+    );
+  }
+
+  return (
+    <Box align="center" pad="xlarge" justify="center" gap="large">
+      <AnimatedCheckmark size="128px" />
+      <Box align="center" gap="large">
+        <FormattedText
+          id="settings.billing.payment-success-message"
+          size="large"
+          defaultMessage="Your transaction was completed successfully."
+        />
+        <FormattedText
+          id="settings.billing.payment-transaction-id"
+          defaultMessage="You may now use the Datawallet CCPA compliance dashboard and receive incoming Data Subject Requests."
+          textAlign="center"
+          values={{result: JSON.stringify(paymentState.result)}}
+        />
+      </Box>
+    </Box>
+  );
+}
+/* eslint-enable react/prop-types */
+
+/* eslint-disable react/prop-types */
+function StepBody({
+  activePlanId,
+  cardState,
+  bankState,
+  confirmedTermsAndConditions,
+  currentStep,
+  paymentState,
+  paymentType,
+  plans,
+  selectedPlanName,
+  selectedPlanPeriod,
+  setCardState,
+  setBankState,
+  setConfirmedTermsAndConditions,
+  setPaymentType,
+  setSelectedPlanName,
+  setSelectedPlanPeriod,
+}) {
+  if (currentStep === CHOOSE_PLAN) {
+    return (
+      <Box border={{side: 'top', color: 'light-3'}}>
+        <SelectTiers
+          activePlanId={activePlanId}
+          planName={selectedPlanName}
+          planPeriod={selectedPlanPeriod}
+          onSelectPlanName={setSelectedPlanName}
+          onChangePeriod={setSelectedPlanPeriod}
+          plans={plans}
+        />
+      </Box>
+    );
+  }
+
+  if (currentStep === CHOOSE_PAYMENT_AND_FILL) {
+    return (
+      <Box border={{side: 'top', color: 'light-3'}}>
+        <ChoosePaymentAndFill
+          selectedPaymentType={paymentType}
+          onSelectPaymentType={setPaymentType}
+          cardState={cardState}
+          onCardChange={setCardState}
+          bankState={bankState}
+          onBankStateChange={setBankState}
+        />
+      </Box>
+    );
+  }
+
+  if (currentStep === REVIEW_PLAN_AND_PAYMENT) {
+    const periodWord = selectedPlanPeriod === 'yearly' ? 'ANNUALLY' : 'MONTHLY';
+    const plan = plans[`${selectedPlanName}_${selectedPlanPeriod}`];
+
+    return (
+      <ReviewPlanAndPayment
+        activePlanId={activePlanId}
+        selectedPlanName={selectedPlanName}
+        plan={plan}
+        periodWord={periodWord}
+        confirmedTermsAndConditions={confirmedTermsAndConditions}
+        onConfirmedTermsAndConditionsChange={setConfirmedTermsAndConditions}
+        selectedPaymentType={paymentType}
+        paymentMethod={cardState.paymentMethod}
+        source={bankState.source}
+      />
+    );
+  }
+
+  if (currentStep === PAYMENT_SCREEN) {
+    return <PaymentScreen paymentState={paymentState} />;
+  }
+
+  return null;
+}
+/* eslint-enable react/prop-types */
+
+const INITIAL_CARD_STATE = {
+  complete: false,
+  error: null,
+  pending: false,
+  paymentMethod: null,
+};
+
+const INITIAL_BANK_STATE = {
+  complete: false,
+  errored: false,
+  pending: false,
+  publicToken: null,
+  accountId: null,
+  source: null,
+};
+
+function Checkout({
+  subscription,
+  plans,
+  onCheckout,
+  onClose,
+  allSteps,
+  paymentMethods,
+  sources,
+}) {
+  let defaultPlanName = PLAN_IDS.TIER_1;
+  let defaultPlanPeriod = 'yearly';
+  if (subscription) {
+    const entry = Object.entries(plans).find(
+      ([, plan]) => plan.id === subscription.planId,
+    );
+    [defaultPlanName, defaultPlanPeriod] = entry[0].split('_');
+  }
+
+  const [selectedPlanName, setSelectedPlanName] = useState(defaultPlanName);
+  const [selectedPlanPeriod, setSelectedPlanPeriod] = useState(
+    defaultPlanPeriod,
+  );
+  const selectedPlan = plans[`${selectedPlanName}_${selectedPlanPeriod}`];
+
+  let initialPaymentType;
+  if (paymentMethods && paymentMethods[0]) {
+    initialPaymentType = PAYMENT_TYPES.CARD;
+  } else if (sources && sources[0]) {
+    initialPaymentType = PAYMENT_TYPES.BANK;
+  } else {
+    initialPaymentType = PAYMENT_TYPES.CARD;
+  }
+
+  const [paymentType, setPaymentType] = useState(initialPaymentType);
+  const [currentStep, setCurrentStep] = useState(allSteps[0]);
+  const [
+    confirmedTermsAndConditions,
+    setConfirmedTermsAndConditions,
+  ] = useState(false);
+  const [paymentState, setPaymentState] = useState({
+    status: PAYMENT_STATUSES.PENDING,
+    error: null,
+    result: null,
+  });
+  const fullPlanName = `${selectedPlanName}_${selectedPlanPeriod}`;
+  const [cardState, setCardState] = useState({
+    ...INITIAL_CARD_STATE,
+    paymentMethod: paymentMethods && paymentMethods[0],
+  });
+  const [bankState, setBankState] = useState({
+    ...INITIAL_BANK_STATE,
+    source: sources && sources[0],
+  });
+
+  useEffect(() => {
+    if (!cardState.paymentMethod && paymentMethods.length) {
+      setCardState({
+        ...INITIAL_CARD_STATE,
+        paymentMethod: paymentMethods && paymentMethods[0],
+      });
+      setPaymentType(PAYMENT_TYPES.CARD);
+    }
+  }, [cardState.paymentMethod, paymentMethods]);
+
+  useEffect(() => {
+    if (!bankState.source && sources.length) {
+      setBankState({
+        ...INITIAL_CARD_STATE,
+        source: sources && sources[0],
+      });
+      setPaymentType(PAYMENT_TYPES.BANK);
+    }
+  }, [bankState.source, sources]);
+
+  const handlePayClick = useCallback(async () => {
+    if (!confirmedTermsAndConditions) {
+      return;
+    }
+
+    setPaymentState({
+      status: PAYMENT_STATUSES.PENDING,
+      error: null,
+      result: null,
+    });
+    setCurrentStep(PAYMENT_SCREEN);
+
+    try {
+      const result = await onCheckout({
+        paymentType,
+        data: paymentType === PAYMENT_TYPES.CARD ? cardState : bankState,
+        planName: fullPlanName,
+        plan: plans[fullPlanName],
+      });
+
+      setPaymentState({
+        status: PAYMENT_STATUSES.SUCCESS,
+        error: null,
+        result,
+      });
+    } catch (err) {
+      setPaymentState({
+        status: PAYMENT_STATUSES.ERROR,
+        error: err.message,
+      });
+    }
+  }, [
+    bankState,
+    cardState,
+    confirmedTermsAndConditions,
+    fullPlanName,
+    onCheckout,
+    paymentType,
+    plans,
+  ]);
+
+  const currentStepIndex = allSteps.indexOf(currentStep);
+  function handleStepChange(direction) {
+    if (direction === 'next') {
+      if (currentStep === REVIEW_PLAN_AND_PAYMENT) {
+        handlePayClick();
+      } else if (currentStep === PAYMENT_SCREEN) {
+        onClose();
+      } else {
+        setCurrentStep(allSteps[currentStepIndex + 1]);
+      }
+    } else if (direction === 'prev') {
+      if (currentStep === CHOOSE_PLAN) {
+        onClose();
+      } else if (currentStep === PAYMENT_SCREEN) {
+        setCurrentStep(allSteps[0]);
+      } else if (currentStepIndex === 0) {
+        onClose();
+      } else {
+        setCurrentStep(allSteps[currentStepIndex - 1]);
+      }
+    }
+  }
+
+  useEffect(() => {
+    setConfirmedTermsAndConditions(false);
+  }, [currentStep]);
+
+  let canContinue = false;
+  const isUnpaid = !paymentMethods.length && !sources.length;
+  if (currentStep === CHOOSE_PLAN) {
+    const hasSelectedPlan = Boolean(selectedPlanName && selectedPlanPeriod);
+    const isDifferentPlan =
+      !subscription || subscription.planId !== plans[fullPlanName].id;
+
+    canContinue = hasSelectedPlan && (isUnpaid || isDifferentPlan);
+  } else if (currentStep === CHOOSE_PAYMENT_AND_FILL) {
+    canContinue = Boolean(
+      paymentType === PAYMENT_TYPES.CARD
+        ? cardState.complete
+        : bankState.complete,
+    );
+  } else if (currentStep === REVIEW_PLAN_AND_PAYMENT) {
+    canContinue = confirmedTermsAndConditions;
+  } else if (currentStep === PAYMENT_SCREEN) {
+    canContinue = paymentState.status !== PAYMENT_STATUSES.PENDING;
+  }
+
+  return (
+    <Box>
+      <Box
+        pad={{horizontal: 'large', bottom: 'small'}}
+        direction="row"
+        justify="between"
+        flex={{shrink: 0}}
+      >
+        <Text size="large">{`${currentStepIndex + 1}. ${stepToTitle(
+          currentStep,
+          paymentType,
+        )}`}</Text>
+      </Box>
+      <StepBody
+        activePlanId={R.prop('planId', subscription)}
+        cardState={cardState}
+        bankState={bankState}
+        confirmedTermsAndConditions={confirmedTermsAndConditions}
+        currentStep={currentStep}
+        paymentState={paymentState}
+        paymentType={paymentType}
+        plans={plans}
+        selectedPlanName={selectedPlanName}
+        selectedPlanPeriod={selectedPlanPeriod}
+        setCardState={setCardState}
+        setBankState={setBankState}
+        setConfirmedTermsAndConditions={setConfirmedTermsAndConditions}
+        setPaymentType={setPaymentType}
+        setSelectedPlanName={setSelectedPlanName}
+        setSelectedPlanPeriod={setSelectedPlanPeriod}
+      />
+      <Box
+        border={{side: 'top', color: 'light-3'}}
+        pad={{horizontal: 'large', bottom: 'large'}}
+        margin={{top: 'small'}}
+      >
+        <Box
+          direction="row"
+          pad={{top: 'medium'}}
+          align="center"
+          justify="between"
+        >
+          <Button
+            style={{minWidth: '160px'}}
+            pad={{horizontal: 'large'}}
+            outline
+            disabled={currentStep === PAYMENT_SCREEN}
+            label={
+              <Text color="dark-2" size="large">
+                {currentStepIndex > 0 ? 'Back' : 'Cancel'}
+              </Text>
+            }
+            testId={`${TEST_ID}-cancel-btn`}
+            onClick={() => handleStepChange('prev')}
+          />
+          <Button
+            disabled={!canContinue}
+            style={{minWidth: '160px'}}
+            pad={{horizontal: 'large'}}
+            onClick={() => handleStepChange('next')}
+            background="primary"
+            label={
+              <Text color="light-1" size="large">
+                {stepToContinueButtonText(currentStep, {
+                  previousPlanId: isUnpaid
+                    ? null
+                    : R.prop('planId', subscription),
+                  newPlanId: selectedPlan.id,
+                  paymentState,
+                })}
+              </Text>
+            }
+            testId={`${TEST_ID}-confirm-btn`}
+          />
+        </Box>
+      </Box>
+    </Box>
+  );
+}
+
+Checkout.defaultProps = {
+  subscription: null,
+  allSteps: STEPS,
+  paymentMethods: [],
+  sources: [],
+};
+
+Checkout.propTypes = {
+  subscription: PropTypes.shape({
+    planId: PropTypes.string,
+  }),
+  onCheckout: PropTypes.func.isRequired,
+  onClose: PropTypes.func.isRequired,
+  plans: PropTypes.shape({
+    essentials_monthly: PropTypes.shape(PlanProp),
+    essentials_yearly: PropTypes.shape(PlanProp),
+    professional_monthly: PropTypes.shape(PlanProp),
+    professional_yearly: PropTypes.shape(PlanProp),
+  }).isRequired,
+  allSteps: PropTypes.arrayOf(PropTypes.oneOf(STEPS)),
+  paymentMethods: PropTypes.arrayOf(PropTypes.object),
+  sources: PropTypes.arrayOf(PropTypes.object),
+};
+
+export default Checkout;

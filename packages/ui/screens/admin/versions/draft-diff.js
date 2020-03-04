@@ -262,7 +262,7 @@ export default function Diff({
           renderHeader={() => (
             <FormattedText
               size="xxlarge"
-              weight="500"
+              weight={500}
               margin={{bottom: 'xsmall'}}
               id="deploy-modal-header"
               defaultMessage="Confirm with password"

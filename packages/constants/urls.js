@@ -61,6 +61,12 @@ export const ADMIN_SERVICE_URL = buildWellKnownURL(
   'admin-backend',
 );
 
+export const STRIPE_SERVICE_URL = buildWellKnownURL(
+  'STRIPE_SERVICE_URL',
+  5003,
+  'stripe-backend',
+);
+
 // todo: idk another way than ngrok for local testing
 export const WEBHOOK_URL = isDev
   ? 'https://a536715b.eu.ngrok.io'

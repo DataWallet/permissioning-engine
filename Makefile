@@ -64,7 +64,7 @@ integration-test: deps
 ci-coverage: deps
 	docker-compose up -d
 	sleep 3
-	node -r esm scripts/coverage.js
+	CI=true node -r esm scripts/coverage.js
 	docker-compose down -v
 
 # -----------------------------------------------------------------------------
@@ -190,7 +190,7 @@ all-services: deps initialize-database
 		--scope=@datawallet/data-upload-service \
 		--scope=@datawallet/admin-service \
 		--scope=@datawallet/request-service \
-		--scope=@datawallet/watcher-lambda
+		--scope=@datawallet/stripe-service
 
 test-all-builds: deps
 	yarn webpack --config ./webpack.config.prod.js
@@ -275,6 +275,7 @@ endif
 create-test-draft: deps
 	node -r esm scripts/demo-data
 
-.PHONY: create-cosmos-roles
-create-cosmos-roles:
-	node -r esm scripts/demo-roles
+
+.PHONY: stripe-sync
+stripe-sync: deps
+	lerna run --stream --scope=@datawallet/stripe-service sync

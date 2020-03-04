@@ -130,7 +130,7 @@ export default function DataBox({
             <Box>
               <FormattedText
                 size="xxlarge"
-                weight="500"
+                weight={500}
                 margin={{bottom: 'xsmall'}}
                 id="delete-confirmation.title"
                 defaultMessage="Warning!"
@@ -141,7 +141,7 @@ export default function DataBox({
             <Box>
               <FormattedText
                 size="large"
-                weight="500"
+                weight={500}
                 color="dark-2"
                 margin={{bottom: 'xsmall'}}
                 id="delete-confirmation.subtitle"

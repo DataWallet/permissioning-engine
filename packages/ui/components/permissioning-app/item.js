@@ -312,7 +312,7 @@ const Item = ({
             renderHeader={() => (
               <FormattedText
                 size="xxlarge"
-                weight="500"
+                weight={500}
                 margin={{bottom: 'xsmall'}}
                 id="warning"
                 defaultMessage="Warning!"

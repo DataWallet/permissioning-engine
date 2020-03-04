@@ -11,7 +11,7 @@ const cosmosRestUrl = process.argv[3];
   }
 
   const company = await createCompanyWithId({
-    id: '00000000-0000-0000-0000-000000000000',
+    id: process.env.COMPANY_ID || '00000000-0000-0000-0000-000000000000',
     name: companyName,
   });
   await send(NewCompany.serialize({id: company.id, cosmosRestUrl}));

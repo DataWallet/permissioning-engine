@@ -1,8 +1,9 @@
-import {useState, useCallback} from 'react';
+import {useState, useCallback, useEffect} from 'react';
 import {createContainer} from 'unstated-next';
 import Authentication from './authentication';
 
 const PAGES_KEY = 'D.A.S.H.B.O.A.R.D/pages';
+const FIRST_LOGIN_KEY = 'D.A.S.H.B.O.A.R.D/firstLogin';
 function hasViewedPage(page) {
   const hasViewed = JSON.parse(localStorage.getItem(`${PAGES_KEY}/${page}`));
   if (hasViewed) {
@@ -11,13 +12,20 @@ function hasViewedPage(page) {
 
   return false;
 }
-
 function viewPage(page) {
   if (hasViewedPage(page)) {
     return;
   }
   localStorage.setItem(`${PAGES_KEY}/${page}`, Date.now());
 }
+
+function readFirstLogin() {
+  return !localStorage.getItem(FIRST_LOGIN_KEY);
+}
+function setLocalFirstLogin() {
+  localStorage.setItem(FIRST_LOGIN_KEY, false);
+}
+
 export function useUser() {
   const {fetch, logout} = Authentication.useContainer();
   const [user, setUser] = useState(null);
@@ -25,6 +33,12 @@ export function useUser() {
   const [hasViewedDevelopersPage, setHasViewedDeveloperPage] = useState(
     hasViewedPage('developers'),
   );
+  const [firstLogin, setFirstLogin] = useState(readFirstLogin());
+  useEffect(() => {
+    if (!firstLogin) {
+      setLocalFirstLogin();
+    }
+  }, [firstLogin]);
 
   const viewDevelopersPage = () => {
     viewPage('developers');
@@ -74,6 +88,8 @@ export function useUser() {
 
     hasViewedDevelopersPage,
     viewDevelopersPage,
+    firstLogin,
+    setFirstLogin,
   };
 }
 

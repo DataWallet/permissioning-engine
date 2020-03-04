@@ -1,12 +1,12 @@
-import React, {useState} from 'react';
-import {Redirect, Route, useParams, useHistory} from 'react-router-dom';
-import {Box, Tabs, Tab} from 'grommet';
-import styled from 'styled-components';
-import {shape, oneOf, string} from 'prop-types';
+import React, {useState, useEffect} from 'react';
+import {Route, useParams, useHistory} from 'react-router-dom';
+import {Box, Tabs} from 'grommet';
+import {shape, string} from 'prop-types';
 import clamp from 'lodash/clamp';
 import capitalize from 'lodash/capitalize';
-import {PLAN_IDS} from '@datawallet/constants/ccpa';
+import {PLAN_IDS, getTierFromPlanId} from '@datawallet/constants/ccpa';
 
+import {Tab, TabWrapper} from '../../../components/tabs';
 import RoundedBox from '../../../components/rounded-box';
 import FormattedText from '../../../components/formatted-text';
 import Content from '../../../components/dashboard/content';
@@ -15,62 +15,24 @@ import ProBadge from '../../../components/dashboard/pro-badge';
 import CCPASnippet from './snippet';
 import Credentials from './credentials';
 
-function propsToAttrs({active, disabled}) {
-  if (disabled) {
-    return {
-      color: 'dark-3',
-    };
-  }
-  if (active) {
-    return {
-      color: 'primary',
-    };
-  }
-  return {
-    color: 'dark-2',
-  };
-}
-
-const CustomTab = styled(Tab).attrs(propsToAttrs)`
-  width: max-content;
-  text-align: center;
-  &::after {
-    content: '';
-    height: 2px;
-    background: ${props => props.theme.global.colors.primary};
-    display: block;
-    margin-top: 12px;
-    will-change: transform;
-    transform: scaleX(${props => (props.active ? '1' : '0')});
-    transition: transform 0.15s ease-in-out 0s;
-  }
-
-  &:hover {
-    color: ${props =>
-      props.disabled ? null : props.theme.global.colors.primary};
-  }
-`;
-
-const StyledBox = styled(Box)`
-  [role='tablist'] > :first-child {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    padding: 0 36px;
-  }
-  [role='tab'] {
-    margin-right: 1rem;
-    opacity: 1;
-  }
-`;
-
-function Body({company}) {
+function Body({company, planId}) {
   const params = useParams();
   const history = useHistory();
   const tabs = ['snippet', 'credentials'];
-  const locationIndex = tabs.findIndex(([tab]) => tab === params.tab);
+  const locationIndex = tabs.findIndex(tab => tab === params.tab);
   const [activeIndex, setActiveIndex] = useState(
     clamp(locationIndex, 0, tabs.length - 1),
   );
+
+  useEffect(() => {
+    const urlIndex = clamp(locationIndex, 0, tabs.length - 1);
+    if (locationIndex === -1) {
+      setActiveIndex(urlIndex);
+      history.push(`/settings/developers/${tabs[urlIndex]}`);
+    } else if (urlIndex !== activeIndex) {
+      setActiveIndex(urlIndex);
+    }
+  }, [activeIndex, history, locationIndex, params, params.tab, tabs]);
 
   function onActive(i) {
     setActiveIndex(i);
@@ -79,15 +41,14 @@ function Body({company}) {
 
   return (
     <Box border={{side: 'top', color: 'light-3'}}>
-      <StyledBox>
+      <TabWrapper>
         <Tabs justify="start" activeIndex={activeIndex} onActive={onActive}>
           {tabs.map(tab => {
             const disabled =
               tab === 'credentials' &&
-              company &&
-              company.planId === PLAN_IDS.TIER_1;
+              getTierFromPlanId(planId) === PLAN_IDS.TIER_1;
             return (
-              <CustomTab
+              <Tab
                 key={tab}
                 plain
                 title={
@@ -108,41 +69,39 @@ function Body({company}) {
                   border={{side: 'top', color: 'light-3'}}
                   style={{position: 'relative'}}
                 >
-                  <Redirect
-                    path="/settings/developers"
-                    exact
-                    to="/settings/developers/snippet"
-                  />
                   <Route
                     path="/settings/developers/snippet"
-                    render={() => <CCPASnippet company={company} />}
+                    render={() => (
+                      <CCPASnippet company={company} planId={planId} />
+                    )}
                   />
                   <Route
                     path="/settings/developers/credentials"
                     render={() => <Credentials company={company} />}
                   />
                 </Box>
-              </CustomTab>
+              </Tab>
             );
           })}
         </Tabs>
-      </StyledBox>
+      </TabWrapper>
     </Box>
   );
 }
 
 Body.defaultProps = {
   company: null,
+  planId: null,
 };
 
 Body.propTypes = {
+  planId: string,
   company: shape({
-    planId: oneOf([PLAN_IDS.TIER_1, PLAN_IDS.TIER_2]),
     id: string,
   }),
 };
 
-function Developers({company}) {
+function Developers({company, planId}) {
   return (
     <Content>
       <RoundedBox
@@ -165,7 +124,7 @@ function Developers({company}) {
             />
           </Box>
         )}
-        render={() => <Body company={company} />}
+        render={() => <Body company={company} planId={planId} />}
       />
     </Content>
   );

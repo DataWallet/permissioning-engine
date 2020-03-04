@@ -1,0 +1,68 @@
+{
+  "name": "@datawallet/stripe-service",
+  "version": "0.0.0",
+  "description": "Now I’m the model of a modern major general / The venerated Virginian veteran whose men are all / Lining up, to put me up on a pedestal / Writin’ letters to relatives / Embellishin’ my elegance and eloquence / But the elephant is in the room / The truth is in ya face when ya hear the British cannons go / BOOM",
+  "keywords": [],
+  "author": "Nicolas Brugneaux <nicolas.brugneaux@gmail.com>",
+  "license": "ISC",
+  "main": "lib/index.js",
+  "directories": {
+    "lib": "lib",
+    "test": "__tests__"
+  },
+  "files": [
+    "lib"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DataWallet/permissioning-engine.git"
+  },
+  "ava": {
+    "require": [
+      "esm"
+    ],
+    "files": [
+      "__tests__/**/*.test.js"
+    ]
+  },
+  "scripts": {
+    "test": "ava",
+    "test:watch": "ava --watch",
+    "dev": "DEBUG=stripe-service:* nodemon --quiet --watch lib -r esm lib/index.js",
+    "start": "DEBUG=stripe-service:* node -r esm lib/index.js",
+    "sync": "DEBUG=stripe-service:* node -r esm scripts/sync.js"
+  },
+  "bugs": {
+    "url": "https://github.com/DataWallet/permissioning-engine/issues"
+  },
+  "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
+  "dependencies": {
+    "@datawallet/bus-stop": "^0.0.0",
+    "@datawallet/common": "^0.0.0",
+    "@datawallet/constants": "^0.0.0",
+    "body-parser": "^1.19.0",
+    "chalk": "^2.4.2",
+    "cors": "^2.8.5",
+    "debug": "^4.1.1",
+    "dotenv": "^8.0.0",
+    "express": "^4.17.1",
+    "helmet": "^3.20.0",
+    "lodash": "^4.17.15",
+    "morgan": "^1.9.1",
+    "node-fetch": "^2.6.0",
+    "passport": "^0.4.1",
+    "plaid": "^4.7.0",
+    "stripe": "^8.25.0"
+  },
+  "devDependencies": {
+    "@types/stripe": "^7.13.21",
+    "ava": "^2.4.0",
+    "json-schema-faker": "^0.5.0-rc23",
+    "nodemon": "^1.19.1",
+    "nyc": "^15.0.0",
+    "sinon": "^7.5.0"
+  }
+}

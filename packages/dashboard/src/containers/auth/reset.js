@@ -1,14 +1,15 @@
 import React, {useState, useCallback, useEffect} from 'react';
-import {bool, func} from 'prop-types';
 import {useHistory, useParams} from 'react-router-dom';
 import ResetScreen from '@datawallet/ui/screens/admin/auth/reset';
 import Notifications from '../../state/notifications';
+import Authentication from '../../state/authentication';
 
-export default function Reset({
-  getEmailWithResetToken,
-  isAuthenticating,
-  onResetPassword,
-}) {
+export default function Reset() {
+  const {
+    authenticating,
+    resetPasswordWithToken,
+    getEmailWithResetPasswordToken,
+  } = Authentication.useContainer();
   const {notify} = Notifications.useContainer();
   const [email, setEmail] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -18,7 +19,7 @@ export default function Reset({
   const {resetToken} = useParams();
 
   const disabled =
-    isAuthenticating || !newPassword || newPassword !== passwordRepeat;
+    authenticating || !newPassword || newPassword !== passwordRepeat;
 
   const onButtonClick = useCallback(
     async evt => {
@@ -26,7 +27,10 @@ export default function Reset({
       setError(null);
       if (newPassword && newPassword === passwordRepeat) {
         try {
-          await onResetPassword({password: newPassword, token: resetToken});
+          await resetPasswordWithToken({
+            password: newPassword,
+            token: resetToken,
+          });
           // TODO: replace this by redirect to login + show notification
           notify({
             message:
@@ -38,21 +42,21 @@ export default function Reset({
         }
       }
     },
-    [newPassword, passwordRepeat, onResetPassword, resetToken, notify],
+    [newPassword, passwordRepeat, resetPasswordWithToken, resetToken, notify],
   );
 
   useEffect(() => {
     async function fetchEmail() {
       if (!email && resetToken) {
         try {
-          setEmail(await getEmailWithResetToken(resetToken));
+          setEmail(await getEmailWithResetPasswordToken(resetToken));
         } catch (e) {
           redirect('/login');
         }
       }
     }
     fetchEmail();
-  }, [email, getEmailWithResetToken, redirect, resetToken]);
+  }, [email, getEmailWithResetPasswordToken, redirect, resetToken]);
 
   return (
     <ResetScreen
@@ -65,13 +69,7 @@ export default function Reset({
       onButtonClick={onButtonClick}
       onBackToLogin={() => redirect('/login')}
       disabled={disabled}
-      isAuthenticating={isAuthenticating}
+      isAuthenticating={authenticating}
     />
   );
 }
-
-Reset.propTypes = {
-  isAuthenticating: bool.isRequired,
-  onResetPassword: func.isRequired,
-  getEmailWithResetToken: func.isRequired,
-};

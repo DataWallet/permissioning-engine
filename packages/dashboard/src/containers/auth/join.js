@@ -1,98 +1,100 @@
 import React, {useState, useCallback, useEffect} from 'react';
-import {bool, func} from 'prop-types';
 import {useHistory, useParams} from 'react-router-dom';
 import JoinScreen from '@datawallet/ui/screens/admin/auth/join';
 import Notifications from '../../state/notifications';
+import Authentication from '../../state/authentication';
 
-export default function Join({
-  getInfoWithInviteToken,
-  isAuthenticating,
-  onJoin,
-  onLogin,
-}) {
+export default function Join() {
+  const {
+    authenticating,
+    getInfoWithToken,
+    login,
+    onJoinWithToken,
+  } = Authentication.useContainer();
   const {notify} = Notifications.useContainer();
-  const [email, setEmail] = useState('');
-  const [companyName, setCompanyName] = useState('…');
+  const [info, setInfo] = useState({
+    email: '',
+    name: '',
+    companyName: '…',
+    registrationInitialIntent: null,
+    registrationInitialTier: null,
+  });
   const [newPassword, setNewPassword] = useState('');
   const [passwordRepeat, setPasswordRepeat] = useState('');
-  const [name, setName] = useState('');
   const [error, setError] = useState(null);
   const {push: redirect} = useHistory();
   const {inviteToken} = useParams();
 
   const disabled =
-    isAuthenticating || !newPassword || newPassword !== passwordRepeat || !name;
+    authenticating ||
+    !newPassword ||
+    newPassword !== passwordRepeat ||
+    !info.name;
 
   const onButtonClick = useCallback(
     async evt => {
       evt.preventDefault();
       setError(null);
-      if (name && newPassword && newPassword === passwordRepeat) {
+      if (info.name && newPassword && newPassword === passwordRepeat) {
         try {
-          await onJoin({password: newPassword, token: inviteToken, name});
+          await onJoinWithToken({
+            password: newPassword,
+            token: inviteToken,
+            name: info.name,
+          });
           redirect('/login');
           notify({
             message:
               'Your account was created successfully. You will now be automatically logged in.',
             type: 'SUCCESS',
           });
-          await onLogin({email, password: newPassword});
+          await login({email: info.email, password: newPassword});
         } catch (err) {
           setError(err.message);
         }
       }
     },
     [
-      name,
+      info.name,
+      info.email,
       newPassword,
       passwordRepeat,
-      onJoin,
+      onJoinWithToken,
       inviteToken,
       redirect,
       notify,
-      onLogin,
-      email,
+      login,
     ],
   );
 
   useEffect(() => {
     async function fetchEmail() {
-      if (!email && inviteToken) {
+      if (!info.email && inviteToken) {
         try {
-          const info = await getInfoWithInviteToken(inviteToken);
-          setEmail(info.email);
-          setCompanyName(info.companyName);
-          setName(info.name);
+          setInfo(await getInfoWithToken(inviteToken));
         } catch (e) {
           redirect('/login');
         }
       }
     }
     fetchEmail();
-  }, [email, getInfoWithInviteToken, redirect, inviteToken]);
+  }, [redirect, inviteToken, getInfoWithToken, info.email]);
 
   return (
     <JoinScreen
-      companyName={companyName}
+      companyName={info.companyName}
       onButtonClick={onButtonClick}
       onBackToLoginClick={() => redirect('/login')}
-      email={email}
+      email={info.email}
       newPassword={newPassword}
       onChangeNewPassword={setNewPassword}
       passwordRepeat={passwordRepeat}
       onChangePasswordRepeat={setPasswordRepeat}
-      name={name}
-      onChangeName={setName}
+      name={info.name}
+      onChangeName={name => setInfo(prevInfo => ({...prevInfo, name}))}
       error={error}
       disabled={disabled}
-      isAuthenticating={isAuthenticating}
+      isAuthenticating={authenticating}
     />
   );
 }
-
-Join.propTypes = {
-  isAuthenticating: bool.isRequired,
-  onJoin: func.isRequired,
-  onLogin: func.isRequired,
-  getInfoWithInviteToken: func.isRequired,
-};

@@ -10,8 +10,10 @@ import {
 } from '@datawallet/constants/urls';
 import {PERMISSION_DRAFT_DEPLOY} from '@datawallet/common/utils/admin-dashboard-roles';
 import {send} from '@datawallet/bus-stop';
+import {NewCompanyVerified} from '@datawallet/bus-stop/lib/messages/company';
 import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
 import {withTransaction} from '@datawallet/common/node/postgres/query';
+
 import * as strategies from '../strategies';
 import {createJWT, verifyJWT} from '../strategies/jwt';
 import {server, passport as passportConfig} from '../config';
@@ -20,11 +22,13 @@ import {
   verifyPassword,
   requestPasswordResetToken,
   updateUser,
-  getAllByCompanyId as getUsers,
 } from '../models/user';
 import sendEmail from '../services/email';
 import {EMAIL_TYPES} from '../models/user-emails-sent';
-import {findByUserId} from '../models/company';
+import {
+  findByUserId,
+  countUsersById as countUsersByCompanyId,
+} from '../models/company';
 import {getPermissionsByUserId} from '../models/permissions';
 import {activateTokenForUser} from '../models/activation-token';
 
@@ -87,7 +91,7 @@ router.post('/login', async (req, res) => {
     return;
   }
 
-  if (user.confirmToken) {
+  if (!user.activatedAt) {
     res.status(401).json({
       code: 401,
       error: `You must confirm your email in order to login`,
@@ -175,7 +179,7 @@ router.post('/reset', async (req, res) => {
   );
 
   // user was never confirmed before via /join
-  if (user.confirmToken) {
+  if (!user.activatedAt) {
     const {permissions} = await getPermissionsByUserId(user.id);
     const hasPermissionToDeploy = permissions.includes(PERMISSION_DRAFT_DEPLOY);
     await send(
@@ -273,15 +277,30 @@ router.post('/join', async (req, res) => {
     return;
   }
 
-  const allUsers = await getUsers(user.companyId);
-  if (allUsers.length === 1) {
+  await updateUser(user.id, {
+    password,
+    name,
+  });
+  await activateTokenForUser(user.id);
+
+  const isFirstUser = (await countUsersByCompanyId(user.companyId)) === 1;
+  let sendNewCompanyVerifiedPromise = Promise.resolve();
+  let sendEmailPromise = Promise.resolve();
+  if (isFirstUser) {
     // user has just registered a company
-    // send links to snippet, do not sell flow and DSR flow
+    sendNewCompanyVerifiedPromise = send(
+      NewCompanyVerified.serialize({
+        id: user.companyId,
+        email: user.email,
+        correlationId: req.traceId,
+      }),
+    );
+
     const doNotSellFlowUrl = `${NO_ACCOUNT_FRONT_END_URL}/sale?cid=${user.companyId}`;
     const dsrFlowUrl = `${NO_ACCOUNT_FRONT_END_URL}?cid=${user.companyId}`;
 
     const company = await findByUserId(user.id);
-    await sendEmail({
+    sendEmailPromise = sendEmail({
       userId: user.id,
       type: EMAIL_TYPES.NEW_COMPANY,
       subject: `Getting started with your ${company.name} datawallet`,
@@ -297,22 +316,20 @@ router.post('/join', async (req, res) => {
     });
   }
 
-  await updateUser(user.id, {
-    password,
-    name,
-  });
-  await activateTokenForUser(user.id);
-
   const {permissions} = await getPermissionsByUserId(user.id);
   const hasPermissionToDeploy = permissions.includes(PERMISSION_DRAFT_DEPLOY);
-  await send(
-    ChangeCanDeployDraft.serialize({
-      userId: user.id,
-      permission: hasPermissionToDeploy,
-      companyId: user.companyId,
-      correlationId: req.traceId,
-    }),
-  );
+  await Promise.all([
+    sendNewCompanyVerifiedPromise,
+    sendEmailPromise,
+    send(
+      ChangeCanDeployDraft.serialize({
+        userId: user.id,
+        permission: hasPermissionToDeploy,
+        companyId: user.companyId,
+        correlationId: req.traceId,
+      }),
+    ),
+  ]);
 
   res.status(204).send();
 });

@@ -26,6 +26,10 @@ const DefaultModal = ({
   confirmText,
   cancelText,
   testId,
+  disabled,
+  ignoreOutClick,
+  onClose,
+  ...props
 }) => {
   return (
     <StyledLayer
@@ -33,8 +37,9 @@ const DefaultModal = ({
         top: 'xlarge',
       }}
       onEsc={onDismiss}
-      onClickOutside={onDismiss}
+      onClickOutside={ignoreOutClick ? null : onDismiss}
       position="top"
+      {...props}
     >
       <Box
         pad={{horizontal: 'large', top: 'large', bottom: 'small'}}
@@ -45,7 +50,7 @@ const DefaultModal = ({
         {renderHeader()}
         <CloseBtnContainer>
           <Button
-            onClick={onDismiss}
+            onClick={onClose || onDismiss}
             icon={<Close size="small" />}
             plain
             testId={`${testId}-cancel-btn`}
@@ -75,6 +80,7 @@ const DefaultModal = ({
             onClick={onDismiss}
           />
           <Button
+            disabled={disabled}
             width="160px"
             onClick={onConfirm}
             background="primary"
@@ -94,6 +100,9 @@ const DefaultModal = ({
 DefaultModal.defaultProps = {
   confirmText: 'Continue',
   cancelText: 'Cancel',
+  disabled: false,
+  onClose: null,
+  ignoreOutClick: false,
 };
 
 DefaultModal.propTypes = {
@@ -103,6 +112,9 @@ DefaultModal.propTypes = {
   renderBody: PropTypes.func.isRequired,
   confirmText: PropTypes.string,
   cancelText: PropTypes.string,
+  disabled: PropTypes.bool,
+  onClose: PropTypes.func,
+  ignoreOutClick: PropTypes.bool,
   testId: PropTypes.string.isRequired,
 };
 

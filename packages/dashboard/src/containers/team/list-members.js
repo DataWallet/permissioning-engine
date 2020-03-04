@@ -171,7 +171,7 @@ function ListMembersContainer({history: {push: redirect}}) {
           renderHeader={() => (
             <FormattedText
               size="xxlarge"
-              weight="500"
+              weight={500}
               margin={{bottom: 'xsmall'}}
               id="member-removal-modal-header"
               defaultMessage="Danger zone!"

@@ -1,12 +1,12 @@
 import React from 'react';
 import {Link} from 'react-router-dom';
 import {Box, Text} from 'grommet';
-import {shape, oneOf, string} from 'prop-types';
+import {shape, string} from 'prop-types';
 import hljs from 'highlight.js';
 import 'highlight.js/styles/github.css';
 
 import {DOMAIN, NO_ACCOUNT_FRONT_END_URL} from '@datawallet/constants/urls';
-import {PLAN_IDS} from '@datawallet/constants/ccpa';
+import {PLAN_IDS, getTierFromPlanId} from '@datawallet/constants/ccpa';
 
 import FormattedText from '../../../components/formatted-text';
 import {HighlightedCodeSnippet} from '../../../components/code-snippet';
@@ -85,8 +85,8 @@ dwSDK('launch', jwt, optionalIntent);`,
   ).value;
 }
 
-function CCPASnippet({company}) {
-  const {id: companyId, planId} = company || {};
+function CCPASnippet({company, planId}) {
+  const {id: companyId} = company || {};
   const doNotSellFlowUrl = `${NO_ACCOUNT_FRONT_END_URL}/sale?cid=${companyId}`;
   const dsrFlowUrl = `${NO_ACCOUNT_FRONT_END_URL}?cid=${companyId}`;
 
@@ -154,7 +154,7 @@ function CCPASnippet({company}) {
             </Box>
           </Box>
 
-          {planId && planId !== PLAN_IDS.TIER_1 && (
+          {getTierFromPlanId(planId) !== PLAN_IDS.TIER_1 && (
             <Box gap="medium">
               <FormattedText
                 id="settings.developers.use-sdk"
@@ -192,12 +192,13 @@ function CCPASnippet({company}) {
 }
 
 CCPASnippet.defaultProps = {
+  planId: null,
   company: null,
 };
 
 CCPASnippet.propTypes = {
+  planId: string,
   company: shape({
-    planId: oneOf([PLAN_IDS.TIER_1, PLAN_IDS.TIER_2]),
     id: string,
   }),
 };

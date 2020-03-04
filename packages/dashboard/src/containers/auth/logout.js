@@ -1,8 +1,12 @@
 import {useEffect} from 'react';
+import Authentication from '../../state/authentication';
 
-export default function Logout({onLoad}) {
+export default function Logout() {
+  const {logout} = Authentication.useContainer();
+
   useEffect(() => {
-    onLoad();
-  }, [onLoad]);
+    logout();
+  }, [logout]);
+
   return null;
 }

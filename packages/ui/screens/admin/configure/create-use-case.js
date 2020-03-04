@@ -302,7 +302,7 @@ export default function UseCaseForm({
           renderHeader={() => (
             <FormattedText
               size="xxlarge"
-              weight="500"
+              weight={500}
               margin={{bottom: 'xsmall'}}
               id="use-case-form-modal-header"
               defaultMessage="Missing fields"

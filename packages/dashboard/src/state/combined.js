@@ -1,4 +1,6 @@
 import React from 'react';
+import Plaid from '@datawallet/ui/providers/plaid';
+import Stripe from '@datawallet/ui/providers/stripe';
 import Authentication from './authentication';
 import User from './user';
 import Activity from './activity';
@@ -18,6 +20,10 @@ import Draft from './draft';
 import Notification from './notifications';
 import BusinessCategories from './business-categories';
 import Onboarding from './onboarding';
+import Subscription from './subscription';
+import PaymentMethods from './payment-methods';
+import Plans from './plans';
+import Invoices from './invoices';
 
 const INTEGRATION_PROVIDERS = [Webhooks, Trello, Salesforce, Hubspot];
 
@@ -37,14 +43,38 @@ const ALL_PROVIDERS = [
   Team,
   Draft,
   BusinessCategories,
+  [
+    Plaid,
+    {
+      clientName: 'Datawallet',
+      env: 'sandbox',
+      apiVersion: 'v2',
+      key: 'cf8130cd8cbe4f97c302157f841901',
+      product: ['auth', 'transactions'],
+    },
+  ],
+  [
+    Stripe,
+    {
+      pubKey: 'pk_test_Ehd6IcDhcNX5gkZAlFtWSF1q00hlbzsi2m',
+    },
+  ],
+  Subscription,
+  PaymentMethods,
+  Plans,
+  Invoices,
   ...INTEGRATION_PROVIDERS,
 ];
 
 export default function CombinedProvider(props) {
-  return ALL_PROVIDERS.reduceRight(
-    (children, Container) => (
-      <Container.Provider>{children}</Container.Provider>
-    ),
-    props.children,
-  );
+  return ALL_PROVIDERS.reduceRight((children, Container) => {
+    let Provider;
+    let options = {};
+    if (Array.isArray(Container)) {
+      [{Provider}, options] = Container;
+    } else {
+      ({Provider} = Container);
+    }
+    return <Provider initialState={options}>{children}</Provider>;
+  }, props.children);
 }

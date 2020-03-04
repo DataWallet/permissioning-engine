@@ -1,3 +1,13 @@
+const {EnvironmentPlugin} = require('webpack');
+process.env.STRIPE_PLAN_ID_ESSENTIALS_MONTHLY =
+  'webpack-stripe-essential-monthly';
+process.env.STRIPE_PLAN_ID_ESSENTIALS_YEARLY =
+  'webpack-stripe-essentials-yearly';
+process.env.STRIPE_PLAN_ID_PROFESSIONAL_MONTHLY =
+  'webpack-stripe-professional-monthly';
+process.env.STRIPE_PLAN_ID_PROFESSIONAL_YEARLY =
+  'webpack-stripe-professional-yearly';
+
 module.exports = function overrideWebpackConfig({config}) {
   config.module.rules.push({
     test: /\/stories\/.*\.js?$/,
@@ -22,6 +32,15 @@ module.exports = function overrideWebpackConfig({config}) {
     test: /.svg$/,
     use: ['@svgr/webpack'],
   });
+
+  config.plugins.push(
+    new EnvironmentPlugin([
+      'STRIPE_PLAN_ID_ESSENTIALS_MONTHLY',
+      'STRIPE_PLAN_ID_ESSENTIALS_YEARLY',
+      'STRIPE_PLAN_ID_PROFESSIONAL_MONTHLY',
+      'STRIPE_PLAN_ID_PROFESSIONAL_YEARLY',
+    ]),
+  );
 
   return config;
 };

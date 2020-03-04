@@ -49,8 +49,9 @@ export default function Checklist({items, company, companyApiSettings}) {
       style={{position: 'absolute', right: '24px', bottom: '115px'}}
     >
       <Box pad="small">
-        {items.map(item => (
-          <ChecklistItem {...item} />
+        {items.map((item, i) => (
+          // eslint-disable-next-line react/no-array-index-key
+          <ChecklistItem key={i} {...item} />
         ))}
       </Box>
     </Box>

@@ -9,6 +9,7 @@ export const ROLES = Object.freeze({
   translater: 'translater',
   analyst: 'analyst',
   integrator: 'integrator',
+  billing: 'billing',
   custom: 'custom',
 });
 
@@ -20,6 +21,7 @@ export const ROLE_NAMES = Object.freeze({
   translater: 'Translater',
   analyst: 'Analyst',
   integrator: 'Integrator',
+  billing: 'Billing manager',
   custom: 'Custom',
 });
 
@@ -32,6 +34,7 @@ export const ROLES_ORDER = {
   analyst: 5,
   integrator: 6,
   custom: 7,
+  billing: 8,
 };
 
 export const PERMISSION_ADMIN_CREATE = 'admin:create';
@@ -50,6 +53,8 @@ export const PERMISSION_ANALYTICS_EDIT = 'analytics:edit';
 export const PERMISSION_USER_PREFERENCES_EDIT = 'user-preferences:edit';
 export const PERMISSION_DATA_REQUESTS_EDIT = 'data-requests:edit';
 export const PERMISSION_EMAILS_EDIT = 'emails:edit';
+export const PERMISSION_BILLING_READ = 'billing:read';
+export const PERMISSION_BILLING_EDIT = 'billing:edit';
 
 export const PERMISSIONS = Object.freeze({
   [PERMISSION_ADMIN_CREATE]: 'Can create a new admin user',
@@ -72,6 +77,9 @@ export const PERMISSIONS = Object.freeze({
     'Can edit the integration details of the data-requests tickets',
   [PERMISSION_EMAILS_EDIT]:
     'Can edit the integration details of emails and templates',
+  [PERMISSION_BILLING_READ]: 'Can view current plan and invoices',
+  [PERMISSION_BILLING_EDIT]:
+    'Can edit current plan, cancel subscription and retry unpaid invoices',
 });
 
 /**
@@ -98,6 +106,8 @@ export const ROLE_PERMISSIONS = Object.freeze({
     PERMISSION_USER_PREFERENCES_EDIT,
     PERMISSION_DATA_REQUESTS_EDIT,
     PERMISSION_EMAILS_EDIT,
+    PERMISSION_BILLING_READ,
+    PERMISSION_BILLING_EDIT,
   ].sort(),
   [ROLES.content_master]: [
     PERMISSION_CATEGORIES_EDIT,
@@ -116,6 +126,7 @@ export const ROLE_PERMISSIONS = Object.freeze({
     PERMISSION_DATA_REQUESTS_EDIT,
     PERMISSION_EMAILS_EDIT,
   ].sort(),
+  [ROLES.billing]: [PERMISSION_BILLING_READ, PERMISSION_BILLING_EDIT].sort(),
 });
 
 /**

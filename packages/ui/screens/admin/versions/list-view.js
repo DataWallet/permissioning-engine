@@ -145,7 +145,7 @@ const ListView = ({
             <Box>
               <FormattedText
                 size="xxlarge"
-                weight="500"
+                weight={500}
                 margin={{bottom: 'xsmall'}}
                 id="warning-confirmation.title"
                 defaultMessage="Are you sure you want to restore this version?"
@@ -157,7 +157,7 @@ const ListView = ({
               <Box gap="large">
                 <FormattedText
                   size="large"
-                  weight="500"
+                  weight={500}
                   color="dark-2"
                   margin={{bottom: 'xsmall'}}
                   id="warning-confirmation.subtitle"
