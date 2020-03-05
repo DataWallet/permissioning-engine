@@ -5,6 +5,8 @@ import sources from './sources';
 import plans from './plans';
 import invoices from './invoices';
 import auth from './auth';
+// eslint-disable-next-line import/no-named-as-default
+import sync from './sync';
 
 /* eslint-disable camelcase */
 export {
@@ -15,4 +17,5 @@ export {
   invoices,
   webhook,
   auth,
+  sync,
 };
