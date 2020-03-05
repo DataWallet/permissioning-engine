@@ -190,7 +190,7 @@ export async function findSafeUser(selector) {
  * name: string
  * email: string
  * password: string
- * companyName: string
+ * companyId: string
  * role: Role
  * }} param0
  */
@@ -212,6 +212,12 @@ export async function createUser({name, email, password, companyId, role}) {
   }
 
   return withTransaction(async transactionQuery => {
+    const newActivationToken = await createActivationToken(
+      null,
+      null,
+      transactionQuery,
+    );
+
     const newUser = await transactionQuery(
       `
       INSERT INTO ${postgresSchema}users
@@ -221,11 +227,17 @@ export async function createUser({name, email, password, companyId, role}) {
         $2,
         $3,
         (SELECT id from ${postgresSchema}companies WHERE companies.id = $4),
-        NULL
+        $5
       )
       RETURNING *
       `,
-      [name, email, await saltPassword(password), companyId],
+      [
+        name,
+        email,
+        await saltPassword(password),
+        companyId,
+        newActivationToken.id,
+      ],
     ).then(result => user(result.rows[0]));
 
     await setRole(newUser.id, role, transactionQuery);
