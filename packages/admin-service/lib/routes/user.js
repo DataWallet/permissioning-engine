@@ -20,7 +20,7 @@ import {
   updateUser,
   verifyPassword,
 } from '../models/user';
-import jwtAuthenticate from '../utils/jwt-authenticate';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import hasPermission from '../utils/has-permission';
 import {setPermissions} from '../models/permissions';
 import sendEmail from '../services/email';

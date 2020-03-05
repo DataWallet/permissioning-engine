@@ -4,7 +4,7 @@ import {
   getAllByCompanyId,
 } from '../models/third-party-integrations';
 import * as providers from './providers';
-import jwtAuthenticate from '../utils/jwt-authenticate';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 
 const router = Router();
 

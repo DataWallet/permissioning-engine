@@ -7,7 +7,7 @@ import {
   edit,
   deleteDataSource,
 } from '../models/data-sources';
-import jwtAuthenticate from '../utils/jwt-authenticate';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 
 const router = Router();
 router

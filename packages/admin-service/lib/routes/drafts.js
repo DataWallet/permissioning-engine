@@ -1,7 +1,7 @@
 import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {getAll, restore} from '../models/draft';
-import jwtAuthenticate from '../utils/jwt-authenticate';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import {verifyPassword, findUser} from '../models/user';
 import hasPermission from '../utils/has-permission';
 import {createAndSendDraft, sendDraft} from '../utils/drafts';
