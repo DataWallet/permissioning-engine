@@ -2,8 +2,8 @@ import {Router} from 'express';
 // import {send} from '@datawallet/bus-stop';
 // import {ExtendTrial} from '@datawallet/bus-stop/lib/messages/company';
 import {items, validSettings} from '@datawallet/common/shared/checklist';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import {updateSettings, findById} from '../models/company';
-import jwtAuthenticate from '../utils/jwt-authenticate';
 
 export async function handleChecklistItems(
   companyId,

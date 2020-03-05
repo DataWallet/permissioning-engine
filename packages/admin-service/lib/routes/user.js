@@ -12,6 +12,7 @@ import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
 import {NewCompany} from '@datawallet/bus-stop/lib/messages/company';
 import {send} from '@datawallet/bus-stop';
 import {isLive} from '@datawallet/constants/environment';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import {
   findSafeUser,
   createUnverifiedUser,
@@ -20,7 +21,6 @@ import {
   updateUser,
   verifyPassword,
 } from '../models/user';
-import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import hasPermission from '../utils/has-permission';
 import {setPermissions} from '../models/permissions';
 import sendEmail from '../services/email';

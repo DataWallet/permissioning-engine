@@ -5,6 +5,7 @@ import {
   BRAND_S3_BUCKET,
   WELL_KNOWN_COMPANY_URLS,
 } from '@datawallet/constants/urls';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import {
   findByUserId,
   updatePersonalization,
@@ -12,7 +13,6 @@ import {
 } from '../models/company';
 import {getAllByCompany} from '../models/third-party-credentials';
 import {aws, stripe, planIds} from '../config';
-import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import {getAllByCompanyId as getUsers} from '../models/user';
 import {handleChecklistItems} from './checklist';
 

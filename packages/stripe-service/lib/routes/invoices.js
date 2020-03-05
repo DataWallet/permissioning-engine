@@ -1,5 +1,5 @@
 import {Router} from 'express';
-import passport from 'passport';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import Subscription from '../models/subscription';
 import {stripe} from '../config';
 import getPaginatedStripeData from '../utils/get-paginated-stripe-data';
@@ -37,13 +37,9 @@ export async function getAllInvoices({stripeCustomerId}) {
 
 const router = Router();
 
-router.get(
-  '/',
-  passport.authenticate('jwt', {session: false}),
-  async (req, res) => {
-    const {stripeCustomerId} = await Company.findById(req.user.companyId);
-    res.json(await getAllInvoices({stripeCustomerId}));
-  },
-);
+router.use(jwtAuthenticate).get('/', async (req, res) => {
+  const {stripeCustomerId} = await Company.findById(req.user.companyId);
+  res.json(await getAllInvoices({stripeCustomerId}));
+});
 
 export default router;

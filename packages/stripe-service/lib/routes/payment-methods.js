@@ -1,5 +1,5 @@
 import {Router} from 'express';
-import passport from 'passport';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import {withTransaction} from '@datawallet/common/node/postgres/query';
 import Company from '../models/company';
 import {stripe} from '../config';
@@ -9,8 +9,6 @@ import Plan from '../models/plan';
 import {payLatestInvoice} from './invoices';
 import {updatePlanForCustomer} from './plans';
 import getPaginatedStripeData from '../utils/get-paginated-stripe-data';
-
-const router = Router();
 
 async function attachPaymentMethod({stripeCustomerId, paymentMethodId}) {
   const paymentMethods = await PaymentMethod.findByStripeCustomerId({
@@ -72,69 +70,72 @@ export async function detachAllPaymentMethods({
   }
 }
 
-router.get(
-  '/',
-  passport.authenticate('jwt', {session: false}),
-  async (req, res) => {
-    const {companyId} = req.user;
-    const paymentMethods = await getOrFetchPaymentMethods({companyId});
-    res.json(paymentMethods);
-  },
-);
+const router = Router();
 
-router.post(
-  '/',
-  passport.authenticate('jwt', {session: false}),
-  async (req, res) => {
-    const {companyId} = req.user;
-    const {id, plan: selectedPlan} = req.body;
-    if (!id) {
-      res.status(403).json({
-        status: 403,
-        error: "Stripe's Payment Method Id is missing",
-      });
-      return;
-    }
+router
+  .use(jwtAuthenticate)
+  .get(
+    '/',
 
-    if (!selectedPlan || !selectedPlan.id) {
-      res.status(403).json({
-        status: 403,
-        error: 'Plan id is missing',
-      });
-      return;
-    }
+    async (req, res) => {
+      const {companyId} = req.user;
+      const paymentMethods = await getOrFetchPaymentMethods({companyId});
+      res.json(paymentMethods);
+    },
+  )
+  .post(
+    '/',
 
-    const [
-      plan,
-      {id: subscriptionId, stripeCustomerId, planId: oldPlanId},
-    ] = await Promise.all([
-      Plan.getOne(selectedPlan.id),
-      Subscription.findByCompanyId({companyId}),
-    ]);
-
-    try {
-      const paymentMethod = await attachPaymentMethod({
-        stripeCustomerId,
-        paymentMethodId: id,
-      });
-      await payLatestInvoice({stripeCustomerId, paymentMethod});
-      if (plan.id !== oldPlanId) {
-        await updatePlanForCustomer({
-          subscriptionId,
-          newPlan: plan,
-          paymentMethod,
+    async (req, res) => {
+      const {companyId} = req.user;
+      const {id, plan: selectedPlan} = req.body;
+      if (!id) {
+        res.status(403).json({
+          status: 403,
+          error: "Stripe's Payment Method Id is missing",
         });
+        return;
       }
 
-      res.sendStatus(204);
-    } catch (e) {
-      console.error(e);
-      res.status(500).json({
-        status: 500,
-        error: 'Something went wrong, you were not charged.',
-      });
-    }
-  },
-);
+      if (!selectedPlan || !selectedPlan.id) {
+        res.status(403).json({
+          status: 403,
+          error: 'Plan id is missing',
+        });
+        return;
+      }
+
+      const [
+        plan,
+        {id: subscriptionId, stripeCustomerId, planId: oldPlanId},
+      ] = await Promise.all([
+        Plan.getOne(selectedPlan.id),
+        Subscription.findByCompanyId({companyId}),
+      ]);
+
+      try {
+        const paymentMethod = await attachPaymentMethod({
+          stripeCustomerId,
+          paymentMethodId: id,
+        });
+        await payLatestInvoice({stripeCustomerId, paymentMethod});
+        if (plan.id !== oldPlanId) {
+          await updatePlanForCustomer({
+            subscriptionId,
+            newPlan: plan,
+            paymentMethod,
+          });
+        }
+
+        res.sendStatus(204);
+      } catch (e) {
+        console.error(e);
+        res.status(500).json({
+          status: 500,
+          error: 'Something went wrong, you were not charged.',
+        });
+      }
+    },
+  );
 
 export default router;
