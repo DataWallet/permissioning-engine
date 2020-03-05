@@ -2,8 +2,13 @@ import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
 import {hubspot, runWaitingActions} from '../../providers';
 import {PROVIDER_NAME} from '../../providers/hubspot';
-import {removeSettings} from '../../models/third-party-integrations';
+import {findById} from '../../models/company';
+import {
+  removeSettings,
+  getAllByCompanyId,
+} from '../../models/third-party-integrations';
 import requiredSettingsMiddleware from './settings-middleware';
+import {handleChecklistItems} from '../checklist';
 
 const router = Router();
 
@@ -27,12 +32,30 @@ router
         user: {companyId},
       } = req;
 
-      await hubspot.saveSettings({
+      const [company, apiSettings] = await Promise.all([
+        findById(companyId),
+        getAllByCompanyId(companyId),
+      ]);
+      const newApiSettings = await hubspot.saveSettings({
         companyId,
         requestType,
         synced,
         customProps,
       });
+      await handleChecklistItems(
+        companyId,
+        {
+          ...company,
+          apiSettings,
+        },
+        {
+          ...company,
+          apiSettings: newApiSettings,
+        },
+        {
+          correlationId: req.traceId,
+        },
+      );
       await runWaitingActions(companyId, requestType);
 
       res.status(204).send();

@@ -2,23 +2,7 @@ import {useState, useCallback, useEffect} from 'react';
 import {createContainer} from 'unstated-next';
 import Authentication from './authentication';
 
-const PAGES_KEY = 'D.A.S.H.B.O.A.R.D/pages';
 const FIRST_LOGIN_KEY = 'D.A.S.H.B.O.A.R.D/firstLogin';
-function hasViewedPage(page) {
-  const hasViewed = JSON.parse(localStorage.getItem(`${PAGES_KEY}/${page}`));
-  if (hasViewed) {
-    return true;
-  }
-
-  return false;
-}
-function viewPage(page) {
-  if (hasViewedPage(page)) {
-    return;
-  }
-  localStorage.setItem(`${PAGES_KEY}/${page}`, Date.now());
-}
-
 function readFirstLogin() {
   return !localStorage.getItem(FIRST_LOGIN_KEY);
 }
@@ -30,20 +14,13 @@ export function useUser() {
   const {fetch, logout} = Authentication.useContainer();
   const [user, setUser] = useState(null);
   const [fetching, setFetching] = useState(false);
-  const [hasViewedDevelopersPage, setHasViewedDeveloperPage] = useState(
-    hasViewedPage('developers'),
-  );
   const [firstLogin, setFirstLogin] = useState(readFirstLogin());
+
   useEffect(() => {
     if (!firstLogin) {
       setLocalFirstLogin();
     }
   }, [firstLogin]);
-
-  const viewDevelopersPage = () => {
-    viewPage('developers');
-    setHasViewedDeveloperPage(true);
-  };
 
   const fetchUser = useCallback(async () => {
     setFetching(true);
@@ -85,9 +62,6 @@ export function useUser() {
     fetching,
     fetchUser,
     update,
-
-    hasViewedDevelopersPage,
-    viewDevelopersPage,
     firstLogin,
     setFirstLogin,
   };

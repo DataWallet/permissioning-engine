@@ -1,10 +1,10 @@
 import {Router} from 'express';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import {
   getAllByCompanyIdAndServiceName,
   getAllByCompanyId,
 } from '../models/third-party-integrations';
 import * as providers from './providers';
-import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 
 const router = Router();
 

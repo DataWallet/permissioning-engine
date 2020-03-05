@@ -1,11 +1,11 @@
 import {Router} from 'express';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import {
   getAll,
   create,
   edit,
   deleteDataPoints,
 } from '../models/data-point-groups';
-import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 
 const router = Router();
 router

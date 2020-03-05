@@ -22,6 +22,7 @@ storiesOf('Components/Dashboard/Menu', module)
         showTour={false}
         startTour={action('start')}
         planId={STRIPE_PLAN_IDS.ESSENTIALS_YEARLY}
+        checklistItems={[]}
       >
         <></>
       </Layout>
@@ -40,6 +41,7 @@ storiesOf('Components/Dashboard/Menu', module)
         showTour={false}
         startTour={action('start')}
         planId={STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY}
+        checklistItems={[]}
       >
         <></>
       </Layout>

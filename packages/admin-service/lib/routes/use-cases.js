@@ -1,6 +1,6 @@
 import {Router} from 'express';
-import {get, getAll, create, edit, deleteUseCase} from '../models/use-case';
 import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
+import {get, getAll, create, edit, deleteUseCase} from '../models/use-case';
 
 const router = Router();
 router

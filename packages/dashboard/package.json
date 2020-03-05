@@ -42,6 +42,7 @@
     "@datawallet/common": "^0.0.0",
     "@datawallet/constants": "^0.0.0",
     "@datawallet/intl": "*",
+    "@datawallet/permissioning-engine-sdk": "^0.0.0",
     "@datawallet/ui": "*",
     "@svgr/parcel-plugin-svgr": "^4.3.3",
     "date-fns": "^2.9.0",

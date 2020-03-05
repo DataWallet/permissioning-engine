@@ -17,14 +17,19 @@ export default function AccountSettings({
   onInputChange,
   onSubmit,
   fetching,
+  highlightedSection,
 }) {
   return (
     <Content>
       <RoundedBox
         className={ONBOARDING_SETTINGS_FORM_STEP.className}
         render={() => (
-          <Box pad={{horizontal: 'large', vertical: 'large'}} gap="large">
-            <Box direction="row" justify="between">
+          <Box gap="large">
+            <Box
+              direction="row"
+              justify="between"
+              pad={{horizontal: 'large', top: 'large'}}
+            >
               <FormattedText
                 id="account-settings.title"
                 defaultMessage="Settings"
@@ -53,6 +58,7 @@ export default function AccountSettings({
               {...form}
               onInputChange={onInputChange}
               fetching={fetching}
+              highlightedSection={highlightedSection}
             />
           </Box>
         )}
@@ -64,6 +70,7 @@ export default function AccountSettings({
 
 AccountSettings.defaultProps = {
   companyName: '',
+  highlightedSection: null,
 };
 
 AccountSettings.propTypes = {
@@ -83,4 +90,5 @@ AccountSettings.propTypes = {
   }).isRequired,
   fetching: PropTypes.bool.isRequired,
   companyName: PropTypes.string,
+  highlightedSection: PropTypes.string,
 };

@@ -30,7 +30,7 @@ storiesOf('Screens/Data Lookup', module)
     </Container>
   ));
 
-storiesOf('Screens/Data Lookup', module)
+storiesOf('Screens/Data Lookup Intl', module)
   .addDecorator(frIntlDecorator)
   .add('Home - French', () => (
     <Container boxBackground="light-4" theme={theme} pad="large">

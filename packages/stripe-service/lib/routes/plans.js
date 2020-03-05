@@ -1,5 +1,5 @@
 import {Router} from 'express';
-import passport from 'passport';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import Plan from '../models/plan';
 import {stripe} from '../config';
 import Subscription from '../models/subscription';
@@ -26,51 +26,41 @@ export async function updatePlanForCustomer({
 const router = Router();
 
 router
-  .get(
-    '/',
-    passport.authenticate('jwt', {session: false}),
-    async (req, res) => {
-      const plans = await Plan.getAll();
-      res.json(plans);
-    },
-  )
-  .post(
-    '/',
-    passport.authenticate('jwt', {session: false}),
-    async (req, res) => {
-      const {companyId} = req.user;
-      const {plan: selectedPlan} = req.body;
+  .use(jwtAuthenticate)
+  .get('/', async (req, res) => {
+    const plans = await Plan.getAll();
+    res.json(plans);
+  })
+  .post('/', async (req, res) => {
+    const {companyId} = req.user;
+    const {plan: selectedPlan} = req.body;
 
-      if (!selectedPlan || !selectedPlan.id) {
-        res.status(403).json({
-          status: 403,
-          error: 'Plan id is missing',
-        });
-        return;
-      }
-
-      const [
-        plan,
-        {id: subscriptionId, planId: oldPlanId},
-      ] = await Promise.all([
-        Plan.getOne(selectedPlan.id),
-        Subscription.findByCompanyId({companyId}),
-      ]);
-
-      if (plan.id === oldPlanId) {
-        res.status(403).json({
-          status: 403,
-          error: 'Plan id is same as previous plan id',
-        });
-        return;
-      }
-      await updatePlanForCustomer({
-        subscriptionId,
-        newPlan: plan,
+    if (!selectedPlan || !selectedPlan.id) {
+      res.status(403).json({
+        status: 403,
+        error: 'Plan id is missing',
       });
+      return;
+    }
 
-      res.sendStatus(204);
-    },
-  );
+    const [plan, {id: subscriptionId, planId: oldPlanId}] = await Promise.all([
+      Plan.getOne(selectedPlan.id),
+      Subscription.findByCompanyId({companyId}),
+    ]);
+
+    if (plan.id === oldPlanId) {
+      res.status(403).json({
+        status: 403,
+        error: 'Plan id is same as previous plan id',
+      });
+      return;
+    }
+    await updatePlanForCustomer({
+      subscriptionId,
+      newPlan: plan,
+    });
+
+    res.sendStatus(204);
+  });
 
 export default router;

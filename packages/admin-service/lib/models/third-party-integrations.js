@@ -62,7 +62,7 @@ export async function saveSettings({companyId, serviceName, action, settings}) {
   `,
     [companyId, serviceName, action, settings],
   );
-  return thirdPartyIntegration(result.rows[0]);
+  return thirdPartyIntegration(result.rows[0]).settings;
 }
 
 export async function removeSettings({companyId, serviceName, action}) {

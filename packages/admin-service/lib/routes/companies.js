@@ -5,6 +5,7 @@ import {
   BRAND_S3_BUCKET,
   WELL_KNOWN_COMPANY_URLS,
 } from '@datawallet/constants/urls';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import {
   findByUserId,
   updatePersonalization,
@@ -12,8 +13,8 @@ import {
 } from '../models/company';
 import {getAllByCompany} from '../models/third-party-credentials';
 import {aws, stripe, planIds} from '../config';
-import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import {getAllByCompanyId as getUsers} from '../models/user';
+import {handleChecklistItems} from './checklist';
 
 const awsCredentials = isLive
   ? {}
@@ -47,12 +48,27 @@ router
   })
   .put('/personalization', async (req, res) => {
     // todo: some sanity checks on req.body
-    const company = await updatePersonalization(req.user.companyId, req.body);
-    await res.status(200).json(company);
+    const company = await findByUserId(req.user.id);
+    const newCompany = await updatePersonalization(
+      req.user.companyId,
+      req.body,
+    );
+
+    await handleChecklistItems(req.user.companyId, company, newCompany, {
+      correlationId: req.traceId,
+    });
+
+    res.status(200).json(newCompany);
   })
   .put('/settings', async (req, res) => {
-    const company = await updateSettings(req.user.companyId, req.body);
-    await res.status(200).json(company);
+    const company = await findByUserId(req.user.id);
+    const newCompany = await updateSettings(req.user.companyId, req.body);
+
+    await handleChecklistItems(req.user.companyId, company, newCompany, {
+      correlationId: req.traceId,
+    });
+
+    res.status(200).json(newCompany);
   })
   .post('/upload-asset', async (req, res) => {
     const SIGNED_URL_EXPIRY = 600; // 10 minutes

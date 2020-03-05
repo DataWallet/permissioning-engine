@@ -1,5 +1,6 @@
 import {Router} from 'express';
 import wrapRoute from '@datawallet/common/node/express-middleware/wrap-route';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import {
   get,
   getAll,
@@ -7,7 +8,6 @@ import {
   edit,
   deleteDataSource,
 } from '../models/data-sources';
-import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 
 const router = Router();
 router
