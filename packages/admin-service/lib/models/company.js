@@ -26,7 +26,7 @@ const company = row => {
     personalization: row.personalization,
     createdAt: row.created_at,
     // TODO: refactor and remove when Marcos work is done
-    planId: PLAN_IDS.TIER_1,
+    planId: PLAN_IDS.TIER_2,
     planExpires: addDays(new Date(), 7),
   };
 };
