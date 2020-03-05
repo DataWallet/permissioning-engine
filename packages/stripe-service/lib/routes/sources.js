@@ -1,5 +1,5 @@
 import {Router} from 'express';
-import jwtAuthenticate from '@datawallet/admin-service/lib/utils/jwt-authenticate'; // eslint-disable-line
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import Subscription from '../models/subscription';
 import Source from '../models/source';
 import Company from '../models/company';

@@ -7,7 +7,7 @@ import createExpressApp from '@datawallet/common/node/service-base';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 import * as routes from './routes';
 import handleNewCompanyVerified from './handlers/new-company-verified';
-import jwt from '../../admin-service/lib/strategies/jwt'; // TODO move to common
+import jwt from './strategies/jwt';
 
 const serviceName = 'stripe-service';
 const appLog = debug(`${serviceName}:index`);

@@ -1,5 +1,5 @@
 import {Router} from 'express';
-import jwtAuthenticate from '../utils/jwt-authenticate';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import {
   getUserActivity,
   getTotalForFilters,

@@ -12,7 +12,7 @@ import {
 } from '../models/company';
 import {getAllByCompany} from '../models/third-party-credentials';
 import {aws, stripe, planIds} from '../config';
-import jwtAuthenticate from '../utils/jwt-authenticate';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import {getAllByCompanyId as getUsers} from '../models/user';
 
 const awsCredentials = isLive
