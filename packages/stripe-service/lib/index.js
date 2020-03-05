@@ -49,6 +49,6 @@ createExpressApp({
     });
   })
   .catch(err => {
-    appLog(err.message);
+    appLog(err);
     process.exit(1);
   });

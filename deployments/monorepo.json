@@ -105,6 +105,13 @@
       "service": "tf-signing-service",
       "taskDefinition": "tf-signing-service",
       "dockerfile": "deployments/Dockerfile.signing-service"
+    },
+    {
+      "type": "service",
+      "cluster": "tf-user-facing",
+      "service": "tf-stripe-service",
+      "taskDefinition": "tf-stripe-service",
+      "dockerfile": "deployments/stripe.Dockerfile"
     }
   ],
   "lambdas": [
