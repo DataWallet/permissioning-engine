@@ -1,6 +1,6 @@
 import {Router} from 'express';
 import {send} from '@datawallet/bus-stop';
-import {isProduction, isDev} from '@datawallet/constants/environment';
+import {isDev, isLive} from '@datawallet/constants/environment';
 import {UpdateSubscription} from '@datawallet/bus-stop/lib/messages/subscription';
 import {stripe} from '../config';
 import StripeCustomer from '../models/stripe-customer';
@@ -16,7 +16,7 @@ const router = Router();
 
 const {STRIPE_WEBHOOK_SECRET} = process.env;
 
-if (isProduction && !STRIPE_WEBHOOK_SECRET) {
+if (isLive && !STRIPE_WEBHOOK_SECRET) {
   throw new Error('STRIPE_WEBHOOK_SECRET must be set');
 }
 
