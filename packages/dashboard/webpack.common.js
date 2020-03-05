@@ -15,6 +15,8 @@ module.exports = merge(common, {
       'STRIPE_PLAN_ID_ESSENTIALS_YEARLY',
       'STRIPE_PLAN_ID_PROFESSIONAL_MONTHLY',
       'STRIPE_PLAN_ID_PROFESSIONAL_YEARLY',
+      'PLAID_PUBLIC_KEY',
+      'STRIPE_PUBLIC_KEY',
     ]),
   ],
 });

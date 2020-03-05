@@ -13,7 +13,25 @@
       "bucketPrefix": "admin-dashboard",
       "buildDirectory": "./packages/dashboard/dist",
       "buildCommand": "npm run --prefix ./packages/dashboard build",
-      "fileExclusionPatterns": [".*\\.js\\.map", ".cache/.*"]
+      "fileExclusionPatterns": [".*\\.js\\.map", ".cache/.*"],
+      "buildVariables": {
+        "staging": {
+          "STRIPE_PLAN_ID_ESSENTIALS_MONTHLY": "basic_monthly",
+          "STRIPE_PLAN_ID_ESSENTIALS_YEARLY": "basic_yearly",
+          "STRIPE_PLAN_ID_PROFESSIONAL_MONTHLY": "professional_monthly",
+          "STRIPE_PLAN_ID_PROFESSIONAL_YEARLY": "professional_yearly",
+          "PLAID_PUBLIC_KEY": "cf8130cd8cbe4f97c302157f841901",
+          "STRIPE_PUBLIC_KEY": "pk_test_Ehd6IcDhcNX5gkZAlFtWSF1q00hlbzsi2m"
+        },
+        "production": {
+          "STRIPE_PLAN_ID_ESSENTIALS_MONTHLY": "basic_monthly",
+          "STRIPE_PLAN_ID_ESSENTIALS_YEARLY": "basic_yearly",
+          "STRIPE_PLAN_ID_PROFESSIONAL_MONTHLY": "professional_monthly",
+          "STRIPE_PLAN_ID_PROFESSIONAL_YEARLY": "professional_yearly",
+          "PLAID_PUBLIC_KEY": "TODO",
+          "STRIPE_PUBLIC_KEY": "TODO"
+        }
+      }
     },
     {
       "type": "website",
