@@ -60,6 +60,7 @@ export async function handleChecklistItems(
     ),
   });
 
+  // TODO: uncomment this when we start extending trials
   // const totalDaysExtended = newlyDoneItems
   //   .map(({trialDaysEarned}) => trialDaysEarned)
   //   .reduce((acc, curr) => acc + curr, 0);
@@ -92,8 +93,6 @@ router.use(jwtAuthenticate).post('/:itemId', async (req, res) => {
   const checklistState = company.settings.checklistState || {};
   const newCompany = await updateSettings(companyId, {
     ...company.settings,
-    // todo: do we want to store stuff here. If so let's validate
-    // properties
     checklistState: {
       ...checklistState,
       [itemId]: true,
