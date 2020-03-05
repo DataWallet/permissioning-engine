@@ -1,6 +1,7 @@
 import React from 'react';
 import Plaid from '@datawallet/ui/providers/plaid';
 import Stripe from '@datawallet/ui/providers/stripe';
+import {isProduction, isLive} from '@datawallet/constants/environment';
 import Authentication from './authentication';
 import User from './user';
 import Activity from './activity';
@@ -47,16 +48,17 @@ const ALL_PROVIDERS = [
     Plaid,
     {
       clientName: 'Datawallet',
-      env: 'sandbox',
+      // eslint-disable-next-line
+      env: isProduction ? 'production' : isLive ? 'development' : 'sandbox',
       apiVersion: 'v2',
-      key: 'cf8130cd8cbe4f97c302157f841901',
+      key: process.env.PLAID_PUBLIC_KEY,
       product: ['auth', 'transactions'],
     },
   ],
   [
     Stripe,
     {
-      pubKey: 'pk_test_Ehd6IcDhcNX5gkZAlFtWSF1q00hlbzsi2m',
+      pubKey: process.env.STRIPE_PUBLIC_KEY,
     },
   ],
   Subscription,
