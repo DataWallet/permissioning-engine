@@ -3,4 +3,4 @@ import StoryIntl from '../../../utils/story-intl';
 
 export default StoryIntl(translations.en);
 
-export const frIntlDecorator = StoryIntl(translations.fr);
+export const frIntlDecorator = StoryIntl(translations.fr, 'fr-FR');

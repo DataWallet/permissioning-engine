@@ -23,6 +23,6 @@ const ProvidedContainer = ({children}) => {
 
 export default function StoryPaymentProvider() {
   const s = story => <ProvidedContainer>{story()}</ProvidedContainer>;
-  s.displayName = 'StoryIntl';
+  s.displayName = 'StoryPaymentProvider';
   return s;
 }

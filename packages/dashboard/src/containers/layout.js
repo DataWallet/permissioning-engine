@@ -1,6 +1,6 @@
 import React, {lazy, Suspense, useState, useCallback, useMemo} from 'react';
 import * as R from 'ramda';
-import {useHistory} from 'react-router-dom';
+import {useHistory, useLocation} from 'react-router-dom';
 import dwSDK from '@datawallet/permissioning-engine-sdk/lib/index';
 import {items as checklistItems} from '@datawallet/common/shared/checklist';
 import Layout from '@datawallet/ui/components/dashboard/layout';
@@ -25,7 +25,8 @@ function Fallback() {
 }
 
 function LayoutContainer({lazyComponent: Component}) {
-  const {push: redirect} = useHistory();
+  const {pathname} = useLocation();
+  const {push: redirect, replace} = useHistory();
   const {fetch} = Authentication.useContainer();
   const {user} = User.useContainer();
   const {
@@ -55,7 +56,13 @@ function LayoutContainer({lazyComponent: Component}) {
         onClick: () => {
           item.actions.map(async action => {
             if (action.redirect) {
-              redirect(action.redirect);
+              if (action.redirect === pathname) {
+                replace(action.redirect, action.state);
+              } else {
+                fetchCompany();
+                fetchApiSettings();
+                redirect(action.redirect, action.state);
+              }
             } else if (action.post) {
               await fetch(action.post, {method: 'POST'});
               fetchCompany();
@@ -63,8 +70,6 @@ function LayoutContainer({lazyComponent: Component}) {
               dwSDK.push(['config', company.id]);
               dwSDK.push(['launch']);
             }
-            fetchCompany();
-            fetchApiSettings();
           });
         },
         checked: item.checked({
@@ -72,7 +77,16 @@ function LayoutContainer({lazyComponent: Component}) {
           apiSettings,
         }),
       })),
-    [apiSettings, company, fetch, fetchApiSettings, fetchCompany, redirect],
+    [
+      apiSettings,
+      company,
+      fetch,
+      fetchApiSettings,
+      fetchCompany,
+      pathname,
+      redirect,
+      replace,
+    ],
   );
 
   return (

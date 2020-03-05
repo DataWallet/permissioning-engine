@@ -1,9 +1,30 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
+import styled, {keyframes, css} from 'styled-components';
 import FormattedText from '../../../components/formatted-text';
 import FormField from '../../../components/form-field';
 import {COMPANY_SETTINGS_KEY_LABEL_MAP} from '../versions/constants';
+
+const highlight = keyframes`
+  0% {
+    background: #fff;
+  }
+  50% {
+    background: #fffbdd;
+  }
+  100% {
+    background: #fff;
+  }
+`;
+const animationFragment = css`
+  animation: ${highlight} 1s linear;
+  animation-iteration-count: 1;
+`;
+
+const HighlighteableBox = styled(Box)`
+  ${p => (p.highlighted ? animationFragment : '')};
+`;
 
 export default function Form({
   companyName,
@@ -19,10 +40,15 @@ export default function Form({
   privacyUrl,
   onInputChange,
   fetching,
+  highlightedSection,
 }) {
   return (
-    <Box gap="large">
-      <Box gap="medium">
+    <Box gap="large" pad={{vertical: 'medium'}}>
+      <HighlighteableBox
+        gap="medium"
+        highlighted={highlightedSection === 'company-information'}
+        pad={{horizontal: 'large', vertical: 'medium'}}
+      >
         <FormattedText
           id="account-settings.company-info"
           defaultMessage="Company Information"
@@ -52,8 +78,12 @@ export default function Form({
           onChange={onInputChange}
           flex="grow"
         />
-      </Box>
-      <Box gap="medium">
+      </HighlighteableBox>
+      <HighlighteableBox
+        gap="medium"
+        highlighted={highlightedSection === 'contact-information'}
+        pad={{horizontal: 'large', vertical: 'medium'}}
+      >
         <FormattedText
           id="account-settings.contact-info"
           defaultMessage="Contact Information"
@@ -96,8 +126,12 @@ export default function Form({
             flex="grow"
           />
         </Box>
-      </Box>
-      <Box gap="medium" pad={{top: 'small'}}>
+      </HighlighteableBox>
+      <HighlighteableBox
+        gap="medium"
+        highlighted={highlightedSection === 'address'}
+        pad={{horizontal: 'large', vertical: 'medium'}}
+      >
         <FormattedText
           id="account-settings.company-info"
           defaultMessage="Mailing address"
@@ -136,7 +170,7 @@ export default function Form({
             flex={{grow: 1}}
           />
         </Box>
-      </Box>
+      </HighlighteableBox>
     </Box>
   );
 }
@@ -153,6 +187,7 @@ Form.defaultProps = {
   email: '',
   helpUrl: '',
   privacyUrl: '',
+  highlightedSection: null,
 };
 
 Form.propTypes = {
@@ -169,4 +204,5 @@ Form.propTypes = {
   privacyUrl: PropTypes.string,
   onInputChange: PropTypes.func.isRequired,
   fetching: PropTypes.bool.isRequired,
+  highlightedSection: PropTypes.string,
 };

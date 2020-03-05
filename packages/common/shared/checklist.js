@@ -10,6 +10,9 @@ export const items = [
     actions: [
       {
         redirect: '/settings/company',
+        state: {
+          highlightedSection: 'company-information',
+        },
       },
     ],
     checked: ({settings}) => {
@@ -29,6 +32,9 @@ export const items = [
     actions: [
       {
         redirect: '/settings/company',
+        state: {
+          highlightedSection: 'contact-information',
+        },
       },
     ],
     checked: ({settings}) => {
@@ -48,6 +54,9 @@ export const items = [
     actions: [
       {
         redirect: '/settings/company',
+        state: {
+          highlightedSection: 'address',
+        },
       },
     ],
     checked: ({settings}) => {

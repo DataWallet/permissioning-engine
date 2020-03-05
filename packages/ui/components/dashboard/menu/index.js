@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {string, func, bool} from 'prop-types';
+import {string, func, bool, arrayOf, shape, number, any} from 'prop-types';
 import {Box, ResponsiveContext, Layer} from 'grommet';
 
 import MenuButton from './button';
@@ -8,6 +8,9 @@ import MenuItems from './items';
 export default function Menu({
   email,
   companyName,
+  company,
+  checklistItems,
+  companyApiSettings,
   items,
   onDisabledItemClick,
   startTour,
@@ -40,6 +43,9 @@ export default function Menu({
                   companyName={companyName}
                   items={items}
                   onDisabledItemClick={onDisabledItemClick}
+                  company={company}
+                  checklistItems={checklistItems}
+                  companyApiSettings={companyApiSettings}
                 />
               </Layer>
             )}
@@ -55,6 +61,9 @@ export default function Menu({
             companyName={companyName}
             items={items}
             onDisabledItemClick={onDisabledItemClick}
+            company={company}
+            checklistItems={checklistItems}
+            companyApiSettings={companyApiSettings}
           />
         )
       }
@@ -62,6 +71,10 @@ export default function Menu({
   );
 }
 Menu.defaultProps = {
+  company: {
+    settings: {},
+  },
+  companyApiSettings: {},
   email: '',
   companyName: '',
   items: MenuItems.defaultProps.items,
@@ -79,4 +92,15 @@ Menu.propTypes = {
   showTour: bool.isRequired,
   tourEnded: bool,
   tourOpen: bool,
+  company: any, // eslint-disable-line
+  companyApiSettings: any, // eslint-disable-line
+  checklistItems: arrayOf(
+    shape({
+      textId: string,
+      textDefault: string,
+      onClick: func,
+      checked: func,
+      trialDaysEarned: number,
+    }),
+  ).isRequired,
 };

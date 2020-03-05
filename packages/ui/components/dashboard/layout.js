@@ -13,7 +13,6 @@ import {Box} from 'grommet';
 import {PLAN_IDS, getTierFromPlanId} from '@datawallet/constants/ccpa';
 import {Logout} from 'grommet-icons';
 import Menu from './menu';
-import Checklist from './checklist';
 import {
   ONBOARDING_SETTINGS_STEP,
   ONBOARDING_INTEGRATIONS_STEP,
@@ -149,14 +148,11 @@ export default function Layout({
           },
         ]}
         onDisabledItemClick={onDisabledItemClick}
-      />
-      {children}
-
-      <Checklist
+        checklistItems={checklistItems}
         company={company}
         companyApiSettings={companyApiSettings}
-        items={checklistItems}
       />
+      {children}
     </Box>
   );
 }

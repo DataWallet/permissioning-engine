@@ -1,16 +1,18 @@
-import React, {useContext} from 'react';
-import {func, string, arrayOf, bool} from 'prop-types';
+import React, {useContext, useState} from 'react';
+import {func, string, arrayOf, bool, shape, number, any} from 'prop-types';
 import styled from 'styled-components';
 import {CircleInformation} from 'grommet-icons';
 import {Box, ThemeContext, Image, Button} from 'grommet';
-import MenuItem, {MenuLink} from './item';
+import MenuItem from './item';
 import MenuButton from './button';
 import FormattedText from '../../formatted-text';
 import ProfileButton from './profile-button';
+import Checklist from '../checklist';
 
 const InfoBadge = styled(CircleInformation)``;
 
 const HelpBox = styled(Box)`
+  position: relative;
   transition: background ease 0.3s;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
   &:hover {
@@ -67,9 +69,14 @@ export default function MenuItems({
   showTour,
   tourEnded,
   tourOpen,
+  company,
+  checklistItems,
+  companyApiSettings,
 }) {
   const {global: globalTheme} = useContext(ThemeContext);
   const img = globalTheme.brandSettings && globalTheme.brandSettings.logo.image;
+  const [showChecklist, setShowChecklist] = useState(true);
+
   return (
     <>
       {size === 'small' && <MenuButton onClick={onCloseMenu} isOpen />}
@@ -158,6 +165,30 @@ export default function MenuItems({
         align="stretch"
         gap="small"
       >
+        {checklistItems.some(item => !item.checked) && (
+          <HelpBox
+            background="light-1"
+            round="10px"
+            pad={{vertical: 'xsmall', horizontal: 'small'}}
+          >
+            {!showChecklist && <InfoBadge />}
+            <Button
+              plain
+              onClick={() => setShowChecklist(b => !b)}
+              label={
+                <FormattedText
+                  id="menu.checklist"
+                  defaultMessage={`Setup ${
+                    checklistItems.filter(i => i.checked).length
+                  }/${checklistItems.length}`}
+                  size={size === 'small' ? 'large' : 'medium'}
+                  weight={500}
+                />
+              }
+            />
+          </HelpBox>
+        )}
+
         {(showTour || tourEnded) && (
           <HelpBox
             background="light-1"
@@ -177,27 +208,16 @@ export default function MenuItems({
             />
           </HelpBox>
         )}
-
-        <HelpBox
-          background="light-1"
-          round="10px"
-          pad={{vertical: 'xsmall', horizontal: 'small'}}
-        >
-          <MenuLink to="/help">
-            <Button
-              plain
-              label={
-                <FormattedText
-                  id="menu.help"
-                  defaultMessage="Help"
-                  size={size === 'small' ? 'large' : 'medium'}
-                  weight={500}
-                />
-              }
-            />
-          </MenuLink>
-        </HelpBox>
       </Box>
+
+      {showChecklist && (
+        <Checklist
+          company={company}
+          companyApiSettings={companyApiSettings}
+          items={checklistItems}
+          onDismiss={() => setShowChecklist(false)}
+        />
+      )}
     </>
   );
 }
@@ -210,6 +230,10 @@ MenuItems.defaultProps = {
   onDisabledItemClick: () => {},
   tourEnded: false,
   tourOpen: false,
+  company: {
+    settings: {},
+  },
+  companyApiSettings: {},
 };
 MenuItems.propTypes = {
   size: string.isRequired,
@@ -222,4 +246,15 @@ MenuItems.propTypes = {
   showTour: bool.isRequired,
   tourEnded: bool,
   tourOpen: bool,
+  company: any, // eslint-disable-line
+  companyApiSettings: any, // eslint-disable-line
+  checklistItems: arrayOf(
+    shape({
+      textId: string,
+      textDefault: string,
+      onClick: func,
+      checked: func,
+      trialDaysEarned: number,
+    }),
+  ).isRequired,
 };

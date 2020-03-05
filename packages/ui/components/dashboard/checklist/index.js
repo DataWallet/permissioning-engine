@@ -27,11 +27,13 @@ export default function Checklist({items, company, companyApiSettings}) {
       style={{
         position: 'absolute',
         right: '24px',
-        bottom: '60px',
+        bottom: '100px',
+        zIndex: 10,
       }}
     >
       <RoundedBox
         withShadow
+        containerBoxStyle={{margin: 0}}
         render={() => {
           if (!company.id || !companyApiSettings) {
             return null;

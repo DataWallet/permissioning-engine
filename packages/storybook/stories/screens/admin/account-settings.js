@@ -44,4 +44,17 @@ storiesOf('Screens/Admin/Account settings', module)
         />
       </Container>
     );
+  })
+  .add('Form - Highlighted', () => {
+    return (
+      <Container boxBackground="light-2" theme={theme}>
+        <AccountSettings
+          form={form}
+          onInputChange={action('input')}
+          onSubmit={action('submit')}
+          fetching={false}
+          highlightedSection="company-information"
+        />
+      </Container>
+    );
   });
