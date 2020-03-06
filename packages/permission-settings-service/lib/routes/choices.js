@@ -1,4 +1,5 @@
 import {userChoiceDpgSale, userChoiceUseCase} from '../services/choices';
+import {getByPublicIds} from '../models/use-case';
 
 // eslint-disable-next-line import/prefer-default-export
 export const routes = {
@@ -13,13 +14,20 @@ export const routes = {
     if (!useCases || !Array.isArray(useCases) || !useCases.length) {
       throw new Error('Malformed `useCases` (must be array with length > 0');
     }
+    const validUseCases = await getByPublicIds({
+      publicIds: useCases.map(({publicId}) => publicId),
+      companyId,
+    });
 
     await userChoiceUseCase({
       optIn: false,
       userId,
       companyId,
       email,
-      useCases,
+      useCases: validUseCases.map(uc => ({
+        ...uc,
+        isDefault: false,
+      })),
       traceId,
     });
 
@@ -36,13 +44,20 @@ export const routes = {
     if (!useCases || !Array.isArray(useCases) || !useCases.length) {
       throw new Error('Malformed `useCases` (must be array with length > 0');
     }
+    const validUseCases = await getByPublicIds({
+      publicIds: useCases.map(({publicId}) => publicId),
+      companyId,
+    });
 
     await userChoiceUseCase({
       optIn: true,
       userId,
       companyId,
       email,
-      useCases,
+      useCases: validUseCases.map(uc => ({
+        ...uc,
+        isDefault: false,
+      })),
       traceId,
     });
 

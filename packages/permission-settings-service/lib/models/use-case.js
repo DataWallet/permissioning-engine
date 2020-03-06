@@ -253,3 +253,26 @@ export async function getUseCasesForDataPointGroupIds(
 
   return result.rows.map(useCase);
 }
+
+export async function getByPublicIds(
+  {publicIds, companyId},
+  query = defaultQuery,
+) {
+  const result = await query(
+    `
+    SELECT DISTINCT ON(uc.id, uc.public_id) uc.*
+    FROM ${postgresSchema}use_cases uc
+    WHERE uc.public_id IN ${transformTuplesToParamTokens([publicIds])}
+    AND uc.version_id = (
+      SELECT versions.id
+      FROM ${postgresSchema}versions
+      WHERE versions.company_id = $${publicIds.length + 1}
+      ORDER BY created_at DESC
+      LIMIT 1
+    )
+  `,
+    [...publicIds, companyId],
+  );
+
+  return result.rows.map(useCase);
+}
