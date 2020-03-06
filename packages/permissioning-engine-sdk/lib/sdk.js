@@ -4,9 +4,11 @@ import {
   FRONT_END_URL,
   NO_ACCOUNT_FRONT_END_URL,
   WELL_KNOWN_COMPANY_URLS,
+  BACK_END_URL,
   BRAND_S3_BUCKET,
 } from '@datawallet/constants/urls';
 import fetch from 'isomorphic-fetch';
+import jsonwebtoken from 'jsonwebtoken';
 
 import {NAMESPACE, DEFAULT_COLORS, COOKIE_CONSENT_URL} from './utils/constants';
 import {getContrastingColor} from './utils/colors';
@@ -159,9 +161,27 @@ function config(_companyId) {
     });
 }
 
+async function remoteChoice(token, publicIds, optIn) {
+  const {sub: userId} = jsonwebtoken.decode(token);
+  const path = optIn ? 'opt-in-to-use-cases' : 'opt-out-from-use-cases';
+  const response = await fetch(`${BACK_END_URL}/choices/${userId}/${path}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({useCases: publicIds.map(publicId => ({publicId}))}),
+  });
+  if (!response.ok) {
+    const {error} = await response.json();
+    throw new Error(`[${NAMESPACE}][error]: ${error}`);
+  }
+}
+
 export default {
   config,
   launch,
   on,
   off,
+  remoteChoice,
 };
