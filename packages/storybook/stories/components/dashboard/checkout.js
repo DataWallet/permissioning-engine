@@ -85,6 +85,9 @@ storiesOf('Components/Dashboard/Checkout', module)
         }}
         paymentMethods={[
           {
+            billingDetails: {
+              name: 'Luke Skywalker',
+            },
             card: {
               last4: '1234',
               exp_month: 1,

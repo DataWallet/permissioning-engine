@@ -314,6 +314,13 @@ function ReviewPlanAndPayment({
             </Box>
             {selectedPaymentType === PAYMENT_TYPES.CARD ? (
               <ReviewCardData
+                cardHolderName={
+                  (
+                    paymentMethod.billingDetails ||
+                    // not camelcased when coming from stripe.js
+                    paymentMethod.billing_details
+                  ).name
+                }
                 lastFourDigits={paymentMethod.card.last4}
                 expirationMonth={paymentMethod.card.exp_month}
                 expirationYear={paymentMethod.card.exp_year}

@@ -120,6 +120,9 @@ storiesOf('Screens/Admin/Billing settings', module)
           }}
           paymentMethods={[
             {
+              billingDetails: {
+                name: 'Darth Vader',
+              },
               card: {
                 last4: '4111',
                 exp_month: 1,
