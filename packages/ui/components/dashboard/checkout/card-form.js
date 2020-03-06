@@ -164,6 +164,13 @@ function CardForm({elements, stripe, onChange, cardState}) {
         <Box pad={{vertical: 'medium'}} gap="small">
           <Text>Currently in-use card:</Text>
           <ReviewCardData
+            cardHolderName={
+              (
+                cardState.paymentMethod.billingDetails ||
+                // not camelcased when coming from stripe.js
+                cardState.paymentMethod.billing_details
+              ).name
+            }
             lastFourDigits={cardState.paymentMethod.card.last4}
             expirationMonth={cardState.paymentMethod.card.exp_month}
             expirationYear={cardState.paymentMethod.card.exp_year}
@@ -242,6 +249,12 @@ CardForm.propTypes = {
   cardState: PropTypes.shape({
     complete: PropTypes.bool,
     paymentMethod: PropTypes.shape({
+      billing_details: PropTypes.shape({
+        name: PropTypes.string,
+      }),
+      billingDetails: PropTypes.shape({
+        name: PropTypes.string,
+      }),
       card: PropTypes.shape({
         last4: PropTypes.string,
         exp_month: PropTypes.number,

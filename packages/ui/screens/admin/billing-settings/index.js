@@ -160,7 +160,9 @@ Body.propTypes = {
     PropTypes.shape({
       id: PropTypes.string,
       stripeCustomerId: PropTypes.string,
-      billingDetails: PropTypes.string,
+      billingDetails: PropTypes.shape({
+        name: PropTypes.string,
+      }),
       type: PropTypes.string,
       card: PropTypes.shape({
         last4: PropTypes.string,
