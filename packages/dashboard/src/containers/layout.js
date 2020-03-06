@@ -67,6 +67,8 @@ function LayoutContainer({lazyComponent: Component}) {
               await fetch(...action.fetch);
               fetchCompany();
             } else if (action.launch.noAccountFlow) {
+              // TODO: Maybe needs a modal disclaimer if no deploy was done beforehand
+              // to explain this will be in default state?
               dwSDK.push(['config', company.id]);
               dwSDK.push(['launch']);
             }
