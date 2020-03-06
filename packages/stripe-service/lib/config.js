@@ -34,9 +34,13 @@ export const plaid = new PlaidClient(
   isCI ? '[redacted]' : process.env.PLAID_CLIENT_ID,
   isCI ? '[redacted]' : process.env.PLAID_SECRET,
   isCI ? '[redacted]' : process.env.PLAID_PUBLIC_KEY,
+  // TODO: replace with environements.production
+  // when we applied and got confirmation
+  // development are REAL banksbut limited to 100 users
+  // so we should be fine for a while
   isProduction // eslint-disable-line
-    ? environments.production
-    : isLive
     ? environments.development
+    : isLive
+    ? environments.sandbox
     : environments.sandbox,
 );
