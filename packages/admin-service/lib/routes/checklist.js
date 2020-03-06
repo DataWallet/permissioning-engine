@@ -3,7 +3,7 @@ import {Router} from 'express';
 // import {ExtendTrial} from '@datawallet/bus-stop/lib/messages/company';
 import {items, validSettings} from '@datawallet/common/shared/checklist';
 import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
-import {updateSettings, findById} from '../models/company';
+import {findById, updateChecklistState} from '../models/company';
 
 export async function handleChecklistItems(
   companyId,
@@ -15,11 +15,13 @@ export async function handleChecklistItems(
     settings: oldSettings,
     personalization: oldPersonalization,
     apiSettings: oldApiSettings,
+    checklistState: oldChecklistState,
   } = oldCompany;
   const {
     settings: newSettings,
     personalization: newPersonalization,
     apiSettings: newApiSettings,
+    checklistState: newChecklistState,
   } = newCompany;
 
   const newlyDoneItems = items.filter(item => {
@@ -28,15 +30,13 @@ export async function handleChecklistItems(
         personalization: oldPersonalization,
         settings: oldSettings,
         apiSettings: oldApiSettings,
+        checklistState: oldChecklistState,
       })
     ) {
       return false;
     }
 
-    if (
-      oldSettings.doneChecklistItems &&
-      oldSettings.doneChecklistItems.includes(item.textId)
-    ) {
+    if (oldChecklistState && oldChecklistState[item.textId]) {
       return false;
     }
 
@@ -45,6 +45,7 @@ export async function handleChecklistItems(
         settings: newSettings,
         personalization: newPersonalization,
         apiSettings: newApiSettings,
+        checklistState: newChecklistState,
       })
     ) {
       return true;
@@ -53,12 +54,16 @@ export async function handleChecklistItems(
     return false;
   });
 
-  await updateSettings(companyId, {
-    ...newSettings,
-    doneChecklistItems: (newSettings.doneChecklistItems || []).concat(
-      newlyDoneItems.map(({textId}) => textId),
+  await updateChecklistState(
+    companyId,
+    newlyDoneItems.reduce(
+      (acc, {textId}) => ({
+        ...acc,
+        [textId]: true,
+      }),
+      oldChecklistState || {},
     ),
-  });
+  );
 
   // TODO: uncomment this when we start extending trials
   // const totalDaysExtended = newlyDoneItems
@@ -79,10 +84,10 @@ export async function handleChecklistItems(
 
 const router = Router();
 
-router.use(jwtAuthenticate).post('/:itemId', async (req, res) => {
+router.use(jwtAuthenticate).post('/', async (req, res) => {
   const {
     user: {companyId},
-    params: {itemId},
+    body: {itemId},
   } = req;
   if (!validSettings[itemId]) {
     res.status(400).json({message: 'Invalid checklist setting specified.'});
@@ -90,17 +95,10 @@ router.use(jwtAuthenticate).post('/:itemId', async (req, res) => {
   }
 
   const company = await findById(companyId);
-  const checklistState = company.settings.checklistState || {};
-  const newCompany = await updateSettings(companyId, {
-    ...company.settings,
-    checklistState: {
-      ...checklistState,
-      [itemId]: true,
-    },
-  });
-
-  await handleChecklistItems(companyId, company, newCompany, {
-    correlationId: req.traceId,
+  const checklistState = company.checklistState || {};
+  const newCompany = await updateChecklistState(companyId, {
+    ...checklistState,
+    [itemId]: true,
   });
   res.json(newCompany);
 });

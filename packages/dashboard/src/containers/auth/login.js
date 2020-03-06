@@ -4,7 +4,11 @@ import LoginScreen from '@datawallet/ui/screens/admin/auth/login';
 import Authentication from '../../state/authentication';
 
 export default function Login() {
-  const {authenticating, error, login} = Authentication.useContainer();
+  const {
+    authenticating,
+    authenticationError,
+    login,
+  } = Authentication.useContainer();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const {push: redirect} = useHistory();
@@ -28,7 +32,7 @@ export default function Login() {
       password={password}
       onPasswordChange={setPassword}
       isAuthenticating={authenticating}
-      error={error}
+      error={authenticationError}
     />
   );
 }

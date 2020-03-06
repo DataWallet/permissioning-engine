@@ -2,7 +2,6 @@ import {readFileSync} from 'fs';
 import {resolve, join} from 'path';
 import dotenv from 'dotenv';
 import {isTest, isDev} from '@datawallet/constants/environment';
-import {DOMAIN} from '@datawallet/constants/urls';
 import stripeFactory from 'stripe';
 
 if (isTest) {
@@ -18,6 +17,7 @@ if (isTest) {
 const {
   ADMIN_SERVICE_URL,
   DASHBOARD_FRONT_END_URL,
+  DOMAIN,
 } = require('@datawallet/constants/urls'); // eslint-disable-line
 
 export const passport = {

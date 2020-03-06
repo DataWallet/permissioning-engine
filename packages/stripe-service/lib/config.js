@@ -25,7 +25,7 @@ export const stripe = new Stripe(
 );
 
 export const planIds = {
-  tierOne: process.env.TIER_ONE_PLAN_ID || 'basic_monthly',
+  tierOne: process.env.TIER_ONE_PLAN_ID || 'basic_yearly',
 };
 
 export const postgresSchema = 'stripe_service.';

@@ -1,35 +1,26 @@
 import React from 'react';
-import {Link} from 'react-router-dom';
 import PropTypes from 'prop-types';
-import {Text} from 'grommet';
 import {DOMAIN} from '@datawallet/constants/urls';
 import FormattedText from '../../components/formatted-text';
 import ConfirmModal from '../confirm';
 
-const UpgradeModal = ({onDismiss}) => {
-  const PrimaryLink = ({to, message}) => {
-    return (
-      <Link to={to} onClick={onDismiss}>
-        <Text color="primary" size="large">
-          {message}
-        </Text>
-      </Link>
-    );
-  };
-  PrimaryLink.propTypes = {
-    to: PropTypes.string.isRequired,
-    message: PropTypes.string.isRequired,
-  };
-
+const UpgradeModal = ({onDismiss, redirect}) => {
   return (
     <ConfirmModal
-      onConfirm={() => {
-        window.location.replace(`https://${DOMAIN}.com/pricing`);
+      onDismiss={() => {
+        window.open(
+          `https://${DOMAIN}.com/pricing`,
+          '_blank',
+          'noopener noreferrer',
+        );
         return null;
       }}
-      onDismiss={onDismiss}
+      onConfirm={() => {
+        redirect('/settings/billing/subscription');
+      }}
+      onClose={onDismiss}
       confirmText="Upgrade"
-      cancelText="Not now"
+      cancelText="Learn more"
       renderHeader={() => (
         <FormattedText
           size="xxlarge"
@@ -50,6 +41,7 @@ const UpgradeModal = ({onDismiss}) => {
 
 UpgradeModal.propTypes = {
   onDismiss: PropTypes.func.isRequired,
+  redirect: PropTypes.func.isRequired,
 };
 
 export default UpgradeModal;

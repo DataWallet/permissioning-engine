@@ -63,10 +63,12 @@ function LayoutContainer({lazyComponent: Component}) {
                 fetchApiSettings();
                 redirect(action.redirect, action.state);
               }
-            } else if (action.post) {
-              await fetch(action.post, {method: 'POST'});
+            } else if (action.fetch) {
+              await fetch(...action.fetch);
               fetchCompany();
             } else if (action.launch.noAccountFlow) {
+              // TODO: Maybe needs a modal disclaimer if no deploy was done beforehand
+              // to explain this will be in default state?
               dwSDK.push(['config', company.id]);
               dwSDK.push(['launch']);
             }
@@ -110,7 +112,10 @@ function LayoutContainer({lazyComponent: Component}) {
 
       {showUpgradeModal && (
         <Suspense fallback={<div />}>
-          <UpgradeModal onDismiss={() => setShowUpgradeModal(false)} />
+          <UpgradeModal
+            onDismiss={() => setShowUpgradeModal(false)}
+            redirect={redirect}
+          />
         </Suspense>
       )}
     </>

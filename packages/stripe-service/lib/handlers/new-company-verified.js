@@ -21,12 +21,17 @@ export default async function handleNewCompanyVerified(
 
     accept();
 
-    const {id, email} = NewCompanyVerified.parse(message);
+    const {id, email, companyName, userName} = NewCompanyVerified.parse(
+      message,
+    );
 
     const customer = await stripe.customers.create({
       email,
+      name: companyName,
+      description: companyName,
       metadata: {
         datawallet_company_id: id,
+        organization_owner: `${userName} <${email}>`,
       },
     });
 

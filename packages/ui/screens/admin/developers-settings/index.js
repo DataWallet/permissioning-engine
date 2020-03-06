@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, Suspense} from 'react';
 import {Route, useParams, useHistory} from 'react-router-dom';
 import {Box, Tabs} from 'grommet';
 import {shape, string} from 'prop-types';
@@ -14,10 +14,12 @@ import ProBadge from '../../../components/dashboard/pro-badge';
 
 import CCPASnippet from './snippet';
 import Credentials from './credentials';
+import UpgradeModal from '../../../modals/dashboard/upgrade';
 
 function Body({company, planId}) {
   const params = useParams();
-  const history = useHistory();
+  const {push: redirect} = useHistory();
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const tabs = ['snippet', 'credentials'];
   const locationIndex = tabs.findIndex(tab => tab === params.tab);
   const [activeIndex, setActiveIndex] = useState(
@@ -28,64 +30,79 @@ function Body({company, planId}) {
     const urlIndex = clamp(locationIndex, 0, tabs.length - 1);
     if (locationIndex === -1) {
       setActiveIndex(urlIndex);
-      history.push(`/settings/developers/${tabs[urlIndex]}`);
+      redirect(`/settings/developers/${tabs[urlIndex]}`);
     } else if (urlIndex !== activeIndex) {
       setActiveIndex(urlIndex);
     }
-  }, [activeIndex, history, locationIndex, params, params.tab, tabs]);
+  }, [activeIndex, redirect, locationIndex, params, params.tab, tabs]);
 
   function onActive(i) {
+    if (i === 1) {
+      setShowUpgradeModal(true);
+      return;
+    }
     setActiveIndex(i);
-    history.push(`/settings/developers/${tabs[i]}`);
+    redirect(`/settings/developers/${tabs[i]}`);
   }
 
   return (
-    <Box border={{side: 'top', color: 'light-3'}}>
-      <TabWrapper>
-        <Tabs justify="start" activeIndex={activeIndex} onActive={onActive}>
-          {tabs.map(tab => {
-            const disabled =
-              tab === 'credentials' &&
-              getTierFromPlanId(planId) === PLAN_IDS.TIER_1;
-            return (
-              <Tab
-                key={tab}
-                plain
-                title={
-                  <Box
-                    pad={{top: 'medium'}}
-                    direction="row"
-                    gap="small"
-                    align="center"
-                  >
-                    {capitalize(tab)}
-                    {disabled && <ProBadge />}
-                  </Box>
-                }
-                total={tabs.length}
-                disabled={disabled}
-              >
-                <Box
-                  border={{side: 'top', color: 'light-3'}}
-                  style={{position: 'relative'}}
+    <>
+      <Box border={{side: 'top', color: 'light-3'}}>
+        <TabWrapper>
+          <Tabs justify="start" activeIndex={activeIndex} onActive={onActive}>
+            {tabs.map(tab => {
+              const disabled =
+                tab === 'credentials' &&
+                getTierFromPlanId(planId) === PLAN_IDS.TIER_1;
+              return (
+                <Tab
+                  key={tab}
+                  plain
+                  title={
+                    <Box
+                      pad={{top: 'medium'}}
+                      direction="row"
+                      gap="small"
+                      align="center"
+                    >
+                      {capitalize(tab)}
+                      {disabled && <ProBadge />}
+                    </Box>
+                  }
+                  // disabled={disabled}
+                  total={tabs.length}
                 >
-                  <Route
-                    path="/settings/developers/snippet"
-                    render={() => (
-                      <CCPASnippet company={company} planId={planId} />
-                    )}
-                  />
-                  <Route
-                    path="/settings/developers/credentials"
-                    render={() => <Credentials company={company} />}
-                  />
-                </Box>
-              </Tab>
-            );
-          })}
-        </Tabs>
-      </TabWrapper>
-    </Box>
+                  <Box
+                    border={{side: 'top', color: 'light-3'}}
+                    style={{position: 'relative'}}
+                  >
+                    <Route
+                      path="/settings/developers/snippet"
+                      render={() => (
+                        <CCPASnippet company={company} planId={planId} />
+                      )}
+                    />
+                    <Route
+                      path="/settings/developers/credentials"
+                      render={() => <Credentials company={company} />}
+                    />
+                  </Box>
+                </Tab>
+              );
+            })}
+          </Tabs>
+        </TabWrapper>
+      </Box>
+
+      {showUpgradeModal && (
+        <Suspense fallback={<div />}>
+          <UpgradeModal
+            onDismiss={() => setShowUpgradeModal(false)}
+            redirect={redirect}
+          />
+        </Suspense>
+      )}
+    </>
   );
 }
 

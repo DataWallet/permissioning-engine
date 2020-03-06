@@ -23,7 +23,7 @@ const imageSizes = {
   logoImage: {
     width: [100, 2000],
     height: [100, 2000],
-    recommended: [480, 330],
+    recommended: [480, 300],
   },
   backgroundImage: {
     width: [500, 5000],
@@ -125,14 +125,14 @@ export function useSyncedTheme() {
     } = imageSizes[type];
     if (
       !(
-        minWidth < width &&
-        width < maxWidth &&
-        minHeight < height &&
-        height < maxHeight
+        minWidth <= width &&
+        width <= maxWidth &&
+        minHeight <= height &&
+        height <= maxHeight
       )
     ) {
       notify({
-        message: `Invalid image size, we recommend ${recWidth}x${recHeight}`,
+        message: `Invalid image size, we recommend ${recWidth}x${recHeight} (max: ${maxWidth}x${maxHeight}).`,
         type: 'ALERT',
       });
       return;

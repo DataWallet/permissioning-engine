@@ -6,20 +6,19 @@ import capitalize from 'lodash/capitalize';
 
 import {PLAN_IDS} from '@datawallet/constants/ccpa';
 
-import {DOMAIN} from '@datawallet/constants/urls';
+import {SALES_EMAIL} from '@datawallet/constants/contact';
 import FormattedText from '../../formatted-text';
 import Toggle from '../../toggle';
 import {TabWrapper, Tab} from '../../tabs';
 import CardForm from './card-form';
 import AccountForm from './bank-account-form';
 import ProBadge from '../pro-badge';
-import CheckBox from '../../check-box';
 import Spinner from '../../spinner';
 import AnimatedCheckmark from '../../animated-checkmark';
 import Button from '../../button';
 import ReviewCardData from './review-card-data';
 import ReviewAccountData from './review-bank-account-data';
-import ExternalLink from '../../external-link';
+import ToSAndPrivacyCheckbox from '../../tos-privacy-checkbox';
 
 const TEST_ID = 'checkout';
 
@@ -93,7 +92,9 @@ function SelectTiers({
           <Box direction="row" gap="medium" align="center">
             <Text color="dark-2">Professional</Text>
             {/* NOTE: remove this */}
-            <ProBadge text="COMING SOON" />
+            <a href={`mailto:${SALES_EMAIL}`}>
+              <ProBadge text="CONTACT US" />
+            </a>
             {activePlanId === professionalPlan.id && <ProBadge text="ACTIVE" />}
           </Box>
           <Box gap="small" pad={{top: 'medium'}}>
@@ -199,12 +200,6 @@ function stepToContinueButtonText(
       return '';
   }
 }
-
-const TermsAndPrivacyLink = p => (
-  <Text color="primary">
-    <ExternalLink {...p} color="primary" />
-  </Text>
-);
 
 /* eslint-disable react/prop-types */
 function ChoosePaymentAndFill({
@@ -356,29 +351,10 @@ function ReviewPlanAndPayment({
           </Box>
         </Box>
       </Box>
-      <Box
-        direction="row"
-        pad={{top: 'large', bottom: 'medium'}}
-        gap="medium"
-        align="center"
-      >
-        <CheckBox
-          checked={confirmedTermsAndConditions}
-          color="primary"
-          onChange={() => onConfirmedTermsAndConditionsChange(b => !b)}
-          size="32px"
-        />
-        <FormattedText
-          id="settings.billing.confirm-terms-and-conditions"
-          defaultMessage={`I agree to the Datawallet [Terms of Service]({termsUrl}) and [Privacy Policy]({privacyUrl}).`}
-          as={Markdown}
-          values={{
-            termsUrl: `https://${DOMAIN}/terms`,
-            privacyUrl: `https://${DOMAIN}/privacy`,
-          }}
-          components={{
-            a: TermsAndPrivacyLink,
-          }}
+      <Box pad={{top: 'large', bottom: 'medium'}}>
+        <ToSAndPrivacyCheckbox
+          accepted={confirmedTermsAndConditions}
+          onChange={onConfirmedTermsAndConditionsChange}
         />
       </Box>
       {activePlanId !== plan.id && (
@@ -391,7 +367,7 @@ function ReviewPlanAndPayment({
           <i>
             <FormattedText
               id="settings.billing.disclaimer"
-              defaultMessage={`Upon clicking the "Update plan" button, you will be invoiced immediately for the usage of your current plan. A new subscription for the new plan will be created at the same instant.`}
+              defaultMessage="Upon clicking the button below, you will be invoiced immediately for the usage of your current plan. A new subscription for the new plan will be created at the same instant."
             />
           </i>
         </Box>

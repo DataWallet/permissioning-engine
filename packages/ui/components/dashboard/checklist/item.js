@@ -12,7 +12,7 @@ export default function ChecklistItem({checked, textId, textDefault, onClick}) {
       align="center"
       justify="between"
       gap="small"
-      onClick={checked ? null : onClick}
+      onClick={onClick}
     >
       <Box direction="row" gap="small" align="center">
         {checked && <Checkmark size="small" color="green" />}

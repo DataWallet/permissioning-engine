@@ -18,6 +18,8 @@ const newCompanyVerifiedSchema = {
   type: 'object',
   properties: {
     id: {type: 'string'},
+    userName: {type: 'string'},
+    companyName: {type: 'string'},
     email: {type: 'string'},
   },
   required: ['email'],
@@ -53,25 +55,27 @@ export const NewCompany = {
 
 export const NewCompanyVerified = {
   /**
-   * @typedef {{ id: string }} NewCompanyVerified
+   * @typedef {{ id: string, userName: string, companyName: string }} NewCompanyVerified
    *
    * @param { NewCompany & {correlationId: string} } param0
    *
    * @returns {{topic: string, body: NewCompanyVerified, correlationId: string}}
    */
-  serialize: ({id, correlationId, email}) => {
+  serialize: ({id, correlationId, email, userName, companyName}) => {
     return {
       topic: NEW_COMPANY_VERIFIED,
       correlationId,
       body: {
         id,
         email,
+        userName,
+        companyName,
       },
     };
   },
 
-  parse: ({body: {id, email}}) => {
-    return {id, email};
+  parse: ({body: {id, email, userName, companyName}}) => {
+    return {id, email, userName, companyName};
   },
 
   validate: validatorFactory(newCompanyVerifiedSchema),

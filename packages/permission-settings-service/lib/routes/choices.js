@@ -6,9 +6,13 @@ export const routes = {
     const {
       params: {userId},
       user: {companyId, email},
-      body: {useCases},
+      body: useCases,
       traceId,
     } = req;
+
+    if (!useCases || !Array.isArray(useCases) || !useCases.length) {
+      throw new Error('Malformed `useCases` (must be array with length > 0');
+    }
 
     await userChoiceUseCase({
       optIn: false,
@@ -25,9 +29,13 @@ export const routes = {
     const {
       params: {userId},
       user: {companyId, email},
-      body: {useCases},
+      body: useCases,
       traceId,
     } = req;
+
+    if (!useCases || !Array.isArray(useCases) || !useCases.length) {
+      throw new Error('Malformed `useCases` (must be array with length > 0');
+    }
 
     await userChoiceUseCase({
       optIn: true,
@@ -44,9 +52,19 @@ export const routes = {
     const {
       params: {userId},
       user: {companyId, email},
-      body: {businessCategories},
+      body: businessCategories,
       traceId,
     } = req;
+
+    if (
+      !businessCategories ||
+      !Array.isArray(businessCategories) ||
+      !businessCategories.length
+    ) {
+      throw new Error(
+        'Malformed `businessCategories` (must be array with length > 0',
+      );
+    }
 
     await userChoiceDpgSale({
       optIn: true,
@@ -63,9 +81,19 @@ export const routes = {
     const {
       params: {userId},
       user: {companyId, email},
-      body: {businessCategories},
+      body: businessCategories,
       traceId,
     } = req;
+
+    if (
+      !businessCategories ||
+      !Array.isArray(businessCategories) ||
+      !businessCategories.length
+    ) {
+      throw new Error(
+        'Malformed `businessCategories` (must be array with length > 0',
+      );
+    }
 
     await userChoiceDpgSale({
       optIn: true,
