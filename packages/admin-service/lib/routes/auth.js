@@ -288,10 +288,13 @@ router.post('/join', async (req, res) => {
   let sendEmailPromise = Promise.resolve();
   if (isFirstUser) {
     // user has just registered a company
+    const company = await findByUserId(user.id);
     sendNewCompanyVerifiedPromise = send(
       NewCompanyVerified.serialize({
         id: user.companyId,
         email: user.email,
+        userName: user.name,
+        companyName: company.name,
         correlationId: req.traceId,
       }),
     );
@@ -299,7 +302,6 @@ router.post('/join', async (req, res) => {
     const doNotSellFlowUrl = `${NO_ACCOUNT_FRONT_END_URL}/sale?cid=${user.companyId}`;
     const dsrFlowUrl = `${NO_ACCOUNT_FRONT_END_URL}?cid=${user.companyId}`;
 
-    const company = await findByUserId(user.id);
     sendEmailPromise = sendEmail({
       userId: user.id,
       type: EMAIL_TYPES.NEW_COMPANY,
