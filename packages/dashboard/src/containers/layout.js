@@ -63,8 +63,8 @@ function LayoutContainer({lazyComponent: Component}) {
                 fetchApiSettings();
                 redirect(action.redirect, action.state);
               }
-            } else if (action.post) {
-              await fetch(action.post, {method: 'POST'});
+            } else if (action.fetch) {
+              await fetch(...action.fetch);
               fetchCompany();
             } else if (action.launch.noAccountFlow) {
               dwSDK.push(['config', company.id]);

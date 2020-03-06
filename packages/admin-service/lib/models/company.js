@@ -9,6 +9,8 @@ import {postgresSchema} from '../config';
  * settings: {[x: string]: any}
  * personalization: {[x: string]: any}
  * createdAt: Date
+ * integrationsActive: bool
+ * checklistState: {[x: string: bool]}
  * }} Company
  * @returns {Company}
  * */
@@ -24,7 +26,7 @@ const company = row => {
     personalization: row.personalization,
     createdAt: row.created_at,
     integrationsActive: row.integrations_active,
-    stripeCustomerId: row.stripe_customer_id,
+    checklistState: row.checklist_state,
   };
 };
 
@@ -90,6 +92,19 @@ export async function updateSettings(companyId, json) {
     RETURNING *
   `,
     [companyId, json],
+  );
+  return company(result.rows[0]);
+}
+
+export async function updateChecklistState(companyId, checklistState) {
+  const result = await query(
+    `
+    UPDATE ${postgresSchema}companies
+    SET checklist_state = $2
+    WHERE id = $1
+    RETURNING *
+  `,
+    [companyId, checklistState],
   );
   return company(result.rows[0]);
 }

@@ -108,16 +108,22 @@ export const items = [
   {
     textId: 'dashboard.checklist.snippet',
     textDefault: 'Add snippet to your website',
-    checked: ({settings}) =>
-      settings &&
-      settings.checklistState &&
-      settings.checklistState[validSettings.VIEWED_DEVELOPERS_PAGE],
+    checked: ({checklistState}) =>
+      checklistState && checklistState[validSettings.VIEWED_DEVELOPERS_PAGE],
     actions: [
       {
         redirect: '/settings/developers/snippet',
       },
       {
-        post: `/checklist/${validSettings.VIEWED_DEVELOPERS_PAGE}`,
+        fetch: [
+          `/checklist`,
+          {
+            method: 'POST',
+            body: JSON.stringify({
+              itemId: validSettings.VIEWED_DEVELOPERS_PAGE,
+            }),
+          },
+        ],
       },
     ],
     trialDaysEarned: 3,
@@ -125,10 +131,8 @@ export const items = [
   {
     textId: 'dashboard.checklist.explore-no-account-flow',
     textDefault: 'Explore the no account flow',
-    checked: ({settings}) =>
-      settings &&
-      settings.checklistState &&
-      settings.checklistState[validSettings.EXPLORED_NO_ACCOUNT_FLOW],
+    checked: ({checklistState}) =>
+      checklistState && checklistState[validSettings.EXPLORED_NO_ACCOUNT_FLOW],
     actions: [
       {
         launch: {
@@ -136,7 +140,15 @@ export const items = [
         },
       },
       {
-        post: `/checklist/${validSettings.EXPLORED_NO_ACCOUNT_FLOW}`,
+        fetch: [
+          `/checklist`,
+          {
+            method: 'POST',
+            body: JSON.stringify({
+              itemId: validSettings.EXPLORED_NO_ACCOUNT_FLOW,
+            }),
+          },
+        ],
       },
     ],
   },
