@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {bool, func, string} from 'prop-types';
 import {Box, Keyboard} from 'grommet';
 
@@ -7,6 +7,7 @@ import FormField from '../../../components/form-field';
 import FormattedText from '../../../components/formatted-text';
 import Button from '../../../components/button';
 import AsyncButton from '../../../components/async-button';
+import ToSAndPrivacyCheckbox from '../../../components/tos-privacy-checkbox';
 
 export default function JoinScreen({
   companyName,
@@ -23,6 +24,12 @@ export default function JoinScreen({
   disabled,
   isAuthenticating,
 }) {
+  const [acceptedTermsAndConditions, setAcceptedTermsAndConditions] = useState(
+    false,
+  );
+
+  const buttonDisabled = disabled || !acceptedTermsAndConditions;
+
   return (
     <Box justify="center" align="center" height="100vh" flex={{grow: 1}}>
       <RoundedBox
@@ -81,6 +88,12 @@ export default function JoinScreen({
                   }
                 />
               </Box>
+              <Box pad={{top: 'large', bottom: 'medium'}}>
+                <ToSAndPrivacyCheckbox
+                  accepted={acceptedTermsAndConditions}
+                  onChange={setAcceptedTermsAndConditions}
+                />
+              </Box>
               <Box>
                 <Box
                   pad={{top: 'large', bottom: 'medium'}}
@@ -90,7 +103,7 @@ export default function JoinScreen({
                 >
                   <Box>
                     <AsyncButton
-                      disabled={disabled}
+                      disabled={buttonDisabled}
                       pending={isAuthenticating}
                       type="submit"
                       primary

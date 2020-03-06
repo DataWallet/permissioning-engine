@@ -232,7 +232,7 @@ router.get('/info/:confirmToken', async (req, res) => {
   }
 
   const user = await findUser({confirmToken});
-  if (!user) {
+  if (!user || user.activatedAt) {
     res.status(404).json({
       code: 404,
       error: `No user found with that token, did you already create an account with that token?`,
