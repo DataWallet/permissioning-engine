@@ -29,7 +29,8 @@ function CompanyProfile() {
   }, [company]);
 
   const onInputChange = useCallback(evt => {
-    setForm(prevForm => ({...prevForm, [evt.target.name]: evt.target.value}));
+    const {name, value} = evt.target;
+    setForm(prevForm => ({...prevForm, [name]: value}));
   }, []);
 
   const onSubmit = useCallback(async () => {
