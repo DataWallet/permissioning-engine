@@ -1,4 +1,5 @@
 import React, {useState, useEffect} from 'react';
+import {useHistory} from 'react-router-dom';
 import {isEmail} from 'validator';
 import styled from 'styled-components';
 import {Box, CheckBox, Text, Markdown} from 'grommet';
@@ -28,7 +29,8 @@ const StyledLink = styled.span`
 const DEFAULT_PERMISSIONS = ROLE_PERMISSIONS.content_master;
 const DEFAULT_ROLE = getRoleName(DEFAULT_PERMISSIONS);
 
-export default function InviteMemberContainer({history: {push: redirect}}) {
+export default function InviteMemberContainer() {
+  const {push: redirect} = useHistory();
   const {inviteMember} = Team.useContainer();
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState(null);
