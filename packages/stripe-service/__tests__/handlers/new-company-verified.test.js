@@ -30,8 +30,11 @@ test('valid message', async t => {
   t.deepEqual(
     {
       email: body.email,
+      name: body.companyName,
+      description: body.companyName,
       metadata: {
         datawallet_company_id: body.id,
+        organization_owner: `${body.userName} <${body.email}>`,
       },
     },
     customersCreateCall.args[0],
