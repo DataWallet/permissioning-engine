@@ -19,6 +19,8 @@ export default function RequestData({
 }) {
   const {global: globalTheme} = useContext(ThemeContext);
   const selectedIds = dataPointGroups.filter(x => x.selected).map(x => x.id);
+  const isDeletionRequest =
+    requestType && requestType.toLowerCase() === 'delete';
   return (
     <Content>
       <RoundedBox
@@ -61,8 +63,16 @@ export default function RequestData({
               {dataPointGroups.length === 0 && (
                 <Box pad={{vertical: 'large', horizontal: 'large'}}>
                   <FormattedText
-                    id="explore.no-data"
-                    defaultMessage="There are no data objects."
+                    id={
+                      isDeletionRequest
+                        ? 'explore.no-optional-data'
+                        : 'explore.no-data'
+                    }
+                    defaultMessage={
+                      isDeletionRequest
+                        ? 'No data objects can be deleted because they are all required for core services.'
+                        : 'There are no data objects.'
+                    }
                     size="large"
                     color="dark-2"
                   />
