@@ -394,7 +394,7 @@ function ReviewPlanAndPayment({
           <i>
             <FormattedText
               id="settings.billing.disclaimer"
-              defaultMessage={`Upon clicking the "Update plan" button, you will be invoiced immediately for the usage of your current plan. A new subscription for the new plan will be created at the same instant.`}
+              defaultMessage="Upon clicking the button below, you will be invoiced immediately for the usage of your current plan. A new subscription for the new plan will be created at the same instant."
             />
           </i>
         </Box>
