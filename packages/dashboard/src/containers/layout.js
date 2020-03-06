@@ -112,7 +112,10 @@ function LayoutContainer({lazyComponent: Component}) {
 
       {showUpgradeModal && (
         <Suspense fallback={<div />}>
-          <UpgradeModal onDismiss={() => setShowUpgradeModal(false)} />
+          <UpgradeModal
+            onDismiss={() => setShowUpgradeModal(false)}
+            redirect={redirect}
+          />
         </Suspense>
       )}
     </>

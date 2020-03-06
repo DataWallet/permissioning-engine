@@ -22,6 +22,7 @@ const CloseBtnContainer = styled(Box)`
 const ConfirmModal = ({
   alert,
   onDismiss,
+  onClose,
   onConfirm,
   renderHeader,
   renderBody,
@@ -40,8 +41,8 @@ const ConfirmModal = ({
       margin={{
         top: 'xlarge',
       }}
-      onEsc={onDismiss}
-      onClickOutside={onDismiss}
+      onEsc={onClose || onDismiss}
+      onClickOutside={onClose || onDismiss}
       position="top"
     >
       <Box
@@ -53,7 +54,7 @@ const ConfirmModal = ({
         {renderHeader()}
         <CloseBtnContainer>
           <Button
-            onClick={onDismiss}
+            onClick={onClose || onDismiss}
             icon={<Close size="small" />}
             plain
             testId={`${testId}-cancel-btn`}
@@ -115,6 +116,7 @@ const ConfirmModal = ({
 };
 
 ConfirmModal.defaultProps = {
+  onClose: null,
   confirmText: 'Continue',
   cancelText: 'Cancel',
   requiresDoubleConfirm: false,
@@ -123,6 +125,7 @@ ConfirmModal.defaultProps = {
 };
 
 ConfirmModal.propTypes = {
+  onClose: PropTypes.func,
   onDismiss: PropTypes.func.isRequired,
   onConfirm: PropTypes.func.isRequired,
   renderHeader: PropTypes.func.isRequired,
