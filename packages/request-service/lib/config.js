@@ -9,6 +9,7 @@ const {
   REQUEST_SERVICE_URL,
   FRONT_END_URL,
 } = require('@datawallet/constants/urls'); // eslint-disable-line
+const {SUPPORT_EMAIL} = require('@datawallet/constants/contact'); // eslint-disable-line
 
 export const port = Number(process.env.PORT) || 5007;
 
@@ -21,7 +22,7 @@ export const email = {
   url: process.env.AWS_SES_URL,
   user: process.env.AWS_SES_USER,
   password: process.env.AWS_SES_PASSWORD,
-  support: 'support@datawallet.com',
+  support: SUPPORT_EMAIL,
   default: 'accounts@datawallet.com',
   devs: 'dev@datawallet.com',
 };

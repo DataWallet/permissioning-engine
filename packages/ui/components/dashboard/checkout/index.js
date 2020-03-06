@@ -7,6 +7,7 @@ import capitalize from 'lodash/capitalize';
 import {PLAN_IDS} from '@datawallet/constants/ccpa';
 
 import {DOMAIN} from '@datawallet/constants/urls';
+import {SALES_EMAIL} from '@datawallet/constants/contact';
 import FormattedText from '../../formatted-text';
 import Toggle from '../../toggle';
 import {TabWrapper, Tab} from '../../tabs';
@@ -93,7 +94,9 @@ function SelectTiers({
           <Box direction="row" gap="medium" align="center">
             <Text color="dark-2">Professional</Text>
             {/* NOTE: remove this */}
-            <ProBadge text="COMING SOON" />
+            <a href={`mailto:${SALES_EMAIL}`}>
+              <ProBadge text="CONTACT US" />
+            </a>
             {activePlanId === professionalPlan.id && <ProBadge text="ACTIVE" />}
           </Box>
           <Box gap="small" pad={{top: 'medium'}}>
