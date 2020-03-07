@@ -31,13 +31,13 @@ export default async function userChoiceChangeCheck() {
 
   const [useCase] = await get('/use-cases');
   if (useCase.isOptedIn) {
-    await post(`/choices/${userId}/opt-out-from-use-cases`, {
-      useCases: [{id: useCase.id, publicId: useCase.publicId}],
-    });
+    await post(`/choices/${userId}/opt-out-from-use-cases`, [
+      {id: useCase.id, publicId: useCase.publicId},
+    ]);
   } else {
-    await post(`/choices/${userId}/opt-in-to-use-cases`, {
-      useCases: [{id: useCase.id, publicId: useCase.publicId}],
-    });
+    await post(`/choices/${userId}/opt-in-to-use-cases`, [
+      {id: useCase.id, publicId: useCase.publicId},
+    ]);
   }
 
   // todo: add blockchain checks
