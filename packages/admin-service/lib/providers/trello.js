@@ -188,16 +188,26 @@ const CUSTOM_FIELD_DUPLICATE_FIELD = 'CUSTOM_FIELD_DUPLICATE_FIELD';
 async function enableCustomFieldsPowerUp({boardId, accessToken}) {
   const powerUpId = '56d5e249a98895a9797bebb9';
   try {
-    await fetchTrello({
-      path: `/boards/${boardId}/boardPlugins`,
-      fetchOptions: {
-        method: 'POST',
-      },
-      params: {
-        idPlugin: powerUpId,
-      },
+    const allPlugins = await fetchTrello({
+      path: `/boards/${boardId}/plugins`,
       accessToken,
     });
+    if (
+      allPlugins &&
+      allPlugins.length &&
+      !allPlugins.map(x => x.id).includes(powerUpId)
+    ) {
+      await fetchTrello({
+        path: `/boards/${boardId}/boardPlugins`,
+        fetchOptions: {
+          method: 'POST',
+        },
+        params: {
+          idPlugin: powerUpId,
+        },
+        accessToken,
+      });
+    }
   } catch (e) {
     const {error} = JSON.parse(e);
     if (error !== PLUGIN_ALREADY_ENABLED) {
@@ -314,60 +324,66 @@ async function setupWebhook({
   }
 }
 export async function createBoardFromTemplate({userId, companyId}) {
-  const {accessToken} = await getCredentials({userId});
-  await Promise.all(
-    TRELLO_BOARD_LIST.map(async ({id, name}) =>
-      fetchTrello({
-        path: `/boards`,
-        fetchOptions: {
-          method: 'POST',
-        },
-        params: {
-          name,
-          idBoardSource: id,
-        },
-        accessToken,
+  try {
+    const {accessToken} = await getCredentials({userId});
+    await Promise.all(
+      TRELLO_BOARD_LIST.map(async ({id, name}) =>
+        fetchTrello({
+          path: `/boards`,
+          fetchOptions: {
+            method: 'POST',
+          },
+          params: {
+            name,
+            idBoardSource: id,
+            keepFromSource: 'all',
+          },
+          accessToken,
+        }),
+      ),
+    );
+    const boards = await getBoards({userId});
+    const boardsWithLists = await Promise.all(
+      boards.map(async ({id, name}) => ({
+        id,
+        name,
+        requestType: TRELLO_BOARD_LIST.find(b => b.name === name).requestType,
+        list: await getLists({userId, boardId: id}),
+      })),
+    );
+
+    await Promise.all(
+      boardsWithLists.map(async ({id, requestType, list}) => {
+        const noun = ACTION_NOUNS[requestType];
+        await setupWebhook({
+          boardId: id,
+          callbackURL: `${WEBHOOK_URL}/webhooks/trello/${noun}-complete`,
+          accessToken,
+          action: requestType,
+          companyId,
+        });
+
+        await saveSettingsToDb({
+          userId,
+          companyId,
+          serviceName: PROVIDER_NAME,
+          action: requestType,
+          settings: {
+            selectedBoard: id,
+            selectedInitialList: list[0].id,
+            selectedFinalList: list[2].id,
+            selectedSuccessList: list[3].id,
+            selectedFailureList: list[4].id,
+            selectedErrorList: list[list.length - 1].id,
+          },
+        });
       }),
-    ),
-  );
-  const boards = await getBoards({userId});
-  const boardsWithLists = await Promise.all(
-    boards.map(async ({id, name}) => ({
-      id,
-      name,
-      requestType: TRELLO_BOARD_LIST.find(b => b.name === name).requestType,
-      list: await getLists({userId, boardId: id}),
-    })),
-  );
-
-  await Promise.all(
-    boardsWithLists.map(async ({id, requestType, list}) => {
-      const noun = ACTION_NOUNS[requestType];
-      await setupWebhook({
-        boardId: id,
-        callbackURL: `${WEBHOOK_URL}/webhooks/trello/${noun}-complete`,
-        accessToken,
-        action: requestType,
-        companyId,
-      });
-
-      return saveSettingsToDb({
-        userId,
-        companyId,
-        serviceName: PROVIDER_NAME,
-        action: requestType,
-        settings: {
-          selectedBoard: id,
-          selectedInitialList: list[0].id,
-          selectedFinalList: list[2].id,
-          selectedSuccessList: list[3].id,
-          selectedFailureList: list[4].id,
-          selectedErrorList: list[list.length - 1].id,
-        },
-      });
-    }),
-  );
-  return boards;
+    );
+    return boards;
+  } catch (err) {
+    log(err);
+    throw new Error("Couldn't create boards from templates");
+  }
 }
 
 export const LABELS = {

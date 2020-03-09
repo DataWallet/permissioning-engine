@@ -160,7 +160,9 @@ export default function Integrations() {
                 {...config}
                 connected={connected}
                 onConnect={() => {
-                  nextStep();
+                  if (tourOpen) {
+                    nextStep();
+                  }
                   const redirectUrl = `${ADMIN_SERVICE_URL}/auth/${integrationType}/${config.apiName}`;
                   window.location.href = `${redirectUrl}?token=${session.token}`;
                 }}

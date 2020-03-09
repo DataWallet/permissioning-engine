@@ -26,7 +26,9 @@ export const ONBOARDING_PREV = 'PREV';
 export function useOnboarding() {
   const {push: redirect} = useHistory();
   const {pathname} = useLocation();
-  const [tourOpen, setTourOpen] = useState(false);
+  const [tourOpen, setTourOpen] = useState(
+    localStorage.getItem(ONBOARDING_TOUR_OPEN) === 'true',
+  );
   const localStorageStep = localStorage.getItem(ONBOARDING_STEP);
   const [onBoardingStep, setOnBoardingStep] = useState(
     localStorageStep ? Number(localStorageStep) : null,

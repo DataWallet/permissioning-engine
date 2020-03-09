@@ -208,8 +208,12 @@ async function getInformation({companyId, action, body}) {
   );
 
   const {data} = body.action;
-  const {card} = data;
-  const {id: externalId} = card;
+  const {card} = data || {};
+  const {id: externalId} = card || {};
+
+  if (!externalId) {
+    log(`Not actionable, not a card change`, data);
+  }
 
   const pendingRequest = await getPendingRequest(externalId);
   if (!pendingRequest) {

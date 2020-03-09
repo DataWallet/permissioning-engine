@@ -29,7 +29,7 @@ router
   .put(
     '/',
     requiredSettingsMiddleware(trello.PROVIDER_NAME),
-    async (req, res) => {
+    wrapRoute(async (req, res) => {
       const {
         body: {
           requestType,
@@ -74,25 +74,31 @@ router
       await runWaitingActions(companyId, requestType);
 
       await res.status(204).send();
-    },
+    }),
   )
-  .delete('/:action', async (req, res) => {
-    const {
-      params: {action},
-      user: {companyId},
-    } = req;
-    await trello.removeIntegration({
-      companyId,
-      action,
-    });
-    res.status(204).send();
-  })
-  .post('/boards', async (req, res) => {
-    const boards = await trello.createBoardFromTemplate({
-      userId: req.user.id,
-      companyId: req.user.companyId,
-    });
-    res.json(boards).status(201);
-  });
+  .delete(
+    '/:action',
+    wrapRoute(async (req, res) => {
+      const {
+        params: {action},
+        user: {companyId},
+      } = req;
+      await trello.removeIntegration({
+        companyId,
+        action,
+      });
+      res.status(204).send();
+    }),
+  )
+  .post(
+    '/boards',
+    wrapRoute(async (req, res) => {
+      const boards = await trello.createBoardFromTemplate({
+        userId: req.user.id,
+        companyId: req.user.companyId,
+      });
+      res.json(boards).status(201);
+    }),
+  );
 
 export default router;
