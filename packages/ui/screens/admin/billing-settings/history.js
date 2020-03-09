@@ -22,13 +22,13 @@ function SubscriptionHistoryScreen({isUserAllowedToView, invoices, loading}) {
           <Spinner color="primary" size="48px" />
         </Box>
       )}
-      {!loading && (!invoices || !invoices.length) && (
+      {!loading && !invoices.length && (
         <FormattedText
           defaultMessage="No invoices available."
           id="settings.billing.history-empty"
         />
       )}
-      {invoices &&
+      {!loading &&
         invoices.map(invoice => <InvoiceRow key={invoice.id} {...invoice} />)}
     </Box>
   );

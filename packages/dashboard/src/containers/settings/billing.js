@@ -38,6 +38,7 @@ function Billing({presentation, onClose}) {
   const {
     invoices,
     fetchInvoices,
+    clearInvoices,
     fetching: fetchingInvoices,
   } = Invoices.useContainer();
   const {
@@ -68,10 +69,12 @@ function Billing({presentation, onClose}) {
   }, [plans]);
 
   useEffect(() => {
-    if (params.tab === 'history' && !invoices) {
+    if (params.tab === 'history') {
       fetchInvoices();
+    } else {
+      clearInvoices();
     }
-  }, [fetchInvoices, invoices, params]);
+  }, [clearInvoices, fetchInvoices, params]);
 
   const handleCardCheckout = useCallback(
     async ({data: {paymentMethod}, plan}) => {

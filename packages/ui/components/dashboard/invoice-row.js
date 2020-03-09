@@ -38,7 +38,7 @@ export default function InvoiceRow({
         </Box>
         <Box justify="center">
           <Text size="large" truncate>
-            ${Formatter.format(total)}
+            ${Formatter.format(total / 100)}
           </Text>
         </Box>
         <Box justify="end" direction="row" align="center" gap="medium">
