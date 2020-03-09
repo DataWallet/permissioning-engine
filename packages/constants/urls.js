@@ -118,5 +118,5 @@ export const DATA_UPLOAD_BUCKET = `requests-data-uploads.${DOMAIN}.com`;
 
 export const EMAIL_TEMPLATE_BUCKET = `email-templates.${DOMAIN}.com`;
 
-export const TERMS_URL = `https://${DOMAIN}/terms`;
-export const PRIVACY_URL = `https://${DOMAIN}/privacy`;
+export const TERMS_URL = `https://${DOMAIN}.com/terms`;
+export const PRIVACY_URL = `https://${DOMAIN}.com/privacy`;
