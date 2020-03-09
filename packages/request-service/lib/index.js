@@ -7,6 +7,7 @@ import {NO_ACCOUNT_FRONT_END_URL as frontendURL} from '@datawallet/constants/url
 import createExpressApp from '@datawallet/common/node/service-base';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 
+import {setDebugNamespace} from '@datawallet/common/node/postgres/query';
 import {port, postgresSchema} from './config';
 import requestService from './services/request';
 import updateRequest from './services/update-request';
@@ -21,6 +22,7 @@ import {updateRequest as handleUpdateRequest} from './handlers';
 
 const serviceName = 'request-service';
 const log = debugConfig(`${serviceName}:index`);
+setDebugNamespace(serviceName);
 
 createExpressApp({
   serviceName,

@@ -7,11 +7,13 @@ import {receiver} from '@datawallet/bus-stop';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 
 import migrate from '@datawallet/common/node/postgres/migrations';
-import internalErrorHandler from './handlers/error-messages';
+import {setDebugNamespace} from '@datawallet/common/node/postgres/query';
 import allMessagesHandler from './handlers/all-messages';
+import internalErrorHandler from './handlers/error-messages';
 
 const serviceName = 'watcher';
 const log = debug(`${serviceName}:index`);
+setDebugNamespace(serviceName);
 
 let closeReceiver = null;
 

@@ -2,7 +2,11 @@ import {Pool} from 'pg';
 import debugConfig from 'debug';
 import postgres from './pg_config';
 
-const debug = debugConfig(`services:database:query`);
+let debug = debugConfig(`services:database:query`);
+export function setDebugNamespace(namespace) {
+  debug = debugConfig(`${namespace}:database`);
+}
+
 export const pool = new Pool(postgres);
 
 const DB_DEBUG_QUERIES = process.env.DB_DEBUG_QUERIES || 3;
@@ -13,12 +17,16 @@ const DB_DEBUG_QUERIES = process.env.DB_DEBUG_QUERIES || 3;
  * @param {any[]?} values
  */
 export async function query(queryString, values = []) {
+  // used to keep the stacktrace that gets lost for some obscure reason
+  const {stack} = new Error();
+
   const client = await pool.connect();
   try {
     const res = await client.query(queryString, values);
     return res;
   } catch (e) {
     debug(queryString, values);
+    e.stack = stack;
     throw e;
   } finally {
     client.release();
@@ -31,6 +39,9 @@ export async function query(queryString, values = []) {
  * @return {Promise<T>} return value of callback
  */
 export async function withTransaction(callback) {
+  // used to keep the stacktrace that gets lost for some obscure reason
+  const {stack} = new Error();
+
   const client = await pool.connect();
   const queries = [];
   try {
@@ -49,6 +60,7 @@ export async function withTransaction(callback) {
   } catch (e) {
     debug(JSON.stringify(queries, null, 2));
     await client.query(`ROLLBACK`);
+    e.stack = stack;
     throw e;
   } finally {
     client.release();

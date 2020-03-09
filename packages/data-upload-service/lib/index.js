@@ -7,9 +7,11 @@ import createExpressApp from '@datawallet/common/node/service-base';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 import routes from './routes';
 import handleCosmosNewRequestOk from './handlers/cosmos-new-request-ok';
+import {setDebugNamespace} from '@datawallet/common/node/postgres/query';
 
 const serviceName = 'data-upload-service';
 const appLog = debug(`${serviceName}:index`);
+setDebugNamespace(serviceName);
 
 createExpressApp({
   serviceName,

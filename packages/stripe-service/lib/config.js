@@ -44,3 +44,5 @@ export const plaid = new PlaidClient(
     ? environments.sandbox
     : environments.sandbox,
 );
+
+export const slackErrorUrl = process.env.SLACK_ERROR_URL;

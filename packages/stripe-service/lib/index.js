@@ -5,12 +5,14 @@ import {resolve} from 'path';
 import debug from 'debug';
 import createExpressApp from '@datawallet/common/node/service-base';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
-import * as routes from './routes';
-import handleNewCompanyVerified from './handlers/new-company-verified';
+import {setDebugNamespace} from '@datawallet/common/node/postgres/query';
 import jwt from './strategies/jwt';
+import handleNewCompanyVerified from './handlers/new-company-verified';
+import * as routes from './routes';
 
 const serviceName = 'stripe-service';
 const appLog = debug(`${serviceName}:index`);
+setDebugNamespace(serviceName);
 
 createExpressApp({
   serviceName,
