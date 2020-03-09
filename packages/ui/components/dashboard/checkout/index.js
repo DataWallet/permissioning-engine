@@ -567,7 +567,7 @@ function Checkout({
   });
 
   useEffect(() => {
-    if (!cardState.paymentMethod && paymentMethods.length) {
+    if (!cardState.paymentMethod && paymentMethods && paymentMethods.length) {
       setCardState({
         ...INITIAL_CARD_STATE,
         paymentMethod: paymentMethods && paymentMethods[0],
@@ -577,7 +577,7 @@ function Checkout({
   }, [cardState.paymentMethod, paymentMethods]);
 
   useEffect(() => {
-    if (!bankState.source && sources.length) {
+    if (!bankState.source && sources && sources.length) {
       setBankState({
         ...INITIAL_CARD_STATE,
         source: sources && sources[0],
@@ -655,7 +655,10 @@ function Checkout({
   }, [currentStep]);
 
   let canContinue = false;
-  const isUnpaid = !paymentMethods.length && !sources.length;
+  const isUnpaid =
+    (!paymentMethods || !paymentMethods.length) &&
+    (!sources || !sources.length);
+
   if (currentStep === CHOOSE_PLAN) {
     const hasSelectedPlan = Boolean(selectedPlanName && selectedPlanPeriod);
     const isDifferentPlan =

@@ -183,13 +183,12 @@ router
         accountId,
       });
       await payLatestInvoice({stripeCustomerId, source});
-      if (plan.id !== oldPlanId) {
-        await updatePlanForCustomer({
-          subscriptionId,
-          newPlan: plan,
-          source,
-        });
-      }
+      await updatePlanForCustomer({
+        subscriptionId,
+        oldPlanId,
+        newPlan: plan,
+        source,
+      });
 
       res.sendStatus(204);
     } catch (e) {

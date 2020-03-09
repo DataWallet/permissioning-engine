@@ -6,6 +6,7 @@ import createExpressApp from '@datawallet/common/node/service-base';
 import {FRONT_END_URL} from '@datawallet/constants/urls';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 
+import {setDebugNamespace} from '@datawallet/common/node/postgres/query';
 import router from './routes';
 import * as config from './config';
 import * as strategies from './strategies';
@@ -18,6 +19,7 @@ import repositoryMiddlewareFactory from './repository/middleware/bus';
 
 const serviceName = 'permission-settings-service';
 const log = debugConfig('permission-settings-service:index');
+setDebugNamespace(serviceName);
 
 const repositoryMiddleware = repositoryMiddlewareFactory();
 

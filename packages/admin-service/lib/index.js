@@ -7,7 +7,7 @@ import pgSession from 'connect-pg-simple';
 import debug from 'debug';
 
 import TOPICS from '@datawallet/bus-stop/lib/topics';
-import {pool} from '@datawallet/common/node/postgres/query';
+import {pool, setDebugNamespace} from '@datawallet/common/node/postgres/query';
 import createExpressApp from '@datawallet/common/node/service-base';
 
 import * as strategies from './strategies';
@@ -20,6 +20,7 @@ import updateSubscriptionHandler from './bus-handlers/update-subscription';
 
 const serviceName = 'admin-service';
 const log = debug(`${serviceName}:index`);
+setDebugNamespace(serviceName);
 
 createExpressApp({
   serviceName,

@@ -6,6 +6,7 @@ import Subscription from '../models/subscription';
 
 export async function updatePlanForCustomer({
   subscriptionId,
+  oldPlanId,
   newPlan,
   source,
   paymentMethod,
@@ -16,7 +17,10 @@ export async function updatePlanForCustomer({
   const [subscriptionItem] = items.data;
   await stripe.subscriptions.update(subscriptionId, {
     cancel_at_period_end: false,
-    items: [{id: subscriptionItem.id, plan: newPlan.id}],
+    trial_end: 'now',
+    ...(oldPlanId !== newPlan
+      ? {items: [{id: subscriptionItem.id, plan: newPlan.id}]}
+      : {}),
     ...(source
       ? {default_source: source.id}
       : {default_payment_method: paymentMethod.id}),

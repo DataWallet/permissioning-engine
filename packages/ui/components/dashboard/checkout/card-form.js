@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useCallback} from 'react';
+import React, {useState, useEffect, useCallback, useMemo} from 'react';
 import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import * as R from 'ramda';
@@ -76,6 +76,12 @@ const Form = styled.form`
         : lighten(0.1, p.theme.global.colors['dark-3'])};
   }
 `;
+/**
+ * [a-zA-Z\xC0-\uFFFF] // any utf-8 letter
+ * followed by a space,dash, or apostrophe
+ * repeating 2 to 4 times
+ */
+const RE_NAME = /^([a-zA-Z\xC0-\uFFFF]{1,60}([ \-']+|$)){2,4}/;
 
 function CardForm({elements, stripe, onChange, cardState}) {
   const {loadStripe} = Stripe.useContainer();
@@ -181,10 +187,19 @@ function CardForm({elements, stripe, onChange, cardState}) {
         <Box gap="large">
           <Field>
             <FormField
-              placeholder="Card Holder"
+              placeholder="Card Holder Name"
               value={cardHolder}
               onChange={evt => setCardHolder(evt.target.value)}
               disabled={!ready}
+              error={useMemo(() => {
+                if (!cardHolder) {
+                  return null;
+                }
+                if (RE_NAME.test(cardHolder)) {
+                  return null;
+                }
+                return 'Invalid name (min. first name, last name)';
+              }, [cardHolder])}
             />
           </Field>
 

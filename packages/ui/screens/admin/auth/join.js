@@ -48,7 +48,13 @@ export default function JoinScreen({
           </Box>
         )}
         render={() => (
-          <Keyboard onEnter={onButtonClick}>
+          <Keyboard
+            onEnter={() => {
+              if (!buttonDisabled) {
+                onButtonClick();
+              }
+            }}
+          >
             <Box pad={{horizontal: 'large', bottom: 'medium'}}>
               <Box gap="medium">
                 <FormField

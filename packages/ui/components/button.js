@@ -41,6 +41,9 @@ const BtnContainer = styled(Box)`
   text-align: center;
   cursor: ${props => (!props.disabled ? 'pointer' : 'default')};
   opacity: ${props => (props.disabled ? 0.65 : 1)};
+  &:focus {
+    outline: -webkit-focus-ring-color auto 5px;
+  }
 
   > :first-child {
     display: flex;
@@ -97,6 +100,7 @@ const Button = ({
       data-test-id={testId}
       onClick={disabled ? null : onClick}
       disabled={disabled}
+      tabIndex={disabled ? '-1' : 0}
       {...props}
     >
       <Btn
