@@ -22,7 +22,7 @@ export default function BankAccountForm({bankState, onBankStateChange}) {
     if (!plaid && !plaidLoading) {
       loadPlaid();
     }
-    if (plaid && !plaidHandler) {
+    if (plaid) {
       setPlaidCallbacks({
         onSuccess: (publicToken, metadata) => {
           const {account_id: accountId} = metadata;
@@ -48,14 +48,7 @@ export default function BankAccountForm({bankState, onBankStateChange}) {
         },
       });
     }
-  }, [
-    plaidHandler,
-    loadPlaid,
-    plaidLoading,
-    plaid,
-    setPlaidCallbacks,
-    onBankStateChange,
-  ]);
+  }, [loadPlaid, plaidLoading, plaid, setPlaidCallbacks, onBankStateChange]);
 
   function onButtonClick() {
     onBankStateChange({
