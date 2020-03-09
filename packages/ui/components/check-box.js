@@ -90,6 +90,12 @@ const CheckBoxLabel = styled.label.attrs(({readOnly, disabled}) => ({
       stroke: ${props => props.checkColor};
     }
   }
+
+  input:focus + svg circle {
+    stroke: ${props =>
+      props.theme.global.colors[props.color || 'primary'] ||
+      props.theme.global.colors.primary};
+  }
 `;
 const StyledCheckBox = styled.input.attrs(({readOnly, disabled}) => ({
   style: {
