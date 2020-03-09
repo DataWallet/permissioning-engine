@@ -138,6 +138,7 @@ export default function Diff({
   return (
     <Box className={ONBOARDING_VIEW_DEPLOY.className}>
       <Box
+        className={ONBOARDING_DEPLOY.className}
         pad={{top: 'large', horizontal: 'large', bottom: 'medium'}}
         border={{side: 'horizontal', color: 'light-2'}}
       >
@@ -151,7 +152,6 @@ export default function Diff({
         <Box direction="row" justify="end" pad={{vertical: 'medium'}}>
           <Box width="small">
             <Button
-              className={ONBOARDING_DEPLOY.className}
               primary
               disabled={hasErrors || noChanges || !ready}
               label={
