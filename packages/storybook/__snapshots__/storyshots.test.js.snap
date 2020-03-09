@@ -2812,7 +2812,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with bank - will error
                 <a
                   className="sc-ktHwxA cNmXUt"
                   color="primary"
-                  href="https://pnyks/terms"
+                  href="https://pnyks.com/terms"
                   rel="noreferrer noopener"
                   target="_blank"
                 >
@@ -2826,7 +2826,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with bank - will error
                 <a
                   className="sc-ktHwxA cNmXUt"
                   color="primary"
-                  href="https://pnyks/privacy"
+                  href="https://pnyks.com/privacy"
                   rel="noreferrer noopener"
                   target="_blank"
                 >
@@ -3188,7 +3188,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with card - will succe
                 <a
                   className="sc-ktHwxA cNmXUt"
                   color="primary"
-                  href="https://pnyks/terms"
+                  href="https://pnyks.com/terms"
                   rel="noreferrer noopener"
                   target="_blank"
                 >
@@ -3202,7 +3202,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with card - will succe
                 <a
                   className="sc-ktHwxA cNmXUt"
                   color="primary"
-                  href="https://pnyks/privacy"
+                  href="https://pnyks.com/privacy"
                   rel="noreferrer noopener"
                   target="_blank"
                 >
