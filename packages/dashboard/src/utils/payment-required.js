@@ -21,13 +21,8 @@ export default function isPaymentRequired({
     return false;
   }
 
-  if (
-    subscription.status !== 'trialing' &&
-    paymentMethods.length === 0 &&
-    sources.length === 0
-  ) {
-    return true;
+  if (paymentMethods.length || sources.length) {
+    return subscription.status !== 'active';
   }
-
-  return false;
+  return subscription.status !== 'trialing';
 }
