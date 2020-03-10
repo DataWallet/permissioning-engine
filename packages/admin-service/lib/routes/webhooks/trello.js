@@ -124,16 +124,17 @@ async function handleError({
     }),
   ]);
 
-  const errorField = boardItems.find(
-    ({name}) => name.toLowerCase() === ERROR_LABEL,
-  );
+  const errorField = boardItems.find(({name}) => name === ERROR_LABEL);
   if (!errorField) {
     // no integration enabled...
     return null;
   }
 
   const {id} = errorField;
-  if (cardItems.length === 0) {
+  const {
+    value: {text: error},
+  } = cardItems.find(i => i.idCustomField === id) || {value: {text: null}};
+  if (!error) {
     await labelCard({cardId: externalId, companyId}, LABELS.ERROR_MISSING);
     await moveCard({cardId: externalId, to: previousListId, companyId});
     return null;
@@ -143,29 +144,25 @@ async function handleError({
     {cardId: externalId, companyId},
     LABELS.ERROR_MISSING,
   );
-  const {
-    value: {text: error},
-  } = cardItems.find(i => i.idCustomField === id);
-
-  if (error) {
-    await send(
-      UpdateRequestStatus.serialize({
-        correlationId,
-        userId,
-        requestId,
-        companyId,
-        error,
-        status: STATUSES.ERROR,
-      }),
-    );
-    await fulfillPendingRequest(externalId);
-    await updateRequest({
+  await send(
+    UpdateRequestStatus.serialize({
       correlationId,
+      userId,
+      requestId,
+      companyId,
       error,
       status: STATUSES.ERROR,
-      externalId,
-    });
-  }
+    }),
+  );
+  await fulfillPendingRequest(externalId);
+  await updateRequest({
+    correlationId,
+    error,
+    status: STATUSES.ERROR,
+    externalId,
+  });
+  await labelCard({cardId: externalId, companyId}, LABELS.LOGGED);
+
   return error;
 }
 
@@ -182,11 +179,7 @@ const ACTION_SETTINGS_MAP = {
     'selectedFailureList',
     'selectedErrorList',
   ],
-  [ACTIONS.DO_NOT_SELL]: [
-    'selectedInitialList',
-    'selectedFinalList',
-    'selectedErrorList',
-  ],
+  [ACTIONS.DO_NOT_SELL]: ['selectedFinalList', 'selectedErrorList'],
 };
 /**
  * @param {{
@@ -370,6 +363,7 @@ webhooks.post(`/download-complete/:companyId`, async (req, res) => {
     status: STATUSES.DOWNLOAD_READY,
     externalId: info.externalId,
   });
+  await labelCard({cardId: info.externalId, companyId}, LABELS.LOGGED);
 
   return end();
 });
@@ -404,6 +398,7 @@ webhooks.post(`/deletion-complete/:companyId`, async (req, res) => {
     status: STATUSES.DELETED,
     externalId: info.externalId,
   });
+  await labelCard({cardId: info.externalId, companyId}, LABELS.LOGGED);
 
   return end();
 });
@@ -456,6 +451,7 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
         : STATUSES.NO_DATA_FOUND,
     externalId: info.externalId,
   });
+  await labelCard({cardId: info.externalId, companyId}, LABELS.LOGGED);
 
   return end();
 });
@@ -490,6 +486,7 @@ webhooks.post(`/do-not-sell-complete/:companyId`, async (req, res) => {
     status: STATUSES.ACKNOWLEDGED,
     externalId: info.externalId,
   });
+  await labelCard({cardId: info.externalId, companyId}, LABELS.LOGGED);
 
   return end();
 });

@@ -185,6 +185,12 @@ export const ERROR_LABEL = 'Rejection Reason';
 export const LABELS = {
   ERROR_MISSING: 'datawallet:rejection-reason-missing',
   FILE_MISSING: 'datawallet:file-missing',
+  LOGGED: 'datawallet:logged',
+};
+const LABEL_COLORS = {
+  [LABELS.ERROR_MISSING]: 'red',
+  [LABELS.FILE_MISSING]: 'red',
+  [LABELS.LOGGED]: 'green',
 };
 const PLUGIN_ALREADY_ENABLED = 'PLUGIN_ALREADY_ENABLED';
 const CUSTOM_FIELD_DUPLICATE_FIELD = 'CUSTOM_FIELD_DUPLICATE_FIELD';
@@ -400,7 +406,7 @@ export async function labelCard({cardId, companyId}, label) {
       method: 'POST',
     },
     params: {
-      color: 'red',
+      color: LABEL_COLORS[label],
       name: label,
     },
   }).catch(e => {
@@ -566,6 +572,7 @@ export async function openTicket({
   if (action === ACTIONS.DO_NOT_SELL) {
     ticketPayload = {
       email,
+      lookupDataString,
       dataPoints: formatDataPoints(dataPoints),
     };
     anonymous = 'anonymous-';

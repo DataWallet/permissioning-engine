@@ -1,14 +1,10 @@
-### An anonymous user has requested a download of the data points below
+### A user has requested a download of all their personal information
 
 Here's a summary of the data they provided to help you find them:
 
 ```json
 {{lookupDataString}}
 ```
-
-Here's a summary of the data they requested to download:
-
-{{dataPoints}}
 
 When data has been found and gathered please use the following link to upload it:
 {{uploadLink}}

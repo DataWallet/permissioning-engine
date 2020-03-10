@@ -1,4 +1,4 @@
-### An anonymous user requested a full data lookup that should result in a data {{actionNoun}}
+### A user requested a full data lookup that should result in a data {{actionNoun}}
 
 Here's a summary of the data they provided to help you find them:
 
