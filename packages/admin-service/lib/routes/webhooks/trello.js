@@ -31,6 +31,7 @@ import {
   fetchTrello,
   getCredentials,
   LABELS,
+  ERROR_LABEL,
 } from '../../providers/trello';
 import {updateRequest} from '../../models/user-activity';
 
@@ -124,7 +125,7 @@ async function handleError({
   ]);
 
   const errorField = boardItems.find(
-    ({name}) => name.toLowerCase() === 'error',
+    ({name}) => name.toLowerCase() === ERROR_LABEL,
   );
   if (!errorField) {
     // no integration enabled...

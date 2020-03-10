@@ -181,6 +181,11 @@ export async function getLists({userId, boardId}) {
   return lists;
 }
 
+export const ERROR_LABEL = 'Rejection Reason';
+export const LABELS = {
+  ERROR_MISSING: 'datawallet:rejection-reason-missing',
+  FILE_MISSING: 'datawallet:file-missing',
+};
 const PLUGIN_ALREADY_ENABLED = 'PLUGIN_ALREADY_ENABLED';
 const CUSTOM_FIELD_DUPLICATE_FIELD = 'CUSTOM_FIELD_DUPLICATE_FIELD';
 // we want to enable the custom fields power up && add an error
@@ -226,7 +231,7 @@ async function enableCustomFieldsPowerUp({boardId, accessToken}) {
         body: JSON.stringify({
           idModel: boardId,
           modelType: 'board',
-          name: 'Rejection Reason',
+          name: ERROR_LABEL,
           type: 'text',
           pos: 'bottom',
           display_cardFront: true,
@@ -385,11 +390,6 @@ export async function createBoardFromTemplate({userId, companyId}) {
     throw new Error("Couldn't create boards from templates");
   }
 }
-
-export const LABELS = {
-  ERROR_MISSING: 'datawallet:error-missing',
-  FILE_MISSING: 'datawallet:file-missing',
-};
 export async function labelCard({cardId, companyId}, label) {
   const {accessToken} = await getCredentials({companyId});
 
