@@ -2,57 +2,24 @@ import {Router} from 'express';
 import debugConfig from 'debug';
 import {withTransaction} from '@datawallet/common/node/postgres/query';
 import flatten from 'lodash/flatten';
-import {postgresSchema as schema, stripe} from '../config';
-import Plan from '../models/plan';
-import StripeCustomer from '../models/stripe-customer';
-import Subscription from '../models/subscription';
-import PaymentMethod from '../models/payment-method';
-import Company from '../models/company';
-import Source from '../models/source';
-import getPaginatedStripeData from '../utils/get-paginated-stripe-data';
+import {postgresSchema as schema} from '../../config';
+import Plan from '../../models/plan';
+import StripeCustomer from '../../models/stripe-customer';
+import Subscription from '../../models/subscription';
+import PaymentMethod from '../../models/payment-method';
+import Company from '../../models/company';
+import Source from '../../models/source';
+import {
+  getPlans,
+  getCustomers,
+  getSubscriptions,
+  getPaymentMethods,
+  getSources,
+} from './utils';
 
 const debug = debugConfig(`stripe-service:sync`);
 
 const router = Router();
-
-async function getPlans() {
-  const plans = await getPaginatedStripeData(params =>
-    stripe.plans.list(params),
-  );
-  return plans.map(Plan.fromStripe);
-}
-
-async function getCustomers() {
-  const customers = await getPaginatedStripeData(params =>
-    stripe.customers.list(params),
-  );
-  return customers.map(StripeCustomer.fromStripe);
-}
-
-async function getSubscriptions() {
-  const subscriptions = await getPaginatedStripeData(params =>
-    stripe.subscriptions.list(params),
-  );
-  return subscriptions.map(Subscription.fromStripe);
-}
-
-async function getPaymentMethods(customerId) {
-  const paymentMethods = await getPaginatedStripeData(params =>
-    stripe.paymentMethods.list({
-      customer: customerId,
-      type: 'card',
-      ...params,
-    }),
-  );
-  return paymentMethods.map(PaymentMethod.fromStripe);
-}
-
-async function getSources(customerId) {
-  const sources = await getPaginatedStripeData(params =>
-    stripe.customers.listSources(customerId, params),
-  );
-  return sources.map(Source.fromStripe);
-}
 
 export async function sync() {
   await withTransaction(async tx => {
@@ -116,7 +83,7 @@ router.post('/', async (req, res) => {
   try {
     await sync();
   } catch (e) {
-    console.error(e);
+    debug(e);
     res.sendStatus(500);
     return;
   }
