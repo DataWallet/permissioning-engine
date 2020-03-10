@@ -258,30 +258,24 @@ export async function createUser({name, email, password, companyId, role}) {
  * intent?: string
  * }} param0
  */
-export async function createUnverifiedUser({
-  email,
-  companyId,
-  permissions,
-  name,
-  tier,
-  intent,
-}) {
-  return withTransaction(async transactionQuery => {
-    const params = [email, companyId];
+export async function createUnverifiedUser(
+  {email, companyId, permissions, name, tier, intent},
+  sql,
+) {
+  if (!sql) {
+    throw new Error('Must be wrapped in a withTransaction block.');
+  }
+  const params = [email, companyId];
 
-    const newActivationToken = await createActivationToken(
-      tier,
-      intent,
-      transactionQuery,
-    );
-    params.push(newActivationToken.id);
+  const newActivationToken = await createActivationToken(tier, intent, sql);
+  params.push(newActivationToken.id);
 
-    if (name) {
-      params.push(name);
-    }
+  if (name) {
+    params.push(name);
+  }
 
-    const newUser = await transactionQuery(
-      `
+  const newUser = await sql(
+    `
       INSERT INTO ${postgresSchema}users (
         email,
         company_id,
@@ -296,11 +290,10 @@ export async function createUnverifiedUser({
       )
       RETURNING *
       `,
-      params,
-    ).then(result => user(result.rows[0]));
-    await setPermissions(newUser.id, permissions, transactionQuery);
-    return newUser;
-  });
+    params,
+  ).then(result => user(result.rows[0]));
+  await setPermissions(newUser.id, permissions, sql);
+  return newUser;
 }
 
 /**

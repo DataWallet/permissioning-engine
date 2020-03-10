@@ -15,7 +15,12 @@ export default async function getPublicData(companyId) {
     `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.publicData(
       companyId,
     )}`,
-  ).then(x => x.json());
+  )
+    .then(x => x.json())
+    .catch(() => ({
+      id: companyId,
+      name: '#COMPANY_NAME_MISSING',
+    }));
 
   return {
     ...TEMP_COMPANY_URLS,

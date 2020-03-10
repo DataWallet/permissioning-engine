@@ -70,7 +70,7 @@ export default async function request(req, res) {
       )}`,
     );
     res.status(403).json({
-      error: 'We were unable to verify that you are human.',
+      error: 'You failed the reCAPTCHA. Please click continue to try again.',
     });
     return;
   }

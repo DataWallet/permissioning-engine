@@ -18,7 +18,7 @@ const A = styled.a`
 `;
 
 function prefix(url) {
-  if (!url.startsWith('http') && !url.startsWith('/')) {
+  if (url && !url.startsWith('http') && !url.startsWith('/')) {
     return `https://${url}`;
   }
   return url;

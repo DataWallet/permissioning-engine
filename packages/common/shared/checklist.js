@@ -1,3 +1,6 @@
+import * as R from 'ramda';
+import DEFAULT_PERSONALIZATION from './default-company-data';
+
 export const validSettings = {
   VIEWED_DEVELOPERS_PAGE: 'VIEWED_DEVELOPERS_PAGE',
   EXPLORED_NO_ACCOUNT_FLOW: 'EXPLORED_NO_ACCOUNT_FLOW',
@@ -101,7 +104,10 @@ export const items = [
         return false;
       }
 
-      return Object.keys(personalization).length > 0;
+      return (
+        Object.keys(personalization).length > 0 &&
+        R.not(R.equals(DEFAULT_PERSONALIZATION, personalization))
+      );
     },
     trialDaysEarned: 1,
   },

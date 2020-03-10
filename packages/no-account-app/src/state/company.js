@@ -6,19 +6,12 @@ import {
   WELL_KNOWN_COMPANY_URLS,
 } from '@datawallet/constants/urls';
 import {isDev} from '@datawallet/constants/environment';
+import DEFAULT_PERSONALIZATION from '@datawallet/common/shared/default-company-data';
 import {companyId} from '../services/data-lookup';
-
-const TEMP_COMPANY_URLS = {
-  // TODO: add admin settings to set that up later.
-  // https://datawallet.atlassian.net/browse/PE-707
-  homePageUrl: 'https://www.americanhomes4rent.com',
-  helpUrl: 'https://www.americanhomes4rent.com/contact',
-  privacyUrl: 'https://www.americanhomes4rent.com/addenda/privacy',
-};
 
 export function useCompany() {
   const {setMessages} = Intl.useContainer();
-  const [publicData, setPublicData] = useState(TEMP_COMPANY_URLS);
+  const [publicData, setPublicData] = useState({});
   const [theme, setTheme] = useState({});
 
   const fetchPublicData = useCallback(async () => {
@@ -35,10 +28,10 @@ export function useCompany() {
             `No public data found for company ${companyId}, using defaults…`,
           );
         }
-        return {};
+        return {id: companyId, name: '#MISSING_COMPANY_NAME'};
       });
 
-    setPublicData({...TEMP_COMPANY_URLS, ...json});
+    setPublicData(json);
   }, []);
 
   const fetchTheme = useCallback(async () => {
@@ -55,7 +48,7 @@ export function useCompany() {
             `No theme found for company ${companyId}, using defaults…`,
           );
         }
-        return {};
+        return DEFAULT_PERSONALIZATION;
       });
     setTheme(json);
   }, []);
