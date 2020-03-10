@@ -5,14 +5,12 @@ import {Box, Keyboard} from 'grommet';
 import RoundedBox from '../../../components/rounded-box';
 import FormField from '../../../components/form-field';
 import FormattedText from '../../../components/formatted-text';
-import Button from '../../../components/button';
 import AsyncButton from '../../../components/async-button';
 import ToSAndPrivacyCheckbox from '../../../components/tos-privacy-checkbox';
 
 export default function JoinScreen({
   companyName,
   onButtonClick,
-  onBackToLoginClick,
   email,
   newPassword,
   onChangeNewPassword,
@@ -103,7 +101,7 @@ export default function JoinScreen({
               <Box>
                 <Box
                   pad={{top: 'large', bottom: 'medium'}}
-                  justify="between"
+                  justify="center"
                   align="center"
                   direction="row"
                 >
@@ -125,19 +123,6 @@ export default function JoinScreen({
                       onClick={onButtonClick}
                     />
                   </Box>
-                  <Button
-                    disabled={isAuthenticating}
-                    plain
-                    label={
-                      <FormattedText
-                        id="auth.join.btn"
-                        defaultMessage="Back to login"
-                        color="primary"
-                        size="large"
-                      />
-                    }
-                    onClick={onBackToLoginClick}
-                  />
                 </Box>
               </Box>
             </Box>
@@ -155,7 +140,6 @@ JoinScreen.defaultProps = {
 JoinScreen.propTypes = {
   companyName: string.isRequired,
   onButtonClick: func.isRequired,
-  onBackToLoginClick: func.isRequired,
   email: string.isRequired,
   newPassword: string.isRequired,
   onChangeNewPassword: func.isRequired,

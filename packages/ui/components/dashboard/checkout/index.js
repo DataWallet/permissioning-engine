@@ -122,8 +122,11 @@ export const PlanProp = {
   monthlyCost: PropTypes.number,
 };
 
+SelectTiers.defaultProps = {
+  activePlanId: null,
+};
 SelectTiers.propTypes = {
-  activePlanId: PropTypes.string.isRequired,
+  activePlanId: PropTypes.string,
   onSelectPlanName: PropTypes.func.isRequired,
   onChangePeriod: PropTypes.func.isRequired,
   planName: PropTypes.string.isRequired,

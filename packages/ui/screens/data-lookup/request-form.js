@@ -259,6 +259,7 @@ const RequestForm = ({
       <AsyncButton
         primary
         pending={submitting}
+        color="light-1"
         disabled={disableSubmitButton}
         onClick={submit}
         margin={{bottom: 'large'}}
