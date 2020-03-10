@@ -54,14 +54,24 @@ export async function runActionProviders(companyId, action, params) {
       userId: params.userId,
       payload: params,
     });
-    return null;
+    return;
   }
 
   const results = actionProviders
     .map(provider => get(handlers, [provider, action]))
     .map(handler => handler(params));
 
-  return Promise.all(results);
+  try {
+    await Promise.all(results);
+  } catch (e) {
+    await createWaitingAction({
+      companyId,
+      action,
+      correlationId: params.correlationId,
+      userId: params.userId,
+      payload: params,
+    });
+  }
 }
 
 export async function runWaitingActions(companyId, action) {
