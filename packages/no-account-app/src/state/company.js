@@ -1,5 +1,6 @@
 import {useEffect, useCallback, useState} from 'react';
 import {createContainer} from 'unstated-next';
+import {warn} from '@datawallet/common/browser/dw-log';
 import Intl from '@datawallet/intl/lib/state';
 import {
   BRAND_S3_BUCKET,
@@ -23,9 +24,9 @@ export function useCompany() {
       .then(x => x.json())
       .catch(() => {
         if (isDev) {
-          // eslint-disable-next-line no-console
-          console.warn(
-            `No public data found for company ${companyId}, using defaults…`,
+          warn(
+            `%cDatawallet: No public data found for company ${companyId}, using defaults…`,
+            'font-size: 16px;',
           );
         }
         return {id: companyId, name: '#MISSING_COMPANY_NAME'};
@@ -43,9 +44,9 @@ export function useCompany() {
       .then(x => x.json())
       .catch(() => {
         if (isDev) {
-          // eslint-disable-next-line no-console
-          console.warn(
-            `No theme found for company ${companyId}, using defaults…`,
+          warn(
+            `%cDatawallet: No theme found for company ${companyId}, using defaults…`,
+            'font-size: 16px;',
           );
         }
         return DEFAULT_PERSONALIZATION;
@@ -63,9 +64,9 @@ export function useCompany() {
       .then(x => x.json())
       .catch(() => {
         if (isDev) {
-          // eslint-disable-next-line no-console
-          console.warn(
-            `No translation found for company ${companyId}, using defaults…`,
+          warn(
+            `%cDatawallet: No translation found for company ${companyId}, using defaults…`,
+            'font-size: 16px;',
           );
         }
         return {};

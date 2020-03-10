@@ -1,6 +1,7 @@
 import {stringify} from 'querystring';
 import {REQUEST_SERVICE_URL} from '@datawallet/constants/urls';
 import {isDev} from '@datawallet/constants/environment';
+import {warn} from '@datawallet/common/browser/dw-log';
 
 const {searchParams} = new URL(window.location.href);
 
@@ -8,7 +9,7 @@ const DEFAULT_UUID = '00000000-0000-0000-0000-000000000000';
 const companyId = (() => {
   const res = searchParams.get('cid');
   if (isDev && !res) {
-    console.warn('missing cid in url, using', DEFAULT_UUID); // eslint-disable-line no-console
+    warn(`Missing cid in url, using ${DEFAULT_UUID}`);
     return DEFAULT_UUID;
   }
   return res;
