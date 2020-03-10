@@ -18,6 +18,9 @@ const DEV_APPS = {
   'data-upload': {
     port: 1237,
   },
+  'remote-choices-demo': {
+    port: 1238,
+  },
 };
 
 Object.keys(DEV_APPS).forEach((key, idx) => {

@@ -1,0 +1,59 @@
+{
+  "name": "@datawallet/remote-choices-demo",
+  "version": "0.0.0",
+  "keywords": [],
+  "license": "ISC",
+  "directories": {
+    "src": "src",
+    "test": "__tests__"
+  },
+  "files": [
+    "src"
+  ],
+  "browserslist": "> 0.25%, not dead",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DataWallet/permissioning-engine.git"
+  },
+  "scripts": {
+    "dev": "webpack-dev-server --port 1238 --open --config webpack.dev.js",
+    "test": "echo WARNING: no tests for @datawallet/remote-choices-demo",
+    "clean": "rm -r dist .cache || exit 0",
+    "build": "NODE_ENV=production yarn webpack --config webpack.prod.js",
+    "build:debug": "yarn webpack --config webpack.debug.js"
+  },
+  "bugs": {
+    "url": "https://github.com/DataWallet/permissioning-engine/issues"
+  },
+  "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
+  "dependencies": {
+    "@datawallet/common": "^0.0.0",
+    "@datawallet/constants": "^0.0.0",
+    "@datawallet/permissioning-engine-sdk": "*",
+    "@datawallet/ui": "*",
+    "@svgr/parcel-plugin-svgr": "^4.3.2",
+    "eciesjs": "^0.3.1",
+    "grommet": "2.7.2",
+    "grommet-icons": "^4.2.0",
+    "jsonwebtoken": "^8.5.1",
+    "lodash": "^4.17.14",
+    "mime-types": "^2.1.25",
+    "prop-types": "^15.7.2",
+    "ramda": "^0.26.1",
+    "react": "^16.12.0",
+    "react-dom": "^16.12.0",
+    "react-error-overlay": "^6.0.4",
+    "react-helmet-async": "1.0.4",
+    "react-intl": "^3.9.2",
+    "react-router": "^5.1.2",
+    "react-router-dom": "^5.1.2",
+    "sanitize.css": "^11.0.0",
+    "styled-components": "^4.3.2",
+    "unstated-next": "^1.1.0",
+    "validator": "^11.1.0"
+  },
+  "source": true,
+  "devDependencies": {
+    "nyc": "^15.0.0"
+  }
+}
