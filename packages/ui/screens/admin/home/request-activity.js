@@ -9,6 +9,18 @@ export default function RequestActivity({
   formattedData,
   rawData,
 }) {
+  let averageResolveTimeString;
+  if (averageResolveTime == null || Number.isNaN(averageResolveTime)) {
+    averageResolveTimeString = 'N/A';
+  } else {
+    const rounded = Math.round(averageResolveTime);
+    if (rounded <= 1) {
+      averageResolveTimeString = '≤ 1 day';
+    } else {
+      averageResolveTimeString = `${rounded} days`;
+    }
+  }
+
   return (
     <Box>
       <Box
@@ -31,7 +43,18 @@ export default function RequestActivity({
           border={{side: 'right', color: 'light-2'}}
           pad={{vertical: 'large'}}
         >
-          <BarChart data={formattedData} />
+          {!formattedData || formattedData.length === 0 ? (
+            <Box fill justify="center" align="center">
+              <FormattedText
+                color="dark-2"
+                size="xlarge"
+                id="home.request-activity-no-pending-requests"
+                defaultMessage="There are no outstanding requests."
+              />
+            </Box>
+          ) : (
+            <BarChart data={formattedData} />
+          )}
         </Box>
         <Box direction="column" width="30%">
           <Box
@@ -49,9 +72,7 @@ export default function RequestActivity({
               color="primary"
               weight={400}
             >
-              {!averageResolveTime
-                ? 'N/A'
-                : `${Math.round(averageResolveTime)} days`}
+              {averageResolveTimeString}
             </Text>
             <FormattedText
               id="home.request-activity-average"

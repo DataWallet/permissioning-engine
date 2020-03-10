@@ -112,8 +112,8 @@ function BarChart({data}) {
           dataKey="count"
           type="number"
           domain={[0.5, 'dataMax']}
-          tickFormatter={x => (x < 1 ? 0 : x)}
-          scale="log"
+          tickFormatter={x => (x < 1 ? '' : x)}
+          scale="linear"
           axisLine={false}
           tickLine={false}
         />

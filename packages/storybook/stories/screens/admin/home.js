@@ -40,6 +40,36 @@ data = [
   ...data,
 ];
 
+const superSparse = [
+  {
+    daysUntilDue: 44,
+    count: 1,
+  },
+  // {
+  //   daysUntilDue: 30,
+  //   count: 2,
+  // },
+];
+
+const sparseData = [
+  {
+    daysUntilDue: 44,
+    count: 2,
+  },
+  {
+    daysUntilDue: 1,
+    count: 5,
+  },
+  {
+    daysUntilDue: 13,
+    count: 7,
+  },
+  {
+    daysUntilDue: -1,
+    count: 4,
+  },
+];
+
 const requestsData = [
   {
     createdAt: '2020-01-10T23:00:00.000Z',
@@ -96,6 +126,78 @@ storiesOf('Screens/Admin/Home', module)
                 formattedData={data}
                 rawData={data}
                 averageResolveTime={20}
+              />
+            )}
+          />
+        </Content>
+      </Container>
+    );
+  })
+  .add('Request Activity - Empty', () => {
+    return (
+      <Container boxBackground="light-2" theme={theme}>
+        <Content>
+          <RoundedBox
+            contentBoxStyle={{width: 'xxlarge'}}
+            render={() => (
+              <RequestActivity
+                formattedData={[]}
+                rawData={[]}
+                averageResolveTime={null}
+              />
+            )}
+          />
+        </Content>
+      </Container>
+    );
+  })
+  .add("Request Activity - Blazin' Fast resolve time", () => {
+    return (
+      <Container boxBackground="light-2" theme={theme}>
+        <Content>
+          <RoundedBox
+            contentBoxStyle={{width: 'xxlarge'}}
+            render={() => (
+              <RequestActivity
+                formattedData={[]}
+                rawData={[]}
+                averageResolveTime={1}
+              />
+            )}
+          />
+        </Content>
+      </Container>
+    );
+  })
+  .add('Request Activity - Sparse', () => {
+    return (
+      <Container boxBackground="light-2" theme={theme}>
+        <Content>
+          <RoundedBox
+            contentBoxStyle={{width: 'xxlarge'}}
+            render={() => (
+              <RequestActivity
+                formattedData={sparseData}
+                rawData={sparseData}
+                averageResolveTime={1}
+              />
+            )}
+          />
+        </Content>
+      </Container>
+    );
+  })
+  .add('Request Activity - Super Sparse', () => {
+    return (
+      <Container boxBackground="light-2" theme={theme}>
+        <Content>
+          <RoundedBox
+            contentBoxStyle={{width: 'xxlarge'}}
+            render={() => (
+              <RequestActivity
+                formattedData={superSparse}
+                rawData={superSparse}
+                averageResolveTime={1}
               />
             )}
           />
