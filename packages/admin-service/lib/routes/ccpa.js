@@ -1,6 +1,6 @@
 import {Router} from 'express';
 import {query} from '@datawallet/common/node/postgres/query';
-import jwtAuthenticate from '../utils/jwt-authenticate';
+import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 
 async function getCcpaMatrix(companyId) {
   const result = await query(
