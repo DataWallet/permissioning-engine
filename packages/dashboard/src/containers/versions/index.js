@@ -36,7 +36,12 @@ const DEFAULT_DIFF = {
 
 const DEFAULT_DRAFT_JSON = {};
 function DeployContainer({match: {params}, history: {push: redirect}}) {
-  const {tourEnded, nextStep, pauseTour} = OnboardingState.useContainer();
+  const {
+    tourEnded,
+    nextStep,
+    pauseTour,
+    tourOpen,
+  } = OnboardingState.useContainer();
   const {notify} = Notification.useContainer();
   const {company} = Company.useContainer();
   const {categories, fetchCategories} = UseCaseCategories.useContainer();
@@ -280,7 +285,7 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
       draftDiff: diff,
     });
     setForm(DEFAULT_FORM);
-    if (!tourEnded) {
+    if (!tourEnded && tourOpen) {
       nextStep();
     } else {
       redirect('/deploy/versions', {tab: 'versions'});
