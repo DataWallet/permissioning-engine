@@ -30,13 +30,23 @@ const TEMPLATES = {
 // D MMMM YYYY, HH:mm:ss Z TODO: change to this date format
 const DATE_FORMAT = 'd MMMM yyyy';
 
+const shouldIgnoreMissingUserfullName = prop => {
+  if (prop !== 'userfullName') {
+    return false;
+  }
+  return true;
+};
+
 const userToFullName = (user = {}) => {
   const identity = user.identity || {};
-  return (
-    [identity.firstName, identity.middleNames, identity.lastName]
-      .filter(Boolean)
-      .join(' ') || String.fromCharCode(8207) // zero-width whitespace while we don't have a good fallback
-  );
+  const name = [identity.firstName, identity.middleNames, identity.lastName]
+    .filter(Boolean)
+    .join(' ');
+
+  if (name) {
+    return ` ${name}`;
+  }
+  return null;
 };
 
 export async function confirmEmail({user, link, companyId}) {
@@ -49,13 +59,17 @@ export async function confirmEmail({user, link, companyId}) {
     }),
   ]);
 
-  return replaceTemplate(template, {
-    companyUrl: info.homePageUrl,
-    companyLogoUrl: logo,
-    companyName: info.name,
-    userfullName: userToFullName(user),
-    link,
-  });
+  return replaceTemplate(
+    template,
+    {
+      companyUrl: info.homePageUrl,
+      companyLogoUrl: logo,
+      companyName: info.name,
+      userfullName: userToFullName(user),
+      link,
+    },
+    shouldIgnoreMissingUserfullName,
+  );
 }
 
 export async function dataEmail({user, link, date, companyId, requestType}) {
@@ -73,15 +87,19 @@ export async function dataEmail({user, link, date, companyId, requestType}) {
     }),
   ]);
 
-  return replaceTemplate(template, {
-    companyUrl: info.homePageUrl,
-    companyLogoUrl: logo,
-    companyName: info.name,
-    userfullName: userToFullName(user),
-    start,
-    end,
-    link,
-  });
+  return replaceTemplate(
+    template,
+    {
+      companyUrl: info.homePageUrl,
+      companyLogoUrl: logo,
+      companyName: info.name,
+      userfullName: userToFullName(user),
+      start,
+      end,
+      link,
+    },
+    shouldIgnoreMissingUserfullName,
+  );
 }
 
 export async function noDataEmail({user, date, companyId}) {
@@ -94,13 +112,17 @@ export async function noDataEmail({user, date, companyId}) {
     }),
   ]);
 
-  return replaceTemplate(template, {
-    companyUrl: info.homePageUrl,
-    companyLogoUrl: logo,
-    companyName: info.name,
-    userfullName: userToFullName(user),
-    start: format(date, DATE_FORMAT),
-  });
+  return replaceTemplate(
+    template,
+    {
+      companyUrl: info.homePageUrl,
+      companyLogoUrl: logo,
+      companyName: info.name,
+      userfullName: userToFullName(user),
+      start: format(date, DATE_FORMAT),
+    },
+    shouldIgnoreMissingUserfullName,
+  );
 }
 
 export async function errorEmail({user, link, date, companyId}) {
@@ -113,14 +135,18 @@ export async function errorEmail({user, link, date, companyId}) {
     }),
   ]);
 
-  return replaceTemplate(template, {
-    companyUrl: info.homePageUrl,
-    companyLogoUrl: logo,
-    companyName: info.name,
-    userfullName: userToFullName(user),
-    start: format(date, DATE_FORMAT),
-    link,
-  });
+  return replaceTemplate(
+    template,
+    {
+      companyUrl: info.homePageUrl,
+      companyLogoUrl: logo,
+      companyName: info.name,
+      userfullName: userToFullName(user),
+      start: format(date, DATE_FORMAT),
+      link,
+    },
+    shouldIgnoreMissingUserfullName,
+  );
 }
 
 export async function pendingEmail({user, date, companyId}) {
@@ -133,13 +159,17 @@ export async function pendingEmail({user, date, companyId}) {
     }),
   ]);
 
-  return replaceTemplate(template, {
-    companyUrl: info.homePageUrl,
-    companyLogoUrl: logo,
-    companyName: info.name,
-    userfullName: userToFullName(user),
-    start: format(date, DATE_FORMAT),
-  });
+  return replaceTemplate(
+    template,
+    {
+      companyUrl: info.homePageUrl,
+      companyLogoUrl: logo,
+      companyName: info.name,
+      userfullName: userToFullName(user),
+      start: format(date, DATE_FORMAT),
+    },
+    shouldIgnoreMissingUserfullName,
+  );
 }
 
 export async function continueFormEmail({user, link, date, companyId}) {
@@ -172,11 +202,15 @@ export async function doNotSellEmail({companyId}) {
     }),
   ]);
 
-  return replaceTemplate(template, {
-    companyUrl: info.homePageUrl,
-    companyLogoUrl: logo,
-    companyName: info.name,
-  });
+  return replaceTemplate(
+    template,
+    {
+      companyUrl: info.homePageUrl,
+      companyLogoUrl: logo,
+      companyName: info.name,
+    },
+    shouldIgnoreMissingUserfullName,
+  );
 }
 
 export async function doNotSellAcknowledgedEmail({companyId, date}) {
@@ -189,12 +223,16 @@ export async function doNotSellAcknowledgedEmail({companyId, date}) {
     }),
   ]);
 
-  return replaceTemplate(template, {
-    companyUrl: info.homePageUrl,
-    companyLogoUrl: logo,
-    companyName: info.name,
-    start: format(date, DATE_FORMAT),
-  });
+  return replaceTemplate(
+    template,
+    {
+      companyUrl: info.homePageUrl,
+      companyLogoUrl: logo,
+      companyName: info.name,
+      start: format(date, DATE_FORMAT),
+    },
+    shouldIgnoreMissingUserfullName,
+  );
 }
 
 export async function doNotSellErrorEmail({companyId, date, link, error}) {
@@ -207,12 +245,16 @@ export async function doNotSellErrorEmail({companyId, date, link, error}) {
     }),
   ]);
 
-  return replaceTemplate(template, {
-    companyUrl: info.homePageUrl,
-    companyLogoUrl: logo,
-    companyName: info.name,
-    start: format(date, DATE_FORMAT),
-    error,
-    link,
-  });
+  return replaceTemplate(
+    template,
+    {
+      companyUrl: info.homePageUrl,
+      companyLogoUrl: logo,
+      companyName: info.name,
+      start: format(date, DATE_FORMAT),
+      error,
+      link,
+    },
+    shouldIgnoreMissingUserfullName,
+  );
 }
