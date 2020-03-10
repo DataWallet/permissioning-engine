@@ -1,4 +1,4 @@
-import omitBy from 'lodash/omitBy';
+import pickBy from 'lodash/pickBy';
 import {send} from '@datawallet/bus-stop';
 import {NewRequest} from '@datawallet/bus-stop/lib/messages/request';
 import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
@@ -26,7 +26,7 @@ function isFullyConfirmed(user) {
 
 function isKindaTruthy(any) {
   if (Array.isArray(any)) {
-    return any.filter(Boolean).length;
+    return any.filter(Boolean).length > 0;
   }
   if (typeof any === 'object') {
     return isKindaTruthy(Object.values(any));
@@ -60,28 +60,26 @@ export default async function startLookupProcess(req, res) {
     Promise.all([updateUserColumn(userId, 'status', CONFIRMED, query)]),
   );
 
-  let payload;
   if (user.requestType === ACTIONS.DO_NOT_SELL) {
     const email = user.emails[0].id;
     await sendRequestSuccessfulEmail({
       companyId: user.companyId,
       email,
     });
-    payload = {email, dataPointGroupIds: ['*']};
-  } else {
-    payload = {
-      dataPointGroupIds: ['*'],
-      lookupData: omitBy(
-        {
-          emails: user.emails.map(x => x.id),
-          phones: user.phones.map(x => x.id),
-          identity: user.identity,
-          addresses: user.addresses,
-        },
-        isKindaTruthy,
-      ),
-    };
   }
+
+  const payload = {
+    dataPointGroupIds: ['*'],
+    lookupData: pickBy(
+      {
+        emails: user.emails.map(x => x.id),
+        phones: user.phones.map(x => x.id),
+        identity: user.identity,
+        addresses: user.addresses,
+      },
+      isKindaTruthy,
+    ),
+  };
 
   await send(
     NewRequest.serialize({

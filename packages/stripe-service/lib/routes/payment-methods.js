@@ -37,8 +37,11 @@ async function fetchPaymentMethods({stripeCustomerId}) {
 
 function getOrFetchPaymentMethods({companyId}) {
   return withTransaction(async tx => {
-    const {stripeCustomerId} = await Company.findById(companyId, tx);
-
+    const company = await Company.findById(companyId, tx);
+    if (!company) {
+      return [];
+    }
+    const {stripeCustomerId} = company;
     const fromDb = await PaymentMethod.findByStripeCustomerId({
       stripeCustomerId,
     });
@@ -74,15 +77,11 @@ const router = Router();
 
 router
   .use(jwtAuthenticate)
-  .get(
-    '/',
-
-    async (req, res) => {
-      const {companyId} = req.user;
-      const paymentMethods = await getOrFetchPaymentMethods({companyId});
-      res.json(paymentMethods);
-    },
-  )
+  .get('/', async (req, res) => {
+    const {companyId} = req.user;
+    const paymentMethods = await getOrFetchPaymentMethods({companyId});
+    res.json(paymentMethods);
+  })
   .post(
     '/',
 

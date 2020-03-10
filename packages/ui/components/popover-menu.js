@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useRef, useEffect} from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import {Box} from 'grommet';
@@ -59,7 +59,6 @@ const Cover = styled(Box)`
   right: 0;
   bottom: 0;
   left: 0;
-  /* z-index: 99; */
 `;
 export const PopoverMenu = ({
   items,
@@ -72,12 +71,28 @@ export const PopoverMenu = ({
   width,
   align,
 }) => {
+  const menuRef = useRef();
+
+  useEffect(() => {
+    if (menuOpen && menuRef.current) {
+      const {x, y} = menuRef.current.getBoundingClientRect();
+      menuRef.current.style.top = `${y}px`;
+      menuRef.current.style.left = `${x}px`;
+      menuRef.current.style.position = 'fixed';
+      menuRef.current.style.transform = 'none';
+      menuRef.current.style['-ms-transform'] = 'none';
+      menuRef.current.style['-webkit-transform'] = 'none';
+    } else if (menuRef.current) {
+      menuRef.current.style = '';
+    }
+  }, [menuOpen]);
+
   return (
     <>
       {menuOpen && <Cover plain onClick={() => closeMenu()} />}
       <Box style={{position: menuOpen ? 'relative' : null}}>
         {children}
-        <Popover position={position}>
+        <Popover position={position} ref={menuRef}>
           {menuOpen && (
             <Menu
               background="light-1"
@@ -155,7 +170,7 @@ function DefaultPopoverMenu({items}) {
     >
       <Button
         plain
-        onClick={() => setMenuOpen(true)}
+        onClick={() => setMenuOpen(b => !b)}
         pad="0"
         label={
           <Box

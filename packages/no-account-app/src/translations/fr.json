@@ -64,7 +64,7 @@
   "request-form.download.title": "Votre demande de données",
   "request-form.lookup.subtitle": "Veuillez soumettre les informations ci-dessous afin que nous puissions commencer le processus de vérification de votre identité.",
   "request-form.lookup.title": "Votre demande de données",
-  "request-form.sale.privacyUrl": "Vos droits sur les données",
+  "request-form.privacyUrl": "Vos droits sur les données",
   "request-form.sale.subtitle": "Nous avons besoin d'au moins un élément d'information personnellement identifiable afin de savoir qui fait la demande. Pour nous aider à nous assurer que nous ne vendons aucune de vos informations personnelles, veuillez fournir tous adresses e-mail que vous pensez avoir. ",
   "request-form.sale.title": "Votre demande de non-vente",
   "request-form.subtitle": "Veuillez soumettre les informations ci-dessous afin que nous puissions commencer le processus de vérification de votre identité.",

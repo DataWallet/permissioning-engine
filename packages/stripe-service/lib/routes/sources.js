@@ -1,5 +1,6 @@
 import {Router} from 'express';
 import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
+import {withTransaction} from '@datawallet/common/node/postgres/query';
 import Subscription from '../models/subscription';
 import Source from '../models/source';
 import Company from '../models/company';
@@ -48,6 +49,33 @@ async function createSourceIfNeededFromPublicToken({
   return source;
 }
 
+async function fetchSources({stripeCustomerId}) {
+  const sources = await getPaginatedStripeData(params =>
+    stripe.customers.listSources(stripeCustomerId, params),
+  );
+
+  return sources.map(Source.fromStripe);
+}
+
+function getOrFetchSources({companyId}) {
+  return withTransaction(async tx => {
+    const company = await Company.findById(companyId, tx);
+    if (!company) {
+      return [];
+    }
+    const {stripeCustomerId} = company;
+    const fromDb = await Source.findByStripeCustomerId({
+      stripeCustomerId,
+    });
+    if (fromDb.length > 0) {
+      return fromDb;
+    }
+
+    const fromStripe = await fetchSources({stripeCustomerId});
+    return Promise.all(fromStripe.map(source => Source.create(source, tx)));
+  });
+}
+
 export async function deleteAllSources({
   stripeCustomerId,
   sourceIdsToKeep = [],
@@ -73,7 +101,8 @@ router
   .use(jwtAuthenticate)
   .get('/', async (req, res) => {
     const {companyId} = req.user;
-    res.json(await Source.findByCompanyId({companyId}));
+    const sources = await getOrFetchSources({companyId});
+    res.json(sources);
   })
   .post('/', async (req, res) => {
     const {

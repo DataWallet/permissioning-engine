@@ -5,15 +5,8 @@ import {
   WELL_KNOWN_COMPANY_URLS,
 } from '@datawallet/constants/urls';
 import {isDev} from '@datawallet/constants/environment';
+import DEFAULT_PERSONALIZATION from '@datawallet/common/shared/default-company-data';
 import User from './user';
-
-const TEMP_COMPANY_URLS = {
-  // TODO: add admin settings to set that up later.
-  // https://datawallet.atlassian.net/browse/PE-707
-  homePageUrl: 'https://www.americanhomes4rent.com',
-  helpUrl: 'https://www.americanhomes4rent.com/contact',
-  privacyUrl: 'https://www.americanhomes4rent.com/addenda/privacy',
-};
 
 export function useCompany() {
   const {companyId} = User.useContainer();
@@ -34,10 +27,10 @@ export function useCompany() {
             `No public data found for company ${companyId}, using defaults…`,
           );
         }
-        return {};
+        return {id: companyId, name: '#MISSING_COMPANY_NAME'};
       });
 
-    setPublicData({...TEMP_COMPANY_URLS, ...json});
+    setPublicData(json);
   }, [companyId]);
 
   const fetchTheme = useCallback(async () => {
@@ -45,7 +38,17 @@ export function useCompany() {
       `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.personalization(
         companyId,
       )}`,
-    ).then(x => x.json());
+    )
+      .then(x => x.json())
+      .catch(() => {
+        if (isDev) {
+          // eslint-disable-next-line no-console
+          console.warn(
+            `No theme found for company ${companyId}, using defaults…`,
+          );
+        }
+        return DEFAULT_PERSONALIZATION;
+      });
     setTheme(json);
   }, [companyId]);
 

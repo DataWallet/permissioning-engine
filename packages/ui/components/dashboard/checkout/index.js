@@ -60,7 +60,7 @@ function SelectTiers({
           pad="medium"
         >
           <Box direction="row" gap="medium" align="center">
-            <Text>Essentials</Text>
+            <Text weight={500}>Essentials</Text>
             {activePlanId === essentialPlan.id && <ProBadge text="ACTIVE" />}
           </Box>
           <Box gap="small" pad={{top: 'medium'}}>
@@ -90,7 +90,9 @@ function SelectTiers({
           pad="medium"
         >
           <Box direction="row" gap="medium" align="center">
-            <Text color="dark-2">Professional</Text>
+            <Text weight={500} color="dark-2">
+              Professional
+            </Text>
             {/* NOTE: remove this */}
             <a href={`mailto:${SALES_EMAIL}`}>
               <ProBadge text="CONTACT US" />
@@ -120,8 +122,11 @@ export const PlanProp = {
   monthlyCost: PropTypes.number,
 };
 
+SelectTiers.defaultProps = {
+  activePlanId: null,
+};
 SelectTiers.propTypes = {
-  activePlanId: PropTypes.string.isRequired,
+  activePlanId: PropTypes.string,
   onSelectPlanName: PropTypes.func.isRequired,
   onChangePeriod: PropTypes.func.isRequired,
   planName: PropTypes.string.isRequired,
@@ -443,7 +448,9 @@ function StepBody({
     return (
       <Box border={{side: 'top', color: 'light-3'}}>
         <SelectTiers
-          activePlanId={activePlanId}
+          activePlanId={
+            cardState.paymentMethod && bankState.source ? activePlanId : null
+          }
           planName={selectedPlanName}
           planPeriod={selectedPlanPeriod}
           onSelectPlanName={setSelectedPlanName}

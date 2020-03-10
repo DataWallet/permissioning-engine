@@ -1,5 +1,7 @@
 import test from 'ava';
 import sinon from 'sinon';
+import * as uploadJSONModule from '@datawallet/common/node/aws/upload-json';
+import * as queryModule from '@datawallet/common/node/postgres/query';
 import * as busModule from '@datawallet/bus-stop';
 import * as emailModule from '../../../lib/services/email';
 import * as User from '../../../lib/models/user';
@@ -22,6 +24,7 @@ const registerRoute = UserRouter.stack.find(
 );
 test.beforeEach(() => {
   sinon.restore();
+  sinon.stub(queryModule, 'withTransaction').callsFake(fn => fn());
 });
 
 test.serial('can register without a name', async t => {
@@ -35,6 +38,7 @@ test.serial('can register without a name', async t => {
   };
   const activationToken = {id: 'super-unguessable-confirm-token'};
 
+  sinon.stub(uploadJSONModule, 'default').resolves();
   sinon.stub(busModule, 'send').resolves();
   sinon.stub(User, 'findUser').resolves(null);
   sinon.stub(Company, 'createCompany').resolves(newCompany);
@@ -111,6 +115,7 @@ test.serial('can register with a name', async t => {
   sinon.stub(busModule, 'send').resolves();
   sinon.stub(User, 'findUser').resolves(null);
   sinon.stub(Company, 'createCompany').resolves(newCompany);
+  sinon.stub(uploadJSONModule, 'default').resolves();
   sinon
     .stub(ActivationToken, 'createActivationToken')
     .resolves({id: 'super-unguessable-confirm-token'});
@@ -187,6 +192,7 @@ test.serial('can register with an intent and/or a tier', async t => {
   sinon
     .stub(ActivationToken, 'createActivationToken')
     .resolves(activationToken);
+  sinon.stub(uploadJSONModule, 'default').resolves();
 
   const createUnverifiedUser = sinon
     .stub(User, 'createUnverifiedUser')

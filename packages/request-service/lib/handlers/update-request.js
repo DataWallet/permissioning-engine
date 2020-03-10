@@ -1,26 +1,27 @@
-// import jsonwebtoken from 'jsonwebtoken';
+import jsonwebtoken from 'jsonwebtoken';
 
 import {CosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {
-  // FRONT_END_URL as permissionSettingsFrontendURL,
+  FRONT_END_URL as permissionSettingsFrontendURL,
   NO_ACCOUNT_FRONT_END_URL as noAccountFrontendURL,
 } from '@datawallet/constants/urls';
 import {STATUSES, ACTIONS} from '@datawallet/constants/cosmos';
-// import {gmFakePrivateKey} from '@datawallet/common/utils/keys';
+import {gmFakePrivateKey} from '@datawallet/common/utils/keys';
 
 import {CONFIRMED} from '@datawallet/common/shared/request-service-statuses';
 import {getUser as getRequest, updateUserColumn} from '../models/user';
 import sendEmail from '../helpers/email';
 import {
-  // dataEmail,
-  // noDataEmail,
-  // errorEmail,
+  dataEmail,
+  noDataEmail,
+  errorEmail,
   pendingEmail,
   continueFormEmail,
   doNotSellAcknowledgedEmail,
   doNotSellErrorEmail,
 } from '../helpers/templates';
+import getPublicData from '../helpers/company-data';
 
 /**
  *
@@ -34,97 +35,87 @@ export async function sendRelevantEmail(request) {
     emails,
     createdAt,
     error,
+    status,
   } = request;
   const email = emails[0].id;
 
-  if (requestType === ACTIONS.DO_NOT_SELL) {
-    let body;
-    if (error) {
-      body = await doNotSellErrorEmail({
-        companyId,
-        date: createdAt,
-        error,
-        link: noAccountFrontendURL,
-      });
-    } else {
-      body = await doNotSellAcknowledgedEmail({companyId, date: createdAt});
-    }
-    await sendEmail({
-      to: email,
-      subject: 'Your do not sell request',
-      body,
-    });
-    return;
-  }
+  const info = await getPublicData(companyId);
 
-  const {status} = request;
+  // Default is `true`, but it could be `undefined` for legacy reasons
+  // so prevent truthyness check and compare to `false` instead
+  const shouldSendOptionalEmails = info.sendEmailsToUsers !== false;
+  let isOptional = true;
+
+  const idToken = () =>
+    jsonwebtoken.sign(
+      {
+        sub: request.id,
+        iss: companyId,
+        email,
+        iat: Date.now(),
+      },
+      gmFakePrivateKey,
+      {
+        algorithm: 'RS256',
+      },
+    );
+
   let body;
+  let prefix = 'data';
   if (status !== CONFIRMED) {
-    const link = `${noAccountFrontendURL}/confirm-identity/${request.id}?cid=${request.companyId}`;
+    isOptional = false;
     body = await continueFormEmail({
       user: request,
-      link,
-      date: request.createdAt,
-      companyId: request.companyId,
+      link: `${noAccountFrontendURL}/confirm-identity/${request.id}?cid=${companyId}`,
+      date: createdAt,
+      companyId,
     });
+  } else if (requestStatus === STATUSES.ACKNOWLEDGED) {
+    prefix = 'do-not-sell';
+    body = await doNotSellAcknowledgedEmail({companyId, date: createdAt});
   } else if (
     requestStatus === STATUSES.DATA_FOUND ||
     requestStatus === STATUSES.DOWNLOAD_READY
   ) {
-    // TODO: only send if the company allows us to. skip for now
-    // body = await dataEmail(
-    //   `${permissionSettingsFrontendURL}/home?id_token=${jsonwebtoken.sign(
-    //     {
-    //       sub: request.id,
-    //       iss: request.companyId,
-    //       email,
-    //       iat: Date.now(),
-    //     },
-    //     gmFakePrivateKey,
-    //     {
-    //       algorithm: 'RS256',
-    //     },
-    //   )}`,
-    //   request.date,
-    //   request.companyId,
-    //   request.requestType,
-    // );
+    body = await dataEmail(
+      `${permissionSettingsFrontendURL}/home?id_token=${idToken()}`,
+      request.date,
+      companyId,
+      requestType,
+    );
   } else if (requestStatus === STATUSES.ERROR) {
-    // TODO: only send if the company allows us to. skip for now
-    // body = await errorEmail(
-    //   `${permissionSettingsFrontendURL}/home?id_token=${jsonwebtoken.sign(
-    //     {
-    //       sub: request.id,
-    //       iss: request.companyId,
-    //       email,
-    //       iat: Date.now(),
-    //     },
-    //     gmFakePrivateKey,
-    //     {
-    //       algorithm: 'RS256',
-    //     },
-    //   )}`,
-    //   request.date,
-    //   request.companyId,
-    // );
+    if (requestType === ACTIONS.DO_NOT_SELL) {
+      prefix = 'do-not-sell';
+      body = await doNotSellErrorEmail({
+        companyId,
+        date: createdAt,
+        error,
+        link: `${noAccountFrontendURL}?cid=${companyId}`,
+      });
+    } else {
+      body = await errorEmail(
+        `${permissionSettingsFrontendURL}/home?id_token=${idToken()}`,
+        request.date,
+        companyId,
+      );
+    }
   } else if (requestStatus === STATUSES.PENDING) {
     body = await pendingEmail({
       user: request,
-      date: request.createdAt,
-      companyId: request.companyId,
+      date: createdAt,
+      companyId,
     });
   } else {
-    // TODO: only send if the company allows us to. skip for now
-    // body = await noDataEmail(request.date, request.companyId);
+    body = await noDataEmail(request.date, request.companyId);
   }
 
-  if (!body) {
+  if (!body || (isOptional && !shouldSendOptionalEmails)) {
     return;
   }
 
   await sendEmail({
     to: email,
-    subject: 'Your data request',
+    subject: `Your ${prefix} request`,
     body,
   });
 }

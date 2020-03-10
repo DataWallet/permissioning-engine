@@ -28,7 +28,7 @@ export async function buildDescription({
   const ticketDescription = await renderTemplate(`salesforce-card-${noun}`, {
     title: lookupDataString
       ? `
-An anonymous user requested a full data lookup that should result in a data ${noun}:
+A user requested a full data lookup that should result in a data ${noun}:
 
 Here's a summary of the data they provided to help you find them:
 

@@ -207,7 +207,9 @@ function TrelloProvider({match: {params}, onSave, onRemove}) {
               }
               onClick={async () => {
                 await createBoardFromTemplate();
-                nextStep();
+                if (tourOpen) {
+                  nextStep();
+                }
               }}
               primary
             />

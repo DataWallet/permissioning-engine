@@ -1,9 +1,9 @@
-### An anonymous user requested a full lookup of the categories of information you have on them
+### A user requested a full lookup of the categories of information you have on them
 
 Here's a summary of the data they provided to help you find them:
 
 ```json
-{{lookupData}}
+{{lookupDataString}}
 ```
 
 When data has been found and gathered please use the following link to upload it

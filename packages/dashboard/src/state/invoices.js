@@ -4,12 +4,12 @@ import Authentication from './authentication';
 
 export function useInvoices() {
   const {fetch, authenticated} = Authentication.useContainer();
-  const [invoices, setInvoices] = useState(null);
+  const [invoices, setInvoices] = useState([]);
   const [fetching, setFetching] = useState(false);
 
   useEffect(() => {
-    if (!authenticated && invoices) {
-      setInvoices(null);
+    if (!authenticated && invoices.length) {
+      setInvoices([]);
     }
   }, [authenticated, invoices, setInvoices]);
 
@@ -27,10 +27,15 @@ export function useInvoices() {
     }
   }, [fetch, setInvoices]);
 
+  const clearInvoices = useCallback(() => {
+    setInvoices([]);
+  }, []);
+
   return {
     invoices,
     fetching,
     fetchInvoices,
+    clearInvoices,
   };
 }
 

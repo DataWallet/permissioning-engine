@@ -7,12 +7,18 @@ import {
   ROLE_PERMISSIONS,
   PERMISSION_DRAFT_DEPLOY,
 } from '@datawallet/common/utils/admin-dashboard-roles';
-import {DASHBOARD_FRONT_END_URL} from '@datawallet/constants/urls';
+import {
+  DASHBOARD_FRONT_END_URL,
+  BRAND_S3_BUCKET,
+  WELL_KNOWN_COMPANY_URLS,
+} from '@datawallet/constants/urls';
 import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
 import {NewCompany} from '@datawallet/bus-stop/lib/messages/company';
 import {send} from '@datawallet/bus-stop';
 import {isLive} from '@datawallet/constants/environment';
 import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
+import uploadJSON from '@datawallet/common/node/aws/upload-json';
+import {withTransaction} from '@datawallet/common/node/postgres/query';
 import {
   findSafeUser,
   createUnverifiedUser,
@@ -25,6 +31,14 @@ import hasPermission from '../utils/has-permission';
 import {setPermissions} from '../models/permissions';
 import sendEmail from '../services/email';
 import {createCompany} from '../models/company';
+import {aws} from '../config';
+
+const awsCredentials = isLive
+  ? {}
+  : {
+      accessKeyId: aws.accessKeyId,
+      secretAccessKey: aws.secretAccessKey,
+    };
 
 const router = Router();
 router
@@ -52,32 +66,53 @@ router
       return;
     }
 
-    const company = await createCompany({name: companyName});
-    const user = await createUnverifiedUser({
-      email,
-      companyId: company.id,
-      permissions: ROLE_PERMISSIONS[ROLES.owner],
-      name,
-      tier,
-      intent,
+    const {company, user} = await withTransaction(async sql => {
+      const newCompany = await createCompany({name: companyName}, sql);
+      const newUser = await createUnverifiedUser(
+        {
+          email,
+          companyId: newCompany.id,
+          permissions: ROLE_PERMISSIONS[ROLES.owner],
+          name,
+          tier,
+          intent,
+        },
+        sql,
+      );
+      return {company: newCompany, user: newUser};
     });
 
-    await send(
-      NewCompany.serialize({
-        id: company.id,
-        correlationId: req.traceId,
+    await Promise.all([
+      send(
+        NewCompany.serialize({
+          id: company.id,
+          correlationId: req.traceId,
+        }),
+      ),
+      sendEmail({
+        userId: user.id,
+        type: 'REGISTER',
+        subject: 'Your new Datawallet organization',
+        data: {
+          confirmUrl: `${DASHBOARD_FRONT_END_URL}/join/${user.confirmToken}`,
+          companyName,
+        },
       }),
-    );
-
-    await sendEmail({
-      userId: user.id,
-      type: 'REGISTER',
-      subject: 'Your new Datawallet organization',
-      data: {
-        confirmUrl: `${DASHBOARD_FRONT_END_URL}/join/${user.confirmToken}`,
-        companyName,
-      },
-    });
+      uploadJSON({
+        awsCredentials,
+        Bucket: BRAND_S3_BUCKET,
+        Key: WELL_KNOWN_COMPANY_URLS.personalization(company.id),
+        json: company.personalization,
+        invalidate: true,
+      }),
+      uploadJSON({
+        awsCredentials,
+        Bucket: BRAND_S3_BUCKET,
+        Key: WELL_KNOWN_COMPANY_URLS.publicData(company.id),
+        json: company.settings,
+        invalidate: true,
+      }),
+    ]);
 
     res.status(204).send();
   })

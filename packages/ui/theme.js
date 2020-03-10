@@ -2,9 +2,7 @@ import {generate as generateTheme} from 'grommet/themes/base';
 import {deepMerge} from 'grommet/utils';
 import pickBy from 'lodash/pickBy';
 import mapValues from 'lodash/mapValues';
-
-// import genericDWLogo1x from './images/generic-logo@1x.png';
-import genericDWLogo2x from './images/generic-logo@2x.png';
+import DEFAULT_PERSONALIZATION from '@datawallet/common/shared/default-company-data';
 
 const KEY = 'D.A.S.H.B.O.A.R.D/theme';
 /**
@@ -39,8 +37,6 @@ const description = symbol => {
   return symbol.toString().slice(7, -1);
 };
 
-const babyBlue = '#1a7bff';
-
 const REPLACEMENTS = {
   primary: Symbol('primary'),
   alert: Symbol('alert'),
@@ -48,30 +44,6 @@ const REPLACEMENTS = {
   fontFamily: Symbol('fontFamily'),
   logo: Symbol('logo'),
   background: Symbol('background'),
-};
-
-/**
- *
- * @typedef {{
- * baseSize?: number
- * primary?: string
- * accent?: string
- * alert?: string
- * fontFamily?: string
- * logo?: {image?: string, background?: string}
- * background?: {color?: string, image?: string, opacity?: number},
- * }} Theme
- *
- * @type {Theme} defaults
- */
-const defaults = {
-  primary: babyBlue,
-  background: {color: '#efeff4', opacity: 0},
-  accent: babyBlue,
-  alert: '#ED4B3D',
-  logo: {image: genericDWLogo2x, background: babyBlue},
-  fontFamily: 'GT-America-Standard, Helvetica, system-ui, Arial, sans',
-  baseSize: 18,
 };
 
 export const datawalletTheme = {
@@ -240,7 +212,7 @@ const wellKnownReplacer = (object, replacements) => {
  */
 const theme = (customTheme = null) => {
   const withDefaults = deepMerge(
-    defaults,
+    DEFAULT_PERSONALIZATION,
     pickBy(customTheme || {}, x => x != null),
   );
 

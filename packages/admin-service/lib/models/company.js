@@ -1,4 +1,5 @@
-import {query} from '@datawallet/common/node/postgres/query';
+import {query, withTransaction} from '@datawallet/common/node/postgres/query';
+import DEFAULT_PERSONALIZATION from '@datawallet/common/shared/default-company-data';
 import {postgresSchema} from '../config';
 
 /**
@@ -70,8 +71,8 @@ export async function countUsersById(companyId) {
   return Number(result.rows[0].count);
 }
 
-export async function updatePersonalization(companyId, json) {
-  const result = await query(
+export async function updatePersonalization(companyId, json, sql = query) {
+  const result = await sql(
     `
     UPDATE ${postgresSchema}companies
     SET personalization = $2
@@ -83,8 +84,8 @@ export async function updatePersonalization(companyId, json) {
   return company(result.rows[0]);
 }
 
-export async function updateSettings(companyId, json) {
-  const result = await query(
+export async function updateSettings(companyId, json, sql = query) {
+  const result = await sql(
     `
     UPDATE ${postgresSchema}companies
     SET settings = $2
@@ -109,24 +110,43 @@ export async function updateChecklistState(companyId, checklistState) {
   return company(result.rows[0]);
 }
 
-export async function createCompany({name}) {
-  const result = await query(
-    `INSERT INTO ${postgresSchema}companies
+async function updateWithDefaults(newCompany, sql) {
+  const defaultSettings = {
+    id: newCompany.id,
+    name: newCompany.name,
+    sendEmailsToUsers: true,
+  };
+  await updateSettings(newCompany.id, defaultSettings, sql);
+  return updatePersonalization(newCompany.id, DEFAULT_PERSONALIZATION, sql);
+}
+
+export async function createCompany({name}, sql) {
+  if (!sql) {
+    throw new Error('Must be wrapped in a withTransaction block!');
+  }
+
+  const insertResult = await sql(
+    `
+      INSERT INTO ${postgresSchema}companies
       (name) VALUES ($1)
       RETURNING *`,
     [name],
   );
-  return company(result.rows[0]);
+  const inserted = company(insertResult.rows[0]);
+  return updateWithDefaults(inserted, sql);
 }
 
 export async function createCompanyWithId({id, name}) {
-  const result = await query(
-    `INSERT INTO ${postgresSchema}companies
-      (id, name) VALUES ($1, $2)
-      RETURNING *`,
-    [id, name],
-  );
-  return company(result.rows[0]);
+  return withTransaction(async sql => {
+    const insertResult = await sql(
+      `INSERT INTO ${postgresSchema}companies
+        (id, name) VALUES ($1, $2)
+        RETURNING *`,
+      [id, name],
+    );
+    const inserted = company(insertResult.rows[0]);
+    return updateWithDefaults(inserted, sql);
+  });
 }
 
 export async function setIntegrationsActive({id, integrationsActive}) {

@@ -89,14 +89,16 @@ export async function createRequest({
     const requestFromDb = request(result.rows[0]);
     const joinTableTuples = dataPointGroupIds.map(id => [id, requestFromDb.id]);
 
-    await tx(
-      `INSERT INTO ${postgresSchema}data_point_groups_requests
-       (
-         data_point_group_id,
-         request_id
-       ) VALUES ${transformTuplesToParamTokens(joinTableTuples)}`,
-      flatten(joinTableTuples),
-    );
+    if (joinTableTuples.length) {
+      await tx(
+        `INSERT INTO ${postgresSchema}data_point_groups_requests
+        (
+          data_point_group_id,
+          request_id
+        ) VALUES ${transformTuplesToParamTokens(joinTableTuples)}`,
+        flatten(joinTableTuples),
+      );
+    }
 
     return requestFromDb;
   });
