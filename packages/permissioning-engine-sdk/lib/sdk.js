@@ -170,7 +170,7 @@ async function remoteChoice(token, publicIds, optIn) {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify({useCases: publicIds.map(publicId => ({publicId}))}),
+    body: JSON.stringify(publicIds.map(publicId => ({publicId}))),
   });
   if (!response.ok) {
     const {error} = await response.json();

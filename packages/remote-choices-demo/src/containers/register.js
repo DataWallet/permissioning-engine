@@ -18,6 +18,7 @@ export default function Register() {
   const [email, setEmail] = useState(null);
   const [emailError, setEmailError] = useState(null);
   const [password, setPassword] = useState(null);
+  const [passwordError, setPasswordError] = useState(null);
   const [checked, setChecked] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
@@ -26,6 +27,13 @@ export default function Register() {
       setEmailError('The given email is incorrect');
       return;
     }
+    setEmailError(null);
+
+    if (!password) {
+      setPasswordError('Invalid password');
+      return;
+    }
+    setPasswordError(null);
 
     setSubmitting(true);
 
@@ -90,43 +98,37 @@ export default function Register() {
                   placeholder="Password"
                   onChange={e => setPassword(e.target.value)}
                   value={password}
+                  error={passwordError}
                   autoComplete="current-password"
                 />
 
-                <Box direction="row" gap="small" align="center">
+                <Box direction="row" gap="small" align="center" justify="end">
+                  <FormattedText
+                    id="remote-choices-demo.checkbox"
+                    defaultMessage="Sign up for our newsletter"
+                  />
                   <CheckBox
                     color="primary"
                     checked={checked}
                     onChange={() => setChecked(!checked)}
                   />
-                  <FormattedText
-                    id="remote-choices-demo.checkbox"
-                    defaultMessage="Sign up for our newsletter"
-                  />
                 </Box>
               </Box>
-              <Box
-                pad={{top: 'large', bottom: 'medium'}}
-                justify="between"
-                align="center"
-                direction="row"
-              >
-                <Box>
-                  <AsyncButton
-                    pending={submitting}
-                    type="submit"
-                    primary
-                    color="light-1"
-                    label={
-                      <FormattedText
-                        id="auth.register.btn"
-                        defaultMessage="Register"
-                        color="light-1"
-                      />
-                    }
-                    onClick={submitForm}
-                  />
-                </Box>
+              <Box pad={{top: 'small'}}>
+                <AsyncButton
+                  pending={submitting}
+                  type="submit"
+                  primary
+                  color="light-1"
+                  label={
+                    <FormattedText
+                      id="auth.register.btn"
+                      defaultMessage="Register"
+                      color="light-1"
+                    />
+                  }
+                  onClick={submitForm}
+                />
               </Box>
             </Box>
           </Keyboard>
