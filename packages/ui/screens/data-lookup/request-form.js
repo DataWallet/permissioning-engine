@@ -5,13 +5,13 @@ import isMobilePhone from 'validator/lib/isMobilePhone';
 import isEmail from 'validator/lib/isEmail';
 import ReCAPTCHA from 'react-google-recaptcha';
 
-import Button from '../../components/button';
 import Header from '../../components/data-lookup/header';
 import EmailForm from '../../components/data-lookup/email-form';
 import PhoneForm from '../../components/data-lookup/phone-form';
 import AddressForm from '../../components/data-lookup/address-form';
 import IdentityForm from '../../components/data-lookup/identity-form';
 import FormattedText from '../../components/formatted-text';
+import AsyncButton from '../../components/async-button';
 
 function checkErrors(list, validate) {
   return list.map(value => validate(value));
@@ -102,6 +102,12 @@ const RequestForm = ({
       captchaResponse,
     });
   }
+
+  useEffect(() => {
+    if (submitError) {
+      recaptchaRef.current.reset();
+    }
+  }, [submitError]);
 
   function submit() {
     const currentErrors = {
@@ -250,8 +256,9 @@ const RequestForm = ({
         size="invisible"
       />
 
-      <Button
+      <AsyncButton
         primary
+        pending={submitting}
         disabled={disableSubmitButton}
         onClick={submit}
         margin={{bottom: 'large'}}

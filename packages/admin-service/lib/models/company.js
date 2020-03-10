@@ -114,6 +114,7 @@ async function updateWithDefaults(newCompany, sql) {
   const defaultSettings = {
     id: newCompany.id,
     name: newCompany.name,
+    sendEmailsToUsers: true,
   };
   await updateSettings(newCompany.id, defaultSettings, sql);
   return updatePersonalization(newCompany.id, DEFAULT_PERSONALIZATION, sql);

@@ -8,7 +8,6 @@ import FormattedText from '../formatted-text';
 import ExternalLink from '../external-link';
 
 const Header = ({requestType, privacyUrl}) => {
-  const hasPrivacyUrl = requestType === ACTIONS.DO_NOT_SELL;
   return (
     <RoundedBox
       withShadow={false}
@@ -26,16 +25,14 @@ const Header = ({requestType, privacyUrl}) => {
             color="dark-2"
             margin={{bottom: 'medium'}}
           />
-          {hasPrivacyUrl && (
-            <ExternalLink href={privacyUrl}>
-              <FormattedText
-                id={`request-form.${requestType}.privacyUrl`}
-                size="large"
-                color="primary"
-                margin={{bottom: 'medium'}}
-              />
-            </ExternalLink>
-          )}
+          <ExternalLink href={privacyUrl}>
+            <FormattedText
+              id="request-form.privacyUrl"
+              size="large"
+              color="primary"
+              margin={{bottom: 'medium'}}
+            />
+          </ExternalLink>
         </Box>
       )}
     />

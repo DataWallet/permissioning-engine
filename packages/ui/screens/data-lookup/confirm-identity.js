@@ -10,7 +10,7 @@ import {
   PENDING,
 } from '@datawallet/common/shared/request-service-statuses';
 import RoundedBox from '../../components/rounded-box';
-import Button from '../../components/button';
+import AsyncButton from '../../components/async-button';
 import FormattedText from '../../components/formatted-text';
 
 import {
@@ -104,6 +104,7 @@ const ConfirmIdentity = ({
   const [newPhones, setNewPhones] = useState(oldPhones.concat(['']));
   const [newAddresses, setNewAddresses] = useState(oldAddresses.concat([{}]));
   const [signed, setSigned] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (showModalFor && showModalFor !== prevShowModalFor) {
@@ -123,11 +124,16 @@ const ConfirmIdentity = ({
     setShowModalFor(null);
   }
 
-  function onRequest() {
+  async function onRequest() {
     if (!signed || !isReady) {
       return;
     }
-    onContinue();
+    setSubmitting(true);
+    try {
+      await onContinue();
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   let titleId = 'confirm.title.unconfirmed';
@@ -180,15 +186,21 @@ const ConfirmIdentity = ({
             )}
             {isReady && (
               <Box>
-                <Button
+                <AsyncButton
                   primary
-                  disabled={!isReady || !signed}
+                  pending={submitting}
+                  disabled={!isReady || !signed || submitting}
                   onClick={onRequest}
                   width="100%"
                   label={
                     <FormattedText
                       id="confirm.btn.submit"
-                      values={{requestTypeNoun: ACTION_NOUNS[requestType]}}
+                      values={{
+                        requestTypeNoun:
+                          requestType === ACTIONS.LOOKUP
+                            ? 'data-categories'
+                            : ACTION_NOUNS[requestType],
+                      }}
                       color="light-1"
                     />
                   }
@@ -208,7 +220,12 @@ const ConfirmIdentity = ({
                       ? 'confirm.errors.already-submitted'
                       : 'confirm.errors.already-processed'
                   }
-                  values={{requestTypeNoun: ACTION_NOUNS[requestType]}}
+                  values={{
+                    requestTypeNoun:
+                      requestType === ACTIONS.LOOKUP
+                        ? 'data-categories'
+                        : ACTION_NOUNS[requestType],
+                  }}
                   color="alert"
                 />
               </Box>
