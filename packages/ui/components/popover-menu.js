@@ -75,7 +75,6 @@ export const PopoverMenu = ({
 
   useEffect(() => {
     if (menuOpen && menuRef.current) {
-      console.log(menuRef.current.getBoundingClientRect());
       const {x, y} = menuRef.current.getBoundingClientRect();
       menuRef.current.style.top = `${y}px`;
       menuRef.current.style.left = `${x}px`;
