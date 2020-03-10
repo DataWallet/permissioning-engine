@@ -84,17 +84,16 @@ test('data found', async t => {
   t.is(body.requestId, getRequestCall.args[0]);
 
   t.true(updateUserColumn.called);
-  t.false(dataEmail.called);
+  t.true(dataEmail.called);
   t.false(errorEmail.called);
   t.false(noDataEmail.called);
 
-  t.false(sendEmail.called);
+  t.true(sendEmail.called);
 
-  // TODO: re-enable when emails are sent again
-  // const sendEmailCall = sendEmail.getCall(0);
-  // const sendEmailArg = sendEmailCall.args[0];
-  // t.is(request.emails[0].id, sendEmailArg.to);
-  // t.is(dataEmailBody, sendEmailArg.body);
+  const sendEmailCall = sendEmail.getCall(0);
+  const sendEmailArg = sendEmailCall.args[0];
+  t.is(request.emails[0].id, sendEmailArg.to);
+  t.is(dataEmailBody, sendEmailArg.body);
 
   t.true(accept.called);
   t.false(reject.called);
