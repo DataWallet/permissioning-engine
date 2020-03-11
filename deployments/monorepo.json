@@ -26,7 +26,7 @@
         "production": {
           "STRIPE_PLAN_ID_ESSENTIALS_MONTHLY": "test_monthly",
           "STRIPE_PLAN_ID_ESSENTIALS_YEARLY": "test_yearly",
-          "STRIPE_PLAN_ID_PROFESSIONAL_MONTHLY": "test-t2_yearly",
+          "STRIPE_PLAN_ID_PROFESSIONAL_MONTHLY": "test-t2_monthly",
           "STRIPE_PLAN_ID_PROFESSIONAL_YEARLY": "test-t2_yearly",
           "PLAID_PUBLIC_KEY": "cf8130cd8cbe4f97c302157f841901",
           "STRIPE_PUBLIC_KEY": "pk_live_OQ09yxna9R6YywnzhDB0CQUA0028J37XHB"
