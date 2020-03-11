@@ -2,7 +2,8 @@ import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {NewCompanyVerified} from '@datawallet/bus-stop/lib/messages/company';
 import {send} from '@datawallet/bus-stop';
 import {NewSubscription} from '@datawallet/bus-stop/lib/messages/subscription';
-import {stripe, planIds} from '../config';
+import {STRIPE_PLAN_IDS} from '@datawallet/constants/ccpa';
+import {stripe} from '../config';
 
 export default async function handleNewCompanyVerified(
   message,
@@ -37,7 +38,7 @@ export default async function handleNewCompanyVerified(
 
     const subscription = await stripe.subscriptions.create({
       customer: customer.id,
-      items: [{plan: planIds.tierOne}],
+      items: [{plan: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY}],
       trial_from_plan: true,
     });
 
@@ -46,7 +47,7 @@ export default async function handleNewCompanyVerified(
     await send(
       NewSubscription.serialize({
         companyId: id,
-        planId: planIds.tierOne,
+        planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
         stripeSubscriptionId: subscription.id,
         stripeCustomerId: customer.id,
         status: 'trialing',

@@ -1,11 +1,12 @@
+import {stripe} from '../../lib/config';
 import test from 'ava';
 import jsf from 'json-schema-faker';
 import sinon from 'sinon';
 import * as bus from '@datawallet/bus-stop';
 import {NewCompanyVerified} from '@datawallet/bus-stop/lib/messages/company';
-import handleNewCompanyVerified from '../../lib/handlers/new-company-verified';
-import {stripe, planIds} from '../../lib/config';
 import {NewSubscription} from '@datawallet/bus-stop/lib/messages/subscription';
+import {STRIPE_PLAN_IDS} from '@datawallet/constants/ccpa';
+import handleNewCompanyVerified from '../../lib/handlers/new-company-verified';
 
 test('valid message', async t => {
   const accept = sinon.stub();
@@ -44,7 +45,7 @@ test('valid message', async t => {
   t.deepEqual(
     {
       customer: 'customerId',
-      items: [{plan: planIds.tierOne}],
+      items: [{plan: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY}],
       trial_from_plan: true,
     },
     subscriptionsCreateCall.args[0],
@@ -54,7 +55,7 @@ test('valid message', async t => {
   t.deepEqual(
     NewSubscription.serialize({
       company: body.id,
-      planId: planIds.tierOne,
+      planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
       stripeSubscriptionId: 'subscriptionId',
       stripeCustomerId: 'customerId',
       status: 'trialing',
