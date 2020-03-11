@@ -18,7 +18,7 @@ export async function updatePlanForCustomer({
   await stripe.subscriptions.update(subscriptionId, {
     cancel_at_period_end: false,
     trial_end: 'now',
-    ...(oldPlanId !== newPlan
+    ...(oldPlanId !== newPlan.id
       ? {items: [{id: subscriptionItem.id, plan: newPlan.id}]}
       : {}),
     ...(source
