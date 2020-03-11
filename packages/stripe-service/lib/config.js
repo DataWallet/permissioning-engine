@@ -24,17 +24,6 @@ export const stripe = new Stripe(
   },
 );
 
-export const TIERS = {
-  ESSENTIALS_MONTHLY: 'test_monthly', // process.env.STRIPE_PLAN_ID_ESSENTIALS_MONTHLY,
-  ESSENTIALS_YEARLY: 'test_yearly', // process.env.STRIPE_PLAN_ID_ESSENTIALS_YEARLY,
-  PROFESSIONAL_MONTHLY: 'test-t2_yearly', // process.env.STRIPE_PLAN_ID_PROFESSIONAL_MONTHLY,
-  PROFESSIONAL_YEARLY: 'test-t2_yearly', // process.env.STRIPE_PLAN_ID_PROFESSIONAL_YEARLY,
-};
-
-export const planIds = {
-  tierOne: TIERS.ESSENTIALS_YEARLY,
-};
-
 export const postgresSchema = 'stripe_service.';
 
 export const plaid = new PlaidClient(

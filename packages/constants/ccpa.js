@@ -43,10 +43,14 @@ export const PLAN_IDS = {
 };
 
 export const STRIPE_PLAN_IDS = {
-  ESSENTIALS_MONTHLY: process.env.STRIPE_PLAN_ID_ESSENTIALS_MONTHLY,
-  ESSENTIALS_YEARLY: process.env.STRIPE_PLAN_ID_ESSENTIALS_YEARLY,
-  PROFESSIONAL_MONTHLY: process.env.STRIPE_PLAN_ID_PROFESSIONAL_MONTHLY,
-  PROFESSIONAL_YEARLY: process.env.STRIPE_PLAN_ID_PROFESSIONAL_YEARLY,
+  ESSENTIALS_MONTHLY:
+    process.env.STRIPE_PLAN_ID_ESSENTIALS_MONTHLY || 'essentials_monthly',
+  ESSENTIALS_YEARLY:
+    process.env.STRIPE_PLAN_ID_ESSENTIALS_YEARLY || 'essentials_yearly',
+  PROFESSIONAL_MONTHLY:
+    process.env.STRIPE_PLAN_ID_PROFESSIONAL_MONTHLY || 'professional_monthly',
+  PROFESSIONAL_YEARLY:
+    process.env.STRIPE_PLAN_ID_PROFESSIONAL_YEARLY || 'professional_yearly',
 };
 
 export function getTierFromPlanId(planId) {
