@@ -49,7 +49,7 @@ const ALL_PROVIDERS = [
     {
       clientName: 'Datawallet',
       // eslint-disable-next-line
-      env: isProduction ? 'production' : isLive ? 'development' : 'sandbox',
+      env: isProduction ? 'development' : isLive ? 'development' : 'sandbox',
       apiVersion: 'v2',
       key: process.env.PLAID_PUBLIC_KEY,
       product: ['auth', 'transactions'],
