@@ -447,7 +447,7 @@ function StepBody({
       <Box border={{side: 'top', color: 'light-3'}}>
         <SelectTiers
           activePlanId={
-            cardState.paymentMethod && bankState.source ? activePlanId : null
+            cardState.paymentMethod || bankState.source ? activePlanId : null
           }
           planName={selectedPlanName}
           planPeriod={selectedPlanPeriod}
