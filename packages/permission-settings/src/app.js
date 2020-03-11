@@ -1,9 +1,14 @@
 import React from 'react';
 import {Helmet, HelmetProvider} from 'react-helmet-async';
 import {Switch, Route, Redirect} from 'react-router-dom';
+import jsonwebtoken from 'jsonwebtoken';
 
 import {Box, Heading} from 'grommet';
 import {injectIntl} from 'react-intl';
+import {
+  BACK_END_URL,
+  REMOTE_CHOICES_DEMO_URL,
+} from '@datawallet/constants/urls';
 import Container from '@datawallet/ui/components/container';
 import Notification from '@datawallet/ui/components/notifications';
 import HomeContainer from './containers/home';
@@ -18,6 +23,42 @@ import DataManagement from './containers/data-management';
 import Theme from './state/theme';
 import NotificationState from './state/notifications';
 import WithLayout from './containers/menu-layout-container';
+
+window.addEventListener('message', async event => {
+  const {
+    data: {remoteChoice},
+  } = event;
+
+  if (!remoteChoice) {
+    return;
+  }
+
+  const {
+    id,
+    payload: [token, publicIds, optIn],
+  } = remoteChoice;
+  const {sub: userId} = jsonwebtoken.decode(token);
+  const path = optIn ? 'opt-in-to-use-cases' : 'opt-out-from-use-cases';
+
+  const response = await fetch(`${BACK_END_URL}/choices/${userId}/${path}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(publicIds.map(publicId => ({publicId}))),
+  });
+
+  if (!response.ok) {
+    window.parent.postMessage(
+      {remoteChoice: {id, error: await response.json()}},
+      REMOTE_CHOICES_DEMO_URL,
+    );
+    return;
+  }
+
+  window.parent.postMessage({remoteChoice: {id}}, REMOTE_CHOICES_DEMO_URL);
+});
 
 function App({intl}) {
   const {theme} = Theme.useContainer();

@@ -19,7 +19,7 @@ const DEV_APPS = {
     port: 1237,
   },
   'remote-choices-demo': {
-    port: 1238,
+    port: 1239,
   },
 };
 
