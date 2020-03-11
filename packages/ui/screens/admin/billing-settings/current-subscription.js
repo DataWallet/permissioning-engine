@@ -84,9 +84,14 @@ function Active({
     null,
   );
 
-  const [planFullName, plan] = Object.entries(plans).find(
+  let currentPlan = Object.entries(plans).find(
     ([, {id}]) => id === R.prop('planId', subscription),
   );
+  if (!currentPlan) {
+    currentPlan = ['essentials_yearly', plans.essentials_yearly];
+  }
+
+  const [planFullName, plan] = currentPlan;
   const [planName, planPeriod] = planFullName.split('_');
   const periodWord = planPeriod === 'yearly' ? 'annually' : 'monthly';
   const unpaid =
