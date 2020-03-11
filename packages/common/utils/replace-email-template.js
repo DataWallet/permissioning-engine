@@ -2,16 +2,16 @@
  *
  * @param {string} str
  * @param {any} data
- * @param {boolean} loose
+ * @param {((prop: string, data: any) => boolean)} shouldIgnoreMissing
  */
-const replaceTemplate = (str, data, loose = false) =>
+const replaceTemplate = (str, data, shouldIgnoreMissing = null) =>
   str.replace(/%%([^%]+?)%%/g, (match, x) => {
     const trimmed = x.trim();
     if (!data || !data[trimmed]) {
-      if (!loose) {
+      if (!shouldIgnoreMissing || !shouldIgnoreMissing(trimmed, data)) {
         throw new Error(`${trimmed} was not defined in data`);
       }
-      return match;
+      return '';
     }
     return data[trimmed];
   });
