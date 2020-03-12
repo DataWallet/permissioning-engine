@@ -5,6 +5,7 @@ import {
   NO_ACCOUNT_FRONT_END_URL,
   WELL_KNOWN_COMPANY_URLS,
   BRAND_S3_BUCKET,
+  SECURE_EXECUTION_IFRAME_URL,
 } from '@datawallet/constants/urls';
 import fetch from 'isomorphic-fetch';
 import {v4 as uuidV4} from 'uuid';
@@ -165,14 +166,15 @@ async function remoteChoice(token, publicIds, optIn) {
   iframe.style.display = 'none';
   const uuid = uuidV4();
   const iframeId = `permissioning-engine-sdk-iframe-${uuid}`;
-  iframe.setAttribute('src', FRONT_END_URL);
+  iframe.setAttribute('src', SECURE_EXECUTION_IFRAME_URL);
   iframe.setAttribute('id', iframeId);
 
   return new Promise((resolve, reject) => {
     window.addEventListener('message', event => {
-      if (event.origin !== FRONT_END_URL) {
+      if (event.origin !== SECURE_EXECUTION_IFRAME_URL) {
         return;
       }
+
       const {
         data: {
           remoteChoice: {id, error},
@@ -192,7 +194,7 @@ async function remoteChoice(token, publicIds, optIn) {
     iframe.onload = function onLoad() {
       iframe.contentWindow.postMessage(
         {remoteChoice: {id: uuid, payload: [token, publicIds, optIn]}},
-        FRONT_END_URL,
+        SECURE_EXECUTION_IFRAME_URL,
       );
     };
 

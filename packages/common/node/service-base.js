@@ -47,7 +47,7 @@ const DEFAULT_MIDDLEWARES = [bodyParser.json({strict: false, limit: '1mb'})];
  * @param {{
  * serviceName: string
  * port: number
- * frontendURL?: string | [string] | Function
+ * frontendURL?: string | string[] | Function
  * passportStrategies?: {[x: string]: any}
  * busMessagesHandlers?: {[x: string]: MessageHandler[] | MessageHandler}
  * postgres?: PostgresBootstrapOptions
@@ -166,19 +166,17 @@ export default async function createExpressApp({
     });
   }
 
-  if (frontendURL) {
-    app.use(
-      cors({
-        origin: frontendURL,
-      }),
-    );
-    app.options(
-      '*',
-      cors({
-        origin: frontendURL,
-      }),
-    );
-  }
+  app.use(
+    cors({
+      origin: frontendURL,
+    }),
+  );
+  app.options(
+    '*',
+    cors({
+      origin: frontendURL,
+    }),
+  );
 
   app.get('/', (req, res) => res.status(200).send());
   app.use(errorHandler(log));

@@ -21,6 +21,9 @@ const DEV_APPS = {
   'remote-choices-demo': {
     port: 1239,
   },
+  'secure-execution-iframe': {
+    port: 1240,
+  },
 };
 
 Object.keys(DEV_APPS).forEach((key, idx) => {

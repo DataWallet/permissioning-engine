@@ -51,11 +51,32 @@ module.exports = {
             loader: 'babel-loader',
             options: {
               cacheDirectory: true,
-              presets: ['@babel/preset-env', '@babel/react'],
+              presets: [
+                [
+                  '@babel/preset-env',
+                  {
+                    useBuiltIns: 'entry',
+                  },
+                ],
+                '@babel/react',
+              ],
               plugins: [
                 '@babel/proposal-class-properties',
                 '@babel/plugin-proposal-object-rest-spread',
                 '@babel/plugin-syntax-dynamic-import',
+                [
+                  '@babel/plugin-transform-runtime',
+                  {
+                    corejs: 3,
+                  },
+                ],
+                [
+                  'babel-plugin-styled-components',
+                  {
+                    pure: true,
+                  },
+                ],
+                'babel-plugin-ramda',
                 isProd && [
                   'transform-react-remove-prop-types',
                   {
