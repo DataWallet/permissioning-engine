@@ -76,13 +76,16 @@ function Billing({presentation, onClose}) {
     }
   }, [clearInvoices, fetchInvoices, params]);
 
-  const waitAndFetch = useCallback(async () => {
-    await sleep(6000);
+  const waitAndFetch = useCallback(
+    async (timer = 6000) => {
+      await sleep(timer);
 
-    fetchSubscription();
-    fetchSources();
-    fetchPaymentMethods();
-  }, [fetchPaymentMethods, fetchSources, fetchSubscription]);
+      fetchSubscription();
+      fetchSources();
+      fetchPaymentMethods();
+    },
+    [fetchPaymentMethods, fetchSources, fetchSubscription],
+  );
 
   const handleCardCheckout = useCallback(
     async ({data: {paymentMethod}, plan}) => {
@@ -157,7 +160,7 @@ function Billing({presentation, onClose}) {
       throw new Error((await res.json()).error);
     }
 
-    await waitAndFetch();
+    await waitAndFetch(2000);
   }, [fetch, waitAndFetch]);
 
   const handleResumeRenewal = useCallback(async () => {
@@ -169,7 +172,7 @@ function Billing({presentation, onClose}) {
       throw new Error((await res.json()).error);
     }
 
-    await waitAndFetch();
+    await waitAndFetch(2000);
   }, [fetch, waitAndFetch]);
 
   const essentialsMonthly = plansById
