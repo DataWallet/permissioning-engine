@@ -7,6 +7,7 @@ import capitalize from 'lodash/capitalize';
 import {PLAN_IDS} from '@datawallet/constants/ccpa';
 
 // import {SALES_EMAIL} from '@datawallet/constants/contact';
+import roundWithPrecision from '@datawallet/common/shared/round-precision';
 import FormattedText from '../../formatted-text';
 import Toggle from '../../toggle';
 import {TabWrapper, Tab} from '../../tabs';
@@ -295,6 +296,9 @@ function ReviewPlanAndPayment({
   paymentMethod,
   source,
 }) {
+  const roundedMonthly = roundWithPrecision(plan.monthlyCost, 2);
+  const isEstimation = roundedMonthly !== plan.monthlyCost;
+
   return (
     <Box
       border={{side: 'top', color: 'light-3'}}
@@ -342,10 +346,31 @@ function ReviewPlanAndPayment({
             </Text>
             <Text>
               <Text>Price: </Text>
-              <Text weight={500}>${plan.monthlyCost}/month</Text>{' '}
-              <Text color="dark-2">
-                <i>(${formatter.format(plan.monthlyCost * 12)}/year)</i>
-              </Text>
+              {periodWord === 'ANNUALLY' ? (
+                <>
+                  <Text weight={500}>
+                    ${formatter.format(plan.monthlyCost * 12)}/year
+                  </Text>{' '}
+                  <Text color="dark-2">
+                    <i>
+                      ({isEstimation ? '~' : ''}$
+                      {formatter.format(
+                        roundWithPrecision(plan.monthlyCost, 2),
+                      )}
+                      /month)
+                    </i>
+                  </Text>
+                </>
+              ) : (
+                <>
+                  <Text weight={500}>
+                    ${formatter.format(plan.monthlyCost)}/month
+                  </Text>{' '}
+                  <Text color="dark-2">
+                    <i>(${formatter.format(plan.monthlyCost * 12)}/year)</i>
+                  </Text>
+                </>
+              )}
             </Text>
             <Text>
               <Text>Billing period: </Text>
