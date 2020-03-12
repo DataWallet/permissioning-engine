@@ -6,8 +6,10 @@ const previousSDKInstance =
 
 function push([methodName, ...args]) {
   if (methods[methodName]) {
-    methods[methodName](...args);
+    return methods[methodName](...args);
   }
+
+  return null;
 }
 
 if (Array.isArray(previousSDKInstance) || !previousSDKInstance) {

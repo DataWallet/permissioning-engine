@@ -5,6 +5,7 @@ import jsonwebtoken from 'jsonwebtoken';
 import {BACK_END_URL} from '@datawallet/constants/urls';
 
 const {searchParams} = new URL(window.location.href);
+// todo: should we store this so we stay in the same session. The <Redirect /> loses search params
 const token = searchParams.get('id_token') || DUMMY_USER.idToken;
 const data = jsonwebtoken.decode(token);
 

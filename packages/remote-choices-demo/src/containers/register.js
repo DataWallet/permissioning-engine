@@ -16,24 +16,22 @@ const companyId = '00000000-0000-0000-0000-000000000000';
 
 export default function Register() {
   const [email, setEmail] = useState(null);
-  const [emailError, setEmailError] = useState(null);
   const [password, setPassword] = useState(null);
-  const [passwordError, setPasswordError] = useState(null);
+  const [errors, setErrors] = useState({email: null, password: null});
   const [checked, setChecked] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
   async function submitForm() {
-    if (!email || !isEmail(email)) {
-      setEmailError('The given email is incorrect');
+    const emailError =
+      !email || !isEmail(email) ? 'The given email is incorrect' : null;
+    const passwordError = !password ? 'Invalid password' : null;
+    setErrors({
+      email: emailError,
+      password: passwordError,
+    });
+    if (emailError || passwordError) {
       return;
     }
-    setEmailError(null);
-
-    if (!password) {
-      setPasswordError('Invalid password');
-      return;
-    }
-    setPasswordError(null);
 
     setSubmitting(true);
 
@@ -50,6 +48,7 @@ export default function Register() {
         algorithm: 'RS256',
       },
     );
+
     dwSDK.push(['config', companyId]);
     await dwSDK.push([
       'remoteChoice',
@@ -90,7 +89,7 @@ export default function Register() {
                   autoComplete="email"
                   onChange={e => setEmail(e.target.value)}
                   value={email}
-                  error={emailError}
+                  error={errors.email}
                 />
                 <FormField
                   name="password"
@@ -98,7 +97,7 @@ export default function Register() {
                   placeholder="Password"
                   onChange={e => setPassword(e.target.value)}
                   value={password}
-                  error={passwordError}
+                  error={errors.password}
                   autoComplete="current-password"
                 />
 

@@ -1,6 +1,10 @@
 import {userChoiceDpgSale, userChoiceUseCase} from '../services/choices';
 import {getByPublicIds} from '../models/use-case';
 
+// TODO: in the POST /:userId/opt-out-from-use-cases and /:userId/opt-in-to-use-cases
+// we should have the same logic as in the handleUserLogin function to stop duplicate
+// opt ins/outs
+
 // eslint-disable-next-line import/prefer-default-export
 export const routes = {
   'POST /:userId/opt-out-from-use-cases': async (req, res) => {
