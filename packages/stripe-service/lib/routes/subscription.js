@@ -15,7 +15,7 @@ router
     const {companyId} = req.user;
     const subscription = await Subscription.findByCompanyId({companyId});
 
-    stripe.subscriptions.update(subscription.id, {
+    await stripe.subscriptions.update(subscription.id, {
       cancel_at_period_end: true,
     });
 
@@ -25,7 +25,7 @@ router
     const {companyId} = req.user;
     const subscription = await Subscription.findByCompanyId({companyId});
 
-    stripe.subscriptions.update(subscription.id, {
+    await stripe.subscriptions.update(subscription.id, {
       cancel_at_period_end: false,
     });
 
