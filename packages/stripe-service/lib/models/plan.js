@@ -57,7 +57,7 @@ async function create(
     INSERT INTO ${TABLE}
              (id, amount, amount_decimal, interval, interval_count, nickname, created_at, metadata)
       VALUES ($1, $2    , $3,             $4,       $5,             $6,       $7,         $8)
-      ON CONFLICT
+      ON CONFLICT (id)
         DO UPDATE SET
           amount = $2,
           amount_decimal = $3,
