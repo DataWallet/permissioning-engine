@@ -14274,7 +14274,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Bank 1`
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-exAgwC bubovC"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-cQFLBn dEaqNG"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -14342,10 +14342,77 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Bank 1`
                         }
                       >
                         <div
-                          className="StyledBox-sc-13pk1d4-0 emWtyS"
+                          className="StyledBox-sc-13pk1d4-0 koruWX"
                         >
                           <div
                             className="StyledBox-sc-13pk1d4-0 koruWX"
+                            style={
+                              Object {
+                                "position": "relative",
+                              }
+                            }
+                          >
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 cleWuy sc-exAgwC kpqZuL"
+                            />
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 iwntPH"
+                            >
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 koruWX"
+                              >
+                                <span
+                                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                  size="medium"
+                                >
+                                  Created at January, 1st 1970.
+                                </span>
+                                <div
+                                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                                />
+                                <span
+                                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                  size="medium"
+                                >
+                                  Will be renewed on January, 1st 1971.
+                                </span>
+                              </div>
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 koruWX"
+                              >
+                                <div
+                                  className="StyledBox-sc-13pk1d4-0 bQXfXC sc-bwzfXH fEuTCJ"
+                                  disabled={false}
+                                  onBlur={[Function]}
+                                  onClick={[Function]}
+                                  onFocus={[Function]}
+                                  onKeyDown={[Function]}
+                                  tabIndex={0}
+                                >
+                                  <button
+                                    className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                                    disabled={false}
+                                    href={null}
+                                    onBlur={[Function]}
+                                    onFocus={[Function]}
+                                    onMouseOut={[Function]}
+                                    onMouseOver={[Function]}
+                                    rel={null}
+                                    target={null}
+                                    type="button"
+                                  >
+                                    <span
+                                      className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                    >
+                                      Cancel renewal
+                                    </span>
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 emWtyS"
                           >
                             <span
                               className="StyledText-sc-1sadyjn-0 cGdyN"
@@ -14528,7 +14595,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Card 1`
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-exAgwC bubovC"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-cQFLBn dEaqNG"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -14596,10 +14663,398 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Card 1`
                         }
                       >
                         <div
-                          className="StyledBox-sc-13pk1d4-0 emWtyS"
+                          className="StyledBox-sc-13pk1d4-0 koruWX"
                         >
                           <div
                             className="StyledBox-sc-13pk1d4-0 koruWX"
+                            style={
+                              Object {
+                                "position": "relative",
+                              }
+                            }
+                          >
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 cleWuy sc-exAgwC kpqZuL"
+                            />
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 iwntPH"
+                            >
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 koruWX"
+                              >
+                                <span
+                                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                  size="medium"
+                                >
+                                  Created at January, 1st 1970.
+                                </span>
+                                <div
+                                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                                />
+                                <span
+                                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                  size="medium"
+                                >
+                                  Will be renewed on January, 1st 1971.
+                                </span>
+                              </div>
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 koruWX"
+                              >
+                                <div
+                                  className="StyledBox-sc-13pk1d4-0 bQXfXC sc-bwzfXH fEuTCJ"
+                                  disabled={false}
+                                  onBlur={[Function]}
+                                  onClick={[Function]}
+                                  onFocus={[Function]}
+                                  onKeyDown={[Function]}
+                                  tabIndex={0}
+                                >
+                                  <button
+                                    className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                                    disabled={false}
+                                    href={null}
+                                    onBlur={[Function]}
+                                    onFocus={[Function]}
+                                    onMouseOut={[Function]}
+                                    onMouseOver={[Function]}
+                                    rel={null}
+                                    target={null}
+                                    type="button"
+                                  >
+                                    <span
+                                      className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                    >
+                                      Cancel renewal
+                                    </span>
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 emWtyS"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cGdyN"
+                            >
+                              Your account has an active subscription for the essentials plan, billed annually at the price of $625/month.
+                            </span>
+                            <div
+                              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                            />
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 cHqCJo"
+                            >
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 eNgBrQ sc-bwzfXH DSmFJ"
+                                disabled={false}
+                                onBlur={[Function]}
+                                onClick={[Function]}
+                                onFocus={[Function]}
+                                onKeyDown={[Function]}
+                                tabIndex={0}
+                              >
+                                <button
+                                  className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                                  disabled={false}
+                                  href={null}
+                                  onBlur={[Function]}
+                                  onFocus={[Function]}
+                                  onMouseOut={[Function]}
+                                  onMouseOver={[Function]}
+                                  rel={null}
+                                  target={null}
+                                  type="button"
+                                >
+                                  <span
+                                    className="StyledText-sc-1sadyjn-0 irECXs"
+                                  >
+                                    Change plan
+                                  </span>
+                                </button>
+                              </div>
+                              <div
+                                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
+                              />
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 eNgBrQ sc-bwzfXH DSmFJ"
+                                disabled={false}
+                                onBlur={[Function]}
+                                onClick={[Function]}
+                                onFocus={[Function]}
+                                onKeyDown={[Function]}
+                                tabIndex={0}
+                              >
+                                <button
+                                  className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                                  disabled={false}
+                                  href={null}
+                                  onBlur={[Function]}
+                                  onFocus={[Function]}
+                                  onMouseOut={[Function]}
+                                  onMouseOver={[Function]}
+                                  rel={null}
+                                  target={null}
+                                  type="button"
+                                >
+                                  <span
+                                    className="StyledText-sc-1sadyjn-0 irECXs"
+                                  >
+                                    Update payment method
+                                  </span>
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bMHXii"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 UumnI"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Not auto-renewed - Card 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 bFbXcz"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-eXEjpC kmNrbh"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-ibxdXY lcfmix"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 ilQJRt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 hBgidw"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 hqvCsb"
+                style={
+                  Object {
+                    "position": "relative",
+                  }
+                }
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 cIlATU"
+                  size="xxlarge"
+                >
+                  Billing
+                </span>
+              </div>
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 kSWxiy"
+              style={
+                Object {
+                  "maxHeight": "calc(100vh - 205px)",
+                }
+              }
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 erfBAH"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-cQFLBn dEaqNG"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
+                    role="tablist"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 gmlwQI StyledTabs__StyledTabsHeader-a4fwxl-0 cjlqAH"
+                    >
+                      <button
+                        aria-expanded={true}
+                        aria-selected={true}
+                        className="StyledButton-sc-323bzc-0 bEguMB sc-hmzhuo Frlng"
+                        onBlur={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        role="tab"
+                        type="button"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 koruWX StyledTab-sc-1nnwnsb-0 gkAZWh"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 iPovbF"
+                          >
+                            Subscription
+                          </div>
+                        </div>
+                      </button>
+                      <button
+                        aria-expanded={false}
+                        aria-selected={false}
+                        className="StyledButton-sc-323bzc-0 fKfDhT sc-hmzhuo fCYYMP"
+                        onBlur={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        role="tab"
+                        type="button"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 koruWX StyledTab-sc-1nnwnsb-0 gkAZWh"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 iPovbF"
+                          >
+                            History
+                          </div>
+                        </div>
+                      </button>
+                    </div>
+                    <div
+                      aria-label="1 Tab Contents"
+                      className="StyledTabs__StyledTabPanel-a4fwxl-1 lchlbl"
+                      role="tabpanel"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 erfBAH"
+                        style={
+                          Object {
+                            "position": "relative",
+                          }
+                        }
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 koruWX"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 koruWX"
+                            style={
+                              Object {
+                                "position": "relative",
+                              }
+                            }
+                          >
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 cleWuy sc-exAgwC kpqZuL"
+                            />
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 iwntPH"
+                            >
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 koruWX"
+                              >
+                                <span
+                                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                  size="medium"
+                                >
+                                  Created at January, 1st 1970.
+                                </span>
+                                <div
+                                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                                />
+                                <span
+                                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                  size="medium"
+                                >
+                                  Will end on January, 1st 1971.
+                                </span>
+                              </div>
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 koruWX"
+                              >
+                                <div
+                                  className="StyledBox-sc-13pk1d4-0 bQXfXC sc-bwzfXH fEuTCJ"
+                                  disabled={false}
+                                  onBlur={[Function]}
+                                  onClick={[Function]}
+                                  onFocus={[Function]}
+                                  onKeyDown={[Function]}
+                                  tabIndex={0}
+                                >
+                                  <button
+                                    className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+                                    disabled={false}
+                                    href={null}
+                                    onBlur={[Function]}
+                                    onFocus={[Function]}
+                                    onMouseOut={[Function]}
+                                    onMouseOver={[Function]}
+                                    rel={null}
+                                    target={null}
+                                    type="button"
+                                  >
+                                    <span
+                                      className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                    >
+                                      Enable auto-renewal
+                                    </span>
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 emWtyS"
                           >
                             <span
                               className="StyledText-sc-1sadyjn-0 cGdyN"
@@ -14782,7 +15237,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Trial 1
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-exAgwC bubovC"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-cQFLBn dEaqNG"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -14850,10 +15305,10 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Trial 1
                         }
                       >
                         <div
-                          className="StyledBox-sc-13pk1d4-0 emWtyS"
+                          className="StyledBox-sc-13pk1d4-0 koruWX"
                         >
                           <div
-                            className="StyledBox-sc-13pk1d4-0 koruWX"
+                            className="StyledBox-sc-13pk1d4-0 emWtyS"
                           >
                             <span
                               className="StyledText-sc-1sadyjn-0 bkdwgx"
@@ -14895,6 +15350,240 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Trial 1
                                 </button>
                               </div>
                             </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bMHXii"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 UumnI"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Admin/Billing settings Active subscription - Not auto-renewed - Read-only 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 bFbXcz"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-eXEjpC kmNrbh"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-ibxdXY lcfmix"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 ilQJRt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 hBgidw"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 hqvCsb"
+                style={
+                  Object {
+                    "position": "relative",
+                  }
+                }
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 cIlATU"
+                  size="xxlarge"
+                >
+                  Billing
+                </span>
+              </div>
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 kSWxiy"
+              style={
+                Object {
+                  "maxHeight": "calc(100vh - 205px)",
+                }
+              }
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 erfBAH"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-cQFLBn dEaqNG"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
+                    role="tablist"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 gmlwQI StyledTabs__StyledTabsHeader-a4fwxl-0 cjlqAH"
+                    >
+                      <button
+                        aria-expanded={true}
+                        aria-selected={true}
+                        className="StyledButton-sc-323bzc-0 bEguMB sc-hmzhuo Frlng"
+                        onBlur={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        role="tab"
+                        type="button"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 koruWX StyledTab-sc-1nnwnsb-0 gkAZWh"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 iPovbF"
+                          >
+                            Subscription
+                          </div>
+                        </div>
+                      </button>
+                      <button
+                        aria-expanded={false}
+                        aria-selected={false}
+                        className="StyledButton-sc-323bzc-0 fKfDhT sc-hmzhuo fCYYMP"
+                        onBlur={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        role="tab"
+                        type="button"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 koruWX StyledTab-sc-1nnwnsb-0 gkAZWh"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 iPovbF"
+                          >
+                            History
+                          </div>
+                        </div>
+                      </button>
+                    </div>
+                    <div
+                      aria-label="1 Tab Contents"
+                      className="StyledTabs__StyledTabPanel-a4fwxl-1 lchlbl"
+                      role="tabpanel"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 erfBAH"
+                        style={
+                          Object {
+                            "position": "relative",
+                          }
+                        }
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 koruWX"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 koruWX"
+                            style={
+                              Object {
+                                "position": "relative",
+                              }
+                            }
+                          >
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 cleWuy sc-exAgwC kpqZuL"
+                            />
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 iwntPH"
+                            >
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 koruWX"
+                              >
+                                <span
+                                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                  size="medium"
+                                >
+                                  Created at January, 1st 1970.
+                                </span>
+                                <div
+                                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                                />
+                                <span
+                                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                  size="medium"
+                                >
+                                  Will end on January, 1st 1971.
+                                </span>
+                              </div>
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 koruWX"
+                              />
+                            </div>
+                          </div>
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 emWtyS"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cGdyN"
+                            >
+                              Your account has an active subscription for the essentials plan, billed annually at the price of $625/month.
+                            </span>
+                            <div
+                              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                            />
+                            <span
+                              className="StyledText-sc-1sadyjn-0 irECXs"
+                            >
+                              Unfortunately you are not allowed to input billing information. Contact an administrator if you think it's a mistake.
+                            </span>
                           </div>
                         </div>
                       </div>
@@ -15005,7 +15694,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active subscription - Read-on
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-exAgwC bubovC"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-cQFLBn dEaqNG"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -15073,10 +15762,244 @@ exports[`Storyshots Screens/Admin/Billing settings Active subscription - Read-on
                         }
                       >
                         <div
-                          className="StyledBox-sc-13pk1d4-0 emWtyS"
+                          className="StyledBox-sc-13pk1d4-0 koruWX"
                         >
                           <div
                             className="StyledBox-sc-13pk1d4-0 koruWX"
+                            style={
+                              Object {
+                                "position": "relative",
+                              }
+                            }
+                          >
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 cleWuy sc-exAgwC kpqZuL"
+                            />
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 iwntPH"
+                            >
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 koruWX"
+                              >
+                                <span
+                                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                  size="medium"
+                                >
+                                  Created at January, 1st 1970.
+                                </span>
+                                <div
+                                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                                />
+                                <span
+                                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                  size="medium"
+                                >
+                                  Will be renewed on January, 1st 1971.
+                                </span>
+                              </div>
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 koruWX"
+                              />
+                            </div>
+                          </div>
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 emWtyS"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 cGdyN"
+                            >
+                              Your account has an active subscription for the essentials plan, billed annually at the price of $625/month.
+                            </span>
+                            <div
+                              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                            />
+                            <span
+                              className="StyledText-sc-1sadyjn-0 irECXs"
+                            >
+                              Unfortunately you are not allowed to input billing information. Contact an administrator if you think it's a mistake.
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bMHXii"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 UumnI"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Admin/Billing settings Active subscription - Trial - Read-only 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 bFbXcz"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 izIEBo sc-eXEjpC kmNrbh"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 eCBRSq sc-ibxdXY lcfmix"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eSZGCr"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="sc-chPdSV cGvYXY"
+          />
+          <div
+            className="StyledBox-sc-13pk1d4-0 ilQJRt"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 hBgidw"
+              style={
+                Object {
+                  "position": "relative",
+                }
+              }
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 hqvCsb"
+                style={
+                  Object {
+                    "position": "relative",
+                  }
+                }
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 cIlATU"
+                  size="xxlarge"
+                >
+                  Billing
+                </span>
+              </div>
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 kSWxiy"
+              style={
+                Object {
+                  "maxHeight": "calc(100vh - 205px)",
+                }
+              }
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 erfBAH"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-cQFLBn dEaqNG"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
+                    role="tablist"
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 gmlwQI StyledTabs__StyledTabsHeader-a4fwxl-0 cjlqAH"
+                    >
+                      <button
+                        aria-expanded={true}
+                        aria-selected={true}
+                        className="StyledButton-sc-323bzc-0 bEguMB sc-hmzhuo Frlng"
+                        onBlur={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        role="tab"
+                        type="button"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 koruWX StyledTab-sc-1nnwnsb-0 gkAZWh"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 iPovbF"
+                          >
+                            Subscription
+                          </div>
+                        </div>
+                      </button>
+                      <button
+                        aria-expanded={false}
+                        aria-selected={false}
+                        className="StyledButton-sc-323bzc-0 fKfDhT sc-hmzhuo fCYYMP"
+                        onBlur={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onMouseOut={[Function]}
+                        onMouseOver={[Function]}
+                        role="tab"
+                        type="button"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 koruWX StyledTab-sc-1nnwnsb-0 gkAZWh"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 iPovbF"
+                          >
+                            History
+                          </div>
+                        </div>
+                      </button>
+                    </div>
+                    <div
+                      aria-label="1 Tab Contents"
+                      className="StyledTabs__StyledTabPanel-a4fwxl-1 lchlbl"
+                      role="tabpanel"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 erfBAH"
+                        style={
+                          Object {
+                            "position": "relative",
+                          }
+                        }
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 koruWX"
+                        >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 emWtyS"
                           >
                             <span
                               className="StyledText-sc-1sadyjn-0 bkdwgx"
@@ -15201,7 +16124,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - Empty 1`] = `
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-exAgwC bubovC"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-cQFLBn dEaqNG"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -15385,7 +16308,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - Not allowed 1`] = `
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-exAgwC bubovC"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-cQFLBn dEaqNG"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -15573,7 +16496,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - With invoices 1`] =
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-exAgwC bubovC"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-cQFLBn dEaqNG"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -16100,7 +17023,7 @@ exports[`Storyshots Screens/Admin/Billing settings No active subscription - Read
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-exAgwC bubovC"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-cQFLBn dEaqNG"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -16284,7 +17207,7 @@ exports[`Storyshots Screens/Admin/Billing settings No active subscription 1`] = 
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-exAgwC bubovC"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-cQFLBn dEaqNG"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -16507,7 +17430,7 @@ exports[`Storyshots Screens/Admin/Billing settings Subscription - Not allowed 1`
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-exAgwC bubovC"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-cQFLBn dEaqNG"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -32620,7 +33543,7 @@ exports[`Storyshots Screens/Data Upload Empty - Uploading 1`] = `
               >
                 <svg
                   aria-label="Update"
-                  className="StyledIcon-ofa7kd-0 UtMuI sc-cQFLBn keCTCH"
+                  className="StyledIcon-ofa7kd-0 UtMuI sc-gojNiO fOUmHs"
                   viewBox="0 0 24 24"
                 >
                   <path
