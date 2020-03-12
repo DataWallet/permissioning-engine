@@ -37,7 +37,7 @@ storiesOf('Components/Dashboard/Checkout', module)
             monthlyCost: 1500,
           },
           professional_yearly: {
-            id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+            id: STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY,
             monthlyCost: 1000,
           },
         }}
@@ -53,7 +53,7 @@ storiesOf('Components/Dashboard/Checkout', module)
       />
     </Container>
   ))
-  .add('summary with card - will succeed', () => (
+  .add('summary with yearly plan and card - will succeed', () => (
     <Container boxBackground="light-1" theme={theme} pad="xlarge">
       <Checkout
         onCheckout={async () => {
@@ -76,8 +76,100 @@ storiesOf('Components/Dashboard/Checkout', module)
             monthlyCost: 1500,
           },
           professional_yearly: {
-            id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+            id: STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY,
             monthlyCost: 1000,
+          },
+        }}
+        subscription={{
+          planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+        }}
+        paymentMethods={[
+          {
+            billingDetails: {
+              name: 'Luke Skywalker',
+            },
+            card: {
+              last4: '1234',
+              exp_month: 1,
+              exp_year: 2023,
+            },
+          },
+        ]}
+        allSteps={[REVIEW_PLAN_AND_PAYMENT, PAYMENT_SCREEN]}
+      />
+    </Container>
+  ))
+  .add('summary with monthly plan and card', () => (
+    <Container boxBackground="light-1" theme={theme} pad="xlarge">
+      <Checkout
+        onCheckout={async () => {
+          action('checkout - start')();
+          await new Promise(resolve => setTimeout(resolve, 2000));
+          action('checkout - end')();
+        }}
+        onClose={action('close')}
+        plans={{
+          essentials_monthly: {
+            id: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
+            monthlyCost: 650,
+          },
+          essentials_yearly: {
+            id: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            monthlyCost: 500,
+          },
+          professional_monthly: {
+            id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+            monthlyCost: 1500,
+          },
+          professional_yearly: {
+            id: STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY,
+            monthlyCost: 1000,
+          },
+        }}
+        subscription={{
+          planId: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+        }}
+        paymentMethods={[
+          {
+            billingDetails: {
+              name: 'Luke Skywalker',
+            },
+            card: {
+              last4: '1234',
+              exp_month: 1,
+              exp_year: 2023,
+            },
+          },
+        ]}
+        allSteps={[REVIEW_PLAN_AND_PAYMENT, PAYMENT_SCREEN]}
+      />
+    </Container>
+  ))
+  .add('summary with yearly plan and estimated monthly cost', () => (
+    <Container boxBackground="light-1" theme={theme} pad="xlarge">
+      <Checkout
+        onCheckout={async () => {
+          action('checkout - start')();
+          await new Promise(resolve => setTimeout(resolve, 2000));
+          action('checkout - end')();
+        }}
+        onClose={action('close')}
+        plans={{
+          essentials_monthly: {
+            id: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
+            monthlyCost: 100,
+          },
+          essentials_yearly: {
+            id: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            monthlyCost: 100 / 12,
+          },
+          professional_monthly: {
+            id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+            monthlyCost: 150,
+          },
+          professional_yearly: {
+            id: STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY,
+            monthlyCost: 150 / 12,
           },
         }}
         subscription={{
@@ -122,7 +214,7 @@ storiesOf('Components/Dashboard/Checkout', module)
             monthlyCost: 1500,
           },
           professional_yearly: {
-            id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+            id: STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY,
             monthlyCost: 1000,
           },
         }}

@@ -19,6 +19,9 @@ async function create({id, stripeCustomerId}, query = defaultQuery) {
     `INSERT INTO ${TABLE}
             (id, stripe_customer_id)
      VALUES ($1, $2                )
+     ON CONFLICT (id)
+      DO UPDATE SET
+        stripe_customer_id = $2
      RETURNING *`,
     [id, stripeCustomerId],
   );

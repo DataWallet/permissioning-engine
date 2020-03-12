@@ -53,9 +53,19 @@ async function create(
   query = defaultQuery,
 ) {
   const result = await query(
-    `INSERT INTO ${TABLE}
-            (id, amount, amount_decimal, interval, interval_count, nickname, created_at, metadata)
-     VALUES ($1, $2    , $3,             $4,       $5,             $6,       $7,         $8)
+    `
+    INSERT INTO ${TABLE}
+             (id, amount, amount_decimal, interval, interval_count, nickname, created_at, metadata)
+      VALUES ($1, $2    , $3,             $4,       $5,             $6,       $7,         $8)
+      ON CONFLICT
+        DO UPDATE SET
+          amount = $2,
+          amount_decimal = $3,
+          interval = $4,
+          interval_count = $5,
+          nickname = $6,
+          created_at = $7,
+          metadata = $8
      RETURNING *`,
     [
       id,

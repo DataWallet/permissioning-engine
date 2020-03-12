@@ -2392,27 +2392,44 @@ exports[`Storyshots Components/Dashboard/Checkout all steps 1`] = `
               className="StyledBox__StyledBoxGap-sc-13pk1d4-1 iTVPDn"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 imbmiQ"
-              onBlur={[Function]}
-              onClick={[Function]}
-              onFocus={[Function]}
-              onKeyDown={[Function]}
-              tabIndex={0}
+              className="StyledBox-sc-13pk1d4-0 gDCCgP"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 eQTSO"
               >
                 <span
-                  className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  className="StyledText-sc-1sadyjn-0 htOLMK"
                 >
                   Professional
                 </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                />
+                <a
+                  href="mailto:sales@pnyks.com"
+                >
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 fluuVd"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 bAxqQq"
+                      size="8px"
+                      style={
+                        Object {
+                          "lineHeight": "8px",
+                        }
+                      }
+                    >
+                      CONTACT US
+                    </span>
+                  </div>
+                </a>
               </div>
               <div
                 className="StyledBox-sc-13pk1d4-0 kUujNO"
               >
                 <span
-                  className="StyledText-sc-1sadyjn-0 irECXs"
+                  className="StyledText-sc-1sadyjn-0 lfTHnm"
                 >
                   $
                   1,000
@@ -2692,17 +2709,19 @@ exports[`Storyshots Components/Dashboard/Checkout summary with bank - will error
                   className="StyledText-sc-1sadyjn-0 bkdwgx"
                 >
                   $
-                  500
-                  /month
+                  6,000
+                  /year
                 </span>
                  
                 <span
                   className="StyledText-sc-1sadyjn-0 lfTHnm"
                 >
                   <i>
-                    ($
-                    6,000
-                    /year)
+                    (
+                    
+                    $
+                    500
+                    /month)
                   </i>
                 </span>
               </span>
@@ -2908,7 +2927,383 @@ exports[`Storyshots Components/Dashboard/Checkout summary with bank - will error
 </div>
 `;
 
-exports[`Storyshots Components/Dashboard/Checkout summary with card - will succeed 1`] = `
+exports[`Storyshots Components/Dashboard/Checkout summary with monthly plan and card 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 ivdneR"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 koruWX"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 fwdvAZ"
+      >
+        <span
+          className="StyledText-sc-1sadyjn-0 wqvxc"
+          size="large"
+        >
+          1. Review
+        </span>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 hPSEeI"
+      >
+        <h2
+          className="StyledHeading-sc-1rdh4aw-0 lfnIgU"
+        >
+          Verify your information
+        </h2>
+        <div
+          className="StyledBox-sc-13pk1d4-0 bjVsRZ"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 bhtaEx"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 jXtthG"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 vDcyW"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 wqvxc"
+                  size="large"
+                >
+                  Selected payment method
+                </span>
+              </div>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 koruWX"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 irECXs"
+                  >
+                    Card Holder Name: 
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  >
+                    Luke Skywalker
+                  </span>
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 irECXs"
+                  >
+                    Card number: 
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  >
+                    xxxx xxxx xxxx 
+                    1234
+                  </span>
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 irECXs"
+                  >
+                    Expires: 
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  >
+                    01
+                    /
+                    2023
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 llezIT"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 iIgdml"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 vDcyW"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 wqvxc"
+                  size="large"
+                >
+                  Selected plan
+                </span>
+              </div>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+              />
+              <span
+                className="StyledText-sc-1sadyjn-0 irECXs"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  Plan name: 
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 bkdwgx"
+                >
+                  Professional
+                </span>
+              </span>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+              />
+              <span
+                className="StyledText-sc-1sadyjn-0 irECXs"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  Price: 
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 bkdwgx"
+                >
+                  $
+                  1,500
+                  /month
+                </span>
+                 
+                <span
+                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                >
+                  <i>
+                    ($
+                    18,000
+                    /year)
+                  </i>
+                </span>
+              </span>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+              />
+              <span
+                className="StyledText-sc-1sadyjn-0 irECXs"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  Billing period: 
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 bkdwgx"
+                >
+                  BILLED 
+                  MONTHLY
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 QokCX"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 eQTSO"
+          >
+            <label
+              checked={false}
+              className="sc-tilXH RjffC"
+              color="primary"
+              disabled={false}
+              readOnly={false}
+              size="32px"
+              style={
+                Object {
+                  "cursor": "pointer",
+                  "opacity": 1,
+                }
+              }
+            >
+              <input
+                className="sc-hEsumM kLlfVb"
+                disabled={false}
+                onChange={[Function]}
+                readOnly={false}
+                style={
+                  Object {
+                    "cursor": "pointer",
+                  }
+                }
+                type="checkbox"
+              />
+              <test-file-stub
+                className="sc-fYxtnH brEbUe"
+              />
+            </label>
+            <div
+              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+            />
+            <span
+              className="StyledText-sc-1sadyjn-0 irECXs"
+              level={1}
+            >
+              I agree to the Datawallet 
+              <span
+                className="StyledText-sc-1sadyjn-0 kimWb"
+              >
+                <a
+                  className="sc-ktHwxA cNmXUt"
+                  color="primary"
+                  href="https://pnyks.com/terms"
+                  rel="noreferrer noopener"
+                  target="_blank"
+                >
+                  Terms of Service
+                </a>
+              </span>
+               and 
+              <span
+                className="StyledText-sc-1sadyjn-0 kimWb"
+              >
+                <a
+                  className="sc-ktHwxA cNmXUt"
+                  color="primary"
+                  href="https://pnyks.com/privacy"
+                  rel="noreferrer noopener"
+                  target="_blank"
+                >
+                  Privacy Policy
+                </a>
+              </span>
+              .
+            </span>
+          </div>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 hFHkRI"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 goOyRV"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 iQNAlT sc-bwzfXH fEuTCJ"
+            data-test-id="checkout-cancel-btn"
+            disabled={false}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onKeyDown={[Function]}
+            style={
+              Object {
+                "minWidth": "160px",
+              }
+            }
+            tabIndex={0}
+          >
+            <button
+              className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+              disabled={false}
+              href={null}
+              onBlur={[Function]}
+              onFocus={[Function]}
+              onMouseOut={[Function]}
+              onMouseOver={[Function]}
+              rel={null}
+              target={null}
+              type="button"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 kLQzpq"
+                size="large"
+              >
+                Cancel
+              </span>
+            </button>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 lpsxvV sc-bwzfXH ewewua"
+            data-test-id="checkout-confirm-btn"
+            disabled={true}
+            style={
+              Object {
+                "minWidth": "160px",
+              }
+            }
+            tabIndex="-1"
+          >
+            <button
+              className="StyledButton-sc-323bzc-0 fCUNQi sc-bdVaJa kmMYJA"
+              disabled={true}
+              href={null}
+              onBlur={[Function]}
+              onFocus={[Function]}
+              onMouseOut={[Function]}
+              onMouseOver={[Function]}
+              rel={null}
+              target={null}
+              type="button"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 lfUfJm"
+                size="large"
+              >
+                Update payment method
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bsnQzO"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 UumnI"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Components/Dashboard/Checkout summary with yearly plan and card - will succeed 1`] = `
 <div
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
@@ -3068,17 +3463,397 @@ exports[`Storyshots Components/Dashboard/Checkout summary with card - will succe
                   className="StyledText-sc-1sadyjn-0 bkdwgx"
                 >
                   $
-                  500
-                  /month
+                  6,000
+                  /year
                 </span>
                  
                 <span
                   className="StyledText-sc-1sadyjn-0 lfTHnm"
                 >
                   <i>
-                    ($
-                    6,000
-                    /year)
+                    (
+                    
+                    $
+                    500
+                    /month)
+                  </i>
+                </span>
+              </span>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+              />
+              <span
+                className="StyledText-sc-1sadyjn-0 irECXs"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  Billing period: 
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 bkdwgx"
+                >
+                  BILLED 
+                  ANNUALLY
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 QokCX"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 eQTSO"
+          >
+            <label
+              checked={false}
+              className="sc-tilXH RjffC"
+              color="primary"
+              disabled={false}
+              readOnly={false}
+              size="32px"
+              style={
+                Object {
+                  "cursor": "pointer",
+                  "opacity": 1,
+                }
+              }
+            >
+              <input
+                className="sc-hEsumM kLlfVb"
+                disabled={false}
+                onChange={[Function]}
+                readOnly={false}
+                style={
+                  Object {
+                    "cursor": "pointer",
+                  }
+                }
+                type="checkbox"
+              />
+              <test-file-stub
+                className="sc-fYxtnH brEbUe"
+              />
+            </label>
+            <div
+              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+            />
+            <span
+              className="StyledText-sc-1sadyjn-0 irECXs"
+              level={1}
+            >
+              I agree to the Datawallet 
+              <span
+                className="StyledText-sc-1sadyjn-0 kimWb"
+              >
+                <a
+                  className="sc-ktHwxA cNmXUt"
+                  color="primary"
+                  href="https://pnyks.com/terms"
+                  rel="noreferrer noopener"
+                  target="_blank"
+                >
+                  Terms of Service
+                </a>
+              </span>
+               and 
+              <span
+                className="StyledText-sc-1sadyjn-0 kimWb"
+              >
+                <a
+                  className="sc-ktHwxA cNmXUt"
+                  color="primary"
+                  href="https://pnyks.com/privacy"
+                  rel="noreferrer noopener"
+                  target="_blank"
+                >
+                  Privacy Policy
+                </a>
+              </span>
+              .
+            </span>
+          </div>
+        </div>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 hFHkRI"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 goOyRV"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 iQNAlT sc-bwzfXH fEuTCJ"
+            data-test-id="checkout-cancel-btn"
+            disabled={false}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onKeyDown={[Function]}
+            style={
+              Object {
+                "minWidth": "160px",
+              }
+            }
+            tabIndex={0}
+          >
+            <button
+              className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa kmMYJA"
+              disabled={false}
+              href={null}
+              onBlur={[Function]}
+              onFocus={[Function]}
+              onMouseOut={[Function]}
+              onMouseOver={[Function]}
+              rel={null}
+              target={null}
+              type="button"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 kLQzpq"
+                size="large"
+              >
+                Cancel
+              </span>
+            </button>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 lpsxvV sc-bwzfXH ewewua"
+            data-test-id="checkout-confirm-btn"
+            disabled={true}
+            style={
+              Object {
+                "minWidth": "160px",
+              }
+            }
+            tabIndex="-1"
+          >
+            <button
+              className="StyledButton-sc-323bzc-0 fCUNQi sc-bdVaJa kmMYJA"
+              disabled={true}
+              href={null}
+              onBlur={[Function]}
+              onFocus={[Function]}
+              onMouseOut={[Function]}
+              onMouseOver={[Function]}
+              rel={null}
+              target={null}
+              type="button"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 lfUfJm"
+                size="large"
+              >
+                Update payment method
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bsnQzO"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 UumnI"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Components/Dashboard/Checkout summary with yearly plan and estimated monthly cost 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 ivdneR"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 koruWX"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 fwdvAZ"
+      >
+        <span
+          className="StyledText-sc-1sadyjn-0 wqvxc"
+          size="large"
+        >
+          1. Review
+        </span>
+      </div>
+      <div
+        className="StyledBox-sc-13pk1d4-0 hPSEeI"
+      >
+        <h2
+          className="StyledHeading-sc-1rdh4aw-0 lfnIgU"
+        >
+          Verify your information
+        </h2>
+        <div
+          className="StyledBox-sc-13pk1d4-0 bjVsRZ"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 bhtaEx"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 jXtthG"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 vDcyW"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 wqvxc"
+                  size="large"
+                >
+                  Selected payment method
+                </span>
+              </div>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 koruWX"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 irECXs"
+                  >
+                    Card Holder Name: 
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  >
+                    Luke Skywalker
+                  </span>
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 irECXs"
+                  >
+                    Card number: 
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  >
+                    xxxx xxxx xxxx 
+                    1234
+                  </span>
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 irECXs"
+                  >
+                    Expires: 
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  >
+                    01
+                    /
+                    2023
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 llezIT"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 iIgdml"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 vDcyW"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 wqvxc"
+                  size="large"
+                >
+                  Selected plan
+                </span>
+              </div>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+              />
+              <span
+                className="StyledText-sc-1sadyjn-0 irECXs"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  Plan name: 
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 bkdwgx"
+                >
+                  Essentials
+                </span>
+              </span>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+              />
+              <span
+                className="StyledText-sc-1sadyjn-0 irECXs"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  Price: 
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 bkdwgx"
+                >
+                  $
+                  100
+                  /year
+                </span>
+                 
+                <span
+                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                >
+                  <i>
+                    (
+                    ~
+                    $
+                    8.33
+                    /month)
                   </i>
                 </span>
               </span>

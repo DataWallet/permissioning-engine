@@ -26,6 +26,10 @@ async function create({id, createdAt, metadata}, query = defaultQuery) {
     `INSERT INTO ${TABLE}
             (id, created_at, metadata)
      VALUES ($1, $2,         $3      )
+     ON CONFLICT (id)
+      DO UPDATE SET
+        created_at = $2,
+        metadata = $3
      RETURNING *`,
     [id, createdAt, metadata],
   );
