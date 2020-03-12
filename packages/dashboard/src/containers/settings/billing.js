@@ -76,6 +76,17 @@ function Billing({presentation, onClose}) {
     }
   }, [clearInvoices, fetchInvoices, params]);
 
+  const waitAndFetch = useCallback(
+    async (timer = 6000) => {
+      await sleep(timer);
+
+      fetchSubscription();
+      fetchSources();
+      fetchPaymentMethods();
+    },
+    [fetchPaymentMethods, fetchSources, fetchSubscription],
+  );
+
   const handleCardCheckout = useCallback(
     async ({data: {paymentMethod}, plan}) => {
       const res = await fetch('/payment_methods', {
@@ -90,13 +101,9 @@ function Billing({presentation, onClose}) {
         throw new Error((await res.json()).error);
       }
 
-      await sleep(6000);
-
-      fetchSubscription();
-      fetchSources();
-      fetchPaymentMethods();
+      await waitAndFetch();
     },
-    [fetch, fetchPaymentMethods, fetchSources, fetchSubscription],
+    [fetch, waitAndFetch],
   );
 
   const handleAccountCheckout = useCallback(
@@ -126,13 +133,9 @@ function Billing({presentation, onClose}) {
         throw new Error((await res.json()).error);
       }
 
-      await sleep(6000);
-
-      fetchSubscription();
-      fetchSources();
-      fetchPaymentMethods();
+      await waitAndFetch();
     },
-    [fetch, fetchPaymentMethods, fetchSources, fetchSubscription],
+    [fetch, waitAndFetch],
   );
 
   const handleCheckout = useCallback(
@@ -147,6 +150,30 @@ function Billing({presentation, onClose}) {
     },
     [handleAccountCheckout, handleCardCheckout],
   );
+
+  const handleCancelRenewal = useCallback(async () => {
+    const res = await fetch('/subscription', {
+      method: 'DELETE',
+    });
+
+    if (!res.ok) {
+      throw new Error((await res.json()).error);
+    }
+
+    await waitAndFetch(2000);
+  }, [fetch, waitAndFetch]);
+
+  const handleResumeRenewal = useCallback(async () => {
+    const res = await fetch('/subscription', {
+      method: 'POST',
+    });
+
+    if (!res.ok) {
+      throw new Error((await res.json()).error);
+    }
+
+    await waitAndFetch(2000);
+  }, [fetch, waitAndFetch]);
 
   const essentialsMonthly = plansById
     ? plansById[STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY]
@@ -196,7 +223,8 @@ function Billing({presentation, onClose}) {
           sources={sources}
           onUpdateSubscription={handleCheckout}
           onNewSubscription={handleCheckout}
-          onDeleteSubscription={() => console.log('TODO')}
+          onCancelSubscriptionRenewal={handleCancelRenewal}
+          onResumeAutoRenewal={handleResumeRenewal}
           invoices={invoices || []}
           fetchingInvoices={fetchingInvoices}
         />
@@ -240,6 +268,8 @@ function Billing({presentation, onClose}) {
     paymentMethods,
     sources,
     handleCheckout,
+    handleCancelRenewal,
+    handleResumeRenewal,
     invoices,
     fetchingInvoices,
     company,

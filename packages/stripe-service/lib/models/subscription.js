@@ -19,6 +19,9 @@ function fromRow(row) {
     latestInvoiceId: row.latest_invoice_id,
     createdAt: row.created_at,
     metadata: row.metadata,
+    cancelAtPeriodEnd: row.cancel_at_period_end,
+    currentPeriodEnd: row.current_period_end,
+    canceledAt: row.canceled_at,
   };
 }
 
@@ -27,6 +30,8 @@ const fromStripe = s => ({
   createdAt: new Date(s.created * 1000),
   trialEnd: new Date(s.trial_end * 1000),
   startDate: new Date(s.start_date * 1000),
+  currentPeriodEnd: new Date(s.current_period_end * 1000),
+  canceledAt: s.canceled_at ? new Date(s.canceled_at * 1000) : null,
   stripeCustomerId: s.customer,
   latestInvoiceId: s.latest_invoice,
   planId: s.plan.id,
@@ -43,13 +48,14 @@ async function create(
     latestInvoiceId,
     createdAt,
     metadata,
+    currentPeriodEnd,
   },
   query = defaultQuery,
 ) {
   const result = await query(
     `INSERT INTO ${TABLE}
-            (id, stripe_customer_id, plan_id, status, trial_end, start_date, latest_invoice_id, created_at, metadata)
-     VALUES ($1, $2,                 $3,      $4,     $5,        $6,         $7,                $8,         $9)
+            (id, stripe_customer_id, plan_id, status, trial_end, start_date, latest_invoice_id, created_at, metadata, current_period_end)
+     VALUES ($1, $2,                 $3,      $4,     $5,        $6,         $7,                $8,         $9,       $10)
      RETURNING *`,
     [
       id,
@@ -61,6 +67,7 @@ async function create(
       latestInvoiceId,
       createdAt,
       metadata,
+      currentPeriodEnd,
     ],
   );
 
@@ -78,6 +85,9 @@ async function update(
     latestInvoiceId,
     createdAt,
     metadata,
+    cancelAtPeriodEnd,
+    currentPeriodEnd,
+    canceledAt,
   },
   query = defaultQuery,
 ) {
@@ -90,7 +100,10 @@ async function update(
                start_date = $6,
                latest_invoice_id = $7,
                created_at = $8,
-               metadata = $9
+               metadata = $9,
+               cancel_at_period_end = $10,
+               current_period_end = $11,
+               canceled_at = $12
          WHERE id = $1
      RETURNING *`,
     [
@@ -103,6 +116,9 @@ async function update(
       latestInvoiceId,
       createdAt,
       metadata,
+      cancelAtPeriodEnd,
+      currentPeriodEnd,
+      canceledAt,
     ],
   );
 

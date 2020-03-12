@@ -23,6 +23,13 @@ const RoutedContainer = ({to, children}) => {
   );
 };
 
+const startDate = new Date(
+  0 + new Date(0).getTimezoneOffset() * 60 * 1000,
+).toISOString();
+const currentPeriodEnd = new Date(
+  365 * 24 * 60 * 60 * 1000 + new Date(0).getTimezoneOffset() * 60 * 1000,
+).toISOString();
+
 const plans = {
   essentials_monthly: {
     id: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
@@ -81,7 +88,7 @@ storiesOf('Screens/Admin/Billing settings', module)
       </RoutedContainer>
     );
   })
-  .add('Active subscription - Read-only', () => {
+  .add('Active subscription - Trial - Read-only', () => {
     return (
       <RoutedContainer>
         <BillingSettings
@@ -89,6 +96,9 @@ storiesOf('Screens/Admin/Billing settings', module)
           plans={plans}
           subscription={{
             planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            startDate,
+            currentPeriodEnd,
+            cancelAtPeriodEnd: false,
           }}
         />
       </RoutedContainer>
@@ -103,6 +113,107 @@ storiesOf('Screens/Admin/Billing settings', module)
           plans={plans}
           subscription={{
             planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            startDate,
+            currentPeriodEnd,
+            cancelAtPeriodEnd: false,
+          }}
+        />
+      </RoutedContainer>
+    );
+  })
+  .add('Active subscription - Read-only', () => {
+    return (
+      <RoutedContainer>
+        <BillingSettings
+          isUserAllowedToView
+          plans={plans}
+          subscription={{
+            planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            startDate,
+            currentPeriodEnd,
+            cancelAtPeriodEnd: false,
+          }}
+          paymentMethods={[
+            {
+              billingDetails: {
+                name: 'Darth Vader',
+              },
+              card: {
+                last4: '4111',
+                exp_month: 1,
+                exp_year: 2023,
+              },
+            },
+          ]}
+        />
+      </RoutedContainer>
+    );
+  })
+  .add('Active subscription - Not auto-renewed - Read-only', () => {
+    return (
+      <RoutedContainer>
+        <BillingSettings
+          isUserAllowedToView
+          plans={plans}
+          subscription={{
+            planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            startDate,
+            currentPeriodEnd,
+            cancelAtPeriodEnd: true,
+          }}
+          paymentMethods={[
+            {
+              billingDetails: {
+                name: 'Darth Vader',
+              },
+              card: {
+                last4: '4111',
+                exp_month: 1,
+                exp_year: 2023,
+              },
+            },
+          ]}
+        />
+      </RoutedContainer>
+    );
+  })
+  .add('Active Subscription - Not auto-renewed - Card', () => {
+    return (
+      <RoutedContainer>
+        <BillingSettings
+          isUserAllowedToEdit
+          isUserAllowedToView
+          plans={plans}
+          subscription={{
+            planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            startDate,
+            currentPeriodEnd,
+            cancelAtPeriodEnd: true,
+          }}
+          paymentMethods={[
+            {
+              billingDetails: {
+                name: 'Darth Vader',
+              },
+              card: {
+                last4: '4111',
+                exp_month: 1,
+                exp_year: 2023,
+              },
+            },
+          ]}
+          onCancelSubscriptionRenewal={action('onCancelSubscriptionRenewal')}
+          onResumeAutoRenewal={action('onResumeAutoRenewal')}
+          onUpdateSubscription={async ({paymentType, data, plan}) => {
+            action('onUpdateSubscription')({
+              paymentType,
+              data,
+              plan,
+            });
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            return {
+              id: '123456789',
+            };
           }}
         />
       </RoutedContainer>
@@ -117,6 +228,9 @@ storiesOf('Screens/Admin/Billing settings', module)
           plans={plans}
           subscription={{
             planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            startDate,
+            currentPeriodEnd,
+            cancelAtPeriodEnd: false,
           }}
           paymentMethods={[
             {
@@ -130,7 +244,8 @@ storiesOf('Screens/Admin/Billing settings', module)
               },
             },
           ]}
-          onDeleteSubscription={action('onDeleteSubscription')}
+          onCancelSubscriptionRenewal={action('onCancelSubscriptionRenewal')}
+          onResumeAutoRenewal={action('onResumeAutoRenewal')}
           onUpdateSubscription={async ({paymentType, data, plan}) => {
             action('onUpdateSubscription')({
               paymentType,
@@ -155,6 +270,9 @@ storiesOf('Screens/Admin/Billing settings', module)
           plans={plans}
           subscription={{
             planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            startDate,
+            currentPeriodEnd,
+            cancelAtPeriodEnd: false,
           }}
           sources={[
             {
@@ -162,7 +280,8 @@ storiesOf('Screens/Admin/Billing settings', module)
               bankName: "Trustworthy Funds of 'Murica",
             },
           ]}
-          onDeleteSubscription={action('onDeleteSubscription')}
+          onCancelSubscriptionRenewal={action('onCancelSubscriptionRenewal')}
+          onResumeAutoRenewal={action('onResumeAutoRenewal')}
           onUpdateSubscription={async ({paymentType, data, plan}) => {
             action('onUpdateSubscription')({
               paymentType,
@@ -184,6 +303,9 @@ storiesOf('Screens/Admin/Billing settings', module)
         <BillingSettings
           company={{
             planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            startDate,
+            currentPeriodEnd,
+            cancelAtPeriodEnd: false,
           }}
           isUserAllowedToView={false}
           plans={plans}
@@ -197,6 +319,9 @@ storiesOf('Screens/Admin/Billing settings', module)
         <BillingSettings
           company={{
             planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            startDate,
+            currentPeriodEnd,
+            cancelAtPeriodEnd: false,
           }}
           isUserAllowedToEdit
           isUserAllowedToView
@@ -212,6 +337,9 @@ storiesOf('Screens/Admin/Billing settings', module)
         <BillingSettings
           company={{
             planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            startDate,
+            currentPeriodEnd,
+            cancelAtPeriodEnd: false,
           }}
           isUserAllowedToEdit
           isUserAllowedToView

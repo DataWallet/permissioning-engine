@@ -2,6 +2,8 @@ import React, {useState} from 'react';
 import * as R from 'ramda';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
+import format from 'date-fns/format';
+import styled from 'styled-components';
 import FormattedText from '../../../components/formatted-text';
 import {
   PlanProp,
@@ -14,6 +16,19 @@ import CheckoutModal from './checkout-modal';
 import NotAllowed from './not-allowed';
 import Button from '../../../components/button';
 import Spinner from '../../../components/spinner';
+import CancelSubscriptionModal from './cancel-subscription-modal';
+import ResumeSubscriptionModal from './resume-subscription-renewal-modal';
+
+const BgBox = styled(Box)`
+  position: absolute;
+  opacity: 0.1;
+  z-index: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  right: 0;
+`;
 
 function Empty({onNewSubscription, isUserAllowedToEdit, plans}) {
   const [showCheckoutModal, setShowCheckoutModal] = useState(false);
@@ -71,9 +86,8 @@ Empty.propTypes = {
 const formatter = Intl.NumberFormat('en-US');
 function Active({
   onUpdateSubscription,
-  // TODO
-  // eslint-disable-next-line no-unused-vars
-  onDeleteSubscription,
+  onCancelSubscriptionRenewal,
+  onResumeAutoRenewal,
   isUserAllowedToEdit,
   plans,
   subscription,
@@ -83,6 +97,14 @@ function Active({
   const [showCheckoutModalWithSteps, setShowCheckoutModalWithSteps] = useState(
     null,
   );
+  const [
+    showDeleteSubscriptionModal,
+    setShowDeleteSubscriptionModal,
+  ] = useState(false);
+  const [
+    showResumeSubscriptionModal,
+    setShowResumeSubscriptionModal,
+  ] = useState(false);
 
   let currentPlan = Object.entries(plans).find(
     ([, {id}]) => id === R.prop('planId', subscription),
@@ -98,10 +120,88 @@ function Active({
     (!paymentMethods || !paymentMethods.length) &&
     (!sources || !sources.length);
 
+  let startDateStr;
+  let nextDateStr;
+  const startDate =
+    subscription && subscription.startDate && new Date(subscription.startDate);
+  if (startDate) {
+    const FORMAT = 'MMMM, do yyyy';
+    startDateStr = format(startDate, FORMAT);
+    nextDateStr = format(new Date(subscription.currentPeriodEnd), FORMAT);
+  }
+  const isAutoRenewed = subscription && !subscription.cancelAtPeriodEnd;
   return (
     <>
-      <Box pad={{horizontal: 'large', vertical: 'large'}} gap="large">
-        <Box gap="medium">
+      <Box>
+        {!unpaid && (
+          <Box style={{position: 'relative'}}>
+            <BgBox background="primary" fill />
+            <Box
+              pad={{horizontal: 'large', vertical: 'medium'}}
+              justify="between"
+              align="center"
+              direction="row"
+            >
+              <Box gap="small">
+                <FormattedText
+                  id="active-sub-created-at"
+                  defaultMessage="Created at {startDateStr}."
+                  color="dark-2"
+                  size="medium"
+                  values={{
+                    startDateStr,
+                  }}
+                />
+                <FormattedText
+                  id={
+                    isAutoRenewed
+                      ? 'active-sub-auto-renewal'
+                      : 'active-sub-scheduled-end'
+                  }
+                  defaultMessage={
+                    isAutoRenewed
+                      ? 'Will be renewed on {nextDateStr}.'
+                      : 'Will end on {nextDateStr}.'
+                  }
+                  color="dark-2"
+                  size="medium"
+                  values={{
+                    nextDateStr,
+                  }}
+                />
+              </Box>
+              <Box>
+                {isUserAllowedToEdit &&
+                  (isAutoRenewed ? (
+                    <Button
+                      onClick={() => setShowDeleteSubscriptionModal(true)}
+                      outline
+                      label={
+                        <FormattedText
+                          id="active-sub-schedule-cancelation"
+                          defaultMessage="Cancel renewal"
+                          color="dark-2"
+                        />
+                      }
+                    />
+                  ) : (
+                    <Button
+                      onClick={() => setShowResumeSubscriptionModal(true)}
+                      outline
+                      label={
+                        <FormattedText
+                          id="active-sub-enable auto-renewal"
+                          defaultMessage="Enable auto-renewal"
+                          color="dark-2"
+                        />
+                      }
+                    />
+                  ))}
+              </Box>
+            </Box>
+          </Box>
+        )}
+        <Box pad={{horizontal: 'large', vertical: 'large'}} gap="medium">
           <FormattedText
             defaultMessage={
               unpaid
@@ -191,6 +291,29 @@ function Active({
           sources={sources}
         />
       )}
+      {showDeleteSubscriptionModal && (
+        <CancelSubscriptionModal
+          endDate={nextDateStr}
+          onDismiss={() => setShowDeleteSubscriptionModal(false)}
+          onConfirm={async () => {
+            await onCancelSubscriptionRenewal();
+            setShowDeleteSubscriptionModal(false);
+          }}
+        />
+      )}
+      {showResumeSubscriptionModal && (
+        <ResumeSubscriptionModal
+          endDate={nextDateStr}
+          onDismiss={() => setShowResumeSubscriptionModal(false)}
+          price={
+            planPeriod === 'yearly' ? plan.monthlyCost * 12 : plan.monthlyCost
+          }
+          onConfirm={async () => {
+            await onResumeAutoRenewal();
+            setShowResumeSubscriptionModal(false);
+          }}
+        />
+      )}
     </>
   );
 }
@@ -198,8 +321,12 @@ function Active({
 Active.propTypes = {
   subscription: PropTypes.shape({
     planId: PropTypes.string,
+    startDate: PropTypes.string,
+    currentPeriodEnd: PropTypes.string,
+    cancelAtPeriodEnd: PropTypes.bool,
   }).isRequired,
-  onDeleteSubscription: PropTypes.func.isRequired,
+  onCancelSubscriptionRenewal: PropTypes.func.isRequired,
+  onResumeAutoRenewal: PropTypes.func.isRequired,
   onUpdateSubscription: PropTypes.func.isRequired,
   isUserAllowedToEdit: PropTypes.bool.isRequired,
   plans: PropTypes.shape({
@@ -213,7 +340,8 @@ Active.propTypes = {
 };
 
 function CurrentSubscriptionScreen({
-  onDeleteSubscription,
+  onCancelSubscriptionRenewal,
+  onResumeAutoRenewal,
   onUpdateSubscription,
   onNewSubscription,
   subscription,
@@ -248,7 +376,8 @@ function CurrentSubscriptionScreen({
   return (
     <Active
       onUpdateSubscription={onUpdateSubscription}
-      onDeleteSubscription={onDeleteSubscription}
+      onCancelSubscriptionRenewal={onCancelSubscriptionRenewal}
+      onResumeAutoRenewal={onResumeAutoRenewal}
       isUserAllowedToEdit={isUserAllowedToEdit}
       subscription={subscription}
       plans={plans}
@@ -267,10 +396,12 @@ CurrentSubscriptionScreen.defaultProps = {
 
 CurrentSubscriptionScreen.propTypes = {
   loading: PropTypes.bool,
-  onDeleteSubscription: PropTypes.func.isRequired,
+  onCancelSubscriptionRenewal: PropTypes.func.isRequired,
+  onResumeAutoRenewal: PropTypes.func.isRequired,
   onUpdateSubscription: PropTypes.func.isRequired,
   onNewSubscription: PropTypes.func.isRequired,
   subscription: PropTypes.shape({
+    startDate: PropTypes.string,
     type: PropTypes.oneOf(['card', 'account']),
     cardDetails: {
       lastFour: PropTypes.string,

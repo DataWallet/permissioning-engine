@@ -27,7 +27,8 @@ const ScrollableTabWrapper = styled(TabWrapper)`
 const tabs = ['subscription', 'history'];
 
 function Body({
-  onDeleteSubscription,
+  onCancelSubscriptionRenewal,
+  onResumeAutoRenewal,
   onUpdateSubscription,
   onNewSubscription,
   subscription,
@@ -98,7 +99,10 @@ function Body({
                         subscription={subscription}
                         paymentMethods={paymentMethods}
                         sources={sources}
-                        onDeleteSubscription={onDeleteSubscription}
+                        onCancelSubscriptionRenewal={
+                          onCancelSubscriptionRenewal
+                        }
+                        onResumeAutoRenewal={onResumeAutoRenewal}
                         onUpdateSubscription={onUpdateSubscription}
                         onNewSubscription={onNewSubscription}
                         isUserAllowedToEdit={isUserAllowedToEdit}
@@ -137,13 +141,15 @@ Body.defaultProps = {
   isUserAllowedToView: true,
   invoices: [],
   fetchingInvoices: false,
-  onDeleteSubscription: () => {},
+  onCancelSubscriptionRenewal: () => {},
+  onResumeAutoRenewal: () => {},
   onUpdateSubscription: () => {},
   onNewSubscription: () => {},
 };
 
 Body.propTypes = {
-  onDeleteSubscription: PropTypes.func,
+  onCancelSubscriptionRenewal: PropTypes.func,
+  onResumeAutoRenewal: PropTypes.func,
   onUpdateSubscription: PropTypes.func,
   onNewSubscription: PropTypes.func,
   subscription: PropTypes.shape({
@@ -155,6 +161,9 @@ Body.propTypes = {
     startDate: PropTypes.string,
     latestInvoiceId: PropTypes.string,
     createdAt: PropTypes.string,
+    currentPeriodEnd: PropTypes.string,
+    cancelAtPeriodEnd: PropTypes.bool,
+    canceledAt: PropTypes.string,
   }),
   paymentMethods: PropTypes.arrayOf(
     PropTypes.shape({
