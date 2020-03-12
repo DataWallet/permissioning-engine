@@ -6,8 +6,8 @@ import capitalize from 'lodash/capitalize';
 
 import {PLAN_IDS} from '@datawallet/constants/ccpa';
 
-// import {SALES_EMAIL} from '@datawallet/constants/contact';
 import roundWithPrecision from '@datawallet/common/shared/round-precision';
+import {SALES_EMAIL} from '@datawallet/constants/contact';
 import FormattedText from '../../formatted-text';
 import Toggle from '../../toggle';
 import {TabWrapper, Tab} from '../../tabs';
@@ -81,8 +81,8 @@ function SelectTiers({
           basis="50%"
           focusIndicator={false}
           // NOTE: reenable this
-          onClick={() => onSelectPlanName(PLAN_IDS.TIER_2)}
-          background={planName === PLAN_IDS.TIER_2 ? 'light-3' : 'transparent'}
+          // onClick={() => onSelectPlanName(PLAN_IDS.TIER_2)}
+          // background={planName === PLAN_IDS.TIER_2 ? 'light-3' : 'transparent'}
           border={{
             color: planName === PLAN_IDS.TIER_2 ? 'primary' : 'transparent',
             size: '2px',
@@ -91,15 +91,17 @@ function SelectTiers({
           pad="medium"
         >
           <Box direction="row" gap="medium" align="center">
-            <Text weight={500}>Professional</Text>
-            {/* NOTE: remove this
+            <Text weight={500} color="dark-2">
+              Professional
+            </Text>
+            {/* NOTE: remove this */}
             <a href={`mailto:${SALES_EMAIL}`}>
               <ProBadge text="CONTACT US" />
-            </a> */}
+            </a>
             {activePlanId === professionalPlan.id && <ProBadge text="ACTIVE" />}
           </Box>
           <Box gap="small" pad={{top: 'medium'}}>
-            <Text>
+            <Text color="dark-2">
               ${formatter.format(professionalPlan.monthlyCost)}/month
               <Text color="dark-2">
                 <i>
