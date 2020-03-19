@@ -15,6 +15,7 @@ import {getAllByCompany} from '../models/third-party-credentials';
 import {aws} from '../config';
 import {getAllByCompanyId as getUsers} from '../models/user';
 import {handleChecklistItems} from './checklist';
+import sendEvent, {EVENTS} from '../utils/send-event';
 
 const awsCredentials = isLive
   ? {}
@@ -58,6 +59,8 @@ router
       correlationId: req.traceId,
     });
 
+    sendEvent(EVENTS.account_personalization_modified, {userId: req.user.id});
+
     res.status(200).json(newCompany);
   })
   .put('/settings', async (req, res) => {
@@ -67,6 +70,8 @@ router
     await handleChecklistItems(req.user.companyId, company, newCompany, {
       correlationId: req.traceId,
     });
+
+    sendEvent(EVENTS.account_settings_fields_modified, {userId: req.user.id});
 
     res.status(200).json(newCompany);
   })

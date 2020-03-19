@@ -97,7 +97,24 @@ router.post('/', async (req, res) => {
         break;
       }
       case 'customer.subscription.created': {
-        await Subscription.create(Subscription.fromStripe(dataObject));
+        const subscription = await Subscription.create(
+          Subscription.fromStripe(dataObject),
+        );
+        const {id: companyId} = await Company.findByStripeCustomerId(
+          subscription.stripeCustomerId,
+        );
+        await send(
+          UpdateSubscription.serialize({
+            companyId,
+            status: subscription.status,
+            stripeCustomerId: subscription.stripeCustomerId,
+            planId: subscription.planId,
+            createdAt: subscription.createdAt,
+            cancelAtPeriodEnd: subscription.cancelAtPeriodEnd,
+            currentPeriodEnd: subscription.currentPeriodEnd,
+            canceledAt: subscription.canceled_at,
+          }),
+        );
         break;
       }
       case 'customer.subscription.updated': {
@@ -110,8 +127,13 @@ router.post('/', async (req, res) => {
         await send(
           UpdateSubscription.serialize({
             companyId,
-            planId: subscription.planId,
             status: subscription.status,
+            stripeCustomerId: subscription.stripeCustomerId,
+            planId: subscription.planId,
+            createdAt: subscription.createdAt,
+            cancelAtPeriodEnd: subscription.cancelAtPeriodEnd,
+            currentPeriodEnd: subscription.currentPeriodEnd,
+            canceledAt: subscription.canceled_at,
           }),
         );
         break;

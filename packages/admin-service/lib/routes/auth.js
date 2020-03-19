@@ -14,6 +14,7 @@ import {NewCompanyVerified} from '@datawallet/bus-stop/lib/messages/company';
 import {ChangeCanDeployDraft} from '@datawallet/bus-stop/lib/messages/roles';
 import {withTransaction} from '@datawallet/common/node/postgres/query';
 
+import sendEvent, {EVENTS} from '../utils/send-event';
 import * as strategies from '../strategies';
 import {createJWT, verifyJWT} from '../strategies/jwt';
 import {server, passport as passportConfig} from '../config';
@@ -103,6 +104,10 @@ router.post('/login', async (req, res) => {
     res.status(401).json({code: 401, error: `Wrong password or email`});
     return;
   }
+
+  sendEvent(EVENTS.user_login, {
+    userId: user.id,
+  });
 
   // eslint-disable-next-line no-underscore-dangle
   res.status(201).json(createJWT(user.id, user.companyId));
@@ -332,6 +337,12 @@ router.post('/join', async (req, res) => {
       }),
     ),
   ]);
+
+  if (isFirstUser) {
+    sendEvent(EVENTS.company_confirmation, {
+      userId: user.id,
+    });
+  }
 
   res.status(204).send();
 });

@@ -3,6 +3,8 @@ import {UpdateSubscription} from '@datawallet/bus-stop/lib/messages/subscription
 import {getAllByCompanyId as getIntegrations} from '../models/third-party-integrations';
 import {runWaitingActions} from '../providers';
 import {setIntegrationsActive} from '../models/company';
+import sendEvent, {EVENTS} from '../utils/send-event';
+import {findCompanyOwner} from '../models/user';
 
 export default async function updateSubscriptionHandler(
   msg,
@@ -22,7 +24,8 @@ export default async function updateSubscriptionHandler(
 
   accept();
 
-  const {companyId, status} = UpdateSubscription.parse(msg);
+  const subscription = UpdateSubscription.parse(msg);
+  const {companyId, status} = subscription;
 
   try {
     if (status === 'active' || status === 'trialing') {
@@ -39,4 +42,9 @@ export default async function updateSubscriptionHandler(
   } catch (e) {
     log.error(e);
   }
+
+  sendEvent(EVENTS.subscription_updated, {
+    userId: (await findCompanyOwner(companyId)).id,
+    subscription,
+  });
 }

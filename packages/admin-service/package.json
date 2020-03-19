@@ -58,6 +58,7 @@
     "express": "^4.17.1",
     "express-session": "^1.16.2",
     "express-xml-bodyparser": "^0.3.0",
+    "flat": "^5.0.0",
     "handlebars": "^4.4.3",
     "helmet": "^3.20.0",
     "jsonwebtoken": "^8.5.1",

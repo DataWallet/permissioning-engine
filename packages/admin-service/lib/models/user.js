@@ -1,6 +1,9 @@
 import bcrypt from 'bcrypt';
 import omit from 'lodash/omit';
-import {getRoleName} from '@datawallet/common/utils/admin-dashboard-roles';
+import {
+  getRoleName,
+  ROLE_PERMISSIONS,
+} from '@datawallet/common/utils/admin-dashboard-roles';
 import {query, withTransaction} from '@datawallet/common/node/postgres/query';
 import {saveCredentials} from './third-party-credentials';
 import {postgresSchema} from '../config';
@@ -167,6 +170,29 @@ export async function findUser(selector) {
     WHERE ${where[0]} = $1
     `,
     [where[1]],
+  );
+  return user(result.rows[0]);
+}
+
+export async function findCompanyOwner(companyId) {
+  const result = await query(
+    `
+    SELECT
+      u.*,
+      up.permissions,
+      t.registration_initial_tier,
+      t.registration_initial_intent,
+      t.activated_at
+    FROM ${postgresSchema}users u
+    LEFT JOIN ${postgresSchema}user_permissions up
+      ON up.user_id = u.id
+    LEFT JOIN ${postgresSchema}activation_tokens t
+      ON t.id = u.confirm_token
+    WHERE company_id = $1
+      AND up.permissions = $2
+    LIMIT 1
+    `,
+    [companyId, ROLE_PERMISSIONS.owner],
   );
   return user(result.rows[0]);
 }
