@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {Route} from 'react-router';
 import {withRouter} from 'react-router-dom';
-import {isURL} from 'validator';
+import isURL from 'validator/lib/isURL';
 import * as R from 'ramda';
 import {isLive} from '@datawallet/constants/environment';
 import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';

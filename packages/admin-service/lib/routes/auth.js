@@ -1,7 +1,7 @@
 import {Router} from 'express';
 import passport from 'passport';
 import isAfter from 'date-fns/isAfter';
-import {isUUID} from 'validator';
+import isUUID from 'validator/lib/isUUID';
 
 import {
   DASHBOARD_FRONT_END_URL,

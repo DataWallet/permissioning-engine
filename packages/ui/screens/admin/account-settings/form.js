@@ -1,10 +1,22 @@
-import React from 'react';
+import React, {useMemo} from 'react';
 import PropTypes from 'prop-types';
+import isURL from 'validator/lib/isURL';
+import isEmail from 'validator/lib/isEmail';
+import isPostalCode from 'validator/lib/isPostalCode';
 import {Box} from 'grommet';
 import styled, {keyframes, css} from 'styled-components';
 import FormattedText from '../../../components/formatted-text';
 import FormField from '../../../components/form-field';
 import {COMPANY_SETTINGS_KEY_LABEL_MAP} from '../versions/constants';
+
+// apparently npm's 'validator' doesn't have that??
+const isPhoneNumber = str =>
+  typeof str === 'string'
+    ? /^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s./0-9]*$/.test(str)
+    : false;
+
+const isState = str =>
+  typeof str === 'string' ? /^[a-zA-Z]{2}$/.test(str) : false;
 
 const highlight = keyframes`
   0% {
@@ -69,6 +81,13 @@ export default function Form({
           disabled={fetching}
           onChange={onInputChange}
           flex="grow"
+          error={useMemo(
+            () =>
+              homePageUrl && !isURL(homePageUrl)
+                ? `Invalid ${COMPANY_SETTINGS_KEY_LABEL_MAP.homePageUrl} URL`
+                : null,
+            [homePageUrl],
+          )}
         />
         <FormField
           placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.privacyUrl}
@@ -77,6 +96,13 @@ export default function Form({
           disabled={fetching}
           onChange={onInputChange}
           flex="grow"
+          error={useMemo(
+            () =>
+              privacyUrl && !isURL(privacyUrl)
+                ? `Invalid ${COMPANY_SETTINGS_KEY_LABEL_MAP.privacyUrl} URL`
+                : null,
+            [privacyUrl],
+          )}
         />
       </HighlighteableBox>
       <HighlighteableBox
@@ -91,22 +117,34 @@ export default function Form({
           weight={500}
         />
         <Box direction="row" gap="medium">
-          <FormField
-            placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.phone}
-            value={phone}
-            name="phone"
-            disabled={fetching}
-            onChange={onInputChange}
-            flex="grow"
-          />
-          <FormField
-            placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.serviceHours}
-            value={serviceHours}
-            name="serviceHours"
-            disabled={fetching}
-            onChange={onInputChange}
-            flex="grow"
-          />
+          <Box flex="grow" gap="medium">
+            <FormField
+              placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.phone}
+              value={phone}
+              name="phone"
+              disabled={fetching}
+              onChange={onInputChange}
+              flex={{grow: 0}}
+              error={useMemo(
+                () =>
+                  phone && !isPhoneNumber(phone)
+                    ? `Invalid ${COMPANY_SETTINGS_KEY_LABEL_MAP.phone}`
+                    : null,
+                [phone],
+              )}
+            />
+          </Box>
+          <Box flex="grow" gap="medium">
+            <FormField
+              placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.serviceHours}
+              value={serviceHours}
+              name="serviceHours"
+              disabled={fetching}
+              onChange={onInputChange}
+              flex={{grow: 0}}
+              error={null} // no-validation
+            />
+          </Box>
         </Box>
         <Box direction="column" gap="medium">
           <FormField
@@ -116,6 +154,13 @@ export default function Form({
             disabled={fetching}
             onChange={onInputChange}
             flex="grow"
+            error={useMemo(
+              () =>
+                email && !isEmail(email)
+                  ? `Invalid ${COMPANY_SETTINGS_KEY_LABEL_MAP.email}`
+                  : null,
+              [email],
+            )}
           />
           <FormField
             placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.helpUrl}
@@ -124,6 +169,13 @@ export default function Form({
             disabled={fetching}
             onChange={onInputChange}
             flex="grow"
+            error={useMemo(
+              () =>
+                helpUrl && !isURL(helpUrl)
+                  ? `Invalid ${COMPANY_SETTINGS_KEY_LABEL_MAP.helpUrl} URL`
+                  : null,
+              [helpUrl],
+            )}
           />
         </Box>
       </HighlighteableBox>
@@ -137,6 +189,7 @@ export default function Form({
           defaultMessage="Mailing address"
           size="large"
           weight={500}
+          error={null} // no-validation
         />
         <FormField
           placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.address}
@@ -144,6 +197,7 @@ export default function Form({
           name="address"
           disabled={fetching}
           onChange={onInputChange}
+          error={null} // no-validation
         />
         <FormField
           placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.city}
@@ -151,24 +205,43 @@ export default function Form({
           name="city"
           disabled={fetching}
           onChange={onInputChange}
+          error={null} // no-validation
         />
         <Box direction="row" gap="medium">
-          <FormField
-            placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.state}
-            value={state}
-            name="state"
-            disabled={fetching}
-            onChange={onInputChange}
-            flex={{grow: 1}}
-          />
-          <FormField
-            placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.zip}
-            value={zip}
-            name="zip"
-            disabled={fetching}
-            onChange={onInputChange}
-            flex={{grow: 1}}
-          />
+          <Box gap="medium" flex="grow">
+            <FormField
+              placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.state}
+              value={state}
+              name="state"
+              disabled={fetching}
+              onChange={onInputChange}
+              flex={{grow: 0}}
+              error={useMemo(
+                () =>
+                  state && !isState(state)
+                    ? `Invalid US ${COMPANY_SETTINGS_KEY_LABEL_MAP.state}`
+                    : null,
+                [state],
+              )}
+            />
+          </Box>
+          <Box gap="medium" flex="grow">
+            <FormField
+              placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.zip}
+              value={zip}
+              name="zip"
+              disabled={fetching}
+              onChange={onInputChange}
+              flex={{grow: 0}}
+              error={useMemo(
+                () =>
+                  zip && !isPostalCode(zip, 'US')
+                    ? `Invalid US ${COMPANY_SETTINGS_KEY_LABEL_MAP.zip}`
+                    : null,
+                [zip],
+              )}
+            />
+          </Box>
         </Box>
       </HighlighteableBox>
     </Box>

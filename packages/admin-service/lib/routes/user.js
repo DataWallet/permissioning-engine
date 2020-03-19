@@ -1,6 +1,6 @@
 import {Router} from 'express';
 import uniq from 'lodash/uniq';
-import {isEmail} from 'validator';
+import isEmail from 'validator/lib/isEmail';
 import {
   PERMISSIONS,
   ROLES,

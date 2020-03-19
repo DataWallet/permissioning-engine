@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {isEmail} from 'validator';
+import isEmail from 'validator/lib/isEmail';
 
 import Back from '@datawallet/ui/components/back';
 import Existing from '@datawallet/ui/screens/data-lookup/existing-request';
