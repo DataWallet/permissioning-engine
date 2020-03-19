@@ -2,13 +2,14 @@ import * as R from 'ramda';
 import flatten from 'flat';
 import DEFAULT_PERSONALIZATION from '@datawallet/common/shared/default-company-data';
 
+import {isLive} from '@datawallet/constants/environment';
 import fetchHubspot from '../../providers/hubspot/fetch';
 import objectDiff from '../object-diff';
 import EVENTS from './constants';
 
 const {HUBSPOT_API_KEY} = process.env;
 
-if (!HUBSPOT_API_KEY) {
+if (isLive && !HUBSPOT_API_KEY) {
   throw new Error('process.env.HUBSPOT_API_KEY is required');
 }
 
