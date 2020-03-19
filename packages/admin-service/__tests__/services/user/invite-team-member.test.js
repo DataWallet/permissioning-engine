@@ -2,6 +2,7 @@ import test from 'ava';
 import sinon from 'sinon';
 import * as emailModule from '../../../lib/services/email';
 import * as User from '../../../lib/models/user';
+import * as sendEvent from '../../../lib/utils/send-event';
 import UserRouter from '../../../lib/routes/user';
 
 const deferred = () => {
@@ -18,6 +19,7 @@ const inviteRoute = UserRouter.stack.find(
 );
 test.beforeEach(() => {
   sinon.restore();
+  sinon.stub(sendEvent, 'default').resolves();
 });
 
 test('can invite a team-member', async t => {

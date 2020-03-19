@@ -2282,13 +2282,13 @@ exports[`Storyshots Components/Dashboard/Checkout all steps 1`] = `
         </span>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 erfBAH"
+        className="StyledBox-sc-13pk1d4-0 bpdsGJ"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 blUhdB"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 cHqCJo"
+            className="StyledBox-sc-13pk1d4-0 hXPAWa"
           >
             <span
               className="StyledText-sc-1sadyjn-0 irECXs"
@@ -2460,7 +2460,7 @@ exports[`Storyshots Components/Dashboard/Checkout all steps 1`] = `
         </div>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hFHkRI"
+        className="StyledBox-sc-13pk1d4-0 bKtlKl"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 goOyRV"
@@ -2594,7 +2594,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with bank - will error
         </span>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hPSEeI"
+        className="StyledBox-sc-13pk1d4-0 jTvpil"
       >
         <h2
           className="StyledHeading-sc-1rdh4aw-0 lfnIgU"
@@ -2823,7 +2823,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with bank - will error
         </div>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hFHkRI"
+        className="StyledBox-sc-13pk1d4-0 bKtlKl"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 goOyRV"
@@ -2953,7 +2953,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with monthly plan and 
         </span>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hPSEeI"
+        className="StyledBox-sc-13pk1d4-0 jTvpil"
       >
         <h2
           className="StyledHeading-sc-1rdh4aw-0 lfnIgU"
@@ -3199,7 +3199,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with monthly plan and 
         </div>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hFHkRI"
+        className="StyledBox-sc-13pk1d4-0 bKtlKl"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 goOyRV"
@@ -3329,7 +3329,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with yearly plan and c
         </span>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hPSEeI"
+        className="StyledBox-sc-13pk1d4-0 jTvpil"
       >
         <h2
           className="StyledHeading-sc-1rdh4aw-0 lfnIgU"
@@ -3577,7 +3577,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with yearly plan and c
         </div>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hFHkRI"
+        className="StyledBox-sc-13pk1d4-0 bKtlKl"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 goOyRV"
@@ -3707,7 +3707,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with yearly plan and e
         </span>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hPSEeI"
+        className="StyledBox-sc-13pk1d4-0 jTvpil"
       >
         <h2
           className="StyledHeading-sc-1rdh4aw-0 lfnIgU"
@@ -3955,7 +3955,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with yearly plan and e
         </div>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hFHkRI"
+        className="StyledBox-sc-13pk1d4-0 bKtlKl"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 goOyRV"
