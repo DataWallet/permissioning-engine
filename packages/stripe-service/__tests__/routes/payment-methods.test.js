@@ -1,6 +1,7 @@
 import test from 'ava';
 import sinon from 'sinon';
 
+import * as query from '@datawallet/common/node/postgres/query';
 import {stripe} from '../../lib/config';
 import PaymentMethod from '../../lib/models/payment-method';
 import * as routes from '../../lib/routes/payment-methods';
@@ -76,6 +77,8 @@ test.serial('attachPaymentMethod new', async t => {
 });
 
 test.serial('getOrFetchPaymentMethods get', async t => {
+  sinon.stub(query, 'withTransaction').callsArgWith(0, x => Promise.resolve(x));
+
   const companyId = 'company_id';
   const stripeCustomerId = 'stripe_id';
 
@@ -98,6 +101,8 @@ test.serial('getOrFetchPaymentMethods get', async t => {
 });
 
 test.serial('getOrFetchPaymentMethods fetch', async t => {
+  sinon.stub(query, 'withTransaction').callsArgWith(0, x => Promise.resolve(x));
+
   const companyId = 'company_id';
   const stripeCustomerId = 'stripe_id';
 
