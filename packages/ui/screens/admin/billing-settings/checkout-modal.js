@@ -11,6 +11,7 @@ const StyledLayer = styled(Layer)`
   position: relative;
   width: 600px;
   background: white;
+  overflow: scroll;
 `;
 
 const CloseBtnContainer = styled(Box)`
@@ -31,7 +32,7 @@ function CheckoutModal({
   return (
     <StyledLayer
       margin={{
-        top: 'xlarge',
+        vertical: 'large',
       }}
       onEsc={onClose}
       onClickOutside={onClose}

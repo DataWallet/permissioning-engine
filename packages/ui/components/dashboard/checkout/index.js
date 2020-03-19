@@ -37,7 +37,13 @@ function SelectTiers({
   const professionalPlan = plans[`${PLAN_IDS.TIER_2}_${planPeriod}`];
   return (
     <Box pad={{horizontal: 'large'}} gap="medium">
-      <Box direction="row" align="center" justify="center" gap="medium">
+      <Box
+        direction="row"
+        align="center"
+        justify="center"
+        gap="medium"
+        pad={{top: 'medium'}}
+      >
         <Text>Monthly</Text>
         <Toggle
           checked={planPeriod === 'yearly'}
@@ -308,6 +314,7 @@ function ReviewPlanAndPayment({
         horizontal: 'large',
         top: 'large',
       }}
+      flex={{shrink: 0}}
     >
       <Heading level="2">Verify your information</Heading>
       <Box align="stretch">
@@ -411,14 +418,20 @@ function ReviewPlanAndPayment({
 function PaymentScreen({paymentState}) {
   if (paymentState.status === PAYMENT_STATUSES.PENDING) {
     return (
-      <Box align="center" pad="xlarge" justify="center">
+      <Box align="center" pad="xlarge" justify="center" flex={{shrink: 0}}>
         <Spinner color="primary" size="48px" />
       </Box>
     );
   }
   if (paymentState.status === PAYMENT_STATUSES.ERROR) {
     return (
-      <Box align="center" pad="xlarge" justify="center" gap="large">
+      <Box
+        align="center"
+        pad="xlarge"
+        justify="center"
+        gap="large"
+        flex={{shrink: 0}}
+      >
         <FormattedText
           id="settings.billing.payment-error-message"
           defaultMessage="Something went wrong. You were **not** charged."
@@ -430,7 +443,13 @@ function PaymentScreen({paymentState}) {
   }
 
   return (
-    <Box align="center" pad="xlarge" justify="center" gap="large">
+    <Box
+      align="center"
+      pad="xlarge"
+      justify="center"
+      gap="large"
+      flex={{shrink: 0}}
+    >
       <AnimatedCheckmark size="128px" />
       <Box align="center" gap="large">
         <FormattedText
@@ -471,7 +490,7 @@ function StepBody({
 }) {
   if (currentStep === CHOOSE_PLAN) {
     return (
-      <Box border={{side: 'top', color: 'light-3'}}>
+      <Box border={{side: 'top', color: 'light-3'}} flex={{shrink: 0}}>
         <SelectTiers
           activePlanId={
             cardState.paymentMethod || bankState.source ? activePlanId : null
@@ -488,7 +507,7 @@ function StepBody({
 
   if (currentStep === CHOOSE_PAYMENT_AND_FILL) {
     return (
-      <Box border={{side: 'top', color: 'light-3'}}>
+      <Box border={{side: 'top', color: 'light-3'}} flex={{shrink: 0}}>
         <ChoosePaymentAndFill
           selectedPaymentType={paymentType}
           onSelectPaymentType={setPaymentType}
@@ -744,6 +763,7 @@ function Checkout({
         border={{side: 'top', color: 'light-3'}}
         pad={{horizontal: 'large', bottom: 'large'}}
         margin={{top: 'small'}}
+        flex={{shrink: 0}}
       >
         <Box
           direction="row"

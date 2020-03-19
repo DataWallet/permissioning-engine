@@ -36,62 +36,64 @@ export default function LoginScreen({
         )}
         render={() => (
           <Keyboard onEnter={onButtonClick}>
-            <Box pad={{horizontal: 'large', bottom: 'medium'}}>
-              <Box gap="medium">
-                <FormField
-                  name="email"
-                  placeholder="Email"
-                  onChange={e => onEmailChange(e.target.value)}
-                  value={email}
-                  autoComplete="username"
-                />
-                <FormField
-                  name="password"
-                  type="password"
-                  placeholder="Password"
-                  onChange={e => onPasswordChange(e.target.value)}
-                  value={password}
-                  error={error}
-                  autoComplete="current-password"
-                />
-              </Box>
-              <Box
-                pad={{top: 'large', bottom: 'medium'}}
-                justify="between"
-                align="center"
-                direction="row"
-              >
-                <Box>
-                  <AsyncButton
-                    pending={isAuthenticating}
-                    type="submit"
-                    primary
-                    color="light-1"
+            <form>
+              <Box pad={{horizontal: 'large', bottom: 'medium'}}>
+                <Box gap="medium">
+                  <FormField
+                    name="email"
+                    placeholder="Email"
+                    onChange={e => onEmailChange(e.target.value)}
+                    value={email}
+                    autoComplete="username"
+                  />
+                  <FormField
+                    name="password"
+                    type="password"
+                    placeholder="Password"
+                    onChange={e => onPasswordChange(e.target.value)}
+                    value={password}
+                    error={error}
+                    autoComplete="current-password"
+                  />
+                </Box>
+                <Box
+                  pad={{top: 'large', bottom: 'medium'}}
+                  justify="between"
+                  align="center"
+                  direction="row"
+                >
+                  <Box>
+                    <AsyncButton
+                      pending={isAuthenticating}
+                      type="submit"
+                      primary
+                      color="light-1"
+                      label={
+                        <FormattedText
+                          id="auth.login.btn"
+                          defaultMessage="Log in"
+                          color="light-1"
+                        />
+                      }
+                      onClick={onButtonClick}
+                    />
+                  </Box>
+                  <Button
+                    disabled={isAuthenticating}
+                    plain
                     label={
                       <FormattedText
                         id="auth.login.btn"
-                        defaultMessage="Log in"
-                        color="light-1"
+                        defaultMessage="Forgot password?"
+                        color="primary"
+                        size="large"
                       />
                     }
-                    onClick={onButtonClick}
+                    onClick={onForgotPasswordClick}
                   />
                 </Box>
-                <Button
-                  disabled={isAuthenticating}
-                  plain
-                  label={
-                    <FormattedText
-                      id="auth.login.btn"
-                      defaultMessage="Forgot password?"
-                      color="primary"
-                      size="large"
-                    />
-                  }
-                  onClick={onForgotPasswordClick}
-                />
               </Box>
-            </Box>
+            </form>
           </Keyboard>
         )}
       />
