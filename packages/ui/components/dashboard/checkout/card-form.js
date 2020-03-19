@@ -188,6 +188,7 @@ function CardForm({elements, stripe, onChange, cardState}) {
           <Field>
             <FormField
               placeholder="Card Holder Name"
+              autoComplete="cc-name"
               value={cardHolder}
               onChange={evt => setCardHolder(evt.target.value)}
               disabled={!ready}
