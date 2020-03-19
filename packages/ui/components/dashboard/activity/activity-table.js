@@ -17,9 +17,19 @@ function ticketUrl(activity) {
   }
 }
 
-const ActivityTableBody = styled(TableBody)`
+const StyledActivityTable = styled(Table)`
   ${ActivityRow} {
     border-top: 1px solid ${props => props.theme.global.colors['light-3']};
+  }
+  th {
+    text-align: left;
+    font-weight: 400;
+    position: sticky;
+    top: 0;
+    background: ${props => props.theme.global.colors['light-1']};
+    border-collapse: collapse;
+    /* because border-bottom just disappears??? */
+    box-shadow: 0 1px 0 0 ${props => props.theme.global.colors['light-3']};
   }
 `;
 
@@ -36,7 +46,7 @@ export default class ActivityTable extends React.PureComponent {
 
     return (
       <Box height="100%" overflow={{vertical: 'scroll'}} width="100%">
-        <Table>
+        <StyledActivityTable>
           <TableHeader>
             <TableRow>
               {columns.map(({name, displayName}) => (
@@ -48,7 +58,7 @@ export default class ActivityTable extends React.PureComponent {
               ))}
             </TableRow>
           </TableHeader>
-          <ActivityTableBody>
+          <TableBody>
             {!loading &&
               activity.length > 0 &&
               activity.map(a => {
@@ -73,8 +83,8 @@ export default class ActivityTable extends React.PureComponent {
                   />
                 );
               })}
-          </ActivityTableBody>
-        </Table>
+          </TableBody>
+        </StyledActivityTable>
         {(loading || !activity.length) && (
           <Box fill pad={{top: 'xlarge'}} align="center">
             {loading ? (
