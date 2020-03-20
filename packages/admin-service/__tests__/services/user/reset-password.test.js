@@ -3,6 +3,7 @@ import sinon from 'sinon';
 import * as emailModule from '../../../lib/services/email';
 import * as User from '../../../lib/models/user';
 import AuthRouter from '../../../lib/routes/auth';
+import * as sendEvent from '../../../lib/utils/send-event';
 
 const deferred = () => {
   let end;
@@ -16,6 +17,7 @@ const deferred = () => {
 const resetRoute = AuthRouter.stack.find(({route}) => route.path === '/forgot');
 test.afterEach(() => {
   sinon.restore();
+  sinon.stub(sendEvent, 'default').resolves();
 });
 
 test('can request a password reset', async t => {

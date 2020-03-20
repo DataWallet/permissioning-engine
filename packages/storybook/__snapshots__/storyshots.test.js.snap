@@ -2282,13 +2282,13 @@ exports[`Storyshots Components/Dashboard/Checkout all steps 1`] = `
         </span>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 erfBAH"
+        className="StyledBox-sc-13pk1d4-0 bpdsGJ"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 blUhdB"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 cHqCJo"
+            className="StyledBox-sc-13pk1d4-0 hXPAWa"
           >
             <span
               className="StyledText-sc-1sadyjn-0 irECXs"
@@ -2460,7 +2460,7 @@ exports[`Storyshots Components/Dashboard/Checkout all steps 1`] = `
         </div>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hFHkRI"
+        className="StyledBox-sc-13pk1d4-0 bKtlKl"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 goOyRV"
@@ -2594,7 +2594,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with bank - will error
         </span>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hPSEeI"
+        className="StyledBox-sc-13pk1d4-0 jTvpil"
       >
         <h2
           className="StyledHeading-sc-1rdh4aw-0 lfnIgU"
@@ -2823,7 +2823,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with bank - will error
         </div>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hFHkRI"
+        className="StyledBox-sc-13pk1d4-0 bKtlKl"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 goOyRV"
@@ -2953,7 +2953,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with monthly plan and 
         </span>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hPSEeI"
+        className="StyledBox-sc-13pk1d4-0 jTvpil"
       >
         <h2
           className="StyledHeading-sc-1rdh4aw-0 lfnIgU"
@@ -3199,7 +3199,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with monthly plan and 
         </div>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hFHkRI"
+        className="StyledBox-sc-13pk1d4-0 bKtlKl"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 goOyRV"
@@ -3329,7 +3329,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with yearly plan and c
         </span>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hPSEeI"
+        className="StyledBox-sc-13pk1d4-0 jTvpil"
       >
         <h2
           className="StyledHeading-sc-1rdh4aw-0 lfnIgU"
@@ -3577,7 +3577,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with yearly plan and c
         </div>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hFHkRI"
+        className="StyledBox-sc-13pk1d4-0 bKtlKl"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 goOyRV"
@@ -3707,7 +3707,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with yearly plan and e
         </span>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hPSEeI"
+        className="StyledBox-sc-13pk1d4-0 jTvpil"
       >
         <h2
           className="StyledHeading-sc-1rdh4aw-0 lfnIgU"
@@ -3955,7 +3955,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with yearly plan and e
         </div>
       </div>
       <div
-        className="StyledBox-sc-13pk1d4-0 hFHkRI"
+        className="StyledBox-sc-13pk1d4-0 bKtlKl"
       >
         <div
           className="StyledBox-sc-13pk1d4-0 goOyRV"
@@ -12929,58 +12929,66 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                     >
                       <div
                         className="StyledBox-sc-13pk1d4-0 bmeXHp"
-                        style={
-                          Object {
-                            "position": "relative",
-                          }
-                        }
                       >
-                        <span
-                          className="sc-kvZOFW cdnLHZ"
-                          disabled={false}
-                          value="800-822-1020"
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 eCBRSq"
+                          style={
+                            Object {
+                              "position": "relative",
+                            }
+                          }
                         >
-                          Customer contact phone
-                        </span>
-                        <input
-                          autoComplete={null}
-                          className="sc-hqyNC fFitTD"
-                          disabled={false}
-                          name="phone"
-                          onChange={[Function]}
-                          readOnly={false}
-                          type="text"
-                          value="800-822-1020"
-                        />
+                          <span
+                            className="sc-kvZOFW cdnLHZ"
+                            disabled={false}
+                            value="800-822-1020"
+                          >
+                            Customer contact phone
+                          </span>
+                          <input
+                            autoComplete={null}
+                            className="sc-hqyNC fFitTD"
+                            disabled={false}
+                            name="phone"
+                            onChange={[Function]}
+                            readOnly={false}
+                            type="text"
+                            value="800-822-1020"
+                          />
+                        </div>
                       </div>
                       <div
                         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                       />
                       <div
                         className="StyledBox-sc-13pk1d4-0 bmeXHp"
-                        style={
-                          Object {
-                            "position": "relative",
-                          }
-                        }
                       >
-                        <span
-                          className="sc-kvZOFW cdnLHZ"
-                          disabled={false}
-                          value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 eCBRSq"
+                          style={
+                            Object {
+                              "position": "relative",
+                            }
+                          }
                         >
-                          Customer service hours
-                        </span>
-                        <input
-                          autoComplete={null}
-                          className="sc-hqyNC fFitTD"
-                          disabled={false}
-                          name="serviceHours"
-                          onChange={[Function]}
-                          readOnly={false}
-                          type="text"
-                          value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
-                        />
+                          <span
+                            className="sc-kvZOFW cdnLHZ"
+                            disabled={false}
+                            value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
+                          >
+                            Customer service hours
+                          </span>
+                          <input
+                            autoComplete={null}
+                            className="sc-hqyNC fFitTD"
+                            disabled={false}
+                            name="serviceHours"
+                            onChange={[Function]}
+                            readOnly={false}
+                            type="text"
+                            value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
+                          />
+                        </div>
                       </div>
                     </div>
                     <div
@@ -13124,58 +13132,66 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                     >
                       <div
                         className="StyledBox-sc-13pk1d4-0 bmeXHp"
-                        style={
-                          Object {
-                            "position": "relative",
-                          }
-                        }
                       >
-                        <span
-                          className="sc-kvZOFW cdnLHZ"
-                          disabled={false}
-                          value="MI"
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 eCBRSq"
+                          style={
+                            Object {
+                              "position": "relative",
+                            }
+                          }
                         >
-                          State
-                        </span>
-                        <input
-                          autoComplete={null}
-                          className="sc-hqyNC fFitTD"
-                          disabled={false}
-                          name="state"
-                          onChange={[Function]}
-                          readOnly={false}
-                          type="text"
-                          value="MI"
-                        />
+                          <span
+                            className="sc-kvZOFW cdnLHZ"
+                            disabled={false}
+                            value="MI"
+                          >
+                            State
+                          </span>
+                          <input
+                            autoComplete={null}
+                            className="sc-hqyNC fFitTD"
+                            disabled={false}
+                            name="state"
+                            onChange={[Function]}
+                            readOnly={false}
+                            type="text"
+                            value="MI"
+                          />
+                        </div>
                       </div>
                       <div
                         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                       />
                       <div
                         className="StyledBox-sc-13pk1d4-0 bmeXHp"
-                        style={
-                          Object {
-                            "position": "relative",
-                          }
-                        }
                       >
-                        <span
-                          className="sc-kvZOFW cdnLHZ"
-                          disabled={false}
-                          value="48323-5136"
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 eCBRSq"
+                          style={
+                            Object {
+                              "position": "relative",
+                            }
+                          }
                         >
-                          ZIP
-                        </span>
-                        <input
-                          autoComplete={null}
-                          className="sc-hqyNC fFitTD"
-                          disabled={false}
-                          name="zip"
-                          onChange={[Function]}
-                          readOnly={false}
-                          type="text"
-                          value="48323-5136"
-                        />
+                          <span
+                            className="sc-kvZOFW cdnLHZ"
+                            disabled={false}
+                            value="48323-5136"
+                          >
+                            ZIP
+                          </span>
+                          <input
+                            autoComplete={null}
+                            className="sc-hqyNC fFitTD"
+                            disabled={false}
+                            name="zip"
+                            onChange={[Function]}
+                            readOnly={false}
+                            type="text"
+                            value="48323-5136"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -13424,58 +13440,66 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                     >
                       <div
                         className="StyledBox-sc-13pk1d4-0 bmeXHp"
-                        style={
-                          Object {
-                            "position": "relative",
-                          }
-                        }
                       >
-                        <span
-                          className="sc-kvZOFW bEfDxK"
-                          disabled={true}
-                          value="800-822-1020"
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 eCBRSq"
+                          style={
+                            Object {
+                              "position": "relative",
+                            }
+                          }
                         >
-                          Customer contact phone
-                        </span>
-                        <input
-                          autoComplete={null}
-                          className="sc-hqyNC koVDrz"
-                          disabled={true}
-                          name="phone"
-                          onChange={[Function]}
-                          readOnly={false}
-                          type="text"
-                          value="800-822-1020"
-                        />
+                          <span
+                            className="sc-kvZOFW bEfDxK"
+                            disabled={true}
+                            value="800-822-1020"
+                          >
+                            Customer contact phone
+                          </span>
+                          <input
+                            autoComplete={null}
+                            className="sc-hqyNC koVDrz"
+                            disabled={true}
+                            name="phone"
+                            onChange={[Function]}
+                            readOnly={false}
+                            type="text"
+                            value="800-822-1020"
+                          />
+                        </div>
                       </div>
                       <div
                         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                       />
                       <div
                         className="StyledBox-sc-13pk1d4-0 bmeXHp"
-                        style={
-                          Object {
-                            "position": "relative",
-                          }
-                        }
                       >
-                        <span
-                          className="sc-kvZOFW bEfDxK"
-                          disabled={true}
-                          value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 eCBRSq"
+                          style={
+                            Object {
+                              "position": "relative",
+                            }
+                          }
                         >
-                          Customer service hours
-                        </span>
-                        <input
-                          autoComplete={null}
-                          className="sc-hqyNC koVDrz"
-                          disabled={true}
-                          name="serviceHours"
-                          onChange={[Function]}
-                          readOnly={false}
-                          type="text"
-                          value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
-                        />
+                          <span
+                            className="sc-kvZOFW bEfDxK"
+                            disabled={true}
+                            value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
+                          >
+                            Customer service hours
+                          </span>
+                          <input
+                            autoComplete={null}
+                            className="sc-hqyNC koVDrz"
+                            disabled={true}
+                            name="serviceHours"
+                            onChange={[Function]}
+                            readOnly={false}
+                            type="text"
+                            value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
+                          />
+                        </div>
                       </div>
                     </div>
                     <div
@@ -13619,58 +13643,66 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                     >
                       <div
                         className="StyledBox-sc-13pk1d4-0 bmeXHp"
-                        style={
-                          Object {
-                            "position": "relative",
-                          }
-                        }
                       >
-                        <span
-                          className="sc-kvZOFW bEfDxK"
-                          disabled={true}
-                          value="MI"
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 eCBRSq"
+                          style={
+                            Object {
+                              "position": "relative",
+                            }
+                          }
                         >
-                          State
-                        </span>
-                        <input
-                          autoComplete={null}
-                          className="sc-hqyNC koVDrz"
-                          disabled={true}
-                          name="state"
-                          onChange={[Function]}
-                          readOnly={false}
-                          type="text"
-                          value="MI"
-                        />
+                          <span
+                            className="sc-kvZOFW bEfDxK"
+                            disabled={true}
+                            value="MI"
+                          >
+                            State
+                          </span>
+                          <input
+                            autoComplete={null}
+                            className="sc-hqyNC koVDrz"
+                            disabled={true}
+                            name="state"
+                            onChange={[Function]}
+                            readOnly={false}
+                            type="text"
+                            value="MI"
+                          />
+                        </div>
                       </div>
                       <div
                         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                       />
                       <div
                         className="StyledBox-sc-13pk1d4-0 bmeXHp"
-                        style={
-                          Object {
-                            "position": "relative",
-                          }
-                        }
                       >
-                        <span
-                          className="sc-kvZOFW bEfDxK"
-                          disabled={true}
-                          value="48323-5136"
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 eCBRSq"
+                          style={
+                            Object {
+                              "position": "relative",
+                            }
+                          }
                         >
-                          ZIP
-                        </span>
-                        <input
-                          autoComplete={null}
-                          className="sc-hqyNC koVDrz"
-                          disabled={true}
-                          name="zip"
-                          onChange={[Function]}
-                          readOnly={false}
-                          type="text"
-                          value="48323-5136"
-                        />
+                          <span
+                            className="sc-kvZOFW bEfDxK"
+                            disabled={true}
+                            value="48323-5136"
+                          >
+                            ZIP
+                          </span>
+                          <input
+                            autoComplete={null}
+                            className="sc-hqyNC koVDrz"
+                            disabled={true}
+                            name="zip"
+                            onChange={[Function]}
+                            readOnly={false}
+                            type="text"
+                            value="48323-5136"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -13919,58 +13951,66 @@ exports[`Storyshots Screens/Admin/Account settings Form - Highlighted 1`] = `
                     >
                       <div
                         className="StyledBox-sc-13pk1d4-0 bmeXHp"
-                        style={
-                          Object {
-                            "position": "relative",
-                          }
-                        }
                       >
-                        <span
-                          className="sc-kvZOFW cdnLHZ"
-                          disabled={false}
-                          value="800-822-1020"
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 eCBRSq"
+                          style={
+                            Object {
+                              "position": "relative",
+                            }
+                          }
                         >
-                          Customer contact phone
-                        </span>
-                        <input
-                          autoComplete={null}
-                          className="sc-hqyNC fFitTD"
-                          disabled={false}
-                          name="phone"
-                          onChange={[Function]}
-                          readOnly={false}
-                          type="text"
-                          value="800-822-1020"
-                        />
+                          <span
+                            className="sc-kvZOFW cdnLHZ"
+                            disabled={false}
+                            value="800-822-1020"
+                          >
+                            Customer contact phone
+                          </span>
+                          <input
+                            autoComplete={null}
+                            className="sc-hqyNC fFitTD"
+                            disabled={false}
+                            name="phone"
+                            onChange={[Function]}
+                            readOnly={false}
+                            type="text"
+                            value="800-822-1020"
+                          />
+                        </div>
                       </div>
                       <div
                         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                       />
                       <div
                         className="StyledBox-sc-13pk1d4-0 bmeXHp"
-                        style={
-                          Object {
-                            "position": "relative",
-                          }
-                        }
                       >
-                        <span
-                          className="sc-kvZOFW cdnLHZ"
-                          disabled={false}
-                          value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 eCBRSq"
+                          style={
+                            Object {
+                              "position": "relative",
+                            }
+                          }
                         >
-                          Customer service hours
-                        </span>
-                        <input
-                          autoComplete={null}
-                          className="sc-hqyNC fFitTD"
-                          disabled={false}
-                          name="serviceHours"
-                          onChange={[Function]}
-                          readOnly={false}
-                          type="text"
-                          value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
-                        />
+                          <span
+                            className="sc-kvZOFW cdnLHZ"
+                            disabled={false}
+                            value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
+                          >
+                            Customer service hours
+                          </span>
+                          <input
+                            autoComplete={null}
+                            className="sc-hqyNC fFitTD"
+                            disabled={false}
+                            name="serviceHours"
+                            onChange={[Function]}
+                            readOnly={false}
+                            type="text"
+                            value="Mon-Sat, 8 a.m. - 9 p.m. (EST)"
+                          />
+                        </div>
                       </div>
                     </div>
                     <div
@@ -14114,58 +14154,66 @@ exports[`Storyshots Screens/Admin/Account settings Form - Highlighted 1`] = `
                     >
                       <div
                         className="StyledBox-sc-13pk1d4-0 bmeXHp"
-                        style={
-                          Object {
-                            "position": "relative",
-                          }
-                        }
                       >
-                        <span
-                          className="sc-kvZOFW cdnLHZ"
-                          disabled={false}
-                          value="MI"
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 eCBRSq"
+                          style={
+                            Object {
+                              "position": "relative",
+                            }
+                          }
                         >
-                          State
-                        </span>
-                        <input
-                          autoComplete={null}
-                          className="sc-hqyNC fFitTD"
-                          disabled={false}
-                          name="state"
-                          onChange={[Function]}
-                          readOnly={false}
-                          type="text"
-                          value="MI"
-                        />
+                          <span
+                            className="sc-kvZOFW cdnLHZ"
+                            disabled={false}
+                            value="MI"
+                          >
+                            State
+                          </span>
+                          <input
+                            autoComplete={null}
+                            className="sc-hqyNC fFitTD"
+                            disabled={false}
+                            name="state"
+                            onChange={[Function]}
+                            readOnly={false}
+                            type="text"
+                            value="MI"
+                          />
+                        </div>
                       </div>
                       <div
                         className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
                       />
                       <div
                         className="StyledBox-sc-13pk1d4-0 bmeXHp"
-                        style={
-                          Object {
-                            "position": "relative",
-                          }
-                        }
                       >
-                        <span
-                          className="sc-kvZOFW cdnLHZ"
-                          disabled={false}
-                          value="48323-5136"
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 eCBRSq"
+                          style={
+                            Object {
+                              "position": "relative",
+                            }
+                          }
                         >
-                          ZIP
-                        </span>
-                        <input
-                          autoComplete={null}
-                          className="sc-hqyNC fFitTD"
-                          disabled={false}
-                          name="zip"
-                          onChange={[Function]}
-                          readOnly={false}
-                          type="text"
-                          value="48323-5136"
-                        />
+                          <span
+                            className="sc-kvZOFW cdnLHZ"
+                            disabled={false}
+                            value="48323-5136"
+                          >
+                            ZIP
+                          </span>
+                          <input
+                            autoComplete={null}
+                            className="sc-hqyNC fFitTD"
+                            disabled={false}
+                            name="zip"
+                            onChange={[Function]}
+                            readOnly={false}
+                            type="text"
+                            value="48323-5136"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>

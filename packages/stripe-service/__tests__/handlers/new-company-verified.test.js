@@ -51,18 +51,6 @@ test('valid message', async t => {
     subscriptionsCreateCall.args[0],
   );
 
-  const sendCall = send.getCall(0);
-  t.deepEqual(
-    NewSubscription.serialize({
-      company: body.id,
-      planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
-      stripeSubscriptionId: 'subscriptionId',
-      stripeCustomerId: 'customerId',
-      status: 'trialing',
-    }),
-    sendCall.args[0],
-  );
-
   t.true(accept.called);
   t.false(reject.called);
 });

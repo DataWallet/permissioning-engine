@@ -4,6 +4,8 @@ import {Router} from 'express';
 import {items, validSettings} from '@datawallet/common/shared/checklist';
 import jwtAuthenticate from '@datawallet/common/node/express-middleware/jwt-authenticate';
 import {findById, updateChecklistState} from '../models/company';
+import sendEvent, {EVENTS} from '../utils/send-event';
+import {findCompanyOwner} from '../models/user';
 
 export async function handleChecklistItems(
   companyId,
@@ -65,6 +67,10 @@ export async function handleChecklistItems(
     ),
   );
 
+  sendEvent(EVENTS.checklist_items_modified, {
+    userId: (await findCompanyOwner(companyId)).id,
+  });
+
   // TODO: uncomment this when we start extending trials
   // const totalDaysExtended = newlyDoneItems
   //   .map(({trialDaysEarned}) => trialDaysEarned)
@@ -99,6 +105,10 @@ router.use(jwtAuthenticate).post('/', async (req, res) => {
   const newCompany = await updateChecklistState(companyId, {
     ...checklistState,
     [itemId]: true,
+  });
+
+  sendEvent(EVENTS.checklist_items_modified, {
+    userId: (await findCompanyOwner(companyId)).id,
   });
   res.json(newCompany);
 });

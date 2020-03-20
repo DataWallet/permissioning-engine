@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {isEmail} from 'validator';
+import isEmail from 'validator/lib/isEmail';
 import {Box, Markdown, Keyboard} from 'grommet';
 import Content from '@datawallet/ui/components/dashboard/content';
 import RoundedBox from '@datawallet/ui/components/rounded-box';

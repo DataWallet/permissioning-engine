@@ -21,8 +21,21 @@ const updateSubscriptionSchema = {
     companyId: {type: 'string'},
     status: {type: 'string'},
     planId: {type: 'string'},
+    stripeCustomerId: {type: 'string'},
+    createdAt: {type: 'number'},
+    cancelAtPeriodEnd: {type: 'boolean'},
+    currentPeriodEnd: {type: 'number'},
+    canceledAt: {type: ['number', 'null']},
   },
-  required: ['companyId', 'status', 'planId'],
+  required: [
+    'companyId',
+    'status',
+    'planId',
+    'stripeCustomerId',
+    'createdAt',
+    'currentPeriodEnd',
+    'cancelAtPeriodEnd',
+  ],
   additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
@@ -65,31 +78,76 @@ export const NewSubscription = {
   schema: newSubscriptionSchema,
 };
 
+/**
+ * @typedef {{
+ * companyId: string
+ * status: string
+ * planId: string
+ * createdAt: Date
+ * stripeCustomerId: string
+ * cancelAtPeriodEnd: string
+ * currentPeriodEnd: Date
+ * canceledAt: Date
+ * }} UpdatedSubscription
+ */
+
 export const UpdateSubscription = {
   /**
-   * @typedef {{ status: string, companyId: string }} UpdateSubscription
+   * @param { UpdatedSubscription & {correlationId: string} } param0
    *
-   * @param { UpdateSubscription & {correlationId: string} } param0
-   *
-   * @returns {{topic: string, body: UpdateSubscription, correlationId: string}}
+   * @returns {{topic: string, body: UpdatedSubscription, correlationId: string}}
    */
-  serialize: ({correlationId, companyId, planId, status}) => {
+  serialize: ({
+    correlationId,
+    companyId,
+    status,
+    planId,
+    createdAt,
+    stripeCustomerId,
+    cancelAtPeriodEnd,
+    currentPeriodEnd,
+    canceledAt,
+  }) => {
     return {
       topic: UPDATE_SUBSCRIPTION,
       correlationId,
       body: {
         companyId,
-        planId,
         status,
+        planId,
+        createdAt: createdAt.getTime(),
+        stripeCustomerId,
+        cancelAtPeriodEnd,
+        currentPeriodEnd: currentPeriodEnd.getTime(),
+        canceledAt: canceledAt ? canceledAt.getTime() : null,
       },
     };
   },
 
-  parse: ({body: {status, companyId, planId}}) => {
-    return {
-      status,
+  /**
+   * @returns {UpdatedSubscription} updatedSubscription
+   */
+  parse: ({
+    body: {
       companyId,
+      status,
       planId,
+      createdAt,
+      stripeCustomerId,
+      cancelAtPeriodEnd,
+      currentPeriodEnd,
+      canceledAt,
+    },
+  }) => {
+    return {
+      companyId,
+      status,
+      planId,
+      createdAt: new Date(createdAt),
+      stripeCustomerId,
+      cancelAtPeriodEnd,
+      currentPeriodEnd: new Date(currentPeriodEnd),
+      canceledAt: canceledAt ? new Date(canceledAt) : null,
     };
   },
 

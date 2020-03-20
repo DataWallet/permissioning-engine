@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {useHistory} from 'react-router-dom';
-import {isEmail} from 'validator';
+import isEmail from 'validator/lib/isEmail';
 import styled from 'styled-components';
 import {Box, CheckBox, Text, Markdown} from 'grommet';
 import Content from '@datawallet/ui/components/dashboard/content';

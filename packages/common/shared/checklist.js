@@ -113,7 +113,7 @@ export const items = [
   },
   {
     textId: 'dashboard.checklist.snippet',
-    textDefault: 'Add snippet to your website',
+    textDefault: 'Add links to your website',
     checked: ({checklistState}) =>
       checklistState && checklistState[validSettings.VIEWED_DEVELOPERS_PAGE],
     actions: [

@@ -47,85 +47,87 @@ export default function JoinScreen({
         )}
         render={() => (
           <Keyboard
-            onEnter={() => {
+            onEnter={e => {
               if (!buttonDisabled) {
-                onButtonClick();
+                onButtonClick(e);
               }
             }}
           >
-            <Box pad={{horizontal: 'large', bottom: 'medium'}}>
-              <Box gap="medium">
-                <FormField
-                  name="email"
-                  placeholder="Email"
-                  readOnly
-                  disabled
-                  autoComplete={false}
-                  value={email}
-                />
-                <FormField
-                  name="name"
-                  placeholder="Name"
-                  onChange={e => onChangeName(e.target.value)}
-                  value={name}
-                  autoComplete="name"
-                />
-                <FormField
-                  name="newPassword"
-                  placeholder="New password"
-                  onChange={e => onChangeNewPassword(e.target.value)}
-                  value={newPassword}
-                  autoComplete="new-password"
-                  type="password"
-                />
-                <FormField
-                  name="passwordRepeat"
-                  placeholder="Repeat new password"
-                  onChange={e => onChangePasswordRepeat(e.target.value)}
-                  value={passwordRepeat}
-                  autoComplete="new-password"
-                  type="password"
-                  error={
-                    passwordRepeat && passwordRepeat !== newPassword
-                      ? 'Both passwords must be identical'
-                      : error
-                  }
-                />
-              </Box>
-              <Box pad={{top: 'large', bottom: 'medium'}}>
-                <ToSAndPrivacyCheckbox
-                  accepted={acceptedTermsAndConditions}
-                  onChange={setAcceptedTermsAndConditions}
-                />
-              </Box>
-              <Box>
-                <Box
-                  pad={{top: 'large', bottom: 'medium'}}
-                  justify="center"
-                  align="center"
-                  direction="row"
-                >
-                  <Box>
-                    <AsyncButton
-                      disabled={buttonDisabled}
-                      pending={isAuthenticating}
-                      type="submit"
-                      primary
-                      color="light-1"
-                      label={
-                        <FormattedText
-                          id="auth.join.btn"
-                          defaultMessage="Create account with {companyName}"
-                          values={{companyName}}
-                          color="light-1"
-                        />
-                      }
-                      onClick={onButtonClick}
-                    />
+            <form>
+              <Box pad={{horizontal: 'large', bottom: 'medium'}}>
+                <Box gap="medium">
+                  <FormField
+                    name="email"
+                    placeholder="Email"
+                    readOnly
+                    disabled
+                    autoComplete="username"
+                    value={email}
+                  />
+                  <FormField
+                    name="name"
+                    placeholder="Name"
+                    onChange={e => onChangeName(e.target.value)}
+                    value={name}
+                    autoComplete="name"
+                  />
+                  <FormField
+                    name="newPassword"
+                    placeholder="New password"
+                    onChange={e => onChangeNewPassword(e.target.value)}
+                    value={newPassword}
+                    autoComplete="new-password"
+                    type="password"
+                  />
+                  <FormField
+                    name="passwordRepeat"
+                    placeholder="Repeat new password"
+                    onChange={e => onChangePasswordRepeat(e.target.value)}
+                    value={passwordRepeat}
+                    autoComplete="new-password"
+                    type="password"
+                    error={
+                      passwordRepeat && passwordRepeat !== newPassword
+                        ? 'Both passwords must be identical'
+                        : error
+                    }
+                  />
+                </Box>
+                <Box pad={{top: 'large', bottom: 'medium'}}>
+                  <ToSAndPrivacyCheckbox
+                    accepted={acceptedTermsAndConditions}
+                    onChange={setAcceptedTermsAndConditions}
+                  />
+                </Box>
+                <Box>
+                  <Box
+                    pad={{top: 'large', bottom: 'medium'}}
+                    justify="center"
+                    align="center"
+                    direction="row"
+                  >
+                    <Box>
+                      <AsyncButton
+                        disabled={buttonDisabled}
+                        pending={isAuthenticating}
+                        type="submit"
+                        primary
+                        color="light-1"
+                        label={
+                          <FormattedText
+                            id="auth.join.btn"
+                            defaultMessage="Create account with {companyName}"
+                            values={{companyName}}
+                            color="light-1"
+                          />
+                        }
+                        onClick={onButtonClick}
+                      />
+                    </Box>
                   </Box>
                 </Box>
               </Box>
-            </Box>
+            </form>
           </Keyboard>
         )}
       />

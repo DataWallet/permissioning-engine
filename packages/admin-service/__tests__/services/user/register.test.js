@@ -7,6 +7,7 @@ import * as emailModule from '../../../lib/services/email';
 import * as User from '../../../lib/models/user';
 import * as ActivationToken from '../../../lib/models/activation-token';
 import * as Company from '../../../lib/models/company';
+import * as sendEvent from '../../../lib/utils/send-event';
 import UserRouter from '../../../lib/routes/user';
 import {ROLE_PERMISSIONS} from '@datawallet/common/utils/admin-dashboard-roles';
 
@@ -25,6 +26,7 @@ const registerRoute = UserRouter.stack.find(
 test.beforeEach(() => {
   sinon.restore();
   sinon.stub(queryModule, 'withTransaction').callsFake(fn => fn());
+  sinon.stub(sendEvent, 'default').resolves();
 });
 
 test.serial('can register without a name', async t => {
