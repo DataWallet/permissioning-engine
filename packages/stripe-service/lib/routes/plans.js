@@ -83,7 +83,7 @@ export async function updatePlanForCustomer({
 
   // otherwise, schedule the update for the period end to avoid "owing" money
   // to the customer.
-  const [oldSubscription] = await Subscription.findById(subscriptionId);
+  const oldSubscription = await Subscription.findById(subscriptionId);
   const switchPeriodTs =
     oldSubscription.status === 'trialing'
       ? 'now'

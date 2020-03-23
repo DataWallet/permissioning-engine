@@ -12,17 +12,22 @@ test.afterEach.always(_ => {
 
 test.serial('updatePlanForCustomer w/ payment method', async t => {
   const subscriptionId = 'sub';
-  const subscriptionItem = {id: subscriptionId};
-
-  const retrieve = sinon
-    .stub(stripe.subscriptions, 'retrieve')
-    .resolves({items: {data: [subscriptionItem]}});
 
   const update = sinon.stub(stripe.subscriptions, 'update');
+  sinon.stub(stripe.subscriptionSchedules, 'release');
+  sinon.stub(stripe.subscriptionSchedules, 'list').resolves({data: []});
+  const scheduleUpdate = sinon.stub(stripe.subscriptionSchedules, 'create');
 
   const oldPlanId = 'old';
   const newPlan = {id: 'new'};
   const paymentMethod = {id: 'pay'};
+
+  sinon.stub(Subscription, 'findById').resolves({
+    id: oldPlanId,
+    status: 'active',
+    currentPeriodEnd: new Date(1234567890),
+    stripeCustomerId: 'customer-id-123',
+  });
 
   await routes.updatePlanForCustomer({
     subscriptionId,
@@ -31,14 +36,27 @@ test.serial('updatePlanForCustomer w/ payment method', async t => {
     paymentMethod,
   });
 
-  t.true(retrieve.called);
+  t.true(scheduleUpdate.called);
   t.true(update.called);
   t.deepEqual(update.getCall(0).args[0], subscriptionId);
   t.deepEqual(update.getCall(0).args[1], {
-    cancel_at_period_end: false,
-    trial_end: 'now',
-    items: [{id: subscriptionId, plan: newPlan.id}],
+    cancel_at_period_end: true,
     default_payment_method: paymentMethod.id,
+  });
+  t.deepEqual(scheduleUpdate.getCall(0).args[0], {
+    customer: 'customer-id-123',
+    end_behavior: 'release',
+    phases: [
+      {
+        plans: [
+          {
+            plan: newPlan.id,
+            quantity: 1,
+          },
+        ],
+      },
+    ],
+    start_date: new Date(1234567890).getTime() / 1000,
   });
 });
 
@@ -46,11 +64,6 @@ test.serial(
   'updatePlanForCustomer w/ payment method and same plan',
   async t => {
     const subscriptionId = 'sub';
-    const subscriptionItem = {id: subscriptionId};
-
-    const retrieve = sinon
-      .stub(stripe.subscriptions, 'retrieve')
-      .resolves({items: {data: [subscriptionItem]}});
 
     const update = sinon.stub(stripe.subscriptions, 'update');
 
@@ -65,11 +78,9 @@ test.serial(
       paymentMethod,
     });
 
-    t.true(retrieve.called);
     t.true(update.called);
     t.deepEqual(update.getCall(0).args[0], subscriptionId);
     t.deepEqual(update.getCall(0).args[1], {
-      cancel_at_period_end: false,
       trial_end: 'now',
       default_payment_method: paymentMethod.id,
     });
