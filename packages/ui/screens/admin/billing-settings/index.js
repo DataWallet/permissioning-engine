@@ -32,6 +32,7 @@ function Body({
   onUpdateSubscription,
   onNewSubscription,
   subscription,
+  scheduledSubscription,
   paymentMethods,
   sources,
   isUserAllowedToEdit,
@@ -97,6 +98,7 @@ function Body({
                     render={() => (
                       <CurrentSubscription
                         subscription={subscription}
+                        scheduledSubscription={scheduledSubscription}
                         paymentMethods={paymentMethods}
                         sources={sources}
                         onCancelSubscriptionRenewal={
@@ -135,6 +137,7 @@ function Body({
 
 Body.defaultProps = {
   subscription: null,
+  scheduledSubscription: null,
   paymentMethods: [],
   sources: [],
   isUserAllowedToEdit: false,
@@ -164,6 +167,15 @@ Body.propTypes = {
     currentPeriodEnd: PropTypes.string,
     cancelAtPeriodEnd: PropTypes.bool,
     canceledAt: PropTypes.string,
+  }),
+  scheduledSubscription: PropTypes.shape({
+    id: PropTypes.string,
+    stripeCustomerId: PropTypes.string,
+    planId: PropTypes.string,
+    startDate: PropTypes.string,
+    createdAt: PropTypes.string,
+    currentPeriodEnd: PropTypes.string,
+    cancelAtPeriodEnd: PropTypes.bool,
   }),
   paymentMethods: PropTypes.arrayOf(
     PropTypes.shape({

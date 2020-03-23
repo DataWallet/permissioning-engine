@@ -34,7 +34,11 @@ function Billing({presentation, onClose}) {
   const {user} = User.useContainer();
   const {company, fetchCompany} = Company.useContainer();
   const {plans, fetchPlans} = Plans.useContainer();
-  const {subscription, fetchSubscription} = Subscription.useContainer();
+  const {
+    subscription,
+    scheduledSubscription,
+    fetchSubscription,
+  } = Subscription.useContainer();
   const {
     invoices,
     fetchInvoices,
@@ -80,9 +84,11 @@ function Billing({presentation, onClose}) {
     async (timer = 6000) => {
       await sleep(timer);
 
-      fetchSubscription();
-      fetchSources();
-      fetchPaymentMethods();
+      await Promise.all([
+        fetchSubscription(),
+        fetchSources(),
+        fetchPaymentMethods(),
+      ]);
     },
     [fetchPaymentMethods, fetchSources, fetchSubscription],
   );
@@ -160,7 +166,7 @@ function Billing({presentation, onClose}) {
       throw new Error((await res.json()).error);
     }
 
-    await waitAndFetch(2000);
+    await waitAndFetch(0);
   }, [fetch, waitAndFetch]);
 
   const handleResumeRenewal = useCallback(async () => {
@@ -172,7 +178,7 @@ function Billing({presentation, onClose}) {
       throw new Error((await res.json()).error);
     }
 
-    await waitAndFetch(2000);
+    await waitAndFetch(0);
   }, [fetch, waitAndFetch]);
 
   const essentialsMonthly = plansById
@@ -219,6 +225,7 @@ function Billing({presentation, onClose}) {
           }
           plans={uiPlans}
           subscription={subscription}
+          scheduledSubscription={scheduledSubscription}
           paymentMethods={paymentMethods}
           sources={sources}
           onUpdateSubscription={handleCheckout}
@@ -245,6 +252,7 @@ function Billing({presentation, onClose}) {
         >
           <Checkout
             subscription={subscription}
+            scheduledSubscription={scheduledSubscription}
             paymentMethods={paymentMethods}
             sources={sources}
             onCheckout={handleCheckout}
@@ -262,6 +270,7 @@ function Billing({presentation, onClose}) {
     return null;
   }, [
     presentation,
+    scheduledSubscription,
     user,
     uiPlans,
     subscription,

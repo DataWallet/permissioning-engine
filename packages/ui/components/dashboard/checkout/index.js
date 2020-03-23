@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import {Box, Tabs, Text, Heading, Markdown} from 'grommet';
 import capitalize from 'lodash/capitalize';
 
-import {PLAN_IDS} from '@datawallet/constants/ccpa';
+import {PLAN_IDS, isUpgrade} from '@datawallet/constants/ccpa';
 
 import roundWithPrecision from '@datawallet/common/shared/round-precision';
 import {SALES_EMAIL} from '@datawallet/constants/contact';
@@ -87,6 +87,7 @@ function SelectTiers({
           basis="50%"
           focusIndicator={false}
           // NOTE: reenable this
+          // NOTE when reenable-ing, check TODOs in this file and elsewhere
           // onClick={() => onSelectPlanName(PLAN_IDS.TIER_2)}
           // background={planName === PLAN_IDS.TIER_2 ? 'light-3' : 'transparent'}
           border={{
@@ -396,15 +397,15 @@ function ReviewPlanAndPayment({
       </Box>
       {activePlanId !== plan.id && (
         <Box pad={{bottom: 'medium'}}>
-          {/*
-            TODO: explains the proration mechanism to the user. For now we're
-            only changing from TIER_1_MONTHLY to TIER_1_YEARLY and vice-versa, so
-            it's the easy case (cancel immediately + start new sub)
-          */}
           <i>
             <FormattedText
               id="settings.billing.disclaimer"
-              defaultMessage="Upon clicking the button below, you will be invoiced immediately for the usage of your current plan. A new subscription for the new plan will be created at the same instant."
+              defaultMessage={
+                isUpgrade(activePlanId, plan.id)
+                  ? // TODO: Josh to fix this copy when we make tier 2 available
+                    'Upon clicking the button below, you will be invoiced immediately for. A new subscription for the new plan will be created at the same instant.'
+                  : 'Your new subscription will be created to start at the end of your current subscription. You will be able to keep your current subscription, and you will only be charged for your new subscription once it starts.'
+              }
             />
           </i>
         </Box>
@@ -526,7 +527,9 @@ function StepBody({
 
     return (
       <ReviewPlanAndPayment
-        activePlanId={activePlanId}
+        activePlanId={
+          cardState.paymentMethod || bankState.source ? activePlanId : null
+        }
         selectedPlanName={selectedPlanName}
         plan={plan}
         periodWord={periodWord}
