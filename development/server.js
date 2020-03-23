@@ -18,9 +18,6 @@ const DEV_APPS = {
   'data-upload': {
     port: 1237,
   },
-  'remote-choices-demo': {
-    port: 1239,
-  },
   'secure-execution-iframe': {
     port: 1240,
   },
