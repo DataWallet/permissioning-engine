@@ -63,3 +63,17 @@ export function getTierFromPlanId(planId) {
 
   return isTierOne ? PLAN_IDS.TIER_1 : PLAN_IDS.TIER_2;
 }
+
+export function isUpgrade(oldPlanId, newPlanId) {
+  const oldTier = getTierFromPlanId(oldPlanId);
+  const newTier = getTierFromPlanId(newPlanId);
+
+  return oldTier === PLAN_IDS.TIER_1 && newTier === PLAN_IDS.TIER_2;
+}
+
+export function isDowngrade(oldPlanId, newPlanId) {
+  const oldTier = getTierFromPlanId(oldPlanId);
+  const newTier = getTierFromPlanId(newPlanId);
+
+  return oldTier === PLAN_IDS.TIER_2 && newTier === PLAN_IDS.TIER_1;
+}
