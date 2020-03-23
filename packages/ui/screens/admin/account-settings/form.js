@@ -2,7 +2,6 @@ import React, {useMemo} from 'react';
 import PropTypes from 'prop-types';
 import isURL from 'validator/lib/isURL';
 import isEmail from 'validator/lib/isEmail';
-import isPostalCode from 'validator/lib/isPostalCode';
 import {Box} from 'grommet';
 import styled, {keyframes, css} from 'styled-components';
 import FormattedText from '../../../components/formatted-text';
@@ -12,11 +11,13 @@ import {COMPANY_SETTINGS_KEY_LABEL_MAP} from '../versions/constants';
 // apparently npm's 'validator' doesn't have that??
 const isPhoneNumber = str =>
   typeof str === 'string'
-    ? /^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s./0-9]*$/.test(str)
+    ? /^[+]*[(]{0,1}\d{1,4}[)]{0,1}[-\s./\d]*$/.test(str)
     : false;
 
 const isState = str =>
-  typeof str === 'string' ? /^[a-zA-Z]{2}$/.test(str) : false;
+  typeof str === 'string' ? /^[^\d]{2,}$/.test(str) : false;
+
+const isZip = str => (typeof str === 'string' ? /^\d+-?\d+$/.test(str) : false);
 
 const highlight = keyframes`
   0% {
@@ -219,7 +220,7 @@ export default function Form({
               error={useMemo(
                 () =>
                   state && !isState(state)
-                    ? `Invalid US ${COMPANY_SETTINGS_KEY_LABEL_MAP.state}`
+                    ? `Invalid ${COMPANY_SETTINGS_KEY_LABEL_MAP.state}`
                     : null,
                 [state],
               )}
@@ -235,8 +236,8 @@ export default function Form({
               flex={{grow: 0}}
               error={useMemo(
                 () =>
-                  zip && !isPostalCode(zip, 'US')
-                    ? `Invalid US ${COMPANY_SETTINGS_KEY_LABEL_MAP.zip}`
+                  zip && !isZip(zip)
+                    ? `Invalid ${COMPANY_SETTINGS_KEY_LABEL_MAP.zip}`
                     : null,
                 [zip],
               )}
