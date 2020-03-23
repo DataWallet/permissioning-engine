@@ -9,9 +9,10 @@ import fetch from 'node-fetch';
 import express from 'express';
 import helmet from 'helmet';
 import logger from 'morgan';
+import jsonwebtoken from 'jsonwebtoken';
 import {DOMAIN} from '@datawallet/constants/urls';
-
 import {isDev} from '@datawallet/constants/environment';
+import {gmFakePrivateKey} from '@datawallet/common/utils/keys';
 import {url} from './config';
 
 const app = express();
@@ -107,6 +108,13 @@ app.get('/sdk', (_, res) => {
         '======================================================================',
       );
     });
+});
+
+app.post('/sign', async (req, res) => {
+  const token = jsonwebtoken.sign(req.body, gmFakePrivateKey, {
+    algorithm: 'RS256',
+  });
+  res.json(token);
 });
 
 app.post('/requests/:action', async (req, res) => {

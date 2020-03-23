@@ -53,12 +53,12 @@ function launch(idTokenOrIntent = 'home', intent = 'home') {
 
   let idToken;
   let path;
-  if (intentToPath(idTokenOrIntent)) {
-    idToken = null;
-    path = intentToPath(idTokenOrIntent);
-  } else {
+  if (idTokenOrIntent && intent) {
     idToken = idTokenOrIntent;
     path = intentToPath(intent, true);
+  } else {
+    idToken = null;
+    path = intentToPath(idTokenOrIntent);
   }
 
   let iframeSrc;
