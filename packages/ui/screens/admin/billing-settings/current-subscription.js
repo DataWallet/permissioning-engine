@@ -105,8 +105,9 @@ function Active({
   const [planFullName, plan] = currentPlan;
   const [planName, planPeriod] = planFullName.split('_');
   const unpaid =
-    (!paymentMethods || !paymentMethods.length) &&
-    (!sources || !sources.length);
+    (subscription && subscription.status === 'trialing') ||
+    ((!paymentMethods || !paymentMethods.length) &&
+      (!sources || !sources.length));
 
   let nextDateStr;
   const startDate =
