@@ -146,7 +146,9 @@ function Active({
                   new Date(scheduledSubscription.currentPeriodEnd)
                 }
                 nextInvoice={{
-                  price: scheduledPlan.monthlyCost,
+                  price:
+                    scheduledPlan.monthlyCost *
+                    (scheduledPlan.period === 'monthly' ? 1 : 12),
                   date: new Date(subscription.currentPeriodEnd),
                 }}
                 readOnly
@@ -167,7 +169,8 @@ function Active({
                 scheduledSubscription || !isAutoRenewed
                   ? null
                   : {
-                      price: plan.monthlyCost,
+                      price:
+                        plan.monthlyCost * (planPeriod === 'monthly' ? 1 : 12),
                       date: new Date(subscription.currentPeriodEnd),
                     }
               }
