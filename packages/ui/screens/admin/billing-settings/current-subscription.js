@@ -3,7 +3,6 @@ import * as R from 'ramda';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import format from 'date-fns/format';
-import styled from 'styled-components';
 import FormattedText from '../../../components/formatted-text';
 import {
   PlanProp,
@@ -18,17 +17,7 @@ import Button from '../../../components/button';
 import Spinner from '../../../components/spinner';
 import CancelSubscriptionModal from './cancel-subscription-modal';
 import ResumeSubscriptionModal from './resume-subscription-renewal-modal';
-
-const BgBox = styled(Box)`
-  position: absolute;
-  opacity: 0.1;
-  z-index: 0;
-  pointer-events: none;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  right: 0;
-`;
+import SubscriptionRow from '../../../components/dashboard/subscription-row';
 
 function Empty({onNewSubscription, isUserAllowedToEdit, plans}) {
   const [showCheckoutModal, setShowCheckoutModal] = useState(false);
@@ -83,7 +72,6 @@ Empty.propTypes = {
   }).isRequired,
 };
 
-const formatter = Intl.NumberFormat('en-US');
 function Active({
   onUpdateSubscription,
   onCancelSubscriptionRenewal,
@@ -91,6 +79,7 @@ function Active({
   isUserAllowedToEdit,
   plans,
   subscription,
+  scheduledSubscription,
   paymentMethods,
   sources,
 }) {
@@ -115,144 +104,100 @@ function Active({
 
   const [planFullName, plan] = currentPlan;
   const [planName, planPeriod] = planFullName.split('_');
-  const periodWord = planPeriod === 'yearly' ? 'annually' : 'monthly';
   const unpaid =
     (!paymentMethods || !paymentMethods.length) &&
     (!sources || !sources.length);
 
-  let startDateStr;
   let nextDateStr;
   const startDate =
     subscription && subscription.startDate && new Date(subscription.startDate);
+  const FORMAT = 'MMMM, do yyyy';
   if (startDate) {
-    const FORMAT = 'MMMM, do yyyy';
-    startDateStr = format(startDate, FORMAT);
     nextDateStr = format(new Date(subscription.currentPeriodEnd), FORMAT);
   }
   const isAutoRenewed = subscription && !subscription.cancelAtPeriodEnd;
+
+  let scheduledPlan;
+  if (scheduledSubscription) {
+    const scheduledPlanEntry = Object.entries(plans).find(
+      ([, {id}]) => id === R.prop('planId', scheduledSubscription),
+    );
+    // eslint-disable-next-line prefer-destructuring
+    scheduledPlan = scheduledPlanEntry[1];
+
+    const scheduledPlanFullName = scheduledPlanEntry[0];
+    const [name, period] = scheduledPlanFullName.split('_');
+    scheduledPlan.name = name;
+    scheduledPlan.period = period;
+  }
+
   return (
     <>
-      <Box>
-        {!unpaid && (
-          <Box style={{position: 'relative'}}>
-            <BgBox background="primary" fill />
-            <Box
-              pad={{horizontal: 'large', vertical: 'medium'}}
-              justify="between"
-              align="center"
-              direction="row"
-            >
-              <Box gap="small">
-                <FormattedText
-                  id="active-sub-created-at"
-                  defaultMessage="Created at {startDateStr}."
-                  color="dark-2"
-                  size="medium"
-                  values={{
-                    startDateStr,
-                  }}
-                />
-                <FormattedText
-                  id={
-                    isAutoRenewed
-                      ? 'active-sub-auto-renewal'
-                      : 'active-sub-scheduled-end'
-                  }
-                  defaultMessage={
-                    isAutoRenewed
-                      ? 'Will be renewed on {nextDateStr}.'
-                      : 'Will end on {nextDateStr}.'
-                  }
-                  color="dark-2"
-                  size="medium"
-                  values={{
-                    nextDateStr,
-                  }}
-                />
-              </Box>
-              <Box>
-                {isUserAllowedToEdit &&
-                  (isAutoRenewed ? (
-                    <Button
-                      onClick={() => setShowDeleteSubscriptionModal(true)}
-                      outline
-                      label={
-                        <FormattedText
-                          id="active-sub-schedule-cancelation"
-                          defaultMessage="Cancel renewal"
-                          color="dark-2"
-                        />
-                      }
-                    />
-                  ) : (
-                    <Button
-                      onClick={() => setShowResumeSubscriptionModal(true)}
-                      outline
-                      label={
-                        <FormattedText
-                          id="active-sub-enable auto-renewal"
-                          defaultMessage="Enable auto-renewal"
-                          color="dark-2"
-                        />
-                      }
-                    />
-                  ))}
-              </Box>
-            </Box>
-          </Box>
-        )}
-        <Box pad={{horizontal: 'large', vertical: 'large'}} gap="medium">
-          <FormattedText
-            defaultMessage={
-              unpaid
-                ? 'Your active subscription for the {planName} plan is currently unpaid, please set-up a payment method to keep receiving DSRs.'
-                : 'Your account has an active subscription for the {planName} plan, billed {periodWord} at the price of {planPrice}.'
-            }
-            values={{
-              planName,
-              periodWord,
-              planPrice: `$${formatter.format(plan.monthlyCost)}/month`,
-            }}
-            weight={unpaid ? 500 : 400}
-            id="settings.billing.active-subscription"
-          />
-          {!isUserAllowedToEdit && (
-            <FormattedText
-              defaultMessage="Unfortunately you are not allowed to input billing information. Contact an administrator if you think it's a mistake."
-              id="settings.billing.active-subscription-no-edit"
-            />
-          )}
-          {isUserAllowedToEdit && !unpaid && (
-            <Box align="center" direction="row" gap="large" justify="center">
-              <Button
-                onClick={() =>
-                  setShowCheckoutModalWithSteps([
-                    CHOOSE_PLAN,
-                    REVIEW_PLAN_AND_PAYMENT,
-                    PAYMENT_SCREEN,
-                  ])
+      <Box pad={{bottom: 'medium'}}>
+        <Box>
+          {scheduledSubscription && (
+            <Box border={{side: 'bottom', color: 'light-3'}}>
+              <SubscriptionRow
+                name={`${scheduledPlan.name} ${scheduledPlan.period}`}
+                isActive={false}
+                startDate={new Date(subscription.currentPeriodEnd)}
+                cancelAtPeriodEnd={false}
+                currentPeriodEnd={
+                  new Date(scheduledSubscription.currentPeriodEnd)
                 }
-                label={
-                  <FormattedText
-                    defaultMessage="Change plan"
-                    id="settings.billing.change-plan-btn"
-                  />
-                }
+                nextInvoice={{
+                  price: scheduledPlan.monthlyCost,
+                  date: new Date(subscription.currentPeriodEnd),
+                }}
+                readOnly
               />
-              <Button
-                onClick={() =>
-                  setShowCheckoutModalWithSteps([
-                    CHOOSE_PAYMENT_AND_FILL,
-                    REVIEW_PLAN_AND_PAYMENT,
-                    PAYMENT_SCREEN,
-                  ])
-                }
-                label={
-                  <FormattedText
-                    defaultMessage="Update payment method"
-                    id="settings.billing.update-payment-method-btn"
-                  />
-                }
+            </Box>
+          )}
+          <Box>
+            <SubscriptionRow
+              name={`${planName} ${planPeriod}`}
+              isActive
+              isAutoRenewed={isAutoRenewed}
+              scheduledUpdate={scheduledSubscription}
+              trialEndDate={unpaid ? new Date(subscription.trialEnd) : null}
+              startDate={new Date(subscription.startDate)}
+              cancelAtPeriodEnd={subscription.cancelAtPeriodEnd}
+              currentPeriodEnd={new Date(subscription.currentPeriodEnd)}
+              nextInvoice={
+                scheduledSubscription || !isAutoRenewed
+                  ? null
+                  : {
+                      price: plan.monthlyCost,
+                      date: new Date(subscription.currentPeriodEnd),
+                    }
+              }
+              onCancel={() =>
+                isAutoRenewed
+                  ? setShowDeleteSubscriptionModal(true)
+                  : setShowResumeSubscriptionModal(true)
+              }
+              onUpdateTier={() =>
+                setShowCheckoutModalWithSteps([
+                  CHOOSE_PLAN,
+                  REVIEW_PLAN_AND_PAYMENT,
+                  PAYMENT_SCREEN,
+                ])
+              }
+              onUpdatePaymentMethod={() =>
+                setShowCheckoutModalWithSteps([
+                  CHOOSE_PAYMENT_AND_FILL,
+                  REVIEW_PLAN_AND_PAYMENT,
+                  PAYMENT_SCREEN,
+                ])
+              }
+              readOnly={!isUserAllowedToEdit}
+            />
+          </Box>
+          {!isUserAllowedToEdit && (
+            <Box pad={{horizontal: 'large'}}>
+              <FormattedText
+                defaultMessage="Unfortunately you are not allowed to input billing information. Contact an administrator if you think it's a mistake."
+                id="settings.billing.active-subscription-no-edit"
               />
             </Box>
           )}
@@ -318,13 +263,33 @@ function Active({
   );
 }
 
+Active.defaultProps = {
+  scheduledSubscription: null,
+};
+
 Active.propTypes = {
   subscription: PropTypes.shape({
+    id: PropTypes.string,
+    stripeCustomerId: PropTypes.string,
     planId: PropTypes.string,
+    status: PropTypes.string,
+    trialEnd: PropTypes.string,
     startDate: PropTypes.string,
+    latestInvoiceId: PropTypes.string,
+    createdAt: PropTypes.string,
     currentPeriodEnd: PropTypes.string,
     cancelAtPeriodEnd: PropTypes.bool,
+    canceledAt: PropTypes.string,
   }).isRequired,
+  scheduledSubscription: PropTypes.shape({
+    id: PropTypes.string,
+    stripeCustomerId: PropTypes.string,
+    planId: PropTypes.string,
+    startDate: PropTypes.string,
+    createdAt: PropTypes.string,
+    currentPeriodEnd: PropTypes.string,
+    cancelAtPeriodEnd: PropTypes.bool,
+  }),
   onCancelSubscriptionRenewal: PropTypes.func.isRequired,
   onResumeAutoRenewal: PropTypes.func.isRequired,
   onUpdateSubscription: PropTypes.func.isRequired,
@@ -345,6 +310,7 @@ function CurrentSubscriptionScreen({
   onUpdateSubscription,
   onNewSubscription,
   subscription,
+  scheduledSubscription,
   isUserAllowedToEdit,
   isUserAllowedToView,
   plans,
@@ -380,6 +346,7 @@ function CurrentSubscriptionScreen({
       onResumeAutoRenewal={onResumeAutoRenewal}
       isUserAllowedToEdit={isUserAllowedToEdit}
       subscription={subscription}
+      scheduledSubscription={scheduledSubscription}
       plans={plans}
       paymentMethods={paymentMethods}
       sources={sources}
@@ -389,6 +356,7 @@ function CurrentSubscriptionScreen({
 
 CurrentSubscriptionScreen.defaultProps = {
   subscription: null,
+  scheduledSubscription: null,
   paymentMethods: [],
   sources: [],
   loading: true,
@@ -401,20 +369,26 @@ CurrentSubscriptionScreen.propTypes = {
   onUpdateSubscription: PropTypes.func.isRequired,
   onNewSubscription: PropTypes.func.isRequired,
   subscription: PropTypes.shape({
+    id: PropTypes.string,
+    stripeCustomerId: PropTypes.string,
+    planId: PropTypes.string,
+    status: PropTypes.string,
+    trialEnd: PropTypes.string,
     startDate: PropTypes.string,
-    type: PropTypes.oneOf(['card', 'account']),
-    cardDetails: {
-      lastFour: PropTypes.string,
-      expirationDate: PropTypes.string,
-      cardHolderName: PropTypes.string,
-    },
-    accountDetails: {
-      redactedSWIFT: PropTypes.string,
-      accountHolderName: PropTypes.string,
-      // TODO: more inputs
-    },
-    isExpired: PropTypes.bool,
-    isTrial: PropTypes.bool,
+    latestInvoiceId: PropTypes.string,
+    createdAt: PropTypes.string,
+    currentPeriodEnd: PropTypes.string,
+    cancelAtPeriodEnd: PropTypes.bool,
+    canceledAt: PropTypes.string,
+  }),
+  scheduledSubscription: PropTypes.shape({
+    id: PropTypes.string,
+    stripeCustomerId: PropTypes.string,
+    planId: PropTypes.string,
+    startDate: PropTypes.string,
+    createdAt: PropTypes.string,
+    currentPeriodEnd: PropTypes.string,
+    cancelAtPeriodEnd: PropTypes.bool,
   }),
   isUserAllowedToEdit: PropTypes.bool.isRequired,
   isUserAllowedToView: PropTypes.bool.isRequired,

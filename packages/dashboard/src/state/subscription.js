@@ -5,6 +5,7 @@ import Authentication from './authentication';
 export function useSubscription() {
   const {fetch, authenticated} = Authentication.useContainer();
   const [subscription, setSubscription] = useState(null);
+  const [scheduledSubscription, setScheduledSubscription] = useState(null);
   const [fetching, setFetching] = useState(false);
 
   useEffect(() => {
@@ -17,9 +18,10 @@ export function useSubscription() {
     setFetching(true);
     const response = await fetch('/subscription');
     if (response.ok) {
-      const result = await response.json();
+      const {active, scheduled} = await response.json();
       setFetching(false);
-      setSubscription(result);
+      setSubscription(active);
+      setScheduledSubscription(scheduled);
     } else {
       const errResponse = await response.json();
       setFetching(false);
@@ -29,6 +31,7 @@ export function useSubscription() {
 
   return {
     subscription,
+    scheduledSubscription,
     fetching,
     fetchSubscription,
   };

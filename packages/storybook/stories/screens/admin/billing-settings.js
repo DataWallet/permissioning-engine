@@ -23,11 +23,15 @@ const RoutedContainer = ({to, children}) => {
   );
 };
 
+const MAGIC_DATE = 1584981501033; // 23rd march 2020
+const ONE_DAY = 24 * 60 * 60 * 1000;
+
 const startDate = new Date(
-  0 + new Date(0).getTimezoneOffset() * 60 * 1000,
+  MAGIC_DATE + new Date(0).getTimezoneOffset() * 60 * 1000,
 ).toISOString();
+
 const currentPeriodEnd = new Date(
-  365 * 24 * 60 * 60 * 1000 + new Date(0).getTimezoneOffset() * 60 * 1000,
+  MAGIC_DATE + 365 * ONE_DAY + new Date(0).getTimezoneOffset() * 60 * 1000,
 ).toISOString();
 
 const plans = {
@@ -99,6 +103,11 @@ storiesOf('Screens/Admin/Billing settings', module)
             startDate,
             currentPeriodEnd,
             cancelAtPeriodEnd: false,
+            trialEnd: new Date(
+              MAGIC_DATE +
+                10000 * ONE_DAY +
+                new Date(0).getTimezoneOffset() * 60 * 1000,
+            ).toISOString(),
           }}
         />
       </RoutedContainer>
@@ -116,6 +125,33 @@ storiesOf('Screens/Admin/Billing settings', module)
             startDate,
             currentPeriodEnd,
             cancelAtPeriodEnd: false,
+            trialEnd: new Date(
+              MAGIC_DATE +
+                10000 * ONE_DAY +
+                new Date(0).getTimezoneOffset() * 60 * 1000,
+            ).toISOString(),
+          }}
+        />
+      </RoutedContainer>
+    );
+  })
+  .add('Active Subscription - Trial Ended', () => {
+    return (
+      <RoutedContainer>
+        <BillingSettings
+          isUserAllowedToEdit
+          isUserAllowedToView
+          plans={plans}
+          subscription={{
+            planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            startDate,
+            currentPeriodEnd,
+            cancelAtPeriodEnd: false,
+            trialEnd: new Date(
+              MAGIC_DATE -
+                2 * ONE_DAY +
+                new Date(0).getTimezoneOffset() * 60 * 1000,
+            ).toISOString(),
           }}
         />
       </RoutedContainer>
@@ -271,6 +307,51 @@ storiesOf('Screens/Admin/Billing settings', module)
           subscription={{
             planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
             startDate,
+            currentPeriodEnd,
+            cancelAtPeriodEnd: false,
+          }}
+          sources={[
+            {
+              last4: '6969',
+              bankName: "Trustworthy Funds of 'Murica",
+            },
+          ]}
+          onCancelSubscriptionRenewal={action('onCancelSubscriptionRenewal')}
+          onResumeAutoRenewal={action('onResumeAutoRenewal')}
+          onUpdateSubscription={async ({paymentType, data, plan}) => {
+            action('onUpdateSubscription')({
+              paymentType,
+              data,
+              plan,
+            });
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            return {
+              id: '123456789',
+            };
+          }}
+        />
+      </RoutedContainer>
+    );
+  })
+  .add('Active Subscription - With scheduled change', () => {
+    return (
+      <RoutedContainer>
+        <BillingSettings
+          isUserAllowedToEdit
+          isUserAllowedToView
+          plans={plans}
+          subscription={{
+            planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            startDate,
+            currentPeriodEnd,
+            cancelAtPeriodEnd: true,
+          }}
+          scheduledSubscription={{
+            planId: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
+            createdAt: new Date(
+              200 * ONE_DAY + new Date(0).getTimezoneOffset() * 60 * 1000,
+            ).toISOString(),
+            startDate: currentPeriodEnd,
             currentPeriodEnd,
             cancelAtPeriodEnd: false,
           }}

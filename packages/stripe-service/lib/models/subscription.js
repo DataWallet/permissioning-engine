@@ -138,9 +138,11 @@ async function findByCompanyId({companyId}, query = defaultQuery) {
               JOIN ${schema}companies c
                   ON c.stripe_customer_id = sc.id
       WHERE c.id = $1
-        AND s.status != 'canceled'`,
+        AND s.status != 'canceled'
+      ORDER BY s.current_period_end ASC`,
     [companyId],
   );
+  console.log(result.rows);
 
   return fromRow(result.rows[0]);
 }
@@ -153,8 +155,22 @@ async function findByStripeCustomerId(
     `SELECT *
        FROM ${TABLE} s
       WHERE s.stripe_customer_id = $1
-        AND s.status != 'canceled'`,
+        AND s.status != 'canceled'
+      ORDER BY s.current_period_end ASC`,
     [stripeCustomerId],
+  );
+
+  return fromRow(result.rows[0]);
+}
+
+async function findById(id, query = defaultQuery) {
+  const result = await query(
+    `SELECT *
+       FROM ${TABLE} s
+      WHERE s.id = $1
+        AND s.status != 'canceled'
+      ORDER BY s.current_period_end ASC`,
+    [id],
   );
 
   return fromRow(result.rows[0]);
@@ -167,6 +183,7 @@ const Subscription = {
   del,
   findByCompanyId,
   findByStripeCustomerId,
+  findById,
 };
 
 export default Subscription;

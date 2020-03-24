@@ -18,7 +18,7 @@ export default function InvoiceRow({
 }) {
   return (
     <Box border={{color: 'light-3', side: 'bottom'}} pad={{bottom: 'small'}}>
-      <Grid rows={['24px']} columns={['auto auto 15% 15% auto']} gap="medium">
+      <Grid rows={['24px']} columns={['auto auto 15% 15% 52px']} gap="medium">
         <Box justify="center">
           {status === 'paid' ? (
             <StatusGood size="medium" color="primary" />
