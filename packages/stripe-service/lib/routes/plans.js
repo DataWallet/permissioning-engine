@@ -51,7 +51,9 @@ export async function updatePlanForCustomer({
   source,
   paymentMethod,
 }) {
-  const updatePayload = {};
+  const updatePayload = {
+    trial_end: 'now',
+  };
   if (source) {
     updatePayload.default_source = source.id;
   } else if (paymentMethod) {
@@ -62,7 +64,6 @@ export async function updatePlanForCustomer({
   if (oldPlanId === newPlan.id) {
     await stripe.subscriptions.update(subscriptionId, {
       ...updatePayload,
-      trial_end: 'now',
     });
     return;
   }
@@ -76,7 +77,6 @@ export async function updatePlanForCustomer({
     await stripe.subscriptions.update(subscriptionId, {
       ...updatePayload,
       items: [{id: subscriptionItem.id, plan: newPlan.id}],
-      trial_end: 'now',
     });
     return;
   }
