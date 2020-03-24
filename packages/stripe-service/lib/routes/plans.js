@@ -68,7 +68,7 @@ export async function updatePlanForCustomer({
   }
 
   // if upgrading plans (Eg: essentials -> pro), update immediately
-  if (isUpgrade(oldPlanId)) {
+  if (isUpgrade(oldPlanId, newPlan.id)) {
     const {items} = await stripe.subscriptions.retrieve(subscriptionId, {
       expand: ['items'],
     });
