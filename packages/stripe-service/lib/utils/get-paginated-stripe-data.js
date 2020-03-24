@@ -1,3 +1,5 @@
+import {isDev} from '@datawallet/constants/environment';
+
 /**
  * @template {{id: string}} T
  * @param {(params: any) => import('stripe').Stripe.ApiListPromise<T>} getterFactory
@@ -8,7 +10,8 @@ export default async function getPaginatedStripeData(getterFactory) {
   let result;
 
   while (!result || result.has_more) {
-    if (!result || result.has_more) {
+    if (isDev) {
+      // prevent running into rate-limits when developing
       // eslint-disable-next-line no-await-in-loop
       await new Promise(resolve => setTimeout(resolve, 1000));
     }
