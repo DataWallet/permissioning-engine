@@ -14459,7 +14459,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Bank 1`
                                     className="StyledText-sc-1sadyjn-0 irECXs"
                                   >
                                     US$
-                                    625
+                                    7,500
                                     <br />
                                     on 
                                     23rd Mar 2021
@@ -14763,7 +14763,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Card 1`
                                     className="StyledText-sc-1sadyjn-0 irECXs"
                                   >
                                     US$
-                                    625
+                                    7,500
                                     <br />
                                     on 
                                     23rd Mar 2021
@@ -15431,7 +15431,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Trial 1
                                     className="StyledText-sc-1sadyjn-0 irECXs"
                                   >
                                     US$
-                                    625
+                                    7,500
                                     <br />
                                     on 
                                     23rd Mar 2021
@@ -15742,7 +15742,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Trial E
                                     className="StyledText-sc-1sadyjn-0 irECXs"
                                   >
                                     US$
-                                    625
+                                    7,500
                                     <br />
                                     on 
                                     23rd Mar 2021
@@ -16761,7 +16761,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active subscription - Read-on
                                     className="StyledText-sc-1sadyjn-0 irECXs"
                                   >
                                     US$
-                                    625
+                                    7,500
                                     <br />
                                     on 
                                     23rd Mar 2021
@@ -17049,7 +17049,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active subscription - Trial -
                                     className="StyledText-sc-1sadyjn-0 irECXs"
                                   >
                                     US$
-                                    625
+                                    7,500
                                     <br />
                                     on 
                                     23rd Mar 2021
@@ -17669,6 +17669,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - With invoices 1`] =
                                 >
                                   $
                                   4.2
+                                  
                                 </span>
                               </div>
                               <div
@@ -17786,6 +17787,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - With invoices 1`] =
                                 >
                                   $
                                   4.2
+                                  
                                 </span>
                               </div>
                               <div
@@ -17903,6 +17905,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - With invoices 1`] =
                                 >
                                   $
                                   4.2
+                                  
                                 </span>
                               </div>
                               <div
