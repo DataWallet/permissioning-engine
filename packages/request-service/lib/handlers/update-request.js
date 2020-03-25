@@ -1,13 +1,10 @@
-import jsonwebtoken from 'jsonwebtoken';
-
 import {CosmosUpdateRequestStatusOK} from '@datawallet/bus-stop/lib/messages/cosmos';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
 import {
-  FRONT_END_URL as permissionSettingsFrontendURL,
+  // FRONT_END_URL as permissionSettingsFrontendURL,
   NO_ACCOUNT_FRONT_END_URL as noAccountFrontendURL,
 } from '@datawallet/constants/urls';
 import {STATUSES, ACTIONS} from '@datawallet/constants/cosmos';
-import {gmFakePrivateKey} from '@datawallet/common/utils/keys';
 
 import {CONFIRMED} from '@datawallet/common/shared/request-service-statuses';
 import {getUser as getRequest, updateUserColumn} from '../models/user';
@@ -36,6 +33,7 @@ export async function sendRelevantEmail(request) {
     createdAt,
     error,
     status,
+    downloadURL,
   } = request;
   const email = emails[0].id;
 
@@ -45,20 +43,6 @@ export async function sendRelevantEmail(request) {
   // so prevent truthyness check and compare to `false` instead
   const shouldSendOptionalEmails = info.sendEmailsToUsers !== false;
   let isOptional = true;
-
-  const idToken = () =>
-    jsonwebtoken.sign(
-      {
-        sub: request.id,
-        iss: companyId,
-        email,
-        iat: Date.now(),
-      },
-      gmFakePrivateKey,
-      {
-        algorithm: 'RS256',
-      },
-    );
 
   let body;
   let prefix = 'data';
@@ -77,12 +61,13 @@ export async function sendRelevantEmail(request) {
     requestStatus === STATUSES.DATA_FOUND ||
     requestStatus === STATUSES.DOWNLOAD_READY
   ) {
-    body = await dataEmail(
-      `${permissionSettingsFrontendURL}/home?id_token=${idToken()}`,
-      request.date,
+    body = await dataEmail({
       companyId,
       requestType,
-    );
+      link: downloadURL,
+      date: createdAt,
+      user: request,
+    });
   } else if (requestStatus === STATUSES.ERROR) {
     if (requestType === ACTIONS.DO_NOT_SELL) {
       prefix = 'do-not-sell';
@@ -93,11 +78,12 @@ export async function sendRelevantEmail(request) {
         link: `${noAccountFrontendURL}?cid=${companyId}`,
       });
     } else {
-      body = await errorEmail(
-        `${permissionSettingsFrontendURL}/home?id_token=${idToken()}`,
-        request.date,
+      body = await errorEmail({
+        user: request,
         companyId,
-      );
+        date: createdAt,
+        link: `${noAccountFrontendURL}?cid=${companyId}`,
+      });
     }
   } else if (requestStatus === STATUSES.PENDING) {
     body = await pendingEmail({
@@ -106,7 +92,11 @@ export async function sendRelevantEmail(request) {
       companyId,
     });
   } else {
-    body = await noDataEmail(request.date, request.companyId);
+    body = await noDataEmail({
+      user: request,
+      companyId,
+      date: createdAt,
+    });
   }
 
   if (!body || (isOptional && !shouldSendOptionalEmails)) {
@@ -132,7 +122,13 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
     return;
   }
 
-  const {requestId, status, error} = CosmosUpdateRequestStatusOK.parse(message);
+  const {
+    requestId,
+    status,
+    error,
+    downloadURL,
+    txDetails,
+  } = CosmosUpdateRequestStatusOK.parse(message);
   let request = await getRequest(requestId);
   if (!request) {
     log.error(`No request found with requestId ${requestId}`);
@@ -151,7 +147,11 @@ export default async function updateRequest(message, {accept, reject}, {log}) {
     request = await updateUserColumn(requestId, 'error', error);
   }
 
-  await sendRelevantEmail(request);
+  await sendRelevantEmail({
+    ...request,
+    downloadURL,
+    txDetails,
+  });
 
   accept();
 }

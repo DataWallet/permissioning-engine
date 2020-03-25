@@ -1,21 +1,11 @@
 import pickBy from 'lodash/pickBy';
 import {send} from '@datawallet/bus-stop';
 import {NewRequest} from '@datawallet/bus-stop/lib/messages/request';
-import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
+import {STATUSES} from '@datawallet/constants/cosmos';
 import {withTransaction} from '@datawallet/common/node/postgres/query';
 import {CONFIRMED} from '@datawallet/common/shared/request-service-statuses';
 
 import {getUser, updateUserColumn} from '../models/user';
-import getPublicData from '../helpers/company-data';
-import {doNotSellEmail} from '../helpers/templates';
-import sendEmail from '../helpers/email';
-
-async function sendRequestSuccessfulEmail({companyId, email}) {
-  const publicData = await getPublicData(companyId);
-  const subject = `Your do not sell request to ${publicData.name} has been received successfully`;
-  const body = await doNotSellEmail({companyId});
-  await sendEmail({to: email, subject, body});
-}
 
 function isFullyConfirmed(user) {
   const areEmailsConfirmed = user.emails.every(e => e.status === CONFIRMED);
@@ -59,14 +49,6 @@ export default async function startLookupProcess(req, res) {
   await withTransaction(query =>
     Promise.all([updateUserColumn(userId, 'status', CONFIRMED, query)]),
   );
-
-  if (user.requestType === ACTIONS.DO_NOT_SELL) {
-    const email = user.emails[0].id;
-    await sendRequestSuccessfulEmail({
-      companyId: user.companyId,
-      email,
-    });
-  }
 
   const payload = {
     dataPointGroupIds: ['*'],
