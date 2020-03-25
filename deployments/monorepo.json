@@ -144,6 +144,16 @@
       "source": ".",
       "buildArgs": {},
       "Dockerfile": "deployments/health-lambda.Dockerfile"
+    },
+    {
+      "name": "tf_domain_rewriter",
+      "source": ".",
+      "bucketPrefix": "northvirginia-lambda",
+      "buildArgs": {},
+      "Dockerfile": "deployments/domain-rewriter-lambda.Dockerfile",
+      "edgeConfig": {
+        "cacheAliasSubDomains": ["permission-settings", "requests"]
+      }
     }
   ]
 }
