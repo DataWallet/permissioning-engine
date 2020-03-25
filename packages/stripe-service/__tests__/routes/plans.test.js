@@ -42,6 +42,7 @@ test.serial('updatePlanForCustomer w/ payment method', async t => {
   t.deepEqual(update.getCall(0).args[1], {
     cancel_at_period_end: true,
     default_payment_method: paymentMethod.id,
+    trial_end: 'now',
   });
   t.deepEqual(scheduleUpdate.getCall(0).args[0], {
     customer: 'customer-id-123',
