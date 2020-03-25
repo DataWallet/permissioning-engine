@@ -3,7 +3,9 @@ import {join, resolve} from 'path';
 import debugConfig from 'debug';
 
 import createExpressApp from '@datawallet/common/node/service-base';
+import corsMultiLevelSubdomain from '@datawallet/common/node/cors-multi-level-subdomain';
 import {FRONT_END_URL} from '@datawallet/constants/urls';
+import {isDev} from '@datawallet/constants/environment';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 
 import {setDebugNamespace} from '@datawallet/common/node/postgres/query';
@@ -26,7 +28,7 @@ const repositoryMiddleware = repositoryMiddlewareFactory();
 createExpressApp({
   serviceName,
   port: config.port,
-  frontendURL: FRONT_END_URL,
+  frontendURL: isDev ? FRONT_END_URL : corsMultiLevelSubdomain(FRONT_END_URL),
   postgres: {
     migrationsDir: resolve(join(__dirname, 'database', 'migrations')),
     schemaName: config.postgresSchema,

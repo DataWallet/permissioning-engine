@@ -10,6 +10,7 @@ import {
   findByUserId,
   updatePersonalization,
   updateSettings,
+  updateCustomSubdomain,
 } from '../models/company';
 import {getAllByCompany} from '../models/third-party-credentials';
 import {aws} from '../config';
@@ -73,6 +74,14 @@ router
 
     sendEvent(EVENTS.account_settings_fields_modified, {userId: req.user.id});
 
+    res.status(200).json(newCompany);
+  })
+  .put('/custom-subdomain', async (req, res) => {
+    const {
+      user: {companyId},
+      body: {customSubdomain},
+    } = req;
+    const newCompany = await updateCustomSubdomain(companyId, customSubdomain);
     res.status(200).json(newCompany);
   })
   .post('/upload-asset', async (req, res) => {

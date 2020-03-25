@@ -3,8 +3,10 @@ import {resolve, join} from 'path';
 import debugConfig from 'debug';
 import {Router} from 'express';
 
-import {NO_ACCOUNT_FRONT_END_URL as frontendURL} from '@datawallet/constants/urls';
+import {NO_ACCOUNT_FRONT_END_URL} from '@datawallet/constants/urls';
+import {isDev} from '@datawallet/constants/environment';
 import createExpressApp from '@datawallet/common/node/service-base';
+import corsMultiLevelSubdomain from '@datawallet/common/node/cors-multi-level-subdomain';
 import TOPICS from '@datawallet/bus-stop/lib/topics';
 
 import {setDebugNamespace} from '@datawallet/common/node/postgres/query';
@@ -23,7 +25,6 @@ import {updateRequest as handleUpdateRequest} from './handlers';
 const serviceName = 'request-service';
 const log = debugConfig(`${serviceName}:index`);
 setDebugNamespace(serviceName);
-
 createExpressApp({
   serviceName,
   port,
@@ -31,8 +32,9 @@ createExpressApp({
     migrationsDir: resolve(join(__dirname, 'database', 'migrations')),
     schemaName: postgresSchema,
   },
-  frontendURL,
-
+  frontendURL: isDev
+    ? NO_ACCOUNT_FRONT_END_URL
+    : corsMultiLevelSubdomain(NO_ACCOUNT_FRONT_END_URL),
   busMessagesHandlers: {
     [TOPICS.COSMOS_UPDATE_REQUEST_STATUS_OK]: handleUpdateRequest,
   },
