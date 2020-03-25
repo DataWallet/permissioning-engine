@@ -14,6 +14,7 @@ import Form from './form';
 export default function AccountSettings({
   form,
   companyName,
+  customSubdomain,
   onInputChange,
   onSubmit,
   fetching,
@@ -55,6 +56,7 @@ export default function AccountSettings({
             </Box>
             <Form
               companyName={companyName}
+              customSubdomain={customSubdomain}
               {...form}
               onInputChange={onInputChange}
               fetching={fetching}
@@ -70,6 +72,7 @@ export default function AccountSettings({
 
 AccountSettings.defaultProps = {
   companyName: '',
+  customSubdomain: '',
   highlightedSection: null,
 };
 
@@ -90,5 +93,6 @@ AccountSettings.propTypes = {
   }).isRequired,
   fetching: PropTypes.bool.isRequired,
   companyName: PropTypes.string,
+  customSubdomain: PropTypes.string,
   highlightedSection: PropTypes.string,
 };

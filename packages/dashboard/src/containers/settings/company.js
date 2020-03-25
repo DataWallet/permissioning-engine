@@ -7,7 +7,12 @@ import Notification from '../../state/notifications';
 
 function CompanyProfile() {
   const {state} = useLocation();
-  const {company, editSettings, fetching} = Company.useContainer();
+  const {
+    company,
+    editSettings,
+    editCustomSubdomain,
+    fetching,
+  } = Company.useContainer();
   const {notify} = Notification.useContainer();
   const [form, setForm] = useState({
     phone: '',
@@ -20,11 +25,15 @@ function CompanyProfile() {
     email: '',
     helpUrl: '',
     privacyUrl: '',
+    customSubdomain: '',
   });
 
   useEffect(() => {
     if (company) {
-      setForm(company.settings);
+      setForm({
+        ...company.settings,
+        customSubdomain: company.customSubdomain,
+      });
     }
   }, [company]);
 
@@ -34,11 +43,14 @@ function CompanyProfile() {
   }, []);
 
   const onSubmit = useCallback(async () => {
-    await editSettings({
-      settings: {...form, name: company.name, id: company.id},
-    });
-    notify({message: 'Company settings updated successfully!'});
-  }, [company, editSettings, form, notify]);
+    await Promise.all([
+      editSettings({
+        settings: {...form, name: company.name, id: company.id},
+      }),
+      editCustomSubdomain({customSubdomain: form.customSubdomain}),
+    ]);
+    await notify({message: 'Company settings updated successfully!'});
+  }, [company, editSettings, editCustomSubdomain, form, notify]);
 
   return (
     <AccountSettings

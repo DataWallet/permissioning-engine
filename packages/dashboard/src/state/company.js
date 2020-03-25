@@ -151,6 +151,30 @@ export function useCompany() {
     [company, fetch],
   );
 
+  const editCustomSubdomain = useCallback(
+    async ({customSubdomain}) => {
+      setFetching(true);
+      try {
+        const response = await fetch(`/companies/custom-subdomain`, {
+          method: 'PUT',
+          body: JSON.stringify({customSubdomain}),
+        });
+        const result = await response.json();
+        if (response.ok) {
+          setCompany(companyState => ({
+            ...companyState,
+            customSubdomain,
+          }));
+        } else {
+          throw new Error(result);
+        }
+      } finally {
+        setFetching(false);
+      }
+    },
+    [fetch],
+  );
+
   const removeApiSettings = useCallback(
     async ({provider, action}) => {
       try {
@@ -177,6 +201,7 @@ export function useCompany() {
     savingApiSettings,
     editPersonalization,
     editSettings,
+    editCustomSubdomain,
     addPaymentMethod,
   };
 }

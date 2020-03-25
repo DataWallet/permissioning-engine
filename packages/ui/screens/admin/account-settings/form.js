@@ -54,6 +54,7 @@ export default function Form({
   onInputChange,
   fetching,
   highlightedSection,
+  customSubdomain,
 }) {
   return (
     <Box gap="large" pad={{vertical: 'medium'}}>
@@ -74,6 +75,14 @@ export default function Form({
           name="companyName"
           disabled
           onChange={onInputChange}
+        />
+        <FormField
+          placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.customSubomain}
+          value={customSubdomain}
+          name="customSubdomain"
+          disabled={fetching}
+          onChange={onInputChange}
+          flex="grow"
         />
         <FormField
           placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.homePageUrl}
@@ -251,6 +260,7 @@ export default function Form({
 
 Form.defaultProps = {
   companyName: '',
+  customSubdomain: '',
   phone: '',
   serviceHours: '',
   address: '',
@@ -266,6 +276,7 @@ Form.defaultProps = {
 
 Form.propTypes = {
   companyName: PropTypes.string,
+  customSubdomain: PropTypes.string,
   phone: PropTypes.string,
   serviceHours: PropTypes.string,
   address: PropTypes.string,
