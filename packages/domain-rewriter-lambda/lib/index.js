@@ -1,10 +1,16 @@
 const fetch = require('node-fetch');
 const querystring = require('querystring');
 
+// lerna creates bundles that are too big to be used with Lambda@Edge. We don't
+// `lerna bootstrap` (ie. have @datawallet/constants in our dependencies) and rely
+// on node to find the right package.
+// eslint-disable-next-line
+const {ADMIN_SERVICE_SUBDOMAIN} = require('@datawallet/constants/urls');
+
 function fetchCompanyIdFromCustomSubDomain(customSubDomain, domain) {
   return fetch
     .default(
-      `https://admin-backend.${domain}.com/unprotected/company/${customSubDomain}`,
+      `https://${ADMIN_SERVICE_SUBDOMAIN}.${domain}.com/unprotected/company/${customSubDomain}`,
     )
     .then(x => x.json());
 }

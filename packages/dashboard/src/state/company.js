@@ -161,10 +161,7 @@ export function useCompany() {
         });
         const result = await response.json();
         if (response.ok) {
-          setCompany(companyState => ({
-            ...companyState,
-            customSubdomain,
-          }));
+          setCompany(result);
         } else {
           const {error} = result;
           throw new Error(error);
