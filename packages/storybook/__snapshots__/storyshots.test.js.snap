@@ -12854,6 +12854,43 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
                     />
                     <div
+                      className="StyledBox-sc-13pk1d4-0 jmYunQ"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 koruWX"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 koruWX"
+                          style={
+                            Object {
+                              "position": "relative",
+                            }
+                          }
+                        >
+                          <span
+                            className="sc-kvZOFW jgsDnS"
+                            disabled={false}
+                            value=""
+                          >
+                            Custom subdomain
+                          </span>
+                          <input
+                            autoComplete={null}
+                            className="sc-hqyNC iYesct"
+                            disabled={false}
+                            name="customSubdomain"
+                            onChange={[Function]}
+                            readOnly={false}
+                            type="text"
+                            value=""
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                    />
+                    <div
                       className="StyledBox-sc-13pk1d4-0 bmeXHp"
                       style={
                         Object {
@@ -13360,6 +13397,43 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                         type="text"
                         value="My Super Company"
                       />
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                    />
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 jmYunQ"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 koruWX"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 koruWX"
+                          style={
+                            Object {
+                              "position": "relative",
+                            }
+                          }
+                        >
+                          <span
+                            className="sc-kvZOFW bOuaUS"
+                            disabled={true}
+                            value=""
+                          >
+                            Custom subdomain
+                          </span>
+                          <input
+                            autoComplete={null}
+                            className="sc-hqyNC ffaQlh"
+                            disabled={true}
+                            name="customSubdomain"
+                            onChange={[Function]}
+                            readOnly={false}
+                            type="text"
+                            value=""
+                          />
+                        </div>
+                      </div>
                     </div>
                     <div
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
@@ -13876,6 +13950,43 @@ exports[`Storyshots Screens/Admin/Account settings Form - Highlighted 1`] = `
                       className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
                     />
                     <div
+                      className="StyledBox-sc-13pk1d4-0 jmYunQ"
+                    >
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 koruWX"
+                      >
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 koruWX"
+                          style={
+                            Object {
+                              "position": "relative",
+                            }
+                          }
+                        >
+                          <span
+                            className="sc-kvZOFW jgsDnS"
+                            disabled={false}
+                            value=""
+                          >
+                            Custom subdomain
+                          </span>
+                          <input
+                            autoComplete={null}
+                            className="sc-hqyNC iYesct"
+                            disabled={false}
+                            name="customSubdomain"
+                            onChange={[Function]}
+                            readOnly={false}
+                            type="text"
+                            value=""
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                    />
+                    <div
                       className="StyledBox-sc-13pk1d4-0 bmeXHp"
                       style={
                         Object {
@@ -14322,7 +14433,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Bank 1`
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-gojNiO jWZglD"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-daURTG dcxrVU"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -14427,13 +14538,13 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Bank 1`
                                   className="StyledBox-sc-13pk1d4-0 gbgAIG"
                                 >
                                   <div
-                                    className="sc-cQFLBn fqkKUn"
+                                    className="sc-gojNiO NbPfs"
                                   >
                                     <div
                                       className="StyledBox-sc-13pk1d4-0 elrPwP"
                                     >
                                       <div
-                                        className="sc-exAgwC jEgUyr"
+                                        className="sc-cQFLBn jdsXgp"
                                       >
                                         <span
                                           className="StyledText-sc-1sadyjn-0 lfTHnm"
@@ -14626,7 +14737,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Card 1`
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-gojNiO jWZglD"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-daURTG dcxrVU"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -14731,13 +14842,13 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Card 1`
                                   className="StyledBox-sc-13pk1d4-0 gbgAIG"
                                 >
                                   <div
-                                    className="sc-cQFLBn fqkKUn"
+                                    className="sc-gojNiO NbPfs"
                                   >
                                     <div
                                       className="StyledBox-sc-13pk1d4-0 elrPwP"
                                     >
                                       <div
-                                        className="sc-exAgwC jEgUyr"
+                                        className="sc-cQFLBn jdsXgp"
                                       >
                                         <span
                                           className="StyledText-sc-1sadyjn-0 lfTHnm"
@@ -14930,7 +15041,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Not aut
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-gojNiO jWZglD"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-daURTG dcxrVU"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -15035,13 +15146,13 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Not aut
                                   className="StyledBox-sc-13pk1d4-0 gbgAIG"
                                 >
                                   <div
-                                    className="sc-cQFLBn fqkKUn"
+                                    className="sc-gojNiO NbPfs"
                                   >
                                     <div
                                       className="StyledBox-sc-13pk1d4-0 elrPwP"
                                     >
                                       <div
-                                        className="sc-exAgwC jEgUyr"
+                                        className="sc-cQFLBn jdsXgp"
                                       >
                                         <span
                                           className="StyledText-sc-1sadyjn-0 lfTHnm"
@@ -15058,7 +15169,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Not aut
                                     className="StyledBox-sc-13pk1d4-0 elrPwP"
                                   >
                                     <div
-                                      className="sc-exAgwC jEgUyr"
+                                      className="sc-cQFLBn jdsXgp"
                                     >
                                       <span
                                         className="StyledText-sc-1sadyjn-0 lfTHnm"
@@ -15270,7 +15381,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Trial 1
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-gojNiO jWZglD"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-daURTG dcxrVU"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -15375,13 +15486,13 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Trial 1
                                   className="StyledBox-sc-13pk1d4-0 gbgAIG"
                                 >
                                   <div
-                                    className="sc-cQFLBn fqkKUn"
+                                    className="sc-gojNiO NbPfs"
                                   >
                                     <div
                                       className="StyledBox-sc-13pk1d4-0 elrPwP"
                                     >
                                       <div
-                                        className="sc-exAgwC jEgUyr"
+                                        className="sc-cQFLBn jdsXgp"
                                       >
                                         <span
                                           className="StyledText-sc-1sadyjn-0 lfTHnm"
@@ -15581,7 +15692,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Trial E
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-gojNiO jWZglD"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-daURTG dcxrVU"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -15686,13 +15797,13 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Trial E
                                   className="StyledBox-sc-13pk1d4-0 gbgAIG"
                                 >
                                   <div
-                                    className="sc-cQFLBn gFBGRT"
+                                    className="sc-gojNiO hzDFti"
                                   >
                                     <div
                                       className="StyledBox-sc-13pk1d4-0 elrPwP"
                                     >
                                       <div
-                                        className="sc-exAgwC jEgUyr"
+                                        className="sc-cQFLBn jdsXgp"
                                       >
                                         <span
                                           className="StyledText-sc-1sadyjn-0 lfTHnm"
@@ -15892,7 +16003,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - With sc
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-gojNiO jWZglD"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-daURTG dcxrVU"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -16000,7 +16111,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - With sc
                                     className="StyledBox-sc-13pk1d4-0 elrPwP"
                                   >
                                     <div
-                                      className="sc-exAgwC jEgUyr"
+                                      className="sc-cQFLBn jdsXgp"
                                     >
                                       <span
                                         className="StyledText-sc-1sadyjn-0 lfTHnm"
@@ -16089,13 +16200,13 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - With sc
                                   className="StyledBox-sc-13pk1d4-0 gbgAIG"
                                 >
                                   <div
-                                    className="sc-cQFLBn fqkKUn"
+                                    className="sc-gojNiO NbPfs"
                                   >
                                     <div
                                       className="StyledBox-sc-13pk1d4-0 elrPwP"
                                     >
                                       <div
-                                        className="sc-exAgwC jEgUyr"
+                                        className="sc-cQFLBn jdsXgp"
                                       >
                                         <span
                                           className="StyledText-sc-1sadyjn-0 lfTHnm"
@@ -16112,7 +16223,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - With sc
                                     className="StyledBox-sc-13pk1d4-0 elrPwP"
                                   >
                                     <div
-                                      className="sc-exAgwC jEgUyr"
+                                      className="sc-cQFLBn jdsXgp"
                                     >
                                       <span
                                         className="StyledText-sc-1sadyjn-0 lfTHnm"
@@ -16324,7 +16435,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active subscription - Not aut
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-gojNiO jWZglD"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-daURTG dcxrVU"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -16429,13 +16540,13 @@ exports[`Storyshots Screens/Admin/Billing settings Active subscription - Not aut
                                   className="StyledBox-sc-13pk1d4-0 gbgAIG"
                                 >
                                   <div
-                                    className="sc-cQFLBn fqkKUn"
+                                    className="sc-gojNiO NbPfs"
                                   >
                                     <div
                                       className="StyledBox-sc-13pk1d4-0 elrPwP"
                                     >
                                       <div
-                                        className="sc-exAgwC jEgUyr"
+                                        className="sc-cQFLBn jdsXgp"
                                       >
                                         <span
                                           className="StyledText-sc-1sadyjn-0 lfTHnm"
@@ -16452,7 +16563,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active subscription - Not aut
                                     className="StyledBox-sc-13pk1d4-0 elrPwP"
                                   >
                                     <div
-                                      className="sc-exAgwC jEgUyr"
+                                      className="sc-cQFLBn jdsXgp"
                                     >
                                       <span
                                         className="StyledText-sc-1sadyjn-0 lfTHnm"
@@ -16624,7 +16735,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active subscription - Read-on
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-gojNiO jWZglD"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-daURTG dcxrVU"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -16729,13 +16840,13 @@ exports[`Storyshots Screens/Admin/Billing settings Active subscription - Read-on
                                   className="StyledBox-sc-13pk1d4-0 gbgAIG"
                                 >
                                   <div
-                                    className="sc-cQFLBn fqkKUn"
+                                    className="sc-gojNiO NbPfs"
                                   >
                                     <div
                                       className="StyledBox-sc-13pk1d4-0 elrPwP"
                                     >
                                       <div
-                                        className="sc-exAgwC jEgUyr"
+                                        className="sc-cQFLBn jdsXgp"
                                       >
                                         <span
                                           className="StyledText-sc-1sadyjn-0 lfTHnm"
@@ -16888,7 +16999,7 @@ exports[`Storyshots Screens/Admin/Billing settings Active subscription - Trial -
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-gojNiO jWZglD"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-daURTG dcxrVU"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -16993,13 +17104,13 @@ exports[`Storyshots Screens/Admin/Billing settings Active subscription - Trial -
                                   className="StyledBox-sc-13pk1d4-0 gbgAIG"
                                 >
                                   <div
-                                    className="sc-cQFLBn fqkKUn"
+                                    className="sc-gojNiO NbPfs"
                                   >
                                     <div
                                       className="StyledBox-sc-13pk1d4-0 elrPwP"
                                     >
                                       <div
-                                        className="sc-exAgwC jEgUyr"
+                                        className="sc-cQFLBn jdsXgp"
                                       >
                                         <span
                                           className="StyledText-sc-1sadyjn-0 lfTHnm"
@@ -17176,7 +17287,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - Empty 1`] = `
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-gojNiO jWZglD"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-daURTG dcxrVU"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -17360,7 +17471,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - Not allowed 1`] = `
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-gojNiO jWZglD"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-daURTG dcxrVU"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -17548,7 +17659,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - With invoices 1`] =
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-gojNiO jWZglD"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-daURTG dcxrVU"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -18078,7 +18189,7 @@ exports[`Storyshots Screens/Admin/Billing settings No active subscription - Read
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-gojNiO jWZglD"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-daURTG dcxrVU"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -18262,7 +18373,7 @@ exports[`Storyshots Screens/Admin/Billing settings No active subscription 1`] = 
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-gojNiO jWZglD"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-daURTG dcxrVU"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -18485,7 +18596,7 @@ exports[`Storyshots Screens/Admin/Billing settings Subscription - Not allowed 1`
                 className="StyledBox-sc-13pk1d4-0 erfBAH"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-gojNiO jWZglD"
+                  className="StyledBox-sc-13pk1d4-0 koruWX sc-frDJqD sc-daURTG dcxrVU"
                 >
                   <div
                     className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -34598,7 +34709,7 @@ exports[`Storyshots Screens/Data Upload Empty - Uploading 1`] = `
               >
                 <svg
                   aria-label="Update"
-                  className="StyledIcon-ofa7kd-0 UtMuI sc-daURTG lmUHcM"
+                  className="StyledIcon-ofa7kd-0 UtMuI sc-bXGyLb kSWJfl"
                   viewBox="0 0 24 24"
                 >
                   <path
