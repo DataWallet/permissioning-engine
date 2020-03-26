@@ -54,8 +54,10 @@ export async function confirmEmail({user, link, companyId}) {
     getLogoImage(companyId),
     getPublicData(companyId),
     getEmailTemplateFromS3({
-      Key: `permissioning-engine/no-account-flow/${TEMPLATES.confirm_primary}`,
+      fileName: TEMPLATES.confirm_primary,
+      directory: 'no-account-flow',
       awsCredentials,
+      companyId,
     }),
   ]);
 
@@ -83,8 +85,10 @@ export async function dataEmail({user, link, date, companyId, requestType}) {
     getLogoImage(companyId),
     getPublicData(companyId),
     getEmailTemplateFromS3({
-      Key: `permissioning-engine/no-account-flow/${templateName}`,
+      fileName: templateName,
+      directory: 'no-account-flow',
       awsCredentials,
+      companyId,
     }),
   ]);
 
@@ -108,8 +112,10 @@ export async function noDataEmail({user, date, companyId}) {
     getLogoImage(companyId),
     getPublicData(companyId),
     getEmailTemplateFromS3({
-      Key: `permissioning-engine/no-account-flow/${TEMPLATES.data_not_found}`,
+      fileName: TEMPLATES.data_not_found,
+      directory: 'no-account-flow',
       awsCredentials,
+      companyId,
     }),
   ]);
 
@@ -131,8 +137,10 @@ export async function errorEmail({user, link, date, companyId}) {
     getLogoImage(companyId),
     getPublicData(companyId),
     getEmailTemplateFromS3({
-      Key: `permissioning-engine/no-account-flow/${TEMPLATES.error}`,
+      fileName: TEMPLATES.error,
+      directory: 'no-account-flow',
       awsCredentials,
+      companyId,
     }),
   ]);
 
@@ -155,8 +163,10 @@ export async function pendingEmail({user, date, companyId}) {
     getLogoImage(companyId),
     getPublicData(companyId),
     getEmailTemplateFromS3({
-      Key: `permissioning-engine/no-account-flow/${TEMPLATES.pending}`,
+      fileName: TEMPLATES.pending,
+      directory: 'no-account-flow',
       awsCredentials,
+      companyId,
     }),
   ]);
 
@@ -178,8 +188,10 @@ export async function continueFormEmail({user, link, date, companyId}) {
     getLogoImage(companyId),
     getPublicData(companyId),
     getEmailTemplateFromS3({
-      Key: `permissioning-engine/no-account-flow/${TEMPLATES.resume}`,
+      fileName: TEMPLATES.resume,
+      directory: 'no-account-flow',
       awsCredentials,
+      companyId,
     }),
   ]);
 
@@ -198,8 +210,10 @@ export async function doNotSellAcknowledgedEmail({companyId, date}) {
     getLogoImage(companyId),
     getPublicData(companyId),
     getEmailTemplateFromS3({
-      Key: `permissioning-engine/no-account-flow/${TEMPLATES.do_not_sell_acknowledged}`,
+      fileName: TEMPLATES.do_not_sell_acknowledged,
+      directory: 'no-account-flow',
       awsCredentials,
+      companyId,
     }),
   ]);
 
@@ -220,8 +234,10 @@ export async function doNotSellErrorEmail({companyId, date, link, error}) {
     getLogoImage(companyId),
     getPublicData(companyId),
     getEmailTemplateFromS3({
-      Key: `permissioning-engine/no-account-flow/${TEMPLATES.do_not_sell_error}`,
+      fileName: TEMPLATES.do_not_sell_error,
+      directory: 'no-account-flow',
       awsCredentials,
+      companyId,
     }),
   ]);
 

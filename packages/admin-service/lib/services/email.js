@@ -86,9 +86,12 @@ export default async function sendEmail(
     return Promise.resolve();
   }
 
-  const Key = `permissioning-engine/admin/${TEMPLATES[type]}`;
   const html = replaceTemplate(
-    await getEmailTemplateFromS3({Key, awsCredentials}),
+    await getEmailTemplateFromS3({
+      awsCredentials,
+      fileName: TEMPLATES[type],
+      directory: 'admin',
+    }),
     data,
   );
 
