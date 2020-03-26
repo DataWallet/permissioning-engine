@@ -17,6 +17,7 @@ const UpgradeModal = ({onDismiss, redirect}) => {
       }}
       onConfirm={() => {
         redirect('/settings/billing/subscription');
+        onDismiss();
       }}
       onClose={onDismiss}
       confirmText="Upgrade"

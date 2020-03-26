@@ -160,36 +160,39 @@ export default function SubscriptionRow({
                   ),
                   onClick: onUpdatePaymentMethod,
                 },
-                isActive && {
-                  id: 'update-tier',
-                  label: (
-                    <FormattedText
-                      id="billing.subscription.update-tier"
-                      defaultMessage="Update tier"
-                    />
-                  ),
-                  onClick: onUpdateTier,
-                },
+                isActive &&
+                  !scheduledUpdate && {
+                    id: 'update-plan',
+                    label: (
+                      <FormattedText
+                        id="billing.subscription.update-plan"
+                        defaultMessage="Update plan"
+                      />
+                    ),
+                    onClick: onUpdateTier,
+                  },
                 {
                   id: 'cancel',
                   label: (
                     <FormattedText
-                      color={isAutoRenewed || !isActive ? 'alert' : undefined}
+                      color={
+                        isAutoRenewed && !scheduledUpdate ? 'alert' : undefined
+                      }
                       id={
                         // eslint-disable-next-line no-nested-ternary
-                        isAutoRenewed || !isActive
-                          ? 'billing.subscriptions.cancel'
-                          : scheduledUpdate
+                        scheduledUpdate
                           ? 'billing.subscriptions.discard-changes'
+                          : isAutoRenewed
+                          ? 'billing.subscriptions.cancel'
                           : 'billing.subscriptions.resume'
                       }
                       defaultMessage={
                         // eslint-disable-next-line no-nested-ternary
-                        isAutoRenewed || !isActive
-                          ? 'Cancel'
-                          : scheduledUpdate
-                          ? 'Discard changes'
-                          : 'Resume'
+                        scheduledUpdate
+                          ? 'Cancel scheduled change'
+                          : isAutoRenewed
+                          ? 'Cancel renewal'
+                          : 'Auto-renew plan'
                       }
                     />
                   ),

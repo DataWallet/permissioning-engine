@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import PropTypes from 'prop-types';
-import {Box} from 'grommet';
+import {Box, Markdown} from 'grommet';
 import ConfirmModal from '../../../modals/confirm';
 import FormattedText from '../../../components/formatted-text';
 
@@ -8,6 +8,8 @@ export default function CancelSubscriptionModal({
   onDismiss,
   onConfirm,
   endDate,
+  planName,
+  planPeriod,
 }) {
   const [removing, setRemoving] = useState(false);
   return (
@@ -32,10 +34,13 @@ export default function CancelSubscriptionModal({
       renderBody={() => (
         <FormattedText
           id="cancel-subscription-modal-body"
-          defaultMessage="By canceling your renewal, you will lose access to Datawallet Compliance on {endDate}."
+          defaultMessage="By canceling your renewal, you will lose access to **Datawallet Compliance {planName} {planPeriod}** starting {endDate}."
           values={{
             endDate,
+            planName,
+            planPeriod,
           }}
+          as={Markdown}
         />
       )}
       confirmText="Confirm"
@@ -48,4 +53,6 @@ CancelSubscriptionModal.propTypes = {
   onDismiss: PropTypes.func.isRequired,
   onConfirm: PropTypes.func.isRequired,
   endDate: PropTypes.string.isRequired,
+  planName: PropTypes.string.isRequired,
+  planPeriod: PropTypes.string.isRequired,
 };

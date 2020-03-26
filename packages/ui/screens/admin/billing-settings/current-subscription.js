@@ -3,6 +3,7 @@ import * as R from 'ramda';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import format from 'date-fns/format';
+import capitalize from 'lodash/capitalize';
 import FormattedText from '../../../components/formatted-text';
 import {
   PlanProp,
@@ -17,6 +18,7 @@ import Button from '../../../components/button';
 import Spinner from '../../../components/spinner';
 import CancelSubscriptionModal from './cancel-subscription-modal';
 import ResumeSubscriptionModal from './resume-subscription-renewal-modal';
+import DiscardSubscriptionChangesModal from './discard-subscription-changes-modal';
 import SubscriptionRow from '../../../components/dashboard/subscription-row';
 
 function Empty({onNewSubscription, isUserAllowedToEdit, plans}) {
@@ -93,6 +95,10 @@ function Active({
   const [
     showResumeSubscriptionModal,
     setShowResumeSubscriptionModal,
+  ] = useState(false);
+  const [
+    showDiscardSubscriptionChangesModal,
+    setShowDiscardSubscriptionChangesModal,
   ] = useState(false);
 
   let currentPlan = Object.entries(plans).find(
@@ -176,8 +182,11 @@ function Active({
                     }
               }
               onCancel={() =>
+                // eslint-disable-next-line no-nested-ternary
                 isAutoRenewed
                   ? setShowDeleteSubscriptionModal(true)
+                  : scheduledSubscription
+                  ? setShowDiscardSubscriptionChangesModal(true)
                   : setShowResumeSubscriptionModal(true)
               }
               onUpdateTier={() =>
@@ -243,6 +252,8 @@ function Active({
       {showDeleteSubscriptionModal && (
         <CancelSubscriptionModal
           endDate={nextDateStr}
+          planName={capitalize(planName)}
+          planPeriod={capitalize(planPeriod)}
           onDismiss={() => setShowDeleteSubscriptionModal(false)}
           onConfirm={async () => {
             await onCancelSubscriptionRenewal();
@@ -257,9 +268,28 @@ function Active({
           price={
             planPeriod === 'yearly' ? plan.monthlyCost * 12 : plan.monthlyCost
           }
+          planName={capitalize(planName)}
+          planPeriod={capitalize(planPeriod)}
           onConfirm={async () => {
             await onResumeAutoRenewal();
             setShowResumeSubscriptionModal(false);
+          }}
+        />
+      )}
+      {showDiscardSubscriptionChangesModal && (
+        <DiscardSubscriptionChangesModal
+          switchDate={nextDateStr}
+          onDismiss={() => setShowDiscardSubscriptionChangesModal(false)}
+          price={
+            planPeriod === 'yearly' ? plan.monthlyCost * 12 : plan.monthlyCost
+          }
+          planName={capitalize(planName)}
+          planPeriod={capitalize(planPeriod)}
+          scheduledPlanName={capitalize(scheduledPlan.name)}
+          scheduledPlanPeriod={capitalize(scheduledPlan.period)}
+          onConfirm={async () => {
+            await onResumeAutoRenewal();
+            setShowDiscardSubscriptionChangesModal(false);
           }}
         />
       )}
