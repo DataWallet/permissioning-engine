@@ -1,7 +1,7 @@
 import React, {useState, useEffect, Suspense} from 'react';
 import {Route, useParams, useHistory} from 'react-router-dom';
 import {Box, Tabs} from 'grommet';
-import {shape, string} from 'prop-types';
+import {shape, string, func} from 'prop-types';
 import clamp from 'lodash/clamp';
 import capitalize from 'lodash/capitalize';
 import {PLAN_IDS, getTierFromPlanId} from '@datawallet/constants/ccpa';
@@ -16,7 +16,14 @@ import CCPASnippet from './snippet';
 import Credentials from './credentials';
 import UpgradeModal from '../../../modals/dashboard/upgrade';
 
-function Body({company, planId}) {
+function Body({
+  company,
+  planId,
+  customSubdomain,
+  onCustomSubdomainChange,
+  onCustomSubdomainSave,
+  savingCustomSubdomain,
+}) {
   const params = useParams();
   const {push: redirect} = useHistory();
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
@@ -79,7 +86,14 @@ function Body({company, planId}) {
                     <Route
                       path="/settings/developers/snippet"
                       render={() => (
-                        <CCPASnippet company={company} planId={planId} />
+                        <CCPASnippet
+                          company={company}
+                          planId={planId}
+                          customSubdomain={customSubdomain}
+                          onCustomSubdomainChange={onCustomSubdomainChange}
+                          onCustomSubdomainSave={onCustomSubdomainSave}
+                          savingCustomSubdomain={savingCustomSubdomain}
+                        />
                       )}
                     />
                     <Route
@@ -109,6 +123,10 @@ function Body({company, planId}) {
 Body.defaultProps = {
   company: null,
   planId: null,
+  customSubdomain: '',
+  onCustomSubdomainChange: () => {},
+  onCustomSubdomainSave: () => {},
+  savingCustomSubdomain: () => {},
 };
 
 Body.propTypes = {
@@ -116,9 +134,20 @@ Body.propTypes = {
   company: shape({
     id: string,
   }),
+  customSubdomain: string,
+  onCustomSubdomainChange: func,
+  onCustomSubdomainSave: func,
+  savingCustomSubdomain: func,
 };
 
-function Developers({company, planId}) {
+function Developers({
+  company,
+  planId,
+  customSubdomain,
+  onCustomSubdomainChange,
+  onCustomSubdomainSave,
+  savingCustomSubdomain,
+}) {
   return (
     <Content>
       <RoundedBox
@@ -141,7 +170,16 @@ function Developers({company, planId}) {
             />
           </Box>
         )}
-        render={() => <Body company={company} planId={planId} />}
+        render={() => (
+          <Body
+            company={company}
+            planId={planId}
+            customSubdomain={customSubdomain}
+            onCustomSubdomainChange={onCustomSubdomainChange}
+            onCustomSubdomainSave={onCustomSubdomainSave}
+            savingCustomSubdomain={savingCustomSubdomain}
+          />
+        )}
       />
     </Content>
   );
