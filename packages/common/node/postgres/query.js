@@ -59,6 +59,7 @@ export async function withTransaction(callback) {
     return returnValue;
   } catch (e) {
     debug(JSON.stringify(queries, null, 2));
+    debug(e);
     await client.query(`ROLLBACK`);
     e.stack = stack;
     throw e;
