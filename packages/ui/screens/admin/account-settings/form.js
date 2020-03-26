@@ -2,8 +2,12 @@ import React, {useMemo} from 'react';
 import PropTypes from 'prop-types';
 import isURL from 'validator/lib/isURL';
 import isEmail from 'validator/lib/isEmail';
-import {Box} from 'grommet';
+import {Box, Text} from 'grommet';
 import styled, {keyframes, css} from 'styled-components';
+import {
+  NO_ACCOUNT_FRONT_END_URL,
+  FRONT_END_URL,
+} from '@datawallet/constants/urls';
 import FormattedText from '../../../components/formatted-text';
 import FormField from '../../../components/form-field';
 import {COMPANY_SETTINGS_KEY_LABEL_MAP} from '../versions/constants';
@@ -39,6 +43,11 @@ const HighlighteableBox = styled(Box)`
   ${p => (p.highlighted ? animationFragment : '')};
 `;
 
+const UrlLabel = styled.span`
+  color: ${p => p.theme.global.colors['dark-3']};
+  font-size: 13px;
+`;
+
 export default function Form({
   companyName,
   homePageUrl,
@@ -56,6 +65,26 @@ export default function Form({
   highlightedSection,
   customSubdomain,
 }) {
+  let frontEndUrls = null;
+  if (customSubdomain) {
+    frontEndUrls = [
+      {
+        url: FRONT_END_URL,
+        label: 'With account flow',
+      },
+      {
+        url: NO_ACCOUNT_FRONT_END_URL,
+        label: 'No account flow',
+      },
+    ].map(({url, label}) => {
+      const urlObject = new URL(url);
+      return {
+        url: `${urlObject.protocol}//${customSubdomain}.${urlObject.host}`,
+        label,
+      };
+    });
+  }
+
   return (
     <Box gap="large" pad={{vertical: 'medium'}}>
       <HighlighteableBox
@@ -76,14 +105,26 @@ export default function Form({
           disabled
           onChange={onInputChange}
         />
-        <FormField
-          placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.customSubomain}
-          value={customSubdomain}
-          name="customSubdomain"
-          disabled={fetching}
-          onChange={onInputChange}
-          flex="grow"
-        />
+        <Box direction="row" gap="small">
+          <FormField
+            placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.customSubomain}
+            value={customSubdomain}
+            name="customSubdomain"
+            disabled={fetching}
+            onChange={onInputChange}
+            // flex="grow"
+          />
+          {frontEndUrls && (
+            <Box justify="center">
+              {frontEndUrls.map(({url, label}) => (
+                <Box>
+                  <UrlLabel>{label}</UrlLabel>
+                  <Text>{url}</Text>
+                </Box>
+              ))}
+            </Box>
+          )}
+        </Box>
         <FormField
           placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.homePageUrl}
           value={homePageUrl}
