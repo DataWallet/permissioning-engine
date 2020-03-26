@@ -25,6 +25,8 @@ const awsCredentials = isLive
       secretAccessKey: aws.secretAccessKey,
     };
 
+const DUPLICATE_KEY_ERROR = '23505';
+
 const router = Router();
 router
   .use(jwtAuthenticate)
@@ -81,8 +83,22 @@ router
       user: {companyId},
       body: {customSubdomain},
     } = req;
-    const newCompany = await updateCustomSubdomain(companyId, customSubdomain);
-    res.status(200).json(newCompany);
+
+    try {
+      const newCompany = await updateCustomSubdomain(
+        companyId,
+        customSubdomain,
+      );
+      res.status(200).json(newCompany);
+    } catch (e) {
+      if (e.code === DUPLICATE_KEY_ERROR) {
+        res.status(400).json({
+          error: 'Custom subdomain already in use by another organization',
+        });
+        return;
+      }
+      throw e;
+    }
   })
   .post('/upload-asset', async (req, res) => {
     const SIGNED_URL_EXPIRY = 600; // 10 minutes

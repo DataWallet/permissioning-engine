@@ -166,7 +166,8 @@ export function useCompany() {
             customSubdomain,
           }));
         } else {
-          throw new Error(result);
+          const {error} = result;
+          throw new Error(error);
         }
       } finally {
         setFetching(false);

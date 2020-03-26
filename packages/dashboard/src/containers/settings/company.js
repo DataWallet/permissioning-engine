@@ -43,13 +43,20 @@ function CompanyProfile() {
   }, []);
 
   const onSubmit = useCallback(async () => {
-    await Promise.all([
-      editSettings({
-        settings: {...form, name: company.name, id: company.id},
-      }),
-      editCustomSubdomain({customSubdomain: form.customSubdomain}),
-    ]);
-    await notify({message: 'Company settings updated successfully!'});
+    try {
+      await Promise.all([
+        editSettings({
+          settings: {...form, name: company.name, id: company.id},
+        }),
+        editCustomSubdomain({customSubdomain: form.customSubdomain}),
+      ]);
+      await notify({message: 'Company settings updated successfully!'});
+    } catch (e) {
+      await notify({
+        message: e.message,
+        type: 'ALERT',
+      });
+    }
   }, [company, editSettings, editCustomSubdomain, form, notify]);
 
   return (

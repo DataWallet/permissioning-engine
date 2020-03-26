@@ -106,16 +106,32 @@ export default function Form({
           onChange={onInputChange}
         />
         <Box direction="row" gap="small">
-          <FormField
-            placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.customSubomain}
-            value={customSubdomain}
-            name="customSubdomain"
-            disabled={fetching}
-            onChange={onInputChange}
-            // flex="grow"
-          />
+          <Box>
+            <FormField
+              placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.customSubomain}
+              value={customSubdomain}
+              name="customSubdomain"
+              disabled={fetching}
+              onChange={onInputChange}
+              error={useMemo(() => {
+                if (!customSubdomain) {
+                  return null;
+                }
+
+                if (
+                  customSubdomain.indexOf('.') !== -1 ||
+                  frontEndUrls.some(({url}) => !isURL(url))
+                ) {
+                  return 'Invalid subdomain';
+                }
+
+                return null;
+              }, [customSubdomain, frontEndUrls])}
+            />
+          </Box>
+
           {frontEndUrls && (
-            <Box justify="center">
+            <Box justify="start">
               {frontEndUrls.map(({url, label}) => (
                 <Box>
                   <UrlLabel>{label}</UrlLabel>
