@@ -20,6 +20,7 @@ function CompanyProfile() {
     email: '',
     helpUrl: '',
     privacyUrl: '',
+    customSubdomain: '',
   });
 
   useEffect(() => {
@@ -34,10 +35,17 @@ function CompanyProfile() {
   }, []);
 
   const onSubmit = useCallback(async () => {
-    await editSettings({
-      settings: {...form, name: company.name, id: company.id},
-    });
-    notify({message: 'Company settings updated successfully!'});
+    try {
+      await editSettings({
+        settings: {...form, name: company.name, id: company.id},
+      });
+      await notify({message: 'Company settings updated successfully!'});
+    } catch (e) {
+      await notify({
+        message: e.message,
+        type: 'ALERT',
+      });
+    }
   }, [company, editSettings, form, notify]);
 
   return (

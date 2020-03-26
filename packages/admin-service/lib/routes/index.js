@@ -14,6 +14,7 @@ import DataDisplayOrder from './data-display-order';
 import webhooks from './webhooks';
 import drafts from './drafts';
 import BusinessCategories from './business-categories';
+import unprotected from './unprotected';
 
 export {
   activity,
@@ -30,4 +31,5 @@ export {
   DataSources as data_sources,
   DataDisplayOrder as data_display_order,
   webhooks,
+  unprotected,
 };

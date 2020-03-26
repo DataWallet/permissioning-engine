@@ -21932,6 +21932,86 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
                           className="StyledBox-sc-13pk1d4-0 emWtyS"
                         >
                           <div
+                            className="StyledBox-sc-13pk1d4-0 koruWX"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 irECXs"
+                            >
+                              To have more easily identifyable URLs for your user, you may set-up a custom subdomain.
+                            </span>
+                            <div
+                              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                            />
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 eQTSO"
+                            >
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 bmeXHp"
+                              >
+                                <div
+                                  className="StyledBox-sc-13pk1d4-0 koruWX"
+                                  style={
+                                    Object {
+                                      "position": "relative",
+                                    }
+                                  }
+                                >
+                                  <span
+                                    className="sc-kvZOFW bOuaUS"
+                                    disabled={[Function]}
+                                    value=""
+                                  >
+                                    Custom subdomain
+                                  </span>
+                                  <input
+                                    autoComplete={null}
+                                    className="sc-hqyNC ffaQlh"
+                                    disabled={[Function]}
+                                    name="customSubdomain"
+                                    onChange={[Function]}
+                                    readOnly={false}
+                                    type="text"
+                                    value=""
+                                  />
+                                </div>
+                              </div>
+                              <div
+                                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                              />
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 koruWX"
+                              >
+                                <div
+                                  className="StyledBox-sc-13pk1d4-0 sOjUK sc-bwzfXH ewewua"
+                                  disabled={true}
+                                  tabIndex="-1"
+                                >
+                                  <button
+                                    className="StyledButton-sc-323bzc-0 fCUNQi sc-bdVaJa kmMYJA"
+                                    disabled={true}
+                                    href={null}
+                                    onBlur={[Function]}
+                                    onFocus={[Function]}
+                                    onMouseOut={[Function]}
+                                    onMouseOver={[Function]}
+                                    rel={null}
+                                    target={null}
+                                    type="button"
+                                  >
+                                    <span
+                                      className="StyledText-sc-1sadyjn-0 kimWb"
+                                    >
+                                      Save
+                                    </span>
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dJdOcH"
+                          />
+                          <div
                             className="StyledBox-sc-13pk1d4-0 bnvJhB"
                           >
                             <div
@@ -22530,6 +22610,86 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                         <div
                           className="StyledBox-sc-13pk1d4-0 emWtyS"
                         >
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 koruWX"
+                          >
+                            <span
+                              className="StyledText-sc-1sadyjn-0 irECXs"
+                            >
+                              To have more easily identifyable URLs for your user, you may set-up a custom subdomain.
+                            </span>
+                            <div
+                              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                            />
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 eQTSO"
+                            >
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 bmeXHp"
+                              >
+                                <div
+                                  className="StyledBox-sc-13pk1d4-0 koruWX"
+                                  style={
+                                    Object {
+                                      "position": "relative",
+                                    }
+                                  }
+                                >
+                                  <span
+                                    className="sc-kvZOFW bOuaUS"
+                                    disabled={[Function]}
+                                    value=""
+                                  >
+                                    Custom subdomain
+                                  </span>
+                                  <input
+                                    autoComplete={null}
+                                    className="sc-hqyNC ffaQlh"
+                                    disabled={[Function]}
+                                    name="customSubdomain"
+                                    onChange={[Function]}
+                                    readOnly={false}
+                                    type="text"
+                                    value=""
+                                  />
+                                </div>
+                              </div>
+                              <div
+                                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 gsVkee"
+                              />
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 koruWX"
+                              >
+                                <div
+                                  className="StyledBox-sc-13pk1d4-0 sOjUK sc-bwzfXH ewewua"
+                                  disabled={true}
+                                  tabIndex="-1"
+                                >
+                                  <button
+                                    className="StyledButton-sc-323bzc-0 fCUNQi sc-bdVaJa kmMYJA"
+                                    disabled={true}
+                                    href={null}
+                                    onBlur={[Function]}
+                                    onFocus={[Function]}
+                                    onMouseOut={[Function]}
+                                    onMouseOver={[Function]}
+                                    rel={null}
+                                    target={null}
+                                    type="button"
+                                  >
+                                    <span
+                                      className="StyledText-sc-1sadyjn-0 kimWb"
+                                    >
+                                      Save
+                                    </span>
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dJdOcH"
+                          />
                           <div
                             className="StyledBox-sc-13pk1d4-0 bnvJhB"
                           >

@@ -44,6 +44,8 @@ createExpressApp({
   .then(app => {
     app.use(xmlParser());
 
+    app.use('/unprotected', routes.unprotected);
+
     const PGSessionStore = pgSession(session);
     app.use(
       session({
@@ -59,9 +61,11 @@ createExpressApp({
       }),
     );
 
-    Object.keys(routes).forEach(routeName => {
-      app.use(`/${routeName}`, routes[routeName]);
-    });
+    Object.keys(routes)
+      .filter(x => x !== 'unprotected')
+      .forEach(routeName => {
+        app.use(`/${routeName}`, routes[routeName]);
+      });
   })
   .catch(err => {
     log(err);

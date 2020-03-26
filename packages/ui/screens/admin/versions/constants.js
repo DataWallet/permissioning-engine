@@ -8,6 +8,7 @@ export const DIFF_BOX_TYPES = {
 
 export const COMPANY_SETTINGS_KEY_LABEL_MAP = {
   name: 'Company name',
+  customSubomain: 'Custom subdomain',
   homePageUrl: 'Home page',
   phone: 'Customer contact phone',
   serviceHours: 'Customer service hours',

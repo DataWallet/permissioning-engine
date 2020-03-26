@@ -55,10 +55,11 @@ export const BLOCKCHAIN_EXPLORER_URL = buildWellKnownURL(
   'explorer',
 );
 
+export const ADMIN_SERVICE_SUBDOMAIN = 'admin-backend';
 export const ADMIN_SERVICE_URL = buildWellKnownURL(
   'ADMIN_SERVICE_URL',
   5001,
-  'admin-backend',
+  ADMIN_SERVICE_SUBDOMAIN,
 );
 
 export const STRIPE_SERVICE_URL = buildWellKnownURL(

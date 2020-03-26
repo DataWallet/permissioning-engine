@@ -1,16 +1,24 @@
-import React from 'react';
+import React, {useMemo} from 'react';
 import {Link} from 'react-router-dom';
 import {Box, Text} from 'grommet';
-import {shape, string} from 'prop-types';
+import {shape, string, func} from 'prop-types';
 import hljs from 'highlight.js';
 import 'highlight.js/styles/github.css';
 
-import {DOMAIN, NO_ACCOUNT_FRONT_END_URL} from '@datawallet/constants/urls';
+import {
+  DOMAIN,
+  NO_ACCOUNT_FRONT_END_URL,
+  FRONT_END_URL,
+} from '@datawallet/constants/urls';
 import {PLAN_IDS, getTierFromPlanId} from '@datawallet/constants/ccpa';
 
+import isURL from 'validator/lib/isURL';
 import FormattedText from '../../../components/formatted-text';
 import {HighlightedCodeSnippet} from '../../../components/code-snippet';
 import ClipboardField from '../../../components/clipboard';
+import FormField from '../../../components/form-field';
+import {COMPANY_SETTINGS_KEY_LABEL_MAP} from '../versions/constants';
+import Button from '../../../components/button';
 
 function integrationSnippet(companyId) {
   return hljs.highlight(
@@ -85,13 +93,97 @@ dwSDK('launch', jwt, optionalIntent);`,
   ).value;
 }
 
-function CCPASnippet({company, planId}) {
+const URLS = [
+  {
+    url: FRONT_END_URL,
+    label: 'With account flow',
+    id: 'with-account',
+  },
+  {
+    url: NO_ACCOUNT_FRONT_END_URL,
+    label: 'No account flow',
+    id: 'no-account',
+  },
+];
+
+function CCPASnippet({
+  company,
+  planId,
+  customSubdomain,
+  onCustomSubdomainChange,
+  onCustomSubdomainSave,
+  savingCustomSubdomain,
+}) {
   const {id: companyId} = company || {};
-  const doNotSellFlowUrl = `${NO_ACCOUNT_FRONT_END_URL}/sale?cid=${companyId}`;
-  const dsrFlowUrl = `${NO_ACCOUNT_FRONT_END_URL}?cid=${companyId}`;
+  const frontEndUrls = useMemo(
+    () =>
+      !customSubdomain
+        ? URLS
+        : URLS.map(({url, ...rest}) => {
+            const urlObject = new URL(url);
+            return {
+              url: `${urlObject.protocol}//${customSubdomain}.${urlObject.host}`,
+              ...rest,
+            };
+          }),
+    [customSubdomain],
+  );
+
+  const customSubdomainError = useMemo(() => {
+    if (!customSubdomain) {
+      return null;
+    }
+
+    if (customSubdomain.indexOf('.') !== -1) {
+      return 'Custom subdomain cannot contain dots';
+    }
+    if (frontEndUrls.some(({url}) => !isURL(url))) {
+      return 'Invalid URL';
+    }
+
+    return null;
+  }, [customSubdomain, frontEndUrls]);
+
+  const doNotSellFlowUrl = `${
+    frontEndUrls.find(x => x.id === 'no-account').url
+  }${customSubdomain ? '/sale' : `/sale?cid=${companyId}`}`;
+
+  const dsrFlowUrl = `${frontEndUrls.find(x => x.id === 'no-account').url}${
+    customSubdomain ? '' : `?cid=${companyId}`
+  }`;
 
   return (
     <Box pad={{horizontal: 'large', vertical: 'large'}} gap="large">
+      <Box gap="medium">
+        <FormattedText
+          id="settings.developers.custom-subdomain"
+          defaultMessage="To have more easily identifyable URLs for your user, you may set-up a custom subdomain."
+        />
+        <Box direction="row" gap="small" align="center">
+          <Box flex="grow">
+            <FormField
+              placeholder={COMPANY_SETTINGS_KEY_LABEL_MAP.customSubomain}
+              value={customSubdomain}
+              name="customSubdomain"
+              disabled={savingCustomSubdomain}
+              onChange={evt => onCustomSubdomainChange(evt.target.value)}
+              error={customSubdomainError}
+            />
+          </Box>
+          <Box>
+            <Button
+              plain
+              disabled={
+                !customSubdomain ||
+                savingCustomSubdomain ||
+                customSubdomainError
+              }
+              label={<Text color="primary">Save</Text>}
+              onClick={onCustomSubdomainSave}
+            />
+          </Box>
+        </Box>
+      </Box>
       <Box direction="row" justify="between">
         <Box gap="medium">
           <Box>
@@ -194,6 +286,10 @@ function CCPASnippet({company, planId}) {
 CCPASnippet.defaultProps = {
   planId: null,
   company: null,
+  customSubdomain: '',
+  onCustomSubdomainChange: () => {},
+  onCustomSubdomainSave: () => {},
+  savingCustomSubdomain: () => {},
 };
 
 CCPASnippet.propTypes = {
@@ -201,6 +297,10 @@ CCPASnippet.propTypes = {
   company: shape({
     id: string,
   }),
+  customSubdomain: string,
+  onCustomSubdomainChange: func,
+  onCustomSubdomainSave: func,
+  savingCustomSubdomain: func,
 };
 
 export default CCPASnippet;

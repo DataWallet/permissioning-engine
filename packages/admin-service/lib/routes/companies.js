@@ -10,6 +10,7 @@ import {
   findByUserId,
   updatePersonalization,
   updateSettings,
+  updateCustomSubdomain,
 } from '../models/company';
 import {getAllByCompany} from '../models/third-party-credentials';
 import {aws} from '../config';
@@ -23,6 +24,8 @@ const awsCredentials = isLive
       accessKeyId: aws.accessKeyId,
       secretAccessKey: aws.secretAccessKey,
     };
+
+const DUPLICATE_KEY_ERROR = '23505';
 
 const router = Router();
 router
@@ -74,6 +77,28 @@ router
     sendEvent(EVENTS.account_settings_fields_modified, {userId: req.user.id});
 
     res.status(200).json(newCompany);
+  })
+  .put('/custom-subdomain', async (req, res) => {
+    const {
+      user: {companyId},
+      body: {customSubdomain},
+    } = req;
+
+    try {
+      const newCompany = await updateCustomSubdomain(
+        companyId,
+        customSubdomain,
+      );
+      res.status(200).json(newCompany);
+    } catch (e) {
+      if (e.code === DUPLICATE_KEY_ERROR) {
+        res.status(400).json({
+          error: 'Custom subdomain already in use by another organization',
+        });
+        return;
+      }
+      throw e;
+    }
   })
   .post('/upload-asset', async (req, res) => {
     const SIGNED_URL_EXPIRY = 600; // 10 minutes
