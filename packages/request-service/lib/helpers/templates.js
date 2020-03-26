@@ -3,6 +3,7 @@ import {addMonths} from 'date-fns';
 import {isLive} from '@datawallet/constants/environment';
 import getEmailTemplateFromS3 from '@datawallet/common/node/aws/get-s3-email-template';
 import replaceTemplate from '@datawallet/common/utils/replace-email-template';
+import {NO_ACCOUNT_FRONT_END_URL} from '@datawallet/constants/urls';
 import getPublicData from './company-data';
 import {getLogoImage} from './company-personalization';
 import {aws} from '../config';
@@ -22,7 +23,6 @@ const TEMPLATES = {
   data_not_found: 'no-data-found.html',
   pending: 'pending.html',
   resume: 'resume-request.html',
-  do_not_sell: 'do-not-sell.html',
   do_not_sell_acknowledged: 'do-not-sell-acknowledged.html',
   do_not_sell_error: 'do-not-sell-error.html',
 };
@@ -67,6 +67,7 @@ export async function confirmEmail({user, link, companyId}) {
       companyName: info.name,
       userfullName: userToFullName(user),
       link,
+      noAccountFlowUrl: `${NO_ACCOUNT_FRONT_END_URL}?cid=${companyId}`,
     },
     shouldIgnoreMissingUserfullName,
   );
@@ -190,27 +191,6 @@ export async function continueFormEmail({user, link, date, companyId}) {
     start: format(date, DATE_FORMAT),
     link,
   });
-}
-
-export async function doNotSellEmail({companyId}) {
-  const [logo, info, template] = await Promise.all([
-    getLogoImage(companyId),
-    getPublicData(companyId),
-    getEmailTemplateFromS3({
-      Key: `permissioning-engine/no-account-flow/${TEMPLATES.do_not_sell}`,
-      awsCredentials,
-    }),
-  ]);
-
-  return replaceTemplate(
-    template,
-    {
-      companyUrl: info.homePageUrl,
-      companyLogoUrl: logo,
-      companyName: info.name,
-    },
-    shouldIgnoreMissingUserfullName,
-  );
 }
 
 export async function doNotSellAcknowledgedEmail({companyId, date}) {
