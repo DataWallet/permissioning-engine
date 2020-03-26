@@ -1,4 +1,4 @@
-import {isDev} from '@datawallet/constants/environment';
+import {isProduction} from '@datawallet/constants/environment';
 
 /**
  * @template {{id: string}} T
@@ -10,7 +10,7 @@ export default async function getPaginatedStripeData(getterFactory) {
   let result;
 
   while (!result || result.has_more) {
-    if (isDev) {
+    if (!isProduction) {
       // prevent running into rate-limits when developing
       // eslint-disable-next-line no-await-in-loop
       await new Promise(resolve => setTimeout(resolve, 1000));

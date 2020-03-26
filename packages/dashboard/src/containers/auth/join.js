@@ -42,7 +42,6 @@ export default function Join() {
             token: inviteToken,
             name: info.name,
           });
-          redirect('/login');
           notify({
             message:
               'Your account was created successfully. You will now be automatically logged in.',
@@ -61,7 +60,6 @@ export default function Join() {
       passwordRepeat,
       onJoinWithToken,
       inviteToken,
-      redirect,
       notify,
       login,
     ],
@@ -84,7 +82,6 @@ export default function Join() {
     <JoinScreen
       companyName={info.companyName}
       onButtonClick={onButtonClick}
-      onBackToLoginClick={() => redirect('/login')}
       email={info.email}
       newPassword={newPassword}
       onChangeNewPassword={setNewPassword}

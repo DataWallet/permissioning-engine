@@ -1,6 +1,6 @@
 import {S3} from 'aws-sdk';
-import {EMAIL_TEMPLATE_BUCKET} from '@datawallet/constants/urls';
-
+import {EMAIL_TEMPLATE_BUCKET as Bucket} from '@datawallet/constants/urls';
+import getS3FileInfo from './get-s3-file-info';
 /**
  *
  * @param {{
@@ -8,26 +8,58 @@ import {EMAIL_TEMPLATE_BUCKET} from '@datawallet/constants/urls';
  *   accessKeyId: string
  *   secretAccessKey: string
  * }
- * Key: string
+ * directory: string
+ * fileName: string
+ * companyId?: string
  * }} param0
  */
-export default async function getEmailTemplateFromS3({awsCredentials, Key}) {
+export default async function getEmailTemplateFromS3({
+  awsCredentials,
+  directory,
+  fileName,
+  companyId = null,
+}) {
   const s3 = new S3({
     region: 'eu-central-1',
-    params: {Bucket: EMAIL_TEMPLATE_BUCKET},
+    params: {Bucket},
     sslEnabled: true,
     ...(awsCredentials || {}),
   });
 
-  try {
-    const file = await s3
-      .getObject({
-        Key,
-        Bucket: EMAIL_TEMPLATE_BUCKET,
+  const monorepoDirectory = 'permissioning-engine';
+  const KeyWithCompanyId = companyId
+    ? `${monorepoDirectory}/${directory}/${companyId}/${fileName}`
+    : null;
+  const KeyDefault = `${monorepoDirectory}/${directory}/${companyId}/${fileName}`;
+
+  const companySpecificTemplate = companyId
+    ? await getS3FileInfo({
+        awsCredentials,
+        Key: KeyWithCompanyId,
+        Bucket,
       })
-      .promise();
-    return file.Body.toString();
-  } catch (e) {
-    throw new Error('File not found');
+    : null;
+
+  if (!companySpecificTemplate) {
+    const defaultTemplate = await getS3FileInfo({
+      awsCredentials,
+      Key: KeyDefault,
+      Bucket,
+    });
+
+    if (!defaultTemplate) {
+      throw new Error(
+        `File not found with key=${KeyWithCompanyId} or key=${KeyDefault}`,
+      );
+    }
   }
+
+  const Key = companySpecificTemplate ? KeyWithCompanyId : KeyDefault;
+  const file = await s3
+    .getObject({
+      Key,
+      Bucket,
+    })
+    .promise();
+  return file.Body.toString();
 }
