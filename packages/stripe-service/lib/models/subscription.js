@@ -142,7 +142,6 @@ async function findByCompanyId({companyId}, query = defaultQuery) {
       ORDER BY s.current_period_end ASC`,
     [companyId],
   );
-  console.log(result.rows);
 
   return fromRow(result.rows[0]);
 }
