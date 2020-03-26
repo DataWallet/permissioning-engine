@@ -8,7 +8,6 @@ RUN apk --no-cache add zip curl && \
 WORKDIR /usr/src/app
 
 COPY ./packages/domain-rewriter-lambda ./packages/domain-rewriter-lambda
-COPY ./packages/constants ./packages/constants
 
 RUN cd ./packages/domain-rewriter-lambda \
   && yarn \

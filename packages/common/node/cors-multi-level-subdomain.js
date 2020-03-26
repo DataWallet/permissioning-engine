@@ -1,14 +1,14 @@
 import {parse as parseUrl} from 'url';
 
 /**
- * Configures cors to allow one additional level of subdomain.
+ * Configures cors to allow one additional levels of subdomains.
  *
  * For example passing 'https://example.com' would allow requests
  * from 'https://*.example.com' as well
  */
 export default root => {
   const {host} = parseUrl(root);
-  const allowedOrigins = [root, `https://*.${host}`];
+  const originRegex = new RegExp(`https://(.+)?${host}`);
 
   return (origin, callback) => {
     if (!origin) {
@@ -16,8 +16,8 @@ export default root => {
       return;
     }
 
-    const matches = allowedOrigins.some(o => o === origin);
-    if (matches) {
+    const match = origin.match(originRegex);
+    if (match) {
       callback(null, true);
       return;
     }
