@@ -166,17 +166,19 @@ export default async function createExpressApp({
     });
   }
 
-  app.use(
-    cors({
-      origin: frontendURL,
-    }),
-  );
-  app.options(
-    '*',
-    cors({
-      origin: frontendURL,
-    }),
-  );
+  if (frontendURL) {
+    app.use(
+      cors({
+        origin: frontendURL,
+      }),
+    );
+    app.options(
+      '*',
+      cors({
+        origin: frontendURL,
+      }),
+    );
+  }
 
   app.get('/', (req, res) => res.status(200).send());
   app.use(errorHandler(log));

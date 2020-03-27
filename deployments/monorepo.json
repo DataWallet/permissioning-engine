@@ -79,6 +79,12 @@
       "bucketPrefix": "permissioning-engine-storybook",
       "buildDirectory": "./packages/storybook/.build",
       "buildCommand": "npm run --prefix ./packages/storybook build"
+    },
+    {
+      "type": "website",
+      "bucketPrefix": "secure-execution-iframe",
+      "buildDirectory": "./packages/secure-execution-iframe/dist",
+      "buildCommand": "npm run --prefix ./packages/secure-execution-iframe build"
     }
   ],
   "services": [
