@@ -162,6 +162,12 @@ function config(_companyId) {
 }
 
 async function makeRemoteChoice(token, publicIds, optIn) {
+  console.log(
+    `[${NAMESPACE}][info]: REMOTE_CHOICE settings ${optIn}`,
+    publicIds.length,
+    'items',
+  );
+
   const iframe = document.createElement('iframe');
   iframe.style.display = 'none';
   const uuid = uuidV4();
@@ -171,6 +177,8 @@ async function makeRemoteChoice(token, publicIds, optIn) {
 
   return new Promise((resolve, reject) => {
     window.addEventListener('message', event => {
+      console.log('sdk receiving', event);
+
       if (event.origin !== SECURE_EXECUTION_IFRAME_URL) {
         return;
       }
@@ -191,16 +199,22 @@ async function makeRemoteChoice(token, publicIds, optIn) {
       }
 
       document.body.removeChild(iframe);
+      console.log(`[${NAMESPACE}][info]: REMOTE_CHOICE response`, error);
 
       if (error) reject(error);
       else resolve();
     });
 
     iframe.onload = function onLoad() {
+      console.log('iframe onload posting message', SECURE_EXECUTION_IFRAME_URL);
       iframe.contentWindow.postMessage(
         {remoteChoice: {id: uuid, payload: [token, publicIds, optIn]}},
         SECURE_EXECUTION_IFRAME_URL,
       );
+    };
+
+    iframe.onerror = function(e) {
+      console.log('iframe on error', e);
     };
 
     document.body.appendChild(iframe);

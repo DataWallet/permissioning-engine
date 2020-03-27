@@ -432,7 +432,7 @@
       window._dwSDK = window._dwSDK || [];
 
       function dwSDK() {
-        _dwSDK.push(arguments);
+        return _dwSDK.push(arguments);
       }
       dwSDK('config', '962618f9-8d12-4647-9cac-3314eb7eb257');
 
@@ -463,14 +463,19 @@
           }),
         }).then(x => x.json());
 
-        await dwSDK(
-          'remoteChoice',
-          token,
-          ['1c29119c-94cc-4300-9c0d-185236cd969f'],
-          checked,
-        );
+        try {
+          await dwSDK(
+            'remoteChoice',
+            token,
+            ['1c29119c-94cc-4300-9c0d-185236cd969f'],
+            checked,
+          );
+          console.log('worked')
+        } catch (e) {
+          console.log('didnt work', e)
+        }
 
-        window.location = `${window.location.origin}/profile?id_token=${token}#datawallet-open/home`;
+        // window.location = `${window.location.origin}/profile?id_token=${token}#datawallet-open/home`;
         return false;
       };
     </script>

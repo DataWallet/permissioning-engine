@@ -58,7 +58,7 @@ const bob = css`
   }
 `;
 
-module.exports = {
+exports = {
   css: bob,
   className: 'dw--bob',
 };

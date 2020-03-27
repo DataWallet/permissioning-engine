@@ -1,7 +1,12 @@
 import jsonwebtoken from 'jsonwebtoken';
 import {BACK_END_URL} from '@datawallet/constants/urls';
 
+function log(companyId, ...rest) {
+  console.log(`[${companyId}][info]:`, ...rest);
+}
+
 window.addEventListener('message', async event => {
+  console.log('iframe receiving', event);
   const {data} = event;
   if (!data || typeof data !== 'object') {
     return;
@@ -17,8 +22,9 @@ window.addEventListener('message', async event => {
     payload: [token, publicIds, optIn],
   } = remoteChoice;
 
-  const {sub: userId} = jsonwebtoken.decode(token);
+  const {sub: userId, iss: companyId} = jsonwebtoken.decode(token);
   const path = optIn ? 'opt-in-to-use-cases' : 'opt-out-from-use-cases';
+  log(companyId, path, publicIds);
 
   const response = await fetch(`${BACK_END_URL}/choices/${userId}/${path}`, {
     method: 'POST',
@@ -30,12 +36,12 @@ window.addEventListener('message', async event => {
   });
 
   if (!response.ok) {
-    window.parent.postMessage(
-      {remoteChoice: {id, error: await response.json()}},
-      event.origin,
-    );
+    const error = await response.json();
+    log(companyId, error);
+    window.parent.postMessage({remoteChoice: {id, error}}, event.origin);
     return;
   }
 
+  log(companyId, 'success');
   window.parent.postMessage({remoteChoice: {id}}, event.origin);
 });
