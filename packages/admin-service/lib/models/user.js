@@ -41,7 +41,7 @@ const user = row => {
     companyId: row.company_id,
     resetPwdToken: row.reset_pwd_token,
     resetPwdExp: row.reset_pwd_exp ? new Date(row.reset_pwd_exp) : null,
-    pending: Boolean(row.confirm_token),
+    pending: !row.activated_at,
     role: getRoleName(row.permissions || []),
     permissions: row.permissions || [],
     confirmToken: row.confirm_token,
