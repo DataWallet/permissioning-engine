@@ -4,6 +4,8 @@ import {isUpgrade} from '@datawallet/constants/ccpa';
 import Plan from '../models/plan';
 import {stripe} from '../config';
 import Subscription from '../models/subscription';
+import PaymentMethod from '../models/payment-method';
+import Source from '../models/source';
 
 async function releaseScheduledUpdates({customerId}) {
   const {data: existingSchedules} = await stripe.subscriptionSchedules.list({
@@ -59,6 +61,7 @@ export async function updatePlanForCustomer({
   } else if (paymentMethod) {
     updatePayload.default_payment_method = paymentMethod.id;
   }
+  const oldSubscription = await Subscription.findById(subscriptionId);
 
   // if the user changes their payment method but not the plan id:
   if (oldPlanId === newPlan.id) {
@@ -68,8 +71,22 @@ export async function updatePlanForCustomer({
     return;
   }
 
+  const [previousPaymentMethods, previousSources] = await Promise.all([
+    PaymentMethod.findByStripeCustomerId({
+      stripeCustomerId: oldSubscription.stripeCustomerId,
+    }),
+    Source.findByStripeCustomerId({
+      stripeCustomerId: oldSubscription.stripeCustomerId,
+    }),
+  ]);
+
+  const shouldUpgradeImmediately =
+    oldSubscription.status === 'trialing' ||
+    (!previousPaymentMethods.length && !previousSources.length);
+
+  // if switching from trial
   // if upgrading plans (Eg: essentials -> pro), update immediately
-  if (isUpgrade(oldPlanId, newPlan.id)) {
+  if (shouldUpgradeImmediately || isUpgrade(oldPlanId, newPlan.id)) {
     const {items} = await stripe.subscriptions.retrieve(subscriptionId, {
       expand: ['items'],
     });
@@ -83,7 +100,6 @@ export async function updatePlanForCustomer({
 
   // otherwise, schedule the update for the period end to avoid "owing" money
   // to the customer.
-  const oldSubscription = await Subscription.findById(subscriptionId);
   const switchPeriodTs =
     oldSubscription.status === 'trialing'
       ? 'now'
