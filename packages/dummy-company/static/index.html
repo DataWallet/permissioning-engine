@@ -463,11 +463,24 @@
           }),
         }).then(x => x.json());
 
+        // get use case id with name "Direct email campaigns"
+        const permissionsBackendUrl = window.location.hostname === 'localhost'
+          ? 'http://localhost:5000'
+          : window.location.href.replace('io-autos', 'permissions-backend')
+        const useCases = await fetch(permissionsBackendUrl + '/use-cases', {
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          }
+        }).then(x => x.json())
+        console.log(useCases)
+        const directEmailCampaigns = useCases.find(uc => uc.name === 'Direct email campaigns')
+
         try {
           await dwSDK(
             'remoteChoice',
             token,
-            ['1c29119c-94cc-4300-9c0d-185236cd969f'],
+            [directEmailCampaigns.publicId],
             checked,
           );
           console.log('worked')
@@ -475,7 +488,7 @@
           console.log('didnt work', e)
         }
 
-        // window.location = `${window.location.origin}/profile?id_token=${token}#datawallet-open/home`;
+        window.location = `${window.location.origin}/profile?id_token=${token}#datawallet-open/home`;
         return false;
       };
     </script>

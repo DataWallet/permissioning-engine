@@ -6,7 +6,6 @@ function log(companyId, ...rest) {
 }
 
 window.addEventListener('message', async event => {
-  console.log('iframe receiving', event);
   const {data} = event;
   if (!data || typeof data !== 'object') {
     return;
