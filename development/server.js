@@ -9,15 +9,15 @@ const DEV_APPS = {
   'permission-settings': {
     port: 1234,
   },
-  // dashboard: {
-  //   port: 1235,
-  // },
-  // 'no-account-app': {
-  //   port: 1236,
-  // },
-  // 'data-upload': {
-  //   port: 1237,
-  // },
+  dashboard: {
+    port: 1235,
+  },
+  'no-account-app': {
+    port: 1236,
+  },
+  'data-upload': {
+    port: 1237,
+  },
   'secure-execution-iframe': {
     port: 1240,
   },

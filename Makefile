@@ -185,12 +185,12 @@ dev-signing-service:
 all-services: deps initialize-database
 	docker-compose up -d
 	yarn lerna run dev --parallel \
-		--scope=@datawallet/permission-settings-service
-		# --scope=@datawallet/signing-service
-		# --scope=@datawallet/data-upload-service \
-		# --scope=@datawallet/admin-service \
-		# --scope=@datawallet/request-service \
-		# --scope=@datawallet/stripe-service
+		--scope=@datawallet/signing-service \
+		--scope=@datawallet/permission-settings-service \
+		--scope=@datawallet/data-upload-service \
+		--scope=@datawallet/admin-service \
+		--scope=@datawallet/request-service \
+		--scope=@datawallet/stripe-service
 
 test-all-builds: deps
 	yarn webpack --config ./webpack.config.prod.js

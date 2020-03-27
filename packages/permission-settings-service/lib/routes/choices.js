@@ -1,9 +1,5 @@
-import debugConfig from 'debug';
-
 import {userChoiceDpgSale, userChoiceUseCase} from '../services/choices';
 import {getByPublicIds} from '../models/use-case';
-
-const log = debugConfig('permission-settings-service:choices');
 
 // TODO: in the POST /:userId/opt-out-from-use-cases and /:userId/opt-in-to-use-cases
 // we should have the same logic as in the handleUserLogin function to stop duplicate

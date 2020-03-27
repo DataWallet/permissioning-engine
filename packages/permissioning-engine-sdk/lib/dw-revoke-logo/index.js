@@ -1,7 +1,7 @@
 import {getContrastingColor} from '../utils/colors';
 import {createStylesheet} from '../utils/html';
 
-const {css, className: bobClassName} = require('./bob.css');
+import {css, className as bobClassName} from './bob.css';
 
 const className = `dw--cc-revoke`;
 const HTML = `
