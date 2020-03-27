@@ -5,6 +5,7 @@ import styled from 'styled-components';
 import {Close} from 'grommet-icons';
 import Button from '../components/button';
 import FormattedText from '../components/formatted-text';
+import AsyncButton from '../components/async-button';
 
 const StyledLayer = styled(Layer)`
   border-radius: 18px;
@@ -30,6 +31,7 @@ const ConfirmModal = ({
   cancelText,
   requiresDoubleConfirm,
   disabled,
+  pending,
   testId,
 }) => {
   const [canClickConfirm, setCanClickConfirm] = useState(
@@ -88,6 +90,7 @@ const ConfirmModal = ({
           <Button
             width="160px"
             outline
+            disabled={pending}
             label={
               <Text color="dark-2" size="large">
                 {cancelText}
@@ -96,11 +99,12 @@ const ConfirmModal = ({
             testId={`${testId}-cancel-btn`}
             onClick={onDismiss}
           />
-          <Button
+          <AsyncButton
             width="160px"
-            disabled={disabled || !canClickConfirm}
+            pending={pending}
+            disabled={pending || disabled || !canClickConfirm}
             onClick={onConfirm}
-            color={requiresDoubleConfirm || alert ? 'white' : undefined}
+            color="light-1"
             background={requiresDoubleConfirm || alert ? 'alert' : 'primary'}
             label={
               <Text color="light-1" size="large">
@@ -122,6 +126,7 @@ ConfirmModal.defaultProps = {
   requiresDoubleConfirm: false,
   alert: false,
   disabled: false,
+  pending: false,
 };
 
 ConfirmModal.propTypes = {
@@ -135,6 +140,7 @@ ConfirmModal.propTypes = {
   requiresDoubleConfirm: PropTypes.bool,
   alert: PropTypes.bool,
   disabled: PropTypes.bool,
+  pending: PropTypes.bool,
   testId: PropTypes.string.isRequired,
 };
 
