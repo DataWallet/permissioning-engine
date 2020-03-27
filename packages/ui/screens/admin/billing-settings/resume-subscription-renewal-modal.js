@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import PropTypes from 'prop-types';
-import {Box} from 'grommet';
+import {Box, Markdown} from 'grommet';
 import ConfirmModal from '../../../modals/confirm';
 import FormattedText from '../../../components/formatted-text';
 
@@ -10,6 +10,8 @@ export default function ResumeSubscriptionRenewalModal({
   onConfirm,
   endDate,
   price,
+  planName,
+  planPeriod,
 }) {
   const [resuming, setResuming] = useState(false);
   return (
@@ -34,11 +36,14 @@ export default function ResumeSubscriptionRenewalModal({
         <FormattedText
           id="resume-subscription-renewal-modal-body"
           // eslint-disable-next-line no-template-curly-in-string
-          defaultMessage="By resuming your subscription renewal, you will be billed for Datawallet Compliance on {endDate} for ${price}."
+          defaultMessage="By resuming your subscription renewal, you will be billed for **Datawallet Compliance {planName} {planPeriod}** on {endDate} for ${price}."
           values={{
             endDate,
             price: formatter.format(price),
+            planName,
+            planPeriod,
           }}
+          as={Markdown}
         />
       )}
       confirmText="Confirm"
@@ -52,4 +57,6 @@ ResumeSubscriptionRenewalModal.propTypes = {
   onConfirm: PropTypes.func.isRequired,
   endDate: PropTypes.string.isRequired,
   price: PropTypes.number.isRequired,
+  planName: PropTypes.string.isRequired,
+  planPeriod: PropTypes.string.isRequired,
 };
