@@ -15,6 +15,7 @@ import Checkout, {
   PAYMENT_TYPES,
 } from '@datawallet/ui/components/dashboard/checkout';
 import {STRIPE_PLAN_IDS} from '@datawallet/constants/ccpa';
+import usePrevious from '@datawallet/ui/hooks/use-previous';
 import Authentication from '../../state/authentication';
 import User from '../../state/user';
 import Company from '../../state/company';
@@ -29,6 +30,7 @@ const byId = R.pipe(R.groupBy(R.prop('id')), R.map(R.head));
 
 function Billing({presentation, onClose}) {
   const params = useParams();
+  const previousTab = usePrevious(params.tab);
   const [plansById, setPlansById] = useState(null);
   const {fetch} = Authentication.useContainer();
   const {user} = User.useContainer();
@@ -75,10 +77,21 @@ function Billing({presentation, onClose}) {
   useEffect(() => {
     if (params.tab === 'history') {
       fetchInvoices();
-    } else {
+    } else if (previousTab !== params.tab) {
       clearInvoices();
+      fetchSubscription();
+      fetchSources();
+      fetchPaymentMethods();
     }
-  }, [clearInvoices, fetchInvoices, params]);
+  }, [
+    clearInvoices,
+    fetchInvoices,
+    fetchPaymentMethods,
+    fetchSources,
+    fetchSubscription,
+    params.tab,
+    previousTab,
+  ]);
 
   const waitAndFetch = useCallback(
     async (timer = 6000) => {
