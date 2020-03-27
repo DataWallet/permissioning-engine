@@ -1,15 +1,14 @@
 import jsonwebtoken from 'jsonwebtoken';
-import {
-  BACK_END_URL,
-  SECURE_EXECUTION_IFRAME_URL,
-} from '@datawallet/constants/urls';
+import {BACK_END_URL} from '@datawallet/constants/urls';
 
 window.addEventListener('message', async event => {
-  const {
-    data: {remoteChoice},
-  } = event;
+  const {data} = event;
+  if (!data || typeof data !== 'object') {
+    return;
+  }
 
-  if (!remoteChoice) {
+  const {remoteChoice} = data;
+  if (!remoteChoice || typeof remoteChoice !== 'object') {
     return;
   }
 
@@ -17,6 +16,7 @@ window.addEventListener('message', async event => {
     id,
     payload: [token, publicIds, optIn],
   } = remoteChoice;
+
   const {sub: userId} = jsonwebtoken.decode(token);
   const path = optIn ? 'opt-in-to-use-cases' : 'opt-out-from-use-cases';
 
@@ -32,7 +32,7 @@ window.addEventListener('message', async event => {
   if (!response.ok) {
     window.parent.postMessage(
       {remoteChoice: {id, error: await response.json()}},
-      SECURE_EXECUTION_IFRAME_URL,
+      event.origin,
     );
     return;
   }

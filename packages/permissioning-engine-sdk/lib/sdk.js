@@ -161,7 +161,7 @@ function config(_companyId) {
     });
 }
 
-async function remoteChoice(token, publicIds, optIn) {
+async function makeRemoteChoice(token, publicIds, optIn) {
   const iframe = document.createElement('iframe');
   iframe.style.display = 'none';
   const uuid = uuidV4();
@@ -175,13 +175,18 @@ async function remoteChoice(token, publicIds, optIn) {
         return;
       }
 
-      const {
-        data: {
-          remoteChoice: {id, error},
-        },
-      } = event;
+      const {data} = event;
+      if (typeof data !== 'object') {
+        return;
+      }
 
-      if (id !== uuid) {
+      const {remoteChoice} = data;
+      if (!remoteChoice || typeof remoteChoice !== 'object') {
+        return;
+      }
+
+      const {id, error} = remoteChoice;
+      if (!id || id !== uuid) {
         return;
       }
 
@@ -207,5 +212,5 @@ export default {
   launch,
   on,
   off,
-  remoteChoice,
+  remoteChoice: makeRemoteChoice,
 };
