@@ -285,8 +285,10 @@ function Active({
           }
           planName={capitalize(planName)}
           planPeriod={capitalize(planPeriod)}
-          scheduledPlanName={capitalize(scheduledPlan.name)}
-          scheduledPlanPeriod={capitalize(scheduledPlan.period)}
+          scheduledPlanName={scheduledPlan && capitalize(scheduledPlan.name)}
+          scheduledPlanPeriod={
+            scheduledPlan && capitalize(scheduledPlan.period)
+          }
           onConfirm={async () => {
             await onResumeAutoRenewal();
             setShowDiscardSubscriptionChangesModal(false);
