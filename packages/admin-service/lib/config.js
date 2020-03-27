@@ -2,6 +2,10 @@ import {readFileSync} from 'fs';
 import {resolve, join} from 'path';
 import dotenv from 'dotenv';
 import {isTest, isDev} from '@datawallet/constants/environment';
+import {
+  NO_ACCOUNT_FRONT_END_URL,
+  FRONT_END_URL,
+} from '@datawallet/constants/urls';
 
 if (isTest) {
   dotenv.config({
@@ -53,6 +57,8 @@ export const server = {
   frontendURL: DASHBOARD_FRONT_END_URL,
   allowedOrigins: [
     DASHBOARD_FRONT_END_URL,
+    NO_ACCOUNT_FRONT_END_URL,
+    FRONT_END_URL,
     ...(isDev
       ? ['http://localhost:8000']
       : [`https://${DOMAIN}.com`, `https://www.${DOMAIN}.com`]),

@@ -1,27 +1,10 @@
 import {stringify} from 'querystring';
 import {REQUEST_SERVICE_URL} from '@datawallet/constants/urls';
-import {isDev} from '@datawallet/constants/environment';
-
-const {searchParams} = new URL(window.location.href);
-
-const DEFAULT_UUID = '00000000-0000-0000-0000-000000000000';
-const companyId = (() => {
-  const res = searchParams.get('cid');
-  if (isDev && !res) {
-    console.warn('missing cid in url, using', DEFAULT_UUID); // eslint-disable-line no-console
-    return DEFAULT_UUID;
-  }
-  return res;
-})();
-
-// TODO: handle when companyId is not present, show maybe a fallback screen?
-
-export {companyId};
 
 const SERVICE_URL = `${REQUEST_SERVICE_URL}/data-lookup`;
 // url the server should redirect to after confirming an identity
 // :id will be replaced by the correct ID on the server
-const CONFIRM_URL = `${window.origin}/confirm-identity/:id?cid=${companyId}`;
+const CONFIRM_URL = `${window.origin}/confirm-identity/:id${window.location.search}`;
 
 function get(endpoint, params) {
   return fetch(`${SERVICE_URL}${endpoint}?${stringify(params)}`, {
