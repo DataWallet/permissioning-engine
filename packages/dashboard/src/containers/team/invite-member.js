@@ -26,7 +26,7 @@ const StyledLink = styled.span`
   cursor: pointer;
 `;
 
-const DEFAULT_PERMISSIONS = ROLE_PERMISSIONS.content_master;
+const DEFAULT_PERMISSIONS = ROLE_PERMISSIONS.admin;
 const DEFAULT_ROLE = getRoleName(DEFAULT_PERMISSIONS);
 
 export default function InviteMemberContainer() {
@@ -142,6 +142,7 @@ export default function InviteMemberContainer() {
               </Box>
               <AutoComplete
                 isMulti={false}
+                isDisabled // TODO: remove this when roles actually work
                 options={Object.keys(ROLE_NAMES)
                   .filter(x => x !== 'owner')
                   .map(key => ({
@@ -151,6 +152,14 @@ export default function InviteMemberContainer() {
                 value={{value: role, label: ROLE_NAMES[role]}}
                 onChange={({value}) => setRole(value)}
               />
+              <Box pad={{top: 'small'}}>
+                <FormattedText
+                  id="team-new.role-disclaimer"
+                  defaultMessage="More granular roles coming in the future."
+                  color="dark-2"
+                  as={Markdown}
+                />
+              </Box>
               {role === 'custom' && (
                 <Box gap="medium" pad={{vertical: 'medium'}}>
                   {Object.keys(PERMISSIONS)
