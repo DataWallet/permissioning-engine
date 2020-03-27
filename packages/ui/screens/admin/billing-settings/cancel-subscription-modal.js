@@ -15,7 +15,7 @@ export default function CancelSubscriptionModal({
   return (
     <ConfirmModal
       alert
-      disabled={removing}
+      pending={removing}
       onDismiss={onDismiss}
       onConfirm={async () => {
         setRemoving(true);

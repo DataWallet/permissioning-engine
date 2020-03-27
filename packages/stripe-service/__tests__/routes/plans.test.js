@@ -5,6 +5,8 @@ import {stripe} from '../../lib/config';
 import * as routes from '../../lib/routes/plans';
 import Plan from '../../lib/models/plan';
 import Subscription from '../../lib/models/subscription';
+import PaymentMethod from '../../lib/models/payment-method';
+import Source from '../../lib/models/source';
 
 test.afterEach.always(_ => {
   sinon.restore();
@@ -16,6 +18,9 @@ test.serial('updatePlanForCustomer w/ payment method', async t => {
   const update = sinon.stub(stripe.subscriptions, 'update');
   sinon.stub(stripe.subscriptionSchedules, 'release');
   sinon.stub(stripe.subscriptionSchedules, 'list').resolves({data: []});
+  sinon
+    .stub(stripe.subscriptions, 'retrieve')
+    .resolves({items: {data: [{id: 'subscriptionItemId'}]}});
   const scheduleUpdate = sinon.stub(stripe.subscriptionSchedules, 'create');
 
   const oldPlanId = 'old';
@@ -29,6 +34,9 @@ test.serial('updatePlanForCustomer w/ payment method', async t => {
     stripeCustomerId: 'customer-id-123',
   });
 
+  sinon.stub(PaymentMethod, 'findByStripeCustomerId').resolves([]);
+  sinon.stub(Source, 'findByStripeCustomerId').resolves([]);
+
   await routes.updatePlanForCustomer({
     subscriptionId,
     oldPlanId,
@@ -36,28 +44,12 @@ test.serial('updatePlanForCustomer w/ payment method', async t => {
     paymentMethod,
   });
 
-  t.true(scheduleUpdate.called);
   t.true(update.called);
   t.deepEqual(update.getCall(0).args[0], subscriptionId);
   t.deepEqual(update.getCall(0).args[1], {
-    cancel_at_period_end: true,
     default_payment_method: paymentMethod.id,
     trial_end: 'now',
-  });
-  t.deepEqual(scheduleUpdate.getCall(0).args[0], {
-    customer: 'customer-id-123',
-    end_behavior: 'release',
-    phases: [
-      {
-        plans: [
-          {
-            plan: newPlan.id,
-            quantity: 1,
-          },
-        ],
-      },
-    ],
-    start_date: new Date(1234567890).getTime() / 1000,
+    items: [{id: 'subscriptionItemId', plan: 'new'}],
   });
 });
 
@@ -67,6 +59,12 @@ test.serial(
     const subscriptionId = 'sub';
 
     const update = sinon.stub(stripe.subscriptions, 'update');
+    sinon.stub(Subscription, 'findById').resolves({
+      id: subscriptionId,
+      status: 'active',
+      currentPeriodEnd: new Date(1234567890),
+      stripeCustomerId: 'customer-id-123',
+    });
 
     const oldPlanId = 'new';
     const newPlan = {id: oldPlanId};

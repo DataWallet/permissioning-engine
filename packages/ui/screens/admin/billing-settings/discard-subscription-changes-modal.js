@@ -19,7 +19,7 @@ export default function DiscardSubscriptionChangesModal({
   const [resuming, setResuming] = useState(false);
   return (
     <ConfirmModal
-      disabled={resuming}
+      pending={resuming}
       onDismiss={onDismiss}
       onConfirm={async () => {
         setResuming(true);

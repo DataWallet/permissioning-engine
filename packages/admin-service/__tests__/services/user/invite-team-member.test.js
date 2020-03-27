@@ -1,5 +1,6 @@
 import test from 'ava';
 import sinon from 'sinon';
+import * as queryModule from '@datawallet/common/node/postgres/query';
 import * as emailModule from '../../../lib/services/email';
 import * as User from '../../../lib/models/user';
 import * as sendEvent from '../../../lib/utils/send-event';
@@ -37,6 +38,7 @@ test('can invite a team-member', async t => {
     permissions: [],
     confirmToken: 'azertyuiop',
   };
+  sinon.stub(queryModule, 'withTransaction').callsFake(fn => fn());
   const findUser = sinon.stub(User, 'findUser').resolves(null);
   const createUnverifiedUser = sinon
     .stub(User, 'createUnverifiedUser')

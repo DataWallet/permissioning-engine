@@ -91,13 +91,12 @@ router
     await Promise.all([
       releaseFutureSubscriptionChanges(subscription.stripeCustomerId),
       stripe.subscriptions.update(subscription.id, {
-        cancel_at: null,
         cancel_at_period_end: false,
       }),
       Subscription.update({
         ...subscription,
         cancelAtPeriodEnd: false,
-        canceledAt: new Date(),
+        canceledAt: null,
       }),
     ]);
 

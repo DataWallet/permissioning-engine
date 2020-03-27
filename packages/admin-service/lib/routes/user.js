@@ -164,11 +164,16 @@ router
     const {email, permissions} = req.body;
     let user = await findUser({email});
     if (!user) {
-      user = await createUnverifiedUser({
-        companyId: req.user.companyId,
-        permissions,
-        email,
-      });
+      user = await withTransaction(sql =>
+        createUnverifiedUser(
+          {
+            companyId: req.user.companyId,
+            permissions,
+            email,
+          },
+          sql,
+        ),
+      );
     } else if (user.companyId !== req.user.companyId) {
       res.status(401).json({
         status: 401,
