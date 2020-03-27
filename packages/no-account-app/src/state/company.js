@@ -4,17 +4,60 @@ import Intl from '@datawallet/intl/lib/state';
 import {
   BRAND_S3_BUCKET,
   WELL_KNOWN_COMPANY_URLS,
+  ADMIN_SERVICE_URL,
 } from '@datawallet/constants/urls';
 import {isDev} from '@datawallet/constants/environment';
 import DEFAULT_PERSONALIZATION from '@datawallet/common/shared/default-company-data';
-import {companyId} from '../services/data-lookup';
+import {
+  companyId as companyIdFromURL,
+  customSubDomain,
+} from '../services/company-id';
+
+let resolved = false;
+let resolveCompanyId;
+let rejectCompanyId;
+const companyIdPromise = new Promise((resolve, reject) => {
+  resolveCompanyId = resolve;
+  rejectCompanyId = reject;
+});
 
 export function useCompany() {
   const {setMessages} = Intl.useContainer();
   const [publicData, setPublicData] = useState({});
   const [theme, setTheme] = useState({});
 
+  const getCompanyId = useCallback(async () => {
+    if (resolved) {
+      return companyIdPromise;
+    }
+
+    let json;
+    if (companyIdFromURL) {
+      json = {id: companyIdFromURL};
+    } else if (customSubDomain) {
+      json = await fetch(
+        `${ADMIN_SERVICE_URL}/unprotected/company/${customSubDomain}`,
+      ).then(x => x.json());
+    } else {
+      json = {err: 'Missing companyIdFromURL and customSubDomain'};
+    }
+
+    const {id} = json;
+    resolved = true;
+    if (id) {
+      return resolveCompanyId(id);
+    }
+    return rejectCompanyId(
+      new Error(`Invalid UUID ${id}, ${JSON.stringify(json)}`),
+    );
+  }, []);
+
+  useEffect(() => {
+    getCompanyId();
+  }, [getCompanyId]);
+
   const fetchPublicData = useCallback(async () => {
+    const companyId = await companyIdPromise;
     const json = await fetch(
       `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.publicData(
         companyId,
@@ -35,6 +78,7 @@ export function useCompany() {
   }, []);
 
   const fetchTheme = useCallback(async () => {
+    const companyId = await companyIdPromise;
     const json = await fetch(
       `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.personalization(
         companyId,
@@ -54,6 +98,7 @@ export function useCompany() {
   }, []);
 
   const fetchTranslations = useCallback(async () => {
+    const companyId = await companyIdPromise;
     const json = await fetch(
       `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.translations(
         companyId,
@@ -83,6 +128,7 @@ export function useCompany() {
   return {
     publicData,
     theme,
+    companyIdPromise,
   };
 }
 
