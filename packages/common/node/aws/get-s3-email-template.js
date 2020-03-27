@@ -30,7 +30,7 @@ export default async function getEmailTemplateFromS3({
   const KeyWithCompanyId = companyId
     ? `${monorepoDirectory}/${directory}/${companyId}/${fileName}`
     : null;
-  const KeyDefault = `${monorepoDirectory}/${directory}/${companyId}/${fileName}`;
+  const KeyDefault = `${monorepoDirectory}/${directory}/${fileName}`;
 
   const companySpecificTemplate = companyId
     ? await getS3FileInfo({
