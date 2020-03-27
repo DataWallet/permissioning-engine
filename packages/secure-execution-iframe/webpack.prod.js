@@ -8,6 +8,7 @@ const OptimizeCSSAssetsPlugin = require('optimize-css-assets-webpack-plugin');
 const common = require('../../webpack.common');
 
 module.exports = merge(common, {
+  name: 'secure-execution-iframe',
   mode: 'production',
   devtool: 'source-map',
   entry: './index.js',

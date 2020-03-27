@@ -56,6 +56,7 @@ module.exports = {
                   '@babel/preset-env',
                   {
                     useBuiltIns: 'entry',
+                    corejs: 3,
                   },
                 ],
                 '@babel/react',
@@ -64,6 +65,8 @@ module.exports = {
                 '@babel/proposal-class-properties',
                 '@babel/plugin-proposal-object-rest-spread',
                 '@babel/plugin-syntax-dynamic-import',
+                'macros',
+                'babel-plugin-preval',
                 [
                   '@babel/plugin-transform-runtime',
                   {

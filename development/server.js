@@ -23,11 +23,14 @@ const DEV_APPS = {
   },
 };
 
-Object.keys(DEV_APPS).forEach((key, idx) => {
+Object.keys(DEV_APPS).forEach(key => {
+  const thisCompiler = compiler.compilers.find(({name}) => name === key);
+  const thisConfig = config.find(({name}) => name === key);
+
   const server = new WebpackDevServer(
-    compiler.compilers[idx],
+    thisCompiler,
     {
-      ...config[idx].devServer,
+      ...thisConfig.devServer,
       progress: true,
       stats: {
         cached: false,

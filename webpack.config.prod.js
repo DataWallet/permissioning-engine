@@ -3,6 +3,7 @@ const PermissionSettingsConfig = require('./packages/permission-settings/webpack
 const NoAccountAppConfig = require('./packages/no-account-app/webpack.prod');
 const DataUploadConfig = require('./packages/data-upload/webpack.prod');
 const SDKConfig = require('./packages/permissioning-engine-sdk/webpack.prod');
+const SecureExecutionIframeConfig = require('./packages/secure-execution-iframe/webpack.prod');
 
 module.exports = [
   PermissionSettingsConfig,
@@ -10,4 +11,5 @@ module.exports = [
   NoAccountAppConfig,
   DataUploadConfig,
   SDKConfig,
+  SecureExecutionIframeConfig,
 ];

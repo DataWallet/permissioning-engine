@@ -5,6 +5,7 @@ const path = require('path');
 const common = require('../../webpack.common');
 
 module.exports = merge(common, {
+  name: 'secure-execution-iframe',
   mode: 'development',
   entry: './index.js',
   context: path.resolve(__dirname, 'src'),

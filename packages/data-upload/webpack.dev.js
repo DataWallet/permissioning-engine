@@ -5,6 +5,7 @@ const path = require('path');
 const common = require('../../webpack.common');
 
 module.exports = merge(common, {
+  name: 'data-upload',
   mode: 'development',
   entry: './index.dev.js',
   context: path.resolve(__dirname, 'src'),

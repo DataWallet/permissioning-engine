@@ -8,6 +8,7 @@ const OptimizeCSSAssetsPlugin = require('optimize-css-assets-webpack-plugin');
 const common = require('../../webpack.common');
 
 module.exports = merge(common, {
+  name: 'permission-settings',
   mode: 'production',
   devtool: 'source-map',
   entry: './index.prod.js',
