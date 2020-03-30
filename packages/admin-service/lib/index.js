@@ -10,13 +10,14 @@ import TOPICS from '@datawallet/bus-stop/lib/topics';
 import {pool, setDebugNamespace} from '@datawallet/common/node/postgres/query';
 import createExpressApp from '@datawallet/common/node/service-base';
 
-import * as strategies from './strategies';
-import * as routes from './routes';
-import cosmosNewRequestOkHandler from './bus-handlers/cosmos-new-request-ok';
-import cosmosUserChoiceChangeOKHandler from './bus-handlers/cosmos-user-choice-change-ok';
-import cosmosPublishedDraftSuccessHandler from './bus-handlers/published-draft-success';
-import cosmosPublishedDraftErrorHandler from './bus-handlers/published-draft-error';
+import corsMultiLevelSubdomain from '@datawallet/common/node/cors-multi-level-subdomain';
 import updateSubscriptionHandler from './bus-handlers/update-subscription';
+import cosmosPublishedDraftErrorHandler from './bus-handlers/published-draft-error';
+import cosmosPublishedDraftSuccessHandler from './bus-handlers/published-draft-success';
+import cosmosUserChoiceChangeOKHandler from './bus-handlers/cosmos-user-choice-change-ok';
+import cosmosNewRequestOkHandler from './bus-handlers/cosmos-new-request-ok';
+import * as routes from './routes';
+import * as strategies from './strategies';
 
 const serviceName = 'admin-service';
 const log = debug(`${serviceName}:index`);
@@ -24,7 +25,7 @@ setDebugNamespace(serviceName);
 
 createExpressApp({
   serviceName,
-  frontendURL: server.allowedOrigins,
+  frontendURL: corsMultiLevelSubdomain(server.domain),
   port: server.port,
   busMessagesHandlers: {
     [TOPICS.COSMOS_NEW_REQUEST_OK]: cosmosNewRequestOkHandler,

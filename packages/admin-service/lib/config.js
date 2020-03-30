@@ -1,11 +1,7 @@
 import {readFileSync} from 'fs';
 import {resolve, join} from 'path';
 import dotenv from 'dotenv';
-import {isTest, isDev} from '@datawallet/constants/environment';
-import {
-  NO_ACCOUNT_FRONT_END_URL,
-  FRONT_END_URL,
-} from '@datawallet/constants/urls';
+import {isTest} from '@datawallet/constants/environment';
 
 if (isTest) {
   dotenv.config({
@@ -17,11 +13,7 @@ if (isTest) {
   });
 }
 
-const {
-  ADMIN_SERVICE_URL,
-  DASHBOARD_FRONT_END_URL,
-  DOMAIN,
-} = require('@datawallet/constants/urls'); // eslint-disable-line
+const {ADMIN_SERVICE_URL, DOMAIN} = require('@datawallet/constants/urls'); // eslint-disable-line
 
 export const passport = {
   jwt: {
@@ -54,15 +46,7 @@ export const server = {
   port: +process.env.PORT || 5001,
   sessionSecret: process.env.SESSION_SECRET,
   backendURL: ADMIN_SERVICE_URL,
-  frontendURL: DASHBOARD_FRONT_END_URL,
-  allowedOrigins: [
-    DASHBOARD_FRONT_END_URL,
-    NO_ACCOUNT_FRONT_END_URL,
-    FRONT_END_URL,
-    ...(isDev
-      ? ['http://localhost:8000']
-      : [`https://${DOMAIN}.com`, `https://www.${DOMAIN}.com`]),
-  ],
+  domain: `https://${DOMAIN}.com`,
 };
 
 export const leveldb = {

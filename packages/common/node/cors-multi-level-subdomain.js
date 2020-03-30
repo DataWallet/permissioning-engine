@@ -1,4 +1,5 @@
 import {parse as parseUrl} from 'url';
+import {isDev} from '@datawallet/constants/environment';
 
 /**
  * Configures cors to allow one additional levels of subdomains.
@@ -11,6 +12,11 @@ export default root => {
   const originRegex = new RegExp(`https://(.+)?${host}`);
 
   return (origin, callback) => {
+    if (isDev) {
+      callback(null, true);
+      return;
+    }
+
     if (!origin) {
       callback(null, true);
       return;
