@@ -31,12 +31,27 @@ router
         page,
         userId,
         filters,
+        sort: 'updated_at ASC',
       }),
     ]);
+
     res.json({
       data: allActivity,
       total,
     });
+  })
+  .get('/latest', async (req, res) => {
+    const {
+      user: {companyId},
+    } = req;
+    const latestActivity = await getUserActivity({
+      companyId,
+      limit: 5,
+      page: 0,
+      sort: 'created_at DESC',
+      filters: {},
+    });
+    res.json(latestActivity);
   })
   .get('/due_request_counts', async (req, res) => {
     const {

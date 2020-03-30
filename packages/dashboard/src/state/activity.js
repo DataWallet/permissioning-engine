@@ -161,6 +161,18 @@ export function useActivity() {
     [downloadActivity],
   );
 
+  const fetchLatestActivity = useCallback(async () => {
+    setFetching(true);
+    try {
+      const result = await fetch(`/activity/latest`).then(x => x.json());
+      setActivity({total: result.length, data: result.map(transform)});
+    } catch (e) {
+      throw new Error(e.message);
+    } finally {
+      setFetching(false);
+    }
+  }, [fetch]);
+
   const clearActivity = useCallback(() => {
     setActivity(DEFAULT);
   }, []);
@@ -199,6 +211,7 @@ export function useActivity() {
   return {
     activity,
     fetchActivity,
+    fetchLatestActivity,
     fetching,
     clearActivity,
     fetchDueRequestCounts,

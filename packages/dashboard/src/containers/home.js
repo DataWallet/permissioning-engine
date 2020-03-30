@@ -48,7 +48,7 @@ const FILTERS = [
 function HomeContainer() {
   const {
     activity,
-    fetchActivity,
+    fetchLatestActivity,
     averageResolveTime,
     fetching,
     incomingRequests,
@@ -62,11 +62,8 @@ function HomeContainer() {
   const [filter, setFilter] = useState(FILTERS[3]);
 
   useEffect(() => {
-    fetchActivity({
-      page: 0,
-      limit: 5,
-    });
-  }, [fetchActivity]);
+    fetchLatestActivity();
+  }, [fetchLatestActivity]);
 
   useEffect(() => {
     fetchAverageResolveTime();
