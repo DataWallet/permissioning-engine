@@ -4,9 +4,12 @@ import styled from 'styled-components';
 import {darken} from 'polished';
 
 const A = styled.a`
-  color: ${props => props.theme.global.colors.primary};
-  > span {
+  &,
+  &:visited {
     color: ${props => props.theme.global.colors.primary};
+    > span {
+      color: ${props => props.theme.global.colors.primary};
+    }
   }
 
   &:hover {

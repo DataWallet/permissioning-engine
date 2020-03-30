@@ -82,6 +82,7 @@ export const PopoverMenu = ({
       menuRef.current.style.transform = 'none';
       menuRef.current.style['-ms-transform'] = 'none';
       menuRef.current.style['-webkit-transform'] = 'none';
+      menuRef.current.style['z-index'] = '100';
     } else if (menuRef.current) {
       menuRef.current.style = '';
     }

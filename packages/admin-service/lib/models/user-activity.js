@@ -231,6 +231,7 @@ export async function getUserActivity({
   userId,
   limit = 100,
   page = 0,
+  sort = 'updated_at ASC',
   filters,
 }) {
   const values = [companyId];
@@ -295,7 +296,7 @@ export async function getUserActivity({
   `;
 
   queryString += `
-    ORDER BY updated_at ASC
+    ORDER BY ${sort}
   `;
 
   queryString += `

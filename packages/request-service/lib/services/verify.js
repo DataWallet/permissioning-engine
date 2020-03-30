@@ -17,7 +17,7 @@ async function sendConfirmationEmail(user, {id, code}, callback) {
   const link = `${url.backend}/data-lookup/confirm?id=${userID}&email=${id}&code=${code}&callback=${callback}`;
   const body = await confirmEmail({user, link, companyId});
 
-  await sendEmail({to, subject, body});
+  await sendEmail({to, subject, body, companyId});
 }
 
 const ERR_INVALID_MOBILE_NUMBER = 21614; // https://www.twilio.com/docs/api/errors/21614
