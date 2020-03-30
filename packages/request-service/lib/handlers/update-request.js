@@ -107,6 +107,7 @@ export async function sendRelevantEmail(request) {
     to: email,
     subject: `Your ${prefix} request`,
     body,
+    companyId,
   });
 }
 
