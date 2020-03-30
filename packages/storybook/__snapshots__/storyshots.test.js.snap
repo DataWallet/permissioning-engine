@@ -2709,19 +2709,17 @@ exports[`Storyshots Components/Dashboard/Checkout summary with bank - will error
                   className="StyledText-sc-1sadyjn-0 bkdwgx"
                 >
                   $
-                  6,000
-                  /year
+                  650
+                  /month
                 </span>
                  
                 <span
                   className="StyledText-sc-1sadyjn-0 lfTHnm"
                 >
                   <i>
-                    (
-                    
-                    $
-                    500
-                    /month)
+                    ($
+                    7,800
+                    /year)
                   </i>
                 </span>
               </span>
@@ -2740,9 +2738,47 @@ exports[`Storyshots Components/Dashboard/Checkout summary with bank - will error
                   className="StyledText-sc-1sadyjn-0 bkdwgx"
                 >
                   BILLED 
-                  ANNUALLY
+                  MONTHLY
                 </span>
               </span>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 koruWX"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 irECXs"
+                  >
+                    Starts: 
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  >
+                    23 March 2021
+                  </span>
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 irECXs"
+                  >
+                    Renewed on: 
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  >
+                    23 April 2021
+                  </span>
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -3119,6 +3155,44 @@ exports[`Storyshots Components/Dashboard/Checkout summary with monthly plan and 
                   MONTHLY
                 </span>
               </span>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 koruWX"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 irECXs"
+                  >
+                    Starts: 
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  >
+                    23 March 2021
+                  </span>
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 irECXs"
+                  >
+                    Renewed on: 
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  >
+                    23 April 2021
+                  </span>
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -3497,6 +3571,44 @@ exports[`Storyshots Components/Dashboard/Checkout summary with yearly plan and c
                   ANNUALLY
                 </span>
               </span>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 koruWX"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 irECXs"
+                  >
+                    Starts: 
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  >
+                    Immediately
+                  </span>
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 irECXs"
+                  >
+                    Renewed on: 
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  >
+                    30 March 2021
+                  </span>
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -3875,6 +3987,44 @@ exports[`Storyshots Components/Dashboard/Checkout summary with yearly plan and e
                   ANNUALLY
                 </span>
               </span>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 koruWX"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 irECXs"
+                  >
+                    Starts: 
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  >
+                    23 March 2021
+                  </span>
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                >
+                  <span
+                    className="StyledText-sc-1sadyjn-0 irECXs"
+                  >
+                    Renewed on: 
+                  </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  >
+                    23 March 2022
+                  </span>
+                </span>
+              </div>
             </div>
           </div>
         </div>

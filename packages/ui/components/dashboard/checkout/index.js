@@ -3,6 +3,9 @@ import * as R from 'ramda';
 import PropTypes from 'prop-types';
 import {Box, Tabs, Text, Heading, Markdown} from 'grommet';
 import capitalize from 'lodash/capitalize';
+import addYears from 'date-fns/addYears';
+import addMonths from 'date-fns/addMonths';
+import format from 'date-fns/format';
 
 import {PLAN_IDS, isUpgrade} from '@datawallet/constants/ccpa';
 
@@ -297,8 +300,11 @@ function ChoosePaymentAndFill({
 function ReviewPlanAndPayment({
   activePlanId,
   selectedPaymentType,
+  selectedPlanId,
   selectedPlanName,
+  selectedPlanPeriod,
   plan,
+  subscription,
   periodWord,
   confirmedTermsAndConditions,
   onConfirmedTermsAndConditionsChange,
@@ -307,6 +313,49 @@ function ReviewPlanAndPayment({
 }) {
   const roundedMonthly = roundWithPrecision(plan.monthlyCost, 2);
   const isEstimation = roundedMonthly !== plan.monthlyCost;
+  let fragment = null;
+  if (subscription) {
+    const endDate = new Date(subscription.currentPeriodEnd);
+    const now = new Date();
+
+    if (
+      subscription.status === 'trialing' ||
+      endDate.getTime() < now.getTime() ||
+      isUpgrade(activePlanId, selectedPlanId)
+    ) {
+      const nextEndDate =
+        selectedPlanPeriod === 'yearly' ? addYears(now, 1) : addMonths(now, 1);
+      fragment = (
+        <Box gap="small">
+          <Text>
+            <Text>Starts: </Text>
+            <Text weight={500}>Immediately</Text>
+          </Text>
+          <Text>
+            <Text>Renewed on: </Text>
+            <Text weight={500}>{format(nextEndDate, 'd MMMM yyyy')}</Text>
+          </Text>
+        </Box>
+      );
+    } else {
+      const nextEndDate =
+        selectedPlanPeriod === 'yearly'
+          ? addYears(endDate, 1)
+          : addMonths(endDate, 1);
+      fragment = (
+        <Box gap="small">
+          <Text>
+            <Text>Starts: </Text>
+            <Text weight={500}>{format(endDate, 'd MMMM yyyy')}</Text>
+          </Text>
+          <Text>
+            <Text>Renewed on: </Text>
+            <Text weight={500}>{format(nextEndDate, 'd MMMM yyyy')}</Text>
+          </Text>
+        </Box>
+      );
+    }
+  }
 
   return (
     <Box
@@ -386,6 +435,7 @@ function ReviewPlanAndPayment({
               <Text>Billing period: </Text>
               <Text weight={500}>BILLED {periodWord}</Text>
             </Text>
+            {fragment}
           </Box>
         </Box>
       </Box>
@@ -472,7 +522,7 @@ function PaymentScreen({paymentState}) {
 
 /* eslint-disable react/prop-types */
 function StepBody({
-  activePlanId,
+  subscription,
   cardState,
   bankState,
   confirmedTermsAndConditions,
@@ -480,6 +530,7 @@ function StepBody({
   paymentState,
   paymentType,
   plans,
+  selectedPlan,
   selectedPlanName,
   selectedPlanPeriod,
   setCardState,
@@ -489,6 +540,7 @@ function StepBody({
   setSelectedPlanName,
   setSelectedPlanPeriod,
 }) {
+  const activePlanId = R.prop('planId', subscription);
   if (currentStep === CHOOSE_PLAN) {
     return (
       <Box border={{side: 'top', color: 'light-3'}} flex={{shrink: 0}}>
@@ -530,8 +582,11 @@ function StepBody({
         activePlanId={
           cardState.paymentMethod || bankState.source ? activePlanId : null
         }
+        selectedPlanId={selectedPlan.id}
+        selectedPlanPeriod={selectedPlanPeriod}
         selectedPlanName={selectedPlanName}
         plan={plan}
+        subscription={subscription}
         periodWord={periodWord}
         confirmedTermsAndConditions={confirmedTermsAndConditions}
         onConfirmedTermsAndConditionsChange={setConfirmedTermsAndConditions}
@@ -745,7 +800,7 @@ function Checkout({
         )}`}</Text>
       </Box>
       <StepBody
-        activePlanId={R.prop('planId', subscription)}
+        subscription={subscription}
         cardState={cardState}
         bankState={bankState}
         confirmedTermsAndConditions={confirmedTermsAndConditions}
@@ -759,6 +814,7 @@ function Checkout({
         setBankState={setBankState}
         setConfirmedTermsAndConditions={setConfirmedTermsAndConditions}
         setPaymentType={setPaymentType}
+        selectedPlan={selectedPlan}
         setSelectedPlanName={setSelectedPlanName}
         setSelectedPlanPeriod={setSelectedPlanPeriod}
       />
@@ -821,7 +877,17 @@ Checkout.defaultProps = {
 
 Checkout.propTypes = {
   subscription: PropTypes.shape({
+    id: PropTypes.string,
+    stripeCustomerId: PropTypes.string,
     planId: PropTypes.string,
+    status: PropTypes.string,
+    trialEnd: PropTypes.string,
+    startDate: PropTypes.string,
+    latestInvoiceId: PropTypes.string,
+    createdAt: PropTypes.string,
+    currentPeriodEnd: PropTypes.string,
+    cancelAtPeriodEnd: PropTypes.bool,
+    canceledAt: PropTypes.string,
   }),
   onCheckout: PropTypes.func.isRequired,
   onClose: PropTypes.func.isRequired,

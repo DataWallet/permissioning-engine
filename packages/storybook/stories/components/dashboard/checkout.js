@@ -12,6 +12,13 @@ import {STRIPE_PLAN_IDS} from '@datawallet/constants/ccpa';
 import theme from '../../../utils/theme';
 import StoryPaymentProvider from '../../../utils/story-payment-provider';
 
+const MAGIC_DATE = 1584981501033; // 23rd march 2020
+const ONE_DAY = 24 * 60 * 60 * 1000;
+
+const currentPeriodEnd = new Date(
+  MAGIC_DATE + 365 * ONE_DAY + new Date(0).getTimezoneOffset() * 60 * 1000,
+).toISOString();
+
 storiesOf('Components/Dashboard/Checkout', module)
   .addDecorator(StoryPaymentProvider())
   .add('all steps', () => (
@@ -43,6 +50,8 @@ storiesOf('Components/Dashboard/Checkout', module)
         }}
         subscription={{
           planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+          status: 'trialing',
+          currentPeriodEnd,
         }}
         allSteps={[
           CHOOSE_PLAN,
@@ -82,6 +91,8 @@ storiesOf('Components/Dashboard/Checkout', module)
         }}
         subscription={{
           planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+          status: 'trialing',
+          currentPeriodEnd,
         }}
         paymentMethods={[
           {
@@ -128,6 +139,8 @@ storiesOf('Components/Dashboard/Checkout', module)
         }}
         subscription={{
           planId: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+          status: 'active',
+          currentPeriodEnd,
         }}
         paymentMethods={[
           {
@@ -174,6 +187,8 @@ storiesOf('Components/Dashboard/Checkout', module)
         }}
         subscription={{
           planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+          status: 'active',
+          currentPeriodEnd,
         }}
         paymentMethods={[
           {
@@ -219,7 +234,9 @@ storiesOf('Components/Dashboard/Checkout', module)
           },
         }}
         subscription={{
-          planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+          planId: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
+          status: 'active',
+          currentPeriodEnd,
         }}
         sources={[{last4: '1234', bankName: 'Money Makerz Inc.'}]}
         allSteps={[REVIEW_PLAN_AND_PAYMENT, PAYMENT_SCREEN]}
