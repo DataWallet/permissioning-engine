@@ -2794,7 +2794,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with bank - will error
                 className="StyledText-sc-1sadyjn-0 kimWb"
               >
                 <a
-                  className="sc-ktHwxA cNmXUt"
+                  className="sc-ktHwxA hUtjkj"
                   color="primary"
                   href="https://pnyks.com/terms"
                   rel="noreferrer noopener"
@@ -2808,7 +2808,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with bank - will error
                 className="StyledText-sc-1sadyjn-0 kimWb"
               >
                 <a
-                  className="sc-ktHwxA cNmXUt"
+                  className="sc-ktHwxA hUtjkj"
                   color="primary"
                   href="https://pnyks.com/privacy"
                   rel="noreferrer noopener"
@@ -3170,7 +3170,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with monthly plan and 
                 className="StyledText-sc-1sadyjn-0 kimWb"
               >
                 <a
-                  className="sc-ktHwxA cNmXUt"
+                  className="sc-ktHwxA hUtjkj"
                   color="primary"
                   href="https://pnyks.com/terms"
                   rel="noreferrer noopener"
@@ -3184,7 +3184,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with monthly plan and 
                 className="StyledText-sc-1sadyjn-0 kimWb"
               >
                 <a
-                  className="sc-ktHwxA cNmXUt"
+                  className="sc-ktHwxA hUtjkj"
                   color="primary"
                   href="https://pnyks.com/privacy"
                   rel="noreferrer noopener"
@@ -3548,7 +3548,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with yearly plan and c
                 className="StyledText-sc-1sadyjn-0 kimWb"
               >
                 <a
-                  className="sc-ktHwxA cNmXUt"
+                  className="sc-ktHwxA hUtjkj"
                   color="primary"
                   href="https://pnyks.com/terms"
                   rel="noreferrer noopener"
@@ -3562,7 +3562,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with yearly plan and c
                 className="StyledText-sc-1sadyjn-0 kimWb"
               >
                 <a
-                  className="sc-ktHwxA cNmXUt"
+                  className="sc-ktHwxA hUtjkj"
                   color="primary"
                   href="https://pnyks.com/privacy"
                   rel="noreferrer noopener"
@@ -3926,7 +3926,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with yearly plan and e
                 className="StyledText-sc-1sadyjn-0 kimWb"
               >
                 <a
-                  className="sc-ktHwxA cNmXUt"
+                  className="sc-ktHwxA hUtjkj"
                   color="primary"
                   href="https://pnyks.com/terms"
                   rel="noreferrer noopener"
@@ -3940,7 +3940,7 @@ exports[`Storyshots Components/Dashboard/Checkout summary with yearly plan and e
                 className="StyledText-sc-1sadyjn-0 kimWb"
               >
                 <a
-                  className="sc-ktHwxA cNmXUt"
+                  className="sc-ktHwxA hUtjkj"
                   color="primary"
                   href="https://pnyks.com/privacy"
                   rel="noreferrer noopener"
@@ -11972,7 +11972,7 @@ exports[`Storyshots Screens/Activity With privacy url 1`] = `
                       />
                     </div>
                     <a
-                      className="sc-ktHwxA cNmXUt sc-iELTvK cHlERs"
+                      className="sc-ktHwxA hUtjkj sc-iELTvK cHlERs"
                       href="http://example.com"
                       rel="noreferrer noopener"
                       target="_blank"
@@ -30453,7 +30453,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
         className="sc-lhVmIH dbFCbu"
       >
         <a
-          className="sc-ktHwxA cNmXUt"
+          className="sc-ktHwxA hUtjkj"
           href="http://example.com"
           rel="noreferrer noopener"
           target="_blank"
@@ -30673,7 +30673,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
         className="sc-lhVmIH dbFCbu"
       >
         <a
-          className="sc-ktHwxA cNmXUt"
+          className="sc-ktHwxA hUtjkj"
           href="http://example.com"
           rel="noreferrer noopener"
           target="_blank"
@@ -30869,7 +30869,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
                       Write to us
                     </span>
                     <a
-                      className="sc-ktHwxA cNmXUt"
+                      className="sc-ktHwxA hUtjkj"
                       href="http://example.com"
                       rel="noreferrer noopener"
                       target="_blank"
@@ -30975,7 +30975,7 @@ exports[`Storyshots Screens/Data Lookup Intl Home - French 1`] = `
         className="sc-lhVmIH dbFCbu"
       >
         <a
-          className="sc-ktHwxA cNmXUt"
+          className="sc-ktHwxA hUtjkj"
           href="http://example.com"
           rel="noreferrer noopener"
           target="_blank"
@@ -31171,7 +31171,7 @@ exports[`Storyshots Screens/Data Lookup Intl Home - French 1`] = `
                       Écrivez-nous
                     </span>
                     <a
-                      className="sc-ktHwxA cNmXUt"
+                      className="sc-ktHwxA hUtjkj"
                       href="http://example.com"
                       rel="noreferrer noopener"
                       target="_blank"
@@ -31755,7 +31755,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - at least three data sourc
                 Please submit the below information so we can begin the process of verifying your identity.
               </span>
               <a
-                className="sc-ktHwxA cNmXUt"
+                className="sc-ktHwxA hUtjkj"
                 href="https://example.com"
                 rel="noreferrer noopener"
                 target="_blank"
@@ -32256,7 +32256,7 @@ exports[`Storyshots Screens/Data Lookup Request Form - fetching 1`] = `
                 Please submit the below information so we can begin the process of verifying your identity.
               </span>
               <a
-                className="sc-ktHwxA cNmXUt"
+                className="sc-ktHwxA hUtjkj"
                 href="https://example.com"
                 rel="noreferrer noopener"
                 target="_blank"
@@ -32783,7 +32783,7 @@ exports[`Storyshots Screens/Data Lookup Request Form 1`] = `
                 Please submit the below information so we can begin the process of verifying your identity.
               </span>
               <a
-                className="sc-ktHwxA cNmXUt"
+                className="sc-ktHwxA hUtjkj"
                 href="https://example.com"
                 rel="noreferrer noopener"
                 target="_blank"
@@ -34161,7 +34161,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
         className="sc-lhVmIH dbFCbu"
       >
         <a
-          className="sc-ktHwxA cNmXUt"
+          className="sc-ktHwxA hUtjkj"
           href="http://example.com"
           rel="noreferrer noopener"
           target="_blank"
@@ -34235,7 +34235,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
                 className="StyledBox-sc-13pk1d4-0 jTdnxm"
               >
                 <a
-                  className="sc-ktHwxA cNmXUt"
+                  className="sc-ktHwxA hUtjkj"
                   href="http://example.com"
                   style={
                     Object {
@@ -34332,7 +34332,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room, but not that long 1`] = `
         className="sc-lhVmIH dbFCbu"
       >
         <a
-          className="sc-ktHwxA cNmXUt"
+          className="sc-ktHwxA hUtjkj"
           href="http://example.com"
           rel="noreferrer noopener"
           target="_blank"
@@ -34406,7 +34406,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room, but not that long 1`] = `
                 className="StyledBox-sc-13pk1d4-0 jTdnxm"
               >
                 <a
-                  className="sc-ktHwxA cNmXUt"
+                  className="sc-ktHwxA hUtjkj"
                   href="http://example.com"
                   style={
                     Object {
