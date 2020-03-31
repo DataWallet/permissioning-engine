@@ -17,7 +17,7 @@ const RequestFormContainer = ({
   history,
   match,
 }) => {
-  const {publicData} = Company.useContainer();
+  const {publicData, companyIdPromise} = Company.useContainer();
   const {privacyUrl} = publicData;
   const {requestType} = match.params;
   const [submitting, setSubmitting] = useState(false);
@@ -26,7 +26,12 @@ const RequestFormContainer = ({
   async function handleSubmit(formData) {
     setSubmitting(true);
     try {
-      await sendRequestForm(requestType, formData);
+      const companyId = await companyIdPromise;
+      await sendRequestForm(requestType, {
+        ...formData,
+        companyId,
+      });
+
       history.push('/check-email', {
         email: formData.emails[0],
         prevUrl: pathname,

@@ -11,7 +11,7 @@ import {sendRequestForm} from '../services/data-lookup';
 const recaptchaSiteKey = process.env.RECAPTCHA_SITE_KEY;
 
 const SaleFormContainer = ({location: {state, pathname}, history}) => {
-  const {publicData} = Company.useContainer();
+  const {publicData, companyIdPromise} = Company.useContainer();
   const {privacyUrl} = publicData;
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
@@ -19,7 +19,11 @@ const SaleFormContainer = ({location: {state, pathname}, history}) => {
   async function handleSubmit(formData) {
     setSubmitting(true);
     try {
-      await sendRequestForm(ACTIONS.DO_NOT_SELL, formData);
+      const companyId = await companyIdPromise;
+      await sendRequestForm(ACTIONS.DO_NOT_SELL, {
+        ...formData,
+        companyId,
+      });
       history.push('/check-email', {
         email: formData.emails[0],
         prevUrl: pathname,

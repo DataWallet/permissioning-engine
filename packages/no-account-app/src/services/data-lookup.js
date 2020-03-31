@@ -41,7 +41,6 @@ const post = (endpoint, data) => jsonRequest(endpoint, data, 'POST');
 const put = (endpoint, data) => jsonRequest(endpoint, data, 'PUT');
 
 export function sendRequestForm(requestType, formData, callback = CONFIRM_URL) {
-  formData.companyId = companyId; // eslint-disable-line
   return post(`/request?callback=${encodeURIComponent(callback)}`, {
     requestType,
     ...formData,
