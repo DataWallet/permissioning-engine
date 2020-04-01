@@ -26,7 +26,7 @@ import {
   PROVIDER_NAME,
   TICKET_PREFIX,
   labelCard,
-  removeLabelFromCard,
+  removeLabelsFromCard,
   moveCard,
   fetchTrello,
   getCredentials,
@@ -140,7 +140,7 @@ async function handleError({
     return null;
   }
 
-  await removeLabelFromCard({cardId: externalId, companyId}, [
+  await removeLabelsFromCard({cardId: externalId, companyId}, [
     LABELS.ERROR_MISSING,
     LABELS.FILE_MISSING,
   ]);
@@ -299,7 +299,7 @@ async function getDownloadURL({
     return null;
   }
 
-  await removeLabelFromCard({cardId: externalId, companyId}, [
+  await removeLabelsFromCard({cardId: externalId, companyId}, [
     LABELS.ERROR_MISSING,
     LABELS.FILE_MISSING,
   ]);
