@@ -9,6 +9,7 @@ import Select from '../../../components/select';
 import TextArea from '../../../components/text-area';
 import Toggle from '../../../components/toggle';
 import RoundedBox from '../../../components/rounded-box';
+import ClipboardField from '../../../components/clipboard';
 import ConfirmModal from '../../../modals/confirm';
 
 export default function UseCaseForm({
@@ -215,6 +216,21 @@ export default function UseCaseForm({
                 />
               </Box>
             </Box>
+            {id && (
+              <Box
+                margin={{bottom: 'medium'}}
+                border={{side: 'bottom', color: 'light-2'}}
+                pad={{horizontal: 'large', vertical: 'medium'}}
+              >
+                <FormattedText
+                  id="update-use-case.public-id"
+                  defaultMessage="Public ID, use this when sending remote choices"
+                  color="dark-2"
+                  weight={400}
+                />
+                <ClipboardField value={id} readOnly />
+              </Box>
+            )}
             <Box
               border={{side: 'bottom', color: 'light-2'}}
               pad={{horizontal: 'large', vertical: 'large'}}
