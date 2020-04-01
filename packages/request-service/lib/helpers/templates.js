@@ -4,6 +4,7 @@ import {isLive} from '@datawallet/constants/environment';
 import getEmailTemplateFromS3 from '@datawallet/common/node/aws/get-s3-email-template';
 import replaceTemplate from '@datawallet/common/utils/replace-email-template';
 import {NO_ACCOUNT_FRONT_END_URL} from '@datawallet/constants/urls';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import getPublicData from './company-data';
 import {getLogoImage} from './company-personalization';
 import {aws, url} from '../config';
@@ -98,7 +99,9 @@ export async function dataEmail({user, link, date, companyId, requestType}) {
   const start = format(date, DATE_FORMAT);
   const end = format(addMonths(date, 1), DATE_FORMAT);
   const templateName =
-    requestType === 'delete' ? TEMPLATES.data_deleted : TEMPLATES.data_found;
+    requestType === ACTIONS.DELETE
+      ? TEMPLATES.data_deleted
+      : TEMPLATES.data_found;
 
   const [logo, info, template] = await Promise.all([
     getLogoImage(companyId),
@@ -132,9 +135,10 @@ export async function dataEmail({user, link, date, companyId, requestType}) {
  * user: import('../models/user').User
  * companyId: string
  * date: Date
+ * error?: string
  * }} param0
  */
-export async function noDataEmail({user, date, companyId}) {
+export async function noDataEmail({user, date, companyId, error}) {
   const [logo, info, template] = await Promise.all([
     getLogoImage(companyId),
     getPublicData(companyId),
@@ -154,6 +158,7 @@ export async function noDataEmail({user, date, companyId}) {
       companyName: info.name,
       userfullName: userToFullName(user),
       start: format(date, DATE_FORMAT),
+      error,
     },
     shouldIgnoreMissingUserfullName,
   );
@@ -166,9 +171,10 @@ export async function noDataEmail({user, date, companyId}) {
  * link: string
  * companyId: string
  * date: Date
+ * error: string
  * }} param0
  */
-export async function errorEmail({user, link, date, companyId}) {
+export async function errorEmail({user, link, date, companyId, error}) {
   const [logo, info, template] = await Promise.all([
     getLogoImage(companyId),
     getPublicData(companyId),
@@ -189,6 +195,7 @@ export async function errorEmail({user, link, date, companyId}) {
       userfullName: userToFullName(user),
       start: format(date, DATE_FORMAT),
       link,
+      error,
     },
     shouldIgnoreMissingUserfullName,
   );

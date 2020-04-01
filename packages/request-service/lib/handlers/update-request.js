@@ -59,7 +59,8 @@ export async function sendRelevantEmail(request) {
     body = await doNotSellAcknowledgedEmail({companyId, date: createdAt});
   } else if (
     requestStatus === STATUSES.DATA_FOUND ||
-    requestStatus === STATUSES.DOWNLOAD_READY
+    requestStatus === STATUSES.DOWNLOAD_READY ||
+    requestStatus === STATUSES.DELETED
   ) {
     body = await dataEmail({
       companyId,
