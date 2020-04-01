@@ -6,7 +6,8 @@ import replaceTemplate from '@datawallet/common/utils/replace-email-template';
 import {NO_ACCOUNT_FRONT_END_URL} from '@datawallet/constants/urls';
 import getPublicData from './company-data';
 import {getLogoImage} from './company-personalization';
-import {aws} from '../config';
+import {aws, url} from '../config';
+import sendEmail from './email';
 
 const awsCredentials = isLive
   ? {}
@@ -49,6 +50,14 @@ const userToFullName = (user = {}) => {
   return null;
 };
 
+/**
+ *
+ * @param {{
+ * user: import('../models/user').User
+ * link: string
+ * companyId: string
+ * }} param0
+ */
 export async function confirmEmail({user, link, companyId}) {
   const [logo, info, template] = await Promise.all([
     getLogoImage(companyId),
@@ -75,6 +84,16 @@ export async function confirmEmail({user, link, companyId}) {
   );
 }
 
+/**
+ *
+ * @param {{
+ * user: import('../models/user').User
+ * link: string
+ * companyId: string
+ * date: Date
+ * requestType: import('@datawallet/constants/cosmos').Action
+ * }} param0
+ */
 export async function dataEmail({user, link, date, companyId, requestType}) {
   const start = format(date, DATE_FORMAT);
   const end = format(addMonths(date, 1), DATE_FORMAT);
@@ -107,6 +126,14 @@ export async function dataEmail({user, link, date, companyId, requestType}) {
   );
 }
 
+/**
+ *
+ * @param {{
+ * user: import('../models/user').User
+ * companyId: string
+ * date: Date
+ * }} param0
+ */
 export async function noDataEmail({user, date, companyId}) {
   const [logo, info, template] = await Promise.all([
     getLogoImage(companyId),
@@ -132,6 +159,15 @@ export async function noDataEmail({user, date, companyId}) {
   );
 }
 
+/**
+ *
+ * @param {{
+ * user: import('../models/user').User
+ * link: string
+ * companyId: string
+ * date: Date
+ * }} param0
+ */
 export async function errorEmail({user, link, date, companyId}) {
   const [logo, info, template] = await Promise.all([
     getLogoImage(companyId),
@@ -158,6 +194,14 @@ export async function errorEmail({user, link, date, companyId}) {
   );
 }
 
+/**
+ *
+ * @param {{
+ * user: import('../models/user').User
+ * companyId: string
+ * date: Date
+ * }} param0
+ */
 export async function pendingEmail({user, date, companyId}) {
   const [logo, info, template] = await Promise.all([
     getLogoImage(companyId),
@@ -183,6 +227,15 @@ export async function pendingEmail({user, date, companyId}) {
   );
 }
 
+/**
+ *
+ * @param {{
+ * user: import('../models/user').User
+ * link: string
+ * companyId: string
+ * date: Date
+ * }} param0
+ */
 export async function continueFormEmail({user, link, date, companyId}) {
   const [logo, info, template] = await Promise.all([
     getLogoImage(companyId),
@@ -205,6 +258,13 @@ export async function continueFormEmail({user, link, date, companyId}) {
   });
 }
 
+/**
+ *
+ * @param {{
+ * companyId: string
+ * date: Date
+ * }} param0
+ */
 export async function doNotSellAcknowledgedEmail({companyId, date}) {
   const [logo, info, template] = await Promise.all([
     getLogoImage(companyId),
@@ -229,6 +289,15 @@ export async function doNotSellAcknowledgedEmail({companyId, date}) {
   );
 }
 
+/**
+ *
+ * @param {{
+ * link: string
+ * companyId: string
+ * date: Date
+ * error: string
+ * }} param0
+ */
 export async function doNotSellErrorEmail({companyId, date, link, error}) {
   const [logo, info, template] = await Promise.all([
     getLogoImage(companyId),
@@ -253,4 +322,21 @@ export async function doNotSellErrorEmail({companyId, date, link, error}) {
     },
     shouldIgnoreMissingUserfullName,
   );
+}
+
+/**
+ *
+ * @param {import('../models/user').User} user
+ * @param {import('../models/user').Identity} identity
+ * @param {string} callback
+ */
+export async function sendConfirmationEmail(user, {id, code}, callback) {
+  const {id: userID, companyId} = user;
+  const to = id;
+  const publicData = await getPublicData(companyId);
+  const subject = `Your confirmation link from ${publicData.name}`;
+  const link = `${url.backend}/data-lookup/confirm?id=${userID}&email=${id}&code=${code}&callback=${callback}`;
+  const body = await confirmEmail({user, link, companyId});
+
+  await sendEmail({to, subject, body, companyId});
 }

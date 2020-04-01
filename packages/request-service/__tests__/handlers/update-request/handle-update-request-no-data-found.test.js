@@ -95,6 +95,7 @@ test('no data found', async t => {
   const sendEmailArg = sendEmailCall.args[0];
   t.is(request.emails[0].id, sendEmailArg.to);
   t.is(noDataEmailBody, sendEmailArg.body);
+  t.is('companyId', sendEmailArg.companyId);
 
   t.true(accept.called);
   t.false(reject.called);

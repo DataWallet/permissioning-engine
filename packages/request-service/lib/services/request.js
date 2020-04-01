@@ -3,26 +3,12 @@ import uniq from 'lodash/uniq';
 import {ACTIONS, ACTION_NOUNS} from '@datawallet/constants/cosmos';
 import {minRequirements} from '@datawallet/common/shared/ccpa-min-requirements';
 import fetch from 'node-fetch';
-import getPublicData from '../helpers/company-data';
-import {url, recaptcha} from '../config';
+import {recaptcha} from '../config';
 import {createUser} from '../models/user';
-import sendEmail from '../helpers/email';
 import isAddress from '../helpers/address';
-import {confirmEmail} from '../helpers/templates';
+import {sendConfirmationEmail} from '../helpers/templates';
 
 const log = debug('request-service:request');
-
-async function sendConfirmationEmail(user, {id, code}, callback) {
-  const {id: userID, companyId} = user;
-  const to = id;
-  const publicData = await getPublicData(companyId);
-  const subject = `Your confirmation link from ${publicData.name}`;
-  const link = `${url.backend}/data-lookup/confirm?id=${userID}&email=${id}&code=${code}&callback=${callback}`;
-  const body = await confirmEmail({user, link, companyId});
-
-  await sendEmail({to, subject, body});
-}
-
 /**
  *
  * @param {string[]} xs

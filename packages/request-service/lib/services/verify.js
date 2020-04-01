@@ -1,24 +1,11 @@
 import debug from 'debug';
 import {twiml} from 'twilio';
-import {url} from '../config';
-import sendEmail from '../helpers/email';
 import {sendPhone, callPhone} from '../helpers/phone';
 import {getUser, updateUserColumn} from '../models/user';
-import {confirmEmail} from '../helpers/templates';
 import getPublicData from '../helpers/company-data';
+import {sendConfirmationEmail} from '../helpers/templates';
 
 const log = debug('request-service:verify');
-
-async function sendConfirmationEmail(user, {id, code}, callback) {
-  const {id: userID, companyId} = user;
-  const to = id;
-  const publicData = await getPublicData(companyId);
-  const subject = `Your confirmation link from ${publicData.name}`;
-  const link = `${url.backend}/data-lookup/confirm?id=${userID}&email=${id}&code=${code}&callback=${callback}`;
-  const body = await confirmEmail({user, link, companyId});
-
-  await sendEmail({to, subject, body, companyId});
-}
 
 const ERR_INVALID_MOBILE_NUMBER = 21614; // https://www.twilio.com/docs/api/errors/21614
 
