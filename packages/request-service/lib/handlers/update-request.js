@@ -82,6 +82,7 @@ export async function sendRelevantEmail(request) {
         user: request,
         companyId,
         date: createdAt,
+        error,
         link: `${noAccountFrontendURL}?cid=${companyId}`,
       });
     }
@@ -95,6 +96,7 @@ export async function sendRelevantEmail(request) {
     body = await noDataEmail({
       user: request,
       companyId,
+      error,
       date: createdAt,
     });
   }

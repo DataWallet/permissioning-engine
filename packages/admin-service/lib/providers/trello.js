@@ -417,7 +417,7 @@ export async function labelCard({cardId, companyId}, label) {
   });
 }
 
-export async function removeLabelFromCard({cardId, companyId}, label) {
+export async function removeLabelFromCard({cardId, companyId}, labels = []) {
   const {accessToken} = await getCredentials({companyId});
 
   const currentLabels = await fetchTrello({
@@ -425,7 +425,9 @@ export async function removeLabelFromCard({cardId, companyId}, label) {
     accessToken,
   });
 
-  const labelToRemove = currentLabels.find(({name}) => name === label);
+  const labelToRemove = currentLabels.find(({name}) =>
+    labels.some(label => label === name),
+  );
   if (labelToRemove) {
     await fetchTrello({
       path: `/cards/${cardId}/idLabels/${labelToRemove.id}`,
