@@ -161,6 +161,10 @@ async function handleError({
     status: STATUSES.ERROR,
     externalId,
   });
+  await removeLabelsFromCard({cardId: externalId, companyId}, [
+    LABELS.ERROR_MISSING,
+    LABELS.FILE_MISSING,
+  ]);
   await labelCard({cardId: externalId, companyId}, LABELS.LOGGED);
 
   return error;
@@ -363,6 +367,10 @@ webhooks.post(`/download-complete/:companyId`, async (req, res) => {
     status: STATUSES.DOWNLOAD_READY,
     externalId: info.externalId,
   });
+  await removeLabelsFromCard({cardId: info.externalId, companyId}, [
+    LABELS.ERROR_MISSING,
+    LABELS.FILE_MISSING,
+  ]);
   await labelCard({cardId: info.externalId, companyId}, LABELS.LOGGED);
 
   return end();
@@ -398,6 +406,10 @@ webhooks.post(`/deletion-complete/:companyId`, async (req, res) => {
     status: STATUSES.DELETED,
     externalId: info.externalId,
   });
+  await removeLabelsFromCard({cardId: info.externalId, companyId}, [
+    LABELS.ERROR_MISSING,
+    LABELS.FILE_MISSING,
+  ]);
   await labelCard({cardId: info.externalId, companyId}, LABELS.LOGGED);
 
   return end();
@@ -451,6 +463,10 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
         : STATUSES.NO_DATA_FOUND,
     externalId: info.externalId,
   });
+  await removeLabelsFromCard({cardId: info.externalId, companyId}, [
+    LABELS.ERROR_MISSING,
+    LABELS.FILE_MISSING,
+  ]);
   await labelCard({cardId: info.externalId, companyId}, LABELS.LOGGED);
 
   return end();
@@ -486,6 +502,10 @@ webhooks.post(`/do-not-sell-complete/:companyId`, async (req, res) => {
     status: STATUSES.ACKNOWLEDGED,
     externalId: info.externalId,
   });
+  await removeLabelsFromCard({cardId: info.externalId, companyId}, [
+    LABELS.ERROR_MISSING,
+    LABELS.FILE_MISSING,
+  ]);
   await labelCard({cardId: info.externalId, companyId}, LABELS.LOGGED);
 
   return end();
