@@ -446,10 +446,7 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
   await send(
     UpdateRequestStatus.serialize({
       ...info,
-      status:
-        info.listIdName === 'selectedSuccessList'
-          ? STATUSES.DOWNLOAD_READY
-          : STATUSES.NO_DATA_FOUND,
+      status: downloadURL ? STATUSES.DOWNLOAD_READY : STATUSES.NO_DATA_FOUND,
       downloadURL,
     }),
   );
@@ -457,10 +454,7 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
   await fulfillPendingRequest(info.externalId);
   await updateRequest({
     correlationId: info.correlationId,
-    status:
-      info.listIdName === 'selectedSuccessList'
-        ? STATUSES.DOWNLOAD_READY
-        : STATUSES.NO_DATA_FOUND,
+    status: downloadURL ? STATUSES.DOWNLOAD_READY : STATUSES.NO_DATA_FOUND,
     externalId: info.externalId,
   });
   await removeLabelsFromCard({cardId: info.externalId, companyId}, [
