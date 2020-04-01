@@ -15,6 +15,9 @@ import StoryPaymentProvider from '../../../utils/story-payment-provider';
 const MAGIC_DATE = 1584981501033; // 23rd march 2020
 const ONE_DAY = 24 * 60 * 60 * 1000;
 
+const startDate = new Date(
+  MAGIC_DATE + new Date(0).getTimezoneOffset() * 60 * 1000,
+).toISOString();
 const currentPeriodEnd = new Date(
   MAGIC_DATE + 365 * ONE_DAY + new Date(0).getTimezoneOffset() * 60 * 1000,
 ).toISOString();
@@ -52,6 +55,7 @@ storiesOf('Components/Dashboard/Checkout', module)
           planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
           status: 'trialing',
           currentPeriodEnd,
+          startDate,
         }}
         allSteps={[
           CHOOSE_PLAN,
@@ -93,6 +97,7 @@ storiesOf('Components/Dashboard/Checkout', module)
           planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
           status: 'trialing',
           currentPeriodEnd,
+          startDate,
         }}
         paymentMethods={[
           {
@@ -141,6 +146,7 @@ storiesOf('Components/Dashboard/Checkout', module)
           planId: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
           status: 'active',
           currentPeriodEnd,
+          startDate,
         }}
         paymentMethods={[
           {
@@ -189,6 +195,7 @@ storiesOf('Components/Dashboard/Checkout', module)
           planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
           status: 'active',
           currentPeriodEnd,
+          startDate,
         }}
         paymentMethods={[
           {
@@ -237,6 +244,7 @@ storiesOf('Components/Dashboard/Checkout', module)
           planId: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
           status: 'active',
           currentPeriodEnd,
+          startDate,
         }}
         sources={[{last4: '1234', bankName: 'Money Makerz Inc.'}]}
         allSteps={[REVIEW_PLAN_AND_PAYMENT, PAYMENT_SCREEN]}

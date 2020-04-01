@@ -316,7 +316,7 @@ function ReviewPlanAndPayment({
   let fragment = null;
   if (subscription) {
     const endDate = new Date(subscription.currentPeriodEnd);
-    const now = new Date();
+    const now = new Date(subscription.startDate);
 
     if (
       subscription.status === 'trialing' ||
