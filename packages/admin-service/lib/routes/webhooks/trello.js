@@ -140,10 +140,10 @@ async function handleError({
     return null;
   }
 
-  await removeLabelFromCard(
-    {cardId: externalId, companyId},
+  await removeLabelFromCard({cardId: externalId, companyId}, [
     LABELS.ERROR_MISSING,
-  );
+    LABELS.FILE_MISSING,
+  ]);
   await send(
     UpdateRequestStatus.serialize({
       correlationId,
@@ -299,10 +299,10 @@ async function getDownloadURL({
     return null;
   }
 
-  await removeLabelFromCard(
-    {cardId: externalId, companyId},
+  await removeLabelFromCard({cardId: externalId, companyId}, [
+    LABELS.ERROR_MISSING,
     LABELS.FILE_MISSING,
-  );
+  ]);
 
   await moveFile({
     awsCredentials,
