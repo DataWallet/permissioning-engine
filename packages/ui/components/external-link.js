@@ -21,7 +21,12 @@ const A = styled.a`
 `;
 
 function prefix(url) {
-  if (url && !url.startsWith('http') && !url.startsWith('/')) {
+  if (
+    url &&
+    !url.startsWith('http') &&
+    !url.startsWith('/') &&
+    !url.startsWith('mailto:')
+  ) {
     return `https://${url}`;
   }
   return url;
