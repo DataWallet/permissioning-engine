@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import {node} from 'prop-types';
 
 const OuterBox = styled(Box)`
-  height: 100vh;
+  height: 100%;
 `;
 
 const ContentBox = styled(Box)`
@@ -19,20 +19,15 @@ const ContentBox = styled(Box)`
 export default function Content({children}) {
   return (
     <ResponsiveContext.Consumer>
-      {size => (
-        <OuterBox
-          flex={{grow: 3, shrink: 1}}
-          align="center"
-          pad={{
-            top: 'xlarge',
-            right: size === 'small' ? 0 : '108px',
-            bottom: 'large',
-          }}
-          overflow="scroll"
-        >
-          <ContentBox flex={{shrink: 0}}>{children}</ContentBox>
-        </OuterBox>
-      )}
+      <OuterBox
+        flex={{grow: 3, shrink: 1}}
+        align="center"
+        pad={{
+          bottom: 'large',
+        }}
+      >
+        <ContentBox flex={{shrink: 0}}>{children}</ContentBox>
+      </OuterBox>
     </ResponsiveContext.Consumer>
   );
 }

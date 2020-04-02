@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState, useContext, useRef} from 'react';
 import {
   func,
   string,
@@ -9,16 +9,41 @@ import {
   number,
   bool,
 } from 'prop-types';
-import {Box} from 'grommet';
 import {PLAN_IDS, getTierFromPlanId} from '@datawallet/constants/ccpa';
-import {Logout} from 'grommet-icons';
+import {NavLink} from 'react-router-dom';
+import {Box, Drop, Grid, Grommet, ThemeContext, Image, Text} from 'grommet';
+import styled from 'styled-components';
 import Menu from './menu';
+import {
+  HomeIcon,
+  SettingsIcon,
+  CustomizeIcon,
+  DataIcon,
+  PermissionIcon,
+  DeveloperIcon,
+  ChevronDownIcon,
+} from '../icons';
+
 import {
   ONBOARDING_SETTINGS_STEP,
   ONBOARDING_INTEGRATIONS_STEP,
 } from './onboarding';
+import Checklist from './checklist';
+import Button from '../button';
+import FormattedText from '../formatted-text';
+
+const StyleGrid = styled(Grid)`
+  overflow: scroll;
+`;
+
+const StyledDrop = styled(Drop)`
+  margin: 0px -5px;
+  box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.16);
+  border-radius: 15px;
+`;
 
 export default function Layout({
+  theme,
   company,
   companyApiSettings,
   checklistItems,
@@ -31,129 +56,281 @@ export default function Layout({
   tourOpen,
   planId,
 }) {
+  const {global: globalTheme} = useContext(ThemeContext);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const dropDownTargetRef = useRef();
+  const img = globalTheme.brandSettings && globalTheme.brandSettings.logo.image;
   if (!company) {
     return null;
   }
 
   const {name} = company;
-
   const disabled = getTierFromPlanId(planId) === PLAN_IDS.TIER_1;
 
   return (
-    <Box fill direction="row">
-      <Menu
-        email={email}
-        companyName={name}
-        startTour={startTour}
-        showTour={showTour}
-        tourEnded={tourEnded}
-        tourOpen={tourOpen}
-        items={[
-          {
-            to: '/request-log',
-            textId: 'menu.request-log',
-            textDefault: 'Request Log',
-          },
-          {
-            to: '/requests',
-            textId: 'menu.requests',
-            textDefault: 'Incoming Requests',
-          },
-          {
-            to: '/data-mapping',
-            textId: 'menu.data-mapping',
-            textDefault: 'Data Mapping',
-            disabled,
-            children: [
-              {
-                to: '/data-mapping/permissions',
-                textId: 'menu.permissions',
-                textDefault: 'Permissions',
-                disabled,
-              },
-              {
-                to: '/data-mapping/data-objects',
-                textId: 'menu.data',
-                textDefault: 'Data objects',
-                disabled,
-              },
-              {
-                to: '/data-mapping/data-sources',
-                textId: 'menu.data',
-                textDefault: 'Data sources',
-                disabled,
-              },
-            ],
-          },
-          {
-            to: '/integrations',
-            textId: 'menu.configure',
-            textDefault: 'Integrations',
-            className: ONBOARDING_INTEGRATIONS_STEP.className,
-          },
-          {
-            to: '/branding',
-            textId: 'menu.brand',
-            textDefault: 'Brand',
-          },
-          {
-            to: '/team',
-            textId: 'menu.team',
-            textDefault: 'Team',
-          },
-          {
-            to: '/deploy',
-            textId: 'menu.deploy',
-            textDefault: 'Deploy',
-          },
-          {
-            to: '/settings',
-            textId: 'menu.settings',
-            textDefault: 'Settings',
-            className: ONBOARDING_SETTINGS_STEP.className,
-            children: [
-              {
-                textId: 'menu.company-settings',
-                textDefault: 'Company',
-                to: '/settings/company',
-              },
-              {
-                textId: 'menu.company-billing',
-                textDefault: 'Billing',
-                to: '/settings/billing',
-              },
-              {
-                textId: 'menu.privacy-settings',
-                textDefault: 'Privacy Policy',
-                to: '/settings/privacy',
-                disabled,
-              },
-              {
-                textId: 'menu.developers-settings',
-                textDefault: 'Developers',
-                to: '/settings/developers',
-              },
-              {
-                textId: 'menu.account-settings',
-                textDefault: 'Account',
-                to: '/settings/account',
-              },
-              {
-                textId: 'menu.logout',
-                textDefault: 'Log out',
-                Icon: Logout,
-                to: '/logout',
-              },
-            ],
-          },
-        ]}
-        onDisabledItemClick={onDisabledItemClick}
-        checklistItems={checklistItems}
-        company={company}
-        companyApiSettings={companyApiSettings}
-      />
-      {children}
-    </Box>
+    <Grid
+      rows={['auto']}
+      columns={['288px', 'auto']}
+      fill
+      areas={[
+        {name: 'nav', start: [0, 0], end: [0, 0]},
+        {name: 'content', start: [1, 0], end: [1, 0]},
+      ]}
+    >
+      {/* TODO: make padding large when we have the same base size for everything */}
+      <Grommet theme={theme}>
+        <Box
+          direction="row"
+          height="80px"
+          pad={{top: 'medium', left: 'medium'}}
+          border={{side: 'bottom', color: 'dark-3'}}
+          gridArea="account"
+          background="dark-2"
+        >
+          <Box
+            round
+            width="60px"
+            height="40px"
+            align="center"
+            justify="center"
+            margin={{right: 'medium'}}
+          >
+            {img && (
+              <Image
+                src={img}
+                alt="Company's logo"
+                width="60px"
+                height="40px"
+                style={{borderRadius: '5px'}}
+              />
+            )}
+          </Box>
+          <Box pad={{top: 'xsmall'}} margin={{right: 'large'}}>
+            <Text>{name}</Text>
+          </Box>
+        </Box>
+        <Box
+          flex={{shrink: 0, grow: 0}}
+          background="dark-2"
+          gridArea="nav"
+          height="100%"
+          style={{overflow: 'hidden'}}
+        >
+          <Box pad={{top: 'medium', left: 'medium'}}>
+            <Menu
+              email={email}
+              companyName={name}
+              startTour={startTour}
+              showTour={showTour}
+              tourEnded={tourEnded}
+              tourOpen={tourOpen}
+              theme={theme}
+              items={[
+                {
+                  to: '/home',
+                  textId: 'menu.home',
+                  textDefault: 'Home',
+                  Icon: HomeIcon,
+                },
+                {
+                  to: '/requests',
+                  textId: 'menu.requests',
+                  textDefault: 'Requests',
+                  Icon: PermissionIcon,
+                },
+                {
+                  to: '/data-mapping',
+                  textId: 'menu.data-mapping',
+                  textDefault: 'Data',
+                  disabled,
+                  Icon: DataIcon,
+                  children: [
+                    {
+                      to: '/data-mapping/data-objects',
+                      textId: 'menu.permissions',
+                      textDefault: 'Data',
+                    },
+                    {
+                      to: '/data-mapping/data-uses',
+                      textId: 'menu.permissions',
+                      textDefault: 'Uses',
+                    },
+                    {
+                      to: '/data-mapping/data-sources',
+                      textId: 'menu.data',
+                      textDefault: 'Sources',
+                    },
+                  ],
+                },
+                {
+                  to: '/settings/branding',
+                  textId: 'menu.customize',
+                  textDefault: 'Customize',
+                  Icon: CustomizeIcon,
+                },
+                {
+                  to: '/developers',
+                  textId: 'menu.developer',
+                  textDefault: 'Developers',
+                  Icon: DeveloperIcon,
+                },
+                {
+                  to: '/settings',
+                  textId: 'menu.settings',
+                  textDefault: 'Settings',
+                  className: ONBOARDING_SETTINGS_STEP.className,
+                  Icon: SettingsIcon,
+                  children: [
+                    {
+                      to: '/settings/company',
+                      textId: 'menu.configure',
+                      textDefault: 'Settings',
+                      className: ONBOARDING_INTEGRATIONS_STEP.className,
+                    },
+                    {
+                      to: '/settings/integrations',
+                      textId: 'menu.configure',
+                      textDefault: 'Integrations',
+                      className: ONBOARDING_INTEGRATIONS_STEP.className,
+                    },
+                    {
+                      to: '/settings/deploy',
+                      textId: 'menu.deploy',
+                      textDefault: 'Deployments',
+                    },
+                    {
+                      to: '/settings/team',
+                      textId: 'menu.team',
+                      textDefault: 'Team memebers',
+                    },
+                    {
+                      textId: 'menu.account-settings',
+                      textDefault: 'Account settings',
+                      to: '/settings/account',
+                    },
+                    {
+                      textId: 'menu.account-settings',
+                      textDefault: 'Billing',
+                      to: '/settings/billing',
+                    },
+                  ],
+                },
+              ]}
+              onDisabledItemClick={onDisabledItemClick}
+              checklistItems={checklistItems}
+              company={company}
+              companyApiSettings={companyApiSettings}
+            />
+          </Box>
+        </Box>
+      </Grommet>
+      <Box gridArea="content" style={{overflow: 'scroll'}}>
+        <StyleGrid
+          rows={['80px', '1fr']}
+          columns={['1fr']}
+          areas={[
+            {name: 'header', start: [0, 0], end: [0, 0]},
+            {name: 'main', start: [0, 1], end: [0, 1]},
+          ]}
+        >
+          <Grommet theme={theme}>
+            <Box
+              gap="medium"
+              gridArea="header"
+              height="80px"
+              background="white"
+              justify="end"
+              align="center"
+              direction="row"
+              border={{side: 'bottom', color: 'light-5'}}
+            >
+              <Checklist
+                company={company}
+                companyApiSettings={companyApiSettings}
+                items={checklistItems}
+              />
+              <Box direction="end" justify="end" height="100%">
+                <Box border={{side: 'vertical', color: 'light-1'}} pad="medium">
+                  <Button
+                    plain
+                    pad={0}
+                    label={
+                      <FormattedText
+                        id="layout.docs-btn"
+                        defaultMessage="Docs"
+                        size="small"
+                      />
+                    }
+                  />
+                </Box>
+
+                <Box ref={dropDownTargetRef} pad="medium">
+                  <Button
+                    onClick={() => setProfileMenuOpen(true)}
+                    plain
+                    pad={0}
+                    label={
+                      <ChevronDownIcon
+                        width="24px"
+                        height="24px"
+                        color="light-4"
+                      />
+                    }
+                  />
+                  {dropDownTargetRef.current && profileMenuOpen && (
+                    <StyledDrop
+                      align={{top: 'bottom'}}
+                      target={dropDownTargetRef.current}
+                      onClickOutside={() => setProfileMenuOpen(false)}
+                      onEsc={() => setProfileMenuOpen(false)}
+                      plain
+                    >
+                      <Box width="190px" round="15px" background="white">
+                        <Box pad={{vertical: 'medium', horizontal: 'medium'}}>
+                          <Text
+                            color="dark-1"
+                            wordBreak="break-word"
+                            weight={500}
+                            size="small"
+                          >
+                            {email}
+                          </Text>
+                        </Box>
+                        <Box
+                          pad={{vertical: 'medium', horizontal: 'medium'}}
+                          border={{side: 'top', color: 'light-1'}}
+                          gap="xsmall"
+                        >
+                          <NavLink to="/settings/account">
+                            <Text size="small" color="primary" weight={500}>
+                              Profile
+                            </Text>
+                          </NavLink>
+                          <NavLink to="/logout">
+                            <Text size="small" color="primary" weight={500}>
+                              Logout
+                            </Text>
+                          </NavLink>
+                        </Box>
+                      </Box>
+                    </StyledDrop>
+                  )}
+                </Box>
+              </Box>
+            </Box>
+          </Grommet>
+          {/* TODO : Change background to  light-1 after adjusting theme */}
+          <Box
+            pad={{top: '40px', bottom: '56px', horizontal: '32px'}}
+            background="#efeff4"
+            gridArea="main"
+            style={{overflow: 'scroll'}}
+          >
+            {children}
+          </Box>
+        </StyleGrid>
+      </Box>
+    </Grid>
   );
 }
 
@@ -168,6 +345,7 @@ Layout.defaultProps = {
 };
 
 Layout.propTypes = {
+  theme: any.isRequired, // eslint-disable-line
   email: string.isRequired,
   children: node.isRequired,
   company: any, // eslint-disable-line

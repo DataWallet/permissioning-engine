@@ -195,7 +195,9 @@ export const SyncPermissions = withRouter(({synced, history, onDelete}) => {
         addBtnConfig={{
           title: 'Add sync',
           onClick: () =>
-            history.push(`/integrations/permissions/hubspot/sync/permission`),
+            history.push(
+              `/settings/integrations/permissions/hubspot/sync/permission`,
+            ),
         }}
       />
     </Box>
