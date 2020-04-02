@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {string, func, bool, arrayOf, shape, number, any} from 'prop-types';
+import {string, func, bool, any} from 'prop-types';
 import {Box, ResponsiveContext, Layer} from 'grommet';
 
 import MenuButton from './button';
@@ -9,7 +9,6 @@ export default function Menu({
   email,
   companyName,
   company,
-  checklistItems,
   companyApiSettings,
   items,
   onDisabledItemClick,
@@ -44,7 +43,6 @@ export default function Menu({
                   items={items}
                   onDisabledItemClick={onDisabledItemClick}
                   company={company}
-                  checklistItems={checklistItems}
                   companyApiSettings={companyApiSettings}
                 />
               </Layer>
@@ -62,7 +60,6 @@ export default function Menu({
             items={items}
             onDisabledItemClick={onDisabledItemClick}
             company={company}
-            checklistItems={checklistItems}
             companyApiSettings={companyApiSettings}
           />
         )
@@ -94,13 +91,4 @@ Menu.propTypes = {
   tourOpen: bool,
   company: any, // eslint-disable-line
   companyApiSettings: any, // eslint-disable-line
-  checklistItems: arrayOf(
-    shape({
-      textId: string,
-      textDefault: string,
-      onClick: func,
-      checked: func,
-      trialDaysEarned: number,
-    }),
-  ).isRequired,
 };
