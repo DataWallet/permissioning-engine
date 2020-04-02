@@ -288,7 +288,7 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
     if (!tourEnded && tourOpen) {
       nextStep();
     } else {
-      redirect('/deploy/versions', {tab: 'versions'});
+      redirect('/settings/deploy/versions', {tab: 'versions'});
       notify({message: 'Deployment is in progress!', type: 'SUCCESS'});
     }
   };
@@ -329,11 +329,11 @@ function DeployContainer({match: {params}, history: {push: redirect}}) {
       <Versions drafts={drafts}>
         <Route
           exact
-          path="/deploy/:tab"
+          path="/settings/deploy/:tab"
           render={({match}) => {
             const component = Components[match.params.tab];
             if (!component) {
-              return <Redirect to="/deploy/new" />;
+              return <Redirect to="/settings/deploy/new" />;
             }
             return <>{component}</>;
           }}

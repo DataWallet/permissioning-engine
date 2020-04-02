@@ -2,7 +2,6 @@ import React, {useEffect, useState} from 'react';
 import {withRouter} from 'react-router';
 import Content from '@datawallet/ui/components/dashboard/content';
 import UseCaseForm from '@datawallet/ui/screens/admin/configure/create-use-case';
-import Back from '@datawallet/ui/components/back';
 import DataPointGroups from '../../state/data-point-groups';
 import UseCaseContainer from '../../state/use-cases';
 import Notification from '../../state/notifications';
@@ -78,7 +77,7 @@ function UseCase({
       await editUseCase({...form, dataPointGroups: dpg});
       notify({message: 'Use case edited successfully!', type: 'SUCCESS'});
       return redirect(
-        `/data-mapping/permissions/use-case-categories/${useCaseCategoryId}/use-cases`,
+        `/data-mapping/data-uses/use-case-categories/${useCaseCategoryId}/use-cases`,
       );
     }
     await createUseCase({
@@ -88,16 +87,12 @@ function UseCase({
     });
     notify({message: 'Use case added successfully!', type: 'SUCCESS'});
     return redirect(
-      `/data-mapping/permissions/use-case-categories/${useCaseCategoryId}/use-cases`,
+      `/data-mapping/data-uses/use-case-categories/${useCaseCategoryId}/use-cases`,
     );
   };
 
   return (
     <Content>
-      <Back
-        url={`/data-mapping/permissions/use-case-categories/${useCaseCategoryId}/use-cases`}
-      />
-
       <UseCaseForm
         {...form}
         dataPointGroups={dataPointGroups}

@@ -31,6 +31,7 @@ function App({intl}) {
           opacity: brandSettings.background.opacity,
         }}
         minBoxHeight="100vh"
+        overflow="hidden"
       >
         <NotificationContainer />
         <Helmet

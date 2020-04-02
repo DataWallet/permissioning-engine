@@ -3,7 +3,6 @@ import {withRouter} from 'react-router';
 import Content from '@datawallet/ui/components/dashboard/content';
 import CategoryForm from '@datawallet/ui/screens/admin/configure/create-category';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
-import Back from '@datawallet/ui/components/back';
 import UseCaseCategories from '../../state/use-case-categories';
 import Notification from '../../state/notifications';
 
@@ -36,7 +35,7 @@ function UseCaseCategoryFormContainer({
     if (id) {
       await editCategory(form);
       redirect(
-        `/data-mapping/permissions/use-case-categories/${useCaseCategoryId}/use-cases`,
+        `/data-mapping/data-uses/use-case-categories/${useCaseCategoryId}/use-cases`,
       );
       notify({
         message: 'Use case category edited successfully!',
@@ -45,7 +44,7 @@ function UseCaseCategoryFormContainer({
     } else {
       const {id: newUseCaseCategoryId} = await createCategory(form);
       redirect(
-        `/data-mapping/permissions/use-case-categories/${newUseCaseCategoryId}/use-cases`,
+        `/data-mapping/data-uses/use-case-categories/${newUseCaseCategoryId}/use-cases`,
       );
       notify({
         message: 'Use case category added successfully!',
@@ -60,12 +59,6 @@ function UseCaseCategoryFormContainer({
 
   return (
     <Content>
-      {useCaseCategoryId && (
-        <Back
-          url={`/data-mapping/permissions/use-case-categories/${useCaseCategoryId}/use-cases`}
-        />
-      )}
-      {!useCaseCategoryId && <Back url="/data-mapping/permissions" />}
       <RoundedBox
         render={() => (
           <CategoryForm

@@ -133,13 +133,13 @@ function SalesforceProvider({match: {params}, onSave, onRemove}) {
       }
     >
       <Route
-        path="/integrations/requests/salesforce/:requestType?"
+        path="/settings/integrations/requests/salesforce/:requestType?"
         render={({match}) => {
           const Component = Components[match.params.requestType];
           if (!Component) {
             return (
               <Redirect
-                to={`/integrations/requests/salesforce/${ACTIONS.DOWNLOAD}`}
+                to={`/settings/integrations/requests/salesforce/${ACTIONS.DOWNLOAD}`}
               />
             );
           }

@@ -42,7 +42,7 @@ function HubspotProvider({history, onSave}) {
   }, [fetchHubspotProps]);
 
   function goBack() {
-    history.push('/integrations/permissions/hubspot/sync');
+    history.push('/settings/integrations/permissions/hubspot/sync');
   }
 
   function onSubmit(useCase, column, id) {
@@ -59,14 +59,14 @@ function HubspotProvider({history, onSave}) {
     >
       <Redirect
         exact
-        from="/integrations/permissions/hubspot"
-        to="/integrations/permissions/hubspot/sync"
+        from="/settings/integrations/permissions/hubspot"
+        to="/settings/integrations/permissions/hubspot/sync"
       />
 
       <Route
         index
         exact
-        path="/integrations/permissions/hubspot/sync"
+        path="/settings/integrations/permissions/hubspot/sync"
         render={() => (
           <SyncPermissions
             synced={synced}
@@ -77,7 +77,7 @@ function HubspotProvider({history, onSave}) {
       />
 
       <Route
-        path="/integrations/permissions/hubspot/sync/permission/:id?"
+        path="/settings/integrations/permissions/hubspot/sync/permission/:id?"
         render={({match}) => (
           <SyncPermissionsForm
             id={match.params.id}

@@ -30,7 +30,7 @@ function ViewContainer({
 
   return (
     <Content>
-      <Back url="/deploy/versions" />
+      <Back url="/settings/deploy/versions" />
       <View version={selectedVersion} />
     </Content>
   );

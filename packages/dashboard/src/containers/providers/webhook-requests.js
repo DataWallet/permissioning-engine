@@ -99,13 +99,13 @@ function WebhooksProvider({match: {params}, onSave, onRemove}) {
       }
     >
       <Route
-        path="/integrations/requests/webhooks/:requestType?"
+        path="/settings/integrations/requests/webhooks/:requestType?"
         render={({match}) => {
           const Component = Components[match.params.requestType];
           if (!Component) {
             return (
               <Redirect
-                to={`/integrations/requests/webhooks/${ACTIONS.DOWNLOAD}`}
+                to={`/settings/integrations/requests/webhooks/${ACTIONS.DOWNLOAD}`}
               />
             );
           }

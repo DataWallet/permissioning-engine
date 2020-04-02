@@ -90,7 +90,7 @@ function Profile() {
         withShadow
         containerBorder={{flex: 'grow'}}
         contentBoxStyle={{
-          width: 'xlarge',
+          width: '100%',
           pad: {top: 'small'},
         }}
         headerRender={() => (

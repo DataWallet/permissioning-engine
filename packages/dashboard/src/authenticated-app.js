@@ -67,9 +67,9 @@ export default function AuthenticatedApp() {
       </Suspense>
 
       <Switch>
-        <Route path="/request-log" render={withLayout(Home)} />
+        <Route path="/home" render={withLayout(Home)} />
         <Route
-          path="/data-mapping/permissions"
+          path="/data-mapping/data-uses"
           render={withLayout(Permissions)}
         />
         <Route
@@ -80,15 +80,22 @@ export default function AuthenticatedApp() {
           path="/data-mapping/data-sources"
           render={withLayout(DataSources)}
         />
-        <Redirect from="/data-mapping" to="/data-mapping/permissions" exact />
-        <Route path="/integrations" render={withLayout(Integrations)} />
+        <Redirect from="/data-mapping" to="/data-mapping/data-objects" exact />
         <Route exact path="/requests" render={withLayout(Activity)} />
-        <Route exact path="/branding" render={withLayout(Branding)} />
-        <Route exact path="/team" render={withLayout(ListMembers)} />
-        <Route exact path="/team/new" component={wrapLazy(InviteMember)} />
+        <Route
+          path="/settings/integrations"
+          render={withLayout(Integrations)}
+        />
+        <Route exact path="/settings/branding" render={withLayout(Branding)} />
+        <Route exact path="/settings/team" render={withLayout(ListMembers)} />
         <Route
           exact
-          path="/team/edit/:userId"
+          path="/settings.team/new"
+          component={wrapLazy(InviteMember)}
+        />
+        <Route
+          exact
+          path="/settings/team/edit/:userId"
           render={withLayout(EditMember)}
         />
         <Redirect from="/settings" to="/settings/company" exact />
@@ -104,16 +111,16 @@ export default function AuthenticatedApp() {
           path="/settings/billing/:tab?"
           render={withLayout(Billing)}
         />
+        <Route exact path="/developers/:tab?" render={withLayout(Developers)} />
+        <Redirect from="/settings/deploy" to="/settings/deploy/new" exact />
         <Route
           exact
-          path="/settings/developers/:tab?"
-          render={withLayout(Developers)}
+          path="/settings/deploy/versions/:id"
+          render={withLayout(View)}
         />
-        <Redirect from="/deploy" to="/deploy/new" exact />
-        <Route exact path="/deploy/versions/:id" render={withLayout(View)} />
-        <Route path="/deploy/:tab" render={withLayout(Versions)} />
+        <Route path="/settings/deploy/:tab" render={withLayout(Versions)} />
         <Route path="/logout" component={Logout} />
-        <Redirect from="*" to="/request-log" />
+        <Redirect from="*" to="/home" />
       </Switch>
     </>
   );
