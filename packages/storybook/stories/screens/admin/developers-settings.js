@@ -7,14 +7,11 @@ import DevelopersSettings from '@datawallet/ui/screens/admin/developers-settings
 import {PLAN_IDS} from '@datawallet/constants/ccpa';
 import theme from '../../../utils/theme';
 
-const router = StoryRouter(
-  {},
-  {initialEntries: [{pathname: '/settings/developers'}]},
-);
+const router = StoryRouter({}, {initialEntries: [{pathname: '/developers'}]});
 
 const RoutedContainer = ({children}) => (
   <Container boxBackground="light-2" theme={theme}>
-    <Route path="/settings/developers/:tab?">{children}</Route>
+    <Route path="/developers/:tab?">{children}</Route>
   </Container>
 );
 
@@ -22,7 +19,7 @@ function StoryCredentials() {
   const history = useHistory();
 
   useEffect(() => {
-    history.push('/settings/developers/credentials');
+    history.push('/developers/credentials');
   }, [history]);
   return (
     <RoutedContainer>

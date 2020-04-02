@@ -106,7 +106,7 @@ export default () => {
       <MemoryRouter>
         <Switch>
           <Route
-            path="/integrations/trello/:requestType?"
+            path="/settings/integrations/trello/:requestType?"
             component={StoryTrello}
           />
           <Route
@@ -124,7 +124,7 @@ export const DangAlreadyInUse = () => {
       <MemoryRouter>
         <Switch>
           <Route
-            path="/integrations/trello/:requestType?"
+            path="/settings/integrations/trello/:requestType?"
             component={props => (
               <StoryTrello
                 {...props}
@@ -135,7 +135,9 @@ export const DangAlreadyInUse = () => {
             )}
           />
           <Route
-            render={() => <Redirect to="/integrations/trello/download" />}
+            render={() => (
+              <Redirect to="/settings/integrations/trello/download" />
+            )}
           />
         </Switch>
       </MemoryRouter>

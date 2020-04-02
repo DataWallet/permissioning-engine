@@ -342,10 +342,11 @@ Layout.defaultProps = {
   onDisabledItemClick: () => {},
   tourEnded: false,
   tourOpen: false,
+  theme: {},
 };
 
 Layout.propTypes = {
-  theme: any.isRequired, // eslint-disable-line
+  theme: any, // eslint-disable-line
   email: string.isRequired,
   children: node.isRequired,
   company: any, // eslint-disable-line
