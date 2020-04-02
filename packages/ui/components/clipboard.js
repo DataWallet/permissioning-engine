@@ -66,6 +66,7 @@ function selectElementContents(el) {
 }
 
 export const PlainClipboard = ({value, textProps, iconSize, ref}) => {
+  ref = ref || useRef(null); // eslint-disable-line
   const [showTooltip, setShowTooltip] = useState(-1);
 
   useEffect(() => {
@@ -114,7 +115,7 @@ export const PlainClipboard = ({value, textProps, iconSize, ref}) => {
 };
 
 PlainClipboard.defaultProps = {
-  ref: useRef(null),
+  ref: null,
 };
 
 PlainClipboard.propTypes = {
