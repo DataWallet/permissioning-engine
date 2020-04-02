@@ -1,5 +1,5 @@
 import React from 'react';
-import {Box, ResponsiveContext} from 'grommet';
+import {Box} from 'grommet';
 import styled from 'styled-components';
 import {node} from 'prop-types';
 
@@ -18,17 +18,15 @@ const ContentBox = styled(Box)`
 
 export default function Content({children}) {
   return (
-    <ResponsiveContext.Consumer>
-      <OuterBox
-        flex={{grow: 3, shrink: 1}}
-        align="center"
-        pad={{
-          bottom: 'large',
-        }}
-      >
-        <ContentBox flex={{shrink: 0}}>{children}</ContentBox>
-      </OuterBox>
-    </ResponsiveContext.Consumer>
+    <OuterBox
+      flex={{grow: 3, shrink: 1}}
+      align="center"
+      pad={{
+        bottom: 'large',
+      }}
+    >
+      <ContentBox flex={{shrink: 0}}>{children}</ContentBox>
+    </OuterBox>
   );
 }
 

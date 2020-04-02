@@ -28,7 +28,6 @@ const RoundedBox = ({
   forwardedRef,
   headerRender,
   render,
-  contentBackgroundColor,
   contentBoxStyle,
   containerBorder,
   containerBoxStyle,
@@ -48,10 +47,13 @@ const RoundedBox = ({
       flex={{shrink: 0}}
       ref={forwardedRef}
       className={className}
+      background="white"
+      round="20px"
       {...containerBoxStyle}
+      width="100%"
     >
       {withShadow && <Shadow />}
-      <Box background="white" round="22px" {...containerBorder}>
+      <Box background="white" round="22px" {...containerBorder} width="100%">
         {modal && (
           <CloseBtnContainer>
             <Button onClick={onDismiss} icon={<Close size="small" />} plain />
@@ -70,12 +72,13 @@ const RoundedBox = ({
           </Box>
         )}
         <Box
-          background={contentBackgroundColor}
           round={{size: '22px', corner: headerRender ? 'bottom' : undefined}}
           style={{
             position: 'relative',
+            width: '100%',
           }}
           {...contentBoxStyle}
+          width="full"
         >
           {render()}
         </Box>
@@ -88,7 +91,6 @@ RoundedBox.defaultProps = {
   headerRender: null,
   withShadow: true,
   headerPadding: null,
-  contentBackgroundColor: 'light-1',
   containerBorder: null,
   contentBoxStyle: null,
   containerBoxStyle: null,
@@ -100,7 +102,6 @@ RoundedBox.defaultProps = {
 
 RoundedBox.propTypes = {
   render: func.isRequired,
-  contentBackgroundColor: string,
   containerBorder: shape({border: shape({color: string, style: string})}),
   contentBoxStyle: shape(Box.propTypes),
   containerBoxStyle: shape(Box.propTypes),
