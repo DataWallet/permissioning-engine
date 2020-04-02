@@ -201,7 +201,7 @@ export default function Layout({
                     {
                       to: '/settings/team',
                       textId: 'menu.team',
-                      textDefault: 'Team memebers',
+                      textDefault: 'Team members',
                     },
                     {
                       textId: 'menu.account-settings',
