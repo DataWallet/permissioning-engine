@@ -13,6 +13,7 @@ import Toggle from '../toggle';
 import DefaultPopoverMenu from '../popover-menu';
 import FormattedText from '../formatted-text';
 import ConfirmModal from '../../modals/confirm';
+import {PlainClipboard} from '../clipboard';
 
 const Badge = styled(Button)`
   cursor: unset;
@@ -82,14 +83,19 @@ const UseCase = ({
                 pad={{horizontal: 'large'}}
               >
                 <Box>
-                  <Box margin={{bottom: 'large'}}>
-                    <Text
-                      weight={500}
-                      size="xlarge"
-                      margin={{bottom: 'xsmall'}}
-                    >
+                  <Box margin={{bottom: 'large'}} gap="small">
+                    <Text weight={500} size="xlarge">
                       {title}
                     </Text>
+                    <PlainClipboard
+                      value={id}
+                      iconSize="small"
+                      textProps={{
+                        weight: 400,
+                        size: 'small',
+                        style: {paddingRight: '10px'},
+                      }}
+                    />
                     <Box direction="row" gap="small">
                       {requiredMessage ? <RequiredActive /> : <Required />}
                       {warningMessage ? <WarningActive /> : <Warning />}

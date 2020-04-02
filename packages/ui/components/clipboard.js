@@ -65,8 +65,7 @@ function selectElementContents(el) {
   section.addRange(range);
 }
 
-const ClipboardField = ({value, ...props}) => {
-  const ref = useRef(null);
+export const PlainClipboard = ({value, textProps, iconSize, ref}) => {
   const [showTooltip, setShowTooltip] = useState(-1);
 
   useEffect(() => {
@@ -82,38 +81,66 @@ const ClipboardField = ({value, ...props}) => {
   }, [showTooltip]);
 
   return (
+    <span>
+      <Text {...textProps}>
+        <span ref={ref}>{value}</span>
+      </Text>
+      <Button
+        // ref={buttonRef}
+        plain
+        onClick={e => {
+          e.stopPropagation();
+          setShowTooltip(0);
+          copyToClipboard(value);
+        }}
+        label={
+          <Stack anchor="top-right">
+            <WithRefCloneIcon size={iconSize} color="dark-1" />
+
+            <Tooltip
+              visible={showTooltip === 0}
+              hidden={showTooltip === 1}
+              pad={{horizontal: 'small'}}
+              round="xxsmall"
+              background="dark-1"
+            >
+              <Text color="white">Copied!</Text>
+            </Tooltip>
+          </Stack>
+        }
+      />
+    </span>
+  );
+};
+
+PlainClipboard.defaultProps = {
+  ref: useRef(null),
+};
+
+PlainClipboard.propTypes = {
+  value: PropTypes.string.isRequired,
+  iconSize: PropTypes.number.isRequired,
+  ref: PropTypes.oneOfType([
+    PropTypes.func,
+    PropTypes.shape({current: PropTypes.object}),
+  ]),
+  ...Text.propTypes,
+};
+
+const ClipboardField = ({value, ...props}) => {
+  const ref = useRef(null);
+  return (
     <Box
       style={{position: 'relative'}}
       {...props}
       onClick={() => selectElementContents(ref.current)}
     >
       <Wrapper background="light-3" border={{color: 'light-2'}}>
-        <Text color="neutral-4">
-          <span ref={ref}>{value}</span>
-        </Text>
-        <Button
-          // ref={buttonRef}
-          plain
-          label={
-            <Stack anchor="top-right">
-              <WithRefCloneIcon size="medium" color="dark-1" />
-
-              <Tooltip
-                visible={showTooltip === 0}
-                hidden={showTooltip === 1}
-                pad={{horizontal: 'small'}}
-                round="xxsmall"
-                background="dark-1"
-              >
-                <Text color="white">Copied!</Text>
-              </Tooltip>
-            </Stack>
-          }
-          onClick={e => {
-            e.stopPropagation();
-            setShowTooltip(0);
-            copyToClipboard(value);
-          }}
+        <PlainClipboard
+          value={value}
+          textProps={{color: 'neutral-4'}}
+          iconSize="medium"
+          ref={ref}
         />
       </Wrapper>
     </Box>
