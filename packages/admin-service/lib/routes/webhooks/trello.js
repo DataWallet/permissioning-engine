@@ -26,7 +26,7 @@ import {
   PROVIDER_NAME,
   TICKET_PREFIX,
   labelCard,
-  removeLabelFromCard,
+  removeLabelsFromCard,
   moveCard,
   fetchTrello,
   getCredentials,
@@ -140,7 +140,7 @@ async function handleError({
     return null;
   }
 
-  await removeLabelFromCard({cardId: externalId, companyId}, [
+  await removeLabelsFromCard({cardId: externalId, companyId}, [
     LABELS.ERROR_MISSING,
     LABELS.FILE_MISSING,
   ]);
@@ -161,6 +161,10 @@ async function handleError({
     status: STATUSES.ERROR,
     externalId,
   });
+  await removeLabelsFromCard({cardId: externalId, companyId}, [
+    LABELS.ERROR_MISSING,
+    LABELS.FILE_MISSING,
+  ]);
   await labelCard({cardId: externalId, companyId}, LABELS.LOGGED);
 
   return error;
@@ -299,7 +303,7 @@ async function getDownloadURL({
     return null;
   }
 
-  await removeLabelFromCard({cardId: externalId, companyId}, [
+  await removeLabelsFromCard({cardId: externalId, companyId}, [
     LABELS.ERROR_MISSING,
     LABELS.FILE_MISSING,
   ]);
@@ -363,6 +367,10 @@ webhooks.post(`/download-complete/:companyId`, async (req, res) => {
     status: STATUSES.DOWNLOAD_READY,
     externalId: info.externalId,
   });
+  await removeLabelsFromCard({cardId: info.externalId, companyId}, [
+    LABELS.ERROR_MISSING,
+    LABELS.FILE_MISSING,
+  ]);
   await labelCard({cardId: info.externalId, companyId}, LABELS.LOGGED);
 
   return end();
@@ -398,6 +406,10 @@ webhooks.post(`/deletion-complete/:companyId`, async (req, res) => {
     status: STATUSES.DELETED,
     externalId: info.externalId,
   });
+  await removeLabelsFromCard({cardId: info.externalId, companyId}, [
+    LABELS.ERROR_MISSING,
+    LABELS.FILE_MISSING,
+  ]);
   await labelCard({cardId: info.externalId, companyId}, LABELS.LOGGED);
 
   return end();
@@ -434,10 +446,7 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
   await send(
     UpdateRequestStatus.serialize({
       ...info,
-      status:
-        info.listIdName === 'selectedSuccessList'
-          ? STATUSES.DOWNLOAD_READY
-          : STATUSES.NO_DATA_FOUND,
+      status: downloadURL ? STATUSES.DOWNLOAD_READY : STATUSES.NO_DATA_FOUND,
       downloadURL,
     }),
   );
@@ -445,12 +454,13 @@ webhooks.post(`/lookup-complete/:companyId`, async (req, res) => {
   await fulfillPendingRequest(info.externalId);
   await updateRequest({
     correlationId: info.correlationId,
-    status:
-      info.listIdName === 'selectedSuccessList'
-        ? STATUSES.DOWNLOAD_READY
-        : STATUSES.NO_DATA_FOUND,
+    status: downloadURL ? STATUSES.DOWNLOAD_READY : STATUSES.NO_DATA_FOUND,
     externalId: info.externalId,
   });
+  await removeLabelsFromCard({cardId: info.externalId, companyId}, [
+    LABELS.ERROR_MISSING,
+    LABELS.FILE_MISSING,
+  ]);
   await labelCard({cardId: info.externalId, companyId}, LABELS.LOGGED);
 
   return end();
@@ -486,6 +496,10 @@ webhooks.post(`/do-not-sell-complete/:companyId`, async (req, res) => {
     status: STATUSES.ACKNOWLEDGED,
     externalId: info.externalId,
   });
+  await removeLabelsFromCard({cardId: info.externalId, companyId}, [
+    LABELS.ERROR_MISSING,
+    LABELS.FILE_MISSING,
+  ]);
   await labelCard({cardId: info.externalId, companyId}, LABELS.LOGGED);
 
   return end();

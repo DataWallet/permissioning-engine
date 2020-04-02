@@ -1,15 +1,17 @@
 import {createContainer} from 'unstated-next';
 import {useState, useCallback} from 'react';
-import {encrypt} from 'eciesjs';
+// import {encrypt} from 'eciesjs';
 import {DATA_UPLOAD_SERVICE_URL} from '@datawallet/constants/urls';
-import {getSHA512, fileToBuffer} from '@datawallet/common/browser/file-utils';
+import {
+  getSHA512 /* fileToBuffer */,
+} from '@datawallet/common/browser/file-utils';
 
 function useRequest() {
   const [request, setRequest] = useState(null);
   const [fetching, setFetching] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState(null);
-  const publicKey = request && request.publicKey;
+  // const publicKey = request && request.publicKey;
 
   const fetchRequest = useCallback(async requestId => {
     setFetching(true);
@@ -34,7 +36,7 @@ function useRequest() {
         return;
       }
 
-      const encrypted = encrypt(publicKey, await fileToBuffer(file));
+      // const encrypted = encrypt(publicKey, await fileToBuffer(file));
 
       const response = await fetch(`${DATA_UPLOAD_SERVICE_URL}/${requestId}`, {
         method: 'POST',
@@ -43,7 +45,7 @@ function useRequest() {
         },
         body: JSON.stringify({
           ContentType: file.type,
-          EncryptedContentLength: encrypted.byteLength,
+          EncryptedContentLength: file.size,
           sha512: await getSHA512(file),
           lastModifiedAt: file.lastModified,
         }),
@@ -56,7 +58,7 @@ function useRequest() {
         Object.keys(fields).forEach(field => {
           data.append(field, fields[field]);
         });
-        data.append('file', new Blob([encrypted]));
+        data.append('file', file);
 
         await fetch(url, {
           method: 'POST',
@@ -71,7 +73,7 @@ function useRequest() {
 
       await fetchRequest(requestId);
     },
-    [fetchRequest, publicKey],
+    [fetchRequest],
   );
 
   const removeFile = useCallback(

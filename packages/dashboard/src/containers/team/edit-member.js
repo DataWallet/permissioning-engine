@@ -1,6 +1,7 @@
 import React, {useState, useEffect} from 'react';
+import {useHistory, useParams, Redirect} from 'react-router-dom';
 import * as R from 'ramda';
-import {Redirect} from 'react-router-dom';
+
 import styled from 'styled-components';
 import {Box, CheckBox, Text, Markdown} from 'grommet';
 import Content from '@datawallet/ui/components/dashboard/content';
@@ -27,12 +28,9 @@ const StyledLink = styled.span`
   cursor: pointer;
 `;
 
-export default function EditMemberContainer({
-  match: {
-    params: {userId},
-  },
-  history: {push: redirect},
-}) {
+export default function EditMemberContainer() {
+  const {push: redirect} = useHistory();
+  const {userId} = useParams();
   const {
     members,
     fetchTeam,
