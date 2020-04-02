@@ -37,7 +37,7 @@ function Body({
     const urlIndex = clamp(locationIndex, 0, tabs.length - 1);
     if (locationIndex === -1) {
       setActiveIndex(urlIndex);
-      redirect(`/settings/developers/${tabs[urlIndex]}`);
+      redirect(`/developers/${tabs[urlIndex]}`);
     } else if (urlIndex !== activeIndex) {
       setActiveIndex(urlIndex);
     }
@@ -49,7 +49,7 @@ function Body({
       return;
     }
     setActiveIndex(i);
-    redirect(`/settings/developers/${tabs[i]}`);
+    redirect(`/developers/${tabs[i]}`);
   }
 
   return (
@@ -84,7 +84,7 @@ function Body({
                     style={{position: 'relative'}}
                   >
                     <Route
-                      path="/settings/developers/snippet"
+                      path="/developers/snippet"
                       render={() => (
                         <CCPASnippet
                           company={company}
@@ -97,7 +97,7 @@ function Body({
                       )}
                     />
                     <Route
-                      path="/settings/developers/credentials"
+                      path="/developers/credentials"
                       render={() => <Credentials company={company} />}
                     />
                   </Box>
@@ -151,16 +151,15 @@ function Developers({
   return (
     <Content>
       <RoundedBox
-        contentBoxStyle={{width: 'xlarge'}}
         headerPadding={{vertical: '0px', horizontal: '0px'}}
         headerRender={() => (
           <Box
             direction="row"
             align="center"
             justify="between"
-            width="600px"
             pad="large"
             style={{position: 'relative'}}
+            width="100%"
           >
             <FormattedText
               id="settings.developers.title"

@@ -5,7 +5,6 @@ import {useDropzone} from 'react-dropzone';
 import styled, {keyframes} from 'styled-components';
 import {Update} from 'grommet-icons';
 import Confirm from '../../../modals/confirm';
-import Content from '../../../components/permissioning-app/content';
 import RoundedBox from '../../../components/rounded-box';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
@@ -256,7 +255,7 @@ export default function Brand({
   isUploadingBackground,
 }) {
   return (
-    <Content>
+    <>
       <RoundedBox
         render={() => (
           <LogoSettings
@@ -266,7 +265,6 @@ export default function Brand({
           />
         )}
         contentBoxStyle={{
-          width: 'xlarge',
           pad: {vertical: 'medium', horizontal: 'large'},
         }}
       />
@@ -281,7 +279,6 @@ export default function Brand({
           />
         )}
         contentBoxStyle={{
-          width: 'xlarge',
           pad: {vertical: 'large', horizontal: 'large'},
         }}
       />
@@ -289,11 +286,8 @@ export default function Brand({
         render={() => (
           <ColorSettings onColorChange={onColorChange} colors={colors} />
         )}
-        contentBoxStyle={{
-          width: 'xlarge',
-        }}
       />
-    </Content>
+    </>
   );
 }
 

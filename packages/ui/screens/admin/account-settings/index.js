@@ -25,7 +25,7 @@ export default function AccountSettings({
       <RoundedBox
         className={ONBOARDING_SETTINGS_FORM_STEP.className}
         render={() => (
-          <Box gap="large">
+          <Box>
             <Box
               direction="row"
               justify="between"
@@ -64,7 +64,6 @@ export default function AccountSettings({
             />
           </Box>
         )}
-        contentBoxStyle={{width: 'large'}}
       />
     </Content>
   );
