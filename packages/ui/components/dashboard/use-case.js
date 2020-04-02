@@ -87,15 +87,30 @@ const UseCase = ({
                     <Text weight={500} size="xlarge">
                       {title}
                     </Text>
-                    <PlainClipboard
-                      value={id}
-                      iconSize="small"
-                      textProps={{
-                        weight: 400,
-                        size: 'small',
-                        style: {paddingRight: '10px'},
-                      }}
-                    />
+                    <Box direction="row" align="center" gap="small">
+                      <Text size="small" color="dark-2">
+                        Public ID:
+                      </Text>
+                      <PlainClipboard
+                        value={id}
+                        iconProps={{
+                          size: 'small',
+                          color: 'dark-2',
+                          style: {
+                            paddingTop: '2px',
+                          },
+                        }}
+                        textProps={{
+                          weight: 400,
+                          size: 'small',
+                          color: 'dark-2',
+                          style: {
+                            paddingRight: '10px',
+                            fontFamily: "'GT-America-Mono', monospace",
+                          },
+                        }}
+                      />
+                    </Box>
                     <Box direction="row" gap="small">
                       {requiredMessage ? <RequiredActive /> : <Required />}
                       {warningMessage ? <WarningActive /> : <Warning />}
@@ -116,7 +131,12 @@ const UseCase = ({
                     )}
                   </Box>
                 </Box>
-                <Box gap="small" direction="row" flex={{shrink: 0, grow: 0}}>
+                <Box
+                  gap="small"
+                  direction="row"
+                  flex={{shrink: 0, grow: 0}}
+                  pad={{top: 'xsmall'}}
+                >
                   <Box pad={{top: 'xsmall'}}>
                     <Toggle
                       checked={optInByDefault}

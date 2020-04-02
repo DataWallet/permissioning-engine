@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import PropTypes from 'prop-types';
+import {Link} from 'react-router-dom';
 import {Box, CheckBox, Markdown} from 'grommet';
 import values from 'lodash/values';
 import Button from '../../../components/button';
@@ -155,11 +156,6 @@ export default function UseCaseForm({
                   defaultMessage="Define wheter data is opt-in or opt-out by default."
                   color="dark-2"
                 />
-                <FormattedText
-                  id="create-use-case.default-opt-learnmore"
-                  defaultMessage="Learn more"
-                  color="primary"
-                />
               </Box>
               <Box>
                 <Box align="end">
@@ -192,11 +188,13 @@ export default function UseCaseForm({
                   defaultMessage="Add each data object that is involved for this use case."
                   color="dark-2"
                 />
-                <FormattedText
-                  id="create-use-case.default-opt-learnmore"
-                  defaultMessage="Manage data objects"
-                  color="primary"
-                />
+                <Link to="/data-mapping/data-objects">
+                  <FormattedText
+                    id="create-use-case.default-opt-learnmore"
+                    defaultMessage="Manage data objects"
+                    color="primary"
+                  />
+                </Link>
               </Box>
               <Box pad={{top: 'medium'}}>
                 <Select
@@ -221,6 +219,7 @@ export default function UseCaseForm({
                 margin={{bottom: 'medium'}}
                 border={{side: 'bottom', color: 'light-2'}}
                 pad={{horizontal: 'large', vertical: 'medium'}}
+                gap="small"
               >
                 <FormattedText
                   id="update-use-case.public-id"

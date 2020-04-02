@@ -17835,7 +17835,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - With invoices 1`] =
                                     }
                                   >
                                     <div
-                                      className="StyledBox-sc-13pk1d4-0 begiaP sc-bwzfXH ggolbJ"
+                                      className="StyledBox-sc-13pk1d4-0 cZEyET sc-bwzfXH ggolbJ"
                                       disabled={false}
                                       onBlur={[Function]}
                                       onClick={[Function]}
@@ -17953,7 +17953,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - With invoices 1`] =
                                     }
                                   >
                                     <div
-                                      className="StyledBox-sc-13pk1d4-0 begiaP sc-bwzfXH ggolbJ"
+                                      className="StyledBox-sc-13pk1d4-0 cZEyET sc-bwzfXH ggolbJ"
                                       disabled={false}
                                       onBlur={[Function]}
                                       onClick={[Function]}
@@ -18071,7 +18071,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - With invoices 1`] =
                                     }
                                   >
                                     <div
-                                      className="StyledBox-sc-13pk1d4-0 begiaP sc-bwzfXH ggolbJ"
+                                      className="StyledBox-sc-13pk1d4-0 cZEyET sc-bwzfXH ggolbJ"
                                       disabled={false}
                                       onBlur={[Function]}
                                       onClick={[Function]}
@@ -19868,11 +19868,6 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                 >
                   Define wheter data is opt-in or opt-out by default.
                 </span>
-                <span
-                  className="StyledText-sc-1sadyjn-0 kimWb"
-                >
-                  Learn more
-                </span>
               </div>
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -19932,11 +19927,16 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                 >
                   Add each data object that is involved for this use case.
                 </span>
-                <span
-                  className="StyledText-sc-1sadyjn-0 kimWb"
+                <a
+                  href="/data-mapping/data-objects"
+                  onClick={[Function]}
                 >
-                  Manage data objects
-                </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kimWb"
+                  >
+                    Manage data objects
+                  </span>
+                </a>
               </div>
               <div
                 className="StyledBox-sc-13pk1d4-0 kUujNO"
@@ -20450,7 +20450,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                         }
                       >
                         <div
-                          className="StyledBox-sc-13pk1d4-0 begiaP sc-bwzfXH ggolbJ"
+                          className="StyledBox-sc-13pk1d4-0 cZEyET sc-bwzfXH ggolbJ"
                           disabled={false}
                           onBlur={[Function]}
                           onClick={[Function]}
@@ -20543,7 +20543,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                         }
                       >
                         <div
-                          className="StyledBox-sc-13pk1d4-0 begiaP sc-bwzfXH ggolbJ"
+                          className="StyledBox-sc-13pk1d4-0 cZEyET sc-bwzfXH ggolbJ"
                           disabled={false}
                           onBlur={[Function]}
                           onClick={[Function]}

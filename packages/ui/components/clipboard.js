@@ -65,67 +65,63 @@ function selectElementContents(el) {
   section.addRange(range);
 }
 
-export const PlainClipboard = ({value, textProps, iconSize, ref}) => {
-  ref = ref || useRef(null); // eslint-disable-line
-  const [showTooltip, setShowTooltip] = useState(-1);
+export const PlainClipboard = forwardRef(
+  ({value, textProps, iconProps}, ref) => {
+    const [showTooltip, setShowTooltip] = useState(-1);
 
-  useEffect(() => {
-    if (showTooltip === 0) {
-      const timeout = setTimeout(() => setShowTooltip(1), 1000);
-      return () => clearTimeout(timeout);
-    }
-    if (showTooltip === 1) {
-      const timeout = setTimeout(() => setShowTooltip(-1), transitionSpeed);
-      return () => clearTimeout(timeout);
-    }
-    return undefined;
-  }, [showTooltip]);
+    useEffect(() => {
+      if (showTooltip === 0) {
+        const timeout = setTimeout(() => setShowTooltip(1), 1000);
+        return () => clearTimeout(timeout);
+      }
+      if (showTooltip === 1) {
+        const timeout = setTimeout(() => setShowTooltip(-1), transitionSpeed);
+        return () => clearTimeout(timeout);
+      }
+      return undefined;
+    }, [showTooltip]);
 
-  return (
-    <span>
-      <Text {...textProps}>
-        <span ref={ref}>{value}</span>
-      </Text>
-      <Button
-        // ref={buttonRef}
-        plain
-        onClick={e => {
-          e.stopPropagation();
-          setShowTooltip(0);
-          copyToClipboard(value);
-        }}
-        label={
-          <Stack anchor="top-right">
-            <WithRefCloneIcon size={iconSize} color="dark-1" />
+    return (
+      <span>
+        <Text {...textProps}>
+          <span ref={ref}>{value}</span>
+        </Text>
+        <Button
+          // ref={buttonRef}
+          plain
+          onClick={e => {
+            e.stopPropagation();
+            setShowTooltip(0);
+            copyToClipboard(value);
+          }}
+          label={
+            <Stack anchor="top-right">
+              <WithRefCloneIcon color="dark-1" {...iconProps} />
 
-            <Tooltip
-              visible={showTooltip === 0}
-              hidden={showTooltip === 1}
-              pad={{horizontal: 'small'}}
-              round="xxsmall"
-              background="dark-1"
-            >
-              <Text color="white">Copied!</Text>
-            </Tooltip>
-          </Stack>
-        }
-      />
-    </span>
-  );
-};
-
-PlainClipboard.defaultProps = {
-  ref: null,
-};
+              <Tooltip
+                visible={showTooltip === 0}
+                hidden={showTooltip === 1}
+                pad={{horizontal: 'small'}}
+                round="xxsmall"
+                background="dark-1"
+              >
+                <Text color="white">Copied!</Text>
+              </Tooltip>
+            </Stack>
+          }
+        />
+      </span>
+    );
+  },
+);
 
 PlainClipboard.propTypes = {
   value: PropTypes.string.isRequired,
-  iconSize: PropTypes.number.isRequired,
-  ref: PropTypes.oneOfType([
-    PropTypes.func,
-    PropTypes.shape({current: PropTypes.object}),
-  ]),
-  ...Text.propTypes,
+  iconProps: PropTypes.shape({
+    size: PropTypes.string,
+    color: PropTypes.string,
+  }).isRequired,
+  textProps: Text.propTypes.isRequired,
 };
 
 const ClipboardField = ({value, ...props}) => {
@@ -140,7 +136,7 @@ const ClipboardField = ({value, ...props}) => {
         <PlainClipboard
           value={value}
           textProps={{color: 'neutral-4'}}
-          iconSize="medium"
+          iconProps={{size: 'medium'}}
           ref={ref}
         />
       </Wrapper>
