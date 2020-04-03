@@ -13,6 +13,7 @@ import Toggle from '../toggle';
 import DefaultPopoverMenu from '../popover-menu';
 import FormattedText from '../formatted-text';
 import ConfirmModal from '../../modals/confirm';
+import {PlainClipboard} from '../clipboard';
 
 const Badge = styled(Button)`
   cursor: unset;
@@ -82,14 +83,34 @@ const UseCase = ({
                 pad={{horizontal: 'large'}}
               >
                 <Box>
-                  <Box margin={{bottom: 'large'}}>
-                    <Text
-                      weight={500}
-                      size="xlarge"
-                      margin={{bottom: 'xsmall'}}
-                    >
+                  <Box margin={{bottom: 'large'}} gap="small">
+                    <Text weight={500} size="xlarge">
                       {title}
                     </Text>
+                    <Box direction="row" align="center" gap="small">
+                      <Text size="small" color="dark-2">
+                        Public ID:
+                      </Text>
+                      <PlainClipboard
+                        value={id}
+                        iconProps={{
+                          size: 'small',
+                          color: 'dark-2',
+                          style: {
+                            paddingTop: '2px',
+                          },
+                        }}
+                        textProps={{
+                          weight: 400,
+                          size: 'small',
+                          color: 'dark-2',
+                          style: {
+                            paddingRight: '10px',
+                            fontFamily: "'GT-America-Mono', monospace",
+                          },
+                        }}
+                      />
+                    </Box>
                     <Box direction="row" gap="small">
                       {requiredMessage ? <RequiredActive /> : <Required />}
                       {warningMessage ? <WarningActive /> : <Warning />}
@@ -110,7 +131,12 @@ const UseCase = ({
                     )}
                   </Box>
                 </Box>
-                <Box gap="small" direction="row" flex={{shrink: 0, grow: 0}}>
+                <Box
+                  gap="small"
+                  direction="row"
+                  flex={{shrink: 0, grow: 0}}
+                  pad={{top: 'xsmall'}}
+                >
                   <Box pad={{top: 'xsmall'}}>
                     <Toggle
                       checked={optInByDefault}

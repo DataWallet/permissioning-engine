@@ -9,5 +9,6 @@ require('dotenv').config({
 });
 
 module.exports = merge(common, {
+  name: 'no-account-app',
   plugins: [new EnvironmentPlugin(['RECAPTCHA_SITE_KEY'])],
 });

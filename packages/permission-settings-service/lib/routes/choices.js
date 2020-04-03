@@ -1,4 +1,9 @@
 import {userChoiceDpgSale, userChoiceUseCase} from '../services/choices';
+import {getByPublicIds} from '../models/use-case';
+
+// TODO: in the POST /:userId/opt-out-from-use-cases and /:userId/opt-in-to-use-cases
+// we should have the same logic as in the handleUserLogin function to stop duplicate
+// opt ins/outs
 
 // eslint-disable-next-line import/prefer-default-export
 export const routes = {
@@ -13,13 +18,23 @@ export const routes = {
     if (!useCases || !Array.isArray(useCases) || !useCases.length) {
       throw new Error('Malformed `useCases` (must be array with length > 0');
     }
+    const validUseCases = await getByPublicIds({
+      publicIds: useCases.map(({publicId}) => publicId),
+      companyId,
+    });
+    if (validUseCases.length === 0) {
+      throw new Error('No valid use cases found with those public ids');
+    }
 
     await userChoiceUseCase({
       optIn: false,
       userId,
       companyId,
       email,
-      useCases,
+      useCases: validUseCases.map(uc => ({
+        ...uc,
+        isDefault: false,
+      })),
       traceId,
     });
 
@@ -36,13 +51,23 @@ export const routes = {
     if (!useCases || !Array.isArray(useCases) || !useCases.length) {
       throw new Error('Malformed `useCases` (must be array with length > 0');
     }
+    const validUseCases = await getByPublicIds({
+      publicIds: useCases.map(({publicId}) => publicId),
+      companyId,
+    });
+    if (validUseCases.length === 0) {
+      throw new Error('No valid use cases found with those public ids');
+    }
 
     await userChoiceUseCase({
       optIn: true,
       userId,
       companyId,
       email,
-      useCases,
+      useCases: validUseCases.map(uc => ({
+        ...uc,
+        isDefault: false,
+      })),
       traceId,
     });
 

@@ -4,6 +4,7 @@ const {CleanWebpackPlugin} = require('clean-webpack-plugin');
 const {EnvironmentPlugin} = require('webpack');
 
 module.exports = {
+  name: 'sdk',
   plugins: [
     new CleanWebpackPlugin(),
     new EnvironmentPlugin({

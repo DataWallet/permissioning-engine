@@ -107,6 +107,7 @@ dev-dashboard: setup-dashboard
 	yarn lerna run --stream \
 		--scope=@datawallet/dashboard \
 		--scope=@datawallet/admin-service \
+		--scope=@datawallet/stripe-service \
 	dev
 
 # -----------------------------------------------------------------------------

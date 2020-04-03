@@ -17835,7 +17835,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - With invoices 1`] =
                                     }
                                   >
                                     <div
-                                      className="StyledBox-sc-13pk1d4-0 begiaP sc-bwzfXH ggolbJ"
+                                      className="StyledBox-sc-13pk1d4-0 cZEyET sc-bwzfXH ggolbJ"
                                       disabled={false}
                                       onBlur={[Function]}
                                       onClick={[Function]}
@@ -17953,7 +17953,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - With invoices 1`] =
                                     }
                                   >
                                     <div
-                                      className="StyledBox-sc-13pk1d4-0 begiaP sc-bwzfXH ggolbJ"
+                                      className="StyledBox-sc-13pk1d4-0 cZEyET sc-bwzfXH ggolbJ"
                                       disabled={false}
                                       onBlur={[Function]}
                                       onClick={[Function]}
@@ -18071,7 +18071,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - With invoices 1`] =
                                     }
                                   >
                                     <div
-                                      className="StyledBox-sc-13pk1d4-0 begiaP sc-bwzfXH ggolbJ"
+                                      className="StyledBox-sc-13pk1d4-0 cZEyET sc-bwzfXH ggolbJ"
                                       disabled={false}
                                       onBlur={[Function]}
                                       onClick={[Function]}
@@ -19868,11 +19868,6 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                 >
                   Define wheter data is opt-in or opt-out by default.
                 </span>
-                <span
-                  className="StyledText-sc-1sadyjn-0 kimWb"
-                >
-                  Learn more
-                </span>
               </div>
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX"
@@ -19932,11 +19927,16 @@ exports[`Storyshots Screens/Admin/Configure Configure - Create use case 1`] = `
                 >
                   Add each data object that is involved for this use case.
                 </span>
-                <span
-                  className="StyledText-sc-1sadyjn-0 kimWb"
+                <a
+                  href="/data-mapping/data-objects"
+                  onClick={[Function]}
                 >
-                  Manage data objects
-                </span>
+                  <span
+                    className="StyledText-sc-1sadyjn-0 kimWb"
+                  >
+                    Manage data objects
+                  </span>
+                </a>
               </div>
               <div
                 className="StyledBox-sc-13pk1d4-0 kUujNO"
@@ -20450,7 +20450,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                         }
                       >
                         <div
-                          className="StyledBox-sc-13pk1d4-0 begiaP sc-bwzfXH ggolbJ"
+                          className="StyledBox-sc-13pk1d4-0 cZEyET sc-bwzfXH ggolbJ"
                           disabled={false}
                           onBlur={[Function]}
                           onClick={[Function]}
@@ -20543,7 +20543,7 @@ exports[`Storyshots Screens/Admin/Configure Configure - Default 1`] = `
                         }
                       >
                         <div
-                          className="StyledBox-sc-13pk1d4-0 begiaP sc-bwzfXH ggolbJ"
+                          className="StyledBox-sc-13pk1d4-0 cZEyET sc-bwzfXH ggolbJ"
                           disabled={false}
                           onBlur={[Function]}
                           onClick={[Function]}
@@ -22209,67 +22209,69 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
                                     tabIndex={0}
                                   >
                                     <div
-                                      className="StyledBox-sc-13pk1d4-0 jgylTx sc-hORach hPxiVZ"
+                                      className="StyledBox-sc-13pk1d4-0 jgylTx sc-hXRMBi jJYyQT"
                                     >
-                                      <span
-                                        className="StyledText-sc-1sadyjn-0 bHQYmj"
-                                      >
-                                        <span>
-                                          http://localhost:1236?cid=75442486-0878-440c-9db1-a7006c25a39f
+                                      <span>
+                                        <span
+                                          className="StyledText-sc-1sadyjn-0 bHQYmj"
+                                        >
+                                          <span>
+                                            http://localhost:1236?cid=75442486-0878-440c-9db1-a7006c25a39f
+                                          </span>
                                         </span>
-                                      </span>
-                                      <button
-                                        className="StyledButton-sc-323bzc-0 jMTvbD"
-                                        onBlur={[Function]}
-                                        onClick={[Function]}
-                                        onFocus={[Function]}
-                                        onMouseOut={[Function]}
-                                        onMouseOver={[Function]}
-                                        type="button"
-                                      >
-                                        <div
-                                          className="StyledStack-ajspsk-0 cBSAEZ"
+                                        <button
+                                          className="StyledButton-sc-323bzc-0 jMTvbD"
+                                          onBlur={[Function]}
+                                          onClick={[Function]}
+                                          onFocus={[Function]}
+                                          onMouseOut={[Function]}
+                                          onMouseOver={[Function]}
+                                          type="button"
                                         >
                                           <div
-                                            className="StyledStack__StyledStackLayer-ajspsk-1 zZZtW"
-                                          >
-                                            <div>
-                                              <svg
-                                                aria-label="Clone"
-                                                className="StyledIcon-ofa7kd-0 hlfyrS"
-                                                viewBox="0 0 24 24"
-                                              >
-                                                <path
-                                                  d="M7,23 L23,23 L23,7 L7,7 L7,23 Z M17,3.9997 L17,0.9997 L14,0.9997 M1,13.9997 L1,16.9997 L4,16.9997 M1,11.9997 L1,5.9997 L1,11.9997 Z M4,0.9997 L1,0.9997 L1,3.9997 M6,0.9997 L12,0.9997 L6,0.9997 Z"
-                                                  fill="none"
-                                                  stroke="#000"
-                                                  strokeWidth="2"
-                                                />
-                                              </svg>
-                                            </div>
-                                          </div>
-                                          <div
-                                            className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
+                                            className="StyledStack-ajspsk-0 cBSAEZ"
                                           >
                                             <div
-                                              className="StyledBox-sc-13pk1d4-0 iivBrc sc-bMVAic cTUbfb"
-                                              hidden={false}
-                                              style={
-                                                Object {
-                                                  "opacity": 0,
-                                                  "transform": "translate3d(13px, 0, 0)",
-                                                }
-                                              }
+                                              className="StyledStack__StyledStackLayer-ajspsk-1 zZZtW"
                                             >
-                                              <span
-                                                className="StyledText-sc-1sadyjn-0 dsFJQF"
+                                              <div>
+                                                <svg
+                                                  aria-label="Clone"
+                                                  className="StyledIcon-ofa7kd-0 hlfyrS"
+                                                  viewBox="0 0 24 24"
+                                                >
+                                                  <path
+                                                    d="M7,23 L23,23 L23,7 L7,7 L7,23 Z M17,3.9997 L17,0.9997 L14,0.9997 M1,13.9997 L1,16.9997 L4,16.9997 M1,11.9997 L1,5.9997 L1,11.9997 Z M4,0.9997 L1,0.9997 L1,3.9997 M6,0.9997 L12,0.9997 L6,0.9997 Z"
+                                                    fill="none"
+                                                    stroke="#000"
+                                                    strokeWidth="2"
+                                                  />
+                                                </svg>
+                                              </div>
+                                            </div>
+                                            <div
+                                              className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
+                                            >
+                                              <div
+                                                className="StyledBox-sc-13pk1d4-0 iivBrc sc-epnACN hvnCqx"
+                                                hidden={false}
+                                                style={
+                                                  Object {
+                                                    "opacity": 0,
+                                                    "transform": "translate3d(13px, 0, 0)",
+                                                  }
+                                                }
                                               >
-                                                Copied!
-                                              </span>
+                                                <span
+                                                  className="StyledText-sc-1sadyjn-0 dsFJQF"
+                                                >
+                                                  Copied!
+                                                </span>
+                                              </div>
                                             </div>
                                           </div>
-                                        </div>
-                                      </button>
+                                        </button>
+                                      </span>
                                     </div>
                                   </div>
                                 </div>
@@ -22306,67 +22308,69 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 1 1`] = `
                                     tabIndex={0}
                                   >
                                     <div
-                                      className="StyledBox-sc-13pk1d4-0 jgylTx sc-hORach hPxiVZ"
+                                      className="StyledBox-sc-13pk1d4-0 jgylTx sc-hXRMBi jJYyQT"
                                     >
-                                      <span
-                                        className="StyledText-sc-1sadyjn-0 bHQYmj"
-                                      >
-                                        <span>
-                                          http://localhost:1236/sale?cid=75442486-0878-440c-9db1-a7006c25a39f
+                                      <span>
+                                        <span
+                                          className="StyledText-sc-1sadyjn-0 bHQYmj"
+                                        >
+                                          <span>
+                                            http://localhost:1236/sale?cid=75442486-0878-440c-9db1-a7006c25a39f
+                                          </span>
                                         </span>
-                                      </span>
-                                      <button
-                                        className="StyledButton-sc-323bzc-0 jMTvbD"
-                                        onBlur={[Function]}
-                                        onClick={[Function]}
-                                        onFocus={[Function]}
-                                        onMouseOut={[Function]}
-                                        onMouseOver={[Function]}
-                                        type="button"
-                                      >
-                                        <div
-                                          className="StyledStack-ajspsk-0 cBSAEZ"
+                                        <button
+                                          className="StyledButton-sc-323bzc-0 jMTvbD"
+                                          onBlur={[Function]}
+                                          onClick={[Function]}
+                                          onFocus={[Function]}
+                                          onMouseOut={[Function]}
+                                          onMouseOver={[Function]}
+                                          type="button"
                                         >
                                           <div
-                                            className="StyledStack__StyledStackLayer-ajspsk-1 zZZtW"
-                                          >
-                                            <div>
-                                              <svg
-                                                aria-label="Clone"
-                                                className="StyledIcon-ofa7kd-0 hlfyrS"
-                                                viewBox="0 0 24 24"
-                                              >
-                                                <path
-                                                  d="M7,23 L23,23 L23,7 L7,7 L7,23 Z M17,3.9997 L17,0.9997 L14,0.9997 M1,13.9997 L1,16.9997 L4,16.9997 M1,11.9997 L1,5.9997 L1,11.9997 Z M4,0.9997 L1,0.9997 L1,3.9997 M6,0.9997 L12,0.9997 L6,0.9997 Z"
-                                                  fill="none"
-                                                  stroke="#000"
-                                                  strokeWidth="2"
-                                                />
-                                              </svg>
-                                            </div>
-                                          </div>
-                                          <div
-                                            className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
+                                            className="StyledStack-ajspsk-0 cBSAEZ"
                                           >
                                             <div
-                                              className="StyledBox-sc-13pk1d4-0 iivBrc sc-bMVAic cTUbfb"
-                                              hidden={false}
-                                              style={
-                                                Object {
-                                                  "opacity": 0,
-                                                  "transform": "translate3d(13px, 0, 0)",
-                                                }
-                                              }
+                                              className="StyledStack__StyledStackLayer-ajspsk-1 zZZtW"
                                             >
-                                              <span
-                                                className="StyledText-sc-1sadyjn-0 dsFJQF"
+                                              <div>
+                                                <svg
+                                                  aria-label="Clone"
+                                                  className="StyledIcon-ofa7kd-0 hlfyrS"
+                                                  viewBox="0 0 24 24"
+                                                >
+                                                  <path
+                                                    d="M7,23 L23,23 L23,7 L7,7 L7,23 Z M17,3.9997 L17,0.9997 L14,0.9997 M1,13.9997 L1,16.9997 L4,16.9997 M1,11.9997 L1,5.9997 L1,11.9997 Z M4,0.9997 L1,0.9997 L1,3.9997 M6,0.9997 L12,0.9997 L6,0.9997 Z"
+                                                    fill="none"
+                                                    stroke="#000"
+                                                    strokeWidth="2"
+                                                  />
+                                                </svg>
+                                              </div>
+                                            </div>
+                                            <div
+                                              className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
+                                            >
+                                              <div
+                                                className="StyledBox-sc-13pk1d4-0 iivBrc sc-epnACN hvnCqx"
+                                                hidden={false}
+                                                style={
+                                                  Object {
+                                                    "opacity": 0,
+                                                    "transform": "translate3d(13px, 0, 0)",
+                                                  }
+                                                }
                                               >
-                                                Copied!
-                                              </span>
+                                                <span
+                                                  className="StyledText-sc-1sadyjn-0 dsFJQF"
+                                                >
+                                                  Copied!
+                                                </span>
+                                              </div>
                                             </div>
                                           </div>
-                                        </div>
-                                      </button>
+                                        </button>
+                                      </span>
                                     </div>
                                   </div>
                                 </div>
@@ -22888,67 +22892,69 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                                     tabIndex={0}
                                   >
                                     <div
-                                      className="StyledBox-sc-13pk1d4-0 jgylTx sc-hORach hPxiVZ"
+                                      className="StyledBox-sc-13pk1d4-0 jgylTx sc-hXRMBi jJYyQT"
                                     >
-                                      <span
-                                        className="StyledText-sc-1sadyjn-0 bHQYmj"
-                                      >
-                                        <span>
-                                          http://localhost:1236?cid=75442486-0878-440c-9db1-a7006c25a39f
+                                      <span>
+                                        <span
+                                          className="StyledText-sc-1sadyjn-0 bHQYmj"
+                                        >
+                                          <span>
+                                            http://localhost:1236?cid=75442486-0878-440c-9db1-a7006c25a39f
+                                          </span>
                                         </span>
-                                      </span>
-                                      <button
-                                        className="StyledButton-sc-323bzc-0 jMTvbD"
-                                        onBlur={[Function]}
-                                        onClick={[Function]}
-                                        onFocus={[Function]}
-                                        onMouseOut={[Function]}
-                                        onMouseOver={[Function]}
-                                        type="button"
-                                      >
-                                        <div
-                                          className="StyledStack-ajspsk-0 cBSAEZ"
+                                        <button
+                                          className="StyledButton-sc-323bzc-0 jMTvbD"
+                                          onBlur={[Function]}
+                                          onClick={[Function]}
+                                          onFocus={[Function]}
+                                          onMouseOut={[Function]}
+                                          onMouseOver={[Function]}
+                                          type="button"
                                         >
                                           <div
-                                            className="StyledStack__StyledStackLayer-ajspsk-1 zZZtW"
-                                          >
-                                            <div>
-                                              <svg
-                                                aria-label="Clone"
-                                                className="StyledIcon-ofa7kd-0 hlfyrS"
-                                                viewBox="0 0 24 24"
-                                              >
-                                                <path
-                                                  d="M7,23 L23,23 L23,7 L7,7 L7,23 Z M17,3.9997 L17,0.9997 L14,0.9997 M1,13.9997 L1,16.9997 L4,16.9997 M1,11.9997 L1,5.9997 L1,11.9997 Z M4,0.9997 L1,0.9997 L1,3.9997 M6,0.9997 L12,0.9997 L6,0.9997 Z"
-                                                  fill="none"
-                                                  stroke="#000"
-                                                  strokeWidth="2"
-                                                />
-                                              </svg>
-                                            </div>
-                                          </div>
-                                          <div
-                                            className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
+                                            className="StyledStack-ajspsk-0 cBSAEZ"
                                           >
                                             <div
-                                              className="StyledBox-sc-13pk1d4-0 iivBrc sc-bMVAic cTUbfb"
-                                              hidden={false}
-                                              style={
-                                                Object {
-                                                  "opacity": 0,
-                                                  "transform": "translate3d(13px, 0, 0)",
-                                                }
-                                              }
+                                              className="StyledStack__StyledStackLayer-ajspsk-1 zZZtW"
                                             >
-                                              <span
-                                                className="StyledText-sc-1sadyjn-0 dsFJQF"
+                                              <div>
+                                                <svg
+                                                  aria-label="Clone"
+                                                  className="StyledIcon-ofa7kd-0 hlfyrS"
+                                                  viewBox="0 0 24 24"
+                                                >
+                                                  <path
+                                                    d="M7,23 L23,23 L23,7 L7,7 L7,23 Z M17,3.9997 L17,0.9997 L14,0.9997 M1,13.9997 L1,16.9997 L4,16.9997 M1,11.9997 L1,5.9997 L1,11.9997 Z M4,0.9997 L1,0.9997 L1,3.9997 M6,0.9997 L12,0.9997 L6,0.9997 Z"
+                                                    fill="none"
+                                                    stroke="#000"
+                                                    strokeWidth="2"
+                                                  />
+                                                </svg>
+                                              </div>
+                                            </div>
+                                            <div
+                                              className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
+                                            >
+                                              <div
+                                                className="StyledBox-sc-13pk1d4-0 iivBrc sc-epnACN hvnCqx"
+                                                hidden={false}
+                                                style={
+                                                  Object {
+                                                    "opacity": 0,
+                                                    "transform": "translate3d(13px, 0, 0)",
+                                                  }
+                                                }
                                               >
-                                                Copied!
-                                              </span>
+                                                <span
+                                                  className="StyledText-sc-1sadyjn-0 dsFJQF"
+                                                >
+                                                  Copied!
+                                                </span>
+                                              </div>
                                             </div>
                                           </div>
-                                        </div>
-                                      </button>
+                                        </button>
+                                      </span>
                                     </div>
                                   </div>
                                 </div>
@@ -22985,67 +22991,69 @@ exports[`Storyshots Screens/Admin/Developers settings Snippet - Tier 2 1`] = `
                                     tabIndex={0}
                                   >
                                     <div
-                                      className="StyledBox-sc-13pk1d4-0 jgylTx sc-hORach hPxiVZ"
+                                      className="StyledBox-sc-13pk1d4-0 jgylTx sc-hXRMBi jJYyQT"
                                     >
-                                      <span
-                                        className="StyledText-sc-1sadyjn-0 bHQYmj"
-                                      >
-                                        <span>
-                                          http://localhost:1236/sale?cid=75442486-0878-440c-9db1-a7006c25a39f
+                                      <span>
+                                        <span
+                                          className="StyledText-sc-1sadyjn-0 bHQYmj"
+                                        >
+                                          <span>
+                                            http://localhost:1236/sale?cid=75442486-0878-440c-9db1-a7006c25a39f
+                                          </span>
                                         </span>
-                                      </span>
-                                      <button
-                                        className="StyledButton-sc-323bzc-0 jMTvbD"
-                                        onBlur={[Function]}
-                                        onClick={[Function]}
-                                        onFocus={[Function]}
-                                        onMouseOut={[Function]}
-                                        onMouseOver={[Function]}
-                                        type="button"
-                                      >
-                                        <div
-                                          className="StyledStack-ajspsk-0 cBSAEZ"
+                                        <button
+                                          className="StyledButton-sc-323bzc-0 jMTvbD"
+                                          onBlur={[Function]}
+                                          onClick={[Function]}
+                                          onFocus={[Function]}
+                                          onMouseOut={[Function]}
+                                          onMouseOver={[Function]}
+                                          type="button"
                                         >
                                           <div
-                                            className="StyledStack__StyledStackLayer-ajspsk-1 zZZtW"
-                                          >
-                                            <div>
-                                              <svg
-                                                aria-label="Clone"
-                                                className="StyledIcon-ofa7kd-0 hlfyrS"
-                                                viewBox="0 0 24 24"
-                                              >
-                                                <path
-                                                  d="M7,23 L23,23 L23,7 L7,7 L7,23 Z M17,3.9997 L17,0.9997 L14,0.9997 M1,13.9997 L1,16.9997 L4,16.9997 M1,11.9997 L1,5.9997 L1,11.9997 Z M4,0.9997 L1,0.9997 L1,3.9997 M6,0.9997 L12,0.9997 L6,0.9997 Z"
-                                                  fill="none"
-                                                  stroke="#000"
-                                                  strokeWidth="2"
-                                                />
-                                              </svg>
-                                            </div>
-                                          </div>
-                                          <div
-                                            className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
+                                            className="StyledStack-ajspsk-0 cBSAEZ"
                                           >
                                             <div
-                                              className="StyledBox-sc-13pk1d4-0 iivBrc sc-bMVAic cTUbfb"
-                                              hidden={false}
-                                              style={
-                                                Object {
-                                                  "opacity": 0,
-                                                  "transform": "translate3d(13px, 0, 0)",
-                                                }
-                                              }
+                                              className="StyledStack__StyledStackLayer-ajspsk-1 zZZtW"
                                             >
-                                              <span
-                                                className="StyledText-sc-1sadyjn-0 dsFJQF"
+                                              <div>
+                                                <svg
+                                                  aria-label="Clone"
+                                                  className="StyledIcon-ofa7kd-0 hlfyrS"
+                                                  viewBox="0 0 24 24"
+                                                >
+                                                  <path
+                                                    d="M7,23 L23,23 L23,7 L7,7 L7,23 Z M17,3.9997 L17,0.9997 L14,0.9997 M1,13.9997 L1,16.9997 L4,16.9997 M1,11.9997 L1,5.9997 L1,11.9997 Z M4,0.9997 L1,0.9997 L1,3.9997 M6,0.9997 L12,0.9997 L6,0.9997 Z"
+                                                    fill="none"
+                                                    stroke="#000"
+                                                    strokeWidth="2"
+                                                  />
+                                                </svg>
+                                              </div>
+                                            </div>
+                                            <div
+                                              className="StyledStack__StyledStackLayer-ajspsk-1 eTTDdx"
+                                            >
+                                              <div
+                                                className="StyledBox-sc-13pk1d4-0 iivBrc sc-epnACN hvnCqx"
+                                                hidden={false}
+                                                style={
+                                                  Object {
+                                                    "opacity": 0,
+                                                    "transform": "translate3d(13px, 0, 0)",
+                                                  }
+                                                }
                                               >
-                                                Copied!
-                                              </span>
+                                                <span
+                                                  className="StyledText-sc-1sadyjn-0 dsFJQF"
+                                                >
+                                                  Copied!
+                                                </span>
+                                              </div>
                                             </div>
                                           </div>
-                                        </div>
-                                      </button>
+                                        </button>
+                                      </span>
                                     </div>
                                   </div>
                                 </div>
@@ -25587,12 +25595,16 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
           <div
             className="StyledBox-sc-13pk1d4-0 fCLZEk"
           >
-            <span
-              className="StyledText-sc-1sadyjn-0 cIlATU"
-              size="xxlarge"
+            <div
+              className="StyledBox-sc-13pk1d4-0 eQTSO"
             >
-              Data Requests
-            </span>
+              <span
+                className="StyledText-sc-1sadyjn-0 cIlATU"
+                size="xxlarge"
+              >
+                Data Requests
+              </span>
+            </div>
             <div
               className="StyledBox-sc-13pk1d4-0 bSKZXt"
             >
@@ -25606,11 +25618,16 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                 className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
               />
               <a
-                className="sc-iuJeZd hTXyMV"
                 href="#"
+                rel="noopener noreferrer"
+                target="_blank"
               >
-                Data Requests
-                 API Documentation ›
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs sc-cmthru eiUpIp"
+                >
+                  Data Requests
+                   API Documentation ›
+                </span>
               </a>
             </div>
           </div>
@@ -25628,10 +25645,10 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-hZSUBg ehqUs"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-iuJeZd gXjgTt"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 cleWuy sc-bsbRJL fsXzC"
+                className="StyledBox-sc-13pk1d4-0 cleWuy sc-cMhqgX iYuhXN"
               />
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -25680,7 +25697,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-hZSUBg ehqUs"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-iuJeZd gXjgTt"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dRpGBL"
@@ -25734,7 +25751,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 blMLOy"
                 >
                   <button
-                    className="StyledButton-sc-323bzc-0 hErFPZ sc-cMhqgX gFFCYW"
+                    className="StyledButton-sc-323bzc-0 hErFPZ sc-esOvli daLLWK"
                     onBlur={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
@@ -25775,7 +25792,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 blMLOy"
                 >
                   <button
-                    className="StyledButton-sc-323bzc-0 hErFPZ sc-cMhqgX gFFCYW"
+                    className="StyledButton-sc-323bzc-0 hErFPZ sc-esOvli daLLWK"
                     onBlur={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
@@ -25817,7 +25834,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-hZSUBg ehqUs"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-iuJeZd gXjgTt"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 dRpGBL"
@@ -25866,7 +25883,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
                   className="StyledBox-sc-13pk1d4-0 blMLOy"
                 >
                   <button
-                    className="StyledButton-sc-323bzc-0 hErFPZ sc-cMhqgX gFFCYW"
+                    className="StyledButton-sc-323bzc-0 hErFPZ sc-esOvli daLLWK"
                     onBlur={[Function]}
                     onFocus={[Function]}
                     onMouseOut={[Function]}
@@ -25908,7 +25925,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-hZSUBg ehqUs"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-iuJeZd gXjgTt"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -25957,7 +25974,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-hZSUBg ehqUs"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-iuJeZd gXjgTt"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -26006,7 +26023,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-hZSUBg ehqUs"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-iuJeZd gXjgTt"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -26055,7 +26072,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-hZSUBg ehqUs"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-iuJeZd gXjgTt"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -26104,7 +26121,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-hZSUBg ehqUs"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-iuJeZd gXjgTt"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -26276,7 +26293,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
             className="StyledBox-sc-13pk1d4-0 erfBAH"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 koruWX sc-hMFtBS dMpjKj"
+              className="StyledBox-sc-13pk1d4-0 koruWX sc-gqPbQI kBvmOD"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -26288,7 +26305,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                   <button
                     aria-expanded={true}
                     aria-selected={true}
-                    className="StyledButton-sc-323bzc-0 bEguMB sc-esOvli iDZYrc"
+                    className="StyledButton-sc-323bzc-0 bEguMB sc-hMFtBS jmwYaQ"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -26310,7 +26327,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                   <button
                     aria-expanded={false}
                     aria-selected={false}
-                    className="StyledButton-sc-323bzc-0 fKfDhT sc-esOvli hLLEOl"
+                    className="StyledButton-sc-323bzc-0 fKfDhT sc-hMFtBS fkdzMG"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -26332,7 +26349,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                   <button
                     aria-expanded={false}
                     aria-selected={false}
-                    className="StyledButton-sc-323bzc-0 fKfDhT sc-esOvli hLLEOl"
+                    className="StyledButton-sc-323bzc-0 fKfDhT sc-hMFtBS fkdzMG"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -26354,7 +26371,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                   <button
                     aria-expanded={false}
                     aria-selected={false}
-                    className="StyledButton-sc-323bzc-0 fKfDhT sc-esOvli hLLEOl"
+                    className="StyledButton-sc-323bzc-0 fKfDhT sc-hMFtBS fkdzMG"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -26388,7 +26405,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                     }
                   >
                     <div
-                      className="StyledBox-sc-13pk1d4-0 cKrSeS sc-cLQEGU fkqOqj"
+                      className="StyledBox-sc-13pk1d4-0 cKrSeS sc-hORach ewjVot"
                     >
                       <span
                         className="StyledText-sc-1sadyjn-0 DMRka"
@@ -26435,7 +26452,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                       className="StyledBox-sc-13pk1d4-0 koruWX"
                     >
                       <div
-                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-gqPbQI cqguJy"
+                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-bMVAic jDkYMu"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 bkdwgx"
@@ -26564,7 +26581,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                         </div>
                       </div>
                       <div
-                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-gqPbQI cqguJy"
+                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-bMVAic jDkYMu"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 bkdwgx"
@@ -26693,7 +26710,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                         </div>
                       </div>
                       <div
-                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-gqPbQI cqguJy"
+                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-bMVAic jDkYMu"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 bkdwgx"
@@ -26822,7 +26839,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello - 
                         </div>
                       </div>
                       <div
-                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-gqPbQI cqguJy"
+                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-bMVAic jDkYMu"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 bkdwgx"
@@ -27084,7 +27101,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
             className="StyledBox-sc-13pk1d4-0 erfBAH"
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 koruWX sc-hMFtBS dMpjKj"
+              className="StyledBox-sc-13pk1d4-0 koruWX sc-gqPbQI kBvmOD"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 koruWX StyledTabs-a4fwxl-2 jBsJwq"
@@ -27096,7 +27113,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                   <button
                     aria-expanded={true}
                     aria-selected={true}
-                    className="StyledButton-sc-323bzc-0 bEguMB sc-esOvli iDZYrc"
+                    className="StyledButton-sc-323bzc-0 bEguMB sc-hMFtBS jmwYaQ"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -27118,7 +27135,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                   <button
                     aria-expanded={false}
                     aria-selected={false}
-                    className="StyledButton-sc-323bzc-0 fKfDhT sc-esOvli hLLEOl"
+                    className="StyledButton-sc-323bzc-0 fKfDhT sc-hMFtBS fkdzMG"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -27140,7 +27157,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                   <button
                     aria-expanded={false}
                     aria-selected={false}
-                    className="StyledButton-sc-323bzc-0 fKfDhT sc-esOvli hLLEOl"
+                    className="StyledButton-sc-323bzc-0 fKfDhT sc-hMFtBS fkdzMG"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -27162,7 +27179,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                   <button
                     aria-expanded={false}
                     aria-selected={false}
-                    className="StyledButton-sc-323bzc-0 fKfDhT sc-esOvli hLLEOl"
+                    className="StyledButton-sc-323bzc-0 fKfDhT sc-hMFtBS fkdzMG"
                     onBlur={[Function]}
                     onClick={[Function]}
                     onFocus={[Function]}
@@ -27199,7 +27216,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                       className="StyledBox-sc-13pk1d4-0 koruWX"
                     >
                       <div
-                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-gqPbQI cqguJy"
+                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-bMVAic jDkYMu"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 bkdwgx"
@@ -27328,7 +27345,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                         </div>
                       </div>
                       <div
-                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-gqPbQI cqguJy"
+                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-bMVAic jDkYMu"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 bkdwgx"
@@ -27457,7 +27474,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                         </div>
                       </div>
                       <div
-                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-gqPbQI cqguJy"
+                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-bMVAic jDkYMu"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 bkdwgx"
@@ -27586,7 +27603,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
                         </div>
                       </div>
                       <div
-                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-gqPbQI cqguJy"
+                        className="StyledBox-sc-13pk1d4-0 hPFDVs sc-bMVAic jDkYMu"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 bkdwgx"
@@ -27753,7 +27770,7 @@ exports[`Storyshots Screens/Admin/Integrations/Data Requests/Providers Trello 1`
 </div>
 `;
 
-exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
+exports[`Storyshots Screens/Admin/Integrations/User Permissions Default Tier 1 1`] = `
 <div
   className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
 >
@@ -27790,12 +27807,34 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
           <div
             className="StyledBox-sc-13pk1d4-0 fCLZEk"
           >
-            <span
-              className="StyledText-sc-1sadyjn-0 cIlATU"
-              size="xxlarge"
+            <div
+              className="StyledBox-sc-13pk1d4-0 eQTSO"
             >
-              User Permissions
-            </span>
+              <span
+                className="StyledText-sc-1sadyjn-0 cIlATU"
+                size="xxlarge"
+              >
+                User Permissions
+              </span>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 fluuVd"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 bAxqQq"
+                  size="8px"
+                  style={
+                    Object {
+                      "lineHeight": "8px",
+                    }
+                  }
+                >
+                  PRO
+                </span>
+              </div>
+            </div>
             <div
               className="StyledBox-sc-13pk1d4-0 bSKZXt"
             >
@@ -27809,11 +27848,128 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
                 className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
               />
               <a
-                className="sc-iuJeZd hTXyMV"
-                href="#"
+                href="/settings/billing/subscription"
+                onClick={[Function]}
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs sc-cmthru eiUpIp"
+                >
+                  Upgrade ›
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          className="StyledBox-sc-13pk1d4-0 cQYkSy"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        />
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 bMHXii"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 UumnI"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Admin/Integrations/User Permissions Default Tier 2 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 iXlhVT"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 hlWtJO"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 eSZGCr data-requests"
+      style={
+        Object {
+          "position": "relative",
+        }
+      }
+    >
+      <div
+        className="sc-chPdSV cGvYXY"
+      />
+      <div
+        className="StyledBox-sc-13pk1d4-0 ilQJRt"
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 eyrftL"
+          style={
+            Object {
+              "position": "relative",
+            }
+          }
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 fCLZEk"
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 eQTSO"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 cIlATU"
+                size="xxlarge"
               >
                 User Permissions
-                 API Documentation ›
+              </span>
+            </div>
+            <div
+              className="StyledBox-sc-13pk1d4-0 bSKZXt"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 lfTHnm"
+                size="medium"
+              >
+                Get up to date user permissions for data uses.
+              </span>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 jJooXj"
+              />
+              <a
+                href="#"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs sc-cmthru eiUpIp"
+                >
+                  User Permissions
+                   API Documentation ›
+                </span>
               </a>
             </div>
           </div>
@@ -27831,10 +27987,10 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-hZSUBg ehqUs"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-iuJeZd gXjgTt"
             >
               <div
-                className="StyledBox-sc-13pk1d4-0 cleWuy sc-bsbRJL fsXzC"
+                className="StyledBox-sc-13pk1d4-0 cleWuy sc-cMhqgX iYuhXN"
               />
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -27883,7 +28039,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-hZSUBg ehqUs"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-iuJeZd gXjgTt"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -27937,7 +28093,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-hZSUBg ehqUs"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-iuJeZd gXjgTt"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -27986,7 +28142,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-hZSUBg ehqUs"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-iuJeZd gXjgTt"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"
@@ -28035,7 +28191,7 @@ exports[`Storyshots Screens/Admin/Integrations/User Permissions Default 1`] = `
             onClick={[Function]}
           >
             <div
-              className="StyledBox-sc-13pk1d4-0 gGuifj sc-hZSUBg ehqUs"
+              className="StyledBox-sc-13pk1d4-0 gGuifj sc-iuJeZd gXjgTt"
             >
               <div
                 className="StyledBox-sc-13pk1d4-0 gIPddd"

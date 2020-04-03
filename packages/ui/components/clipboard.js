@@ -65,38 +65,38 @@ function selectElementContents(el) {
   section.addRange(range);
 }
 
-const ClipboardField = ({value, ...props}) => {
-  const ref = useRef(null);
-  const [showTooltip, setShowTooltip] = useState(-1);
+export const PlainClipboard = forwardRef(
+  ({value, textProps, iconProps}, ref) => {
+    const [showTooltip, setShowTooltip] = useState(-1);
 
-  useEffect(() => {
-    if (showTooltip === 0) {
-      const timeout = setTimeout(() => setShowTooltip(1), 1000);
-      return () => clearTimeout(timeout);
-    }
-    if (showTooltip === 1) {
-      const timeout = setTimeout(() => setShowTooltip(-1), transitionSpeed);
-      return () => clearTimeout(timeout);
-    }
-    return undefined;
-  }, [showTooltip]);
+    useEffect(() => {
+      if (showTooltip === 0) {
+        const timeout = setTimeout(() => setShowTooltip(1), 1000);
+        return () => clearTimeout(timeout);
+      }
+      if (showTooltip === 1) {
+        const timeout = setTimeout(() => setShowTooltip(-1), transitionSpeed);
+        return () => clearTimeout(timeout);
+      }
+      return undefined;
+    }, [showTooltip]);
 
-  return (
-    <Box
-      style={{position: 'relative'}}
-      {...props}
-      onClick={() => selectElementContents(ref.current)}
-    >
-      <Wrapper background="light-3" border={{color: 'light-2'}}>
-        <Text color="neutral-4">
+    return (
+      <span>
+        <Text {...textProps}>
           <span ref={ref}>{value}</span>
         </Text>
         <Button
           // ref={buttonRef}
           plain
+          onClick={e => {
+            e.stopPropagation();
+            setShowTooltip(0);
+            copyToClipboard(value);
+          }}
           label={
             <Stack anchor="top-right">
-              <WithRefCloneIcon size="medium" color="dark-1" />
+              <WithRefCloneIcon color="dark-1" {...iconProps} />
 
               <Tooltip
                 visible={showTooltip === 0}
@@ -109,11 +109,35 @@ const ClipboardField = ({value, ...props}) => {
               </Tooltip>
             </Stack>
           }
-          onClick={e => {
-            e.stopPropagation();
-            setShowTooltip(0);
-            copyToClipboard(value);
-          }}
+        />
+      </span>
+    );
+  },
+);
+
+PlainClipboard.propTypes = {
+  value: PropTypes.string.isRequired,
+  iconProps: PropTypes.shape({
+    size: PropTypes.string,
+    color: PropTypes.string,
+  }).isRequired,
+  textProps: Text.propTypes.isRequired,
+};
+
+const ClipboardField = ({value, ...props}) => {
+  const ref = useRef(null);
+  return (
+    <Box
+      style={{position: 'relative'}}
+      {...props}
+      onClick={() => selectElementContents(ref.current)}
+    >
+      <Wrapper background="light-3" border={{color: 'light-2'}}>
+        <PlainClipboard
+          value={value}
+          textProps={{color: 'neutral-4'}}
+          iconProps={{size: 'medium'}}
+          ref={ref}
         />
       </Wrapper>
     </Box>

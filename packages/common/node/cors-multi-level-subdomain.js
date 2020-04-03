@@ -7,8 +7,8 @@ import {isDev} from '@datawallet/constants/environment';
  * For example passing 'https://example.com' would allow requests
  * from 'https://*.example.com' as well
  */
-export default root => {
-  const {host} = parseUrl(root);
+export default (multiLevel, standard = []) => {
+  const {host} = parseUrl(multiLevel);
   const originRegex = new RegExp(`https://(.+)?${host}`);
 
   return (origin, callback) => {
@@ -18,6 +18,11 @@ export default root => {
     }
 
     if (!origin) {
+      callback(null, true);
+      return;
+    }
+
+    if (standard.some(o => o === origin)) {
       callback(null, true);
       return;
     }

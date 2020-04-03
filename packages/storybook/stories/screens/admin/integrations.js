@@ -27,7 +27,7 @@ storiesOf('Screens/Admin/Integrations/User Permissions', module)
   .addDecorator(
     StoryRouter({}, {initialEntries: [{pathname: '/integrations'}]}),
   )
-  .add('Default', () => {
+  .add('Default Tier 2', () => {
     return (
       <StoryContainer>
         <IntegrationContainer
@@ -35,6 +35,20 @@ storiesOf('Screens/Admin/Integrations/User Permissions', module)
           baseURL="asdsad"
           subtitle="Get up to date user permissions for data uses."
           docLink="#"
+          rows={USER_PERMISSIONS_INTEGRATIONS.map(x => ({...x, baseURL: ''}))}
+        />
+      </StoryContainer>
+    );
+  })
+  .add('Default Tier 1', () => {
+    return (
+      <StoryContainer>
+        <IntegrationContainer
+          title="User Permissions"
+          baseURL="asdsad"
+          subtitle="Get up to date user permissions for data uses."
+          docLink="#"
+          disabled
           rows={USER_PERMISSIONS_INTEGRATIONS.map(x => ({...x, baseURL: ''}))}
         />
       </StoryContainer>

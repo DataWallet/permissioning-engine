@@ -5,8 +5,10 @@ import {
   NO_ACCOUNT_FRONT_END_URL,
   WELL_KNOWN_COMPANY_URLS,
   BRAND_S3_BUCKET,
+  SECURE_EXECUTION_IFRAME_URL,
 } from '@datawallet/constants/urls';
 import fetch from 'isomorphic-fetch';
+import {v4 as uuidV4} from 'uuid';
 
 import {NAMESPACE, DEFAULT_COLORS, COOKIE_CONSENT_URL} from './utils/constants';
 import {getContrastingColor} from './utils/colors';
@@ -51,12 +53,12 @@ function launch(idTokenOrIntent = 'home', intent = 'home') {
 
   let idToken;
   let path;
-  if (intentToPath(idTokenOrIntent)) {
-    idToken = null;
-    path = intentToPath(idTokenOrIntent);
-  } else {
+  if (idTokenOrIntent && intent) {
     idToken = idTokenOrIntent;
     path = intentToPath(intent, true);
+  } else {
+    idToken = null;
+    path = intentToPath(idTokenOrIntent);
   }
 
   let iframeSrc;
@@ -159,9 +161,66 @@ function config(_companyId) {
     });
 }
 
+async function makeRemoteChoice(token, publicIds, optIn) {
+  console.log(
+    `[${NAMESPACE}][info]: REMOTE_CHOICE settings ${optIn}`,
+    publicIds.length,
+    'items',
+  );
+
+  const iframe = document.createElement('iframe');
+  iframe.style.display = 'none';
+  const uuid = uuidV4();
+  const iframeId = `permissioning-engine-sdk-iframe-${uuid}`;
+  iframe.setAttribute('src', SECURE_EXECUTION_IFRAME_URL);
+  iframe.setAttribute('id', iframeId);
+
+  return new Promise((resolve, reject) => {
+    window.addEventListener('message', event => {
+      if (event.origin !== SECURE_EXECUTION_IFRAME_URL) {
+        return;
+      }
+
+      const {data} = event;
+      if (typeof data !== 'object') {
+        return;
+      }
+
+      const {remoteChoice} = data;
+      if (!remoteChoice || typeof remoteChoice !== 'object') {
+        return;
+      }
+
+      const {id, error} = remoteChoice;
+      if (!id || id !== uuid) {
+        return;
+      }
+
+      document.body.removeChild(iframe);
+      console.log(
+        `[${NAMESPACE}][info]: REMOTE_CHOICE response`,
+        error || 'success',
+      );
+
+      if (error) reject(error);
+      else resolve();
+    });
+
+    iframe.onload = function onLoad() {
+      iframe.contentWindow.postMessage(
+        {remoteChoice: {id: uuid, payload: [token, publicIds, optIn]}},
+        SECURE_EXECUTION_IFRAME_URL,
+      );
+    };
+
+    document.body.appendChild(iframe);
+  });
+}
+
 export default {
   config,
   launch,
   on,
   off,
+  remoteChoice: makeRemoteChoice,
 };

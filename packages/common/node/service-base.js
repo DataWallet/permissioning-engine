@@ -47,7 +47,7 @@ const DEFAULT_MIDDLEWARES = [bodyParser.json({strict: false, limit: '1mb'})];
  * @param {{
  * serviceName: string
  * port: number
- * frontendURL?: string | [string] | Function
+ * frontendURL?: string | string[] | Function
  * passportStrategies?: {[x: string]: any}
  * busMessagesHandlers?: {[x: string]: MessageHandler[] | MessageHandler}
  * postgres?: PostgresBootstrapOptions

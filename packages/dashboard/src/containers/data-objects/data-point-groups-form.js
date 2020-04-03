@@ -58,7 +58,7 @@ function DataPointGroups({
   useEffect(() => {
     const dpg = dataPointGroups[dataPointGroupsId];
     const filterBusinessCategoryByType = type =>
-      dpg.businessCategories
+      (dpg.businessCategories || [])
         .filter(({categoryType}) => categoryType === type)
         .map(({id: categoryId}) => {
           const bc = businessCategories.find(({id}) => id === categoryId);
@@ -70,7 +70,7 @@ function DataPointGroups({
     const filledForm = dpg
       ? {
           ...dpg,
-          selectedDataSources: dpg.dataSources.map(ds => ({
+          selectedDataSources: (dpg.dataSources || []).map(ds => ({
             value: ds.id,
             label: ds.title,
           })),

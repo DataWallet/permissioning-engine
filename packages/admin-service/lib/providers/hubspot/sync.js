@@ -3,10 +3,30 @@ import fetch from './fetch';
 import getCredentials from './credentials';
 import {getAllByCompanyIdAndServiceName} from '../../models/third-party-integrations';
 
-function findContact(email, accessToken) {
-  return fetch({
+async function findContact(email, accessToken) {
+  const contact = await fetch({
     path: `/contacts/v1/contact/email/${email}/profile`,
     accessToken,
+  });
+  if (!contact.vid) {
+    return null;
+  }
+  return contact;
+}
+
+function createContact(email, accessToken) {
+  return fetch({
+    path: '/contacts/v1/contact',
+    accessToken,
+    fetchOptions: {
+      method: 'POST',
+      body: {
+        properties: [{property: 'email', value: email}],
+      },
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    },
   });
 }
 
@@ -38,7 +58,7 @@ async function getSyncSettings(companyId) {
 export default async function syncContact({
   companyId,
   email,
-  useCaseId,
+  choosableId: useCaseId,
   optIn,
 }) {
   if (!email) return;
@@ -47,9 +67,10 @@ export default async function syncContact({
   const {accessToken} = credentials;
 
   // find if contact exists in hubspot
-  const contact = await findContact(email, accessToken);
-
-  if (!contact) return;
+  let contact = await findContact(email, accessToken);
+  if (!contact) {
+    contact = await createContact(email, accessToken);
+  }
 
   const settings = await getSyncSettings(companyId);
 

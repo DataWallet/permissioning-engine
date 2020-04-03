@@ -9,6 +9,7 @@ require('dotenv').config({
 });
 
 module.exports = merge(common, {
+  name: 'dashboard',
   plugins: [
     new EnvironmentPlugin([
       'STRIPE_PLAN_ID_ESSENTIALS_MONTHLY',

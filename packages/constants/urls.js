@@ -98,6 +98,12 @@ export const DATA_UPLOAD_FRONT_END_URL = buildWellKnownURL(
   'up',
 );
 
+export const SECURE_EXECUTION_IFRAME_URL = buildWellKnownURL(
+  'SECURE_EXECUTION_IFRAME_URL',
+  1240,
+  'secure-execution-iframe',
+);
+
 export const BRAND_S3_BUCKET = `branding.${DOMAIN}.com`;
 export const WELL_KNOWN_COMPANY_URLS = {
   image(companyId, imageName) {

@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import StoryRouter from 'storybook-react-router';
 import Container from '@datawallet/ui/components/container';
 import Content from '@datawallet/ui/components/dashboard/content';
 import {storiesOf} from '@storybook/react';
@@ -106,6 +107,7 @@ const SectionFormStory = () => {
 };
 
 storiesOf('Screens/Admin/Configure', module)
+  .addDecorator(StoryRouter({}, {initialEntries: ['/']}))
   .add('Configure - Default', () => {
     return (
       <Container boxBackground="light-2" theme={theme}>
