@@ -6,16 +6,20 @@ import {darken} from 'polished';
 const A = styled.a`
   &,
   &:visited {
-    color: ${props => props.theme.global.colors.primary};
+    /* TODO: use theme */
+    color: #1a7bff;
     > span {
-      color: ${props => props.theme.global.colors.primary};
+      /* TODO: use theme */
+      color: #1a7bff;
     }
   }
 
   &:hover {
-    color: ${props => darken(0.2, props.theme.global.colors.primary)};
+    /* TODO: use theme */
+    color: ${darken(0.2, '#1a7bff')};
     > span {
-      color: ${props => darken(0.2, props.theme.global.colors.primary)};
+      /* TODO: use theme */
+      color: ${darken(0.2, '#1a7bff')};
     }
   }
 `;

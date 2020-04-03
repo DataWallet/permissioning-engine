@@ -99,6 +99,7 @@ function LayoutContainer({lazyComponent: Component}) {
         email={user && user.email}
         company={company}
         checklistItems={items}
+        companyApiSettings={apiSettings}
         onDisabledItemClick={onDisabledClick}
         startTour={startTour}
         showTour={!tourEnded && !openTourEndedModal}

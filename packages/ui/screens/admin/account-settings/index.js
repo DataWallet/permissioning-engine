@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import Button from '../../../components/button';
 import FormattedText from '../../../components/formatted-text';
-import Content from '../../../components/permissioning-app/content';
 import RoundedBox from '../../../components/rounded-box';
 import {
   ONBOARDING_SETTINGS_FORM_STEP,
@@ -21,52 +20,50 @@ export default function AccountSettings({
   highlightedSection,
 }) {
   return (
-    <Content>
-      <RoundedBox
-        className={ONBOARDING_SETTINGS_FORM_STEP.className}
-        containerBoxStyle={{width: '100%'}}
-        render={() => (
-          <Box>
-            <Box
-              direction="row"
-              justify="between"
-              pad={{horizontal: 'large', top: 'large'}}
-            >
-              <FormattedText
-                id="account-settings.title"
-                defaultMessage="Settings"
-                size="xxlarge"
-                weight={500}
-              />
-              <Box
-                width="94px"
-                className={ONBOARDING_SETTINGS_SAVE_STEP.className}
-              >
-                <Button
-                  primary
-                  onClick={onSubmit}
-                  label={
-                    <FormattedText
-                      id="account-settings.save-btn"
-                      defaultMessage="Save"
-                      color="light-1"
-                    />
-                  }
-                />
-              </Box>
-            </Box>
-            <Form
-              companyName={companyName}
-              customSubdomain={customSubdomain}
-              {...form}
-              onInputChange={onInputChange}
-              fetching={fetching}
-              highlightedSection={highlightedSection}
+    <RoundedBox
+      className={ONBOARDING_SETTINGS_FORM_STEP.className}
+      containerBoxStyle={{width: '100%'}}
+      render={() => (
+        <Box>
+          <Box
+            direction="row"
+            justify="between"
+            pad={{horizontal: 'large', top: 'large'}}
+          >
+            <FormattedText
+              id="account-settings.title"
+              defaultMessage="Settings"
+              size="xxlarge"
+              weight={500}
             />
+            <Box
+              width="94px"
+              className={ONBOARDING_SETTINGS_SAVE_STEP.className}
+            >
+              <Button
+                primary
+                onClick={onSubmit}
+                label={
+                  <FormattedText
+                    id="account-settings.save-btn"
+                    defaultMessage="Save"
+                    color="light-1"
+                  />
+                }
+              />
+            </Box>
           </Box>
-        )}
-      />
-    </Content>
+          <Form
+            companyName={companyName}
+            customSubdomain={customSubdomain}
+            {...form}
+            onInputChange={onInputChange}
+            fetching={fetching}
+            highlightedSection={highlightedSection}
+          />
+        </Box>
+      )}
+    />
   );
 }
 

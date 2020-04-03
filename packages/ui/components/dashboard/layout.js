@@ -31,6 +31,7 @@ import {
 import Checklist from './checklist';
 import Button from '../button';
 import FormattedText from '../formatted-text';
+import ExternalLink from '../external-link';
 
 const StyleGrid = styled(Grid)`
   overflow: scroll;
@@ -250,17 +251,13 @@ export default function Layout({
               />
               <Box direction="end" justify="end" height="100%">
                 <Box border={{side: 'vertical', color: 'light-1'}} pad="medium">
-                  <Button
-                    plain
-                    pad={0}
-                    label={
-                      <FormattedText
-                        id="layout.docs-btn"
-                        defaultMessage="Docs"
-                        size="small"
-                      />
-                    }
-                  />
+                  <ExternalLink href="mailto:support@datawallet.com">
+                    <FormattedText
+                      id="layout.docs-btn"
+                      defaultMessage="Support"
+                      size="small"
+                    />
+                  </ExternalLink>
                 </Box>
 
                 <Box ref={dropDownTargetRef} pad="medium">
@@ -289,6 +286,7 @@ export default function Layout({
                           <Text
                             color="dark-1"
                             wordBreak="break-word"
+                            truncate
                             weight={500}
                             size="small"
                           >
