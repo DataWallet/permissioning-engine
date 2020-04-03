@@ -30,10 +30,10 @@ function intentToPath(intent, withAccount) {
       return withAccount ? '/business-categories/sale' : '/sale';
     case 'privacy':
       return withAccount ? '/home/learn' : '/';
+
     case 'home':
-      return '/';
     default:
-      return null;
+      return '/';
   }
 }
 
@@ -44,7 +44,7 @@ function intentToPath(intent, withAccount) {
  * @param {(string|Intent)?} idTokenOrIntent
  * @param {Intent?} intent
  */
-function launch(idTokenOrIntent = 'home', intent = 'home') {
+function launch(idTokenOrIntent, intent) {
   if (typeof companyId !== 'string' || !companyId) {
     throw new Error(
       `[${NAMESPACE}][error]: config must be called before any other available method`,
