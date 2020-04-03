@@ -1,12 +1,14 @@
 import React from 'react';
-import {string, arrayOf, shape} from 'prop-types';
+import {string, arrayOf, shape, bool} from 'prop-types';
+import {Link} from 'react-router-dom';
 import {Box, Text} from 'grommet';
 import styled from 'styled-components';
 import RoundedBox from '../../rounded-box';
+import ProBadge from '../pro-badge';
 import Row from './row';
 import {ONBOARDING_DATA_REQUESTS_STEP} from '../onboarding';
 
-const DocLink = styled(Text).attrs({as: 'a'})`
+const TextLink = styled(Text)`
   text-decoration: none;
   color: ${props => props.theme.global.colors.primary};
   font-weight: 500;
@@ -22,6 +24,7 @@ export default function IntegrationContainer({
   subtitle,
   docLink,
   rows,
+  disabled,
 }) {
   return (
     <RoundedBox
@@ -31,19 +34,32 @@ export default function IntegrationContainer({
       contentBoxStyle={{width: 'xlarge'}}
       headerRender={() => (
         <Box fill="horizontal">
-          <Text size="xxlarge" weight={500}>
-            {title}
-          </Text>
+          <Box direction="row" gap="medium" align="center">
+            <Text size="xxlarge" weight={500}>
+              {title}
+            </Text>
+            {disabled && <ProBadge />}
+          </Box>
           <Box pad={{top: 'small'}} gap="xsmall">
             <Text size="medium" color="dark-2">
               {subtitle}
             </Text>
-            <DocLink href={docLink}>{title} API Documentation ›</DocLink>
+            {!disabled && (
+              <a href={docLink} target="_blank" rel="noopener noreferrer">
+                <TextLink>{title} API Documentation ›</TextLink>
+              </a>
+            )}
+            {disabled && (
+              <Link to="/settings/billing/subscription">
+                <TextLink>Upgrade ›</TextLink>
+              </Link>
+            )}
           </Box>
         </Box>
       )}
       render={() =>
-        rows.length > 0 ? (
+        // eslint-disable-next-line no-nested-ternary
+        disabled ? null : rows.length > 0 ? (
           rows.map(data => <Row baseURL={baseURL} {...data} />)
         ) : (
           <Box pad="large" border={{side: 'top', color: 'light-3'}}>
@@ -62,6 +78,7 @@ export default function IntegrationContainer({
 
 IntegrationContainer.defaultProps = {
   baseURL: '',
+  disabled: false,
 };
 
 IntegrationContainer.propTypes = {
@@ -70,4 +87,5 @@ IntegrationContainer.propTypes = {
   subtitle: string.isRequired,
   docLink: string.isRequired,
   rows: arrayOf(shape(Row.propTypes)).isRequired,
+  disabled: bool,
 };

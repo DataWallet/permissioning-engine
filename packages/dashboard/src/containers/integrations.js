@@ -7,6 +7,7 @@ import Connect from '@datawallet/ui/components/dashboard/integrations/connect';
 import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import usePrevious from '@datawallet/ui/hooks/use-previous';
+import {getTierFromPlanId, PLAN_IDS} from '@datawallet/constants/ccpa';
 import {
   DATA_REQUESTS_INTEGRATIONS,
   USER_PERMISSIONS_INTEGRATIONS,
@@ -16,6 +17,7 @@ import Authentication from '../state/authentication';
 import Notifications from '../state/notifications';
 import OnboardingState, {ONBOARDING_NEXT} from '../state/onboarding';
 import * as integrationTypes from './providers';
+import Subscription from '../state/subscription';
 
 /**
  * @type {{
@@ -66,6 +68,9 @@ export default function Integrations() {
     fetchApiSettings,
     fetchCompany,
   } = Company.useContainer();
+  const {subscription} = Subscription.useContainer();
+  const disabled =
+    !subscription || getTierFromPlanId(subscription.planId) === PLAN_IDS.TIER_1;
   const {notify} = Notifications.useContainer();
   const {nextStep, prevStep, action, tourOpen} = OnboardingState.useContainer();
 
@@ -110,6 +115,7 @@ export default function Integrations() {
               title="User Permissions"
               subtitle="Get up to date user permissions for data uses."
               docLink="https://example.com/todo"
+              disabled={disabled}
               rows={availablePermissionsConfigurations.map(config => ({
                 ...config,
                 activeItems: Object.keys(apiSettings[config.apiName] || {})
