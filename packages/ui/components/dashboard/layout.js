@@ -217,7 +217,6 @@ export default function Layout({
                 },
               ]}
               onDisabledItemClick={onDisabledItemClick}
-              checklistItems={checklistItems}
               company={company}
               companyApiSettings={companyApiSettings}
             />
@@ -266,7 +265,7 @@ export default function Layout({
 
                 <Box ref={dropDownTargetRef} pad="medium">
                   <Button
-                    onClick={() => setProfileMenuOpen(true)}
+                    onClick={() => setProfileMenuOpen(b => !b)}
                     plain
                     pad={0}
                     label={

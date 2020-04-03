@@ -1,11 +1,9 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState} from 'react';
 import {Box} from 'grommet';
 import {CircleInformation} from 'grommet-icons';
 import styled from 'styled-components';
 import {shape, any, string, func, bool, arrayOf} from 'prop-types';
 import RoundedBox from '../../rounded-box';
-import {SuccessCheckmark} from '../../data-upload/file-uploaded';
-import usePrevious from '../../../hooks/use-previous';
 import ChecklistItem from './item';
 import Button from '../../button';
 import FormattedText from '../../formatted-text';
@@ -32,22 +30,25 @@ const StyledBox = styled(Box)`
     }
   }
 `;
+
+let closedDuringCurrentSession = false;
+
 export default function Checklist({items, company, companyApiSettings}) {
-  const isChecklistComplete = items.every(({checked}) => checked);
-  const wasChecklistComplete = usePrevious(isChecklistComplete);
-  const [showChecklist, setShowChecklist] = useState(true);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const isLoaded = Boolean(
+    Object.keys(companyApiSettings).filter(x => x !== 'default').length,
+  );
 
-  useEffect(() => {
-    if (wasChecklistComplete === undefined) {
-      return;
-    }
+  const isChecklistComplete = isLoaded
+    ? items.every(({checked}) => checked)
+    : true;
 
-    if (isChecklistComplete && !wasChecklistComplete) {
-      setIsAnimating(true);
-      setTimeout(() => setIsAnimating(false), 2000);
-    }
-  }, [isChecklistComplete, wasChecklistComplete]);
+  const [showChecklist, setShowChecklist] = useState(
+    !closedDuringCurrentSession,
+  );
+
+  if (!company || !company.id || !companyApiSettings || isChecklistComplete) {
+    return null;
+  }
 
   return (
     <Box>
@@ -65,7 +66,12 @@ export default function Checklist({items, company, companyApiSettings}) {
           {!showChecklist && <InfoBadge />}
           <Button
             plain
-            onClick={() => setShowChecklist(b => !b)}
+            onClick={() =>
+              setShowChecklist(b => {
+                closedDuringCurrentSession = b;
+                return !b;
+              })
+            }
             label={
               <FormattedText
                 id="menu.checklist"
@@ -92,28 +98,6 @@ export default function Checklist({items, company, companyApiSettings}) {
             withShadow
             containerBoxStyle={{margin: 0}}
             render={() => {
-              if (!company.id || !companyApiSettings) {
-                return null;
-              }
-
-              if (isChecklistComplete && wasChecklistComplete === undefined) {
-                return null;
-              }
-
-              if (isChecklistComplete && wasChecklistComplete) {
-                if (isAnimating) {
-                  return (
-                    <Box pad="large">
-                      <Box pad="small">
-                        <SuccessCheckmark />
-                      </Box>
-                    </Box>
-                  );
-                }
-
-                return null;
-              }
-
               return (
                 <Box pad="small">
                   {items.map((item, i) => (
