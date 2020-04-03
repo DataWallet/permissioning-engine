@@ -24,6 +24,7 @@ export default function AccountSettings({
     <Content>
       <RoundedBox
         className={ONBOARDING_SETTINGS_FORM_STEP.className}
+        containerBoxStyle={{width: '100%'}}
         render={() => (
           <Box>
             <Box

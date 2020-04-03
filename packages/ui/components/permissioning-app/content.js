@@ -16,7 +16,12 @@ const ContentBox = styled(Box)`
 
 export default function Content({children}) {
   return (
-    <OuterBox flex={{grow: 3}} align="center" overflow="scroll">
+    <OuterBox
+      flex={{grow: 3}}
+      align="center"
+      overflow="scroll"
+      pad={{vertical: 'xlarge'}}
+    >
       <ContentBox flex={{shrink: 0}}>{children}</ContentBox>
     </OuterBox>
   );

@@ -217,6 +217,7 @@ export default function IntegrationSettings({
   return (
     <>
       <RoundedBox
+        containerBoxStyle={{width: '100%'}}
         headerPadding={{vertical: '0px', horizontal: '0px'}}
         headerRender={() => (
           <Box

@@ -31,9 +31,9 @@ export default function IntegrationContainer({
       className={ONBOARDING_DATA_REQUESTS_STEP.className}
       withShadow
       headerPadding={{vertical: 'large', horizontal: 'large'}}
-      contentBoxStyle={{width: 'xlarge'}}
+      containerBoxStyle={{width: '100%'}}
       headerRender={() => (
-        <Box fill="horizontal">
+        <Box>
           <Box direction="row" gap="medium" align="center">
             <Text size="xxlarge" weight={500}>
               {title}

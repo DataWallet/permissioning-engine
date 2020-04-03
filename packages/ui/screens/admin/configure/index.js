@@ -76,8 +76,8 @@ export default function Configure({
 
   return (
     <RoundedBox
+      containerBoxStyle={{width: '100%'}}
       contentBoxStyle={{
-        width: 'xlarge',
         pad: {top: 'large'},
       }}
       render={render}

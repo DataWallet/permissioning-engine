@@ -122,7 +122,7 @@ export default function Activity({companyName, privacyUrl, email, activities}) {
   return (
     <Content>
       <RoundedBox
-        contentBoxStyle={{width: 'xlarge'}}
+        containerBoxStyle={{width: 'xlarge'}}
         render={() => (
           <Box>
             <Box
@@ -197,7 +197,7 @@ export default function Activity({companyName, privacyUrl, email, activities}) {
       />
       <Box>
         <RoundedBox
-          contentBoxStyle={{width: 'xlarge'}}
+          containerBoxStyle={{width: 'xlarge'}}
           render={() => (
             <Box>
               <Box

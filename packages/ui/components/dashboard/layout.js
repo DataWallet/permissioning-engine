@@ -163,7 +163,7 @@ export default function Layout({
                   ],
                 },
                 {
-                  to: '/settings/branding',
+                  to: '/branding',
                   textId: 'menu.customize',
                   textDefault: 'Customize',
                   Icon: CustomizeIcon,

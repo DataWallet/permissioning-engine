@@ -54,6 +54,7 @@ export function ManageDataDetailsPlaceholder({
         </Button>
       </BackBox>
       <RoundedBox
+        containerBoxStyle={{width: 'xlarge'}}
         render={() => (
           <Box pad="large" width="100vw">
             <ContentLoader

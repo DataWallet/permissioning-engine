@@ -6,9 +6,7 @@ import {Close} from 'grommet-icons';
 import {NavLink} from 'react-router-dom';
 import MenuButton from './button';
 import FormattedText from '../../formatted-text';
-import HomeSvg from '../../../svg/home.svg';
-import PermissionSvg from '../../../svg/permission.svg';
-import OutlineLogo from '../../../svg/logo-outline.svg';
+import {HomeIcon, PermissionIcon, DataIcon} from '../../icons';
 
 const ifSmall = (size, whenSmall, whenLarge) =>
   size === 'small' ? whenSmall : whenLarge;
@@ -196,15 +194,15 @@ export default function MenuItems({
               <MenuLink to="/home" onClick={onCloseMenu}>
                 <MenuItemBox size={size} direction="row" justify="between">
                   <Box direction="row" gap="small">
-                    <Box width="18px" height="17px">
-                      <HomeSvg color={globalTheme.colors.primary} />
-                    </Box>
+                    <HomeIcon color={globalTheme.colors.primary} />
 
-                    <FormattedText
-                      id="menu.home"
-                      defaultMessage="Home"
-                      size={size === 'small' ? 'large' : 'medium'}
-                    />
+                    <Box justify="center">
+                      <FormattedText
+                        id="menu.home"
+                        defaultMessage="Home"
+                        size={size === 'small' ? 'large' : 'medium'}
+                      />
+                    </Box>
                   </Box>
                   {pendingRequests > 0 && (
                     <Box
@@ -223,27 +221,27 @@ export default function MenuItems({
               {useCaseCategories > 0 && (
                 <MenuLink to="/permissions" onClick={onCloseMenu}>
                   <MenuItemBox size={size} direction="row" gap="small">
-                    <Box width="18px" height="17px">
-                      <PermissionSvg color={globalTheme.colors.primary} />
+                    <PermissionIcon color={globalTheme.colors.primary} />
+                    <Box justify="center">
+                      <FormattedText
+                        id="menu.manage-data"
+                        defaultMessage="Personalization & control"
+                        size={size === 'small' ? 'large' : 'medium'}
+                      />
                     </Box>
-                    <FormattedText
-                      id="menu.manage-data"
-                      defaultMessage="Personalization & control"
-                      size={size === 'small' ? 'large' : 'medium'}
-                    />
                   </MenuItemBox>
                 </MenuLink>
               )}
               <MenuLink to="/data" onClick={onCloseMenu}>
                 <MenuItemBox size={size} direction="row" gap="small">
-                  <Box width="18px" height="17px">
-                    <OutlineLogo color={globalTheme.colors.primary} />
+                  <DataIcon color={globalTheme.colors.primary} />
+                  <Box justify="center">
+                    <FormattedText
+                      id="menu.yourData"
+                      defaultMessage="Your data"
+                      size={size === 'small' ? 'large' : 'medium'}
+                    />
                   </Box>
-                  <FormattedText
-                    id="menu.yourData"
-                    defaultMessage="Your data"
-                    size={size === 'small' ? 'large' : 'medium'}
-                  />
                 </MenuItemBox>
               </MenuLink>
               {size === 'small' && (

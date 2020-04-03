@@ -50,7 +50,6 @@ const RoundedBox = ({
       background="white"
       round="20px"
       {...containerBoxStyle}
-      width="100%"
     >
       {withShadow && <Shadow />}
       <Box background="white" round="22px" {...containerBorder} width="100%">

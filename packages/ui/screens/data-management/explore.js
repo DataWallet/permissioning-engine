@@ -12,7 +12,7 @@ export default function Explore({companyName, dataPointGroups}) {
   return (
     <Content>
       <RoundedBox
-        contentBoxStyle={{width: 'xlarge'}}
+        containerBoxStyle={{width: 'xlarge'}}
         render={() => (
           <Box>
             <Box

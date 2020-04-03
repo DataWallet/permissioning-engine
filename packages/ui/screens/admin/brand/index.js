@@ -257,6 +257,7 @@ export default function Brand({
   return (
     <>
       <RoundedBox
+        containerBoxStyle={{width: '100%'}}
         render={() => (
           <LogoSettings
             logo={logo}
@@ -269,6 +270,7 @@ export default function Brand({
         }}
       />
       <RoundedBox
+        containerBoxStyle={{width: '100%'}}
         render={() => (
           <BackgroundSettings
             onBackgroundImageChange={onBackgroundImageChange}
@@ -283,6 +285,7 @@ export default function Brand({
         }}
       />
       <RoundedBox
+        containerBoxStyle={{width: '100%'}}
         render={() => (
           <ColorSettings onColorChange={onColorChange} colors={colors} />
         )}

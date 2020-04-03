@@ -19,7 +19,7 @@ export default function DataPointGroupDetail({useCases, dataPointGroup}) {
   return (
     <Content>
       <RoundedBox
-        contentBoxStyle={{width: 'xlarge'}}
+        containerBoxStyle={{width: 'xlarge'}}
         render={() => (
           <Box>
             <Box

@@ -9,11 +9,11 @@ import {ONBOARDING_CONNECT_TRELLO_STEP} from '../onboarding';
 export default function Connect({name, srcSet, onConnect}) {
   return (
     <RoundedBox
-      contentBoxStyle={{width: 'xlarge'}}
+      containerBoxStyle={{width: '100%'}}
       headerPadding={{horizontal: 'large', bottom: 'large', top: 'medium'}}
       className={ONBOARDING_CONNECT_TRELLO_STEP.className}
       headerRender={() => (
-        <Box direction="row" align="center" justify="between" width="600px">
+        <Box direction="row" align="center" justify="between">
           <Image
             srcSet={srcSet
               .map((url, index) => `${url} ${index + 1}x`)

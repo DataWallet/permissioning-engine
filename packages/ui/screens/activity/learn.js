@@ -27,6 +27,7 @@ const LearnMore = ({privacyRights}) => {
   return (
     <Content>
       <RoundedBox
+        containerBoxStyle={{width: '100%'}}
         render={() => (
           <Box>
             <Box

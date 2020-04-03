@@ -226,8 +226,8 @@ function BillingScreen(props) {
   return (
     <Content>
       <RoundedBox
+        containerBoxStyle={{width: '100%'}}
         contentBoxStyle={{
-          width: 'xlarge',
           style: {maxHeight: 'calc(100vh - 205px)'},
           overflow: 'hidden',
         }}
