@@ -52,6 +52,7 @@ function DataSourceFormContainer({
   return (
     <Content>
       <RoundedBox
+        containerBoxStyle={{width: '100%'}}
         render={() => (
           <DataSourceForm
             {...form}

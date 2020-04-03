@@ -86,12 +86,12 @@ export default function AuthenticatedApp() {
           path="/settings/integrations"
           render={withLayout(Integrations)}
         />
-        <Route exact path="/settings/branding" render={withLayout(Branding)} />
+        <Route exact path="/branding" render={withLayout(Branding)} />
         <Route exact path="/settings/team" render={withLayout(ListMembers)} />
         <Route
           exact
-          path="/settings.team/new"
-          component={wrapLazy(InviteMember)}
+          path="/settings/team/new"
+          component={withLayout(wrapLazy(InviteMember))}
         />
         <Route
           exact

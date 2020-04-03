@@ -88,10 +88,8 @@ function Profile() {
     <Content>
       <RoundedBox
         withShadow
-        containerBorder={{flex: 'grow'}}
-        contentBoxStyle={{
+        containerBoxStyle={{
           width: '100%',
-          pad: {top: 'small'},
         }}
         headerRender={() => (
           <Box

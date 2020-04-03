@@ -145,6 +145,7 @@ function DataPointGroups({
   return (
     <Content>
       <RoundedBox
+        containerBoxStyle={{width: '100%'}}
         render={() => (
           <DataObjectForm
             {...form}

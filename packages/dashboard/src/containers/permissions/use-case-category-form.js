@@ -60,6 +60,7 @@ function UseCaseCategoryFormContainer({
   return (
     <Content>
       <RoundedBox
+        containerBoxStyle={{width: '100%'}}
         render={() => (
           <CategoryForm
             {...form}
