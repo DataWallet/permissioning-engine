@@ -30,13 +30,12 @@ const Container = ({
   }
 
   return (
-    <Grommet full theme={theme}>
+    <Grommet theme={theme}>
       <ResponsiveContext.Consumer>
         {size => (
           <>
             <Box
               width={boxWidth}
-              height="100%"
               pad={
                 size !== 'small'
                   ? undefined

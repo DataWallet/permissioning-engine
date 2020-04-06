@@ -39,7 +39,6 @@ function App({intl}) {
           color: brandSettings.background.color,
           opacity: brandSettings.background.opacity,
         }}
-        minBoxHeight="100vh"
       >
         <Notification notifications={notifications} onDismiss={clear} />
         <Switch>
