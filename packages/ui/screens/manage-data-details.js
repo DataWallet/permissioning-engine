@@ -109,7 +109,10 @@ export function ManageDataDetailsPlaceholder({
               x: -100,
             }}
           >
-            <RoundedBox render={() => <ItemPlaceholder />} />
+            <RoundedBox
+              containerBoxStyle={{width: 'xlarge'}}
+              render={() => <ItemPlaceholder />}
+            />
           </motion.div>
         ))}
       </Box>
