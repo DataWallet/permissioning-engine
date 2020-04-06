@@ -1,5 +1,5 @@
 import React from 'react';
-import {Box, Grommet} from 'grommet';
+import {Box, Grommet, Image, ResponsiveContext} from 'grommet';
 import PropTypes from 'prop-types';
 
 const Container = ({
@@ -15,17 +15,59 @@ const Container = ({
     return null;
   }
 
+  let image;
+  let color;
+  let opacity;
+  if (typeof boxBackground === 'string') {
+    color = boxBackground;
+    opacity = 1;
+  } else if (boxBackground) {
+    ({color, image, opacity} = boxBackground);
+  }
+
+  if (typeof opacity === 'string') {
+    opacity = +opacity;
+  }
+
   return (
     <Grommet full theme={theme}>
-      <Box
-        width={boxWidth}
-        background="#efeff4"
-        style={{minHeight: minBoxHeight, ...style}}
-        {...props}
-        height="100%"
-      >
-        {children}
-      </Box>
+      <ResponsiveContext.Consumer>
+        {size => (
+          <>
+            <Box
+              width={boxWidth}
+              height="100%"
+              pad={
+                size !== 'small'
+                  ? undefined
+                  : {vertical: 'large', horizontal: 'medium'}
+              }
+              style={{minHeight: minBoxHeight, ...style}}
+              {...props}
+            >
+              {children}
+            </Box>{' '}
+            <Box
+              style={{
+                position: 'fixed',
+                top: 0,
+                left: 0,
+                width: '100vw',
+                height: '100vh',
+                pointerEvents: 'none',
+                zIndex: -1,
+              }}
+              background={{color}}
+            >
+              <Image
+                src={image}
+                style={{opacity, height: '100vh', width: '100vw'}}
+                fit="cover"
+              />
+            </Box>
+          </>
+        )}
+      </ResponsiveContext.Consumer>
     </Grommet>
   );
 };
@@ -33,7 +75,7 @@ const Container = ({
 Container.defaultProps = {
   boxBackground: 'dark-2',
   boxWidth: '100vw',
-  minBoxHeight: '100%',
+  minBoxHeight: '100vh',
   style: {},
 };
 

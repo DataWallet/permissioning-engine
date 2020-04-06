@@ -220,7 +220,7 @@ export default function MenuItems({
               </MenuLink>
               {useCaseCategories > 0 && (
                 <MenuLink to="/permissions" onClick={onCloseMenu}>
-                  <MenuItemBox size={size} direction="row" gap="small">
+                  <MenuItemBox size={size} direction="row" gap="xsmall">
                     <PermissionIcon color={globalTheme.colors.primary} />
                     <Box justify="center">
                       <FormattedText
