@@ -205,15 +205,23 @@ export default function MenuItems({
                     </Box>
                   </Box>
                   {pendingRequests > 0 && (
-                    <Box
-                      background="primary"
-                      round
-                      pad={{horizontal: '7px', top: '1.5px', bottom: '2.5px'}}
-                      align="end"
-                    >
-                      <PendingRequestsBadge color="light-1" size="small">
-                        {pendingRequests > 100 ? '100+' : pendingRequests}
-                      </PendingRequestsBadge>
+                    <Box align="center" justify="center">
+                      <Box
+                        background="primary"
+                        round="50%"
+                        pad={{
+                          horizontal: '7px',
+                          top: '2px',
+                          bottom: '3px',
+                        }}
+                        height="21px"
+                        width="21px"
+                        align="end"
+                      >
+                        <PendingRequestsBadge color="light-1" size="small">
+                          {pendingRequests > 100 ? '100+' : pendingRequests}
+                        </PendingRequestsBadge>
+                      </Box>
                     </Box>
                   )}
                 </MenuItemBox>
