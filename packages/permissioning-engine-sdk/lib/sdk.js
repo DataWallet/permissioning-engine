@@ -6,7 +6,9 @@ import {
   WELL_KNOWN_COMPANY_URLS,
   BRAND_S3_BUCKET,
   SECURE_EXECUTION_IFRAME_URL,
+  ADMIN_SERVICE_URL,
 } from '@datawallet/constants/urls';
+import {BANNER_LOCATIONS} from '@datawallet/constants/ccpa';
 import fetch from 'isomorphic-fetch';
 import {v4 as uuidV4} from 'uuid';
 
@@ -16,6 +18,8 @@ import {addScript, addStylesheet, createIframe} from './utils/html';
 import {on, off} from './listeners';
 import revokeCookieButton from './dw-revoke-logo';
 import manageDataButton from './dw-manage-data-btn';
+
+const ipinfoToken = process.env.IP_INFO_TOKEN;
 
 let companyId = null;
 
@@ -83,55 +87,69 @@ function onPopupOpen({personalization, publicData}) {
   };
 }
 
-function insertCookieBannerScript() {
+async function insertCookieBannerScript() {
   addStylesheet(`${COOKIE_CONSENT_URL}.css`);
 
-  const scriptPromise = addScript(`${COOKIE_CONSENT_URL}.js`);
-  const companyPromises = ['personalization', 'publicData'].map(method =>
+  const promises = [
+    addScript(`${COOKIE_CONSENT_URL}.js`),
     fetch(
-      `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS[method](
+      `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.personalization(
         companyId,
       )}`,
     ).then(x => x.json()),
-  );
+    fetch(
+      `${ADMIN_SERVICE_URL}/unprotected/company/${companyId}/public-data`,
+    ).then(x => x.json()),
+    fetch(`https://ipinfo.io?token=${ipinfoToken}`, {
+      headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+    }).then(x => x.json()),
+  ];
 
-  return Promise.all([scriptPromise, ...companyPromises]).then(
-    // eslint-disable-next-line no-unused-vars
-    ([_, personalization, publicData]) => {
-      // eslint-disable-next-line
-      window.cookieconsent.initialise({
-        position: 'bottom',
-        theme: 'wire',
-        palette: {
-          popup: {
-            background: getContrastingColor(
-              personalization.primary || DEFAULT_COLORS.primary,
-            ),
-          },
-          button: {
-            background: 'transparent',
-            text: personalization.primary || DEFAULT_COLORS.primary,
-            border: personalization.primary || DEFAULT_COLORS.primary,
-          },
-        },
-        revokable: true,
-        revokeBtn: revokeCookieButton({
-          primaryColor: personalization.primary || DEFAULT_COLORS.primary,
-        }),
-        content: {
-          allow: 'Learn more',
-          href: publicData.privacyUrl,
-        },
-        location: true,
-        onPopupOpen: onPopupOpen({personalization, publicData}),
-        // eslint-disable-next-line no-unused-vars
-        onStatusChange(status) {
-          // TODO: notify via `listeners`
-          // console.log(status, this.hasConsented());
-        },
-      });
+  const [, personalization, publicData, ipinfo] = await Promise.all(promises);
+
+  const {bannerLocation} = publicData;
+  const {country, region} = ipinfo;
+
+  if (bannerLocation === BANNER_LOCATIONS.CA && region !== 'California') {
+    return;
+  }
+
+  if (bannerLocation === BANNER_LOCATIONS.US && country !== 'US') {
+    return;
+  }
+
+  // eslint-disable-next-line
+  window.cookieconsent.initialise({
+    position: 'bottom',
+    theme: 'wire',
+    palette: {
+      popup: {
+        background: getContrastingColor(
+          personalization.primary || DEFAULT_COLORS.primary,
+        ),
+      },
+      button: {
+        background: 'transparent',
+        text: personalization.primary || DEFAULT_COLORS.primary,
+        border: personalization.primary || DEFAULT_COLORS.primary,
+      },
     },
-  );
+    revokable: true,
+    revokeBtn: revokeCookieButton({
+      primaryColor: personalization.primary || DEFAULT_COLORS.primary,
+    }),
+    content: {
+      allow: 'Learn more',
+      href: publicData.privacyUrl,
+    },
+    location: true,
+    onPopupOpen: onPopupOpen({personalization, publicData}),
+    // eslint-disable-next-line no-unused-vars
+    onStatusChange(status) {
+      // TODO: notify via `listeners`
+      // console.log(status, this.hasConsented());
+    },
+  });
 }
 
 /**

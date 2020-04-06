@@ -1,3 +1,4 @@
+import {BANNER_LOCATIONS} from '@datawallet/constants/ccpa';
 import {query, withTransaction} from '@datawallet/common/node/postgres/query';
 import DEFAULT_PERSONALIZATION from '@datawallet/common/shared/default-company-data';
 import {postgresSchema} from '../config';
@@ -142,6 +143,7 @@ async function updateWithDefaults(newCompany, sql) {
     id: newCompany.id,
     name: newCompany.name,
     sendEmailsToUsers: true,
+    bannerLocation: BANNER_LOCATIONS.WORLDWIDE,
   };
   await updateSettings(newCompany.id, defaultSettings, sql);
   return updatePersonalization(newCompany.id, DEFAULT_PERSONALIZATION, sql);
