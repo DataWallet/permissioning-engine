@@ -49,7 +49,7 @@ const Header = () => {
 };
 
 const Content = withRouter(({history, match, children}) => {
-  const tabs = ['versions', 'new', 'developers'];
+  const tabs = ['versions', 'new'];
 
   const locationIndex = tabs.findIndex(tab => tab === match.params.tab);
 
@@ -60,12 +60,8 @@ const Content = withRouter(({history, match, children}) => {
   }, [locationIndex]);
 
   function onActive(i) {
-    if (tabs[i] === 'developers') {
-      history.push(`/settings/${tabs[i]}`);
-      return;
-    }
     setActiveIndex(i);
-    history.push(`/deploy/${tabs[i]}`);
+    history.push(`/settings/deploy/${tabs[i]}`);
   }
 
   return (
@@ -96,7 +92,7 @@ const Content = withRouter(({history, match, children}) => {
 export default function Deploy({children}) {
   return (
     <RoundedBox
-      contentBoxStyle={{width: 'xlarge'}}
+      containerBoxStyle={{width: '100%'}}
       headerPadding={{}}
       headerRender={() => <Header />}
       render={() => <Content>{children}</Content>}

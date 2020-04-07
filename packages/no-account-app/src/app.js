@@ -35,7 +35,6 @@ const App = ({intl}) => {
           color: brandSettings.background.color,
           opacity: brandSettings.background.opacity,
         }}
-        minBoxHeight="100vh"
         helpUrl={publicData && publicData.helpUrl}
       >
         <Helmet

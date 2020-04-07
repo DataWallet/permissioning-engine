@@ -27,10 +27,11 @@ function App({intl}) {
         theme={theme}
         boxBackground={{
           image: brandSettings.background.image,
-          color: brandSettings.background.color,
+          color: '#efeff4', // TODO: change when we have the new theme everywhere
           opacity: brandSettings.background.opacity,
         }}
         minBoxHeight="100vh"
+        overflow="hidden"
       >
         <NotificationContainer />
         <Helmet

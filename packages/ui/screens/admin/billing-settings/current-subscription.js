@@ -140,7 +140,7 @@ function Active({
 
   return (
     <>
-      <Box pad={{bottom: 'medium'}}>
+      <Box width="100%" pad={{bottom: 'medium'}}>
         <Box>
           {scheduledSubscription && (
             <Box border={{side: 'bottom', color: 'light-3'}}>

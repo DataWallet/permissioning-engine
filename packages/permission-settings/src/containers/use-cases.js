@@ -70,6 +70,7 @@ function ManageDataDetailsContainer({
     <Content>
       <Back url={hash ? hash.split('=')[1] : '/permissions'} />
       <RoundedBox
+        containerBoxStyle={{width: 'xlarge'}}
         render={() => (
           <ManageDataDetails
             title={name}

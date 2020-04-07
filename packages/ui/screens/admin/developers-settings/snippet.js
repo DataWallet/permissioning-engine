@@ -185,7 +185,7 @@ function CCPASnippet({
         </Box>
       </Box>
       <Box direction="row" justify="between">
-        <Box gap="medium">
+        <Box gap="medium" width="100%">
           <Box>
             <FormattedText
               id="settings.developers.first-paragraph"

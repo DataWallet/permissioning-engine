@@ -55,7 +55,8 @@ const ListView = ({
           const menuItems = [
             {
               label: 'View',
-              onClick: () => redirect(`/deploy/versions/${dataObj.id}`),
+              onClick: () =>
+                redirect(`/settings/deploy/versions/${dataObj.id}`),
             },
           ];
           if (!dataObj.current) {

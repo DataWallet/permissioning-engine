@@ -9,6 +9,7 @@ import {Box} from 'grommet';
 import Company from '../state/company';
 import User from '../state/user';
 import Onboarding from '../state/onboarding';
+import Theme from '../state/theme';
 import Subscription from '../state/subscription';
 import Authentication from '../state/authentication';
 
@@ -37,6 +38,7 @@ function LayoutContainer({lazyComponent: Component}) {
   } = Company.useContainer();
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const {subscription} = Subscription.useContainer();
+  const {revampedTheme} = Theme.useContainer(); // TODO: remove when we have the theme for everything
 
   const {
     tourOpen,
@@ -97,6 +99,7 @@ function LayoutContainer({lazyComponent: Component}) {
         email={user && user.email}
         company={company}
         checklistItems={items}
+        companyApiSettings={apiSettings}
         onDisabledItemClick={onDisabledClick}
         startTour={startTour}
         showTour={!tourEnded && !openTourEndedModal}
@@ -104,6 +107,7 @@ function LayoutContainer({lazyComponent: Component}) {
         tourOpen={tourOpen}
         companyName={R.prop('name', company)}
         planId={R.prop('planId', subscription)}
+        theme={revampedTheme}
       >
         <Suspense fallback={<Fallback />}>
           <Component />

@@ -76,7 +76,7 @@ function WebhooksProvider({onSave, onRemove}) {
       }
     >
       <Route
-        path="/integrations/permissions/webhooks"
+        path="/settings/integrations/permissions/webhooks"
         render={() => {
           return (
             <Box>

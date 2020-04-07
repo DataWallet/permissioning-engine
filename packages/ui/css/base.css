@@ -57,3 +57,11 @@ th,
 td {
   border: none;
 }
+
+html {
+  height: 100vh;
+}
+
+body {
+  height: 100%;
+}

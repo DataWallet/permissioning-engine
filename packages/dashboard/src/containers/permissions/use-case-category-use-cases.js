@@ -3,7 +3,6 @@ import {withRouter} from 'react-router';
 import Configure from '@datawallet/ui/screens/admin/configure';
 import Content from '@datawallet/ui/components/dashboard/content';
 import UseCase from '@datawallet/ui/components/dashboard/use-case';
-import Back from '@datawallet/ui/components/back';
 import UseCaseCategories from '../../state/use-case-categories';
 import UseCaseState from '../../state/use-cases';
 import Notification from '../../state/notifications';
@@ -58,7 +57,6 @@ function UseCaseCategory({
 
   return (
     <Content>
-      <Back url="/data-mapping/permissions" />
       <Configure
         configBoxId={4}
         sectionTitle={selectedCategory && selectedCategory.title}
@@ -75,7 +73,7 @@ function UseCaseCategory({
         )}
         onDataEditClick={({id}) =>
           redirect(
-            `/data-mapping/permissions/use-case-categories/${selectedCategory &&
+            `/data-mapping/data-uses/use-case-categories/${selectedCategory &&
               selectedCategory.id}/use-cases/form/${id}`,
           )
         }
@@ -88,7 +86,7 @@ function UseCaseCategory({
         }
         onSectionEditClick={() =>
           redirect(
-            `/data-mapping/permissions/use-case-categories/${selectedCategory.id}`,
+            `/data-mapping/data-uses/use-case-categories/${selectedCategory.id}`,
           )
         }
         translationId="use-case"
@@ -96,7 +94,7 @@ function UseCaseCategory({
           title: 'New use case',
           onClick: () =>
             redirect({
-              pathname: `/data-mapping/permissions/use-case-categories/${selectedCategory &&
+              pathname: `/data-mapping/data-uses/use-case-categories/${selectedCategory &&
                 selectedCategory.id}/use-cases/form`,
             }),
         }}

@@ -5,7 +5,6 @@ import * as R from 'ramda';
 import styled from 'styled-components';
 import {Box, CheckBox, Text, Markdown} from 'grommet';
 import Content from '@datawallet/ui/components/dashboard/content';
-import Back from '@datawallet/ui/components/back';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import {
   ROLE_NAMES,
@@ -78,14 +77,14 @@ export default function EditMemberContainer() {
 
   return (
     <Content>
-      <Back url="/team" />
       <TeamInfoModal
         isOpen={showTeamInfoModal}
         onDismiss={() => setShowTeamInfoModal(false)}
       />
       <RoundedBox
+        containerBoxStyle={{width: '100%'}}
         render={() => (
-          <Box width="large">
+          <Box>
             <Box
               direction="row"
               justify="between"

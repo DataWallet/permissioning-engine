@@ -85,11 +85,11 @@ export default function Integrations() {
     <Content>
       <Route
         exact
-        path="/integrations"
+        path="/settings/integrations"
         render={() => (
           <>
             <IntegrationContainer
-              baseURL="/integrations/requests"
+              baseURL="/settings/integrations/requests"
               title="Data Requests"
               subtitle="Stay on top of your users' data download, deletion, and lookup requests."
               docLink="https://example.com/todo"
@@ -111,7 +111,7 @@ export default function Integrations() {
                 .sort((a, b) => Number(b.isConnected) - Number(a.isConnected))}
             />
             <IntegrationContainer
-              baseURL="/integrations/permissions"
+              baseURL="/settings/integrations/permissions"
               title="User Permissions"
               subtitle="Get up to date user permissions for data uses."
               docLink="https://example.com/todo"
@@ -134,7 +134,7 @@ export default function Integrations() {
           </>
         )}
       />
-      <Route path="/integrations/:integrationType/:integration/:requestType?">
+      <Route path="/settings/integrations/:integrationType/:integration/:requestType?">
         {({match}) => {
           if (!company || !match) {
             return null;
@@ -147,7 +147,7 @@ export default function Integrations() {
             availablePermissionsConfigurations.find(isIntegration);
 
           if (!config) {
-            return <Redirect to="/integrations" />;
+            return <Redirect to="/settings/integrations" />;
           }
 
           const CONNECT_PATH = 'connect';
@@ -185,7 +185,7 @@ export default function Integrations() {
           ) {
             return (
               <Redirect
-                to={`/integrations/${integrationType}/${integration}/${CONNECT_PATH}`}
+                to={`/settings/integrations/${integrationType}/${integration}/${CONNECT_PATH}`}
               />
             );
           }

@@ -26,6 +26,7 @@ const Identity = ({
   <Content>
     <RoundedBox
       contentBackgroundColor="light-1"
+      containerBoxStyle={{width: 'xlarge'}}
       render={() => (
         <Box pad="large">
           <FormattedText

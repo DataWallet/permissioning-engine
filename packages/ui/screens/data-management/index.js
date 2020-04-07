@@ -31,7 +31,7 @@ export default function DataManagement() {
   return (
     <Content>
       <RoundedBox
-        contentBoxStyle={{width: 'xlarge'}}
+        containerBoxStyle={{width: 'xlarge'}}
         render={() => (
           <Box>
             <Box

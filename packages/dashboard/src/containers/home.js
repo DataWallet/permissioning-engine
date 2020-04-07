@@ -112,7 +112,7 @@ function HomeContainer() {
   return (
     <Content>
       <RoundedBox
-        contentBoxStyle={{width: 'xxlarge'}}
+        containerBoxStyle={{width: '100%'}}
         render={() => (
           <RequestActivity
             formattedData={accuDueRequestsCounts}
@@ -122,7 +122,7 @@ function HomeContainer() {
         )}
       />
       <RoundedBox
-        contentBoxStyle={{width: 'xxlarge'}}
+        containerBoxStyle={{width: '100%'}}
         render={() => (
           <IncomingRequests
             deleteRequests={incomingRequests.delete}
@@ -136,7 +136,7 @@ function HomeContainer() {
         )}
       />
       <RoundedBox
-        contentBoxStyle={{width: 'xxlarge'}}
+        containerBoxStyle={{width: '100%'}}
         render={() => (
           <ResolvedRequests
             deleteRequests={resolvedRequests.delete}
@@ -150,7 +150,7 @@ function HomeContainer() {
         )}
       />
       <RoundedBox
-        contentBoxStyle={{width: 'xxlarge'}}
+        containerBoxStyle={{width: '100%'}}
         render={() => (
           <LatestActivity
             activity={fetching ? [] : activity.data}

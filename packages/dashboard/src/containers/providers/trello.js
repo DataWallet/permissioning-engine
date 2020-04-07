@@ -227,14 +227,14 @@ function TrelloProvider({match: {params}, onSave, onRemove}) {
           }
         >
           <Route
-            path={`/integrations/${integrationType}/trello/:requestType?`}
+            path={`/settings/integrations/${integrationType}/trello/:requestType?`}
             render={({match}) => {
               const Tab = tabs[match.params.requestType];
 
               if (!Tab) {
                 return (
                   <Redirect
-                    to={`/integrations/${integrationType}/trello/${
+                    to={`/settings/integrations/${integrationType}/trello/${
                       Object.keys(tabs)[0]
                     }`}
                   />

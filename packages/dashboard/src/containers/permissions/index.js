@@ -42,7 +42,7 @@ function Permissions({history: {push: redirect}}) {
     <>
       <Route
         exact
-        path="/data-mapping/permissions"
+        path="/data-mapping/data-uses"
         render={() => (
           <Content>
             <Configure
@@ -63,11 +63,11 @@ function Permissions({history: {push: redirect}}) {
                 />
               )}
               onSectionEditClick={() =>
-                redirect(`/data-mapping/permissions/section/0`)
+                redirect(`/data-mapping/data-uses/section/0`)
               }
               onDataEditClick={({id}) =>
                 redirect(
-                  `/data-mapping/permissions/use-case-categories/${id}/use-cases`,
+                  `/data-mapping/data-uses/use-case-categories/${id}/use-cases`,
                 )
               }
               onDataDeleteClick={({id}) => {
@@ -86,7 +86,7 @@ function Permissions({history: {push: redirect}}) {
               addBtnConfig={{
                 title: 'New category',
                 onClick: () =>
-                  redirect(`/data-mapping/permissions/use-case-categories`),
+                  redirect(`/data-mapping/data-uses/use-case-categories`),
               }}
               tipText="Categories help organise your data permissions into recognisable groups for your users."
             />
@@ -95,34 +95,34 @@ function Permissions({history: {push: redirect}}) {
       />
       <Route
         exact
-        path="/data-mapping/permissions/use-case-categories"
+        path="/data-mapping/data-uses/use-case-categories"
         render={UseCaseCategoryFormContainer}
       />
       <Route
         exact
-        path="/data-mapping/permissions/use-case-categories/:useCaseCategoryId"
+        path="/data-mapping/data-uses/use-case-categories/:useCaseCategoryId"
         render={UseCaseCategoryFormContainer}
       />
       <Route
         exact
-        path="/data-mapping/permissions/use-case-categories/:useCaseCategoryId/use-cases"
+        path="/data-mapping/data-uses/use-case-categories/:useCaseCategoryId/use-cases"
         render={UseCaseCategoryUseCases}
       />
       <Route
         exact
-        path="/data-mapping/permissions/use-case-categories/:useCaseCategoryId/use-cases/form"
+        path="/data-mapping/data-uses/use-case-categories/:useCaseCategoryId/use-cases/form"
         render={UseCaseFormContainer}
       />
       <Route
         exact
-        path="/data-mapping/permissions/use-case-categories/:useCaseCategoryId/use-cases/form/:useCaseId"
+        path="/data-mapping/data-uses/use-case-categories/:useCaseCategoryId/use-cases/form/:useCaseId"
         render={UseCaseFormContainer}
       />
       <Route
         exact
-        path="/data-mapping/permissions/section/:sectionId"
+        path="/data-mapping/data-uses/section/:sectionId"
         render={() => (
-          <SectionFormContainer backURL="/data-mapping/permissions" />
+          <SectionFormContainer backURL="/data-mapping/data-uses" />
         )}
       />
     </>

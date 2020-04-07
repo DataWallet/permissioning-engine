@@ -81,7 +81,7 @@ export const ONBOARDING_CONNECT_TRELLO_STEP = {
     <ContentBox text="Connect your Trello account. If you don't have one, don't worry, it's free and easy to set up; when you click 'Connect', Trello will guide you through the signup and connection process." />
   ),
   className: 'trello-connect',
-  redirect: '/integrations/requests/trello/connect',
+  redirect: '/settings/integrations/requests/trello/connect',
 };
 export const ONBOARDING_TRELLO_CREATE_BOARDS_STEP = {
   selector: '.trello-create-boards',
@@ -89,7 +89,7 @@ export const ONBOARDING_TRELLO_CREATE_BOARDS_STEP = {
     <ContentBox text="Click here to automatically add our DSR workflow templates to your Trello account. The boards come with a tutorial card to show you how to use them." />
   ),
   className: 'trello-create-boards',
-  redirect: '/integrations/requests/trello',
+  redirect: '/settings/integrations/requests/trello',
 };
 export const ONBOARDING_VIEW_DEPLOY = {
   selector: '.deploy-view',
@@ -97,7 +97,7 @@ export const ONBOARDING_VIEW_DEPLOY = {
     <ContentBox text="Here you can see the changes you made to your setup before they're active." />
   ),
   className: 'deploy-view',
-  redirect: '/deploy/new',
+  redirect: '/settings/deploy/new',
 };
 
 export const ONBOARDING_DEPLOY = {
@@ -106,7 +106,7 @@ export const ONBOARDING_DEPLOY = {
     <ContentBox text="Finally, you will need to deploy the changes you made to make them active. This helps you control when consumer-facing updates go live. (Note: unlike other settings, changes to 'Integrations' go live immediately.)" />
   ),
   className: 'deploy',
-  redirect: '/deploy/new',
+  redirect: '/settings/deploy/new',
 };
 
 const StyledTour = styled(Tour)`

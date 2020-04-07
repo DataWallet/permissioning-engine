@@ -77,7 +77,7 @@ Object.keys(strategies)
           // noop
         });
         res.redirect(
-          `${server.frontendURL}/integrations/${integrationType}/${strategyName}`,
+          `${server.frontendURL}/settings/integrations${integrationType}/${strategyName}`,
         );
       },
     );

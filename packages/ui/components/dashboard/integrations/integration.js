@@ -80,7 +80,7 @@ function Body({children, tabs = [], history, match, apiSettings, apiName, displa
   function onActive(i) {
     setActiveIndex(i);
     // eslint-disable-next-line react/prop-types
-    history.push(`/integrations/${integrationType}/${apiName}/${tabs[i][0]}`);
+    history.push(`/settings/integrations/${integrationType}/${apiName}/${tabs[i][0]}`);
   }
 
   return (
@@ -163,7 +163,7 @@ function Body({children, tabs = [], history, match, apiSettings, apiName, displa
                           color="light-1"
                           size="xxlarge"
                         />
-                        <Link to={`/integrations/${integrationType}/${isAlreadyActive}/${action}`}>
+                        <Link to={`/settings/integrations/${integrationType}/${isAlreadyActive}/${action}`}>
                           <Text
                             color="primary"
                             size="xxlarge"
@@ -217,18 +217,23 @@ export default function IntegrationSettings({
   return (
     <>
       <RoundedBox
-        contentBoxStyle={{width: 'xlarge'}}
+        containerBoxStyle={{width: '100%'}}
         headerPadding={{vertical: '0px', horizontal: '0px'}}
         headerRender={() => (
           <Box
             direction="row"
             align="center"
             justify="between"
-            width="600px"
             pad={{horizontal: 'large', bottom: 'large', top: 'medium'}}
             style={{position: 'relative'}}
           >
-            {highlighted && <BgBox background="primary" fill />}
+            {highlighted && (
+              <BgBox
+                background="primary"
+                fill
+                round={{corner: 'top', size: '22px'}}
+              />
+            )}
             <Image
               srcSet={srcSet
                 .map((url, index) => `${url} ${index + 1}x`)

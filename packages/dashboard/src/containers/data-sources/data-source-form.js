@@ -3,7 +3,6 @@ import {withRouter} from 'react-router';
 import Content from '@datawallet/ui/components/dashboard/content';
 import DataSourceForm from '@datawallet/ui/screens/admin/configure/create-data-source';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
-import Back from '@datawallet/ui/components/back';
 import DataSourcesState from '../../state/data-sources';
 import Notification from '../../state/notifications';
 
@@ -52,8 +51,8 @@ function DataSourceFormContainer({
 
   return (
     <Content>
-      <Back url="/data-mapping/data-sources" />
       <RoundedBox
+        containerBoxStyle={{width: '100%'}}
         render={() => (
           <DataSourceForm
             {...form}

@@ -18,6 +18,7 @@ export default function ChecklistItem({checked, textId, textDefault, onClick}) {
         {checked && <Checkmark size="small" color="green" />}
         <FormattedText
           id={textId}
+          size="small"
           defaultMessage={textDefault}
           color={checked ? 'dark-3' : 'dark-1'}
           style={checked ? {textDecoration: 'line-through'} : {}}

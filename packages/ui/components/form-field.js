@@ -5,7 +5,7 @@ import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import {Close} from 'grommet-icons';
 
-const Placeholder = styled.span`
+const Placeholder = styled(Text)`
   color: ${p =>
     p.disabled
       ? lighten(0.1, p.theme.global.colors['dark-3'])

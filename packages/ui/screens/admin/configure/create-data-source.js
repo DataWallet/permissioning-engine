@@ -39,7 +39,7 @@ export default function DataSourceForm({
 
   return (
     <>
-      <Box width="large">
+      <Box>
         <Box
           direction="row"
           justify="between"

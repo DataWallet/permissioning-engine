@@ -41,7 +41,6 @@ export default function DataBox({
             ref={provided.innerRef}
             {...provided.draggableProps}
             {...provided.dragHandleProps}
-            background="light-1"
             border={!lastElement ? {side: 'bottom', color: 'light-2'} : null}
             elevation={isDragging ? 'small' : 'none'}
             round={lastElement || isDragging ? '22px' : '0px'}

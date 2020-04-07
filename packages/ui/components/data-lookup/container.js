@@ -31,8 +31,13 @@ const RequestContainer = ({children, helpUrl, ...props}) => (
   <ResponsivePaddedBox>
     <Container
       justify="center"
+      minBoxHeight="initial"
       align="center"
-      style={{backgroundAttachment: 'fixed', position: 'relative'}}
+      style={{
+        backgroundAttachment: 'fixed',
+        position: 'relative',
+        background: 'light-1',
+      }}
       {...props}
     >
       {children}

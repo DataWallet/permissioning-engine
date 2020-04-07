@@ -14,7 +14,6 @@ const CompanySettingsDiffBox = ({diff}) => {
     <Box
       round="small"
       border={{color: 'light-5'}}
-      width="xlarge"
       margin={{vertical: 'medium'}}
       overflow="hidden"
     >

@@ -7,14 +7,12 @@ export default function ProBadge({text}) {
     <Box
       background="primary"
       round="xsmall"
-      pad={{horizontal: '4px', vertical: '2px'}}
+      width="26px"
+      height="18px"
+      align="center"
+      justify="center"
     >
-      <Text
-        size="8px"
-        color="light-1"
-        weight="bold"
-        style={{lineHeight: '8px'}}
-      >
+      <Text size="9px" color="light-1" weight={500}>
         {text}
       </Text>
     </Box>

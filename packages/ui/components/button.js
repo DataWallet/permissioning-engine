@@ -7,6 +7,9 @@ import * as PropTypes from 'prop-types';
 const Btn = styled(GrommetButton)`
   height: 100%;
   cursor: inherit;
+  border: none;
+  outline: 0;
+  box-shadow: none;
 `;
 const hoverFragment = css`
   border-color: ${props =>
@@ -52,6 +55,7 @@ const BtnContainer = styled(Box)`
     padding: ${props => (props.outline ? '1px' : 0)};
   }
   ${props => (props.disabled ? '' : hoverFragment)}
+  border: none;
 `;
 
 const Button = ({
@@ -101,6 +105,7 @@ const Button = ({
       onClick={disabled ? null : onClick}
       disabled={disabled}
       tabIndex={disabled ? '-1' : 0}
+      focusIndicator={false}
       {...props}
     >
       <Btn

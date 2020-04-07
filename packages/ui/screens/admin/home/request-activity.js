@@ -22,7 +22,7 @@ export default function RequestActivity({
   }
 
   return (
-    <Box>
+    <Box width="100%">
       <Box
         direction="row"
         justify="between"

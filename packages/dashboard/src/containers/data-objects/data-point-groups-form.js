@@ -4,7 +4,6 @@ import * as R from 'ramda';
 import Content from '@datawallet/ui/components/dashboard/content';
 import DataObjectForm from '@datawallet/ui/screens/admin/configure/create-data-object';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
-import Back from '@datawallet/ui/components/back';
 import {CCPA_PI_TAGS, THIRD_PARTY_TYPES} from '@datawallet/constants/ccpa';
 import DataPointGroupsState from '../../state/data-point-groups';
 import DataSourcesState from '../../state/data-sources';
@@ -145,8 +144,8 @@ function DataPointGroups({
 
   return (
     <Content>
-      <Back url="/data-mapping/data-objects" />
       <RoundedBox
+        containerBoxStyle={{width: '100%'}}
         render={() => (
           <DataObjectForm
             {...form}

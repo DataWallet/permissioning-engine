@@ -3,7 +3,6 @@ import {withRouter} from 'react-router-dom';
 import {Box, Markdown} from 'grommet';
 import {AddCircle} from 'grommet-icons';
 import {ROLES_ORDER} from '@datawallet/common/utils/admin-dashboard-roles';
-import Content from '@datawallet/ui/components/dashboard/content';
 import RoundedBox from '@datawallet/ui/components/rounded-box';
 import MemberRow from '@datawallet/ui/components/dashboard/team/member-row';
 import Button from '@datawallet/ui/components/button';
@@ -32,12 +31,11 @@ function ListMembersContainer({history: {push: redirect}}) {
   }, [fetchTeam, fetching, members.length]);
 
   return (
-    <Content>
+    <>
       <RoundedBox
         withShadow
-        containerBorder={{flex: 'grow'}}
+        containerBoxStyle={{width: '100%'}}
         contentBoxStyle={{
-          width: 'xlarge',
           style: {minHeight: 'calc(100vh - 257px)'},
           pad: {top: 'small'},
         }}
@@ -56,7 +54,7 @@ function ListMembersContainer({history: {push: redirect}}) {
             />
             <Button
               primary
-              onClick={() => redirect('/team/new')}
+              onClick={() => redirect('/settings/team/new')}
               icon={<AddCircle color="light-1" />}
               reverseIcon
               label={
@@ -98,7 +96,7 @@ function ListMembersContainer({history: {push: redirect}}) {
                                     message: 'Invitation resent successfully',
                                     type: 'SUCCESS',
                                   });
-                                  redirect('/team');
+                                  redirect('/settings/team');
                                 })
                                 .catch(e =>
                                   notify({
@@ -129,7 +127,8 @@ function ListMembersContainer({history: {push: redirect}}) {
                                 defaultMessage="Edit"
                               />
                             ),
-                            onClick: () => redirect(`/team/edit/${id}`),
+                            onClick: () =>
+                              redirect(`/settings/team/edit/${id}`),
                           },
                           {
                             id: 'remove',
@@ -186,7 +185,7 @@ function ListMembersContainer({history: {push: redirect}}) {
           )}
         />
       )}
-    </Content>
+    </>
   );
 }
 

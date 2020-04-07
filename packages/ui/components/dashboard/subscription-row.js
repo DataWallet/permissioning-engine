@@ -75,7 +75,6 @@ export default function SubscriptionRow({
       style={{position: 'relative'}}
       direction="row"
       align="center"
-      gap="small"
     >
       <Box justify="center" width="128px">
         <Text weight={500}>Datawallet CCPA</Text>

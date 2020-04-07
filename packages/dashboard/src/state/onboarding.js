@@ -97,7 +97,7 @@ export function useOnboarding() {
     setTourEndedModal(true);
     setTourOpen(false);
     setOnBoardingStep(null);
-    redirect('/settings/developers/snippet');
+    redirect('/developers/snippet');
   };
 
   const closeTourEndedModal = () => {

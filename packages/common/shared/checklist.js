@@ -78,7 +78,7 @@ export const items = [
     textDefault: 'Setup an integration',
     actions: [
       {
-        redirect: '/integrations',
+        redirect: '/settings/integrations',
       },
     ],
     checked: ({apiSettings}) => {
@@ -96,7 +96,7 @@ export const items = [
     textDefault: 'Setup branding',
     actions: [
       {
-        redirect: '/branding',
+        redirect: '/settings/branding',
       },
     ],
     checked: ({personalization}) => {

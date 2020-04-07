@@ -78,7 +78,7 @@ export default function DataObjectForm({
 
   return (
     <>
-      <Box width="large">
+      <Box>
         <Box
           direction="row"
           justify="between"

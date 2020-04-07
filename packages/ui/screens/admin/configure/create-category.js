@@ -16,7 +16,7 @@ export default function CategoryForm({
   fetching,
 }) {
   return (
-    <Box width="large">
+    <Box>
       <Box
         direction="row"
         justify="between"

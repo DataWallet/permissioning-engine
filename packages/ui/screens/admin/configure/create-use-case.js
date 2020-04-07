@@ -75,9 +75,10 @@ export default function UseCaseForm({
   return (
     <>
       <RoundedBox
-        contentBoxStyle={{width: 'large', pad: {top: 'large'}}}
+        contentBoxStyle={{pad: {top: 'large'}}}
+        containerBoxStyle={{width: '100%'}}
         render={() => (
-          <Box width="large">
+          <Box>
             <Box
               direction="row"
               justify="between"

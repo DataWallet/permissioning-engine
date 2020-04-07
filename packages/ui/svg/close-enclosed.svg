@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">
+    <path d="M0 0h32v32H0z" data-name="Rectangle 34" fill="none" opacity=".461"/>
+    <path d="M20.243 18.828L17.414 16l2.829-2.828a1 1 0 00-1.415-1.415L16 14.586l-2.828-2.829a1 1 0 00-1.415 1.415L14.586 16l-2.829 2.828a1 1 0 001.415 1.415L16 17.414l2.828 2.829a1 1 0 001.415-1.415z" data-name="Path 45"/>
+    <path d="M16 2a14 14 0 1014 14A14 14 0 0016 2zm0 26a12 12 0 1112-12 12 12 0 01-12 12z" data-name="Path 46"/>
+</svg>

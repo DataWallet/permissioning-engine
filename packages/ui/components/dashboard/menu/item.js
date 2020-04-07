@@ -1,44 +1,27 @@
-import React, {useRef} from 'react';
+import React from 'react';
+import {useLocation} from 'react-router';
+import {Box} from 'grommet';
 import {string, arrayOf, bool, shape, node, func} from 'prop-types';
 import styled from 'styled-components';
-import {Box} from 'grommet';
 import {NavLink} from 'react-router-dom';
 
 import FormattedText from '../../formatted-text';
 import ProBadge from '../pro-badge';
 
 export const MenuLink = styled(NavLink)`
-  span ~ svg {
+  svg {
     fill: currentColor;
-    stroke: currentColor;
   }
+  display: flex;
+  flex-direction: row;
 
-  > div {
-    color: ${props => props.theme.global.colors['dark-2']};
-  }
   &:hover,
   &.active {
-    > div {
-      color: ${props => props.theme.global.colors['dark-1']};
+    span {
+      color: ${props => props.theme.global.colors.white};
     }
-  }
-  > [type='accordion'] {
-    max-height: 0;
-    padding: 0;
-    overflow: hidden;
-  }
-
-  &.active > [type='accordion'] {
-    max-height: initial;
-    padding: 18px 0 0 18px;
-    a > div {
-      color: ${props => props.theme.global.colors['dark-2']};
-    }
-    a:hover,
-    a.active {
-      > div {
-        color: ${props => props.theme.global.colors['dark-1']};
-      }
+    svg {
+      color: ${props => props.theme.global.colors.white};
     }
   }
 `;
@@ -53,7 +36,8 @@ function MenuItem({
   to,
   className,
 }) {
-  const accordionRef = useRef(null);
+  const {pathname} = useLocation();
+  const nestedPathActive = to.split('/')[1] === pathname.split('/')[1];
 
   if (disabled) {
     return (
@@ -63,45 +47,79 @@ function MenuItem({
           e.preventDefault();
           onDisabledItemClick();
         }}
-        justify="between"
         align="center"
         direction="row"
         flex={{shrink: 0}}
+        gap="xsmall"
       >
-        <FormattedText
-          id={textId}
-          defaultMessage={textDefault}
-          color="dark-3"
-        />
-        <ProBadge />
+        <Box direction="row" gap="small">
+          {Icon && <Icon color="light-3" />}
+          <FormattedText
+            margin={{top: 'xsmall'}}
+            id={textId}
+            defaultMessage={textDefault}
+            color="light-3"
+            weight={500}
+          />
+        </Box>
+        <Box pad={{top: 'xsmall'}}>
+          <ProBadge />
+        </Box>
       </Box>
     );
   }
 
   return (
-    <MenuLink className={className} key={textId} to={to}>
-      <Box direction="row" gap="small" align="center">
-        <FormattedText id={textId} defaultMessage={textDefault} />
-        {Icon && <Icon size="small" />}
-      </Box>
+    <Box direction="row">
+      {children.length === 0 && (
+        <MenuLink className={className} key={textId} to={to}>
+          <Box margin={{right: '10px'}}>{Icon && <Icon color="light-3" />}</Box>
+          <FormattedText
+            margin={{top: 'xsmall'}}
+            id={textId}
+            defaultMessage={textDefault}
+            color="light-3"
+            weight={500}
+          />
+        </MenuLink>
+      )}
       {children.length > 0 && (
-        <Box
-          round="medium"
-          gap="medium"
-          background="light-1"
-          type="accordion"
-          ref={accordionRef}
-        >
-          {children.map(child => (
-            <MenuItem
-              key={child.to}
-              {...child}
-              onDisabledItemClick={onDisabledItemClick}
-            />
-          ))}
+        <Box direction="row">
+          <MenuLink className={className} key={textId} to={to}>
+            <Box margin={{right: '10px'}}>
+              <Icon color="light-3" />
+            </Box>
+            {!nestedPathActive && (
+              <>
+                <FormattedText
+                  color="light-3"
+                  margin={{top: 'xsmall'}}
+                  id={textId}
+                  defaultMessage={textDefault}
+                  weight={500}
+                />
+              </>
+            )}
+          </MenuLink>
+          {nestedPathActive && (
+            <Box>
+              {children &&
+                children.map(c => (
+                  <MenuLink to={c.to}>
+                    <FormattedText
+                      margin={{vertical: 'xsmall'}}
+                      id={c.textId}
+                      defaultMessage={c.textDefault}
+                      color="light-3"
+                      weight={500}
+                    />
+                  </MenuLink>
+                ))}
+            </Box>
+          )}
         </Box>
       )}
-    </MenuLink>
+    </Box>
   );
 }
 
