@@ -1,5 +1,6 @@
 import {Router} from 'express';
 import uniq from 'lodash/uniq';
+import bodyParser from 'body-parser';
 import isEmail from 'validator/lib/isEmail';
 import {
   PERMISSIONS,
@@ -40,82 +41,133 @@ const awsCredentials = isLive
       secretAccessKey: aws.secretAccessKey,
     };
 
+async function register({
+  companyName,
+  email,
+  name,
+  tier,
+  intent,
+  correlationId,
+}) {
+  if (!companyName) {
+    // eslint-disable-next-line no-throw-literal
+    throw {companyNameError: 'Invalid company name.'};
+  }
+
+  if (!email || !isEmail(email)) {
+    // eslint-disable-next-line no-throw-literal
+    throw {emailError: 'Invalid email address.'};
+  }
+
+  const existingUser = await findUser({email});
+  if (existingUser) {
+    // eslint-disable-next-line no-throw-literal
+    throw {emailError: 'A user with this email already exists.'};
+  }
+
+  const {company, user} = await withTransaction(async sql => {
+    const newCompany = await createCompany({name: companyName}, sql);
+    const newUser = await createUnverifiedUser(
+      {
+        email,
+        companyId: newCompany.id,
+        permissions: ROLE_PERMISSIONS[ROLES.owner],
+        name,
+        tier,
+        intent,
+      },
+      sql,
+    );
+    return {company: newCompany, user: newUser};
+  });
+
+  await Promise.all([
+    send(
+      NewCompany.serialize({
+        id: company.id,
+        correlationId,
+      }),
+    ),
+    sendEmail({
+      userId: user.id,
+      type: 'REGISTER',
+      subject: 'Your new Datawallet organization',
+      data: {
+        confirmUrl: `${DASHBOARD_FRONT_END_URL}/join/${user.confirmToken}`,
+        companyName,
+      },
+    }),
+    uploadJSON({
+      awsCredentials,
+      Bucket: BRAND_S3_BUCKET,
+      Key: WELL_KNOWN_COMPANY_URLS.personalization(company.id),
+      json: company.personalization,
+      invalidate: true,
+    }),
+    uploadJSON({
+      awsCredentials,
+      Bucket: BRAND_S3_BUCKET,
+      Key: WELL_KNOWN_COMPANY_URLS.publicData(company.id),
+      json: company.settings,
+      invalidate: true,
+    }),
+  ]);
+}
+
 const router = Router();
 router
   .post('/register', async (req, res) => {
     const {companyName, email, name, tier, intent} = req.body;
 
-    if (!companyName) {
-      res
-        .status(400)
-        .json({status: 400, companyNameError: 'Invalid company name.'});
-      return;
-    }
-
-    if (!email || !isEmail(email)) {
-      res.status(400).json({status: 400, emailError: 'Invalid email address.'});
-      return;
-    }
-
-    const existingUser = await findUser({email});
-    if (existingUser) {
+    try {
+      await register({
+        companyName,
+        email,
+        name,
+        tier,
+        intent,
+        correlationId: req.traceId,
+      });
+      res.status(204).send();
+    } catch (jsonErr) {
       res.status(400).json({
         status: 400,
-        emailError: 'A user with this email already exists.',
+        ...jsonErr,
       });
-      return;
     }
-
-    const {company, user} = await withTransaction(async sql => {
-      const newCompany = await createCompany({name: companyName}, sql);
-      const newUser = await createUnverifiedUser(
-        {
-          email,
-          companyId: newCompany.id,
-          permissions: ROLE_PERMISSIONS[ROLES.owner],
-          name,
-          tier,
-          intent,
-        },
-        sql,
-      );
-      return {company: newCompany, user: newUser};
-    });
-
-    await Promise.all([
-      send(
-        NewCompany.serialize({
-          id: company.id,
-          correlationId: req.traceId,
-        }),
-      ),
-      sendEmail({
-        userId: user.id,
-        type: 'REGISTER',
-        subject: 'Your new Datawallet organization',
-        data: {
-          confirmUrl: `${DASHBOARD_FRONT_END_URL}/join/${user.confirmToken}`,
-          companyName,
-        },
-      }),
-      uploadJSON({
-        awsCredentials,
-        Bucket: BRAND_S3_BUCKET,
-        Key: WELL_KNOWN_COMPANY_URLS.personalization(company.id),
-        json: company.personalization,
-        invalidate: true,
-      }),
-      uploadJSON({
-        awsCredentials,
-        Bucket: BRAND_S3_BUCKET,
-        Key: WELL_KNOWN_COMPANY_URLS.publicData(company.id),
-        json: company.settings,
-        invalidate: true,
-      }),
-    ]);
-
-    res.status(204).send();
   })
+  .post(
+    '/register/unbounce',
+    bodyParser.urlencoded({extended: true}),
+    async (req, res) => {
+      const UNBOUNCE_IPS = ['54.241.34.25', '50.19.99.184'];
+      if (!req.ips || !req.ips.find(ip => UNBOUNCE_IPS.includes(ip))) {
+        res.status(400).send();
+        return;
+      }
+
+      try {
+        const {companyName, email, name, tier} = JSON.parse(
+          req.body['data.json'],
+        );
+
+        // for some reason unbouce wraps everything in arrays???
+        await register({
+          companyName: companyName[0],
+          email: email[0],
+          name: name[0],
+          tier: tier[0],
+          correlationId: req.traceId,
+        });
+        res.status(204).send();
+      } catch (jsonErr) {
+        res.status(400).json({
+          status: 400,
+          ...jsonErr,
+        });
+      }
+    },
+  )
   .use(jwtAuthenticate)
   .get('/', async (req, res) => {
     res.json(await findSafeUser({id: req.user.id}));

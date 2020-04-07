@@ -72,6 +72,7 @@ export default async function createExpressApp({
   const metricsLogger = metrics({serviceName});
   const app = express();
   app.set('port', port);
+  app.set('trust proxy', true);
 
   app.use(requestLogger);
 
