@@ -289,6 +289,11 @@ export default function Form({
               pad={{vertical: 'medium'}}
               gap="medium"
               align="center"
+              onClick={() =>
+                onInputChange({
+                  target: {name: 'bannerLocation', value: option.value},
+                })
+              }
             >
               <RadioButton
                 color="primary"
