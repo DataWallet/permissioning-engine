@@ -181,17 +181,13 @@ async function makeRemoteChoice(token, publicIds, optIn) {
     'items',
   );
 
-  const {error} = await secureIframeMessage({
+  await secureIframeMessage({
     remoteChoice: {
       token,
       publicIds,
       optIn,
     },
   });
-
-  if (error) {
-    throw new Error(error);
-  }
 }
 
 export default {

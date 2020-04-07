@@ -22,7 +22,7 @@ async function handleIpInfoRequest() {
   }
 }
 
-async function handleRemoteChoice([token, publicIds, optIn]) {
+async function handleRemoteChoice({token, publicIds, optIn}) {
   const {sub: userId, iss: companyId} = jsonwebtoken.decode(token);
   const path = optIn ? 'opt-in-to-use-cases' : 'opt-out-from-use-cases';
   log(companyId, path, publicIds);
@@ -53,6 +53,9 @@ window.addEventListener('message', async event => {
   }
 
   const {id, remoteChoice, ipinfo} = data;
+  if (!id || !remoteChoice || !ipinfo) {
+    return;
+  }
 
   let response = null;
   if (remoteChoice) {
