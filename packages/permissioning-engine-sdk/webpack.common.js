@@ -12,7 +12,6 @@ module.exports = {
       STAGING: false,
       REACT_APP_STAGING: false,
       TEST: false,
-      IP_INFO_TOKEN: '',
     }),
   ],
   resolve: {

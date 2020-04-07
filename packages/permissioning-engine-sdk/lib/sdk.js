@@ -5,21 +5,18 @@ import {
   NO_ACCOUNT_FRONT_END_URL,
   WELL_KNOWN_COMPANY_URLS,
   BRAND_S3_BUCKET,
-  SECURE_EXECUTION_IFRAME_URL,
   ADMIN_SERVICE_URL,
 } from '@datawallet/constants/urls';
 import {BANNER_LOCATIONS} from '@datawallet/constants/ccpa';
 import fetch from 'isomorphic-fetch';
-import {v4 as uuidV4} from 'uuid';
 
 import {NAMESPACE, DEFAULT_COLORS, COOKIE_CONSENT_URL} from './utils/constants';
 import {getContrastingColor} from './utils/colors';
 import {addScript, addStylesheet, createIframe} from './utils/html';
+import secureIframeMessage from './utils/load-secure-iframe';
 import {on, off} from './listeners';
 import revokeCookieButton from './dw-revoke-logo';
 import manageDataButton from './dw-manage-data-btn';
-
-const ipinfoToken = process.env.IP_INFO_TOKEN;
 
 let companyId = null;
 
@@ -100,9 +97,7 @@ async function insertCookieBannerScript() {
     fetch(
       `${ADMIN_SERVICE_URL}/unprotected/company/${companyId}/public-data`,
     ).then(x => x.json()),
-    fetch(`https://ipinfo.io?token=${ipinfoToken}`, {
-      headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-    }).then(x => x.json()),
+    secureIframeMessage({ipinfo: true}),
   ];
 
   const [, personalization, publicData, ipinfo] = await Promise.all(promises);
@@ -186,53 +181,17 @@ async function makeRemoteChoice(token, publicIds, optIn) {
     'items',
   );
 
-  const iframe = document.createElement('iframe');
-  iframe.style.display = 'none';
-  const uuid = uuidV4();
-  const iframeId = `permissioning-engine-sdk-iframe-${uuid}`;
-  iframe.setAttribute('src', SECURE_EXECUTION_IFRAME_URL);
-  iframe.setAttribute('id', iframeId);
-
-  return new Promise((resolve, reject) => {
-    window.addEventListener('message', event => {
-      if (event.origin !== SECURE_EXECUTION_IFRAME_URL) {
-        return;
-      }
-
-      const {data} = event;
-      if (typeof data !== 'object') {
-        return;
-      }
-
-      const {remoteChoice} = data;
-      if (!remoteChoice || typeof remoteChoice !== 'object') {
-        return;
-      }
-
-      const {id, error} = remoteChoice;
-      if (!id || id !== uuid) {
-        return;
-      }
-
-      document.body.removeChild(iframe);
-      console.log(
-        `[${NAMESPACE}][info]: REMOTE_CHOICE response`,
-        error || 'success',
-      );
-
-      if (error) reject(error);
-      else resolve();
-    });
-
-    iframe.onload = function onLoad() {
-      iframe.contentWindow.postMessage(
-        {remoteChoice: {id: uuid, payload: [token, publicIds, optIn]}},
-        SECURE_EXECUTION_IFRAME_URL,
-      );
-    };
-
-    document.body.appendChild(iframe);
+  const {error} = await secureIframeMessage({
+    remoteChoice: {
+      token,
+      publicIds,
+      optIn,
+    },
   });
+
+  if (error) {
+    throw new Error(error);
+  }
 }
 
 export default {

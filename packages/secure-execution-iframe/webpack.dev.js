@@ -1,5 +1,6 @@
 /* eslint-disable import/no-extraneous-dependencies */
 const HtmlWebPackPlugin = require('html-webpack-plugin');
+const {EnvironmentPlugin} = require('webpack');
 const merge = require('webpack-merge');
 const path = require('path');
 const common = require('../../webpack.common');
@@ -27,6 +28,9 @@ module.exports = merge(common, {
   plugins: [
     new HtmlWebPackPlugin({
       template: path.join(__dirname, '/src/index.html'),
+    }),
+    new EnvironmentPlugin({
+      IP_INFO_TOKEN: '',
     }),
   ],
   output: {
