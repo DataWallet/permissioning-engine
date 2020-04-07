@@ -13151,6 +13151,287 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                   </div>
                 </div>
               </div>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dJdOcH"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 esFBCb sc-hMFtBS RIibW"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 liBLxK"
+                  size="large"
+                >
+                  Compliance banner location
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                  size="medium"
+                >
+                  Select in which region of the world the compliance banner will show on your website.
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 koruWX"
+                >
+                  <label
+                    className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
+                    htmlFor="account-settings.banner-location.ca"
+                    onClick={[Function]}
+                    onMouseEnter={[Function]}
+                    onMouseLeave={[Function]}
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
+                    >
+                      <input
+                        checked={false}
+                        className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
+                        id="account-settings.banner-location.ca"
+                        name="bannerLocation"
+                        onBlur={[Function]}
+                        onChange={[Function]}
+                        onFocus={[Function]}
+                        type="radio"
+                        value="California"
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 bQJQcE"
+                        onBlur={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onKeyDown={[Function]}
+                        tabIndex={0}
+                      >
+                        <label
+                          checked={false}
+                          className="sc-ktHwxA gAKUVM"
+                          color="primary"
+                          disabled={false}
+                          onClick={[Function]}
+                          readOnly={false}
+                          size="21px"
+                          style={
+                            Object {
+                              "cursor": "pointer",
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <input
+                            checked={false}
+                            className="sc-cIShpX bRLbgw"
+                            disabled={false}
+                            readOnly={false}
+                            style={
+                              Object {
+                                "cursor": "pointer",
+                              }
+                            }
+                            type="radio"
+                          />
+                          <svg
+                            aria-label="Radial"
+                            className="StyledIcon-ofa7kd-0 iOkQrb"
+                            viewBox="0 0 24 24"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              fill="none"
+                              r="11"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </label>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                        />
+                        <span
+                          className="StyledText-sc-1sadyjn-0 irECXs"
+                        >
+                          California
+                        </span>
+                      </div>
+                    </div>
+                  </label>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <label
+                    className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
+                    htmlFor="account-settings.banner-location.us"
+                    onClick={[Function]}
+                    onMouseEnter={[Function]}
+                    onMouseLeave={[Function]}
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
+                    >
+                      <input
+                        checked={false}
+                        className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
+                        id="account-settings.banner-location.us"
+                        name="bannerLocation"
+                        onBlur={[Function]}
+                        onChange={[Function]}
+                        onFocus={[Function]}
+                        type="radio"
+                        value="United States"
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 bQJQcE"
+                        onBlur={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onKeyDown={[Function]}
+                        tabIndex={0}
+                      >
+                        <label
+                          checked={false}
+                          className="sc-ktHwxA gAKUVM"
+                          color="primary"
+                          disabled={false}
+                          onClick={[Function]}
+                          readOnly={false}
+                          size="21px"
+                          style={
+                            Object {
+                              "cursor": "pointer",
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <input
+                            checked={false}
+                            className="sc-cIShpX bRLbgw"
+                            disabled={false}
+                            readOnly={false}
+                            style={
+                              Object {
+                                "cursor": "pointer",
+                              }
+                            }
+                            type="radio"
+                          />
+                          <svg
+                            aria-label="Radial"
+                            className="StyledIcon-ofa7kd-0 iOkQrb"
+                            viewBox="0 0 24 24"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              fill="none"
+                              r="11"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </label>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                        />
+                        <span
+                          className="StyledText-sc-1sadyjn-0 irECXs"
+                        >
+                          United States
+                        </span>
+                      </div>
+                    </div>
+                  </label>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <label
+                    className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
+                    htmlFor="account-settings.banner-location.worldwide"
+                    onClick={[Function]}
+                    onMouseEnter={[Function]}
+                    onMouseLeave={[Function]}
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
+                    >
+                      <input
+                        checked={false}
+                        className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
+                        id="account-settings.banner-location.worldwide"
+                        name="bannerLocation"
+                        onBlur={[Function]}
+                        onChange={[Function]}
+                        onFocus={[Function]}
+                        type="radio"
+                        value="Worldwide"
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 bQJQcE"
+                        onBlur={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onKeyDown={[Function]}
+                        tabIndex={0}
+                      >
+                        <label
+                          checked={false}
+                          className="sc-ktHwxA gAKUVM"
+                          color="primary"
+                          disabled={false}
+                          onClick={[Function]}
+                          readOnly={false}
+                          size="21px"
+                          style={
+                            Object {
+                              "cursor": "pointer",
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <input
+                            checked={false}
+                            className="sc-cIShpX bRLbgw"
+                            disabled={false}
+                            readOnly={false}
+                            style={
+                              Object {
+                                "cursor": "pointer",
+                              }
+                            }
+                            type="radio"
+                          />
+                          <svg
+                            aria-label="Radial"
+                            className="StyledIcon-ofa7kd-0 iOkQrb"
+                            viewBox="0 0 24 24"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              fill="none"
+                              r="11"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </label>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                        />
+                        <span
+                          className="StyledText-sc-1sadyjn-0 irECXs"
+                        >
+                          Worldwide
+                        </span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -13650,6 +13931,287 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                       />
                     </div>
                   </div>
+                </div>
+              </div>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dJdOcH"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 esFBCb sc-hMFtBS RIibW"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 liBLxK"
+                  size="large"
+                >
+                  Compliance banner location
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                  size="medium"
+                >
+                  Select in which region of the world the compliance banner will show on your website.
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 koruWX"
+                >
+                  <label
+                    className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
+                    htmlFor="account-settings.banner-location.ca"
+                    onClick={[Function]}
+                    onMouseEnter={[Function]}
+                    onMouseLeave={[Function]}
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
+                    >
+                      <input
+                        checked={false}
+                        className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
+                        id="account-settings.banner-location.ca"
+                        name="bannerLocation"
+                        onBlur={[Function]}
+                        onChange={[Function]}
+                        onFocus={[Function]}
+                        type="radio"
+                        value="California"
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 bQJQcE"
+                        onBlur={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onKeyDown={[Function]}
+                        tabIndex={0}
+                      >
+                        <label
+                          checked={false}
+                          className="sc-ktHwxA gAKUVM"
+                          color="primary"
+                          disabled={false}
+                          onClick={[Function]}
+                          readOnly={false}
+                          size="21px"
+                          style={
+                            Object {
+                              "cursor": "pointer",
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <input
+                            checked={false}
+                            className="sc-cIShpX bRLbgw"
+                            disabled={false}
+                            readOnly={false}
+                            style={
+                              Object {
+                                "cursor": "pointer",
+                              }
+                            }
+                            type="radio"
+                          />
+                          <svg
+                            aria-label="Radial"
+                            className="StyledIcon-ofa7kd-0 iOkQrb"
+                            viewBox="0 0 24 24"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              fill="none"
+                              r="11"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </label>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                        />
+                        <span
+                          className="StyledText-sc-1sadyjn-0 irECXs"
+                        >
+                          California
+                        </span>
+                      </div>
+                    </div>
+                  </label>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <label
+                    className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
+                    htmlFor="account-settings.banner-location.us"
+                    onClick={[Function]}
+                    onMouseEnter={[Function]}
+                    onMouseLeave={[Function]}
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
+                    >
+                      <input
+                        checked={false}
+                        className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
+                        id="account-settings.banner-location.us"
+                        name="bannerLocation"
+                        onBlur={[Function]}
+                        onChange={[Function]}
+                        onFocus={[Function]}
+                        type="radio"
+                        value="United States"
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 bQJQcE"
+                        onBlur={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onKeyDown={[Function]}
+                        tabIndex={0}
+                      >
+                        <label
+                          checked={false}
+                          className="sc-ktHwxA gAKUVM"
+                          color="primary"
+                          disabled={false}
+                          onClick={[Function]}
+                          readOnly={false}
+                          size="21px"
+                          style={
+                            Object {
+                              "cursor": "pointer",
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <input
+                            checked={false}
+                            className="sc-cIShpX bRLbgw"
+                            disabled={false}
+                            readOnly={false}
+                            style={
+                              Object {
+                                "cursor": "pointer",
+                              }
+                            }
+                            type="radio"
+                          />
+                          <svg
+                            aria-label="Radial"
+                            className="StyledIcon-ofa7kd-0 iOkQrb"
+                            viewBox="0 0 24 24"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              fill="none"
+                              r="11"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </label>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                        />
+                        <span
+                          className="StyledText-sc-1sadyjn-0 irECXs"
+                        >
+                          United States
+                        </span>
+                      </div>
+                    </div>
+                  </label>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <label
+                    className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
+                    htmlFor="account-settings.banner-location.worldwide"
+                    onClick={[Function]}
+                    onMouseEnter={[Function]}
+                    onMouseLeave={[Function]}
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
+                    >
+                      <input
+                        checked={false}
+                        className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
+                        id="account-settings.banner-location.worldwide"
+                        name="bannerLocation"
+                        onBlur={[Function]}
+                        onChange={[Function]}
+                        onFocus={[Function]}
+                        type="radio"
+                        value="Worldwide"
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 bQJQcE"
+                        onBlur={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onKeyDown={[Function]}
+                        tabIndex={0}
+                      >
+                        <label
+                          checked={false}
+                          className="sc-ktHwxA gAKUVM"
+                          color="primary"
+                          disabled={false}
+                          onClick={[Function]}
+                          readOnly={false}
+                          size="21px"
+                          style={
+                            Object {
+                              "cursor": "pointer",
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <input
+                            checked={false}
+                            className="sc-cIShpX bRLbgw"
+                            disabled={false}
+                            readOnly={false}
+                            style={
+                              Object {
+                                "cursor": "pointer",
+                              }
+                            }
+                            type="radio"
+                          />
+                          <svg
+                            aria-label="Radial"
+                            className="StyledIcon-ofa7kd-0 iOkQrb"
+                            viewBox="0 0 24 24"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              fill="none"
+                              r="11"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </label>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                        />
+                        <span
+                          className="StyledText-sc-1sadyjn-0 irECXs"
+                        >
+                          Worldwide
+                        </span>
+                      </div>
+                    </div>
+                  </label>
                 </div>
               </div>
             </div>
@@ -14153,6 +14715,287 @@ exports[`Storyshots Screens/Admin/Account settings Form - Highlighted 1`] = `
                   </div>
                 </div>
               </div>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dJdOcH"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 esFBCb sc-hMFtBS RIibW"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 liBLxK"
+                  size="large"
+                >
+                  Compliance banner location
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                  size="medium"
+                >
+                  Select in which region of the world the compliance banner will show on your website.
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 koruWX"
+                >
+                  <label
+                    className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
+                    htmlFor="account-settings.banner-location.ca"
+                    onClick={[Function]}
+                    onMouseEnter={[Function]}
+                    onMouseLeave={[Function]}
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
+                    >
+                      <input
+                        checked={false}
+                        className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
+                        id="account-settings.banner-location.ca"
+                        name="bannerLocation"
+                        onBlur={[Function]}
+                        onChange={[Function]}
+                        onFocus={[Function]}
+                        type="radio"
+                        value="California"
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 bQJQcE"
+                        onBlur={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onKeyDown={[Function]}
+                        tabIndex={0}
+                      >
+                        <label
+                          checked={false}
+                          className="sc-ktHwxA gAKUVM"
+                          color="primary"
+                          disabled={false}
+                          onClick={[Function]}
+                          readOnly={false}
+                          size="21px"
+                          style={
+                            Object {
+                              "cursor": "pointer",
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <input
+                            checked={false}
+                            className="sc-cIShpX bRLbgw"
+                            disabled={false}
+                            readOnly={false}
+                            style={
+                              Object {
+                                "cursor": "pointer",
+                              }
+                            }
+                            type="radio"
+                          />
+                          <svg
+                            aria-label="Radial"
+                            className="StyledIcon-ofa7kd-0 iOkQrb"
+                            viewBox="0 0 24 24"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              fill="none"
+                              r="11"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </label>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                        />
+                        <span
+                          className="StyledText-sc-1sadyjn-0 irECXs"
+                        >
+                          California
+                        </span>
+                      </div>
+                    </div>
+                  </label>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <label
+                    className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
+                    htmlFor="account-settings.banner-location.us"
+                    onClick={[Function]}
+                    onMouseEnter={[Function]}
+                    onMouseLeave={[Function]}
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
+                    >
+                      <input
+                        checked={false}
+                        className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
+                        id="account-settings.banner-location.us"
+                        name="bannerLocation"
+                        onBlur={[Function]}
+                        onChange={[Function]}
+                        onFocus={[Function]}
+                        type="radio"
+                        value="United States"
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 bQJQcE"
+                        onBlur={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onKeyDown={[Function]}
+                        tabIndex={0}
+                      >
+                        <label
+                          checked={false}
+                          className="sc-ktHwxA gAKUVM"
+                          color="primary"
+                          disabled={false}
+                          onClick={[Function]}
+                          readOnly={false}
+                          size="21px"
+                          style={
+                            Object {
+                              "cursor": "pointer",
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <input
+                            checked={false}
+                            className="sc-cIShpX bRLbgw"
+                            disabled={false}
+                            readOnly={false}
+                            style={
+                              Object {
+                                "cursor": "pointer",
+                              }
+                            }
+                            type="radio"
+                          />
+                          <svg
+                            aria-label="Radial"
+                            className="StyledIcon-ofa7kd-0 iOkQrb"
+                            viewBox="0 0 24 24"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              fill="none"
+                              r="11"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </label>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                        />
+                        <span
+                          className="StyledText-sc-1sadyjn-0 irECXs"
+                        >
+                          United States
+                        </span>
+                      </div>
+                    </div>
+                  </label>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <label
+                    className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
+                    htmlFor="account-settings.banner-location.worldwide"
+                    onClick={[Function]}
+                    onMouseEnter={[Function]}
+                    onMouseLeave={[Function]}
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
+                    >
+                      <input
+                        checked={false}
+                        className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
+                        id="account-settings.banner-location.worldwide"
+                        name="bannerLocation"
+                        onBlur={[Function]}
+                        onChange={[Function]}
+                        onFocus={[Function]}
+                        type="radio"
+                        value="Worldwide"
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 bQJQcE"
+                        onBlur={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onKeyDown={[Function]}
+                        tabIndex={0}
+                      >
+                        <label
+                          checked={false}
+                          className="sc-ktHwxA gAKUVM"
+                          color="primary"
+                          disabled={false}
+                          onClick={[Function]}
+                          readOnly={false}
+                          size="21px"
+                          style={
+                            Object {
+                              "cursor": "pointer",
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <input
+                            checked={false}
+                            className="sc-cIShpX bRLbgw"
+                            disabled={false}
+                            readOnly={false}
+                            style={
+                              Object {
+                                "cursor": "pointer",
+                              }
+                            }
+                            type="radio"
+                          />
+                          <svg
+                            aria-label="Radial"
+                            className="StyledIcon-ofa7kd-0 iOkQrb"
+                            viewBox="0 0 24 24"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              fill="none"
+                              r="11"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </label>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                        />
+                        <span
+                          className="StyledText-sc-1sadyjn-0 irECXs"
+                        >
+                          Worldwide
+                        </span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -14444,272 +15287,6 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Bank 1`
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </div>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dJdOcH"
-                  />
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 esFBCb sc-bAeIUo BuwIN"
-                  >
-                    <span
-                      className="StyledText-sc-1sadyjn-0 liBLxK"
-                      size="large"
-                    >
-                      Compliance banner location
-                    </span>
-                    <div
-                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
-                    />
-                    <span
-                      className="StyledText-sc-1sadyjn-0 irECXs"
-                      size="medium"
-                    >
-                      Select in which region of the world the compliance banner will show on your website.
-                    </span>
-                    <div
-                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
-                    />
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 koruWX"
-                    >
-                      <label
-                        className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
-                        htmlFor="account-settings.banner-location.ca"
-                        onClick={[Function]}
-                        onMouseEnter={[Function]}
-                        onMouseLeave={[Function]}
-                      >
-                        <div
-                          className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
-                        >
-                          <input
-                            checked={false}
-                            className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
-                            id="account-settings.banner-location.ca"
-                            name="bannerLocation"
-                            onBlur={[Function]}
-                            onChange={[Function]}
-                            onFocus={[Function]}
-                            type="radio"
-                            value="California"
-                          />
-                          <div
-                            className="StyledBox-sc-13pk1d4-0 gSoFSX"
-                          >
-                            <label
-                              checked={false}
-                              className="sc-bYSBpT gItIct"
-                              color="primary"
-                              disabled={false}
-                              onClick={[Function]}
-                              readOnly={false}
-                              size="21px"
-                              style={
-                                Object {
-                                  "cursor": "pointer",
-                                  "opacity": 1,
-                                }
-                              }
-                            >
-                              <input
-                                checked={false}
-                                className="sc-elJkPf kHwRsT"
-                                disabled={false}
-                                readOnly={false}
-                                style={
-                                  Object {
-                                    "cursor": "pointer",
-                                  }
-                                }
-                                type="radio"
-                              />
-                              <svg
-                                aria-label="Radial"
-                                className="StyledIcon-ofa7kd-0 iOkQrb"
-                                viewBox="0 0 24 24"
-                              >
-                                <circle
-                                  cx="12"
-                                  cy="12"
-                                  fill="none"
-                                  r="11"
-                                  stroke="#000"
-                                  strokeWidth="2"
-                                />
-                              </svg>
-                            </label>
-                            <div
-                              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
-                            />
-                            <span
-                              className="StyledText-sc-1sadyjn-0 irECXs"
-                            >
-                              California
-                            </span>
-                          </div>
-                        </div>
-                      </label>
-                      <div
-                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                      />
-                      <label
-                        className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
-                        htmlFor="account-settings.banner-location.us"
-                        onClick={[Function]}
-                        onMouseEnter={[Function]}
-                        onMouseLeave={[Function]}
-                      >
-                        <div
-                          className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
-                        >
-                          <input
-                            checked={false}
-                            className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
-                            id="account-settings.banner-location.us"
-                            name="bannerLocation"
-                            onBlur={[Function]}
-                            onChange={[Function]}
-                            onFocus={[Function]}
-                            type="radio"
-                            value="United States"
-                          />
-                          <div
-                            className="StyledBox-sc-13pk1d4-0 gSoFSX"
-                          >
-                            <label
-                              checked={false}
-                              className="sc-bYSBpT gItIct"
-                              color="primary"
-                              disabled={false}
-                              onClick={[Function]}
-                              readOnly={false}
-                              size="21px"
-                              style={
-                                Object {
-                                  "cursor": "pointer",
-                                  "opacity": 1,
-                                }
-                              }
-                            >
-                              <input
-                                checked={false}
-                                className="sc-elJkPf kHwRsT"
-                                disabled={false}
-                                readOnly={false}
-                                style={
-                                  Object {
-                                    "cursor": "pointer",
-                                  }
-                                }
-                                type="radio"
-                              />
-                              <svg
-                                aria-label="Radial"
-                                className="StyledIcon-ofa7kd-0 iOkQrb"
-                                viewBox="0 0 24 24"
-                              >
-                                <circle
-                                  cx="12"
-                                  cy="12"
-                                  fill="none"
-                                  r="11"
-                                  stroke="#000"
-                                  strokeWidth="2"
-                                />
-                              </svg>
-                            </label>
-                            <div
-                              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
-                            />
-                            <span
-                              className="StyledText-sc-1sadyjn-0 irECXs"
-                            >
-                              United States
-                            </span>
-                          </div>
-                        </div>
-                      </label>
-                      <div
-                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                      />
-                      <label
-                        className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
-                        htmlFor="account-settings.banner-location.worldwide"
-                        onClick={[Function]}
-                        onMouseEnter={[Function]}
-                        onMouseLeave={[Function]}
-                      >
-                        <div
-                          className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
-                        >
-                          <input
-                            checked={false}
-                            className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
-                            id="account-settings.banner-location.worldwide"
-                            name="bannerLocation"
-                            onBlur={[Function]}
-                            onChange={[Function]}
-                            onFocus={[Function]}
-                            type="radio"
-                            value="Worldwide"
-                          />
-                          <div
-                            className="StyledBox-sc-13pk1d4-0 gSoFSX"
-                          >
-                            <label
-                              checked={false}
-                              className="sc-bYSBpT gItIct"
-                              color="primary"
-                              disabled={false}
-                              onClick={[Function]}
-                              readOnly={false}
-                              size="21px"
-                              style={
-                                Object {
-                                  "cursor": "pointer",
-                                  "opacity": 1,
-                                }
-                              }
-                            >
-                              <input
-                                checked={false}
-                                className="sc-elJkPf kHwRsT"
-                                disabled={false}
-                                readOnly={false}
-                                style={
-                                  Object {
-                                    "cursor": "pointer",
-                                  }
-                                }
-                                type="radio"
-                              />
-                              <svg
-                                aria-label="Radial"
-                                className="StyledIcon-ofa7kd-0 iOkQrb"
-                                viewBox="0 0 24 24"
-                              >
-                                <circle
-                                  cx="12"
-                                  cy="12"
-                                  fill="none"
-                                  r="11"
-                                  stroke="#000"
-                                  strokeWidth="2"
-                                />
-                              </svg>
-                            </label>
-                            <div
-                              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
-                            />
-                            <span
-                              className="StyledText-sc-1sadyjn-0 irECXs"
-                            >
-                              Worldwide
-                            </span>
-                          </div>
-                        </div>
-                      </label>
                     </div>
                   </div>
                 </div>
@@ -15005,272 +15582,6 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Card 1`
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </div>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dJdOcH"
-                  />
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 esFBCb sc-bAeIUo BuwIN"
-                  >
-                    <span
-                      className="StyledText-sc-1sadyjn-0 liBLxK"
-                      size="large"
-                    >
-                      Compliance banner location
-                    </span>
-                    <div
-                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
-                    />
-                    <span
-                      className="StyledText-sc-1sadyjn-0 irECXs"
-                      size="medium"
-                    >
-                      Select in which region of the world the compliance banner will show on your website.
-                    </span>
-                    <div
-                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
-                    />
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 koruWX"
-                    >
-                      <label
-                        className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
-                        htmlFor="account-settings.banner-location.ca"
-                        onClick={[Function]}
-                        onMouseEnter={[Function]}
-                        onMouseLeave={[Function]}
-                      >
-                        <div
-                          className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
-                        >
-                          <input
-                            checked={false}
-                            className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
-                            id="account-settings.banner-location.ca"
-                            name="bannerLocation"
-                            onBlur={[Function]}
-                            onChange={[Function]}
-                            onFocus={[Function]}
-                            type="radio"
-                            value="California"
-                          />
-                          <div
-                            className="StyledBox-sc-13pk1d4-0 gSoFSX"
-                          >
-                            <label
-                              checked={false}
-                              className="sc-bYSBpT gItIct"
-                              color="primary"
-                              disabled={false}
-                              onClick={[Function]}
-                              readOnly={false}
-                              size="21px"
-                              style={
-                                Object {
-                                  "cursor": "pointer",
-                                  "opacity": 1,
-                                }
-                              }
-                            >
-                              <input
-                                checked={false}
-                                className="sc-elJkPf kHwRsT"
-                                disabled={false}
-                                readOnly={false}
-                                style={
-                                  Object {
-                                    "cursor": "pointer",
-                                  }
-                                }
-                                type="radio"
-                              />
-                              <svg
-                                aria-label="Radial"
-                                className="StyledIcon-ofa7kd-0 iOkQrb"
-                                viewBox="0 0 24 24"
-                              >
-                                <circle
-                                  cx="12"
-                                  cy="12"
-                                  fill="none"
-                                  r="11"
-                                  stroke="#000"
-                                  strokeWidth="2"
-                                />
-                              </svg>
-                            </label>
-                            <div
-                              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
-                            />
-                            <span
-                              className="StyledText-sc-1sadyjn-0 irECXs"
-                            >
-                              California
-                            </span>
-                          </div>
-                        </div>
-                      </label>
-                      <div
-                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                      />
-                      <label
-                        className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
-                        htmlFor="account-settings.banner-location.us"
-                        onClick={[Function]}
-                        onMouseEnter={[Function]}
-                        onMouseLeave={[Function]}
-                      >
-                        <div
-                          className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
-                        >
-                          <input
-                            checked={false}
-                            className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
-                            id="account-settings.banner-location.us"
-                            name="bannerLocation"
-                            onBlur={[Function]}
-                            onChange={[Function]}
-                            onFocus={[Function]}
-                            type="radio"
-                            value="United States"
-                          />
-                          <div
-                            className="StyledBox-sc-13pk1d4-0 gSoFSX"
-                          >
-                            <label
-                              checked={false}
-                              className="sc-bYSBpT gItIct"
-                              color="primary"
-                              disabled={false}
-                              onClick={[Function]}
-                              readOnly={false}
-                              size="21px"
-                              style={
-                                Object {
-                                  "cursor": "pointer",
-                                  "opacity": 1,
-                                }
-                              }
-                            >
-                              <input
-                                checked={false}
-                                className="sc-elJkPf kHwRsT"
-                                disabled={false}
-                                readOnly={false}
-                                style={
-                                  Object {
-                                    "cursor": "pointer",
-                                  }
-                                }
-                                type="radio"
-                              />
-                              <svg
-                                aria-label="Radial"
-                                className="StyledIcon-ofa7kd-0 iOkQrb"
-                                viewBox="0 0 24 24"
-                              >
-                                <circle
-                                  cx="12"
-                                  cy="12"
-                                  fill="none"
-                                  r="11"
-                                  stroke="#000"
-                                  strokeWidth="2"
-                                />
-                              </svg>
-                            </label>
-                            <div
-                              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
-                            />
-                            <span
-                              className="StyledText-sc-1sadyjn-0 irECXs"
-                            >
-                              United States
-                            </span>
-                          </div>
-                        </div>
-                      </label>
-                      <div
-                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                      />
-                      <label
-                        className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
-                        htmlFor="account-settings.banner-location.worldwide"
-                        onClick={[Function]}
-                        onMouseEnter={[Function]}
-                        onMouseLeave={[Function]}
-                      >
-                        <div
-                          className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
-                        >
-                          <input
-                            checked={false}
-                            className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
-                            id="account-settings.banner-location.worldwide"
-                            name="bannerLocation"
-                            onBlur={[Function]}
-                            onChange={[Function]}
-                            onFocus={[Function]}
-                            type="radio"
-                            value="Worldwide"
-                          />
-                          <div
-                            className="StyledBox-sc-13pk1d4-0 gSoFSX"
-                          >
-                            <label
-                              checked={false}
-                              className="sc-bYSBpT gItIct"
-                              color="primary"
-                              disabled={false}
-                              onClick={[Function]}
-                              readOnly={false}
-                              size="21px"
-                              style={
-                                Object {
-                                  "cursor": "pointer",
-                                  "opacity": 1,
-                                }
-                              }
-                            >
-                              <input
-                                checked={false}
-                                className="sc-elJkPf kHwRsT"
-                                disabled={false}
-                                readOnly={false}
-                                style={
-                                  Object {
-                                    "cursor": "pointer",
-                                  }
-                                }
-                                type="radio"
-                              />
-                              <svg
-                                aria-label="Radial"
-                                className="StyledIcon-ofa7kd-0 iOkQrb"
-                                viewBox="0 0 24 24"
-                              >
-                                <circle
-                                  cx="12"
-                                  cy="12"
-                                  fill="none"
-                                  r="11"
-                                  stroke="#000"
-                                  strokeWidth="2"
-                                />
-                              </svg>
-                            </label>
-                            <div
-                              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
-                            />
-                            <span
-                              className="StyledText-sc-1sadyjn-0 irECXs"
-                            >
-                              Worldwide
-                            </span>
-                          </div>
-                        </div>
-                      </label>
                     </div>
                   </div>
                 </div>
@@ -15602,272 +15913,6 @@ exports[`Storyshots Screens/Admin/Billing settings Active Subscription - Not aut
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </div>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dJdOcH"
-                  />
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 esFBCb sc-bAeIUo BuwIN"
-                  >
-                    <span
-                      className="StyledText-sc-1sadyjn-0 liBLxK"
-                      size="large"
-                    >
-                      Compliance banner location
-                    </span>
-                    <div
-                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
-                    />
-                    <span
-                      className="StyledText-sc-1sadyjn-0 irECXs"
-                      size="medium"
-                    >
-                      Select in which region of the world the compliance banner will show on your website.
-                    </span>
-                    <div
-                      className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
-                    />
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 koruWX"
-                    >
-                      <label
-                        className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
-                        htmlFor="account-settings.banner-location.ca"
-                        onClick={[Function]}
-                        onMouseEnter={[Function]}
-                        onMouseLeave={[Function]}
-                      >
-                        <div
-                          className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
-                        >
-                          <input
-                            checked={false}
-                            className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
-                            id="account-settings.banner-location.ca"
-                            name="bannerLocation"
-                            onBlur={[Function]}
-                            onChange={[Function]}
-                            onFocus={[Function]}
-                            type="radio"
-                            value="California"
-                          />
-                          <div
-                            className="StyledBox-sc-13pk1d4-0 gSoFSX"
-                          >
-                            <label
-                              checked={false}
-                              className="sc-bYSBpT gItIct"
-                              color="primary"
-                              disabled={false}
-                              onClick={[Function]}
-                              readOnly={false}
-                              size="21px"
-                              style={
-                                Object {
-                                  "cursor": "pointer",
-                                  "opacity": 1,
-                                }
-                              }
-                            >
-                              <input
-                                checked={false}
-                                className="sc-elJkPf kHwRsT"
-                                disabled={false}
-                                readOnly={false}
-                                style={
-                                  Object {
-                                    "cursor": "pointer",
-                                  }
-                                }
-                                type="radio"
-                              />
-                              <svg
-                                aria-label="Radial"
-                                className="StyledIcon-ofa7kd-0 iOkQrb"
-                                viewBox="0 0 24 24"
-                              >
-                                <circle
-                                  cx="12"
-                                  cy="12"
-                                  fill="none"
-                                  r="11"
-                                  stroke="#000"
-                                  strokeWidth="2"
-                                />
-                              </svg>
-                            </label>
-                            <div
-                              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
-                            />
-                            <span
-                              className="StyledText-sc-1sadyjn-0 irECXs"
-                            >
-                              California
-                            </span>
-                          </div>
-                        </div>
-                      </label>
-                      <div
-                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                      />
-                      <label
-                        className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
-                        htmlFor="account-settings.banner-location.us"
-                        onClick={[Function]}
-                        onMouseEnter={[Function]}
-                        onMouseLeave={[Function]}
-                      >
-                        <div
-                          className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
-                        >
-                          <input
-                            checked={false}
-                            className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
-                            id="account-settings.banner-location.us"
-                            name="bannerLocation"
-                            onBlur={[Function]}
-                            onChange={[Function]}
-                            onFocus={[Function]}
-                            type="radio"
-                            value="United States"
-                          />
-                          <div
-                            className="StyledBox-sc-13pk1d4-0 gSoFSX"
-                          >
-                            <label
-                              checked={false}
-                              className="sc-bYSBpT gItIct"
-                              color="primary"
-                              disabled={false}
-                              onClick={[Function]}
-                              readOnly={false}
-                              size="21px"
-                              style={
-                                Object {
-                                  "cursor": "pointer",
-                                  "opacity": 1,
-                                }
-                              }
-                            >
-                              <input
-                                checked={false}
-                                className="sc-elJkPf kHwRsT"
-                                disabled={false}
-                                readOnly={false}
-                                style={
-                                  Object {
-                                    "cursor": "pointer",
-                                  }
-                                }
-                                type="radio"
-                              />
-                              <svg
-                                aria-label="Radial"
-                                className="StyledIcon-ofa7kd-0 iOkQrb"
-                                viewBox="0 0 24 24"
-                              >
-                                <circle
-                                  cx="12"
-                                  cy="12"
-                                  fill="none"
-                                  r="11"
-                                  stroke="#000"
-                                  strokeWidth="2"
-                                />
-                              </svg>
-                            </label>
-                            <div
-                              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
-                            />
-                            <span
-                              className="StyledText-sc-1sadyjn-0 irECXs"
-                            >
-                              United States
-                            </span>
-                          </div>
-                        </div>
-                      </label>
-                      <div
-                        className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                      />
-                      <label
-                        className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
-                        htmlFor="account-settings.banner-location.worldwide"
-                        onClick={[Function]}
-                        onMouseEnter={[Function]}
-                        onMouseLeave={[Function]}
-                      >
-                        <div
-                          className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
-                        >
-                          <input
-                            checked={false}
-                            className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
-                            id="account-settings.banner-location.worldwide"
-                            name="bannerLocation"
-                            onBlur={[Function]}
-                            onChange={[Function]}
-                            onFocus={[Function]}
-                            type="radio"
-                            value="Worldwide"
-                          />
-                          <div
-                            className="StyledBox-sc-13pk1d4-0 gSoFSX"
-                          >
-                            <label
-                              checked={false}
-                              className="sc-bYSBpT gItIct"
-                              color="primary"
-                              disabled={false}
-                              onClick={[Function]}
-                              readOnly={false}
-                              size="21px"
-                              style={
-                                Object {
-                                  "cursor": "pointer",
-                                  "opacity": 1,
-                                }
-                              }
-                            >
-                              <input
-                                checked={false}
-                                className="sc-elJkPf kHwRsT"
-                                disabled={false}
-                                readOnly={false}
-                                style={
-                                  Object {
-                                    "cursor": "pointer",
-                                  }
-                                }
-                                type="radio"
-                              />
-                              <svg
-                                aria-label="Radial"
-                                className="StyledIcon-ofa7kd-0 iOkQrb"
-                                viewBox="0 0 24 24"
-                              >
-                                <circle
-                                  cx="12"
-                                  cy="12"
-                                  fill="none"
-                                  r="11"
-                                  stroke="#000"
-                                  strokeWidth="2"
-                                />
-                              </svg>
-                            </label>
-                            <div
-                              className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
-                            />
-                            <span
-                              className="StyledText-sc-1sadyjn-0 irECXs"
-                            >
-                              Worldwide
-                            </span>
-                          </div>
-                        </div>
-                      </label>
                     </div>
                   </div>
                 </div>
