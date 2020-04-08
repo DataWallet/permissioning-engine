@@ -207,7 +207,6 @@ function Billing({presentation, onClose}) {
     ? plansById[STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY]
     : {};
 
-  console.log({essentialsMonthly, plansById, plans});
   const uiPlans = plansById && {
     essentials_monthly: {
       id: essentialsMonthly.id,
