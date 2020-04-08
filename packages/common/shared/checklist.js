@@ -96,7 +96,7 @@ export const items = [
     textDefault: 'Setup branding',
     actions: [
       {
-        redirect: '/settings/branding',
+        redirect: '/branding',
       },
     ],
     checked: ({personalization}) => {
@@ -118,7 +118,7 @@ export const items = [
       checklistState && checklistState[validSettings.VIEWED_DEVELOPERS_PAGE],
     actions: [
       {
-        redirect: '/settings/developers/snippet',
+        redirect: '/developers/snippet',
       },
       {
         fetch: [
