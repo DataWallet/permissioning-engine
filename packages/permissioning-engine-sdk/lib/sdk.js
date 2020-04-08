@@ -94,9 +94,11 @@ async function insertCookieBannerScript() {
         companyId,
       )}`,
     ).then(x => x.json()),
-    fetch(
-      `${ADMIN_SERVICE_URL}/unprotected/company/${companyId}/public-data`,
-    ).then(x => x.json()),
+    secureIframeMessage({
+      fetch: [
+        `${ADMIN_SERVICE_URL}/unprotected/company/${companyId}/public-data`,
+      ],
+    }),
     secureIframeMessage({ipinfo: true}),
   ];
 

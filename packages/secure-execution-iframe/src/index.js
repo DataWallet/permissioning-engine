@@ -22,6 +22,28 @@ async function handleIpInfoRequest() {
   }
 }
 
+async function handleFetch(url, options = {}) {
+  try {
+    const response = await fetch(url, options);
+    if (!response.ok) {
+      const err = await response.json();
+      if (err.error) {
+        return {error: err.error};
+      }
+      return {error: err};
+    }
+
+    if (response.body) {
+      const result = await response.json();
+      return {response: result};
+    }
+
+    return {};
+  } catch (e) {
+    return {error: e.message};
+  }
+}
+
 async function handleRemoteChoice({token, publicIds, optIn}) {
   const {sub: userId, iss: companyId} = jsonwebtoken.decode(token);
   const path = optIn ? 'opt-in-to-use-cases' : 'opt-out-from-use-cases';
@@ -52,16 +74,21 @@ window.addEventListener('message', async event => {
     return;
   }
 
-  const {id, remoteChoice, ipinfo} = data;
-  if (!id || !remoteChoice || !ipinfo) {
+  const {id, remoteChoice, fetch, ipinfo} = data;
+  if (!id) {
     return;
   }
 
   let response = null;
   if (remoteChoice) {
     response = await handleRemoteChoice(remoteChoice);
+  } else if (fetch) {
+    response = await handleFetch(...fetch);
   } else if (ipinfo) {
     response = await handleIpInfoRequest();
+  } else {
+    response = {error: 'Unknown operation'};
   }
+
   window.parent.postMessage({id, ...response}, event.origin);
 });
