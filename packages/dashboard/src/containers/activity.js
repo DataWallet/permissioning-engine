@@ -125,7 +125,7 @@ function ActivityContainer() {
       <RoundedBox
         containerBoxStyle={{
           fill: 'horizontal',
-          height: `calc(100% - 64px)`,
+          height: `calc(100vh - 230px)`,
         }}
         containerBorder={{fill: true}}
         contentBoxStyle={{fill: true, overflow: 'hidden'}}

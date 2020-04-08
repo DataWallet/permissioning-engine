@@ -33,7 +33,7 @@ import Button from '../button';
 import FormattedText from '../formatted-text';
 import ExternalLink from '../external-link';
 
-const StyleGrid = styled(Grid)`
+const StyledGrid = styled(Grid)`
   overflow: scroll;
 `;
 
@@ -72,7 +72,11 @@ export default function Layout({
     <Grid
       rows={['auto']}
       columns={['288px', 'auto']}
-      fill
+      style={{
+        height: '100vh',
+        width: '100vw',
+      }}
+      flex="grow"
       areas={[
         {name: 'nav', start: [0, 0], end: [0, 0]},
         {name: 'content', start: [1, 0], end: [1, 0]},
@@ -225,7 +229,7 @@ export default function Layout({
         </Box>
       </Grommet>
       <Box gridArea="content" style={{overflow: 'scroll'}}>
-        <StyleGrid
+        <StyledGrid
           rows={['80px', '1fr']}
           columns={['1fr']}
           areas={[
@@ -325,7 +329,7 @@ export default function Layout({
           >
             {children}
           </Box>
-        </StyleGrid>
+        </StyledGrid>
       </Box>
     </Grid>
   );

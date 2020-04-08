@@ -529,7 +529,13 @@ exports[`Storyshots Components/Dashboard/Checklist Already done 1`] = `
     }
   >
     <div
-      className="StyledGrid-sc-1wofa1l-0 kxLdzy"
+      className="StyledGrid-sc-1wofa1l-0 bqLAYz"
+      style={
+        Object {
+          "height": "100vh",
+          "width": "100vw",
+        }
+      }
     >
       <div
         className="StyledGrommet-sc-19lkkz7-0 eUfLDp"
@@ -904,7 +910,13 @@ exports[`Storyshots Components/Dashboard/Checklist In progress 1`] = `
     }
   >
     <div
-      className="StyledGrid-sc-1wofa1l-0 kxLdzy"
+      className="StyledGrid-sc-1wofa1l-0 bqLAYz"
+      style={
+        Object {
+          "height": "100vh",
+          "width": "100vw",
+        }
+      }
     >
       <div
         className="StyledGrommet-sc-19lkkz7-0 eUfLDp"
@@ -1524,7 +1536,13 @@ exports[`Storyshots Components/Dashboard/Checklist Initial 1`] = `
     }
   >
     <div
-      className="StyledGrid-sc-1wofa1l-0 kxLdzy"
+      className="StyledGrid-sc-1wofa1l-0 bqLAYz"
+      style={
+        Object {
+          "height": "100vh",
+          "width": "100vw",
+        }
+      }
     >
       <div
         className="StyledGrommet-sc-19lkkz7-0 eUfLDp"
@@ -4054,7 +4072,13 @@ exports[`Storyshots Components/Dashboard/Menu Tier 1 1`] = `
     }
   >
     <div
-      className="StyledGrid-sc-1wofa1l-0 kxLdzy"
+      className="StyledGrid-sc-1wofa1l-0 bqLAYz"
+      style={
+        Object {
+          "height": "100vh",
+          "width": "100vw",
+        }
+      }
     >
       <div
         className="StyledGrommet-sc-19lkkz7-0 eUfLDp"
@@ -4501,7 +4525,13 @@ exports[`Storyshots Components/Dashboard/Menu Tier 2 1`] = `
     }
   >
     <div
-      className="StyledGrid-sc-1wofa1l-0 kxLdzy"
+      className="StyledGrid-sc-1wofa1l-0 bqLAYz"
+      style={
+        Object {
+          "height": "100vh",
+          "width": "100vw",
+        }
+      }
     >
       <div
         className="StyledGrommet-sc-19lkkz7-0 eUfLDp"
