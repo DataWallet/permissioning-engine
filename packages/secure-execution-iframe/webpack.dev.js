@@ -29,9 +29,7 @@ module.exports = merge(common, {
     new HtmlWebPackPlugin({
       template: path.join(__dirname, '/src/index.html'),
     }),
-    new EnvironmentPlugin({
-      IP_INFO_TOKEN: '',
-    }),
+    new EnvironmentPlugin(['IP_INFO_TOKEN']),
   ],
   output: {
     publicPath: '/',

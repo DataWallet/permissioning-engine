@@ -250,7 +250,7 @@ export default function Form({
       </HighlighteableBox>
       <HighlighteableBox
         gap="medium"
-        highlighted={highlightedSection === 'address'}
+        highlighted={highlightedSection === 'bannerLocation'}
         pad={{horizontal: 'large', vertical: 'medium'}}
       >
         <FormattedText
