@@ -21,6 +21,7 @@ function CompanyProfile() {
     helpUrl: '',
     privacyUrl: '',
     customSubdomain: '',
+    bannerLocation: '',
   });
 
   useEffect(() => {

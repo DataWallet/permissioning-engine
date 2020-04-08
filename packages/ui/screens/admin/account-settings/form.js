@@ -2,10 +2,12 @@ import React, {useMemo} from 'react';
 import PropTypes from 'prop-types';
 import isURL from 'validator/lib/isURL';
 import isEmail from 'validator/lib/isEmail';
-import {Box} from 'grommet';
+import {Box, RadioButtonGroup} from 'grommet';
 import styled, {keyframes, css} from 'styled-components';
+import {BANNER_LOCATIONS} from '@datawallet/constants/ccpa';
 import FormattedText from '../../../components/formatted-text';
 import FormField from '../../../components/form-field';
+import RadioButton from '../../../components/radio-button';
 import {COMPANY_SETTINGS_KEY_LABEL_MAP} from '../versions/constants';
 
 // apparently npm's 'validator' doesn't have that??
@@ -51,6 +53,7 @@ export default function Form({
   state,
   zip,
   privacyUrl,
+  bannerLocation,
   onInputChange,
   fetching,
   highlightedSection,
@@ -245,6 +248,64 @@ export default function Form({
           </Box>
         </Box>
       </HighlighteableBox>
+      <HighlighteableBox
+        gap="medium"
+        highlighted={highlightedSection === 'bannerLocation'}
+        pad={{horizontal: 'large', vertical: 'medium'}}
+      >
+        <FormattedText
+          id="account-settings.compliance-banner.title"
+          defaultMessage="Compliance banner location"
+          size="large"
+          weight={500}
+        />
+        <FormattedText
+          id="account-settings.compliance-banner.section"
+          defaultMessage="Select in which region of the world the compliance banner will show on your website."
+          size="medium"
+        />
+        <RadioButtonGroup
+          name="bannerLocation"
+          options={[
+            {
+              id: 'account-settings.banner-location.ca',
+              value: BANNER_LOCATIONS.CA,
+            },
+            {
+              id: 'account-settings.banner-location.us',
+              value: BANNER_LOCATIONS.US,
+            },
+            {
+              id: 'account-settings.banner-location.worldwide',
+              value: BANNER_LOCATIONS.WORLDWIDE,
+            },
+          ]}
+          value={bannerLocation}
+          onChange={onInputChange}
+        >
+          {(option, {checked}) => (
+            <Box
+              direction="row"
+              pad={{vertical: 'medium'}}
+              gap="medium"
+              align="center"
+              onClick={() =>
+                onInputChange({
+                  target: {name: 'bannerLocation', value: option.value},
+                })
+              }
+            >
+              <RadioButton
+                color="primary"
+                checked={checked}
+                onSelect={onInputChange}
+                size="21px"
+              />
+              <FormattedText id={option.id} defaultMessage={option.value} />
+            </Box>
+          )}
+        </RadioButtonGroup>
+      </HighlighteableBox>
     </Box>
   );
 }
@@ -261,6 +322,7 @@ Form.defaultProps = {
   email: '',
   helpUrl: '',
   privacyUrl: '',
+  bannerLocation: '',
   highlightedSection: null,
 };
 
@@ -276,6 +338,7 @@ Form.propTypes = {
   email: PropTypes.string,
   helpUrl: PropTypes.string,
   privacyUrl: PropTypes.string,
+  bannerLocation: PropTypes.string,
   onInputChange: PropTypes.func.isRequired,
   fetching: PropTypes.bool.isRequired,
   highlightedSection: PropTypes.string,

@@ -42,6 +42,12 @@ export const PLAN_IDS = {
   TIER_3: 'enterprise',
 };
 
+export const BANNER_LOCATIONS = {
+  CA: 'California',
+  US: 'United States',
+  WORLDWIDE: 'Worldwide',
+};
+
 export const STRIPE_PLAN_IDS = {
   ESSENTIALS_MONTHLY:
     process.env.STRIPE_PLAN_ID_ESSENTIALS_MONTHLY || 'essentials_monthly',

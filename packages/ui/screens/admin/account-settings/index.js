@@ -87,6 +87,7 @@ AccountSettings.propTypes = {
     state: PropTypes.string,
     zip: PropTypes.string,
     privacyUrl: PropTypes.string,
+    bannerLocation: PropTypes.string,
   }).isRequired,
   fetching: PropTypes.bool.isRequired,
   companyName: PropTypes.string,

@@ -84,7 +84,15 @@
       "type": "website",
       "bucketPrefix": "secure-execution-iframe",
       "buildDirectory": "./packages/secure-execution-iframe/dist",
-      "buildCommand": "npm run --prefix ./packages/secure-execution-iframe build"
+      "buildCommand": "npm run --prefix ./packages/secure-execution-iframe build",
+      "buildVariables": {
+        "staging": {
+          "IP_INFO_TOKEN": "b3d5802da5b35e"
+        },
+        "production": {
+          "IP_INFO_TOKEN": "b3d5802da5b35e"
+        }
+      }
     }
   ],
   "services": [
