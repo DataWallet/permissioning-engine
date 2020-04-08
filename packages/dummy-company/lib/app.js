@@ -12,7 +12,7 @@ import logger from 'morgan';
 import jsonwebtoken from 'jsonwebtoken';
 import {DOMAIN} from '@datawallet/constants/urls';
 import {isDev} from '@datawallet/constants/environment';
-import {gmFakePrivateKey} from '@datawallet/common/utils/keys';
+import {gmFakePrivateKey} from '@datawallet/constants/keys';
 import {url} from './config';
 
 const app = express();

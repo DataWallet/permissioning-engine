@@ -2,7 +2,7 @@ import jsonwebtoken from 'jsonwebtoken';
 import {Strategy as JwtStrategy, ExtractJwt} from 'passport-jwt';
 import debug from 'debug';
 
-import {gmFakePublicKey} from '@datawallet/common/utils/keys';
+import {gmFakePublicKey} from '@datawallet/constants/keys';
 
 const log = debug('dashboard-server:strategies:jwt');
 
