@@ -14,6 +14,7 @@ const Integrations = lazy(() => import('./containers/integrations'));
 const Permissions = lazy(() => import('./containers/permissions'));
 const DataObjects = lazy(() => import('./containers/data-objects'));
 const DataSources = lazy(() => import('./containers/data-sources'));
+const CcpaMatrix = lazy(() => import('./containers/ccpa-matrix'));
 const Home = lazy(() => import('./containers/home'));
 const Activity = lazy(() => import('./containers/activity'));
 const Branding = lazy(() => import('./containers/branding'));
@@ -80,6 +81,7 @@ export default function AuthenticatedApp() {
           path="/data-mapping/data-sources"
           render={withLayout(DataSources)}
         />
+        <Route path="/data-mapping/matrix" render={withLayout(CcpaMatrix)} />
         <Redirect from="/data-mapping" to="/data-mapping/data-objects" exact />
         <Route exact path="/requests" render={withLayout(Activity)} />
         <Route

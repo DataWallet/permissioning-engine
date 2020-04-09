@@ -165,6 +165,11 @@ export default function Layout({
                       textId: 'menu.data',
                       textDefault: 'Sources',
                     },
+                    {
+                      to: '/data-mapping/matrix',
+                      textId: 'menu.matrix',
+                      textDefault: 'Matrix',
+                    },
                   ],
                 },
                 {
