@@ -58,7 +58,13 @@ function UseCaseCategoryFormContainer({
   };
 
   return (
-    <Content>
+    <Content
+      backURL={
+        useCaseCategoryId
+          ? `/data-mapping/data-uses/use-case-categories/${useCaseCategoryId}/use-cases`
+          : '/data-mapping/data-uses'
+      }
+    >
       <RoundedBox
         containerBoxStyle={{width: '100%'}}
         render={() => (

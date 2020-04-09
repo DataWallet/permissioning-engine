@@ -143,7 +143,7 @@ function DataPointGroups({
   };
 
   return (
-    <Content>
+    <Content backURL="/data-mapping/data-objects">
       <RoundedBox
         containerBoxStyle={{width: '100%'}}
         render={() => (

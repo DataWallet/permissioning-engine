@@ -13,9 +13,11 @@ const Back = ({url, state}) => (
   >
     <Box
       background="white"
-      pad="small"
+      pad="12px"
       round="50%"
-      style={{position: 'fixed', left: 24, top: 24}}
+      width="48px"
+      height="48px"
+      style={{position: 'fixed', left: 32, top: 32}}
     >
       <LinkPrevious color="black" />
     </Box>

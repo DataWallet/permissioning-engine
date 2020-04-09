@@ -17,6 +17,7 @@ import FormattedText from '@datawallet/ui/components/formatted-text';
 import FormField from '@datawallet/ui/components/form-field';
 import AutoComplete from '@datawallet/ui/components/select';
 import TeamInfoModal from '@datawallet/ui/modals/dashboard/team-info';
+
 import Team from '../../state/team';
 import User from '../../state/user';
 import Notification from '../../state/notifications';
@@ -72,11 +73,11 @@ export default function EditMemberContainer() {
   }
 
   if (user.id === userId || !Object.keys(member).length) {
-    return <Redirect to="/team" />;
+    return <Redirect to="/settings/team" />;
   }
 
   return (
-    <Content>
+    <Content backURL="/settings/team">
       <TeamInfoModal
         isOpen={showTeamInfoModal}
         onDismiss={() => setShowTeamInfoModal(false)}

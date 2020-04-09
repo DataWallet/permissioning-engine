@@ -1,10 +1,11 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useCallback} from 'react';
 import {Route} from 'react-router-dom';
 import {withRouter} from 'react-router';
 import * as R from 'ramda';
 import Configure from '@datawallet/ui/screens/admin/configure';
 import Content from '@datawallet/ui/components/dashboard/content';
 import DataBox from '@datawallet/ui/screens/admin/configure/data-box';
+import withLayout from '../layout';
 import DataSourceFormContainer from './data-source-form';
 import DataSourcesState from '../../state/data-sources';
 import DataDisplayOrder from '../../state/data-display-order';
@@ -31,61 +32,77 @@ function DataSources({history: {push: redirect}}) {
     fetchDataDisplayOrder();
   }, [fetchDataSources, fetchDataDisplayOrder]);
 
-  const onDataDragEnd = ({dataKey, list}) => {
-    editDataDisplayOrder({companyId: company.id, list, dataKey});
-    notify({message: 'Display order changed successfully!', type: 'SUCCESS'});
-  };
+  const onDataDragEnd = useCallback(
+    ({dataKey, list}) => {
+      editDataDisplayOrder({companyId: company.id, list, dataKey});
+      notify({message: 'Display order changed successfully!', type: 'SUCCESS'});
+    },
+    [company.id, editDataDisplayOrder, notify],
+  );
 
   return (
     <>
       <Route
         exact
         path="/data-mapping/data-sources"
-        render={() => (
-          <Content>
-            <Configure
-              configBoxId={3}
-              data={dataSources}
-              fetching={
-                !dataDisplayOrder || !dataDisplayOrder.dataSources.length
-              }
-              dataComponent={props => (
-                <DataBox
-                  deleteConfirmationText="Are you sure you want to delete this data source?"
-                  {...props}
+        render={withLayout(
+          useCallback(
+            () => (
+              <Content>
+                <Configure
+                  configBoxId={3}
+                  data={dataSources}
+                  fetching={
+                    !dataDisplayOrder || !dataDisplayOrder.dataSources.length
+                  }
+                  dataComponent={props => (
+                    <DataBox
+                      deleteConfirmationText="Are you sure you want to delete this data source?"
+                      {...props}
+                    />
+                  )}
+                  dataDisplayOrder={
+                    dataDisplayOrder ? dataDisplayOrder.dataSources : []
+                  }
+                  onDataDragEnd={onDataDragEnd}
+                  dataKey="dataSources"
+                  onSectionEditClick={() =>
+                    redirect(`/data-mapping/data-sources/section/2`)
+                  }
+                  onDataEditClick={({id}) =>
+                    redirect(`/data-mapping/data-sources/form/${id}`)
+                  }
+                  onDataDeleteClick={({id}) => {
+                    deleteDataSource({id});
+                    notify({
+                      message: 'Data source deleted successfuly!',
+                      type: 'SUCCESS',
+                    });
+                  }}
+                  sectionTitle="Data sources"
+                  sectionDescription={R.path(
+                    ['personalization', 'sections', 2],
+                    company,
+                  )}
+                  translationId="data-sources"
+                  addBtnConfig={{
+                    title: 'New data source',
+                    onClick: () => redirect(`/data-mapping/data-sources/form`),
+                  }}
+                  tipText="Where do we get your data"
                 />
-              )}
-              dataDisplayOrder={
-                dataDisplayOrder ? dataDisplayOrder.dataSources : []
-              }
-              onDataDragEnd={onDataDragEnd}
-              dataKey="dataSources"
-              onSectionEditClick={() =>
-                redirect(`/data-mapping/data-sources/section/2`)
-              }
-              onDataEditClick={({id}) =>
-                redirect(`/data-mapping/data-sources/form/${id}`)
-              }
-              onDataDeleteClick={({id}) => {
-                deleteDataSource({id});
-                notify({
-                  message: 'Data source deleted successfuly!',
-                  type: 'SUCCESS',
-                });
-              }}
-              sectionTitle="Data sources"
-              sectionDescription={R.path(
-                ['personalization', 'sections', 2],
-                company,
-              )}
-              translationId="data-sources"
-              addBtnConfig={{
-                title: 'New data source',
-                onClick: () => redirect(`/data-mapping/data-sources/form`),
-              }}
-              tipText="Where do we get your data"
-            />
-          </Content>
+              </Content>
+            ),
+            [
+              company,
+              dataDisplayOrder,
+              dataSources,
+              deleteDataSource,
+              notify,
+              onDataDragEnd,
+              redirect,
+            ],
+          ),
         )}
       />
       <Route

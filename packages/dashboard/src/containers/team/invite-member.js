@@ -15,6 +15,7 @@ import FormattedText from '@datawallet/ui/components/formatted-text';
 import FormField from '@datawallet/ui/components/form-field';
 import AutoComplete from '@datawallet/ui/components/select';
 import TeamInfoModal from '@datawallet/ui/modals/dashboard/team-info';
+import Content from '@datawallet/ui/components/dashboard/content';
 import Team from '../../state/team';
 import Notification from '../../state/notifications';
 
@@ -54,7 +55,7 @@ export default function InviteMemberContainer() {
   }, [email]);
 
   return (
-    <>
+    <Content backURL="/settings/team">
       <TeamInfoModal
         isOpen={showTeamInfoModal}
         onDismiss={() => setShowTeamInfoModal(false)}
@@ -187,6 +188,6 @@ export default function InviteMemberContainer() {
           </Box>
         )}
       />
-    </>
+    </Content>
   );
 }

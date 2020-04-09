@@ -56,7 +56,7 @@ function UseCaseCategory({
   };
 
   return (
-    <Content>
+    <Content backURL="/data-mapping/data-uses">
       <Configure
         configBoxId={4}
         sectionTitle={selectedCategory && selectedCategory.title}

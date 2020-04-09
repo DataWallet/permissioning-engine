@@ -50,7 +50,7 @@ function DataSourceFormContainer({
   };
 
   return (
-    <Content>
+    <Content backURL="/data-mapping/data-sources">
       <RoundedBox
         containerBoxStyle={{width: '100%'}}
         render={() => (

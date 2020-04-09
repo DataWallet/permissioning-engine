@@ -3,7 +3,6 @@ import {withRouter} from 'react-router';
 import * as R from 'ramda';
 import Content from '@datawallet/ui/components/dashboard/content';
 import SectionForm from '@datawallet/ui/screens/admin/configure/section-form';
-import Back from '@datawallet/ui/components/back';
 import Company from '../state/company';
 
 const SECTION_TITLES = ['How we use your data', 'Your data', 'Data sources'];
@@ -40,8 +39,7 @@ function SectionFormContainer({
   };
 
   return (
-    <Content>
-      <Back url={backURL} />
+    <Content backURL={backURL}>
       <SectionForm
         onInputChange={onInputChange}
         onSubmit={onSubmit}
