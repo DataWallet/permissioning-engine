@@ -1,62 +1,41 @@
 import React from 'react';
-import {
-  Box,
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableCell,
-  Text,
-} from 'grommet';
+import {Box, Table, TableHeader, TableBody, TableRow, TableCell} from 'grommet';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import Content from '../../../components/dashboard/content';
 import RoundedBox from '../../../components/rounded-box';
 import Back from '../../../components/back';
-
 import FormattedText from '../../../components/formatted-text';
 import Button from '../../../components/button';
 
-const StyledRow = styled(TableRow)`
-  &:nth-child(odd) {
-    background-color: #1233;
+import Row from './row';
+
+const StyledTable = styled(Table)`
+  ${Row}
+  th {
+    text-align: left;
+    font-weight: 400;
+    position: sticky;
+    background: ${props => props.theme.global.colors['light-1']};
+    /* because border-bottom just disappears??? */
+    box-shadow: 0 1px 0 0 ${props => props.theme.global.colors['light-3']};
   }
-  vertical-align: top;
 `;
 
-function Row({ccpaPiTag, sources, buyers, shares, useCases}) {
-  return (
-    <StyledRow>
-      <TableCell>
-        <Box>
-          <strong>{ccpaPiTag}</strong>
-        </Box>
-      </TableCell>
-      {[sources, useCases, buyers, shares].map(data => {
-        if (!data || data.length === 0) {
-          return <TableCell scope="row" />;
-        }
-
-        return (
-          <TableCell scope="row">
-            <Box style={{whiteSpace: 'nowrap'}}>
-              {data.map(item => (
-                <Text>- {item}</Text>
-              ))}
-            </Box>
-          </TableCell>
-        );
-      })}
-    </StyledRow>
-  );
-}
-
 const headers = [
-  'Categories of Personal Data We Collect',
-  'Categories of Sources',
-  'Examples of Uses',
-  'Categories of Third Parties With Which We May Sell That Information To',
-  'Categories of Third Parties With Which We May Share That Information With',
+  {name: 'personal', displayText: 'Categories of Personal Data We Collect'},
+  {name: 'sources', displayText: 'Categories of Sources'},
+  {name: 'uses', displayText: 'Examples of Uses'},
+  {
+    name: 'sellers',
+    displayText:
+      'Categories of Third Parties With Which We May Sell That Information To',
+  },
+  {
+    name: 'sharers',
+    displayText:
+      'Categories of Third Parties With Which We May Share That Information With',
+  },
 ];
 
 function CcpaMatrixContainer({matrix, exporting, exportMatrix}) {
@@ -98,14 +77,22 @@ function CcpaMatrixContainer({matrix, exporting, exportMatrix}) {
           )}
           render={() => (
             <Box overflow="auto">
-              <Table style={{width: '100%'}}>
-                <TableHeader pad="large">
+              <StyledTable>
+                <TableHeader>
                   <TableRow>
-                    {headers.map(h => (
-                      <TableCell scope="col" border="bottom">
-                        <Box pad="small" style={{whiteSpace: 'nowrap'}}>
-                          <strong>{h}</strong>
-                        </Box>
+                    {headers.map(({name, displayText}) => (
+                      <TableCell
+                        pad="medium"
+                        scope="col"
+                        border="bottom"
+                        verticalAlign="top"
+                      >
+                        <FormattedText
+                          id={`matrix.table.header.${name}`}
+                          defaultMessage={displayText}
+                          color="dark-2"
+                          style={{whiteSpace: 'nowrap'}}
+                        />
                       </TableCell>
                     ))}
                   </TableRow>
@@ -115,7 +102,7 @@ function CcpaMatrixContainer({matrix, exporting, exportMatrix}) {
                     <Row {...row} />
                   ))}
                 </TableBody>
-              </Table>
+              </StyledTable>
             </Box>
           )}
         />
@@ -123,14 +110,6 @@ function CcpaMatrixContainer({matrix, exporting, exportMatrix}) {
     </>
   );
 }
-
-Row.propTypes = {
-  ccpaPiTag: PropTypes.string.isRequired,
-  sources: PropTypes.arrayOf(PropTypes.any).isRequired,
-  buyers: PropTypes.arrayOf(PropTypes.any).isRequired,
-  shares: PropTypes.arrayOf(PropTypes.any).isRequired,
-  useCases: PropTypes.arrayOf(PropTypes.any).isRequired,
-};
 
 CcpaMatrixContainer.propTypes = {
   matrix: PropTypes.arrayOf(PropTypes.any).isRequired,

@@ -7,7 +7,7 @@ async function getCcpaMatrix(companyId) {
     `
     SELECT
       dpg.ccpa_pi_tag,
-      array_agg(distinct ds.title) as data_sources,
+      array_agg(distinct ds.title) as sources,
       array_agg(distinct uc.title) as use_cases,
       array_remove(
         array_agg(
