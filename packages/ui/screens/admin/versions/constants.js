@@ -18,6 +18,7 @@ export const COMPANY_SETTINGS_KEY_LABEL_MAP = {
   city: 'City',
   state: 'State',
   zip: 'ZIP',
-  privacy: 'Privacy policy',
+  privacy: 'Privacy Policy',
   privacyUrl: 'Privacy Policy page',
+  bannerLocation: 'Banner location',
 };

@@ -65,7 +65,7 @@ export default function BankAccountForm({bankState, onBankStateChange}) {
       {plaidLoading ||
         (pending && (
           <Box
-            background="light-1"
+            background="white"
             align="center"
             justify="center"
             style={{position: 'absolute', top: 0, left: 0, zIndex: 10}}
@@ -105,7 +105,7 @@ export default function BankAccountForm({bankState, onBankStateChange}) {
                       ? `Select another bank account`
                       : `Connect your bank account`
                   }
-                  color={source ? 'dark-1' : 'light-1'}
+                  color={source ? 'dark-1' : 'white'}
                 />
               }
             />

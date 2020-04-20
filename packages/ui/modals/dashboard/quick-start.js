@@ -35,7 +35,7 @@ export default function AdminSetup({onDismiss, onTakeTour}) {
         <Button
           pad={{horizontal: 'small'}}
           primary
-          label={<Text color="light-1">Quick start admin setup.</Text>}
+          label={<Text color="white">Quick start admin setup.</Text>}
           onClick={onTakeTour}
         />
       </Box>

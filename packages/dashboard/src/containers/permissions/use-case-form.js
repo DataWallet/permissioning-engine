@@ -34,7 +34,6 @@ function UseCase({
     requiredMessage: '',
     selectedDataPointGroups: [],
   });
-
   useEffect(() => {
     const getUseCase = async () => {
       const result = await fetchUseCase({id: useCaseId, useCaseCategoryId});

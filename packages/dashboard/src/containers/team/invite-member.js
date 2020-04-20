@@ -99,7 +99,7 @@ export default function InviteMemberContainer() {
                   <FormattedText
                     id="team-new.btn"
                     defaultMessage="Send invite"
-                    color="light-1"
+                    color="white"
                   />
                 }
               />

@@ -42,7 +42,7 @@ const EmailShortcuts = ({helpUrl}) => (
               primary
               width="100px"
               margin={{right: 'medium'}}
-              label={<FormattedText id="email.btn.outlook" color="light-1" />}
+              label={<FormattedText id="email.btn.outlook" color="white" />}
             />
           </a>
 
@@ -55,7 +55,7 @@ const EmailShortcuts = ({helpUrl}) => (
             <Button
               primary
               width="100px"
-              label={<FormattedText id="email.btn.gmail" color="light-1" />}
+              label={<FormattedText id="email.btn.gmail" color="white" />}
             />
           </a>
         </Box>

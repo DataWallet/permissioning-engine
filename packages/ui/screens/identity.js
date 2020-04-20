@@ -25,7 +25,7 @@ const Identity = ({
 }) => (
   <Content>
     <RoundedBox
-      contentBackgroundColor="light-1"
+      contentBackgroundColor="white"
       containerBoxStyle={{width: 'xlarge'}}
       render={() => (
         <Box pad="large">
@@ -59,7 +59,7 @@ const Identity = ({
                 <FormattedText
                   id="identity.request-btn"
                   defaultMessage="Request a data lookup"
-                  color="light-1"
+                  color="white"
                   weight={500}
                   size="large"
                 />
@@ -71,7 +71,7 @@ const Identity = ({
     />
 
     <RoundedBox
-      contentBackgroundColor="light-1"
+      contentBackgroundColor="white"
       render={() => (
         <Box width="xlarge" pad="large">
           <Box
@@ -89,8 +89,8 @@ const Identity = ({
 
             <StatusTag
               background="primary"
-              statusColor="light-1"
-              icon={<Checkmark color="light-1" size="small" />}
+              statusColor="white"
+              icon={<Checkmark color="white" size="small" />}
               statusText={verified ? 'Verified' : 'Unverified'}
             />
           </Box>

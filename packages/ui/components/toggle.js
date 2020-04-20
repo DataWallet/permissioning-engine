@@ -45,7 +45,7 @@ const CheckBoxLabel = styled.label.attrs(
     border-radius: 50%;
     width: 16px;
     height: 16px;
-    background: ${props => props.theme.global.colors['light-1']};
+    background: white;
     box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.2);
     transition: 0.2s;
     margin: 3px;

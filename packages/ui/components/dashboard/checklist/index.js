@@ -24,7 +24,7 @@ const StyledBox = styled(Box)`
     height: 20px;
     width: 20px;
     border-radius: 100%;
-    stroke: ${props => props.theme.global.colors['light-1']};
+    stroke: white;
     path {
       fill: ${props => props.theme.global.colors['status-critical']};
     }

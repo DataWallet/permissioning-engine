@@ -55,11 +55,11 @@ function ListMembersContainer({history: {push: redirect}}) {
             <Button
               primary
               onClick={() => redirect('/settings/team/new')}
-              icon={<AddCircle color="light-1" />}
+              icon={<AddCircle color="white" />}
               reverseIcon
               label={
                 <FormattedText
-                  color="light-1"
+                  color="white"
                   id="team.list.invite-btn"
                   size="large"
                   defaultMessage="Invite Teammate"

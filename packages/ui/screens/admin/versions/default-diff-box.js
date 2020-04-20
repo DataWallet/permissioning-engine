@@ -11,7 +11,7 @@ import ErrorText from './error-text';
 
 const Unchanged = () => <i> (Unchanged)</i>;
 
-const EXCLUDED_KEYS = ['type'];
+const EXCLUDED_KEYS = ['type', 'isDraft'];
 
 const diffKeyLabelMap = {
   displayOrderDiff: 'Display Order',
@@ -47,6 +47,9 @@ const DefaultDiffBox = ({dataType, diff, errors, children}) => {
           >
             {Object.keys(R.omit(EXCLUDED_KEYS, diff)).map(key => {
               const value = diff[key];
+              if (!value) {
+                return null;
+              }
               return (
                 <Box
                   key={key}

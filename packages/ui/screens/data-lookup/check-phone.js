@@ -83,7 +83,7 @@ const CheckPhone = ({error, loading, phone, onResend, onCancel, onConfirm}) => {
                 onClick={() => onConfirm(code)}
                 width="100px"
                 label={
-                  <FormattedText id="phonecode.btn.confirm" color="light-1" />
+                  <FormattedText id="phonecode.btn.confirm" color="white" />
                 }
               />
             </Box>

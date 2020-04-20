@@ -67,12 +67,12 @@ export default function LoginScreen({
                       pending={isAuthenticating}
                       type="submit"
                       primary
-                      color="light-1"
+                      color="white"
                       label={
                         <FormattedText
                           id="auth.login.btn"
                           defaultMessage="Log in"
-                          color="light-1"
+                          color="white"
                         />
                       }
                       onClick={onButtonClick}

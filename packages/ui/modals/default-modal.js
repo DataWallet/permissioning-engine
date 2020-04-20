@@ -85,7 +85,7 @@ const DefaultModal = ({
             onClick={onConfirm}
             background="primary"
             label={
-              <Text color="light-1" size="large">
+              <Text color="white" size="large">
                 {confirmText}
               </Text>
             }

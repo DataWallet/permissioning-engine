@@ -131,7 +131,7 @@ const MenuLink = styled(NavLink).attrs({
 `;
 const PendingRequestsBadge = styled(Text)`
   font-family: GT-America-Mono;
-  color: ${props => props.theme.global.colors['light-1']} !important;
+  color: white !important;
 `;
 export default function MenuItems({
   size,
@@ -147,7 +147,7 @@ export default function MenuItems({
     <>
       {size === 'small' && <MenuButton onClick={onCloseMenu} isOpen />}
       <Box
-        background={size === 'small' ? 'light-1' : 'transparent'}
+        background={size === 'small' ? 'white' : 'transparent'}
         height="100vh"
         pad={{top: 'xlarge', bottom: 'large', horizontal: 'xlarge'}}
         flex={{shrink: 0}}
@@ -190,7 +190,7 @@ export default function MenuItems({
           </Box>
           <MenuBox margin={{bottom: 'large'}} flex={{shrink: 0}}>
             <Shadow />
-            <MenuBoxInner background="light-1">
+            <MenuBoxInner background="white">
               <MenuLink to="/home" onClick={onCloseMenu}>
                 <MenuItemBox size={size} direction="row" justify="between">
                   <Box direction="row" gap="small">
@@ -218,7 +218,7 @@ export default function MenuItems({
                         width="21px"
                         align="end"
                       >
-                        <PendingRequestsBadge color="light-1" size="small">
+                        <PendingRequestsBadge color="white" size="small">
                           {pendingRequests > 100 ? '100+' : pendingRequests}
                         </PendingRequestsBadge>
                       </Box>
@@ -267,7 +267,7 @@ export default function MenuItems({
           </MenuBox>
           {/* <MenuBox>
             <Shadow />
-            <MenuBoxInner background="light-1">
+            <MenuBoxInner background="white">
               <MenuLink to="/earn">
                 <MenuItemBox size={size}>
                   <FormattedText
@@ -290,7 +290,7 @@ export default function MenuItems({
           >
             <MenuBox>
               <Shadow />
-              <MenuBoxInner background="light-1">
+              <MenuBoxInner background="white">
                 <MenuLink to="/" onClick={onCloseApp}>
                   <MenuItemBox size={size}>
                     <FormattedText
@@ -315,7 +315,7 @@ export default function MenuItems({
           >
             <MenuBox>
               <Shadow />
-              <MenuBoxInner background="light-1">
+              <MenuBoxInner background="white">
                 <MenuLink to="/accounts" onClick={onCloseMenu}>
                   <MenuItemBox pad={{horizontal: '24px', vertical: 'medium'}}>
                     <FormattedText
@@ -348,12 +348,7 @@ export default function MenuItems({
             />
           </CloseBox>
           <Box style={{position: 'fixed', bottom: 24, right: 24}}>
-            <HelpBox
-              background="light-1"
-              round="10px"
-              width="64px"
-              height="34px"
-            >
+            <HelpBox background="white" round="10px" width="64px" height="34px">
               <MenuLink to="/help">
                 <Button
                   plain

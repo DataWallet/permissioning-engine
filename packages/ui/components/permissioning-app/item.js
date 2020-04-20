@@ -185,7 +185,7 @@ const Item = ({
       }
     >
       <Box
-        background="light-1"
+        background="white"
         border={{
           side: 'bottom',
           color: 'light-2',
@@ -250,7 +250,7 @@ const Item = ({
               align="center"
               justify="center"
               flex={{shrink: 0}}
-              background="light-2"
+              background="light-1"
               round="medium"
               margin={{top: 'small'}}
             >

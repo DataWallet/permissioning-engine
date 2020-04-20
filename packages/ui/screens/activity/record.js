@@ -67,7 +67,7 @@ const ActivityRecord = ({
           </Box>
           <Box pad={{horizontal: 'large'}} width="280px">
             <Button
-              icon={<DownloadSvg color={globalTheme.colors['light-1']} />}
+              icon={<DownloadSvg color={globalTheme.colors.white} />}
               disabled={Boolean(downloading || downloadError)}
               onClick={onDownloadClick}
               primary
@@ -75,7 +75,7 @@ const ActivityRecord = ({
                 <FormattedText
                   id="activity-record.download"
                   defaultMessage="Download your data file"
-                  color="light-1"
+                  color="white"
                 />
               }
             />

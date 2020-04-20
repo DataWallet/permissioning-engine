@@ -112,10 +112,10 @@ const WelcomeModal = ({companyName, onDismiss}) => {
             <FormattedText
               id="dismiss-modal-button"
               defaultMessage="Got it!"
-              color="light-1"
+              color="white"
             />
           }
-          icon={<Checkmark color="light-1" size="small" />}
+          icon={<Checkmark color="white" size="small" />}
           reverseIcon
           onClick={onDismiss}
           pad="small"

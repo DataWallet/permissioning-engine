@@ -126,7 +126,7 @@ export default function EditMemberContainer() {
                   <FormattedText
                     id="team-edit.btn"
                     defaultMessage="Save"
-                    color="light-1"
+                    color="white"
                   />
                 }
               />

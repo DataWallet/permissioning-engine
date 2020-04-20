@@ -189,7 +189,7 @@ const ConfirmIdentity = ({
                 <AsyncButton
                   primary
                   pending={submitting}
-                  color="light-1"
+                  color="white"
                   disabled={!isReady || !signed || submitting}
                   onClick={onRequest}
                   width="100%"
@@ -202,7 +202,7 @@ const ConfirmIdentity = ({
                             ? 'data-categories'
                             : ACTION_NOUNS[requestType],
                       }}
-                      color="light-1"
+                      color="white"
                     />
                   }
                 />

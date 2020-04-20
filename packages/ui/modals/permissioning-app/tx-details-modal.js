@@ -95,7 +95,7 @@ const TxDetailsModal = ({
                   justify="center"
                   align="center"
                 >
-                  <Text color="light-1">{param.description}</Text>
+                  <Text color="white">{param.description}</Text>
                 </Box>
               )}
               <Text color="dark-2" margin={{top: 'small'}}>
@@ -147,7 +147,7 @@ const TxDetailsModal = ({
                 id="permission-details-modal.expoler-btn"
                 defaultMessage="View in Blockchain Explorer"
                 size="large"
-                color="light-1"
+                color="white"
               />
             </a>
           }

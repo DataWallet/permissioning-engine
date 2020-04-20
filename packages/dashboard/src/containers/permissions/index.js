@@ -2,6 +2,7 @@ import React, {useEffect, useCallback} from 'react';
 import {Route} from 'react-router-dom';
 import {withRouter} from 'react-router';
 import * as R from 'ramda';
+import {Grommet} from 'grommet';
 import Configure from '@datawallet/ui/screens/admin/configure';
 import Content from '@datawallet/ui/components/dashboard/content';
 import DataBox from '@datawallet/ui/screens/admin/configure/data-box';
@@ -11,12 +12,18 @@ import UseCaseCategoryUseCases from './use-case-category-use-cases';
 import DataDisplayOrder from '../../state/data-display-order';
 import Notification from '../../state/notifications';
 import Company from '../../state/company';
+import Theme from '../../state/theme';
 import UseCaseFormContainer from './use-case-form';
 import UseCaseCategoryFormContainer from './use-case-category-form';
 import SectionFormContainer from '../section-form';
 
+import(/* webpackPrefetch: true */ './use-case-category-form');
+import(/* webpackPrefetch: true */ './use-case-category-use-cases');
+import(/* webpackPrefetch: true */ './use-case-form');
+
 function Permissions({history: {push: redirect}}) {
   const {company} = Company.useContainer();
+  const {revampedTheme} = Theme.useContainer();
   const {
     categories,
     fetchCategories,
@@ -43,7 +50,7 @@ function Permissions({history: {push: redirect}}) {
   );
 
   return (
-    <>
+    <Grommet theme={revampedTheme}>
       <Route
         exact
         path="/data-mapping/data-uses"
@@ -143,7 +150,7 @@ function Permissions({history: {push: redirect}}) {
           <SectionFormContainer backURL="/data-mapping/data-uses" />
         )}
       />
-    </>
+    </Grommet>
   );
 }
 

@@ -850,7 +850,7 @@ function Checkout({
             onClick={() => handleStepChange('next')}
             background="primary"
             label={
-              <Text color="light-1" size="large">
+              <Text color="white" size="large">
                 {stepToContinueButtonText(currentStep, {
                   previousPlanId: isUnpaid
                     ? null

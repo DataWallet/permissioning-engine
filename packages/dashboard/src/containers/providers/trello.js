@@ -202,7 +202,7 @@ function TrelloProvider({match: {params}, onSave, onRemove}) {
                 <FormattedText
                   id="quick-start.create-boards"
                   defaultMessage={fetching ? 'Creating' : 'Create my boards'}
-                  color="light-1"
+                  color="white"
                 />
               }
               onClick={async () => {

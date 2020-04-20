@@ -9,7 +9,6 @@ export default function Configure({
   configBoxId,
   onDataEditClick,
   onDataDeleteClick,
-  onDataDragEnd,
   dataKey,
   dataDisplayOrder,
   data,
@@ -33,7 +32,6 @@ export default function Configure({
       fetching={fetching}
       onDataEditClick={onDataEditClick}
       onDataDeleteClick={onDataDeleteClick}
-      onDataDragEnd={onDataDragEnd}
       dataKey={dataKey}
       dataComponent={dataComponent}
       dataDisplayOrder={dataDisplayOrder}
@@ -44,9 +42,9 @@ export default function Configure({
           <FormattedText
             id={`admin-configure-{translationId}.addBtn`}
             defaultMessage={addBtnConfig.title}
-            color="light-1"
+            color="white"
             weight={500}
-            size="large"
+            size="medium"
           />
         ),
         ...addBtnConfig,
@@ -64,7 +62,8 @@ export default function Configure({
           id={`admin-configure-${translationId}.title`}
           defaultMessage={sectionTitle}
           weight={500}
-          size="xxlarge"
+          size="xlarge"
+          color="dark-1"
           margin={{bottom: 'small'}}
         />
       }
@@ -78,7 +77,7 @@ export default function Configure({
     <RoundedBox
       containerBoxStyle={{width: '100%'}}
       contentBoxStyle={{
-        pad: {top: 'large'},
+        pad: 0,
       }}
       render={render}
     />
@@ -97,7 +96,6 @@ Configure.defaultProps = {
 Configure.propTypes = {
   onDataEditClick: PropTypes.func.isRequired,
   configBoxId: PropTypes.number.isRequired,
-  onDataDragEnd: PropTypes.func.isRequired,
   dataKey: PropTypes.string.isRequired,
   dataDisplayOrder: PropTypes.arrayOf(PropTypes.string).isRequired,
   dataComponent: PropTypes.func.isRequired,

@@ -29,7 +29,7 @@ export default function ActivityTableControls({page, maxPages, onSelect}) {
   return (
     <Box
       direction="row"
-      background="light-1"
+      background="white"
       round="18px"
       flex={{shrink: 0}}
       pad={{horizontal: 'medium'}}

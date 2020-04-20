@@ -64,7 +64,7 @@ const ExistingRequest = ({
                   onClick={() => onContinue(email)}
                   width="100px"
                   label={
-                    <FormattedText id="existing.btn.continue" color="light-1" />
+                    <FormattedText id="existing.btn.continue" color="white" />
                   }
                 />
               </Box>

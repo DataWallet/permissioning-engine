@@ -111,7 +111,7 @@ export default function Rewards({
                 {!awarded && (
                   <Box
                     direction="row"
-                    background={readyToUse ? 'light-1' : 'primary'}
+                    background={readyToUse ? 'white' : 'primary'}
                     border={{
                       color: 'primary',
                       style: readyToUse ? 'solid' : 'hidden',
@@ -131,7 +131,7 @@ export default function Rewards({
                             readyToUse ? 'Use reward' : 'Get Reward'
                           }
                           weight="bold"
-                          color={readyToUse ? 'primary' : 'light-1'}
+                          color={readyToUse ? 'primary' : 'white'}
                         />
                       }
                     />

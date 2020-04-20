@@ -96,7 +96,7 @@ export const PopoverMenu = ({
         <Popover position={position} ref={menuRef}>
           {menuOpen && (
             <Menu
-              background="light-1"
+              background="white"
               visibleItems={visibleItems}
               height={height}
               width={width}

@@ -1,7 +1,7 @@
 import React, {useEffect, useCallback} from 'react';
 import {Route} from 'react-router-dom';
 import {withRouter} from 'react-router';
-import * as R from 'ramda';
+import {Grommet} from 'grommet';
 import Configure from '@datawallet/ui/screens/admin/configure';
 import Content from '@datawallet/ui/components/dashboard/content';
 import DataBox from '@datawallet/ui/screens/admin/configure/data-box';
@@ -9,12 +9,18 @@ import withLayout from '../layout';
 import DataPointGroups from '../../state/data-point-groups';
 import DataDisplayOrder from '../../state/data-display-order';
 import Company from '../../state/company';
+import Theme from '../../state/theme';
 import DataObjectContainer from './data-object-form';
 import SectionFormContainer from '../section-form';
 import Notification from '../../state/notifications';
 
+import(/* webpackPrefetch: true */ './data-object-form');
+import(/* webpackPrefetch: true */ '../data-sources');
+import(/* webpackPrefetch: true */ '../permissions');
+
 function DataObjects({history: {push: redirect}}) {
   const {company} = Company.useContainer();
+  const {revampedTheme} = Theme.useContainer();
   const {
     dataPointGroups,
     fetchDataPointGroups,
@@ -44,7 +50,7 @@ function DataObjects({history: {push: redirect}}) {
   );
 
   return (
-    <>
+    <Grommet theme={revampedTheme}>
       <Route
         exact
         path="/data-mapping/data-objects"
@@ -80,14 +86,10 @@ function DataObjects({history: {push: redirect}}) {
                       type: 'SUCCESS',
                     });
                   }}
-                  sectionTitle="Your data"
+                  sectionTitle="Data objects"
                   onSectionEditClick={() =>
                     redirect(`/data-mapping/data-objects/section/1`)
                   }
-                  sectionDescription={R.path(
-                    ['personalization', 'sections', 1],
-                    company,
-                  )}
                   translationId="data-point-groups"
                   addBtnConfig={{
                     title: 'New data object',
@@ -98,7 +100,6 @@ function DataObjects({history: {push: redirect}}) {
               </Content>
             ),
             [
-              company,
               dataDisplayOrder,
               dataPointGroups,
               deleteDataPointGroups,
@@ -126,7 +127,7 @@ function DataObjects({history: {push: redirect}}) {
         path="/data-mapping/data-objects/form/:dataPointGroupsId"
         render={DataObjectContainer}
       />
-    </>
+    </Grommet>
   );
 }
 

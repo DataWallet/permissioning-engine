@@ -82,7 +82,7 @@ export const PlainClipboard = forwardRef(
     }, [showTooltip]);
 
     return (
-      <span>
+      <Box align="center" direction="row">
         <Text {...textProps}>
           <span ref={ref}>{value}</span>
         </Text>
@@ -110,7 +110,7 @@ export const PlainClipboard = forwardRef(
             </Stack>
           }
         />
-      </span>
+      </Box>
     );
   },
 );
@@ -132,10 +132,10 @@ const ClipboardField = ({value, ...props}) => {
       {...props}
       onClick={() => selectElementContents(ref.current)}
     >
-      <Wrapper background="light-3" border={{color: 'light-2'}}>
+      <Wrapper background="#F8F8F8" border={{color: '#EFEFF4'}}>
         <PlainClipboard
           value={value}
-          textProps={{color: 'neutral-4'}}
+          textProps={{color: 'dark-1'}}
           iconProps={{size: 'medium'}}
           ref={ref}
         />

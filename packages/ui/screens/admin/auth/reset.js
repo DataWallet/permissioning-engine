@@ -83,12 +83,12 @@ export default function ResetScreen({
                       pending={isAuthenticating}
                       type="submit"
                       primary
-                      color="light-1"
+                      color="white"
                       label={
                         <FormattedText
                           id="auth.reset.btn"
                           defaultMessage="Reset password"
-                          color="light-1"
+                          color="white"
                         />
                       }
                       onClick={onButtonClick}

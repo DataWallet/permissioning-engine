@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import FormattedText from '../../components/formatted-text';
 
-const Tag = ({bgColor, color = 'light-1', icon, text, width}) => (
+const Tag = ({bgColor, color = 'white', icon, text, width}) => (
   <Box
     background={bgColor}
     round="medium"
@@ -31,7 +31,7 @@ const Tag = ({bgColor, color = 'light-1', icon, text, width}) => (
 );
 
 Tag.defaultProps = {
-  color: 'light-1',
+  color: 'white',
   icon: null,
   width: '3.5em',
 };

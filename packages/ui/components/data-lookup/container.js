@@ -36,14 +36,14 @@ const RequestContainer = ({children, helpUrl, ...props}) => (
       style={{
         backgroundAttachment: 'fixed',
         position: 'relative',
-        background: 'light-1',
+        background: 'white',
       }}
       {...props}
     >
       {children}
       <HelpContainer alignSelf="end">
         <Button
-          color="light-1"
+          color="white"
           size="small"
           href={helpUrl}
           target="_blank"

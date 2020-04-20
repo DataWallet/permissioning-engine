@@ -26,7 +26,7 @@ const StyledActivityTable = styled(Table)`
     font-weight: 400;
     position: sticky;
     top: 0;
-    background: ${props => props.theme.global.colors['light-1']};
+    background: white;
     border-collapse: collapse;
     /* because border-bottom just disappears??? */
     box-shadow: 0 1px 0 0 ${props => props.theme.global.colors['light-3']};

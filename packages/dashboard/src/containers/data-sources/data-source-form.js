@@ -42,7 +42,7 @@ function DataSourceFormContainer({
       notify({message: 'Data source added successfully!', type: 'SUCCESS'});
     }
     resetForm();
-    redirect('/data-sources');
+    redirect('/data-mapping/data-sources');
   };
 
   const handleInputChange = evt => {

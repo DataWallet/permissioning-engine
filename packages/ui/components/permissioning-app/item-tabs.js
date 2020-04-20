@@ -43,7 +43,7 @@ const TabContent = ({
           <FormattedText
             id="use-cases.required"
             defaultMessage="This data use is required to operate core services."
-            color="light-1"
+            color="white"
           />
           <Button
             plain
@@ -51,7 +51,7 @@ const TabContent = ({
               <FormattedText
                 id="use-cases.learn-more-btn"
                 defaultMessage="Learn more"
-                color="light-1"
+                color="white"
                 weight={400}
               />
             }

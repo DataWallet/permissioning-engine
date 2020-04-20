@@ -27,7 +27,7 @@ export function actionToText(action) {
 export function actionToColor(action) {
   switch (action.toLowerCase()) {
     case ACTIONS.DELETE:
-      return 'error';
+      return 'status-error';
     case ACTIONS.DOWNLOAD:
       return 'status-unknown';
     case ACTIONS.LOOKUP:
@@ -37,7 +37,7 @@ export function actionToColor(action) {
     case USE_CASE_ACTIONS.OPT_IN:
       return 'primary';
     case USE_CASE_ACTIONS.OPT_OUT:
-      return 'warning';
+      return 'status-warning';
     default:
       return 'status-unknown';
   }

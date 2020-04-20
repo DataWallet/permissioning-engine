@@ -99,7 +99,7 @@ export default function UseCaseForm({
                   <FormattedText
                     id={`category-form.submitBtn-${id ? 'edit' : 'create'}`}
                     defaultMessage={id ? 'Save' : 'Create'}
-                    color="light-1"
+                    color="white"
                   />
                 }
               />
@@ -259,12 +259,7 @@ export default function UseCaseForm({
                   disabled={!warningMessageSelected}
                   onChange={onInputChange}
                   value={warningMessage}
-                  placeholder={
-                    <FormattedText
-                      id="create-use-case.warning-message-placeholder"
-                      defaultMessage="Warning message"
-                    />
-                  }
+                  placeholder="Warning message"
                   name="warningMessage"
                 />
               </Box>
@@ -294,12 +289,7 @@ export default function UseCaseForm({
               <Box pad={{top: 'medium'}}>
                 <FormField
                   disabled={!requiredMessageSelected}
-                  placeholder={
-                    <FormattedText
-                      id="create-use-case.required-message-placeholder"
-                      defaultMessage="Required message"
-                    />
-                  }
+                  placeholder="Required message"
                   value={requiredMessage}
                   onChange={onInputChange}
                   name="requiredMessage"

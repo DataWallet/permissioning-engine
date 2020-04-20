@@ -1,19 +1,49 @@
-import {useState, useCallback, useEffect} from 'react';
+import {useState, useCallback, useEffect, useMemo} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import UseCaseCategories from './use-case-categories';
 import Authentication from './authentication';
+import Draft from './draft';
+
+function isDraft(useCase, publishedUseCases) {
+  if (!useCase || !publishedUseCases) {
+    return null;
+  }
+
+  const published = publishedUseCases.find(x => x.id === useCase.id);
+  if (!published) {
+    return true;
+  }
+
+  const a = {
+    ...useCase,
+    dataPointGroups: useCase.dataPointGroups.map(x => x.id).sort(),
+  };
+  const b = {
+    ...published,
+    dataPointGroups: published.dataPointGroups.map(x => x.id).sort(),
+  };
+  const is = R.not(R.equals(R.omit(['isDraft'], a), b));
+  return is;
+}
 
 export function useUseCase() {
   const {
     categories,
     editUseCasesDisplayOrder,
   } = UseCaseCategories.useContainer();
+  const {drafts, fetchDrafts} = Draft.useContainer();
   const {fetch, authenticated} = Authentication.useContainer();
   const [useCases, setUseCases] = useState({});
   const [allUseCases, setAllUseCases] = useState([]);
   const [useCase, setUseCase] = useState(null);
   const [fetching, setFetching] = useState(false);
+
+  const latest =
+    drafts && drafts[Object.keys(drafts).find(key => drafts[key].current)];
+  const publishedUseCases = useMemo(() => latest && latest.draftJson.useCases, [
+    latest,
+  ]);
 
   useEffect(() => {
     if (!authenticated && Object.keys(useCases).length) {
@@ -21,6 +51,10 @@ export function useUseCase() {
       setAllUseCases(null);
     }
   }, [authenticated, useCases]);
+
+  useEffect(() => {
+    fetchDrafts();
+  }, [fetchDrafts]);
 
   const fetchUseCase = useCallback(
     async ({id, useCaseCategoryId}) => {
@@ -30,45 +64,53 @@ export function useUseCase() {
       );
       const result = await response.json();
       if (response.ok) {
+        setUseCase({...result, isDraft: isDraft(result, publishedUseCases)});
         setFetching(false);
-        setUseCase(result);
         return result;
       }
       setFetching(false);
       throw new Error(result.error);
     },
-    [fetch],
+    [fetch, publishedUseCases],
   );
 
   const fetchAllUseCases = useCallback(async () => {
     const response = await fetch(`/use_cases`);
-    const result = await response.json();
+    const rawResult = await response.json();
     setFetching(false);
     if (response.ok) {
+      const result = rawResult.map(uc => ({
+        ...uc,
+        isDraft: isDraft(uc, publishedUseCases),
+      }));
       const objResult = R.mergeAll(result.map(uc => ({[uc.id]: uc})));
 
       setAllUseCases(objResult);
     } else {
-      throw new Error(result.error);
+      throw new Error(rawResult.error);
     }
-  }, [fetch]);
+  }, [fetch, publishedUseCases]);
 
   const fetchUseCases = useCallback(
     async ({useCaseCategoryId}) => {
       const response = await fetch(
         `/use_case_categories/${useCaseCategoryId}/use_cases`,
       );
-      const result = await response.json();
+      const rawResult = await response.json();
       setFetching(false);
       if (response.ok) {
+        const result = rawResult.map(uc => ({
+          ...uc,
+          isDraft: isDraft(uc, publishedUseCases),
+        }));
         const objResult = R.mergeAll(result.map(uc => ({[uc.id]: uc})));
 
         setUseCases(objResult);
       } else {
-        throw new Error(result.error);
+        throw new Error(rawResult.error);
       }
     },
-    [fetch],
+    [fetch, publishedUseCases],
   );
 
   async function createUseCase(form) {
@@ -83,8 +125,17 @@ export function useUseCase() {
     const result = await response.json();
     setFetching(false);
     if (response.ok) {
-      setUseCases(R.merge({[result.id]: result}, useCases));
-      setAllUseCases(R.merge({[result.id]: result}, allUseCases));
+      const uc = {...result, isDraft: true};
+      setUseCases(
+        R.mergeLeft({
+          [result.id]: uc,
+        }),
+      );
+      setAllUseCases(
+        R.mergeLeft({
+          [result.id]: uc,
+        }),
+      );
       await editUseCasesDisplayOrder({
         id: form.useCaseCategoryId,
         useCasesDisplayOrder: [
@@ -110,8 +161,17 @@ export function useUseCase() {
     const result = await response.json();
     setFetching(false);
     if (response.ok) {
-      setUseCases({...useCases, [id]: result});
-      setAllUseCases({...allUseCases, [id]: result});
+      const uc = {...result, isDraft: true};
+      setUseCases(
+        R.mergeLeft({
+          [result.id]: uc,
+        }),
+      );
+      setAllUseCases(
+        R.mergeLeft({
+          [result.id]: uc,
+        }),
+      );
     } else {
       throw new Error(result.error);
     }
@@ -128,8 +188,8 @@ export function useUseCase() {
     const result = await response.json();
     setFetching(false);
     if (response.ok) {
-      setUseCases(R.omit([id], useCases));
-      setAllUseCases(R.omit([id], allUseCases));
+      setUseCases(R.omit([id]));
+      setAllUseCases(R.omit([id]));
       await editUseCasesDisplayOrder({
         id: useCaseCategoryId,
         useCasesDisplayOrder: categories[

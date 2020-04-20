@@ -47,7 +47,7 @@ export default function AccountSettings({
                   <FormattedText
                     id="account-settings.save-btn"
                     defaultMessage="Save"
-                    color="light-1"
+                    color="white"
                   />
                 }
               />
