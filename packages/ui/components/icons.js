@@ -8,6 +8,9 @@ import Customize from '../svg/customise.svg';
 import Data from '../svg/data.svg';
 import Developer from '../svg/developer.svg';
 import ChevronDown from '../svg/chevron-down.svg';
+import Add from '../svg/add.svg';
+import Delete from '../svg/delete.svg';
+import Search from '../svg/search.svg';
 
 const StyledBox = styled(Box)`
   color: ${props => props.theme.global.colors[props.color]};
@@ -35,6 +38,9 @@ const DataIcon = withIcon(Data);
 const CustomizeIcon = withIcon(Customize);
 const DeveloperIcon = withIcon(Developer);
 const ChevronDownIcon = withIcon(ChevronDown);
+const AddIcon = withIcon(Add);
+const DeleteIcon = withIcon(Delete);
+const SearchIcon = withIcon(Search);
 
 export {
   HomeIcon,
@@ -44,4 +50,7 @@ export {
   CustomizeIcon,
   DeveloperIcon,
   ChevronDownIcon,
+  AddIcon,
+  DeleteIcon,
+  SearchIcon,
 };

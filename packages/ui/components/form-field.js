@@ -76,12 +76,13 @@ const FormField = ({
   testId,
   readOnly,
   inputProps,
+  placeholderProps,
   ...props
 }) => (
   <>
     <Box style={{position: 'relative'}} {...props}>
       {placeholder && (
-        <Placeholder disabled={disabled} value={value}>
+        <Placeholder disabled={disabled} value={value} {...placeholderProps}>
           {placeholder}
         </Placeholder>
       )}
@@ -112,6 +113,7 @@ const FormField = ({
 FormField.propTypes = {
   type: PropTypes.string,
   placeholder: PropTypes.node,
+  placeholderProps: PropTypes.shape({}),
   value: PropTypes.string.isRequired,
   error: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]),
   onChange: PropTypes.func.isRequired,
@@ -126,6 +128,7 @@ FormField.propTypes = {
 
 FormField.defaultProps = {
   placeholder: null,
+  placeholderProps: {},
   name: '',
   disabled: false,
   readOnly: false,
