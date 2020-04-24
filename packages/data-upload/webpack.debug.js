@@ -6,7 +6,7 @@ const common = require('../../webpack.common');
 
 module.exports = merge(common, {
   mode: 'production',
-  devtool: 'eval-source-map',
+  devtool: 'source-map',
   entry: './index.prod.js',
   context: path.resolve(__dirname, 'src'),
   optimization: {

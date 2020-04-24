@@ -9,7 +9,7 @@ module.exports = merge(common, {
   mode: 'development',
   entry: './index.dev.js',
   context: path.resolve(__dirname, 'src'),
-  devtool: 'cheap-eval-source-map',
+  devtool: 'eval-cheap-source-map',
   devServer: {
     historyApiFallback: true,
     hot: true,

@@ -29,7 +29,7 @@
   "homepage": "https://github.com/DataWallet/permissioning-engine#readme",
   "browserslist": {
     "production": [
-      "since 2017-06"
+      "> 0.25%, not dead"
     ],
     "development": [
       "last 1 chrome version",
