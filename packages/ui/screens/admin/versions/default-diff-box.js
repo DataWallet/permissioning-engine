@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import {Box, Text} from 'grommet';
 import * as R from 'ramda';
 import capitalize from 'lodash/capitalize';
+import {UNCHANGED, EDITED} from '@datawallet/constants/diff-types';
 import FormattedText from '../../../components/formatted-text';
 import {DIFF_BOX_TYPES} from './constants';
 import CrossedText from './crossed-text';
@@ -58,7 +59,7 @@ const DefaultDiffBox = ({dataType, diff, errors, children}) => {
                 >
                   <Text weight={500} color="dark-2">
                     {diffKeyLabelMap[key] || capitalize(key)}
-                    {value.type === 'UNCHANGED' && <Unchanged />}
+                    {value.type === UNCHANGED && <Unchanged />}
                   </Text>
                   <Text
                     wordBreak="break-all"
@@ -67,7 +68,7 @@ const DefaultDiffBox = ({dataType, diff, errors, children}) => {
                   >
                     {value.newData}
                   </Text>
-                  {value.type === 'EDITED' && (
+                  {value.type === EDITED && (
                     <CrossedText
                       wordBreak="break-all"
                       weight={500}
