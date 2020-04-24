@@ -131,7 +131,7 @@ export default function RequestData({
                       }
                       weight={500}
                       size="large"
-                      color="light-1"
+                      color="white"
                     />
                   }
                 />

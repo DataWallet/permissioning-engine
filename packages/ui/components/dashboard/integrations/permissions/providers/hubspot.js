@@ -85,7 +85,7 @@ export function SyncPermissionsForm({
             <FormattedText
               id={`hubspot-sync.submitBtn-${id ? 'edit' : 'create'}`}
               defaultMessage={id ? 'Save' : 'Create'}
-              color="light-1"
+              color="white"
             />
           }
         />

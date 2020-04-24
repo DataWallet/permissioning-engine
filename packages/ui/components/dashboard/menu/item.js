@@ -9,6 +9,9 @@ import FormattedText from '../../formatted-text';
 import ProBadge from '../pro-badge';
 
 export const MenuLink = styled(NavLink)`
+  span {
+    font-weight: 400;
+  }
   svg {
     fill: currentColor;
   }
@@ -22,6 +25,12 @@ export const MenuLink = styled(NavLink)`
     }
     svg {
       color: ${props => props.theme.global.colors.white};
+    }
+  }
+
+  &.active {
+    span {
+      font-weight: 500;
     }
   }
 `;
@@ -59,7 +68,6 @@ function MenuItem({
             id={textId}
             defaultMessage={textDefault}
             color="light-3"
-            weight={500}
           />
         </Box>
         <Box pad={{top: 'xsmall'}}>
@@ -75,7 +83,7 @@ function MenuItem({
         <MenuLink className={className} key={textId} to={to}>
           <Box margin={{right: '10px'}}>{Icon && <Icon color="light-3" />}</Box>
           <FormattedText
-            margin={{top: 'xsmall'}}
+            margin={{top: 'xxsmall'}}
             id={textId}
             defaultMessage={textDefault}
             color="light-3"

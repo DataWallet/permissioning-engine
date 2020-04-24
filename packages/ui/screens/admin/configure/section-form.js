@@ -33,7 +33,7 @@ export default function SectionForm({
                 <FormattedText
                   id="section-form.submitBtn"
                   defaultMessage="Save"
-                  color="light-1"
+                  color="white"
                 />
               }
             />

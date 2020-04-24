@@ -51,7 +51,7 @@ const Wait = ({companyName, companyUrl, requestType}) => {
                       <FormattedText
                         id={companyName ? 'wait.btn.continue' : 'wait.btn.ok'}
                         values={{companyName}}
-                        color="light-1"
+                        color="white"
                       />
                     }
                   />

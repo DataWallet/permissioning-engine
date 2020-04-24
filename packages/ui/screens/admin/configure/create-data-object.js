@@ -99,7 +99,7 @@ export default function DataObjectForm({
               <FormattedText
                 id={`category-form.submitBtn-${id ? 'edit' : 'create'}`}
                 defaultMessage={id ? 'Save' : 'Create'}
-                color="light-1"
+                color="white"
               />
             }
           />
@@ -295,12 +295,7 @@ export default function DataObjectForm({
           <Box pad={{top: 'medium'}}>
             <FormField
               disabled={!requiredMessageSelected}
-              placeholder={
-                <FormattedText
-                  id="create-use-case.required-message-placeholder"
-                  defaultMessage="Required message"
-                />
-              }
+              placeholder="Required message"
               value={requiredMessage}
               onChange={onInputChange}
               name="requiredMessage"

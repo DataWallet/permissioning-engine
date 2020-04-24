@@ -49,7 +49,7 @@ export default function Privacy({onSubmit, onChange, privacy}) {
                     <FormattedText
                       id="privacy-settings.save"
                       defaultMessage="Save"
-                      color="light-1"
+                      color="white"
                     />
                   }
                 />

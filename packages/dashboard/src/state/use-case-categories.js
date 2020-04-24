@@ -1,9 +1,25 @@
-import {useState, useCallback, useEffect} from 'react';
+import {useState, useCallback, useEffect, useMemo} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import DataDisplayOrder from './data-display-order';
 import Company from './company';
+import Draft from './draft';
 import Authentication from './authentication';
+
+function isDraft(useCaseCategory, publishedUseCaseCategories) {
+  if (!useCaseCategory || !publishedUseCaseCategories) {
+    return null;
+  }
+
+  const published = publishedUseCaseCategories.find(
+    x => x.id === useCaseCategory.id,
+  );
+  if (!published) {
+    return true;
+  }
+
+  return R.not(R.equals(R.omit(['isDraft'], useCaseCategory), published));
+}
 
 export function useUseCaseCategory() {
   const {fetch, authenticated} = Authentication.useContainer();
@@ -11,11 +27,19 @@ export function useUseCaseCategory() {
     dataDisplayOrder,
     editDataDisplayOrder,
   } = DataDisplayOrder.useContainer();
+  const {drafts, fetchDrafts} = Draft.useContainer();
   const {company} = Company.useContainer();
   const [categories, setCategories] = useState({});
   const [allCategories, setAllCategories] = useState(null);
   const [fetching, setFetching] = useState(false);
   const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
+
+  const latest =
+    drafts && drafts[Object.keys(drafts).find(key => drafts[key].current)];
+  const publishedUseCaseCategories = useMemo(
+    () => latest && latest.draftJson.categories,
+    [latest],
+  );
 
   useEffect(() => {
     if (!authenticated && Object.keys(categories).length) {
@@ -24,10 +48,18 @@ export function useUseCaseCategory() {
     }
   }, [authenticated, categories]);
 
+  useEffect(() => {
+    fetchDrafts();
+  }, [fetchDrafts]);
+
   const fetchCategories = useCallback(async () => {
     const response = await fetch(`/use_case_categories`);
     if (response.ok) {
-      const result = await response.json();
+      const rawResult = await response.json();
+      const result = rawResult.map(ucc => ({
+        ...ucc,
+        isDraft: isDraft(ucc, publishedUseCaseCategories),
+      }));
 
       const objResult = R.mergeAll(result.map(ucg => ({[ucg.id]: ucg})));
 
@@ -37,7 +69,7 @@ export function useUseCaseCategory() {
       const errResponse = await response.json();
       throw new Error(errResponse.error);
     }
-  }, [fetch]);
+  }, [fetch, publishedUseCaseCategories]);
 
   async function createCategory({title, description}) {
     setFetching(true);
@@ -49,7 +81,17 @@ export function useUseCaseCategory() {
     try {
       if (response.ok) {
         await fetchDataDisplayOrder();
-        setCategories(R.merge({[result.id]: result}, categories));
+        setCategories(
+          R.merge(
+            {
+              [result.id]: {
+                ...result,
+                isDraft: true,
+              },
+            },
+            categories,
+          ),
+        );
       } else {
         throw new Error(result.error);
       }
@@ -68,7 +110,12 @@ export function useUseCaseCategory() {
     const result = await response.json();
     try {
       if (response.ok) {
-        setCategories({...categories, [id]: result});
+        const ucc = {...result, isDraft: true};
+        setCategories(
+          R.mergeLeft({
+            [result.id]: ucc,
+          }),
+        );
       } else {
         throw new Error(result.error);
       }
@@ -91,7 +138,12 @@ export function useUseCaseCategory() {
     const result = await response.json();
     try {
       if (response.ok) {
-        setCategories({...categories, [id]: result});
+        const ucc = {...result, isDraft: true};
+        setCategories(
+          R.mergeLeft({
+            [result.id]: ucc,
+          }),
+        );
       } else {
         throw new Error(result.error);
       }
@@ -114,7 +166,7 @@ export function useUseCaseCategory() {
           dataKey: 'useCaseCategories',
           list: dataDisplayOrder.useCaseCategories.filter(ucg => ucg !== id),
         });
-        setCategories(R.omit([id], categories));
+        setCategories(R.omit([id]));
       } else {
         throw new Error(result.error);
       }

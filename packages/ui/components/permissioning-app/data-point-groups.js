@@ -39,7 +39,7 @@ const DataPointGroups = ({
         pad={{horizontal: 'large', vertical: 'medium'}}
         direction="row"
         justify="end"
-        background="light-1"
+        background="white"
       >
         <Button
           plain
@@ -129,7 +129,7 @@ const DataPointGroups = ({
             <FormattedText
               id="data-point-group.download-btn"
               defaultMessage="Download selected"
-              color="light-1"
+              color="white"
               size="large"
             />
           }

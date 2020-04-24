@@ -151,7 +151,7 @@ function ActivityContainer() {
                   <FormattedText
                     id="download-report"
                     defaultMessage="Export"
-                    color="light-1"
+                    color="white"
                   />
                 }
               />

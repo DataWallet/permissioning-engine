@@ -38,7 +38,7 @@ export default function TourEnded({onDismiss}) {
         <Button
           pad={{horizontal: 'small'}}
           primary
-          label={<Text color="light-1">End tutorial</Text>}
+          label={<Text color="white">End tutorial</Text>}
           onClick={onDismiss}
         />
       </Box>

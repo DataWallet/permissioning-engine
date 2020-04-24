@@ -65,12 +65,12 @@ export default function SignUpScreen({
                     // pending={isAuthenticating}
                     type="submit"
                     primary
-                    color="light-1"
+                    color="white"
                     label={
                       <FormattedText
                         id="auth.register.btn"
                         defaultMessage="Register"
-                        color="light-1"
+                        color="white"
                       />
                     }
                     onClick={onButtonClick}

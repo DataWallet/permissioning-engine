@@ -98,7 +98,7 @@ function ImageChanger({image, onImageChange, isUploading}) {
               id="admin-logo-settings.remove-btn"
               defaultMessage="Remove image"
               weight={300}
-              color={image ? 'primary' : 'light-1'}
+              color={image ? 'primary' : 'white'}
             />
           }
           plain

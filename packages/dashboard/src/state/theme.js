@@ -4,6 +4,7 @@ import makeTheme, {readLocalTheme, writeLocalTheme} from '@datawallet/ui/theme';
 import debounce from 'lodash/debounce';
 import capitalize from 'lodash/capitalize';
 import * as R from 'ramda';
+import {generate as generateTheme} from 'grommet';
 import {
   identicalImages,
   getSHA512,
@@ -32,20 +33,29 @@ const imageSizes = {
   },
 };
 
-const baseSize = 24;
+const baseSize = 8;
 const revampedTheme = {
+  ...generateTheme(24),
   baseSize,
   primary: 'red',
   global: {
     edgeSize: {
       none: '0px',
       hair: '1px', // for Chart
-      xxsmall: `${baseSize / 8}px`, // 3
-      xsmall: `${baseSize / 4}px`, // 6
-      small: `${baseSize / 2}px`, // 12
-      medium: `${baseSize}px`, // 24
-      large: `${baseSize * 2}px`, // 48
-      xlarge: `${baseSize * 4}px`, // 96
+      // xxsmall: `${baseSize / 8}px`, // 4
+      // xsmall: `${baseSize / 4}px`, // 8
+      // small: `${baseSize / 2}px`, // 16
+      // medium: `${baseSize * 0.75}px`, // 24
+      // large: `${baseSize}px`, // 32
+      // xlarge: `${baseSize * 1.5}px`, // 48
+      // xxlarge: `${baseSize * 2}px`, // 64
+      // xxxlarge: `${baseSize * 4}px`, // 128
+      xxsmall: `${baseSize / 2}px`, // 4
+      xsmall: `${baseSize}px`, // 8
+      small: `${baseSize * 2}px`, // 16
+      medium: `${baseSize * 3}px`, // 24
+      large: `${baseSize * 4}px`, // 32
+      xlarge: `${baseSize * 5}px`, // 40
       responsiveBreakpoint: 'small',
     },
     size: {
@@ -53,7 +63,16 @@ const revampedTheme = {
       small: '380px',
     },
     colors: {
+      brand: '#1a7bff',
       primary: '#1a7bff',
+      'accent-1': '#1354f4',
+      'accent-2': '#0c2fea',
+      'accent-3': '#0407a9',
+      'accent-4': '#020033',
+      'neutral-1': '#d6ceb8',
+      'neutral-2': '#fae7d5',
+      'neutral-3': '#c1e1f8',
+      'neutral-4': '#a7e0e0',
       'light-1': '#efeff4',
       'light-2': '#dddfe3',
       'light-3': '#c6cbd1',
@@ -63,13 +82,29 @@ const revampedTheme = {
       'dark-3': '#596470',
       'dark-4': '#808c98',
       'status-critical': '#ff2d05',
+      alert: '#ff2d05', // fallback for legacy theme
       'status-warning': '#ff8c0a',
       'status-ok': '#60c233',
       'status-unknown': '#cccccc',
     },
   },
+  focus: {
+    border: {
+      color: '#1a7bff',
+    },
+  },
   text: {
     extend: () => 'font-family: GT-America-Standard',
+  },
+  button: {
+    border: {
+      color: 'transparent',
+      radius: '6px',
+    },
+    primary: {
+      color: '#1a7bff',
+    },
+    extend: () => 'font-weight: 500;',
   },
 };
 

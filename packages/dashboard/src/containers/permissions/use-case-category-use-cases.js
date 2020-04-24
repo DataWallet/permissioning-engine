@@ -13,10 +13,7 @@ function UseCaseCategory({
   },
   history: {push: redirect},
 }) {
-  const {
-    categories,
-    editUseCasesDisplayOrder,
-  } = UseCaseCategories.useContainer();
+  const {categories} = UseCaseCategories.useContainer();
 
   const {
     useCases,
@@ -47,16 +44,8 @@ function UseCaseCategory({
     });
   };
 
-  const onDataDragEnd = ({list}) => {
-    editUseCasesDisplayOrder({
-      id: useCaseCategoryId,
-      useCasesDisplayOrder: list,
-    });
-    notify({message: 'Display order changed successfully!', type: 'SUCCESS'});
-  };
-
   return (
-    <Content>
+    <Content backURL="/data-mapping/data-uses">
       <Configure
         configBoxId={4}
         sectionTitle={selectedCategory && selectedCategory.title}
@@ -64,7 +53,6 @@ function UseCaseCategory({
         data={useCases}
         fetching={fetching}
         dataKey="useCases"
-        onDataDragEnd={onDataDragEnd}
         dataComponent={props => (
           <UseCase
             onToggleChange={uc => handleUseCaseToggleChange(uc)}

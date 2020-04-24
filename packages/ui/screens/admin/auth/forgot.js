@@ -54,12 +54,12 @@ export default function ForgotScreen({
                     pending={isAuthenticating}
                     type="submit"
                     primary
-                    color="light-1"
+                    color="white"
                     label={
                       <FormattedText
                         id="auth.forgot.btn"
                         defaultMessage="Send reset email"
-                        color="light-1"
+                        color="white"
                       />
                     }
                     onClick={onButtonClick}

@@ -25,7 +25,7 @@ function Fallback() {
   );
 }
 
-function LayoutContainer({lazyComponent: Component}) {
+export function LayoutContainer({lazyComponent: Component}) {
   const {pathname} = useLocation();
   const {push: redirect, replace} = useHistory();
   const {fetch} = Authentication.useContainer();

@@ -104,10 +104,10 @@ const ConfirmModal = ({
             pending={pending}
             disabled={pending || disabled || !canClickConfirm}
             onClick={onConfirm}
-            color="light-1"
+            color="white"
             background={requiresDoubleConfirm || alert ? 'alert' : 'primary'}
             label={
-              <Text color="light-1" size="large">
+              <Text color="white" size="large">
                 {confirmText}
               </Text>
             }

@@ -93,7 +93,7 @@ const SelectRequestTypeScreen = ({onContinueClick, defaultRequestType}) => {
                 onClick={() => onContinueClick(requestType)}
                 pad={{horizontal: 'large'}}
                 label={
-                  <FormattedText id="select-request-type.btn" color="light-1" />
+                  <FormattedText id="select-request-type.btn" color="white" />
                 }
               />
             </Box>

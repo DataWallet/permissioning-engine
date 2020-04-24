@@ -70,15 +70,15 @@ export default function AuthenticatedApp() {
         <Route path="/home" render={withLayout(Home)} />
         <Route
           path="/data-mapping/data-uses"
-          render={withLayout(Permissions)}
+          component={wrapLazy(Permissions)}
         />
         <Route
           path="/data-mapping/data-objects"
-          render={withLayout(DataObjects)}
+          component={wrapLazy(DataObjects)}
         />
         <Route
           path="/data-mapping/data-sources"
-          render={withLayout(DataSources)}
+          component={wrapLazy(DataSources)}
         />
         <Redirect from="/data-mapping" to="/data-mapping/data-objects" exact />
         <Route exact path="/requests" render={withLayout(Activity)} />
@@ -91,12 +91,12 @@ export default function AuthenticatedApp() {
         <Route
           exact
           path="/settings/team/new"
-          component={withLayout(wrapLazy(InviteMember))}
+          component={wrapLazy(InviteMember)}
         />
         <Route
           exact
           path="/settings/team/edit/:userId"
-          render={withLayout(EditMember)}
+          component={wrapLazy(EditMember)}
         />
         <Redirect from="/settings" to="/settings/company" exact />
         <Route exact path="/settings/account" render={withLayout(Profile)} />

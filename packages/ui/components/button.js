@@ -4,6 +4,16 @@ import styled, {css} from 'styled-components';
 import {darken} from 'polished';
 import * as PropTypes from 'prop-types';
 
+const darkenWithFallback = (factor, props, color) => {
+  if (!color) {
+    throw new Error('Missing color');
+  }
+  if (color && props.theme.global.colors[color]) {
+    return darken(factor, props.theme.global.colors[color]);
+  }
+  return darken(factor, color);
+};
+
 const Btn = styled(GrommetButton)`
   height: 100%;
   cursor: inherit;
@@ -12,8 +22,7 @@ const Btn = styled(GrommetButton)`
   box-shadow: none;
 `;
 const hoverFragment = css`
-  border-color: ${props =>
-    darken(0.1, props.theme.global.colors[props.border.color])};
+  border-color: ${props => darkenWithFallback(0.1, props, props.border.color)};
 
   &:hover {
     border-width: ${props => (props.outline ? '2px' : 0)};
@@ -22,21 +31,19 @@ const hoverFragment = css`
     }
     background-color: ${props =>
       !props.disabled &&
-      darken(
+      darkenWithFallback(
         0.1,
-        props.background !== 'transparent'
-          ? props.theme.global.colors[props.background]
-          : 'transparent',
+        props,
+        props.background !== 'transparent' ? props.background : 'transparent',
       )};
     transition: background-color ease 0.3s 0s;
     border-color: ${props =>
-      !props.disabled &&
-      darken(0.1, props.theme.global.colors[props.border.color])};
+      !props.disabled && darkenWithFallback(0.1, props, props.border.color)};
     span {
       color: ${props =>
         !props.disabled &&
         props.background === 'transparent' &&
-        darken(0.1, props.theme.global.colors[props.border.color])};
+        darkenWithFallback(0.1, props, props.border.color)};
     }
   }
 `;

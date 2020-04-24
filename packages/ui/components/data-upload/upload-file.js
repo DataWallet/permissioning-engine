@@ -53,7 +53,7 @@ export default function UploadFile({requestId, isUploading, onUpload, error}) {
             pad: {vertical: 'large', horizontal: 'large'},
             border: {
               style: showOverlay ? 'dashed' : 'solid',
-              color: showOverlay ? 'primary' : 'light-1',
+              color: showOverlay ? 'primary' : 'white',
               size: '4px',
             },
           }}

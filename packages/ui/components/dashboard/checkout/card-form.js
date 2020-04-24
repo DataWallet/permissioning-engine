@@ -157,7 +157,7 @@ function CardForm({elements, stripe, onChange, cardState}) {
     <div style={{position: 'relative'}}>
       {(!stripe || !ready) && (
         <Box
-          background="light-1"
+          background="white"
           align="center"
           justify="center"
           style={{position: 'absolute', top: 0, left: 0, zIndex: 10}}

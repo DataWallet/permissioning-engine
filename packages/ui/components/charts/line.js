@@ -28,7 +28,7 @@ const CustomToolTip = ({payload, precision}) => {
         round="small"
         align="center"
       >
-        <Text color="light-1">{data.count}</Text>
+        <Text color="white">{data.count}</Text>
         <Text color="dark-2">
           {data.createdAt &&
             format(

@@ -12,7 +12,7 @@ export default function ProBadge({text}) {
       align="center"
       justify="center"
     >
-      <Text size="9px" color="light-1" weight={500}>
+      <Text size="9px" color="white" weight={500}>
         {text}
       </Text>
     </Box>

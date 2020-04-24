@@ -158,7 +158,7 @@ export default function Diff({
                 <FormattedText
                   id="versions.deployemnt-btn"
                   defaultMessage="Deploy"
-                  color="light-1"
+                  color="white"
                 />
               }
               onClick={() => {

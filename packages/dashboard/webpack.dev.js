@@ -8,7 +8,7 @@ module.exports = merge(common, {
   mode: 'development',
   entry: './index.dev.js',
   context: path.resolve(__dirname, 'src'),
-  devtool: 'cheap-module-eval-source-map',
+  devtool: 'eval-cheap-source-map',
   devServer: {
     historyApiFallback: true,
     hot: true,
@@ -30,5 +30,7 @@ module.exports = merge(common, {
   ],
   output: {
     publicPath: '/',
+    // webpack 5 beta prep
+    // module: true,
   },
 });

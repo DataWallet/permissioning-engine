@@ -110,7 +110,7 @@ function Profile() {
               onClick={() => setShowConfirmModal(true)}
               label={
                 <FormattedText
-                  color="light-1"
+                  color="white"
                   id="settings.profile.save-btn"
                   size="large"
                   defaultMessage={savingUpdate ? 'Saving…' : 'Save changes'}

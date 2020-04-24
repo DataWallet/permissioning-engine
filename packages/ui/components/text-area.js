@@ -30,12 +30,11 @@ const StyledTextArea = styled(GrommetTextArea)`
   padding-left: 22px;
   padding-right: 24px;
   border: 2px solid
-    ${p =>
-      p.error
-        ? `${p.theme.global.colors.alert} !important`
-        : p.theme.global.colors['dark-4']};
+    ${p => (p.error ? `${p.theme.global.colors.alert} !important` : '#DADADA')};
   border-radius: 10px;
   outline: none;
+  box-shadow: none;
+  font-weight: 400;
 
   &:focus {
     border-color: ${p => p.theme.global.colors.primary};

@@ -25,7 +25,7 @@ const LastStep = ({onClick}) => (
       onClick={onClick}
       label={
         <FormattedText
-          color="light-1"
+          color="white"
           id="on-boarding.last-step"
           defaultMessage="Done"
         />

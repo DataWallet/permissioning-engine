@@ -160,7 +160,7 @@ function Body({children, tabs = [], history, match, apiSettings, apiName, displa
                         <FormattedText
                           id="integrations-used-by-who"
                           defaultMessage="This event is already in use by "
-                          color="light-1"
+                          color="white"
                           size="xxlarge"
                         />
                         <Link to={`/settings/integrations/${integrationType}/${isAlreadyActive}/${action}`}>
@@ -178,7 +178,7 @@ function Body({children, tabs = [], history, match, apiSettings, apiName, displa
                         defaultMessage="To use the event for {displayName}, please first remove it from the conflicting integration."
                         values={{displayName}}
                         textAlign="center"
-                        color="light-1"
+                        color="white"
                         size="medium"
                       />
                     </Overlay>

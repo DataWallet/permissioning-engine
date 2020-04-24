@@ -60,12 +60,18 @@ function DataPointGroups({
       (dpg.businessCategories || [])
         .filter(({categoryType}) => categoryType === type)
         .map(({id: categoryId}) => {
-          const bc = businessCategories.find(({id}) => id === categoryId);
+          const bc = (businessCategories || []).find(
+            ({id}) => id === categoryId,
+          );
+          if (!bc) {
+            return null;
+          }
           return {
             value: bc.id,
             label: bc.title,
           };
-        });
+        })
+        .filter(Boolean);
     const filledForm = dpg
       ? {
           ...dpg,
@@ -143,7 +149,7 @@ function DataPointGroups({
   };
 
   return (
-    <Content>
+    <Content backURL="/data-mapping/data-objects">
       <RoundedBox
         containerBoxStyle={{width: '100%'}}
         render={() => (

@@ -42,7 +42,7 @@ function DataSourceFormContainer({
       notify({message: 'Data source added successfully!', type: 'SUCCESS'});
     }
     resetForm();
-    redirect('/data-sources');
+    redirect('/data-mapping/data-sources');
   };
 
   const handleInputChange = evt => {
@@ -50,7 +50,7 @@ function DataSourceFormContainer({
   };
 
   return (
-    <Content>
+    <Content backURL="/data-mapping/data-sources">
       <RoundedBox
         containerBoxStyle={{width: '100%'}}
         render={() => (

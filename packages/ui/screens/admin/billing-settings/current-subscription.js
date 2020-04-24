@@ -229,7 +229,7 @@ function Active({
                 label={
                   <FormattedText
                     defaultMessage="Set-up plan and payment method"
-                    color="light-1"
+                    color="white"
                     id="settings.billing.setup"
                   />
                 }

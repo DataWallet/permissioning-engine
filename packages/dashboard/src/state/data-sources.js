@@ -1,33 +1,75 @@
-import {useState, useCallback, useEffect} from 'react';
+import {useState, useCallback, useEffect, useMemo} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
 import Authentication from './authentication';
+import Draft from './draft';
 import DataDisplayOrder from './data-display-order';
 import Company from './company';
 
+function isDraft(dpg, publishedDs) {
+  if (!publishedDs || !dpg) {
+    return null;
+  }
+
+  const published = publishedDs.find(x => x.id === dpg.id);
+  if (!published) {
+    return true;
+  }
+
+  return R.not(R.equals(R.omit(['isDraft'], dpg), published));
+}
+
 export function useDataSources() {
   const {fetch, authenticated} = Authentication.useContainer();
+  const {drafts, fetchDrafts} = Draft.useContainer();
   const {
     dataDisplayOrder,
     editDataDisplayOrder,
   } = DataDisplayOrder.useContainer();
   const {company} = Company.useContainer();
   const [dataSources, setDataSources] = useState({});
-  const [allDataSources, setAllDataSources] = useState(null);
+  const [allDataSources, setAllDataSources] = useState([]);
   const [fetching, setFetching] = useState(false);
-  const {fetchDataDisplayOrder} = DataDisplayOrder.useContainer();
+
+  const latest =
+    drafts && drafts[Object.keys(drafts).find(key => drafts[key].current)];
+  const publishedDs = useMemo(() => latest && latest.draftJson.dataSources, [
+    latest,
+  ]);
 
   useEffect(() => {
     if (!authenticated && Object.keys(dataSources).length) {
       setDataSources({});
-      setAllDataSources(null);
+      setAllDataSources([]);
     }
   }, [authenticated, dataSources]);
+
+  useEffect(() => {
+    fetchDrafts();
+  }, [fetchDrafts]);
+
+  useEffect(() => {
+    if (latest && allDataSources.length) {
+      const result = allDataSources.map(ds => ({
+        ...ds,
+        isDraft: isDraft(ds, publishedDs),
+      }));
+
+      const objResult = R.mergeAll(result.map(ds => ({[ds.id]: ds})));
+      setDataSources(objResult);
+      setAllDataSources(result);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allDataSources.length, latest]);
 
   const fetchDataSources = useCallback(async () => {
     const response = await fetch(`/data_sources`);
     if (response.ok) {
-      const result = await response.json();
+      const rawResult = await response.json();
+      const result = rawResult.map(ds => ({
+        ...ds,
+        isDraft: isDraft(ds, publishedDs),
+      }));
 
       const objResult = R.mergeAll(result.map(ds => ({[ds.id]: ds})));
 
@@ -37,7 +79,7 @@ export function useDataSources() {
       const errResponse = await response.json();
       throw new Error(errResponse.error);
     }
-  }, [fetch]);
+  }, [fetch, publishedDs]);
 
   async function createDataSource(dataSource) {
     setFetching(true);
@@ -48,8 +90,13 @@ export function useDataSources() {
     const result = await response.json();
     setFetching(false);
     if (response.ok) {
-      await fetchDataDisplayOrder();
-      setDataSources(R.merge({[result.id]: result}, dataSources));
+      const ds = {...result, isDraft: true};
+      setDataSources(
+        R.mergeLeft({
+          [result.id]: ds,
+        }),
+      );
+      setAllDataSources(R.append(ds));
     } else {
       throw new Error(result.error);
     }
@@ -64,7 +111,17 @@ export function useDataSources() {
     const dataSource = await response.json();
     setFetching(false);
     if (response.ok) {
-      setDataSources({...dataSources, [id]: dataSource});
+      const ds = {
+        ...dataSource,
+        isDraft: isDraft(dataSource, publishedDs),
+      };
+
+      setDataSources(
+        R.mergeLeft({
+          [id]: ds,
+        }),
+      );
+      setAllDataSources(R.map(x => (x.id === id ? ds : x)));
     } else {
       throw new Error(dataSource.error);
     }
@@ -84,6 +141,7 @@ export function useDataSources() {
         list: dataDisplayOrder.dataSources.filter(ds => ds !== id),
       });
       setDataSources(R.omit([id], dataSources));
+      setAllDataSources(R.filter(x => x.id === id));
     } else {
       throw new Error(result.error);
     }

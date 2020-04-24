@@ -60,7 +60,7 @@ export default function DataSourceForm({
               <FormattedText
                 id={`category-form.submitBtn-${id ? 'edit' : 'create'}`}
                 defaultMessage={id ? 'Save' : 'Create'}
-                color="light-1"
+                color="white"
               />
             }
           />

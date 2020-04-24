@@ -1,20 +1,19 @@
 import React, {useState} from 'react';
 import PropTypes from 'prop-types';
-import {Box, Text, Button} from 'grommet';
+import {Trash, Edit} from 'grommet-icons';
 import styled from 'styled-components';
-import {Draggable} from 'react-beautiful-dnd';
-import DefaultPopoverMenu from '../../../components/popover-menu';
+import {Box, Text, Button} from 'grommet';
 import FormattedText from '../../../components/formatted-text';
 import ConfirmModal from '../../../modals/confirm';
 
-const Badge = styled(Button)`
-  cursor: unset;
-  > span {
-    /*
-      idk why it needs to be 18px to be perfectly centered
-      maybe capital letters?
-    */
-    line-height: 18px;
+const HoverableIcon = styled.div`
+  svg {
+    stroke: ${props => props.theme.global.colors['dark-2']};
+  }
+  &:hover {
+    svg {
+      stroke: ${props => props.theme.global.colors[props.color]};
+    }
   }
 `;
 
@@ -22,105 +21,64 @@ export default function DataBox({
   id,
   title,
   name,
+  isDraft,
   description,
-  index,
   lastElement,
   onEditClick,
   onDeleteClick,
-  dataSources,
   deleteConfirmationText,
 }) {
   const [confirmModalOpen, setConfirmModalOpen] = useState(null);
-  if (!id) return <></>; // need this because react-beautiful-dnd crashes if id is not set
+  if (!id) return null;
 
   return (
     <>
-      <Draggable key={id} draggableId={id} index={index}>
-        {(provided, {isDragging}) => (
-          <Box
-            ref={provided.innerRef}
-            {...provided.draggableProps}
-            {...provided.dragHandleProps}
-            border={!lastElement ? {side: 'bottom', color: 'light-2'} : null}
-            elevation={isDragging ? 'small' : 'none'}
-            round={lastElement || isDragging ? '22px' : '0px'}
-            pad={{vertical: 'medium'}}
-          >
-            <Box direction="row" justify="between" pad={{horizontal: 'large'}}>
-              <Text size="large" weight={500}>
-                {title || name}
-              </Text>
-              <DefaultPopoverMenu
-                items={[
-                  {
-                    id: 'edit',
-                    label: (
-                      <FormattedText
-                        id="data-box.edit-btn"
-                        defaultMessage="Edit"
-                      />
-                    ),
-                    onClick: onEditClick,
-                  },
-                  {
-                    id: 'delete',
-                    label: (
-                      <FormattedText
-                        id="data-box.delete-btn"
-                        defaultMessage="Delete"
-                      />
-                    ),
-                    onClick: () => setConfirmModalOpen(id),
-                  },
-                ]}
-              />
-            </Box>
-            <Box>
-              <Box pad={{horizontal: 'large'}}>
-                <Text color="dark-2" weight={400} margin={{bottom: 'small'}}>
-                  {description}
-                </Text>
-              </Box>
-              {dataSources.length > 0 && (
-                <Box
-                  pad={{horizontal: 'medium', top: 'medium'}}
-                  border={
-                    !lastElement
-                      ? {
-                          side: 'top',
-                          color: 'light-2',
-                        }
-                      : null
-                  }
-                  direction="row"
-                  wrap
-                  gap="small"
+      <Box
+        border={!lastElement ? {side: 'bottom', color: 'light-1'} : null}
+        round={lastElement ? '22px' : '0px'}
+        pad={{vertical: 'medium'}}
+      >
+        <Box direction="row" justify="between" pad={{horizontal: 'large'}}>
+          <Box direction="row" gap="xsmall" align="center">
+            <Text size="large" weight={500} color="dark-1">
+              {title || name}
+            </Text>
+            <Box pad={{top: 'xxsmall'}}>
+              {typeof isDraft === 'boolean' && (
+                <Text
+                  size="small"
+                  weight={500}
+                  color={isDraft ? 'primary' : 'light-4'}
                 >
-                  {dataSources.map(ds => (
-                    <Box
-                      key={ds.id}
-                      align="center"
-                      justify="center"
-                      flex={{shrink: 0}}
-                      margin={{bottom: 'small'}}
-                      background="light-2"
-                      round="medium"
-                    >
-                      <Badge
-                        label={
-                          <Text color="dark-2" size="small" weight={400}>
-                            {ds.title}
-                          </Text>
-                        }
-                      />
-                    </Box>
-                  ))}
-                </Box>
+                  {isDraft ? 'DRAFT' : 'PUBLISHED'}
+                </Text>
               )}
             </Box>
           </Box>
-        )}
-      </Draggable>
+          <Box direction="row" gap="small">
+            <HoverableIcon color="primary">
+              <Button plain onClick={onEditClick}>
+                <Edit size="medium" />
+              </Button>
+            </HoverableIcon>
+            <HoverableIcon color="status-critical">
+              <Button plain onClick={() => setConfirmModalOpen(id)}>
+                <Trash size="medium" />
+              </Button>
+            </HoverableIcon>
+          </Box>
+        </Box>
+        <Box pad={{left: 'large', top: 'xsmall'}} width="392px">
+          <Text
+            color="dark-3"
+            size="small"
+            weight={400}
+            margin={{bottom: 'small'}}
+          >
+            {description}
+          </Text>
+        </Box>
+      </Box>
       {confirmModalOpen && (
         <ConfirmModal
           alert
@@ -128,7 +86,7 @@ export default function DataBox({
           renderHeader={() => (
             <Box>
               <FormattedText
-                size="xxlarge"
+                size="large"
                 weight={500}
                 margin={{bottom: 'xsmall'}}
                 id="delete-confirmation.title"
@@ -139,7 +97,7 @@ export default function DataBox({
           renderBody={() => (
             <Box>
               <FormattedText
-                size="large"
+                size="medium"
                 weight={500}
                 color="dark-2"
                 margin={{bottom: 'xsmall'}}
@@ -156,26 +114,27 @@ export default function DataBox({
 }
 
 DataBox.defaultProps = {
-  dataSources: [],
+  // dataSources: [],
   name: null,
   title: null,
+  isDraft: false,
 };
 
 DataBox.propTypes = {
-  index: PropTypes.number.isRequired,
   id: PropTypes.string.isRequired,
   name: PropTypes.string,
   title: PropTypes.string,
+  isDraft: PropTypes.bool,
   description: PropTypes.string.isRequired,
   onEditClick: PropTypes.func.isRequired,
   onDeleteClick: PropTypes.func.isRequired,
   lastElement: PropTypes.bool.isRequired,
-  dataSources: PropTypes.arrayOf(
-    PropTypes.shape({
-      id: PropTypes.number,
-      title: PropTypes.string,
-      description: PropTypes.string,
-    }),
-  ),
+  // dataSources: PropTypes.arrayOf(
+  //   PropTypes.shape({
+  //     id: PropTypes.number,
+  //     title: PropTypes.string,
+  //     description: PropTypes.string,
+  //   }),
+  // ),
   deleteConfirmationText: PropTypes.string.isRequired,
 };

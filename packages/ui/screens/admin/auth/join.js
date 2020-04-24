@@ -112,13 +112,13 @@ export default function JoinScreen({
                         pending={isAuthenticating}
                         type="submit"
                         primary
-                        color="light-1"
+                        color="white"
                         label={
                           <FormattedText
                             id="auth.join.btn"
                             defaultMessage="Create account with {companyName}"
                             values={{companyName}}
-                            color="light-1"
+                            color="white"
                           />
                         }
                         onClick={onButtonClick}

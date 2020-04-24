@@ -67,7 +67,7 @@ const RequestForm = ({submitting, onSubmit}) => {
                 margin="medium"
                 height="4em"
                 label={
-                  <FormattedText id="request.btn.continue" color="light-1" />
+                  <FormattedText id="request.btn.continue" color="white" />
                 }
               />
             </>

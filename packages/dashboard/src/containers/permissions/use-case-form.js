@@ -34,7 +34,6 @@ function UseCase({
     requiredMessage: '',
     selectedDataPointGroups: [],
   });
-
   useEffect(() => {
     const getUseCase = async () => {
       const result = await fetchUseCase({id: useCaseId, useCaseCategoryId});
@@ -92,7 +91,9 @@ function UseCase({
   };
 
   return (
-    <Content>
+    <Content
+      backURL={`/data-mapping/data-uses/use-case-categories/${useCaseCategoryId}/use-cases`}
+    >
       <UseCaseForm
         {...form}
         dataPointGroups={dataPointGroups}

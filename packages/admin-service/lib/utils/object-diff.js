@@ -1,7 +1,7 @@
 // https://gist.github.com/plukevdh/dec4b41d5b7d67f83be630afecee499e
 // also added the corresponding tests
 
-import R from 'ramda';
+import * as R from 'ramda';
 
 const isObject = R.compose(R.equals('Object'), R.type);
 const allAreObjects = R.compose(R.all(isObject), R.values);

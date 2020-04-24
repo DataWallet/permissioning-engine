@@ -1,7 +1,8 @@
 import React from 'react';
 import {Box} from 'grommet';
 import styled from 'styled-components';
-import {node} from 'prop-types';
+import {node, string} from 'prop-types';
+import Back from '../back';
 
 const OuterBox = styled(Box)`
   height: 100%;
@@ -16,7 +17,24 @@ const ContentBox = styled(Box)`
   }
 `;
 
-export default function Content({children}) {
+export default function Content({children, backURL}) {
+  if (backURL) {
+    return (
+      <Box>
+        <Back url={backURL} />
+        <ContentBox
+          flex={{shrink: 0}}
+          alignSelf="center"
+          style={{
+            maxWidth: '1014px',
+          }}
+          pad={{top: '160px'}}
+        >
+          {children}
+        </ContentBox>
+      </Box>
+    );
+  }
   return (
     <OuterBox
       flex={{grow: 3, shrink: 1}}
@@ -30,6 +48,11 @@ export default function Content({children}) {
   );
 }
 
+Content.defaultProps = {
+  backURL: null,
+};
+
 Content.propTypes = {
   children: node.isRequired,
+  backURL: string,
 };

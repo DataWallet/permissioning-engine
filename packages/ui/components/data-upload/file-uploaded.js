@@ -88,7 +88,7 @@ export default function FileUploaded({requestId, request, onRemove, error}) {
           pad: {vertical: 'large', horizontal: 'large'},
           border: {
             style: 'solid',
-            color: 'light-1',
+            color: 'white',
             size: '4px',
           },
         }}

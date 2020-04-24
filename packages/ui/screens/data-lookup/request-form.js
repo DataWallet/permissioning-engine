@@ -259,12 +259,12 @@ const RequestForm = ({
       <AsyncButton
         primary
         pending={submitting}
-        color="light-1"
+        color="white"
         disabled={disableSubmitButton}
         onClick={submit}
         margin={{bottom: 'large'}}
         height="4em"
-        label={<FormattedText id="request.btn.continue" color="light-1" />}
+        label={<FormattedText id="request.btn.continue" color="white" />}
       />
     </Box>
   );

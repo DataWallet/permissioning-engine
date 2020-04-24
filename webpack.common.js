@@ -14,8 +14,17 @@ module.exports = {
     }),
   ],
   resolve: {
-    extensions: ['*', '.js', '.jsx'],
+    extensions: ['*', '.js', '.jsx', '.css'],
   },
+  // webpack 5 beta
+  // experiments: {
+  //   asyncWebAssembly: true,
+  //   importAsync: true,
+  //   importAwait: true,
+  //   mjs: true,
+  //   outputModule: true,
+  //   syncWebAssembly: true,
+  // },
   module: {
     rules: [
       {
@@ -55,8 +64,12 @@ module.exports = {
                 [
                   '@babel/preset-env',
                   {
-                    useBuiltIns: 'entry',
-                    corejs: 3,
+                    useBuiltIns: 'usage',
+                    corejs: {version: 3, proposals: true},
+                    targets: isProd
+                      ? '> 0.25%, not dead'
+                      : 'last 1 chrome version',
+                    modules: false,
                   },
                 ],
                 '@babel/react',
