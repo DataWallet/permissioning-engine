@@ -20,7 +20,7 @@ const DataPointsGroupDiffBox = ({diff, errors, businessCategories}) => {
     ...businessCategories.find(bc => bc.id === id),
   }));
   const prevBusinessCategories = (
-    diff.businessCategories.previousData || []
+    (diff.businessCategories || {previousData: []}).previousData || []
   ).map(({id, categoryType}) => ({
     categoryType,
     ...businessCategories.find(bc => bc.id === id),
