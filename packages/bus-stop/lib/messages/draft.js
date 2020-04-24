@@ -42,7 +42,7 @@ const businessCategoriesSchema = {
     id: {type: 'string'},
     title: {type: 'string'},
     description: {
-      type: 'string',
+      type: ['string', 'null'],
     },
   },
   additionalProperties: schemaConfig.allowAdditionalProperties,
