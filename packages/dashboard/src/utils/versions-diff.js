@@ -76,7 +76,10 @@ export function genericDiff(sortedFirstArr, sortedSecondArr = []) {
       displayOrderDiff.type = EDITED;
     }
     const deepDiff = deepDiffMapper(obj1, obj2);
-    if (!deepDiff) return;
+    if (!deepDiff) {
+      return {type: UNCHANGED, newData: obj1, previousData: obj1};
+    }
+
     if (displayOrderDiff.type === EDITED) {
       deepDiff.type = EDITED;
     }
