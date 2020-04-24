@@ -6684,7 +6684,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
               className="sc-fjdhpX hmQCAC"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 kiXwce"
+              className="StyledBox-sc-13pk1d4-0 lhxMJD"
             >
               <img
                 alt="Company's logo"
@@ -7301,7 +7301,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
               className="sc-fjdhpX hmQCAC"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 kiXwce"
+              className="StyledBox-sc-13pk1d4-0 lhxMJD"
             >
               <img
                 alt="Company's logo"
@@ -7918,7 +7918,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
               className="sc-fjdhpX hmQCAC"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 kiXwce"
+              className="StyledBox-sc-13pk1d4-0 lhxMJD"
             >
               <img
                 alt="Company's logo"
@@ -8535,7 +8535,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
               className="sc-fjdhpX hmQCAC"
             />
             <div
-              className="StyledBox-sc-13pk1d4-0 kiXwce"
+              className="StyledBox-sc-13pk1d4-0 lhxMJD"
             >
               <img
                 alt="Company's logo"
@@ -31050,7 +31050,7 @@ exports[`Storyshots Screens/Data Lookup Existing email 1`] = `
           target="_blank"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 jUfGqU"
+            className="StyledBox-sc-13pk1d4-0 bzfhMZ"
           >
             <img
               alt="Company's logo"
@@ -31271,7 +31271,7 @@ exports[`Storyshots Screens/Data Lookup Home 1`] = `
           target="_blank"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 jUfGqU"
+            className="StyledBox-sc-13pk1d4-0 bzfhMZ"
           >
             <img
               alt="Company's logo"
@@ -31575,7 +31575,7 @@ exports[`Storyshots Screens/Data Lookup Intl Home - French 1`] = `
           target="_blank"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 jUfGqU"
+            className="StyledBox-sc-13pk1d4-0 bzfhMZ"
           >
             <img
               alt="Company's logo"
@@ -34779,7 +34779,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room 1`] = `
           target="_blank"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 jUfGqU"
+            className="StyledBox-sc-13pk1d4-0 bzfhMZ"
           >
             <img
               alt="Company's logo"
@@ -34951,7 +34951,7 @@ exports[`Storyshots Screens/Data Lookup Waiting room, but not that long 1`] = `
           target="_blank"
         >
           <div
-            className="StyledBox-sc-13pk1d4-0 jUfGqU"
+            className="StyledBox-sc-13pk1d4-0 bzfhMZ"
           >
             <img
               alt="Company's logo"
