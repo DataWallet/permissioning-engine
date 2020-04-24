@@ -31,8 +31,14 @@ export default async function fetch(url, args) {
     if (!promises[path]) {
       promises[path] = window.fetch(`${serviceUrl}/${trimmedUrl}`, args);
     }
-    return await promises[path]; // return await to make sure we await here.
+    const result = await promises[path];
+    // .clone() prevents re-using identical .json() which throws
+    // since you can consume one request's body only once.
+    return result.clone();
   } finally {
-    delete promises[path];
+    // basically throttle identical requests to 150ms
+    setTimeout(() => {
+      delete promises[path];
+    }, 150);
   }
 }
