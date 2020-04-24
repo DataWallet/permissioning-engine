@@ -23,7 +23,6 @@ const DEFAULT_PERSONALIZATION = {
   alert: '#ED4B3D',
   logo: {
     image: `https://cdn.${DOMAIN}.com/generic-logo.png`,
-    background: BABY_BLUE,
   },
   fontFamily: 'GT-America-Standard, Helvetica, system-ui, Arial, sans',
   baseSize: 18,
