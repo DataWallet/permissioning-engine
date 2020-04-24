@@ -13,14 +13,19 @@ const Unchanged = () => <i> (Unchanged)</i>;
 const EXCLUDED_KEYS = ['externalId', 'dataSources', 'businessCategories'];
 
 const DataPointsGroupDiffBox = ({diff, errors, businessCategories}) => {
-  const currentBusinessCategories = (
-    diff.businessCategories || {newData: []}
-  ).newData.map(({id, categoryType}) => ({
-    categoryType,
-    ...businessCategories.find(bc => bc.id === id),
-  }));
+  if (!diff.businessCategories) {
+    // eslint-disable-next-line no-param-reassign
+    diff.businessCategories = {newData: [], previousData: [], type: UNCHANGED};
+  }
+
+  const currentBusinessCategories = (diff.businessCategories.newData || []).map(
+    ({id, categoryType}) => ({
+      categoryType,
+      ...businessCategories.find(bc => bc.id === id),
+    }),
+  );
   const prevBusinessCategories = (
-    (diff.businessCategories || {previousData: []}).previousData || []
+    diff.businessCategories.previousData || []
   ).map(({id, categoryType}) => ({
     categoryType,
     ...businessCategories.find(bc => bc.id === id),
