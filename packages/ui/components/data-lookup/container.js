@@ -36,7 +36,6 @@ const RequestContainer = ({children, helpUrl, ...props}) => (
       style={{
         backgroundAttachment: 'fixed',
         position: 'relative',
-        background: 'white',
       }}
       {...props}
     >
