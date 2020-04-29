@@ -2,24 +2,43 @@ import dotFlatten from './dot-flatten';
 
 async function polyfills() {
   if (typeof Intl === 'undefined') {
-    await import('intl');
+    await import(/* webpackChunkName: 'intl' */ 'intl');
     await Promise.all([
-      import('intl/locale-data/jsonp/en'),
-      import('intl/locale-data/jsonp/es'),
+      import(/* webpackChunkName: 'intl' */ 'intl/locale-data/jsonp/en'),
+      import(/* webpackChunkName: 'intl' */ 'intl/locale-data/jsonp/es'),
+      import(/* webpackChunkName: 'intl' */ 'intl/locale-data/jsonp/fr'),
     ]);
   }
   if (!Intl.PluralRules) {
-    await import('@formatjs/intl-pluralrules/polyfill');
+    await import(
+      /* webpackChunkName: 'intl' */ '@formatjs/intl-pluralrules/polyfill'
+    );
     await Promise.all([
-      import('@formatjs/intl-pluralrules/dist/locale-data/en'),
-      import('@formatjs/intl-pluralrules/dist/locale-data/es'),
+      import(
+        /* webpackChunkName: 'intl' */ '@formatjs/intl-pluralrules/dist/locale-data/en'
+      ),
+      import(
+        /* webpackChunkName: 'intl' */ '@formatjs/intl-pluralrules/dist/locale-data/es'
+      ),
+      import(
+        /* webpackChunkName: 'intl' */ '@formatjs/intl-pluralrules/dist/locale-data/fr'
+      ),
     ]);
   }
   if (!Intl.RelativeTimeFormat) {
-    await import('@formatjs/intl-relativetimeformat/polyfill');
+    await import(
+      /* webpackChunkName: 'intl' */ '@formatjs/intl-relativetimeformat/polyfill'
+    );
     await Promise.all([
-      import('@formatjs/intl-relativetimeformat/dist/locale-data/en'),
-      import('@formatjs/intl-relativetimeformat/dist/locale-data/es'),
+      import(
+        /* webpackChunkName: 'intl' */ '@formatjs/intl-relativetimeformat/dist/locale-data/en'
+      ),
+      import(
+        /* webpackChunkName: 'intl' */ '@formatjs/intl-relativetimeformat/dist/locale-data/es'
+      ),
+      import(
+        /* webpackChunkName: 'intl' */ '@formatjs/intl-relativetimeformat/dist/locale-data/fr'
+      ),
     ]);
   }
 }

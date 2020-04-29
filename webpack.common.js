@@ -1,5 +1,5 @@
 const {CleanWebpackPlugin} = require('clean-webpack-plugin');
-const {EnvironmentPlugin} = require('webpack');
+const {EnvironmentPlugin, IgnorePlugin} = require('webpack');
 
 const isProd = process.env.NODE_ENV === 'production';
 
@@ -12,6 +12,7 @@ module.exports = {
       REACT_APP_STAGING: false,
       TEST: false,
     }),
+    new IgnorePlugin(/^\.\/locale$/, /moment$/),
   ],
   resolve: {
     extensions: ['*', '.js', '.jsx', '.css'],
