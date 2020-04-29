@@ -6,14 +6,14 @@
       "bucketPrefix": "permission-settings",
       "buildDirectory": "./packages/permission-settings/dist",
       "buildCommand": "npm run --prefix ./packages/permission-settings build",
-      "fileExclusionPatterns": [".*\\.js\\.map", ".cache/.*"]
+      "fileExclusionPatterns": [".cache/.*"]
     },
     {
       "type": "website",
       "bucketPrefix": "admin-dashboard",
       "buildDirectory": "./packages/dashboard/dist",
       "buildCommand": "npm run --prefix ./packages/dashboard build",
-      "fileExclusionPatterns": [".*\\.js\\.map", ".cache/.*"],
+      "fileExclusionPatterns": [".cache/.*"],
       "buildVariables": {
         "staging": {
           "STRIPE_PLAN_ID_ESSENTIALS_MONTHLY": "basic_monthly",
@@ -38,7 +38,7 @@
       "bucketPrefix": "requests",
       "buildDirectory": "./packages/no-account-app/dist",
       "buildCommand": "npm run --prefix ./packages/no-account-app build",
-      "fileExclusionPatterns": [".*\\.js\\.map", ".cache/.*"],
+      "fileExclusionPatterns": [".cache/.*"],
       "buildVariables": {
         "staging": {
           "RECAPTCHA_SITE_KEY": "6LdNqtUUAAAAAPz9wUDvP6i8yNovax5Pm1pcCxQ5"
@@ -53,7 +53,7 @@
       "bucketPrefix": "cdn",
       "buildDirectory": "./packages/permissioning-engine-sdk/dist",
       "buildCommand": "npm run --prefix ./packages/permissioning-engine-sdk build",
-      "fileExclusionPatterns": [".*\\.js\\.map", ".cache/.*"]
+      "fileExclusionPatterns": [".cache/.*"]
     },
     {
       "type": "website",
@@ -66,7 +66,7 @@
       "bucketPrefix": "up",
       "buildDirectory": "./packages/data-upload/dist",
       "buildCommand": "npm run --prefix ./packages/data-upload build",
-      "fileExclusionPatterns": [".*\\.js\\.map", ".cache/.*"]
+      "fileExclusionPatterns": [".cache/.*"]
     },
     {
       "type": "website",
