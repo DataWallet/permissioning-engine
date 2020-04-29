@@ -2,7 +2,9 @@ import React, {useMemo} from 'react';
 import {Link} from 'react-router-dom';
 import {Box, Text} from 'grommet';
 import {shape, string, func} from 'prop-types';
-import hljs from 'highlight.js';
+import hljs from 'highlight.js/lib/core';
+import xml from 'highlight.js/lib/languages/xml';
+import javascript from 'highlight.js/lib/languages/javascript';
 import 'highlight.js/styles/github.css';
 
 import {
@@ -20,9 +22,12 @@ import FormField from '../../../components/form-field';
 import {COMPANY_SETTINGS_KEY_LABEL_MAP} from '../versions/constants';
 import Button from '../../../components/button';
 
+hljs.registerLanguage('xml', xml);
+hljs.registerLanguage('javascript', javascript);
+
 function integrationSnippet(companyId) {
   return hljs.highlight(
-    'html',
+    'xml',
     `<script async src="https://cdn.${DOMAIN}.com/ccpa-sdk.min.js"></script>
 <script>
   window._dwSDK = window._dwSDK || [];
