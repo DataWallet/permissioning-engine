@@ -69,7 +69,7 @@ module.exports = {
                     corejs: {version: 3, proposals: true},
                     targets: isProd
                       ? '> 0.25%, not dead'
-                      : 'last 1 chrome version',
+                      : 'last 2 chrome version',
                     modules: false,
                   },
                 ],

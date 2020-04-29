@@ -46,12 +46,12 @@ export default function Diff({
   const [password, setPassword] = useState('');
   const [deployError, setDeployError] = useState(null);
   const [draftErrors, setDraftErrors] = useState(DEFAULT_DRAFT_ERRORS);
-  const noChanges = Object.values(diff).every(x => {
+  const noChanges = R.values(diff).every(x => {
     if (Array.isArray(x)) {
       return x.length === 0;
     }
     if (x && typeof x === 'object') {
-      return Object.keys(x).length === 0;
+      return R.keys(x).length === 0;
     }
     return Boolean(x);
   });
@@ -67,7 +67,7 @@ export default function Diff({
     }
   }
   useEffect(() => {
-    if (!Object.keys(diff).length || !Object.keys(draftJson).length) {
+    if (!R.keys(diff).length || !R.keys(draftJson).length) {
       return;
     }
 
@@ -132,8 +132,8 @@ export default function Diff({
     validate();
   }, [dataDisplayOrder, diff, draftJson]);
 
-  const hasErrors = Object.keys(draftErrors).some(
-    key => Object.keys(draftErrors[key]).length > 0,
+  const hasErrors = R.keys(draftErrors).some(
+    key => R.keys(draftErrors[key]).length > 0,
   );
   return (
     <Box className={ONBOARDING_VIEW_DEPLOY.className}>

@@ -8,7 +8,7 @@ import Checkout, {
   REVIEW_PLAN_AND_PAYMENT,
   PAYMENT_SCREEN,
 } from '@datawallet/ui/components/dashboard/checkout';
-import {STRIPE_PLAN_IDS} from '@datawallet/constants/ccpa';
+import {STRIPE_PLAN_IDS, PLAN_PERIODS} from '@datawallet/constants/ccpa';
 import theme from '../../../utils/theme';
 import StoryPaymentProvider from '../../../utils/story-payment-provider';
 
@@ -226,18 +226,22 @@ storiesOf('Components/Dashboard/Checkout', module)
           essentials_monthly: {
             id: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
             monthlyCost: 650,
+            period: PLAN_PERIODS.monthly,
           },
           essentials_yearly: {
             id: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
             monthlyCost: 500,
+            period: PLAN_PERIODS.yearly,
           },
           professional_monthly: {
             id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
             monthlyCost: 1500,
+            period: PLAN_PERIODS.monthly,
           },
           professional_yearly: {
             id: STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY,
             monthlyCost: 1000,
+            period: PLAN_PERIODS.yearly,
           },
         }}
         subscription={{

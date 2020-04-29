@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import format from 'date-fns/format';
 import capitalize from 'lodash/capitalize';
+import {PLAN_PERIODS, STRIPE_PLAN_IDS} from '@datawallet/constants/ccpa';
 import FormattedText from '../../../components/formatted-text';
 import {
   PlanProp,
@@ -101,15 +102,14 @@ function Active({
     setShowDiscardSubscriptionChangesModal,
   ] = useState(false);
 
-  let currentPlan = Object.entries(plans).find(
-    ([, {id}]) => id === R.prop('planId', subscription),
+  let currentPlan = R.values(plans).find(
+    ({id}) => id === R.prop('planId', subscription),
   );
   if (!currentPlan) {
-    currentPlan = ['essentials_yearly', plans.essentials_yearly];
+    currentPlan = plans[STRIPE_PLAN_IDS.ESSENTIALS_YEARLY];
   }
 
-  const [planFullName, plan] = currentPlan;
-  const [planName, planPeriod] = planFullName.split('_');
+  const planPeriod = currentPlan.period;
   const unpaid =
     (subscription && subscription.status === 'trialing') ||
     ((!paymentMethods || !paymentMethods.length) &&
@@ -126,16 +126,9 @@ function Active({
 
   let scheduledPlan;
   if (scheduledSubscription) {
-    const scheduledPlanEntry = Object.entries(plans).find(
+    scheduledPlan = R.values(plans).find(
       ([, {id}]) => id === R.prop('planId', scheduledSubscription),
     );
-    // eslint-disable-next-line prefer-destructuring
-    scheduledPlan = scheduledPlanEntry[1];
-
-    const scheduledPlanFullName = scheduledPlanEntry[0];
-    const [name, period] = scheduledPlanFullName.split('_');
-    scheduledPlan.name = name;
-    scheduledPlan.period = period;
   }
 
   return (
@@ -155,7 +148,7 @@ function Active({
                 nextInvoice={{
                   price:
                     scheduledPlan.monthlyCost *
-                    (scheduledPlan.period === 'monthly' ? 1 : 12),
+                    (scheduledPlan.period === PLAN_PERIODS.monthly ? 1 : 12),
                   date: new Date(subscription.currentPeriodEnd),
                 }}
                 readOnly
@@ -164,7 +157,7 @@ function Active({
           )}
           <Box>
             <SubscriptionRow
-              name={`${planName} ${planPeriod}`}
+              name={currentPlan.nickname}
               isActive
               isAutoRenewed={isAutoRenewed}
               scheduledUpdate={scheduledSubscription}
@@ -177,7 +170,8 @@ function Active({
                   ? null
                   : {
                       price:
-                        plan.monthlyCost * (planPeriod === 'monthly' ? 1 : 12),
+                        currentPlan.monthlyCost *
+                        (planPeriod === PLAN_PERIODS.monthly ? 1 : 12),
                       date: new Date(subscription.currentPeriodEnd),
                     }
               }
@@ -252,8 +246,7 @@ function Active({
       {showDeleteSubscriptionModal && (
         <CancelSubscriptionModal
           endDate={nextDateStr}
-          planName={capitalize(planName)}
-          planPeriod={capitalize(planPeriod)}
+          planName={currentPlan.nickname}
           onDismiss={() => setShowDeleteSubscriptionModal(false)}
           onConfirm={async () => {
             await onCancelSubscriptionRenewal();
@@ -266,10 +259,10 @@ function Active({
           endDate={nextDateStr}
           onDismiss={() => setShowResumeSubscriptionModal(false)}
           price={
-            planPeriod === 'yearly' ? plan.monthlyCost * 12 : plan.monthlyCost
+            currentPlan.monthlyCost *
+            (planPeriod === PLAN_PERIODS.monthly ? 1 : 12)
           }
-          planName={capitalize(planName)}
-          planPeriod={capitalize(planPeriod)}
+          planName={currentPlan.nickname}
           onConfirm={async () => {
             await onResumeAutoRenewal();
             setShowResumeSubscriptionModal(false);
@@ -281,10 +274,10 @@ function Active({
           switchDate={nextDateStr}
           onDismiss={() => setShowDiscardSubscriptionChangesModal(false)}
           price={
-            planPeriod === 'yearly' ? plan.monthlyCost * 12 : plan.monthlyCost
+            currentPlan.monthlyCost *
+            (planPeriod === PLAN_PERIODS.monthly ? 1 : 12)
           }
-          planName={capitalize(planName)}
-          planPeriod={capitalize(planPeriod)}
+          planName={currentPlan.nickname}
           scheduledPlanName={scheduledPlan && capitalize(scheduledPlan.name)}
           scheduledPlanPeriod={
             scheduledPlan && capitalize(scheduledPlan.period)

@@ -7,7 +7,12 @@ import addYears from 'date-fns/addYears';
 import addMonths from 'date-fns/addMonths';
 import format from 'date-fns/format';
 
-import {PLAN_IDS, isUpgrade} from '@datawallet/constants/ccpa';
+import {
+  PLAN_IDS,
+  isUpgrade,
+  PLAN_PERIODS,
+  STRIPE_PLAN_IDS,
+} from '@datawallet/constants/ccpa';
 
 import roundWithPrecision from '@datawallet/common/shared/round-precision';
 import {SALES_EMAIL} from '@datawallet/constants/contact';
@@ -29,15 +34,16 @@ const TEST_ID = 'checkout';
 const formatter = Intl.NumberFormat('en-US');
 function SelectTiers({
   activePlanId,
-  onSelectPlanName,
+  selectedPlan,
+  onSelectPlan,
   onChangePeriod,
-  planName,
-  planPeriod,
   plans,
 }) {
-  const periodWord = planPeriod === 'yearly' ? 'ANNUALLY' : 'MONTHLY';
-  const essentialPlan = plans[`${PLAN_IDS.TIER_1}_${planPeriod}`];
-  const professionalPlan = plans[`${PLAN_IDS.TIER_2}_${planPeriod}`];
+  const periodWord =
+    selectedPlan.period === PLAN_PERIODS.yearly ? 'ANNUALLY' : 'MONTHLY';
+  const essentialPlan = plans[`${PLAN_IDS.TIER_1}_${selectedPlan.period}`];
+  const professionalPlan = plans[`${PLAN_IDS.TIER_2}_${selectedPlan.period}`];
+
   return (
     <Box pad={{horizontal: 'large'}} gap="medium">
       <Box
@@ -49,9 +55,13 @@ function SelectTiers({
       >
         <Text>Monthly</Text>
         <Toggle
-          checked={planPeriod === 'yearly'}
+          checked={selectedPlan.period === PLAN_PERIODS.yearly}
           onChange={() =>
-            onChangePeriod(planPeriod === 'yearly' ? 'monthly' : 'yearly')
+            onChangePeriod(
+              selectedPlan.period === PLAN_PERIODS.yearly
+                ? PLAN_PERIODS.monthly
+                : PLAN_PERIODS.yearly,
+            )
           }
         />
         <Text>Yearly</Text>
@@ -60,10 +70,13 @@ function SelectTiers({
         <Box
           basis="50%"
           focusIndicator={false}
-          onClick={() => onSelectPlanName(PLAN_IDS.TIER_1)}
-          background={planName === PLAN_IDS.TIER_1 ? 'light-3' : 'transparent'}
+          onClick={() => onSelectPlan(PLAN_IDS.TIER_1)}
+          background={
+            selectedPlan.tier === PLAN_IDS.TIER_1 ? 'light-3' : 'transparent'
+          }
           border={{
-            color: planName === PLAN_IDS.TIER_1 ? 'primary' : 'transparent',
+            color:
+              selectedPlan.tier === PLAN_IDS.TIER_1 ? 'primary' : 'transparent',
             size: '2px',
           }}
           round="small"
@@ -91,10 +104,13 @@ function SelectTiers({
           focusIndicator={false}
           // NOTE: reenable this
           // NOTE when reenable-ing, check TODOs in this file and elsewhere
-          // onClick={() => onSelectPlanName(PLAN_IDS.TIER_2)}
-          // background={planName === PLAN_IDS.TIER_2 ? 'light-3' : 'transparent'}
+          // onClick={() => onSelectPlan(PLAN_IDS.TIER_2)}
+          background={
+            selectedPlan.tier === PLAN_IDS.TIER_2 ? 'light-3' : 'transparent'
+          }
           border={{
-            color: planName === PLAN_IDS.TIER_2 ? 'primary' : 'transparent',
+            color:
+              selectedPlan.tier === PLAN_IDS.TIER_2 ? 'primary' : 'transparent',
             size: '2px',
           }}
           round="small"
@@ -104,11 +120,14 @@ function SelectTiers({
             <Text weight={500} color="dark-2">
               Professional
             </Text>
-            {/* NOTE: remove this */}
-            <a href={`mailto:${SALES_EMAIL}`}>
-              <ProBadge text="CONTACT US" />
-            </a>
-            {activePlanId === professionalPlan.id && <ProBadge text="ACTIVE" />}
+            {activePlanId === professionalPlan.id ? (
+              <ProBadge text="ACTIVE" />
+            ) : (
+              <a href={`mailto:${SALES_EMAIL}`}>
+                {/* NOTE: remove this */}
+                <ProBadge text="CONTACT US" />
+              </a>
+            )}
           </Box>
           <Box gap="small" pad={{top: 'medium'}}>
             <Text color="dark-2">
@@ -131,6 +150,9 @@ function SelectTiers({
 export const PlanProp = {
   id: PropTypes.string,
   monthlyCost: PropTypes.number,
+  nickname: PropTypes.string,
+  period: PropTypes.string,
+  tier: PropTypes.string,
 };
 
 SelectTiers.defaultProps = {
@@ -138,10 +160,9 @@ SelectTiers.defaultProps = {
 };
 SelectTiers.propTypes = {
   activePlanId: PropTypes.string,
-  onSelectPlanName: PropTypes.func.isRequired,
+  selectedPlan: PropTypes.shape(PlanProp).isRequired,
+  onSelectPlan: PropTypes.func.isRequired,
   onChangePeriod: PropTypes.func.isRequired,
-  planName: PropTypes.string.isRequired,
-  planPeriod: PropTypes.string.isRequired,
   plans: PropTypes.shape({
     essentials_monthly: PropTypes.shape(PlanProp),
     essentials_yearly: PropTypes.shape(PlanProp),
@@ -324,7 +345,9 @@ function ReviewPlanAndPayment({
       isUpgrade(activePlanId, selectedPlanId)
     ) {
       const nextEndDate =
-        selectedPlanPeriod === 'yearly' ? addYears(now, 1) : addMonths(now, 1);
+        selectedPlanPeriod === PLAN_PERIODS.yearly
+          ? addYears(now, 1)
+          : addMonths(now, 1);
       fragment = (
         <Box gap="small">
           <Text>
@@ -339,7 +362,7 @@ function ReviewPlanAndPayment({
       );
     } else {
       const nextEndDate =
-        selectedPlanPeriod === 'yearly'
+        selectedPlanPeriod === PLAN_PERIODS.yearly
           ? addYears(endDate, 1)
           : addMonths(endDate, 1);
       fragment = (
@@ -548,9 +571,8 @@ function StepBody({
           activePlanId={
             cardState.paymentMethod || bankState.source ? activePlanId : null
           }
-          planName={selectedPlanName}
-          planPeriod={selectedPlanPeriod}
-          onSelectPlanName={setSelectedPlanName}
+          selectedPlan={selectedPlan}
+          onSelectPlan={setSelectedPlanName}
           onChangePeriod={setSelectedPlanPeriod}
           plans={plans}
         />
@@ -574,7 +596,8 @@ function StepBody({
   }
 
   if (currentStep === REVIEW_PLAN_AND_PAYMENT) {
-    const periodWord = selectedPlanPeriod === 'yearly' ? 'ANNUALLY' : 'MONTHLY';
+    const periodWord =
+      selectedPlanPeriod === PLAN_PERIODS.yearly ? 'ANNUALLY' : 'MONTHLY';
     const plan = plans[`${selectedPlanName}_${selectedPlanPeriod}`];
 
     return (
@@ -630,18 +653,17 @@ function Checkout({
   paymentMethods,
   sources,
 }) {
-  let defaultPlanName = PLAN_IDS.TIER_1;
-  let defaultPlanPeriod = 'yearly';
+  let defaultPlan = plans && plans[STRIPE_PLAN_IDS.ESSENTIALS_YEARLY];
   if (subscription) {
-    const entry = Object.entries(plans).find(
-      ([, plan]) => plan.id === subscription.planId,
-    );
-    [defaultPlanName, defaultPlanPeriod] = entry[0].split('_');
+    const plan = R.values(plans).find(({id}) => id === subscription.planId);
+    if (plan) {
+      defaultPlan = plan;
+    }
   }
 
-  const [selectedPlanName, setSelectedPlanName] = useState(defaultPlanName);
+  const [selectedPlanName, setSelectedPlanName] = useState(defaultPlan.tier);
   const [selectedPlanPeriod, setSelectedPlanPeriod] = useState(
-    defaultPlanPeriod,
+    defaultPlan.period,
   );
   const selectedPlan = plans[`${selectedPlanName}_${selectedPlanPeriod}`];
 

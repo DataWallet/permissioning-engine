@@ -11,10 +11,8 @@ export default function DiscardSubscriptionChangesModal({
   switchDate,
   price,
   planName,
-  planPeriod,
   scheduledPlanPrice,
   scheduledPlanName,
-  scheduledPlanPeriod,
 }) {
   const [resuming, setResuming] = useState(false);
   return (
@@ -39,24 +37,22 @@ export default function DiscardSubscriptionChangesModal({
         <Box gap="medium">
           <FormattedText
             id="discard-subscription-changes-modal-body"
-            defaultMessage="Cancel your plan update to **Datawallet Compliance {planName} {planPeriod}**, scheduled for {switchDate}."
+            defaultMessage="Cancel your plan update to **Datawallet Compliance {planName}**, scheduled for {switchDate}."
             values={{
               switchDate,
               price: formatter.format(scheduledPlanPrice),
               planName: scheduledPlanName,
-              planPeriod: scheduledPlanPeriod,
             }}
             as={Markdown}
           />
           <FormattedText
             id="discard-subscription-changes-modal-body"
             // eslint-disable-next-line no-template-curly-in-string
-            defaultMessage="Note: Unless you cancel your current plan's renewal, you will be billed for **Datawallet Compliance {planName} {planPeriod}** on {switchDate} for ${price}"
+            defaultMessage="Note: Unless you cancel your current plan's renewal, you will be billed for **Datawallet Compliance {planName}** on {switchDate} for ${price}"
             values={{
               switchDate,
               price: formatter.format(price),
               planName,
-              planPeriod,
             }}
             as={Markdown}
           />
@@ -74,8 +70,6 @@ DiscardSubscriptionChangesModal.propTypes = {
   switchDate: PropTypes.string.isRequired,
   price: PropTypes.number.isRequired,
   planName: PropTypes.string.isRequired,
-  planPeriod: PropTypes.string.isRequired,
   scheduledPlanPrice: PropTypes.number.isRequired,
   scheduledPlanName: PropTypes.string.isRequired,
-  scheduledPlanPeriod: PropTypes.string.isRequired,
 };
