@@ -1,7 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {withRouter} from 'react-router';
 import Content from '@datawallet/ui/components/dashboard/content';
-import Back from '@datawallet/ui/components/back';
 import View from '@datawallet/ui/screens/admin/versions/view';
 
 import * as R from 'ramda';
@@ -29,8 +28,7 @@ function ViewContainer({
   }, [drafts, id]);
 
   return (
-    <Content>
-      <Back url="/settings/deploy/versions" />
+    <Content backURL="/settings/deploy/versions">
       <View version={selectedVersion} />
     </Content>
   );

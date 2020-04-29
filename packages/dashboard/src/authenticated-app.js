@@ -25,7 +25,7 @@ const CompanyProfile = lazy(() => import('./containers/settings/company'));
 const Billing = lazy(() => import('./containers/settings/billing'));
 const Privacy = lazy(() => import('./containers/settings/privacy'));
 const Developers = lazy(() => import('./containers/settings/developers'));
-const View = lazy(() => import('./containers/versions/view'));
+const ViewVersion = lazy(() => import('./containers/versions/view'));
 const Versions = lazy(() => import('./containers/versions'));
 
 const wrapLazy = LazyComponent => () => (
@@ -116,7 +116,7 @@ export default function AuthenticatedApp() {
         <Route
           exact
           path="/settings/deploy/versions/:id"
-          render={withLayout(View)}
+          component={wrapLazy(ViewVersion)}
         />
         <Route path="/settings/deploy/:tab" render={withLayout(Versions)} />
         <Route path="/logout" component={Logout} />
