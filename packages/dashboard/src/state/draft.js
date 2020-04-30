@@ -32,23 +32,26 @@ export function useDraft() {
     }
   }, [drafts, fetch]);
 
-  async function createDraft(draft) {
-    setFetching(true);
-    try {
-      const response = await fetch(`/drafts`, {
-        method: 'POST',
-        body: JSON.stringify(draft),
-      });
-      const result = await response.json();
-      if (response.ok) {
-        await fetchDrafts();
-      } else {
-        throw new Error(result.error);
+  const createDraft = useCallback(
+    async draft => {
+      setFetching(true);
+      try {
+        const response = await fetch(`/drafts`, {
+          method: 'POST',
+          body: JSON.stringify(draft),
+        });
+        const result = await response.json();
+        if (response.ok) {
+          setDrafts(R.mergeLeft({[result.id]: result}));
+        } else {
+          throw new Error(result.error);
+        }
+      } finally {
+        setFetching(false);
       }
-    } finally {
-      setFetching(false);
-    }
-  }
+    },
+    [fetch],
+  );
 
   async function restore({password, versionId}) {
     setFetching(true);

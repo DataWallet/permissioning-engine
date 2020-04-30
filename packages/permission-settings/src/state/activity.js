@@ -11,7 +11,7 @@ function parseDate(date) {
 }
 
 function parseStatus(status) {
-  return status.charAt(0).toUpperCase() + status.slice(1);
+  return status && status.charAt(0).toUpperCase() + status.slice(1);
 }
 
 function addLink(activity) {
