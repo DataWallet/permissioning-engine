@@ -112,13 +112,13 @@ export async function getDataPointGroups({companyId}, query = defaultQuery) {
             dpg.external_id,
             dpg.display_order,
             dpg.required_message,
-            jsonb_agg(to_jsonb(ds)) as data_sources,
-            jsonb_agg(to_jsonb(bc)) as business_categories,
-            jsonb_agg(to_jsonb(bc_dpg)) as business_categories_data_point_groups
+            jsonb_agg(DISTINCT to_jsonb(ds)) as data_sources,
+            jsonb_agg(DISTINCT to_jsonb(bc)) as business_categories,
+            jsonb_agg(DISTINCT to_jsonb(bc_dpg)) as business_categories_data_point_groups
       FROM ${postgresSchema}data_point_groups dpg
-      JOIN ${postgresSchema}data_point_groups_data_sources dpg_ds
+      LEFT JOIN ${postgresSchema}data_point_groups_data_sources dpg_ds
         ON dpg.id = dpg_ds.data_point_group_id
-      JOIN ${postgresSchema}data_sources ds
+      LEFT JOIN ${postgresSchema}data_sources ds
         ON ds.id = dpg_ds.data_source_id
       LEFT JOIN ${postgresSchema}business_categories_data_point_groups bc_dpg
         ON dpg.id = bc_dpg.data_point_group_id
