@@ -13,7 +13,11 @@ if (isTest) {
   });
 }
 
-const {ADMIN_SERVICE_URL, DOMAIN} = require('@datawallet/constants/urls'); // eslint-disable-line
+const {
+  ADMIN_SERVICE_URL,
+  DOMAIN,
+  DASHBOARD_FRONT_END_URL,
+} = require('@datawallet/constants/urls'); // eslint-disable-line
 
 export const passport = {
   jwt: {
@@ -46,6 +50,7 @@ export const server = {
   port: +process.env.PORT || 5001,
   sessionSecret: process.env.SESSION_SECRET,
   backendURL: ADMIN_SERVICE_URL,
+  frontendURL: DASHBOARD_FRONT_END_URL,
   domain: `https://${DOMAIN}.com`,
 };
 
