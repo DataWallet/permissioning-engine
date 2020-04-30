@@ -3,7 +3,10 @@ export default function wrapRoute(routeMiddleware) {
     try {
       await routeMiddleware(req, res, next);
     } catch (err) {
-      next(err);
+      res.json({
+        err,
+        code: 500,
+      });
     }
   };
 }
