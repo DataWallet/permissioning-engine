@@ -22,6 +22,33 @@ const currentPeriodEnd = new Date(
   MAGIC_DATE + 365 * ONE_DAY + new Date(0).getTimezoneOffset() * 60 * 1000,
 ).toISOString();
 
+const defaultPlans = {
+  [STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY]: {
+    id: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
+    monthlyCost: 650,
+    period: PLAN_PERIODS.monthly,
+    tier: 'essentials',
+  },
+  [STRIPE_PLAN_IDS.ESSENTIALS_YEARLY]: {
+    id: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+    monthlyCost: 500,
+    period: PLAN_PERIODS.yearly,
+    tier: 'essentials',
+  },
+  [STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY]: {
+    id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+    monthlyCost: 1500,
+    period: PLAN_PERIODS.monthly,
+    tier: 'professional',
+  },
+  [STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY]: {
+    id: STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY,
+    monthlyCost: 1000,
+    period: PLAN_PERIODS.yearly,
+    tier: 'professional',
+  },
+};
+
 storiesOf('Components/Dashboard/Checkout', module)
   .addDecorator(StoryPaymentProvider())
   .add('all steps', () => (
@@ -33,24 +60,7 @@ storiesOf('Components/Dashboard/Checkout', module)
           action('checkout - end')();
         }}
         onClose={action('close')}
-        plans={{
-          essentials_monthly: {
-            id: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
-            monthlyCost: 650,
-          },
-          essentials_yearly: {
-            id: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
-            monthlyCost: 500,
-          },
-          professional_monthly: {
-            id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
-            monthlyCost: 1500,
-          },
-          professional_yearly: {
-            id: STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY,
-            monthlyCost: 1000,
-          },
-        }}
+        plans={defaultPlans}
         subscription={{
           planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
           status: 'trialing',
@@ -75,24 +85,7 @@ storiesOf('Components/Dashboard/Checkout', module)
           action('checkout - end')();
         }}
         onClose={action('close')}
-        plans={{
-          essentials_monthly: {
-            id: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
-            monthlyCost: 650,
-          },
-          essentials_yearly: {
-            id: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
-            monthlyCost: 500,
-          },
-          professional_monthly: {
-            id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
-            monthlyCost: 1500,
-          },
-          professional_yearly: {
-            id: STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY,
-            monthlyCost: 1000,
-          },
-        }}
+        plans={defaultPlans}
         subscription={{
           planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
           status: 'trialing',
@@ -124,24 +117,7 @@ storiesOf('Components/Dashboard/Checkout', module)
           action('checkout - end')();
         }}
         onClose={action('close')}
-        plans={{
-          essentials_monthly: {
-            id: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
-            monthlyCost: 650,
-          },
-          essentials_yearly: {
-            id: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
-            monthlyCost: 500,
-          },
-          professional_monthly: {
-            id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
-            monthlyCost: 1500,
-          },
-          professional_yearly: {
-            id: STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY,
-            monthlyCost: 1000,
-          },
-        }}
+        plans={defaultPlans}
         subscription={{
           planId: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
           status: 'active',
@@ -174,20 +150,20 @@ storiesOf('Components/Dashboard/Checkout', module)
         }}
         onClose={action('close')}
         plans={{
-          essentials_monthly: {
-            id: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
+          [STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY]: {
+            ...defaultPlans[STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY],
             monthlyCost: 100,
           },
-          essentials_yearly: {
-            id: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+          [STRIPE_PLAN_IDS.ESSENTIALS_YEARLY]: {
+            ...defaultPlans[STRIPE_PLAN_IDS.ESSENTIALS_YEARLY],
             monthlyCost: 100 / 12,
           },
-          professional_monthly: {
-            id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+          [STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY]: {
+            ...defaultPlans[STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY],
             monthlyCost: 150,
           },
-          professional_yearly: {
-            id: STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY,
+          [STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY]: {
+            ...defaultPlans[STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY],
             monthlyCost: 150 / 12,
           },
         }}
@@ -222,28 +198,7 @@ storiesOf('Components/Dashboard/Checkout', module)
           throw new Error('This is a test error from storybook');
         }}
         onClose={action('close')}
-        plans={{
-          essentials_monthly: {
-            id: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
-            monthlyCost: 650,
-            period: PLAN_PERIODS.monthly,
-          },
-          essentials_yearly: {
-            id: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
-            monthlyCost: 500,
-            period: PLAN_PERIODS.yearly,
-          },
-          professional_monthly: {
-            id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
-            monthlyCost: 1500,
-            period: PLAN_PERIODS.monthly,
-          },
-          professional_yearly: {
-            id: STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY,
-            monthlyCost: 1000,
-            period: PLAN_PERIODS.yearly,
-          },
-        }}
+        plans={defaultPlans}
         subscription={{
           planId: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
           status: 'active',

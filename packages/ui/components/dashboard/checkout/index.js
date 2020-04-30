@@ -2,7 +2,6 @@ import React, {useState, useEffect, useCallback} from 'react';
 import * as R from 'ramda';
 import PropTypes from 'prop-types';
 import {Box, Tabs, Text, Heading, Markdown} from 'grommet';
-import capitalize from 'lodash/capitalize';
 import addYears from 'date-fns/addYears';
 import addMonths from 'date-fns/addMonths';
 import format from 'date-fns/format';
@@ -28,6 +27,7 @@ import Button from '../../button';
 import ReviewCardData from './review-card-data';
 import ReviewAccountData from './review-bank-account-data';
 import ToSAndPrivacyCheckbox from '../../tos-privacy-checkbox';
+import ExternalLink from '../../external-link';
 
 const TEST_ID = 'checkout';
 
@@ -41,8 +41,45 @@ function SelectTiers({
 }) {
   const periodWord =
     selectedPlan.period === PLAN_PERIODS.yearly ? 'ANNUALLY' : 'MONTHLY';
-  const essentialPlan = plans[`${PLAN_IDS.TIER_1}_${selectedPlan.period}`];
-  const professionalPlan = plans[`${PLAN_IDS.TIER_2}_${selectedPlan.period}`];
+  const plansArray = R.values(plans);
+  const relevantPlans = R.filter(
+    ({period}) => period === selectedPlan.period,
+    plansArray,
+  );
+  const essentialPlan = R.find(
+    ({tier}) => tier === PLAN_IDS.TIER_1,
+    relevantPlans,
+  );
+  const professionalPlan = R.find(
+    ({tier}) => tier === PLAN_IDS.TIER_2,
+    relevantPlans,
+  );
+
+  const activePlan = R.find(({id}) => id === activePlanId, plansArray);
+  const isCustomPlan = activePlan && R.not(activePlan.tier);
+
+  if (activePlan && (isCustomPlan || activePlan.tier === PLAN_IDS.TIER_2)) {
+    return (
+      <Box pad={{horizontal: 'large'}} gap="medium">
+        <Box
+          direction="row"
+          align="center"
+          justify="center"
+          gap="medium"
+          pad={{top: 'medium'}}
+        >
+          <Text>
+            You are currently on a{' '}
+            {isCustomPlan ? 'custom enterprise' : 'professional'} plan. Please{' '}
+            <ExternalLink href={`mailto:${SALES_EMAIL}`}>
+              contact the support
+            </ExternalLink>{' '}
+            to change it or if you have any questions.
+          </Text>
+        </Box>
+      </Box>
+    );
+  }
 
   return (
     <Box pad={{horizontal: 'large'}} gap="medium">
@@ -321,19 +358,15 @@ function ChoosePaymentAndFill({
 function ReviewPlanAndPayment({
   activePlanId,
   selectedPaymentType,
-  selectedPlanId,
-  selectedPlanName,
-  selectedPlanPeriod,
-  plan,
+  selectedPlan,
   subscription,
-  periodWord,
   confirmedTermsAndConditions,
   onConfirmedTermsAndConditionsChange,
   paymentMethod,
   source,
 }) {
-  const roundedMonthly = roundWithPrecision(plan.monthlyCost, 2);
-  const isEstimation = roundedMonthly !== plan.monthlyCost;
+  const roundedMonthly = roundWithPrecision(selectedPlan.monthlyCost, 2);
+  const isEstimation = roundedMonthly !== selectedPlan.monthlyCost;
   let fragment = null;
   if (subscription) {
     const endDate = new Date(subscription.currentPeriodEnd);
@@ -342,10 +375,10 @@ function ReviewPlanAndPayment({
     if (
       subscription.status === 'trialing' ||
       endDate.getTime() < now.getTime() ||
-      isUpgrade(activePlanId, selectedPlanId)
+      isUpgrade(activePlanId, selectedPlan.id)
     ) {
       const nextEndDate =
-        selectedPlanPeriod === PLAN_PERIODS.yearly
+        selectedPlan.period === PLAN_PERIODS.yearly
           ? addYears(now, 1)
           : addMonths(now, 1);
       fragment = (
@@ -362,7 +395,7 @@ function ReviewPlanAndPayment({
       );
     } else {
       const nextEndDate =
-        selectedPlanPeriod === PLAN_PERIODS.yearly
+        selectedPlan.period === PLAN_PERIODS.yearly
           ? addYears(endDate, 1)
           : addMonths(endDate, 1);
       fragment = (
@@ -424,20 +457,20 @@ function ReviewPlanAndPayment({
             </Box>
             <Text>
               <Text>Plan name: </Text>
-              <Text weight={500}>{capitalize(selectedPlanName)}</Text>
+              <Text weight={500}>{selectedPlan.nickname}</Text>
             </Text>
             <Text>
               <Text>Price: </Text>
-              {periodWord === 'ANNUALLY' ? (
+              {selectedPlan.period === PLAN_PERIODS.yearly ? (
                 <>
                   <Text weight={500}>
-                    ${formatter.format(plan.monthlyCost * 12)}/year
+                    ${formatter.format(selectedPlan.monthlyCost * 12)}/year
                   </Text>{' '}
                   <Text color="dark-2">
                     <i>
                       ({isEstimation ? '~' : ''}$
                       {formatter.format(
-                        roundWithPrecision(plan.monthlyCost, 2),
+                        roundWithPrecision(selectedPlan.monthlyCost, 2),
                       )}
                       /month)
                     </i>
@@ -446,17 +479,24 @@ function ReviewPlanAndPayment({
               ) : (
                 <>
                   <Text weight={500}>
-                    ${formatter.format(plan.monthlyCost)}/month
+                    ${formatter.format(selectedPlan.monthlyCost)}/month
                   </Text>{' '}
                   <Text color="dark-2">
-                    <i>(${formatter.format(plan.monthlyCost * 12)}/year)</i>
+                    <i>
+                      (${formatter.format(selectedPlan.monthlyCost * 12)}/year)
+                    </i>
                   </Text>
                 </>
               )}
             </Text>
             <Text>
               <Text>Billing period: </Text>
-              <Text weight={500}>BILLED {periodWord}</Text>
+              <Text weight={500}>
+                BILLED{' '}
+                {selectedPlan.period === PLAN_PERIODS.yearly
+                  ? 'ANNUALLY'
+                  : 'MONTHLY'}
+              </Text>
             </Text>
             {fragment}
           </Box>
@@ -468,13 +508,13 @@ function ReviewPlanAndPayment({
           onChange={onConfirmedTermsAndConditionsChange}
         />
       </Box>
-      {activePlanId !== plan.id && (
+      {activePlanId !== selectedPlan.id && (
         <Box pad={{bottom: 'medium'}}>
           <i>
             <FormattedText
               id="settings.billing.disclaimer"
               defaultMessage={
-                isUpgrade(activePlanId, plan.id)
+                isUpgrade(activePlanId, selectedPlan.id)
                   ? // TODO: Josh to fix this copy when we make tier 2 available
                     'Upon clicking the button below, you will be invoiced immediately for. A new subscription for the new plan will be created at the same instant.'
                   : 'Your new subscription will be created to start at the end of your current subscription. You will be able to keep your current subscription, and you will only be charged for your new subscription once it starts.'
@@ -554,8 +594,6 @@ function StepBody({
   paymentType,
   plans,
   selectedPlan,
-  selectedPlanName,
-  selectedPlanPeriod,
   setCardState,
   setBankState,
   setConfirmedTermsAndConditions,
@@ -596,21 +634,14 @@ function StepBody({
   }
 
   if (currentStep === REVIEW_PLAN_AND_PAYMENT) {
-    const periodWord =
-      selectedPlanPeriod === PLAN_PERIODS.yearly ? 'ANNUALLY' : 'MONTHLY';
-    const plan = plans[`${selectedPlanName}_${selectedPlanPeriod}`];
-
     return (
       <ReviewPlanAndPayment
         activePlanId={
           cardState.paymentMethod || bankState.source ? activePlanId : null
         }
         selectedPlanId={selectedPlan.id}
-        selectedPlanPeriod={selectedPlanPeriod}
-        selectedPlanName={selectedPlanName}
-        plan={plan}
+        selectedPlan={selectedPlan}
         subscription={subscription}
-        periodWord={periodWord}
         confirmedTermsAndConditions={confirmedTermsAndConditions}
         onConfirmedTermsAndConditionsChange={setConfirmedTermsAndConditions}
         selectedPaymentType={paymentType}
@@ -665,7 +696,11 @@ function Checkout({
   const [selectedPlanPeriod, setSelectedPlanPeriod] = useState(
     defaultPlan.period,
   );
-  const selectedPlan = plans[`${selectedPlanName}_${selectedPlanPeriod}`];
+
+  const selectedPlan = R.values(plans).find(
+    ({period, tier}) =>
+      tier === selectedPlanName && period === selectedPlanPeriod,
+  );
 
   let initialPaymentType;
   if (paymentMethods && paymentMethods[0]) {
@@ -687,7 +722,6 @@ function Checkout({
     error: null,
     result: null,
   });
-  const fullPlanName = `${selectedPlanName}_${selectedPlanPeriod}`;
   const [cardState, setCardState] = useState({
     ...INITIAL_CARD_STATE,
     paymentMethod: paymentMethods && paymentMethods[0],
@@ -733,8 +767,8 @@ function Checkout({
       const result = await onCheckout({
         paymentType,
         data: paymentType === PAYMENT_TYPES.CARD ? cardState : bankState,
-        planName: fullPlanName,
-        plan: plans[fullPlanName],
+        planName: selectedPlan.nickname,
+        plan: selectedPlan,
       });
 
       setPaymentState({
@@ -752,10 +786,9 @@ function Checkout({
     bankState,
     cardState,
     confirmedTermsAndConditions,
-    fullPlanName,
     onCheckout,
     paymentType,
-    plans,
+    selectedPlan,
   ]);
 
   const currentStepIndex = allSteps.indexOf(currentStep);
@@ -793,7 +826,7 @@ function Checkout({
   if (currentStep === CHOOSE_PLAN) {
     const hasSelectedPlan = Boolean(selectedPlanName && selectedPlanPeriod);
     const isDifferentPlan =
-      !subscription || subscription.planId !== plans[fullPlanName].id;
+      !subscription || subscription.planId !== selectedPlan.id;
 
     canContinue = hasSelectedPlan && (isUnpaid || isDifferentPlan);
   } else if (currentStep === CHOOSE_PAYMENT_AND_FILL) {
@@ -830,15 +863,13 @@ function Checkout({
         paymentState={paymentState}
         paymentType={paymentType}
         plans={plans}
-        selectedPlanName={selectedPlanName}
-        selectedPlanPeriod={selectedPlanPeriod}
+        selectedPlan={selectedPlan}
+        setSelectedPlanName={setSelectedPlanName}
+        setSelectedPlanPeriod={setSelectedPlanPeriod}
         setCardState={setCardState}
         setBankState={setBankState}
         setConfirmedTermsAndConditions={setConfirmedTermsAndConditions}
         setPaymentType={setPaymentType}
-        selectedPlan={selectedPlan}
-        setSelectedPlanName={setSelectedPlanName}
-        setSelectedPlanPeriod={setSelectedPlanPeriod}
       />
       <Box
         border={{side: 'top', color: 'light-3'}}

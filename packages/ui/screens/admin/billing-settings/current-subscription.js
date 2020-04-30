@@ -3,7 +3,6 @@ import * as R from 'ramda';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import format from 'date-fns/format';
-import capitalize from 'lodash/capitalize';
 import {PLAN_PERIODS, STRIPE_PLAN_IDS} from '@datawallet/constants/ccpa';
 import FormattedText from '../../../components/formatted-text';
 import {
@@ -127,7 +126,7 @@ function Active({
   let scheduledPlan;
   if (scheduledSubscription) {
     scheduledPlan = R.values(plans).find(
-      ([, {id}]) => id === R.prop('planId', scheduledSubscription),
+      ({id}) => id === R.prop('planId', scheduledSubscription),
     );
   }
 
@@ -138,7 +137,7 @@ function Active({
           {scheduledSubscription && (
             <Box border={{side: 'bottom', color: 'light-3'}}>
               <SubscriptionRow
-                name={`${scheduledPlan.name} ${scheduledPlan.period}`}
+                name={scheduledPlan.nickname}
                 isActive={false}
                 startDate={new Date(subscription.currentPeriodEnd)}
                 cancelAtPeriodEnd={false}
@@ -278,10 +277,7 @@ function Active({
             (planPeriod === PLAN_PERIODS.monthly ? 1 : 12)
           }
           planName={currentPlan.nickname}
-          scheduledPlanName={scheduledPlan && capitalize(scheduledPlan.name)}
-          scheduledPlanPeriod={
-            scheduledPlan && capitalize(scheduledPlan.period)
-          }
+          scheduledPlanName={scheduledPlan && scheduledPlan.nickname}
           onConfirm={async () => {
             await onResumeAutoRenewal();
             setShowDiscardSubscriptionChangesModal(false);

@@ -5,7 +5,7 @@ import {storiesOf} from '@storybook/react';
 import BillingSettings from '@datawallet/ui/screens/admin/billing-settings';
 import Container from '@datawallet/ui/components/container';
 import {action} from '@storybook/addon-actions';
-import {STRIPE_PLAN_IDS} from '@datawallet/constants/ccpa';
+import {STRIPE_PLAN_IDS, PLAN_PERIODS} from '@datawallet/constants/ccpa';
 import theme from '../../../utils/theme';
 import StoryPaymentProvider from '../../../utils/story-payment-provider';
 
@@ -35,21 +35,39 @@ const currentPeriodEnd = new Date(
 ).toISOString();
 
 const plans = {
-  essentials_monthly: {
+  [STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY]: {
     id: STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY,
     monthlyCost: 650,
+    nickname: 'Essentials Monthly',
+    period: PLAN_PERIODS.monthly,
+    tier: 'essentials',
   },
-  essentials_yearly: {
+  [STRIPE_PLAN_IDS.ESSENTIALS_YEARLY]: {
     id: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
     monthlyCost: 625,
+    nickname: 'Essentials Yearly',
+    period: PLAN_PERIODS.yearly,
+    tier: 'essentials',
   },
-  professional_monthly: {
+  [STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY]: {
     id: STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
     monthlyCost: 1500,
+    nickname: 'Professional Monthly',
+    period: PLAN_PERIODS.monthly,
+    tier: 'professional',
   },
-  professional_yearly: {
+  [STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY]: {
     id: STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY,
     monthlyCost: 1250,
+    nickname: 'Professional Yearly',
+    period: PLAN_PERIODS.yearly,
+    tier: 'professional',
+  },
+  arbitrary_stripe_id: {
+    id: 'arbitrary_stripe_id',
+    monthlyCost: 4201337,
+    nickname: 'Enterprise Yearly',
+    period: PLAN_PERIODS.yearly,
   },
 };
 
@@ -306,6 +324,78 @@ storiesOf('Screens/Admin/Billing settings', module)
           plans={plans}
           subscription={{
             planId: STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
+            startDate,
+            currentPeriodEnd,
+            cancelAtPeriodEnd: false,
+          }}
+          sources={[
+            {
+              last4: '6969',
+              bankName: "Trustworthy Funds of 'Murica",
+            },
+          ]}
+          onCancelSubscriptionRenewal={action('onCancelSubscriptionRenewal')}
+          onResumeAutoRenewal={action('onResumeAutoRenewal')}
+          onUpdateSubscription={async ({paymentType, data, plan}) => {
+            action('onUpdateSubscription')({
+              paymentType,
+              data,
+              plan,
+            });
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            return {
+              id: '123456789',
+            };
+          }}
+        />
+      </RoutedContainer>
+    );
+  })
+  .add('Active Subscription (Professional) - Bank', () => {
+    return (
+      <RoutedContainer>
+        <BillingSettings
+          isUserAllowedToEdit
+          isUserAllowedToView
+          plans={plans}
+          subscription={{
+            planId: STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY,
+            startDate,
+            currentPeriodEnd,
+            cancelAtPeriodEnd: false,
+          }}
+          sources={[
+            {
+              last4: '6969',
+              bankName: "Trustworthy Funds of 'Murica",
+            },
+          ]}
+          onCancelSubscriptionRenewal={action('onCancelSubscriptionRenewal')}
+          onResumeAutoRenewal={action('onResumeAutoRenewal')}
+          onUpdateSubscription={async ({paymentType, data, plan}) => {
+            action('onUpdateSubscription')({
+              paymentType,
+              data,
+              plan,
+            });
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            return {
+              id: '123456789',
+            };
+          }}
+        />
+      </RoutedContainer>
+    );
+  })
+  .add('Active Subscription (Enterprise) - Bank', () => {
+    return (
+      <RoutedContainer>
+        <BillingSettings
+          isUserAllowedToEdit
+          isUserAllowedToView
+          plans={plans}
+          subscription={{
+            planId: 'arbitrary_stripe_id',
             startDate,
             currentPeriodEnd,
             cancelAtPeriodEnd: false,
