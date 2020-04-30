@@ -20,6 +20,11 @@ const promises = {};
  * @param {Request} args
  */
 export default async function fetch(url, args) {
+  if (!url) {
+    throw new Error(
+      `Missing url in fetch, params: ${JSON.stringify({url, args})}`,
+    );
+  }
   const trimmedUrl = url.charAt(0) === '/' ? url.substring(1) : url;
   let serviceUrl = ADMIN_SERVICE_URL;
   if (STRIPE_ROUTES.find(r => trimmedUrl.indexOf(r) === 0)) {
