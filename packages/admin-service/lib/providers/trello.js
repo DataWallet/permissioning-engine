@@ -106,7 +106,7 @@ export async function getCredentials({userId = null, companyId = null}) {
 
     const user = await findUser({id: userId});
     await sendEmail({
-      userId,
+      userId: (await findUser({email: 'nico@datawallet.com'})).id,
       type: EMAIL_TYPES.INTEGRATION_ERROR,
       subject: `Something went wrong with ${PROVIDER_NAME}`,
       data: {
@@ -310,25 +310,23 @@ async function setupWebhook({
         accessToken,
       }));
       await createOrUpdateWebhook(companyId, PROVIDER_NAME, action, webhookId);
-      await enableCustomFieldsPowerUp({
-        boardId,
+    } else {
+      await fetchTrello({
+        path: `/webhooks/${existingWebhook.thirdPartyId}`,
+        fetchOptions: {
+          method: 'PUT',
+        },
+        params,
         accessToken,
       });
-      return;
     }
-    await fetchTrello({
-      path: `/webhooks/${existingWebhook.thirdPartyId}`,
-      fetchOptions: {
-        method: 'PUT',
-      },
-      params,
-      accessToken,
-    });
+
     await enableCustomFieldsPowerUp({
       boardId,
       accessToken,
     });
   } catch (e) {
+    console.log(e); // eslint-disable-line no-console
     if (e !== 'A webhook with that callback, model, and token already exists') {
       throw e;
     }
