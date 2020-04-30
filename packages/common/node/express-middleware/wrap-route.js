@@ -3,7 +3,8 @@ export default function wrapRoute(routeMiddleware) {
     try {
       await routeMiddleware(req, res, next);
     } catch (err) {
-      res.json({
+      console.log(err); // eslint-disable-line no-console
+      res.status(500).json({
         err,
         code: 500,
       });
