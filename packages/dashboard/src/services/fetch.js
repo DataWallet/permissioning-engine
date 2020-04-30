@@ -26,7 +26,7 @@ export default async function fetch(url, args) {
     serviceUrl = STRIPE_SERVICE_URL;
   }
 
-  const path = `${args.path || 'GET'}::${serviceUrl}/${trimmedUrl}`;
+  const path = `${args.method || 'GET'}::${serviceUrl}/${trimmedUrl}`;
   try {
     if (!promises[path]) {
       promises[path] = window.fetch(`${serviceUrl}/${trimmedUrl}`, args);
