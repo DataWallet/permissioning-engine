@@ -1,6 +1,7 @@
 import React, {useState, useRef, useEffect} from 'react';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
+import * as R from 'ramda';
 import isMobilePhone from 'validator/lib/isMobilePhone';
 import isEmail from 'validator/lib/isEmail';
 import ReCAPTCHA from 'react-google-recaptcha';
@@ -18,7 +19,7 @@ function checkErrors(list, validate) {
 }
 
 function hasErrors(errors) {
-  return Object.values(errors).some(Boolean);
+  return R.values(errors).some(Boolean);
 }
 
 function isAddress(address) {
@@ -42,7 +43,7 @@ function validatePhone(phone) {
 
 function validateAddress(address) {
   const hasEverything = isAddress(address);
-  const hasNothing = Object.values(address).every(v => !v);
+  const hasNothing = R.values(address).every(v => !v);
 
   return hasEverything || hasNothing ? null : 'Address is missing fields';
 }
@@ -198,7 +199,7 @@ const RequestForm = ({
 
     setErrors(currentErrors);
 
-    if (!Object.values(currentErrors).some(hasErrors)) {
+    if (!R.values(currentErrors).some(hasErrors)) {
       setDisableSubmitButton(true);
       recaptchaRef.current.execute();
     }

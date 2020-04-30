@@ -48,6 +48,11 @@ export const BANNER_LOCATIONS = {
   WORLDWIDE: 'Worldwide',
 };
 
+export const PLAN_PERIODS = {
+  monthly: 'monthly',
+  yearly: 'yearly',
+};
+
 export const STRIPE_PLAN_IDS = {
   ESSENTIALS_MONTHLY:
     process.env.STRIPE_PLAN_ID_ESSENTIALS_MONTHLY || 'essentials_monthly',
@@ -67,19 +72,44 @@ export function getTierFromPlanId(planId) {
       STRIPE_PLAN_IDS.ESSENTIALS_YEARLY,
     ].includes(planId);
 
-  return isTierOne ? PLAN_IDS.TIER_1 : PLAN_IDS.TIER_2;
+  if (isTierOne) {
+    return PLAN_IDS.TIER_1;
+  }
+
+  const isTierTwo = [
+    STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY,
+    STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY,
+  ].includes(planId);
+
+  if (isTierTwo) {
+    return PLAN_IDS.TIER_2;
+  }
+
+  return PLAN_IDS.TIER_3;
 }
 
 export function isUpgrade(oldPlanId, newPlanId) {
   const oldTier = getTierFromPlanId(oldPlanId);
   const newTier = getTierFromPlanId(newPlanId);
 
-  return oldTier === PLAN_IDS.TIER_1 && newTier === PLAN_IDS.TIER_2;
+  if (oldTier === PLAN_IDS.TIER_2) {
+    return newTier === PLAN_IDS.TIER_3;
+  }
+  if (oldTier === PLAN_IDS.TIER_1) {
+    return newTier === PLAN_IDS.TIER_2 || newTier === PLAN_IDS.TIER_3;
+  }
+  return false;
 }
 
 export function isDowngrade(oldPlanId, newPlanId) {
   const oldTier = getTierFromPlanId(oldPlanId);
   const newTier = getTierFromPlanId(newPlanId);
 
-  return oldTier === PLAN_IDS.TIER_2 && newTier === PLAN_IDS.TIER_1;
+  if (oldTier === PLAN_IDS.TIER_2) {
+    return newTier === PLAN_IDS.TIER_1;
+  }
+  if (oldTier === PLAN_IDS.TIER_3) {
+    return newTier === PLAN_IDS.TIER_1 || newTier === PLAN_IDS.TIER_2;
+  }
+  return false;
 }

@@ -34,10 +34,10 @@ const CompanySettingsDiffBox = ({diff}) => {
         background={DIFF_BOX_TYPES[isNew ? ADDED : EDITED].color}
         gap="small"
       >
-        {Object.entries(COMPANY_SETTINGS_KEY_LABEL_MAP)
-          .filter(([key]) => key !== 'name') // name never changes
+        {Object.keys(COMPANY_SETTINGS_KEY_LABEL_MAP)
+          .filter(key => key !== 'name') // name never changes
           .map(
-            ([key, displayName]) =>
+            key =>
               !R.equals(
                 R.path(['original', key], diff),
                 R.path(['edit', key], diff),
@@ -48,7 +48,7 @@ const CompanySettingsDiffBox = ({diff}) => {
                   border={{side: 'bottom', color: 'dark-4'}}
                 >
                   <Text weight={500} color="dark-2">
-                    {displayName}
+                    {COMPANY_SETTINGS_KEY_LABEL_MAP[key]}
                   </Text>
                   {key === 'privacy' && (
                     <Text

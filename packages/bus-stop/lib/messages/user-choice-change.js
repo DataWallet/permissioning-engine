@@ -2,7 +2,7 @@ import schemaConfig from './utils/schema-config';
 import TOPICS from '../topics';
 import validatorFactory from './utils/validator-factory';
 
-const CHOOSABLE_TYPES = {
+export const CHOOSABLE_TYPES = {
   USE_CASE: 'use-case',
   BUSINESS_CATEGORY_SALE: 'business-category-sale',
 };

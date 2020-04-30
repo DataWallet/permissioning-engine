@@ -9,7 +9,6 @@ export default function CancelSubscriptionModal({
   onConfirm,
   endDate,
   planName,
-  planPeriod,
 }) {
   const [removing, setRemoving] = useState(false);
   return (
@@ -34,11 +33,10 @@ export default function CancelSubscriptionModal({
       renderBody={() => (
         <FormattedText
           id="cancel-subscription-modal-body"
-          defaultMessage="By canceling your renewal, you will lose access to **Datawallet Compliance {planName} {planPeriod}** starting {endDate}."
+          defaultMessage="By canceling your renewal, you will lose access to **Datawallet Compliance {planName}** starting {endDate}."
           values={{
             endDate,
             planName,
-            planPeriod,
           }}
           as={Markdown}
         />
@@ -54,5 +52,4 @@ CancelSubscriptionModal.propTypes = {
   onConfirm: PropTypes.func.isRequired,
   endDate: PropTypes.string.isRequired,
   planName: PropTypes.string.isRequired,
-  planPeriod: PropTypes.string.isRequired,
 };

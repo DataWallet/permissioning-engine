@@ -151,7 +151,7 @@ function CardForm({elements, stripe, onChange, cardState}) {
     onChange,
   ]);
 
-  const ready = Object.values(readyElements).every(Boolean);
+  const ready = R.values(readyElements).every(Boolean);
 
   return (
     <div style={{position: 'relative'}}>

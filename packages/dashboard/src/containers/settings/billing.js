@@ -14,7 +14,7 @@ import Checkout, {
   PAYMENT_SCREEN,
   PAYMENT_TYPES,
 } from '@datawallet/ui/components/dashboard/checkout';
-import {STRIPE_PLAN_IDS} from '@datawallet/constants/ccpa';
+import {STRIPE_PLAN_IDS, PLAN_PERIODS} from '@datawallet/constants/ccpa';
 import usePrevious from '@datawallet/ui/hooks/use-previous';
 import Authentication from '../../state/authentication';
 import User from '../../state/user';
@@ -71,7 +71,19 @@ function Billing({presentation, onClose}) {
     if (!plans) {
       return;
     }
-    setPlansById(byId(plans));
+
+    setPlansById(
+      byId(
+        plans.map(plan => ({
+          ...plan,
+          period:
+            plan.interval === 'month'
+              ? PLAN_PERIODS.monthly
+              : PLAN_PERIODS.yearly,
+          monthlyCost: plan.amount / 100 / (plan.interval === 'month' ? 1 : 12),
+        })),
+      ),
+    );
   }, [plans]);
 
   useEffect(() => {
@@ -95,7 +107,9 @@ function Billing({presentation, onClose}) {
 
   const waitAndFetch = useCallback(
     async (timer = 6000) => {
-      await sleep(timer);
+      if (timer) {
+        await sleep(timer);
+      }
 
       await Promise.all([
         fetchSubscription(),
@@ -176,7 +190,8 @@ function Billing({presentation, onClose}) {
     });
 
     if (!res.ok) {
-      throw new Error((await res.json()).error);
+      const err = (await res.json()).error;
+      throw new Error(err);
     }
 
     await waitAndFetch(0);
@@ -188,41 +203,30 @@ function Billing({presentation, onClose}) {
     });
 
     if (!res.ok) {
-      throw new Error((await res.json()).error);
+      const err = (await res.json()).error;
+      throw new Error(err);
     }
 
     await waitAndFetch(0);
   }, [fetch, waitAndFetch]);
 
-  const essentialsMonthly = plansById
-    ? plansById[STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY]
-    : {};
-  const essentialsYearly = plansById
-    ? plansById[STRIPE_PLAN_IDS.ESSENTIALS_YEARLY]
-    : {};
-  const professionalMonthly = plansById
-    ? plansById[STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY]
-    : {};
-  const professionalYearly = plansById
-    ? plansById[STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY]
-    : {};
-
   const uiPlans = plansById && {
-    essentials_monthly: {
-      id: essentialsMonthly.id,
-      monthlyCost: essentialsMonthly.amount / 100,
+    ...plansById,
+    [STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY]: {
+      ...plansById[STRIPE_PLAN_IDS.ESSENTIALS_MONTHLY],
+      tier: 'essentials',
     },
-    essentials_yearly: {
-      id: essentialsYearly.id,
-      monthlyCost: essentialsYearly.amount / 100 / 12,
+    [STRIPE_PLAN_IDS.ESSENTIALS_YEARLY]: {
+      ...plansById[STRIPE_PLAN_IDS.ESSENTIALS_YEARLY],
+      tier: 'essentials',
     },
-    professional_monthly: {
-      id: professionalMonthly.id,
-      monthlyCost: professionalMonthly.amount / 100,
+    [STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY]: {
+      ...plansById[STRIPE_PLAN_IDS.PROFESSIONAL_MONTHLY],
+      tier: 'professional',
     },
-    professional_yearly: {
-      id: professionalYearly.id,
-      monthlyCost: professionalYearly.amount / 100 / 12,
+    [STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY]: {
+      ...plansById[STRIPE_PLAN_IDS.PROFESSIONAL_YEARLY],
+      tier: 'professional',
     },
   };
 

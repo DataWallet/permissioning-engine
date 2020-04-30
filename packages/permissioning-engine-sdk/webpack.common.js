@@ -27,14 +27,38 @@ module.exports = {
             loader: 'babel-loader',
             options: {
               cacheDirectory: true,
-              presets: ['@babel/preset-env', '@babel/react'],
+              presets: [
+                [
+                  '@babel/preset-env',
+                  {
+                    useBuiltIns: 'usage',
+                    corejs: {version: 3, proposals: true},
+                    targets: '> 0.25%, not dead',
+                    modules: false,
+                  },
+                ],
+                '@babel/react',
+              ],
               plugins: [
                 '@babel/proposal-class-properties',
                 '@babel/plugin-proposal-object-rest-spread',
                 '@babel/plugin-syntax-dynamic-import',
                 'macros',
                 'babel-plugin-preval',
-              ],
+                [
+                  '@babel/plugin-transform-runtime',
+                  {
+                    corejs: 3,
+                  },
+                ],
+                [
+                  'babel-plugin-styled-components',
+                  {
+                    pure: true,
+                  },
+                ],
+                'babel-plugin-ramda',
+              ].filter(Boolean),
             },
           },
         ],

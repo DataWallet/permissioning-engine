@@ -1,5 +1,6 @@
 import React, {forwardRef} from 'react';
 import styled from 'styled-components';
+import * as R from 'ramda';
 import {Box} from 'grommet';
 import PropTypes from 'prop-types';
 
@@ -77,7 +78,7 @@ const IdentityForm = ({identity, errors, setIdentity}) => {
                 onChange={changeIdentity('lastName')}
               />
             </FieldGroup>
-            {Object.values(errors).some(Boolean) && (
+            {R.values(errors).some(Boolean) && (
               <Box pad={{left: 'small'}}>
                 <FormattedText id="identity.error" color="alert" />
               </Box>

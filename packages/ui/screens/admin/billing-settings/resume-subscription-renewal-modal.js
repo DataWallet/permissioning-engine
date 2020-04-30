@@ -11,7 +11,6 @@ export default function ResumeSubscriptionRenewalModal({
   endDate,
   price,
   planName,
-  planPeriod,
 }) {
   const [resuming, setResuming] = useState(false);
   return (
@@ -36,12 +35,11 @@ export default function ResumeSubscriptionRenewalModal({
         <FormattedText
           id="resume-subscription-renewal-modal-body"
           // eslint-disable-next-line no-template-curly-in-string
-          defaultMessage="By resuming your subscription renewal, you will be billed for **Datawallet Compliance {planName} {planPeriod}** on {endDate} for ${price}."
+          defaultMessage="By resuming your subscription renewal, you will be billed for **Datawallet Compliance {planName}** on {endDate} for ${price}."
           values={{
             endDate,
             price: formatter.format(price),
             planName,
-            planPeriod,
           }}
           as={Markdown}
         />
@@ -58,5 +56,4 @@ ResumeSubscriptionRenewalModal.propTypes = {
   endDate: PropTypes.string.isRequired,
   price: PropTypes.number.isRequired,
   planName: PropTypes.string.isRequired,
-  planPeriod: PropTypes.string.isRequired,
 };

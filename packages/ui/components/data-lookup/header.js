@@ -1,5 +1,6 @@
 import React from 'react';
 import {Box} from 'grommet';
+import * as R from 'ramda';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 import {oneOf, string} from 'prop-types';
 
@@ -40,7 +41,7 @@ const Header = ({requestType, privacyUrl}) => {
 };
 
 Header.propTypes = {
-  requestType: oneOf(Object.values(ACTIONS)).isRequired,
+  requestType: oneOf(R.values(ACTIONS)).isRequired,
   privacyUrl: string.isRequired,
 };
 

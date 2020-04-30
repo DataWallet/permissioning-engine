@@ -85,12 +85,27 @@ export default function DataObjectForm({
           border={{side: 'bottom', color: 'light-2'}}
           pad={{horizontal: 'large', top: 'large', bottom: 'medium'}}
         >
-          <FormattedText
-            id={`data-object-form.title-${id ? 'edit' : 'create'}`}
-            defaultMessage={id ? 'Edit Data Object' : 'New Data Object'}
-            size="xxlarge"
-            weight={500}
-          />
+          <Box>
+            <FormattedText
+              id={`data-object-form.title-${id ? 'edit' : 'create'}`}
+              defaultMessage={id ? 'Edit Data Object' : 'New Data Object'}
+              size="large"
+              weight={500}
+            />
+          </Box>
+          <Box direction="row" justify="end" align="center" gap="small">
+            <Button
+              onClick={onClick}
+              outline
+              label={
+                <FormattedText
+                  id="category-form.cancelBtn"
+                  color="dark-4"
+                  defaultMessage="Cancel"
+                />
+              }
+            />
+          </Box>
           <Button
             disabled={!title}
             onClick={onClick}

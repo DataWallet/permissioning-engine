@@ -75,9 +75,12 @@ export const PopoverMenu = ({
 
   useEffect(() => {
     if (menuOpen && menuRef.current) {
-      const {x, y} = menuRef.current.getBoundingClientRect();
+      const {x, y, width: menuWidth} = menuRef.current.getBoundingClientRect();
       menuRef.current.style.top = `${y}px`;
-      menuRef.current.style.left = `${x}px`;
+      menuRef.current.style.left = `${Math.min(
+        window.innerWidth - menuWidth - 8, // 8px padding
+        x,
+      )}px`;
       menuRef.current.style.position = 'fixed';
       menuRef.current.style.transform = 'none';
       menuRef.current.style['-ms-transform'] = 'none';
