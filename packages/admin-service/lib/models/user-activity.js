@@ -404,7 +404,8 @@ export async function createRequest({
  *  userId: string,
  *  companyId: string,
  *  correlationId: string,
- *  useCaseId: string,
+ *  choosableId: string,
+ *  choosableType: string,
  *  optIn: boolean,
  *  metadata?: {[x: string]: string},
  *  txHash: string
@@ -414,7 +415,8 @@ export async function createChoice({
   userId,
   companyId,
   correlationId,
-  useCaseId,
+  choosableId,
+  choosableType,
   optIn,
   metadata = {},
   txHash,
@@ -424,13 +426,17 @@ export async function createChoice({
     userId,
     companyId,
     correlationId,
-    useCaseId,
+    useCaseId: choosableId,
     optIn,
-    metadata,
+    metadata: {
+      ...metadata,
+      type: choosableType,
+    },
     txHash,
     createdAt: date,
     updatedAt: date,
   });
+
   const result = await query(queryString, values);
   return customerChoice(result.rows[0]);
 }
