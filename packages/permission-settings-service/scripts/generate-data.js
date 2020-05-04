@@ -169,14 +169,17 @@ async function generateCompany() {
 
     await write('INSERT INTO choices(');
     await write(
-      ['company_id', 'user_id', 'use_case_public_id', 'is_opted_in'].join(', '),
+      ['company_id', 'user_id', 'choosable_public_id', 'is_opted_in'].join(
+        ', ',
+      ),
     );
     await write(') VALUES');
     for (let j = 0; j < NUM_CHOICES_PER_USER; j += 1) {
       const fields = {
         company_id: `'${companyId}'`,
         user_id: `'${userId}'`,
-        use_case_public_id: `'${randomArrayElement(useCasePublicIds)}'`,
+        choosable_type_id: 'use_case',
+        choosable_public_id: `'${randomArrayElement(useCasePublicIds)}'`,
         is_opted_in: randomBool(),
       };
 

@@ -164,7 +164,7 @@ export async function getChoicesByUserIdAndUseCasePublicId(
       [useCasePublicIds],
       {startAfter: 1},
     )}
-    ORDER BY c.use_case_public_id, c.created_at DESC
+    ORDER BY c.choosable_public_id, c.created_at DESC
     `,
     [userId].concat(useCasePublicIds),
   );
