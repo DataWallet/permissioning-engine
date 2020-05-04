@@ -23,7 +23,7 @@ function isDraft(useCase, publishedUseCases) {
     ...published,
     dataPointGroups: published.dataPointGroups.map(x => x.id).sort(),
   };
-  const is = R.not(R.equals(R.omit(['isDraft'], a), b));
+  const is = R.not(R.equals(R.omit(['isDraft'], a), R.omit(['isDraft'], b)));
   return is;
 }
 

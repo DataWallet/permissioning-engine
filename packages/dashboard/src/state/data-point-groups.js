@@ -20,7 +20,7 @@ function isDraft(dpg, publishedDpgs) {
   const result = R.not(
     R.equals(
       R.omit(['dataSources', 'isDraft'], dpg),
-      R.omit(['dataSources'], published),
+      R.omit(['dataSources', 'isDraft'], published),
     ),
   );
   return result;

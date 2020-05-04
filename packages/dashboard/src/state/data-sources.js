@@ -16,7 +16,9 @@ function isDraft(dpg, publishedDs) {
     return true;
   }
 
-  return R.not(R.equals(R.omit(['isDraft'], dpg), published));
+  return R.not(
+    R.equals(R.omit(['isDraft'], dpg), R.omit(['isDraft'], published)),
+  );
 }
 
 export function useDataSources() {

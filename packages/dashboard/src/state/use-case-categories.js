@@ -18,7 +18,12 @@ function isDraft(useCaseCategory, publishedUseCaseCategories) {
     return true;
   }
 
-  return R.not(R.equals(R.omit(['isDraft'], useCaseCategory), published));
+  return R.not(
+    R.equals(
+      R.omit(['isDraft'], useCaseCategory),
+      R.omit(['isDraft'], published),
+    ),
+  );
 }
 
 export function useUseCaseCategory() {

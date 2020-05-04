@@ -155,22 +155,22 @@ export default function() {
           downloading: downloadMap[a.id] === true,
           downloadError: downloadMap[a.id],
           txDetailsParams: {
-            blockChainId: a.txDetails.sender,
-            blockChainMessage: a.txDetails.msg,
-            blockChainMessageParams: Object.entries(
-              a.txDetails.params || {},
-            ).map(([name, value]) => ({
-              description: makeDescription({
+            blockChainId: a.txDetails && a.txDetails.sender,
+            blockChainMessage: a.txDetails && a.txDetails.msg,
+            blockChainMessageParams:
+              a.txDetails &&
+              Object.entries(a.txDetails.params || {}).map(([name, value]) => ({
+                description: makeDescription({
+                  name,
+                  activity: a,
+                  companyName: (publicData || {}).name,
+                }),
                 name,
-                activity: a,
-                companyName: (publicData || {}).name,
-              }),
-              name,
-              value: Array.isArray(value) ? `[${value.join(', ')}]` : value,
-            })),
-            blockNumber: a.txDetails.blockNumber,
+                value: Array.isArray(value) ? `[${value.join(', ')}]` : value,
+              })),
+            blockNumber: a.txDetails && a.txDetails.blockNumber,
             date: a.date,
-            transactionHash: a.txDetails.hash,
+            transactionHash: a.txDetails && a.txDetails.hash,
           },
         }))}
     />
