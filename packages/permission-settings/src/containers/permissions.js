@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import * as R from 'ramda';
 import ManageData from '@datawallet/ui/screens/manage-data';
 import Content from '@datawallet/ui/components/permissioning-app/content';
-import DataRow from '@datawallet/ui/components/permissioning-app/data-row';
+// import DataRow from '@datawallet/ui/components/permissioning-app/data-row';
 import {Link} from 'react-router-dom';
 import {Box, Heading} from 'grommet';
 import ConfirmModal from '@datawallet/ui/modals/confirm';
@@ -45,7 +45,7 @@ function ManageDataDisplay() {
   } = DataPointGroups.useContainer();
 
   const {
-    businessCategories,
+    // businessCategories,
     fetch: fetchBusinessCategories,
   } = BusinessCategories.useContainer();
 
@@ -95,31 +95,31 @@ function ManageDataDisplay() {
 
   const additionalItems = [];
 
-  if (businessCategories.share.length > 0) {
-    additionalItems.push(
-      <DataRow
-        key="shares"
-        name="Service providers"
-        description="We share your data with our service providers and partners to improve our service to you. You can opt-out of this at any time."
-        id="shares"
-        linkURL="/business-categories/share"
-        isLast={false}
-      />,
-    );
-  }
+  // if (businessCategories.share.length > 0) {
+  //   additionalItems.push(
+  //     <DataRow
+  //       key="shares"
+  //       name="Service providers"
+  //       description="We share your data with our service providers and partners to improve our service to you. You can opt-out of this at any time."
+  //       id="shares"
+  //       linkURL="/business-categories/share"
+  //       isLast={false}
+  //     />,
+  //   );
+  // }
 
-  if (businessCategories.sale.length > 0) {
-    additionalItems.push(
-      <DataRow
-        key="buyers"
-        name="Sale of data"
-        description="We sometimes sell anonymized and personal data to certain trusted organizations and partners. You can opt-out of this at any time."
-        id="buyers"
-        linkURL="/business-categories/sale"
-        isLast={false}
-      />,
-    );
-  }
+  // if (businessCategories.sale.length > 0) {
+  //   additionalItems.push(
+  //     <DataRow
+  //       key="buyers"
+  //       name="Sale of data"
+  //       description="We sometimes sell anonymized and personal data to certain trusted organizations and partners. You can opt-out of this at any time."
+  //       id="buyers"
+  //       linkURL="/business-categories/sale"
+  //       isLast={false}
+  //     />,
+  //   );
+  // }
 
   return (
     <>

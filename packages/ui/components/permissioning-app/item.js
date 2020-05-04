@@ -250,7 +250,7 @@ const Item = ({
               align="center"
               justify="center"
               flex={{shrink: 0}}
-              background="light-1"
+              background="light-2"
               round="medium"
               margin={{top: 'small'}}
             >
