@@ -117,6 +117,11 @@ export function SyncPermissionsForm({
           weight={500}
           margin={{bottom: 'small'}}
         />
+        <FormattedText
+          id="hubspot-sync.hubspot-column-subtitle"
+          defaultMessage="You may either select an existing column or start typing the name of a new column."
+          margin={{bottom: 'small'}}
+        />
         <Select
           isCreatable
           isSearchable
@@ -170,7 +175,6 @@ export const SyncPermissions = withRouter(({synced, history, onDelete}) => {
   return (
     <Box pad={{top: 'large'}}>
       <Configure
-        locked
         plain
         configBoxId="hubspot-sync"
         data={synced}
@@ -184,7 +188,7 @@ export const SyncPermissions = withRouter(({synced, history, onDelete}) => {
         )}
         onDataEditClick={({id}) =>
           history.push(
-            `/integrations/permissions/hubspot/sync/permission/${id}`,
+            `/settings/integrations/permissions/hubspot/sync/permission/${id}`,
           )
         }
         onDataDeleteClick={({id}) => onDelete(id)}

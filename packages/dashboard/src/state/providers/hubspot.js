@@ -1,4 +1,5 @@
 import {useState, useEffect, useCallback, useMemo} from 'react';
+import * as R from 'ramda';
 import {createContainer} from 'unstated-next';
 import nanoid from 'nanoid';
 import get from 'lodash/get';
@@ -12,12 +13,16 @@ import UseCases from '../use-cases';
 
 function hasChanged(apiSettings, synced) {
   const apiSynced = get(apiSettings, 'hubspot.permissions.synced', {});
-  const keys = Object.keys({...apiSynced, ...synced});
-
-  return keys.some(key => apiSynced[key] !== synced[key]);
+  return !R.equals(apiSynced, synced);
 }
 
-function useSyncedDetails(synced, useCases, hubspotProps, customProps) {
+function useSyncedDetails(
+  synced,
+  apiSynced,
+  useCases,
+  hubspotProps,
+  customProps,
+) {
   return useMemo(() => {
     if (!useCases) return {};
 
@@ -40,11 +45,12 @@ function useSyncedDetails(synced, useCases, hubspotProps, customProps) {
         useCase,
         name: `${useCaseDetail.title}`,
         description: `= ${columnDetail.label} on hubspot`,
+        isDraft: !R.equals(R.prop([id], apiSynced), R.prop([id], synced)),
       };
     });
 
     return details;
-  }, [synced, useCases, hubspotProps, customProps]);
+  }, [useCases, synced, hubspotProps, customProps, apiSynced]);
 }
 
 function useHubspotOptions(hubspotProps, customProps) {
@@ -81,9 +87,11 @@ export function useHubspot() {
   const [hubspotProps, setHubspotProps] = useState([]);
   const [customProps, setCustomProps] = useState([]);
 
+  const apiSynced = get(apiSettings, 'hubspot.permissions.synced');
+
   useEffect(() => {
-    setSynced(get(apiSettings, 'hubspot.permissions.synced', {}));
-  }, [apiSettings]);
+    setSynced(R.mergeRight(apiSynced || {}));
+  }, [apiSynced]);
 
   const fetchHubspotProps = useCallback(async () => {
     const response = await fetch(`/integrations/hubspot/properties`);
@@ -116,24 +124,17 @@ export function useHubspot() {
     setHubspotProps([...customProps, ...hubspotProps]);
   }, [saveApiSettings, removeApiSettings, synced, hubspotProps, customProps]);
 
-  const onSubmitSynced = useCallback(
-    (useCase, hubspotProp, id = nanoid(6)) => {
-      setSynced({
-        ...synced,
+  const onSubmitSynced = useCallback((useCase, hubspotProp, id = nanoid(6)) => {
+    setSynced(
+      R.mergeLeft({
         [id]: [useCase, hubspotProp],
-      });
-    },
-    [synced],
-  );
+      }),
+    );
+  }, []);
 
-  const onDeleteSynced = useCallback(
-    id => {
-      const newSynced = {...synced};
-      delete newSynced[id];
-      setSynced(newSynced);
-    },
-    [synced],
-  );
+  const onDeleteSynced = useCallback(id => {
+    setSynced(R.omit([id]));
+  }, []);
 
   const onCreateProp = useCallback(
     label => {
@@ -150,7 +151,7 @@ export function useHubspot() {
   );
 
   return {
-    synced: useSyncedDetails(synced, allUseCases, hubspotProps, customProps), // prettier-ignore
+    synced: useSyncedDetails(synced, apiSynced, allUseCases, hubspotProps, customProps), // prettier-ignore
     useCases: useUseCaseOptions(allUseCases),
     hubspotProps: useHubspotOptions(hubspotProps, customProps),
     apiSettings: apiSettings.hubspot,
