@@ -109,5 +109,5 @@
     "webpack-log": "^3.0.1",
     "webpack-merge": "^4.2.2"
   },
-  "version": "4.2.21"
+  "version": "4.2.22"
 }
