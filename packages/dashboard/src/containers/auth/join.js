@@ -71,12 +71,16 @@ export default function Join() {
         try {
           setInfo(await getInfoWithToken(inviteToken));
         } catch (e) {
+          notify({
+            message:
+              "This code didn't match anyone, did you already create an account?",
+          });
           redirect('/login');
         }
       }
     }
     fetchEmail();
-  }, [redirect, inviteToken, getInfoWithToken, info.email]);
+  }, [redirect, inviteToken, getInfoWithToken, info.email, info, notify]);
 
   return (
     <JoinScreen

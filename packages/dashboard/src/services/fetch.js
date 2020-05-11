@@ -19,7 +19,7 @@ const promises = {};
  * @param {string} url
  * @param {Request} args
  */
-export default async function fetch(url, args) {
+export default async function fetch(url, args = {method: 'GET'}) {
   if (!url) {
     throw new Error(
       `Missing url in fetch, params: ${JSON.stringify({url, args})}`,
