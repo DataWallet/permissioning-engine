@@ -73,7 +73,7 @@ export const ONBOARDING_DATA_REQUESTS_STEP = {
     <ContentBox text="You can choose to use our pre-configured Trello boards (recommended), or to use our Data Request Webhooks to set up your own integration into another ticket/task management software." />
   ),
   className: 'data-requests',
-  redirect: '/integrations',
+  redirect: '/settings/integrations',
 };
 export const ONBOARDING_CONNECT_TRELLO_STEP = {
   selector: '.trello-connect',
