@@ -188,9 +188,9 @@ export default function Layout({
                   children: [
                     {
                       to: '/settings/company',
-                      textId: 'menu.configure',
+                      textId: 'menu.settings',
                       textDefault: 'Settings',
-                      className: ONBOARDING_INTEGRATIONS_STEP.className,
+                      className: ONBOARDING_SETTINGS_STEP.className,
                     },
                     {
                       to: '/settings/integrations',
@@ -254,6 +254,21 @@ export default function Layout({
                 items={checklistItems}
               />
               <Box direction="end" justify="end" height="100%">
+                <Box border={{side: 'vertical', color: 'light-1'}} pad="medium">
+                  <ExternalLink
+                    href="#"
+                    onClick={e => {
+                      e.preventDefault();
+                      startTour();
+                    }}
+                  >
+                    <FormattedText
+                      id="layout.docs-btn"
+                      defaultMessage="Take the tour"
+                      size="small"
+                    />
+                  </ExternalLink>
+                </Box>
                 <Box border={{side: 'vertical', color: 'light-1'}} pad="medium">
                   <ExternalLink href="mailto:support@datawallet.com">
                     <FormattedText

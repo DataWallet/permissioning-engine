@@ -93,7 +93,11 @@ function MenuItem({
       )}
       {children.length > 0 && (
         <Box direction="row">
-          <MenuLink className={className} key={textId} to={to}>
+          <MenuLink
+            className={nestedPathActive ? null : className}
+            key={textId}
+            to={to}
+          >
             <Box margin={{right: '10px'}}>
               <Icon color="light-3" />
             </Box>
@@ -113,7 +117,7 @@ function MenuItem({
             <Box>
               {children &&
                 children.map(c => (
-                  <MenuLink to={c.to}>
+                  <MenuLink className={c.className} key={c.textId} to={c.to}>
                     <FormattedText
                       margin={{vertical: 'xsmall'}}
                       id={c.textId}

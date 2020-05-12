@@ -813,6 +813,24 @@ exports[`Storyshots Components/Dashboard/Checklist Already done 1`] = `
                 >
                   <a
                     className="sc-dVhcbM dHPJBG"
+                    href="https://#"
+                    onClick={[Function]}
+                    rel="noreferrer noopener"
+                    target="_blank"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 gNZQxf"
+                      size="small"
+                    >
+                      Take the tour
+                    </span>
+                  </a>
+                </div>
+                <div
+                  className="StyledBox-sc-13pk1d4-0 grdzSt"
+                >
+                  <a
+                    className="sc-dVhcbM dHPJBG"
                     href="mailto:support@datawallet.com"
                     rel="noreferrer noopener"
                     target="_blank"
@@ -1196,7 +1214,7 @@ exports[`Storyshots Components/Dashboard/Checklist In progress 1`] = `
                   style={
                     Object {
                       "position": "absolute",
-                      "right": "180px",
+                      "right": "320px",
                       "top": "7px",
                       "zIndex": 10,
                     }
@@ -1439,6 +1457,24 @@ exports[`Storyshots Components/Dashboard/Checklist In progress 1`] = `
               <div
                 className="StyledBox-sc-13pk1d4-0 fabNCO"
               >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 grdzSt"
+                >
+                  <a
+                    className="sc-dVhcbM dHPJBG"
+                    href="https://#"
+                    onClick={[Function]}
+                    rel="noreferrer noopener"
+                    target="_blank"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 gNZQxf"
+                      size="small"
+                    >
+                      Take the tour
+                    </span>
+                  </a>
+                </div>
                 <div
                   className="StyledBox-sc-13pk1d4-0 grdzSt"
                 >
@@ -1827,7 +1863,7 @@ exports[`Storyshots Components/Dashboard/Checklist Initial 1`] = `
                   style={
                     Object {
                       "position": "absolute",
-                      "right": "180px",
+                      "right": "320px",
                       "top": "7px",
                       "zIndex": 10,
                     }
@@ -2032,6 +2068,24 @@ exports[`Storyshots Components/Dashboard/Checklist Initial 1`] = `
               <div
                 className="StyledBox-sc-13pk1d4-0 fabNCO"
               >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 grdzSt"
+                >
+                  <a
+                    className="sc-dVhcbM dHPJBG"
+                    href="https://#"
+                    onClick={[Function]}
+                    rel="noreferrer noopener"
+                    target="_blank"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 gNZQxf"
+                      size="small"
+                    >
+                      Take the tour
+                    </span>
+                  </a>
+                </div>
                 <div
                   className="StyledBox-sc-13pk1d4-0 grdzSt"
                 >
@@ -4838,7 +4892,7 @@ exports[`Storyshots Components/Dashboard/Menu Tier 1 1`] = `
                 >
                   <a
                     aria-current="page"
-                    className="sc-cMljjf ekeyFx settings-menu active"
+                    className="sc-cMljjf ekeyFx active"
                     href="/settings"
                     onClick={[Function]}
                     style={Object {}}
@@ -4859,7 +4913,7 @@ exports[`Storyshots Components/Dashboard/Menu Tier 1 1`] = `
                   >
                     <a
                       aria-current={null}
-                      className="sc-cMljjf ekeyFx"
+                      className="sc-cMljjf ekeyFx settings-menu"
                       href="/settings/company"
                       onClick={[Function]}
                     >
@@ -4871,7 +4925,7 @@ exports[`Storyshots Components/Dashboard/Menu Tier 1 1`] = `
                     </a>
                     <a
                       aria-current={null}
-                      className="sc-cMljjf ekeyFx"
+                      className="sc-cMljjf ekeyFx integrations"
                       href="/settings/integrations"
                       onClick={[Function]}
                     >
@@ -4959,6 +5013,24 @@ exports[`Storyshots Components/Dashboard/Menu Tier 1 1`] = `
               <div
                 className="StyledBox-sc-13pk1d4-0 fabNCO"
               >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 grdzSt"
+                >
+                  <a
+                    className="sc-dVhcbM dHPJBG"
+                    href="https://#"
+                    onClick={[Function]}
+                    rel="noreferrer noopener"
+                    target="_blank"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 gNZQxf"
+                      size="small"
+                    >
+                      Take the tour
+                    </span>
+                  </a>
+                </div>
                 <div
                   className="StyledBox-sc-13pk1d4-0 grdzSt"
                 >
@@ -5277,7 +5349,7 @@ exports[`Storyshots Components/Dashboard/Menu Tier 2 1`] = `
                 >
                   <a
                     aria-current="page"
-                    className="sc-cMljjf ekeyFx settings-menu active"
+                    className="sc-cMljjf ekeyFx active"
                     href="/settings"
                     onClick={[Function]}
                     style={Object {}}
@@ -5298,7 +5370,7 @@ exports[`Storyshots Components/Dashboard/Menu Tier 2 1`] = `
                   >
                     <a
                       aria-current={null}
-                      className="sc-cMljjf ekeyFx"
+                      className="sc-cMljjf ekeyFx settings-menu"
                       href="/settings/company"
                       onClick={[Function]}
                     >
@@ -5310,7 +5382,7 @@ exports[`Storyshots Components/Dashboard/Menu Tier 2 1`] = `
                     </a>
                     <a
                       aria-current={null}
-                      className="sc-cMljjf ekeyFx"
+                      className="sc-cMljjf ekeyFx integrations"
                       href="/settings/integrations"
                       onClick={[Function]}
                     >
@@ -5398,6 +5470,24 @@ exports[`Storyshots Components/Dashboard/Menu Tier 2 1`] = `
               <div
                 className="StyledBox-sc-13pk1d4-0 fabNCO"
               >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 grdzSt"
+                >
+                  <a
+                    className="sc-dVhcbM dHPJBG"
+                    href="https://#"
+                    onClick={[Function]}
+                    rel="noreferrer noopener"
+                    target="_blank"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 gNZQxf"
+                      size="small"
+                    >
+                      Take the tour
+                    </span>
+                  </a>
+                </div>
                 <div
                   className="StyledBox-sc-13pk1d4-0 grdzSt"
                 >

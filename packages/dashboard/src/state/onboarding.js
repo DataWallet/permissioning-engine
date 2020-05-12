@@ -68,7 +68,10 @@ export function useOnboarding() {
   const prevStep = () => {
     const prev = onBoardingStep - 1;
     setOnBoardingStep(prev);
-    if (ONBOARDING_STEPS[prev].redirect) {
+    if (
+      ONBOARDING_STEPS[prev].redirect &&
+      pathname !== ONBOARDING_STEPS[prev].redirect
+    ) {
       setTourOpen(false);
       redirect(ONBOARDING_STEPS[prev].redirect);
       setTimeout(() => setTourOpen(true), ONBOARDING_DELAY);
@@ -109,7 +112,10 @@ export function useOnboarding() {
       return endTour();
     }
     setOnBoardingStep(next);
-    if (ONBOARDING_STEPS[next].redirect) {
+    if (
+      ONBOARDING_STEPS[next].redirect &&
+      pathname !== ONBOARDING_STEPS[next].redirect
+    ) {
       setTourOpen(false);
       redirect(ONBOARDING_STEPS[next].redirect);
       setTimeout(() => setTourOpen(true), ONBOARDING_DELAY);
