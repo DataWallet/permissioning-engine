@@ -6,6 +6,7 @@ import {
   WELL_KNOWN_COMPANY_URLS,
   BRAND_S3_BUCKET,
   ADMIN_SERVICE_URL,
+  DASHBOARD_FRONT_END_URL,
 } from '@datawallet/constants/urls';
 import {BANNER_LOCATIONS} from '@datawallet/constants/ccpa';
 import fetch from 'isomorphic-fetch';
@@ -166,6 +167,14 @@ function config(_companyId) {
 
   companyId = _companyId;
   console.log(`[${NAMESPACE}][info]: CONFIG_SDK_SUCCESS`, companyId);
+
+  if (window.location.href.indexOf(DASHBOARD_FRONT_END_URL) === 0) {
+    console.log(
+      `[${NAMESPACE}][info]: INSERT_BANNER_SKIP (reason: tour)`,
+      companyId,
+    );
+    return;
+  }
 
   insertCookieBannerScript()
     .then(() => {
