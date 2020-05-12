@@ -34,14 +34,7 @@ const StyledBox = styled(Box)`
 let closedDuringCurrentSession = false;
 
 export default function Checklist({items, company, companyApiSettings}) {
-  const isLoaded = Boolean(
-    Object.keys(companyApiSettings).filter(x => x !== 'default').length,
-  );
-
-  const isChecklistComplete = isLoaded
-    ? items.every(({checked}) => checked)
-    : true;
-
+  const isChecklistComplete = items.every(({checked}) => checked);
   const [showChecklist, setShowChecklist] = useState(
     !closedDuringCurrentSession,
   );
@@ -58,7 +51,7 @@ export default function Checklist({items, company, companyApiSettings}) {
           round="10px"
           style={{
             position: 'absolute',
-            right: '180px',
+            right: '320px',
             top: '7px',
             zIndex: 10,
           }}

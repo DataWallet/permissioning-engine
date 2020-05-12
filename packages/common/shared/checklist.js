@@ -25,7 +25,7 @@ export const items = [
 
       const {homePageUrl, privacyUrl} = settings;
 
-      return homePageUrl && privacyUrl;
+      return Boolean(homePageUrl && privacyUrl);
     },
     trialDaysEarned: 1,
   },
@@ -47,7 +47,7 @@ export const items = [
 
       const {phone, serviceHours, email, helpUrl} = settings;
 
-      return phone && serviceHours && email && helpUrl;
+      return Boolean(phone && serviceHours && email && helpUrl);
     },
     trialDaysEarned: 1,
   },
@@ -69,7 +69,7 @@ export const items = [
 
       const {address, city, state, zip} = settings;
 
-      return address && city && state && zip;
+      return Boolean(address && city && state && zip);
     },
     trialDaysEarned: 1,
   },
@@ -115,7 +115,9 @@ export const items = [
     textId: 'dashboard.checklist.snippet',
     textDefault: 'Add links to your website',
     checked: ({checklistState}) =>
-      checklistState && checklistState[validSettings.VIEWED_DEVELOPERS_PAGE],
+      Boolean(
+        checklistState && checklistState[validSettings.VIEWED_DEVELOPERS_PAGE],
+      ),
     actions: [
       {
         redirect: '/developers/snippet',
@@ -138,7 +140,10 @@ export const items = [
     textId: 'dashboard.checklist.explore-no-account-flow',
     textDefault: 'Explore the no account flow',
     checked: ({checklistState}) =>
-      checklistState && checklistState[validSettings.EXPLORED_NO_ACCOUNT_FLOW],
+      Boolean(
+        checklistState &&
+          checklistState[validSettings.EXPLORED_NO_ACCOUNT_FLOW],
+      ),
     actions: [
       {
         launch: {
