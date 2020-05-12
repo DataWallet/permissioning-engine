@@ -12,7 +12,7 @@ const Exit = ({companyUrl}) => (
     style={{position: 'fixed', top: 24, right: 24}}
   >
     <ExternalLink
-      href={companyUrl}
+      href={companyUrl || '#close'}
       style={{textDecoration: 'none'}}
       openWindow={false}
     >
