@@ -142,8 +142,11 @@ router
     async (req, res) => {
       const UNBOUNCE_IPS = ['54.241.34.25', '50.19.99.184'];
       if (!req.ips || !req.ips.find(ip => UNBOUNCE_IPS.includes(ip))) {
-        res.status(400).send();
-        return;
+        console.log('Should not accept this message?');
+        console.log(JSON.stringify({UNBOUNCE_IPS}));
+        console.log(JSON.stringify({ips: req.ips, ip: req.ip}));
+        // res.status(400).send();
+        // return;
       }
 
       try {
