@@ -147,16 +147,17 @@ router
       }
 
       try {
-        const {companyName, email, name, tier} = JSON.parse(
+        const {companyName, email, name, tier, ...rest} = JSON.parse(
           req.body['data.json'],
         );
 
+        console.log({companyName, email, name, tier, rest});
         // for some reason unbouce wraps everything in arrays???
         await register({
           companyName: companyName[0],
           email: email[0],
           name: name[0],
-          tier: tier[0],
+          tier: tier ? tier[0] : '',
           correlationId: req.traceId,
         });
         res.status(204).send();
