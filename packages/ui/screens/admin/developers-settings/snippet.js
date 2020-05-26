@@ -94,7 +94,18 @@ dwSDK('launch', jwt);
 // screens, its only possible values are
 // either 'home' or 'do-not-sell' (default: 'home').
 const optionalIntent = 'do-not-sell';
-dwSDK('launch', jwt, optionalIntent);`,
+dwSDK('launch', jwt, optionalIntent);
+
+
+// \`dwSDK\` can also be used to propagate and sync user choices
+// by using the 'remoteChoice' functionality.
+const publicId = ''; // public id of the use-case, which you can find in the admin dashboard.
+const checked = true; // boolean value whether the use-case is toggled or not.
+dwSDK('remoteChoice', jwt, [publicId], checked);
+// You may pass more than one publicId if the user is toggling several use-cases,
+// eg: granular cookie consent can be represented as many use-cases.
+dwSDK('remoteChoice', jwt, [publicId1, publicId2, publicId3, ...], checked);
+`,
   ).value;
 }
 
