@@ -47,7 +47,7 @@ const BgBox = styled(Box)`
 
 const StyledBox = styled(Box)`
   [role='tablist'] > :first-child {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     justify-content: space-between;
     padding: 0 36px;
   }
@@ -90,12 +90,12 @@ function Body({children, tabs = [], history, match, apiSettings, apiName, displa
           {tabs.map(([action, title]) => {
             action = action === 'sync' ? 'permissions': action // eslint-disable-line no-param-reassign
 
-            const [isAlreadyActive] = Object.keys(apiSettings)
+            const isAlreadyActive = Object.keys(apiSettings)
               .filter(
                 providerName =>
                   providerName !== 'default' && providerName !== apiName,
               )
-              .filter(providerName => Boolean(apiSettings[providerName][action]));
+              .find(providerName => Boolean(apiSettings[providerName][action]));
 
             const activeIntegration =
               apiSettings[apiName] && apiSettings[apiName][action];

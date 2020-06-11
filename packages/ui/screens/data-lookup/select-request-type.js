@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {Box, RadioButtonGroup} from 'grommet';
-import {string, func} from 'prop-types';
+import {string, func, bool} from 'prop-types';
 import {daysToFullfill} from '@datawallet/common/shared/ccpa-min-requirements';
 import {ACTIONS} from '@datawallet/constants/cosmos';
 
@@ -9,7 +9,11 @@ import FormattedText from '../../components/formatted-text';
 import Button from '../../components/button';
 import RadioButton from '../../components/radio-button';
 
-const SelectRequestTypeScreen = ({onContinueClick, defaultRequestType}) => {
+const SelectRequestTypeScreen = ({
+  onContinueClick,
+  defaultRequestType,
+  doNotSellDisabled,
+}) => {
   const [requestType, setRequestType] = useState(defaultRequestType);
 
   return (
@@ -60,11 +64,11 @@ const SelectRequestTypeScreen = ({onContinueClick, defaultRequestType}) => {
                     id: 'radio.lookup',
                     value: ACTIONS.LOOKUP,
                   },
-                  {
+                  doNotSellDisabled && {
                     id: 'radio.do-not-sell',
                     value: ACTIONS.DO_NOT_SELL,
                   },
-                ]}
+                ].filter(Boolean)}
                 value={requestType}
                 onChange={event => setRequestType(event.target.value)}
               >
@@ -107,6 +111,7 @@ const SelectRequestTypeScreen = ({onContinueClick, defaultRequestType}) => {
 SelectRequestTypeScreen.propTypes = {
   onContinueClick: func.isRequired,
   defaultRequestType: string,
+  doNotSellDisabled: bool.isRequired,
 };
 
 SelectRequestTypeScreen.defaultProps = {

@@ -37,6 +37,7 @@ const ConfirmIdentityContainer = ({history, match}) => {
       lastName: '',
       middleNames: '',
     },
+    rectify: '',
   });
   const {
     requestType,

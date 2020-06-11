@@ -8,6 +8,13 @@ import FormattedText from '../../../components/formatted-text';
 import {DIFF_BOX_TYPES, COMPANY_SETTINGS_KEY_LABEL_MAP} from './constants';
 import CrossedText from '../../../components/crossed-text';
 
+const displayValue = value => {
+  if (typeof value === 'boolean') {
+    return value ? 'Enabled' : 'Disabled';
+  }
+  return value;
+};
+
 const CompanySettingsDiffBox = ({diff}) => {
   const isNew = Object.keys(diff.original || {}).length === 0;
   return (
@@ -60,7 +67,31 @@ const CompanySettingsDiffBox = ({diff}) => {
                       Changed copy of the privacy policy.
                     </Text>
                   )}
-                  {key !== 'privacy' && (
+                  {key === 'doNotSellDisabled' && (
+                    <>
+                      {R.path(['original', key], diff) != null && (
+                        <CrossedText
+                          wordBreak="break-all"
+                          weight={500}
+                          size="large"
+                          color="dark-2"
+                        >
+                          {R.path(['original', key], diff)
+                            ? 'Disabled'
+                            : 'Enabled'}
+                        </CrossedText>
+                      )}
+                      <Text
+                        wordBreak="break-all"
+                        size="large"
+                        weight={500}
+                        margin={{top: 'small'}}
+                      >
+                        {R.path(['edit', key], diff) ? 'Disabled' : 'Enabled'}
+                      </Text>
+                    </>
+                  )}
+                  {key !== 'privacy' && key !== 'doNotSellDisabled' && (
                     <>
                       {R.path(['original', key], diff) && (
                         <CrossedText
@@ -69,7 +100,7 @@ const CompanySettingsDiffBox = ({diff}) => {
                           size="large"
                           color="dark-2"
                         >
-                          {R.path(['original', key], diff)}
+                          {displayValue(R.path(['original', key], diff))}
                         </CrossedText>
                       )}
                       <Text
@@ -78,7 +109,8 @@ const CompanySettingsDiffBox = ({diff}) => {
                         size="large"
                         margin={{top: 'small'}}
                       >
-                        {R.path(['edit', key], diff) || 'No text available'}
+                        {displayValue(R.path(['edit', key], diff)) ||
+                          'No text available'}
                       </Text>
                     </>
                   )}

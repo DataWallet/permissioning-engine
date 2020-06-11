@@ -19,6 +19,10 @@ function checkErrors(list, validate) {
 }
 
 function hasErrors(errors) {
+  if (typeof errors !== 'object') {
+    return Boolean(errors);
+  }
+
   return R.values(errors).some(Boolean);
 }
 

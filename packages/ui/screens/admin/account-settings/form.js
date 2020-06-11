@@ -6,6 +6,7 @@ import {Box, RadioButtonGroup} from 'grommet';
 import styled, {keyframes, css} from 'styled-components';
 import {BANNER_LOCATIONS} from '@datawallet/constants/ccpa';
 import FormattedText from '../../../components/formatted-text';
+import Checkbox from '../../../components/check-box';
 import FormField from '../../../components/form-field';
 import RadioButton from '../../../components/radio-button';
 import {COMPANY_SETTINGS_KEY_LABEL_MAP} from '../versions/constants';
@@ -55,6 +56,8 @@ export default function Form({
   privacyUrl,
   bannerLocation,
   onInputChange,
+  doNotSellDisabled,
+  onDoNotSellChange,
   fetching,
   highlightedSection,
 }) {
@@ -250,6 +253,48 @@ export default function Form({
       </HighlighteableBox>
       <HighlighteableBox
         gap="medium"
+        highlighted={highlightedSection === 'do-not-sell'}
+        pad={{horizontal: 'large', vertical: 'medium'}}
+      >
+        <FormattedText
+          id="account-settings.do-not-sell.title"
+          defaultMessage="Select whether you're selling your customer data or not"
+          size="large"
+          weight={500}
+        />
+        <FormattedText
+          id="account-settings.do-not-sell.section"
+          defaultMessage={`When enabled, your customers can submit "Do not sell" requests. When disabled, customers will not be able to submit such requests.`}
+          size="medium"
+        />
+        <Box
+          direction="row"
+          align="center"
+          gap="medium"
+          onClick={onDoNotSellChange}
+        >
+          <Checkbox
+            onChange={onDoNotSellChange}
+            checked={!doNotSellDisabled}
+            color="primary"
+            size="21px"
+          />
+          <FormattedText
+            id={`account-settings.do-not-sell.${
+              doNotSellDisabled ? 'unchecked' : 'checked'
+            }`}
+            defaultMessage={
+              doNotSellDisabled
+                ? 'Do not sell requests are disabled'
+                : 'Do not sell requests are enabled'
+            }
+            size="medium"
+            color={!doNotSellDisabled ? '' : 'dark-2'}
+          />
+        </Box>
+      </HighlighteableBox>
+      <HighlighteableBox
+        gap="medium"
         highlighted={highlightedSection === 'bannerLocation'}
         pad={{horizontal: 'large', vertical: 'medium'}}
       >
@@ -301,7 +346,11 @@ export default function Form({
                 onSelect={onInputChange}
                 size="21px"
               />
-              <FormattedText id={option.id} defaultMessage={option.value} />
+              <FormattedText
+                id={option.id}
+                defaultMessage={option.value}
+                color={checked ? '' : 'dark-2'}
+              />
             </Box>
           )}
         </RadioButtonGroup>
@@ -323,6 +372,7 @@ Form.defaultProps = {
   helpUrl: '',
   privacyUrl: '',
   bannerLocation: '',
+  doNotSellDisabled: false,
   highlightedSection: null,
 };
 
@@ -339,7 +389,9 @@ Form.propTypes = {
   helpUrl: PropTypes.string,
   privacyUrl: PropTypes.string,
   bannerLocation: PropTypes.string,
+  doNotSellDisabled: PropTypes.bool,
   onInputChange: PropTypes.func.isRequired,
+  onDoNotSellChange: PropTypes.func.isRequired,
   fetching: PropTypes.bool.isRequired,
   highlightedSection: PropTypes.string,
 };

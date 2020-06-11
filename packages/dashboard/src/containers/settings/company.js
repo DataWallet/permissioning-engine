@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useCallback} from 'react';
+import React, {useState, useEffect, useCallback, useMemo} from 'react';
 import * as R from 'ramda';
 import {useLocation} from 'react-router-dom';
 import AccountSettings from '@datawallet/ui/screens/admin/account-settings';
@@ -22,6 +22,7 @@ function CompanyProfile() {
     privacyUrl: '',
     customSubdomain: '',
     bannerLocation: '',
+    doNotSellDisabled: false,
   });
 
   useEffect(() => {
@@ -33,6 +34,13 @@ function CompanyProfile() {
   const onInputChange = useCallback(evt => {
     const {name, value} = evt.target;
     setForm(prevForm => ({...prevForm, [name]: value}));
+  }, []);
+
+  const onDoNotSellDisabledChange = useCallback(() => {
+    setForm(prevForm => ({
+      ...prevForm,
+      doNotSellDisabled: !prevForm.doNotSellDisabled,
+    }));
   }, []);
 
   const onSubmit = useCallback(async () => {
@@ -49,14 +57,26 @@ function CompanyProfile() {
     }
   }, [company, editSettings, form, notify]);
 
+  const dirty = useMemo(() => {
+    if (!company || !company.settings) {
+      return false;
+    }
+
+    return R.keys(form).some(key =>
+      company.settings[key] ? form[key] !== company.settings[key] : form[key],
+    );
+  }, [company, form]);
+
   return (
     <AccountSettings
       onInputChange={onInputChange}
+      onDoNotSellChange={onDoNotSellDisabledChange}
       onSubmit={onSubmit}
       fetching={fetching}
       companyName={company && company.name}
       form={form}
       highlightedSection={R.prop('highlightedSection', state)}
+      dirty={dirty}
     />
   );
 }

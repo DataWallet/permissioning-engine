@@ -14,10 +14,12 @@ export default function AccountSettings({
   form,
   companyName,
   customSubdomain,
+  onDoNotSellChange,
   onInputChange,
   onSubmit,
   fetching,
   highlightedSection,
+  dirty,
 }) {
   return (
     <RoundedBox
@@ -30,12 +32,24 @@ export default function AccountSettings({
             justify="between"
             pad={{horizontal: 'large', top: 'large'}}
           >
-            <FormattedText
-              id="account-settings.title"
-              defaultMessage="Settings"
-              size="xxlarge"
-              weight={500}
-            />
+            <Box gap="medium">
+              <FormattedText
+                id="account-settings.title"
+                defaultMessage="Settings"
+                size="xxlarge"
+                weight={500}
+              />
+
+              {dirty && (
+                <Box>
+                  <FormattedText
+                    id="account-settings.dirty"
+                    defaultMessage="You have unsaved changes"
+                    color="primary"
+                  />
+                </Box>
+              )}
+            </Box>
             <Box
               width="94px"
               className={ONBOARDING_SETTINGS_SAVE_STEP.className}
@@ -60,6 +74,7 @@ export default function AccountSettings({
             onInputChange={onInputChange}
             fetching={fetching}
             highlightedSection={highlightedSection}
+            onDoNotSellChange={onDoNotSellChange}
           />
         </Box>
       )}
@@ -71,10 +86,12 @@ AccountSettings.defaultProps = {
   companyName: '',
   customSubdomain: '',
   highlightedSection: null,
+  dirty: false,
 };
 
 AccountSettings.propTypes = {
   onInputChange: PropTypes.func.isRequired,
+  onDoNotSellChange: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
   form: PropTypes.shape({
     homePageUrl: PropTypes.string,
@@ -88,9 +105,11 @@ AccountSettings.propTypes = {
     zip: PropTypes.string,
     privacyUrl: PropTypes.string,
     bannerLocation: PropTypes.string,
+    doNotSellDisabled: PropTypes.bool,
   }).isRequired,
   fetching: PropTypes.bool.isRequired,
   companyName: PropTypes.string,
   customSubdomain: PropTypes.string,
   highlightedSection: PropTypes.string,
+  dirty: PropTypes.bool,
 };
