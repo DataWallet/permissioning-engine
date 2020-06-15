@@ -108,6 +108,10 @@ async function insertCookieBannerScript() {
   const {bannerLocation} = publicData;
   const {country, region} = ipinfo;
 
+  if (bannerLocation === BANNER_LOCATIONS.NOWHERE) {
+    return;
+  }
+
   if (bannerLocation === BANNER_LOCATIONS.CA && region !== 'California') {
     return;
   }
@@ -137,7 +141,9 @@ async function insertCookieBannerScript() {
       primaryColor: personalization.primary || DEFAULT_COLORS.primary,
     }),
     content: {
-      allow: 'Learn more',
+      text:
+        'We collect personal information. To find more details about the information we collect and the purposes for collection,',
+      allow: 'please click here',
       href: publicData.privacyUrl,
     },
     location: true,

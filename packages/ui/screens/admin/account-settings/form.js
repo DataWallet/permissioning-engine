@@ -313,6 +313,10 @@ export default function Form({
           name="bannerLocation"
           options={[
             {
+              id: 'account-settings.banner-location.nowhere',
+              value: BANNER_LOCATIONS.NOWHERE,
+            },
+            {
               id: 'account-settings.banner-location.ca',
               value: BANNER_LOCATIONS.CA,
             },
@@ -351,6 +355,13 @@ export default function Form({
                 defaultMessage={option.value}
                 color={checked ? '' : 'dark-2'}
               />
+              {option.value === BANNER_LOCATIONS.NOWHERE && checked && (
+                <FormattedText
+                  id="account-settings.banner-location.disclaimer"
+                  defaultMessage="(You will not be CCPA compliant unless you show your own compliance banner)"
+                  color="alert"
+                />
+              )}
             </Box>
           )}
         </RadioButtonGroup>
