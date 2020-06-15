@@ -253,7 +253,7 @@ router.post('/:companyId/download-ready', async (req, res) => {
  *         required: true
  *       - name: "body"
  *         in: body
- *         description: the passthrough that was given to you from Datawallet on the initial request for the download.
+ *         description: the passthrough that was given to you from Datawallet on the initial request for the deletion.
  *         required: true
  *         schema:
  *           $ref: '#/definitions/Request'
@@ -280,7 +280,7 @@ router.post('/:companyId/deleted', async (req, res) => {
       correlationId,
       companyId,
       requestId,
-      status: STATUSES.DELETED,
+      status,
       userId,
     }),
   );
@@ -292,6 +292,61 @@ router.post('/:companyId/deleted', async (req, res) => {
 /**
  * @swagger
  *'/{companyId}/deleted':
+ *   post:
+ *     summary: Notify user that their request has been ackowledged and asynchronous (or not) work is being done
+ *     description: Notify Datawallet and your user that their data request has been acknowledged (eg: do not sell or rectification of data).
+ *     produces:
+ *       - application/json
+ *     consumes:
+ *       - application/json
+ *     parameters:
+ *       - name: companyId
+ *         description: the ID of your company in Datawallet
+ *         in: path
+ *         type: string
+ *         required: true
+ *       - name: "body"
+ *         in: body
+ *         description: the passthrough that was given to you from Datawallet on the initial request.
+ *         required: true
+ *         schema:
+ *           $ref: '#/definitions/Request'
+ *     responses:
+ *       204:
+ *         description: Request succeeded
+ *       400:
+ *         description: Invalid passthrough received
+ *       404:
+ *         description: Invalid request ID received
+ */
+router.post('/:companyId/acknowledged', async (req, res) => {
+  const {
+    companyId,
+    requestId,
+    userId,
+    correlationId,
+    externalId,
+    error,
+  } = req.body;
+  const status = error ? STATUSES.ERROR : STATUSES.ACKNOWLEDGED;
+
+  await send(
+    UpdateRequestStatus.serialize({
+      correlationId,
+      companyId,
+      requestId,
+      status,
+      userId,
+    }),
+  );
+  await fulfillPendingRequest(externalId);
+  await updateRequest({correlationId, error, status});
+  res.status(204).send();
+});
+
+/**
+ * @swagger
+ *'/{companyId}/changed':
  *   post:
  *     summary: Confirm that the users that permission change has taken place
  *     produces:

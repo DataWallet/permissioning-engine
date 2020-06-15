@@ -29,6 +29,8 @@ export const requiredSettings = {
     'successStatus',
     'failureStatus',
   ],
+  [ACTIONS.DO_NOT_SELL]: ['taskPrefix', 'initialStatus', 'finalStatus'],
+  [ACTIONS.RECTIFY]: ['taskPrefix', 'initialStatus', 'finalStatus'],
 };
 const log = debugConfig(`admin-service:${PROVIDER_NAME}`);
 

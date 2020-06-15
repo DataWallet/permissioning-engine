@@ -342,3 +342,77 @@ export function DoNotSellRequests({
 
 DoNotSellRequests.defaultProps = DownloadRequests.defaultProps;
 DoNotSellRequests.propTypes = DownloadRequests.propTypes;
+
+const RectifyBaseId = `integrations.providers.webhooks.rectify`;
+export function RectifyRequests({
+  generatedSuccessURL,
+  userChosenURL,
+  onChangeURL,
+  payloadExample,
+  inputError,
+}) {
+  return (
+    <Box>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${RectifyBaseId}.select-board-title`}
+          defaultMessage="Setup __rectification requests__ webhook"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${RectifyBaseId}.select-board-description`}
+          defaultMessage="Choose which URL you’d like us to `POST` rectification requests to."
+          as={Markdown}
+        />
+        <Box pad={{top: 'medium'}}>
+          <FormField
+            placeholder={
+              userChosenURL ? 'Rectification requests' : 'http://example.com'
+            }
+            value={userChosenURL}
+            onChange={event => onChangeURL(event.target.value)}
+            error={inputError}
+          />
+        </Box>
+      </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${RectifyBaseId}.select-initial-column-title`}
+          defaultMessage="This is the payload that will be sent to your chosen URL"
+          as={Markdown}
+        />
+        <Box pad={{top: 'medium'}}>
+          <CodeSnippet code={payloadExample} />
+        </Box>
+      </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${RectifyBaseId}.select-final-column-title`}
+          defaultMessage="Copy the __acknowledged__ url to ping back"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${RectifyBaseId}.select-final-column-description`}
+          defaultMessage="`POST` this URL to indicate that you have honored the users rectification request. Datawallet will automatically notify the user."
+          as={Markdown}
+        />
+        <Box pad={{top: 'medium'}}>
+          <ClipboardField value={`${generatedSuccessURL}/deleted`} readOnly />
+        </Box>
+      </Section>
+    </Box>
+  );
+}
+
+RectifyRequests.defaultProps = DownloadRequests.defaultProps;
+RectifyRequests.propTypes = DownloadRequests.propTypes;

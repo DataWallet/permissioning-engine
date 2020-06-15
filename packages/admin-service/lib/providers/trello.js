@@ -68,6 +68,12 @@ export const requiredSettings = {
     'selectedFinalList',
     'selectedErrorList',
   ],
+  [ACTIONS.RECTIFY]: [
+    'selectedBoard',
+    'selectedInitialList',
+    'selectedFinalList',
+    'selectedErrorList',
+  ],
 };
 const log = debugConfig(`admin-service:${PROVIDER_NAME}`);
 
@@ -532,7 +538,16 @@ function formatDataPoints(dataPoints) {
  * companyId: string
  * userId: string
  * dataPoints: import('../models/data-point-groups').DataPointGroups[]
- * lookupData?: {emails: string[], phones:[], addresses: any[]}
+ * lookupData?: {
+ *    emails: string[],
+ *    phones:[],
+ *    addresses: any[],
+ *    identity: {
+ *      firstName: string,
+ *      lastName: string,
+ *      middleNames: string
+ *    }
+ * }
  * email?: string
  * correlationId: string
  * dueDate: Date
@@ -650,4 +665,5 @@ export const getActionHandlers = () => ({
   [ACTIONS.DELETE]: openTicket,
   [ACTIONS.LOOKUP]: openTicket,
   [ACTIONS.DO_NOT_SELL]: openTicket,
+  [ACTIONS.RECTIFY]: openTicket,
 });

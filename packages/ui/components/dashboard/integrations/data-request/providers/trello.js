@@ -615,3 +615,152 @@ DoNotSellRequests.propTypes = {
   onChange: func.isRequired,
   disabled: bool.isRequired,
 };
+
+const RectifyBaseId = `integrations.providers.trello.rectify`;
+export function RectifyRequests({
+  disabled,
+  boards,
+  lists,
+  selectedBoard,
+  selectedInitialList,
+  selectedFinalList,
+  selectedErrorList,
+  onChange,
+}) {
+  return (
+    <Box>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${RectifyBaseId}.select-board-title`}
+          defaultMessage="Send __rectification__ requests to board"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${RectifyBaseId}.select-board-description`}
+          defaultMessage="Choose which Trello board you’d like to send Rectification Requests to."
+        />
+        <Box pad={{top: 'medium'}}>
+          <AutoComplete
+            isDisabled={disabled}
+            isMulti={false}
+            isLoading={!boards}
+            options={boards || []}
+            onChange={onChange('board')}
+            value={
+              selectedBoard &&
+              (boards || []).find(x => x.value === selectedBoard)
+            }
+          />
+        </Box>
+      </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${RectifyBaseId}.select-initial-column-title`}
+          defaultMessage="Choose a __start__ column"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${RectifyBaseId}.select-initial-column-description`}
+          defaultMessage="Your rectification request tickets will be sent directly to this column. (ie backlog)."
+        />
+        <Box pad={{top: 'medium'}}>
+          <AutoComplete
+            isMulti={false}
+            isDisabled={disabled || !selectedBoard}
+            isLoading={selectedBoard && !lists}
+            options={lists || []}
+            value={
+              selectedInitialList &&
+              (lists || []).find(x => x.value === selectedInitialList)
+            }
+            onChange={onChange('initial')}
+          />
+        </Box>
+      </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${RectifyBaseId}.select-final-column-title`}
+          defaultMessage="Choose a __completed__ column"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${RectifyBaseId}.select-final-column-description`}
+          defaultMessage="Use this column to place tickets when you have acknowledged the user's rectification request. Datawallet will automatically notify the user"
+        />
+        <Box pad={{top: 'medium'}}>
+          <AutoComplete
+            isMulti={false}
+            isDisabled={disabled || !selectedBoard}
+            isLoading={selectedBoard && !lists}
+            options={lists || []}
+            value={
+              selectedFinalList &&
+              (lists || []).find(x => x.value === selectedFinalList)
+            }
+            onChange={onChange('final')}
+          />
+        </Box>
+      </Section>
+      <Section>
+        <FormattedText
+          size="medium"
+          weight={500}
+          id={`${RectifyBaseId}.select-failure-column-title`}
+          defaultMessage="Choose a __rejected__ column"
+          as={Markdown}
+        />
+        <FormattedText
+          size="medium"
+          color="dark-2"
+          id={`${RectifyBaseId}.select-failure-column-description`}
+          defaultMessage="If you're unable to fulfill the rectification request for any reason, drag'n drop the card here"
+        />
+        <Box pad={{top: 'medium'}}>
+          <AutoComplete
+            isMulti={false}
+            isDisabled={disabled || !selectedBoard}
+            isLoading={selectedBoard && !lists}
+            options={lists || []}
+            value={
+              selectedErrorList &&
+              (lists || []).find(x => x.value === selectedErrorList)
+            }
+            onChange={onChange('error')}
+          />
+        </Box>
+      </Section>
+    </Box>
+  );
+}
+
+RectifyRequests.defaultProps = {
+  boards: null,
+  lists: null,
+  selectedBoard: null,
+  selectedInitialList: null,
+  selectedFinalList: null,
+  selectedErrorList: null,
+};
+
+RectifyRequests.propTypes = {
+  boards: arrayOf(shape({label: string, value: string})),
+  lists: arrayOf(shape({label: string, value: string})),
+  selectedBoard: string,
+  selectedInitialList: string,
+  selectedFinalList: string,
+  selectedErrorList: string,
+  onChange: func.isRequired,
+  disabled: bool.isRequired,
+};

@@ -11,6 +11,7 @@ import EmailForm from '../../components/data-lookup/email-form';
 import PhoneForm from '../../components/data-lookup/phone-form';
 import AddressForm from '../../components/data-lookup/address-form';
 import IdentityForm from '../../components/data-lookup/identity-form';
+import RectifyForm from '../../components/data-lookup/rectify-form';
 import FormattedText from '../../components/formatted-text';
 import AsyncButton from '../../components/async-button';
 
@@ -59,6 +60,7 @@ const RequestForm = ({
   phones: initialPhones,
   addresses: initialAddresses,
   identity: initialIdentity,
+  rectify: initialRectify,
   submitting,
   onSubmit,
   submitError,
@@ -70,10 +72,16 @@ const RequestForm = ({
   const [formPhones, setPhones] = useState(initialPhones);
   const [addresses, setAddresses] = useState(initialAddresses);
   const [identity, setIdentity] = useState(initialIdentity);
+  const [rectify, setRectify] = useState(initialRectify);
 
   const identityLength = identity.firstName && identity.lastName ? 1 : 0;
+  const rectifyLength = rectify ? 1 : 0;
   const incomplete =
-    formEmails.length + formPhones.length + addresses.length + identityLength <
+    formEmails.length +
+      formPhones.length +
+      addresses.length +
+      identityLength +
+      rectifyLength <
     requiredIdentityPieces;
 
   const [errors, setErrors] = useState({
@@ -84,6 +92,7 @@ const RequestForm = ({
       firstName: null,
       lastName: null,
     },
+    rectify: null,
   });
 
   const [disableSubmitButton, setDisableSubmitButton] = useState(submitting);
@@ -96,6 +105,7 @@ const RequestForm = ({
   const phoneRef = useRef();
   const addressRef = useRef();
   const identityRef = useRef();
+  const rectifyRef = useRef();
   const recaptchaRef = useRef();
 
   function onCaptchaResponse(captchaResponse) {
@@ -104,6 +114,7 @@ const RequestForm = ({
       phones: formPhones.filter(Boolean),
       addresses: addresses.filter(isAddress),
       identity,
+      rectify,
       captchaResponse,
     });
   }
@@ -123,6 +134,7 @@ const RequestForm = ({
         firstName: null,
         lastName: null,
       },
+      rectify: null,
     };
 
     let scrolling = false;
@@ -189,10 +201,25 @@ const RequestForm = ({
 
       if (
         !scrolling &&
-        (currentErrors.identity.firstName ||
-          (currentErrors.identity.lastName && identityRef.current))
+        (currentErrors.identity.firstName || currentErrors.identity.lastName) &&
+        identityRef.current
       ) {
         identityRef.current.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+          inline: 'nearest',
+        });
+        scrolling = true;
+      }
+    }
+
+    if (modules.includes('rectify')) {
+      currentErrors.rectify = !rectify
+        ? 'You must specify the rectifications you wish to apply to your personal information'
+        : null;
+
+      if (!scrolling && currentErrors.rectify && rectifyRef.current) {
+        rectifyRef.current.scrollIntoView({
           behavior: 'smooth',
           block: 'start',
           inline: 'nearest',
@@ -253,6 +280,15 @@ const RequestForm = ({
         />
       )}
 
+      {modules.includes('rectify') && (
+        <RectifyForm
+          rectify={rectify}
+          error={errors.rectify}
+          setRectify={setRectify}
+          ref={rectifyRef}
+        />
+      )}
+
       <ReCAPTCHA
         onChange={onCaptchaResponse}
         ref={recaptchaRef}
@@ -292,6 +328,7 @@ RequestForm.propTypes = {
     lastName: PropTypes.string,
   }),
   addresses: PropTypes.arrayOf(PropTypes.object),
+  rectify: PropTypes.string,
   recaptchaSiteKey: PropTypes.string.isRequired,
 };
 
@@ -304,6 +341,7 @@ RequestForm.defaultProps = {
     lastName: '',
   },
   addresses: [{}],
+  rectify: '',
   submitError: null,
 };
 

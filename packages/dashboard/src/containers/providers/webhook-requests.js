@@ -12,6 +12,7 @@ import {
   LookupRequests,
   DownloadRequests,
   DoNotSellRequests,
+  RectifyRequests,
 } from '@datawallet/ui/components/dashboard/integrations/data-request/providers/webhooks';
 import User from '../../state/user';
 import Company from '../../state/company';
@@ -61,6 +62,7 @@ function WebhooksProvider({match: {params}, onSave, onRemove}) {
     [ACTIONS.DELETE]: DeletionRequests,
     [ACTIONS.LOOKUP]: LookupRequests,
     [ACTIONS.DO_NOT_SELL]: DoNotSellRequests,
+    [ACTIONS.RECTIFY]: RectifyRequests,
   };
 
   let payloadStr = '';

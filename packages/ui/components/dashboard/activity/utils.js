@@ -15,6 +15,8 @@ export function actionToText(action) {
       return 'Categories lookup';
     case ACTIONS.DO_NOT_SELL:
       return 'Do not sell';
+    case ACTIONS.RECTIFY:
+      return 'Rectification';
     case USE_CASE_ACTIONS.OPT_IN:
       return 'Opt in';
     case USE_CASE_ACTIONS.OPT_OUT:
@@ -34,6 +36,8 @@ export function actionToColor(action) {
       return 'light-6';
     case ACTIONS.DO_NOT_SELL:
       return 'do-not-sell';
+    case ACTIONS.RECTIFY:
+      return 'status-unknown';
     case USE_CASE_ACTIONS.OPT_IN:
       return 'primary';
     case USE_CASE_ACTIONS.OPT_OUT:

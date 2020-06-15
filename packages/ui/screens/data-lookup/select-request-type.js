@@ -64,7 +64,11 @@ const SelectRequestTypeScreen = ({
                     id: 'radio.lookup',
                     value: ACTIONS.LOOKUP,
                   },
-                  doNotSellDisabled && {
+                  {
+                    id: 'radio.rectify',
+                    value: ACTIONS.RECTIFY,
+                  },
+                  !doNotSellDisabled && {
                     id: 'radio.do-not-sell',
                     value: ACTIONS.DO_NOT_SELL,
                   },

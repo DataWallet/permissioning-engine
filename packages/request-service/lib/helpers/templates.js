@@ -27,6 +27,8 @@ const TEMPLATES = {
   resume: 'resume-request.html',
   do_not_sell_acknowledged: 'do-not-sell-acknowledged.html',
   do_not_sell_error: 'do-not-sell-error.html',
+  rectify_acknowledged: 'rectify-acknowledged.html',
+  rectify_error: 'rectify-error.html',
 };
 
 // D MMMM YYYY, HH:mm:ss Z TODO: change to this date format
@@ -311,6 +313,72 @@ export async function doNotSellErrorEmail({companyId, date, link, error}) {
     getPublicData(companyId),
     getEmailTemplateFromS3({
       fileName: TEMPLATES.do_not_sell_error,
+      directory: 'no-account-flow',
+      awsCredentials,
+      companyId,
+    }),
+  ]);
+
+  return replaceTemplate(
+    template,
+    {
+      companyUrl: info.homePageUrl,
+      companyLogoUrl: logo,
+      companyName: info.name,
+      start: format(date, DATE_FORMAT),
+      error,
+      link,
+    },
+    shouldIgnoreMissingUserfullName,
+  );
+}
+
+/**
+ *
+ * @param {{
+ * companyId: string
+ * date: Date
+ * }} param0
+ */
+export async function rectifyAcknowledgedEmail({companyId, date}) {
+  const [logo, info, template] = await Promise.all([
+    getLogoImage(companyId),
+    getPublicData(companyId),
+    getEmailTemplateFromS3({
+      fileName: TEMPLATES.rectify_acknowledged,
+      directory: 'no-account-flow',
+      awsCredentials,
+      companyId,
+    }),
+  ]);
+
+  return replaceTemplate(
+    template,
+    {
+      companyUrl: info.homePageUrl,
+      companyLogoUrl: logo,
+      companyName: info.name,
+      start: format(date, DATE_FORMAT),
+    },
+    shouldIgnoreMissingUserfullName,
+  );
+}
+
+/**
+ *
+ * @param {{
+ * link: string
+ * companyId: string
+ * date: Date
+ * error: string
+ * }} param0
+ */
+export async function rectifyErrorEmail({companyId, date, link, error}) {
+  const [logo, info, template] = await Promise.all([
+    getLogoImage(companyId),
+    getPublicData(companyId),
+    getEmailTemplateFromS3({
+      fileName: TEMPLATES.rectify_error,
       directory: 'no-account-flow',
       awsCredentials,
       companyId,

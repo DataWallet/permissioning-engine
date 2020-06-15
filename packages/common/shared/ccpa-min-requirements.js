@@ -10,6 +10,8 @@ export function minRequirements(requestType) {
     requiredIdentityPieces = 1;
   } else if (requestType === ACTIONS.LOOKUP) {
     requiredIdentityPieces = 2;
+  } else if (requestType === ACTIONS.RECTIFY) {
+    requiredIdentityPieces = 2;
   } else {
     requiredIdentityPieces = 3;
   }
@@ -44,6 +46,9 @@ export function getAvailableModules(requestType) {
   }
   if (requestType === ACTIONS.DELETE || requestType === ACTIONS.DOWNLOAD) {
     return ['email', 'phone', 'identity'];
+  }
+  if (requestType === ACTIONS.RECTIFY) {
+    return ['email', 'rectify'];
   }
 
   return [];

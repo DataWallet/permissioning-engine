@@ -17,6 +17,8 @@ import {
   continueFormEmail,
   doNotSellAcknowledgedEmail,
   doNotSellErrorEmail,
+  rectifyAcknowledgedEmail,
+  rectifyErrorEmail,
 } from '../helpers/templates';
 import getPublicData from '../helpers/company-data';
 
@@ -55,8 +57,13 @@ export async function sendRelevantEmail(request) {
       companyId,
     });
   } else if (requestStatus === STATUSES.ACKNOWLEDGED) {
-    prefix = 'do-not-sell';
-    body = await doNotSellAcknowledgedEmail({companyId, date: createdAt});
+    if (requestType === ACTIONS.DO_NOT_SELL) {
+      prefix = 'do-not-sell';
+      body = await doNotSellAcknowledgedEmail({companyId, date: createdAt});
+    } else if (requestType === ACTIONS.RECTIFY) {
+      prefix = 'rectification';
+      body = await rectifyAcknowledgedEmail({companyId, date: createdAt});
+    }
   } else if (
     requestStatus === STATUSES.DATA_FOUND ||
     requestStatus === STATUSES.DOWNLOAD_READY ||
@@ -73,6 +80,14 @@ export async function sendRelevantEmail(request) {
     if (requestType === ACTIONS.DO_NOT_SELL) {
       prefix = 'do-not-sell';
       body = await doNotSellErrorEmail({
+        companyId,
+        date: createdAt,
+        error,
+        link: `${noAccountFrontendURL}?cid=${companyId}`,
+      });
+    } else if (requestType === ACTIONS.RECTIFY) {
+      prefix = 'rectification';
+      body = await rectifyErrorEmail({
         companyId,
         date: createdAt,
         error,
