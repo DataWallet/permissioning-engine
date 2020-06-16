@@ -71,7 +71,7 @@ export default function DataManagement() {
                   />
                   <FormattedText
                     id="data-mangement.explore-description"
-                    defaultMessage="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
+                    defaultMessage="See how each data category is used and sourced"
                     weight={400}
                     color="dark-2"
                   />
@@ -102,7 +102,7 @@ export default function DataManagement() {
                   />
                   <FormattedText
                     id="data-mangement.explore-description"
-                    defaultMessage="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
+                    defaultMessage="Request a download file for specific data categories or for all of your data"
                     weight={400}
                     color="dark-2"
                   />
@@ -134,7 +134,7 @@ export default function DataManagement() {
                   />
                   <FormattedText
                     id="data-mangement.explore-description"
-                    defaultMessage="Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum."
+                    defaultMessage="Request that we delete specific data categories or all of your data"
                     weight={400}
                     color="dark-2"
                   />
