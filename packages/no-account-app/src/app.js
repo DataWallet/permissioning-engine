@@ -51,7 +51,7 @@ const App = ({intl}) => {
         <Route path="/existing/:email?" component={Existing} />
         <Route path="/check-existing" component={CheckExisting} />
 
-        {publicData && !publicData.doNotSellDisabled && (
+        {Boolean(publicData && !publicData.doNotSellDisabled) && (
           <Route path="/sale" component={SaleForm} />
         )}
         <Route path="/request" exact component={SelectRequestType} />

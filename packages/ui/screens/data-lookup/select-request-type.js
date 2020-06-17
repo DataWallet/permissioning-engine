@@ -115,11 +115,12 @@ const SelectRequestTypeScreen = ({
 SelectRequestTypeScreen.propTypes = {
   onContinueClick: func.isRequired,
   defaultRequestType: string,
-  doNotSellDisabled: bool.isRequired,
+  doNotSellDisabled: bool,
 };
 
 SelectRequestTypeScreen.defaultProps = {
   defaultRequestType: null,
+  doNotSellDisabled: false,
 };
 
 export default SelectRequestTypeScreen;

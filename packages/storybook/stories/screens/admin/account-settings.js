@@ -28,6 +28,7 @@ storiesOf('Screens/Admin/Account settings', module)
           form={form}
           onInputChange={action('input')}
           onSubmit={action('submit')}
+          onDoNotSellChange={action('donotsellchange')}
           fetching={false}
         />
       </Container>
@@ -40,6 +41,7 @@ storiesOf('Screens/Admin/Account settings', module)
           form={form}
           onInputChange={action('input')}
           onSubmit={action('submit')}
+          onDoNotSellChange={action('donotsellchange')}
           fetching
         />
       </Container>
@@ -52,6 +54,7 @@ storiesOf('Screens/Admin/Account settings', module)
           form={form}
           onInputChange={action('input')}
           onSubmit={action('submit')}
+          onDoNotSellChange={action('donotsellchange')}
           fetching={false}
           highlightedSection="company-information"
         />
