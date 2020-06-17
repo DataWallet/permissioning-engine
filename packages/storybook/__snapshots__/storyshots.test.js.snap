@@ -7075,7 +7075,7 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
                       className="StyledText-sc-1sadyjn-0 ePgHhG"
                       size="large"
                     >
-                      Control how your data is used across the Storybook Corp company to power our services and other stuff that we do and all that.
+                      Control how your data is used by Storybook Corp
                     </span>
                   </div>
                   <div
@@ -7692,7 +7692,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
                       className="StyledText-sc-1sadyjn-0 ePgHhG"
                       size="large"
                     >
-                      Control how your data is used across the Storybook Corp company to power our services and other stuff that we do and all that.
+                      Control how your data is used by Storybook Corp
                     </span>
                   </div>
                   <div
@@ -8309,7 +8309,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
                       className="StyledText-sc-1sadyjn-0 ePgHhG"
                       size="large"
                     >
-                      Control how your data is used across the Storybook Corp company to power our services and other stuff that we do and all that.
+                      Control how your data is used by Storybook Corp
                     </span>
                   </div>
                   <div
@@ -8926,7 +8926,7 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
                       className="StyledText-sc-1sadyjn-0 ePgHhG"
                       size="large"
                     >
-                      Control how your data is used across the Storybook Corp company to power our services and other stuff that we do and all that.
+                      Control how your data is used by Storybook Corp
                     </span>
                   </div>
                   <div
@@ -9529,7 +9529,7 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
                       className="StyledText-sc-1sadyjn-0 ePgHhG"
                       size="large"
                     >
-                      Control how your data is used across the Storybook Corp company to power our services and other stuff that we do and all that.
+                      Control how your data is used by Storybook Corp
                     </span>
                   </div>
                   <div

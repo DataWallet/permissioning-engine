@@ -32,7 +32,7 @@ export default function Explore({companyName, dataPointGroups}) {
               />
               <FormattedText
                 id="explore.subtitle"
-                defaultMessage="Control how your data is used across the {companyName} company to power our services and other stuff that we do and all that."
+                defaultMessage="See how your data is used by {companyName}"
                 size="large"
                 values={{companyName}}
                 color="dark-2"

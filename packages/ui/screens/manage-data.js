@@ -37,7 +37,7 @@ export default function ManageData({
               />
               <FormattedText
                 id="manage-data.subtitle"
-                defaultMessage="Control how your data is used across the {companyName} company to power our services and other stuff that we do and all that."
+                defaultMessage="Control how your data is used by {companyName}"
                 values={{companyName}}
                 size="large"
                 color="dark-2"
