@@ -8,8 +8,8 @@ import User from './user';
 
 export function useCompany() {
   const {companyId} = User.useContainer();
-  const [publicData, setPublicData] = useState({});
-  const [theme, setTheme] = useState({});
+  const [publicData, setPublicData] = useState(null);
+  const [theme, setTheme] = useState(null);
 
   const fetchPublicData = useCallback(async () => {
     const json = await secureIframeMessage({

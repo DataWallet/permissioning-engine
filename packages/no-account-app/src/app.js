@@ -20,11 +20,15 @@ import SelectRequestType from './screens/select-request-type';
 import SaleForm from './screens/sale';
 
 const App = ({intl}) => {
-  const {publicData} = Company.useContainer();
   const {theme} = Theme.useContainer();
-  const {brandSettings} = theme.global;
+  const {publicData} = Company.useContainer();
+
+  if (!theme || !publicData) {
+    return null;
+  }
 
   const companyName = publicData && publicData.name;
+  const {brandSettings} = theme.global;
 
   return (
     <HelmetProvider>

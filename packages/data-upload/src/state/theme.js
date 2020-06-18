@@ -1,34 +1,23 @@
 import {useState, useEffect, useCallback} from 'react';
 import {createContainer} from 'unstated-next';
-import makeTheme, {readLocalTheme, writeLocalTheme} from '@datawallet/ui/theme';
-import {
-  BRAND_S3_BUCKET,
-  WELL_KNOWN_COMPANY_URLS,
-} from '@datawallet/constants/urls';
+import makeTheme from '@datawallet/ui/theme';
+import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
 import * as R from 'ramda';
+import secureIframeMessage from '@datawallet/common/browser/load-secure-iframe';
 import Request from './request';
 
 export function useSyncedTheme() {
   const {request} = Request.useContainer();
   const companyId = request && request.companyId;
-  const [theme, setTheme] = useState(makeTheme(readLocalTheme(companyId)));
-
-  const updateTheme = useCallback(
-    async newTheme => {
-      setTheme(makeTheme(newTheme));
-      requestAnimationFrame(() => writeLocalTheme(companyId, newTheme));
-    },
-    [companyId],
-  );
+  const [theme, setTheme] = useState(null);
 
   const fetchTheme = useCallback(async () => {
     if (companyId) {
-      const json = await fetch(
-        `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.personalization(
-          companyId,
-        )}?cb=${Date.now()}`,
-        {cache: 'no-cache'},
-      ).then(x => x.json());
+      const json = await secureIframeMessage({
+        fetch: [
+          `${ADMIN_SERVICE_URL}/unprotected/company/${companyId}/personalization`,
+        ],
+      });
       return json;
     }
     return null;
@@ -36,16 +25,13 @@ export function useSyncedTheme() {
 
   useEffect(() => {
     async function updateIfNeeded() {
-      const newTheme = await fetchTheme();
-      if (R.not(R.isEmpty(newTheme))) {
-        const localTheme = readLocalTheme(companyId);
-        if (R.not(R.equals(newTheme, localTheme))) {
-          updateTheme(newTheme);
-        }
+      const freshTheme = await fetchTheme();
+      if (R.not(R.isEmpty(freshTheme))) {
+        setTheme(makeTheme(freshTheme));
       }
     }
     updateIfNeeded();
-  }, [companyId, fetchTheme, updateTheme]);
+  }, [companyId, fetchTheme]);
 
   return {
     theme,

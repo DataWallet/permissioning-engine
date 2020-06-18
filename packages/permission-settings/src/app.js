@@ -18,9 +18,14 @@ import DataManagement from './containers/data-management';
 import Theme from './state/theme';
 import NotificationState from './state/notifications';
 import WithLayout from './containers/menu-layout-container';
+import Company from './state/company';
 
 function App({intl}) {
   const {theme} = Theme.useContainer();
+  const {publicData} = Company.useContainer();
+  if (!theme || !publicData) {
+    return null;
+  }
   const {brandSettings} = theme.global;
   const {notifications, clear} = NotificationState.useContainer();
 

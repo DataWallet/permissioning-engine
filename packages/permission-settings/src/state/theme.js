@@ -1,32 +1,18 @@
-import {useState, useEffect, useCallback} from 'react';
+import {useState, useEffect} from 'react';
 import {createContainer} from 'unstated-next';
 import * as R from 'ramda';
-import makeTheme, {readLocalTheme, writeLocalTheme} from '@datawallet/ui/theme';
+import makeTheme from '@datawallet/ui/theme';
 import Company from './company';
 
 export function useSyncedTheme() {
-  const {theme: freshTheme, publicData} = Company.useContainer();
-  const [theme, setTheme] = useState(makeTheme(readLocalTheme(publicData.id)));
-
-  const updateTheme = useCallback(
-    async newTheme => {
-      setTheme(makeTheme(newTheme));
-      requestAnimationFrame(() => writeLocalTheme(publicData.id, newTheme));
-    },
-    [publicData.id],
-  );
+  const {theme: freshTheme} = Company.useContainer();
+  const [theme, setTheme] = useState(null);
 
   useEffect(() => {
-    async function updateIfNeeded() {
-      if (R.not(R.isEmpty(freshTheme))) {
-        const localTheme = readLocalTheme(publicData.id);
-        if (R.not(R.equals(freshTheme, localTheme))) {
-          updateTheme(freshTheme);
-        }
-      }
+    if (R.not(R.isEmpty(freshTheme))) {
+      setTheme(makeTheme(freshTheme));
     }
-    updateIfNeeded();
-  }, [freshTheme, publicData.id, updateTheme]);
+  }, [freshTheme]);
 
   return {
     theme,

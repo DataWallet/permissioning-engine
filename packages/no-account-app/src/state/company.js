@@ -25,8 +25,8 @@ const companyIdPromise = new Promise((resolve, reject) => {
 
 export function useCompany() {
   const {setMessages} = Intl.useContainer();
-  const [publicData, setPublicData] = useState({});
-  const [theme, setTheme] = useState({});
+  const [publicData, setPublicData] = useState(null);
+  const [theme, setTheme] = useState(null);
 
   const getCompanyId = useCallback(async () => {
     if (resolved) {
