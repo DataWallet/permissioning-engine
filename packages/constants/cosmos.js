@@ -26,13 +26,14 @@ export const USE_CASE_STATUSES = {
 };
 
 /**
- * @typedef {'download'|'delete'|'lookup'|'permissions'|'sale'} Action
+ * @typedef {'download'|'delete'|'lookup'|'permissions'|'sale'|'rectify'} Action
  * @type {{
  * DELETE: 'delete'
  * DOWNLOAD: 'download'
  * LOOKUP: 'lookup'
  * PERMISSIONS: 'permissions'
  * DO_NOT_SELL: 'sale'
+ * RECTIFY: 'rectify'
  * }} ACTIONS
  */
 export const ACTIONS = {
@@ -41,6 +42,7 @@ export const ACTIONS = {
   LOOKUP: 'lookup',
   PERMISSIONS: 'permissions',
   DO_NOT_SELL: 'sale',
+  RECTIFY: 'rectify',
 };
 
 export const USE_CASE_ACTIONS = {
@@ -54,6 +56,7 @@ export const ACTION_NOUNS = {
   [ACTIONS.LOOKUP]: 'lookup',
   [ACTIONS.PERMISSIONS]: 'permissions',
   [ACTIONS.DO_NOT_SELL]: 'do-not-sell',
+  [ACTIONS.RECTIFY]: 'rectification',
 };
 
 export const DUMMY_USER = {

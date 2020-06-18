@@ -22,4 +22,9 @@ export const TRELLO_BOARD_LIST = [
     name: 'Do not sell requests',
     requestType: ACTIONS.DO_NOT_SELL,
   },
+  {
+    id: '5ee943715ed6571bb0d60048',
+    name: 'Rectification requests',
+    requestType: ACTIONS.RECTIFY,
+  },
 ];

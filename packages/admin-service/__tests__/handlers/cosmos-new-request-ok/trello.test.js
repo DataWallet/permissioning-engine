@@ -44,6 +44,7 @@ test('trello', async t => {
     [ACTIONS.LOOKUP]: openTicketMock,
     [ACTIONS.DOWNLOAD]: openTicketMock,
     [ACTIONS.DO_NOT_SELL]: openTicketMock,
+    [ACTIONS.RECTIFY]: openTicketMock,
   });
 
   const handleCosmosNewRequestOk = require('../../../lib/bus-handlers/cosmos-new-request-ok')

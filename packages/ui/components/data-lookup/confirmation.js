@@ -184,3 +184,20 @@ IdentityConfirmation.propTypes = {
     lastName: PropTypes.string,
   }).isRequired,
 };
+
+export const RectifyConfirmation = ({rectify}) => {
+  return (
+    <Row confirmed>
+      <Box direction="row" align="center" height="32px">
+        <Checked checked />
+        <Text margin={{left: 'medium'}} truncate>
+          {rectify}
+        </Text>
+      </Box>
+    </Row>
+  );
+};
+
+RectifyConfirmation.propTypes = {
+  rectify: PropTypes.string.isRequired,
+};

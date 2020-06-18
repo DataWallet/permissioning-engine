@@ -21,6 +21,7 @@ export const requiredSettings = {
   [ACTIONS.LOOKUP]: ['url'],
   [ACTIONS.DO_NOT_SELL]: ['url'],
   [ACTIONS.PERMISSIONS]: ['url'],
+  [ACTIONS.RECTIFY]: ['url'],
 };
 
 export async function saveSettings({userId, requestType, url}) {

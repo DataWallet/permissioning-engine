@@ -9,7 +9,8 @@ const DEFAULT_SETTINGS = {
   [ACTIONS.DELETE]: {},
   [ACTIONS.LOOKUP]: {},
   [ACTIONS.DO_NOT_SELL]: {},
-  permissions: {},
+  [ACTIONS.RECTIFY]: {},
+  [ACTIONS.PERMISSIONS]: {},
 };
 export function useCompany() {
   const {fetch, authenticated} = Authentication.useContainer();

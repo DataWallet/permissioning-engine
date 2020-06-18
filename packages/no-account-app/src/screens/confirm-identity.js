@@ -37,6 +37,7 @@ const ConfirmIdentityContainer = ({history, match}) => {
       lastName: '',
       middleNames: '',
     },
+    rectify: '',
   });
   const {
     requestType,
@@ -46,6 +47,7 @@ const ConfirmIdentityContainer = ({history, match}) => {
     identity,
     status,
     requestStatus,
+    rectify,
   } = request;
 
   const fetchUser = useCallback(async () => {
@@ -154,6 +156,7 @@ const ConfirmIdentityContainer = ({history, match}) => {
         phones={phones}
         identity={identity}
         addresses={addresses}
+        rectify={rectify}
         onContinue={onContinue}
         onConfirmEmail={askEmailVerification}
         onConfirmPhone={onConfirmPhone}

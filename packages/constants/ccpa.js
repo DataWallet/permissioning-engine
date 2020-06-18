@@ -43,6 +43,7 @@ export const PLAN_IDS = {
 };
 
 export const BANNER_LOCATIONS = {
+  NOWHERE: 'Hidden',
   CA: 'California',
   US: 'United States',
   WORLDWIDE: 'Worldwide',

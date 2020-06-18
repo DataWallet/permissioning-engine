@@ -87,6 +87,19 @@ const typeItems = {
       />
     </Box>
   ),
+  [ACTIONS.RECTIFY]: checked => (
+    <Box direction="row" gap="small" align="center">
+      <CheckBox
+        size="32px"
+        checked={checked}
+        color={actionToColor(ACTIONS.RECTIFY)}
+      />
+      <FormattedText
+        id="activity.filters.type-option.rectify"
+        defaultMessage={actionToText(ACTIONS.RECTIFY)}
+      />
+    </Box>
+  ),
 };
 
 export default function Types({types, menuOpened, onMenuOpen, onItemClick}) {

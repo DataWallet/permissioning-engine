@@ -21,4 +21,20 @@ storiesOf('Screens/Data Lookup', module)
         defaultRequestType={ACTIONS.LOOKUP}
       />
     </Container>
+  ))
+  .add('Select request type - hidden do-not-sell', () => (
+    <Container boxBackground="light-4" theme={theme} pad="large">
+      <SelectRequestType
+        onContinueClick={action('onContinue')}
+        doNotSellDisabled
+      />
+    </Container>
+  ))
+  .add('Select request type - with rectify', () => (
+    <Container boxBackground="light-4" theme={theme} pad="large">
+      <SelectRequestType
+        onContinueClick={action('onContinue')}
+        rectifyEnabled
+      />
+    </Container>
   ));

@@ -26,6 +26,7 @@ export default async function retrieve(req, res) {
       status,
       emails,
       identity,
+      rectify,
     } = user;
 
     res.status(200).json({
@@ -40,6 +41,7 @@ export default async function retrieve(req, res) {
       emails: emails.map(p => omit(p, 'code')),
       phones: phones.map(p => omit(p, 'code')),
       identity: identity || {},
+      rectify,
     });
   } catch (e) {
     log(`error: ${e.message}`);

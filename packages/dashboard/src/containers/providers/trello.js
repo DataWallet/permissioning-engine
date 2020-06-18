@@ -12,6 +12,7 @@ import {
   LookupRequests,
   DownloadRequests,
   DoNotSellRequests,
+  RectifyRequests,
 } from '@datawallet/ui/components/dashboard/integrations/data-request/providers/trello';
 import {ONBOARDING_TRELLO_CREATE_BOARDS_STEP} from '@datawallet/ui/components/dashboard/onboarding';
 import usePrevious from '@datawallet/ui/hooks/use-previous';
@@ -169,6 +170,7 @@ function TrelloProvider({match: {params}, onSave, onRemove}) {
         [ACTIONS.DELETE]: DeletionRequests,
         [ACTIONS.LOOKUP]: LookupRequests,
         [ACTIONS.DO_NOT_SELL]: DoNotSellRequests,
+        [ACTIONS.RECTIFY]: RectifyRequests,
       },
     },
   };

@@ -89,11 +89,15 @@ const Home = ({
               onClick={onRequestForm}
               label={<FormattedText id="home.btn.request" color="white" />}
             />
-            <Button
-              primary
-              onClick={onDoNotSell}
-              label={<FormattedText id="home.btn.do-not-sell" color="white" />}
-            />
+            {onDoNotSell && (
+              <Button
+                primary
+                onClick={onDoNotSell}
+                label={
+                  <FormattedText id="home.btn.do-not-sell" color="white" />
+                }
+              />
+            )}
             <Button
               onClick={onExisting}
               color="dark-4"

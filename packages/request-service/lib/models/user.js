@@ -35,6 +35,7 @@ function createIdentity(id) {
  *  phones: [Identity]
  *  addresses: [string]
  *  identity: {firstName: string, lastName: string}
+ *  rectify: string
  *  requestStatus: string
  *  requestType: string
  *  error: string
@@ -57,6 +58,7 @@ const userDto = row => {
     identity: row.identity,
     requestStatus: row.request_fulfillment_status,
     requestType: row.request_type,
+    rectify: row.rectify,
     error: row.error,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -106,6 +108,7 @@ export async function createUser({
   phones = [],
   addresses,
   identity,
+  rectify,
   requestType,
 }) {
   const result = await query(
@@ -118,6 +121,7 @@ export async function createUser({
         phones,
         addresses,
         identity,
+        rectify,
         request_fulfillment_status,
         request_type
       ) VALUES (
@@ -129,7 +133,8 @@ export async function createUser({
         $6,
         $7,
         $8,
-        $9
+        $9,
+        $10
       ) RETURNING *`,
     [
       companyId,
@@ -139,6 +144,7 @@ export async function createUser({
       phones.map(createIdentity),
       addresses,
       identity,
+      rectify,
       STATUSES.PENDING,
       requestType,
     ],

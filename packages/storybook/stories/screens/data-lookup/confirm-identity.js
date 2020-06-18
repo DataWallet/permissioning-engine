@@ -53,6 +53,7 @@ storiesOf('Screens/Data Lookup', module)
         addresses={[]}
         identity={{firstName: 'Steve', lastName: 'Rogers'}}
         onContinue={action('continue')}
+        rectify=""
         onConfirmEmail={action('confirm email')}
         onConfirmPhone={action('confirm phone')}
         onRemoveEmail={action('remove email')}
@@ -73,6 +74,7 @@ storiesOf('Screens/Data Lookup', module)
         emails={emailsDone}
         phones={phonesDone}
         addresses={addresses}
+        rectify=""
         identity={{firstName: 'Julia', lastName: 'Roberts'}}
         onContinue={action('continue')}
         onConfirmEmail={action('confirm email')}
@@ -95,6 +97,7 @@ storiesOf('Screens/Data Lookup', module)
         emails={emailsDone}
         phones={phonesDone}
         addresses={addresses}
+        rectify=""
         identity={{firstName: 'Julia', lastName: 'Roberts'}}
         onContinue={action('continue')}
         onConfirmEmail={action('confirm email')}
@@ -117,6 +120,7 @@ storiesOf('Screens/Data Lookup', module)
         emails={emailsDone}
         phones={phonesDone}
         addresses={addresses}
+        rectify=""
         identity={{firstName: 'Julia', lastName: 'Roberts'}}
         onContinue={action('continue')}
         onConfirmEmail={action('confirm email')}

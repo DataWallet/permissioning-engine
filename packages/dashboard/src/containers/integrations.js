@@ -46,6 +46,7 @@ const API_NAME = {
   [ACTIONS.DELETE]: 'Deletion',
   [ACTIONS.PERMISSIONS]: 'Permissions',
   [ACTIONS.DO_NOT_SELL]: 'Do Not Sell',
+  [ACTIONS.RECTIFY]: 'Rectification',
 };
 
 const SECTIONS = {
@@ -55,6 +56,7 @@ const SECTIONS = {
     ACTIONS.DELETE,
     ACTIONS.LOOKUP,
     ACTIONS.DO_NOT_SELL,
+    ACTIONS.RECTIFY,
   ],
 };
 

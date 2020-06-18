@@ -58,6 +58,7 @@ export default async function startLookupProcess(req, res) {
         phones: user.phones.map(x => x.id),
         identity: user.identity,
         addresses: user.addresses,
+        rectify: user.rectify,
       },
       isKindaTruthy,
     ),

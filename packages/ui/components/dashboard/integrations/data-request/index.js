@@ -7,6 +7,7 @@ const TABS = [
   [ACTIONS.DELETE, 'Deletion requests'],
   [ACTIONS.LOOKUP, 'Categories lookups'],
   [ACTIONS.DO_NOT_SELL, 'Do not sell requests'],
+  [ACTIONS.RECTIFY, 'Rectification requests'],
 ];
 export default function DataRequest(props) {
   return <Integration {...props} tabs={TABS} integrationType="requests" />;

@@ -184,6 +184,7 @@ const ACTION_SETTINGS_MAP = {
     'selectedErrorList',
   ],
   [ACTIONS.DO_NOT_SELL]: ['selectedFinalList', 'selectedErrorList'],
+  [ACTIONS.RECTIFY]: ['selectedFinalList', 'selectedErrorList'],
 };
 /**
  * @param {{
@@ -476,6 +477,45 @@ webhooks.post(`/do-not-sell-complete/:companyId`, async (req, res) => {
   const info = await getInformation({
     companyId,
     action: ACTIONS.DO_NOT_SELL,
+    body: req.body,
+  });
+
+  if (!info) {
+    return end();
+  }
+
+  await send(
+    UpdateRequestStatus.serialize({
+      ...info,
+      status: STATUSES.ACKNOWLEDGED,
+    }),
+  );
+
+  await fulfillPendingRequest(info.externalId);
+  await updateRequest({
+    correlationId: info.correlationId,
+    status: STATUSES.ACKNOWLEDGED,
+    externalId: info.externalId,
+  });
+  await removeLabelsFromCard({cardId: info.externalId, companyId}, [
+    LABELS.ERROR_MISSING,
+    LABELS.FILE_MISSING,
+  ]);
+  await labelCard({cardId: info.externalId, companyId}, LABELS.LOGGED);
+
+  return end();
+});
+
+webhooks.head(`/rectification-complete/:companyId`, (req, res) =>
+  res.status(200).send(),
+);
+webhooks.post(`/rectification-complete/:companyId`, async (req, res) => {
+  const end = () => res.status(204).send();
+  const {companyId} = req.params;
+
+  const info = await getInformation({
+    companyId,
+    action: ACTIONS.RECTIFY,
     body: req.body,
   });
 

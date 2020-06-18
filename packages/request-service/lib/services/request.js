@@ -25,6 +25,7 @@ export default async function request(req, res) {
     phones: allPhones,
     identity,
     companyId,
+    rectify,
     captchaResponse,
   } = req.body;
 
@@ -40,6 +41,7 @@ export default async function request(req, res) {
   const addresses = allAddresses.filter(isAddress);
   const phones = trimAndUniq(allPhones);
   const identityLength = identity.firstName && identity.lastName ? 1 : 0;
+  const rectifyLength = rectify && rectify.length ? 1 : 0;
 
   const captchaVerificationResponse = await fetch(recaptcha.verificationUrl, {
     method: 'POST',
@@ -70,7 +72,11 @@ export default async function request(req, res) {
   }
 
   if (
-    emails.length + phones.length + addresses.length + identityLength <
+    emails.length +
+      phones.length +
+      addresses.length +
+      identityLength +
+      rectifyLength <
     requiredIdentityPieces
   ) {
     res.status(400).json({
@@ -90,6 +96,7 @@ export default async function request(req, res) {
       addresses,
       phones,
       identity,
+      rectify,
     });
 
     if (req.body.account) {

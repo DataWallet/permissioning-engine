@@ -18,6 +18,7 @@ import {
   PhoneConfirmation,
   AddressConfirmation,
   IdentityConfirmation,
+  RectifyConfirmation,
 } from '../../components/data-lookup/confirmation';
 import {PopoverMenu} from '../../components/popover-menu';
 import DefaultModal from '../../modals/default-modal';
@@ -79,6 +80,7 @@ const ConfirmIdentity = ({
   phones,
   addresses,
   identity,
+  rectify,
   onContinue,
   onConfirmEmail,
   onConfirmPhone,
@@ -89,8 +91,13 @@ const ConfirmIdentity = ({
   const confirmed = isFullyConfirmed(emails, phones);
 
   const identityLength = identity.firstName && identity.lastName ? 1 : 0;
+  const rectifyLength = rectify && rectify.length ? 1 : 0;
   const nDataPoints =
-    emails.length + phones.length + addresses.length + identityLength;
+    emails.length +
+    phones.length +
+    addresses.length +
+    identityLength +
+    rectifyLength;
   const isReady =
     !alreadySubmitted && nDataPoints >= requiredIdentityPieces && confirmed;
   const showWarning = nDataPoints < requiredIdentityPieces;
@@ -260,6 +267,7 @@ const ConfirmIdentity = ({
             {identity.firstName && identity.lastName && (
               <IdentityConfirmation identity={identity} />
             )}
+            {rectify && <RectifyConfirmation rectify={rectify} />}
           </Box>
         )}
       />
@@ -370,6 +378,7 @@ ConfirmIdentity.propTypes = {
       zip: PropTypes.string,
     }),
   ).isRequired,
+  rectify: PropTypes.string.isRequired,
   onContinue: PropTypes.func.isRequired,
   onConfirmEmail: PropTypes.func.isRequired,
   onConfirmPhone: PropTypes.func.isRequired,
