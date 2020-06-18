@@ -47,7 +47,7 @@ export default async function cosmosUserChoiceChangeOKHandler(
       txHash: hash,
     });
   } catch (e) {
-    console.log(JSON.stringify(msg)); // eslint-disable-line
+    console.log(msg); // eslint-disable-line
     console.log(e); // eslint-disable-line
   }
 
