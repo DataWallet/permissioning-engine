@@ -13368,35 +13368,39 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                 </span>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 jlKyJu settings-save-btn"
+                className="StyledBox-sc-13pk1d4-0 eQTSO"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 ihumGV sc-bwzfXH hbxYbc"
-                  disabled={false}
-                  onBlur={[Function]}
-                  onClick={[Function]}
-                  onFocus={[Function]}
-                  onKeyDown={[Function]}
-                  tabIndex={0}
+                  className="StyledBox-sc-13pk1d4-0 NSeOt settings-save-btn"
                 >
-                  <button
-                    className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa eQSvsc"
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 ihumGV sc-bwzfXH hbxYbc"
                     disabled={false}
-                    href={null}
                     onBlur={[Function]}
+                    onClick={[Function]}
                     onFocus={[Function]}
-                    onMouseOut={[Function]}
-                    onMouseOver={[Function]}
-                    rel={null}
-                    target={null}
-                    type="button"
+                    onKeyDown={[Function]}
+                    tabIndex={0}
                   >
-                    <span
-                      className="StyledText-sc-1sadyjn-0 dsFJQF"
+                    <button
+                      className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa eQSvsc"
+                      disabled={false}
+                      href={null}
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      rel={null}
+                      target={null}
+                      type="button"
                     >
-                      Save
-                    </span>
-                  </button>
+                      <span
+                        className="StyledText-sc-1sadyjn-0 dsFJQF"
+                      >
+                        Save
+                      </span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -13856,6 +13860,79 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                     size="medium"
                   >
                     Do not sell requests are enabled
+                  </span>
+                </div>
+              </div>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dJdOcH"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 esFBCb sc-cLQEGU juOoup"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 liBLxK"
+                  size="large"
+                >
+                  Select whether you want Data Rectification features
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                  size="medium"
+                >
+                  When enabled, your customers can submit "Data Rectification" requests. When disabled, customers will not be able to submit such requests.
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 ehsqAQ"
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onKeyDown={[Function]}
+                  tabIndex={0}
+                >
+                  <label
+                    checked={false}
+                    className="sc-jbKcbu fFDZtg"
+                    color="primary"
+                    disabled={false}
+                    readOnly={false}
+                    size="21px"
+                    style={
+                      Object {
+                        "cursor": "pointer",
+                        "opacity": 1,
+                      }
+                    }
+                  >
+                    <input
+                      className="sc-dNLxif ihIWhC"
+                      disabled={false}
+                      onChange={[Function]}
+                      readOnly={false}
+                      style={
+                        Object {
+                          "cursor": "pointer",
+                        }
+                      }
+                      type="checkbox"
+                    />
+                    <test-file-stub
+                      className="sc-hqyNC boMshE"
+                    />
+                  </label>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 lfTHnm"
+                    size="medium"
+                  >
+                    Rectification requests are disabled
                   </span>
                 </div>
               </div>
@@ -14312,35 +14389,39 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                 </span>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 jlKyJu settings-save-btn"
+                className="StyledBox-sc-13pk1d4-0 eQTSO"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 ihumGV sc-bwzfXH hbxYbc"
-                  disabled={false}
-                  onBlur={[Function]}
-                  onClick={[Function]}
-                  onFocus={[Function]}
-                  onKeyDown={[Function]}
-                  tabIndex={0}
+                  className="StyledBox-sc-13pk1d4-0 NSeOt settings-save-btn"
                 >
-                  <button
-                    className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa eQSvsc"
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 ihumGV sc-bwzfXH hbxYbc"
                     disabled={false}
-                    href={null}
                     onBlur={[Function]}
+                    onClick={[Function]}
                     onFocus={[Function]}
-                    onMouseOut={[Function]}
-                    onMouseOver={[Function]}
-                    rel={null}
-                    target={null}
-                    type="button"
+                    onKeyDown={[Function]}
+                    tabIndex={0}
                   >
-                    <span
-                      className="StyledText-sc-1sadyjn-0 dsFJQF"
+                    <button
+                      className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa eQSvsc"
+                      disabled={false}
+                      href={null}
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      rel={null}
+                      target={null}
+                      type="button"
                     >
-                      Save
-                    </span>
-                  </button>
+                      <span
+                        className="StyledText-sc-1sadyjn-0 dsFJQF"
+                      >
+                        Save
+                      </span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -14813,6 +14894,79 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                   className="StyledText-sc-1sadyjn-0 liBLxK"
                   size="large"
                 >
+                  Select whether you want Data Rectification features
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                  size="medium"
+                >
+                  When enabled, your customers can submit "Data Rectification" requests. When disabled, customers will not be able to submit such requests.
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 ehsqAQ"
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onKeyDown={[Function]}
+                  tabIndex={0}
+                >
+                  <label
+                    checked={false}
+                    className="sc-jbKcbu fFDZtg"
+                    color="primary"
+                    disabled={false}
+                    readOnly={false}
+                    size="21px"
+                    style={
+                      Object {
+                        "cursor": "pointer",
+                        "opacity": 1,
+                      }
+                    }
+                  >
+                    <input
+                      className="sc-dNLxif ihIWhC"
+                      disabled={false}
+                      onChange={[Function]}
+                      readOnly={false}
+                      style={
+                        Object {
+                          "cursor": "pointer",
+                        }
+                      }
+                      type="checkbox"
+                    />
+                    <test-file-stub
+                      className="sc-hqyNC boMshE"
+                    />
+                  </label>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 lfTHnm"
+                    size="medium"
+                  >
+                    Rectification requests are disabled
+                  </span>
+                </div>
+              </div>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dJdOcH"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 esFBCb sc-cLQEGU juOoup"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 liBLxK"
+                  size="large"
+                >
                   Compliance banner location
                 </span>
                 <div
@@ -15256,35 +15410,39 @@ exports[`Storyshots Screens/Admin/Account settings Form - Highlighted 1`] = `
                 </span>
               </div>
               <div
-                className="StyledBox-sc-13pk1d4-0 jlKyJu settings-save-btn"
+                className="StyledBox-sc-13pk1d4-0 eQTSO"
               >
                 <div
-                  className="StyledBox-sc-13pk1d4-0 ihumGV sc-bwzfXH hbxYbc"
-                  disabled={false}
-                  onBlur={[Function]}
-                  onClick={[Function]}
-                  onFocus={[Function]}
-                  onKeyDown={[Function]}
-                  tabIndex={0}
+                  className="StyledBox-sc-13pk1d4-0 NSeOt settings-save-btn"
                 >
-                  <button
-                    className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa eQSvsc"
+                  <div
+                    className="StyledBox-sc-13pk1d4-0 ihumGV sc-bwzfXH hbxYbc"
                     disabled={false}
-                    href={null}
                     onBlur={[Function]}
+                    onClick={[Function]}
                     onFocus={[Function]}
-                    onMouseOut={[Function]}
-                    onMouseOver={[Function]}
-                    rel={null}
-                    target={null}
-                    type="button"
+                    onKeyDown={[Function]}
+                    tabIndex={0}
                   >
-                    <span
-                      className="StyledText-sc-1sadyjn-0 dsFJQF"
+                    <button
+                      className="StyledButton-sc-323bzc-0 fawgDM sc-bdVaJa eQSvsc"
+                      disabled={false}
+                      href={null}
+                      onBlur={[Function]}
+                      onFocus={[Function]}
+                      onMouseOut={[Function]}
+                      onMouseOver={[Function]}
+                      rel={null}
+                      target={null}
+                      type="button"
                     >
-                      Save
-                    </span>
-                  </button>
+                      <span
+                        className="StyledText-sc-1sadyjn-0 dsFJQF"
+                      >
+                        Save
+                      </span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -15744,6 +15902,79 @@ exports[`Storyshots Screens/Admin/Account settings Form - Highlighted 1`] = `
                     size="medium"
                   >
                     Do not sell requests are enabled
+                  </span>
+                </div>
+              </div>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dJdOcH"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 esFBCb sc-cLQEGU juOoup"
+              >
+                <span
+                  className="StyledText-sc-1sadyjn-0 liBLxK"
+                  size="large"
+                >
+                  Select whether you want Data Rectification features
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <span
+                  className="StyledText-sc-1sadyjn-0 irECXs"
+                  size="medium"
+                >
+                  When enabled, your customers can submit "Data Rectification" requests. When disabled, customers will not be able to submit such requests.
+                </span>
+                <div
+                  className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
+                />
+                <div
+                  className="StyledBox-sc-13pk1d4-0 ehsqAQ"
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onKeyDown={[Function]}
+                  tabIndex={0}
+                >
+                  <label
+                    checked={false}
+                    className="sc-jbKcbu fFDZtg"
+                    color="primary"
+                    disabled={false}
+                    readOnly={false}
+                    size="21px"
+                    style={
+                      Object {
+                        "cursor": "pointer",
+                        "opacity": 1,
+                      }
+                    }
+                  >
+                    <input
+                      className="sc-dNLxif ihIWhC"
+                      disabled={false}
+                      onChange={[Function]}
+                      readOnly={false}
+                      style={
+                        Object {
+                          "cursor": "pointer",
+                        }
+                      }
+                      type="checkbox"
+                    />
+                    <test-file-stub
+                      className="sc-hqyNC boMshE"
+                    />
+                  </label>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                  />
+                  <span
+                    className="StyledText-sc-1sadyjn-0 lfTHnm"
+                    size="medium"
+                  >
+                    Rectification requests are disabled
                   </span>
                 </div>
               </div>
@@ -35450,86 +35681,6 @@ exports[`Storyshots Screens/Data Lookup Select request type - hidden do-not-sell
                       </div>
                     </div>
                   </label>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <label
-                    className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
-                    htmlFor="radio.rectify"
-                    onClick={[Function]}
-                    onMouseEnter={[Function]}
-                    onMouseLeave={[Function]}
-                  >
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
-                    >
-                      <input
-                        checked={false}
-                        className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
-                        id="radio.rectify"
-                        name="requestType"
-                        onBlur={[Function]}
-                        onChange={[Function]}
-                        onFocus={[Function]}
-                        type="radio"
-                        value="rectify"
-                      />
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 gSoFSX"
-                      >
-                        <label
-                          checked={false}
-                          className="sc-feJyhm hrhkAz"
-                          color="primary"
-                          disabled={false}
-                          onClick={[Function]}
-                          readOnly={false}
-                          size="21px"
-                          style={
-                            Object {
-                              "cursor": "pointer",
-                              "opacity": 1,
-                            }
-                          }
-                        >
-                          <input
-                            checked={false}
-                            className="sc-iELTvK gacVlH"
-                            disabled={false}
-                            readOnly={false}
-                            style={
-                              Object {
-                                "cursor": "pointer",
-                              }
-                            }
-                            type="radio"
-                          />
-                          <svg
-                            aria-label="Radial"
-                            className="StyledIcon-ofa7kd-0 iOkQrb"
-                            viewBox="0 0 24 24"
-                          >
-                            <circle
-                              cx="12"
-                              cy="12"
-                              fill="none"
-                              r="11"
-                              stroke="#000"
-                              strokeWidth="2"
-                            />
-                          </svg>
-                        </label>
-                        <div
-                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
-                        />
-                        <span
-                          className="StyledText-sc-1sadyjn-0 irECXs"
-                        >
-                          Request a rectification of my personal information
-                        </span>
-                      </div>
-                    </div>
-                  </label>
                 </div>
               </div>
               <div
@@ -35907,86 +36058,6 @@ exports[`Storyshots Screens/Data Lookup Select request type - preselected 1`] = 
                   />
                   <label
                     className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
-                    htmlFor="radio.rectify"
-                    onClick={[Function]}
-                    onMouseEnter={[Function]}
-                    onMouseLeave={[Function]}
-                  >
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
-                    >
-                      <input
-                        checked={false}
-                        className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
-                        id="radio.rectify"
-                        name="requestType"
-                        onBlur={[Function]}
-                        onChange={[Function]}
-                        onFocus={[Function]}
-                        type="radio"
-                        value="rectify"
-                      />
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 gSoFSX"
-                      >
-                        <label
-                          checked={false}
-                          className="sc-feJyhm hrhkAz"
-                          color="primary"
-                          disabled={false}
-                          onClick={[Function]}
-                          readOnly={false}
-                          size="21px"
-                          style={
-                            Object {
-                              "cursor": "pointer",
-                              "opacity": 1,
-                            }
-                          }
-                        >
-                          <input
-                            checked={false}
-                            className="sc-iELTvK gacVlH"
-                            disabled={false}
-                            readOnly={false}
-                            style={
-                              Object {
-                                "cursor": "pointer",
-                              }
-                            }
-                            type="radio"
-                          />
-                          <svg
-                            aria-label="Radial"
-                            className="StyledIcon-ofa7kd-0 iOkQrb"
-                            viewBox="0 0 24 24"
-                          >
-                            <circle
-                              cx="12"
-                              cy="12"
-                              fill="none"
-                              r="11"
-                              stroke="#000"
-                              strokeWidth="2"
-                            />
-                          </svg>
-                        </label>
-                        <div
-                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
-                        />
-                        <span
-                          className="StyledText-sc-1sadyjn-0 irECXs"
-                        >
-                          Request a rectification of my personal information
-                        </span>
-                      </div>
-                    </div>
-                  </label>
-                  <div
-                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
-                  />
-                  <label
-                    className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
                     htmlFor="radio.do-not-sell"
                     onClick={[Function]}
                     onMouseEnter={[Function]}
@@ -36134,7 +36205,7 @@ exports[`Storyshots Screens/Data Lookup Select request type - preselected 1`] = 
 </div>
 `;
 
-exports[`Storyshots Screens/Data Lookup Select request type 1`] = `
+exports[`Storyshots Screens/Data Lookup Select request type - with rectify 1`] = `
 <div
   className="StyledGrommet-sc-19lkkz7-0 kUrsnQ"
 >
@@ -36516,6 +36587,460 @@ exports[`Storyshots Screens/Data Lookup Select request type 1`] = `
                           className="StyledText-sc-1sadyjn-0 irECXs"
                         >
                           Request a rectification of my personal information
+                        </span>
+                      </div>
+                    </div>
+                  </label>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <label
+                    className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
+                    htmlFor="radio.do-not-sell"
+                    onClick={[Function]}
+                    onMouseEnter={[Function]}
+                    onMouseLeave={[Function]}
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
+                    >
+                      <input
+                        checked={false}
+                        className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
+                        id="radio.do-not-sell"
+                        name="requestType"
+                        onBlur={[Function]}
+                        onChange={[Function]}
+                        onFocus={[Function]}
+                        type="radio"
+                        value="sale"
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 gSoFSX"
+                      >
+                        <label
+                          checked={false}
+                          className="sc-feJyhm hrhkAz"
+                          color="primary"
+                          disabled={false}
+                          onClick={[Function]}
+                          readOnly={false}
+                          size="21px"
+                          style={
+                            Object {
+                              "cursor": "pointer",
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <input
+                            checked={false}
+                            className="sc-iELTvK gacVlH"
+                            disabled={false}
+                            readOnly={false}
+                            style={
+                              Object {
+                                "cursor": "pointer",
+                              }
+                            }
+                            type="radio"
+                          />
+                          <svg
+                            aria-label="Radial"
+                            className="StyledIcon-ofa7kd-0 iOkQrb"
+                            viewBox="0 0 24 24"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              fill="none"
+                              r="11"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </label>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                        />
+                        <span
+                          className="StyledText-sc-1sadyjn-0 irECXs"
+                        >
+                          Do not sell my personal information
+                        </span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+              <div
+                className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dJdOcH"
+              />
+              <div
+                className="StyledBox-sc-13pk1d4-0 ibXjqB"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 bDgihD sc-bwzfXH fETYIx"
+                  disabled={true}
+                  tabIndex="-1"
+                >
+                  <button
+                    className="StyledButton-sc-323bzc-0 fCUNQi sc-bdVaJa eQSvsc"
+                    disabled={true}
+                    href={null}
+                    onBlur={[Function]}
+                    onFocus={[Function]}
+                    onMouseOut={[Function]}
+                    onMouseOver={[Function]}
+                    rel={null}
+                    target={null}
+                    type="button"
+                  >
+                    <span
+                      className="StyledText-sc-1sadyjn-0 dsFJQF"
+                    >
+                      Continue
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+  <div
+    className="StyledBox-sc-13pk1d4-0 calOXk"
+    style={
+      Object {
+        "height": "100vh",
+        "left": 0,
+        "pointerEvents": "none",
+        "position": "fixed",
+        "top": 0,
+        "width": "100vw",
+        "zIndex": -1,
+      }
+    }
+  >
+    <img
+      className="StyledImage-ey4zx9-0 UumnI"
+      style={
+        Object {
+          "height": "100vh",
+          "opacity": 1,
+          "width": "100vw",
+        }
+      }
+    />
+  </div>
+</div>
+`;
+
+exports[`Storyshots Screens/Data Lookup Select request type 1`] = `
+<div
+  className="StyledGrommet-sc-19lkkz7-0 kUrsnQ"
+>
+  <div
+    className="StyledBox-sc-13pk1d4-0 dOFyBP"
+    style={
+      Object {
+        "minHeight": "100vh",
+      }
+    }
+  >
+    <div
+      className="StyledBox-sc-13pk1d4-0 hrBngI"
+    >
+      <div
+        className="StyledBox-sc-13pk1d4-0 eBsJXJ"
+        style={
+          Object {
+            "position": "relative",
+          }
+        }
+      >
+        <div
+          className="StyledBox-sc-13pk1d4-0 gJRolv"
+        >
+          <div
+            className="StyledBox-sc-13pk1d4-0 jXMPyN"
+            style={
+              Object {
+                "position": "relative",
+              }
+            }
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 blUhdB"
+            >
+              <span
+                className="StyledText-sc-1sadyjn-0 gVSawH"
+                size="2em"
+              >
+                Request Type
+              </span>
+              <span
+                className="StyledText-sc-1sadyjn-0 kLQzpq"
+                size="large"
+              >
+                Please select the type of request you would like to submit.
+              </span>
+            </div>
+          </div>
+          <div
+            className="StyledBox-sc-13pk1d4-0 bGEsYV"
+            style={
+              Object {
+                "position": "relative",
+                "width": "100%",
+              }
+            }
+          >
+            <div
+              className="StyledBox-sc-13pk1d4-0 eOsiOO"
+            >
+              <div
+                className="StyledBox-sc-13pk1d4-0 koruWX"
+              >
+                <div
+                  className="StyledBox-sc-13pk1d4-0 koruWX"
+                >
+                  <label
+                    className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
+                    htmlFor="radio.delete"
+                    onClick={[Function]}
+                    onMouseEnter={[Function]}
+                    onMouseLeave={[Function]}
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
+                    >
+                      <input
+                        checked={false}
+                        className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
+                        id="radio.delete"
+                        name="requestType"
+                        onBlur={[Function]}
+                        onChange={[Function]}
+                        onFocus={[Function]}
+                        type="radio"
+                        value="delete"
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 gSoFSX"
+                      >
+                        <label
+                          checked={false}
+                          className="sc-feJyhm hrhkAz"
+                          color="primary"
+                          disabled={false}
+                          onClick={[Function]}
+                          readOnly={false}
+                          size="21px"
+                          style={
+                            Object {
+                              "cursor": "pointer",
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <input
+                            checked={false}
+                            className="sc-iELTvK gacVlH"
+                            disabled={false}
+                            readOnly={false}
+                            style={
+                              Object {
+                                "cursor": "pointer",
+                              }
+                            }
+                            type="radio"
+                          />
+                          <svg
+                            aria-label="Radial"
+                            className="StyledIcon-ofa7kd-0 iOkQrb"
+                            viewBox="0 0 24 24"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              fill="none"
+                              r="11"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </label>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                        />
+                        <span
+                          className="StyledText-sc-1sadyjn-0 irECXs"
+                        >
+                          Request deletion of personal information
+                        </span>
+                      </div>
+                    </div>
+                  </label>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <label
+                    className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
+                    htmlFor="radio.download"
+                    onClick={[Function]}
+                    onMouseEnter={[Function]}
+                    onMouseLeave={[Function]}
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
+                    >
+                      <input
+                        checked={false}
+                        className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
+                        id="radio.download"
+                        name="requestType"
+                        onBlur={[Function]}
+                        onChange={[Function]}
+                        onFocus={[Function]}
+                        type="radio"
+                        value="download"
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 gSoFSX"
+                      >
+                        <label
+                          checked={false}
+                          className="sc-feJyhm hrhkAz"
+                          color="primary"
+                          disabled={false}
+                          onClick={[Function]}
+                          readOnly={false}
+                          size="21px"
+                          style={
+                            Object {
+                              "cursor": "pointer",
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <input
+                            checked={false}
+                            className="sc-iELTvK gacVlH"
+                            disabled={false}
+                            readOnly={false}
+                            style={
+                              Object {
+                                "cursor": "pointer",
+                              }
+                            }
+                            type="radio"
+                          />
+                          <svg
+                            aria-label="Radial"
+                            className="StyledIcon-ofa7kd-0 iOkQrb"
+                            viewBox="0 0 24 24"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              fill="none"
+                              r="11"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </label>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                        />
+                        <span
+                          className="StyledText-sc-1sadyjn-0 irECXs"
+                        >
+                          Request download of personal information
+                        </span>
+                      </div>
+                    </div>
+                  </label>
+                  <div
+                    className="StyledBox__StyledBoxGap-sc-13pk1d4-1 TYfUX"
+                  />
+                  <label
+                    className="StyledRadioButton__StyledRadioButtonContainer-g1f6ld-0 gxNHLx"
+                    htmlFor="radio.lookup"
+                    onClick={[Function]}
+                    onMouseEnter={[Function]}
+                    onMouseLeave={[Function]}
+                  >
+                    <div
+                      className="StyledBox-sc-13pk1d4-0 koruWX StyledRadioButton-g1f6ld-4 gVogic"
+                    >
+                      <input
+                        checked={false}
+                        className="StyledRadioButton__StyledRadioButtonInput-g1f6ld-1 hXzvWT"
+                        id="radio.lookup"
+                        name="requestType"
+                        onBlur={[Function]}
+                        onChange={[Function]}
+                        onFocus={[Function]}
+                        type="radio"
+                        value="lookup"
+                      />
+                      <div
+                        className="StyledBox-sc-13pk1d4-0 gSoFSX"
+                      >
+                        <label
+                          checked={false}
+                          className="sc-feJyhm hrhkAz"
+                          color="primary"
+                          disabled={false}
+                          onClick={[Function]}
+                          readOnly={false}
+                          size="21px"
+                          style={
+                            Object {
+                              "cursor": "pointer",
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <input
+                            checked={false}
+                            className="sc-iELTvK gacVlH"
+                            disabled={false}
+                            readOnly={false}
+                            style={
+                              Object {
+                                "cursor": "pointer",
+                              }
+                            }
+                            type="radio"
+                          />
+                          <svg
+                            aria-label="Radial"
+                            className="StyledIcon-ofa7kd-0 iOkQrb"
+                            viewBox="0 0 24 24"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              fill="none"
+                              r="11"
+                              stroke="#000"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </label>
+                        <div
+                          className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dmOAdZ"
+                        />
+                        <span
+                          className="StyledText-sc-1sadyjn-0 irECXs"
+                        >
+                          Request list of categories of personal information, sources, and recipients
                         </span>
                       </div>
                     </div>

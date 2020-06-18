@@ -13,6 +13,7 @@ const SelectRequestTypeScreen = ({
   onContinueClick,
   defaultRequestType,
   doNotSellDisabled,
+  rectifyEnabled,
 }) => {
   const [requestType, setRequestType] = useState(defaultRequestType);
 
@@ -64,7 +65,7 @@ const SelectRequestTypeScreen = ({
                     id: 'radio.lookup',
                     value: ACTIONS.LOOKUP,
                   },
-                  {
+                  rectifyEnabled && {
                     id: 'radio.rectify',
                     value: ACTIONS.RECTIFY,
                   },
@@ -116,11 +117,13 @@ SelectRequestTypeScreen.propTypes = {
   onContinueClick: func.isRequired,
   defaultRequestType: string,
   doNotSellDisabled: bool,
+  rectifyEnabled: bool,
 };
 
 SelectRequestTypeScreen.defaultProps = {
   defaultRequestType: null,
   doNotSellDisabled: false,
+  rectifyEnabled: false,
 };
 
 export default SelectRequestTypeScreen;

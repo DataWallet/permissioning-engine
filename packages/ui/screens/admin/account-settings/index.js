@@ -15,6 +15,7 @@ export default function AccountSettings({
   companyName,
   customSubdomain,
   onDoNotSellChange,
+  onRectifyChange,
   onInputChange,
   onSubmit,
   fetching,
@@ -39,7 +40,8 @@ export default function AccountSettings({
                 size="xxlarge"
                 weight={500}
               />
-
+            </Box>
+            <Box direction="row" gap="medium" align="center">
               {dirty && (
                 <Box>
                   <FormattedText
@@ -49,22 +51,25 @@ export default function AccountSettings({
                   />
                 </Box>
               )}
-            </Box>
-            <Box
-              width="94px"
-              className={ONBOARDING_SETTINGS_SAVE_STEP.className}
-            >
-              <Button
-                primary
-                onClick={onSubmit}
-                label={
-                  <FormattedText
-                    id="account-settings.save-btn"
-                    defaultMessage="Save"
-                    color="white"
-                  />
-                }
-              />
+              <Box
+                width="94px"
+                className={ONBOARDING_SETTINGS_SAVE_STEP.className}
+                direction="row"
+                gap="medium"
+                align="center"
+              >
+                <Button
+                  primary
+                  onClick={onSubmit}
+                  label={
+                    <FormattedText
+                      id="account-settings.save-btn"
+                      defaultMessage="Save"
+                      color="white"
+                    />
+                  }
+                />
+              </Box>
             </Box>
           </Box>
           <Form
@@ -75,6 +80,7 @@ export default function AccountSettings({
             fetching={fetching}
             highlightedSection={highlightedSection}
             onDoNotSellChange={onDoNotSellChange}
+            onRectifyChange={onRectifyChange}
           />
         </Box>
       )}
@@ -92,6 +98,7 @@ AccountSettings.defaultProps = {
 AccountSettings.propTypes = {
   onInputChange: PropTypes.func.isRequired,
   onDoNotSellChange: PropTypes.func.isRequired,
+  onRectifyChange: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
   form: PropTypes.shape({
     homePageUrl: PropTypes.string,
@@ -106,6 +113,7 @@ AccountSettings.propTypes = {
     privacyUrl: PropTypes.string,
     bannerLocation: PropTypes.string,
     doNotSellDisabled: PropTypes.bool,
+    rectifyEnabled: PropTypes.bool,
   }).isRequired,
   fetching: PropTypes.bool.isRequired,
   companyName: PropTypes.string,

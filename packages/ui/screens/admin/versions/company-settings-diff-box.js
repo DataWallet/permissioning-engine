@@ -91,7 +91,33 @@ const CompanySettingsDiffBox = ({diff}) => {
                       </Text>
                     </>
                   )}
-                  {key !== 'privacy' && key !== 'doNotSellDisabled' && (
+                  {key === 'rectifyEnabled' && (
+                    <>
+                      {R.path(['original', key], diff) != null && (
+                        <CrossedText
+                          wordBreak="break-all"
+                          weight={500}
+                          size="large"
+                          color="dark-2"
+                        >
+                          {R.path(['original', key], diff)
+                            ? 'Enabled'
+                            : 'Disabled'}
+                        </CrossedText>
+                      )}
+                      <Text
+                        wordBreak="break-all"
+                        size="large"
+                        weight={500}
+                        margin={{top: 'small'}}
+                      >
+                        {R.path(['edit', key], diff) ? 'Enabled' : 'Disabled'}
+                      </Text>
+                    </>
+                  )}
+                  {!['privacy', 'doNotSellDisabled', 'rectifyEnabled'].includes(
+                    key,
+                  ) && (
                     <>
                       {R.path(['original', key], diff) && (
                         <CrossedText

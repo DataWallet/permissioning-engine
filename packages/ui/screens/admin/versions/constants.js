@@ -22,4 +22,5 @@ export const COMPANY_SETTINGS_KEY_LABEL_MAP = {
   privacyUrl: 'Privacy Policy page',
   bannerLocation: 'Banner location',
   doNotSellDisabled: 'Do Not Sell features',
+  rectifyEnabled: 'Data rectification features',
 };

@@ -23,6 +23,7 @@ function CompanyProfile() {
     customSubdomain: '',
     bannerLocation: '',
     doNotSellDisabled: false,
+    rectifyEnabled: false,
   });
 
   useEffect(() => {
@@ -40,6 +41,13 @@ function CompanyProfile() {
     setForm(prevForm => ({
       ...prevForm,
       doNotSellDisabled: !prevForm.doNotSellDisabled,
+    }));
+  }, []);
+
+  const onRectifyChange = useCallback(() => {
+    setForm(prevForm => ({
+      ...prevForm,
+      rectifyEnabled: !prevForm.rectifyEnabled,
     }));
   }, []);
 
@@ -71,6 +79,7 @@ function CompanyProfile() {
     <AccountSettings
       onInputChange={onInputChange}
       onDoNotSellChange={onDoNotSellDisabledChange}
+      onRectifyChange={onRectifyChange}
       onSubmit={onSubmit}
       fetching={fetching}
       companyName={company && company.name}

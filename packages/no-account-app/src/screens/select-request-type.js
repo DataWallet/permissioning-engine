@@ -19,6 +19,7 @@ const SelectRequestTypeContainer = ({history, location: {state}}) => {
         onContinueClick={onContinueClick}
         defaultRequestType={state && state.requestType}
         doNotSellDisabled={Boolean(publicData && publicData.doNotSellDisabled)}
+        rectifyEnabled={Boolean(publicData && publicData.rectifyEnabled)}
       />
     </>
   );

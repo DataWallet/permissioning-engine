@@ -29,4 +29,12 @@ storiesOf('Screens/Data Lookup', module)
         doNotSellDisabled
       />
     </Container>
+  ))
+  .add('Select request type - with rectify', () => (
+    <Container boxBackground="light-4" theme={theme} pad="large">
+      <SelectRequestType
+        onContinueClick={action('onContinue')}
+        rectifyEnabled
+      />
+    </Container>
   ));

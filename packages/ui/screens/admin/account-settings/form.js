@@ -57,7 +57,9 @@ export default function Form({
   bannerLocation,
   onInputChange,
   doNotSellDisabled,
+  rectifyEnabled,
   onDoNotSellChange,
+  onRectifyChange,
   fetching,
   highlightedSection,
 }) {
@@ -295,6 +297,48 @@ export default function Form({
       </HighlighteableBox>
       <HighlighteableBox
         gap="medium"
+        highlighted={highlightedSection === 'rectify'}
+        pad={{horizontal: 'large', vertical: 'medium'}}
+      >
+        <FormattedText
+          id="account-settings.rectify.title"
+          defaultMessage="Select whether you want Data Rectification features"
+          size="large"
+          weight={500}
+        />
+        <FormattedText
+          id="account-settings.rectify.section"
+          defaultMessage={`When enabled, your customers can submit "Data Rectification" requests. When disabled, customers will not be able to submit such requests.`}
+          size="medium"
+        />
+        <Box
+          direction="row"
+          align="center"
+          gap="medium"
+          onClick={onRectifyChange}
+        >
+          <Checkbox
+            onChange={onRectifyChange}
+            checked={rectifyEnabled}
+            color="primary"
+            size="21px"
+          />
+          <FormattedText
+            id={`account-settings.rectify.${
+              rectifyEnabled ? 'checked' : 'unchecked'
+            }`}
+            defaultMessage={
+              rectifyEnabled
+                ? 'Rectification requests are enabled'
+                : 'Rectification requests are disabled'
+            }
+            size="medium"
+            color={rectifyEnabled ? '' : 'dark-2'}
+          />
+        </Box>
+      </HighlighteableBox>
+      <HighlighteableBox
+        gap="medium"
         highlighted={highlightedSection === 'bannerLocation'}
         pad={{horizontal: 'large', vertical: 'medium'}}
       >
@@ -384,6 +428,7 @@ Form.defaultProps = {
   privacyUrl: '',
   bannerLocation: '',
   doNotSellDisabled: false,
+  rectifyEnabled: false,
   highlightedSection: null,
 };
 
@@ -401,8 +446,10 @@ Form.propTypes = {
   privacyUrl: PropTypes.string,
   bannerLocation: PropTypes.string,
   doNotSellDisabled: PropTypes.bool,
+  rectifyEnabled: PropTypes.bool,
   onInputChange: PropTypes.func.isRequired,
   onDoNotSellChange: PropTypes.func.isRequired,
+  onRectifyChange: PropTypes.func.isRequired,
   fetching: PropTypes.bool.isRequired,
   highlightedSection: PropTypes.string,
 };
