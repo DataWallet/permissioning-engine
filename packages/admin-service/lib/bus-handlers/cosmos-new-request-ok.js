@@ -64,8 +64,8 @@ export default async function cosmosNewRequestOkHandler(
       );
     }
   } catch (e) {
-    log.error(JSON.stringify(msg));
-    log.error(e);
+    console.log(JSON.stringify(msg)); // eslint-disable-line
+    console.log(e); // eslint-disable-line
   }
 
   if (request) {
