@@ -8,6 +8,8 @@ import {
 } from '@datawallet/constants/urls';
 import {isDev} from '@datawallet/constants/environment';
 import DEFAULT_PERSONALIZATION from '@datawallet/common/shared/default-company-data';
+import secureIframeMessage from '@datawallet/common/browser/load-secure-iframe';
+
 import {
   companyId as companyIdFromURL,
   customSubDomain,
@@ -35,9 +37,9 @@ export function useCompany() {
     if (companyIdFromURL) {
       json = {id: companyIdFromURL};
     } else if (customSubDomain) {
-      json = await fetch(
-        `${ADMIN_SERVICE_URL}/unprotected/company/${customSubDomain}`,
-      ).then(x => x.json());
+      json = await secureIframeMessage({
+        fetch: [`${ADMIN_SERVICE_URL}/unprotected/company/${customSubDomain}`],
+      });
     } else {
       json = {err: 'Missing companyIdFromURL and customSubDomain'};
     }
@@ -58,44 +60,38 @@ export function useCompany() {
 
   const fetchPublicData = useCallback(async () => {
     const companyId = await companyIdPromise;
-    const json = await fetch(
-      `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.publicData(
-        companyId,
-      )}?cb=${Date.now()}`,
-      {cache: 'no-cache'},
-    )
-      .then(x => x.json())
-      .catch(() => {
-        if (isDev) {
-          // eslint-disable-next-line no-console
-          console.warn(
-            `No public data found for company ${companyId}, using defaults…`,
-          );
-        }
-        return {id: companyId, name: '#MISSING_COMPANY_NAME'};
-      });
+    const json = await secureIframeMessage({
+      fetch: [
+        `${ADMIN_SERVICE_URL}/unprotected/company/${companyId}/public-data`,
+      ],
+    }).catch(() => {
+      if (isDev) {
+        // eslint-disable-next-line no-console
+        console.warn(
+          `No public data found for company ${companyId}, using defaults…`,
+        );
+      }
+      return {id: companyId, name: '#MISSING_COMPANY_NAME'};
+    });
 
     setPublicData(json);
   }, []);
 
   const fetchTheme = useCallback(async () => {
     const companyId = await companyIdPromise;
-    const json = await fetch(
-      `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.personalization(
-        companyId,
-      )}?cb=${Date.now()}`,
-      {cache: 'no-cache'},
-    )
-      .then(x => x.json())
-      .catch(() => {
-        if (isDev) {
-          // eslint-disable-next-line no-console
-          console.warn(
-            `No theme found for company ${companyId}, using defaults…`,
-          );
-        }
-        return DEFAULT_PERSONALIZATION;
-      });
+    const json = await secureIframeMessage({
+      fetch: [
+        `${ADMIN_SERVICE_URL}/unprotected/company/${companyId}/personalization`,
+      ],
+    }).catch(() => {
+      if (isDev) {
+        // eslint-disable-next-line no-console
+        console.warn(
+          `No theme found for company ${companyId}, using defaults…`,
+        );
+      }
+      return DEFAULT_PERSONALIZATION;
+    });
     setTheme(json);
   }, []);
 
