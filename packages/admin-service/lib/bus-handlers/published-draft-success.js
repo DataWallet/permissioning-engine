@@ -32,8 +32,6 @@ export default async function cosmosPublishDraftSuccessHandler(
     return;
   }
 
-  accept();
-
   const {
     draft: {companyId, personalization, settings, draftId},
     txDetails,
@@ -62,4 +60,6 @@ export default async function cosmosPublishDraftSuccessHandler(
     restoredAt: new Date(),
     error: null,
   });
+
+  accept();
 }

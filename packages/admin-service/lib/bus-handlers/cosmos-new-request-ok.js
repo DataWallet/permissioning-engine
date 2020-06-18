@@ -41,42 +41,50 @@ export default async function cosmosNewRequestOkHandler(
   ) {
     payload.dataPointGroupIds = allDataPointGroups.map(x => x.id);
   }
-
-  const request = await createRequest({
-    requestId,
-    userId,
-    companyId,
-    correlationId,
-    action: type,
-    dataPointGroupIds: payload.dataPointGroupIds,
-    lookupData: payload.lookupData,
-    email: payload.email,
-    txHash: hash,
-    dueDate: addDays(new Date(), daysToFullfill(type)),
-  });
-
+  let request;
   let dataPoints = [];
-  if (Array.isArray(payload.dataPointGroupIds)) {
-    dataPoints = allDataPointGroups.filter(x =>
-      payload.dataPointGroupIds.includes(x.id),
-    );
-  }
 
   try {
-    await runActionProviders(companyId, type, {
+    request = await createRequest({
+      requestId,
+      userId,
       companyId,
       correlationId,
-      dataPoints,
+      action: type,
+      dataPointGroupIds: payload.dataPointGroupIds,
       lookupData: payload.lookupData,
       email: payload.email,
-      requestId,
-      action: type,
-      userId,
-      dueDate: request.dueDate,
+      txHash: hash,
+      dueDate: addDays(new Date(), daysToFullfill(type)),
     });
+
+    if (Array.isArray(payload.dataPointGroupIds)) {
+      dataPoints = allDataPointGroups.filter(x =>
+        payload.dataPointGroupIds.includes(x.id),
+      );
+    }
   } catch (e) {
+    log.error(msg);
     log.error(e);
-    return;
+  }
+
+  if (request) {
+    try {
+      await runActionProviders(companyId, type, {
+        companyId,
+        correlationId,
+        dataPoints,
+        lookupData: payload.lookupData,
+        email: payload.email,
+        requestId,
+        action: type,
+        userId,
+        dueDate: request.dueDate,
+      });
+    } catch (e) {
+      log.error(e);
+      return;
+    }
   }
 
   accept();

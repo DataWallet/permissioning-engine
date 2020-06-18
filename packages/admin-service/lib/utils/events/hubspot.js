@@ -225,6 +225,7 @@ async function editHubspotProperties(email, properties) {
   );
 
   if (response.status === 'error') {
+    console.log(response); // eslint-disable-line
     throw new Error('Hubspot error', JSON.stringify(response));
   }
 }

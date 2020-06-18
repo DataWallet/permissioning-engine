@@ -34,27 +34,41 @@ export default async function cosmosUserChoiceChangeOKHandler(
     choiceId,
   } = CosmosUserChoiceChangeOk.parse(msg);
   const {hash} = txDetails;
-  await createChoice({
-    userId,
-    companyId,
-    correlationId,
-    choosableId,
-    choosableType,
-    optIn,
-    txHash: hash,
-  });
 
-  await runActionProviders(companyId, ACTIONS.PERMISSIONS, {
-    companyId,
-    correlationId,
-    optIn,
-    txDetails,
-    choosableId,
-    choosableType,
-    userId,
-    email,
-    choiceId,
-  });
+  let choice;
+  try {
+    choice = await createChoice({
+      userId,
+      companyId,
+      correlationId,
+      choosableId,
+      choosableType,
+      optIn,
+      txHash: hash,
+    });
+  } catch (e) {
+    log.error(JSON.stringify(msg));
+    log.error(e);
+  }
+
+  if (choice) {
+    try {
+      await runActionProviders(companyId, ACTIONS.PERMISSIONS, {
+        companyId,
+        correlationId,
+        optIn,
+        txDetails,
+        choosableId,
+        choosableType,
+        userId,
+        email,
+        choiceId,
+      });
+    } catch (e) {
+      log.error(e);
+      return;
+    }
+  }
 
   accept();
 }
