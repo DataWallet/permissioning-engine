@@ -64,7 +64,7 @@ export default async function cosmosNewRequestOkHandler(
       );
     }
   } catch (e) {
-    log.error(msg);
+    log.error(JSON.stringify(msg));
     log.error(e);
   }
 
