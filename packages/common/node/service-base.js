@@ -129,17 +129,23 @@ export default async function createExpressApp({
           } catch (e) {
             handlerLogger.log.error(e);
             metricsLogger.count(`bus_${topic}_error`);
-            await send(
-              NewInternalError.serialize({
-                correlationId: message.correlationId,
-                logs: handlerLogger.log.getLogs(),
-                originalMessage: message,
-                error: {
-                  stack: e.stack,
-                  message: e.message,
-                },
-              }),
-            );
+            try {
+              await send(
+                NewInternalError.serialize({
+                  correlationId: message.correlationId,
+                  logs: handlerLogger.log.getLogs(),
+                  originalMessage: message,
+                  error: {
+                    stack: e.stack,
+                    message: e.message,
+                  },
+                }),
+              );
+            } catch (fatalE) {
+              console.log('Unrecoverable error', fatalE);
+              console.log(message);
+              console.log(handlerLogger.log.getLogs());
+            }
           }
         };
 
