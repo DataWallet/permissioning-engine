@@ -14,7 +14,8 @@ export default async function getPublicData(companyId) {
   const publicData = await fetch(
     `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.publicData(
       companyId,
-    )}`,
+    )}?cb=${Date.now()}`,
+    {cache: 'no-cache'},
   )
     .then(x => x.json())
     .catch(() => ({

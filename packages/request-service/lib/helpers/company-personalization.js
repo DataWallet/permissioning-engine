@@ -9,7 +9,8 @@ export default async function getPersonalization(companyId) {
   const personalization = await fetch(
     `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.personalization(
       companyId,
-    )}`,
+    )}?cb=${Date.now()}`,
+    {cache: 'no-cache'},
   )
     .then(x => x.json())
     .catch(() => DEFAULT_PERSONALIZATION);
