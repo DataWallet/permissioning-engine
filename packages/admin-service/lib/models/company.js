@@ -144,6 +144,8 @@ async function updateWithDefaults(newCompany, sql) {
     name: newCompany.name,
     sendEmailsToUsers: true,
     bannerLocation: BANNER_LOCATIONS.WORLDWIDE,
+    doNotSellDisabled: false,
+    rectifyEnabled: false,
   };
   await updateSettings(newCompany.id, defaultSettings, sql);
   return updatePersonalization(newCompany.id, DEFAULT_PERSONALIZATION, sql);

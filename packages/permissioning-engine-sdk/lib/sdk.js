@@ -9,12 +9,12 @@ import {
   DASHBOARD_FRONT_END_URL,
 } from '@datawallet/constants/urls';
 import {BANNER_LOCATIONS} from '@datawallet/constants/ccpa';
+import secureIframeMessage from '@datawallet/common/browser/load-secure-iframe';
 import fetch from 'isomorphic-fetch';
 
 import {NAMESPACE, DEFAULT_COLORS, COOKIE_CONSENT_URL} from './utils/constants';
 import {getContrastingColor} from './utils/colors';
 import {addScript, addStylesheet, createIframe} from './utils/html';
-import secureIframeMessage from './utils/load-secure-iframe';
 import {on, off} from './listeners';
 import revokeCookieButton from './dw-revoke-logo';
 import manageDataButton from './dw-manage-data-btn';

@@ -6,7 +6,7 @@ import Company from './company';
 
 export function useSyncedTheme() {
   const {theme: freshTheme} = Company.useContainer();
-  const [theme, setTheme] = useState(makeTheme());
+  const [theme, setTheme] = useState(null);
 
   useEffect(() => {
     if (R.not(R.isEmpty(freshTheme))) {

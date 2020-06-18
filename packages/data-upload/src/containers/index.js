@@ -36,7 +36,7 @@ export default function Index({
 
   return (
     <Content>
-      <Box margin="auto">
+      <Box margin="auto" pad={{top: '160px'}} width="large">
         {request.sha512 ? (
           <FileUploaded
             onRemove={() => removeFile(requestId)}

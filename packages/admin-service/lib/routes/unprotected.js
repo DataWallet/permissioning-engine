@@ -11,7 +11,12 @@ router.get('/company/:customSubdomain', async (req, res) => {
 
 router.get('/company/:id/public-data', async (req, res) => {
   const company = await findById(req.params.id);
-  res.json(company.settings);
+  res.json({name: company.name, ...company.settings});
+});
+
+router.get('/company/:id/personalization', async (req, res) => {
+  const company = await findById(req.params.id);
+  res.json(company.personalization);
 });
 
 export default router;

@@ -1,20 +1,6 @@
 import {PublishedDraftSuccess} from '@datawallet/bus-stop/lib/messages/draft';
 import {PRECONDITION_FAILED} from '@datawallet/bus-stop/lib/errors';
-import uploadJSON from '@datawallet/common/node/aws/upload-json';
-import {isLive} from '@datawallet/constants/environment';
-import {
-  BRAND_S3_BUCKET,
-  WELL_KNOWN_COMPANY_URLS,
-} from '@datawallet/constants/urls';
 import {updateDraft} from '../models/draft';
-import {aws} from '../config';
-
-const awsCredentials = isLive
-  ? {}
-  : {
-      accessKeyId: aws.accessKeyId,
-      secretAccessKey: aws.secretAccessKey,
-    };
 
 export default async function cosmosPublishDraftSuccessHandler(
   message,
@@ -33,26 +19,26 @@ export default async function cosmosPublishDraftSuccessHandler(
   }
 
   const {
-    draft: {companyId, personalization, settings, draftId},
+    draft: {draftId},
     txDetails,
   } = PublishedDraftSuccess.parse(message);
 
-  await Promise.all([
-    uploadJSON({
-      awsCredentials,
-      Bucket: BRAND_S3_BUCKET,
-      Key: WELL_KNOWN_COMPANY_URLS.personalization(companyId),
-      json: personalization,
-      invalidate: true,
-    }),
-    uploadJSON({
-      awsCredentials,
-      Bucket: BRAND_S3_BUCKET,
-      Key: WELL_KNOWN_COMPANY_URLS.publicData(companyId),
-      json: settings,
-      invalidate: true,
-    }),
-  ]);
+  // await Promise.all([
+  //   uploadJSON({
+  //     awsCredentials,
+  //     Bucket: BRAND_S3_BUCKET,
+  //     Key: WELL_KNOWN_COMPANY_URLS.personalization(companyId),
+  //     json: personalization,
+  //     invalidate: true,
+  //   }),
+  //   uploadJSON({
+  //     awsCredentials,
+  //     Bucket: BRAND_S3_BUCKET,
+  //     Key: WELL_KNOWN_COMPANY_URLS.publicData(companyId),
+  //     json: settings,
+  //     invalidate: true,
+  //   }),
+  // ]);
 
   await updateDraft({
     id: draftId,

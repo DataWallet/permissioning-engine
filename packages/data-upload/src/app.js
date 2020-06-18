@@ -10,6 +10,9 @@ import Theme from './state/theme';
 
 function App({intl}) {
   const {theme} = Theme.useContainer();
+  if (!theme) {
+    return null;
+  }
   const {brandSettings} = theme.global;
 
   return (

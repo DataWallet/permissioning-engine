@@ -6,7 +6,23 @@ let iframePromise = null;
 
 const promises = {};
 
-export default async function(payload) {
+/**
+ *
+ * @param {{
+ * fetch?: [RequestInfo, RequestInit?]
+ * } | {
+ * ipinfo?: true
+ * } | {
+ * remoteChoice?: {
+ *  token: string,
+ *  publicIds: string[],
+ *  optIn: boolean
+ * }
+ * }} payload
+ *
+ * @returns Promise<any>
+ */
+export default async function secureIframeMessage(payload) {
   if (!iframePromise) {
     iframePromise = new Promise(resolve => {
       const iframeElement = document.createElement('iframe');
@@ -38,8 +54,11 @@ export default async function(payload) {
         return;
       }
 
-      if (error) promises[id].reject(error);
-      else promises[id].resolve(response);
+      if (error) {
+        promises[id].reject(error);
+      } else {
+        promises[id].resolve(response);
+      }
 
       delete promises[id];
     });

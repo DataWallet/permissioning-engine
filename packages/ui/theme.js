@@ -11,6 +11,9 @@ const KEY = 'D.A.S.H.B.O.A.R.D/theme';
  * @returns {Theme}
  */
 export function readLocalTheme(companyId) {
+  if (!companyId) {
+    return null;
+  }
   try {
     const theme = JSON.parse(localStorage.getItem(`${KEY}/${companyId}`));
     return theme;
@@ -25,6 +28,9 @@ export function readLocalTheme(companyId) {
  * @param {Theme} theme
  */
 export function writeLocalTheme(companyId, theme) {
+  if (!companyId) {
+    return;
+  }
   localStorage.setItem(`${KEY}/${companyId}`, JSON.stringify(theme));
 }
 
