@@ -1,6 +1,6 @@
 ### A user has requested that you rectify their personal information
 
-Here's a summary of the data they provided to help you find them as well as their requested changes:
+Here's a summary of the data they provided to help you find them, as well as their requested changes:
 
 ```json
 {{lookupDataString}}
