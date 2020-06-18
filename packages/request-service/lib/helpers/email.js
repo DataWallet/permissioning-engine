@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import {isProduction} from '@datawallet/constants/environment';
 import {email as emailSecrets} from '../config';
 
 const DEFAULT_FROM = 'noreply@datawallet.com';
@@ -43,7 +44,15 @@ async function getSMTPCredentials({companyId}) {
   return null;
 }
 
-export default async function sendEmail({companyId, to, subject, body}) {
+const volatileSentEmails = {};
+const SENDING_INTERVAL = 15 * 60 * 1000; // 15 minutes
+
+export default async function sendEmail({companyId, to, subject, body, id}) {
+  const lastSent = volatileSentEmails[id];
+  if (isProduction && lastSent + SENDING_INTERVAL > Date.now()) {
+    return;
+  }
+
   const credentials = await getSMTPCredentials({companyId});
   const transporter = credentials
     ? nodemailer.createTransport({
@@ -69,4 +78,6 @@ export default async function sendEmail({companyId, to, subject, body}) {
       (error, info) => (error ? reject(error) : resolve(info)),
     );
   });
+
+  volatileSentEmails[id] = Date.now();
 }

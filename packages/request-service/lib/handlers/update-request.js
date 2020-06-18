@@ -36,6 +36,7 @@ export async function sendRelevantEmail(request) {
     error,
     status,
     downloadURL,
+    id,
   } = request;
   const email = emails[0].id;
 
@@ -123,6 +124,7 @@ export async function sendRelevantEmail(request) {
 
   await sendEmail({
     to: email,
+    requestId: id,
     subject: `Your ${prefix} request`,
     body,
     companyId,

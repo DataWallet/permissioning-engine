@@ -413,5 +413,5 @@ export async function sendConfirmationEmail(user, {id, code}, callback) {
   const link = `${url.backend}/data-lookup/confirm?id=${userID}&email=${id}&code=${code}&callback=${callback}`;
   const body = await confirmEmail({user, link, companyId});
 
-  await sendEmail({to, subject, body, companyId});
+  await sendEmail({to, subject, body, companyId, id: userID});
 }
