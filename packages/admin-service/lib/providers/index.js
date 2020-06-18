@@ -22,6 +22,14 @@ const handlers = {
 
 export {trello, salesforce, webhooks, hubspot};
 
+/**
+ * For a given company and action type, get the connected providers
+ *
+ * @param {string} companyId
+ * @param {import('@datawallet/constants/cosmos').Action} action
+ *
+ * @returns {Promise<Array<keyof handlers>>}
+ */
 async function getActionProviders(companyId, action) {
   const settings = await getAllByCompanyId(companyId);
 
@@ -36,7 +44,7 @@ async function getActionProviders(companyId, action) {
  * For a given company and action type, run the available handlers implemented in our integrations
  *
  * @param {string} companyId
- * @param {string} action
+ * @param {import('@datawallet/constants/cosmos').Action} action
  * @param {object} params
  *
  * @returns {Promise<any[]>}

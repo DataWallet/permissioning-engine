@@ -31,7 +31,7 @@ test('valid message', async t => {
   t.truthy(updateDraft.getCall(0).args[0]);
   const {id, error, restoredAt} = updateDraft.getCall(0).args[0];
   t.is(body.draft.draftId, id);
-  t.truthy(error);
+  t.true(typeof error === 'string');
   t.true(restoredAt instanceof Date);
 });
 
