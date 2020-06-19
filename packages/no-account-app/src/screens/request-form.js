@@ -7,6 +7,7 @@ import {
 import RequestForm from '@datawallet/ui/screens/data-lookup/request-form';
 import Back from '@datawallet/ui/components/back';
 
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import Company from '../state/company';
 import {sendRequestForm} from '../services/data-lookup';
 
@@ -22,6 +23,18 @@ const RequestFormContainer = ({
   const {requestType} = match.params;
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
+
+  if (!publicData) {
+    return null;
+  }
+  if (publicData.doNotSellDisabled && requestType === ACTIONS.DO_NOT_SELL) {
+    history.push('/request');
+    return null;
+  }
+  if (!publicData.rectifyEnabled && requestType === ACTIONS.RECTIFY) {
+    history.push('/request');
+    return null;
+  }
 
   async function handleSubmit(formData) {
     setSubmitting(true);

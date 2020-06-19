@@ -1,6 +1,6 @@
 import React from 'react';
 import {Helmet, HelmetProvider} from 'react-helmet-async';
-import {Route} from 'react-router-dom';
+import {Route, Redirect} from 'react-router-dom';
 import {injectIntl} from 'react-intl';
 
 import Container from '@datawallet/ui/components/data-lookup/container';
@@ -55,8 +55,10 @@ const App = ({intl}) => {
         <Route path="/existing/:email?" component={Existing} />
         <Route path="/check-existing" component={CheckExisting} />
 
-        {Boolean(publicData && !publicData.doNotSellDisabled) && (
+        {publicData && !publicData.doNotSellDisabled ? (
           <Route path="/sale" component={SaleForm} />
+        ) : (
+          <Redirect from="/sale" exact to="/" />
         )}
         <Route path="/request" exact component={SelectRequestType} />
         <Route path="/request/:requestType" component={RequestForm} />
