@@ -385,11 +385,12 @@ export async function createBoardFromTemplate({userId, companyId}) {
           action: requestType,
           settings: {
             selectedBoard: id,
-            selectedInitialList: list[0].id,
-            selectedFinalList: list[2].id,
-            selectedSuccessList: list[3].id,
-            selectedFailureList: list[4].id,
-            selectedErrorList: list[list.length - 1].id,
+            selectedInitialList: list[0] && list[0].id,
+            selectedFinalList: list[2] && list[2].id,
+            selectedSuccessList: list[3] && list[3].id,
+            selectedFailureList: list[4] && list[4].id,
+            selectedErrorList:
+              list[list.length - 1] && list[list.length - 1].id,
           },
         });
       }),

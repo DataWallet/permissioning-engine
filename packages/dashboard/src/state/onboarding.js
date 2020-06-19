@@ -66,7 +66,7 @@ export function useOnboarding() {
   }, [openTourEndedModal]);
 
   const prevStep = () => {
-    const prev = onBoardingStep - 1;
+    const prev = Math.max(0, onBoardingStep - 1);
     setOnBoardingStep(prev);
     if (
       ONBOARDING_STEPS[prev].redirect &&

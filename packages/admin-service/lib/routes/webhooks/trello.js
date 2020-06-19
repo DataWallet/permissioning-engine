@@ -218,6 +218,7 @@ async function getInformation({companyId, action, body}) {
   if (!pendingRequest) {
     log(
       `Trello card with externalId=${externalId} not found. Was it already processed?`,
+      card,
     );
     return null;
   }
