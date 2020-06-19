@@ -213,6 +213,7 @@ function getStatusWhere(filters) {
         STATUSES.DOWNLOAD_READY,
         STATUSES.NO_DATA_FOUND,
         STATUSES.DELETED,
+        STATUSES.ACKNOWLEDGED,
       ].map(status => `status = '${status}'`),
     );
   }
