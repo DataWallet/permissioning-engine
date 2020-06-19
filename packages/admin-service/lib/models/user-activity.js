@@ -149,7 +149,7 @@ function getRequestTypeWhere(filters) {
   const typeFilters = filters && filters.types && filters.types.split(',');
   const types = filters && filters.types && [];
   if (types) {
-    [ACTIONS.DOWNLOAD, ACTIONS.LOOKUP, ACTIONS.DELETE, ACTIONS.DO_NOT_SELL]
+    Object.values(ACTIONS)
       .filter(type => typeFilters.includes(type))
       .forEach(type => {
         types.push(`'${type}'`);
