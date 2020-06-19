@@ -291,7 +291,7 @@ router.post('/:companyId/deleted', async (req, res) => {
 
 /**
  * @swagger
- *'/{companyId}/deleted':
+ *'/{companyId}/acknowledged':
  *   post:
  *     summary: Notify user that their request has been ackowledged and asynchronous (or not) work is being done
  *     description: Notify Datawallet and your user that their data request has been acknowledged (eg: do not sell or rectification of data).
