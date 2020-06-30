@@ -344,7 +344,7 @@ export default function Form({
       >
         <FormattedText
           id="account-settings.compliance-banner.title"
-          defaultMessage="Compliance banner location"
+          defaultMessage="Notice at collection banner location"
           size="large"
           weight={500}
         />

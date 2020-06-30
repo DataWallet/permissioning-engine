@@ -155,6 +155,7 @@ async function handleRequest({
     body: JSON.stringify({
       ...commonOptions,
       dataUploadUrl,
+      lookupData,
       dataPoints: allDataPoints
         .filter(({id}) => dataPoints.indexOf(id) !== -1)
         .map(({name, dataObjectId}) => ({

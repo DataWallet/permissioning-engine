@@ -1,7 +1,12 @@
-import React from 'react';
+import React, {useMemo} from 'react';
 import {Box, Markdown} from 'grommet';
 import {string, func} from 'prop-types';
-import CodeSnippet from '../../../../code-snippet';
+
+import hljs from 'highlight.js/lib/core';
+import javascript from 'highlight.js/lib/languages/javascript';
+import 'highlight.js/styles/github.css';
+
+import {HighlightedCodeSnippet} from '../../../../code-snippet';
 import ClipboardField from '../../../../clipboard';
 import FormField from '../../../../form-field';
 import FormattedText from '../../../../formatted-text';
@@ -10,6 +15,10 @@ import {Section} from '../../common';
 import {DataCategoryDescription} from './common';
 
 const DownloadBaseId = `integrations.providers.webhooks.download`;
+hljs.registerLanguage('javascript', javascript);
+
+const useHighlighted = str =>
+  useMemo(() => hljs.highlight('javascript', str).value, [str]);
 
 export function DownloadRequests({
   generatedSuccessURL,
@@ -18,6 +27,8 @@ export function DownloadRequests({
   payloadExample,
   inputError,
 }) {
+  const highlightedPayload = useHighlighted(payloadExample);
+
   return (
     <Box>
       <Section>
@@ -55,7 +66,7 @@ export function DownloadRequests({
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <CodeSnippet code={payloadExample} />
+          <HighlightedCodeSnippet code={highlightedPayload} />
         </Box>
       </Section>
       <Section>
@@ -104,6 +115,8 @@ export function DeletionRequests({
   payloadExample,
   inputError,
 }) {
+  const highlightedPayload = useHighlighted(payloadExample);
+
   return (
     <Box>
       <Section>
@@ -141,7 +154,7 @@ export function DeletionRequests({
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <CodeSnippet code={payloadExample} />
+          <HighlightedCodeSnippet code={highlightedPayload} />
         </Box>
       </Section>
       <Section>
@@ -180,6 +193,8 @@ export function LookupRequests({
   payloadExample,
   inputError,
 }) {
+  const highlightedPayload = useHighlighted(payloadExample);
+
   return (
     <Box>
       <DataCategoryDescription id={LookupBaseId} />
@@ -211,7 +226,7 @@ export function LookupRequests({
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <CodeSnippet code={payloadExample} />
+          <HighlightedCodeSnippet code={highlightedPayload} />
         </Box>
       </Section>
       <Section>
@@ -277,6 +292,8 @@ export function DoNotSellRequests({
   payloadExample,
   inputError,
 }) {
+  const highlightedPayload = useHighlighted(payloadExample);
+
   return (
     <Box>
       <Section>
@@ -314,7 +331,7 @@ export function DoNotSellRequests({
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <CodeSnippet code={payloadExample} />
+          <HighlightedCodeSnippet code={highlightedPayload} />
         </Box>
       </Section>
       <Section>
@@ -333,7 +350,10 @@ export function DoNotSellRequests({
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <ClipboardField value={`${generatedSuccessURL}/deleted`} readOnly />
+          <ClipboardField
+            value={`${generatedSuccessURL}/acknowledged`}
+            readOnly
+          />
         </Box>
       </Section>
     </Box>
@@ -351,6 +371,8 @@ export function RectifyRequests({
   payloadExample,
   inputError,
 }) {
+  const highlightedPayload = useHighlighted(payloadExample);
+
   return (
     <Box>
       <Section>
@@ -388,7 +410,7 @@ export function RectifyRequests({
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <CodeSnippet code={payloadExample} />
+          <HighlightedCodeSnippet code={highlightedPayload} />
         </Box>
       </Section>
       <Section>
@@ -407,7 +429,10 @@ export function RectifyRequests({
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <ClipboardField value={`${generatedSuccessURL}/deleted`} readOnly />
+          <ClipboardField
+            value={`${generatedSuccessURL}/acknowledged`}
+            readOnly
+          />
         </Box>
       </Section>
     </Box>
