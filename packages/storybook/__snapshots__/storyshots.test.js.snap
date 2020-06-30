@@ -13946,7 +13946,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Default 1`] = `
                   className="StyledText-sc-1sadyjn-0 liBLxK"
                   size="large"
                 >
-                  Compliance banner location
+                  Notice at collection banner location
                 </span>
                 <div
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
@@ -14967,7 +14967,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Fetching 1`] = `
                   className="StyledText-sc-1sadyjn-0 liBLxK"
                   size="large"
                 >
-                  Compliance banner location
+                  Notice at collection banner location
                 </span>
                 <div
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"
@@ -15988,7 +15988,7 @@ exports[`Storyshots Screens/Admin/Account settings Form - Highlighted 1`] = `
                   className="StyledText-sc-1sadyjn-0 liBLxK"
                   size="large"
                 >
-                  Compliance banner location
+                  Notice at collection banner location
                 </span>
                 <div
                   className="StyledBox__StyledBoxGap-sc-13pk1d4-1 emGXGb"

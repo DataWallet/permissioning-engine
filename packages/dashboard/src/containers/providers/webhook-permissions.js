@@ -51,15 +51,12 @@ function WebhooksProvider({onSave, onRemove}) {
     return null;
   }
 
-  const PAYLOAD_EXAMPLE = `\`\`\`json
-{
-  "optIn": <Boolean>,
-  "useCaseId": <Boolean>,
-  "correlationId": <uuid>,
-  "userId": <uuid>,
-  "companyId": <uuid>,
-  "passthrough": <string>
-}\`\`\``;
+  const PAYLOAD_EXAMPLE = `{
+  "optIn": boolean, // whether or not the permission has been opted-in or opted-out
+  "useCaseId": boolean, // UUID of the use-case
+  "userId": string, // UUID corresponding to a user, if available
+  "passthrough": string // signed JWT with one of the public keys available here: ${ADMIN_SERVICE_URL}/auth/certs
+}`;
 
   const onSaveIntegration = canSave
     ? () => saveChanges({requestType, url}).then(onSave)

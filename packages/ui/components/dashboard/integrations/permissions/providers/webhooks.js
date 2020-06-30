@@ -1,8 +1,11 @@
-import React from 'react';
+import React, {useMemo} from 'react';
 import styled from 'styled-components';
 import {Box, Markdown} from 'grommet';
 import {string, func} from 'prop-types';
-import CodeSnippet from '../../../../code-snippet';
+import hljs from 'highlight.js/lib/core';
+import javascript from 'highlight.js/lib/languages/javascript';
+import 'highlight.js/styles/github.css';
+import {HighlightedCodeSnippet} from '../../../../code-snippet';
 import ClipboardField from '../../../../clipboard';
 import FormField from '../../../../form-field';
 import FormattedText from '../../../../formatted-text';
@@ -23,6 +26,11 @@ const Section = styled(Box).attrs(() => ({
   }
 `;
 
+hljs.registerLanguage('javascript', javascript);
+
+const useHighlighted = str =>
+  useMemo(() => hljs.highlight('javascript', str).value, [str]);
+
 const PermissionsBaseId = 'integrations.providers.webhooks.permissions';
 export default function Permissions({
   userChosenURL,
@@ -31,6 +39,8 @@ export default function Permissions({
   payloadExample,
   responseURL,
 }) {
+  const highlightedPayload = useHighlighted(payloadExample);
+
   return (
     <Box>
       <Section>
@@ -68,7 +78,7 @@ export default function Permissions({
           as={Markdown}
         />
         <Box pad={{top: 'medium'}}>
-          <CodeSnippet code={payloadExample} />
+          <HighlightedCodeSnippet code={highlightedPayload} />
         </Box>
       </Section>
       <Section>

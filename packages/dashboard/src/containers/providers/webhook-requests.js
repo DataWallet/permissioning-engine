@@ -68,25 +68,48 @@ function WebhooksProvider({match: {params}, onSave, onRemove}) {
   let payloadStr = '';
   if (requestType === ACTIONS.LOOKUP) {
     payloadStr += `
-  "lookupData": <object[]>,
-  "dataUploadUrl": <string>,`;
+  "dataUploadUrl": string,`;
   } else if (requestType === ACTIONS.DOWNLOAD) {
     payloadStr += `
-  "dataPoints": <object[]>,
-  "dataUploadUrl": <string>,`;
+  "dataPoints": {
+    "name": string,
+    "dataPointId": string, // UUID used internally
+    "externalId?": string // ID defined in during the creation or editing of a data-object
+  }[],
+  "dataUploadUrl": string,`;
   } else if (requestType === ACTIONS.DO_NOT_SELL) {
     payloadStr += `
-  "dataPoints": <object[]>,`;
+  "dataPoints": {
+    "name": string,
+    "dataPointId": string, // UUID used internally
+    "externalId?": string // ID defined in during the creation or editing of a data-object
+  }[],`;
+  } else if (requestType === ACTIONS.DO_NOT_SELL) {
+    payloadStr += `
+  "dataPoints": {
+    "name": string,
+    "dataPointId": string, // UUID used internally
+    "externalId?": string // ID defined in during the creation or editing of a data-object
+  }[],`;
   }
 
-  const PAYLOAD_EXAMPLE = `\`\`\`json
-{
-  "requestId": <uuid>,
-  "correlationId": <uuid>,
-  "userId": <uuid>,
+  const PAYLOAD_EXAMPLE = `{
+  "requestId": string, // UUID corresponding to this request
+  "userId?": string, // UUID corresponding to a user, if available
+  "lookupData": { // ALL the information provided by the user directly
+    "emails?": string[],
+    "phones?": string[],
+    "identity?": {
+      "firstName": string,
+      "middleNames": string[],
+      "lastName": string,
+    },
+    "addresses?": object[],
+    "rectify?": string
+  },
   "action": "${requestType}",${payloadStr}
-  "passthrough": <string>
-}\`\`\``;
+  "passthrough": string // signed JWT with one of the public keys available here: ${ADMIN_SERVICE_URL}/auth/certs
+}`;
 
   return (
     <DataRequest

@@ -94,7 +94,7 @@ export default function Integrations() {
               baseURL="/settings/integrations/requests"
               title="Data Requests"
               subtitle="Stay on top of your users' data download, deletion, and lookup requests."
-              docLink="https://example.com/todo"
+              docLink="https://admin-docs.datawallet.com"
               rows={availableConfigurations
                 .map(config => ({
                   ...config,
@@ -116,7 +116,7 @@ export default function Integrations() {
               baseURL="/settings/integrations/permissions"
               title="User Permissions"
               subtitle="Get up to date user permissions for data uses."
-              docLink="https://example.com/todo"
+              docLink="https://admin-docs.datawallet.com"
               disabled={disabled}
               rows={availablePermissionsConfigurations.map(config => ({
                 ...config,
