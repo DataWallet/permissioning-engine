@@ -1,15 +1,15 @@
 env:
   - DOCKER_COMPOSE_VERSION=1.24.1
-sudo: required
+os: linux
 dist: trusty
 language: node_js
 addons:
   apt:
     packages:
-      - "python3"
-      - "python3-pip"
+      - 'python3'
+      - 'python3-pip'
 node_js:
-  - "12"
+  - '12'
 cache: yarn
 branches:
   only:
