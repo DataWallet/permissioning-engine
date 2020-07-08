@@ -5,7 +5,7 @@ import HomeScreen from '@datawallet/ui/screens/activity/';
 import Content from '@datawallet/ui/components/permissioning-app/content';
 import zip from '@datawallet/zip';
 import {extension} from 'mime-types';
-import {decrypt} from 'eciesjs';
+// import {decrypt} from 'eciesjs';
 
 import User from '../../state/user';
 import Company from '../../state/company';
@@ -46,6 +46,7 @@ async function handleDownloadClick(
 ) {
   const byPiTags = R.pipe(R.groupBy(R.prop('ccpaPiTag')))(dataPointGroups);
 
+  // eslint-disable-next-line no-unused-vars
   const [privateKey, encryptedRequest] = await Promise.all([
     fetchPrivateKey().then(x => x.json()),
     fetch(downloadUrl),
@@ -57,12 +58,18 @@ async function handleDownloadClick(
     );
   }
 
-  const encrypted = await encryptedRequest.arrayBuffer();
-  const decrypted = decrypt(privateKey, Buffer.from(encrypted));
-  const type = encryptedRequest.headers.get('Content-Type');
-  const blob = new Blob([decrypted], {
-    type,
-  });
+  // let blob;
+  // if (privateKey) {
+  //   const encrypted = await encryptedRequest.arrayBuffer();
+  //   const decrypted = decrypt(privateKey, Buffer.from(encrypted));
+  //   const type = encryptedRequest.headers.get('Content-Type');
+  //   blob = new Blob([decrypted], {
+  //     type,
+  //   });
+  // } else {
+  //   blob = await encryptedRequest.blob();
+  // }
+  const blob = await encryptedRequest.blob();
 
   zip.useWebWorkers = false;
   const fs = new zip.fs.FS();

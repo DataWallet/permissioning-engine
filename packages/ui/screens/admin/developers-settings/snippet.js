@@ -69,7 +69,7 @@ function withAccountSnippet(companyId) {
 import jwt from 'jsonwebtoken';
 
 const jwtPayload = {
-  sub: '<unique_user_id_accross_your_org>',
+  sub: '<unique_user_id_accross_your_org>', // For technical reasons, this id MUST BE a UUID
   email: 'jsmith@email.com',
   iss: '${companyId}'
 };
