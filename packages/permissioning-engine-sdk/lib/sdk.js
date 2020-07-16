@@ -3,14 +3,13 @@
 import {
   FRONT_END_URL,
   NO_ACCOUNT_FRONT_END_URL,
-  WELL_KNOWN_COMPANY_URLS,
-  BRAND_S3_BUCKET,
   ADMIN_SERVICE_URL,
   DASHBOARD_FRONT_END_URL,
 } from '@datawallet/constants/urls';
 import {BANNER_LOCATIONS} from '@datawallet/constants/ccpa';
 import secureIframeMessage from '@datawallet/common/browser/load-secure-iframe';
-import fetch from 'isomorphic-fetch';
+import {isUUID} from 'validator/lib/isUUID';
+import decode from 'jsonwebtoken/decode';
 
 import {NAMESPACE, DEFAULT_COLORS, COOKIE_CONSENT_URL} from './utils/constants';
 import {getContrastingColor} from './utils/colors';
@@ -65,6 +64,29 @@ function launch(idTokenOrIntent, intent) {
 
   let iframeSrc;
   if (idToken) {
+    let jwtData;
+    try {
+      jwtData = decode(idToken);
+    } catch (e) {
+      throw new Error(`[${NAMESPACE}][error]: idToken must be a valid jwt`);
+    }
+
+    if (!jwtData.sub) {
+      throw new Error(`[${NAMESPACE}][error]: jwt.sub must be present`);
+    }
+    if (!isUUID(jwtData.sub, '4')) {
+      throw new Error(`[${NAMESPACE}][error]: jwt.sub must be a valid UUIDv4`);
+    }
+    if (!jwtData.email) {
+      throw new Error(`[${NAMESPACE}][error]: jwt.email must be present`);
+    }
+    if (!jwtData.iss) {
+      throw new Error(`[${NAMESPACE}][error]: jwt.iss must be present`);
+    }
+    if (!isUUID(jwtData.iss, '4')) {
+      throw new Error(`[${NAMESPACE}][error]: jwt.iss must be a valid UUIDv4`);
+    }
+
     iframeSrc = `${FRONT_END_URL}${path}?id_token=${idToken}`;
   } else {
     iframeSrc = `${NO_ACCOUNT_FRONT_END_URL}${path}?cid=${companyId}`;
@@ -90,12 +112,11 @@ async function insertCookieBannerScript() {
 
   const promises = [
     addScript(`${COOKIE_CONSENT_URL}.js`),
-    fetch(
-      `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.personalization(
-        companyId,
-      )}?cb=${Date.now()}`,
-      {cache: 'no-cache'},
-    ).then(x => x.json()),
+    secureIframeMessage({
+      fetch: [
+        `${ADMIN_SERVICE_URL}/unprotected/company/${companyId}/personalization`,
+      ],
+    }),
     secureIframeMessage({
       fetch: [
         `${ADMIN_SERVICE_URL}/unprotected/company/${companyId}/public-data`,

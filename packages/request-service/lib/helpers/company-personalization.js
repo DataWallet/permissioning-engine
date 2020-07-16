@@ -1,16 +1,10 @@
 import fetch from 'node-fetch';
-import {
-  BRAND_S3_BUCKET,
-  WELL_KNOWN_COMPANY_URLS,
-} from '@datawallet/constants/urls';
+import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
 import DEFAULT_PERSONALIZATION from '@datawallet/common/shared/default-company-data';
 
 export default async function getPersonalization(companyId) {
   const personalization = await fetch(
-    `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.personalization(
-      companyId,
-    )}?cb=${Date.now()}`,
-    {cache: 'no-cache'},
+    `${ADMIN_SERVICE_URL}/unprotected/company/${companyId}/personalization`,
   )
     .then(x => x.json())
     .catch(() => DEFAULT_PERSONALIZATION);

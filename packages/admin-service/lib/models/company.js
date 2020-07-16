@@ -35,14 +35,19 @@ const company = row => {
 };
 
 export async function findById(id) {
-  const result = await query(
-    `
-    SELECT * FROM ${postgresSchema}companies WHERE id = $1
-    LIMIT 1
-  `,
-    [id],
-  );
-  return company(result.rows[0]);
+  try {
+    const result = await query(
+      `
+      SELECT * FROM ${postgresSchema}companies WHERE id = $1
+      LIMIT 1
+    `,
+      [id],
+    );
+    return company(result.rows[0]);
+  } catch (e) {
+    console.log(e); // eslint-disable-line no-console
+    return null;
+  }
 }
 
 export async function findByUserId(userId) {

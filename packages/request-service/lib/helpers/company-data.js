@@ -1,8 +1,5 @@
 import fetch from 'node-fetch';
-import {
-  BRAND_S3_BUCKET,
-  WELL_KNOWN_COMPANY_URLS,
-} from '@datawallet/constants/urls';
+import {ADMIN_SERVICE_URL} from '@datawallet/constants/urls';
 
 const TEMP_COMPANY_URLS = {
   // TODO: add admin settings to set that up later.
@@ -12,10 +9,7 @@ const TEMP_COMPANY_URLS = {
 
 export default async function getPublicData(companyId) {
   const publicData = await fetch(
-    `https://${BRAND_S3_BUCKET}/${WELL_KNOWN_COMPANY_URLS.publicData(
-      companyId,
-    )}?cb=${Date.now()}`,
-    {cache: 'no-cache'},
+    `${ADMIN_SERVICE_URL}/unprotected/company/${companyId}/public-data`,
   )
     .then(x => x.json())
     .catch(() => ({
