@@ -17,6 +17,7 @@ test('valid request types', t => {
       requestId: 'request-id',
       type,
       userId: 'user-id',
+      origin: 'test-origin',
     };
 
     const report = NewRequest.validate({body});
@@ -34,6 +35,7 @@ test('wrong request type', t => {
     requestId: 'request-id',
     type: 'wrong',
     userId: 'user-id',
+    origin: 'test-origin',
   };
 
   const report = NewRequest.validate({body});
@@ -48,7 +50,7 @@ test('missing fields', t => {
   const report = NewRequest.validate({body});
 
   t.true(report.hasErrors);
-  t.is(report.errors.length, 5);
+  t.is(report.errors.length, 6);
 });
 
 test('valid schema', t => {
