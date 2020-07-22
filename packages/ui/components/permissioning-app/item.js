@@ -204,10 +204,17 @@ const Item = ({
               <Text weight={500} size="xlarge" margin={{bottom: 'small'}}>
                 {name}
               </Text>
-              <Box pad={{bottom: 'small'}}>
-                <Text color="dark-2" truncate>
+              <Box pad={{bottom: 'medium'}}>
+                <Text color="dark-2" truncate={!showMore}>
                   {shortDescription}
                 </Text>
+                <Box flex={{grow: 1}}>
+                  <Collapsible open={showMore}>
+                    <Box pad={{vertical: 'small'}}>
+                      <Text color="dark-2">{description}</Text>
+                    </Box>
+                  </Collapsible>
+                </Box>
                 {description && (
                   <Button
                     plain
@@ -229,13 +236,6 @@ const Item = ({
               />
             )}
           </Box>
-        </Box>
-        <Box flex={{grow: 1}} pad={{bottom: 'medium'}}>
-          <Collapsible open={showMore}>
-            <Box pad={{vertical: 'small'}}>
-              <Text color="dark-2">{description}</Text>
-            </Box>
-          </Collapsible>
         </Box>
         <Box
           direction="row"
