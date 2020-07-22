@@ -138,10 +138,13 @@ async function handleRequest({
       body: JSON.stringify({
         ...commonOptions,
         dataUploadUrl: action === ACTIONS.DELETE ? undefined : dataUploadUrl,
-        dataPoints: allDataPoints.map(({name, dataObjectId}) => ({
-          name,
-          dataObjectId,
-        })),
+        dataPoints: allDataPoints.map(
+          ({name, dataObjectId: datawalletId, externalId: id}) => ({
+            name,
+            datawalletId,
+            id,
+          }),
+        ),
         passthrough: jsonwebtoken.sign(commonOptions, privateKey, jwtOptions),
       }),
     });

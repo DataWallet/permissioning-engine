@@ -99,6 +99,7 @@ export const CosmosNewRequestOk = {
   /**
    * @typedef {import('@datawallet/constants/cosmos').Action} Action
    * @typedef {{
+   *  origin: string,
    *  userId: string,
    *  requestId: string,
    *  companyId: string,
@@ -113,6 +114,7 @@ export const CosmosNewRequestOk = {
    * @returns {{ topic: string, body: NewRequest, correlationId:string}}
    */
   serialize: ({
+    origin,
     companyId,
     correlationId,
     payload,
@@ -129,6 +131,7 @@ export const CosmosNewRequestOk = {
       topic: COSMOS_NEW_REQUEST_OK,
       correlationId,
       body: {
+        origin,
         companyId,
         payload,
         requestId,
@@ -141,9 +144,19 @@ export const CosmosNewRequestOk = {
   },
 
   parse: ({
-    body: {companyId, payload, requestId, txDetails, type, userId, publicKey},
+    body: {
+      origin,
+      companyId,
+      payload,
+      requestId,
+      txDetails,
+      type,
+      userId,
+      publicKey,
+    },
     correlationId,
   }) => ({
+    origin,
     companyId,
     correlationId,
     payload,

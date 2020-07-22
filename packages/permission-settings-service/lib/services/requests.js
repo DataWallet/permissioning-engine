@@ -10,6 +10,7 @@ import {
   getChoicesByUserIdAndUseCasePublicId,
 } from '../models/choice';
 import {getUseCasesForDataPointGroupIds} from '../models/use-case';
+import {serviceName} from '../config';
 
 export {getRequests};
 
@@ -72,20 +73,9 @@ export async function createRequestAndCosmosAction({
     }
   }
 
-  console.log({
-    userId,
-    companyId,
-    requestId: request.id,
-    type: action,
-    payload: {
-      dataPointGroupIds: publicIds,
-      lookupData: request.data,
-    },
-    correlationId: traceId,
-  });
-
   await send(
     NewRequest.serialize({
+      origin: serviceName,
       userId,
       companyId,
       requestId: request.id,

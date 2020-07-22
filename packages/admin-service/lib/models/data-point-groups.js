@@ -41,6 +41,11 @@ export const dataPointGroups = row => {
   };
 };
 
+/**
+ *
+ * @param {{companyId: string}} param0
+ * @returns {Promise<DataPointGroups[]>}
+ */
 export async function getAll({companyId}) {
   const result = await query(
     `
@@ -69,6 +74,10 @@ export async function getAll({companyId}) {
   return result.rows.map(dataPointGroups);
 }
 
+/**
+ *
+ * @returns {Promise<DataPointGroups>}
+ */
 export async function create({
   title,
   description,
@@ -167,6 +176,10 @@ export async function create({
   });
 }
 
+/**
+ *
+ * @returns {DataPointGroups}
+ */
 export async function edit({
   id,
   title,
@@ -269,6 +282,10 @@ export async function edit({
   });
 }
 
+/**
+ *
+ * @returns {Promise<{id: string}>}
+ */
 export async function deleteDataPoints({id}) {
   return withTransaction(async transactionQuery => {
     await transactionQuery(

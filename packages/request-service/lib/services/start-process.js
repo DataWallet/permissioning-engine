@@ -5,6 +5,7 @@ import {STATUSES} from '@datawallet/constants/cosmos';
 import {withTransaction} from '@datawallet/common/node/postgres/query';
 import {CONFIRMED} from '@datawallet/common/shared/request-service-statuses';
 
+import {serviceName} from '../config';
 import {getUser, updateUserColumn} from '../models/user';
 
 function isFullyConfirmed(user) {
@@ -66,6 +67,7 @@ export default async function startLookupProcess(req, res) {
 
   await send(
     NewRequest.serialize({
+      origin: serviceName,
       type: user.requestType,
       requestId: user.id,
       userId: user.id,

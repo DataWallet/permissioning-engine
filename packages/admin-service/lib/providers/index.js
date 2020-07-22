@@ -58,6 +58,7 @@ export async function runActionProviders(companyId, action, params) {
     await createWaitingAction({
       companyId,
       action,
+      origin: params.origin,
       correlationId: params.correlationId,
       userId: params.userId,
       payload: params,
@@ -75,6 +76,7 @@ export async function runActionProviders(companyId, action, params) {
     await createWaitingAction({
       companyId,
       action,
+      origin: params.origin,
       correlationId: params.correlationId,
       userId: params.userId,
       payload: params,

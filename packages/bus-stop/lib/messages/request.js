@@ -34,21 +34,36 @@ const newRequestSchema = {
       ],
     },
     userId: {type: 'string'},
+    origin: {type: 'string'},
   },
-  required: ['companyId', 'payload', 'requestId', 'type', 'userId'],
+  required: ['companyId', 'payload', 'requestId', 'type', 'userId', 'origin'],
   additionalProperties: schemaConfig.allowAdditionalProperties,
 };
 
 export const NewRequest = {
   /**
    * @typedef {import('@datawallet/constants/cosmos').Action} Action
-   * @typedef {{ userId: string, requestId: string, companyId: string, type: Action, payload: {[x: string]: any}}} NewRequest
+   * @typedef {{
+   *  origin: string,
+   *  userId: string,
+   *  requestId: string,
+   *  companyId: string,
+   *  type: Action,
+   *  payload: {[x: string]: any}}} NewRequest
    *
    * @param { NewRequest & {correlationId: string} } param0
    *
    * @returns {{ topic: string, body: NewRequest, correlationId: string}}
    */
-  serialize: ({companyId, correlationId, payload, requestId, type, userId}) => {
+  serialize: ({
+    origin,
+    companyId,
+    correlationId,
+    payload,
+    requestId,
+    type,
+    userId,
+  }) => {
     if (!Object.values(ACTIONS).includes(type)) {
       throw new Error(`Invalid action ${type} for request ${requestId}`);
     }
@@ -56,6 +71,7 @@ export const NewRequest = {
       topic: NEW_REQUEST,
       correlationId,
       body: {
+        origin,
         companyId,
         payload,
         requestId,
@@ -68,6 +84,7 @@ export const NewRequest = {
   parse: ({
     correlationId,
     body: {
+      origin,
       companyId,
       payload: {dataPointGroupIds, lookupData, email},
       requestId,
@@ -76,6 +93,7 @@ export const NewRequest = {
     },
   }) => {
     return {
+      origin,
       companyId,
       correlationId,
       dataPointGroupIds,

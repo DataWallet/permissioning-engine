@@ -23,14 +23,13 @@ import handleNewUserPrivateKey from './bus-messages-handlers/new-private-key';
 import handlePublishedDraftSuccess from './bus-messages-handlers/published-draft-success';
 import repositoryMiddlewareFactory from './repository/middleware/bus';
 
-const serviceName = 'permission-settings-service';
-const log = debugConfig('permission-settings-service:index');
-setDebugNamespace(serviceName);
+const log = debugConfig(`${config.serviceName}:index`);
+setDebugNamespace(config.serviceName);
 
 const repositoryMiddleware = repositoryMiddlewareFactory();
 
 createExpressApp({
-  serviceName,
+  serviceName: config.serviceName,
   port: config.port,
   frontendURL: isDev
     ? [FRONT_END_URL, SECURE_EXECUTION_IFRAME_URL, DUMMY_COMPANY_URL]

@@ -534,6 +534,7 @@ function formatDataPoints(dataPoints) {
 /**
  *
  * @param {{
+ * origin: string
  * action: import('@datawallet/constants/cosmos').Action
  * requestId: string
  * companyId: string
@@ -555,6 +556,7 @@ function formatDataPoints(dataPoints) {
  * }} param0
  */
 export async function openTicket({
+  origin,
   action,
   requestId,
   companyId,
@@ -588,19 +590,18 @@ export async function openTicket({
       : '';
 
   let ticketPayload;
-  let anonymous = '';
+  const anonymous = origin === 'request-service' ? 'anonymous-' : '';
+
   if (action === ACTIONS.DO_NOT_SELL) {
     ticketPayload = {
       email,
       lookupDataString,
       dataPoints: formatDataPoints(dataPoints),
     };
-    anonymous = 'anonymous-';
   } else if (action === ACTIONS.LOOKUP) {
     ticketPayload = {
       lookupDataString,
     };
-    anonymous = 'anonymous-';
   } else {
     // delete or download
     ticketPayload = {
@@ -609,7 +610,6 @@ export async function openTicket({
     };
     if (lookupDataString) {
       ticketPayload.lookupDataString = lookupDataString;
-      anonymous = 'anonymous-';
     }
   }
 

@@ -33,6 +33,7 @@ const waitingAction = row => {
  *  correlationId: string,
  *  companyId: string,
  *  action: string,
+ *  origin: string,
  *  payload: any
  * }} options
  */
@@ -41,6 +42,7 @@ export async function createWaitingAction({
   userId,
   companyId,
   action,
+  origin,
   payload,
 }) {
   const {queryString, values} = insert(`${postgresSchema}waiting_actions`, {
@@ -49,6 +51,7 @@ export async function createWaitingAction({
     correlationId,
     action,
     payload,
+    origin,
   });
   const result = await query(queryString, values);
   return waitingAction(result.rows[0]);

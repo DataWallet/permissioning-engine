@@ -25,6 +25,7 @@ export default async function cosmosNewRequestOkHandler(
   }
 
   const {
+    origin,
     companyId,
     correlationId,
     payload,
@@ -46,6 +47,7 @@ export default async function cosmosNewRequestOkHandler(
 
   try {
     request = await createRequest({
+      origin,
       requestId,
       userId,
       companyId,
@@ -71,6 +73,7 @@ export default async function cosmosNewRequestOkHandler(
   if (request) {
     try {
       await runActionProviders(companyId, type, {
+        origin,
         companyId,
         correlationId,
         dataPoints,
