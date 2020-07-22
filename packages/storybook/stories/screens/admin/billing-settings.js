@@ -521,9 +521,10 @@ storiesOf('Screens/Admin/Billing settings', module)
               id: 'test_id1',
               status: 'paid',
               total: 420,
-              created: new Date(
-                0 + new Date(0).getTimezoneOffset() * 60 * 1000,
-              ).getTime(),
+              created:
+                new Date(
+                  0 + new Date(0).getTimezoneOffset() * 60 * 1000,
+                ).getTime() / 1000,
             },
             {
               hosted_invoice_url: 'test_hosted_invoice_url2',
@@ -531,9 +532,10 @@ storiesOf('Screens/Admin/Billing settings', module)
               id: 'test_id2',
               status: 'paid',
               total: 420,
-              created: new Date(
-                0 + new Date(0).getTimezoneOffset() * 60 * 1000,
-              ).getTime(),
+              created:
+                new Date(
+                  0 + new Date(0).getTimezoneOffset() * 60 * 1000,
+                ).getTime() / 1000,
             },
             {
               hosted_invoice_url: 'test_hosted_invoice_url3',
@@ -541,9 +543,10 @@ storiesOf('Screens/Admin/Billing settings', module)
               id: 'test_id3',
               status: 'unpaid',
               total: 420,
-              created: new Date(
-                0 + new Date(0).getTimezoneOffset() * 60 * 1000,
-              ).getTime(),
+              created:
+                new Date(
+                  0 + new Date(0).getTimezoneOffset() * 60 * 1000,
+                ).getTime() / 1000,
             },
           ]}
           plans={plans}
