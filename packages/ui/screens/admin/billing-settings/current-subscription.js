@@ -3,7 +3,12 @@ import * as R from 'ramda';
 import PropTypes from 'prop-types';
 import {Box} from 'grommet';
 import format from 'date-fns/format';
-import {PLAN_PERIODS, STRIPE_PLAN_IDS} from '@datawallet/constants/ccpa';
+import {
+  PLAN_PERIODS,
+  STRIPE_PLAN_IDS,
+  PLAN_IDS,
+  getTierFromPlanId,
+} from '@datawallet/constants/ccpa';
 import FormattedText from '../../../components/formatted-text';
 import {
   PlanProp,
@@ -130,6 +135,8 @@ function Active({
     );
   }
 
+  const isCustomPlan = getTierFromPlanId(currentPlan.id) === PLAN_IDS.TIER_3;
+
   return (
     <>
       <Box width="100%" pad={{bottom: 'medium'}}>
@@ -212,12 +219,14 @@ function Active({
               <Button
                 primary
                 onClick={() =>
-                  setShowCheckoutModalWithSteps([
-                    CHOOSE_PLAN,
-                    CHOOSE_PAYMENT_AND_FILL,
-                    REVIEW_PLAN_AND_PAYMENT,
-                    PAYMENT_SCREEN,
-                  ])
+                  setShowCheckoutModalWithSteps(
+                    [
+                      isCustomPlan ? null : CHOOSE_PLAN,
+                      CHOOSE_PAYMENT_AND_FILL,
+                      REVIEW_PLAN_AND_PAYMENT,
+                      PAYMENT_SCREEN,
+                    ].filter(Boolean),
+                  )
                 }
                 label={
                   <FormattedText
