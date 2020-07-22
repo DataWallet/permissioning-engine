@@ -18,15 +18,19 @@ export async function createRequestAndCosmosAction({
   userId,
   companyId,
   dataPointGroupIds,
+  rectify,
   action,
 }) {
   const request = await createRequest({
     userId,
     action,
     dataPointGroupIds,
+    data: {rectify},
   });
 
-  const publicIds = await getPublicIds(dataPointGroupIds);
+  const publicIds = dataPointGroupIds.length
+    ? await getPublicIds(dataPointGroupIds)
+    : [];
 
   if (action === ACTIONS.DELETE) {
     const useCases = await getUseCasesForDataPointGroupIds({
@@ -68,6 +72,18 @@ export async function createRequestAndCosmosAction({
     }
   }
 
+  console.log({
+    userId,
+    companyId,
+    requestId: request.id,
+    type: action,
+    payload: {
+      dataPointGroupIds: publicIds,
+      lookupData: request.data,
+    },
+    correlationId: traceId,
+  });
+
   await send(
     NewRequest.serialize({
       userId,
@@ -75,7 +91,8 @@ export async function createRequestAndCosmosAction({
       requestId: request.id,
       type: action,
       payload: {
-        dataPointGroupIds: publicIds,
+        dataPointGroupIds: publicIds.length ? publicIds : ['*'],
+        lookupData: request.data,
       },
       correlationId: traceId,
     }),

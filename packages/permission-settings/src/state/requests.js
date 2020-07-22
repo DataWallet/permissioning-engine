@@ -46,8 +46,14 @@ export function useRequests() {
   );
 
   const createRequestFetcher = useCallback(
-    ({action, dataPointGroupIds}) =>
-      requestsService.createRequest(userId, action, dataPointGroupIds, fetch),
+    ({action, dataPointGroupIds, rectify}) =>
+      requestsService.createRequest(
+        userId,
+        action,
+        dataPointGroupIds,
+        rectify,
+        fetch,
+      ),
     [userId, fetch],
   );
   const {

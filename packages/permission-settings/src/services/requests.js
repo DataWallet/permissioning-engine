@@ -4,9 +4,15 @@ export async function getRequests(userId, fetch) {
   return result;
 }
 
-export function createRequest(userId, action, dataPointGroupIds, fetch) {
+export function createRequest(
+  userId,
+  action,
+  dataPointGroupIds,
+  rectify,
+  fetch,
+) {
   return fetch(`requests/${userId}`, {
     method: 'POST',
-    body: JSON.stringify({action, dataPointGroupIds}),
+    body: JSON.stringify({action, dataPointGroupIds, rectify}),
   });
 }

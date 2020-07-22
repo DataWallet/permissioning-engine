@@ -1,6 +1,8 @@
 import React, {useContext} from 'react';
 import PropTypes from 'prop-types';
+import {ACTIONS} from '@datawallet/constants/cosmos';
 import {Box, ThemeContext, Text} from 'grommet';
+import {Clear, Edit} from 'grommet-icons';
 import DownloadSvg from '../../svg/download.svg';
 import TrashSvg from '../../svg/trash.svg';
 import RoundedBox from '../../components/rounded-box';
@@ -8,6 +10,39 @@ import Button from '../../components/button';
 import Checkbox from '../../components/check-box';
 import FormattedText from '../../components/formatted-text';
 import Content from '../../components/permissioning-app/content';
+
+export const requestTypeToIconElem = requestType => {
+  switch (requestType) {
+    case ACTIONS.DOWNLOAD:
+    case ACTIONS.LOOKUP:
+      return DownloadSvg;
+    case ACTIONS.DELETE:
+      return TrashSvg;
+    case ACTIONS.DO_NOT_SELL:
+      return Clear;
+    case ACTIONS.RECTIFY:
+      return Edit;
+    default:
+      return null;
+  }
+};
+
+export const requestTypeToText = requestType => {
+  switch (requestType) {
+    case ACTIONS.DOWNLOAD:
+      return {title: 'Request a copy of your data'};
+    case ACTIONS.LOOKUP:
+      return {title: 'Request a copy of your data categories'};
+    case ACTIONS.DELETE:
+      return {title: 'Delete your data'};
+    case ACTIONS.DO_NOT_SELL:
+      return {title: 'Do not sell my data'};
+    case ACTIONS.RECTIFY:
+      return {title: 'Request a data rectification'};
+    default:
+      return null;
+  }
+};
 
 export default function RequestData({
   companyName,
@@ -21,6 +56,7 @@ export default function RequestData({
   const selectedIds = dataPointGroups.filter(x => x.selected).map(x => x.id);
   const isDeletionRequest =
     requestType && requestType.toLowerCase() === 'delete';
+  const Icon = requestTypeToIconElem(requestType);
   return (
     <Content>
       <RoundedBox
@@ -34,19 +70,11 @@ export default function RequestData({
               border={{side: 'bottom', color: 'light-6'}}
             >
               <Box width="45px" height="45px" color="primary">
-                {requestType === 'Download' ? (
-                  <DownloadSvg color={globalTheme.colors.primary} />
-                ) : (
-                  <TrashSvg color={globalTheme.colors.primary} />
-                )}
+                <Icon color={globalTheme.colors.primary} />
               </Box>
               <FormattedText
                 id="explore.title"
-                defaultMessage={`${
-                  requestType === 'Download'
-                    ? 'Request a copy of your data'
-                    : 'Delete your data'
-                }`}
+                defaultMessage={requestTypeToText(requestType).title}
                 size="xxlarge"
                 weight={500}
               />

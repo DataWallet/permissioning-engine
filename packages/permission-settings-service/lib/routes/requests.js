@@ -12,14 +12,15 @@ export const routes = {
   'POST /:user': async (req, res) => {
     const {user: userId} = req.params;
     const {companyId} = req.user;
-    const {dataPointGroupIds, action} = req.body;
+    const {dataPointGroupIds, action, rectify} = req.body;
 
     await createRequestAndCosmosAction({
       traceId: req.traceId,
       userId,
       companyId,
-      dataPointGroupIds,
+      dataPointGroupIds: dataPointGroupIds || [],
       action,
+      rectify,
     });
 
     res.status(201).send();

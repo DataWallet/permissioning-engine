@@ -15,7 +15,7 @@ const newRequestSchema = {
         dataPointGroupIds: {
           type: 'array',
           items: {type: 'string'},
-          minItems: 1,
+          minItems: 0,
         },
         lookupData: {type: ['object', 'null']},
         email: {type: ['string', 'null']},

@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import {Link} from 'react-router-dom';
 import styled from 'styled-components';
 import {Box, Text, ThemeContext} from 'grommet';
+import {ACTIONS, STATUSES} from '@datawallet/constants/cosmos';
+import {Clear, Edit} from 'grommet-icons';
 import KnowledgeSvg from '../../svg/knowledge.svg';
 import TapSvg from '../../svg/tap.svg';
 import TrashSvg from '../../svg/trash.svg';
@@ -17,12 +19,14 @@ import ActivityRecord from './record';
 
 const StyledLink = styled(Link)`
   transition: all 0.2s;
-  span {
+  > span,
+  &:visited > span {
     color: ${props => props.theme.global.colors['dark-2']};
   }
 
   &:hover {
-    span {
+    > span,
+    &:visited > span {
       transition: all 0.2s;
       color: ${props => props.theme.global.colors['dark-1']};
     }
@@ -32,65 +36,99 @@ const StyledLink = styled(Link)`
 const StyledExternalLink = StyledLink.withComponent(ExternalLink);
 
 const ACTION_MAP = {
-  delete: {
-    pending: {
+  [ACTIONS.DELETE]: {
+    [STATUSES.PENDING]: {
       message: 'You requested your data to be deleted',
       icon: globalTheme => <TrashSvg color={globalTheme.colors['dark-3']} />,
       description:
         'Please allow 45 days for your data to be completely removed.',
     },
-    deleted: {
+    [STATUSES.DELETED]: {
       message: 'Your data was deleted',
       icon: globalTheme => <TrashSvg color={globalTheme.colors.success} />,
       description: 'Access to this data is no longer possible by anyone.',
     },
-    error: {
+    [STATUSES.ERROR]: {
       message: 'Your data could not be deleted',
       icon: globalTheme => <TrashSvg color={globalTheme.colors.alert} />,
       description: 'Please contact support to know why.',
     },
   },
-  download: {
-    pending: {
+  [ACTIONS.DOWNLOAD]: {
+    [STATUSES.PENDING]: {
       message: 'You requested a data download',
       icon: globalTheme => <DownloadSvg color={globalTheme.colors['dark-3']} />,
       description: 'Please allow up to 45 days for processing this request.',
     },
-    'download-ready': {
+    [STATUSES.DOWNLOAD_READY]: {
       message: 'Your data download is ready',
       icon: globalTheme => <DownloadSvg color={globalTheme.colors.success} />,
       description: '',
     },
-    'no-data-found': {
+    [STATUSES.NO_DATA_FOUND]: {
       message: 'Your requested data could not be found',
       icon: globalTheme => <DownloadSvg color={globalTheme.colors.error} />,
       description: 'There are no data found on our records.',
     },
-    error: {
+    [STATUSES.ERROR]: {
       message: 'Your data download could not be processed',
       icon: globalTheme => <DownloadSvg color={globalTheme.colors.error} />,
       description: 'Please contact support to know why.',
     },
   },
-  lookup: {
-    pending: {
-      message: 'You requested a data lookup',
+  [ACTIONS.LOOKUP]: {
+    [STATUSES.PENDING]: {
+      message: 'You requested a data categories download',
       icon: globalTheme => <DownloadSvg color={globalTheme.colors['dark-3']} />,
       description: 'Please allow up to 45 days for processing this request.',
     },
-    'download-ready': {
-      message: 'Your data lookup is ready',
+    [STATUSES.DOWNLOAD_READY]: {
+      message: 'Your data categories download is ready',
       icon: globalTheme => <DownloadSvg color={globalTheme.colors.success} />,
       description: '',
     },
-    'no-data-found': {
+    [STATUSES.NO_DATA_FOUND]: {
       message: 'Your requested data could not be found',
       icon: globalTheme => <DownloadSvg color={globalTheme.colors.error} />,
       description: 'There are no data found on our records.',
     },
-    error: {
-      message: 'Your data lookup could not be processed',
+    [STATUSES.ERROR]: {
+      message: 'Your data categories download could not be processed',
       icon: globalTheme => <DownloadSvg color={globalTheme.colors.error} />,
+      description: 'Please contact support to know why.',
+    },
+  },
+  [ACTIONS.DO_NOT_SELL]: {
+    [STATUSES.PENDING]: {
+      message: 'You requested not to sell your data',
+      icon: globalTheme => <Clear color={globalTheme.colors['dark-3']} />,
+      description: 'Please allow up to 45 days for processing this request.',
+    },
+    [STATUSES.ACKNOWLEDGED]: {
+      message: 'Your data is not being sold anymore',
+      icon: globalTheme => <Clear color={globalTheme.colors.success} />,
+      description: '',
+    },
+    [STATUSES.ERROR]: {
+      message: 'Something went wrong with your do-not-sell request',
+      icon: globalTheme => <Clear color={globalTheme.colors.error} />,
+      description: 'Please contact support to know why.',
+    },
+  },
+  [ACTIONS.RECTIFY]: {
+    [STATUSES.PENDING]: {
+      message: 'You requested a data rectification',
+      icon: globalTheme => <Edit color={globalTheme.colors['dark-3']} />,
+      description: 'Please allow up to 45 days for processing this request.',
+    },
+    [STATUSES.ACKNOWLEDGED]: {
+      message: 'Your data has been rectified',
+      icon: globalTheme => <Edit color={globalTheme.colors.success} />,
+      description: '',
+    },
+    [STATUSES.ERROR]: {
+      message: "Your data couldn't be rectified",
+      icon: globalTheme => <Edit color={globalTheme.colors.error} />,
       description: 'Please contact support to know why.',
     },
   },
