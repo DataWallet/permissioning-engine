@@ -8,7 +8,7 @@ import {
 } from '@datawallet/constants/urls';
 import {BANNER_LOCATIONS} from '@datawallet/constants/ccpa';
 import secureIframeMessage from '@datawallet/common/browser/load-secure-iframe';
-import {isUUID} from 'validator/lib/isUUID';
+import isUUID from 'validator/lib/isUUID';
 import decode from 'jsonwebtoken/decode';
 
 import {NAMESPACE, DEFAULT_COLORS, COOKIE_CONSENT_URL} from './utils/constants';
@@ -54,23 +54,26 @@ function launch(idTokenOrIntent, intent) {
 
   let idToken;
   let path;
+  let jwtData;
+  try {
+    jwtData = decode(idTokenOrIntent);
+  } catch (e) {
+    // noop
+  }
+
   if (idTokenOrIntent && intent) {
     idToken = idTokenOrIntent;
     path = intentToPath(intent, true);
   } else {
-    idToken = null;
-    path = intentToPath(idTokenOrIntent);
+    idToken = jwtData ? idTokenOrIntent : null;
+    path = intentToPath(idTokenOrIntent, Boolean(jwtData));
   }
 
   let iframeSrc;
   if (idToken) {
-    let jwtData;
-    try {
-      jwtData = decode(idToken);
-    } catch (e) {
+    if (!jwtData) {
       throw new Error(`[${NAMESPACE}][error]: idToken must be a valid jwt`);
     }
-
     if (!jwtData.sub) {
       throw new Error(`[${NAMESPACE}][error]: jwt.sub must be present`);
     }
