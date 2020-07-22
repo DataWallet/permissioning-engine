@@ -44,3 +44,5 @@ export const recaptcha = {
   verificationUrl: 'https://www.google.com/recaptcha/api/siteverify',
   secret: process.env.RECAPTCHA_SECRET,
 };
+
+export const serviceName = 'request-service';

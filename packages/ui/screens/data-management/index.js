@@ -1,8 +1,9 @@
 import React, {useContext} from 'react';
+import {bool} from 'prop-types';
 import {NavLink} from 'react-router-dom';
 import styled from 'styled-components';
 import {Box, ThemeContext} from 'grommet';
-import {FormNext} from 'grommet-icons';
+import {FormNext, Clear, Edit} from 'grommet-icons';
 import OutlineLogo from '../../svg/logo-outline.svg';
 import Download from '../../svg/download.svg';
 import Explore from '../../svg/explore.svg';
@@ -26,7 +27,7 @@ const StyledBox = styled(Box)`
   cursor: pointer;
 `;
 
-export default function DataManagement() {
+export default function DataManagement({doNotSellDisabled, rectifyEnabled}) {
   const {global: globalTheme} = useContext(ThemeContext);
   return (
     <Content>
@@ -59,7 +60,7 @@ export default function DataManagement() {
                 justify="between"
                 align="start"
               >
-                <Box width="45px" height="45px">
+                <Box width="30px" height="30px">
                   <Explore color={globalTheme.colors.primary} />
                 </Box>
                 <Box gap="small" flex={{shrink: 2}}>
@@ -90,7 +91,7 @@ export default function DataManagement() {
                 justify="between"
                 align="start"
               >
-                <Box width="40px" height="40px">
+                <Box width="30px" height="30px">
                   <Download color={globalTheme.colors.primary} />
                 </Box>
                 <Box gap="small" flex={{shrink: 2}}>
@@ -112,6 +113,37 @@ export default function DataManagement() {
                 </Box>
               </StyledBox>
             </NavLink>
+            <NavLink to="/data/lookup">
+              <StyledBox
+                pad={{horizontal: 'large', vertical: 'large'}}
+                flex={{grow: 1}}
+                direction="row"
+                gap="medium"
+                justify="between"
+                align="start"
+              >
+                <Box width="30px" height="30px">
+                  <Download color={globalTheme.colors.primary} />
+                </Box>
+                <Box gap="small" flex={{shrink: 2}}>
+                  <FormattedText
+                    id="data-mangement.explore-title"
+                    defaultMessage="Request a copy of your data categories"
+                    size="large"
+                    weight={500}
+                  />
+                  <FormattedText
+                    id="data-mangement.explore-description"
+                    defaultMessage="Request a download file for specific data categories"
+                    weight={400}
+                    color="dark-2"
+                  />
+                </Box>
+                <Box pad={{top: 'small'}} flex={{grow: 1}}>
+                  <FormNext color="green-1" />
+                </Box>
+              </StyledBox>
+            </NavLink>
             <NavLink to="/data/delete">
               <StyledBox
                 pad={{horizontal: 'large', vertical: 'large'}}
@@ -120,7 +152,6 @@ export default function DataManagement() {
                 gap="medium"
                 justify="between"
                 align="start"
-                isLast
               >
                 <Box width="30px" height="30px">
                   <Trash color={globalTheme.colors.primary} />
@@ -144,10 +175,85 @@ export default function DataManagement() {
                 </Box>
               </StyledBox>
             </NavLink>
+            {!doNotSellDisabled && (
+              <NavLink to="/data/sale">
+                <StyledBox
+                  pad={{horizontal: 'large', vertical: 'large'}}
+                  flex={{grow: 1}}
+                  direction="row"
+                  gap="medium"
+                  justify="between"
+                  align="start"
+                >
+                  <Box width="30px" height="30px">
+                    <Clear color={globalTheme.colors.primary} />
+                  </Box>
+                  <Box gap="small" flex={{shrink: 2}}>
+                    <FormattedText
+                      id="data-mangement.explore-title"
+                      defaultMessage="Do not sell my data"
+                      size="large"
+                      weight={500}
+                    />
+                    <FormattedText
+                      id="data-mangement.explore-description"
+                      defaultMessage="Request that we stop selling your data to anyone"
+                      weight={400}
+                      color="dark-2"
+                    />
+                  </Box>
+                  <Box pad={{top: 'small'}} flex={{grow: 1}}>
+                    <FormNext color="green-1" />
+                  </Box>
+                </StyledBox>
+              </NavLink>
+            )}
+            {rectifyEnabled && (
+              <NavLink to="/data/rectify">
+                <StyledBox
+                  pad={{horizontal: 'large', vertical: 'large'}}
+                  flex={{grow: 1}}
+                  direction="row"
+                  gap="medium"
+                  justify="between"
+                  align="start"
+                  isLast
+                >
+                  <Box width="30px" height="30px">
+                    <Edit color={globalTheme.colors.primary} />
+                  </Box>
+                  <Box gap="small" flex={{shrink: 2}}>
+                    <FormattedText
+                      id="data-mangement.explore-title"
+                      defaultMessage="Rectify your data"
+                      size="large"
+                      weight={500}
+                    />
+                    <FormattedText
+                      id="data-mangement.explore-description"
+                      defaultMessage="Request that we rectify some parts of your data that you deem inaccurate"
+                      weight={400}
+                      color="dark-2"
+                    />
+                  </Box>
+                  <Box pad={{top: 'small'}} flex={{grow: 1}}>
+                    <FormNext color="green-1" />
+                  </Box>
+                </StyledBox>
+              </NavLink>
+            )}
           </Box>
         )}
       />
     </Content>
   );
 }
-DataManagement.propTypes = {};
+DataManagement.propTypes = {
+  doNotSellDisabled: bool,
+  rectifyEnabled: bool,
+};
+
+DataManagement.defaultProps = {
+  doNotSellDisabled: false,
+  rectifyEnabled: false,
+};

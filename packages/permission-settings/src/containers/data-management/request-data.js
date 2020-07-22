@@ -53,7 +53,7 @@ function RequestDataContainer() {
           selected: selectedIds.includes(dpg.id),
         }))(dataPointGroups)}
         onDataPointChange={onDataPointChange}
-        requestType="Download"
+        requestType={ACTIONS.DOWNLOAD}
         onSubmit={() => {
           onDownloadSelected().then(() => {
             setSelectedIds([]);

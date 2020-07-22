@@ -69,7 +69,7 @@ function DeleteDataContainer() {
           ),
         )}
         onDataPointChange={onDataPointChange}
-        requestType="Delete"
+        requestType={ACTIONS.DELETE}
         onSubmit={() => {
           setShowModal(true);
         }}

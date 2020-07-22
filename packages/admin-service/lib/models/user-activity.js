@@ -347,6 +347,7 @@ export async function getTotalForFilters({companyId, filters, userId}) {
 
 /**
  * @param {{
+ *  origin: string,
  *  requestId: string,
  *  userId: string,
  *  companyId: string,
@@ -364,6 +365,7 @@ export async function getTotalForFilters({companyId, filters, userId}) {
  * }} options
  */
 export async function createRequest({
+  origin,
   requestId,
   userId,
   companyId,
@@ -381,6 +383,7 @@ export async function createRequest({
 }) {
   const date = new Date();
   const {queryString, values} = insert(`${postgresSchema}customer_requests`, {
+    origin,
     requestId,
     userId,
     companyId,

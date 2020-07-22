@@ -1,5 +1,5 @@
 import React from 'react';
-import {Box} from 'grommet';
+import {Box, Grid} from 'grommet';
 import PropTypes from 'prop-types';
 import NotAllowed from './not-allowed';
 import FormattedText from '../../../components/formatted-text';
@@ -27,6 +27,32 @@ function SubscriptionHistoryScreen({isUserAllowedToView, invoices, loading}) {
           defaultMessage="No invoices available."
           id="settings.billing.history-empty"
         />
+      )}
+      {!loading && !!invoices.length && (
+        <Grid rows={['24px']} columns={['auto auto 15% 15% 52px']} gap="medium">
+          <Box>
+            <FormattedText
+              id="invoices.column.status"
+              defaultMessage="Status"
+            />
+          </Box>
+          <Box>
+            <FormattedText
+              id="invoices.column.id"
+              defaultMessage="Stripe's Invoice ID"
+            />
+          </Box>
+          <Box>
+            <FormattedText
+              id="invoices.column.created"
+              defaultMessage="Created At"
+            />
+          </Box>
+          <Box>
+            <FormattedText id="invoices.column.total" defaultMessage="Amount" />
+          </Box>
+          <Box />
+        </Grid>
       )}
       {!loading &&
         invoices.map(invoice => <InvoiceRow key={invoice.id} {...invoice} />)}

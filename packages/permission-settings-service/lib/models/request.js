@@ -20,6 +20,11 @@ import {dataPointGroup} from './data-point-group';
  *  doneTs: number
  *  dataPointGroupIds: string[]
  *  link: string
+ * link: string
+ * error: string
+ * txDetails: object
+ * downloadUrl: string
+ * data: object
  * }}
  */
 const request = row => {
@@ -34,11 +39,14 @@ const request = row => {
     status: row.status,
     requestedTs: row.requested_ts,
     doneTs: row.done_ts || null,
-    dataPointGroups: (row.data_point_groups || []).map(dataPointGroup),
+    dataPointGroups: (row.data_point_groups || [])
+      .filter(Boolean)
+      .map(dataPointGroup),
     link: row.download_url,
     error: row.error,
     txDetails: row.tx_details,
     downloadUrl: row.download_url,
+    data: row.data,
   };
 };
 
@@ -47,6 +55,7 @@ export async function createRequest({
   userId,
   action,
   dataPointGroupIds,
+  data,
   status = STATUSES.PENDING,
   downloadURL = null,
   error = null,
@@ -63,7 +72,8 @@ export async function createRequest({
         requested_ts,
         download_url,
         error,
-        tx_details
+        tx_details,
+        data
       ) VALUES (
         CASE WHEN $1::uuid IS NULL THEN gen_random_uuid() ELSE $1::uuid END,
         $2,
@@ -72,7 +82,8 @@ export async function createRequest({
         $5,
         $6,
         $7,
-        $8
+        $8,
+        $9
       ) RETURNING *`,
       [
         requestId,
@@ -83,11 +94,14 @@ export async function createRequest({
         downloadURL,
         error,
         txDetails,
+        data,
       ],
     );
 
     const requestFromDb = request(result.rows[0]);
-    const joinTableTuples = dataPointGroupIds.map(id => [id, requestFromDb.id]);
+    const joinTableTuples = dataPointGroupIds
+      .filter(Boolean)
+      .map(id => [id, requestFromDb.id]);
 
     if (joinTableTuples.length) {
       await tx(
@@ -115,11 +129,12 @@ export async function getRequests({userId, limit = 100}) {
             r.download_url,
             r.error,
             r.tx_details,
+            r.data,
             jsonb_agg(to_jsonb(dpg)) as data_point_groups
        FROM ${postgresSchema}requests r
-              JOIN ${postgresSchema}data_point_groups_requests dpgr
+              LEFT JOIN ${postgresSchema}data_point_groups_requests dpgr
                   ON (dpgr.request_id = r.id)
-              JOIN ${postgresSchema}data_point_groups dpg
+              LEFT JOIN ${postgresSchema}data_point_groups dpg
                   ON (dpgr.data_point_group_id = dpg.id)
       WHERE r.user_id = $1
       GROUP BY r.id,
@@ -129,7 +144,9 @@ export async function getRequests({userId, limit = 100}) {
                r.requested_ts,
                r.done_ts,
                r.download_url,
-               r.error
+               r.error,
+               r.tx_details,
+               r.data
       ORDER BY r.requested_ts DESC
       LIMIT $2
     `,

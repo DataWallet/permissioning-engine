@@ -30,6 +30,7 @@ export default async function handleNewRequest(
     requestId,
     type,
     userId,
+    origin,
   } = NewRequest.parse(newRequestMessage);
 
   let txHash;
@@ -64,6 +65,7 @@ export default async function handleNewRequest(
   }
 
   const msg = CosmosNewRequestOk.serialize({
+    origin,
     type,
     userId,
     companyId,

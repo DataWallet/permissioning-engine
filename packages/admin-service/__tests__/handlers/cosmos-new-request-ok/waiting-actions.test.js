@@ -53,6 +53,7 @@ test.serial('when no integration exists requests are stored', async t => {
       companyId: body.companyId,
       userId: body.userId,
       correlationId: undefined,
+      origin: body.origin,
       payload: {
         action: body.type,
         companyId: body.companyId,
@@ -62,6 +63,7 @@ test.serial('when no integration exists requests are stored', async t => {
         lookupData: body.payload.lookupData,
         email: body.payload.email,
         requestId: body.requestId,
+        origin: body.origin,
         dueDate,
       },
     },
@@ -128,6 +130,7 @@ test.serial(
         companyId: body.companyId,
         userId: body.userId,
         correlationId: undefined,
+        origin: body.origin,
         payload: {
           action: body.type,
           companyId: body.companyId,
@@ -137,6 +140,7 @@ test.serial(
           lookupData: body.payload.lookupData,
           email: body.payload.email,
           requestId: body.requestId,
+          origin: body.origin,
           dueDate,
         },
       },

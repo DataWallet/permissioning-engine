@@ -11,3 +11,4 @@ dotenv.config({
 export const port = Number(process.env.PORT) || 5000;
 
 export const postgresSchema = 'permission_settings.';
+export const serviceName = 'permission-settings-service';

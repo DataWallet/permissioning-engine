@@ -10,6 +10,7 @@ import {
   getChoicesByUserIdAndUseCasePublicId,
 } from '../models/choice';
 import {getUseCasesForDataPointGroupIds} from '../models/use-case';
+import {serviceName} from '../config';
 
 export {getRequests};
 
@@ -18,15 +19,19 @@ export async function createRequestAndCosmosAction({
   userId,
   companyId,
   dataPointGroupIds,
+  rectify,
   action,
 }) {
   const request = await createRequest({
     userId,
     action,
     dataPointGroupIds,
+    data: {rectify},
   });
 
-  const publicIds = await getPublicIds(dataPointGroupIds);
+  const publicIds = dataPointGroupIds.length
+    ? await getPublicIds(dataPointGroupIds)
+    : [];
 
   if (action === ACTIONS.DELETE) {
     const useCases = await getUseCasesForDataPointGroupIds({
@@ -70,12 +75,14 @@ export async function createRequestAndCosmosAction({
 
   await send(
     NewRequest.serialize({
+      origin: serviceName,
       userId,
       companyId,
       requestId: request.id,
       type: action,
       payload: {
-        dataPointGroupIds: publicIds,
+        dataPointGroupIds: publicIds.length ? publicIds : ['*'],
+        lookupData: request.data,
       },
       correlationId: traceId,
     }),

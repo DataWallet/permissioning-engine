@@ -17,6 +17,7 @@ test('valid request types', t => {
       requestId: 'request-id',
       type,
       userId: 'user-id',
+      origin: 'test-origin',
       publicKey: 'public-key',
       txDetails: {},
     };
@@ -35,6 +36,7 @@ test('wrong request type', t => {
     requestId: 'request-id',
     type: 'wrong',
     userId: 'user-id',
+    origin: 'test-origin',
     publicKey: 'public-key',
     txDetails: {},
   };
@@ -51,7 +53,7 @@ test('missing fields', t => {
   const report = CosmosNewRequestOk.validate({body});
 
   t.true(report.hasErrors);
-  t.is(report.errors.length, 7);
+  t.is(report.errors.length, 8);
 });
 
 test('valid schema', t => {
