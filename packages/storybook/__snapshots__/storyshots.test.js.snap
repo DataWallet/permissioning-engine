@@ -20227,6 +20227,52 @@ exports[`Storyshots Screens/Admin/Billing settings History - With invoices 1`] =
                           className="StyledBox-sc-13pk1d4-0 dIJvnX"
                         >
                           <div
+                            className="StyledGrid-sc-1wofa1l-0 mNqQf"
+                          >
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 koruWX"
+                            >
+                              <span
+                                className="StyledText-sc-1sadyjn-0 irECXs"
+                              >
+                                Status
+                              </span>
+                            </div>
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 koruWX"
+                            >
+                              <span
+                                className="StyledText-sc-1sadyjn-0 irECXs"
+                              >
+                                Stripe's Invoice ID
+                              </span>
+                            </div>
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 koruWX"
+                            >
+                              <span
+                                className="StyledText-sc-1sadyjn-0 irECXs"
+                              >
+                                Created At
+                              </span>
+                            </div>
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 koruWX"
+                            >
+                              <span
+                                className="StyledText-sc-1sadyjn-0 irECXs"
+                              >
+                                Amount
+                              </span>
+                            </div>
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 koruWX"
+                            />
+                          </div>
+                          <div
+                            className="StyledBox__StyledBoxGap-sc-13pk1d4-1 dJdOcH"
+                          />
+                          <div
                             className="StyledBox-sc-13pk1d4-0 jzSFzY"
                           >
                             <div
@@ -20265,7 +20311,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - With invoices 1`] =
                                   className="StyledText-sc-1sadyjn-0 fkbXYF"
                                   size="large"
                                 >
-                                  Jan 1st
+                                  Nov 20th
                                 </span>
                               </div>
                               <div
@@ -20383,7 +20429,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - With invoices 1`] =
                                   className="StyledText-sc-1sadyjn-0 fkbXYF"
                                   size="large"
                                 >
-                                  Jan 1st
+                                  Nov 20th
                                 </span>
                               </div>
                               <div
@@ -20501,7 +20547,7 @@ exports[`Storyshots Screens/Admin/Billing settings History - With invoices 1`] =
                                   className="StyledText-sc-1sadyjn-0 fkbXYF"
                                   size="large"
                                 >
-                                  Jan 1st
+                                  Nov 20th
                                 </span>
                               </div>
                               <div

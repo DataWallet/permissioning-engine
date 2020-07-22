@@ -33,7 +33,7 @@ export default function InvoiceRow({
         </Box>
         <Box justify="center">
           <Text size="large" truncate>
-            {format(new Date(created), 'LLL do')}
+            {format(new Date(created * 1000), 'LLL do')}
           </Text>
         </Box>
         <Box justify="center">
