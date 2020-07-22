@@ -6299,13 +6299,32 @@ exports[`Storyshots Components/Permission Settings/Container With use case 1`] =
                         Direct Email Campaings
                       </span>
                       <div
-                        className="StyledBox-sc-13pk1d4-0 kYxPt"
+                        className="StyledBox-sc-13pk1d4-0 vDcyW"
                       >
                         <span
                           className="StyledText-sc-1sadyjn-0 iLDevl"
                         >
                           Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
                         </span>
+                        <div
+                          className="StyledBox-sc-13pk1d4-0 bmeXHp"
+                        >
+                          <div
+                            aria-hidden={true}
+                            className="StyledBox-sc-13pk1d4-0 koruWX Collapsible__AnimatedBox-sc-15kniua-0 cHrNEL"
+                            open={false}
+                          >
+                            <div
+                              className="StyledBox-sc-13pk1d4-0 hXVjpJ"
+                            >
+                              <span
+                                className="StyledText-sc-1sadyjn-0 lfTHnm"
+                              >
+                                Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
+                              </span>
+                            </div>
+                          </div>
+                        </div>
                         <button
                           className="StyledButton-sc-323bzc-0 jMTvbD"
                           onBlur={[Function]}
@@ -6350,25 +6369,6 @@ exports[`Storyshots Components/Permission Settings/Container With use case 1`] =
                         type="checkbox"
                       />
                     </label>
-                  </div>
-                </div>
-                <div
-                  className="StyledBox-sc-13pk1d4-0 dzrIkV"
-                >
-                  <div
-                    aria-hidden={true}
-                    className="StyledBox-sc-13pk1d4-0 koruWX Collapsible__AnimatedBox-sc-15kniua-0 cHrNEL"
-                    open={false}
-                  >
-                    <div
-                      className="StyledBox-sc-13pk1d4-0 hXVjpJ"
-                    >
-                      <span
-                        className="StyledText-sc-1sadyjn-0 lfTHnm"
-                      >
-                        Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
-                      </span>
-                    </div>
                   </div>
                 </div>
                 <div
@@ -6914,26 +6914,19 @@ exports[`Storyshots Components/Permission Settings/Layout Default 1`] = `
             <div
               className="StyledBox-sc-13pk1d4-0 fRHLWZ sc-jTzLTM IoGoU"
             >
-              <a
-                aria-current={null}
-                className="sc-jzJRlG jxaSrw"
-                href="/accounts"
-                onClick={[Function]}
+              <div
+                className="StyledBox-sc-13pk1d4-0 TQYWJ sc-gZMcBi eQFqyp"
               >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 TQYWJ sc-gZMcBi eQFqyp"
+                <span
+                  className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  size="medium"
                 >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 bkdwgx"
-                    size="medium"
-                  >
-                    Manage accounts
-                  </span>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 lfTHnm sc-gqjmRU fQPkCB"
-                  />
-                </div>
-              </a>
+                  Logged in as
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 lfTHnm sc-gqjmRU fQPkCB"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -7531,26 +7524,19 @@ exports[`Storyshots Components/Permission Settings/Layout With Many Pending Requ
             <div
               className="StyledBox-sc-13pk1d4-0 fRHLWZ sc-jTzLTM IoGoU"
             >
-              <a
-                aria-current={null}
-                className="sc-jzJRlG jxaSrw"
-                href="/accounts"
-                onClick={[Function]}
+              <div
+                className="StyledBox-sc-13pk1d4-0 TQYWJ sc-gZMcBi eQFqyp"
               >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 TQYWJ sc-gZMcBi eQFqyp"
+                <span
+                  className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  size="medium"
                 >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 bkdwgx"
-                    size="medium"
-                  >
-                    Manage accounts
-                  </span>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 lfTHnm sc-gqjmRU fQPkCB"
-                  />
-                </div>
-              </a>
+                  Logged in as
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 lfTHnm sc-gqjmRU fQPkCB"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -8148,26 +8134,19 @@ exports[`Storyshots Components/Permission Settings/Layout With Pending Requests 
             <div
               className="StyledBox-sc-13pk1d4-0 fRHLWZ sc-jTzLTM IoGoU"
             >
-              <a
-                aria-current={null}
-                className="sc-jzJRlG jxaSrw"
-                href="/accounts"
-                onClick={[Function]}
+              <div
+                className="StyledBox-sc-13pk1d4-0 TQYWJ sc-gZMcBi eQFqyp"
               >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 TQYWJ sc-gZMcBi eQFqyp"
+                <span
+                  className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  size="medium"
                 >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 bkdwgx"
-                    size="medium"
-                  >
-                    Manage accounts
-                  </span>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 lfTHnm sc-gqjmRU fQPkCB"
-                  />
-                </div>
-              </a>
+                  Logged in as
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 lfTHnm sc-gqjmRU fQPkCB"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -8765,26 +8744,19 @@ exports[`Storyshots Components/Permission Settings/Layout With Too Many Pending 
             <div
               className="StyledBox-sc-13pk1d4-0 fRHLWZ sc-jTzLTM IoGoU"
             >
-              <a
-                aria-current={null}
-                className="sc-jzJRlG jxaSrw"
-                href="/accounts"
-                onClick={[Function]}
+              <div
+                className="StyledBox-sc-13pk1d4-0 TQYWJ sc-gZMcBi eQFqyp"
               >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 TQYWJ sc-gZMcBi eQFqyp"
+                <span
+                  className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  size="medium"
                 >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 bkdwgx"
-                    size="medium"
-                  >
-                    Manage accounts
-                  </span>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 lfTHnm sc-gqjmRU fQPkCB"
-                  />
-                </div>
-              </a>
+                  Logged in as
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 lfTHnm sc-gqjmRU fQPkCB"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -9368,26 +9340,19 @@ exports[`Storyshots Components/Permission Settings/Layout with custom theme 1`] 
             <div
               className="StyledBox-sc-13pk1d4-0 fRHLWZ sc-jTzLTM IoGoU"
             >
-              <a
-                aria-current={null}
-                className="sc-jzJRlG fZMAAQ"
-                href="/accounts"
-                onClick={[Function]}
+              <div
+                className="StyledBox-sc-13pk1d4-0 TQYWJ sc-gZMcBi eQFqyp"
               >
-                <div
-                  className="StyledBox-sc-13pk1d4-0 TQYWJ sc-gZMcBi eQFqyp"
+                <span
+                  className="StyledText-sc-1sadyjn-0 bkdwgx"
+                  size="medium"
                 >
-                  <span
-                    className="StyledText-sc-1sadyjn-0 bkdwgx"
-                    size="medium"
-                  >
-                    Manage accounts
-                  </span>
-                  <span
-                    className="StyledText-sc-1sadyjn-0 lfTHnm sc-gqjmRU fQPkCB"
-                  />
-                </div>
-              </a>
+                  Logged in as
+                </span>
+                <span
+                  className="StyledText-sc-1sadyjn-0 lfTHnm sc-gqjmRU fQPkCB"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -39961,13 +39926,32 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
                           Gps Coords
                         </span>
                         <div
-                          className="StyledBox-sc-13pk1d4-0 kYxPt"
+                          className="StyledBox-sc-13pk1d4-0 vDcyW"
                         >
                           <span
                             className="StyledText-sc-1sadyjn-0 iLDevl"
                           >
                             Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
                           </span>
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 bmeXHp"
+                          >
+                            <div
+                              aria-hidden={true}
+                              className="StyledBox-sc-13pk1d4-0 koruWX Collapsible__AnimatedBox-sc-15kniua-0 cHrNEL"
+                              open={false}
+                            >
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 hXVjpJ"
+                              >
+                                <span
+                                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                >
+                                  
+                                </span>
+                              </div>
+                            </div>
+                          </div>
                           
                         </div>
                       </div>
@@ -39998,25 +39982,6 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
                           type="checkbox"
                         />
                       </label>
-                    </div>
-                  </div>
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 dzrIkV"
-                  >
-                    <div
-                      aria-hidden={true}
-                      className="StyledBox-sc-13pk1d4-0 koruWX Collapsible__AnimatedBox-sc-15kniua-0 cHrNEL"
-                      open={false}
-                    >
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 hXVjpJ"
-                      >
-                        <span
-                          className="StyledText-sc-1sadyjn-0 lfTHnm"
-                        >
-                          
-                        </span>
-                      </div>
                     </div>
                   </div>
                   <div
@@ -40121,13 +40086,32 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
                           Abs Metrics
                         </span>
                         <div
-                          className="StyledBox-sc-13pk1d4-0 kYxPt"
+                          className="StyledBox-sc-13pk1d4-0 vDcyW"
                         >
                           <span
                             className="StyledText-sc-1sadyjn-0 iLDevl"
                           >
                             Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
                           </span>
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 bmeXHp"
+                          >
+                            <div
+                              aria-hidden={true}
+                              className="StyledBox-sc-13pk1d4-0 koruWX Collapsible__AnimatedBox-sc-15kniua-0 cHrNEL"
+                              open={false}
+                            >
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 hXVjpJ"
+                              >
+                                <span
+                                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                >
+                                  
+                                </span>
+                              </div>
+                            </div>
+                          </div>
                           
                         </div>
                       </div>
@@ -40158,25 +40142,6 @@ exports[`Storyshots Screens/Use Cases Default use cases 1`] = `
                           type="checkbox"
                         />
                       </label>
-                    </div>
-                  </div>
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 dzrIkV"
-                  >
-                    <div
-                      aria-hidden={true}
-                      className="StyledBox-sc-13pk1d4-0 koruWX Collapsible__AnimatedBox-sc-15kniua-0 cHrNEL"
-                      open={false}
-                    >
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 hXVjpJ"
-                      >
-                        <span
-                          className="StyledText-sc-1sadyjn-0 lfTHnm"
-                        >
-                          
-                        </span>
-                      </div>
                     </div>
                   </div>
                   <div
@@ -40362,13 +40327,32 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                           Gps Coords
                         </span>
                         <div
-                          className="StyledBox-sc-13pk1d4-0 kYxPt"
+                          className="StyledBox-sc-13pk1d4-0 vDcyW"
                         >
                           <span
                             className="StyledText-sc-1sadyjn-0 iLDevl"
                           >
                             Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
                           </span>
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 bmeXHp"
+                          >
+                            <div
+                              aria-hidden={true}
+                              className="StyledBox-sc-13pk1d4-0 koruWX Collapsible__AnimatedBox-sc-15kniua-0 cHrNEL"
+                              open={false}
+                            >
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 hXVjpJ"
+                              >
+                                <span
+                                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                >
+                                  
+                                </span>
+                              </div>
+                            </div>
+                          </div>
                           
                         </div>
                       </div>
@@ -40399,25 +40383,6 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                           type="checkbox"
                         />
                       </label>
-                    </div>
-                  </div>
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 dzrIkV"
-                  >
-                    <div
-                      aria-hidden={true}
-                      className="StyledBox-sc-13pk1d4-0 koruWX Collapsible__AnimatedBox-sc-15kniua-0 cHrNEL"
-                      open={false}
-                    >
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 hXVjpJ"
-                      >
-                        <span
-                          className="StyledText-sc-1sadyjn-0 lfTHnm"
-                        >
-                          
-                        </span>
-                      </div>
                     </div>
                   </div>
                   <div
@@ -40522,13 +40487,32 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                           Abs Metrics
                         </span>
                         <div
-                          className="StyledBox-sc-13pk1d4-0 kYxPt"
+                          className="StyledBox-sc-13pk1d4-0 vDcyW"
                         >
                           <span
                             className="StyledText-sc-1sadyjn-0 iLDevl"
                           >
                             Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
                           </span>
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 bmeXHp"
+                          >
+                            <div
+                              aria-hidden={true}
+                              className="StyledBox-sc-13pk1d4-0 koruWX Collapsible__AnimatedBox-sc-15kniua-0 cHrNEL"
+                              open={false}
+                            >
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 hXVjpJ"
+                              >
+                                <span
+                                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                >
+                                  
+                                </span>
+                              </div>
+                            </div>
+                          </div>
                           
                         </div>
                       </div>
@@ -40559,25 +40543,6 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                           type="checkbox"
                         />
                       </label>
-                    </div>
-                  </div>
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 dzrIkV"
-                  >
-                    <div
-                      aria-hidden={true}
-                      className="StyledBox-sc-13pk1d4-0 koruWX Collapsible__AnimatedBox-sc-15kniua-0 cHrNEL"
-                      open={false}
-                    >
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 hXVjpJ"
-                      >
-                        <span
-                          className="StyledText-sc-1sadyjn-0 lfTHnm"
-                        >
-                          
-                        </span>
-                      </div>
                     </div>
                   </div>
                   <div
@@ -40682,13 +40647,32 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                           Gas Consumption
                         </span>
                         <div
-                          className="StyledBox-sc-13pk1d4-0 kYxPt"
+                          className="StyledBox-sc-13pk1d4-0 vDcyW"
                         >
                           <span
                             className="StyledText-sc-1sadyjn-0 iLDevl"
                           >
                             Curabitur ut risus quis justo maximus venenatis et et mauris. Donec lacinia egestas massa. Nulla vitae consectetur ipsum.
                           </span>
+                          <div
+                            className="StyledBox-sc-13pk1d4-0 bmeXHp"
+                          >
+                            <div
+                              aria-hidden={true}
+                              className="StyledBox-sc-13pk1d4-0 koruWX Collapsible__AnimatedBox-sc-15kniua-0 cHrNEL"
+                              open={false}
+                            >
+                              <div
+                                className="StyledBox-sc-13pk1d4-0 hXVjpJ"
+                              >
+                                <span
+                                  className="StyledText-sc-1sadyjn-0 lfTHnm"
+                                >
+                                  
+                                </span>
+                              </div>
+                            </div>
+                          </div>
                           
                         </div>
                       </div>
@@ -40719,25 +40703,6 @@ exports[`Storyshots Screens/Use Cases Use cases modified by user 1`] = `
                           type="checkbox"
                         />
                       </label>
-                    </div>
-                  </div>
-                  <div
-                    className="StyledBox-sc-13pk1d4-0 dzrIkV"
-                  >
-                    <div
-                      aria-hidden={true}
-                      className="StyledBox-sc-13pk1d4-0 koruWX Collapsible__AnimatedBox-sc-15kniua-0 cHrNEL"
-                      open={false}
-                    >
-                      <div
-                        className="StyledBox-sc-13pk1d4-0 hXVjpJ"
-                      >
-                        <span
-                          className="StyledText-sc-1sadyjn-0 lfTHnm"
-                        >
-                          
-                        </span>
-                      </div>
                     </div>
                   </div>
                   <div

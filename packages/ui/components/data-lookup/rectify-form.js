@@ -9,19 +9,21 @@ import TextArea from '../text-area';
 
 const FieldGroup = styled(Box)``;
 
-const RectifyForm = ({rectify, error, setRectify}) => {
+const RectifyForm = ({rectify, error, setRectify, omitHeader}) => {
   return (
     <RoundedBox
       withShadow={false}
       render={() => (
         <Box width="606px">
-          <Box pad="large">
-            <Box direction="row" align="center" margin={{bottom: 'small'}}>
-              <FormattedText id="rectify.title" size="21px" weight={500} />
-            </Box>
+          {omitHeader ? null : (
+            <Box pad="large">
+              <Box direction="row" align="center" margin={{bottom: 'small'}}>
+                <FormattedText id="rectify.title" size="21px" weight={500} />
+              </Box>
 
-            <FormattedText id="rectify.subtitle" size="14px" color="dark-2" />
-          </Box>
+              <FormattedText id="rectify.subtitle" size="14px" color="dark-2" />
+            </Box>
+          )}
           <Box pad="large" border={{side: 'top', color: 'dark-4'}}>
             <FieldGroup margin={{bottom: 'small'}}>
               <TextArea
@@ -29,6 +31,7 @@ const RectifyForm = ({rectify, error, setRectify}) => {
                 value={rectify || ''}
                 error={Boolean(error)}
                 onChange={({target: {value}}) => setRectify(value)}
+                minLines={10}
               />
             </FieldGroup>
             {Boolean(error) && (
@@ -46,12 +49,14 @@ const RectifyForm = ({rectify, error, setRectify}) => {
 RectifyForm.defaultProps = {
   rectify: null,
   error: null,
+  omitHeader: false,
 };
 
 RectifyForm.propTypes = {
   rectify: PropTypes.string,
   error: PropTypes.string,
   setRectify: PropTypes.func.isRequired,
+  omitHeader: PropTypes.bool,
 };
 
 export default forwardRef((props, ref) => (

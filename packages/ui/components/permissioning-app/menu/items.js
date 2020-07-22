@@ -252,7 +252,7 @@ export default function MenuItems({
                   </Box>
                 </MenuItemBox>
               </MenuLink>
-              {size === 'small' && (
+              {/* {size === 'small' && (
                 <MenuLink to="/accounts" onClick={onCloseMenu}>
                   <MenuItemBox size={size}>
                     <FormattedText
@@ -262,7 +262,7 @@ export default function MenuItems({
                     />
                   </MenuItemBox>
                 </MenuLink>
-              )}
+              )} */}
             </MenuBoxInner>
           </MenuBox>
           {/* <MenuBox>
@@ -316,17 +316,15 @@ export default function MenuItems({
             <MenuBox>
               <Shadow />
               <MenuBoxInner background="white">
-                <MenuLink to="/accounts" onClick={onCloseMenu}>
-                  <MenuItemBox pad={{horizontal: '24px', vertical: 'medium'}}>
-                    <FormattedText
-                      id="menu.accounts"
-                      defaultMessage="Manage accounts"
-                      size={size === 'small' ? 'large' : 'medium'}
-                      weight={500}
-                    />
-                    <UserText color="dark-2">{email}</UserText>
-                  </MenuItemBox>
-                </MenuLink>
+                <MenuItemBox pad={{horizontal: '24px', vertical: 'medium'}}>
+                  <FormattedText
+                    id="menu.accounts"
+                    defaultMessage="Logged in as"
+                    size={size === 'small' ? 'large' : 'medium'}
+                    weight={500}
+                  />
+                  <UserText color="dark-2">{email}</UserText>
+                </MenuItemBox>
               </MenuBoxInner>
             </MenuBox>
           </Box>

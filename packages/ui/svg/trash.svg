@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">
     <path d="M0 0h32v32H0z" data-name="Rectangle 34" fill="none" opacity=".461"/>
-    <g fill="#121619">
+    <g fill="currentColor">
         <path d="M16 24.001a1 1 0 001-1v-11a1 1 0 00-2 0v11a1 1 0 001 1z" data-name="Path 1"/>
         <path d="M19.91 24.001H20a1 1 0 001-.91l1-11a1.004 1.004 0 00-2-.18l-1 11a1 1 0 00.91 1.09z" data-name="Path 2"/>
         <path d="M12 24.001h.09a1 1 0 00.91-1.09l-1-11a1.004 1.004 0 00-2 .18l1 11a1 1 0 001 .91z" data-name="Path 3"/>

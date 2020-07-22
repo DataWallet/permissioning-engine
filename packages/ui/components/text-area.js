@@ -49,14 +49,16 @@ const TextArea = ({
   error,
   disabled,
   testId,
+  minLines,
 }) => {
   const ref = useRef(null);
   useEffect(() => {
     if (ref.current) {
       // base height + (fontsize * nlines)
-      ref.current.style.height = `${62 + 16 * countLines(ref.current)}px`;
+      ref.current.style.height = `${62 +
+        16 * Math.max(minLines, countLines(ref.current))}px`;
     }
-  }, [value]);
+  }, [minLines, value]);
   return (
     <>
       <Box style={{position: 'relative'}}>
@@ -91,12 +93,14 @@ TextArea.propTypes = {
   onChange: PropTypes.func.isRequired,
   disabled: PropTypes.bool,
   testId: PropTypes.string.isRequired,
+  minLines: PropTypes.number,
 };
 
 TextArea.defaultProps = {
   placeholder: null,
   error: false,
   disabled: false,
+  minLines: 1,
 };
 
 export default TextArea;
