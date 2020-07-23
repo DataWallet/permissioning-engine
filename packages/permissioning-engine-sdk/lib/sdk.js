@@ -77,8 +77,8 @@ function launch(idTokenOrIntent, intent) {
     if (!jwtData.sub) {
       throw new Error(`[${NAMESPACE}][error]: jwt.sub must be present`);
     }
-    if (!isUUID(jwtData.sub, '4')) {
-      throw new Error(`[${NAMESPACE}][error]: jwt.sub must be a valid UUIDv4`);
+    if (!isUUID(jwtData.sub)) {
+      throw new Error(`[${NAMESPACE}][error]: jwt.sub must be a valid UUID`);
     }
     if (!jwtData.email) {
       throw new Error(`[${NAMESPACE}][error]: jwt.email must be present`);
@@ -86,8 +86,8 @@ function launch(idTokenOrIntent, intent) {
     if (!jwtData.iss) {
       throw new Error(`[${NAMESPACE}][error]: jwt.iss must be present`);
     }
-    if (!isUUID(jwtData.iss, '4')) {
-      throw new Error(`[${NAMESPACE}][error]: jwt.iss must be a valid UUIDv4`);
+    if (!isUUID(jwtData.iss)) {
+      throw new Error(`[${NAMESPACE}][error]: jwt.iss must be a valid UUID`);
     }
 
     iframeSrc = `${FRONT_END_URL}${path}?id_token=${idToken}`;
