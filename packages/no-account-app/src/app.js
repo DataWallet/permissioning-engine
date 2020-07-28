@@ -27,7 +27,7 @@ const App = ({intl}) => {
     return null;
   }
 
-  const companyName = publicData && publicData.name;
+  const companyName = publicData.name;
   const {brandSettings} = theme.global;
 
   return (
@@ -39,7 +39,7 @@ const App = ({intl}) => {
           color: brandSettings.background.color,
           opacity: brandSettings.background.opacity,
         }}
-        helpUrl={publicData && publicData.helpUrl}
+        helpUrl={publicData.helpUrl}
       >
         <Helmet
           title={intl.formatMessage(
@@ -54,12 +54,15 @@ const App = ({intl}) => {
 
         <Route path="/existing/:email?" component={Existing} />
         <Route path="/check-existing" component={CheckExisting} />
-
-        {publicData && !publicData.doNotSellDisabled ? (
-          <Route path="/sale" component={SaleForm} />
-        ) : (
-          <Redirect from="/sale" exact to="/" />
-        )}
+        <Route
+          path="/sale"
+          render={() => {
+            if (!publicData.doNotSellDisabled) {
+              return <Redirect to="/" />;
+            }
+            return <SaleForm />;
+          }}
+        />
         <Route path="/request" exact component={SelectRequestType} />
         <Route path="/request/:requestType" component={RequestForm} />
         <Route path="/check-email" component={CheckEmail} />
