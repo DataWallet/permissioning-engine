@@ -49,7 +49,7 @@ function WebhooksProvider({match: {params}, onSave, onRemove}) {
   }, [apiSettings, requestType]);
 
   useEffect(() => {
-    const valid = !url || isURL(url, isLive ? null : {require_tld: false});
+    const valid = !url || isURL(url, isLive ? {} : {require_tld: false});
     setInputError(valid ? null : 'Not a valid URL');
   }, [url]);
 
