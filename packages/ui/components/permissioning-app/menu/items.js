@@ -208,7 +208,7 @@ export default function MenuItems({
                         }}
                         height="21px"
                         width="21px"
-                        align="end"
+                        align="center"
                       >
                         <PendingRequestsBadge color="white" size="small">
                           {pendingRequests > 100 ? '100+' : pendingRequests}
