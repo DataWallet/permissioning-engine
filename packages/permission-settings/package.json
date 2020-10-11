@@ -18,7 +18,7 @@
     "url": "git+https://github.com/DataWallet/permissioning-engine.git"
   },
   "scripts": {
-    "dev": "webpack-dev-server --port 1235 --open --config webpack.dev.js",
+    "dev": "webpack-dev-server --port 1234 --open --config webpack.dev.js",
     "test": "echo WARNING: no tests for @datawallet/permission-settings",
     "clean": "rm -r dist .cache || exit 0",
     "build": "NODE_ENV=production yarn webpack --config webpack.prod.js",
