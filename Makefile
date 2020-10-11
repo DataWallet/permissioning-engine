@@ -161,6 +161,11 @@ dev-permissioning-engine-sdk: deps
 	yarn lerna run --stream --scope=@datawallet/permission-engine-sdk dev
 
 # -----------------------------------------------------------------------------
+.PHONY: secure-execution-iframe
+secure-execution-iframe:
+	yarn lerna run --stream --scope=@datawallet/secure-execution-iframe dev
+
+# -----------------------------------------------------------------------------
 # PERMISSIONING_COSMOS_SDK
 
 # -----------------------------------------------------------------------------
