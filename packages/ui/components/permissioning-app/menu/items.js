@@ -11,14 +11,6 @@ import {HomeIcon, PermissionIcon, DataIcon} from '../../icons';
 const ifSmall = (size, whenSmall, whenLarge) =>
   size === 'small' ? whenSmall : whenLarge;
 
-const HelpBox = styled(Box)`
-  transition: background ease 0.3s;
-  &:hover {
-    color: ${props => props.theme.global.colors['dark-1']};
-    background: ${props => props.theme.global.colors['light-3']};
-  }
-`;
-
 const CloseBox = styled(Box)`
   button > div > div {
     transition: background ease 0.3s;
@@ -316,7 +308,10 @@ export default function MenuItems({
             <MenuBox>
               <Shadow />
               <MenuBoxInner background="white">
-                <MenuItemBox pad={{horizontal: '24px', vertical: 'medium'}}>
+                <MenuItemBox
+                  pad={{horizontal: '24px', vertical: 'medium'}}
+                  border={{side: 'bottom', size: '0px'}}
+                >
                   <FormattedText
                     id="menu.accounts"
                     defaultMessage="Logged in as"
@@ -345,24 +340,6 @@ export default function MenuItems({
               }
             />
           </CloseBox>
-          <Box style={{position: 'fixed', bottom: 24, right: 24}}>
-            <HelpBox background="white" round="10px" width="64px" height="34px">
-              <MenuLink to="/help">
-                <Button
-                  plain
-                  margin={{top: '8px', left: '16px'}}
-                  label={
-                    <FormattedText
-                      id="menu.help"
-                      defaultMessage="Help"
-                      size={size === 'small' ? 'large' : 'medium'}
-                      weight={500}
-                    />
-                  }
-                />
-              </MenuLink>
-            </HelpBox>
-          </Box>
         </>
       )}
     </>

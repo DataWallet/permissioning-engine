@@ -29,6 +29,218 @@ const StyledBox = styled(Box)`
 
 export default function DataManagement({doNotSellDisabled, rectifyEnabled}) {
   const {global: globalTheme} = useContext(ThemeContext);
+
+  const menuItems = [
+    ({isLast}) => (
+      <NavLink to="/data/explore">
+        <StyledBox
+          pad={{horizontal: 'large', vertical: 'large'}}
+          flex={{grow: 1}}
+          direction="row"
+          gap="medium"
+          justify="between"
+          align="start"
+          isLast={isLast}
+        >
+          <Box width="30px" height="30px">
+            <Explore color={globalTheme.colors.primary} />
+          </Box>
+          <Box gap="small" flex={{shrink: 2}}>
+            <FormattedText
+              id="data-mangement.explore-title"
+              defaultMessage="Explore your data"
+              size="large"
+              weight={500}
+            />
+            <FormattedText
+              id="data-mangement.explore-description"
+              defaultMessage="See how each data category is used and sourced"
+              weight={400}
+              color="dark-2"
+            />
+          </Box>
+          <Box pad={{top: 'small'}} flex={{grow: 1}}>
+            <FormNext color="green-1" />
+          </Box>
+        </StyledBox>
+      </NavLink>
+    ),
+    ({isLast}) => (
+      <NavLink to="/data/download">
+        <StyledBox
+          pad={{horizontal: 'large', vertical: 'large'}}
+          flex={{grow: 1}}
+          direction="row"
+          gap="medium"
+          justify="between"
+          align="start"
+          isLast={isLast}
+        >
+          <Box width="30px" height="30px">
+            <Download color={globalTheme.colors.primary} />
+          </Box>
+          <Box gap="small" flex={{shrink: 2}}>
+            <FormattedText
+              id="data-mangement.explore-title"
+              defaultMessage="Request a copy of your data"
+              size="large"
+              weight={500}
+            />
+            <FormattedText
+              id="data-mangement.explore-description"
+              defaultMessage="Request a download file for specific data categories or for all of your data"
+              weight={400}
+              color="dark-2"
+            />
+          </Box>
+          <Box pad={{top: 'small'}} flex={{grow: 1}}>
+            <FormNext color="green-1" />
+          </Box>
+        </StyledBox>
+      </NavLink>
+    ),
+    ({isLast}) => (
+      <NavLink to="/data/lookup">
+        <StyledBox
+          pad={{horizontal: 'large', vertical: 'large'}}
+          flex={{grow: 1}}
+          direction="row"
+          gap="medium"
+          justify="between"
+          align="start"
+          isLast={isLast}
+        >
+          <Box width="30px" height="30px">
+            <Download color={globalTheme.colors.primary} />
+          </Box>
+          <Box gap="small" flex={{shrink: 2}}>
+            <FormattedText
+              id="data-mangement.explore-title"
+              defaultMessage="Request a copy of your data categories"
+              size="large"
+              weight={500}
+            />
+            <FormattedText
+              id="data-mangement.explore-description"
+              defaultMessage="Request a download file for specific data categories"
+              weight={400}
+              color="dark-2"
+            />
+          </Box>
+          <Box pad={{top: 'small'}} flex={{grow: 1}}>
+            <FormNext color="green-1" />
+          </Box>
+        </StyledBox>
+      </NavLink>
+    ),
+    ({isLast}) => (
+      <NavLink to="/data/delete">
+        <StyledBox
+          pad={{horizontal: 'large', vertical: 'large'}}
+          flex={{grow: 1}}
+          direction="row"
+          gap="medium"
+          justify="between"
+          align="start"
+          isLast={isLast}
+        >
+          <Box width="30px" height="30px">
+            <Trash color={globalTheme.colors.primary} />
+          </Box>
+          <Box gap="small" flex={{shrink: 2}}>
+            <FormattedText
+              id="data-mangement.explore-title"
+              defaultMessage="Delete your data"
+              size="large"
+              weight={500}
+            />
+            <FormattedText
+              id="data-mangement.explore-description"
+              defaultMessage="Request that we delete specific data categories or all of your data"
+              weight={400}
+              color="dark-2"
+            />
+          </Box>
+          <Box pad={{top: 'small'}} flex={{grow: 1}}>
+            <FormNext color="green-1" />
+          </Box>
+        </StyledBox>
+      </NavLink>
+    ),
+    doNotSellDisabled
+      ? undefined
+      : ({isLast}) => (
+          <NavLink to="/data/sale">
+            <StyledBox
+              pad={{horizontal: 'large', vertical: 'large'}}
+              flex={{grow: 1}}
+              direction="row"
+              gap="medium"
+              justify="between"
+              align="start"
+              isLast={isLast}
+            >
+              <Box width="30px" height="30px">
+                <Clear color={globalTheme.colors.primary} />
+              </Box>
+              <Box gap="small" flex={{shrink: 2}}>
+                <FormattedText
+                  id="data-mangement.explore-title"
+                  defaultMessage="Do not sell my data"
+                  size="large"
+                  weight={500}
+                />
+                <FormattedText
+                  id="data-mangement.explore-description"
+                  defaultMessage="Request that we stop selling your data to anyone"
+                  weight={400}
+                  color="dark-2"
+                />
+              </Box>
+              <Box pad={{top: 'small'}} flex={{grow: 1}}>
+                <FormNext color="green-1" />
+              </Box>
+            </StyledBox>
+          </NavLink>
+        ),
+    !rectifyEnabled
+      ? undefined
+      : ({isLast}) => (
+          <NavLink to="/data/rectify">
+            <StyledBox
+              pad={{horizontal: 'large', vertical: 'large'}}
+              flex={{grow: 1}}
+              direction="row"
+              gap="medium"
+              justify="between"
+              align="start"
+              isLast={isLast}
+            >
+              <Box width="30px" height="30px">
+                <Edit color={globalTheme.colors.primary} />
+              </Box>
+              <Box gap="small" flex={{shrink: 2}}>
+                <FormattedText
+                  id="data-mangement.explore-title"
+                  defaultMessage="Rectify your data"
+                  size="large"
+                  weight={500}
+                />
+                <FormattedText
+                  id="data-mangement.explore-description"
+                  defaultMessage="Request that we rectify some parts of your data that you deem inaccurate"
+                  weight={400}
+                  color="dark-2"
+                />
+              </Box>
+              <Box pad={{top: 'small'}} flex={{grow: 1}}>
+                <FormNext color="green-1" />
+              </Box>
+            </StyledBox>
+          </NavLink>
+        ),
+  ].filter(Boolean);
+
   return (
     <Content>
       <RoundedBox
@@ -51,197 +263,9 @@ export default function DataManagement({doNotSellDisabled, rectifyEnabled}) {
                 weight={500}
               />
             </Box>
-            <NavLink to="/data/explore">
-              <StyledBox
-                pad={{horizontal: 'large', vertical: 'large'}}
-                flex={{grow: 1}}
-                direction="row"
-                gap="medium"
-                justify="between"
-                align="start"
-              >
-                <Box width="30px" height="30px">
-                  <Explore color={globalTheme.colors.primary} />
-                </Box>
-                <Box gap="small" flex={{shrink: 2}}>
-                  <FormattedText
-                    id="data-mangement.explore-title"
-                    defaultMessage="Explore your data"
-                    size="large"
-                    weight={500}
-                  />
-                  <FormattedText
-                    id="data-mangement.explore-description"
-                    defaultMessage="See how each data category is used and sourced"
-                    weight={400}
-                    color="dark-2"
-                  />
-                </Box>
-                <Box pad={{top: 'small'}} flex={{grow: 1}}>
-                  <FormNext color="green-1" />
-                </Box>
-              </StyledBox>
-            </NavLink>
-            <NavLink to="/data/download">
-              <StyledBox
-                pad={{horizontal: 'large', vertical: 'large'}}
-                flex={{grow: 1}}
-                direction="row"
-                gap="medium"
-                justify="between"
-                align="start"
-              >
-                <Box width="30px" height="30px">
-                  <Download color={globalTheme.colors.primary} />
-                </Box>
-                <Box gap="small" flex={{shrink: 2}}>
-                  <FormattedText
-                    id="data-mangement.explore-title"
-                    defaultMessage="Request a copy of your data"
-                    size="large"
-                    weight={500}
-                  />
-                  <FormattedText
-                    id="data-mangement.explore-description"
-                    defaultMessage="Request a download file for specific data categories or for all of your data"
-                    weight={400}
-                    color="dark-2"
-                  />
-                </Box>
-                <Box pad={{top: 'small'}} flex={{grow: 1}}>
-                  <FormNext color="green-1" />
-                </Box>
-              </StyledBox>
-            </NavLink>
-            <NavLink to="/data/lookup">
-              <StyledBox
-                pad={{horizontal: 'large', vertical: 'large'}}
-                flex={{grow: 1}}
-                direction="row"
-                gap="medium"
-                justify="between"
-                align="start"
-              >
-                <Box width="30px" height="30px">
-                  <Download color={globalTheme.colors.primary} />
-                </Box>
-                <Box gap="small" flex={{shrink: 2}}>
-                  <FormattedText
-                    id="data-mangement.explore-title"
-                    defaultMessage="Request a copy of your data categories"
-                    size="large"
-                    weight={500}
-                  />
-                  <FormattedText
-                    id="data-mangement.explore-description"
-                    defaultMessage="Request a download file for specific data categories"
-                    weight={400}
-                    color="dark-2"
-                  />
-                </Box>
-                <Box pad={{top: 'small'}} flex={{grow: 1}}>
-                  <FormNext color="green-1" />
-                </Box>
-              </StyledBox>
-            </NavLink>
-            <NavLink to="/data/delete">
-              <StyledBox
-                pad={{horizontal: 'large', vertical: 'large'}}
-                flex={{grow: 1}}
-                direction="row"
-                gap="medium"
-                justify="between"
-                align="start"
-              >
-                <Box width="30px" height="30px">
-                  <Trash color={globalTheme.colors.primary} />
-                </Box>
-                <Box gap="small" flex={{shrink: 2}}>
-                  <FormattedText
-                    id="data-mangement.explore-title"
-                    defaultMessage="Delete your data"
-                    size="large"
-                    weight={500}
-                  />
-                  <FormattedText
-                    id="data-mangement.explore-description"
-                    defaultMessage="Request that we delete specific data categories or all of your data"
-                    weight={400}
-                    color="dark-2"
-                  />
-                </Box>
-                <Box pad={{top: 'small'}} flex={{grow: 1}}>
-                  <FormNext color="green-1" />
-                </Box>
-              </StyledBox>
-            </NavLink>
-            {!doNotSellDisabled && (
-              <NavLink to="/data/sale">
-                <StyledBox
-                  pad={{horizontal: 'large', vertical: 'large'}}
-                  flex={{grow: 1}}
-                  direction="row"
-                  gap="medium"
-                  justify="between"
-                  align="start"
-                >
-                  <Box width="30px" height="30px">
-                    <Clear color={globalTheme.colors.primary} />
-                  </Box>
-                  <Box gap="small" flex={{shrink: 2}}>
-                    <FormattedText
-                      id="data-mangement.explore-title"
-                      defaultMessage="Do not sell my data"
-                      size="large"
-                      weight={500}
-                    />
-                    <FormattedText
-                      id="data-mangement.explore-description"
-                      defaultMessage="Request that we stop selling your data to anyone"
-                      weight={400}
-                      color="dark-2"
-                    />
-                  </Box>
-                  <Box pad={{top: 'small'}} flex={{grow: 1}}>
-                    <FormNext color="green-1" />
-                  </Box>
-                </StyledBox>
-              </NavLink>
-            )}
-            {rectifyEnabled && (
-              <NavLink to="/data/rectify">
-                <StyledBox
-                  pad={{horizontal: 'large', vertical: 'large'}}
-                  flex={{grow: 1}}
-                  direction="row"
-                  gap="medium"
-                  justify="between"
-                  align="start"
-                  isLast
-                >
-                  <Box width="30px" height="30px">
-                    <Edit color={globalTheme.colors.primary} />
-                  </Box>
-                  <Box gap="small" flex={{shrink: 2}}>
-                    <FormattedText
-                      id="data-mangement.explore-title"
-                      defaultMessage="Rectify your data"
-                      size="large"
-                      weight={500}
-                    />
-                    <FormattedText
-                      id="data-mangement.explore-description"
-                      defaultMessage="Request that we rectify some parts of your data that you deem inaccurate"
-                      weight={400}
-                      color="dark-2"
-                    />
-                  </Box>
-                  <Box pad={{top: 'small'}} flex={{grow: 1}}>
-                    <FormNext color="green-1" />
-                  </Box>
-                </StyledBox>
-              </NavLink>
-            )}
+            {menuItems.map((Item, index) => (
+              <Item isLast={index === menuItems.length - 1} />
+            ))}
           </Box>
         )}
       />

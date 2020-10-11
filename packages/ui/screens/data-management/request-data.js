@@ -27,6 +27,22 @@ export const requestTypeToIconElem = requestType => {
   }
 };
 
+const requestTypeToButtonText = requestType => {
+  switch (requestType) {
+    case ACTIONS.DOWNLOAD:
+    case ACTIONS.LOOKUP:
+      return 'Request Data';
+    case ACTIONS.DELETE:
+      return 'Delete';
+    case ACTIONS.DO_NOT_SELL:
+      return 'Do Not Sell';
+    case ACTIONS.RECTIFY:
+      return 'Rectify';
+    default:
+      return null;
+  }
+};
+
 export const requestTypeToText = requestType => {
   switch (requestType) {
     case ACTIONS.DOWNLOAD:
@@ -146,17 +162,18 @@ export default function RequestData({
               pad={{vertical: 'large', horizontal: 'large'}}
               border={{side: 'top', color: 'light-6'}}
             >
-              <Box width="136px">
+              <Box width={{min: '136px'}}>
                 <Button
                   onClick={() => onSubmit(selectedIds)}
                   disabled={selectedIds.length === 0 || fetching}
                   background={requestType === 'Download' ? 'primary' : 'alert'}
+                  style={{whiteSpace: 'nowrap'}}
+                  pad={{horizontal: 'small'}}
+                  width={{min: 'fit-content'}}
                   label={
                     <FormattedText
                       id="download.continue-btn"
-                      defaultMessage={
-                        requestType === 'Download' ? 'Continue' : 'Delete'
-                      }
+                      defaultMessage={requestTypeToButtonText(requestType)}
                       weight={500}
                       size="large"
                       color="white"
