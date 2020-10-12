@@ -104,7 +104,7 @@ const ActivityRecord = ({
       )}
       {!onDownloadClick && (
         <Box pad={{horizontal: 'large'}} direction="row">
-          <Box width="25px" height="25px" margin={{right: 'small'}}>
+          <Box width="30px" height="25px" margin={{right: 'small'}}>
             {icon}
           </Box>
           <Box gap="small">
