@@ -46,7 +46,7 @@ function DataObjects({history: {push: redirect}}) {
         type: 'SUCCESS',
       });
     },
-    [company.id, editDataDisplayOrder, notify],
+    [company, editDataDisplayOrder, notify],
   );
 
   return (

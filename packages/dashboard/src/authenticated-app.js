@@ -9,11 +9,12 @@ import PaymentMethods from './state/payment-methods';
 import withLayout from './containers/layout';
 import Logout from './containers/auth/logout';
 
+import Permissions from './containers/permissions';
+import DataObjects from './containers/data-objects';
+import DataSources from './containers/data-sources';
+
 const ModalsContainer = lazy(() => import('./containers/modals'));
 const Integrations = lazy(() => import('./containers/integrations'));
-const Permissions = lazy(() => import('./containers/permissions'));
-const DataObjects = lazy(() => import('./containers/data-objects'));
-const DataSources = lazy(() => import('./containers/data-sources'));
 const Home = lazy(() => import('./containers/home'));
 const Activity = lazy(() => import('./containers/activity'));
 const Branding = lazy(() => import('./containers/branding'));
@@ -28,9 +29,9 @@ const Developers = lazy(() => import('./containers/settings/developers'));
 const ViewVersion = lazy(() => import('./containers/versions/view'));
 const Versions = lazy(() => import('./containers/versions'));
 
-const wrapLazy = LazyComponent => () => (
+const wrapLazy = LazyComponent => props => (
   <Suspense fallback={<div />}>
-    <LazyComponent />
+    <LazyComponent {...props} />
   </Suspense>
 );
 
@@ -68,18 +69,9 @@ export default function AuthenticatedApp() {
 
       <Switch>
         <Route path="/home" render={withLayout(Home)} />
-        <Route
-          path="/data-mapping/data-uses"
-          component={wrapLazy(Permissions)}
-        />
-        <Route
-          path="/data-mapping/data-objects"
-          component={wrapLazy(DataObjects)}
-        />
-        <Route
-          path="/data-mapping/data-sources"
-          component={wrapLazy(DataSources)}
-        />
+        <Route path="/data-mapping/data-uses" component={Permissions} />
+        <Route path="/data-mapping/data-objects" component={DataObjects} />
+        <Route path="/data-mapping/data-sources" component={DataSources} />
         <Redirect from="/data-mapping" to="/data-mapping/data-objects" exact />
         <Route exact path="/requests" render={withLayout(Activity)} />
         <Route

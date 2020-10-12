@@ -46,7 +46,7 @@ function Permissions({history: {push: redirect}}) {
       editDataDisplayOrder({companyId: company.id, list, dataKey});
       notify({message: 'Display order changed successfully!', type: 'SUCCESS'});
     },
-    [company.id, editDataDisplayOrder, notify],
+    [company, editDataDisplayOrder, notify],
   );
 
   return (

@@ -293,6 +293,12 @@ export function useSyncedTheme() {
     notify,
   ]);
 
+  // hack
+  // I don't know what the revampedTheme is supposed to be, but the
+  // /data-mapping routes use it instead of the standard theme. The revamped
+  // theme is missing the brandSettings property so here we add it.
+  revampedTheme.global.brandSettings = theme.global.brandSettings;
+
   return {
     revampedTheme,
     theme,
