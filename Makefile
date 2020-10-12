@@ -193,8 +193,11 @@ all-services: deps initialize-database
 	yarn lerna run dev --parallel \
 		--scope=@datawallet/signing-service \
 		--scope=@datawallet/permission-settings-service \
+		--scope=@datawallet/permission-settings \
+		--scope=@datawallet/secure-execution-iframe \
 		--scope=@datawallet/data-upload-service \
 		--scope=@datawallet/admin-service \
+		--scope=@datawallet/dashboard \
 		--scope=@datawallet/request-service \
 		--scope=@datawallet/stripe-service
 
