@@ -199,6 +199,7 @@ all-services: deps initialize-database
 		--scope=@datawallet/admin-service \
 		--scope=@datawallet/dashboard \
 		--scope=@datawallet/request-service \
+		--scope=@datawallet/no-account-app \
 		--scope=@datawallet/stripe-service
 
 test-all-builds: deps

@@ -163,4 +163,24 @@ export const items = [
       },
     ],
   },
+  {
+    textId: 'dashboard.checklist.privacy-policy',
+    textDefault: 'Update Privacy Policy',
+    actions: [
+      {
+        redirect: '/settings/company',
+        state: {
+          highlightedSection: 'company-information',
+        },
+      },
+    ],
+    checked: ({settings}) => {
+      if (!settings) {
+        return false;
+      }
+
+      const {privacyUrl} = settings;
+      return Boolean(privacyUrl);
+    },
+  },
 ];
